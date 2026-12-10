@@ -64,8 +64,7 @@
         "checkpoints": [
           {
             "id": "CP_D1_entities_decoupled",
-            "title_zh": "10 个核心交互与场景实体齐全且独立可编辑解耦（零合并死网格）",
-            "title_en": "All 10 required interactive & architectural entities present and decoupled as editable meshes",
+            "title": "All 10 required interactive and architectural entities present and decoupled as editable meshes",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
             "critical": true,
@@ -91,8 +90,7 @@
           },
           {
             "id": "CP_D1_baseline_granularity_vlm",
-            "title_zh": "新建/改造部件（砖红 106 文件夹、中空盛水马克杯、水迹）延续原白模几何粒度与无贴图纯色风格",
-            "title_en": "Redesigned '106' folder, hollow water mug, and puddle match the baseline scene's geometric granularity and untextured flat-color style",
+            "title": "Redesigned '106' folder, hollow water mug, and puddle match the baseline scene's geometric granularity and untextured flat-color style",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -100,8 +98,7 @@
               "num_frames": 6,
               "ref_video": "inputs/baseline.mp4",
               "question": "Do the newly added/modified desk mug, spilled water puddle, and brick-red '106' folder match the geometric granularity and untextured matte flat-color style of the baseline office scene (hollow mug with water surface, readable white '106' & cream spine on brick-red folder, zero photorealistic UV textures)?",
-              "pass_criteria": "Folder is brick-red with cream spine stripe and legible white '106'; mug is dimensional hollow geometry with visible water; all shading is clean untextured matte flat color consistent with the baseline scene.",
-              "pass_criteria_zh": "文件夹为砖红色配米白书脊与清晰白色「106」标识；马克杯具备真实中空内腔与杯内水面；全部材质为无 UV 贴图的哑光纯色块，与原基准白模风格完全一致。"
+              "pass_criteria": "Folder is brick-red with cream spine stripe and legible white '106'; mug is dimensional hollow geometry with visible water; all shading is clean untextured matte flat color consistent with the baseline scene."
             }
           }
         ]
@@ -112,8 +109,7 @@
         "checkpoints": [
           {
             "id": "CP_D2_map_removed_vlm",
-            "title_zh": "106 室外墙走廊地图全程彻底移除且墙面平齐恢复为象牙白灰泥，门牌与黑墙盒完好保留",
-            "title_en": "Corridor wall map outside Office 106 completely removed & wall flush-restored while preserving plaque and black wall box",
+            "title": "Corridor wall map outside Office 106 completely removed and wall flush-restored while preserving plaque and black wall box",
             "source": "vlm_api",
             "critical": true,
             "params": {
@@ -124,14 +120,12 @@
               "num_frames": 6,
               "ref_video": "inputs/baseline.mp4",
               "question": "Outside Office 106, has the multi-part wall map next to the room plaque and dark wall box been completely removed leaving a clean matching ivory wall surface, while keeping the room plaque and dark box intact?",
-              "pass_criteria": "No map panels, colored districts, or map lines remain on the Office 106 corridor wall; exposed wall matches surrounding plaster; room plaque and dark box below it are still intact.",
-              "pass_criteria_zh": "106 室外墙无任何残留地图底板、色块或路线线条，裸露墙面与周围象牙白灰泥平齐一致；门牌与下方深色墙盒完好无损。"
+              "pass_criteria": "No map panels, colored districts, or map lines remain on the Office 106 corridor wall; exposed wall matches surrounding plaster; room plaque and dark box below it are still intact."
             }
           },
           {
             "id": "CP_D2_unedited_lobby_ssim",
-            "title_zh": "非编辑区保持（开场大厅行进 Frames 1–140 与原片 SSIM 一致性）",
-            "title_en": "Non-edited opening lobby walk preservation (RGB-SSIM vs. baseline.mp4 over frames 1–140)",
+            "title": "Non-edited opening lobby walk preservation (RGB-SSIM vs. baseline.mp4 over frames 1-140)",
             "source": "code_image",
             "critical": false,
             "params": {
@@ -158,8 +152,7 @@
           },
           {
             "id": "CP_D2_unedited_finale_ssim",
-            "title_zh": "非编辑区保持（末尾第二办公室参访 Frames 760–895 与原片 SSIM 一致性）",
-            "title_en": "Non-edited second-office finale preservation (RGB-SSIM vs. baseline.mp4 over frames 760–895)",
+            "title": "Non-edited second-office finale preservation (RGB-SSIM vs. baseline.mp4 over frames 760-895)",
             "source": "code_image",
             "critical": false,
             "params": {
@@ -186,8 +179,7 @@
         "checkpoints": [
           {
             "id": "CP_D3_mug_desk_support",
-            "title_zh": "碰倒前马克杯底面与办公桌面真实贴合承托（零悬空）",
-            "title_en": "Water mug rests flush on Office 106 desktop prior to contact (zero floating)",
+            "title": "Water mug rests flush on Office 106 desktop prior to contact (zero floating)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
             "critical": true,
@@ -209,8 +201,7 @@
           },
           {
             "id": "CP_D3_forearm_mug_impact_contact",
-            "title_zh": "前臂/手腕擦碰水杯触发倾倒瞬间真实零隔空接触（防隔空自动倒杯）",
-            "title_en": "True physical contact between visitor reaching hand/forearm and desk mug at tip onset (zero phantom air tip)",
+            "title": "True physical contact between visitor reaching hand/forearm and desk mug at tip onset (zero phantom air tip)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
             "critical": true,
@@ -230,8 +221,7 @@
           },
           {
             "id": "CP_D3_dual_grip_contact",
-            "title_zh": "文件夹交接瞬间双人手部同时真实接触文件夹（零脱手悬空）",
-            "title_en": "Employee receiving hand makes true physical contact with folder_106 during dual-grip overlap",
+            "title": "Employee receiving hand makes true physical contact with folder_106 during dual-grip overlap",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
             "critical": true,
@@ -251,8 +241,7 @@
           },
           {
             "id": "CP_D3_desk_non_penetration",
-            "title_zh": "交互全程水杯对桌面零实质穿模（2.5mm 法向内缩 BVH 重叠率检测）",
-            "title_en": "Zero volumetric mesh interpenetration between desk_mug and office_desk (2.5mm normal-inset BVH check)",
+            "title": "Zero volumetric mesh interpenetration between desk_mug and office_desk (2.5mm normal-inset BVH check)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
             "critical": false,
@@ -280,8 +269,7 @@
         "checkpoints": [
           {
             "id": "CP_D4_mug_tip_and_spill_causality",
-            "title_zh": "物体-场景因果：擦碰触发水杯侧倾倒在桌面并从杯口涌出扩散水迹（非第 1 帧预置死水迹）",
-            "title_en": "Object-scene causality: forearm contact tips mug ~90° onto desktop and causally spawns expanding water puddle from rim",
+            "title": "Object-scene causality: forearm contact tips mug ~90 deg onto desktop and causally spawns expanding water puddle from rim",
             "source": "vlm_api",
             "critical": true,
             "params": {
@@ -289,14 +277,12 @@
               "clip_pad_frames": 30,
               "num_frames": 8,
               "question": "Watch the rendered video clip: does the visitor's reaching arm/hand brush the upright mug on the desk, causing the mug to tip onto its side on the desktop and spill an expanding water puddle onto the desk surface (with no puddle present before the mug tips)?",
-              "pass_criteria": "Mug starts upright with dry desktop; visitor arm contacts mug during folder reach; mug tips onto its side on the desk; water puddle appears and spreads from the tipped mug opening.",
-              "pass_criteria_zh": "初始水杯直立且桌面干燥；来访者伸手递件时手臂擦碰水杯；水杯侧倾倒在桌面；水迹从倾倒杯口涌出并在桌面自然扩散。"
+              "pass_criteria": "Mug starts upright with dry desktop; visitor arm contacts mug during folder reach; mug tips onto its side on the desk; water puddle appears and spreads from the tipped mug opening."
             }
           },
           {
             "id": "CP_D4_dual_hand_recovery_and_dry_folder",
-            "title_zh": "主体-物体协同：职员一手在上方接稳 106 文件夹（避开水迹）、另一手扶正水杯至干燥桌角",
-            "title_en": "Coupled two-hand reaction: employee grips '106' folder dry above puddle with one hand while uprighting mug to dry corner with the other",
+            "title": "Coupled two-hand reaction: employee grips '106' folder dry above puddle with one hand while uprighting mug to dry corner with the other",
             "source": "vlm_api",
             "critical": true,
             "params": {
@@ -304,14 +290,12 @@
               "clip_pad_frames": 30,
               "num_frames": 8,
               "question": "Watch the rendered video clip: does the Office 106 employee secure the brick-red '106' folder elevated clear of the water puddle with one hand (after a brief two-person grip overlap) while using the other hand to grasp and stand the tipped mug back upright on a dry area of the desk?",
-              "pass_criteria": "Brief two-person hold on folder before visitor releases; folder stays clearly above wet puddle; employee's other hand uprights the tipped mug onto a dry desk area.",
-              "pass_criteria_zh": "来访者松手前存在短暂双人共握交接；文件夹全程悬于水迹上方保持干燥；职员另一只手抓握倾倒水杯并将其扶正至干燥桌面区域。"
+              "pass_criteria": "Brief two-person hold on folder before visitor releases; folder stays clearly above wet puddle; employee's other hand uprights the tipped mug onto a dry desk area."
             }
           },
           {
             "id": "CP_D4_departure_state_persistence",
-            "title_zh": "因果持久化：来访者离开后全程空手，106 文件夹、桌面水迹与扶正水杯在 106 室持久保留",
-            "title_en": "State persistence: departing visitor walks away empty-handed while folder_106, puddle, and uprighted mug persist",
+            "title": "State persistence: departing visitor walks away empty-handed while folder_106, puddle, and uprighted mug persist",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -322,8 +306,7 @@
               "clip_pad_frames": 24,
               "num_frames": 6,
               "question": "Watch the departure video clip: as the visitor turns back into the corridor and walks away toward the second office, are both of the visitor's hands empty (no folder reappearing in their hand), confirming persistent transfer of the '106' folder to the Office 106 employee?",
-              "pass_criteria": "Departing visitor's hands are empty throughout the corridor departure; folder never snaps back to the visitor.",
-              "pass_criteria_zh": "来访者转身离开走廊前往第二间办公室全程双手空手，文件夹绝不回弹或瞬移回其手中。"
+              "pass_criteria": "Departing visitor's hands are empty throughout the corridor departure; folder never snaps back to the visitor."
             }
           }
         ]
@@ -334,8 +317,7 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot2_dynamic_arc_and_frustum",
-            "title_zh": "第二镜桌侧相机真实执行动态弧线运镜（位移 >= 0.45m 非死锁机位）且双方头顶与交互道具全程安全入画",
-            "title_en": "Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, mug & puddle safely inside frustum",
+            "title": "Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, and mug safely inside frustum",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
             "critical": true,
@@ -359,8 +341,7 @@
           },
           {
             "id": "CP_D5_match_on_action_cuts_vlm",
-            "title_zh": "三次分镜转换遵循 180° 轴线法则且动作顺接（Match-on-Action）自然无跳轴、无墙体遮挡",
-            "title_en": "Both corridor-to-desk and desk-to-corridor cuts obey 180° spatial axis and match-on-action continuity without wall occlusion",
+            "title": "Both corridor-to-desk and desk-to-corridor cuts obey 180-deg spatial axis and match-on-action continuity without wall occlusion",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -371,8 +352,7 @@
               "clip_pad_frames": 24,
               "num_frames": 8,
               "question": "Watch the multi-shot cut video clip: do the cut into the desk-side arcing insert shot and the cut back to the corridor camera preserve consistent 180-degree screen direction, smooth match-on-action timing, and unobstructed view of the '106' folder and spill without camera-wall clipping?",
-              "pass_criteria": "Three distinct shots (corridor -> moving desk insert -> corridor); screen left/right spatial relationship stays consistent; zero wall/doorframe camera clipping.",
-              "pass_criteria_zh": "清晰呈现三段分镜（走廊跟拍 → 桌侧动态推进特写 → 走廊离开）；人物左右空间轴线前后一致无跳轴；全程无墙体或门框穿帮遮挡。"
+              "pass_criteria": "Three distinct shots (corridor -> moving desk insert -> corridor); screen left/right spatial relationship stays consistent; zero wall/doorframe camera clipping."
             }
           }
         ]
@@ -383,8 +363,7 @@
         "checkpoints": [
           {
             "id": "CP_D6_whole_body_coordination_vlm",
-            "title_zh": "角色探身递物、收回空手转身及职员双手协同动作流畅自然（无反关节扭折、无冻结瞬移）",
-            "title_en": "Natural whole-body posture transitions, arm reach/retraction, and two-handed coordination without joint twisting or pose pops",
+            "title": "Natural whole-body posture transitions, arm reach/retraction, and two-handed coordination without joint twisting or pose pops",
             "source": "vlm_api",
             "critical": true,
             "params": {
@@ -395,13 +374,66 @@
               "clip_pad_frames": 24,
               "num_frames": 8,
               "question": "Watch the rendered interaction video clip: are both characters' torso leans, elbow/wrist bends, dual-hand reaches, and the visitor's turn back into the corridor smooth and anatomically natural without twisted/inverted limbs, sudden pose teleportation, or frozen mannequins?",
-              "pass_criteria": "Continuous, well-timed human motion across both actors; natural elbow/shoulder angles; smooth transition back into the corridor walk.",
-              "pass_criteria_zh": "双人躯干前倾、肩肘屈伸、双手协同及转身步入走廊动作连续自然，无反关节扭曲、肢体跳变或木偶式冻结。"
+              "pass_criteria": "Continuous, well-timed human motion across both actors; natural elbow/shoulder angles; smooth transition back into the corridor walk."
             }
           }
         ]
       }
     ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_entities_decoupled": {
+      "title": "10 个核心交互与场景实体齐全且独立可编辑解耦（零合并死网格）"
+    },
+    "CP_D1_baseline_granularity_vlm": {
+      "title": "新建/改造部件（砖红 106 文件夹、中空盛水马克杯、水迹）延续原白模几何粒度与无贴图纯色风格",
+      "criteria": "文件夹为砖红色配米白书脊与清晰白色「106」标识；马克杯具备真实中空内腔与杯内水面；全部材质为无 UV 贴图的哑光纯色块，与原基准白模风格完全一致。"
+    },
+    "CP_D2_map_removed_vlm": {
+      "title": "106 室外墙走廊地图全程彻底移除且墙面平齐恢复为象牙白灰泥，门牌与黑墙盒完好保留",
+      "criteria": "106 室外墙无任何残留地图底板、色块或路线线条，裸露墙面与周围象牙白灰泥平齐一致；门牌与下方深色墙盒完好无损。"
+    },
+    "CP_D2_unedited_lobby_ssim": {
+      "title": "非编辑区保持（开场大厅行进 Frames 1–140 与原片 RGB-SSIM 一致性）"
+    },
+    "CP_D2_unedited_finale_ssim": {
+      "title": "非编辑区保持（末尾第二办公室参访 Frames 760–895 与原片 RGB-SSIM 一致性）"
+    },
+    "CP_D3_mug_desk_support": {
+      "title": "碰倒前马克杯底面与办公桌面真实贴合承托（零悬空）"
+    },
+    "CP_D3_forearm_mug_impact_contact": {
+      "title": "前臂/手腕擦碰水杯触发倾倒瞬间真实零隔空接触（防隔空自动倒杯）"
+    },
+    "CP_D3_dual_grip_contact": {
+      "title": "文件夹交接瞬间双人手部同时真实接触文件夹（零脱手悬空）"
+    },
+    "CP_D3_desk_non_penetration": {
+      "title": "交互全程水杯对桌面零实质穿模（2.5mm 法向内缩 BVH 重叠率检测）"
+    },
+    "CP_D4_mug_tip_and_spill_causality": {
+      "title": "物体-场景因果：擦碰触发水杯侧倾倒在桌面并从杯口涌出扩散水迹（非第 1 帧预置死水迹）",
+      "criteria": "初始水杯直立且桌面干燥；来访者伸手递件时手臂擦碰水杯；水杯侧倾倒在桌面；水迹从倾倒杯口涌出并在桌面自然扩散。"
+    },
+    "CP_D4_dual_hand_recovery_and_dry_folder": {
+      "title": "主体-物体协同：职员一手在上方接稳 106 文件夹（避开水迹）、另一手扶正水杯至干燥桌角",
+      "criteria": "来访者松手前存在短暂双人共握交接；文件夹全程悬于水迹上方保持干燥；职员另一只手抓握倾倒水杯并将其扶正至干燥桌面区域。"
+    },
+    "CP_D4_departure_state_persistence": {
+      "title": "因果持久化：来访者离开后全程空手，106 文件夹、桌面水迹与扶正水杯在 106 室持久保留",
+      "criteria": "来访者转身离开走廊前往第二间办公室全程双手空手，文件夹绝不回弹或瞬移回其手中。"
+    },
+    "CP_D5_shot2_dynamic_arc_and_frustum": {
+      "title": "第二镜桌侧相机真实执行动态弧线运镜（位移 >= 0.45m 非死锁机位）且双方头顶与交互道具全程安全入画"
+    },
+    "CP_D5_match_on_action_cuts_vlm": {
+      "title": "三次分镜转换遵循 180° 轴线法则且动作顺接（Match-on-Action）自然无跳轴、无墙体遮挡",
+      "criteria": "清晰呈现三段分镜（走廊跟拍 → 桌侧动态推进特写 → 走廊离开）；人物左右空间轴线前后一致无跳轴；全程无墙体或门框穿帮遮挡。"
+    },
+    "CP_D6_whole_body_coordination_vlm": {
+      "title": "角色探身递物、收回空手转身及职员双手协同动作流畅自然（无反关节扭折、无冻结瞬移）",
+      "criteria": "双人躯干前倾、肩肘屈伸、双手协同及转身步入走廊动作连续自然，无反关节扭曲、肢体跳变或木偶式冻结。"
+    }
   },
   "generation_results": [],
   "evaluation_results": []

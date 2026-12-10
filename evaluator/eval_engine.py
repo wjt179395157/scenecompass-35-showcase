@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-SceneCompass Frozen Canonical Parameterized Evaluation Engine (3D & 4D Unified)
-===============================================================================
+SceneCompass Canonical Parameterized Evaluation Engine (Unified 3D & 4D)
+========================================================================
 - Unified Dimensions:
-    G0 : 基础交付校验 / Deliverable Validity Gate (0-pt multiplicative prerequisite gate)
-    D1 : 空间布局与几何建模 / Spatial Layout & Geometry (3D & 4D)
-    D2 : 指令遵循与参考还原 / Instruction & Reference Alignment (3D & 4D)
-    D3 : 物理合理性与接触精度 / Physical Plausibility & Contact (3D & 4D)
-    D4 : 主体与场景因果交互 / Causal Interaction (3D optional & 4D)
-    D5 : 镜头运镜与画面构图 / Camera & Shot Framing (3D optional & 4D)
-    D6 : 运动轨迹与动作自然度 / Motion & Action Naturalness (4D only)
-- Unified 4-Stage Internal Score Aggregation:
+    G0 : Deliverable Validity Gate (0-pt multiplicative prerequisite gate)
+    D1 : Spatial Layout & Geometry (3D & 4D)
+    D2 : Instruction & Reference Alignment (3D & 4D)
+    D3 : Physical Plausibility & Contact (3D & 4D)
+    D4 : Causal Interaction (3D optional & 4D)
+    D5 : Camera & Shot Framing (3D optional & 4D)
+    D6 : Motion & Action Naturalness (4D only)
+- Unified 4-Stage Score Aggregation:
     1) Every Code Probe & Internal-API VLM Probe -> normalized s_i in [0, 1] + critical flag + evidence
     2) Checklist -> Rubric:  R_r = (1 if all critical CPs > 0 else 0) * mean(s_i for i in r)
     3) Rubric -> Dimension:  D_k = mean(R_r for r in D_k)
@@ -35,12 +35,12 @@ from openai import OpenAI
 from PIL import Image
 
 DIMENSION_META = {
-    "D1": {"name_zh": "空间布局与几何建模", "name_en": "Spatial Layout & Geometry"},
-    "D2": {"name_zh": "指令遵循与参考还原", "name_en": "Instruction & Reference Alignment"},
-    "D3": {"name_zh": "物理合理性与接触精度", "name_en": "Physical Plausibility & Contact"},
-    "D4": {"name_zh": "主体与场景因果交互", "name_en": "Causal Interaction"},
-    "D5": {"name_zh": "镜头运镜与画面构图", "name_en": "Camera & Shot Framing"},
-    "D6": {"name_zh": "运动轨迹与动作自然度", "name_en": "Motion & Action Naturalness"},
+    "D1": "Spatial Layout & Geometry",
+    "D2": "Instruction & Reference Alignment",
+    "D3": "Physical Plausibility & Contact",
+    "D4": "Causal Interaction",
+    "D5": "Camera & Shot Framing",
+    "D6": "Motion & Action Naturalness",
 }
 
 
@@ -48,7 +48,6 @@ def load_internal_klink_client() -> tuple[OpenAI, str]:
     """Load internal KLink multimodal VLM API credentials on server (zero local heuristics)."""
     base_url = os.environ.get("KLINK_BASE_URL", "http://klink.internal/v1").strip()
     api_key = os.environ.get("KLINK_API_KEY", "").strip()
-    # Default to native video-capable multimodal model on internal KLink API
     vlm_model = os.environ.get("SCENECOMPASS_VLM_MODEL", "gemini-2.5-pro").strip()
 
     cfg_toml = Path("/root/.codex/config.toml")
@@ -77,13 +76,9 @@ def ramp_lower_better(error: float, eps_tol: float, eps_max: float) -> float:
     return float(max(0.0, min(1.0, (eps_max - error) / (eps_max - eps_tol))))
 
 
-def compute_gray_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:
-    """Standard Wang et al. (2004) Structural Similarity (SSIM) on luminance with optional region mask."""
-    if img_a.shape[:2] != img_b.shape[:2]:
-        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)
-    ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY).astype(np.float64) if img_a.ndim == 3 else img_a.astype(np.float64)
-    gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY).astype(np.float64) if img_b.ndim == 3 else img_b.astype(np.float64)
-
+def _channel_ssim(ch_a: np.ndarray, ch_b: np.ndarray, mask: np.ndarray | None = None) -> float:
+    ga = ch_a.astype(np.float64)
+    gb = ch_b.astype(np.float64)
     c1, c2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2
     mu1 = cv2.GaussianBlur(ga, (11, 11), 1.5)
     mu2 = cv2.GaussianBlur(gb, (11, 11), 1.5)
@@ -91,7 +86,6 @@ def compute_gray_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | N
     sigma1_sq = cv2.GaussianBlur(ga * ga, (11, 11), 1.5) - mu1_sq
     sigma2_sq = cv2.GaussianBlur(gb * gb, (11, 11), 1.5) - mu2_sq
     sigma12 = cv2.GaussianBlur(ga * gb, (11, 11), 1.5) - mu1_mu2
-
     ssim_map = ((2 * mu1_mu2 + c1) * (2 * sigma12 + c2)) / ((mu1_sq + mu2_sq + c1) * (sigma1_sq + sigma2_sq + c2))
     if mask is not None:
         m = mask > 0
@@ -100,7 +94,18 @@ def compute_gray_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | N
     return float(np.mean(ssim_map))
 
 
-def compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray) -> float:
+def compute_rgb_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:
+    """Mean per-channel Structural Similarity (Wang et al., 2004) across R, G, B with optional ROI mask."""
+    if img_a.shape[:2] != img_b.shape[:2]:
+        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)
+    if img_a.ndim == 2 or img_b.ndim == 2:
+        ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY) if img_a.ndim == 3 else img_a
+        gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY) if img_b.ndim == 3 else img_b
+        return _channel_ssim(ga, gb, mask=mask)
+    return float(np.mean([_channel_ssim(img_a[:, :, c], img_b[:, :, c], mask=mask) for c in range(3)]))
+
+
+def compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:
     if img_a.shape[:2] != img_b.shape[:2]:
         img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)
     ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY)
@@ -109,7 +114,7 @@ def compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray) -> float:
     eb = cv2.Sobel(gb, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(gb, cv2.CV_64F, 0, 1, ksize=3) ** 2
     ea = np.clip(np.sqrt(ea), 0, 255).astype(np.uint8)
     eb = np.clip(np.sqrt(eb), 0, 255).astype(np.uint8)
-    return compute_gray_ssim(ea, eb)
+    return _channel_ssim(ea, eb, mask=mask)
 
 
 BLENDER_PROBE_HARNESS = r'''
@@ -177,7 +182,6 @@ def build_world_bvh(objs, dg, inset_m=0.0):
         for tri in me.loop_triangles:
             i0, i1, i2 = tri.vertices[0], tri.vertices[1], tri.vertices[2]
             polys.append((i0 + offset, i1 + offset, i2 + offset))
-            # Add triangle centroid & edge midpoints for accurate low-poly box distance checks
             if len(local_v) < 256:
                 v0, v1, v2 = local_v[i0], local_v[i1], local_v[i2]
                 sample_pts.append((v0 + v1 + v2) / 3.0)
@@ -189,7 +193,6 @@ def build_world_bvh(objs, dg, inset_m=0.0):
     return BVHTree.FromPolygons(verts, polys), verts, sample_pts
 
 def min_surface_distance(pts_a, bvh_b, pts_b, bvh_a):
-    # Direct triangle intersection -> 0.0 mm surface gap
     if bvh_a.overlap(bvh_b):
         return 0.0
     best = 1e9
@@ -277,7 +280,6 @@ for probe in cfg.get("blender_probes", []):
         elif ptype == "bvh_interpenetration":
             sf, ef = resolve_window(p)
             stride = max(1, int(p.get("stride", 3)))
-            # Normal-inset skin (default 2.5 mm) avoids false positives on valid flush resting contact
             skin_m = float(p.get("contact_skin_m", 0.0025))
             ratios = []
             for f in range(sf, ef + 1, stride):
@@ -300,7 +302,7 @@ for probe in cfg.get("blender_probes", []):
             sf = int(sh.get("start_frame", p.get("default_start", scene.frame_start)))
             ef = int(sh.get("end_frame", p.get("default_end", scene.frame_end)))
             cam_name = sh.get("camera_object")
-            cam_obj = bpy.data.objects.get(cam_name) if cam_name else scene.camera
+            cam_obj = bpy.data.objects.get(cam_name) if cam_name else None
             stride = max(1, int(p.get("stride", 4)))
             target_ids = p.get("must_frame_entities", [])
             margin = float(p.get("ndc_margin", 0.02))
@@ -311,7 +313,7 @@ for probe in cfg.get("blender_probes", []):
                 scene.frame_set(f)
                 dg = bpy.context.evaluated_depsgraph_get()
                 active_cam = cam_obj or scene.camera
-                if not active_cam:
+                if not active_cam or active_cam.type != "CAMERA":
                     continue
                 cam_positions.append(active_cam.evaluated_get(dg).matrix_world.translation.copy())
                 for tid in target_ids:
@@ -345,10 +347,7 @@ open(out_path, "w", encoding="utf-8").write(json.dumps(results, indent=2, ensure
 
 
 def extract_mp4_clip_data_url(video_path: Path, start_frame: int, end_frame: int, pad_frames: int = 24) -> tuple[str, int, int]:
-    """
-    Slice an H.264 MP4 clip covering [start_frame - pad_frames, end_frame + pad_frames]
-    so a video-capable internal KLink VLM directly watches the continuous motion segment.
-    """
+    """Slice an H.264 MP4 clip covering [start_frame - pad_frames, end_frame + pad_frames] for direct VLM video inspection."""
     cap = cv2.VideoCapture(str(video_path))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
@@ -380,7 +379,7 @@ def extract_mp4_clip_data_url(video_path: Path, start_frame: int, end_frame: int
 
 
 def build_timestamped_mosaic(video_path: Path, frame_indices: list[int], title: str) -> str:
-    """Extract exact native frames with burned-in Frame # / timestamp labels as frame-accurate anchor."""
+    """Extract exact native frames with burned-in Frame # / timestamp labels as frame-accurate evidence anchors."""
     cap = cv2.VideoCapture(str(video_path))
     total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
@@ -420,12 +419,7 @@ def run_vlm_checkpoint(
     task_dir: Path,
     manifest: dict[str, Any],
 ) -> dict[str, Any]:
-    """
-    Invoke internal KLink VLM API at temperature=0:
-      - Feeds the continuous rendered MP4 clip (so the VLM directly watches motion, causal order, and camera movement)
-      - Plus optional reference images / baseline video clip
-      - Plus timestamped frame-number anchor grid so cited evidence pins exact frame indices (and auto-fallbacks cleanly if an image-only model endpoint is used).
-    """
+    """Query internal KLink VLM API at temperature=0 using continuous MP4 video clip + timestamped frame anchors."""
     p = cp_spec.get("params") or {}
     evt_map = manifest.get("events") or {}
     if "frames" in p:
@@ -471,14 +465,14 @@ def run_vlm_checkpoint(
         ]
         mosaic_url = build_timestamped_mosaic(video_path, frames, f"{cp_spec['id']} · Frames {frames[0]}..{frames[-1]}")
         mosaic_part = [
-            {"type": "text", "text": f"Timestamped frame-index anchor strip for exact frame citation ({frames}):"},
+            {"type": "text", "text": f"Timestamped frame-index anchor strip ({frames}):"},
             {"type": "image_url", "image_url": {"url": mosaic_url}},
         ]
 
     sys_prompt = (
         "You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. "
         "Watch the rendered video clip (and inspect the timestamped frame-anchor strip & reference assets) to evaluate ONLY the binary checkpoint below. "
-        "Return strict JSON: {\"passed\": true|false, \"checked_frames\": \"Frame X..Y\", \"evidence_zh\": \"...\", \"evidence_en\": \"...\"}."
+        "Return strict JSON: {\"passed\": true|false, \"checked_frames\": \"Frame X..Y\", \"evidence\": \"...\"}."
     )
     user_q = (
         f"Checkpoint ID: {cp_spec['id']}\n"
@@ -487,8 +481,6 @@ def run_vlm_checkpoint(
         f"Fail Triggers: {p.get('fail_triggers', 'Missing action, interpenetration, floating, or wrong causal order.')}"
     )
 
-    # First send continuous MP4 video clip + timestamped frame anchors (supported by native video VLMs on KLink);
-    # automatically retry with high-density timestamped frames if the configured endpoint accepts image/* only.
     try:
         resp = client.chat.completions.create(
             model=vlm_model,
@@ -512,19 +504,16 @@ def run_vlm_checkpoint(
 
     parsed = json.loads(resp.choices[0].message.content)
     passed = bool(parsed.get("passed", False))
+    ev = f"[{parsed.get('checked_frames', '')}] {parsed.get('evidence', '')}".strip()
     return {
         "score": 1.0 if passed else 0.0,
         "passed": passed,
-        "evidence_zh": f"[{parsed.get('checked_frames', '')}] {parsed.get('evidence_zh', '')}".strip(),
-        "evidence_en": f"[{parsed.get('checked_frames', '')}] {parsed.get('evidence_en', '')}".strip(),
+        "evidence": ev,
     }
 
 
 def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, dict[str, Any]], g0_passed: bool) -> dict[str, Any]:
-    """
-    100% Unified 4-Stage Internal Aggregator (Identical for 3D and 4D):
-      CP -> Rubric -> Dimension -> Total
-    """
+    """Unified 4-stage score aggregator shared identically across 3D_Track and 4D_Track."""
     weights: dict[str, float] = eval_spec["dimension_weights"]
     assert abs(sum(weights.values()) - 100.0) < 1e-5, f"Dimension weights must sum to 100, got {sum(weights.values())}"
 
@@ -551,13 +540,11 @@ def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, d
                     "id": cp["id"],
                     "dimension": dim_id,
                     "rubric_id": rub["id"],
-                    "item_zh": f"[{dim_id}] {cp['title_zh']}",
-                    "item_en": f"[{dim_id}] {cp['title_en']}",
+                    "item": f"[{dim_id}] {cp['title']}",
                     "probe_source": cp["source"],
                     "score": round(s_i, 3),
                     "passed": s_i >= 0.5,
-                    "evidence_zh": out.get("evidence_zh", out.get("evidence", "")),
-                    "evidence_en": out.get("evidence_en", out.get("evidence", "")),
+                    "evidence": out.get("evidence", ""),
                 })
             r_score = (sum(s_vals) / max(1, len(s_vals))) if crit_ok else 0.0
             rubric_scores.append(r_score)
@@ -565,11 +552,9 @@ def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, d
         d_k = (sum(rubric_scores) / max(1, len(rubric_scores))) if rubrics else 0.0
         weighted_pts = (1.0 if g0_passed else 0.0) * w_k * d_k
         total_score += weighted_pts
-        meta = DIMENSION_META[dim_id]
         dim_records.append({
             "id": dim_id,
-            "name_zh": f"{dim_id} · {meta['name_zh']}",
-            "name_en": f"{dim_id} · {meta['name_en']}",
+            "name": f"{dim_id} · {DIMENSION_META[dim_id]}",
             "normalized": round(d_k, 4),
             "score": round(weighted_pts, 2),
             "max_score": w_k,
@@ -595,14 +580,27 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
         g0_reasons.append("Missing submission/scene.blend")
     if not manifest_path.is_file():
         g0_reasons.append("Missing submission/scene_manifest.json")
-    if eval_spec.get("require_video", True) and not video_path.is_file():
-        g0_reasons.append("Missing submission/output.mp4")
+    if eval_spec.get("require_video", True):
+        if not video_path.is_file():
+            g0_reasons.append("Missing submission/output.mp4")
+        else:
+            cap_chk = cv2.VideoCapture(str(video_path))
+            fc = int(cap_chk.get(cv2.CAP_PROP_FRAME_COUNT))
+            vw = int(cap_chk.get(cv2.CAP_PROP_FRAME_WIDTH))
+            vh = int(cap_chk.get(cv2.CAP_PROP_FRAME_HEIGHT))
+            cap_chk.release()
+            if fc <= 0 or vw <= 0 or vh <= 0:
+                g0_reasons.append("Unreadable or empty submission/output.mp4")
 
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+    manifest: dict[str, Any] = {}
+    if manifest_path.is_file():
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            g0_reasons.append(f"Invalid JSON in submission/scene_manifest.json: {exc}")
     for req_key in eval_spec.get("required_manifest_top_keys", ["entities"]):
         if req_key not in manifest:
             g0_reasons.append(f"scene_manifest.json missing required top key '{req_key}'")
-    g0_passed = len(g0_reasons) == 0
 
     blender_probes, vlm_probes, image_probes = [], [], []
     for rub in eval_spec["rubrics"]:
@@ -625,8 +623,16 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
             script_f = td_p / "run_probes.py"
             cfg_f.write_text(json.dumps({"manifest": manifest, "blender_probes": blender_probes}), encoding="utf-8")
             script_f.write_text(BLENDER_PROBE_HARNESS, encoding="utf-8")
-            subprocess.run(["blender", "-b", str(blend_path), "--python", str(script_f), "--", str(cfg_f), str(out_f)], check=True)
-            raw_b = json.loads(out_f.read_text(encoding="utf-8"))
+            proc = subprocess.run(
+                ["blender", "-b", str(blend_path), "--python", str(script_f), "--", str(cfg_f), str(out_f)],
+                capture_output=True,
+                text=True,
+            )
+            if proc.returncode != 0 or not out_f.is_file():
+                g0_reasons.append("Blender failed to open or evaluate submission/scene.blend")
+                raw_b = {}
+            else:
+                raw_b = json.loads(out_f.read_text(encoding="utf-8"))
         for cp in blender_probes:
             ro = raw_b.get(cp["id"], {"raw_value": 0.0, "evidence": "Not evaluated"})
             rv = float(ro.get("raw_value", 0.0))
@@ -637,13 +643,14 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
                 s = ramp_lower_better(rv, norm["eps_tol"], norm["eps_max"])
             else:
                 s = max(0.0, min(1.0, rv))
-            ev_txt = ro.get("evidence", f"raw={rv:.4f}")
-            cp_outcomes[cp["id"]] = {"score": s, "evidence_zh": ev_txt, "evidence_en": ev_txt}
+            cp_outcomes[cp["id"]] = {"score": s, "evidence": ro.get("evidence", f"raw={rv:.4f}")}
     else:
         for cp in blender_probes:
-            cp_outcomes[cp["id"]] = {"score": 0.0, "evidence_zh": "scene.blend missing", "evidence_en": "scene.blend missing"}
+            cp_outcomes[cp["id"]] = {"score": 0.0, "evidence": "scene.blend missing"}
 
-    # 2) Run deterministic visual similarity probes (SSIM / Edge-SSIM on unedited / boundary frames)
+    g0_passed = len(g0_reasons) == 0
+
+    # 2) Run deterministic visual similarity probes (RGB-SSIM / Edge-SSIM on unedited / boundary frames)
     for cp in image_probes:
         p = cp.get("params") or {}
         mode = p.get("metric", "rgb_ssim")
@@ -664,7 +671,7 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
                         rx, ry, rw, rh = p["roi_xywh_norm"]
                         mask = np.zeros((h, w), dtype=np.uint8)
                         mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255
-                    v = compute_edge_ssim(im_r, im_c) if mode == "edge_ssim" else compute_gray_ssim(im_r, im_c, mask=mask)
+                    v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == "edge_ssim" else compute_rgb_ssim(im_r, im_c, mask=mask)
                     score_vals.append(v)
             cap_r.release()
             cap_c.release()
@@ -672,7 +679,7 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
         norm = cp.get("norm") or {"tau_floor": 0.55, "tau_ceil": 0.92}
         s = ramp_higher_better(raw_sim, norm["tau_floor"], norm["tau_ceil"])
         ev = f"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})"
-        cp_outcomes[cp["id"]] = {"score": s, "evidence_zh": ev, "evidence_en": ev}
+        cp_outcomes[cp["id"]] = {"score": s, "evidence": ev}
 
     # 3) Run Internal KLink API VLM probes (continuous MP4 video clip + timestamped frame anchors)
     if vlm_probes and g0_passed:
@@ -681,18 +688,14 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
             cp_outcomes[cp["id"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest)
     else:
         for cp in vlm_probes:
-            cp_outcomes[cp["id"]] = {"score": 0.0, "evidence_zh": "Skipped due to G0 gate failure", "evidence_en": "Skipped due to G0 gate failure"}
+            cp_outcomes[cp["id"]] = {"score": 0.0, "evidence": "Skipped due to G0 gate failure"}
 
     agg = aggregate_unified_scores(eval_spec, cp_outcomes, g0_passed=g0_passed)
     agg["model_name"] = model_label
     agg["g0_reasons"] = g0_reasons
-    agg["takeaway_zh"] = (
-        f"G0 交付校验 {'通过' if g0_passed else '未通过 (' + '; '.join(g0_reasons) + ')'}；"
-        f"各激活维度按统一 Checklist → Rubric 公式汇总总分 {agg['total_score']} / 100。"
-    )
-    agg["takeaway_en"] = (
+    agg["takeaway"] = (
         f"G0 Validity Gate {'PASSED' if g0_passed else 'FAILED (' + '; '.join(g0_reasons) + ')'}; "
-        f"unified Checklist → Rubric score = {agg['total_score']} / 100."
+        f"unified Checklist -> Rubric score = {agg['total_score']} / 100."
     )
     return agg
 
