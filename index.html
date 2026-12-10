@@ -34,7 +34,6 @@
       line-height: 1.65;
     }
 
-    /* Header */
     .masthead {
       position: sticky;
       top: 0;
@@ -46,7 +45,7 @@
     .masthead-inner {
       max-width: 1320px;
       margin: 0 auto;
-      padding: 14px 24px;
+      padding: 13px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,19 +70,19 @@
       place-items: center;
       letter-spacing: 0.5px;
     }
-    .brand-name {
-      font-size: 18px;
-      font-weight: 750;
-      letter-spacing: -0.3px;
-    }
-    .brand-tagline {
-      font-size: 12px;
-      color: var(--muted);
+    .brand-name { font-size: 18px; font-weight: 750; letter-spacing: -0.3px; }
+    .brand-tagline { font-size: 12px; color: var(--muted); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .header-stats {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .stat-chip {
@@ -97,13 +96,38 @@
     }
     .stat-chip b { color: var(--text); }
 
+    /* Bilingual Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--brand-4d);
+      color: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
     .container {
       max-width: 1320px;
       margin: 0 auto;
       padding: 28px 24px 80px;
     }
 
-    /* Hero & 2x3 Taxonomy Matrix */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -120,17 +144,8 @@
       color: var(--brand-4d);
       margin: 0 0 6px;
     }
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 27px;
-      letter-spacing: -0.5px;
-    }
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14.5px;
-      max-width: 880px;
-    }
+    .hero h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.4px; }
+    .hero p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 900px; }
 
     .taxonomy-grid {
       display: grid;
@@ -148,20 +163,13 @@
       background: #faf9f6;
       cursor: pointer;
       transition: all 0.16s ease;
-      position: relative;
     }
     .tax-card:hover {
       transform: translateY(-2px);
       box-shadow: 0 6px 16px rgba(20,20,18,0.07);
     }
-    .tax-card.active-3d {
-      border-color: var(--brand-3d);
-      background: var(--brand-3d-bg);
-    }
-    .tax-card.active-4d {
-      border-color: var(--brand-4d);
-      background: var(--brand-4d-bg);
-    }
+    .tax-card.active-3d { border-color: var(--brand-3d); background: var(--brand-3d-bg); }
+    .tax-card.active-4d { border-color: var(--brand-4d); background: var(--brand-4d-bg); }
     .tax-top {
       display: flex;
       justify-content: space-between;
@@ -174,33 +182,12 @@
       padding: 2px 8px;
       border-radius: 6px;
     }
-    .track-pill.t3d {
-      background: var(--brand-3d-bg);
-      color: var(--brand-3d);
-      border: 1px solid var(--brand-3d-border);
-    }
-    .track-pill.t4d {
-      background: var(--brand-4d-bg);
-      color: var(--brand-4d);
-      border: 1px solid var(--brand-4d-border);
-    }
-    .tax-count {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .tax-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 2px 0 4px;
-    }
-    .tax-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin: 0;
-    }
+    .track-pill.t3d { background: var(--brand-3d-bg); color: var(--brand-3d); border: 1px solid var(--brand-3d-border); }
+    .track-pill.t4d { background: var(--brand-4d-bg); color: var(--brand-4d); border: 1px solid var(--brand-4d-border); }
+    .tax-count { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .tax-title { font-size: 16px; font-weight: 700; margin: 2px 0 4px; }
+    .tax-desc { font-size: 12.5px; color: var(--muted); margin: 0; }
 
-    /* Filter Toolbar */
     .toolbar {
       display: flex;
       justify-content: space-between;
@@ -251,7 +238,6 @@
       user-select: none;
     }
 
-    /* Case Cards Grid */
     .case-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -273,15 +259,8 @@
       box-shadow: 0 10px 24px rgba(20, 20, 18, 0.08);
       border-color: var(--brand-4d);
     }
-    .case-card.planned {
-      opacity: 0.72;
-      cursor: default;
-    }
-    .case-card.planned:hover {
-      transform: none;
-      box-shadow: var(--shadow);
-      border-color: var(--border);
-    }
+    .case-card.planned { opacity: 0.72; cursor: default; }
+    .case-card.planned:hover { transform: none; box-shadow: var(--shadow); border-color: var(--border); }
     .card-thumb {
       position: relative;
       aspect-ratio: 16 / 9;
@@ -289,122 +268,54 @@
       overflow: hidden;
       border-bottom: 1px solid var(--border);
     }
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-thumb-placeholder {
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 16px;
-      text-align: center;
+      width: 100%; height: 100%;
+      display: grid; place-items: center;
+      color: var(--muted); font-size: 13px; font-weight: 600;
+      padding: 16px; text-align: center;
     }
     .card-overlay-badges {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center;
       pointer-events: none;
     }
     .overlay-tag {
       background: rgba(20, 20, 18, 0.78);
       backdrop-filter: blur(4px);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
+      color: #fff; font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px;
     }
     .overlay-score {
       background: rgba(22, 101, 52, 0.9);
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
+      color: #fff; font-size: 11.5px; font-weight: 700;
+      padding: 3px 9px; border-radius: 6px;
     }
-    .card-body {
-      padding: 16px 18px 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .card-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
+    .card-body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-meta-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
     .cat-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 5px;
-      background: var(--surface-alt);
-      color: var(--text);
+      font-size: 11.5px; font-weight: 700;
+      padding: 2px 8px; border-radius: 5px;
+      background: var(--surface-alt); color: var(--text);
     }
-    .sub-badge {
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .card-title {
-      margin: 0 0 6px;
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.4;
-    }
-    .card-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-    .card-summary {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0 0 14px;
-      flex: 1;
-    }
+    .card-title { margin: 0 0 6px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+    .card-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .card-summary { font-size: 13px; color: var(--muted); margin: 0 0 14px; flex: 1; }
     .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 11px;
-      border-top: 1px solid var(--surface-alt);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--brand-4d);
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 11px; border-top: 1px solid var(--surface-alt);
+      font-size: 12.5px; font-weight: 600; color: var(--brand-4d);
     }
 
     /* Case Detail View */
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 15px;
-      border-radius: 9px;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow);
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 8px 15px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      margin-bottom: 18px; box-shadow: var(--shadow);
     }
     .back-btn:hover { background: var(--surface-alt); }
-
     .detail-shell {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -412,76 +323,60 @@
       padding: 28px 32px;
       box-shadow: var(--shadow);
     }
-    .detail-top {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 22px;
-    }
-    .detail-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .detail-title {
-      margin: 0 0 4px;
-      font-size: 24px;
-      letter-spacing: -0.4px;
-    }
-    .detail-subtitle {
-      margin: 0;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
+    .detail-top { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 22px; }
+    .detail-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .detail-title { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.4px; }
+    .detail-subtitle { margin: 0; font-size: 14.5px; color: var(--muted); }
     .specs-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-top: 18px;
-      background: #faf9f6;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px; margin-top: 18px;
+      background: #faf9f6; border: 1px solid var(--border);
+      border-radius: 11px; padding: 12px 16px;
     }
-    .spec-item span {
-      display: block;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-    .spec-item strong {
-      font-size: 13.5px;
-    }
+    .spec-item span { display: block; font-size: 11.5px; color: var(--muted); }
+    .spec-item strong { font-size: 13.5px; }
 
-    /* Detail 3-Module Tabs */
     .module-tabs {
-      display: flex;
-      gap: 8px;
+      display: flex; gap: 8px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 24px;
-      flex-wrap: wrap;
+      margin-bottom: 24px; flex-wrap: wrap;
     }
     .module-tab {
-      border: none;
-      background: transparent;
-      padding: 10px 18px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      border-bottom: 3px solid transparent;
-      margin-bottom: -1px;
+      border: none; background: transparent;
+      padding: 10px 18px; font-size: 14.5px; font-weight: 700;
+      color: var(--muted); cursor: pointer;
+      border-bottom: 3px solid transparent; margin-bottom: -1px;
       transition: all 0.15s ease;
     }
-    .module-tab.active {
-      color: var(--brand-4d);
-      border-bottom-color: var(--brand-4d);
+    .module-tab.active { color: var(--brand-4d); border-bottom-color: var(--brand-4d); }
+
+    .section-head-row {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin: 0 0 12px;
+    }
+    .section-h3 { font-size: 16.5px; font-weight: 700; margin: 0 0 12px; }
+    .section-head-row .section-h3 { margin: 0; }
+
+    .mini-seg {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .mini-seg button {
+      border: none; background: transparent;
+      padding: 4px 10px; border-radius: 6px;
+      font-size: 12px; font-weight: 600;
+      color: var(--muted); cursor: pointer;
+    }
+    .mini-seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.07);
     }
 
-    .section-h3 {
-      font-size: 16.5px;
-      font-weight: 700;
-      margin: 0 0 12px;
-    }
     .highlights-box {
       background: var(--brand-4d-bg);
       border: 1px solid var(--brand-4d-border);
@@ -490,43 +385,29 @@
       margin-bottom: 22px;
       font-size: 13.5px;
     }
-    .highlights-box ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-    }
+    .highlights-box ul { margin: 6px 0 0; padding-left: 18px; }
     .highlights-box li { margin-bottom: 5px; }
 
     .media-gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
-      margin-bottom: 26px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px; margin-bottom: 26px;
     }
-    .media-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #faf9f6;
-    }
-    .media-item.gran {
-      border-color: var(--brand-4d);
-      background: var(--brand-4d-bg);
-    }
+    .media-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #faf9f6; }
+    .media-item.gran { border-color: var(--brand-4d); background: var(--brand-4d-bg); }
     .media-item img, .media-item video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      display: block;
-      cursor: zoom-in;
-      background: #e5e3dc;
+      width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+      display: block; cursor: zoom-in; background: #e5e3dc;
     }
-    .media-label {
-      padding: 8px 11px;
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .media-label { padding: 8px 11px; font-size: 12px; font-weight: 600; }
 
-    /* Clean Markdown Renderer */
+    .bilingual-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 960px) {
+      .bilingual-split { grid-template-columns: 1fr; }
+    }
     .md-doc {
       background: #fcfbf9;
       border: 1px solid var(--border);
@@ -535,18 +416,26 @@
       font-size: 14.5px;
       line-height: 1.72;
     }
-    .md-doc h1 { font-size: 21px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-    .md-doc h2 { font-size: 17px; margin: 22px 0 10px; color: var(--brand-4d); }
+    .md-col-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--brand-4d-bg);
+      color: var(--brand-4d);
+      margin-bottom: 10px;
+    }
+    .md-doc h1 { font-size: 20px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .md-doc h2 { font-size: 16.5px; margin: 20px 0 10px; color: var(--brand-4d); }
     .md-doc h3 { font-size: 15px; margin: 16px 0 8px; }
     .md-doc p { margin: 0 0 12px; }
     .md-doc ul, .md-doc ol { margin: 0 0 14px; padding-left: 22px; }
     .md-doc li { margin-bottom: 6px; }
     .md-doc code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12.5px;
-      background: var(--surface-alt);
-      padding: 2px 6px;
-      border-radius: 5px;
+      font-size: 12.5px; background: var(--surface-alt);
+      padding: 2px 6px; border-radius: 5px;
     }
     details.aux-doc {
       margin-top: 14px;
@@ -555,115 +444,46 @@
       background: #faf9f6;
       padding: 10px 16px;
     }
-    details.aux-doc summary {
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      color: var(--muted);
-    }
+    details.aux-doc summary { font-weight: 700; font-size: 13.5px; cursor: pointer; color: var(--muted); }
     details.aux-doc pre {
-      margin: 12px 0 4px;
-      font-size: 12.5px;
-      white-space: pre-wrap;
-      word-break: break-word;
+      margin: 12px 0 4px; font-size: 12.5px;
+      white-space: pre-wrap; word-break: break-word;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
-    /* Generation & Evaluation Panels */
     .result-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px 22px;
-      background: #faf9f6;
-      margin-bottom: 18px;
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; background: #faf9f6; margin-bottom: 18px;
     }
     .empty-state {
-      text-align: center;
-      padding: 46px 24px;
-      background: #faf9f6;
-      border: 1px dashed var(--border-strong);
-      border-radius: 12px;
-      color: var(--muted);
+      text-align: center; padding: 46px 24px;
+      background: #faf9f6; border: 1px dashed var(--border-strong);
+      border-radius: 12px; color: var(--muted);
     }
-    .empty-state h4 {
-      margin: 0 0 8px;
-      color: var(--text);
-      font-size: 16px;
-    }
+    .empty-state h4 { margin: 0 0 8px; color: var(--text); font-size: 16px; }
     .score-banner {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      border-radius: 12px;
-      padding: 18px 22px;
-      margin-bottom: 20px;
+      display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+      background: var(--green-bg); border: 1px solid var(--green-border);
+      border-radius: 12px; padding: 18px 22px; margin-bottom: 20px;
     }
-    .score-big {
-      font-size: 36px;
-      font-weight: 800;
-      color: var(--green);
-      line-height: 1;
-    }
-    .dim-bar-row {
-      margin-bottom: 12px;
-    }
-    .dim-bar-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-    .dim-bar-track {
-      height: 8px;
-      background: #e3e0d8;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .dim-bar-fill {
-      height: 100%;
-      background: var(--brand-4d);
-      border-radius: 999px;
-    }
-    .rubric-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      margin-top: 16px;
-    }
-    .rubric-table th, .rubric-table td {
-      border-bottom: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-      vertical-align: top;
-    }
-    .rubric-table th {
-      background: var(--surface-alt);
-      font-weight: 700;
-    }
+    .score-big { font-size: 36px; font-weight: 800; color: var(--green); line-height: 1; }
+    .dim-bar-row { margin-bottom: 12px; }
+    .dim-bar-head { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .dim-bar-track { height: 8px; background: #e3e0d8; border-radius: 999px; overflow: hidden; }
+    .dim-bar-fill { height: 100%; background: var(--brand-4d); border-radius: 999px; }
+    .rubric-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
+    .rubric-table th, .rubric-table td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .rubric-table th { background: var(--surface-alt); font-weight: 700; }
 
-    /* Lightbox */
     .lightbox {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: rgba(12, 12, 10, 0.86);
-      z-index: 100;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 24px;
     }
     .lightbox.open { display: flex; }
     .lightbox-inner { max-width: 1240px; width: 100%; text-align: center; }
-    .lightbox-inner img {
-      max-width: 100%;
-      max-height: 85vh;
-      border-radius: 10px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
-    }
+    .lightbox-inner img { max-width: 100%; max-height: 85vh; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.45); }
     .lightbox-caption { color: #f3f2ee; margin-top: 12px; font-size: 14px; font-weight: 600; }
     .hidden { display: none !important; }
   </style>
@@ -675,52 +495,42 @@
         <div class="brand-logo">SC</div>
         <div>
           <div class="brand-name">SceneCompass Benchmark</div>
-          <div class="brand-tagline">3D &amp; 4D Spatial World Reconstruction, Generation &amp; Editing</div>
+          <div class="brand-tagline" id="brand-tagline">3D &amp; 4D Spatial World Reconstruction, Generation &amp; Editing</div>
         </div>
       </div>
-      <div class="header-stats" id="header-stats"></div>
+      <div class="header-right">
+        <div class="header-stats" id="header-stats"></div>
+        <div class="lang-switch" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang="zh" type="button">中文</button>
+          <button class="lang-btn" data-lang="en" type="button">English</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- OVERVIEW GALLERY VIEW -->
     <div id="view-gallery">
       <section class="hero">
-        <p class="hero-eyebrow">Benchmark Exemplar Library</p>
-        <h1>SceneCompass：三维与四维空间智能评测集展示</h1>
-        <p>
-          围绕 <strong>3D 静态/可交互精细场景</strong> 与 <strong>4D 动态时空白模场景</strong> 两大模态赛道，系统覆盖
-          <strong>重建（Reconstruction）</strong>、<strong>生成（Generation）</strong> 与 <strong>编辑（Editing）</strong> 三大核心任务体系。点击任一案例即可查看完整题目规格、模型生成产物及细粒度评测报告。
-        </p>
+        <p class="hero-eyebrow" id="hero-eyebrow">Benchmark Exemplar Library</p>
+        <h1 id="hero-title"></h1>
+        <p id="hero-desc"></p>
         <div class="taxonomy-grid" id="taxonomy-grid"></div>
       </section>
 
       <div class="toolbar">
-        <div class="filter-row" id="track-filters">
-          <span class="filter-label">赛道:</span>
-          <button class="pill-btn active" data-track="all" type="button">全部</button>
-          <button class="pill-btn" data-track="3D" type="button">3D 场景</button>
-          <button class="pill-btn" data-track="4D" type="button">4D 动态时空</button>
-        </div>
-        <div class="filter-row" id="cat-filters">
-          <span class="filter-label">任务大类:</span>
-          <button class="pill-btn active" data-cat="all" type="button">全部三大类</button>
-          <button class="pill-btn" data-cat="reconstruction" type="button">重建 (Reconstruction)</button>
-          <button class="pill-btn" data-cat="generation" type="button">生成 (Generation)</button>
-          <button class="pill-btn" data-cat="editing" type="button">编辑 (Editing)</button>
-        </div>
+        <div class="filter-row" id="track-filters"></div>
+        <div class="filter-row" id="cat-filters"></div>
         <label class="toggle-planned">
           <input type="checkbox" id="show-planned-toggle" />
-          <span>显示规划目录中尚未上线的题目</span>
+          <span id="show-planned-label"></span>
         </label>
       </div>
 
       <div class="case-grid" id="case-grid"></div>
     </div>
 
-    <!-- CASE DETAIL VIEW -->
     <div id="view-detail" class="hidden">
-      <button class="back-btn" id="back-to-gallery" type="button">← 返回案例列表</button>
+      <button class="back-btn" id="back-to-gallery" type="button"></button>
       <div class="detail-shell" id="detail-shell"></div>
     </div>
   </main>
@@ -735,39 +545,174 @@
   <script src="data/cases_bundle.js"></script>
   <script>
     (function () {
-      const bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
-      const idx = bundle.index;
-      const casesMap = bundle.cases || {};
+      let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
+
+      const params = new URLSearchParams(location.search);
+      let lang = params.get("lang") || localStorage.getItem("sc_lang") || "zh";
+      if (lang !== "zh" && lang !== "en") lang = "zh";
 
       let trackFilter = "all";
       let catFilter = "all";
       let showPlanned = false;
       let activeCaseId = null;
-      let activeModuleTab = "task"; // "task" | "generation" | "evaluation"
+      let activeModuleTab = "task";
+      let promptDisplayMode = "single"; // "single" (follows lang) | "bilingual" (ZH + EN side-by-side)
+
+      const I18N = {
+        zh: {
+          tagline: "三维与四维空间世界重建 · 生成 · 编辑评测集",
+          eyebrow: "Benchmark Exemplar Library · 代表案例库",
+          heroTitle: "SceneCompass：三维与四维空间智能评测集展示",
+          heroDesc: "围绕 <strong>3D 静态/可交互精细场景</strong> 与 <strong>4D 动态时空白模场景</strong> 两大模态赛道，系统覆盖 <strong>重建（Reconstruction）</strong>、<strong>生成（Generation）</strong> 与 <strong>编辑（Editing）</strong> 三大核心任务体系。点击任一案例即可查看完整题目规格、模型生成产物及细粒度评测报告。",
+          statPublished: "已上线案例",
+          stat3D: "3D 赛道",
+          stat4D: "4D 赛道",
+          trackLabel: "赛道:",
+          trackAll: "全部",
+          track3D: "3D 场景",
+          track4D: "4D 动态时空",
+          catLabel: "三大任务:",
+          catAll: "全部三大类",
+          catRec: "重建",
+          catGen: "生成",
+          catEdit: "编辑",
+          showPlanned: "显示规划目录中待上线案例",
+          countPublished: (n) => `${n} 道已上线案例`,
+          countWithPlan: (p, t) => `已上线 ${p} / 规划 ${t} 题`,
+          emptyCatTitle: "该分类下的代表案例正在整理与渲染中",
+          emptyCatDesc: "可切换至其他分类查看已上线案例，或勾选右上方「显示规划目录中待上线案例」浏览完整分布。",
+          viewCaseCta: "查看题目、生成结果与测评报告 →",
+          plannedCta: "即将上线",
+          hasVideoTag: "🎬 已含生成视频",
+          scoreBadge: (s) => `评测得分 ${s} / 100`,
+          backBtn: "← 返回案例列表",
+          specRes: "分辨率",
+          specFps: "帧率 & 总帧数",
+          specDur: "时长",
+          specEngine: "运行引擎",
+          specDeliv: "标准交付物",
+          tabTask: "📋 题目内容与输入素材",
+          tabGen: "🎬 模型生成结果",
+          tabEval: "📊 测评结果",
+          hlTitle: "核心考察点概要",
+          mediaTitle: (n) => `输入参考素材 (${n} 项，点击可放大原图)`,
+          promptTitle: "题目详细描述 (PROMPT.md)",
+          modeSingle: "当前语言 (中文)",
+          modeBilingual: "中英双栏对照",
+          protoSummary: "查看交付与环境协议 (PROTOCOL.md)",
+          caseJsonSummary: "查看结构化任务元数据 (CASE.json)",
+          genEmptyTitle: "模型生成产物待同步",
+          genEmptyDesc: "该题目的模型实机运行产物（渲染视频 <code>output.mp4</code>、多视角关键帧序列与三维场景结构统计）在生成完成后将自动同步至此栏。",
+          genModel: "参评模型",
+          genTime: "耗时",
+          evalEmptyTitle: "测评报告待同步",
+          evalEmptyDesc: "该题目的定量总分、物理接触与运动学确定性指标、以及逐项 Rubric 关键帧判定明细将在生成产物评测完成后同步至此栏。",
+          evalTotal: "综合评测总分",
+          thItem: "考察维度 / Checkpoint",
+          thResult: "结果",
+          thEvidence: "评测依据与帧证据"
+        },
+        en: {
+          tagline: "3D & 4D Spatial World Reconstruction, Generation & Editing",
+          eyebrow: "Benchmark Exemplar Library",
+          heroTitle: "SceneCompass: 3D & 4D Spatial World Benchmark Showcase",
+          heroDesc: "Spanning <strong>3D Detailed Interactive Scenes</strong> and <strong>4D Dynamic Spatio-Temporal Proxy Worlds</strong> across three core task pillars: <strong>Reconstruction</strong>, <strong>Generation</strong>, and <strong>Editing</strong>. Select any exemplar case to inspect its task specification, model generation outputs, and fine-grained evaluation report.",
+          statPublished: "Published Cases",
+          stat3D: "3D Track",
+          stat4D: "4D Track",
+          trackLabel: "Track:",
+          trackAll: "All",
+          track3D: "3D Scenes",
+          track4D: "4D Dynamic Worlds",
+          catLabel: "Category:",
+          catAll: "All Categories",
+          catRec: "Reconstruction",
+          catGen: "Generation",
+          catEdit: "Editing",
+          showPlanned: "Include upcoming planned cases",
+          countPublished: (n) => `${n} published ${n === 1 ? "case" : "cases"}`,
+          countWithPlan: (p, t) => `${p} published / ${t} planned`,
+          emptyCatTitle: "Exemplar cases in this category are currently being finalized",
+          emptyCatDesc: "Switch to another category to inspect published cases, or check 'Include upcoming planned cases' above to browse the full 35-case taxonomy.",
+          viewCaseCta: "Inspect Task, Generation & Evaluation →",
+          plannedCta: "Upcoming",
+          hasVideoTag: "🎬 Video Available",
+          scoreBadge: (s) => `Score ${s} / 100`,
+          backBtn: "← Back to Case Library",
+          specRes: "Resolution",
+          specFps: "Frame Rate & Frames",
+          specDur: "Duration",
+          specEngine: "Runtime Engine",
+          specDeliv: "Deliverables",
+          tabTask: "📋 Task & Input References",
+          tabGen: "🎬 Generation Results",
+          tabEval: "📊 Evaluation Report",
+          hlTitle: "Key Evaluation Highlights",
+          mediaTitle: (n) => `Input Reference Assets (${n} ${n === 1 ? "item" : "items"}, click to zoom)`,
+          promptTitle: "Task Specification (PROMPT.md)",
+          modeSingle: "Current Language (EN)",
+          modeBilingual: "ZH / EN Side-by-Side",
+          protoSummary: "View Task & Submission Protocol (PROTOCOL.md)",
+          caseJsonSummary: "View Structured Task Metadata (CASE.json)",
+          genEmptyTitle: "Model Generation Outputs Pending Sync",
+          genEmptyDesc: "Rendered animations (<code>output.mp4</code>), multi-view keyframe sequences, and 3D scene statistics for this task will appear here automatically once generation completes.",
+          genModel: "Evaluated Agent",
+          genTime: "Runtime",
+          evalEmptyTitle: "Evaluation Report Pending Sync",
+          evalEmptyDesc: "Quantitative scores, deterministic physical-contact metrics, and per-checkpoint frame audit records will appear here once evaluation completes.",
+          evalTotal: "Overall Evaluation Score",
+          thItem: "Checkpoint / Dimension",
+          thResult: "Status",
+          thEvidence: "Audit Evidence & Frame Timestamps"
+        }
+      };
 
       const TAXONOMY_CARDS = [
-        { track: "3D", cat: "reconstruction", title: "3D · 重建 (Reconstruction)", desc: "多视图图像与室内外漫游视频的三维水密结构及可交互关节重建" },
-        { track: "3D", cat: "generation", title: "3D · 生成 (Generation)", desc: "文本驱动的多级耦合机械结构与可交互三维物理场景生成" },
-        { track: "3D", cat: "editing", title: "3D · 编辑 (Editing)", desc: "现有精细三维场景的功能部件改造、公差配合与净空避障" },
-        { track: "4D", cat: "reconstruction", title: "4D · 重建 (Reconstruction)", desc: "动态实拍视频的四维空间布局、角色道具交互与相机轨迹逆向重建" },
-        { track: "4D", cat: "generation", title: "4D · 生成 (Generation)", desc: "文本剧本、多参考图、首尾帧、故事板、空间蓝图及视频物理因果续写" },
-        { track: "4D", cat: "editing", title: "4D · 编辑 (Editing)", desc: "动态 4D 场景与预制白模底座的结构、复杂动作迁移及高速重运镜组合编辑" }
+        {
+          track: "3D", cat: "reconstruction",
+          title_zh: "3D · 重建", title_en: "3D · Reconstruction",
+          desc_zh: "多视图图像与室内外漫游视频的三维水密结构及可交互关节重建",
+          desc_en: "Watertight 3D geometry, interior cavities, and articulated mechanisms reconstructed from multi-view images or walkthrough videos."
+        },
+        {
+          track: "3D", cat: "generation",
+          title_zh: "3D · 生成", title_en: "3D · Generation",
+          desc_zh: "文本驱动的多级耦合机械结构与可交互三维物理场景生成",
+          desc_en: "Text-driven synthesis of multi-stage mechanically coupled assemblies and interactive 3D physical environments."
+        },
+        {
+          track: "3D", cat: "editing",
+          title_zh: "3D · 编辑", title_en: "3D · Editing",
+          desc_zh: "现有精细三维场景的功能部件改造、公差配合与净空避障",
+          desc_en: "Functional retrofits, flush surface mating, and collision-free kinematic clearances in detailed 3D Blender scenes."
+        },
+        {
+          track: "4D", cat: "reconstruction",
+          title_zh: "4D · 重建", title_en: "4D · Reconstruction",
+          desc_zh: "动态实拍视频的四维空间布局、角色道具交互与相机轨迹逆向重建",
+          desc_en: "4D spatial layout, actor-prop physical interactions, and camera trajectories reconstructed from dynamic reference videos."
+        },
+        {
+          track: "4D", cat: "generation",
+          title_zh: "4D · 生成", title_en: "4D · Generation",
+          desc_zh: "文本剧本、多参考图、首尾帧、故事板、空间蓝图及视频物理因果续写",
+          desc_en: "4D dynamic world creation from text scripts, reference images, boundary frames, storyboards, spatial blueprints, and opening clips."
+        },
+        {
+          track: "4D", cat: "editing",
+          title_zh: "4D · 编辑", title_en: "4D · Editing",
+          desc_zh: "动态 4D 场景与预制白模底座的结构、复杂动作迁移及高速重运镜组合编辑",
+          desc_en: "Compositional structural edits, cross-subject motion transfers, and obstacle-aware camera reshoots on 4D scenes and prebuilt proxies."
+        }
       ];
 
       function escapeHtml(s) {
-        return String(s || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;");
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       }
 
-      // Lightweight clean Markdown to HTML renderer for finalized PROMPT.md
       function renderMarkdown(md) {
         const lines = String(md || "").split(/\r?\n/);
-        let html = "";
-        let inUl = false;
-        let inOl = false;
-
+        let html = "", inUl = false, inOl = false;
         function closeLists() {
           if (inUl) { html += "</ul>"; inUl = false; }
           if (inOl) { html += "</ol>"; inOl = false; }
@@ -780,24 +725,13 @@
           s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<code>$1</code>");
           return s;
         }
-
         lines.forEach(raw => {
-          const line = raw.trimEnd();
-          const trimmed = line.trim();
-          if (!trimmed) {
-            closeLists();
-            return;
-          }
-          if (trimmed.startsWith("# ")) {
-            closeLists();
-            html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`;
-          } else if (trimmed.startsWith("## ")) {
-            closeLists();
-            html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`;
-          } else if (trimmed.startsWith("### ")) {
-            closeLists();
-            html += `<h3>${inlineFmt(trimmed.slice(4))}</h3>`;
-          } else if (/^[-*]\s+/.test(trimmed)) {
+          const trimmed = raw.trim();
+          if (!trimmed) { closeLists(); return; }
+          if (trimmed.startsWith("# ")) { closeLists(); html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`; }
+          else if (trimmed.startsWith("## ")) { closeLists(); html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`; }
+          else if (trimmed.startsWith("### ")) { closeLists(); html += `<h3>${inlineFmt(trimmed.slice(4))}</h3>`; }
+          else if (/^[-*]\s+/.test(trimmed)) {
             if (inOl) { html += "</ol>"; inOl = false; }
             if (!inUl) { html += "<ul>"; inUl = true; }
             html += `<li>${inlineFmt(trimmed.replace(/^[-*]\s+/, ""))}</li>`;
@@ -814,7 +748,6 @@
         return html;
       }
 
-      // Lightbox
       const lb = document.getElementById("lightbox");
       window.openLightbox = function (src, cap) {
         document.getElementById("lightbox-img").src = src;
@@ -823,61 +756,95 @@
       };
       lb.addEventListener("click", () => lb.classList.remove("open"));
 
-      function renderHeaderStats() {
+      function setLanguage(newLang) {
+        lang = newLang;
+        localStorage.setItem("sc_lang", lang);
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+        renderAll();
+      }
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+      });
+
+      function renderStaticChrome() {
+        const t = I18N[lang];
+        const idx = bundle.index;
+        document.getElementById("brand-tagline").textContent = t.tagline;
+        document.getElementById("hero-eyebrow").textContent = t.eyebrow;
+        document.getElementById("hero-title").textContent = t.heroTitle;
+        document.getElementById("hero-desc").innerHTML = t.heroDesc;
+        document.getElementById("show-planned-label").textContent = t.showPlanned;
+        document.getElementById("back-to-gallery").textContent = t.backBtn;
+
         const pub = idx.cases.filter(c => c.status === "published").length;
         const c3d = idx.cases.filter(c => c.track_short === "3D" && c.status === "published").length;
         const c4d = idx.cases.filter(c => c.track_short === "4D" && c.status === "published").length;
         document.getElementById("header-stats").innerHTML = `
-          <span class="stat-chip">已上线展示案例: <b>${pub}</b></span>
-          <span class="stat-chip">3D 赛道: <b>${c3d}</b></span>
-          <span class="stat-chip">4D 赛道: <b>${c4d}</b></span>
+          <span class="stat-chip">${t.statPublished}: <b>${pub}</b></span>
+          <span class="stat-chip">${t.stat3D}: <b>${c3d}</b></span>
+          <span class="stat-chip">${t.stat4D}: <b>${c4d}</b></span>
         `;
-      }
 
-      function syncFilterButtons() {
-        document.querySelectorAll("#track-filters .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.track === trackFilter));
-        document.querySelectorAll("#cat-filters .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === catFilter));
+        document.getElementById("track-filters").innerHTML = `
+          <span class="filter-label">${t.trackLabel}</span>
+          <button class="pill-btn ${trackFilter === "all" ? "active" : ""}" data-track="all" type="button">${t.trackAll}</button>
+          <button class="pill-btn ${trackFilter === "3D" ? "active" : ""}" data-track="3D" type="button">${t.track3D}</button>
+          <button class="pill-btn ${trackFilter === "4D" ? "active" : ""}" data-track="4D" type="button">${t.track4D}</button>
+        `;
+        document.getElementById("cat-filters").innerHTML = `
+          <span class="filter-label">${t.catLabel}</span>
+          <button class="pill-btn ${catFilter === "all" ? "active" : ""}" data-cat="all" type="button">${t.catAll}</button>
+          <button class="pill-btn ${catFilter === "reconstruction" ? "active" : ""}" data-cat="reconstruction" type="button">${t.catRec}</button>
+          <button class="pill-btn ${catFilter === "generation" ? "active" : ""}" data-cat="generation" type="button">${t.catGen}</button>
+          <button class="pill-btn ${catFilter === "editing" ? "active" : ""}" data-cat="editing" type="button">${t.catEdit}</button>
+        `;
+
+        document.querySelectorAll("#track-filters .pill-btn").forEach(btn => {
+          btn.addEventListener("click", () => { trackFilter = btn.dataset.track; renderAll(); });
+        });
+        document.querySelectorAll("#cat-filters .pill-btn").forEach(btn => {
+          btn.addEventListener("click", () => { catFilter = btn.dataset.cat; renderAll(); });
+        });
       }
 
       function renderTaxonomyCards() {
+        const t = I18N[lang];
+        const idx = bundle.index;
         const grid = document.getElementById("taxonomy-grid");
         grid.innerHTML = TAXONOMY_CARDS.map(tc => {
           const allInCell = idx.cases.filter(c => c.track_short === tc.track && c.category === tc.cat);
           const pubInCell = allInCell.filter(c => c.status === "published");
           const isSelected = trackFilter === tc.track && catFilter === tc.cat;
           const activeCls = isSelected ? (tc.track === "3D" ? "active-3d" : "active-4d") : "";
-          const countText = showPlanned
-            ? `已上线 ${pubInCell.length} / 规划 ${allInCell.length} 题`
-            : `${pubInCell.length} 道已上线案例`;
+          const countText = showPlanned ? t.countWithPlan(pubInCell.length, allInCell.length) : t.countPublished(pubInCell.length);
+          const title = lang === "zh" ? tc.title_zh : tc.title_en;
+          const desc = lang === "zh" ? tc.desc_zh : tc.desc_en;
           return `<div class="tax-card ${activeCls}" data-track="${tc.track}" data-cat="${tc.cat}">
             <div class="tax-top">
               <span class="track-pill ${tc.track === "3D" ? "t3d" : "t4d"}">${tc.track} Track</span>
               <span class="tax-count">${countText}</span>
             </div>
-            <div class="tax-title">${tc.title}</div>
-            <p class="tax-desc">${tc.desc}</p>
+            <div class="tax-title">${title}</div>
+            <p class="tax-desc">${desc}</p>
           </div>`;
         }).join("");
 
         grid.querySelectorAll(".tax-card").forEach(card => {
           card.addEventListener("click", () => {
-            const t = card.dataset.track;
-            const c = card.dataset.cat;
-            if (trackFilter === t && catFilter === c) {
-              trackFilter = "all";
-              catFilter = "all";
-            } else {
-              trackFilter = t;
-              catFilter = c;
-            }
-            syncFilterButtons();
-            renderTaxonomyCards();
-            renderGallery();
+            const tr = card.dataset.track, ct = card.dataset.cat;
+            if (trackFilter === tr && catFilter === ct) { trackFilter = "all"; catFilter = "all"; }
+            else { trackFilter = tr; catFilter = ct; }
+            renderAll();
           });
         });
       }
 
       function renderGallery() {
+        const t = I18N[lang];
+        const idx = bundle.index;
+        const casesMap = bundle.cases || {};
         const grid = document.getElementById("case-grid");
         const items = idx.cases.filter(c => {
           if (!showPlanned && c.status !== "published") return false;
@@ -888,8 +855,8 @@
 
         if (!items.length) {
           grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
-            <h4>该分类下的代表案例正在渲染与整理中</h4>
-            <p style="margin:0;font-size:13.5px;">可切换至其他分类查看已上线案例，或勾选右上方「显示规划目录中尚未上线的题目」查看完整分布。</p>
+            <h4>${t.emptyCatTitle}</h4>
+            <p style="margin:0;font-size:13.5px;">${t.emptyCatDesc}</p>
           </div>`;
           return;
         }
@@ -898,9 +865,14 @@
           const isPub = c.status === "published";
           const cdata = casesMap[c.task_id];
           const thumb = c.thumb || (c.track_short === "4D" ? `assets/matrix_3x3/cell_${c.cell}.png` : "");
-          const titleDisplay = (cdata && (cdata.title_zh || cdata.title)) || c.title || c.subtype_zh;
-          const granBadge = c.track_short === "4D" ? c.cell_label.split("（")[0] : "3D · PBR";
-          const scoreBadge = c.top_score != null ? `<span class="overlay-score">评测得分 ${c.top_score} / 100</span>` : "";
+          const catName = lang === "zh" ? c.category_zh : c.category_en;
+          const subName = lang === "zh" ? (c.subtype_zh || c.fine_subtype) : (c.subtype_en || c.fine_subtype);
+          const titleDisplay = lang === "zh"
+            ? ((cdata && cdata.title_zh) || c.title_zh || (cdata && cdata.title_en) || subName)
+            : ((cdata && (cdata.title_en || cdata.title)) || c.title_en || subName);
+          const summaryDisplay = lang === "zh" ? (c.summary_zh || c.summary || c.focus) : (c.summary_en || c.focus);
+          const granBadge = c.track_short === "4D" ? (c.cell_label || "").split("（")[0] : "3D · PBR";
+          const scoreBadge = c.top_score != null ? `<span class="overlay-score">${t.scoreBadge(c.top_score)}</span>` : "";
 
           return `<article class="case-card ${isPub ? "" : "planned"}" data-tid="${c.task_id}" data-pub="${isPub}">
             <div class="card-thumb">
@@ -909,20 +881,20 @@
                 : `<div class="card-thumb-placeholder">3D Scene Preview<br/>(${escapeHtml(c.task_id)})</div>`
               }
               <div class="card-overlay-badges">
-                <span class="overlay-tag">${c.track_short} · ${c.category_zh}</span>
+                <span class="overlay-tag">${c.track_short} · ${escapeHtml(catName)}</span>
                 ${scoreBadge || `<span class="overlay-tag">${escapeHtml(granBadge)}</span>`}
               </div>
             </div>
             <div class="card-body">
               <div class="card-meta-row">
-                <span class="cat-badge">${escapeHtml(c.subtype_zh)}</span>
+                <span class="cat-badge">${escapeHtml(subName)}</span>
               </div>
               <h3 class="card-title">${escapeHtml(titleDisplay)}</h3>
               <div class="card-id">${escapeHtml(c.task_id)}</div>
-              <p class="card-summary">${escapeHtml(c.summary || c.focus)}</p>
+              <p class="card-summary">${escapeHtml(summaryDisplay)}</p>
               <div class="card-footer">
-                <span>${isPub ? "查看题目、生成结果与测评报告 →" : "即将同步上线"}</span>
-                <span>${c.has_generation ? "🎬 已含生成视频" : ""}</span>
+                <span>${isPub ? t.viewCaseCta : t.plannedCta}</span>
+                <span>${c.has_generation ? t.hasVideoTag : ""}</span>
               </div>
             </div>
           </article>`;
@@ -930,17 +902,13 @@
 
         grid.querySelectorAll(".case-card").forEach(card => {
           card.addEventListener("click", () => {
-            if (card.dataset.pub === "true") {
-              openCaseDetail(card.dataset.tid);
-            }
+            if (card.dataset.pub === "true") openCaseDetail(card.dataset.tid);
           });
         });
       }
 
-      window.switchModuleTab = function (tab) {
-        activeModuleTab = tab;
-        renderCaseDetail();
-      };
+      window.switchModuleTab = function (tab) { activeModuleTab = tab; renderCaseDetail(); };
+      window.setPromptMode = function (mode) { promptDisplayMode = mode; renderCaseDetail(); };
 
       function openCaseDetail(tid) {
         activeCaseId = tid;
@@ -956,125 +924,150 @@
         activeCaseId = null;
         document.getElementById("view-detail").classList.add("hidden");
         document.getElementById("view-gallery").classList.remove("hidden");
-        history.replaceState(null, "", location.pathname);
-      }
-
-      function renderGenerationSection(cdata) {
-        const runs = cdata.generation_results || [];
-        if (!runs.length) {
-          return `<div class="empty-state">
-            <h4>模型生成产物待同步</h4>
-            <p style="margin:0;font-size:13.5px;max-width:540px;margin-inline:auto;">
-              该题目的模型实机运行产物（渲染视频 <code>output.mp4</code>、多视角关键帧序列与 Blender/MuJoCo 三维工程统计）在集群生成完成后将自动同步至此栏。
-            </p>
-          </div>`;
-        }
-        return runs.map(r => {
-          const mediaCards = (r.media || []).map(m => {
-            const body = m.kind === "video"
-              ? `<video src="${m.path}" controls preload="metadata"></video>`
-              : `<img src="${m.path}" alt="${escapeHtml(m.label)}" onclick="openLightbox('${m.path}', '${escapeHtml(m.label)}')" />`;
-            return `<div class="media-item">${body}<div class="media-label">${escapeHtml(m.label)}</div></div>`;
-          }).join("");
-          return `<div class="result-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-              <h3 style="margin:0;font-size:17px;">参评模型：${escapeHtml(r.model_name)}</h3>
-              <span class="stat-chip">耗时: <b>${escapeHtml(r.duration || "—")}</b></span>
-            </div>
-            ${r.summary ? `<p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">${escapeHtml(r.summary)}</p>` : ""}
-            <div class="media-gallery">${mediaCards}</div>
-          </div>`;
-        }).join("");
-      }
-
-      function renderEvaluationSection(cdata) {
-        const evals = cdata.evaluation_results || [];
-        if (!evals.length) {
-          return `<div class="empty-state">
-            <h4>测评报告待同步</h4>
-            <p style="margin:0;font-size:13.5px;max-width:540px;margin-inline:auto;">
-              该题目的定量总分、物理接触与运动学确定性指标、以及逐项 Rubric 关键帧判定明细将在生成产物评测完成后同步至此栏。
-            </p>
-          </div>`;
-        }
-        return evals.map(ev => {
-          const dims = (ev.dimensions || []).map(d => {
-            const pct = Math.min(100, Math.round((d.score / (d.max_score || 100)) * 100));
-            return `<div class="dim-bar-row">
-              <div class="dim-bar-head"><span>${escapeHtml(d.name)}</span><span>${d.score} / ${d.max_score}</span></div>
-              <div class="dim-bar-track"><div class="dim-bar-fill" style="width:${pct}%"></div></div>
-            </div>`;
-          }).join("");
-
-          const rows = (ev.checkpoints || []).map(cp => `
-            <tr>
-              <td><strong>${escapeHtml(cp.item)}</strong></td>
-              <td>${cp.passed ? "✅ Pass" : "❌ Fail"}</td>
-              <td>${escapeHtml(cp.evidence || "")}</td>
-            </tr>
-          `).join("");
-
-          return `<div class="result-card">
-            <div class="score-banner">
-              <div>
-                <div style="font-size:12px;font-weight:700;color:var(--green);">综合评测总分 (${escapeHtml(ev.model_name || "Baseline Agent")})</div>
-                <div class="score-big">${ev.total_score} <span style="font-size:16px;font-weight:600;">/ 100</span></div>
-              </div>
-              <div style="flex:1;min-width:240px;font-size:13.5px;color:var(--text);">
-                ${escapeHtml(ev.takeaway || "")}
-              </div>
-            </div>
-            ${dims}
-            ${rows ? `<table class="rubric-table">
-              <thead><tr><th>考察维度 / Checkpoint</th><th>结果</th><th>评测依据与帧证据</th></tr></thead>
-              <tbody>${rows}</tbody>
-            </table>` : ""}
-          </div>`;
-        }).join("");
+        history.replaceState(null, "", location.pathname + location.search);
       }
 
       function renderCaseDetail() {
+        const casesMap = bundle.cases || {};
         const cdata = casesMap[activeCaseId];
         if (!cdata) return;
+        const t = I18N[lang];
         const sp = cdata.specs || {};
         const shell = document.getElementById("detail-shell");
 
+        const catName = lang === "zh" ? cdata.category_zh : cdata.category_en;
+        const subName = lang === "zh" ? (cdata.subtype_zh || "") : (cdata.subtype_en || cdata.subtype_zh || "");
+        const granName = lang === "zh"
+          ? (cdata.granularity_label_zh || cdata.granularity_label)
+          : (cdata.granularity_label_en || cdata.granularity_label);
+        const mainTitle = lang === "zh"
+          ? (cdata.title_zh || cdata.title_en || cdata.title)
+          : (cdata.title_en || cdata.title || cdata.title_zh);
+        const subTitle = lang === "zh"
+          ? (cdata.title_en || cdata.title || "")
+          : (cdata.title_zh || "");
+
         let tabBody = "";
         if (activeModuleTab === "task") {
-          const hlHtml = (cdata.highlights && cdata.highlights.length)
+          const hls = lang === "zh" ? (cdata.highlights_zh || cdata.highlights || []) : (cdata.highlights_en || cdata.highlights || []);
+          const hlHtml = hls.length
             ? `<div class="highlights-box">
-                <strong>核心考察点概要</strong>
-                <ul>${cdata.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
+                <strong>${t.hlTitle}</strong>
+                <ul>${hls.map(h => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
               </div>`
             : "";
-          const mediaHtml = (cdata.media || []).map(m => {
+
+          const mediaList = cdata.media || [];
+          const mediaHtml = mediaList.map(m => {
+            const lbl = lang === "zh" ? (m.label_zh || m.label) : (m.label_en || m.label);
             const inner = m.kind === "video"
               ? `<video src="${m.path}" controls preload="metadata"></video>`
-              : `<img src="${m.path}" alt="${escapeHtml(m.label)}" onclick="openLightbox('${m.path}', '${escapeHtml(m.label)}')" />`;
-            return `<div class="media-item ${m.is_granularity_ref ? "gran" : ""}">${inner}<div class="media-label">${escapeHtml(m.label)}</div></div>`;
+              : `<img src="${m.path}" alt="${escapeHtml(lbl)}" onclick="openLightbox('${m.path}', '${escapeHtml(lbl)}')" />`;
+            return `<div class="media-item ${m.is_granularity_ref ? "gran" : ""}">${inner}<div class="media-label">${escapeHtml(lbl)}</div></div>`;
           }).join("");
+
+          const promptZh = cdata.prompt_md_zh || cdata.prompt_md || "";
+          const promptEn = cdata.prompt_md_en || cdata.prompt_md || "";
+          const protoText = lang === "zh" ? (cdata.protocol_md_zh || cdata.protocol_md) : (cdata.protocol_md_en || cdata.protocol_md);
+
+          const promptBlock = promptDisplayMode === "bilingual"
+            ? `<div class="bilingual-split">
+                <div class="md-doc"><span class="md-col-badge">中文译本 · Chinese</span>${renderMarkdown(promptZh)}</div>
+                <div class="md-doc"><span class="md-col-badge">English Original</span>${renderMarkdown(promptEn)}</div>
+              </div>`
+            : `<div class="md-doc">${renderMarkdown(lang === "zh" ? promptZh : promptEn)}</div>`;
 
           tabBody = `
             ${hlHtml}
-            <h3 class="section-h3">输入参考素材 (${(cdata.media || []).length} 项，点击可放大原图)</h3>
+            <h3 class="section-h3">${t.mediaTitle(mediaList.length)}</h3>
             <div class="media-gallery">${mediaHtml}</div>
 
-            <h3 class="section-h3">题目详细描述 (PROMPT.md)</h3>
-            <div class="md-doc">${renderMarkdown(cdata.prompt_md)}</div>
+            <div class="section-head-row">
+              <h3 class="section-h3">${t.promptTitle}</h3>
+              <div class="mini-seg">
+                <button class="${promptDisplayMode === "single" ? "active" : ""}" type="button" onclick="setPromptMode('single')">${t.modeSingle}</button>
+                <button class="${promptDisplayMode === "bilingual" ? "active" : ""}" type="button" onclick="setPromptMode('bilingual')">${t.modeBilingual}</button>
+              </div>
+            </div>
+            ${promptBlock}
 
             <details class="aux-doc">
-              <summary>查看交付与环境协议 (PROTOCOL.md)</summary>
-              <pre>${escapeHtml(cdata.protocol_md)}</pre>
+              <summary>${t.protoSummary}</summary>
+              <pre>${escapeHtml(protoText)}</pre>
             </details>
             <details class="aux-doc">
-              <summary>查看结构化任务元数据 (CASE.json)</summary>
+              <summary>${t.caseJsonSummary}</summary>
               <pre>${escapeHtml(cdata.case_json)}</pre>
             </details>
           `;
         } else if (activeModuleTab === "generation") {
-          tabBody = renderGenerationSection(cdata);
+          const runs = cdata.generation_results || [];
+          if (!runs.length) {
+            tabBody = `<div class="empty-state">
+              <h4>${t.genEmptyTitle}</h4>
+              <p style="margin:0;font-size:13.5px;max-width:560px;margin-inline:auto;">${t.genEmptyDesc}</p>
+            </div>`;
+          } else {
+            tabBody = runs.map(r => {
+              const mediaCards = (r.media || []).map(m => {
+                const lbl = lang === "zh" ? (m.label_zh || m.label) : (m.label_en || m.label);
+                const body = m.kind === "video"
+                  ? `<video src="${m.path}" controls preload="metadata"></video>`
+                  : `<img src="${m.path}" alt="${escapeHtml(lbl)}" onclick="openLightbox('${m.path}', '${escapeHtml(lbl)}')" />`;
+                return `<div class="media-item">${body}<div class="media-label">${escapeHtml(lbl)}</div></div>`;
+              }).join("");
+              const sumTxt = lang === "zh" ? (r.summary_zh || r.summary) : (r.summary_en || r.summary);
+              return `<div class="result-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                  <h3 style="margin:0;font-size:17px;">${t.genModel}: ${escapeHtml(r.model_name)}</h3>
+                  <span class="stat-chip">${t.genTime}: <b>${escapeHtml(r.duration || "—")}</b></span>
+                </div>
+                ${sumTxt ? `<p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">${escapeHtml(sumTxt)}</p>` : ""}
+                <div class="media-gallery">${mediaCards}</div>
+              </div>`;
+            }).join("");
+          }
         } else {
-          tabBody = renderEvaluationSection(cdata);
+          const evals = cdata.evaluation_results || [];
+          if (!evals.length) {
+            tabBody = `<div class="empty-state">
+              <h4>${t.evalEmptyTitle}</h4>
+              <p style="margin:0;font-size:13.5px;max-width:560px;margin-inline:auto;">${t.evalEmptyDesc}</p>
+            </div>`;
+          } else {
+            tabBody = evals.map(ev => {
+              const dims = (ev.dimensions || []).map(d => {
+                const dName = lang === "zh" ? (d.name_zh || d.name) : (d.name_en || d.name);
+                const pct = Math.min(100, Math.round((d.score / (d.max_score || 100)) * 100));
+                return `<div class="dim-bar-row">
+                  <div class="dim-bar-head"><span>${escapeHtml(dName)}</span><span>${d.score} / ${d.max_score}</span></div>
+                  <div class="dim-bar-track"><div class="dim-bar-fill" style="width:${pct}%"></div></div>
+                </div>`;
+              }).join("");
+              const rows = (ev.checkpoints || []).map(cp => `
+                <tr>
+                  <td><strong>${escapeHtml(lang === "zh" ? (cp.item_zh || cp.item) : (cp.item_en || cp.item))}</strong></td>
+                  <td>${cp.passed ? "✅ Pass" : "❌ Fail"}</td>
+                  <td>${escapeHtml(lang === "zh" ? (cp.evidence_zh || cp.evidence || "") : (cp.evidence_en || cp.evidence || ""))}</td>
+                </tr>
+              `).join("");
+              const takeaway = lang === "zh" ? (ev.takeaway_zh || ev.takeaway || "") : (ev.takeaway_en || ev.takeaway || "");
+              return `<div class="result-card">
+                <div class="score-banner">
+                  <div>
+                    <div style="font-size:12px;font-weight:700;color:var(--green);">${t.evalTotal} (${escapeHtml(ev.model_name || "Agent")})</div>
+                    <div class="score-big">${ev.total_score} <span style="font-size:16px;font-weight:600;">/ 100</span></div>
+                  </div>
+                  <div style="flex:1;min-width:240px;font-size:13.5px;color:var(--text);">${escapeHtml(takeaway)}</div>
+                </div>
+                ${dims}
+                ${rows ? `<table class="rubric-table">
+                  <thead><tr><th>${t.thItem}</th><th>${t.thResult}</th><th>${t.thEvidence}</th></tr></thead>
+                  <tbody>${rows}</tbody>
+                </table>` : ""}
+              </div>`;
+            }).join("");
+          }
         }
 
         const genCount = (cdata.generation_results || []).length;
@@ -1083,68 +1076,67 @@
         shell.innerHTML = `
           <div class="detail-top">
             <div class="detail-badges">
-              <span class="track-pill ${cdata.track_short === "3D" ? "t3d" : "t4d"}">${cdata.track_short} Track · ${escapeHtml(cdata.category_zh)} (${escapeHtml(cdata.category_en)})</span>
-              <span class="cat-badge">${escapeHtml(cdata.subtype_zh)}</span>
-              <span class="cat-badge">${escapeHtml(cdata.granularity_label)}</span>
+              <span class="track-pill ${cdata.track_short === "3D" ? "t3d" : "t4d"}">${cdata.track_short} Track · ${escapeHtml(catName)}</span>
+              <span class="cat-badge">${escapeHtml(subName)}</span>
+              <span class="cat-badge">${escapeHtml(granName)}</span>
               <span class="cat-badge" style="font-family:ui-monospace,monospace;">${escapeHtml(cdata.task_id)}</span>
             </div>
-            <h1 class="detail-title">${escapeHtml(cdata.title_zh || cdata.title)}</h1>
-            ${cdata.title_zh ? `<p class="detail-subtitle">${escapeHtml(cdata.title)}</p>` : ""}
+            <h1 class="detail-title">${escapeHtml(mainTitle)}</h1>
+            ${subTitle && subTitle !== mainTitle ? `<p class="detail-subtitle">${escapeHtml(subTitle)}</p>` : ""}
 
             <div class="specs-bar">
-              <div class="spec-item"><span>分辨率</span><strong>${escapeHtml(sp.resolution || "—")}</strong></div>
-              <div class="spec-item"><span>帧率 &amp; 总帧数</span><strong>${escapeHtml(sp.fps || "—")} · ${escapeHtml(String(sp.frames || "—"))} frames</strong></div>
-              <div class="spec-item"><span>时长</span><strong>${escapeHtml(sp.duration || "—")}</strong></div>
-              <div class="spec-item"><span>运行引擎</span><strong>${escapeHtml(sp.engine || "Blender 4.5 LTS")}</strong></div>
-              <div class="spec-item"><span>标准交付物</span><strong>${escapeHtml((sp.deliverables || []).map(d => d.replace("submission/", "")).join(", "))}</strong></div>
+              <div class="spec-item"><span>${t.specRes}</span><strong>${escapeHtml(sp.resolution || "—")}</strong></div>
+              <div class="spec-item"><span>${t.specFps}</span><strong>${escapeHtml(sp.fps || "—")} · ${escapeHtml(String(sp.frames || "—"))} frames</strong></div>
+              <div class="spec-item"><span>${t.specDur}</span><strong>${escapeHtml(sp.duration || "—")}</strong></div>
+              <div class="spec-item"><span>${t.specEngine}</span><strong>${escapeHtml(sp.engine || "Blender 4.5 LTS")}</strong></div>
+              <div class="spec-item"><span>${t.specDeliv}</span><strong>${escapeHtml((sp.deliverables || []).map(d => d.replace("submission/", "")).join(", "))}</strong></div>
             </div>
           </div>
 
           <div class="module-tabs">
-            <button class="module-tab ${activeModuleTab === "task" ? "active" : ""}" type="button" onclick="switchModuleTab('task')">📋 题目内容与输入素材</button>
-            <button class="module-tab ${activeModuleTab === "generation" ? "active" : ""}" type="button" onclick="switchModuleTab('generation')">🎬 模型生成结果 ${genCount ? `(${genCount})` : ""}</button>
-            <button class="module-tab ${activeModuleTab === "evaluation" ? "active" : ""}" type="button" onclick="switchModuleTab('evaluation')">📊 测评结果 ${evalCount ? `(${evalCount})` : ""}</button>
+            <button class="module-tab ${activeModuleTab === "task" ? "active" : ""}" type="button" onclick="switchModuleTab('task')">${t.tabTask}</button>
+            <button class="module-tab ${activeModuleTab === "generation" ? "active" : ""}" type="button" onclick="switchModuleTab('generation')">${t.tabGen} ${genCount ? `(${genCount})` : ""}</button>
+            <button class="module-tab ${activeModuleTab === "evaluation" ? "active" : ""}" type="button" onclick="switchModuleTab('evaluation')">${t.tabEval} ${evalCount ? `(${evalCount})` : ""}</button>
           </div>
 
           ${tabBody}
         `;
       }
 
-      // Event bindings
-      document.getElementById("brand-home").addEventListener("click", closeCaseDetail);
-      document.getElementById("back-to-gallery").addEventListener("click", closeCaseDetail);
-
-      document.querySelectorAll("#track-filters .pill-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          trackFilter = btn.dataset.track;
-          syncFilterButtons();
-          renderTaxonomyCards();
-          renderGallery();
-        });
-      });
-      document.querySelectorAll("#cat-filters .pill-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          catFilter = btn.dataset.cat;
-          syncFilterButtons();
-          renderTaxonomyCards();
-          renderGallery();
-        });
-      });
-      document.getElementById("show-planned-toggle").addEventListener("change", e => {
-        showPlanned = e.target.checked;
+      function renderAll() {
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+        renderStaticChrome();
         renderTaxonomyCards();
         renderGallery();
+        if (activeCaseId) renderCaseDetail();
+      }
+
+      document.getElementById("brand-home").addEventListener("click", closeCaseDetail);
+      document.getElementById("back-to-gallery").addEventListener("click", closeCaseDetail);
+      document.getElementById("show-planned-toggle").addEventListener("change", e => {
+        showPlanned = e.target.checked;
+        renderAll();
       });
 
-      renderHeaderStats();
-      renderTaxonomyCards();
-      renderGallery();
+      renderAll();
 
-      // Deep-link hash support
-      const m = (location.hash || "").match(/case=([a-zA-Z0-9_]+)/);
-      if (m && casesMap[m[1]]) {
-        openCaseDetail(m[1]);
+      // Cache-busted live JSON refresh on HTTP(S) so GitHub CDN never serves stale JS bundle
+      if (location.protocol.startsWith("http")) {
+        fetch(`data/cases_bundle.json?t=${Date.now()}`, { cache: "no-store" })
+          .then(r => r.ok ? r.json() : null)
+          .then(fresh => {
+            if (fresh && fresh.index) {
+              bundle = fresh;
+              renderAll();
+              const m = (location.hash || "").match(/case=([a-zA-Z0-9_]+)/);
+              if (m && (bundle.cases || {})[m[1]]) openCaseDetail(m[1]);
+            }
+          })
+          .catch(() => {});
       }
+
+      const m = (location.hash || "").match(/case=([a-zA-Z0-9_]+)/);
+      if (m && (bundle.cases || {})[m[1]]) openCaseDetail(m[1]);
     })();
   </script>
 </body>
