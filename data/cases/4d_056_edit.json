@@ -14,8 +14,8 @@
   "specs": {
     "resolution": "1280 × 720",
     "fps": "30 fps",
-    "frames": 540,
-    "duration": "18.0 s",
+    "frames": 840,
+    "duration": "28.0 s",
     "engine": "Blender 4.5 LTS",
     "deliverables": [
       "submission/scene.blend",
@@ -32,13 +32,13 @@
       "is_granularity_ref": false
     }
   ],
-  "prompt_md_en": "# Volume-Conserved Dual Smoothie Pour, Spout Drip Wipe, and Tracking Insert in Kitchen\n\nEdit the supplied kitchen animation in [inputs/baseline.blend](inputs/baseline.blend) (using [inputs/baseline.mp4](inputs/baseline.mp4) to inspect baseline timing and visual style) and extend the sequence to **18.0 seconds (`540 frames` at `30 fps`, `1280 × 720`)** so the character performs a volume-conserved two-glass smoothie pour on a wooden serving tray, accidentally drips smoothie onto the tray when finishing the second pour, wipes the drip clean with a folded kitchen cloth, and re-seats and re-caps the blender pitcher across a three-shot dynamic camera edit.\n\n## 1. Baseline Granularity & Style Consistency\n\nAll newly modeled or modified elements must strictly follow the geometric modeling granularity and untextured matte flat-color style of the provided baseline scene ([inputs/baseline.blend](inputs/baseline.blend) and [inputs/baseline.mp4](inputs/baseline.mp4)):\n\n- **Consistent Geometric Granularity**: Model newly introduced interactive props with clean multi-part three-dimensional geometry and true functional cavities matching the baseline kitchen assets—specifically, a second hollow clear tumbler glass matching the existing tumbler, a low-profile rectangular wooden serving tray with raised rim edges, independent internal liquid-column meshes inside both glasses, a folded multi-layer kitchen cloth, and a thin three-dimensional smoothie drip mesh on the tray surface during the spill window. Keep all interactive props, liquid meshes, and character hands as separate, hierarchically editable Blender objects (never merged into static countertop geometry).\n- **Untextured Matte Flat Shading**: Reuse or align with the native solid-color materials in `inputs/baseline.blend` (such as `Clear moulded glass`, `Carrot puree`, `Pale butcher block`, `Stoneware`, and matte fabric tones) without introducing external UV photo textures, normal maps, or glossy PBR environment maps.\n- **Non-Edited Scene Preservation**: Keep the left oval fruit platter (with bread slices, ruffled lettuce leaves, and green apple), the dark green glass bottle, the retro ivory refrigerator, the brick backsplash, the open pantry shelf canisters, and upper cabinets 100% intact.\n\n## 2. Compositional Editing Requirements\n\nInspect [inputs/baseline.blend](inputs/baseline.blend) and [inputs/baseline.mp4](inputs/baseline.mp4) and execute all four coupled edits across a **`540`-frame (`18.0 s` at `30 fps`)** timeline:\n\n1. **Right-Counter Workspace Clearing & Newly Modeled Serving Props**:\n   - From frame 1 through frame 540, completely remove the foreground black cutting board together with the three loose carrots (`Carrot | vegetable`, `Carrot | vegetable.001`, `Carrot | vegetable.002`) and the right-side green apple (`Produce | green apple.001`) from the right side of the kitchen island counter, leaving the left fruit platter and its produce untouched.\n   - **Newly model and pre-place** the following items on the cleared right-counter area from frame 1 onward (none of the tray, second glass, or cloth exist in `inputs/baseline.blend`):\n     - A **newly modeled matte wooden serving tray** resting flush on the island counter;\n     - A **newly added second clear tumbler glass (`Glass 2`)** matching the baseline glass (`Glass 1`), with **both empty glasses (`Glass 1` and `Glass 2`) relocated onto the wooden serving tray** upright side-by-side with a clear gap between them;\n     - A **newly modeled folded matte linen kitchen cloth** resting flat on the island counter immediately to the right of the wooden serving tray.\n2. **Volume-Conserved Dual Smoothie Pour & Accidental Spout Drip (Object-Fluid-Scene Causality)**:\n   - **Lid Removal & Two-Hand Pitcher Lift**: Building smoothly from the opening unlidding motion (lifting the black blender lid off the pitcher and setting it flat on the island counter to the left of the motor base), have the character lift the pitcher clear of the motor base using coordinated two-hand control.\n   - **Pour 1 & Clean Stream Cutoff**: Position the pitcher spout above **Glass 1** and tilt smoothly so an orange-red smoothie stream pours from the spout lip into **Glass 1** until it reaches **approximately 60% full**, while **simultaneously lowering the smoothie liquid level inside the pitcher** to reflect real volume transfer. Tilt the pitcher back upright so the stream stops completely before translating over **Glass 2**.\n   - **Pour 2 & Rim-Drip Spill onto Serving Tray**: Position the spout above **Glass 2** and pour until **both glasses reach matching ~60% fill levels**, with the pitcher's remaining smoothie dropping further to a low residual heel near the pitcher bottom. As the pitcher rotates upright at the end of the second pour, release **an accidental residual smoothie drip from the spout onto the wooden serving tray surface beside Glass 2** (without tipping or penetrating either glass), forming a visible orange-red droplet puddle on the tray.\n3. **Pitcher Re-Seating, Cloth Wipe Cleanup & Lid Re-Capping (Coupled Recovery & Persistence)**:\n   - Return the depleted pitcher squarely onto the **blender motor base** (seated flush and stable without floating or clipping).\n   - Have the character pick up the **folded kitchen cloth** from the counter, **press it down onto the spilled smoothie drip on the wooden serving tray, and wipe across the wet spot**—causally removing the puddle from the tray surface while transferring a visible orange smoothie stain patch onto the cloth—then place the used cloth neatly back on the counter beside the tray.\n   - Pick up the **black blender lid** from the left counter, align it coaxially above the seated pitcher rim, and press it down until seated evenly on top of the pitcher. Keep both ~60%-filled glasses on the wiped tray, the reduced residual puree inside the capped pitcher, and the stained cloth beside the tray persistently in place through frame `540`.\n4. **Three-Shot Dynamic Tracking Insert & 180°-Axis Match-on-Action Continuity**:\n   - **Shot 1 (Opening Establishing Wide)**: Begin on the native `CAM 01 | Source framing` camera from frame 1 through the lid placement on the counter and the initial pitcher lift off the motor base.\n   - **Shot 2 (Dynamic Oblique Countertop Tracking Close-Up)**: Cut on action as the lifted pitcher approaches the serving tray into an **animated oblique over-counter close-up camera** (`~35°–55°` front-left angle above island height). Rather than locking a static camera, execute a **continuous lateral tracking push/glide (`>= 0.35 m` camera travel)** following the spout from Glass 1 across Glass 2 and down to the tray wipe—keeping the pitcher's falling internal liquid level, both rising glass liquid columns, the tray drip, and the cloth-to-tray wipe unobstructed in frame without clipping the character's head awkwardly or intersecting any mesh.\n   - **Shot 3 (180°-Axis Match-on-Action Return Wide)**: Match-cut cleanly on the lid re-capping (or cloth set-down) back to `CAM 01 | Source framing` while preserving consistent 180° screen-left/right direction through frame `540`, clearly presenting the capped blender on its base, both evenly filled smoothie glasses on the clean wooden tray, and the intact left-side kitchen props.\n\n## 3. Authorized Input References\n\n- [Editable Baseline Blender Scene](inputs/baseline.blend)\n- [Baseline Timing & Kitchen Preview Video](inputs/baseline.mp4)\n\n## 4. Time Limit & Deliverables\n\nComplete all work within **4 hours (240 minutes; 14,400 seconds)**. Deliver `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `30 fps`, `540 frames`, `18.0 s`), and `submission/scene_manifest.json` in full compliance with [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json).\n",
-  "prompt_md_zh": "# 厨房双杯体积守恒分倒果昔、壶嘴滴落擦拭与动态跟拍切镜组合编辑\n\n基于提供的可编辑厨房料理场景 [inputs/baseline.blend](inputs/baseline.blend)（结合 [inputs/baseline.mp4](inputs/baseline.mp4) 查看原片时序与视觉风格），将时间轴扩展至 **18.0 秒（`30 fps`，共 `540 帧`，分辨率 `1280 × 720`）**，完成右侧台面清场与木托盘双杯布设、壶内液位同步下降的双杯等量分倒、第二杯收壶壶嘴余液滴落木托盘、折叠抹布按压擦净托盘污渍及搅拌壶归位盖盖的三镜头动态切镜编辑。\n\n## 1. 原场景几何粒度与白模风格延续要求\n\n所有新增或修改的物体与流体网格，均须严格延续并对齐所给基准场景（[inputs/baseline.blend](inputs/baseline.blend) 与 [inputs/baseline.mp4](inputs/baseline.mp4)）原有的几何建模粒度与无贴图哑光素模配色风格：\n\n- **几何粒度一致**：新建交互道具须采用与原场景道具一致的多部件三维立体几何并具备真实功能中空结构——包括与原玻璃杯造型一致的第二只中空透明玻璃杯、带凸起围边的低矮矩形木质托盘、两只玻璃杯内独立的果昔液柱网格、折叠多层厨房布巾，以及滴落阶段出现在托盘表面的三维薄层果昔滴液网格。所有交互道具、液面网格与角色手部必须保持为独立可编辑的 Blender 对象层级（严禁与中岛台面合并为死网格）。\n- **无贴图哑光纯色一致**：复用或对齐 `inputs/baseline.blend` 原生纯色材质体系（如 `Clear moulded glass`、`Carrot puree`、`Pale butcher block`、`Stoneware` 及哑光布料纯色），不引入外部 UV 照片纹理贴图、法线贴图或复杂高光环境反射。\n- **非编辑区 100% 原样保持**：中岛左侧椭圆形白瓷果盘（含面包片、褶皱生菜叶与青苹果）、深绿玻璃瓶、左后方复古米白冰箱、红砖防溅墙、开放式储物架罐子及上方吊柜须完全保持原样。\n\n## 2. 组合编辑任务要求\n\n请检视 [inputs/baseline.blend](inputs/baseline.blend) 与 [inputs/baseline.mp4](inputs/baseline.mp4)，在 **`540 帧`（`30 fps`，`18.0 秒`）** 时间轴内完成以下四项耦合改造：\n\n1. **中岛右侧前景清场与新建托盘/双杯/抹布预置**：\n   - 从第 1 帧至第 540 帧全程完整移除中岛台面右前景的黑色砧板及其上方的三根胡萝卜（`Carrot | vegetable`、`.001`、`.002`）与右侧青苹果（`Produce | green apple.001`），但完整保留左侧果盘及其全部食材。\n   - **新建建模并从第 1 帧起预置以下道具**（原 `inputs/baseline.blend` 中只有单只玻璃杯，原本无木托盘、第二只玻璃杯与抹布）：\n     - **新建一只低矮带围边的哑光木质托盘**，底面与清理出的中岛右侧台面零间隙平齐贴合；\n     - **新建/复制第二只与原玻璃杯规格一致的透明玻璃杯（`Glass 2`）**，将原玻璃杯（`Glass 1`）与新建的 `Glass 2` 并排稳固摆放在木质托盘上方（两杯初始均为空杯，彼此留出清晰间距）；\n     - **新建一块折叠好的哑光亚麻厨房抹布**，平放在木质托盘右侧紧邻的中岛台面上，供后续擦拭滴渍使用。\n2. **体积守恒双杯等量分倒与收壶余液滴落（物体-流体-场景因果）**：\n   - **揭盖平放与双手协同提壶**：顺接开场双手揭开黑色搅拌壶盖并将其平放在电机底座左侧台面上的动作，角色双手协调将装有胡萝卜果昔的搅拌壶从底座平稳提起。\n   - **第一杯分倒与断流**：将壶嘴移至 **`Glass 1`** 正上方平稳倾倒，橙红色果昔液流严格自壶嘴边缘注入 `Glass 1` 直至杯内液位升至**约 `60%` 高度**，同时**搅拌壶内部的果昔液面必须同步显著下降**（体现真实体积守恒，严禁壶内液位静止不变）；随后将壶身回正使液流完全中断，再平移至第二杯。\n   - **第二杯等量分倒与壶嘴余液滴落托盘**：将壶嘴移至 **`Glass 2`** 上方倾倒，直至 **`Glass 1` 与 `Glass 2` 达到基本一致的约 `60%` 液位高度**，同时搅拌壶内剩余果昔进一步下降至壶底浅层余量。在第二杯倒完、壶身回正收起的瞬间，**壶嘴边缘滑落一滴残余果昔滴落在 `Glass 2` 旁侧的木质托盘表面**（两只玻璃杯保持稳固不倾倒、不穿模），在托盘上形成一处清晰可见的橙红色果昔滴渍。\n3. **搅拌壶归位、抹布按压擦净托盘与重新盖盖（协同恢复与状态持久化）**：\n   - 将仅剩壶底余液的搅拌壶平稳放回**搅拌机电机底座**卡口（严丝合缝贴合，零悬空、零穿模）。\n   - 角色拿起台面上的**折叠厨房抹布**，**真实按压并擦过木质托盘上的果昔滴渍区域**——使托盘表面的橙红滴渍在擦拭接触后被彻底清除，同时在抹布接触面上留下橙色擦拭染渍；随后将用过的抹布整齐放回托盘旁侧台面。\n   - 拿起左侧台面上的**黑色搅拌壶盖**，对准底座上的搅拌壶口平稳按压盖严。直至第 `540 帧` 结束时，干净木托盘上的两杯等量果昔、盖好盖且仅剩底层余液的搅拌壶以及托盘旁带染渍的抹布均须持久保持在位。\n4. **三镜头动态侧向跟拍特写与 180° 轴线动作顺接（Match-on-Action）**：\n   - **第一镜（开场全景建立镜头）**：从第 1 帧起保留原生机位 `CAM 01 | Source framing`，完整呈现揭开壶盖放上台面及从底座提起搅拌壶的起始动作。\n   - **第二镜（台面斜向动态跟拍特写）**：在提壶移向托盘的动作中段**顺接硬切**至新建的**台面斜向近景动态相机**（位于中岛前左上方约 `35°–55°` 斜角）。**严禁使用死锁静止机位**：相机须执行一段**平滑连续的侧向跟拍与微推重构图（相机三维移动轨迹 `>= 0.35 m`）**，依次跟随壶嘴从 `Glass 1` 过渡至 `Glass 2` 及托盘擦拭区，全程无遮挡展现壶内液位下降、双杯液柱上升、壶嘴余液滴落托盘及抹布擦净滴渍的完整因果过程，且不切掉角色头部关键构图或穿透任何道具网格。\n   - **第三镜（180° 轴线顺接切回全景收尾）**：在擦拭完成、伸手取盖压回搅拌壶口（或放回抹布收尾）的动作节点，遵循 **180° 空间轴线法则动作顺接硬切** 回到原生 `CAM 01 | Source framing` 直至第 `540 帧`，清晰展示归位盖严的搅拌机、干净木托盘上液位齐平的两杯果昔以及完好无损的左侧果盘与厨房背景。\n\n## 3. 授权输入文件\n\n- [可编辑基准 Blender 场景 (inputs/baseline.blend)](inputs/baseline.blend)\n- [基准时序与厨房预览视频 (inputs/baseline.mp4)](inputs/baseline.mp4)\n\n## 4. 时限与交付物\n\n在 **4 小时（240 分钟；14,400 秒）** 内完成全部编辑、渲染与校验，严格按 [PROTOCOL.md](PROTOCOL.md)、[SCENE_MANIFEST.md](SCENE_MANIFEST.md) 与 [CASE.json](CASE.json) 交付 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`30 fps`，`540 帧`，`18.0 秒`）及 `submission/scene_manifest.json`。\n",
-  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric/BVH probes, camera-frustum checks, and event-window video slicing during evaluation, write `submission/scene_manifest.json` adhering strictly to the fixed top-level structure and semantic keys below.\n\n## 1. Schema Template\n\nReplace `\"<blender_object_name>\"` strings and `0` integer frame placeholders with the **exact Blender object/camera names** and **exact 1-based integer frame indices (`1..540`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_056_edit\",\n  \"entities\": {\n    \"chef_actor\": {\n      \"object_names\": [\"<character_mesh_or_armature_names>\"]\n    },\n    \"chef_pouring_hand\": {\n      \"object_names\": [\"<hand_mesh_gripping_pitcher_handle>\"]\n    },\n    \"chef_wiping_hand\": {\n      \"object_names\": [\"<hand_mesh_holding_cloth_and_capping_lid>\"]\n    },\n    \"island_counter\": {\n      \"object_names\": [\"Maple island top\"]\n    },\n    \"blender_motor_base\": {\n      \"object_names\": [\"<blender_motor_base_mesh_names>\"]\n    },\n    \"blender_pitcher\": {\n      \"object_names\": [\"<pitcher_vessel_mesh_names>\"]\n    },\n    \"pitcher_liquid\": {\n      \"object_names\": [\"<pitcher_internal_smoothie_mesh_names>\"]\n    },\n    \"blender_lid\": {\n      \"object_names\": [\"<blender_lid_mesh_names>\"]\n    },\n    \"serving_tray\": {\n      \"object_names\": [\"<wooden_serving_tray_mesh_names>\"]\n    },\n    \"glass_1\": {\n      \"object_names\": [\"<first_tumbler_glass_mesh_names>\"]\n    },\n    \"glass_1_liquid\": {\n      \"object_names\": [\"<first_glass_smoothie_column_mesh_names>\"]\n    },\n    \"glass_2\": {\n      \"object_names\": [\"<second_tumbler_glass_mesh_names>\"]\n    },\n    \"glass_2_liquid\": {\n      \"object_names\": [\"<second_glass_smoothie_column_mesh_names>\"]\n    },\n    \"tray_drip_puddle\": {\n      \"object_names\": [\"<spilled_smoothie_drip_mesh_on_tray>\"]\n    },\n    \"kitchen_cloth\": {\n      \"object_names\": [\"<folded_kitchen_cloth_mesh_names>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_wide_unlidding\": {\n      \"camera_object\": \"CAM 01 | Source framing\",\n      \"start_frame\": 1,\n      \"end_frame\": 0\n    },\n    \"shot_2_tracking_pour_and_wipe\": {\n      \"camera_object\": \"<new_animated_tracking_camera_name>\",\n      \"start_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"shot_3_wide_recap_finale\": {\n      \"camera_object\": \"CAM 01 | Source framing\",\n      \"start_frame\": 0,\n      \"end_frame\": 540\n    }\n  },\n  \"events\": {\n    \"pour_first_glass\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pour_second_glass_and_drip\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tray_cloth_wipe_cleanup\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pitcher_reseat_and_lid_cap\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Field Rules\n\n1. **`entities`**: Every listed semantic key must resolve to one or more existing `MESH` (or parent `ARMATURE` owning mesh children) objects inside `submission/scene.blend`. All vessels, internal liquid meshes, tray, cloth, lid, and countertop must remain decoupled, unmerged objects.\n2. **`shots`**: The three shot intervals must partition frames `1..540` contiguously (`shot_1.end_frame + 1 == shot_2.start_frame` and `shot_2.end_frame + 1 == shot_3.start_frame`), matching the active camera switches rendered into `submission/output.mp4`.\n3. **`events`**:\n   - `pour_first_glass`: interval of pouring into `glass_1`, with `contact_frame` at a mid-pour frame while `chef_pouring_hand` grips `blender_pitcher` and smoothie enters `glass_1`.\n   - `pour_second_glass_and_drip`: interval covering the pour into `glass_2` and the resulting spout drip landing on `serving_tray` (`contact_frame` when `tray_drip_puddle` lands on `serving_tray`).\n   - `tray_cloth_wipe_cleanup`: interval where `chef_wiping_hand` holds `kitchen_cloth` and wipes across `serving_tray` (`contact_frame` at active cloth-to-tray wiping contact).\n   - `pitcher_reseat_and_lid_cap`: interval where `blender_pitcher` is seated back onto `blender_motor_base` and `blender_lid` is pressed flush onto `blender_pitcher` (`contact_frame` when `blender_lid` seats on the pitcher rim).\n",
-  "manifest_md_zh": "# 场景结构化绑定清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何/BVH 碰撞检测、视锥构图投影及事件窗口视频切片评测，请在交付时生成 `submission/scene_manifest.json`，严格遵循下方固定的顶层结构与语义键名。\n\n## 1. JSON 结构模板\n\n请将模板中的 `\"<blender_object_name>\"` 字符串占位符与 `0` 帧号占位符替换为你最终保存的 `submission/scene.blend` 中的**真实 Blender 对象/相机名称**及**真实整数帧号（`1..540`）**：\n\n```json\n{\n  \"task_id\": \"4d_056_edit\",\n  \"entities\": {\n    \"chef_actor\": {\n      \"object_names\": [\"<角色网格或骨架对象名>\"]\n    },\n    \"chef_pouring_hand\": {\n      \"object_names\": [\"<抓握搅拌壶手柄倾倒果昔的手部网格名>\"]\n    },\n    \"chef_wiping_hand\": {\n      \"object_names\": [\"<执拿抹布擦拭托盘及盖回壶盖的手部网格名>\"]\n    },\n    \"island_counter\": {\n      \"object_names\": [\"Maple island top\"]\n    },\n    \"blender_motor_base\": {\n      \"object_names\": [\"<搅拌机电机底座网格名列表>\"]\n    },\n    \"blender_pitcher\": {\n      \"object_names\": [\"<搅拌壶杯体网格名列表>\"]\n    },\n    \"pitcher_liquid\": {\n      \"object_names\": [\"<搅拌壶内部果昔流体/液柱网格名列表>\"]\n    },\n    \"blender_lid\": {\n      \"object_names\": [\"<黑色搅拌壶盖网格名列表>\"]\n    },\n    \"serving_tray\": {\n      \"object_names\": [\"<新建木质托盘网格名列表>\"]\n    },\n    \"glass_1\": {\n      \"object_names\": [\"<第一只透明玻璃杯网格名列表>\"]\n    },\n    \"glass_1_liquid\": {\n      \"object_names\": [\"<第一只玻璃杯内果昔液柱网格名列表>\"]\n    },\n    \"glass_2\": {\n      \"object_names\": [\"<新建第二只透明玻璃杯网格名列表>\"]\n    },\n    \"glass_2_liquid\": {\n      \"object_names\": [\"<第二只玻璃杯内果昔液柱网格名列表>\"]\n    },\n    \"tray_drip_puddle\": {\n      \"object_names\": [\"<滴落在木托盘表面的果昔滴渍网格名列表>\"]\n    },\n    \"kitchen_cloth\": {\n      \"object_names\": [\"<折叠厨房抹布网格名列表>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_wide_unlidding\": {\n      \"camera_object\": \"CAM 01 | Source framing\",\n      \"start_frame\": 1,\n      \"end_frame\": 0\n    },\n    \"shot_2_tracking_pour_and_wipe\": {\n      \"camera_object\": \"<新建台面动态跟拍特写相机对象名>\",\n      \"start_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"shot_3_wide_recap_finale\": {\n      \"camera_object\": \"CAM 01 | Source framing\",\n      \"start_frame\": 0,\n      \"end_frame\": 540\n    }\n  },\n  \"events\": {\n    \"pour_first_glass\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pour_second_glass_and_drip\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tray_cloth_wipe_cleanup\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pitcher_reseat_and_lid_cap\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 字段填写规则\n\n1. **`entities`（场景实体绑定）**：每个固定键名下的 `object_names` 必须对应 `submission/scene.blend` 中真实存在的可渲染 `MESH`（或下挂网格子对象的 `ARMATURE`）。所有容器、杯内/壶内独立液柱网格、木托盘、抹布、壶盖与台面必须保持独立解耦，不得合并为单一静态网格。\n2. **`shots`（分镜机位区间）**：三段镜头须连续无缝覆盖第 `1..540` 帧（即 `shot_1.end_frame + 1 == shot_2.start_frame` 且 `shot_2.end_frame + 1 == shot_3.start_frame`），并与实际渲染导出 `submission/output.mp4` 的机位切换完全一致。\n3. **`events`（关键因果事件帧窗）**：\n   - `pour_first_glass`：向 `glass_1` 倾倒果昔的起止帧区间，`contact_frame` 填写倾倒中段 `chef_pouring_hand` 稳握 `blender_pitcher` 且液流注入第一杯的代表帧。\n   - `pour_second_glass_and_drip`：向 `glass_2` 倾倒并在收壶瞬间有余液滴落至 `serving_tray` 的起止帧区间，`contact_frame` 填写滴液落到木托盘表面的帧号。\n   - `tray_cloth_wipe_cleanup`：`chef_wiping_hand` 手持 `kitchen_cloth` 按压擦拭 `serving_tray` 清除滴渍的起止帧区间，`contact_frame` 填写抹布紧贴托盘表面擦拭的接触帧。\n   - `pitcher_reseat_and_lid_cap`：搅拌壶放回 `blender_motor_base` 且将 `blender_lid` 重新盖严在壶口上的起止帧区间，`contact_frame` 填写壶盖压合到位帧。\n",
-  "protocol_md_en": "# 4D Scene Editing & Submission Protocol\n\nAll relative paths refer to this task directory. Authorized input assets and their SHA-256 checksums are recorded in `CASE.json`. Keep every file under `inputs/` unmodified.\n\n## 1. Blender Environment & Reproducibility\n\nOpen, edit, animate, and save the scene using **Blender 4.5 LTS**. The submitted `.blend` project must reopen cleanly offline and render without missing external assets or network dependencies.\n\n## 2. Required Deliverables\n\nWrite all deliverables into `submission/`:\n\n- `submission/scene.blend`: Editable Blender 4.5 LTS scene containing all geometric edits, vessel/fluid animations, character motions, camera cuts, and full timeline (`frames 1–540` at `30 fps`).\n- `submission/output.mp4`: Full video rendered directly from `submission/scene.blend` (`1280 × 720`, constant `30 fps`, `540 frames`, `18.0 s`).\n- `submission/scene_manifest.json`: Machine-readable scene binding manifest adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Baseline Granularity & Style Preservation\n\n- **Match Baseline Granularity & Untextured Shading**: Every newly added or modified object must match the geometric modeling granularity and untextured matte flat-color shading of `inputs/baseline.blend` and `inputs/baseline.mp4` (using clean multi-part 3D geometry with true hollow vessels/liquid columns and uniform solid `Base Color` shaders, with zero external UV photo textures or glossy PBR environment maps).\n- **Preserve All Non-Edited Elements**: Except for objects explicitly targeted for removal or modification in [PROMPT.md](PROMPT.md), keep 100% of the architectural cabinetry, refrigerator, left fruit platter produce, lighting, materials, and unedited props from `inputs/baseline.blend` intact.\n\n## 4. Physical Plausibility, Volume Conservation & Framing\n\n- **Contact & Non-Penetration**: Resting vessels, tray, and cloth must sit flush on supporting surfaces (zero floating), hand grasps and cloth wipes must maintain true surface contact (zero air triggers), and meshes must avoid volumetric interpenetration.\n- **Volume Conservation & Causal Persistence**: Liquid volume poured into the two glasses must correspond to a genuine drop in the pitcher's internal smoothie level; the tray drip must appear only upon spout tilt-back and disappear only when wiped by the cloth, with all end states persisting through frame `540`.\n- **Time Limit**: Complete editing, rendering, and verification within **4 hours (240 minutes; 14,400 seconds)**.\n",
-  "protocol_md_zh": "# 4D 场景编辑与提交协议\n\n所有路径均相对于本题目目录，授权输入文件及其 SHA-256 校验和记录于 `CASE.json`，请保持 `inputs/` 下所有输入文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n使用 **Blender 4.5 LTS** 打开、编辑、制作动画并保存场景。所有交付的 `.blend` 工程须支持离线无报错重开与直接渲染，不依赖外部缺失文件或联网资源。\n\n## 2. 标准交付物\n\n所有交付文件统一写入 `submission/` 目录：\n\n- `submission/scene.blend`：包含完整三维几何修改、容器与液位动画、角色动作、多机位切镜及完整帧范围（`30 fps` 下第 `1–540` 帧）的可编辑 Blender 4.5 LTS 场景工程。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 实际完整渲染导出的视频（`1280 × 720`，恒定 `30 fps`，共 `540 帧`，时长 `18.0 s`）。\n- `submission/scene_manifest.json`：严格遵循独立规范文档 [SCENE_MANIFEST.md](SCENE_MANIFEST.md) 的场景结构化绑定清单。\n\n## 3. 原场景粒度延续与非编辑区保护\n\n- **延续原白模几何粒度与着色风格**：所有新建或修改对象均须延续 `inputs/baseline.blend` 与 `inputs/baseline.mp4` 原有的几何建模粒度与无贴图哑光纯色着色（具备真实中空容器结构与独立液柱的多部件三维几何 + 均匀纯色材质，严禁引入外部 UV 照片纹理贴图、法线贴图或高光环境贴图）。\n- **全场景非编辑要素守恒**：除 [PROMPT.md](PROMPT.md) 明确要求移除或改造的右侧前景物品外，100% 保留 `inputs/baseline.blend` 原有的左侧白瓷果盘及食材、深绿酒瓶、复古冰箱、橱柜、红砖防溅墙与灯光材质。\n\n## 4. 物理合理性、体积守恒与因果状态持久化\n\n- **接触精度与零穿模**：静置器皿、木托盘与抹布须稳固贴合支撑面（零悬空），抓握提壶与抹布擦拭期间须保持真实表面接触（零隔空擦拭），全片无实质网格互穿。\n- **流体体积守恒与因果持久化**：注入两只玻璃杯的果昔体积须与搅拌壶内液面下降相对应；托盘滴渍仅在第二杯收壶瞬间产生，并仅在抹布按压擦过时被清除，所有最终状态持续保持至第 `540 帧`。\n- **时间限制**：在 **4 小时（240 分钟；14,400 秒）** 内完成编辑、渲染与自检交付。\n",
-  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_056_edit\",\n  \"original_task_id\": \"4d_050_edit\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"editing\",\n  \"subtype\": \"scene_edit\",\n  \"modality\": \"blender_scene\",\n  \"title\": \"Volume-Conserved Dual Smoothie Pour, Spout Drip Wipe, and Tracking Insert in Kitchen\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/baseline.blend\",\n      \"role\": \"editable_baseline_scene\",\n      \"bytes\": 646022,\n      \"sha256\": \"176af58b3a3a36a48b5685ab3dd95fd22a83f4cb3b35946646580e542d480f3e\"\n    },\n    {\n      \"path\": \"inputs/baseline.mp4\",\n      \"role\": \"baseline_preview\",\n      \"bytes\": 3414036,\n      \"sha256\": \"06cc5857454f66062874b0f224d65ac757a23075765964ff9d49252fc2ce5d07\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 30,\n    \"frames\": 540,\n    \"duration_seconds\": 18.0,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blend_entrypoint\": \"inputs/baseline.blend\",\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.1,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"kitchen_food\",\n    \"spatial_complexity\": \"single_zone\",\n    \"capabilities\": [\n      \"precision_3d_editing\",\n      \"volume_conserved_multi_pour\",\n      \"object_scene_drip_and_cloth_wipe_causality\",\n      \"dynamic_tracking_camera_and_match_cuts\",\n      \"persistent_world_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 2,\n      \"edit_or_interaction_count\": 4,\n      \"shot_count\": 3,\n      \"duration_seconds\": 18.0,\n      \"frames\": 540,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 98\n}\n",
+  "prompt_md_en": "# Volume-Conserved Dual Smoothie Pour, Spout Drip Wipe, and Tracking Insert in Kitchen\n\nEdit the supplied kitchen animation in [inputs/baseline.blend](inputs/baseline.blend) (using [inputs/baseline.mp4](inputs/baseline.mp4) to inspect baseline timing and visual style) and extend the sequence to **28.0 seconds (`840 frames` at `30 fps`, `1280 × 720`)** so the character performs a volume-conserved two-glass smoothie pour on a newly added wooden serving tray, accidentally drips smoothie onto the tray when finishing the second pour, wipes the drip clean with a newly added folded kitchen cloth, and re-seats and re-caps the blender pitcher across a three-shot dynamic camera edit.\n\n## 1. Baseline Granularity & Style Consistency\n\nAll newly modeled or modified elements must strictly follow the geometric modeling granularity and untextured matte flat-color style of the provided baseline scene ([inputs/baseline.blend](inputs/baseline.blend) and [inputs/baseline.mp4](inputs/baseline.mp4)):\n\n- **Consistent Geometric Granularity**: Model newly introduced interactive props with clean multi-part three-dimensional geometry and true functional cavities matching the baseline kitchen assets—specifically, a second hollow clear tumbler glass matching the existing tumbler, a low-profile rectangular wooden serving tray with raised rim edges, independent internal liquid-column meshes inside both glasses, a folded multi-layer kitchen cloth, and a thin three-dimensional smoothie drip mesh on the tray surface during the spill window. Keep all interactive props, liquid meshes, and character forearm/wrist-hand meshes as separate, hierarchically editable Blender objects (never merged into static countertop geometry).\n- **Untextured Matte Flat Shading**: Reuse or align with the native solid-color materials in `inputs/baseline.blend` (such as `Clear moulded glass`, `Carrot puree`, `Pale butcher block`, `Stoneware`, and matte fabric tones) without introducing external UV photo textures, normal maps, or glossy PBR environment maps.\n- **Non-Edited Scene Preservation**: Keep the left oval fruit platter (`Porcelain fruit platter` with bread slices, ruffled lettuce leaves, and `Produce | green apple`), `Dark bottle`, the retro ivory refrigerator, the brick backsplash, the open pantry shelf canisters, and upper cabinets 100% intact.\n\n## 2. Compositional Editing Requirements\n\nInspect [inputs/baseline.blend](inputs/baseline.blend) and [inputs/baseline.mp4](inputs/baseline.mp4) and execute all four coupled edits across an **`840`-frame (`28.0 s` at `30 fps`)** timeline:\n\n1. **Right-Counter Workspace Clearing & Newly Modeled Serving Props**:\n   - From frame 1 through frame 840, completely remove the right-foreground `Black ceramic hob` panel together with the three loose carrots (`Carrot | vegetable`, `Carrot | vegetable.001`, `Carrot | vegetable.002`) and the right-side green apple (`Produce | green apple.001`) from the right side of `Maple island top`, leaving the left fruit platter and its produce untouched.\n   - **Newly model and pre-place** the following items on the cleared right-counter area within the character's natural arm reach from frame 1 onward (none of the wooden tray, second glass, or folded cloth exist in `inputs/baseline.blend`):\n     - A **newly modeled matte wooden serving tray** resting flush on `Maple island top`;\n     - A **newly added second clear tumbler glass (`Glass 2`)** matching the baseline tumbler (`Glass 1`), with **both empty glasses (`Glass 1` and `Glass 2`) positioned upright side-by-side on top of the wooden serving tray** with a clear gap between them;\n     - A **newly modeled folded matte linen kitchen cloth** resting flat on `Maple island top` immediately beside the wooden serving tray.\n2. **Volume-Conserved Dual Smoothie Pour & Accidental Spout Drip (Object-Fluid-Scene Causality)**:\n   - **Lid Removal & Two-Hand Pitcher Lift**: Preserving the natural pacing of the opening unlidding motion (lifting the black blender lid off the pitcher and setting it flat on the island counter to the left of the motor base) and two-hand pitcher lift off the motor base, guide the lifted pitcher smoothly toward the wooden serving tray.\n   - **Pour 1 & Clean Stream Cutoff**: Position the pitcher spout above **Glass 1** and tilt smoothly so an orange-red smoothie stream pours from the spout lip into **Glass 1** until it is **roughly half to three-quarters full without overflowing**, while **simultaneously lowering the smoothie liquid level inside the clear pitcher** to reflect real volume transfer. Tilt the pitcher back upright so the stream stops completely before moving across to **Glass 2**.\n   - **Pour 2 & Rim-Drip Spill onto Serving Tray**: Position the spout above **Glass 2** and pour until **both glasses reach visually matching fill levels** without overflowing, while the pitcher's remaining smoothie drops further to a low residual layer near the pitcher bottom. As the pitcher rotates upright at the end of the second pour, release **an accidental residual smoothie drip from the spout onto the wooden serving tray surface beside Glass 2** (without tipping or penetrating either glass), forming a visible orange-red droplet puddle on the tray.\n3. **Pitcher Re-Seating, Cloth Wipe Cleanup & Lid Re-Capping (Coupled Recovery & Persistence)**:\n   - Return the depleted pitcher squarely onto the **blender motor base** (seated flush and stable without floating or clipping).\n   - Have the character pick up the **newly modeled folded kitchen cloth** from the counter, **press it down onto the spilled smoothie drip on the wooden serving tray, and wipe across the wet spot**—causally removing the puddle from the tray surface while leaving a visible orange smoothie stain patch on the cloth—then place the used cloth neatly back on the counter beside the tray.\n   - Pick up the **black blender lid** from the left counter, align it coaxially above the seated pitcher rim, and press it down until seated evenly on top of the pitcher. Keep both evenly filled glasses on the wiped tray, the reduced residual puree inside the capped pitcher, and the stained cloth beside the tray persistently in place through frame `840`.\n4. **Three-Shot Dynamic Tracking Insert & 180°-Axis Match-on-Action Continuity**:\n   - **Shot 1 (Opening Establishing Wide)**: Begin on the native `CAM 01 | Source framing` camera from frame 1 through the lid placement on the counter and the initial pitcher lift off the motor base.\n   - **Shot 2 (Dynamic Oblique Countertop Tracking Close-Up)**: Cut on action as the lifted pitcher approaches the serving tray into an **animated oblique over-counter close-up camera** (`~35°–55°` front-left angle above island height). Rather than locking a static camera, execute a **continuous lateral tracking glide (`>= 0.35 m` camera travel)** following the spout across Glass 1, Glass 2, and the tray wipe—keeping the pitcher's falling internal liquid level, both rising glass liquid columns, the tray drip, and the cloth-to-tray wipe unobstructed in frame without clipping the character's head awkwardly or intersecting any mesh.\n   - **Shot 3 (180°-Axis Match-on-Action Return Wide)**: Match-cut cleanly on the lid re-capping (or cloth set-down) back to `CAM 01 | Source framing` while preserving consistent 180° screen-left/right direction through frame `840`, clearly presenting the capped blender on its base, both evenly filled smoothie glasses on the clean wooden tray, and the intact left-side kitchen props.\n\n## 3. Authorized Input References\n\n- [Editable Baseline Blender Scene](inputs/baseline.blend)\n- [Baseline Timing & Kitchen Preview Video](inputs/baseline.mp4)\n\n## 4. Time Limit & Deliverables\n\nComplete all work within **4 hours (240 minutes; 14,400 seconds)**. Deliver `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `30 fps`, `840 frames`, `28.0 s`), and `submission/scene_manifest.json` in full compliance with [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json).\n",
+  "prompt_md_zh": "# 厨房双杯体积守恒分倒果昔、壶嘴滴落擦拭与动态跟拍切镜组合编辑\n\n基于提供的可编辑厨房料理场景 [inputs/baseline.blend](inputs/baseline.blend)（结合 [inputs/baseline.mp4](inputs/baseline.mp4) 查看原片时序与视觉风格），将时间轴自然延展至 **28.0 秒（`30 fps`，共 `840 帧`，分辨率 `1280 × 720`）**，完成右侧台面清场与新建木托盘/双杯/折叠抹布布设、壶内液位同步下降的双杯等量分倒、第二杯收壶壶嘴余液滴落木托盘、抹布按压擦净托盘污渍及搅拌壶归位盖盖的三镜头动态切镜编辑。\n\n## 1. 原场景几何粒度与白模风格延续要求\n\n所有新增或修改的物体与流体网格，均须严格延续并对齐所给基准场景（[inputs/baseline.blend](inputs/baseline.blend) 与 [inputs/baseline.mp4](inputs/baseline.mp4)）原有的几何建模粒度与无贴图哑光素模配色风格：\n\n- **几何粒度一致**：新建交互道具须采用与原场景道具一致的多部件三维立体几何并具备真实功能中空结构——包括与原玻璃杯造型一致的第二只中空透明玻璃杯、带凸起围边的低矮矩形木质托盘、两只玻璃杯内独立的果昔液柱网格、折叠多层厨房抹布，以及滴落阶段出现在托盘表面的三维薄层果昔滴液网格。所有交互道具、液面网格与角色前臂/腕手部网格必须保持为独立可编辑的 Blender 对象层级（严禁与中岛台面合并为死网格）。\n- **无贴图哑光纯色一致**：复用或对齐 `inputs/baseline.blend` 原生纯色材质体系（如 `Clear moulded glass`、`Carrot puree`、`Pale butcher block`、`Stoneware` 及哑光布料纯色），不引入外部 UV 照片纹理贴图、法线贴图或复杂高光环境反射。\n- **非编辑区 100% 原样保持**：中岛左侧椭圆形白瓷果盘（`Porcelain fruit platter` 及其上的面包片、褶皱生菜叶与青苹果 `Produce | green apple`）、深绿玻璃瓶（`Dark bottle`）、左后方复古米白冰箱、红砖防溅墙、开放式储物架罐子及上方吊柜须完全保持原样。\n\n## 2. 组合编辑任务要求\n\n请检视 [inputs/baseline.blend](inputs/baseline.blend) 与 [inputs/baseline.mp4](inputs/baseline.mp4)，在 **`840 帧`（`30 fps`，`28.0 秒`）** 充裕自然的时间轴内完成以下四项耦合改造：\n\n1. **中岛右侧台面清场与新建托盘/双杯/抹布预置**：\n   - 从第 1 帧至第 840 帧全程完整移除中岛台面（`Maple island top`）右前景的黑色陶瓷炉面板（`Black ceramic hob`）以及三根散放胡萝卜（`Carrot | vegetable`、`Carrot | vegetable.001`、`Carrot | vegetable.002`）与右侧青苹果（`Produce | green apple.001`），完整保留左侧果盘及其全部食材。\n   - **新建建模并从第 1 帧起在清理出的右侧台面（角色自然手臂可及范围内）预置以下道具**（原 `inputs/baseline.blend` 中原本无木托盘、第二只玻璃杯与抹布）：\n     - **新建一只低矮带围边的哑光木质托盘**，底面与 `Maple island top` 台面零间隙平齐贴合；\n     - **新建/复制第二只与原玻璃杯规格一致的透明玻璃杯（`Glass 2`）**，将原玻璃杯（`Glass 1`）与新建的 `Glass 2` 并排稳固摆放在木质托盘上方（两杯初始均为空杯，彼此留出清晰间距）；\n     - **新建一块折叠好的哑光亚麻厨房抹布**，平放在木质托盘旁侧紧邻的中岛台面上，供后续擦拭滴渍使用。\n2. **体积守恒双杯等量分倒与收壶余液滴落（物体-流体-场景因果）**：\n   - **揭盖平放与双手协同提壶**：保留原片自然节奏的开场动作（双手揭开黑色搅拌壶盖将其平放在电机底座左侧台面，随后双手协调将装有胡萝卜果昔的搅拌壶从底座平稳提起），自然移向木质托盘上方。\n   - **第一杯分倒与回正断流**：将壶嘴移至 **`Glass 1`** 正上方平稳倾倒，橙红色果昔液流严格自壶嘴边缘注入 `Glass 1` 直至杯内达到**半杯至大半杯之间（不溢出杯口）**，同时**透明搅拌壶内部的果昔液面必须同步明显下降**（体现真实体积转移）；随后将壶身回正使液流完全中断，再平移至第二杯。\n   - **第二杯等量分倒与壶嘴余液滴落托盘**：将壶嘴移至 **`Glass 2`** 上方倾倒，直至 **`Glass 1` 与 `Glass 2` 达到肉眼一致的大致齐平液位**（不溢出杯口），同时搅拌壶内剩余果昔进一步下降至壶底浅层余量。在第二杯倒完、壶身回正收起的瞬间，**壶嘴边缘滑落一滴残余果昔滴落在 `Glass 2` 旁侧的木质托盘表面**（两只玻璃杯保持稳固不倾倒、不穿模），在托盘上形成一处清晰可见的橙红色果昔滴渍。\n3. **搅拌壶归位、抹布按压擦净托盘与重新盖盖（协同恢复与状态持久化）**：\n   - 将仅剩壶底余液的搅拌壶平稳放回**搅拌机电机底座**卡口（严丝合缝贴合，零悬空、零穿模）。\n   - 角色拿起台面上的**新建折叠厨房抹布**，**真实按压并擦过木质托盘上的果昔滴渍区域**——使托盘表面的橙红滴渍在擦拭接触后被彻底清除，同时在抹布接触面上留下可见的橙色擦拭染渍；随后将用过的抹布整齐放回托盘旁侧台面。\n   - 拿起左侧台面上的**黑色搅拌壶盖**，对准底座上的搅拌壶口平稳按压盖严。直至第 `840 帧` 结束时，干净木托盘上液位齐平的两杯果昔、盖好盖且仅剩底层余液的搅拌壶以及托盘旁带染渍的抹布均须持久保持在位。\n4. **三镜头动态侧向跟拍特写与 180° 轴线动作顺接（Match-on-Action）**：\n   - **第一镜（开场全景建立镜头）**：从第 1 帧起保留原生机位 `CAM 01 | Source framing`，完整呈现揭开壶盖放上台面及从底座提起搅拌壶的起始动作。\n   - **第二镜（台面斜向动态跟拍特写）**：在提壶移向托盘的动作中段**顺接硬切**至新建的**台面斜向近景动态相机**（位于中岛前左上方约 `35°–55°` 斜角）。**严禁使用死锁静止机位**：相机须执行一段**平滑连续的侧向跟拍（相机三维移动轨迹 `>= 0.35 m`）**，依次跟随壶嘴从 `Glass 1` 过渡至 `Glass 2` 及托盘擦拭区，全程无遮挡展现壶内液位下降、双杯液柱上升、壶嘴余液滴落托盘及抹布擦净滴渍的完整因果过程，且不切掉角色头部关键构图或穿透任何道具网格。\n   - **第三镜（180° 轴线顺接切回全景收尾）**：在擦拭完成、伸手取盖压回搅拌壶口（或放回抹布收尾）的动作节点，遵循 **180° 空间轴线法则动作顺接硬切** 回到原生 `CAM 01 | Source framing` 直至第 `840 帧`，清晰展示归位盖严的搅拌机、干净木托盘上液位齐平的两杯果昔以及完好无损的左侧果盘与厨房背景。\n\n## 3. 授权输入文件\n\n- [可编辑基准 Blender 场景 (inputs/baseline.blend)](inputs/baseline.blend)\n- [基准时序与厨房预览视频 (inputs/baseline.mp4)](inputs/baseline.mp4)\n\n## 4. 时限与交付物\n\n在 **4 小时（240 分钟；14,400 秒）** 内完成全部编辑、渲染与校验，严格按 [PROTOCOL.md](PROTOCOL.md)、[SCENE_MANIFEST.md](SCENE_MANIFEST.md) 与 [CASE.json](CASE.json) 交付 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`30 fps`，`840 帧`，`28.0 秒`）及 `submission/scene_manifest.json`。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric/BVH probes, camera-frustum checks, and event-window video slicing during evaluation, write `submission/scene_manifest.json` adhering strictly to the fixed top-level structure and semantic keys below.\n\n## 1. Schema Template\n\nReplace `\"<blender_object_name>\"` strings and `0` integer frame placeholders with the **exact Blender object/camera names** and **exact 1-based integer frame indices (`1..840`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_056_edit\",\n  \"entities\": {\n    \"chef_actor\": {\n      \"object_names\": [\"<character_mesh_or_armature_names>\"]\n    },\n    \"chef_pouring_hand\": {\n      \"object_names\": [\"<forearm_wrist_or_hand_mesh_gripping_pitcher>\"]\n    },\n    \"chef_wiping_hand\": {\n      \"object_names\": [\"<forearm_wrist_or_hand_mesh_wiping_and_capping>\"]\n    },\n    \"island_counter\": {\n      \"object_names\": [\"Maple island top\"]\n    },\n    \"blender_motor_base\": {\n      \"object_names\": [\"<blender_motor_base_mesh_names>\"]\n    },\n    \"blender_pitcher\": {\n      \"object_names\": [\"<pitcher_vessel_mesh_names>\"]\n    },\n    \"pitcher_liquid\": {\n      \"object_names\": [\"<pitcher_internal_smoothie_mesh_names>\"]\n    },\n    \"blender_lid\": {\n      \"object_names\": [\"<blender_lid_mesh_names>\"]\n    },\n    \"serving_tray\": {\n      \"object_names\": [\"<wooden_serving_tray_mesh_names>\"]\n    },\n    \"glass_1\": {\n      \"object_names\": [\"<first_tumbler_glass_mesh_names>\"]\n    },\n    \"glass_1_liquid\": {\n      \"object_names\": [\"<first_glass_smoothie_column_mesh_names>\"]\n    },\n    \"glass_2\": {\n      \"object_names\": [\"<second_tumbler_glass_mesh_names>\"]\n    },\n    \"glass_2_liquid\": {\n      \"object_names\": [\"<second_glass_smoothie_column_mesh_names>\"]\n    },\n    \"tray_drip_puddle\": {\n      \"object_names\": [\"<spilled_smoothie_drip_mesh_on_tray>\"]\n    },\n    \"kitchen_cloth\": {\n      \"object_names\": [\"<folded_kitchen_cloth_mesh_names>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_wide_unlidding\": {\n      \"camera_object\": \"CAM 01 | Source framing\",\n      \"start_frame\": 1,\n      \"end_frame\": 0\n    },\n    \"shot_2_tracking_pour_and_wipe\": {\n      \"camera_object\": \"<new_animated_tracking_camera_name>\",\n      \"start_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"shot_3_wide_recap_finale\": {\n      \"camera_object\": \"CAM 01 | Source framing\",\n      \"start_frame\": 0,\n      \"end_frame\": 840\n    }\n  },\n  \"events\": {\n    \"pour_first_glass\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pour_second_glass_and_drip\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tray_cloth_wipe_cleanup\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pitcher_reseat_and_lid_cap\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Field Rules\n\n1. **`entities`**: Every listed semantic key must resolve to one or more existing `MESH` (or parent `ARMATURE` owning mesh children) objects inside `submission/scene.blend`. All vessels, internal liquid meshes, tray, cloth, lid, and countertop must remain decoupled, unmerged objects.\n2. **`shots`**: The three shot intervals must partition frames `1..840` contiguously (`shot_1.end_frame + 1 == shot_2.start_frame` and `shot_2.end_frame + 1 == shot_3.start_frame`), matching the active camera switches rendered into `submission/output.mp4`.\n3. **`events`**:\n   - `pour_first_glass`: interval of pouring into `glass_1`, with `contact_frame` at a mid-pour frame while `chef_pouring_hand` grips `blender_pitcher` and smoothie enters `glass_1`.\n   - `pour_second_glass_and_drip`: interval covering the pour into `glass_2` and the resulting spout drip landing on `serving_tray` (`contact_frame` when `tray_drip_puddle` lands on `serving_tray`).\n   - `tray_cloth_wipe_cleanup`: interval where `chef_wiping_hand` holds `kitchen_cloth` and wipes across `serving_tray` (`contact_frame` at active cloth-to-tray wiping contact).\n   - `pitcher_reseat_and_lid_cap`: interval where `blender_pitcher` is seated back onto `blender_motor_base` and `blender_lid` is pressed flush onto `blender_pitcher` (`contact_frame` when `blender_lid` seats on the pitcher rim).\n",
+  "manifest_md_zh": "# 场景结构化绑定清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何/BVH 碰撞检测、视锥构图投影及事件窗口视频切片评测，请在交付时生成 `submission/scene_manifest.json`，严格遵循下方固定的顶层结构与语义键名。\n\n## 1. JSON 结构模板\n\n请将模板中的 `\"<blender_object_name>\"` 字符串占位符与 `0` 帧号占位符替换为你最终保存的 `submission/scene.blend` 中的**真实 Blender 对象/相机名称**及**真实整数帧号（`1..840`）**：\n\n```json\n{\n  \"task_id\": \"4d_056_edit\",\n  \"entities\": {\n    \"chef_actor\": {\n      \"object_names\": [\"<角色网格或骨架对象名>\"]\n    },\n    \"chef_pouring_hand\": {\n      \"object_names\": [\"<抓握搅拌壶手柄倾倒果昔的手部网格名>\"]\n    },\n    \"chef_wiping_hand\": {\n      \"object_names\": [\"<执拿抹布擦拭托盘及盖回壶盖的手部网格名>\"]\n    },\n    \"island_counter\": {\n      \"object_names\": [\"Maple island top\"]\n    },\n    \"blender_motor_base\": {\n      \"object_names\": [\"<搅拌机电机底座网格名列表>\"]\n    },\n    \"blender_pitcher\": {\n      \"object_names\": [\"<搅拌壶杯体网格名列表>\"]\n    },\n    \"pitcher_liquid\": {\n      \"object_names\": [\"<搅拌壶内部果昔流体/液柱网格名列表>\"]\n    },\n    \"blender_lid\": {\n      \"object_names\": [\"<黑色搅拌壶盖网格名列表>\"]\n    },\n    \"serving_tray\": {\n      \"object_names\": [\"<新建木质托盘网格名列表>\"]\n    },\n    \"glass_1\": {\n      \"object_names\": [\"<第一只透明玻璃杯网格名列表>\"]\n    },\n    \"glass_1_liquid\": {\n      \"object_names\": [\"<第一只玻璃杯内果昔液柱网格名列表>\"]\n    },\n    \"glass_2\": {\n      \"object_names\": [\"<新建第二只透明玻璃杯网格名列表>\"]\n    },\n    \"glass_2_liquid\": {\n      \"object_names\": [\"<第二只玻璃杯内果昔液柱网格名列表>\"]\n    },\n    \"tray_drip_puddle\": {\n      \"object_names\": [\"<滴落在木托盘表面的果昔滴渍网格名列表>\"]\n    },\n    \"kitchen_cloth\": {\n      \"object_names\": [\"<折叠厨房抹布网格名列表>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_wide_unlidding\": {\n      \"camera_object\": \"CAM 01 | Source framing\",\n      \"start_frame\": 1,\n      \"end_frame\": 0\n    },\n    \"shot_2_tracking_pour_and_wipe\": {\n      \"camera_object\": \"<新建台面动态跟拍特写相机对象名>\",\n      \"start_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"shot_3_wide_recap_finale\": {\n      \"camera_object\": \"CAM 01 | Source framing\",\n      \"start_frame\": 0,\n      \"end_frame\": 840\n    }\n  },\n  \"events\": {\n    \"pour_first_glass\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pour_second_glass_and_drip\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tray_cloth_wipe_cleanup\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pitcher_reseat_and_lid_cap\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 字段填写规则\n\n1. **`entities`（场景实体绑定）**：每个固定键名下的 `object_names` 必须对应 `submission/scene.blend` 中真实存在的可渲染 `MESH`（或下挂网格子对象的 `ARMATURE`）。所有容器、杯内/壶内独立液柱网格、木托盘、抹布、壶盖与台面必须保持独立解耦，不得合并为单一静态网格。\n2. **`shots`（分镜机位区间）**：三段镜头须连续无缝覆盖第 `1..840` 帧（即 `shot_1.end_frame + 1 == shot_2.start_frame` 且 `shot_2.end_frame + 1 == shot_3.start_frame`），并与实际渲染导出 `submission/output.mp4` 的机位切换完全一致。\n3. **`events`（关键因果事件帧窗）**：\n   - `pour_first_glass`：向 `glass_1` 倾倒果昔的起止帧区间，`contact_frame` 填写倾倒中段 `chef_pouring_hand` 稳握 `blender_pitcher` 且液流注入第一杯的代表帧。\n   - `pour_second_glass_and_drip`：向 `glass_2` 倾倒并在收壶瞬间有余液滴落至 `serving_tray` 的起止帧区间，`contact_frame` 填写滴液落到木托盘表面的帧号。\n   - `tray_cloth_wipe_cleanup`：`chef_wiping_hand` 手持 `kitchen_cloth` 按压擦拭 `serving_tray` 清除滴渍的起止帧区间，`contact_frame` 填写抹布紧贴托盘表面擦拭的接触帧。\n   - `pitcher_reseat_and_lid_cap`：搅拌壶放回 `blender_motor_base` 且将 `blender_lid` 重新盖严在壶口上的起止帧区间，`contact_frame` 填写壶盖压合到位帧。\n",
+  "protocol_md_en": "# 4D Scene Editing & Submission Protocol\n\nAll relative paths refer to this task directory. Authorized input assets and their SHA-256 checksums are recorded in `CASE.json`. Keep every file under `inputs/` unmodified.\n\n## 1. Blender Environment & Reproducibility\n\nOpen, edit, animate, and save the scene using **Blender 4.5 LTS**. The submitted `.blend` project must reopen cleanly offline and render without missing external assets or network dependencies.\n\n## 2. Required Deliverables\n\nWrite all deliverables into `submission/`:\n\n- `submission/scene.blend`: Editable Blender 4.5 LTS scene containing all geometric edits, vessel/fluid animations, character motions, camera cuts, and full timeline (`frames 1–840` at `30 fps`).\n- `submission/output.mp4`: Full video rendered directly from `submission/scene.blend` (`1280 × 720`, constant `30 fps`, `840 frames`, `28.0 s`).\n- `submission/scene_manifest.json`: Machine-readable scene binding manifest adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Baseline Granularity & Style Preservation\n\n- **Match Baseline Granularity & Untextured Shading**: Every newly added or modified object must match the geometric modeling granularity and untextured matte flat-color shading of `inputs/baseline.blend` and `inputs/baseline.mp4` (using clean multi-part 3D geometry with true hollow vessels/liquid columns and uniform solid `Base Color` shaders, with zero external UV photo textures or glossy PBR environment maps).\n- **Preserve All Non-Edited Elements**: Except for objects explicitly targeted for removal or modification in [PROMPT.md](PROMPT.md), keep 100% of the architectural cabinetry, refrigerator, left fruit platter produce, lighting, materials, and unedited props from `inputs/baseline.blend` intact.\n\n## 4. Physical Plausibility, Volume Conservation & Framing\n\n- **Contact & Non-Penetration**: Resting vessels, tray, and cloth must sit flush on supporting surfaces (zero floating), hand grasps and cloth wipes must maintain true surface contact (zero air triggers), and meshes must avoid volumetric interpenetration.\n- **Volume Conservation & Causal Persistence**: Liquid volume poured into the two glasses must correspond to a genuine drop in the pitcher's internal smoothie level; the tray drip must appear only upon spout tilt-back and disappear only when wiped by the cloth, with all end states persisting through frame `840`.\n- **Time Limit**: Complete editing, rendering, and verification within **4 hours (240 minutes; 14,400 seconds)**.\n",
+  "protocol_md_zh": "# 4D 场景编辑与提交协议\n\n所有路径均相对于本题目目录，授权输入文件及其 SHA-256 校验和记录于 `CASE.json`，请保持 `inputs/` 下所有输入文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n使用 **Blender 4.5 LTS** 打开、编辑、制作动画并保存场景。所有交付的 `.blend` 工程须支持离线无报错重开与直接渲染，不依赖外部缺失文件或联网资源。\n\n## 2. 标准交付物\n\n所有交付文件统一写入 `submission/` 目录：\n\n- `submission/scene.blend`：包含完整三维几何修改、容器与液位动画、角色动作、多机位切镜及完整帧范围（`30 fps` 下第 `1–840` 帧）的可编辑 Blender 4.5 LTS 场景工程。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 实际完整渲染导出的视频（`1280 × 720`，恒定 `30 fps`，共 `840 帧`，时长 `28.0 s`）。\n- `submission/scene_manifest.json`：严格遵循独立规范文档 [SCENE_MANIFEST.md](SCENE_MANIFEST.md) 的场景结构化绑定清单。\n\n## 3. 原场景粒度延续与非编辑区保护\n\n- **延续原白模几何粒度与着色风格**：所有新建或修改对象均须延续 `inputs/baseline.blend` 与 `inputs/baseline.mp4` 原有的几何建模粒度与无贴图哑光纯色着色（具备真实中空容器结构与独立液柱的多部件三维几何 + 均匀纯色材质，严禁引入外部 UV 照片纹理贴图、法线贴图或高光环境贴图）。\n- **全场景非编辑要素守恒**：除 [PROMPT.md](PROMPT.md) 明确要求移除或改造的右侧前景物品外，100% 保留 `inputs/baseline.blend` 原有的左侧白瓷果盘及食材、深绿酒瓶、复古冰箱、橱柜、红砖防溅墙与灯光材质。\n\n## 4. 物理合理性、体积守恒与因果状态持久化\n\n- **接触精度与零穿模**：静置器皿、木托盘与抹布须稳固贴合支撑面（零悬空），抓握提壶与抹布擦拭期间须保持真实表面接触（零隔空擦拭），全片无实质网格互穿。\n- **流体体积守恒与因果持久化**：注入两只玻璃杯的果昔体积须与搅拌壶内液面下降相对应；托盘滴渍仅在第二杯收壶瞬间产生，并仅在抹布按压擦过时被清除，所有最终状态持续保持至第 `840 帧`。\n- **时间限制**：在 **4 小时（240 分钟；14,400 秒）** 内完成编辑、渲染与自检交付。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_056_edit\",\n  \"original_task_id\": \"4d_050_edit\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"editing\",\n  \"subtype\": \"scene_edit\",\n  \"modality\": \"blender_scene\",\n  \"title\": \"Volume-Conserved Dual Smoothie Pour, Spout Drip Wipe, and Tracking Insert in Kitchen\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/baseline.blend\",\n      \"role\": \"editable_baseline_scene\",\n      \"bytes\": 646022,\n      \"sha256\": \"176af58b3a3a36a48b5685ab3dd95fd22a83f4cb3b35946646580e542d480f3e\"\n    },\n    {\n      \"path\": \"inputs/baseline.mp4\",\n      \"role\": \"baseline_preview\",\n      \"bytes\": 3414036,\n      \"sha256\": \"06cc5857454f66062874b0f224d65ac757a23075765964ff9d49252fc2ce5d07\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 30,\n    \"frames\": 840,\n    \"duration_seconds\": 28.0,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blend_entrypoint\": \"inputs/baseline.blend\",\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.1,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"kitchen_food\",\n    \"spatial_complexity\": \"single_zone\",\n    \"capabilities\": [\n      \"precision_3d_editing\",\n      \"volume_conserved_multi_pour\",\n      \"object_scene_drip_and_cloth_wipe_causality\",\n      \"dynamic_tracking_camera_and_match_cuts\",\n      \"persistent_world_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 2,\n      \"edit_or_interaction_count\": 4,\n      \"shot_count\": 3,\n      \"duration_seconds\": 28.0,\n      \"frames\": 840,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 98\n}\n",
   "eval_spec": {
     "task_id": "4d_056_edit",
     "track": "4D_Track",
@@ -95,7 +95,7 @@
           },
           {
             "id": "CP_D1_baseline_granularity_vlm",
-            "title": "Second tumbler glass, wooden serving tray, liquid columns, and folded kitchen cloth match baseline geometric granularity and untextured shading",
+            "title": "Newly modeled second tumbler glass, wooden serving tray, liquid columns, and folded kitchen cloth match baseline geometric granularity and untextured shading",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -113,13 +113,14 @@
         "dimension": "D2",
         "checkpoints": [
           {
-            "id": "CP_D2_carrots_removed_code",
-            "title": "All three loose right-counter carrots and right-side apple removed from renderable scene objects",
+            "id": "CP_D2_hob_and_carrots_removed_code",
+            "title": "Right-foreground Black ceramic hob, three loose carrots, and right-side apple removed from renderable scene objects",
             "source": "code_blender",
             "probe_type": "object_removed_check",
             "critical": true,
             "params": {
               "forbidden_name_substrings": [
+                "black ceramic hob",
                 "carrot root",
                 "five lobed apple.001",
                 "apple stem.001"
@@ -133,23 +134,23 @@
           },
           {
             "id": "CP_D2_counter_layout_vlm",
-            "title": "Right foreground cutting board and carrots removed and replaced by wooden serving tray with two side-by-side glasses and adjacent folded cloth",
+            "title": "Right-foreground ceramic hob and carrots cleared and replaced by newly modeled wooden serving tray with two side-by-side empty glasses and adjacent folded cloth",
             "source": "vlm_api",
             "critical": true,
             "params": {
               "default_window": [
                 1,
-                90
+                120
               ],
               "num_frames": 6,
               "ref_video": "inputs/baseline.mp4",
-              "question": "In the opening wide shot, has the black cutting board with carrots and right-side green apple been completely removed from the right foreground counter and replaced by a wooden serving tray holding two empty side-by-side glasses plus a folded cloth beside the tray, while the left white platter with bread, lettuce, apple, and green bottle remains intact?",
-              "pass_criteria": "Zero cutting board, carrots, or right-side apple on the right foreground counter; wooden tray holds two separated empty clear glasses from frame 1; folded cloth sits adjacent on the counter; left fruit platter and retro fridge are untouched."
+              "question": "In the opening wide shot, has the black ceramic hob panel together with the carrots and right-side green apple been completely removed from the right foreground counter and replaced by a newly added wooden serving tray holding two empty side-by-side glasses plus a folded cloth beside the tray, while the left white platter with bread, lettuce, apple, and green bottle remains intact?",
+              "pass_criteria": "Zero black ceramic hob, carrots, or right-side apple on the right foreground counter; wooden tray holds two separated empty clear glasses from frame 1; folded cloth sits adjacent on the counter; left fruit platter and retro fridge are untouched."
             }
           },
           {
             "id": "CP_D2_left_kitchen_preservation_ssim",
-            "title": "Non-edited left refrigerator, bottle, and fruit platter region preserved in Shot 1 (RGB-SSIM vs. baseline.mp4 over frames 1-90)",
+            "title": "Non-edited left refrigerator, bottle, and fruit platter region preserved in Shot 1 (RGB-SSIM vs. baseline.mp4 over frames 1-120)",
             "source": "code_image",
             "critical": false,
             "params": {
@@ -157,10 +158,10 @@
               "ref_video": "inputs/baseline.mp4",
               "frames": [
                 1,
-                20,
-                40,
-                65,
-                90
+                30,
+                60,
+                90,
+                120
               ],
               "roi_xywh_norm": [
                 0.0,
@@ -182,7 +183,7 @@
         "checkpoints": [
           {
             "id": "CP_D3_glasses_on_tray_support",
-            "title": "Both tumbler glasses rest flush on the wooden serving tray across the timeline (zero floating)",
+            "title": "Both tumbler glasses rest flush on the wooden serving tray across the 840-frame timeline (zero floating)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
             "critical": true,
@@ -191,9 +192,9 @@
               "entity_b": "serving_tray",
               "frame_range": [
                 1,
-                540
+                840
               ],
-              "stride": 45,
+              "stride": 60,
               "agg": "mean"
             },
             "norm": {
@@ -204,7 +205,7 @@
           },
           {
             "id": "CP_D3_hand_pitcher_pour_grip",
-            "title": "Character pouring hand maintains closed physical grip on blender pitcher during pours (zero telekinetic floating pitcher)",
+            "title": "Character pouring forearm/wrist-hand maintains closed physical contact with blender pitcher during pours (zero telekinetic floating pitcher)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
             "critical": true,
@@ -218,8 +219,8 @@
             },
             "norm": {
               "kind": "lower_better",
-              "eps_tol": 0.015,
-              "eps_max": 0.065
+              "eps_tol": 0.018,
+              "eps_max": 0.075
             }
           },
           {
@@ -233,7 +234,7 @@
               "entity_b": "serving_tray",
               "event_id": "tray_cloth_wipe_cleanup",
               "use_contact_frame": true,
-              "contact_pad_frames": 4,
+              "contact_pad_frames": 5,
               "agg": "min"
             },
             "norm": {
@@ -244,7 +245,7 @@
           },
           {
             "id": "CP_D3_pitcher_and_lid_final_seating",
-            "title": "Blender pitcher and lid sit flush and seated at finale frames 520-540 without floating",
+            "title": "Blender lid and pitcher sit flush and seated at finale frames 800-840 without floating",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
             "critical": true,
@@ -252,10 +253,10 @@
               "entity_a": "blender_lid",
               "entity_b": "blender_pitcher",
               "frame_range": [
-                520,
-                540
+                800,
+                840
               ],
-              "stride": 5,
+              "stride": 8,
               "agg": "mean"
             },
             "norm": {
@@ -266,7 +267,7 @@
           },
           {
             "id": "CP_D3_tray_counter_non_penetration",
-            "title": "Zero volumetric mesh interpenetration between blender pitcher and serving tray / glasses (2.5mm normal-inset BVH check)",
+            "title": "Zero volumetric mesh interpenetration between blender pitcher and serving tray (2.5mm normal-inset BVH check)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
             "critical": false,
@@ -275,10 +276,10 @@
               "entity_b": "serving_tray",
               "contact_skin_m": 0.0025,
               "frame_range": [
-                140,
-                460
+                240,
+                720
               ],
-              "stride": 4
+              "stride": 6
             },
             "norm": {
               "kind": "lower_better",
@@ -293,16 +294,42 @@
         "dimension": "D4",
         "checkpoints": [
           {
-            "id": "CP_D4_dual_pour_volume_conservation_vlm",
-            "title": "Volume-conserved sequential pours: stream stops cleanly between Glass 1 and Glass 2 while pitcher liquid level drops monotonically as both glasses fill to ~60%",
+            "id": "CP_D4_vessel_fill_and_depletion_code",
+            "title": "3D fluid volume transfer: both glasses start empty, finish evenly filled without overflowing (0.35-0.85 height, |diff|<=0.12), and pitcher liquid height drops >=30%",
+            "source": "code_blender",
+            "probe_type": "vessel_fill_and_depletion",
+            "critical": true,
+            "params": {
+              "start_frame": 1,
+              "end_frame": 840,
+              "glass_1": "glass_1",
+              "glass_1_liquid": "glass_1_liquid",
+              "glass_2": "glass_2",
+              "glass_2_liquid": "glass_2_liquid",
+              "source_pitcher": "blender_pitcher",
+              "source_liquid": "pitcher_liquid",
+              "min_fill": 0.35,
+              "max_fill": 0.85,
+              "max_level_diff": 0.12,
+              "min_source_drop_ratio": 0.3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_dual_pour_stream_continuity_vlm",
+            "title": "Sequential pour & stream cutoff: smoothie pours cleanly from spout into Glass 1, stops completely during transit, and pours into Glass 2 as pitcher level drops",
             "source": "vlm_api",
             "critical": true,
             "params": {
               "event_id": "pour_second_glass_and_drip",
-              "clip_pad_frames": 90,
+              "clip_pad_frames": 150,
               "num_frames": 8,
-              "question": "Watch the pouring video clip covering both glasses: does the smoothie stream pour from the tilted spout into Glass 1 (~60% full), stop completely when uprighted between glasses, and then pour into Glass 2 (~60% full) while the orange smoothie level inside the blender pitcher visibly decreases across the two pours?",
-              "pass_criteria": "Both glasses start empty and fill sequentially to matching ~60% levels; pouring stream stops cleanly during transit between Glass 1 and Glass 2; smoothie level inside the clear pitcher visibly drops to a low residual heel."
+              "question": "Watch the pouring video clip covering both glasses: does the smoothie stream pour from the tilted spout into Glass 1, stop completely when uprighted between glasses, and then pour into Glass 2 until both glasses reach matching levels while the orange smoothie level inside the clear pitcher visibly decreases?",
+              "pass_criteria": "Both glasses start empty and fill sequentially to visually matching levels without overflowing; pouring stream stops cleanly during transit between Glass 1 and Glass 2; smoothie level inside the clear pitcher visibly drops."
             }
           },
           {
@@ -312,7 +339,7 @@
             "critical": true,
             "params": {
               "event_id": "tray_cloth_wipe_cleanup",
-              "clip_pad_frames": 45,
+              "clip_pad_frames": 75,
               "num_frames": 8,
               "question": "Watch the second-pour completion and cleanup clip: does a residual orange smoothie drip fall onto the wooden serving tray beside Glass 2 when finishing the second pour, and does the character then pick up the folded cloth and wipe across that exact spot so the drip puddle is removed from the tray while leaving an orange stain on the cloth?",
               "pass_criteria": "Tray starts clean before Pour 2 ends; orange drip appears on tray beside Glass 2 as pitcher tilts up; character presses and wipes cloth over the drip; tray surface becomes clean again after the wipe."
@@ -320,18 +347,18 @@
           },
           {
             "id": "CP_D4_finale_recap_and_state_persistence_vlm",
-            "title": "End-state persistence: pitcher returned to motor base with low residual smoothie and capped evenly with black lid while both filled glasses rest on clean tray through frame 540",
+            "title": "End-state persistence: pitcher returned to motor base with low residual smoothie and capped evenly with black lid while both filled glasses rest on clean tray through frame 840",
             "source": "vlm_api",
             "critical": false,
             "params": {
               "default_window": [
-                440,
-                540
+                720,
+                840
               ],
-              "clip_pad_frames": 20,
+              "clip_pad_frames": 24,
               "num_frames": 6,
-              "question": "Watch the closing shot through frame 540: is the depleted pitcher seated squarely back on the blender motor base with its black lid pressed evenly onto the rim, while both ~60%-filled smoothie glasses sit undisturbed on the wiped-clean wooden tray and the used cloth rests beside the tray?",
-              "pass_criteria": "Pitcher is seated on motor base with visibly reduced smoothie heel; black lid is capped evenly on pitcher rim; both filled glasses remain upright on clean wooden tray through frame 540."
+              "question": "Watch the closing shot through frame 840: is the depleted pitcher seated squarely back on the blender motor base with its black lid pressed evenly onto the rim, while both evenly filled smoothie glasses sit undisturbed on the wiped-clean wooden tray and the used cloth rests beside the tray?",
+              "pass_criteria": "Pitcher is seated on motor base with visibly reduced smoothie heel; black lid is capped evenly on pitcher rim; both filled glasses remain upright on clean wooden tray through frame 840."
             }
           }
         ]
@@ -371,10 +398,10 @@
             "critical": false,
             "params": {
               "default_window": [
-                120,
-                520
+                220,
+                800
               ],
-              "clip_pad_frames": 15,
+              "clip_pad_frames": 20,
               "num_frames": 8,
               "question": "Watch across both camera transitions: does the sequence cut smoothly on action from the opening wide shot into a genuinely moving oblique over-counter tracking shot and match-cut back to the wide shot without violating the 180-degree spatial axis or occluding the spout, glasses, drip, and wipe?",
               "pass_criteria": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe."
@@ -393,10 +420,10 @@
             "critical": true,
             "params": {
               "default_window": [
-                140,
-                520
+                220,
+                820
               ],
-              "clip_pad_frames": 15,
+              "clip_pad_frames": 20,
               "num_frames": 8,
               "question": "Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
               "pass_criteria": "Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation."
@@ -414,42 +441,45 @@
       "title": "新建第二只玻璃杯、木质托盘、独立液柱与折叠厨房抹布延续原白模几何粒度与无贴图纯色风格",
       "criteria": "两只玻璃杯为造型一致的中空成型玻璃几何；木托盘具备清晰凸起围边；抹布为立体折叠网格；全部材质与原基准白模无贴图纯色风格一致。"
     },
-    "CP_D2_carrots_removed_code": {
-      "title": "右侧前景三根胡萝卜与右侧青苹果已从可渲染场景对象中彻底移除（代码对象树校验）"
+    "CP_D2_hob_and_carrots_removed_code": {
+      "title": "右前景黑色陶瓷炉面板（Black ceramic hob）、三根胡萝卜与右侧青苹果已从可渲染对象树彻底移除"
     },
     "CP_D2_counter_layout_vlm": {
-      "title": "右前景黑色砧板及胡萝卜彻底清场并替换为木托盘双空杯 + 旁侧折叠抹布，左侧白瓷果盘与食材完好保留",
-      "criteria": "右前景无残留砧板、胡萝卜或右侧青苹果；第 1 帧起木托盘上并排放置两只留有间距的空透明杯，抹布平放托盘旁；左侧果盘与复古冰箱完好无损。"
+      "title": "右前景黑色陶瓷炉面板及胡萝卜彻底清场，新建木托盘双空杯 + 旁侧折叠抹布预置到位，左侧白瓷果盘完好保留",
+      "criteria": "右前景无残留黑色陶瓷炉面板、胡萝卜或右侧青苹果；第 1 帧起木托盘上并排放置两只留有间距的空透明杯，新建折叠抹布平放托盘旁；左侧果盘与复古冰箱完好无损。"
     },
     "CP_D2_left_kitchen_preservation_ssim": {
-      "title": "非编辑区保持（第一镜左侧复古冰箱、绿酒瓶与白瓷果盘区域 Frames 1–90 RGB-SSIM 一致性）"
+      "title": "非编辑区保持（第一镜左侧复古冰箱、绿酒瓶与白瓷果盘区域 Frames 1–120 RGB-SSIM 一致性）"
     },
     "CP_D3_glasses_on_tray_support": {
-      "title": "玻璃杯底与木质托盘表面全程真实贴合承托（零悬空）"
+      "title": "玻璃杯底与木质托盘表面全程（840 帧）真实贴合承托（零悬空）"
     },
     "CP_D3_hand_pitcher_pour_grip": {
-      "title": "分倒果昔期间角色握壶手部与搅拌壶保持真实闭合接触（防隔空悬浮倒液）"
+      "title": "分倒果昔期间角色握壶前臂/腕手部与搅拌壶保持真实闭合接触（防隔空悬浮倒液）"
     },
     "CP_D3_cloth_tray_wipe_contact": {
       "title": "擦拭清理阶段折叠抹布与木质托盘表面发生真实物理接触（防隔空假擦）"
     },
     "CP_D3_pitcher_and_lid_final_seating": {
-      "title": "收尾阶段（Frames 520–540）搅拌壶盖与搅拌壶口严丝合缝压合贴合（零悬空）"
+      "title": "收尾阶段（Frames 800–840）搅拌壶盖与搅拌壶口严丝合缝压合贴合（零悬空）"
     },
     "CP_D3_tray_counter_non_penetration": {
       "title": "操作全程搅拌壶对木质托盘零实质体积穿模（2.5mm 法向内缩 BVH 重叠率检测）"
     },
-    "CP_D4_dual_pour_volume_conservation_vlm": {
-      "title": "体积守恒双杯分倒：两杯依次注至约 60% 等高且跨杯过程完全断流，同时搅拌壶内液面同步显著下降",
-      "criteria": "两杯初始为空并依次注至约 60% 齐平液位；从第一杯移向第二杯途中液流完全中断；透明搅拌壶内橙红果昔液面随两次倾倒同步下降至壶底浅层余量。"
+    "CP_D4_vessel_fill_and_depletion_code": {
+      "title": "三维流体体积转移代码校验：双杯初始为空、终态充盈不溢出（0.35–0.85 杯高）且双杯液位差 <= 0.12，同时搅拌壶内液面高度下降 >= 30%"
+    },
+    "CP_D4_dual_pour_stream_continuity_vlm": {
+      "title": "双杯顺序倾倒与跨杯断流：液流自壶嘴依次注入第一杯与第二杯至大致齐平，跨杯平移完全断流，且透明壶内液面肉眼可见下降",
+      "criteria": "两杯初始为空并依次注至大致齐平高度且不溢出；从第一杯移向第二杯途中液流完全中断；透明搅拌壶内橙红果昔液面随两次倾倒明显下降。"
     },
     "CP_D4_spout_drip_and_cloth_wipe_causality_vlm": {
       "title": "物体-场景滴落与抹布擦除因果：第二杯收壶时壶嘴余液滴落木托盘，且仅在抹布按压擦过后被清除并染上抹布",
       "criteria": "第二杯倒完前托盘干净；收壶回正时第二杯旁木托盘出现橙红滴渍；角色拿起抹布按压擦过该处后托盘滴渍消失恢复干净。"
     },
     "CP_D4_finale_recap_and_state_persistence_vlm": {
-      "title": "终态持久化：搅拌壶归位底座（仅剩底层余液）且黑盖平整盖严，两杯果昔稳置干净托盘保持至第 540 帧",
-      "criteria": "搅拌壶稳坐电机底座且壶内仅剩浅层余液；黑色壶盖平整压合在壶口；两只约 60% 满的果昔杯稳置干净木托盘持续至第 540 帧。"
+      "title": "终态持久化：搅拌壶归位底座（仅剩底层余液）且黑盖平整盖严，两杯齐平果昔稳置干净托盘保持至第 840 帧",
+      "criteria": "搅拌壶稳坐电机底座且壶内仅剩浅层余液；黑色壶盖平整压合在壶口；两只液位齐平的果昔杯稳置干净木托盘持续至第 840 帧。"
     },
     "CP_D5_shot2_tracking_travel_and_frustum": {
       "title": "第二镜台面斜向特写相机真实执行连续侧向跟拍（三维位移 >= 0.35m 非死锁机位）且搅拌壶、双杯与托盘全程安全入画"

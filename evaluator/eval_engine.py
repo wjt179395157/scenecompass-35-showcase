@@ -270,6 +270,54 @@ for probe in cfg.get("blender_probes", []):
                 "evidence": f"Remaining forbidden visible objects: {remaining}"
             }
 
+        elif ptype == "vessel_fill_and_depletion":
+            sf = int(p.get("start_frame", scene.frame_start))
+            ef = int(p.get("end_frame", scene.frame_end))
+
+            def eval_fill(vessel_id, liq_id, f_idx):
+                scene.frame_set(f_idx)
+                dg = bpy.context.evaluated_depsgraph_get()
+                _, v_verts, _ = build_world_bvh(resolve_objs(vessel_id), dg)
+                _, l_verts, _ = build_world_bvh(resolve_objs(liq_id), dg)
+                if not v_verts:
+                    return None
+                z0 = min(v.z for v in v_verts)
+                z1 = max(v.z for v in v_verts)
+                hv = max(1e-4, z1 - z0)
+                if not l_verts:
+                    return 0.0
+                zl = max(v.z for v in l_verts)
+                if zl <= z0 + 0.004:
+                    return 0.0
+                return max(0.0, min(1.2, (zl - z0) / hv))
+
+            f1_s = eval_fill(p["glass_1"], p["glass_1_liquid"], sf)
+            f2_s = eval_fill(p["glass_2"], p["glass_2_liquid"], sf)
+            f1_e = eval_fill(p["glass_1"], p["glass_1_liquid"], ef)
+            f2_e = eval_fill(p["glass_2"], p["glass_2_liquid"], ef)
+            fp_s = eval_fill(p["source_pitcher"], p["source_liquid"], sf)
+            fp_e = eval_fill(p["source_pitcher"], p["source_liquid"], ef)
+
+            if None in (f1_s, f2_s, f1_e, f2_e, fp_s, fp_e):
+                results[pid] = {"raw_value": 0.0, "evidence": "Missing bound vessel or liquid mesh"}
+            else:
+                min_f, max_f = float(p.get("min_fill", 0.35)), float(p.get("max_fill", 0.85))
+                max_diff = float(p.get("max_level_diff", 0.12))
+                min_drop = float(p.get("min_source_drop_ratio", 0.30))
+
+                s_empty = 1.0 if (f1_s <= 0.10 and f2_s <= 0.10) else 0.0
+                s_g1 = 1.0 if (min_f <= f1_e <= max_f) else max(0.0, 1.0 - min(abs(f1_e - min_f), abs(f1_e - max_f)) / 0.20)
+                s_g2 = 1.0 if (min_f <= f2_e <= max_f) else max(0.0, 1.0 - min(abs(f2_e - min_f), abs(f2_e - max_f)) / 0.20)
+                diff = abs(f1_e - f2_e)
+                s_sym = 1.0 if diff <= max_diff else max(0.0, 1.0 - (diff - max_diff) / 0.18)
+                drop = (fp_s - fp_e) / max(1e-4, fp_s)
+                s_drop = min(1.0, max(0.0, drop / max(1e-4, min_drop)))
+                val = 0.20 * s_empty + 0.30 * (0.5 * (s_g1 + s_g2)) + 0.20 * s_sym + 0.30 * s_drop
+                results[pid] = {
+                    "raw_value": float(val),
+                    "evidence": f"Glass1 {f1_s:.2f}->{f1_e:.2f}, Glass2 {f2_s:.2f}->{f2_e:.2f} (|diff|={diff:.2f}), Pitcher {fp_s:.2f}->{fp_e:.2f} (drop={drop:.1%})"
+                }
+
         elif ptype == "surface_contact_distance":
             sf, ef = resolve_window(p)
             stride = max(1, int(p.get("stride", 1)))
