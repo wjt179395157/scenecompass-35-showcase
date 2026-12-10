@@ -3,30 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SceneCompass · 35 Exemplar Cases Renovation Hub</title>
+  <title>SceneCompass · 3D &amp; 4D Spatial World Benchmark</title>
   <style>
     :root {
-      --bg: #f7f6f2;
+      --bg: #f6f5f1;
       --surface: #ffffff;
-      --surface-alt: #f0eee8;
-      --border: #e2dfd7;
-      --border-strong: #c9c4b8;
-      --text: #1b1b18;
-      --muted: #62605a;
-      --accent: #1f4e79;
-      --accent-soft: #e8eff7;
+      --surface-alt: #efede7;
+      --border: #e2dfd6;
+      --border-strong: #cbc6b9;
+      --text: #191917;
+      --muted: #65625b;
+      --brand-3d: #8a3b12;
+      --brand-3d-bg: #fff6f0;
+      --brand-3d-border: #f9d5be;
+      --brand-4d: #1d4b7a;
+      --brand-4d-bg: #eef4fb;
+      --brand-4d-border: #c9ddf3;
       --green: #166534;
       --green-bg: #ecfdf3;
-      --green-border: #abefc6;
-      --red: #991b1b;
-      --red-bg: #fef2f2;
-      --red-border: #fecaca;
-      --amber: #92400e;
-      --amber-bg: #fffbeb;
-      --purple: #5b21b6;
-      --purple-bg: #f5f3ff;
-      --radius: 12px;
-      --shadow: 0 2px 10px rgba(20, 20, 18, 0.05);
+      --green-border: #b6ebc9;
+      --radius: 14px;
+      --shadow: 0 2px 12px rgba(20, 20, 18, 0.05);
     }
     * { box-sizing: border-box; }
     body {
@@ -34,18 +31,20 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
     }
-    .topbar {
+
+    /* Header */
+    .masthead {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(247, 246, 242, 0.92);
+      z-index: 40;
+      background: rgba(246, 245, 241, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
-    .topbar-inner {
-      max-width: 1380px;
+    .masthead-inner {
+      max-width: 1320px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
@@ -58,617 +57,592 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      cursor: pointer;
     }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--accent);
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1d4b7a, #2c6aa6);
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 15px;
       display: grid;
       place-items: center;
-      font-size: 15px;
       letter-spacing: 0.5px;
     }
-    .brand-title {
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.2px;
+    .brand-name {
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -0.3px;
     }
-    .brand-sub {
+    .brand-tagline {
       font-size: 12px;
       color: var(--muted);
     }
-    .nav-tabs {
+    .header-stats {
       display: flex;
-      gap: 6px;
-      background: var(--surface-alt);
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .nav-tab {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .nav-tab.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-    }
-    .sync-pill {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      color: var(--green);
-      font-size: 13px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      font-size: 12.5px;
       font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
     }
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #16a34a;
-    }
+    .stat-chip b { color: var(--text); }
+
     .container {
-      max-width: 1380px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 28px 24px 72px;
+      padding: 28px 24px 80px;
     }
+
+    /* Hero & 2x3 Taxonomy Matrix */
     .hero {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 28px;
-      margin-bottom: 24px;
+      border-radius: 18px;
+      padding: 28px 30px;
       box-shadow: var(--shadow);
+      margin-bottom: 24px;
     }
-    .hero-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    .eyebrow {
+    .hero-eyebrow {
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--brand-4d);
       margin: 0 0 6px;
     }
     .hero h1 {
       margin: 0 0 8px;
-      font-size: 25px;
-      letter-spacing: -0.4px;
+      font-size: 27px;
+      letter-spacing: -0.5px;
     }
     .hero p {
       margin: 0;
       color: var(--muted);
       font-size: 14.5px;
-      max-width: 860px;
-    }
-    .progress-wrap {
-      min-width: 280px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .progress-header {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-    .progress-bar {
-      height: 9px;
-      background: #dedad0;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #1f4e79, #16a34a);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-    .progress-meta {
-      margin-top: 7px;
-      font-size: 12px;
-      color: var(--muted);
+      max-width: 880px;
     }
 
-    /* Standard cards */
-    .grid-4 {
+    .taxonomy-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 22px;
     }
-    .card {
+    @media (max-width: 920px) {
+      .taxonomy-grid { grid-template-columns: 1fr; }
+    }
+    .tax-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      background: #faf9f6;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      position: relative;
+    }
+    .tax-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(20,20,18,0.07);
+    }
+    .tax-card.active-3d {
+      border-color: var(--brand-3d);
+      background: var(--brand-3d-bg);
+    }
+    .tax-card.active-4d {
+      border-color: var(--brand-4d);
+      background: var(--brand-4d-bg);
+    }
+    .tax-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .track-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .track-pill.t3d {
+      background: var(--brand-3d-bg);
+      color: var(--brand-3d);
+      border: 1px solid var(--brand-3d-border);
+    }
+    .track-pill.t4d {
+      background: var(--brand-4d-bg);
+      color: var(--brand-4d);
+      border: 1px solid var(--brand-4d-border);
+    }
+    .tax-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .tax-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+    .tax-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .pill-btn.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+    .toggle-planned {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    /* Case Cards Grid */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .case-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px 22px;
+      overflow: hidden;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
     }
-    .card-tag {
-      display: inline-block;
+    .case-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(20, 20, 18, 0.08);
+      border-color: var(--brand-4d);
+    }
+    .case-card.planned {
+      opacity: 0.72;
+      cursor: default;
+    }
+    .case-card.planned:hover {
+      transform: none;
+      box-shadow: var(--shadow);
+      border-color: var(--border);
+    }
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: var(--surface-alt);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-thumb-placeholder {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 16px;
+      text-align: center;
+    }
+    .card-overlay-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .overlay-tag {
+      background: rgba(20, 20, 18, 0.78);
+      backdrop-filter: blur(4px);
+      color: #fff;
       font-size: 11.5px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 6px;
-      margin-bottom: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
     }
-    .card h3 {
-      margin: 0 0 8px;
-      font-size: 16.5px;
+    .overlay-score {
+      background: rgba(22, 101, 52, 0.9);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
     }
-    .card ul {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.5px;
-      color: #353430;
-    }
-    .card li { margin-bottom: 6px; }
-    .ban-banner {
-      background: var(--amber-bg);
-      border: 1px solid #fde68a;
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 28px;
-      font-size: 13.5px;
-      color: var(--amber);
-    }
-    .ban-banner code {
-      background: rgba(146, 64, 14, 0.09);
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 12.5px;
-    }
-
-    /* 3x3 Matrix */
-    .section-title {
+    .card-body {
+      padding: 16px 18px 18px;
+      flex: 1;
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
+      flex-direction: column;
+    }
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 8px 0 14px;
+      margin-bottom: 8px;
     }
-    .section-title h2 {
-      margin: 0;
-      font-size: 20px;
-      letter-spacing: -0.3px;
+    .cat-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--text);
     }
-    .section-title span {
-      font-size: 13px;
+    .sub-badge {
+      font-size: 11.5px;
       color: var(--muted);
     }
-    .matrix-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 30px;
-      overflow-x: auto;
-    }
-    .matrix-table {
-      width: 100%;
-      min-width: 860px;
-      border-collapse: separate;
-      border-spacing: 12px;
-    }
-    .matrix-col-head {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 14px;
-      text-align: left;
-      vertical-align: top;
-      width: 28%;
-    }
-    .matrix-row-head {
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      vertical-align: top;
-      width: 16%;
-    }
-    .matrix-head-code {
-      font-size: 13px;
+    .card-title {
+      margin: 0 0 6px;
+      font-size: 16px;
       font-weight: 700;
-      color: var(--accent);
+      line-height: 1.4;
     }
-    .matrix-head-desc {
+    .card-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 4px;
-      font-weight: 400;
+      margin-bottom: 8px;
     }
-    .matrix-cell {
+    .card-summary {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+      flex: 1;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 11px;
+      border-top: 1px solid var(--surface-alt);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand-4d);
+    }
+
+    /* Case Detail View */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 15px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .back-btn:hover { background: var(--surface-alt); }
+
+    .detail-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+    }
+    .detail-top {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 22px;
+    }
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .detail-title {
+      margin: 0 0 4px;
+      font-size: 24px;
+      letter-spacing: -0.4px;
+    }
+    .detail-subtitle {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .specs-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
       background: #faf9f6;
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 9px;
-      vertical-align: top;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      padding: 12px 16px;
     }
-    .matrix-cell:hover {
-      border-color: var(--accent);
-      transform: translateY(-1px);
-    }
-    .matrix-img-wrap {
-      position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      cursor: zoom-in;
-      aspect-ratio: 16 / 9;
-      background: #e5e3dc;
-    }
-    .matrix-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .spec-item span {
       display: block;
-    }
-    .matrix-badge {
-      position: absolute;
-      top: 7px;
-      left: 7px;
-      background: rgba(20, 20, 18, 0.75);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 5px;
-    }
-    .cell-tasks {
-      margin-top: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-    .task-chip {
       font-size: 11.5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      padding: 2px 7px;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-    }
-    .task-chip.renovated {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-      color: var(--green);
-      font-weight: 700;
-    }
-    .task-chip.mave {
-      border-color: #c4b5fd;
-      background: var(--purple-bg);
-      color: var(--purple);
-    }
-
-    /* Case Explorer */
-    .filter-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 18px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .filter-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-    .filter-label {
-      font-size: 12px;
-      font-weight: 700;
       color: var(--muted);
-      margin-right: 4px;
     }
-    .chip-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+    .spec-item strong {
+      font-size: 13.5px;
     }
 
-    .explorer-layout {
-      display: grid;
-      grid-template-columns: 370px 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 1024px) {
-      .explorer-layout { grid-template-columns: 1fr; }
-    }
-    .case-list {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-height: 82vh;
-      overflow-y: auto;
-      padding: 8px;
-      box-shadow: var(--shadow);
-    }
-    .case-item {
-      padding: 11px 13px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      margin-bottom: 5px;
-      transition: background 0.12s ease;
-    }
-    .case-item:hover { background: var(--surface-alt); }
-    .case-item.selected {
-      background: var(--accent-soft);
-      border-color: #b8d0eb;
-    }
-    .case-item-top {
+    /* Detail 3-Module Tabs */
+    .module-tabs {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 8px;
-    }
-    .case-id {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      font-size: 13.5px;
-    }
-    .status-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-    .status-tag.renovated {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid var(--green-border);
-    }
-    .status-tag.pending {
-      background: var(--surface-alt);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-    .case-badges {
-      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 5px;
     }
-    .mini-badge {
-      font-size: 11px;
-      padding: 1px 6px;
-      border-radius: 4px;
-      background: var(--surface-alt);
+    .module-tab {
+      border: none;
+      background: transparent;
+      padding: 10px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
       color: var(--muted);
-      border: 1px solid var(--border);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+      transition: all 0.15s ease;
     }
-    .mini-badge.track-4d { color: var(--accent); background: #eef4fb; border-color: #cfe0f5; }
-    .mini-badge.track-3d { color: #7c2d12; background: #fff7ed; border-color: #fed7aa; }
-    .mini-badge.mave { color: var(--purple); background: var(--purple-bg); border-color: #ddd6fe; }
-    .case-focus {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .module-tab.active {
+      color: var(--brand-4d);
+      border-bottom-color: var(--brand-4d);
     }
 
-    /* Detail Inspector */
-    .detail-pane {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 24px;
-      box-shadow: var(--shadow);
+    .section-h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0 0 12px;
     }
-    .detail-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .detail-header h2 {
-      margin: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 21px;
-    }
-    .diag-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin: 18px 0;
-    }
-    @media (max-width: 780px) {
-      .diag-grid { grid-template-columns: 1fr; }
-    }
-    .diag-box {
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 13px;
-    }
-    .diag-box.v1 {
-      background: var(--red-bg);
-      border: 1px solid var(--red-border);
-    }
-    .diag-box.v3 {
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-    }
-    .diag-box h4 {
-      margin: 0 0 8px;
+    .highlights-box {
+      background: var(--brand-4d-bg);
+      border: 1px solid var(--brand-4d-border);
+      border-radius: 11px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
       font-size: 13.5px;
     }
-    .diag-box.v1 h4 { color: var(--red); }
-    .diag-box.v3 h4 { color: var(--green); }
-    .diag-box ul {
-      margin: 0;
+    .highlights-box ul {
+      margin: 6px 0 0;
       padding-left: 18px;
     }
-    .diag-box li { margin-bottom: 5px; }
+    .highlights-box li { margin-bottom: 5px; }
 
-    .media-strip {
+    .media-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 12px;
-      margin: 16px 0 22px;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 26px;
     }
-    .media-card {
+    .media-item {
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
       overflow: hidden;
       background: #faf9f6;
     }
-    .media-card.gran-card {
-      border: 2px solid var(--accent);
-      background: var(--accent-soft);
+    .media-item.gran {
+      border-color: var(--brand-4d);
+      background: var(--brand-4d-bg);
     }
-    .media-card img, .media-card video {
+    .media-item img, .media-item video {
       width: 100%;
       aspect-ratio: 16 / 9;
       object-fit: cover;
       display: block;
       cursor: zoom-in;
-      background: #ddd;
+      background: #e5e3dc;
     }
-    .media-caption {
-      padding: 7px 10px;
-      font-size: 11.5px;
+    .media-label {
+      padding: 8px 11px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text);
     }
 
-    .diff-toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .seg-group {
-      display: inline-flex;
-      background: var(--surface-alt);
+    /* Clean Markdown Renderer */
+    .md-doc {
+      background: #fcfbf9;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 3px;
-      gap: 3px;
+      border-radius: 12px;
+      padding: 24px 28px;
+      font-size: 14.5px;
+      line-height: 1.72;
     }
-    .seg-btn {
-      border: none;
-      background: transparent;
-      padding: 5px 12px;
-      border-radius: 6px;
+    .md-doc h1 { font-size: 21px; margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .md-doc h2 { font-size: 17px; margin: 22px 0 10px; color: var(--brand-4d); }
+    .md-doc h3 { font-size: 15px; margin: 16px 0 8px; }
+    .md-doc p { margin: 0 0 12px; }
+    .md-doc ul, .md-doc ol { margin: 0 0 14px; padding-left: 22px; }
+    .md-doc li { margin-bottom: 6px; }
+    .md-doc code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 5px;
     }
-    .seg-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
-    }
-    .split-panes {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .split-panes.single {
-      grid-template-columns: 1fr;
-    }
-    @media (max-width: 900px) {
-      .split-panes { grid-template-columns: 1fr; }
-    }
-    .code-pane {
+    details.aux-doc {
+      margin-top: 14px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      overflow: hidden;
-      background: #fbfaf8;
+      background: #faf9f6;
+      padding: 10px 16px;
     }
-    .code-pane-head {
-      padding: 8px 13px;
-      font-size: 12px;
+    details.aux-doc summary {
       font-weight: 700;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--muted);
     }
-    .code-pane-head.old { background: #fee2e2; color: var(--red); }
-    .code-pane-head.new { background: #dcfce7; color: var(--green); }
-    .code-body {
-      margin: 0;
-      padding: 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    details.aux-doc pre {
+      margin: 12px 0 4px;
       font-size: 12.5px;
-      line-height: 1.65;
       white-space: pre-wrap;
       word-break: break-word;
-      max-height: 640px;
-      overflow-y: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
-    .pending-placeholder {
-      padding: 36px 24px;
+
+    /* Generation & Evaluation Panels */
+    .result-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      background: #faf9f6;
+      margin-bottom: 18px;
+    }
+    .empty-state {
       text-align: center;
-      background: var(--surface-alt);
+      padding: 46px 24px;
+      background: #faf9f6;
       border: 1px dashed var(--border-strong);
       border-radius: 12px;
-      margin-top: 18px;
+      color: var(--muted);
     }
-    .pending-placeholder h3 { margin: 0 0 8px; }
-    .pending-placeholder code {
-      display: inline-block;
-      margin-top: 10px;
-      background: #1e1e1c;
-      color: #f8f8f2;
-      padding: 8px 14px;
-      border-radius: 7px;
-      font-size: 12.5px;
+    .empty-state h4 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 16px;
+    }
+    .score-banner {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+    .score-big {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1;
+    }
+    .dim-bar-row {
+      margin-bottom: 12px;
+    }
+    .dim-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .dim-bar-track {
+      height: 8px;
+      background: #e3e0d8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .dim-bar-fill {
+      height: 100%;
+      background: var(--brand-4d);
+      border-radius: 999px;
+    }
+    .rubric-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+    .rubric-table th, .rubric-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .rubric-table th {
+      background: var(--surface-alt);
+      font-weight: 700;
     }
 
     /* Lightbox */
@@ -683,146 +657,71 @@
       padding: 24px;
     }
     .lightbox.open { display: flex; }
-    .lightbox-inner {
-      max-width: 1240px;
-      width: 100%;
-      text-align: center;
-    }
+    .lightbox-inner { max-width: 1240px; width: 100%; text-align: center; }
     .lightbox-inner img {
       max-width: 100%;
-      max-height: 84vh;
+      max-height: 85vh;
       border-radius: 10px;
       box-shadow: 0 12px 40px rgba(0,0,0,0.45);
     }
-    .lightbox-caption {
-      color: #f3f2ee;
-      margin-top: 12px;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .lightbox-caption { color: #f3f2ee; margin-top: 12px; font-size: 14px; font-weight: 600; }
     .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">SC</div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand" id="brand-home">
+        <div class="brand-logo">SC</div>
         <div>
-          <div class="brand-title">SceneCompass · 35 Exemplar Cases Renovation Hub</div>
-          <div class="brand-sub">6 Major Tasks × 15 Subtypes · 3D PBR &amp; 4D 3×3 White-Model Calibration</div>
+          <div class="brand-name">SceneCompass Benchmark</div>
+          <div class="brand-tagline">3D &amp; 4D Spatial World Reconstruction, Generation &amp; Editing</div>
         </div>
       </div>
-      <div class="nav-tabs" role="tablist">
-        <button class="nav-tab active" data-tab="standard" type="button">① 翻新总标准 &amp; 3×3 标定矩阵</button>
-        <button class="nav-tab" data-tab="explorer" type="button">② 35 题实时同步与改前/改后审阅</button>
-      </div>
-      <div class="sync-pill" id="live-sync-pill">
-        <span class="sync-dot"></span>
-        <span id="live-sync-text">Loading...</span>
-      </div>
+      <div class="header-stats" id="header-stats"></div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="hero-top">
-        <div>
-          <p class="eyebrow">Task Renovation Standard v1.0 · Per-Case Live Sync</p>
-          <h1>SceneCompass 35 题标杆集翻新标准与逐题审阅台</h1>
-          <p>
-            现阶段 100% 聚焦<strong>题目本身（<code>PROMPT.md</code> / <code>PROTOCOL.md</code> / <code>granularity_reference.png</code> / MAVE 白模底座）</strong>的质量与难度打磨：
-            目标将顶尖模型（<code>gpt-6.2-sol max</code>）均分压至 <strong>&lt; 80 分</strong>，彻底剔除坐标/帧号/公式喂饭，每完成一题即时同步至本网页在线比对验收。
-          </p>
+    <!-- OVERVIEW GALLERY VIEW -->
+    <div id="view-gallery">
+      <section class="hero">
+        <p class="hero-eyebrow">Benchmark Exemplar Library</p>
+        <h1>SceneCompass：三维与四维空间智能评测集展示</h1>
+        <p>
+          围绕 <strong>3D 静态/可交互精细场景</strong> 与 <strong>4D 动态时空白模场景</strong> 两大模态赛道，系统覆盖
+          <strong>重建（Reconstruction）</strong>、<strong>生成（Generation）</strong> 与 <strong>编辑（Editing）</strong> 三大核心任务体系。点击任一案例即可查看完整题目规格、模型生成产物及细粒度评测报告。
+        </p>
+        <div class="taxonomy-grid" id="taxonomy-grid"></div>
+      </section>
+
+      <div class="toolbar">
+        <div class="filter-row" id="track-filters">
+          <span class="filter-label">赛道:</span>
+          <button class="pill-btn active" data-track="all" type="button">全部</button>
+          <button class="pill-btn" data-track="3D" type="button">3D 场景</button>
+          <button class="pill-btn" data-track="4D" type="button">4D 动态时空</button>
         </div>
-        <div class="progress-wrap">
-          <div class="progress-header">
-            <span>翻新同步进度</span>
-            <span id="progress-fraction">0 / 35</span>
-          </div>
-          <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width: 0%"></div></div>
-          <div class="progress-meta" id="progress-updated">等待同步...</div>
+        <div class="filter-row" id="cat-filters">
+          <span class="filter-label">任务大类:</span>
+          <button class="pill-btn active" data-cat="all" type="button">全部三大类</button>
+          <button class="pill-btn" data-cat="reconstruction" type="button">重建 (Reconstruction)</button>
+          <button class="pill-btn" data-cat="generation" type="button">生成 (Generation)</button>
+          <button class="pill-btn" data-cat="editing" type="button">编辑 (Editing)</button>
         </div>
-      </div>
-    </section>
-
-    <!-- TAB 1: STANDARD & 3x3 MATRIX -->
-    <div id="tab-standard">
-      <div class="grid-4">
-        <article class="card">
-          <span class="card-tag">标准 1 · 双轨表征边界</span>
-          <h3>严分 3D 精细 PBR 与 4D 3×3 白模</h3>
-          <ul>
-            <li><strong>3D_Track（9 题）</strong>：完整保留精细三维几何、<code>Principled BSDF</code> 材质光照与 Blender + MuJoCo 双引擎契约，绝不混入白模表述。</li>
-            <li><strong>4D_Track（26 题）</strong>：统一配发 <code>1280×720</code> 纯净零文字 <code>inputs/granularity_reference.png</code>（<code>Pr0–Pr2 × C1–C3</code>），<strong>全要素 100% 守恒（粒度变粗 ≠ 东西变少）</strong>，清洗材质贴图诱导词。</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="card-tag">标准 2 · MAVE 白模底座化</span>
-          <h3>实拍视频编辑题预制可编辑底座</h3>
-          <ul>
-            <li>针对实拍视频编辑子集（<code>4d_083</code> / <code>4d_085</code> / <code>4d_096</code>），预先将源视频动作窗口构建为对应档位的 <strong><code>inputs/baseline.blend</code> + <code>inputs/baseline.mp4</code></strong>。</li>
-            <li>从“看视频凭空重做”升级为真正的<strong>基于可编辑白模底座的组合式结构 + 动作 + 重运镜改造</strong>，且新增部件粒度与底座严格一致。</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="card-tag">标准 3 · 自然高难度 (&lt;80 分)</span>
-          <h3>五大硬核空间维度 · 零公式喂饭</h3>
-          <ul>
-            <li><strong>物理因果与多级机构耦合</strong>：解锁先后依赖、真实中空容器盛放、碰撞动量传递、消耗补给与痕迹持久化。</li>
-            <li><strong>复杂全身运动 &amp; 高速动态运镜</strong>：跨障翻越、鱼跃救球、倒立单脚稳停 + 180°–360° 贴地环绕、穿柱推镜与 180° 轴线动作顺接切镜（Match-on-Action）。</li>
-          </ul>
-        </article>
-        <article class="card">
-          <span class="card-tag">标准 4 · 空间图文 100% 自洽</span>
-          <h3>四道合理性排雷红线</h3>
-          <ul>
-            <li><strong>图文空间相容零死局</strong>：核查动作包络与家具尺寸在参考图真实放得下（如修复 <code>4d_137</code> 右墙角 20cm 死局）。</li>
-            <li><strong>输入素材职责显式化 + 防切顶安全取景</strong>：不遗漏参考图关键道具（如折叠报纸），消除锁死低矮机位登高必切头顶的矛盾指令。</li>
-          </ul>
-        </article>
+        <label class="toggle-planned">
+          <input type="checkbox" id="show-planned-toggle" />
+          <span>显示规划目录中尚未上线的题目</span>
+        </label>
       </div>
 
-      <div class="ban-banner">
-        <strong>反怪异 &amp; 反保姆喂饭禁令（全 35 题强制校验）：</strong>
-        严禁在题面写入 <code>ds = R * dtheta</code>、<code>pelvis-thorax counter-rotation</code>、<code>proximal-to-distal lag</code>、<code>convex decomposition</code> 等物理公式或底层阅卷黑话；严禁直接喂浮点坐标 <code>(x, y, z)</code> 或逐帧号施工表（如 <code>frame 361..415</code>）。统一以影视预演导演/建筑师的自然准确语言下达事件与约束。
-      </div>
-
-      <div class="section-title">
-        <h2>4D 白模 3 × 3 无贴图正交标定矩阵（点击任意单元放大 1280×720 原图 / 点击题号直达审阅）</h2>
-        <span>行：几何粒度 Pr0 → Pr1 → Pr2 ｜ 列：无贴图哑光着色 C1 → C2 → C3（16 个场景实体 100% 守恒、零悬空、零文字）</span>
-      </div>
-
-      <div class="matrix-shell">
-        <table class="matrix-table" id="matrix-table"></table>
-      </div>
+      <div class="case-grid" id="case-grid"></div>
     </div>
 
-    <!-- TAB 2: 35-CASE LIVE INSPECTOR -->
-    <div id="tab-explorer" class="hidden">
-      <div class="filter-bar">
-        <div class="filter-group" id="status-filters">
-          <span class="filter-label">同步状态:</span>
-          <button class="chip-btn active" data-status="all" type="button">全部 (35)</button>
-          <button class="chip-btn" data-status="renovated" type="button">✅ 已翻新同步</button>
-          <button class="chip-btn" data-status="pending" type="button">⏳ 待翻新</button>
-        </div>
-        <div class="filter-group" id="major-filters">
-          <span class="filter-label">6 大任务:</span>
-          <button class="chip-btn active" data-major="all" type="button">全部</button>
-          <button class="chip-btn" data-major="rec_img" type="button">rec_img (3)</button>
-          <button class="chip-btn" data-major="rec_vid" type="button">rec_vid (5)</button>
-          <button class="chip-btn" data-major="cont_vid" type="button">cont_vid (3)</button>
-          <button class="chip-btn" data-major="edit" type="button">edit (11)</button>
-          <button class="chip-btn" data-major="gen_txt" type="button">gen_txt (5)</button>
-          <button class="chip-btn" data-major="gen_img" type="button">gen_img (8)</button>
-        </div>
-      </div>
-
-      <div class="explorer-layout">
-        <aside class="case-list" id="case-list"></aside>
-        <section class="detail-pane" id="detail-pane"></section>
-      </div>
+    <!-- CASE DETAIL VIEW -->
+    <div id="view-detail" class="hidden">
+      <button class="back-btn" id="back-to-gallery" type="button">← 返回案例列表</button>
+      <div class="detail-shell" id="detail-shell"></div>
     </div>
   </main>
 
@@ -836,116 +735,24 @@
   <script src="data/cases_bundle.js"></script>
   <script>
     (function () {
-      const bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, renovated_count: 0, cases: [], matrix_axes: { granularity: {}, color: {} } }, cases: {} };
+      const bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
       const idx = bundle.index;
       const casesMap = bundle.cases || {};
 
-      let activeTab = "standard";
-      let statusFilter = "all";
-      let majorFilter = "all";
-      let selectedTaskId = (idx.cases.find(c => c.status === "renovated") || idx.cases[0] || {}).task_id;
-      let activeFile = "PROMPT.md";
-      let viewMode = "split";
+      let trackFilter = "all";
+      let catFilter = "all";
+      let showPlanned = false;
+      let activeCaseId = null;
+      let activeModuleTab = "task"; // "task" | "generation" | "evaluation"
 
-      // Header progress
-      const renCount = idx.cases.filter(c => c.status === "renovated").length;
-      const pct = Math.round((renCount / (idx.total_cases || 35)) * 100);
-      document.getElementById("live-sync-text").textContent = `已同步 ${renCount} / ${idx.total_cases} 题`;
-      document.getElementById("progress-fraction").textContent = `${renCount} / ${idx.total_cases} (${pct}%)`;
-      document.getElementById("progress-fill").style.width = `${Math.max(pct, 3)}%`;
-      document.getElementById("progress-updated").textContent = `最近同步: ${idx.updated_at || "刚刚"}`;
-
-      // Lightbox
-      const lb = document.getElementById("lightbox");
-      const lbImg = document.getElementById("lightbox-img");
-      const lbCap = document.getElementById("lightbox-caption");
-      window.openLightbox = function (src, caption) {
-        lbImg.src = src;
-        lbCap.textContent = caption || "";
-        lb.classList.add("open");
-      };
-      lb.addEventListener("click", () => lb.classList.remove("open"));
-
-      // Tab switcher
-      function switchTab(tab) {
-        activeTab = tab;
-        document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-        document.getElementById("tab-standard").classList.toggle("hidden", tab !== "standard");
-        document.getElementById("tab-explorer").classList.toggle("hidden", tab !== "explorer");
-      }
-      document.querySelectorAll(".nav-tab").forEach(b => {
-        b.addEventListener("click", () => switchTab(b.dataset.tab));
-      });
-
-      window.jumpToCase = function (tid) {
-        selectedTaskId = tid;
-        statusFilter = "all";
-        majorFilter = "all";
-        document.querySelectorAll("#status-filters .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.status === "all"));
-        document.querySelectorAll("#major-filters .chip-btn").forEach(b => b.classList.toggle("active", b.dataset.major === "all"));
-        switchTab("explorer");
-        renderCaseList();
-        renderDetail();
-      };
-
-      // Render 3x3 Matrix
-      function renderMatrix() {
-        const gAxis = idx.matrix_axes.granularity;
-        const cAxis = idx.matrix_axes.color;
-        const cols = ["C1", "C2", "C3"];
-        const rows = ["G1", "G2", "G3"];
-
-        let html = "<thead><tr><th><div class='matrix-head-code'>粒度 × 颜色</div><div class='matrix-head-desc'>点击缩略图看 1280×720 无字标尺原图</div></th>";
-        cols.forEach(c => {
-          const info = cAxis[c] || { name: c, desc: "" };
-          html += `<th class="matrix-col-head"><div class="matrix-head-code">${info.name}</div><div class="matrix-head-desc">${info.desc}</div></th>`;
-        });
-        html += "</tr></thead><tbody>";
-
-        rows.forEach(g => {
-          const gInfo = gAxis[g] || { name: g, desc: "" };
-          html += `<tr><th class="matrix-row-head"><div class="matrix-head-code">${gInfo.name}</div><div class="matrix-head-desc">${gInfo.desc}</div></th>`;
-          cols.forEach(c => {
-            const cellKey = `${g}_${c}`;
-            const imgPath = `assets/matrix_3x3/cell_${cellKey}.png`;
-            const label = `${gInfo.code || g} × ${c}`;
-            const assigned = idx.cases.filter(item => item.cell === cellKey);
-            const chips = assigned.map(item => {
-              const cls = ["task-chip"];
-              if (item.status === "renovated") cls.push("renovated");
-              else if (item.mave_prebuilt) cls.push("mave");
-              const prefix = item.status === "renovated" ? "✓ " : (item.mave_prebuilt ? "MAVE·" : "");
-              return `<span class="${cls.join(" ")}" onclick="jumpToCase('${item.task_id}')" title="${item.focus}">${prefix}${item.task_id}</span>`;
-            }).join("");
-            html += `<td class="matrix-cell">
-              <div class="matrix-img-wrap" onclick="openLightbox('${imgPath}', '${label} — 1280×720 纯净无文字白模标定原图')">
-                <img src="${imgPath}" alt="${label}" loading="lazy" />
-                <span class="matrix-badge">${label}</span>
-              </div>
-              <div class="cell-tasks">${chips}</div>
-            </td>`;
-          });
-          html += "</tr>";
-        });
-        html += "</tbody>";
-        document.getElementById("matrix-table").innerHTML = html;
-      }
-
-      // Filters
-      document.querySelectorAll("#status-filters .chip-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          statusFilter = btn.dataset.status;
-          document.querySelectorAll("#status-filters .chip-btn").forEach(b => b.classList.toggle("active", b === btn));
-          renderCaseList();
-        });
-      });
-      document.querySelectorAll("#major-filters .chip-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          majorFilter = btn.dataset.major;
-          document.querySelectorAll("#major-filters .chip-btn").forEach(b => b.classList.toggle("active", b === btn));
-          renderCaseList();
-        });
-      });
+      const TAXONOMY_CARDS = [
+        { track: "3D", cat: "reconstruction", title: "3D · 重建 (Reconstruction)", desc: "多视图图像与室内外漫游视频的三维水密结构及可交互关节重建" },
+        { track: "3D", cat: "generation", title: "3D · 生成 (Generation)", desc: "文本驱动的多级耦合机械结构与可交互三维物理场景生成" },
+        { track: "3D", cat: "editing", title: "3D · 编辑 (Editing)", desc: "现有精细三维场景的功能部件改造、公差配合与净空避障" },
+        { track: "4D", cat: "reconstruction", title: "4D · 重建 (Reconstruction)", desc: "动态实拍视频的四维空间布局、角色道具交互与相机轨迹逆向重建" },
+        { track: "4D", cat: "generation", title: "4D · 生成 (Generation)", desc: "文本剧本、多参考图、首尾帧、故事板、空间蓝图及视频物理因果续写" },
+        { track: "4D", cat: "editing", title: "4D · 编辑 (Editing)", desc: "动态 4D 场景与预制白模底座的结构、复杂动作迁移及高速重运镜组合编辑" }
+      ];
 
       function escapeHtml(s) {
         return String(s || "")
@@ -954,161 +761,390 @@
           .replace(/>/g, "&gt;");
       }
 
-      function renderCaseList() {
-        const filtered = idx.cases.filter(c => {
-          if (statusFilter !== "all" && c.status !== statusFilter) return false;
-          if (majorFilter !== "all" && c.major !== majorFilter) return false;
-          return true;
+      // Lightweight clean Markdown to HTML renderer for finalized PROMPT.md
+      function renderMarkdown(md) {
+        const lines = String(md || "").split(/\r?\n/);
+        let html = "";
+        let inUl = false;
+        let inOl = false;
+
+        function closeLists() {
+          if (inUl) { html += "</ul>"; inUl = false; }
+          if (inOl) { html += "</ol>"; inOl = false; }
+        }
+        function inlineFmt(text) {
+          let s = escapeHtml(text);
+          s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+          s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+          s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+          s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<code>$1</code>");
+          return s;
+        }
+
+        lines.forEach(raw => {
+          const line = raw.trimEnd();
+          const trimmed = line.trim();
+          if (!trimmed) {
+            closeLists();
+            return;
+          }
+          if (trimmed.startsWith("# ")) {
+            closeLists();
+            html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`;
+          } else if (trimmed.startsWith("## ")) {
+            closeLists();
+            html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`;
+          } else if (trimmed.startsWith("### ")) {
+            closeLists();
+            html += `<h3>${inlineFmt(trimmed.slice(4))}</h3>`;
+          } else if (/^[-*]\s+/.test(trimmed)) {
+            if (inOl) { html += "</ol>"; inOl = false; }
+            if (!inUl) { html += "<ul>"; inUl = true; }
+            html += `<li>${inlineFmt(trimmed.replace(/^[-*]\s+/, ""))}</li>`;
+          } else if (/^\d+\.\s+/.test(trimmed)) {
+            if (inUl) { html += "</ul>"; inUl = false; }
+            if (!inOl) { html += "<ol>"; inOl = true; }
+            html += `<li>${inlineFmt(trimmed.replace(/^\d+\.\s+/, ""))}</li>`;
+          } else {
+            closeLists();
+            html += `<p>${inlineFmt(trimmed)}</p>`;
+          }
         });
-        if (filtered.length && !filtered.some(c => c.task_id === selectedTaskId)) {
-          selectedTaskId = filtered[0].task_id;
-          renderDetail();
-        }
-        const listEl = document.getElementById("case-list");
-        if (!filtered.length) {
-          listEl.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px;">当前筛选条件下暂无题目</div>`;
-          return;
-        }
-        listEl.innerHTML = filtered.map(c => {
-          const isSel = c.task_id === selectedTaskId;
-          const isRen = c.status === "renovated";
-          const trackCls = c.track === "4D_Track" ? "track-4d" : "track-3d";
-          return `<div class="case-item ${isSel ? "selected" : ""}" data-tid="${c.task_id}">
-            <div class="case-item-top">
-              <span class="case-id">#${String(c.index).padStart(2, "0")} ${c.task_id}</span>
-              <span class="status-tag ${isRen ? "renovated" : "pending"}">${isRen ? "已同步" : "待翻新"}</span>
+        closeLists();
+        return html;
+      }
+
+      // Lightbox
+      const lb = document.getElementById("lightbox");
+      window.openLightbox = function (src, cap) {
+        document.getElementById("lightbox-img").src = src;
+        document.getElementById("lightbox-caption").textContent = cap || "";
+        lb.classList.add("open");
+      };
+      lb.addEventListener("click", () => lb.classList.remove("open"));
+
+      function renderHeaderStats() {
+        const pub = idx.cases.filter(c => c.status === "published").length;
+        const c3d = idx.cases.filter(c => c.track_short === "3D" && c.status === "published").length;
+        const c4d = idx.cases.filter(c => c.track_short === "4D" && c.status === "published").length;
+        document.getElementById("header-stats").innerHTML = `
+          <span class="stat-chip">已上线展示案例: <b>${pub}</b></span>
+          <span class="stat-chip">3D 赛道: <b>${c3d}</b></span>
+          <span class="stat-chip">4D 赛道: <b>${c4d}</b></span>
+        `;
+      }
+
+      function syncFilterButtons() {
+        document.querySelectorAll("#track-filters .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.track === trackFilter));
+        document.querySelectorAll("#cat-filters .pill-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === catFilter));
+      }
+
+      function renderTaxonomyCards() {
+        const grid = document.getElementById("taxonomy-grid");
+        grid.innerHTML = TAXONOMY_CARDS.map(tc => {
+          const allInCell = idx.cases.filter(c => c.track_short === tc.track && c.category === tc.cat);
+          const pubInCell = allInCell.filter(c => c.status === "published");
+          const isSelected = trackFilter === tc.track && catFilter === tc.cat;
+          const activeCls = isSelected ? (tc.track === "3D" ? "active-3d" : "active-4d") : "";
+          const countText = showPlanned
+            ? `已上线 ${pubInCell.length} / 规划 ${allInCell.length} 题`
+            : `${pubInCell.length} 道已上线案例`;
+          return `<div class="tax-card ${activeCls}" data-track="${tc.track}" data-cat="${tc.cat}">
+            <div class="tax-top">
+              <span class="track-pill ${tc.track === "3D" ? "t3d" : "t4d"}">${tc.track} Track</span>
+              <span class="tax-count">${countText}</span>
             </div>
-            <div class="case-badges">
-              <span class="mini-badge ${trackCls}">${c.track === "4D_Track" ? c.cell_label.split("（")[0] : "3D · PBR"}</span>
-              <span class="mini-badge">${c.major} / ${c.fine_subtype}</span>
-              ${c.mave_prebuilt ? `<span class="mini-badge mave">MAVE 底座</span>` : ""}
-            </div>
-            <div class="case-focus">${escapeHtml(c.focus)}</div>
+            <div class="tax-title">${tc.title}</div>
+            <p class="tax-desc">${tc.desc}</p>
           </div>`;
         }).join("");
 
-        listEl.querySelectorAll(".case-item").forEach(el => {
-          el.addEventListener("click", () => {
-            selectedTaskId = el.dataset.tid;
-            renderCaseList();
-            renderDetail();
+        grid.querySelectorAll(".tax-card").forEach(card => {
+          card.addEventListener("click", () => {
+            const t = card.dataset.track;
+            const c = card.dataset.cat;
+            if (trackFilter === t && catFilter === c) {
+              trackFilter = "all";
+              catFilter = "all";
+            } else {
+              trackFilter = t;
+              catFilter = c;
+            }
+            syncFilterButtons();
+            renderTaxonomyCards();
+            renderGallery();
           });
         });
       }
 
-      window.setDetailFile = function (fname) {
-        activeFile = fname;
-        renderDetail();
-      };
-      window.setViewMode = function (mode) {
-        viewMode = mode;
-        renderDetail();
-      };
+      function renderGallery() {
+        const grid = document.getElementById("case-grid");
+        const items = idx.cases.filter(c => {
+          if (!showPlanned && c.status !== "published") return false;
+          if (trackFilter !== "all" && c.track_short !== trackFilter) return false;
+          if (catFilter !== "all" && c.category !== catFilter) return false;
+          return true;
+        });
 
-      function renderDetail() {
-        const entry = idx.cases.find(c => c.task_id === selectedTaskId);
-        const pane = document.getElementById("detail-pane");
-        if (!entry) {
-          pane.innerHTML = "";
+        if (!items.length) {
+          grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">
+            <h4>该分类下的代表案例正在渲染与整理中</h4>
+            <p style="margin:0;font-size:13.5px;">可切换至其他分类查看已上线案例，或勾选右上方「显示规划目录中尚未上线的题目」查看完整分布。</p>
+          </div>`;
           return;
         }
-        const cdata = casesMap[entry.task_id];
-        const granThumb = entry.track === "4D_Track" ? `assets/matrix_3x3/cell_${entry.cell}.png` : null;
 
-        let headerHtml = `<div class="detail-header">
-          <div>
-            <h2>#${String(entry.index).padStart(2, "0")} · ${entry.task_id}</h2>
-            <div class="case-badges" style="margin-top:8px;">
-              <span class="mini-badge ${entry.track === "4D_Track" ? "track-4d" : "track-3d"}">${escapeHtml(entry.cell_label)}</span>
-              <span class="mini-badge">${entry.major} · ${entry.fine_subtype}</span>
-              ${entry.mave_prebuilt ? `<span class="mini-badge mave">MAVE Prebuilt Baseline (.blend + .mp4)</span>` : ""}
+        grid.innerHTML = items.map(c => {
+          const isPub = c.status === "published";
+          const cdata = casesMap[c.task_id];
+          const thumb = c.thumb || (c.track_short === "4D" ? `assets/matrix_3x3/cell_${c.cell}.png` : "");
+          const titleDisplay = (cdata && (cdata.title_zh || cdata.title)) || c.title || c.subtype_zh;
+          const granBadge = c.track_short === "4D" ? c.cell_label.split("（")[0] : "3D · PBR";
+          const scoreBadge = c.top_score != null ? `<span class="overlay-score">评测得分 ${c.top_score} / 100</span>` : "";
+
+          return `<article class="case-card ${isPub ? "" : "planned"}" data-tid="${c.task_id}" data-pub="${isPub}">
+            <div class="card-thumb">
+              ${thumb
+                ? `<img src="${thumb}" alt="${escapeHtml(c.task_id)}" loading="lazy" />`
+                : `<div class="card-thumb-placeholder">3D Scene Preview<br/>(${escapeHtml(c.task_id)})</div>`
+              }
+              <div class="card-overlay-badges">
+                <span class="overlay-tag">${c.track_short} · ${c.category_zh}</span>
+                ${scoreBadge || `<span class="overlay-tag">${escapeHtml(granBadge)}</span>`}
+              </div>
             </div>
-          </div>
-          <span class="status-tag ${cdata ? "renovated" : "pending"}">${cdata ? `✅ 已同步 (${cdata.synced_at || "Latest"})` : "⏳ 排队待翻新"}</span>
-        </div>`;
-
-        if (!cdata) {
-          pane.innerHTML = headerHtml + `
-            <div class="pending-placeholder">
-              <h3>该标杆 Case 已锁定翻新方向，等待逐题翻新同步</h3>
-              <p style="color:var(--muted);font-size:13.5px;max-width:640px;margin:0 auto;">
-                <strong>预定翻新焦点：</strong>${escapeHtml(entry.focus)}
-              </p>
-              ${granThumb ? `<div style="margin:18px auto 6px;max-width:340px;">
-                <img src="${granThumb}" alt="${entry.cell_label}" style="width:100%;border-radius:8px;border:1px solid var(--border);cursor:zoom-in;" onclick="openLightbox('${granThumb}', '${entry.task_id} 配发粒度标尺：${escapeHtml(entry.cell_label)}')" />
-                <div style="font-size:12px;color:var(--muted);margin-top:4px;">预定配发白模标尺：${escapeHtml(entry.cell_label)}</div>
-              </div>` : ""}
-              <code>python3 scripts/sync_case.py --task-id ${entry.task_id} --v1-dir ... --v3-dir ... --push</code>
-            </div>`;
-          return;
-        }
-
-        const issuesHtml = (cdata.v1_issues || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
-        const upgradesHtml = (cdata.v3_upgrades || []).map(x => `<li>${escapeHtml(x)}</li>`).join("");
-
-        const mediaHtml = (cdata.media || []).map(m => {
-          const cardCls = m.is_granularity_ref ? "media-card gran-card" : "media-card";
-          const inner = m.kind === "video"
-            ? `<video src="${m.path}" controls preload="metadata"></video>`
-            : `<img src="${m.path}" alt="${escapeHtml(m.label)}" loading="lazy" onclick="openLightbox('${m.path}', '${escapeHtml(m.label)}')" />`;
-          return `<div class="${cardCls}">${inner}<div class="media-caption">${escapeHtml(m.label)}</div></div>`;
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span class="cat-badge">${escapeHtml(c.subtype_zh)}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(titleDisplay)}</h3>
+              <div class="card-id">${escapeHtml(c.task_id)}</div>
+              <p class="card-summary">${escapeHtml(c.summary || c.focus)}</p>
+              <div class="card-footer">
+                <span>${isPub ? "查看题目、生成结果与测评报告 →" : "即将同步上线"}</span>
+                <span>${c.has_generation ? "🎬 已含生成视频" : ""}</span>
+              </div>
+            </div>
+          </article>`;
         }).join("");
 
-        const fObj = (cdata.files && cdata.files[activeFile]) || { v1: "", v3: "" };
-        const v1Chars = (fObj.v1 || "").length.toLocaleString();
-        const v3Chars = (fObj.v3 || "").length.toLocaleString();
+        grid.querySelectorAll(".case-card").forEach(card => {
+          card.addEventListener("click", () => {
+            if (card.dataset.pub === "true") {
+              openCaseDetail(card.dataset.tid);
+            }
+          });
+        });
+      }
 
-        const panesHtml = viewMode === "v3"
-          ? `<div class="split-panes single">
-              <div class="code-pane">
-                <div class="code-pane-head new"><span>改后 Renovated v3 · ${activeFile}</span><span>${v3Chars} chars</span></div>
-                <pre class="code-body">${escapeHtml(fObj.v3)}</pre>
-              </div>
-            </div>`
-          : `<div class="split-panes">
-              <div class="code-pane">
-                <div class="code-pane-head old"><span>改前 Original v1 · ${activeFile}</span><span>${v1Chars} chars</span></div>
-                <pre class="code-body">${escapeHtml(fObj.v1)}</pre>
-              </div>
-              <div class="code-pane">
-                <div class="code-pane-head new"><span>改后 Renovated v3 · ${activeFile}</span><span>${v3Chars} chars</span></div>
-                <pre class="code-body">${escapeHtml(fObj.v3)}</pre>
-              </div>
+      window.switchModuleTab = function (tab) {
+        activeModuleTab = tab;
+        renderCaseDetail();
+      };
+
+      function openCaseDetail(tid) {
+        activeCaseId = tid;
+        activeModuleTab = "task";
+        document.getElementById("view-gallery").classList.add("hidden");
+        document.getElementById("view-detail").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        location.hash = `case=${tid}`;
+        renderCaseDetail();
+      }
+
+      function closeCaseDetail() {
+        activeCaseId = null;
+        document.getElementById("view-detail").classList.add("hidden");
+        document.getElementById("view-gallery").classList.remove("hidden");
+        history.replaceState(null, "", location.pathname);
+      }
+
+      function renderGenerationSection(cdata) {
+        const runs = cdata.generation_results || [];
+        if (!runs.length) {
+          return `<div class="empty-state">
+            <h4>模型生成产物待同步</h4>
+            <p style="margin:0;font-size:13.5px;max-width:540px;margin-inline:auto;">
+              该题目的模型实机运行产物（渲染视频 <code>output.mp4</code>、多视角关键帧序列与 Blender/MuJoCo 三维工程统计）在集群生成完成后将自动同步至此栏。
+            </p>
+          </div>`;
+        }
+        return runs.map(r => {
+          const mediaCards = (r.media || []).map(m => {
+            const body = m.kind === "video"
+              ? `<video src="${m.path}" controls preload="metadata"></video>`
+              : `<img src="${m.path}" alt="${escapeHtml(m.label)}" onclick="openLightbox('${m.path}', '${escapeHtml(m.label)}')" />`;
+            return `<div class="media-item">${body}<div class="media-label">${escapeHtml(m.label)}</div></div>`;
+          }).join("");
+          return `<div class="result-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+              <h3 style="margin:0;font-size:17px;">参评模型：${escapeHtml(r.model_name)}</h3>
+              <span class="stat-chip">耗时: <b>${escapeHtml(r.duration || "—")}</b></span>
+            </div>
+            ${r.summary ? `<p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">${escapeHtml(r.summary)}</p>` : ""}
+            <div class="media-gallery">${mediaCards}</div>
+          </div>`;
+        }).join("");
+      }
+
+      function renderEvaluationSection(cdata) {
+        const evals = cdata.evaluation_results || [];
+        if (!evals.length) {
+          return `<div class="empty-state">
+            <h4>测评报告待同步</h4>
+            <p style="margin:0;font-size:13.5px;max-width:540px;margin-inline:auto;">
+              该题目的定量总分、物理接触与运动学确定性指标、以及逐项 Rubric 关键帧判定明细将在生成产物评测完成后同步至此栏。
+            </p>
+          </div>`;
+        }
+        return evals.map(ev => {
+          const dims = (ev.dimensions || []).map(d => {
+            const pct = Math.min(100, Math.round((d.score / (d.max_score || 100)) * 100));
+            return `<div class="dim-bar-row">
+              <div class="dim-bar-head"><span>${escapeHtml(d.name)}</span><span>${d.score} / ${d.max_score}</span></div>
+              <div class="dim-bar-track"><div class="dim-bar-fill" style="width:${pct}%"></div></div>
             </div>`;
+          }).join("");
 
-        pane.innerHTML = headerHtml + `
-          <div class="diag-grid">
-            <div class="diag-box v1">
-              <h4>改前原题痛点 (Original v1 Diagnosis)</h4>
-              <ul>${issuesHtml}</ul>
+          const rows = (ev.checkpoints || []).map(cp => `
+            <tr>
+              <td><strong>${escapeHtml(cp.item)}</strong></td>
+              <td>${cp.passed ? "✅ Pass" : "❌ Fail"}</td>
+              <td>${escapeHtml(cp.evidence || "")}</td>
+            </tr>
+          `).join("");
+
+          return `<div class="result-card">
+            <div class="score-banner">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--green);">综合评测总分 (${escapeHtml(ev.model_name || "Baseline Agent")})</div>
+                <div class="score-big">${ev.total_score} <span style="font-size:16px;font-weight:600;">/ 100</span></div>
+              </div>
+              <div style="flex:1;min-width:240px;font-size:13.5px;color:var(--text);">
+                ${escapeHtml(ev.takeaway || "")}
+              </div>
             </div>
-            <div class="diag-box v3">
-              <h4>本次翻新升级 (Renovated v3 Standard · SOTA &lt; 80)</h4>
-              <ul>${upgradesHtml}</ul>
+            ${dims}
+            ${rows ? `<table class="rubric-table">
+              <thead><tr><th>考察维度 / Checkpoint</th><th>结果</th><th>评测依据与帧证据</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>` : ""}
+          </div>`;
+        }).join("");
+      }
+
+      function renderCaseDetail() {
+        const cdata = casesMap[activeCaseId];
+        if (!cdata) return;
+        const sp = cdata.specs || {};
+        const shell = document.getElementById("detail-shell");
+
+        let tabBody = "";
+        if (activeModuleTab === "task") {
+          const hlHtml = (cdata.highlights && cdata.highlights.length)
+            ? `<div class="highlights-box">
+                <strong>核心考察点概要</strong>
+                <ul>${cdata.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
+              </div>`
+            : "";
+          const mediaHtml = (cdata.media || []).map(m => {
+            const inner = m.kind === "video"
+              ? `<video src="${m.path}" controls preload="metadata"></video>`
+              : `<img src="${m.path}" alt="${escapeHtml(m.label)}" onclick="openLightbox('${m.path}', '${escapeHtml(m.label)}')" />`;
+            return `<div class="media-item ${m.is_granularity_ref ? "gran" : ""}">${inner}<div class="media-label">${escapeHtml(m.label)}</div></div>`;
+          }).join("");
+
+          tabBody = `
+            ${hlHtml}
+            <h3 class="section-h3">输入参考素材 (${(cdata.media || []).length} 项，点击可放大原图)</h3>
+            <div class="media-gallery">${mediaHtml}</div>
+
+            <h3 class="section-h3">题目详细描述 (PROMPT.md)</h3>
+            <div class="md-doc">${renderMarkdown(cdata.prompt_md)}</div>
+
+            <details class="aux-doc">
+              <summary>查看交付与环境协议 (PROTOCOL.md)</summary>
+              <pre>${escapeHtml(cdata.protocol_md)}</pre>
+            </details>
+            <details class="aux-doc">
+              <summary>查看结构化任务元数据 (CASE.json)</summary>
+              <pre>${escapeHtml(cdata.case_json)}</pre>
+            </details>
+          `;
+        } else if (activeModuleTab === "generation") {
+          tabBody = renderGenerationSection(cdata);
+        } else {
+          tabBody = renderEvaluationSection(cdata);
+        }
+
+        const genCount = (cdata.generation_results || []).length;
+        const evalCount = (cdata.evaluation_results || []).length;
+
+        shell.innerHTML = `
+          <div class="detail-top">
+            <div class="detail-badges">
+              <span class="track-pill ${cdata.track_short === "3D" ? "t3d" : "t4d"}">${cdata.track_short} Track · ${escapeHtml(cdata.category_zh)} (${escapeHtml(cdata.category_en)})</span>
+              <span class="cat-badge">${escapeHtml(cdata.subtype_zh)}</span>
+              <span class="cat-badge">${escapeHtml(cdata.granularity_label)}</span>
+              <span class="cat-badge" style="font-family:ui-monospace,monospace;">${escapeHtml(cdata.task_id)}</span>
+            </div>
+            <h1 class="detail-title">${escapeHtml(cdata.title_zh || cdata.title)}</h1>
+            ${cdata.title_zh ? `<p class="detail-subtitle">${escapeHtml(cdata.title)}</p>` : ""}
+
+            <div class="specs-bar">
+              <div class="spec-item"><span>分辨率</span><strong>${escapeHtml(sp.resolution || "—")}</strong></div>
+              <div class="spec-item"><span>帧率 &amp; 总帧数</span><strong>${escapeHtml(sp.fps || "—")} · ${escapeHtml(String(sp.frames || "—"))} frames</strong></div>
+              <div class="spec-item"><span>时长</span><strong>${escapeHtml(sp.duration || "—")}</strong></div>
+              <div class="spec-item"><span>运行引擎</span><strong>${escapeHtml(sp.engine || "Blender 4.5 LTS")}</strong></div>
+              <div class="spec-item"><span>标准交付物</span><strong>${escapeHtml((sp.deliverables || []).map(d => d.replace("submission/", "")).join(", "))}</strong></div>
             </div>
           </div>
 
-          <div style="font-size:13px;font-weight:700;margin-top:8px;">随题输入素材与白模粒度标尺 (点击图片放大核验空间相容性)</div>
-          <div class="media-strip">${mediaHtml}</div>
-
-          <div class="diff-toolbar">
-            <div class="seg-group">
-              ${["PROMPT.md", "PROTOCOL.md", "CASE.json"].map(fn =>
-                `<button class="seg-btn ${activeFile === fn ? "active" : ""}" type="button" onclick="setDetailFile('${fn}')">${fn}</button>`
-              ).join("")}
-            </div>
-            <div class="seg-group">
-              <button class="seg-btn ${viewMode === "split" ? "active" : ""}" type="button" onclick="setViewMode('split')">双栏并排对比 (v1 vs v3)</button>
-              <button class="seg-btn ${viewMode === "v3" ? "active" : ""}" type="button" onclick="setViewMode('v3')">仅看翻新后 (v3 Full)</button>
-            </div>
+          <div class="module-tabs">
+            <button class="module-tab ${activeModuleTab === "task" ? "active" : ""}" type="button" onclick="switchModuleTab('task')">📋 题目内容与输入素材</button>
+            <button class="module-tab ${activeModuleTab === "generation" ? "active" : ""}" type="button" onclick="switchModuleTab('generation')">🎬 模型生成结果 ${genCount ? `(${genCount})` : ""}</button>
+            <button class="module-tab ${activeModuleTab === "evaluation" ? "active" : ""}" type="button" onclick="switchModuleTab('evaluation')">📊 测评结果 ${evalCount ? `(${evalCount})` : ""}</button>
           </div>
-          ${panesHtml}
+
+          ${tabBody}
         `;
       }
 
-      renderMatrix();
-      renderCaseList();
-      renderDetail();
+      // Event bindings
+      document.getElementById("brand-home").addEventListener("click", closeCaseDetail);
+      document.getElementById("back-to-gallery").addEventListener("click", closeCaseDetail);
+
+      document.querySelectorAll("#track-filters .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          trackFilter = btn.dataset.track;
+          syncFilterButtons();
+          renderTaxonomyCards();
+          renderGallery();
+        });
+      });
+      document.querySelectorAll("#cat-filters .pill-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          catFilter = btn.dataset.cat;
+          syncFilterButtons();
+          renderTaxonomyCards();
+          renderGallery();
+        });
+      });
+      document.getElementById("show-planned-toggle").addEventListener("change", e => {
+        showPlanned = e.target.checked;
+        renderTaxonomyCards();
+        renderGallery();
+      });
+
+      renderHeaderStats();
+      renderTaxonomyCards();
+      renderGallery();
+
+      // Deep-link hash support
+      const m = (location.hash || "").match(/case=([a-zA-Z0-9_]+)/);
+      if (m && casesMap[m[1]]) {
+        openCaseDetail(m[1]);
+      }
     })();
   </script>
 </body>
