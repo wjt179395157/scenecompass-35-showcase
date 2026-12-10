@@ -48,7 +48,7 @@ def load_internal_klink_client() -> tuple[OpenAI, str]:
     """Load internal KLink multimodal VLM API credentials on server (zero local heuristics)."""
     base_url = os.environ.get("KLINK_BASE_URL", "http://klink.internal/v1").strip()
     api_key = os.environ.get("KLINK_API_KEY", "").strip()
-    vlm_model = os.environ.get("SCENECOMPASS_VLM_MODEL", "gemini-2.5-pro").strip()
+    vlm_model = os.environ.get("SCENECOMPASS_VLM_MODEL", "gemini-3.1-pro").strip()
 
     env_file = Path("/m2v_intern/wujiangtao03/.env")
     if env_file.is_file() and not api_key:
@@ -68,7 +68,7 @@ def load_internal_klink_client() -> tuple[OpenAI, str]:
             api_key = m_key.group(1).strip()
     if not api_key:
         raise RuntimeError("Internal KLink API key missing; configure KLINK_API_KEY or /root/.codex/config.toml")
-    return OpenAI(base_url=base_url, api_key=api_key, timeout=240.0), vlm_model
+    return OpenAI(base_url=base_url, api_key=api_key, timeout=240.0, max_retries=4), vlm_model
 
 
 def ramp_higher_better(value: float, tau_floor: float, tau_ceil: float) -> float:
