@@ -310,7 +310,7 @@
         },
         {
           "id": "CP_D4_phase1_roll_and_red_truck_reverse_vlm",
-          "title": "Shot 1 concurrent causality: P01+P03 90-deg open-rung axial roll & off-ground lift while P04 signals and red_pickup_truck reverses along curved arc (0-4 anchored)",
+          "title": "Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 closes red pickup tailgate and waves its curved reversal out (0-4 anchored)",
           "source": "vlm_api",
           "critical": true,
           "params": {
@@ -321,13 +321,13 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 8,
-            "question": "Evaluate on 0-4 both concurrent action threads in Shot 1 (Frames 1-120): (1) P01 lifting and shifting grip while P03 steps in to co-rotate the twin-rail ladder 90 degrees around its long axis so open rungs face camera and right foot lifts off ground; (2) P04 waving clearance in rear-right while red_pickup_truck reverses along a curved steering arc with visibly rotating wheels.",
-            "pass_criteria": "Convincing single-rail weight support during P01's grip shift, synchronized two-person 90-degree axial roll exposing open rungs, full ladder lift-off, AND simultaneous realistic curved backing maneuver by red_pickup_truck with rolling wheels and active P04 signaling."
+            "question": "Evaluate on 0-4 both concurrent action threads in Shot 1 (Frames 1-120): (1) Starting from the flat-horizontal rung plane matching start.png's ground shadow, do P01 and P03 lift the far rail over the near rail to roll the twin-rail ladder 90 degrees into vertical-beam orientation (exposing open rung gaps toward camera) and lift the right foot clear off the asphalt? (2) In the rear-right, does P04 rotate the red pickup's open black tailgate 90 degrees upward to close it and wave clearance before red_pickup_truck reverses along a curved steering arc into the rear lane (swinging its nose rightward with visibly rolling wheels)?",
+            "pass_criteria": "Accurate flat-to-vertical 90-degree axial roll exposing open rungs toward Yard-Front and lifting right foot off asphalt, paired with P04 closing red_pickup_truck's tailgate and signaling a realistic curved reverse-out maneuver with rolling wheels."
           }
         },
         {
           "id": "CP_D4_phase2_chainsaw_trip_setdown_and_rescue_vlm",
-          "title": "Shot 2 mishap & rescue causal order: P02 heel clips chainsaw -> hands-and-knee fall -> P01+P03 set ladder flat on asphalt FIRST -> P01 pulls P02 up + P03 lifts chainsaw + convoy swap begins (0-4 anchored)",
+          "title": "Shot 2 mishap & rescue causal order: P02 turns & forward boot-toe trips on chainsaw -> hands-and-knee forward fall -> P01+P03 set ladder flat on asphalt FIRST -> P01 pulls P02 up + P03 clears chainsaw + 3-truck bay swap (0-4 anchored)",
           "source": "vlm_api",
           "critical": true,
           "params": {
@@ -338,13 +338,13 @@
             ],
             "clip_pad_frames": 10,
             "num_frames": 8,
-            "question": "Evaluate on 0-4 the multi-agent physical causality in Shot 2 (Frames 121-276): (1) P02 stepping back, heel clipping foreground_chainsaw (nudging it on asphalt), and pitching onto one knee and braced hands under SCBA weight; (2) P01 and P03 halting and squatting to set aluminum_ladder flat on the ground BEFORE releasing it; (3) P01 grasping and pulling P02 back to standing while P03 lifts the chainsaw clear by its handle; (4) background red pickup accelerating out rightward followed by charcoal pickup reversing out and silver pickup queuing forward.",
-            "pass_criteria": "Strict causal order with believable physics: visible boot-to-chainsaw clip and chainsaw nudge, grounded hands-and-knee fall without floor sinking, controlled two-person ladder set-down flush on asphalt prior to rescue, genuine hand-to-arm pull-up assist by P01, handle-grasp chainsaw pickup by P03, and synchronized background 3-truck convoy transition."
+            "question": "Evaluate on 0-4 the multi-agent physical causality in Shot 2 (Frames 121-276): (1) After pivoting to face Yard-Front, does P02 step forward and catch a front boot toe on foreground_chainsaw (sliding it slightly forward) and pitch forward under back-SCBA momentum onto one knee and outstretched hands ahead of the chainsaw? (2) Do P01 and P03 immediately halt and squat to set aluminum_ladder flat on the asphalt BEFORE releasing it? (3) Does P01 grasp and pull P02 back to standing while P03 lifts the chainsaw clear by its top handle? (4) In the background lane, does red_pickup_truck drive off toward Yard-Right while charcoal_pickup_truck and silver_pickup_truck reverse out of their nose-in fence spots (never driving forward through the fence) to shift bays?",
+            "pass_criteria": "Physically consistent forward toe-trip over chainsaw into hands-and-knee fall, controlled two-person ladder grounding prior to rescue, genuine hand-pull assist by P01, handle-grip chainsaw clearance by P03, and realistic reverse-out-then-drive-forward three-truck bay transition."
           }
         },
         {
           "id": "CP_D4_phase3_4_convoy_dock_sprint_and_bed_load_vlm",
-          "title": "Shots 3-4 full-lot docking, 3-person shoulder sprint & 4-person cargo-bed slide: charcoal truck drops tailgate, 3 crew jog ladder across yard, and 4 crew slide ladder + chainsaw into truck bed (0-4 anchored)",
+          "title": "Shots 3-4 nose-in docking, tailgate drop, curved 3-person shoulder sprint & bulkhead-stopped 4.2m ladder slide: charcoal truck parks cab-to-fence & drops tailgate toward yard, 3 crew curve-jog aligned, and 4 crew slide unshrunk ladder + chainsaw into bed (0-4 anchored)",
           "source": "vlm_api",
           "critical": true,
           "params": {
@@ -355,8 +355,8 @@
             ],
             "clip_pad_frames": 6,
             "num_frames": 12,
-            "question": "Evaluate on 0-4 the full-yard convergence and loading closure across Shots 3 and 4 (Frames 277-576): (1) charcoal_pickup_truck docking into the central bay and hinging its tailgate down 90 degrees horizontal while silver_pickup_truck finishes queuing into the mid-left spot; (2) P01, P03, and recovered P02 hoisting the ladder onto same-side shoulders and jogging diagonally across the lot in sync; (3) 4-person coordinated lowering onto the open tailgate and longitudinal forward slide of the ladder into the cargo bed (without penetrating the cab or sidewalls), followed by P03 stowing the chainsaw onto the bed corner.",
-            "pass_criteria": "Clean vehicle docking and hinged 90-degree tailgate drop; brisk, well-synchronized 3-person diagonal shoulder-carry jog; smooth 4-person longitudinal slide of the ladder resting level inside the open cargo bed/tailgate without cab clipping; chainsaw placed cleanly into bed corner and held stable through Frame 576."
+            "question": "Evaluate on 0-4 the full-yard convergence and size-consistent loading closure across Shots 3 and 4 (Frames 277-576): (1) Does charcoal_pickup_truck pull forward nose-in (cab facing the rear fence, rear cargo bed facing Yard-Front toward the open yard) into the central bay so P04 can lower its tailgate 90 degrees horizontal toward Yard-Front, while silver_pickup_truck parks nose-in in the mid-left bay? (2) Do P01, P03, and recovered P02 hoist the unshrunk ~4.2m ladder onto their right shoulders and jog along a smooth curved path turning toward Yard-Rear so the ladder arrives longitudinally aligned with the open bed? (3) Do all 4 firefighters slide the full-length ladder forward along the horizontal tailgate shelf until its front end stops against the cargo-bed bulkhead behind the cab (ZERO cab penetration and ZERO artificial shrinking of the ladder, leaving a natural supported rear overhang on the open tailgate) while P03 places the chainsaw in the rear bed corner?",
+            "pass_criteria": "Nose-in docking with rear tailgate facing Yard-Front and hinged 90-degree horizontal drop; curved 3-person shoulder jog aligning the full-length 4.2m ladder longitudinally with the bed; bulkhead-stopped bed slide with natural tailgate-supported rear overhang (zero cab penetration, zero ladder shrinking, tailgate kept horizontal rather than clipping through the overhang) and chainsaw stowed in rear bed corner through Frame 576."
           }
         }
       ]
