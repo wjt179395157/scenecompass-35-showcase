@@ -1014,16 +1014,17 @@
           const mediaList = cdata.media || [];
           const mediaHtml = mediaList.map(m => {
             const lbl = lang === "zh" ? (m.label_zh || m.label) : (m.label_en || m.label);
+            const rawUrl = `https://raw.githubusercontent.com/wjt179395157/scenecompass-35-showcase/main/${m.path}`;
             let inner = "";
             if (m.kind === "video") {
-              inner = `<video src="${m.path}" controls preload="metadata"></video>`;
+              inner = `<video controls preload="metadata" playsinline><source src="${m.path}" type="video/mp4" /><source src="${rawUrl}" type="video/mp4" /></video>`;
             } else if (m.kind === "file_placeholder") {
               inner = `<div style="padding:36px 18px;text-align:center;color:#d6d8df;font-size:13px;line-height:1.6;">
                 <div style="font-family:ui-monospace,monospace;font-weight:700;color:#fff;margin-bottom:6px;">${escapeHtml(m.file_path || lbl)}</div>
                 <div>${escapeHtml(lang === "zh" ? (m.note_zh || "") : (m.note_en || ""))}</div>
               </div>`;
             } else {
-              inner = `<img src="${m.path}" alt="${escapeHtml(lbl)}" onclick="openLightbox('${m.path}', '${escapeHtml(lbl)}')" />`;
+              inner = `<img src="${m.path}" onerror="if(this.src!=='${rawUrl}')this.src='${rawUrl}'" alt="${escapeHtml(lbl)}" onclick="openLightbox(this.src, '${escapeHtml(lbl)}')" />`;
             }
             return `<div class="media-item ${m.is_granularity_ref ? "gran" : ""}">${inner}<div class="media-label">${escapeHtml(lbl)}</div></div>`;
           }).join("");
@@ -1095,9 +1096,10 @@
             tabBody = runs.map(r => {
               const mediaCards = (r.media || []).map(m => {
                 const lbl = lang === "zh" ? (m.label_zh || m.label) : (m.label_en || m.label);
+                const rawUrl = `https://raw.githubusercontent.com/wjt179395157/scenecompass-35-showcase/main/${m.path}`;
                 const body = m.kind === "video"
-                  ? `<video src="${m.path}" controls preload="metadata"></video>`
-                  : `<img src="${m.path}" alt="${escapeHtml(lbl)}" onclick="openLightbox('${m.path}', '${escapeHtml(lbl)}')" />`;
+                  ? `<video controls preload="metadata" playsinline><source src="${m.path}" type="video/mp4" /><source src="${rawUrl}" type="video/mp4" /></video>`
+                  : `<img src="${m.path}" onerror="if(this.src!=='${rawUrl}')this.src='${rawUrl}'" alt="${escapeHtml(lbl)}" onclick="openLightbox(this.src, '${escapeHtml(lbl)}')" />`;
                 return `<div class="media-item">${body}<div class="media-label">${escapeHtml(lbl)}</div></div>`;
               }).join("");
               const sumTxt = lang === "zh" ? (r.summary_zh || r.summary) : (r.summary_en || r.summary);
@@ -1323,10 +1325,12 @@
 
       renderAll();
 
-      // Cache-busted live JSON refresh on HTTP(S) so GitHub CDN never serves stale JS bundle
+      // Live JSON refresh on HTTP(S): read straight from Git main branch first so pushes appear instantaneously without Pages CDN lag
       if (location.protocol.startsWith("http")) {
-        fetch(`data/cases_bundle.json?t=${Date.now()}`, { cache: "no-store" })
-          .then(r => r.ok ? r.json() : null)
+        const rawBundleUrl = `https://raw.githubusercontent.com/wjt179395157/scenecompass-35-showcase/main/data/cases_bundle.json?t=${Date.now()}`;
+        fetch(rawBundleUrl, { cache: "no-store" })
+          .then(r => r.ok ? r.json() : fetch(`data/cases_bundle.json?t=${Date.now()}`, { cache: "no-store" }).then(r2 => r2.ok ? r2.json() : null))
+          .catch(() => fetch(`data/cases_bundle.json?t=${Date.now()}`, { cache: "no-store" }).then(r2 => r2.ok ? r2.json() : null))
           .then(fresh => {
             if (fresh && fresh.index) {
               bundle = fresh;

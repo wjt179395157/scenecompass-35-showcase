@@ -921,7 +921,7 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-10 15:47 UTC",
+    "updated_at": "2026-12-10 16:00 UTC",
     "published_count": 1
   },
   "cases": {
