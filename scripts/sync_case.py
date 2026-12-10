@@ -102,7 +102,7 @@ def stage_final_case(task_id: str, task_dir: Path, meta: dict):
             if not fp.is_file():
                 continue
             ext = fp.suffix.lower()
-            if ext in IMAGE_EXTS or (ext in VIDEO_EXTS and fp.stat().st_size <= 25 * 1024 * 1024):
+            if ext in IMAGE_EXTS or (ext in VIDEO_EXTS and fp.stat().st_size <= 95 * 1024 * 1024):
                 rel_in = fp.relative_to(inp_dir).as_posix().replace("/", "__")
                 shutil.copy2(fp, dst_media / rel_in)
                 is_gran = fp.name == "granularity_reference.png"

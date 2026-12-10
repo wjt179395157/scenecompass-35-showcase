@@ -608,14 +608,14 @@
           tabTask: "📋 题目内容与输入素材",
           tabGen: "🎬 模型生成结果",
           tabEval: "📊 测评结果",
-          hlTitle: "核心考察点概要",
-          mediaTitle: (n) => `输入参考素材 (${n} 项，点击可放大原图)`,
-          promptTitle: "题目详细描述 (PROMPT.md)",
+          mediaTitle: (n) => `Agent 可见输入文件 (inputs/ · 共 ${n} 项)`,
+          promptTitle: "任务提示词 (PROMPT.md)",
+          manifestTitle: "场景结构化清单规范 (SCENE_MANIFEST.md → submission/scene_manifest.json)",
           modeSingle: "当前语言 (中文)",
           modeBilingual: "中英双栏对照",
-          manifestSummary: "查看场景结构化清单规范 (SCENE_MANIFEST.md → submission/scene_manifest.json)",
-          protoSummary: "查看交付与环境协议 (PROTOCOL.md)",
-          caseJsonSummary: "查看结构化任务元数据 (CASE.json)",
+          manifestSummary: "查看场景结构化清单规范 (SCENE_MANIFEST.md)",
+          protoSummary: "查看环境与提交协议 (PROTOCOL.md)",
+          caseJsonSummary: "查看题目目录元数据 (CASE.json)",
           genEmptyTitle: "模型生成产物待同步",
           genEmptyDesc: "该题目的模型实机运行产物（渲染视频 <code>output.mp4</code>、多视角关键帧序列与三维场景结构统计）在生成完成后将自动同步至此栏。",
           genModel: "参评模型",
@@ -659,17 +659,17 @@
           specDur: "Duration",
           specEngine: "Runtime Engine",
           specDeliv: "Deliverables",
-          tabTask: "📋 Task & Input References",
+          tabTask: "📋 Task & Input Assets",
           tabGen: "🎬 Generation Results",
           tabEval: "📊 Evaluation Report",
-          hlTitle: "Key Evaluation Highlights",
-          mediaTitle: (n) => `Input Reference Assets (${n} ${n === 1 ? "item" : "items"}, click to zoom)`,
-          promptTitle: "Task Specification (PROMPT.md)",
+          mediaTitle: (n) => `Authorized Agent Input Files (inputs/ · ${n} ${n === 1 ? "file" : "files"})`,
+          promptTitle: "Task Prompt (PROMPT.md)",
+          manifestTitle: "Scene Manifest Specification (SCENE_MANIFEST.md → submission/scene_manifest.json)",
           modeSingle: "Current Language (EN)",
           modeBilingual: "ZH / EN Side-by-Side",
-          manifestSummary: "View Scene Manifest Specification (SCENE_MANIFEST.md → submission/scene_manifest.json)",
-          protoSummary: "View Task & Submission Protocol (PROTOCOL.md)",
-          caseJsonSummary: "View Structured Task Metadata (CASE.json)",
+          manifestSummary: "View Scene Manifest Specification (SCENE_MANIFEST.md)",
+          protoSummary: "View Environment & Submission Protocol (PROTOCOL.md)",
+          caseJsonSummary: "View Workspace Metadata (CASE.json)",
           genEmptyTitle: "Model Generation Outputs Pending Sync",
           genEmptyDesc: "Rendered animations (<code>output.mp4</code>), multi-view keyframe sequences, and 3D scene statistics for this task will appear here automatically once generation completes.",
           genModel: "Evaluated Agent",
@@ -728,10 +728,20 @@
 
       function renderMarkdown(md) {
         const lines = String(md || "").split(/\r?\n/);
-        let html = "", inUl = false, inOl = false, inFence = false, fenceBuf = [];
-        function closeLists() {
-          if (inUl) { html += "</ul>"; inUl = false; }
-          if (inOl) { html += "</ol>"; inOl = false; }
+        let html = "", inFence = false, fenceBuf = [];
+        const listStack = []; // [{ type: 'ol'|'ul', indent: number }]
+
+        function closeListsDownTo(targetIndent) {
+          while (listStack.length && listStack[listStack.length - 1].indent > targetIndent) {
+            const top = listStack.pop();
+            html += `</li></${top.type}>`;
+          }
+        }
+        function closeAllLists() {
+          while (listStack.length) {
+            const top = listStack.pop();
+            html += `</li></${top.type}>`;
+          }
         }
         function inlineFmt(text) {
           let s = escapeHtml(text);
@@ -741,33 +751,55 @@
           s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "<code>$1</code>");
           return s;
         }
+
         lines.forEach(raw => {
           const trimmed = raw.trim();
           if (trimmed.startsWith("```")) {
-            closeLists();
+            closeAllLists();
             if (!inFence) { inFence = true; fenceBuf = []; }
             else { html += `<pre class="code-block-dark">${escapeHtml(fenceBuf.join("\n"))}</pre>`; inFence = false; }
             return;
           }
           if (inFence) { fenceBuf.push(raw); return; }
-          if (!trimmed) { closeLists(); return; }
-          if (trimmed.startsWith("# ")) { closeLists(); html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`; }
-          else if (trimmed.startsWith("## ")) { closeLists(); html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`; }
-          else if (trimmed.startsWith("### ")) { closeLists(); html += `<h3>${inlineFmt(trimmed.slice(4))}</h3>`; }
-          else if (/^[-*]\s+/.test(trimmed)) {
-            if (inOl) { html += "</ol>"; inOl = false; }
-            if (!inUl) { html += "<ul>"; inUl = true; }
-            html += `<li>${inlineFmt(trimmed.replace(/^[-*]\s+/, ""))}</li>`;
-          } else if (/^\d+\.\s+/.test(trimmed)) {
-            if (inUl) { html += "</ul>"; inUl = false; }
-            if (!inOl) { html += "<ol>"; inOl = true; }
-            html += `<li>${inlineFmt(trimmed.replace(/^\d+\.\s+/, ""))}</li>`;
+          if (!trimmed) return;
+
+          const indent = (raw.match(/^(\s*)/)[1] || "").replace(/\t/g, "  ").length;
+          const olMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
+          const ulMatch = trimmed.match(/^[-*]\s+(.*)$/);
+
+          if (trimmed.startsWith("# ")) { closeAllLists(); html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`; }
+          else if (trimmed.startsWith("## ")) { closeAllLists(); html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`; }
+          else if (trimmed.startsWith("### ")) { closeAllLists(); html += `<h3>${inlineFmt(trimmed.slice(4))}</h3>`; }
+          else if (olMatch || ulMatch) {
+            const ltype = olMatch ? "ol" : "ul";
+            const itemNum = olMatch ? parseInt(olMatch[1], 10) : null;
+            const body = inlineFmt(olMatch ? olMatch[2] : ulMatch[1]);
+
+            closeListsDownTo(indent);
+            const cur = listStack[listStack.length - 1];
+            if (!cur || indent > cur.indent) {
+              html += ltype === "ol" && itemNum ? `<ol start="${itemNum}">` : `<${ltype}>`;
+              html += ltype === "ol" && itemNum ? `<li value="${itemNum}">${body}` : `<li>${body}`;
+              listStack.push({ type: ltype, indent });
+            } else if (cur.type !== ltype) {
+              listStack.pop();
+              html += `</li></${cur.type}>`;
+              html += ltype === "ol" && itemNum ? `<ol start="${itemNum}"><li value="${itemNum}">${body}` : `<${ltype}><li>${body}`;
+              listStack.push({ type: ltype, indent });
+            } else {
+              html += `</li>`;
+              html += ltype === "ol" && itemNum ? `<li value="${itemNum}">${body}` : `<li>${body}`;
+            }
           } else {
-            closeLists();
-            html += `<p>${inlineFmt(trimmed)}</p>`;
+            if (listStack.length && indent > listStack[listStack.length - 1].indent) {
+              html += `<br/>${inlineFmt(trimmed)}`;
+            } else {
+              closeAllLists();
+              html += `<p>${inlineFmt(trimmed)}</p>`;
+            }
           }
         });
-        closeLists();
+        closeAllLists();
         if (inFence) html += `<pre class="code-block-dark">${escapeHtml(fenceBuf.join("\n"))}</pre>`;
         return html;
       }
@@ -975,26 +1007,40 @@
 
         let tabBody = "";
         if (activeModuleTab === "task") {
-          const hls = lang === "zh" ? (cdata.highlights_zh || cdata.highlights || []) : (cdata.highlights_en || cdata.highlights || []);
-          const hlHtml = hls.length
-            ? `<div class="highlights-box">
-                <strong>${t.hlTitle}</strong>
-                <ul>${hls.map(h => `<li>${escapeHtml(h)}</li>`).join("")}</ul>
-              </div>`
-            : "";
+          let caseObj = {};
+          try { caseObj = JSON.parse(cdata.case_json || "{}"); } catch (_) {}
+          const rawInputs = Array.isArray(caseObj.inputs) ? caseObj.inputs : [];
 
           const mediaList = cdata.media || [];
           const mediaHtml = mediaList.map(m => {
             const lbl = lang === "zh" ? (m.label_zh || m.label) : (m.label_en || m.label);
-            const inner = m.kind === "video"
-              ? `<video src="${m.path}" controls preload="metadata"></video>`
-              : `<img src="${m.path}" alt="${escapeHtml(lbl)}" onclick="openLightbox('${m.path}', '${escapeHtml(lbl)}')" />`;
+            let inner = "";
+            if (m.kind === "video") {
+              inner = `<video src="${m.path}" controls preload="metadata"></video>`;
+            } else if (m.kind === "file_placeholder") {
+              inner = `<div style="padding:36px 18px;text-align:center;color:#d6d8df;font-size:13px;line-height:1.6;">
+                <div style="font-family:ui-monospace,monospace;font-weight:700;color:#fff;margin-bottom:6px;">${escapeHtml(m.file_path || lbl)}</div>
+                <div>${escapeHtml(lang === "zh" ? (m.note_zh || "") : (m.note_en || ""))}</div>
+              </div>`;
+            } else {
+              inner = `<img src="${m.path}" alt="${escapeHtml(lbl)}" onclick="openLightbox('${m.path}', '${escapeHtml(lbl)}')" />`;
+            }
             return `<div class="media-item ${m.is_granularity_ref ? "gran" : ""}">${inner}<div class="media-label">${escapeHtml(lbl)}</div></div>`;
           }).join("");
 
+          const inputFilesChips = rawInputs.length
+            ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+                ${rawInputs.map(inp => {
+                  const mb = inp.bytes ? ` (${(inp.bytes / (1024 * 1024)).toFixed(2)} MB)` : "";
+                  return `<span class="stat-chip" style="font-family:ui-monospace,monospace;"><b>${escapeHtml(inp.path)}</b>${escapeHtml(mb)}</span>`;
+                }).join("")}
+              </div>`
+            : "";
+
           const promptZh = cdata.prompt_md_zh || cdata.prompt_md || "";
           const promptEn = cdata.prompt_md_en || cdata.prompt_md || "";
-          const manifestText = lang === "zh" ? (cdata.manifest_md_zh || cdata.manifest_md_en || "") : (cdata.manifest_md_en || cdata.manifest_md_zh || "");
+          const manifestZh = cdata.manifest_md_zh || cdata.manifest_md_en || "";
+          const manifestEn = cdata.manifest_md_en || cdata.manifest_md_zh || "";
           const protoText = lang === "zh" ? (cdata.protocol_md_zh || cdata.protocol_md) : (cdata.protocol_md_en || cdata.protocol_md);
 
           const promptBlock = promptDisplayMode === "bilingual"
@@ -1004,10 +1050,19 @@
               </div>`
             : `<div class="md-doc">${renderMarkdown(lang === "zh" ? promptZh : promptEn)}</div>`;
 
+          const manifestBlock = (manifestZh || manifestEn)
+            ? (promptDisplayMode === "bilingual"
+                ? `<div class="bilingual-split" style="margin-top:12px;">
+                    <div class="md-doc"><span class="md-col-badge">中文译本 · Chinese</span>${renderMarkdown(manifestZh)}</div>
+                    <div class="md-doc"><span class="md-col-badge">English Original</span>${renderMarkdown(manifestEn)}</div>
+                  </div>`
+                : `<div class="md-doc" style="margin-top:12px;">${renderMarkdown(lang === "zh" ? manifestZh : manifestEn)}</div>`)
+            : "";
+
           tabBody = `
-            ${hlHtml}
-            <h3 class="section-h3">${t.mediaTitle(mediaList.length)}</h3>
-            <div class="media-gallery">${mediaHtml}</div>
+            <h3 class="section-h3" style="margin-top:4px;">${t.mediaTitle(rawInputs.length || mediaList.length)}</h3>
+            ${inputFilesChips}
+            ${mediaHtml ? `<div class="media-gallery">${mediaHtml}</div>` : ""}
 
             <div class="section-head-row">
               <h3 class="section-h3">${t.promptTitle}</h3>
@@ -1018,13 +1073,11 @@
             </div>
             ${promptBlock}
 
-            ${manifestText ? `<details class="aux-doc">
-              <summary>${t.manifestSummary}</summary>
-              <div class="md-doc" style="margin-top:10px;">${renderMarkdown(manifestText)}</div>
-            </details>` : ""}
+            ${manifestBlock ? `<h3 class="section-h3">${t.manifestTitle}</h3>${manifestBlock}` : ""}
+
             <details class="aux-doc">
               <summary>${t.protoSummary}</summary>
-              <pre>${escapeHtml(protoText)}</pre>
+              <div class="md-doc" style="margin-top:10px;">${renderMarkdown(protoText)}</div>
             </details>
             <details class="aux-doc">
               <summary>${t.caseJsonSummary}</summary>
@@ -1094,16 +1147,18 @@
 
           const archHtml = lang === "zh"
             ? `<div class="eval-arch-box">
-                <strong>评测执行机制说明（参数化代码探针 + 内部 VLM 原速视频直传评测）</strong>
+                <strong>评测执行机制说明（每题按考察侧重独立配置维度权重与 Checklist，共享统一评测引擎）</strong>
                 <ul>
-                  <li><strong>三维几何与物理代码探针（<code>Code · Blender 3D/BVH</code>）</strong>：无头运行 <code>blender -b submission/scene.blend</code>，读取 <code>submission/scene_manifest.json</code> 绑定的对象、相机与事件窗口，构建世界坐标 <code>BVHTree</code> 定量计算实体解耦率、毫米级表面贴合/碰撞接触距离、<code>2.5 mm</code> 法向内缩穿模重叠率、相机三维移动轨迹长度与视锥安全入画率。</li>
+                  <li><strong>按题定制维度权重与阈值</strong>：在统一的 <code>G0 + D1–D6</code> 框架下，每道题通过各自的 <code>&lt;task_id&gt;.eval_spec.json</code> 按题型与核心难点独立配置激活维度权重（总和 <code>100 分</code>）、原子检查项与量化阈值。</li>
+                  <li><strong>三维几何与物理代码探针（<code>Code · Blender 3D/BVH</code>）</strong>：无头运行 <code>blender -b submission/scene.blend</code>，读取 <code>submission/scene_manifest.json</code> 构建世界坐标 <code>BVHTree</code>，定量计算实体解耦率、毫米级表面贴合/碰撞接触距离、<code>2.5 mm</code> 法向内缩穿模重叠率、相机三维移动轨迹长度与视锥安全入画率。</li>
                   <li><strong>非编辑区视觉保持探针（<code>Code · SSIM</code>）</strong>：在非编辑帧区间逐帧计算 <code>submission/output.mp4</code> 与 <code>inputs/baseline.mp4</code> 的结构相似度（SSIM），经线性区间 <code>[floor, ceil] → [0, 1]</code> 映射得分。</li>
-                  <li><strong>多模态视频因果与运动评审（<code>VLM · Internal KLink API · Video Clip</code>）</strong>：按事件时间窗（含前后缓冲帧）使用 <code>ffmpeg</code> 从 <code>submission/output.mp4</code> 裁出<strong>原速连续 H.264 <code>MP4</code> 视频片段</strong>，连同带精确 <code>Frame # (秒数)</code> 水印的关键帧锚点条与原片参考，以 <code>temperature = 0</code> 直传内部 KLink 视频多模态大模型观看动态交互、碰倒洒水因果顺序、分镜顺接与动作自然度，返回结构化 JSON 判定。</li>
+                  <li><strong>多模态视频因果与运动评审（<code>VLM · Internal KLink API · Video Clip</code>）</strong>：按事件时间窗使用 <code>ffmpeg</code> 从 <code>submission/output.mp4</code> 裁出<strong>原速连续 H.264 <code>MP4</code> 视频片段</strong>，连同带精确 <code>Frame # (秒数)</code> 水印的关键帧锚点条与原片参考，以 <code>temperature = 0</code> 直传内部 KLink 视频多模态大模型观看动态交互与因果顺序，返回结构化 JSON 判定。</li>
                 </ul>
               </div>`
             : `<div class="eval-arch-box">
-                <strong>Evaluation Pipeline Architecture (Deterministic Code Probes + Internal VLM Direct Video Evaluation)</strong>
+                <strong>Evaluation Pipeline Architecture (Task-Specific Dimension Weights &amp; Checklists on Unified Canonical Engine)</strong>
                 <ul>
+                  <li><strong>Per-Task Customizable Weights &amp; Thresholds</strong>: Under the unified <code>G0 + D1–D6</code> taxonomy, each task customizes its active dimension weights (summing to <code>100 pts</code>), checkpoints, and normalization thresholds in <code>&lt;task_id&gt;.eval_spec.json</code> according to its task type and core challenges.</li>
                   <li><strong>3D Geometry &amp; BVH Physics Probes (<code>Code · Blender 3D/BVH</code>)</strong>: Runs headless <code>blender -b submission/scene.blend</code> using <code>submission/scene_manifest.json</code> bindings to construct world-space <code>BVHTree</code> meshes and measure entity decoupling, millimeter surface contact gaps, <code>2.5 mm</code> normal-inset volumetric interpenetration, 3D camera travel distance, and frustum framing rate.</li>
                   <li><strong>Unedited Region Preservation Probe (<code>Code · SSIM</code>)</strong>: Computes frame-aligned Structural Similarity (SSIM) between <code>submission/output.mp4</code> and <code>inputs/baseline.mp4</code> over unedited windows, linearly normalized via <code>[floor, ceil] → [0, 1]</code>.</li>
                   <li><strong>Multimodal Video Judge (<code>VLM · Internal KLink API · Video Clip</code>)</strong>: Slices continuous native-speed H.264 <code>MP4</code> video clips around each event window via <code>ffmpeg</code> (paired with timestamped frame-index anchors and baseline references) and queries the internal KLink video-capable VLM at <code>temperature = 0</code> for strict JSON verification.</li>
@@ -1162,7 +1217,7 @@
             });
             tabBody = `<div class="result-card">
               <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
-                <h3 style="margin:0;font-size:17px;">${lang === "zh" ? "本题评测维度权重与 Checklist + Rubric 准则（待模型实测回填得分）" : "Task Evaluation Dimensions & Checklist + Rubric Specification (Awaiting Rollout Scores)"}</h3>
+                <h3 style="margin:0;font-size:17px;">${lang === "zh" ? "本题定制维度权重与 Checklist + Rubric 评测准则（按题独立配置 · 待实测回填得分）" : "Task-Specific Dimension Weights & Checklist + Rubric Specification (Customized per Task · Awaiting Rollout Scores)"}</h3>
                 <span class="stat-chip">G0 Gate + <b>100 pts</b></span>
               </div>
               ${archHtml}
