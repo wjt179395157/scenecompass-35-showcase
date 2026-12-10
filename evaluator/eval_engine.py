@@ -10,9 +10,21 @@ SceneCompass Canonical Parameterized Evaluation Engine (Unified 3D & 4D)
     D4 : Causal Interaction (3D optional & 4D)
     D5 : Camera & Shot Framing (3D optional & 4D)
     D6 : Motion & Action Naturalness (4D only)
-- Unified 4-Stage Score Aggregation:
-    1) Every Code Probe & Internal-API VLM Probe -> normalized s_i in [0, 1] + critical flag + evidence
-    2) Checklist -> Rubric:  R_r = (1 if all critical CPs > 0 else 0) * mean(s_i for i in r)
+- Hybrid Checklist Scoring (ProxyGenBench + PrevisWorld Synthesis):
+    * Code · Blender 3D/BVH Probes -> continuous [0, 1] via physical tolerance ramps
+    * Code · Visual SSIM Probes    -> continuous [0, 1] via similarity ramps
+    * VLM · Internal KLink Video Judge (`gemini-3.8-flash`, temperature=0.0):
+        - `binary` ({0.0, 1.0}) ONLY for pure atomic existence/removal/persistence facts
+        - `anchored_0_4` ({0.00, 0.25, 0.50, 0.75, 1.00}) via Two-Stage Defect-First
+          Observation -> 5-Level Anchored Deduction for quality, physical causality,
+          fluid/deformation realism, grasp articulation, camera continuity, and kinematics
+- Unified 4-Stage Structure-Aware Score Aggregation:
+    1) Every Code Probe & Internal-API VLM Probe -> normalized s_i in [0, 1]
+    2) Checklist -> Rubric:
+         let s_bar = mean(s_i for i in r), s_crit_min = min(s_i for critical i in r, default=1.0)
+         if s_crit_min <= 0.0: R_r = 0.0
+         elif s_crit_min < 0.5: R_r = s_bar * (s_crit_min / 0.5)
+         else: R_r = s_bar
     3) Rubric -> Dimension:  D_k = mean(R_r for r in D_k)
     4) Dimension -> Total:   S_total = G0 * sum(W_k * D_k)   (where sum(W_k) == 100)
 """
@@ -41,6 +53,14 @@ DIMENSION_META = {
     "D4": "Causal Interaction",
     "D5": "Camera & Shot Framing",
     "D6": "Motion & Action Naturalness",
+}
+
+DEFAULT_ANCHORS_0_4 = {
+    "4": "Flawless execution (1.00): All required details, physical causality, contact wrapping, and natural acceleration/weight transfer hold cleanly with ZERO mechanical keyframe stiffness, ZERO fake rigid-disc/block physics shortcuts, and ZERO clipping or framing defects.",
+    "3": "Good with minor programmatic flaws (0.75): Core requirement and causal sequence clearly succeed, but 1-2 minor local flaws appear (e.g., slightly uniform keyframe interpolation, simplified symmetric puddle/fluid spread, or simplified finger wrap without hovering or clipping).",
+    "2": "Partial / noticeably mechanical or simplified (0.50): Macro event occurs, but relies on obvious programmatic shortcuts (e.g., stiff mannequin-like torso/limb motion without weight transfer, flat rigid disc uniformly scaling as liquid, paddle/mitten hand contact without wrapping, or transient framing/occlusion awkwardness).",
+    "1": "Major defect / severely flawed (0.25): Core interaction, geometry, or physical causality is largely broken, detached/telekinetic, visibly interpenetrating, or out of causal order, with only partial elements recognizable.",
+    "0": "Absent or contradicted (0.00): Required event, structural property, or physical outcome is missing, inverted, or completely fails.",
 }
 
 
@@ -182,7 +202,7 @@ def compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | N
 
 
 BLENDER_PROBE_HARNESS = r'''
-import bpy, json, sys
+import bpy, json, math, sys
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from bpy_extras.object_utils import world_to_camera_view
@@ -192,6 +212,7 @@ cfg_path, out_path = argv[0], argv[1]
 cfg = json.loads(open(cfg_path, encoding="utf-8").read())
 
 scene = bpy.context.scene
+fps = float(scene.render.fps) / max(1.0, float(scene.render.fps_base))
 manifest = cfg.get("manifest") or {}
 ent_map = manifest.get("entities") or {}
 shot_map = manifest.get("shots") or {}
@@ -240,14 +261,27 @@ def build_world_bvh(objs, dg, inset_m=0.0):
             continue
         eo = o.evaluated_get(dg)
         me = eo.to_mesh()
+        if not me.vertices:
+            eo.to_mesh_clear()
+            continue
         mw = eo.matrix_world
+        sc = mw.to_scale()
+        xs_l = [v.co.x for v in me.vertices]
+        ys_l = [v.co.y for v in me.vertices]
+        zs_l = [v.co.z for v in me.vertices]
+        min_dim = min(
+            abs(sc.x) * (max(xs_l) - min(xs_l)),
+            abs(sc.y) * (max(ys_l) - min(ys_l)),
+            abs(sc.z) * (max(zs_l) - min(zs_l)),
+        )
+        eff_inset = min(inset_m, 0.22 * min_dim) if inset_m > 0.0 else 0.0
         nmat = mw.to_3x3().inverted_safe().transposed()
         local_v = []
         for v in me.vertices:
             wv = mw @ v.co
-            if inset_m > 0.0:
+            if eff_inset > 0.0:
                 wn = (nmat @ v.normal).normalized()
-                wv = wv - wn * inset_m
+                wv = wv - wn * eff_inset
             verts.append(wv)
             local_v.append(wv)
             sample_pts.append(wv)
@@ -262,8 +296,8 @@ def build_world_bvh(objs, dg, inset_m=0.0):
         offset += len(me.vertices)
         eo.to_mesh_clear()
     if not verts or not polys:
-        return None, [], []
-    return BVHTree.FromPolygons(verts, polys), verts, sample_pts
+        return None, [], [], 0
+    return BVHTree.FromPolygons(verts, polys), verts, sample_pts, len(polys)
 
 def min_surface_distance(pts_a, bvh_b, pts_b, bvh_a):
     if bvh_a.overlap(bvh_b):
@@ -343,8 +377,8 @@ for probe in cfg.get("blender_probes", []):
             def eval_fill(vessel_id, liq_id, f_idx):
                 scene.frame_set(f_idx)
                 dg = bpy.context.evaluated_depsgraph_get()
-                _, v_verts, _ = build_world_bvh(resolve_objs(vessel_id), dg)
-                _, l_verts, _ = build_world_bvh(resolve_objs(liq_id), dg)
+                _, v_verts, _, _ = build_world_bvh(resolve_objs(vessel_id), dg)
+                _, l_verts, _, _ = build_world_bvh(resolve_objs(liq_id), dg)
                 if not v_verts:
                     return None
                 z0 = min(v.z for v in v_verts)
@@ -388,45 +422,250 @@ for probe in cfg.get("blender_probes", []):
             sf, ef = resolve_window(p)
             stride = max(1, int(p.get("stride", 1)))
             mode = p.get("agg", "min")
+            a_list = p.get("multi_entity_a") or [p["entity_a"]]
+            ent_b = p["entity_b"]
             dists = []
             for f in range(sf, ef + 1, stride):
                 scene.frame_set(f)
                 dg = bpy.context.evaluated_depsgraph_get()
-                bvh_a, _, pa = build_world_bvh(resolve_objs(p["entity_a"]), dg)
-                bvh_b, _, pb = build_world_bvh(resolve_objs(p["entity_b"]), dg)
-                if bvh_a and bvh_b:
-                    dists.append(min_surface_distance(pa, bvh_b, pb, bvh_a))
+                bvh_b, _, pb, _ = build_world_bvh(resolve_objs(ent_b), dg)
+                if not bvh_b:
+                    continue
+                frame_gaps = []
+                for aid in a_list:
+                    bvh_a, _, pa, _ = build_world_bvh(resolve_objs(aid), dg)
+                    if bvh_a:
+                        frame_gaps.append(min_surface_distance(pa, bvh_b, pb, bvh_a))
+                    else:
+                        frame_gaps.append(9.99)
+                if frame_gaps:
+                    dists.append(max(frame_gaps))
             if not dists:
                 val = 9.99
             elif mode == "min":
                 val = float(min(dists))
+            elif mode == "max":
+                val = float(max(dists))
+            elif mode == "p75":
+                val = float(sorted(dists)[int(0.75 * (len(dists) - 1))])
             elif mode == "p90":
-                val = float(sorted(dists)[int(0.9 * (len(dists) - 1))])
+                val = float(sorted(dists)[int(0.90 * (len(dists) - 1))])
             else:
                 val = float(sum(dists) / len(dists))
+            label_a = "+".join(a_list)
             results[pid] = {
                 "raw_value": val,
                 "window": [sf, ef],
-                "evidence": f"{mode} surface gap({p['entity_a']}, {p['entity_b']}) over frames [{sf},{ef}] = {val*1000:.1f} mm"
+                "evidence": f"{mode} surface gap({label_a} <-> {ent_b}) over frames [{sf},{ef}] = {val*1000:.1f} mm (min={min(dists)*1000:.1f}mm, max={max(dists)*1000:.1f}mm)" if dists else f"Missing geometry for {label_a} or {ent_b}"
+            }
+
+        elif ptype == "sustained_contact_frames":
+            sf, ef = resolve_window(p)
+            stride = max(1, int(p.get("stride", 1)))
+            thresh_m = float(p.get("contact_thresh_m", 0.015))
+            a_list = p.get("multi_entity_a") or [p["entity_a"]]
+            ent_b = p["entity_b"]
+            dists = []
+            held_frames = 0
+            cur_streak, best_streak = 0, 0
+            for f in range(sf, ef + 1, stride):
+                scene.frame_set(f)
+                dg = bpy.context.evaluated_depsgraph_get()
+                bvh_b, _, pb, _ = build_world_bvh(resolve_objs(ent_b), dg)
+                if not bvh_b:
+                    continue
+                frame_gaps = []
+                for aid in a_list:
+                    bvh_a, _, pa, _ = build_world_bvh(resolve_objs(aid), dg)
+                    if bvh_a:
+                        frame_gaps.append(min_surface_distance(pa, bvh_b, pb, bvh_a))
+                    else:
+                        frame_gaps.append(9.99)
+                if frame_gaps:
+                    wg = max(frame_gaps)
+                    dists.append(wg)
+                    if wg <= thresh_m:
+                        held_frames += stride
+                        cur_streak += stride
+                        if cur_streak > best_streak:
+                            best_streak = cur_streak
+                    else:
+                        cur_streak = 0
+            label_a = "+".join(a_list)
+            min_g = min(dists) * 1000.0 if dists else 9990.0
+            results[pid] = {
+                "raw_value": float(held_frames),
+                "window": [sf, ef],
+                "evidence": (
+                    f"Sustained contact (<={thresh_m*1000:.0f}mm) for ({label_a} <-> {ent_b}) over [{sf},{ef}]: "
+                    f"held={held_frames} frames (longest_streak={best_streak}f, min_gap={min_g:.1f}mm)"
+                ),
             }
 
         elif ptype == "bvh_interpenetration":
             sf, ef = resolve_window(p)
             stride = max(1, int(p.get("stride", 3)))
             skin_m = float(p.get("contact_skin_m", 0.0025))
-            ratios = []
+            pair_specs = p.get("pairs") or [[p["entity_a"], p["entity_b"]]]
+            worst = 0.0
+            worst_pair = ""
+            worst_frame = sf
             for f in range(sf, ef + 1, stride):
                 scene.frame_set(f)
                 dg = bpy.context.evaluated_depsgraph_get()
-                bvh_a, va, _ = build_world_bvh(resolve_objs(p["entity_a"]), dg, inset_m=skin_m)
-                bvh_b, vb, _ = build_world_bvh(resolve_objs(p["entity_b"]), dg, inset_m=skin_m)
-                if bvh_a and bvh_b:
-                    ov = bvh_a.overlap(bvh_b)
-                    ratios.append(len(ov) / max(1, min(len(va), len(vb))))
-            worst = float(max(ratios)) if ratios else 0.0
+                cache = {}
+                for ea, eb in pair_specs:
+                    if ea not in cache:
+                        cache[ea] = build_world_bvh(resolve_objs(ea), dg, inset_m=skin_m)
+                    if eb not in cache:
+                        cache[eb] = build_world_bvh(resolve_objs(eb), dg, inset_m=skin_m)
+                    bvh_a, _, _, npoly_a = cache[ea]
+                    bvh_b, _, _, npoly_b = cache[eb]
+                    if bvh_a and bvh_b:
+                        ov = bvh_a.overlap(bvh_b)
+                        if ov:
+                            hit_a = len(set(pair[0] for pair in ov)) / max(1, npoly_a)
+                            hit_b = len(set(pair[1] for pair in ov)) / max(1, npoly_b)
+                            r = min(1.0, max(hit_a, hit_b))
+                        else:
+                            r = 0.0
+                        if r >= worst:
+                            worst = float(r)
+                            worst_pair = f"{ea}<->{eb}"
+                            worst_frame = f
             results[pid] = {
                 "raw_value": worst,
-                "evidence": f"Peak normal-inset ({skin_m*1000:.1f}mm) BVH overlap ratio({p['entity_a']}, {p['entity_b']}) over [{sf},{ef}] = {worst:.4f}"
+                "evidence": f"Peak normal-inset ({skin_m*1000:.1f}mm) BVH triangle-overlap fraction across {len(pair_specs)} pair(s) over [{sf},{ef}] = {worst:.4f} (worst: {worst_pair or 'none'} @ frame {worst_frame})"
+            }
+
+        elif ptype == "fluid_puddle_dynamics":
+            ev = evt_map.get(p.get("event_id", "")) or {}
+            cf = int(ev.get("contact_frame", ev.get("start_frame", 390)))
+            ef = int(p.get("end_frame", max(cf + 45, int(ev.get("end_frame", cf + 45)))))
+            pre_f = max(scene.frame_start, int(ev.get("start_frame", cf)) - 15)
+            fluid_id = p["fluid_entity"]
+            surf_id = p["surface_entity"]
+            vessel_id = p["vessel_entity"]
+
+            scene.frame_set(pre_f)
+            dg0 = bpy.context.evaluated_depsgraph_get()
+            _, surf_v0, _, _ = build_world_bvh(resolve_objs(surf_id), dg0)
+            desk_top_z = max((v.z for v in surf_v0), default=0.75)
+
+            def puddle_stats(f_idx):
+                scene.frame_set(f_idx)
+                dg = bpy.context.evaluated_depsgraph_get()
+                _, fv, _, _ = build_world_bvh(resolve_objs(fluid_id), dg)
+                vis = [v for v in fv if v.z >= desk_top_z - 0.003]
+                if len(vis) < 4:
+                    return 0.0, 0.0, None, 0
+                xs = [v.x for v in vis]
+                ys = [v.y for v in vis]
+                zs = [v.z for v in vis]
+                dx, dy = max(xs) - min(xs), max(ys) - min(ys)
+                area_bb = dx * dy
+                cx, cy = 0.5 * (max(xs) + min(xs)), 0.5 * (max(ys) + min(ys))
+                radii = [math.hypot(v.x - cx, v.y - cy) for v in vis]
+                r_outer = sorted(radii)[int(0.85 * (len(radii) - 1))] if radii else 0.0
+                outer_r = [r for r in radii if r >= 0.70 * max(1e-5, r_outer)]
+                r_mean = sum(outer_r) / max(1, len(outer_r))
+                r_cv = (math.sqrt(sum((r - r_mean) ** 2 for r in outer_r) / max(1, len(outer_r))) / max(1e-5, r_mean))
+                hover_gap = max(0.0, min(zs) - desk_top_z)
+                return area_bb, r_cv, (Vector((cx, cy, desk_top_z)), hover_gap), len(vis)
+
+            pre_area, _, _, _ = puddle_stats(pre_f)
+            mid_area, _, mid_meta, _ = puddle_stats(min(scene.frame_end, cf + 10))
+            end_area, end_cv, end_meta, n_verts = puddle_stats(min(scene.frame_end, ef))
+
+            scene.frame_set(min(scene.frame_end, cf + 8))
+            dg_c = bpy.context.evaluated_depsgraph_get()
+            _, vv, _, _ = build_world_bvh(resolve_objs(vessel_id), dg_c)
+            rim_gap = 0.0
+            if vv and mid_meta is not None:
+                p_ctr = mid_meta[0]
+                rim_gap = min(math.hypot(v.x - p_ctr.x, v.y - p_ctr.y) for v in vv)
+
+            s_pre = 1.0 if pre_area <= 0.0004 else max(0.0, 1.0 - pre_area / 0.01)
+            s_grow = 1.0 if (end_area >= 0.012 and end_area > mid_area * 1.08) else (0.5 if end_area >= 0.004 else 0.0)
+            s_flush = 1.0 if (end_meta and end_meta[1] <= 0.004) else 0.4
+            s_rim = 1.0 if rim_gap <= 0.08 else max(0.0, 1.0 - (rim_gap - 0.08) / 0.20)
+            s_organic = min(1.0, (end_cv / 0.12)) * (1.0 if n_verts >= 32 else 0.6)
+            raw_val = 0.25 * s_pre + 0.25 * s_grow + 0.20 * s_rim + 0.10 * s_flush + 0.20 * s_organic
+            results[pid] = {
+                "raw_value": float(raw_val),
+                "evidence": (
+                    f"pre_area@{pre_f}={pre_area*1e4:.1f}cm2, spread={mid_area*1e4:.1f}->{end_area*1e4:.1f}cm2, "
+                    f"vessel_xy_gap={rim_gap*1000:.1f}mm, contour_irregularity_cv={end_cv:.3f} (verts={n_verts})"
+                ),
+            }
+
+        elif ptype == "entity_displacement_range":
+            sf, ef = resolve_window(p)
+            stride = max(1, int(p.get("stride", 4)))
+            targets = p.get("targets") or [{"entity_id": p["entity_a"], "min_travel_m": float(p.get("min_travel_m", 1.0))}]
+            sub_scores, notes = [], []
+            for t in targets:
+                eid = t["entity_id"]
+                req_m = float(t.get("min_travel_m", 1.0))
+                min_net_m = float(t.get("min_net_displacement_m", 0.5 * req_m))
+                centers = []
+                for f in range(sf, ef + 1, stride):
+                    scene.frame_set(f)
+                    dg = bpy.context.evaluated_depsgraph_get()
+                    _, av, _, _ = build_world_bvh(resolve_objs(eid), dg)
+                    if av:
+                        centers.append(sum(av, Vector((0, 0, 0))) / len(av))
+                if len(centers) < 2:
+                    sub_scores.append(0.0)
+                    notes.append(f"{eid}:missing")
+                    continue
+                path_m = sum((centers[i] - centers[i - 1]).length for i in range(1, len(centers)))
+                net_m = (centers[-1] - centers[0]).length
+                s_path = min(1.0, path_m / max(1e-4, req_m))
+                s_net = min(1.0, net_m / max(1e-4, min_net_m))
+                sub_scores.append(0.5 * (s_path + s_net))
+                notes.append(f"{eid}:path={path_m:.2f}m/net={net_m:.2f}m(req>={req_m:.1f}m)")
+            val = float(sum(sub_scores) / max(1, len(sub_scores)))
+            results[pid] = {
+                "raw_value": val,
+                "evidence": f"3D trajectory travel over [{sf},{ef}]: " + ", ".join(notes),
+            }
+
+        elif ptype == "foot_skating_speed":
+            sf, ef = resolve_window(p)
+            stride = max(1, int(p.get("stride", 2)))
+            actor_ids = p.get("actor_ids") or [p["entity_a"]]
+            floor_id = p.get("floor_entity")
+            stance_margin = float(p.get("stance_margin_m", 0.035))
+            scene.frame_set(sf)
+            dg0 = bpy.context.evaluated_depsgraph_get()
+            floor_z = 0.0
+            if floor_id:
+                _, fl_v, _, _ = build_world_bvh(resolve_objs(floor_id), dg0)
+                if fl_v:
+                    floor_z = max(v.z for v in fl_v)
+            slip_speeds = []
+            for aid in actor_ids:
+                prev_pt = None
+                for f in range(sf, ef + 1, stride):
+                    scene.frame_set(f)
+                    dg = bpy.context.evaluated_depsgraph_get()
+                    _, av, _, _ = build_world_bvh(resolve_objs(aid), dg)
+                    low = [v for v in av if v.z <= floor_z + stance_margin]
+                    if len(low) >= 3:
+                        low_sorted = sorted(low, key=lambda v: v.z)[:max(3, len(low) // 5)]
+                        cur_pt = sum(low_sorted, Vector((0, 0, 0))) / len(low_sorted)
+                        if prev_pt is not None:
+                            dt = stride / max(1.0, fps)
+                            spd = math.hypot(cur_pt.x - prev_pt.x, cur_pt.y - prev_pt.y) / dt
+                            slip_speeds.append(spd)
+                        prev_pt = cur_pt
+                    else:
+                        prev_pt = None
+            val = float(sorted(slip_speeds)[int(0.75 * (len(slip_speeds) - 1))]) if slip_speeds else 0.0
+            results[pid] = {
+                "raw_value": val,
+                "evidence": f"p75 planted-foot horizontal slip speed over [{sf},{ef}] = {val:.3f} m/s ({len(slip_speeds)} stance samples)"
             }
 
         elif ptype == "camera_shot_and_frustum":
@@ -450,7 +689,7 @@ for probe in cfg.get("blender_probes", []):
                     continue
                 cam_positions.append(active_cam.evaluated_get(dg).matrix_world.translation.copy())
                 for tid in target_ids:
-                    _, verts, _ = build_world_bvh(resolve_objs(tid), dg)
+                    _, verts, _, _ = build_world_bvh(resolve_objs(tid), dg)
                     if not verts:
                         total_checks += 1
                         continue
@@ -552,8 +791,15 @@ def run_vlm_checkpoint(
     task_dir: Path,
     manifest: dict[str, Any],
 ) -> dict[str, Any]:
-    """Query internal KLink VLM API at temperature=0 using continuous MP4 video clip + timestamped frame anchors."""
+    """
+    Query internal KLink VLM API (`gemini-3.8-flash`) at temperature=0 using continuous MP4 video clip
+    + timestamped frame anchors. Supports:
+      - `scoring_mode == "binary"`: {0.0, 1.0} ONLY for pure atomic existence/removal/persistence facts
+      - `scoring_mode == "anchored_0_4"` (default): Two-Stage Defect-First Observation -> 0..4 integer
+        anchored deduction normalized to {0.00, 0.25, 0.50, 0.75, 1.00}.
+    """
     p = cp_spec.get("params") or {}
+    scoring_mode = p.get("scoring_mode", "anchored_0_4")
     evt_map = manifest.get("events") or {}
     if "frames" in p:
         frames = [int(x) for x in p["frames"]]
@@ -583,7 +829,7 @@ def run_vlm_checkpoint(
     if "ref_video" in p:
         ref_vp = task_dir / p["ref_video"]
         if ref_vp.is_file():
-            ref_mosaic = build_timestamped_mosaic(ref_vp, frames, f"Baseline Reference `{p['ref_video']}` · Frames {frames[0]}..{frames[-1]}")
+            ref_mosaic = build_timestamped_mosaic(ref_vp, frames, f"Baseline Reference `{p['ref_video']}` - Frames {frames[0]}..{frames[-1]}")
             base_content.append({"type": "text", "text": f"Baseline scene reference `{p['ref_video']}` over frames {frames}:"})
             base_content.append({"type": "image_url", "image_url": {"url": ref_mosaic}})
 
@@ -596,23 +842,50 @@ def run_vlm_checkpoint(
             {"type": "text", "text": f"Candidate rendered video clip (`submission/output.mp4`, Frames {clip_sf}..{clip_ef}):"},
             {"type": "image_url", "image_url": {"url": clip_url}},
         ]
-        mosaic_url = build_timestamped_mosaic(video_path, frames, f"{cp_spec['id']} · Frames {frames[0]}..{frames[-1]}")
+        mosaic_url = build_timestamped_mosaic(video_path, frames, f"{cp_spec['id']} - Frames {frames[0]}..{frames[-1]}")
         mosaic_part = [
             {"type": "text", "text": f"Timestamped frame-index anchor strip ({frames}):"},
             {"type": "image_url", "image_url": {"url": mosaic_url}},
         ]
 
-    sys_prompt = (
-        "You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. "
-        "Watch the rendered video clip (and inspect the timestamped frame-anchor strip & reference assets) to evaluate ONLY the binary checkpoint below. "
-        "Return strict JSON: {\"passed\": true|false, \"checked_frames\": \"Frame X..Y\", \"evidence\": \"...\"}."
-    )
-    user_q = (
-        f"Checkpoint ID: {cp_spec['id']}\n"
-        f"Question: {p['question']}\n"
-        f"Pass Criteria (ALL must hold): {p['pass_criteria']}\n"
-        f"Fail Triggers: {p.get('fail_triggers', 'Missing action, interpenetration, floating, or wrong causal order.')}"
-    )
+    if scoring_mode == "binary":
+        sys_prompt = (
+            "You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. "
+            "Watch the rendered video clip and inspect the timestamped frame-anchor strip & reference assets to verify ONLY the atomic factual checkpoint below. "
+            "Return strict JSON: {\"passed\": true|false, \"checked_frames\": \"Frame X..Y\", \"evidence\": \"...\"}."
+        )
+        user_q = (
+            f"Checkpoint ID: {cp_spec['id']} (Mode: binary atomic check)\n"
+            f"Question: {p['question']}\n"
+            f"Pass Criteria (ALL must hold): {p['pass_criteria']}\n"
+            f"Fail Triggers: {p.get('fail_triggers', 'Missing requirement, residual artifact, or contradiction.')}"
+        )
+    else:
+        anchors = p.get("anchors") or DEFAULT_ANCHORS_0_4
+        anchor_lines = "\n".join(f"  Level {lvl} ({int(lvl)/4.0:.2f}): {anchors[str(lvl)]}" for lvl in (4, 3, 2, 1, 0))
+        deduction_focus = p.get(
+            "deduction_focus",
+            "Audit rigorously for programmatic 3D keyframe artifacts: (1) linear/robotic limb or torso interpolation lacking natural weight transfer, anticipation, or follow-through; "
+            "(2) fake physics shortcuts such as a flat circular disc uniformly scaling instead of directional liquid flow from the vessel rim, rigid instant tipping without rotational inertia, or non-deforming cloth/props; "
+            "(3) mitten/paddle hand contact that hovers or touches without finger/palm wrapping around the prop, or wrist/prop clipping; "
+            "(4) foot skating during turns/steps or awkward framing/partial occlusion across shot cuts."
+        )
+        sys_prompt = (
+            "You are an unforgiving, studio-grade technical animation, physics, and cinematography auditor for SceneCompass. "
+            "You MUST execute a strict TWO-STAGE protocol:\n"
+            "  Stage 1 (`observed_defects`): Before scoring, exhaustively inspect the continuous video clip and timestamped frame anchors to list EVERY visible mechanical, physical, anatomical, contact-wrapping, geometric, or framing defect with exact frame citations (`Frame X..Y: ...`). Do NOT gloss over programmatic keyframe stiffness or simplified geometric/physics shortcuts.\n"
+            "  Stage 2 (`level` in {0, 1, 2, 3, 4}): Assign an integer level from 0 to 4 strictly matching the anchors below.\n"
+            "CALIBRATION RULE: Level 4 (1.00) is reserved EXCLUSIVELY for studio-natural execution with ZERO defects in `observed_defects`. "
+            "If ANY programmatic keyframe stiffness, uniform flat-disc fluid scaling, non-wrapping rigid hand grip, or minor clipping/framing flaw is observed, `level` MUST NOT exceed 3 (and MUST be 2 or lower whenever robotic motion or fake-physics shortcuts are clearly noticeable).\n"
+            "Return strict JSON: {\"checked_frames\": \"Frame X..Y\", \"observed_defects\": [\"Frame ...: ...\"], \"level\": 0|1|2|3|4, \"justification\": \"...\"}."
+        )
+        user_q = (
+            f"Checkpoint ID: {cp_spec['id']} (Mode: anchored_0_4 -> normalized 0.00 / 0.25 / 0.50 / 0.75 / 1.00)\n"
+            f"Evaluation Question: {p['question']}\n"
+            f"Full-Credit Target Requirement: {p['pass_criteria']}\n"
+            f"Targeted Defect Audit Checklist: {deduction_focus}\n"
+            f"Anchored 0-4 Grading Scale:\n{anchor_lines}"
+        )
 
     try:
         resp = client.chat.completions.create(
@@ -636,17 +909,40 @@ def run_vlm_checkpoint(
         )
 
     parsed = json.loads(resp.choices[0].message.content)
-    passed = bool(parsed.get("passed", False))
-    ev = f"[{parsed.get('checked_frames', '')}] {parsed.get('evidence', '')}".strip()
+    if scoring_mode == "binary":
+        passed = bool(parsed.get("passed", False))
+        ev = f"[Binary | {parsed.get('checked_frames', '')}] {parsed.get('evidence', '')}".strip()
+        return {
+            "score": 1.0 if passed else 0.0,
+            "passed": passed,
+            "scoring_mode": "binary",
+            "evidence": ev,
+        }
+
+    raw_lvl = max(0, min(4, int(round(float(parsed.get("level", 0))))))
+    defects = parsed.get("observed_defects") or []
+    if isinstance(defects, str):
+        defects = [defects] if defects.strip() else []
+    if defects and raw_lvl == 4:
+        raw_lvl = 3
+    norm_score = raw_lvl / 4.0
+    defect_str = "; ".join(str(d) for d in defects) if defects else "None"
+    ev = (
+        f"[Level {raw_lvl}/4 ({norm_score:.2f}) | {parsed.get('checked_frames', '')}] "
+        f"{parsed.get('justification', '').strip()} | Observed Defects: {defect_str}"
+    )
     return {
-        "score": 1.0 if passed else 0.0,
-        "passed": passed,
+        "score": norm_score,
+        "raw_level": raw_lvl,
+        "observed_defects": defects,
+        "passed": norm_score >= 0.5,
+        "scoring_mode": "anchored_0_4",
         "evidence": ev,
     }
 
 
 def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, dict[str, Any]], g0_passed: bool) -> dict[str, Any]:
-    """Unified 4-stage score aggregator shared identically across 3D_Track and 4D_Track."""
+    """Unified 4-stage structure-aware score aggregator shared identically across 3D_Track and 4D_Track."""
     weights: dict[str, float] = eval_spec["dimension_weights"]
     assert abs(sum(weights.values()) - 100.0) < 1e-5, f"Dimension weights must sum to 100, got {sum(weights.values())}"
 
@@ -661,25 +957,39 @@ def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, d
         rubric_scores = []
         for rub in rubrics:
             cps = rub["checkpoints"]
-            crit_ok = True
+            crit_scores = []
             s_vals = []
             for cp in cps:
                 out = cp_outcomes[cp["id"]]
                 s_i = float(out["score"])
-                if cp.get("critical", False) and s_i <= 0.0:
-                    crit_ok = False
+                if cp.get("critical", False):
+                    crit_scores.append(s_i)
                 s_vals.append(s_i)
-                checkpoint_rows.append({
+                row = {
                     "id": cp["id"],
                     "dimension": dim_id,
                     "rubric_id": rub["id"],
                     "item": f"[{dim_id}] {cp['title']}",
                     "probe_source": cp["source"],
+                    "scoring_mode": out.get("scoring_mode", "continuous_ramp"),
                     "score": round(s_i, 3),
                     "passed": s_i >= 0.5,
                     "evidence": out.get("evidence", ""),
-                })
-            r_score = (sum(s_vals) / max(1, len(s_vals))) if crit_ok else 0.0
+                }
+                if "raw_level" in out:
+                    row["raw_level"] = out["raw_level"]
+                if "observed_defects" in out:
+                    row["observed_defects"] = out["observed_defects"]
+                checkpoint_rows.append(row)
+
+            s_bar = sum(s_vals) / max(1, len(s_vals))
+            s_crit_min = min(crit_scores) if crit_scores else 1.0
+            if s_crit_min <= 0.0:
+                r_score = 0.0
+            elif s_crit_min < 0.5:
+                r_score = s_bar * (s_crit_min / 0.5)
+            else:
+                r_score = s_bar
             rubric_scores.append(r_score)
 
         d_k = (sum(rubric_scores) / max(1, len(rubric_scores))) if rubrics else 0.0
@@ -687,7 +997,7 @@ def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, d
         total_score += weighted_pts
         dim_records.append({
             "id": dim_id,
-            "name": f"{dim_id} · {DIMENSION_META[dim_id]}",
+            "name": f"{dim_id} - {DIMENSION_META[dim_id]}",
             "normalized": round(d_k, 4),
             "score": round(weighted_pts, 2),
             "max_score": w_k,
@@ -776,10 +1086,14 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
                 s = ramp_lower_better(rv, norm["eps_tol"], norm["eps_max"])
             else:
                 s = max(0.0, min(1.0, rv))
-            cp_outcomes[cp["id"]] = {"score": s, "evidence": ro.get("evidence", f"raw={rv:.4f}")}
+            cp_outcomes[cp["id"]] = {
+                "score": s,
+                "scoring_mode": "continuous_ramp",
+                "evidence": ro.get("evidence", f"raw={rv:.4f}") + f" -> norm={s:.2f}",
+            }
     else:
         for cp in blender_probes:
-            cp_outcomes[cp["id"]] = {"score": 0.0, "evidence": "scene.blend missing"}
+            cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "continuous_ramp", "evidence": "scene.blend missing"}
 
     g0_passed = len(g0_reasons) == 0
 
@@ -823,7 +1137,7 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
         norm = cp.get("norm") or {"tau_floor": 0.55, "tau_ceil": 0.92}
         s = ramp_higher_better(raw_sim, norm["tau_floor"], norm["tau_ceil"])
         ev = f"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})"
-        cp_outcomes[cp["id"]] = {"score": s, "evidence": ev}
+        cp_outcomes[cp["id"]] = {"score": s, "scoring_mode": "continuous_ramp", "evidence": ev}
 
     # 3) Run Internal KLink API VLM probes (continuous MP4 video clip + timestamped frame anchors)
     if vlm_probes and g0_passed:
@@ -832,14 +1146,14 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
             cp_outcomes[cp["id"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest)
     else:
         for cp in vlm_probes:
-            cp_outcomes[cp["id"]] = {"score": 0.0, "evidence": "Skipped due to G0 gate failure"}
+            cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "skipped", "evidence": "Skipped due to G0 gate failure"}
 
     agg = aggregate_unified_scores(eval_spec, cp_outcomes, g0_passed=g0_passed)
     agg["model_name"] = model_label
     agg["g0_reasons"] = g0_reasons
     agg["takeaway"] = (
         f"G0 Validity Gate {'PASSED' if g0_passed else 'FAILED (' + '; '.join(g0_reasons) + ')'}; "
-        f"unified Checklist -> Rubric score = {agg['total_score']} / 100."
+        f"Hybrid Checklist -> Structure-Aware Rubric score = {agg['total_score']} / 100."
     )
     return agg
 
@@ -849,7 +1163,7 @@ def main():
     ap.add_argument("--task-dir", type=Path, required=True)
     ap.add_argument("--submission-dir", type=Path, required=True)
     ap.add_argument("--eval-spec", type=Path, required=True)
-    ap.add_argument("--model-label", default="Codex · gpt-6.2-sol (max)")
+    ap.add_argument("--model-label", default="Codex - gpt-6.2-sol (max)")
     ap.add_argument("--output-json", type=Path, required=True)
     args = ap.parse_args()
 

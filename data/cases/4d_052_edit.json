@@ -51,8 +51,8 @@
     ],
     "dimension_weights": {
       "D1": 10.0,
-      "D2": 20.0,
-      "D3": 15.0,
+      "D2": 15.0,
+      "D3": 20.0,
       "D4": 25.0,
       "D5": 15.0,
       "D6": 15.0
@@ -84,21 +84,30 @@
             },
             "norm": {
               "kind": "higher_better",
-              "tau_floor": 0.6,
+              "tau_floor": 0.65,
               "tau_ceil": 1.0
             }
           },
           {
             "id": "CP_D1_baseline_granularity_vlm",
-            "title": "Redesigned '106' folder, hollow water mug, and puddle match the baseline scene's geometric granularity and untextured flat-color style",
+            "title": "Redesigned '106' folder, hollow water mug with handle & rim thickness, and 3D puddle match baseline geometric granularity and untextured flat-color style (0-4 anchored)",
             "source": "vlm_api",
             "critical": false,
             "params": {
+              "scoring_mode": "anchored_0_4",
               "event_id": "mug_brush_and_tip",
               "num_frames": 6,
               "ref_video": "inputs/baseline.mp4",
-              "question": "Do the newly added/modified desk mug, spilled water puddle, and brick-red '106' folder match the geometric granularity and untextured matte flat-color style of the baseline office scene (hollow mug with water surface, readable white '106' & cream spine on brick-red folder, zero photorealistic UV textures)?",
-              "pass_criteria": "Folder is brick-red with cream spine stripe and legible white '106'; mug is dimensional hollow geometry with visible water; all shading is clean untextured matte flat color consistent with the baseline scene."
+              "question": "Evaluate on 0-4 how faithfully the newly added/modified desk mug, spilled water puddle, and brick-red '106' folder match the geometric modeling granularity, bevel/thickness quality, and untextured matte flat-color style of the baseline office scene. (Note: Shot 2 intentionally cuts to a new desk-side close-up camera requested by the prompt; do NOT penalize the camera angle difference against baseline.mp4—evaluate ONLY 3D prop geometry and matte white-model shading craft.)",
+              "pass_criteria": "Folder is dimensional 3D geometry in brick-red with a crisp cream spine stripe and cleanly modeled/legible white '106' on its front cover; mug has realistic wall thickness, hollow interior, curved handle, and internal water surface; puddle has organic non-circular contour rather than a crude primitive disc; all shading is clean untextured matte flat color consistent with baseline.",
+              "deduction_focus": "Deduct from 4 if: the spilled puddle is just a simple flat circular/elliptical primitive disc or thin cylinder; the mug lacks wall thickness, handle detail, or visible internal water change; the '106' label is blurry, misaligned, floating slightly off the cover, or crudely extruded; or materials appear overly glossy/plastic compared with the matte baseline.",
+              "anchors": {
+                "4": "Studio-consistent white-model craft: hollow thick-walled handled mug, organic non-circular water puddle contour, crisp flush brick-red/cream '106' folder, and seamless matte shading indistinguishable in craft from the baseline assets.",
+                "3": "All required prop details ('106', cream spine, hollow mug, untextured matte colors) are clearly legible, but 1-2 props use simplified primitive geometry (e.g., puddle is a smooth regular circle/ellipse disc or mug/folder edges are basic sharp primitives).",
+                "2": "Props are recognizable and untextured, but noticeably coarser than baseline (e.g., blocky mug handle, flat sticker-like circular puddle, or slightly floating/rough '106' text mesh).",
+                "1": "Missing key visual design elements (missing '106' text, solid non-hollow cylinder mug, or mismatched textured/glossy material).",
+                "0": "Props missing, unrecognizable, or violate the untextured white-model style."
+              }
             }
           }
         ]
@@ -109,10 +118,11 @@
         "checkpoints": [
           {
             "id": "CP_D2_map_removed_vlm",
-            "title": "Corridor wall map outside Office 106 completely removed and wall flush-restored while preserving plaque and black wall box",
+            "title": "Corridor wall map outside Office 106 completely removed and wall flush-restored while preserving plaque and black wall box (atomic binary check)",
             "source": "vlm_api",
             "critical": true,
             "params": {
+              "scoring_mode": "binary",
               "default_window": [
                 220,
                 355
@@ -146,8 +156,8 @@
               ]
             },
             "norm": {
-              "tau_floor": 0.72,
-              "tau_ceil": 0.94
+              "tau_floor": 0.78,
+              "tau_ceil": 0.96
             }
           },
           {
@@ -167,8 +177,8 @@
               ]
             },
             "norm": {
-              "tau_floor": 0.72,
-              "tau_ceil": 0.94
+              "tau_floor": 0.78,
+              "tau_ceil": 0.96
             }
           }
         ]
@@ -179,7 +189,7 @@
         "checkpoints": [
           {
             "id": "CP_D3_mug_desk_support",
-            "title": "Water mug rests flush on Office 106 desktop prior to contact (zero floating)",
+            "title": "Water mug rests flush on Office 106 desktop prior to contact and after upright recovery (zero floating)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
             "critical": true,
@@ -190,13 +200,13 @@
                 1,
                 300
               ],
-              "stride": 30,
+              "stride": 25,
               "agg": "mean"
             },
             "norm": {
               "kind": "lower_better",
-              "eps_tol": 0.005,
-              "eps_max": 0.03
+              "eps_tol": 0.004,
+              "eps_max": 0.025
             }
           },
           {
@@ -210,55 +220,96 @@
               "entity_b": "desk_mug",
               "event_id": "mug_brush_and_tip",
               "use_contact_frame": true,
-              "contact_pad_frames": 3,
+              "contact_pad_frames": 2,
               "agg": "min"
             },
             "norm": {
               "kind": "lower_better",
-              "eps_tol": 0.015,
-              "eps_max": 0.07
+              "eps_tol": 0.008,
+              "eps_max": 0.045
             }
           },
           {
-            "id": "CP_D3_dual_grip_contact",
-            "title": "Employee receiving hand makes true physical contact with folder_106 during dual-grip overlap",
+            "id": "CP_D3_dual_grip_sustained_contact",
+            "title": "Sustained simultaneous two-person physical grip (<=15mm on both hands) on folder_106 for >=12 frames (0.40s) during handoff overlap",
             "source": "code_blender",
-            "probe_type": "surface_contact_distance",
+            "probe_type": "sustained_contact_frames",
             "critical": true,
             "params": {
-              "entity_a": "employee_folder_hand",
+              "multi_entity_a": [
+                "visitor_reaching_hand",
+                "employee_folder_hand"
+              ],
               "entity_b": "folder_106",
               "event_id": "dual_grip_folder_handoff",
-              "use_contact_frame": true,
-              "contact_pad_frames": 3,
-              "agg": "min"
+              "contact_thresh_m": 0.015,
+              "stride": 1
             },
             "norm": {
-              "kind": "lower_better",
-              "eps_tol": 0.015,
-              "eps_max": 0.065
+              "kind": "higher_better",
+              "tau_floor": 2.0,
+              "tau_ceil": 14.0
             }
           },
           {
-            "id": "CP_D3_desk_non_penetration",
-            "title": "Zero volumetric mesh interpenetration between desk_mug and office_desk (2.5mm normal-inset BVH check)",
+            "id": "CP_D3_employee_mug_recovery_grip",
+            "title": "Sustained physical contact (<=18mm) between employee mug-recovery hand and desk_mug for >=18 frames (0.60s) during uprighting",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "entity_a": "employee_mug_hand",
+              "entity_b": "desk_mug",
+              "event_id": "mug_upright_recovery",
+              "contact_thresh_m": 0.018,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 3.0,
+              "tau_ceil": 18.0
+            }
+          },
+          {
+            "id": "CP_D3_multi_pair_non_penetration",
+            "title": "Zero volumetric mesh interpenetration across mug, folder, hands, and desktop (2.0mm thickness-clamped normal-inset BVH check)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
             "critical": false,
             "params": {
-              "entity_a": "desk_mug",
-              "entity_b": "office_desk",
-              "contact_skin_m": 0.0025,
+              "pairs": [
+                [
+                  "desk_mug",
+                  "office_desk"
+                ],
+                [
+                  "folder_106",
+                  "office_desk"
+                ],
+                [
+                  "visitor_reaching_hand",
+                  "office_desk"
+                ],
+                [
+                  "employee_mug_hand",
+                  "office_desk"
+                ],
+                [
+                  "employee_folder_hand",
+                  "office_desk"
+                ]
+              ],
+              "contact_skin_m": 0.002,
               "frame_range": [
                 350,
-                485
+                490
               ],
-              "stride": 3
+              "stride": 2
             },
             "norm": {
               "kind": "lower_better",
-              "eps_tol": 0.003,
-              "eps_max": 0.035
+              "eps_tol": 0.005,
+              "eps_max": 0.08
             }
           }
         ]
@@ -268,37 +319,75 @@
         "dimension": "D4",
         "checkpoints": [
           {
+            "id": "CP_D4_fluid_puddle_3d_dynamics_code",
+            "title": "3D fluid puddle geometry probe: dry desktop pre-impact, spill origin aligned with tipped mug rim, monotonic spread, and organic non-disc contour",
+            "source": "code_blender",
+            "probe_type": "fluid_puddle_dynamics",
+            "critical": false,
+            "params": {
+              "event_id": "mug_brush_and_tip",
+              "fluid_entity": "spilled_water_puddle",
+              "vessel_entity": "desk_mug",
+              "surface_entity": "office_desk",
+              "end_frame": 460
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
             "id": "CP_D4_mug_tip_and_spill_causality",
-            "title": "Object-scene causality: forearm contact tips mug ~90 deg onto desktop and causally spawns expanding water puddle from rim",
+            "title": "Object-scene spill physics & fluid dynamics: contact-driven rotational tipping inertia and asymmetric directional liquid flow from mug mouth (0-4 anchored)",
             "source": "vlm_api",
             "critical": true,
             "params": {
+              "scoring_mode": "anchored_0_4",
               "event_id": "mug_brush_and_tip",
               "clip_pad_frames": 30,
               "num_frames": 8,
-              "question": "Watch the rendered video clip: does the visitor's reaching arm/hand brush the upright mug on the desk, causing the mug to tip onto its side on the desktop and spill an expanding water puddle onto the desk surface (with no puddle present before the mug tips)?",
-              "pass_criteria": "Mug starts upright with dry desktop; visitor arm contacts mug during folder reach; mug tips onto its side on the desk; water puddle appears and spreads from the tipped mug opening."
+              "question": "Evaluate on 0-4 the physical realism and causal precision of the mug brush, tipping dynamics, and water spill across the desktop.",
+              "pass_criteria": "Visitor's forearm/hand visibly grazes the mug with believable momentum transfer; mug pivots around its base edge onto its side with natural gravity acceleration and subtle settling roll; liquid pours/spreads asymmetrically out of the open mug mouth along the spill direction while internal mug water depletes.",
+              "deduction_focus": "Deduct strictly from 4 if: the mug rotates at constant linear keyframe speed without gravity acceleration/settling roll; the spilled water is merely a flat circular/oval disc uniformly scaling outward instead of flowing directionally out of the mug opening; internal water inside the mug remains full/frozen or tilts rigidly; or the impact looks lightly staged/robotic.",
+              "anchors": {
+                "4": "Physically convincing collision and fluid flow: realistic base-edge pivot acceleration with subtle roll/settle on desktop, directional asymmetric liquid stream/puddle pouring from the mug mouth, and matching depletion of water inside the mug.",
+                "3": "Clear contact-before-tip causality and rim-aligned puddle growth, but fluid spread is simplified (e.g., smooth symmetric ellipse/disc expansion) or mug tipping uses slightly uniform keyframe rotation without settling roll.",
+                "2": "Causal order holds (arm grazes mug -> mug tips -> puddle grows), but physics is clearly programmatic: flat geometric disc scaling uniformly on the desk, stiff linear 90-degree mug keyframe, or no visible pouring transition from the mug interior.",
+                "1": "Severe causal/physical flaw: puddle appears before mug tips, mug tips without plausible arm contact, or mug/puddle clips heavily into the desktop.",
+                "0": "No mug tip or no water spill occurs."
+              }
             }
           },
           {
             "id": "CP_D4_dual_hand_recovery_and_dry_folder",
-            "title": "Coupled two-hand reaction: employee grips '106' folder dry above puddle with one hand while uprighting mug to dry corner with the other",
+            "title": "Bimanual grasp precision & coupled recovery: articulated finger/palm wrap on elevated '106' folder while second hand grasps and uprights mug to dry spot (0-4 anchored)",
             "source": "vlm_api",
             "critical": true,
             "params": {
+              "scoring_mode": "anchored_0_4",
               "event_id": "mug_upright_recovery",
               "clip_pad_frames": 30,
               "num_frames": 8,
-              "question": "Watch the rendered video clip: does the Office 106 employee secure the brick-red '106' folder elevated clear of the water puddle with one hand (after a brief two-person grip overlap) while using the other hand to grasp and stand the tipped mug back upright on a dry area of the desk?",
-              "pass_criteria": "Brief two-person hold on folder before visitor releases; folder stays clearly above wet puddle; employee's other hand uprights the tipped mug onto a dry desk area."
+              "question": "Evaluate on 0-4 the bimanual coordination, hand-prop grasp articulation, and spatial dry-zone clearance during the folder handoff and mug recovery.",
+              "pass_criteria": "Authentic two-person grip overlap where both visitor's and employee's fingers/thumbs visibly wrap around distinct edges of the '106' folder well above the wet puddle before visitor cleanly releases; employee's other hand accurately wraps around the tipped mug body/handle, lifts/pivots it upright onto a visibly dry desk area without sliding through the puddle.",
+              "deduction_focus": "Deduct strictly from 4 if: hands act like rigid flat paddles/mittens without finger/thumb curl around the folder edge or mug wall; folder appears parented/glued with slight gap or rigid jump at ownership switch; mug uprights via stiff keyframe rotation while employee's hand merely hovers beside or clips into the mug; or the uprighted mug lands partly inside the wet puddle.",
+              "anchors": {
+                "4": "Crisp articulated bimanual manipulation: convincing finger/thumb pinch on folder edges during two-person overlap, seamless weight transfer as visitor releases, keep-dry elevation, and snug hand wrap around mug placing it cleanly onto dry wood.",
+                "3": "Clear two-person folder overlap, elevated dry clearance, and coordinated second-hand mug uprighting onto a dry area, but finger/wrist articulation is somewhat simplified (mitten-like palm contact or slight rigid parent-switch feel).",
+                "2": "Macro bimanual sequence succeeds (one hand holds folder high, other hand uprights mug), but hands visibly hover/slide as rigid blocks without true grasp wrapping, or mug rotation looks mechanically keyframed ahead of hand grip.",
+                "1": "One of the two coupled actions fails (no two-person grip overlap, folder dips into puddle, or mug is uprighted telekinetically / left tipped).",
+                "0": "Handoff and mug recovery both fail."
+              }
             }
           },
           {
             "id": "CP_D4_departure_state_persistence",
-            "title": "State persistence: departing visitor walks away empty-handed while folder_106, puddle, and uprighted mug persist",
+            "title": "State persistence: departing visitor walks away empty-handed while folder_106, puddle, and uprighted mug persist (atomic binary check)",
             "source": "vlm_api",
             "critical": false,
             "params": {
+              "scoring_mode": "binary",
               "default_window": [
                 475,
                 620
@@ -335,24 +424,33 @@
             },
             "norm": {
               "kind": "higher_better",
-              "tau_floor": 0.45,
-              "tau_ceil": 0.92
+              "tau_floor": 0.5,
+              "tau_ceil": 0.95
             }
           },
           {
             "id": "CP_D5_match_on_action_cuts_vlm",
-            "title": "Both corridor-to-desk and desk-to-corridor cuts obey 180-deg spatial axis and match-on-action continuity without wall occlusion",
+            "title": "Cinematic match-on-action editorial pacing, eased arc trajectory, 180-deg axis, and unobstructed staging across all 3 shots (0-4 anchored)",
             "source": "vlm_api",
             "critical": false,
             "params": {
+              "scoring_mode": "anchored_0_4",
               "default_window": [
-                345,
-                495
+                340,
+                500
               ],
               "clip_pad_frames": 24,
               "num_frames": 8,
-              "question": "Watch the multi-shot cut video clip: do the cut into the desk-side arcing insert shot and the cut back to the corridor camera preserve consistent 180-degree screen direction, smooth match-on-action timing, and unobstructed view of the '106' folder and spill without camera-wall clipping?",
-              "pass_criteria": "Three distinct shots (corridor -> moving desk insert -> corridor); screen left/right spatial relationship stays consistent; zero wall/doorframe camera clipping."
+              "question": "Evaluate on 0-4 the cinematic quality of the 3-shot sequence (corridor -> dynamic desk-side arcing medium close-up -> corridor): match-on-action pose/velocity continuity across both cuts, natural camera easing, 180-degree axis preservation, and clean sightlines onto the '106' cover, mug spill, and bimanual handoff.",
+              "pass_criteria": "Cuts occur seamlessly mid-motion with exact pose and velocity match across Shot 1->2 and Shot 2->3; Shot 2 arcing camera exhibits smooth ease-in/ease-out damping rather than constant mechanical rail speed, keeps '106' cover, puddle, and both hands unobstructed without torso/arm self-occlusion or tight edge crowding, and preserves 180-degree spatial axis.",
+              "deduction_focus": "Deduct from 4 if: camera arc moves at rigid constant linear velocity or abruptly stops/starts; visitor's arm/torso partially occludes the mug tip or '106' label at key moments; pose/timing across either cut feels slightly hesitant or discontinuous (pause-cut-move rather than true match-on-action); or framing crops tightly near heads/hands.",
+              "anchors": {
+                "4": "Fluid editorial cinematography: true mid-motion match-on-action cuts, damped cinematic arc camera, crystal-clear sightlines on '106' cover, mug rim spill, and dual-hand grip throughout, and flawless 180-degree spatial continuity.",
+                "3": "Clean 3-shot structure, consistent 180-degree axis, and zero wall clipping, with minor imperfections such as slightly constant-speed mechanical arc motion, brief partial limb occlusion of the mug/folder, or a slight pause around a cut.",
+                "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
+                "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
+                "0": "Missing multi-shot insert or completely broken camera framing."
+              }
             }
           }
         ]
@@ -363,18 +461,27 @@
         "checkpoints": [
           {
             "id": "CP_D6_whole_body_coordination_vlm",
-            "title": "Natural whole-body posture transitions, arm reach/retraction, and two-handed coordination without joint twisting or pose pops",
+            "title": "Biomechanical human motion naturalness: weight shift, spine/shoulder counter-balance, startle reflex timing, and pivot gait without robotic interpolation (0-4 anchored)",
             "source": "vlm_api",
             "critical": true,
             "params": {
+              "scoring_mode": "anchored_0_4",
               "default_window": [
-                360,
-                490
+                350,
+                500
               ],
               "clip_pad_frames": 24,
               "num_frames": 8,
-              "question": "Watch the rendered interaction video clip: are both characters' torso leans, elbow/wrist bends, dual-hand reaches, and the visitor's turn back into the corridor smooth and anatomically natural without twisted/inverted limbs, sudden pose teleportation, or frozen mannequins?",
-              "pass_criteria": "Continuous, well-timed human motion across both actors; natural elbow/shoulder angles; smooth transition back into the corridor walk."
+              "question": "Evaluate on 0-4 the biomechanical realism and motion naturalness of both human characters throughout the doorway arrival, reach/spill, seated bimanual reaction, and pivot back into the corridor walk.",
+              "pass_criteria": "Lifelike human biomechanics: visitor shifts pelvis/torso weight into the reach and exhibits a natural micro-recoil when brushing the mug, then pivots with planted footsteps (zero foot sliding) back into the corridor stride; seated employee shows natural head/gaze tracking, asymmetric shoulder/spine lean during simultaneous high folder hold and low mug recovery, and organic acceleration curves.",
+              "deduction_focus": "Deduct strictly from 4 for typical code-authored keyframe artifacts: stiff upper/lower torso acting like a rigid mannequin while only shoulder/elbow joints rotate; linear or overly smooth spline interpolation lacking natural acceleration, startle recoil, or weight transfer; frozen head/neck gaze; or foot sliding/skating during the doorway stop and departure turn.",
+              "anchors": {
+                "4": "Motion-capture-grade human performance: organic weight transfer, reactive micro-recoil on spill, asymmetric spine/shoulder/head coordination on the seated employee, and planted non-sliding footsteps through the turn.",
+                "3": "Smooth, anatomically valid multi-joint motion with clear torso lean and clean turn transition, but mild programmatic keyframe uniformity (subtle lack of micro-recoil, secondary head/finger motion, or minor foot-pivot slip).",
+                "2": "Anatomically intact (no twisted limbs or teleporting), yet distinctly programmatic/robotic: stiff mannequin-like pelvis/spine, mechanical arm-only keyframe swings, constant-speed pose transitions, or noticeable foot sliding during the turn.",
+                "1": "Jerky pose pops, unnatural joint angles, frozen statue segments during active interaction, or severe ice-skating translation.",
+                "0": "Broken rig, severe limb inversion, or static characters."
+              }
             }
           }
         ]
@@ -383,56 +490,62 @@
   },
   "eval_ui_zh": {
     "CP_D1_entities_decoupled": {
-      "title": "10 个核心交互与场景实体齐全且独立可编辑解耦（零合并死网格）"
+      "title": "全部 10 个核心交互角色、手部、道具与墙体实体完整存在且独立解耦为可编辑网格"
     },
     "CP_D1_baseline_granularity_vlm": {
-      "title": "新建/改造部件（砖红 106 文件夹、中空盛水马克杯、水迹）延续原白模几何粒度与无贴图纯色风格",
-      "criteria": "文件夹为砖红色配米白书脊与清晰白色「106」标识；马克杯具备真实中空内腔与杯内水面；全部材质为无 UV 贴图的哑光纯色块，与原基准白模风格完全一致。"
+      "title": "重设计的“106”文件夹、带厚度握把中空水杯与三维水滩在几何粒度及无贴图纯色风格上与原场景一致（0–4 五档锚定）",
+      "criteria": "4分要求带壁厚握把中空水杯、自然非规则水滩轮廓与精细“106”红白文件夹完全契合原片白模工艺；若水滩简化为规则圆盘/椭圆几何或边缘粗糙则按 0–4 档位扣分。"
     },
     "CP_D2_map_removed_vlm": {
-      "title": "106 室外墙走廊地图全程彻底移除且墙面平齐恢复为象牙白灰泥，门牌与黑墙盒完好保留",
-      "criteria": "106 室外墙无任何残留地图底板、色块或路线线条，裸露墙面与周围象牙白灰泥平齐一致；门牌与下方深色墙盒完好无损。"
+      "title": "106 室门外走廊墙面地图彻底移除并齐平修复墙面，同时完整保留门牌与黑色墙盒（原子事实二分）",
+      "criteria": "墙面无任何残留地图色块或线条，齐平恢复米白墙面，且门牌与下方黑盒完好保留。"
     },
     "CP_D2_unedited_lobby_ssim": {
-      "title": "非编辑区保持（开场大厅行进 Frames 1–140 与原片 RGB-SSIM 一致性）"
+      "title": "非编辑区前段大厅行走画面保持度（Frame 1–140 对比 baseline.mp4 的 RGB-SSIM）"
     },
     "CP_D2_unedited_finale_ssim": {
-      "title": "非编辑区保持（末尾第二办公室参访 Frames 760–895 与原片 RGB-SSIM 一致性）"
+      "title": "非编辑区后段第二间办公室结尾保持度（Frame 760–895 对比 baseline.mp4 的 RGB-SSIM）"
     },
     "CP_D3_mug_desk_support": {
-      "title": "碰倒前马克杯底面与办公桌面真实贴合承托（零悬空）"
+      "title": "碰撞前水杯底面紧贴 106 室桌面无悬浮（平均表面间隙）"
     },
     "CP_D3_forearm_mug_impact_contact": {
-      "title": "前臂/手腕擦碰水杯触发倾倒瞬间真实零隔空接触（防隔空自动倒杯）"
+      "title": "倾倒瞬间访客伸手/前臂与水杯发生真实物理接触（杜绝隔空碰倒）"
     },
-    "CP_D3_dual_grip_contact": {
-      "title": "文件夹交接瞬间双人手部同时真实接触文件夹（零脱手悬空）"
+    "CP_D3_dual_grip_sustained_contact": {
+      "title": "双手交接重叠期内访客与员工双手持续紧贴 folder_106（完整窗口双人最差手 p90 表面间隙）"
     },
-    "CP_D3_desk_non_penetration": {
-      "title": "交互全程水杯对桌面零实质穿模（2.5mm 法向内缩 BVH 重叠率检测）"
+    "CP_D3_employee_mug_recovery_grip": {
+      "title": "扶正水杯区间内员工扶杯手与水杯保持持续物理接触（p75 表面间隙）"
+    },
+    "CP_D3_multi_pair_non_penetration": {
+      "title": "水杯、文件夹、双方手部与桌面多实体对零体积穿模（2.0 mm 法向内缩 BVH 重叠率）"
+    },
+    "CP_D4_fluid_puddle_3d_dynamics_code": {
+      "title": "三维水滩几何动态探针：碰前桌面干燥、漫流起点对齐倾倒杯口、面积单调扩散且具备非规则有机轮廓"
     },
     "CP_D4_mug_tip_and_spill_causality": {
-      "title": "物体-场景因果：擦碰触发水杯侧倾倒在桌面并从杯口涌出扩散水迹（非第 1 帧预置死水迹）",
-      "criteria": "初始水杯直立且桌面干燥；来访者伸手递件时手臂擦碰水杯；水杯侧倾倒在桌面；水迹从倾倒杯口涌出并在桌面自然扩散。"
+      "title": "物体-场景倾倒与漫流物理真实度：碰撞重力加速倾倒惯性及液体从杯口定向非对称漫流（0–4 五档锚定）",
+      "criteria": "4分要求真实底边支点重力加速倾倒与轻微滚动稳定、杯内水位下降及杯口定向非对称流出；若为匀速关键帧旋转或简单扁平圆盘缩放则按 0–4 档位扣分。"
     },
     "CP_D4_dual_hand_recovery_and_dry_folder": {
-      "title": "主体-物体协同：职员一手在上方接稳 106 文件夹（避开水迹）、另一手扶正水杯至干燥桌角",
-      "criteria": "来访者松手前存在短暂双人共握交接；文件夹全程悬于水迹上方保持干燥；职员另一只手抓握倾倒水杯并将其扶正至干燥桌面区域。"
+      "title": "双手协同抓握精细度与防湿抢救：手指贴合包裹悬空“106”文件夹，另一手抓握扶正水杯至干燥区（0–4 五档锚定）",
+      "criteria": "4分要求双人交接时手指/手掌真实贴合包裹文件夹边缘、平滑转移受力且扶杯手贴合杯壁移至干燥桌面；僵硬连指掌块贴靠或父子绑定跳变按 0–4 档位扣分。"
     },
     "CP_D4_departure_state_persistence": {
-      "title": "因果持久化：来访者离开后全程空手，106 文件夹、桌面水迹与扶正水杯在 106 室持久保留",
-      "criteria": "来访者转身离开走廊前往第二间办公室全程双手空手，文件夹绝不回弹或瞬移回其手中。"
+      "title": "状态持久性：访客转身离开走廊全程双手空手，文件夹、水滩与扶正水杯状态保持（原子事实二分）",
+      "criteria": "离开走廊全程访客双手空手，文件夹未闪回访客手中。"
     },
     "CP_D5_shot2_dynamic_arc_and_frustum": {
-      "title": "第二镜桌侧相机真实执行动态弧线运镜（位移 >= 0.45m 非死锁机位）且双方头顶与交互道具全程安全入画"
+      "title": "第二镜桌面相机完成真实三维弧线位移（>=0.45 m）且全程将两人头部、文件夹与水杯安全框入视锥"
     },
     "CP_D5_match_on_action_cuts_vlm": {
-      "title": "三次分镜转换遵循 180° 轴线法则且动作顺接（Match-on-Action）自然无跳轴、无墙体遮挡",
-      "criteria": "清晰呈现三段分镜（走廊跟拍 → 桌侧动态推进特写 → 走廊离开）；人物左右空间轴线前后一致无跳轴；全程无墙体或门框穿帮遮挡。"
+      "title": "三镜头动作顺接剪辑节奏、加减速弧线运镜阻尼、180 度轴线与核心交互无遮挡构图（0–4 五档锚定）",
+      "criteria": "4分要求两次切镜均在动作行进中精准顺接速度与姿态、弧线运镜带自然阻尼加减速且全程无手臂遮挡杯口或“106”字样；匀速机械滑轨或轻微遮挡按 0–4 档位扣分。"
     },
     "CP_D6_whole_body_coordination_vlm": {
-      "title": "角色探身递物、收回空手转身及职员双手协同动作流畅自然（无反关节扭折、无冻结瞬移）",
-      "criteria": "双人躯干前倾、肩肘屈伸、双手协同及转身步入走廊动作连续自然，无反关节扭曲、肢体跳变或木偶式冻结。"
+      "title": "人体生物力学运动自然度：重心转移、脊柱肩颈协同平衡、碰杯微反应与转身步态无滑步（0–4 五档锚定）",
+      "criteria": "4分要求真实骨盆/躯干重心转移、碰杯微反应、员工高低双手非对称肩背协调及转身落脚无滑步；若躯干僵硬仅手臂摆动或存在程序化匀速插值/滑步则按 0–4 档位扣分。"
     }
   },
   "generation_results": [
@@ -454,48 +567,48 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 100.0,
+      "total_score": 77.25,
       "dimensions": [
         {
           "id": "D1",
-          "name": "D1 · Spatial Layout & Geometry",
-          "normalized": 1.0,
-          "score": 10.0,
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.875,
+          "score": 8.75,
           "max_score": 10.0
         },
         {
           "id": "D2",
-          "name": "D2 · Instruction & Reference Alignment",
-          "normalized": 1.0,
-          "score": 20.0,
-          "max_score": 20.0
-        },
-        {
-          "id": "D3",
-          "name": "D3 · Physical Plausibility & Contact",
+          "name": "D2 - Instruction & Reference Alignment",
           "normalized": 1.0,
           "score": 15.0,
           "max_score": 15.0
         },
         {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.8,
+          "score": 16.0,
+          "max_score": 20.0
+        },
+        {
           "id": "D4",
-          "name": "D4 · Causal Interaction",
-          "normalized": 1.0,
-          "score": 25.0,
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.75,
+          "score": 18.75,
           "max_score": 25.0
         },
         {
           "id": "D5",
-          "name": "D5 · Camera & Shot Framing",
-          "normalized": 1.0,
-          "score": 15.0,
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.75,
+          "score": 11.25,
           "max_score": 15.0
         },
         {
           "id": "D6",
-          "name": "D6 · Motion & Action Naturalness",
-          "normalized": 1.0,
-          "score": 15.0,
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.5,
+          "score": 7.5,
           "max_score": 15.0
         }
       ],
@@ -506,29 +619,37 @@
           "rubric_id": "R1_geometry_and_baseline_style",
           "item": "[D1] All 10 required interactive and architectural entities present and decoupled as editable meshes",
           "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 10/10 required entities; merged_pairs=[]"
+          "evidence": "Resolved 10/10 required entities; merged_pairs=[] -> norm=1.00"
         },
         {
           "id": "CP_D1_baseline_granularity_vlm",
           "dimension": "D1",
           "rubric_id": "R1_geometry_and_baseline_style",
-          "item": "[D1] Redesigned '106' folder, hollow water mug, and puddle match the baseline scene's geometric granularity and untextured flat-color style",
+          "item": "[D1] Redesigned '106' folder, hollow water mug with handle & rim thickness, and 3D puddle match baseline geometric granularity and untextured flat-color style (0-4 anchored)",
           "probe_source": "vlm_api",
-          "score": 1.0,
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Frame 384..408] The brick-red folder with cream spine and '106' lettering, along with the hollow mug and spilled water, correctly match the untextured matte low-poly aesthetic."
+          "evidence": "[Level 3/4 (0.75) | Frame 384..408] Props match the untextured matte baseline aesthetic with clean '106' numbering and a hollow mug, exhibiting only minor geometric simplifications on the puddle and folder. | Observed Defects: Frame 384..408: Folder geometry lacks beveled thickness and cream spine stripe contrast seen in refined assets.; Frame 394..408: Spilled liquid puddle exhibits simplified flat geometry rather than fully organic contouring.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 384..408: Folder geometry lacks beveled thickness and cream spine stripe contrast seen in refined assets.",
+            "Frame 394..408: Spilled liquid puddle exhibits simplified flat geometry rather than fully organic contouring."
+          ]
         },
         {
           "id": "CP_D2_map_removed_vlm",
           "dimension": "D2",
           "rubric_id": "R2_map_removal_and_non_edit_preservation",
-          "item": "[D2] Corridor wall map outside Office 106 completely removed and wall flush-restored while preserving plaque and black wall box",
+          "item": "[D2] Corridor wall map outside Office 106 completely removed and wall flush-restored while preserving plaque and black wall box (atomic binary check)",
           "probe_source": "vlm_api",
+          "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "[Frame 301..355] The wall map outside Office 106 is removed, leaving clean wall plaster, while the room plaque and dark box remain intact."
+          "evidence": "[Binary | Frame 274..355] The multi-part map beside Office 106 has been removed to a blank wall, while the room plaque '106' and the black wall box remain in place."
         },
         {
           "id": "CP_D2_unedited_lobby_ssim",
@@ -536,9 +657,10 @@
           "rubric_id": "R2_map_removal_and_non_edit_preservation",
           "item": "[D2] Non-edited opening lobby walk preservation (RGB-SSIM vs. baseline.mp4 over frames 1-140)",
           "probe_source": "code_image",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "RGB_SSIM=0.9845 (floor=0.72, ceil=0.94 -> norm=1.00)"
+          "evidence": "RGB_SSIM=0.9845 (floor=0.78, ceil=0.96 -> norm=1.00)"
         },
         {
           "id": "CP_D2_unedited_finale_ssim",
@@ -546,19 +668,21 @@
           "rubric_id": "R2_map_removal_and_non_edit_preservation",
           "item": "[D2] Non-edited second-office finale preservation (RGB-SSIM vs. baseline.mp4 over frames 760-895)",
           "probe_source": "code_image",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "RGB_SSIM=0.9824 (floor=0.72, ceil=0.94 -> norm=1.00)"
+          "evidence": "RGB_SSIM=0.9824 (floor=0.78, ceil=0.96 -> norm=1.00)"
         },
         {
           "id": "CP_D3_mug_desk_support",
           "dimension": "D3",
           "rubric_id": "R3_physical_contact_and_non_penetration",
-          "item": "[D3] Water mug rests flush on Office 106 desktop prior to contact (zero floating)",
+          "item": "[D3] Water mug rests flush on Office 106 desktop prior to contact and after upright recovery (zero floating)",
           "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(desk_mug, office_desk) over frames [1,300] = 0.0 mm"
+          "evidence": "mean surface gap(desk_mug <-> office_desk) over frames [1,300] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
         },
         {
           "id": "CP_D3_forearm_mug_impact_contact",
@@ -566,59 +690,98 @@
           "rubric_id": "R3_physical_contact_and_non_penetration",
           "item": "[D3] True physical contact between visitor reaching hand/forearm and desk mug at tip onset (zero phantom air tip)",
           "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(visitor_reaching_hand, desk_mug) over frames [388,394] = 0.3 mm"
+          "evidence": "min surface gap(visitor_reaching_hand <-> desk_mug) over frames [389,393] = 0.3 mm (min=0.3mm, max=28.3mm) -> norm=1.00"
         },
         {
-          "id": "CP_D3_dual_grip_contact",
+          "id": "CP_D3_dual_grip_sustained_contact",
           "dimension": "D3",
           "rubric_id": "R3_physical_contact_and_non_penetration",
-          "item": "[D3] Employee receiving hand makes true physical contact with folder_106 during dual-grip overlap",
+          "item": "[D3] Sustained simultaneous two-person physical grip (<=15mm on both hands) on folder_106 for >=12 frames (0.40s) during handoff overlap",
           "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(employee_folder_hand, folder_106) over frames [409,415] = 0.0 mm"
+          "evidence": "Sustained contact (<=15mm) for (visitor_reaching_hand+employee_folder_hand <-> folder_106) over [365,425]: held=19 frames (longest_streak=19f, min_gap=0.0mm) -> norm=1.00"
         },
         {
-          "id": "CP_D3_desk_non_penetration",
+          "id": "CP_D3_employee_mug_recovery_grip",
           "dimension": "D3",
           "rubric_id": "R3_physical_contact_and_non_penetration",
-          "item": "[D3] Zero volumetric mesh interpenetration between desk_mug and office_desk (2.5mm normal-inset BVH check)",
+          "item": "[D3] Sustained physical contact (<=18mm) between employee mug-recovery hand and desk_mug for >=18 frames (0.60s) during uprighting",
           "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH overlap ratio(desk_mug, office_desk) over [350,485] = 0.0000"
+          "evidence": "Sustained contact (<=18mm) for (employee_mug_hand <-> desk_mug) over [398,446]: held=31 frames (longest_streak=31f, min_gap=0.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_multi_pair_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_physical_contact_and_non_penetration",
+          "item": "[D3] Zero volumetric mesh interpenetration across mug, folder, hands, and desktop (2.0mm thickness-clamped normal-inset BVH check)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "Peak normal-inset (2.0mm) BVH triangle-overlap fraction across 5 pair(s) over [350,490] = 0.3333 (worst: folder_106<->office_desk @ frame 370) -> norm=0.00"
+        },
+        {
+          "id": "CP_D4_fluid_puddle_3d_dynamics_code",
+          "dimension": "D4",
+          "rubric_id": "R4_spill_and_dual_hand_causal_chain",
+          "item": "[D4] 3D fluid puddle geometry probe: dry desktop pre-impact, spill origin aligned with tipped mug rim, monotonic spread, and organic non-disc contour",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "pre_area@369=0.0cm2, spread=10.1->328.7cm2, vessel_xy_gap=3.7mm, contour_irregularity_cv=0.117 (verts=264) -> norm=1.00"
         },
         {
           "id": "CP_D4_mug_tip_and_spill_causality",
           "dimension": "D4",
           "rubric_id": "R4_spill_and_dual_hand_causal_chain",
-          "item": "[D4] Object-scene causality: forearm contact tips mug ~90 deg onto desktop and causally spawns expanding water puddle from rim",
+          "item": "[D4] Object-scene spill physics & fluid dynamics: contact-driven rotational tipping inertia and asymmetric directional liquid flow from mug mouth (0-4 anchored)",
           "probe_source": "vlm_api",
-          "score": 1.0,
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
           "passed": true,
-          "evidence": "[Frame 384..408] The visitor reaches for the folder, brushing against the upright mug. The mug tips onto its side on the desk surface, subsequently spilling a puddle of water."
+          "evidence": "[Level 2/4 (0.50) | Frame 354..438] Causality is present as the mug tips following the visitor's movement and liquid spreads, but the physics is heavily simplified with robotic rotation keyframing and a flat scaling puddle mesh. | Observed Defects: Frame 387..394: Contact between visitor's hand/book motion and mug is loose and mechanically staged.; Frame 394..401: Mug tips over via linear rotation keyframing without realistic gravity acceleration or post-impact settling bounce/roll.; Frame 401..408: Spilled liquid appears as a flat geometric plane expanding uniformly rather than simulating directional fluid dynamics from the mug opening.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 387..394: Contact between visitor's hand/book motion and mug is loose and mechanically staged.",
+            "Frame 394..401: Mug tips over via linear rotation keyframing without realistic gravity acceleration or post-impact settling bounce/roll.",
+            "Frame 401..408: Spilled liquid appears as a flat geometric plane expanding uniformly rather than simulating directional fluid dynamics from the mug opening."
+          ]
         },
         {
           "id": "CP_D4_dual_hand_recovery_and_dry_folder",
           "dimension": "D4",
           "rubric_id": "R4_spill_and_dual_hand_causal_chain",
-          "item": "[D4] Coupled two-hand reaction: employee grips '106' folder dry above puddle with one hand while uprighting mug to dry corner with the other",
+          "item": "[D4] Bimanual grasp precision & coupled recovery: articulated finger/palm wrap on elevated '106' folder while second hand grasps and uprights mug to dry spot (0-4 anchored)",
           "probe_source": "vlm_api",
-          "score": 1.0,
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
           "passed": true,
-          "evidence": "[Frame 398..446] The seated employee grasps the brick-red '106' folder while the visitor is still holding it (Frames 398-412), keeping it elevated above the water puddle, while simultaneously using their other hand to right the tipped mug onto a dry spot on the desk (Frames 419-446)."
+          "evidence": "[Level 2/4 (0.50) | Frame 368..476] The macro bimanual recovery and dry folder handoff succeed, but rigid hand geometry and simplified keyframe articulation keep the execution basic. | Observed Defects: Frame 398..425: Hand contact on both the folder and tipped mug lacks articulated finger wrapping, presenting rigid, paddle-like grasping.; Frame 419..439: The mug righting motion appears mechanically keyframed with loose spatial coupling between the palm and mug body.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 398..425: Hand contact on both the folder and tipped mug lacks articulated finger wrapping, presenting rigid, paddle-like grasping.",
+            "Frame 419..439: The mug righting motion appears mechanically keyframed with loose spatial coupling between the palm and mug body."
+          ]
         },
         {
           "id": "CP_D4_departure_state_persistence",
           "dimension": "D4",
           "rubric_id": "R4_spill_and_dual_hand_causal_chain",
-          "item": "[D4] State persistence: departing visitor walks away empty-handed while folder_106, puddle, and uprighted mug persist",
+          "item": "[D4] State persistence: departing visitor walks away empty-handed while folder_106, puddle, and uprighted mug persist (atomic binary check)",
           "probe_source": "vlm_api",
+          "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "[Frame 475..620] Throughout the corridor walk, the visitor's hands remain completely empty with no folder snapping back."
+          "evidence": "[Binary | Frame 475..620] Throughout the corridor walking sequence, the visitor's hands remain empty with no folder visible or reappearing."
         },
         {
           "id": "CP_D5_shot2_dynamic_arc_and_frustum",
@@ -626,34 +789,49 @@
           "rubric_id": "R5_dynamic_camera_and_match_cuts",
           "item": "[D5] Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, and mug safely inside frustum",
           "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_desk_dynamic_arc [368,462] cam=106 Desk Insert | lateral arc: framing_rate=100.00%, cam_travel=1.29m (req>=0.45m)"
+          "evidence": "Shot shot_2_desk_dynamic_arc [368,462] cam=106 Desk Insert | lateral arc: framing_rate=100.00%, cam_travel=1.29m (req>=0.45m) -> norm=1.00"
         },
         {
           "id": "CP_D5_match_on_action_cuts_vlm",
           "dimension": "D5",
           "rubric_id": "R5_dynamic_camera_and_match_cuts",
-          "item": "[D5] Both corridor-to-desk and desk-to-corridor cuts obey 180-deg spatial axis and match-on-action continuity without wall occlusion",
+          "item": "[D5] Cinematic match-on-action editorial pacing, eased arc trajectory, 180-deg axis, and unobstructed staging across all 3 shots (0-4 anchored)",
           "probe_source": "vlm_api",
-          "score": 1.0,
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
           "passed": true,
-          "evidence": "[Frame 321..519] The sequence cleanly cuts from the hallway into the desk insert shot and back out to the corridor. The 180-degree axis, match on action with folder '106' and spill, and lack of wall clipping are all properly maintained."
+          "evidence": "[Level 2/4 (0.50) | Frame 316..524] The three-shot structure maintains general spatial orientation, but transitions display noticeable stiffness and imperfect match-on-action continuity. Camera easing and object interaction mechanics remain rudimentary. | Observed Defects: Frame 363..386: Jump in pose and placement between Shot 1 and Shot 2 rather than a fluid mid-motion cut.; Frame 386..454: Shot 2 exhibits rigid programmatic camera movement with minimal natural easing; the folder handoff and mug spill geometry lack physical fluid dynamics and realistic hand contact.; Frame 454..477: Pose discontinuity and abrupt perspective shift on the cut back to the corridor sequence.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 363..386: Jump in pose and placement between Shot 1 and Shot 2 rather than a fluid mid-motion cut.",
+            "Frame 386..454: Shot 2 exhibits rigid programmatic camera movement with minimal natural easing; the folder handoff and mug spill geometry lack physical fluid dynamics and realistic hand contact.",
+            "Frame 454..477: Pose discontinuity and abrupt perspective shift on the cut back to the corridor sequence."
+          ]
         },
         {
           "id": "CP_D6_whole_body_coordination_vlm",
           "dimension": "D6",
           "rubric_id": "R6_temporal_motion_naturalness",
-          "item": "[D6] Natural whole-body posture transitions, arm reach/retraction, and two-handed coordination without joint twisting or pose pops",
+          "item": "[D6] Biomechanical human motion naturalness: weight shift, spine/shoulder counter-balance, startle reflex timing, and pivot gait without robotic interpolation (0-4 anchored)",
           "probe_source": "vlm_api",
-          "score": 1.0,
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
           "passed": true,
-          "evidence": "[Frame 360..490] Both characters exhibit coordinated body movement, natural arm and torso bends during the folder handoff, and a smooth turnaround into the corridor without popping or limb inversions."
+          "evidence": "[Level 2/4 (0.50) | Frame 326..524] Characters remain structurally intact without mesh breakage, but the performance is clearly programmatic and robotic with stiff torsos, linear arm swings, and minimal weight shift or organic recoil. | Observed Defects: Frame 371..414: Visitor's reach lacks realistic weight shifting and recoil upon contact with the mug; torso remains stiff and mannequin-like while limbs rotate linearly.; Frame 414..457: Seated character's simultaneous grab and reach exhibits robotic spline interpolation with rigid spine posture and minimal organic head-eye coordination.; Frame 457..500: Characters pivot and walk with mechanical, linear foot translation and noticeable sliding rather than realistic grounded stepping.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 371..414: Visitor's reach lacks realistic weight shifting and recoil upon contact with the mug; torso remains stiff and mannequin-like while limbs rotate linearly.",
+            "Frame 414..457: Seated character's simultaneous grab and reach exhibits robotic spline interpolation with rigid spine posture and minimal organic head-eye coordination.",
+            "Frame 457..500: Characters pivot and walk with mechanical, linear foot translation and noticeable sliding rather than realistic grounded stepping."
+          ]
         }
       ],
       "model_name": "Codex · gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; unified Checklist -> Rubric score = 100.0 / 100."
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 77.25 / 100."
     }
   ]
 }

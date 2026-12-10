@@ -103,7 +103,16 @@
               "num_frames": 6,
               "ref_video": "inputs/baseline.mp4",
               "question": "Do the newly added second tumbler glass, rectangular wooden serving tray, internal smoothie liquid columns, and folded kitchen cloth match the geometric granularity and untextured solid-color shading of the baseline kitchen scene without external photorealistic UV textures?",
-              "pass_criteria": "Both glasses are matched hollow moulded-glass geometry; tray has distinct rimmed 3D form; cloth is dimensional folded geometry; all materials match the clean untextured baseline aesthetic."
+              "pass_criteria": "Both glasses are matched hollow moulded-glass geometry; tray has distinct rimmed 3D form; cloth is dimensional folded geometry; all materials match the clean untextured baseline aesthetic.",
+              "scoring_mode": "anchored_0_4",
+              "deduction_focus": "Audit rigorously for programmatic 3D keyframe shortcuts: (1) linear/robotic limb or torso interpolation lacking realistic weight shift, knee/spine flexion, or inertia; (2) simplified fake physics such as rigid uniform disc/cylinder scaling for liquids/drips, non-deforming rigid cloth block wiping, or liquid surface tilting rigidly with container; (3) mitten/paddle hands hovering or failing to wrap around vessel/ladder rails, or subtle mesh interpenetration; (4) foot skating/sliding on ground or stiff constant-velocity camera tracking.",
+              "anchors": {
+                "4": "Flawless execution (1.00): All required details, physical causality, contact wrapping, and natural acceleration/weight transfer hold cleanly with ZERO mechanical keyframe stiffness, ZERO fake rigid-disc/block physics shortcuts, and ZERO clipping or framing defects.",
+                "3": "Good with minor programmatic flaws (0.75): Core requirement and causal sequence clearly succeed, but 1-2 minor local flaws appear (e.g., slightly uniform keyframe interpolation, simplified symmetric puddle/fluid spread, or simplified finger wrap without hovering or clipping).",
+                "2": "Partial / noticeably mechanical or simplified (0.50): Macro event occurs, but relies on obvious programmatic shortcuts (e.g., stiff mannequin-like torso/limb motion without weight transfer, flat rigid disc uniformly scaling as liquid, paddle/mitten hand contact without wrapping, or transient framing/occlusion awkwardness).",
+                "1": "Major defect / severely flawed (0.25): Core interaction, geometry, or physical causality is largely broken, detached/telekinetic, visibly interpenetrating, or out of causal order, with only partial elements recognizable.",
+                "0": "Absent or contradicted (0.00): Required event, structural property, or physical outcome is missing, inverted, or completely fails."
+              }
             }
           }
         ]
@@ -145,7 +154,8 @@
               "num_frames": 6,
               "ref_video": "inputs/baseline.mp4",
               "question": "In the opening wide shot, has the black ceramic hob panel together with the carrots and right-side green apple been completely removed from the right foreground counter and replaced by a newly added wooden serving tray holding two empty side-by-side glasses plus a folded cloth beside the tray, while the left white platter with bread, lettuce, apple, and green bottle remains intact?",
-              "pass_criteria": "Zero black ceramic hob, carrots, or right-side apple on the right foreground counter; wooden tray holds two separated empty clear glasses from frame 1; folded cloth sits adjacent on the counter; left fruit platter and retro fridge are untouched."
+              "pass_criteria": "Zero black ceramic hob, carrots, or right-side apple on the right foreground counter; wooden tray holds two separated empty clear glasses from frame 1; folded cloth sits adjacent on the counter; left fruit platter and retro fridge are untouched.",
+              "scoring_mode": "binary"
             }
           },
           {
@@ -227,20 +237,19 @@
             "id": "CP_D3_cloth_tray_wipe_contact",
             "title": "Folded kitchen cloth makes true physical surface contact with serving tray during drip wipe cleanup (zero air wiping)",
             "source": "code_blender",
-            "probe_type": "surface_contact_distance",
+            "probe_type": "sustained_contact_frames",
             "critical": true,
             "params": {
               "entity_a": "kitchen_cloth",
               "entity_b": "serving_tray",
               "event_id": "tray_cloth_wipe_cleanup",
-              "use_contact_frame": true,
-              "contact_pad_frames": 5,
-              "agg": "min"
+              "stride": 1,
+              "contact_thresh_m": 0.015
             },
             "norm": {
-              "kind": "lower_better",
-              "eps_tol": 0.008,
-              "eps_max": 0.045
+              "kind": "higher_better",
+              "tau_floor": 3.0,
+              "tau_ceil": 20.0
             }
           },
           {
@@ -279,7 +288,25 @@
                 240,
                 720
               ],
-              "stride": 6
+              "stride": 6,
+              "pairs": [
+                [
+                  "blender_pitcher",
+                  "serving_tray"
+                ],
+                [
+                  "blender_pitcher",
+                  "glass_1"
+                ],
+                [
+                  "blender_pitcher",
+                  "glass_2"
+                ],
+                [
+                  "kitchen_cloth",
+                  "glass_2"
+                ]
+              ]
             },
             "norm": {
               "kind": "lower_better",
@@ -329,7 +356,16 @@
               "clip_pad_frames": 150,
               "num_frames": 8,
               "question": "Watch the pouring video clip covering both glasses: does the smoothie stream pour from the tilted spout into Glass 1, stop completely when uprighted between glasses, and then pour into Glass 2 until both glasses reach matching levels while the orange smoothie level inside the clear pitcher visibly decreases?",
-              "pass_criteria": "Both glasses start empty and fill sequentially to visually matching levels without overflowing; pouring stream stops cleanly during transit between Glass 1 and Glass 2; smoothie level inside the clear pitcher visibly drops."
+              "pass_criteria": "Both glasses start empty and fill sequentially to visually matching levels without overflowing; pouring stream stops cleanly during transit between Glass 1 and Glass 2; smoothie level inside the clear pitcher visibly drops.",
+              "scoring_mode": "anchored_0_4",
+              "deduction_focus": "Audit rigorously for programmatic 3D keyframe shortcuts: (1) linear/robotic limb or torso interpolation lacking realistic weight shift, knee/spine flexion, or inertia; (2) simplified fake physics such as rigid uniform disc/cylinder scaling for liquids/drips, non-deforming rigid cloth block wiping, or liquid surface tilting rigidly with container; (3) mitten/paddle hands hovering or failing to wrap around vessel/ladder rails, or subtle mesh interpenetration; (4) foot skating/sliding on ground or stiff constant-velocity camera tracking.",
+              "anchors": {
+                "4": "Flawless execution (1.00): All required details, physical causality, contact wrapping, and natural acceleration/weight transfer hold cleanly with ZERO mechanical keyframe stiffness, ZERO fake rigid-disc/block physics shortcuts, and ZERO clipping or framing defects.",
+                "3": "Good with minor programmatic flaws (0.75): Core requirement and causal sequence clearly succeed, but 1-2 minor local flaws appear (e.g., slightly uniform keyframe interpolation, simplified symmetric puddle/fluid spread, or simplified finger wrap without hovering or clipping).",
+                "2": "Partial / noticeably mechanical or simplified (0.50): Macro event occurs, but relies on obvious programmatic shortcuts (e.g., stiff mannequin-like torso/limb motion without weight transfer, flat rigid disc uniformly scaling as liquid, paddle/mitten hand contact without wrapping, or transient framing/occlusion awkwardness).",
+                "1": "Major defect / severely flawed (0.25): Core interaction, geometry, or physical causality is largely broken, detached/telekinetic, visibly interpenetrating, or out of causal order, with only partial elements recognizable.",
+                "0": "Absent or contradicted (0.00): Required event, structural property, or physical outcome is missing, inverted, or completely fails."
+              }
             }
           },
           {
@@ -342,7 +378,16 @@
               "clip_pad_frames": 75,
               "num_frames": 8,
               "question": "Watch the second-pour completion and cleanup clip: does a residual orange smoothie drip fall onto the wooden serving tray beside Glass 2 when finishing the second pour, and does the character then pick up the folded cloth and wipe across that exact spot so the drip puddle is removed from the tray while leaving an orange stain on the cloth?",
-              "pass_criteria": "Tray starts clean before Pour 2 ends; orange drip appears on tray beside Glass 2 as pitcher tilts up; character presses and wipes cloth over the drip; tray surface becomes clean again after the wipe."
+              "pass_criteria": "Tray starts clean before Pour 2 ends; orange drip appears on tray beside Glass 2 as pitcher tilts up; character presses and wipes cloth over the drip; tray surface becomes clean again after the wipe.",
+              "scoring_mode": "anchored_0_4",
+              "deduction_focus": "Audit rigorously for programmatic 3D keyframe shortcuts: (1) linear/robotic limb or torso interpolation lacking realistic weight shift, knee/spine flexion, or inertia; (2) simplified fake physics such as rigid uniform disc/cylinder scaling for liquids/drips, non-deforming rigid cloth block wiping, or liquid surface tilting rigidly with container; (3) mitten/paddle hands hovering or failing to wrap around vessel/ladder rails, or subtle mesh interpenetration; (4) foot skating/sliding on ground or stiff constant-velocity camera tracking.",
+              "anchors": {
+                "4": "Flawless execution (1.00): All required details, physical causality, contact wrapping, and natural acceleration/weight transfer hold cleanly with ZERO mechanical keyframe stiffness, ZERO fake rigid-disc/block physics shortcuts, and ZERO clipping or framing defects.",
+                "3": "Good with minor programmatic flaws (0.75): Core requirement and causal sequence clearly succeed, but 1-2 minor local flaws appear (e.g., slightly uniform keyframe interpolation, simplified symmetric puddle/fluid spread, or simplified finger wrap without hovering or clipping).",
+                "2": "Partial / noticeably mechanical or simplified (0.50): Macro event occurs, but relies on obvious programmatic shortcuts (e.g., stiff mannequin-like torso/limb motion without weight transfer, flat rigid disc uniformly scaling as liquid, paddle/mitten hand contact without wrapping, or transient framing/occlusion awkwardness).",
+                "1": "Major defect / severely flawed (0.25): Core interaction, geometry, or physical causality is largely broken, detached/telekinetic, visibly interpenetrating, or out of causal order, with only partial elements recognizable.",
+                "0": "Absent or contradicted (0.00): Required event, structural property, or physical outcome is missing, inverted, or completely fails."
+              }
             }
           },
           {
@@ -358,7 +403,16 @@
               "clip_pad_frames": 24,
               "num_frames": 6,
               "question": "Watch the closing shot through frame 840: is the depleted pitcher seated squarely back on the blender motor base with its black lid pressed evenly onto the rim, while both evenly filled smoothie glasses sit undisturbed on the wiped-clean wooden tray and the used cloth rests beside the tray?",
-              "pass_criteria": "Pitcher is seated on motor base with visibly reduced smoothie heel; black lid is capped evenly on pitcher rim; both filled glasses remain upright on clean wooden tray through frame 840."
+              "pass_criteria": "Pitcher is seated on motor base with visibly reduced smoothie heel; black lid is capped evenly on pitcher rim; both filled glasses remain upright on clean wooden tray through frame 840.",
+              "scoring_mode": "anchored_0_4",
+              "deduction_focus": "Audit rigorously for programmatic 3D keyframe shortcuts: (1) linear/robotic limb or torso interpolation lacking realistic weight shift, knee/spine flexion, or inertia; (2) simplified fake physics such as rigid uniform disc/cylinder scaling for liquids/drips, non-deforming rigid cloth block wiping, or liquid surface tilting rigidly with container; (3) mitten/paddle hands hovering or failing to wrap around vessel/ladder rails, or subtle mesh interpenetration; (4) foot skating/sliding on ground or stiff constant-velocity camera tracking.",
+              "anchors": {
+                "4": "Flawless execution (1.00): All required details, physical causality, contact wrapping, and natural acceleration/weight transfer hold cleanly with ZERO mechanical keyframe stiffness, ZERO fake rigid-disc/block physics shortcuts, and ZERO clipping or framing defects.",
+                "3": "Good with minor programmatic flaws (0.75): Core requirement and causal sequence clearly succeed, but 1-2 minor local flaws appear (e.g., slightly uniform keyframe interpolation, simplified symmetric puddle/fluid spread, or simplified finger wrap without hovering or clipping).",
+                "2": "Partial / noticeably mechanical or simplified (0.50): Macro event occurs, but relies on obvious programmatic shortcuts (e.g., stiff mannequin-like torso/limb motion without weight transfer, flat rigid disc uniformly scaling as liquid, paddle/mitten hand contact without wrapping, or transient framing/occlusion awkwardness).",
+                "1": "Major defect / severely flawed (0.25): Core interaction, geometry, or physical causality is largely broken, detached/telekinetic, visibly interpenetrating, or out of causal order, with only partial elements recognizable.",
+                "0": "Absent or contradicted (0.00): Required event, structural property, or physical outcome is missing, inverted, or completely fails."
+              }
             }
           }
         ]
@@ -404,7 +458,16 @@
               "clip_pad_frames": 20,
               "num_frames": 8,
               "question": "Watch across both camera transitions: does the sequence cut smoothly on action from the opening wide shot into a genuinely moving oblique over-counter tracking shot and match-cut back to the wide shot without violating the 180-degree spatial axis or occluding the spout, glasses, drip, and wipe?",
-              "pass_criteria": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe."
+              "pass_criteria": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+              "scoring_mode": "anchored_0_4",
+              "deduction_focus": "Audit rigorously for programmatic 3D keyframe shortcuts: (1) linear/robotic limb or torso interpolation lacking realistic weight shift, knee/spine flexion, or inertia; (2) simplified fake physics such as rigid uniform disc/cylinder scaling for liquids/drips, non-deforming rigid cloth block wiping, or liquid surface tilting rigidly with container; (3) mitten/paddle hands hovering or failing to wrap around vessel/ladder rails, or subtle mesh interpenetration; (4) foot skating/sliding on ground or stiff constant-velocity camera tracking.",
+              "anchors": {
+                "4": "Flawless execution (1.00): All required details, physical causality, contact wrapping, and natural acceleration/weight transfer hold cleanly with ZERO mechanical keyframe stiffness, ZERO fake rigid-disc/block physics shortcuts, and ZERO clipping or framing defects.",
+                "3": "Good with minor programmatic flaws (0.75): Core requirement and causal sequence clearly succeed, but 1-2 minor local flaws appear (e.g., slightly uniform keyframe interpolation, simplified symmetric puddle/fluid spread, or simplified finger wrap without hovering or clipping).",
+                "2": "Partial / noticeably mechanical or simplified (0.50): Macro event occurs, but relies on obvious programmatic shortcuts (e.g., stiff mannequin-like torso/limb motion without weight transfer, flat rigid disc uniformly scaling as liquid, paddle/mitten hand contact without wrapping, or transient framing/occlusion awkwardness).",
+                "1": "Major defect / severely flawed (0.25): Core interaction, geometry, or physical causality is largely broken, detached/telekinetic, visibly interpenetrating, or out of causal order, with only partial elements recognizable.",
+                "0": "Absent or contradicted (0.00): Required event, structural property, or physical outcome is missing, inverted, or completely fails."
+              }
             }
           }
         ]
@@ -426,7 +489,16 @@
               "clip_pad_frames": 20,
               "num_frames": 8,
               "question": "Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
-              "pass_criteria": "Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation."
+              "pass_criteria": "Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+              "scoring_mode": "anchored_0_4",
+              "deduction_focus": "Audit rigorously for programmatic 3D keyframe shortcuts: (1) linear/robotic limb or torso interpolation lacking realistic weight shift, knee/spine flexion, or inertia; (2) simplified fake physics such as rigid uniform disc/cylinder scaling for liquids/drips, non-deforming rigid cloth block wiping, or liquid surface tilting rigidly with container; (3) mitten/paddle hands hovering or failing to wrap around vessel/ladder rails, or subtle mesh interpenetration; (4) foot skating/sliding on ground or stiff constant-velocity camera tracking.",
+              "anchors": {
+                "4": "Flawless execution (1.00): All required details, physical causality, contact wrapping, and natural acceleration/weight transfer hold cleanly with ZERO mechanical keyframe stiffness, ZERO fake rigid-disc/block physics shortcuts, and ZERO clipping or framing defects.",
+                "3": "Good with minor programmatic flaws (0.75): Core requirement and causal sequence clearly succeed, but 1-2 minor local flaws appear (e.g., slightly uniform keyframe interpolation, simplified symmetric puddle/fluid spread, or simplified finger wrap without hovering or clipping).",
+                "2": "Partial / noticeably mechanical or simplified (0.50): Macro event occurs, but relies on obvious programmatic shortcuts (e.g., stiff mannequin-like torso/limb motion without weight transfer, flat rigid disc uniformly scaling as liquid, paddle/mitten hand contact without wrapping, or transient framing/occlusion awkwardness).",
+                "1": "Major defect / severely flawed (0.25): Core interaction, geometry, or physical causality is largely broken, detached/telekinetic, visibly interpenetrating, or out of causal order, with only partial elements recognizable.",
+                "0": "Absent or contradicted (0.00): Required event, structural property, or physical outcome is missing, inverted, or completely fails."
+              }
             }
           }
         ]

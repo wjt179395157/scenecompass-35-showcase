@@ -1132,7 +1132,8 @@
             if (cp.source === "code_blender") {
               const pt = cp.probe_type || "";
               const m = evalSrc.match(new RegExp(`((?:if|elif)\\s+ptype\\s*==\\s*"${pt}"[\\s\\S]*?)(?=\\n\\s*elif\\s+ptype|\\n\\s*except\\s+Exception)`));
-              const helper = (pt === "surface_contact_distance" || pt === "bvh_interpenetration" || pt === "vessel_fill_and_depletion")
+              const needsBvh = ["surface_contact_distance", "sustained_contact_frames", "bvh_interpenetration", "vessel_fill_and_depletion", "fluid_puddle_dynamics", "entity_displacement_range", "foot_skating_speed"].includes(pt);
+              const helper = needsBvh
                 ? (evalSrc.match(/(def build_world_bvh[\s\S]*?def resolve_window)/) || ["", ""])[1].replace(/\ndef resolve_window$/, "") + "\n\n"
                 : "";
               return (helper + (m ? m[1] : "") + (normFns ? `\n\n# Score Normalization -> [0, 1]\n${normFns}` : "")).trim();
@@ -1150,21 +1151,21 @@
 
           const archHtml = lang === "zh"
             ? `<div class="eval-arch-box">
-                <strong>评测执行机制说明（每题按考察侧重独立配置维度权重与 Checklist，共享统一评测引擎）</strong>
+                <strong>评测执行机制说明（Hybrid Checklist + 两阶段 0–4 五档锚定扣分 Rubric · 共享统一评测引擎）</strong>
                 <ul>
-                  <li><strong>按题定制维度权重与阈值</strong>：在统一的 <code>G0 + D1–D6</code> 框架下，每道题通过各自的 <code>&lt;task_id&gt;.eval_spec.json</code> 按题型与核心难点独立配置激活维度权重（总和 <code>100 分</code>）、原子检查项与量化阈值。</li>
-                  <li><strong>三维几何与物理代码探针（<code>Code · Blender 3D/BVH</code>）</strong>：无头运行 <code>blender -b submission/scene.blend</code>，读取 <code>submission/scene_manifest.json</code> 构建世界坐标 <code>BVHTree</code>，定量计算实体解耦率、毫米级表面贴合/碰撞接触距离、<code>2.5 mm</code> 法向内缩穿模重叠率、相机三维移动轨迹长度与视锥安全入画率。</li>
-                  <li><strong>非编辑区视觉保持探针（<code>Code · SSIM</code>）</strong>：在非编辑帧区间逐帧计算 <code>submission/output.mp4</code> 与 <code>inputs/baseline.mp4</code> 的结构相似度（SSIM），经线性区间 <code>[floor, ceil] → [0, 1]</code> 映射得分。</li>
-                  <li><strong>多模态视频因果与运动评审（<code>VLM · Internal KLink API · Video Clip</code>）</strong>：按事件时间窗使用 <code>ffmpeg</code> 从 <code>submission/output.mp4</code> 裁出<strong>原速连续 H.264 <code>MP4</code> 视频片段</strong>，连同带精确 <code>Frame # (秒数)</code> 水印的关键帧锚点条与原片参考，以 <code>temperature = 0</code> 直传内部 KLink 视频多模态大模型观看动态交互与因果顺序，返回结构化 JSON 判定。</li>
+                  <li><strong>按题定制维度权重与阈值</strong>：在统一的 <code>G0 + D1–D6</code> 框架下，每道题通过各自的 <code>&lt;task_id&gt;.eval_spec.json</code> 独立配置激活维度权重（总和 <code>100 分</code>）、原子检查项与物理容差阈值。</li>
+                  <li><strong>三维几何与物理代码探针（<code>Code · Blender 3D/BVH</code>）</strong>：无头运行 <code>blender -b submission/scene.blend</code>，基于世界坐标 <code>BVHTree</code> 定量测量实体解耦率、完整交互窗口持续抓握间隙（<code>p75/p90</code>）、多实体对 <code>2.0–2.5 mm</code> 法向内缩穿模重叠率、三维水滩/容器体积守恒、落地脚防滑步速度以及相机三维运镜轨迹与入画率，连续映射至 <code>[0, 1]</code>。</li>
+                  <li><strong>视觉结构保持探针（<code>Code · SSIM</code>）</strong>：在非编辑帧区间或首帧锚点计算 <code>RGB-SSIM / Edge-SSIM</code>，经线性区间 <code>[floor, ceil] → [0, 1]</code> 连续映射得分。</li>
+                  <li><strong>两阶段缺陷先行多模态视频评审（<code>VLM · gemini-3.8-flash · Video Clip</code>）</strong>：仅纯客观原子存在/删除事实采用 <code>0/1</code> 二分；所有几何粒度、物理/流体因果、手部抓握包裹、切镜顺滑度与人体运动自然度检查点全面采用 <strong>Stage 1 先逐帧罗列机械插值/假物理/抓握缺陷（<code>observed_defects</code>）→ Stage 2 对照 <code>0–4</code> 五档锚点严苛扣分（归一化为 <code>0.00 / 0.25 / 0.50 / 0.75 / 1.00</code>，有任一缺陷严禁给 <code>4/4</code>）</strong>。</li>
                 </ul>
               </div>`
             : `<div class="eval-arch-box">
-                <strong>Evaluation Pipeline Architecture (Task-Specific Dimension Weights &amp; Checklists on Unified Canonical Engine)</strong>
+                <strong>Evaluation Pipeline Architecture (Hybrid Checklist + Two-Stage 0–4 Anchored Rubric on Canonical Engine)</strong>
                 <ul>
-                  <li><strong>Per-Task Customizable Weights &amp; Thresholds</strong>: Under the unified <code>G0 + D1–D6</code> taxonomy, each task customizes its active dimension weights (summing to <code>100 pts</code>), checkpoints, and normalization thresholds in <code>&lt;task_id&gt;.eval_spec.json</code> according to its task type and core challenges.</li>
-                  <li><strong>3D Geometry &amp; BVH Physics Probes (<code>Code · Blender 3D/BVH</code>)</strong>: Runs headless <code>blender -b submission/scene.blend</code> using <code>submission/scene_manifest.json</code> bindings to construct world-space <code>BVHTree</code> meshes and measure entity decoupling, millimeter surface contact gaps, <code>2.5 mm</code> normal-inset volumetric interpenetration, 3D camera travel distance, and frustum framing rate.</li>
-                  <li><strong>Unedited Region Preservation Probe (<code>Code · SSIM</code>)</strong>: Computes frame-aligned Structural Similarity (SSIM) between <code>submission/output.mp4</code> and <code>inputs/baseline.mp4</code> over unedited windows, linearly normalized via <code>[floor, ceil] → [0, 1]</code>.</li>
-                  <li><strong>Multimodal Video Judge (<code>VLM · Internal KLink API · Video Clip</code>)</strong>: Slices continuous native-speed H.264 <code>MP4</code> video clips around each event window via <code>ffmpeg</code> (paired with timestamped frame-index anchors and baseline references) and queries the internal KLink video-capable VLM at <code>temperature = 0</code> for strict JSON verification.</li>
+                  <li><strong>Per-Task Customizable Weights &amp; Thresholds</strong>: Under the unified <code>G0 + D1–D6</code> taxonomy, each task customizes its active dimension weights (summing to <code>100 pts</code>), checkpoints, and physical tolerance ramps in <code>&lt;task_id&gt;.eval_spec.json</code>.</li>
+                  <li><strong>3D Geometry &amp; BVH Physics Probes (<code>Code · Blender 3D/BVH</code>)</strong>: Runs headless <code>blender -b submission/scene.blend</code> to measure entity decoupling, sustained full-window grip gaps (<code>p75/p90</code>), multi-pair <code>2.0–2.5 mm</code> normal-inset BVH interpenetration, 3D fluid volume/puddle morphology, planted-foot slip speed, and 3D camera travel &amp; frustum framing, mapped continuously to <code>[0, 1]</code>.</li>
+                  <li><strong>Visual Preservation Probe (<code>Code · SSIM</code>)</strong>: Computes frame-aligned <code>RGB-SSIM / Edge-SSIM</code> over unedited windows or reference anchors, linearly normalized via <code>[floor, ceil] → [0, 1]</code>.</li>
+                  <li><strong>Two-Stage Defect-First Video VLM Judge (<code>VLM · gemini-3.8-flash · Video Clip</code>)</strong>: Reserves <code>0/1</code> binary checks strictly for atomic existence/removal facts; grades all granularity, physical/fluid causality, grasp articulation, editorial camera continuity, and human biomechanics via <strong>Stage 1 frame-grounded defect logging (<code>observed_defects</code>) → Stage 2 anchored <code>0–4</code> deduction (<code>0.00 / 0.25 / 0.50 / 0.75 / 1.00</code>; any logged defect caps below <code>4/4</code>)</strong>.</li>
                 </ul>
               </div>`;
 
@@ -1174,10 +1175,17 @@
               <pre class="code-block-dark">${escapeHtml(JSON.stringify(espec, null, 2))}</pre>
             </details>` : ""}
             ${evalSrc ? `<details class="aux-doc">
-              <summary>${lang === "zh" ? "查看后台通用评测引擎完整源码 (evaluator/eval_engine.py — G0 + Blender 3D/BVH + SSIM + 内部 VLM 视频评测 + 四级聚合)" : "View Canonical Evaluation Engine Source Code (evaluator/eval_engine.py)"}</summary>
+              <summary>${lang === "zh" ? "查看后台通用评测引擎完整源码 (evaluator/eval_engine.py — G0 + Blender 3D/BVH + SSIM + 两阶段 0-4 锚定 VLM + 结构感知四级聚合)" : "View Canonical Evaluation Engine Source Code (evaluator/eval_engine.py)"}</summary>
               <pre class="code-block-dark">${escapeHtml(evalSrc)}</pre>
             </details>` : ""}
           `;
+
+          const specCpLookup = {};
+          if (espec && Array.isArray(espec.rubrics)) {
+            espec.rubrics.forEach(r => {
+              (r.checkpoints || []).forEach(c => { specCpLookup[c.id] = c; });
+            });
+          }
 
           if (!evals.length && espec) {
             const wMap = espec.dimension_weights || {};
@@ -1194,8 +1202,11 @@
               (r.checkpoints || []).forEach(cp => {
                 const zhEntry = uiZhMap[cp.id] || {};
                 const cpTitle = lang === "zh" ? (zhEntry.title || cp.title) : cp.title;
+                const vlmMode = (cp.params && cp.params.scoring_mode === "binary")
+                  ? (lang === "zh" ? "VLM · 原子二分 (0/1)" : "VLM · Atomic Binary (0/1)")
+                  : (lang === "zh" ? "VLM · 0-4 五档锚定" : "VLM · 0-4 Anchored");
                 const srcTag = cp.source === "vlm_api"
-                  ? (lang === "zh" ? "VLM · 原速视频片段评测" : "VLM · Video Clip API")
+                  ? vlmMode
                   : (cp.source === "code_image" ? "Code · SSIM" : "Code · Blender 3D/BVH");
                 const critTag = cp.critical ? (lang === "zh" ? " · 关键门控" : " · Critical Gate") : "";
                 let ruleTxt = "";
@@ -1257,11 +1268,32 @@
               const rows = (ev.checkpoints || []).map(cp => {
                 const zhEntry = uiZhMap[cp.id] || {};
                 const itemLbl = (lang === "zh" && zhEntry.title) ? `[${cp.dimension || ""}] ${zhEntry.title}` : (cp.item || "");
+                const specCp = specCpLookup[cp.id];
+                let codeDrawerHtml = "";
+                if (specCp) {
+                  const snippet = getProbeSnippet(specCp);
+                  const cpDetail = `# Checkpoint Config (${specCp.id})\n${JSON.stringify(specCp, null, 2)}${snippet ? `\n\n# Backend Evaluator Implementation (evaluator/eval_engine.py)\n${snippet}` : ""}`;
+                  codeDrawerHtml = `<details class="probe-code">
+                    <summary>${lang === "zh" ? "查看该项评测代码与参数" : "View Probe Code & Parameters"}</summary>
+                    <pre class="code-block-dark">${escapeHtml(cpDetail)}</pre>
+                  </details>`;
+                }
+                const sc = typeof cp.score === "number" ? cp.score : 0;
+                let verdictBadge = "";
+                if (cp.scoring_mode === "anchored_0_4" && cp.raw_level !== undefined) {
+                  const icon = cp.raw_level === 4 ? "✅" : (cp.raw_level === 3 ? "🟢" : (cp.raw_level === 2 ? "⚠️" : "❌"));
+                  verdictBadge = `${icon} Level ${cp.raw_level}/4 (${sc.toFixed(2)})`;
+                } else if (cp.scoring_mode === "binary") {
+                  verdictBadge = sc >= 0.5 ? `✅ Binary (1.00)` : `❌ Binary (0.00)`;
+                } else {
+                  const icon = sc >= 0.90 ? "✅" : (sc >= 0.50 ? "⚠️" : "❌");
+                  verdictBadge = `${icon} ${sc.toFixed(2)}`;
+                }
                 return `
                 <tr>
-                  <td><strong>${escapeHtml(itemLbl)}</strong></td>
-                  <td>${cp.passed ? "✅ Pass" : "❌ Fail"} (${cp.score !== undefined ? cp.score : ""})</td>
-                  <td>${escapeHtml(cp.evidence || "")}</td>
+                  <td><strong>${escapeHtml(itemLbl)}</strong>${codeDrawerHtml}</td>
+                  <td style="white-space:nowrap;font-weight:600;">${escapeHtml(verdictBadge)}</td>
+                  <td style="font-size:12.5px;line-height:1.55;">${escapeHtml(cp.evidence || "")}</td>
                 </tr>`;
               }).join("");
               const takeaway = ev.takeaway || "";
@@ -1273,6 +1305,7 @@
                   </div>
                   <div style="flex:1;min-width:240px;font-size:13.5px;color:var(--text);">${escapeHtml(takeaway)}</div>
                 </div>
+                ${archHtml}
                 ${dims}
                 ${rows ? `<table class="rubric-table">
                   <thead><tr><th>${t.thItem}</th><th>${t.thResult}</th><th>${t.thEvidence}</th></tr></thead>
