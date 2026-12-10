@@ -474,6 +474,20 @@
     .rubric-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 16px; }
     .rubric-table th, .rubric-table td { border-bottom: 1px solid var(--border); padding: 10px 12px; text-align: left; vertical-align: top; }
     .rubric-table th { background: var(--surface-alt); font-weight: 700; }
+    .eval-arch-box {
+      background: #f3f1eb; border: 1px solid var(--border); border-radius: 10px;
+      padding: 13px 16px; margin: 14px 0 18px; font-size: 13px; line-height: 1.65; color: var(--text);
+    }
+    .eval-arch-box ul { margin: 6px 0 0; padding-left: 18px; }
+    details.probe-code { margin-top: 7px; }
+    details.probe-code summary {
+      font-size: 12px; font-weight: 600; color: var(--brand-4d); cursor: pointer; user-select: none;
+    }
+    .code-block-dark {
+      background: #1b1d22; color: #e8eaf0; border-radius: 8px; padding: 11px 13px;
+      margin-top: 8px; font-size: 11.8px; line-height: 1.5; overflow-x: auto;
+      white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
 
     .lightbox {
       position: fixed; inset: 0;
@@ -599,6 +613,7 @@
           promptTitle: "题目详细描述 (PROMPT.md)",
           modeSingle: "当前语言 (中文)",
           modeBilingual: "中英双栏对照",
+          manifestSummary: "查看场景结构化清单规范 (SCENE_MANIFEST.md → submission/scene_manifest.json)",
           protoSummary: "查看交付与环境协议 (PROTOCOL.md)",
           caseJsonSummary: "查看结构化任务元数据 (CASE.json)",
           genEmptyTitle: "模型生成产物待同步",
@@ -652,6 +667,7 @@
           promptTitle: "Task Specification (PROMPT.md)",
           modeSingle: "Current Language (EN)",
           modeBilingual: "ZH / EN Side-by-Side",
+          manifestSummary: "View Scene Manifest Specification (SCENE_MANIFEST.md → submission/scene_manifest.json)",
           protoSummary: "View Task & Submission Protocol (PROTOCOL.md)",
           caseJsonSummary: "View Structured Task Metadata (CASE.json)",
           genEmptyTitle: "Model Generation Outputs Pending Sync",
@@ -712,7 +728,7 @@
 
       function renderMarkdown(md) {
         const lines = String(md || "").split(/\r?\n/);
-        let html = "", inUl = false, inOl = false;
+        let html = "", inUl = false, inOl = false, inFence = false, fenceBuf = [];
         function closeLists() {
           if (inUl) { html += "</ul>"; inUl = false; }
           if (inOl) { html += "</ol>"; inOl = false; }
@@ -727,6 +743,13 @@
         }
         lines.forEach(raw => {
           const trimmed = raw.trim();
+          if (trimmed.startsWith("```")) {
+            closeLists();
+            if (!inFence) { inFence = true; fenceBuf = []; }
+            else { html += `<pre class="code-block-dark">${escapeHtml(fenceBuf.join("\n"))}</pre>`; inFence = false; }
+            return;
+          }
+          if (inFence) { fenceBuf.push(raw); return; }
           if (!trimmed) { closeLists(); return; }
           if (trimmed.startsWith("# ")) { closeLists(); html += `<h1>${inlineFmt(trimmed.slice(2))}</h1>`; }
           else if (trimmed.startsWith("## ")) { closeLists(); html += `<h2>${inlineFmt(trimmed.slice(3))}</h2>`; }
@@ -745,6 +768,7 @@
           }
         });
         closeLists();
+        if (inFence) html += `<pre class="code-block-dark">${escapeHtml(fenceBuf.join("\n"))}</pre>`;
         return html;
       }
 
@@ -871,7 +895,9 @@
             ? ((cdata && cdata.title_zh) || c.title_zh || (cdata && cdata.title_en) || subName)
             : ((cdata && (cdata.title_en || cdata.title)) || c.title_en || subName);
           const summaryDisplay = lang === "zh" ? (c.summary_zh || c.summary || c.focus) : (c.summary_en || c.focus);
-          const granBadge = c.track_short === "4D" ? (c.cell_label || "").split("（")[0] : "3D · PBR";
+          const granBadge = lang === "zh"
+            ? (c.cell_label_zh || c.cell_label || "3D · 精细几何")
+            : (c.cell_label_en || c.cell_label || "3D · Detailed");
           const scoreBadge = c.top_score != null ? `<span class="overlay-score">${t.scoreBadge(c.top_score)}</span>` : "";
 
           return `<article class="case-card ${isPub ? "" : "planned"}" data-tid="${c.task_id}" data-pub="${isPub}">
@@ -968,6 +994,7 @@
 
           const promptZh = cdata.prompt_md_zh || cdata.prompt_md || "";
           const promptEn = cdata.prompt_md_en || cdata.prompt_md || "";
+          const manifestText = lang === "zh" ? (cdata.manifest_md_zh || cdata.manifest_md_en || "") : (cdata.manifest_md_en || cdata.manifest_md_zh || "");
           const protoText = lang === "zh" ? (cdata.protocol_md_zh || cdata.protocol_md) : (cdata.protocol_md_en || cdata.protocol_md);
 
           const promptBlock = promptDisplayMode === "bilingual"
@@ -991,6 +1018,10 @@
             </div>
             ${promptBlock}
 
+            ${manifestText ? `<details class="aux-doc">
+              <summary>${t.manifestSummary}</summary>
+              <div class="md-doc" style="margin-top:10px;">${renderMarkdown(manifestText)}</div>
+            </details>` : ""}
             <details class="aux-doc">
               <summary>${t.protoSummary}</summary>
               <pre>${escapeHtml(protoText)}</pre>
@@ -1030,6 +1061,7 @@
         } else {
           const evals = cdata.evaluation_results || [];
           const espec = cdata.eval_spec || null;
+          const evalSrc = bundle.evaluator_source || "";
           const DIM_NAMES = {
             D1: { zh: "D1 · 空间布局与几何建模", en: "D1 · Spatial Layout & Geometry" },
             D2: { zh: "D2 · 指令遵循与参考还原", en: "D2 · Instruction & Reference Alignment" },
@@ -1038,6 +1070,57 @@
             D5: { zh: "D5 · 镜头运镜与画面构图", en: "D5 · Camera & Shot Framing" },
             D6: { zh: "D6 · 运动轨迹与动作自然度", en: "D6 · Motion & Action Naturalness" }
           };
+
+          function getProbeSnippet(cp) {
+            if (!evalSrc) return "";
+            if (cp.source === "code_blender") {
+              const pt = cp.probe_type || "";
+              const m = evalSrc.match(new RegExp(`((?:if|elif)\\s+ptype\\s*==\\s*"${pt}"[\\s\\S]*?)(?=\\n\\s*elif\\s+ptype|\\n\\s*except\\s+Exception)`));
+              const helper = pt === "surface_contact_distance" || pt === "bvh_interpenetration"
+                ? (evalSrc.match(/(def build_world_bvh[\s\S]*?def resolve_window)/) || ["", ""])[1].replace(/\ndef resolve_window$/, "") + "\n\n"
+                : "";
+              return (helper + (m ? m[1] : "")).trim();
+            }
+            if (cp.source === "code_image") {
+              const m = evalSrc.match(/(def compute_gray_ssim[\s\S]*?)(?=\nBLENDER_PROBE_HARNESS)/);
+              return (m ? m[1] : "").trim();
+            }
+            if (cp.source === "vlm_api") {
+              const m = evalSrc.match(/(def extract_mp4_clip_data_url[\s\S]*?)(?=\ndef aggregate_unified_scores)/);
+              return (m ? m[1] : "").trim();
+            }
+            return "";
+          }
+
+          const archHtml = lang === "zh"
+            ? `<div class="eval-arch-box">
+                <strong>评测执行机制说明（参数化代码探针 + 内部 VLM 原速视频直传评测）</strong>
+                <ul>
+                  <li><strong>三维几何与物理代码探针（<code>Code · Blender 3D/BVH</code>）</strong>：无头运行 <code>blender -b submission/scene.blend</code>，读取 <code>submission/scene_manifest.json</code> 绑定的对象、相机与事件窗口，构建世界坐标 <code>BVHTree</code> 定量计算实体解耦率、毫米级表面贴合/碰撞接触距离、<code>2.5 mm</code> 法向内缩穿模重叠率、相机三维移动轨迹长度与视锥安全入画率。</li>
+                  <li><strong>非编辑区视觉保持探针（<code>Code · SSIM</code>）</strong>：在非编辑帧区间逐帧计算 <code>submission/output.mp4</code> 与 <code>inputs/baseline.mp4</code> 的结构相似度（SSIM），经线性区间 <code>[floor, ceil] → [0, 1]</code> 映射得分。</li>
+                  <li><strong>多模态视频因果与运动评审（<code>VLM · Internal KLink API · Video Clip</code>）</strong>：按事件时间窗（含前后缓冲帧）使用 <code>ffmpeg</code> 从 <code>submission/output.mp4</code> 裁出<strong>原速连续 H.264 <code>MP4</code> 视频片段</strong>，连同带精确 <code>Frame # (秒数)</code> 水印的关键帧锚点条与原片参考，以 <code>temperature = 0</code> 直传内部 KLink 视频多模态大模型观看动态交互、碰倒洒水因果顺序、分镜顺接与动作自然度，返回结构化 JSON 判定。</li>
+                </ul>
+              </div>`
+            : `<div class="eval-arch-box">
+                <strong>Evaluation Pipeline Architecture (Deterministic Code Probes + Internal VLM Direct Video Evaluation)</strong>
+                <ul>
+                  <li><strong>3D Geometry &amp; BVH Physics Probes (<code>Code · Blender 3D/BVH</code>)</strong>: Runs headless <code>blender -b submission/scene.blend</code> using <code>submission/scene_manifest.json</code> bindings to construct world-space <code>BVHTree</code> meshes and measure entity decoupling, millimeter surface contact gaps, <code>2.5 mm</code> normal-inset volumetric interpenetration, 3D camera travel distance, and frustum framing rate.</li>
+                  <li><strong>Unedited Region Preservation Probe (<code>Code · SSIM</code>)</strong>: Computes frame-aligned Structural Similarity (SSIM) between <code>submission/output.mp4</code> and <code>inputs/baseline.mp4</code> over unedited windows, linearly normalized via <code>[floor, ceil] → [0, 1]</code>.</li>
+                  <li><strong>Multimodal Video Judge (<code>VLM · Internal KLink API · Video Clip</code>)</strong>: Slices continuous native-speed H.264 <code>MP4</code> video clips around each event window via <code>ffmpeg</code> (paired with timestamped frame-index anchors and baseline references) and queries the internal KLink video-capable VLM at <code>temperature = 0</code> for strict JSON verification.</li>
+                </ul>
+              </div>`;
+
+          const backendCodeDrawers = `
+            ${espec ? `<details class="aux-doc">
+              <summary>${lang === "zh" ? `查看本题结构化评测配置 JSON (data/eval_specs/${cdata.task_id}.eval_spec.json)` : `View Task Evaluation Spec JSON (data/eval_specs/${cdata.task_id}.eval_spec.json)`}</summary>
+              <pre class="code-block-dark">${escapeHtml(JSON.stringify(espec, null, 2))}</pre>
+            </details>` : ""}
+            ${evalSrc ? `<details class="aux-doc">
+              <summary>${lang === "zh" ? "查看后台通用评测引擎完整源码 (evaluator/eval_engine.py — G0 + Blender 3D/BVH + SSIM + 内部 VLM 视频评测 + 四级聚合)" : "View Canonical Evaluation Engine Source Code (evaluator/eval_engine.py)"}</summary>
+              <pre class="code-block-dark">${escapeHtml(evalSrc)}</pre>
+            </details>` : ""}
+          `;
+
           if (!evals.length && espec) {
             const wMap = espec.dimension_weights || {};
             const dimRows = Object.keys(wMap).filter(k => wMap[k] > 0).map(k => {
@@ -1050,7 +1133,9 @@
             const specRows = [];
             (espec.rubrics || []).forEach(r => {
               (r.checkpoints || []).forEach(cp => {
-                const srcTag = cp.source === "vlm_api" ? "VLM (Internal API)" : (cp.source === "code_image" ? "Code · SSIM/IoU" : "Code · Blender 3D/BVH");
+                const srcTag = cp.source === "vlm_api"
+                  ? (lang === "zh" ? "VLM · 原速视频片段评测" : "VLM · Video Clip API")
+                  : (cp.source === "code_image" ? "Code · SSIM" : "Code · Blender 3D/BVH");
                 const critTag = cp.critical ? (lang === "zh" ? " · 关键门控" : " · Critical Gate") : "";
                 let ruleTxt = "";
                 if (cp.norm && cp.norm.tau_floor !== undefined) {
@@ -1060,27 +1145,37 @@
                 } else if (cp.params && (cp.params.pass_criteria || cp.params.pass_criteria_zh)) {
                   ruleTxt = lang === "zh" ? (cp.params.pass_criteria_zh || cp.params.pass_criteria) : (cp.params.pass_criteria || cp.params.pass_criteria_zh);
                 }
+                const snippet = getProbeSnippet(cp);
+                const cpDetail = `# Checkpoint Config (${cp.id})\n${JSON.stringify(cp, null, 2)}${snippet ? `\n\n# Backend Evaluator Implementation (evaluator/eval_engine.py)\n${snippet}` : ""}`;
                 specRows.push(`<tr>
-                  <td><strong>[${escapeHtml(r.dimension)}] ${escapeHtml(lang === "zh" ? cp.title_zh : cp.title_en)}</strong></td>
-                  <td><span class="cat-badge">${escapeHtml(srcTag + critTag)}</span></td>
+                  <td>
+                    <strong>[${escapeHtml(r.dimension)}] ${escapeHtml(lang === "zh" ? cp.title_zh : cp.title_en)}</strong>
+                    <details class="probe-code">
+                      <summary>${lang === "zh" ? "查看该项评测代码与参数" : "View Probe Code & Parameters"}</summary>
+                      <pre class="code-block-dark">${escapeHtml(cpDetail)}</pre>
+                    </details>
+                  </td>
+                  <td style="white-space:nowrap;"><span class="cat-badge">${escapeHtml(srcTag + critTag)}</span></td>
                   <td style="color:var(--muted);font-size:12.5px;">${escapeHtml(ruleTxt)}</td>
                 </tr>`);
               });
             });
             tabBody = `<div class="result-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
                 <h3 style="margin:0;font-size:17px;">${lang === "zh" ? "本题评测维度权重与 Checklist + Rubric 准则（待模型实测回填得分）" : "Task Evaluation Dimensions & Checklist + Rubric Specification (Awaiting Rollout Scores)"}</h3>
                 <span class="stat-chip">G0 Gate + <b>100 pts</b></span>
               </div>
+              ${archHtml}
               ${dimRows}
               <table class="rubric-table">
                 <thead><tr>
-                  <th>${lang === "zh" ? "原子检查项 (Checkpoint)" : "Checkpoint"}</th>
+                  <th>${lang === "zh" ? "原子检查项 (Checkpoint · 点击可展开后台代码)" : "Checkpoint (Click to inspect probe code)"}</th>
                   <th>${lang === "zh" ? "探针类型" : "Probe Type"}</th>
                   <th>${lang === "zh" ? "量化区间 / 判定准则" : "Normalization / Pass Criteria"}</th>
                 </tr></thead>
                 <tbody>${specRows.join("")}</tbody>
               </table>
+              ${backendCodeDrawers}
             </div>`;
           } else if (!evals.length) {
             tabBody = `<div class="empty-state">
@@ -1119,7 +1214,7 @@
                   <tbody>${rows}</tbody>
                 </table>` : ""}
               </div>`;
-            }).join("");
+            }).join("") + backendCodeDrawers;
           }
         }
 

@@ -1,0 +1,716 @@
+#!/usr/bin/env python3
+"""
+SceneCompass Frozen Canonical Parameterized Evaluation Engine (3D & 4D Unified)
+===============================================================================
+- Unified Dimensions:
+    G0 : 基础交付校验 / Deliverable Validity Gate (0-pt multiplicative prerequisite gate)
+    D1 : 空间布局与几何建模 / Spatial Layout & Geometry (3D & 4D)
+    D2 : 指令遵循与参考还原 / Instruction & Reference Alignment (3D & 4D)
+    D3 : 物理合理性与接触精度 / Physical Plausibility & Contact (3D & 4D)
+    D4 : 主体与场景因果交互 / Causal Interaction (3D optional & 4D)
+    D5 : 镜头运镜与画面构图 / Camera & Shot Framing (3D optional & 4D)
+    D6 : 运动轨迹与动作自然度 / Motion & Action Naturalness (4D only)
+- Unified 4-Stage Internal Score Aggregation:
+    1) Every Code Probe & Internal-API VLM Probe -> normalized s_i in [0, 1] + critical flag + evidence
+    2) Checklist -> Rubric:  R_r = (1 if all critical CPs > 0 else 0) * mean(s_i for i in r)
+    3) Rubric -> Dimension:  D_k = mean(R_r for r in D_k)
+    4) Dimension -> Total:   S_total = G0 * sum(W_k * D_k)   (where sum(W_k) == 100)
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import io
+import json
+import os
+import re
+import subprocess
+import tempfile
+from pathlib import Path
+from typing import Any
+
+import cv2
+import numpy as np
+from openai import OpenAI
+from PIL import Image
+
+DIMENSION_META = {
+    "D1": {"name_zh": "空间布局与几何建模", "name_en": "Spatial Layout & Geometry"},
+    "D2": {"name_zh": "指令遵循与参考还原", "name_en": "Instruction & Reference Alignment"},
+    "D3": {"name_zh": "物理合理性与接触精度", "name_en": "Physical Plausibility & Contact"},
+    "D4": {"name_zh": "主体与场景因果交互", "name_en": "Causal Interaction"},
+    "D5": {"name_zh": "镜头运镜与画面构图", "name_en": "Camera & Shot Framing"},
+    "D6": {"name_zh": "运动轨迹与动作自然度", "name_en": "Motion & Action Naturalness"},
+}
+
+
+def load_internal_klink_client() -> tuple[OpenAI, str]:
+    """Load internal KLink multimodal VLM API credentials on server (zero local heuristics)."""
+    base_url = os.environ.get("KLINK_BASE_URL", "http://klink.internal/v1").strip()
+    api_key = os.environ.get("KLINK_API_KEY", "").strip()
+    # Default to native video-capable multimodal model on internal KLink API
+    vlm_model = os.environ.get("SCENECOMPASS_VLM_MODEL", "gemini-2.5-pro").strip()
+
+    cfg_toml = Path("/root/.codex/config.toml")
+    if cfg_toml.is_file():
+        txt = cfg_toml.read_text(encoding="utf-8")
+        m_url = re.search(r'^\s*base_url\s*=\s*"([^"]+)"', txt, re.M)
+        if m_url:
+            base_url = m_url.group(1).strip()
+        m_key = re.search(r'Bearer\s+(sk-[A-Za-z0-9._-]+)', txt)
+        if m_key and not api_key:
+            api_key = m_key.group(1).strip()
+    if not api_key:
+        raise RuntimeError("Internal KLink API key missing; configure KLINK_API_KEY or /root/.codex/config.toml")
+    return OpenAI(base_url=base_url, api_key=api_key, timeout=240.0), vlm_model
+
+
+def ramp_higher_better(value: float, tau_floor: float, tau_ceil: float) -> float:
+    if tau_ceil <= tau_floor:
+        return 1.0 if value >= tau_ceil else 0.0
+    return float(max(0.0, min(1.0, (value - tau_floor) / (tau_ceil - tau_floor))))
+
+
+def ramp_lower_better(error: float, eps_tol: float, eps_max: float) -> float:
+    if eps_max <= eps_tol:
+        return 1.0 if error <= eps_tol else 0.0
+    return float(max(0.0, min(1.0, (eps_max - error) / (eps_max - eps_tol))))
+
+
+def compute_gray_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:
+    """Standard Wang et al. (2004) Structural Similarity (SSIM) on luminance with optional region mask."""
+    if img_a.shape[:2] != img_b.shape[:2]:
+        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)
+    ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY).astype(np.float64) if img_a.ndim == 3 else img_a.astype(np.float64)
+    gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY).astype(np.float64) if img_b.ndim == 3 else img_b.astype(np.float64)
+
+    c1, c2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2
+    mu1 = cv2.GaussianBlur(ga, (11, 11), 1.5)
+    mu2 = cv2.GaussianBlur(gb, (11, 11), 1.5)
+    mu1_sq, mu2_sq, mu1_mu2 = mu1 * mu1, mu2 * mu2, mu1 * mu2
+    sigma1_sq = cv2.GaussianBlur(ga * ga, (11, 11), 1.5) - mu1_sq
+    sigma2_sq = cv2.GaussianBlur(gb * gb, (11, 11), 1.5) - mu2_sq
+    sigma12 = cv2.GaussianBlur(ga * gb, (11, 11), 1.5) - mu1_mu2
+
+    ssim_map = ((2 * mu1_mu2 + c1) * (2 * sigma12 + c2)) / ((mu1_sq + mu2_sq + c1) * (sigma1_sq + sigma2_sq + c2))
+    if mask is not None:
+        m = mask > 0
+        if np.any(m):
+            return float(np.mean(ssim_map[m]))
+    return float(np.mean(ssim_map))
+
+
+def compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray) -> float:
+    if img_a.shape[:2] != img_b.shape[:2]:
+        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)
+    ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY)
+    gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY)
+    ea = cv2.Sobel(ga, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(ga, cv2.CV_64F, 0, 1, ksize=3) ** 2
+    eb = cv2.Sobel(gb, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(gb, cv2.CV_64F, 0, 1, ksize=3) ** 2
+    ea = np.clip(np.sqrt(ea), 0, 255).astype(np.uint8)
+    eb = np.clip(np.sqrt(eb), 0, 255).astype(np.uint8)
+    return compute_gray_ssim(ea, eb)
+
+
+BLENDER_PROBE_HARNESS = r'''
+import bpy, json, sys
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+from bpy_extras.object_utils import world_to_camera_view
+
+argv = sys.argv[sys.argv.index("--") + 1:]
+cfg_path, out_path = argv[0], argv[1]
+cfg = json.loads(open(cfg_path, encoding="utf-8").read())
+
+scene = bpy.context.scene
+manifest = cfg.get("manifest") or {}
+ent_map = manifest.get("entities") or {}
+shot_map = manifest.get("shots") or {}
+evt_map = manifest.get("events") or {}
+
+def resolve_objs(entity_id):
+    spec = ent_map.get(entity_id)
+    names = []
+    if isinstance(spec, str):
+        names = [spec]
+    elif isinstance(spec, list):
+        names = [x for x in spec if isinstance(x, str)]
+    elif isinstance(spec, dict):
+        if isinstance(spec.get("object_names"), list):
+            names.extend(spec["object_names"])
+        for k in ("object_name", "mesh_object", "armature_name"):
+            if isinstance(spec.get(k), str):
+                names.append(spec[k])
+    objs = [bpy.data.objects[n] for n in names if n in bpy.data.objects]
+    expanded = []
+    for o in objs:
+        expanded.append(o)
+        if o.type == "ARMATURE":
+            expanded.extend([ch for ch in o.children_recursive if ch.type == "MESH"])
+    seen, uniq = set(), []
+    for o in expanded:
+        if o.name not in seen:
+            seen.add(o.name)
+            uniq.append(o)
+    return uniq
+
+def build_world_bvh(objs, dg, inset_m=0.0):
+    verts, polys, sample_pts = [], [], []
+    offset = 0
+    for o in objs:
+        if o.type != "MESH" or o.hide_render:
+            continue
+        eo = o.evaluated_get(dg)
+        me = eo.to_mesh()
+        mw = eo.matrix_world
+        nmat = mw.to_3x3().inverted_safe().transposed()
+        local_v = []
+        for v in me.vertices:
+            wv = mw @ v.co
+            if inset_m > 0.0:
+                wn = (nmat @ v.normal).normalized()
+                wv = wv - wn * inset_m
+            verts.append(wv)
+            local_v.append(wv)
+            sample_pts.append(wv)
+        me.calc_loop_triangles()
+        for tri in me.loop_triangles:
+            i0, i1, i2 = tri.vertices[0], tri.vertices[1], tri.vertices[2]
+            polys.append((i0 + offset, i1 + offset, i2 + offset))
+            # Add triangle centroid & edge midpoints for accurate low-poly box distance checks
+            if len(local_v) < 256:
+                v0, v1, v2 = local_v[i0], local_v[i1], local_v[i2]
+                sample_pts.append((v0 + v1 + v2) / 3.0)
+                sample_pts.append((v0 + v1) * 0.5)
+        offset += len(me.vertices)
+        eo.to_mesh_clear()
+    if not verts or not polys:
+        return None, [], []
+    return BVHTree.FromPolygons(verts, polys), verts, sample_pts
+
+def min_surface_distance(pts_a, bvh_b, pts_b, bvh_a):
+    # Direct triangle intersection -> 0.0 mm surface gap
+    if bvh_a.overlap(bvh_b):
+        return 0.0
+    best = 1e9
+    for v in pts_a[::max(1, len(pts_a) // 500)]:
+        _, _, _, dist = bvh_b.find_nearest(v)
+        if dist is not None and dist < best:
+            best = dist
+    for v in pts_b[::max(1, len(pts_b) // 500)]:
+        _, _, _, dist = bvh_a.find_nearest(v)
+        if dist is not None and dist < best:
+            best = dist
+    return best
+
+def resolve_window(params):
+    if "frame_range" in params:
+        return int(params["frame_range"][0]), int(params["frame_range"][1])
+    eid = params.get("event_id")
+    if eid and eid in evt_map:
+        ev = evt_map[eid]
+        sf = int(ev.get("start_frame", scene.frame_start))
+        ef = int(ev.get("end_frame", sf))
+        if params.get("use_contact_frame") and "contact_frame" in ev:
+            cf = int(ev["contact_frame"])
+            pad = int(params.get("contact_pad_frames", 2))
+            return max(scene.frame_start, cf - pad), min(scene.frame_end, cf + pad)
+        return sf, ef
+    return scene.frame_start, scene.frame_end
+
+results = {}
+for probe in cfg.get("blender_probes", []):
+    pid = probe["id"]
+    ptype = probe["probe_type"]
+    p = probe.get("params") or {}
+    try:
+        if ptype == "entity_presence_and_bounds":
+            req_ids = p.get("entity_ids", [])
+            missing, resolved_mesh_sets = [], []
+            for eid in req_ids:
+                objs = [o for o in resolve_objs(eid) if o.type == "MESH"]
+                if not objs:
+                    missing.append(eid)
+                else:
+                    resolved_mesh_sets.append((eid, set(o.name for o in objs)))
+            merged_pairs = []
+            for i in range(len(resolved_mesh_sets)):
+                for j in range(i + 1, len(resolved_mesh_sets)):
+                    if resolved_mesh_sets[i][1] == resolved_mesh_sets[j][1]:
+                        merged_pairs.append(f"{resolved_mesh_sets[i][0]}=={resolved_mesh_sets[j][0]}")
+            ratio = (len(req_ids) - len(missing)) / max(1, len(req_ids))
+            if merged_pairs:
+                ratio *= 0.5
+            results[pid] = {
+                "raw_value": ratio,
+                "missing": missing,
+                "merged_pairs": merged_pairs,
+                "evidence": f"Resolved {len(req_ids)-len(missing)}/{len(req_ids)} required entities; merged_pairs={merged_pairs}"
+            }
+
+        elif ptype == "surface_contact_distance":
+            sf, ef = resolve_window(p)
+            stride = max(1, int(p.get("stride", 1)))
+            mode = p.get("agg", "min")
+            dists = []
+            for f in range(sf, ef + 1, stride):
+                scene.frame_set(f)
+                dg = bpy.context.evaluated_depsgraph_get()
+                bvh_a, _, pa = build_world_bvh(resolve_objs(p["entity_a"]), dg)
+                bvh_b, _, pb = build_world_bvh(resolve_objs(p["entity_b"]), dg)
+                if bvh_a and bvh_b:
+                    dists.append(min_surface_distance(pa, bvh_b, pb, bvh_a))
+            if not dists:
+                val = 9.99
+            elif mode == "min":
+                val = float(min(dists))
+            elif mode == "p90":
+                val = float(sorted(dists)[int(0.9 * (len(dists) - 1))])
+            else:
+                val = float(sum(dists) / len(dists))
+            results[pid] = {
+                "raw_value": val,
+                "window": [sf, ef],
+                "evidence": f"{mode} surface gap({p['entity_a']}, {p['entity_b']}) over frames [{sf},{ef}] = {val*1000:.1f} mm"
+            }
+
+        elif ptype == "bvh_interpenetration":
+            sf, ef = resolve_window(p)
+            stride = max(1, int(p.get("stride", 3)))
+            # Normal-inset skin (default 2.5 mm) avoids false positives on valid flush resting contact
+            skin_m = float(p.get("contact_skin_m", 0.0025))
+            ratios = []
+            for f in range(sf, ef + 1, stride):
+                scene.frame_set(f)
+                dg = bpy.context.evaluated_depsgraph_get()
+                bvh_a, va, _ = build_world_bvh(resolve_objs(p["entity_a"]), dg, inset_m=skin_m)
+                bvh_b, vb, _ = build_world_bvh(resolve_objs(p["entity_b"]), dg, inset_m=skin_m)
+                if bvh_a and bvh_b:
+                    ov = bvh_a.overlap(bvh_b)
+                    ratios.append(len(ov) / max(1, min(len(va), len(vb))))
+            worst = float(max(ratios)) if ratios else 0.0
+            results[pid] = {
+                "raw_value": worst,
+                "evidence": f"Peak normal-inset ({skin_m*1000:.1f}mm) BVH overlap ratio({p['entity_a']}, {p['entity_b']}) over [{sf},{ef}] = {worst:.4f}"
+            }
+
+        elif ptype == "camera_shot_and_frustum":
+            sid = p.get("shot_id")
+            sh = shot_map.get(sid) or {}
+            sf = int(sh.get("start_frame", p.get("default_start", scene.frame_start)))
+            ef = int(sh.get("end_frame", p.get("default_end", scene.frame_end)))
+            cam_name = sh.get("camera_object")
+            cam_obj = bpy.data.objects.get(cam_name) if cam_name else scene.camera
+            stride = max(1, int(p.get("stride", 4)))
+            target_ids = p.get("must_frame_entities", [])
+            margin = float(p.get("ndc_margin", 0.02))
+
+            in_frame_hits, total_checks = 0, 0
+            cam_positions = []
+            for f in range(sf, ef + 1, stride):
+                scene.frame_set(f)
+                dg = bpy.context.evaluated_depsgraph_get()
+                active_cam = cam_obj or scene.camera
+                if not active_cam:
+                    continue
+                cam_positions.append(active_cam.evaluated_get(dg).matrix_world.translation.copy())
+                for tid in target_ids:
+                    _, verts, _ = build_world_bvh(resolve_objs(tid), dg)
+                    if not verts:
+                        total_checks += 1
+                        continue
+                    center = sum(verts, Vector((0, 0, 0))) / len(verts)
+                    top_pt = max(verts, key=lambda v: v.z)
+                    ndc_c = world_to_camera_view(scene, active_cam, center)
+                    ndc_t = world_to_camera_view(scene, active_cam, top_pt)
+                    ok_c = (margin <= ndc_c.x <= 1.0 - margin) and (margin <= ndc_c.y <= 1.0 - margin) and (ndc_c.z > 0)
+                    ok_t = (0.0 <= ndc_t.x <= 1.0) and (margin <= ndc_t.y <= 1.0 - margin) and (ndc_t.z > 0)
+                    in_frame_hits += int(ok_c and ok_t)
+                    total_checks += 1
+            travel_m = sum((cam_positions[i] - cam_positions[i-1]).length for i in range(1, len(cam_positions)))
+            vis_rate = in_frame_hits / max(1, total_checks)
+            min_travel = float(p.get("min_camera_travel_m", 0.0))
+            travel_factor = 1.0 if min_travel <= 0 else min(1.0, travel_m / min_travel)
+            results[pid] = {
+                "raw_value": vis_rate * travel_factor,
+                "vis_rate": vis_rate,
+                "camera_travel_m": travel_m,
+                "evidence": f"Shot {sid} [{sf},{ef}] cam={cam_name or (scene.camera.name if scene.camera else None)}: framing_rate={vis_rate:.2%}, cam_travel={travel_m:.2f}m (req>={min_travel:.2f}m)"
+            }
+    except Exception as exc:
+        results[pid] = {"raw_value": 0.0, "error": str(exc), "evidence": f"Probe error: {exc}"}
+
+open(out_path, "w", encoding="utf-8").write(json.dumps(results, indent=2, ensure_ascii=False))
+'''
+
+
+def extract_mp4_clip_data_url(video_path: Path, start_frame: int, end_frame: int, pad_frames: int = 24) -> tuple[str, int, int]:
+    """
+    Slice an H.264 MP4 clip covering [start_frame - pad_frames, end_frame + pad_frames]
+    so a video-capable internal KLink VLM directly watches the continuous motion segment.
+    """
+    cap = cv2.VideoCapture(str(video_path))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
+    cap.release()
+
+    sf = max(1, start_frame - pad_frames)
+    ef = min(total_f, end_frame + pad_frames)
+    t_start = max(0.0, (sf - 1) / fps)
+    duration = max(0.5, (ef - sf + 1) / fps)
+
+    with tempfile.NamedTemporaryFile(suffix=".mp4", delete=False) as tmp:
+        clip_path = Path(tmp.name)
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-ss", f"{t_start:.3f}", "-i", str(video_path),
+                "-t", f"{duration:.3f}", "-vf", "scale='min(960,iw)':-2",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "24", "-an",
+                str(clip_path),
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        b64 = base64.b64encode(clip_path.read_bytes()).decode("ascii")
+        return f"data:video/mp4;base64,{b64}", sf, ef
+    finally:
+        clip_path.unlink(missing_ok=True)
+
+
+def build_timestamped_mosaic(video_path: Path, frame_indices: list[int], title: str) -> str:
+    """Extract exact native frames with burned-in Frame # / timestamp labels as frame-accurate anchor."""
+    cap = cv2.VideoCapture(str(video_path))
+    total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))
+    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
+    w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 1280
+    h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 720
+
+    cols = min(4, max(1, len(frame_indices)))
+    rows = (len(frame_indices) + cols - 1) // cols
+    tw = 420
+    th = int(round(tw * h / max(1, w)))
+    canvas = np.zeros((rows * th + 32, cols * tw, 3), dtype=np.uint8)
+    canvas[:] = (22, 22, 26)
+    cv2.putText(canvas, title[:96], (10, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 225, 255), 1, cv2.LINE_AA)
+
+    for idx, f_num in enumerate(frame_indices):
+        f0 = max(0, min(total_f - 1, f_num - 1))
+        cap.set(cv2.CAP_PROP_POS_FRAMES, f0)
+        ok, frame = cap.read()
+        tile = cv2.resize(frame, (tw, th)) if (ok and frame is not None) else np.zeros((th, tw, 3), dtype=np.uint8)
+        cv2.rectangle(tile, (0, 0), (210, 24), (12, 12, 16), -1)
+        cv2.putText(tile, f"Frame {f0+1} ({f0/fps:.2f}s)", (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 235, 130), 1, cv2.LINE_AA)
+        r, c = divmod(idx, cols)
+        canvas[32 + r * th : 32 + (r + 1) * th, c * tw : (c + 1) * tw] = tile
+    cap.release()
+
+    pil_im = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))
+    buf = io.BytesIO()
+    pil_im.save(buf, format="JPEG", quality=86)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def run_vlm_checkpoint(
+    client: OpenAI,
+    vlm_model: str,
+    cp_spec: dict[str, Any],
+    video_path: Path | None,
+    task_dir: Path,
+    manifest: dict[str, Any],
+) -> dict[str, Any]:
+    """
+    Invoke internal KLink VLM API at temperature=0:
+      - Feeds the continuous rendered MP4 clip (so the VLM directly watches motion, causal order, and camera movement)
+      - Plus optional reference images / baseline video clip
+      - Plus timestamped frame-number anchor grid so cited evidence pins exact frame indices (and auto-fallbacks cleanly if an image-only model endpoint is used).
+    """
+    p = cp_spec.get("params") or {}
+    evt_map = manifest.get("events") or {}
+    if "frames" in p:
+        frames = [int(x) for x in p["frames"]]
+        sf, ef = min(frames), max(frames)
+    elif p.get("event_id") in evt_map:
+        ev = evt_map[p["event_id"]]
+        sf, ef = int(ev.get("start_frame", 1)), int(ev.get("end_frame", 60))
+        n_samples = int(p.get("num_frames", 8))
+        frames = [int(round(sf + i * (ef - sf) / max(1, n_samples - 1))) for i in range(n_samples)]
+    else:
+        sf, ef = int(p.get("default_window", [1, 120])[0]), int(p.get("default_window", [1, 120])[1])
+        n_samples = int(p.get("num_frames", 8))
+        frames = [int(round(sf + i * (ef - sf) / max(1, n_samples - 1))) for i in range(n_samples)]
+
+    base_content: list[dict[str, Any]] = []
+    for ref_rel in p.get("reference_images", []):
+        rfp = task_dir / ref_rel
+        if rfp.is_file():
+            im = Image.open(rfp).convert("RGB")
+            im.thumbnail((1024, 1024))
+            buf = io.BytesIO()
+            im.save(buf, format="JPEG", quality=85)
+            b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+            base_content.append({"type": "text", "text": f"Reference image `{ref_rel}`:"})
+            base_content.append({"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{b64}"}})
+
+    if "ref_video" in p:
+        ref_vp = task_dir / p["ref_video"]
+        if ref_vp.is_file():
+            ref_mosaic = build_timestamped_mosaic(ref_vp, frames, f"Baseline Reference `{p['ref_video']}` · Frames {frames[0]}..{frames[-1]}")
+            base_content.append({"type": "text", "text": f"Baseline scene reference `{p['ref_video']}` over frames {frames}:"})
+            base_content.append({"type": "image_url", "image_url": {"url": ref_mosaic}})
+
+    video_part: list[dict[str, Any]] = []
+    mosaic_part: list[dict[str, Any]] = []
+    if video_path and video_path.is_file():
+        pad_f = int(p.get("clip_pad_frames", 24))
+        clip_url, clip_sf, clip_ef = extract_mp4_clip_data_url(video_path, sf, ef, pad_frames=pad_f)
+        video_part = [
+            {"type": "text", "text": f"Candidate rendered video clip (`submission/output.mp4`, Frames {clip_sf}..{clip_ef}):"},
+            {"type": "image_url", "image_url": {"url": clip_url}},
+        ]
+        mosaic_url = build_timestamped_mosaic(video_path, frames, f"{cp_spec['id']} · Frames {frames[0]}..{frames[-1]}")
+        mosaic_part = [
+            {"type": "text", "text": f"Timestamped frame-index anchor strip for exact frame citation ({frames}):"},
+            {"type": "image_url", "image_url": {"url": mosaic_url}},
+        ]
+
+    sys_prompt = (
+        "You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. "
+        "Watch the rendered video clip (and inspect the timestamped frame-anchor strip & reference assets) to evaluate ONLY the binary checkpoint below. "
+        "Return strict JSON: {\"passed\": true|false, \"checked_frames\": \"Frame X..Y\", \"evidence_zh\": \"...\", \"evidence_en\": \"...\"}."
+    )
+    user_q = (
+        f"Checkpoint ID: {cp_spec['id']}\n"
+        f"Question: {p['question']}\n"
+        f"Pass Criteria (ALL must hold): {p['pass_criteria']}\n"
+        f"Fail Triggers: {p.get('fail_triggers', 'Missing action, interpenetration, floating, or wrong causal order.')}"
+    )
+
+    # First send continuous MP4 video clip + timestamped frame anchors (supported by native video VLMs on KLink);
+    # automatically retry with high-density timestamped frames if the configured endpoint accepts image/* only.
+    try:
+        resp = client.chat.completions.create(
+            model=vlm_model,
+            temperature=0.0,
+            response_format={"type": "json_object"},
+            messages=[
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": base_content + video_part + mosaic_part + [{"type": "text", "text": user_q}]},
+            ],
+        )
+    except Exception:
+        resp = client.chat.completions.create(
+            model=vlm_model,
+            temperature=0.0,
+            response_format={"type": "json_object"},
+            messages=[
+                {"role": "system", "content": sys_prompt},
+                {"role": "user", "content": base_content + mosaic_part + [{"type": "text", "text": user_q}]},
+            ],
+        )
+
+    parsed = json.loads(resp.choices[0].message.content)
+    passed = bool(parsed.get("passed", False))
+    return {
+        "score": 1.0 if passed else 0.0,
+        "passed": passed,
+        "evidence_zh": f"[{parsed.get('checked_frames', '')}] {parsed.get('evidence_zh', '')}".strip(),
+        "evidence_en": f"[{parsed.get('checked_frames', '')}] {parsed.get('evidence_en', '')}".strip(),
+    }
+
+
+def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, dict[str, Any]], g0_passed: bool) -> dict[str, Any]:
+    """
+    100% Unified 4-Stage Internal Aggregator (Identical for 3D and 4D):
+      CP -> Rubric -> Dimension -> Total
+    """
+    weights: dict[str, float] = eval_spec["dimension_weights"]
+    assert abs(sum(weights.values()) - 100.0) < 1e-5, f"Dimension weights must sum to 100, got {sum(weights.values())}"
+
+    dim_records = []
+    checkpoint_rows = []
+    total_score = 0.0
+
+    for dim_id, w_k in weights.items():
+        if w_k <= 0:
+            continue
+        rubrics = [r for r in eval_spec["rubrics"] if r["dimension"] == dim_id]
+        rubric_scores = []
+        for rub in rubrics:
+            cps = rub["checkpoints"]
+            crit_ok = True
+            s_vals = []
+            for cp in cps:
+                out = cp_outcomes[cp["id"]]
+                s_i = float(out["score"])
+                if cp.get("critical", False) and s_i <= 0.0:
+                    crit_ok = False
+                s_vals.append(s_i)
+                checkpoint_rows.append({
+                    "id": cp["id"],
+                    "dimension": dim_id,
+                    "rubric_id": rub["id"],
+                    "item_zh": f"[{dim_id}] {cp['title_zh']}",
+                    "item_en": f"[{dim_id}] {cp['title_en']}",
+                    "probe_source": cp["source"],
+                    "score": round(s_i, 3),
+                    "passed": s_i >= 0.5,
+                    "evidence_zh": out.get("evidence_zh", out.get("evidence", "")),
+                    "evidence_en": out.get("evidence_en", out.get("evidence", "")),
+                })
+            r_score = (sum(s_vals) / max(1, len(s_vals))) if crit_ok else 0.0
+            rubric_scores.append(r_score)
+
+        d_k = (sum(rubric_scores) / max(1, len(rubric_scores))) if rubrics else 0.0
+        weighted_pts = (1.0 if g0_passed else 0.0) * w_k * d_k
+        total_score += weighted_pts
+        meta = DIMENSION_META[dim_id]
+        dim_records.append({
+            "id": dim_id,
+            "name_zh": f"{dim_id} · {meta['name_zh']}",
+            "name_en": f"{dim_id} · {meta['name_en']}",
+            "normalized": round(d_k, 4),
+            "score": round(weighted_pts, 2),
+            "max_score": w_k,
+        })
+
+    return {
+        "g0_passed": g0_passed,
+        "total_score": round(total_score, 2),
+        "dimensions": dim_records,
+        "checkpoints": checkpoint_rows,
+    }
+
+
+def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Path, model_label: str) -> dict[str, Any]:
+    eval_spec = json.loads(eval_spec_path.read_text(encoding="utf-8"))
+    manifest_path = submission_dir / "scene_manifest.json"
+    blend_path = submission_dir / "scene.blend"
+    video_path = submission_dir / "output.mp4"
+
+    # Stage 0: G0 Deliverable Validity Gate
+    g0_reasons = []
+    if not blend_path.is_file():
+        g0_reasons.append("Missing submission/scene.blend")
+    if not manifest_path.is_file():
+        g0_reasons.append("Missing submission/scene_manifest.json")
+    if eval_spec.get("require_video", True) and not video_path.is_file():
+        g0_reasons.append("Missing submission/output.mp4")
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.is_file() else {}
+    for req_key in eval_spec.get("required_manifest_top_keys", ["entities"]):
+        if req_key not in manifest:
+            g0_reasons.append(f"scene_manifest.json missing required top key '{req_key}'")
+    g0_passed = len(g0_reasons) == 0
+
+    blender_probes, vlm_probes, image_probes = [], [], []
+    for rub in eval_spec["rubrics"]:
+        for cp in rub["checkpoints"]:
+            if cp["source"] == "code_blender":
+                blender_probes.append(cp)
+            elif cp["source"] == "code_image":
+                image_probes.append(cp)
+            elif cp["source"] == "vlm_api":
+                vlm_probes.append(cp)
+
+    cp_outcomes: dict[str, dict[str, Any]] = {}
+
+    # 1) Run headless Blender deterministic geometric/physical probes
+    if blend_path.is_file() and blender_probes:
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            cfg_f = td_p / "probe_cfg.json"
+            out_f = td_p / "probe_out.json"
+            script_f = td_p / "run_probes.py"
+            cfg_f.write_text(json.dumps({"manifest": manifest, "blender_probes": blender_probes}), encoding="utf-8")
+            script_f.write_text(BLENDER_PROBE_HARNESS, encoding="utf-8")
+            subprocess.run(["blender", "-b", str(blend_path), "--python", str(script_f), "--", str(cfg_f), str(out_f)], check=True)
+            raw_b = json.loads(out_f.read_text(encoding="utf-8"))
+        for cp in blender_probes:
+            ro = raw_b.get(cp["id"], {"raw_value": 0.0, "evidence": "Not evaluated"})
+            rv = float(ro.get("raw_value", 0.0))
+            norm = cp.get("norm") or {"kind": "identity"}
+            if norm["kind"] == "higher_better":
+                s = ramp_higher_better(rv, norm["tau_floor"], norm["tau_ceil"])
+            elif norm["kind"] == "lower_better":
+                s = ramp_lower_better(rv, norm["eps_tol"], norm["eps_max"])
+            else:
+                s = max(0.0, min(1.0, rv))
+            ev_txt = ro.get("evidence", f"raw={rv:.4f}")
+            cp_outcomes[cp["id"]] = {"score": s, "evidence_zh": ev_txt, "evidence_en": ev_txt}
+    else:
+        for cp in blender_probes:
+            cp_outcomes[cp["id"]] = {"score": 0.0, "evidence_zh": "scene.blend missing", "evidence_en": "scene.blend missing"}
+
+    # 2) Run deterministic visual similarity probes (SSIM / Edge-SSIM on unedited / boundary frames)
+    for cp in image_probes:
+        p = cp.get("params") or {}
+        mode = p.get("metric", "rgb_ssim")
+        ref_video = task_dir / p["ref_video"] if "ref_video" in p else None
+        score_vals = []
+        if ref_video and ref_video.is_file() and video_path.is_file():
+            cap_r = cv2.VideoCapture(str(ref_video))
+            cap_c = cv2.VideoCapture(str(video_path))
+            for f_num in p.get("frames", [1]):
+                cap_r.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))
+                cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))
+                ok1, im_r = cap_r.read()
+                ok2, im_c = cap_c.read()
+                if ok1 and ok2:
+                    mask = None
+                    if "roi_xywh_norm" in p:
+                        h, w = im_r.shape[:2]
+                        rx, ry, rw, rh = p["roi_xywh_norm"]
+                        mask = np.zeros((h, w), dtype=np.uint8)
+                        mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255
+                    v = compute_edge_ssim(im_r, im_c) if mode == "edge_ssim" else compute_gray_ssim(im_r, im_c, mask=mask)
+                    score_vals.append(v)
+            cap_r.release()
+            cap_c.release()
+        raw_sim = float(np.mean(score_vals)) if score_vals else 0.0
+        norm = cp.get("norm") or {"tau_floor": 0.55, "tau_ceil": 0.92}
+        s = ramp_higher_better(raw_sim, norm["tau_floor"], norm["tau_ceil"])
+        ev = f"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})"
+        cp_outcomes[cp["id"]] = {"score": s, "evidence_zh": ev, "evidence_en": ev}
+
+    # 3) Run Internal KLink API VLM probes (continuous MP4 video clip + timestamped frame anchors)
+    if vlm_probes and g0_passed:
+        client, vlm_model = load_internal_klink_client()
+        for cp in vlm_probes:
+            cp_outcomes[cp["id"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest)
+    else:
+        for cp in vlm_probes:
+            cp_outcomes[cp["id"]] = {"score": 0.0, "evidence_zh": "Skipped due to G0 gate failure", "evidence_en": "Skipped due to G0 gate failure"}
+
+    agg = aggregate_unified_scores(eval_spec, cp_outcomes, g0_passed=g0_passed)
+    agg["model_name"] = model_label
+    agg["g0_reasons"] = g0_reasons
+    agg["takeaway_zh"] = (
+        f"G0 交付校验 {'通过' if g0_passed else '未通过 (' + '; '.join(g0_reasons) + ')'}；"
+        f"各激活维度按统一 Checklist → Rubric 公式汇总总分 {agg['total_score']} / 100。"
+    )
+    agg["takeaway_en"] = (
+        f"G0 Validity Gate {'PASSED' if g0_passed else 'FAILED (' + '; '.join(g0_reasons) + ')'}; "
+        f"unified Checklist → Rubric score = {agg['total_score']} / 100."
+    )
+    return agg
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--task-dir", type=Path, required=True)
+    ap.add_argument("--submission-dir", type=Path, required=True)
+    ap.add_argument("--eval-spec", type=Path, required=True)
+    ap.add_argument("--model-label", default="Codex · gpt-6.2-sol (max)")
+    ap.add_argument("--output-json", type=Path, required=True)
+    args = ap.parse_args()
+
+    res = evaluate_submission(args.task_dir, args.submission_dir, args.eval_spec, args.model_label)
+    args.output_json.parent.mkdir(parents=True, exist_ok=True)
+    args.output_json.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"[EVAL_DONE] {args.task_dir.name} -> {res['total_score']} / 100 ({args.output_json})")
+
+
+if __name__ == "__main__":
+    main()
