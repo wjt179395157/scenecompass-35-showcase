@@ -147,6 +147,7 @@ def stage_final_case(task_id: str, task_dir: Path, meta: dict):
         "protocol_md_en": proto_en,
         "protocol_md_zh": meta.get("protocol_md_zh", existing.get("protocol_md_zh", proto_en)),
         "case_json": json.dumps(case_json_obj, indent=2, ensure_ascii=False),
+        "eval_spec": meta.get("eval_spec", existing.get("eval_spec")),
         "generation_results": meta.get("generation_results", existing.get("generation_results", [])),
         "evaluation_results": meta.get("evaluation_results", existing.get("evaluation_results", [])),
     }

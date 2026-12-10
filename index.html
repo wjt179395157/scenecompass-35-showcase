@@ -1029,7 +1029,60 @@
           }
         } else {
           const evals = cdata.evaluation_results || [];
-          if (!evals.length) {
+          const espec = cdata.eval_spec || null;
+          const DIM_NAMES = {
+            D1: { zh: "D1 · 空间布局与几何建模", en: "D1 · Spatial Layout & Geometry" },
+            D2: { zh: "D2 · 指令遵循与参考还原", en: "D2 · Instruction & Reference Alignment" },
+            D3: { zh: "D3 · 物理合理性与接触精度", en: "D3 · Physical Plausibility & Contact" },
+            D4: { zh: "D4 · 主体与场景因果交互", en: "D4 · Causal Interaction" },
+            D5: { zh: "D5 · 镜头运镜与画面构图", en: "D5 · Camera & Shot Framing" },
+            D6: { zh: "D6 · 运动轨迹与动作自然度", en: "D6 · Motion & Action Naturalness" }
+          };
+          if (!evals.length && espec) {
+            const wMap = espec.dimension_weights || {};
+            const dimRows = Object.keys(wMap).filter(k => wMap[k] > 0).map(k => {
+              const nm = DIM_NAMES[k] ? DIM_NAMES[k][lang] : k;
+              return `<div class="dim-bar-row">
+                <div class="dim-bar-head"><span>${escapeHtml(nm)}</span><span>${lang === "zh" ? `权重 ${wMap[k]} 分` : `Weight ${wMap[k]} pts`}</span></div>
+                <div class="dim-bar-track"><div class="dim-bar-fill" style="width:${wMap[k]}%;opacity:0.45;"></div></div>
+              </div>`;
+            }).join("");
+            const specRows = [];
+            (espec.rubrics || []).forEach(r => {
+              (r.checkpoints || []).forEach(cp => {
+                const srcTag = cp.source === "vlm_api" ? "VLM (Internal API)" : (cp.source === "code_image" ? "Code · SSIM/IoU" : "Code · Blender 3D/BVH");
+                const critTag = cp.critical ? (lang === "zh" ? " · 关键门控" : " · Critical Gate") : "";
+                let ruleTxt = "";
+                if (cp.norm && cp.norm.tau_floor !== undefined) {
+                  ruleTxt = `${lang === "zh" ? "线性区间" : "Range"}: floor=${cp.norm.tau_floor} → ceil=${cp.norm.tau_ceil}`;
+                } else if (cp.norm && cp.norm.eps_tol !== undefined) {
+                  ruleTxt = `${lang === "zh" ? "容差区间" : "Tolerance"}: tol=${cp.norm.eps_tol} → max=${cp.norm.eps_max}`;
+                } else if (cp.params && (cp.params.pass_criteria || cp.params.pass_criteria_zh)) {
+                  ruleTxt = lang === "zh" ? (cp.params.pass_criteria_zh || cp.params.pass_criteria) : (cp.params.pass_criteria || cp.params.pass_criteria_zh);
+                }
+                specRows.push(`<tr>
+                  <td><strong>[${escapeHtml(r.dimension)}] ${escapeHtml(lang === "zh" ? cp.title_zh : cp.title_en)}</strong></td>
+                  <td><span class="cat-badge">${escapeHtml(srcTag + critTag)}</span></td>
+                  <td style="color:var(--muted);font-size:12.5px;">${escapeHtml(ruleTxt)}</td>
+                </tr>`);
+              });
+            });
+            tabBody = `<div class="result-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <h3 style="margin:0;font-size:17px;">${lang === "zh" ? "本题评测维度权重与 Checklist + Rubric 准则（待模型实测回填得分）" : "Task Evaluation Dimensions & Checklist + Rubric Specification (Awaiting Rollout Scores)"}</h3>
+                <span class="stat-chip">G0 Gate + <b>100 pts</b></span>
+              </div>
+              ${dimRows}
+              <table class="rubric-table">
+                <thead><tr>
+                  <th>${lang === "zh" ? "原子检查项 (Checkpoint)" : "Checkpoint"}</th>
+                  <th>${lang === "zh" ? "探针类型" : "Probe Type"}</th>
+                  <th>${lang === "zh" ? "量化区间 / 判定准则" : "Normalization / Pass Criteria"}</th>
+                </tr></thead>
+                <tbody>${specRows.join("")}</tbody>
+              </table>
+            </div>`;
+          } else if (!evals.length) {
             tabBody = `<div class="empty-state">
               <h4>${t.evalEmptyTitle}</h4>
               <p style="margin:0;font-size:13.5px;max-width:560px;margin-inline:auto;">${t.evalEmptyDesc}</p>
