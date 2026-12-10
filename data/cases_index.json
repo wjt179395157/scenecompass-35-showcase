@@ -1,0 +1,466 @@
+{
+  "version": "scenecompass_golden_35_v1",
+  "title": "SceneCompass 35 Exemplar Cases — Task Renovation Standard & Live Tracker",
+  "total_cases": 35,
+  "matrix_axes": {
+    "granularity": {
+      "G1": {
+        "code": "Pr0",
+        "name": "Pr0 · Blockout（连通粗体块占位档）",
+        "desc": "实心连通几何体块（方块头+眼罩/胸前朝向条+单根接触臂+脚底座），全要素 100% 守恒（16 个场景实体一件不删），桌底闭合导轨箱承托抽屉，零悬空。"
+      },
+      "G2": {
+        "code": "Pr1",
+        "name": "Pr1 · Figure（标准球头眼罩+方柱关节块人档）",
+        "desc": "圆球头+正面横向眼罩朝向条、上下分体方盒躯干（带胸前朝向条）、两段式方柱四肢与方盒手脚；功能道具部件独立可动，视线与关节转角一眼可读。"
+      },
+      "G3": {
+        "code": "Pr2",
+        "name": "Pr2 · Detail（精细轮廓无贴图素模上限档）",
+        "desc": "连续曲面放样（loft + ring_sweep）+ Armature 保体积骨骼蒙皮人体（五官/发髻/服饰轮廓），五面体中空抽屉与多层精细功能道具，100% 纯哑光零贴图。"
+      }
+    },
+    "color": {
+      "C1": {
+        "code": "C1",
+        "name": "C1 · Clay（纯灰白石膏素模）",
+        "desc": "全场景统一哑光中性灰白材质，完全依靠三维几何体块、朝向结构与接触阴影表达空间层次与动作。"
+      },
+      "C2": {
+        "code": "C2",
+        "name": "C2 · Object Solid（物体级语义纯色）",
+        "desc": "每个独立语义实体（整个人物、整张书桌、整把椅子、整株盆栽）绑定 1 种稳定均匀纯色，实体内部不做面片分色。"
+      },
+      "C3": {
+        "code": "C3",
+        "name": "C3 · Multi-Part Flat（部件/面片纯色）",
+        "desc": "按子部件或多边形面片赋无贴图纯哑光颜色（发色/肤色/衣裤/鞋底、桌面/拉手/液面/书封），全矩阵零纹理贴图。"
+      }
+    }
+  },
+  "cases": [
+    {
+      "index": 1,
+      "task_id": "3d_001_rec_img",
+      "track": "3D_Track",
+      "major": "rec_img",
+      "fine_subtype": "3d_multi_view_rec",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "室外装卸区载具与货物多刚体水密解耦、车底真实悬空净空及多级台阶接触平衡"
+    },
+    {
+      "index": 2,
+      "task_id": "3d_002_rec_img",
+      "track": "3D_Track",
+      "major": "rec_img",
+      "fine_subtype": "3d_multi_view_rec",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "拱顶大厅多分区建筑拱券连通、真实贯通门洞与可开合铰链门扇无碰撞扫掠"
+    },
+    {
+      "index": 3,
+      "task_id": "3d_003_rec_img",
+      "track": "3D_Track",
+      "major": "rec_img",
+      "fine_subtype": "3d_multi_view_rec",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "庭院桌椅底部真实镂空净空、桌面嵌套器皿盛放与斜坡地面稳态支撑"
+    },
+    {
+      "index": 4,
+      "task_id": "3d_043_rec_vid",
+      "track": "3D_Track",
+      "major": "rec_vid",
+      "fine_subtype": "3d_walkthrough_rec",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "厨房/餐厅水槽与橱柜真实内腔凹槽、铰链柜门与滑轨抽屉无干涉开合行程"
+    },
+    {
+      "index": 5,
+      "task_id": "3d_044_rec_vid",
+      "track": "3D_Track",
+      "major": "rec_vid",
+      "fine_subtype": "3d_walkthrough_rec",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "跨层楼梯客厅与拱形壁炉凹龛、长程漫游几何闭环零漂移与独立家具解耦"
+    },
+    {
+      "index": 6,
+      "task_id": "4d_001_rec_vid",
+      "track": "4D_Track",
+      "major": "rec_vid",
+      "fine_subtype": "4d_video_rec",
+      "cell": "G1_C1",
+      "cell_label": "Pr0 × C1（粗体块 · 纯灰白）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "多辆遥控赛车高速压弯超车轨迹、移动跟拍相机自运动解耦与赛道护栏闭合"
+    },
+    {
+      "index": 7,
+      "task_id": "4d_002_rec_vid",
+      "track": "4D_Track",
+      "major": "rec_vid",
+      "fine_subtype": "4d_video_rec",
+      "cell": "G3_C2",
+      "cell_label": "Pr2 × C2（精细素模 · 单体纯色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "母女客厅打扫双角色时空协同、工具全时段闭合抓握与俯身擦拭支撑姿态"
+    },
+    {
+      "index": 8,
+      "task_id": "4d_023_rec_vid",
+      "track": "4D_Track",
+      "major": "rec_vid",
+      "fine_subtype": "4d_video_rec",
+      "cell": "G3_C1",
+      "cell_label": "Pr2 × C1（精细素模 · 纯灰白）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "广场滑板多镜头腾空飞跃台阶、双脚落板缓冲与高速低机位跟拍衔接"
+    },
+    {
+      "index": 9,
+      "task_id": "4d_045_cont_vid",
+      "track": "4D_Track",
+      "major": "cont_vid",
+      "fine_subtype": "4d_video_continuation",
+      "cell": "G1_C2",
+      "cell_label": "Pr0 × C2（粗体块 · 单体纯色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "冰壶滑行双刷冰员同步伴随擦冰、大本营多壶连环碰撞动量传递与推镜跟拍"
+    },
+    {
+      "index": 10,
+      "task_id": "4d_047_cont_vid",
+      "track": "4D_Track",
+      "major": "cont_vid",
+      "fine_subtype": "4d_video_continuation",
+      "cell": "G2_C2",
+      "cell_label": "Pr1 × C2（关节块人 · 单体纯色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "足球零间隙脚面触球反弹折返（消除隔空反弹）、前锋冲刺停球控球与摇移推镜"
+    },
+    {
+      "index": 11,
+      "task_id": "4d_051_cont_vid",
+      "track": "4D_Track",
+      "major": "cont_vid",
+      "fine_subtype": "4d_video_continuation",
+      "cell": "G2_C3",
+      "cell_label": "Pr1 × C3（关节块人 · 部件多色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "后排球员飞身鱼跃脚背贴地救球起高、队友二次垫传接应与边线高速跟拍"
+    },
+    {
+      "index": 12,
+      "task_id": "3d_057_edit",
+      "track": "3D_Track",
+      "major": "edit",
+      "fine_subtype": "3d_scene_edit",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "糕点称重包装台多级机械避障净空、卷纸连续穿引通道与多原生机位无遮挡"
+    },
+    {
+      "index": 13,
+      "task_id": "3d_059_edit",
+      "track": "3D_Track",
+      "major": "edit",
+      "fine_subtype": "3d_scene_edit",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "意式平齐隔音门槛与不规则门框严密贴合改造、门扇全行程开合避障与共享材质零破坏"
+    },
+    {
+      "index": 14,
+      "task_id": "4d_052_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_blend_scene_edit",
+      "cell": "G3_C2",
+      "cell_label": "Pr2 × C2（精细素模 · 单体纯色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "组合编辑：走廊障碍绕行+跨桌递送碰倒水杯洒水与双手接夹扶杯反应+顺接切镜"
+    },
+    {
+      "index": 15,
+      "task_id": "4d_056_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_blend_scene_edit",
+      "cell": "G3_C3",
+      "cell_label": "Pr2 × C3（精细素模 · 部件多色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "组合编辑：搅拌壶双杯顺序倾倒果昔、壶减杯增液面守恒、归位落座与桌面环绕特写"
+    },
+    {
+      "index": 16,
+      "task_id": "4d_070_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_story_transfer",
+      "cell": "G3_C3",
+      "cell_label": "Pr2 × C3（精细素模 · 部件多色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "街舞托马斯全旋撑地回环迁移至发条机械木偶+低机位 240° 贴地高速环绕运镜"
+    },
+    {
+      "index": 17,
+      "task_id": "4d_080_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_story_transfer",
+      "cell": "G1_C1",
+      "cell_label": "Pr0 × C1（粗体块 · 纯灰白）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "过山车大倾角压弯俯冲主观运镜迁移至峡谷双滑翔翼竞速穿环追逐"
+    },
+    {
+      "index": 18,
+      "task_id": "4d_064_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_video_reshoot",
+      "cell": "G2_C1",
+      "cell_label": "Pr1 × C1（关节块人 · 纯灰白）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "双人卡波耶拉旋踢与倒立闪避白模化+连续 360° 低仰角高速环绕重运镜不丢主体"
+    },
+    {
+      "index": 19,
+      "task_id": "4d_066_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_video_reshoot",
+      "cell": "G2_C1",
+      "cell_label": "Pr1 × C1（关节块人 · 纯灰白）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "BMX 碗池飞坡腾空收车白模化+高速低追相机从腾空车底穿出并急摇抓拍落地"
+    },
+    {
+      "index": 20,
+      "task_id": "4d_083_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_mave_prebuilt_edit",
+      "cell": "G1_C2",
+      "cell_label": "Pr0 × C2（MAVE 预制底座）",
+      "mave_prebuilt": true,
+      "status": "pending",
+      "focus": "基于预制 Pr0×C2 山路底座：新增对向来车迫使紫车减速让行后再借道超车+三机位切镜"
+    },
+    {
+      "index": 21,
+      "task_id": "4d_085_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_mave_prebuilt_edit",
+      "cell": "G2_C2",
+      "cell_label": "Pr1 × C2（MAVE 预制底座）",
+      "mave_prebuilt": true,
+      "status": "pending",
+      "focus": "基于预制 Pr1×C2 拱廊双人舞底座：反向弓步压低、钻臂旋转交叉换道+穿柱升降环绕运镜"
+    },
+    {
+      "index": 22,
+      "task_id": "4d_096_edit",
+      "track": "4D_Track",
+      "major": "edit",
+      "fine_subtype": "4d_mave_prebuilt_edit",
+      "cell": "G3_C3",
+      "cell_label": "Pr2 × C3（MAVE 预制底座）",
+      "mave_prebuilt": true,
+      "status": "pending",
+      "focus": "基于预制 Pr2×C3 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜"
+    },
+    {
+      "index": 23,
+      "task_id": "3d_097_gen_txt",
+      "track": "3D_Track",
+      "major": "gen_txt",
+      "fine_subtype": "3d_text_to_interactive_scene",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "教学厨房多级耦合机关：重力插销解锁翻折传菜台、轨道推车盛碗平齐滑移对接与头顶演示镜反射"
+    },
+    {
+      "index": 24,
+      "task_id": "3d_098_gen_txt",
+      "track": "3D_Track",
+      "major": "gen_txt",
+      "fine_subtype": "3d_text_to_interactive_scene",
+      "cell": "3D_PBR",
+      "cell_label": "3D · Full Geometry & PBR",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "地图档案馆：导轨滑梯避让全开图柜抽屉群、折叠阅览台联动锁止与夹层挑台通视"
+    },
+    {
+      "index": 25,
+      "task_id": "4d_112_gen_txt",
+      "track": "4D_Track",
+      "major": "gen_txt",
+      "fine_subtype": "4d_text_script",
+      "cell": "G2_C3",
+      "cell_label": "Pr1 × C3（关节块人 · 部件多色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "后台窄廊 4 角色道具接力传递、负重低头钻越下降吊杆+一镜到底高速穿梭跟拍与顺接上台"
+    },
+    {
+      "index": 26,
+      "task_id": "4d_116_gen_txt",
+      "track": "4D_Track",
+      "major": "gen_txt",
+      "fine_subtype": "4d_text_script",
+      "cell": "G1_C3",
+      "cell_label": "Pr0 × C3（粗体块 · 部件多色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "车间台阶平台搬箱登高、跨护栏双人接力交接与三镜头跟拍/急摇切镜连续性"
+    },
+    {
+      "index": 27,
+      "task_id": "4d_122_gen_txt",
+      "track": "4D_Track",
+      "major": "gen_txt",
+      "fine_subtype": "4d_text_script",
+      "cell": "G1_C1",
+      "cell_label": "Pr0 × C1（粗体块 · 纯灰白）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "站台列车进站停靠开门、上下车双向客流礼让分流与穿柱高速横移跟拍"
+    },
+    {
+      "index": 28,
+      "task_id": "4d_153_gen_img",
+      "track": "4D_Track",
+      "major": "gen_img",
+      "fine_subtype": "4d_first_last_frame",
+      "cell": "G1_C3",
+      "cell_label": "Pr0 × C3（粗体块 · 部件多色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "首尾帧约束：林道双山地车分线（高倾角弯墙 vs 飞台落地缓冲）精准收敛至末帧构图"
+    },
+    {
+      "index": 29,
+      "task_id": "4d_157_gen_img",
+      "track": "4D_Track",
+      "major": "gen_img",
+      "fine_subtype": "4d_first_last_frame",
+      "cell": "G3_C1",
+      "cell_label": "Pr2 × C1（精细素模 · 纯灰白）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "首尾帧约束：双脚起势倒立侧手翻全身翻转、单脚稳态平衡落地精准对齐首末帧"
+    },
+    {
+      "index": 30,
+      "task_id": "4d_147_gen_img",
+      "track": "4D_Track",
+      "major": "gen_img",
+      "fine_subtype": "4d_single_frame",
+      "cell": "G1_C2",
+      "cell_label": "Pr0 × C2（粗体块 · 单体纯色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "单帧驱动：受限空间屈膝双手抬长梯、绕柱旋转调头零碰墙与弧线移轴重构图"
+    },
+    {
+      "index": 31,
+      "task_id": "4d_132_gen_img",
+      "track": "4D_Track",
+      "major": "gen_img",
+      "fine_subtype": "4d_reference_images",
+      "cell": "G2_C3",
+      "cell_label": "Pr1 × C3（关节块人 · 部件多色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "多参考图：双人花园软管踩折断水恶作剧、松脚喷涌后仰闪避+沿软管高速急摇跟拍"
+    },
+    {
+      "index": 32,
+      "task_id": "4d_137_gen_img",
+      "track": "4D_Track",
+      "major": "gen_img",
+      "fine_subtype": "4d_reference_images",
+      "cell": "G3_C3",
+      "cell_label": "Pr2 × C3（精细素模 · 部件多色）",
+      "mave_prebuilt": false,
+      "status": "renovated",
+      "focus": "标杆首题：修复右墙角死局移至开阔墙面，铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
+      "synced_at": "2026-12-10 13:09 UTC"
+    },
+    {
+      "index": 33,
+      "task_id": "4d_145_gen_img",
+      "track": "4D_Track",
+      "major": "gen_img",
+      "fine_subtype": "4d_storyboard",
+      "cell": "G2_C1",
+      "cell_label": "Pr1 × C1（关节块人 · 纯灰白）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "四格分镜：泳池混合接力到边触壁瞬间触发出发台爆发跳水入水+多机位顺接切镜"
+    },
+    {
+      "index": 34,
+      "task_id": "4d_159_gen_img",
+      "track": "4D_Track",
+      "major": "gen_img",
+      "fine_subtype": "4d_spatial_blueprint",
+      "cell": "G2_C2",
+      "cell_label": "Pr1 × C2（关节块人 · 单体纯色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "空间蓝图（去坐标喂饭）：冰球高速绕桩变向、背后盲传跟进队友接球急停刮冰+高速跟拍"
+    },
+    {
+      "index": 35,
+      "task_id": "4d_160_gen_img",
+      "track": "4D_Track",
+      "major": "gen_img",
+      "fine_subtype": "4d_spatial_blueprint",
+      "cell": "G3_C2",
+      "cell_label": "Pr2 × C2（精细素模 · 单体纯色）",
+      "mave_prebuilt": false,
+      "status": "pending",
+      "focus": "空间蓝图（去坐标喂饭）：三屋顶跑酷猩猩跳翻越、滑索横渡、蹬墙跑接侧空翻落地+航拍高速追逐"
+    }
+  ],
+  "renovated_count": 1,
+  "updated_at": "2026-12-10 13:09 UTC"
+}
