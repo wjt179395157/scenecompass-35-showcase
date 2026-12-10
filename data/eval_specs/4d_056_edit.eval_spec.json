@@ -1,0 +1,367 @@
+{
+  "task_id": "4d_056_edit",
+  "track": "4D_Track",
+  "category": "editing",
+  "require_video": true,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "events"
+  ],
+  "dimension_weights": {
+    "D1": 10.0,
+    "D2": 15.0,
+    "D3": 20.0,
+    "D4": 25.0,
+    "D5": 15.0,
+    "D6": 15.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_geometry_and_baseline_style",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_entities_decoupled",
+          "title": "All 15 required actor, vessel, liquid, tray, and cloth entities present and decoupled as editable meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": true,
+          "params": {
+            "entity_ids": [
+              "chef_actor",
+              "chef_pouring_hand",
+              "chef_wiping_hand",
+              "island_counter",
+              "blender_motor_base",
+              "blender_pitcher",
+              "pitcher_liquid",
+              "blender_lid",
+              "serving_tray",
+              "glass_1",
+              "glass_1_liquid",
+              "glass_2",
+              "glass_2_liquid",
+              "tray_drip_puddle",
+              "kitchen_cloth"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.65,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D1_baseline_granularity_vlm",
+          "title": "Second tumbler glass, wooden serving tray, liquid columns, and folded kitchen cloth match baseline geometric granularity and untextured shading",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "event_id": "pour_second_glass_and_drip",
+            "num_frames": 6,
+            "ref_video": "inputs/baseline.mp4",
+            "question": "Do the newly added second tumbler glass, rectangular wooden serving tray, internal smoothie liquid columns, and folded kitchen cloth match the geometric granularity and untextured solid-color shading of the baseline kitchen scene without external photorealistic UV textures?",
+            "pass_criteria": "Both glasses are matched hollow moulded-glass geometry; tray has distinct rimmed 3D form; cloth is dimensional folded geometry; all materials match the clean untextured baseline aesthetic."
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2_right_counter_clearing_and_left_preservation",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_carrots_removed_code",
+          "title": "All three loose right-counter carrots and right-side apple removed from renderable scene objects",
+          "source": "code_blender",
+          "probe_type": "object_removed_check",
+          "critical": true,
+          "params": {
+            "forbidden_name_substrings": [
+              "carrot root",
+              "five lobed apple.001",
+              "apple stem.001"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D2_counter_layout_vlm",
+          "title": "Right foreground cutting board and carrots removed and replaced by wooden serving tray with two side-by-side glasses and adjacent folded cloth",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "default_window": [
+              1,
+              90
+            ],
+            "num_frames": 6,
+            "ref_video": "inputs/baseline.mp4",
+            "question": "In the opening wide shot, has the black cutting board with carrots and right-side green apple been completely removed from the right foreground counter and replaced by a wooden serving tray holding two empty side-by-side glasses plus a folded cloth beside the tray, while the left white platter with bread, lettuce, apple, and green bottle remains intact?",
+            "pass_criteria": "Zero cutting board, carrots, or right-side apple on the right foreground counter; wooden tray holds two separated empty clear glasses from frame 1; folded cloth sits adjacent on the counter; left fruit platter and retro fridge are untouched."
+          }
+        },
+        {
+          "id": "CP_D2_left_kitchen_preservation_ssim",
+          "title": "Non-edited left refrigerator, bottle, and fruit platter region preserved in Shot 1 (RGB-SSIM vs. baseline.mp4 over frames 1-90)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "rgb_ssim",
+            "ref_video": "inputs/baseline.mp4",
+            "frames": [
+              1,
+              20,
+              40,
+              65,
+              90
+            ],
+            "roi_xywh_norm": [
+              0.0,
+              0.0,
+              0.31,
+              0.92
+            ]
+          },
+          "norm": {
+            "tau_floor": 0.74,
+            "tau_ceil": 0.95
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3_mechanical_seating_and_contact_precision",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_glasses_on_tray_support",
+          "title": "Both tumbler glasses rest flush on the wooden serving tray across the timeline (zero floating)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "glass_2",
+            "entity_b": "serving_tray",
+            "frame_range": [
+              1,
+              540
+            ],
+            "stride": 45,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.028
+          }
+        },
+        {
+          "id": "CP_D3_hand_pitcher_pour_grip",
+          "title": "Character pouring hand maintains closed physical grip on blender pitcher during pours (zero telekinetic floating pitcher)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "chef_pouring_hand",
+            "entity_b": "blender_pitcher",
+            "event_id": "pour_first_glass",
+            "use_contact_frame": true,
+            "contact_pad_frames": 5,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.065
+          }
+        },
+        {
+          "id": "CP_D3_cloth_tray_wipe_contact",
+          "title": "Folded kitchen cloth makes true physical surface contact with serving tray during drip wipe cleanup (zero air wiping)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "kitchen_cloth",
+            "entity_b": "serving_tray",
+            "event_id": "tray_cloth_wipe_cleanup",
+            "use_contact_frame": true,
+            "contact_pad_frames": 4,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.008,
+            "eps_max": 0.045
+          }
+        },
+        {
+          "id": "CP_D3_pitcher_and_lid_final_seating",
+          "title": "Blender pitcher and lid sit flush and seated at finale frames 520-540 without floating",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "blender_lid",
+            "entity_b": "blender_pitcher",
+            "frame_range": [
+              520,
+              540
+            ],
+            "stride": 5,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.008,
+            "eps_max": 0.04
+          }
+        },
+        {
+          "id": "CP_D3_tray_counter_non_penetration",
+          "title": "Zero volumetric mesh interpenetration between blender pitcher and serving tray / glasses (2.5mm normal-inset BVH check)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "entity_a": "blender_pitcher",
+            "entity_b": "serving_tray",
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              140,
+              460
+            ],
+            "stride": 4
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.002,
+            "eps_max": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_dual_pour_volume_conservation_vlm",
+          "title": "Volume-conserved sequential pours: stream stops cleanly between Glass 1 and Glass 2 while pitcher liquid level drops monotonically as both glasses fill to ~60%",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "event_id": "pour_second_glass_and_drip",
+            "clip_pad_frames": 90,
+            "num_frames": 8,
+            "question": "Watch the pouring video clip covering both glasses: does the smoothie stream pour from the tilted spout into Glass 1 (~60% full), stop completely when uprighted between glasses, and then pour into Glass 2 (~60% full) while the orange smoothie level inside the blender pitcher visibly decreases across the two pours?",
+            "pass_criteria": "Both glasses start empty and fill sequentially to matching ~60% levels; pouring stream stops cleanly during transit between Glass 1 and Glass 2; smoothie level inside the clear pitcher visibly drops to a low residual heel."
+          }
+        },
+        {
+          "id": "CP_D4_spout_drip_and_cloth_wipe_causality_vlm",
+          "title": "Object-scene drip & cloth wipe causality: spout drip lands on wooden tray at end of Pour 2 and disappears only when wiped by the kitchen cloth (leaving stain on cloth)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "event_id": "tray_cloth_wipe_cleanup",
+            "clip_pad_frames": 45,
+            "num_frames": 8,
+            "question": "Watch the second-pour completion and cleanup clip: does a residual orange smoothie drip fall onto the wooden serving tray beside Glass 2 when finishing the second pour, and does the character then pick up the folded cloth and wipe across that exact spot so the drip puddle is removed from the tray while leaving an orange stain on the cloth?",
+            "pass_criteria": "Tray starts clean before Pour 2 ends; orange drip appears on tray beside Glass 2 as pitcher tilts up; character presses and wipes cloth over the drip; tray surface becomes clean again after the wipe."
+          }
+        },
+        {
+          "id": "CP_D4_finale_recap_and_state_persistence_vlm",
+          "title": "End-state persistence: pitcher returned to motor base with low residual smoothie and capped evenly with black lid while both filled glasses rest on clean tray through frame 540",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              440,
+              540
+            ],
+            "clip_pad_frames": 20,
+            "num_frames": 6,
+            "question": "Watch the closing shot through frame 540: is the depleted pitcher seated squarely back on the blender motor base with its black lid pressed evenly onto the rim, while both ~60%-filled smoothie glasses sit undisturbed on the wiped-clean wooden tray and the used cloth rests beside the tray?",
+            "pass_criteria": "Pitcher is seated on motor base with visibly reduced smoothie heel; black lid is capped evenly on pitcher rim; both filled glasses remain upright on clean wooden tray through frame 540."
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_shot2_tracking_travel_and_frustum",
+          "title": "Shot 2 oblique close-up camera executes genuine lateral tracking travel (>=0.35m) while keeping pitcher, both glasses, and serving tray inside frustum",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_2_tracking_pour_and_wipe",
+            "must_frame_entities": [
+              "blender_pitcher",
+              "glass_1",
+              "glass_2",
+              "serving_tray"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.35,
+            "stride": 4
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          }
+        },
+        {
+          "id": "CP_D5_three_shot_180_axis_continuity_vlm",
+          "title": "Three-shot edit (wide -> tracking close-up -> wide) maintains 180-deg spatial axis, smooth match-on-action timing, and unobstructed view of pours and wipe",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              120,
+              520
+            ],
+            "clip_pad_frames": 15,
+            "num_frames": 8,
+            "question": "Watch across both camera transitions: does the sequence cut smoothly on action from the opening wide shot into a genuinely moving oblique over-counter tracking shot and match-cut back to the wide shot without violating the 180-degree spatial axis or occluding the spout, glasses, drip, and wipe?",
+            "pass_criteria": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe."
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_pouring_and_wiping_motion_naturalness",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm",
+          "title": "Smooth two-hand lifting, wrist tilt/uprighting, wiping motion, and lid capping without inverted joints, frozen limbs, or sudden pose pops",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "default_window": [
+              140,
+              520
+            ],
+            "clip_pad_frames": 15,
+            "num_frames": 8,
+            "question": "Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
+            "pass_criteria": "Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation."
+          }
+        }
+      ]
+    }
+  ]
+}

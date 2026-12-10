@@ -50,6 +50,13 @@ def load_internal_klink_client() -> tuple[OpenAI, str]:
     api_key = os.environ.get("KLINK_API_KEY", "").strip()
     vlm_model = os.environ.get("SCENECOMPASS_VLM_MODEL", "gemini-2.5-pro").strip()
 
+    env_file = Path("/m2v_intern/wujiangtao03/.env")
+    if env_file.is_file() and not api_key:
+        for ln in env_file.read_text(encoding="utf-8").splitlines():
+            m_env = re.match(r'^\s*(?:export\s+)?KLINK_API_KEY\s*=\s*["\']?([^"\'\s]+)["\']?', ln)
+            if m_env:
+                api_key = m_env.group(1).strip()
+
     cfg_toml = Path("/root/.codex/config.toml")
     if cfg_toml.is_file():
         txt = cfg_toml.read_text(encoding="utf-8")
@@ -249,6 +256,18 @@ for probe in cfg.get("blender_probes", []):
                 "missing": missing,
                 "merged_pairs": merged_pairs,
                 "evidence": f"Resolved {len(req_ids)-len(missing)}/{len(req_ids)} required entities; merged_pairs={merged_pairs}"
+            }
+
+        elif ptype == "object_removed_check":
+            forbidden = [s.lower() for s in p.get("forbidden_name_substrings", [])]
+            remaining = [
+                o.name for o in scene.objects
+                if o.type in ("MESH", "CURVE") and not o.hide_render and any(sub in o.name.lower() for sub in forbidden)
+            ]
+            results[pid] = {
+                "raw_value": 1.0 if not remaining else 0.0,
+                "remaining": remaining,
+                "evidence": f"Remaining forbidden visible objects: {remaining}"
             }
 
         elif ptype == "surface_contact_distance":
