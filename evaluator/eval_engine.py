@@ -788,8 +788,19 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
         p = cp.get("params") or {}
         mode = p.get("metric", "rgb_ssim")
         ref_video = task_dir / p["ref_video"] if "ref_video" in p else None
+        ref_image = task_dir / p["ref_image"] if "ref_image" in p else None
         score_vals = []
-        if ref_video and ref_video.is_file() and video_path.is_file():
+        if ref_image and ref_image.is_file() and video_path.is_file():
+            im_r = cv2.imread(str(ref_image))
+            cap_c = cv2.VideoCapture(str(video_path))
+            target_frame = int(p.get("frame", 1))
+            cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, target_frame - 1))
+            ok2, im_c = cap_c.read()
+            cap_c.release()
+            if im_r is not None and ok2 and im_c is not None:
+                v = compute_edge_ssim(im_r, im_c) if mode == "edge_ssim" else compute_rgb_ssim(im_r, im_c)
+                score_vals.append(v)
+        elif ref_video and ref_video.is_file() and video_path.is_file():
             cap_r = cv2.VideoCapture(str(ref_video))
             cap_c = cv2.VideoCapture(str(video_path))
             for f_num in p.get("frames", [1]):

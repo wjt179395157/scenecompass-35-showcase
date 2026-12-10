@@ -1,0 +1,321 @@
+{
+  "task_id": "4d_147_gen_img",
+  "track": "4D_Track",
+  "category": "generation",
+  "require_video": true,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "events"
+  ],
+  "dimension_weights": {
+    "D1": 15.0,
+    "D2": 15.0,
+    "D3": 20.0,
+    "D4": 20.0,
+    "D5": 15.0,
+    "D6": 15.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_granularity_and_scene_conservation",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_entities_decoupled_and_complete",
+          "title": "All 9 required actors, hands, open-rung ladder, foreground chainsaw, background pickup trucks, and asphalt ground present and decoupled",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": true,
+          "params": {
+            "entity_ids": [
+              "p01_handler",
+              "p01_hands",
+              "p02_observer",
+              "p03_partner",
+              "p03_hands",
+              "aluminum_ladder",
+              "foreground_chainsaw",
+              "background_trucks",
+              "ground_asphalt"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.65,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D1_white_model_granularity_and_open_rungs_vlm",
+          "title": "Articulated block-figure anatomy, open-rung twin-rail ladder geometry, and untextured object-solid shading match granularity_reference.png while conserving all start.png props",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "default_window": [
+              1,
+              180
+            ],
+            "num_frames": 6,
+            "reference_images": [
+              "inputs/start.png",
+              "inputs/granularity_reference.png"
+            ],
+            "question": "Comparing the rendered scene against inputs/granularity_reference.png and inputs/start.png: (1) Are the three firefighters built as articulated block-figures with front head visor bands, two-part box torsos, SCBA cylinders on P01/P02, and segmented rectangular limbs shaded in untextured matte solid colors (zero UV photo projection)? (2) Is the ladder modeled with two rails and open pass-through gaps between discrete rungs (not a solid plank)? (3) Are the foreground chainsaw and three background pickup trucks present?",
+            "pass_criteria": "Untextured matte solid-color articulated block-figures matching granularity_reference.png; twin-rail ladder with genuinely open spaces between rungs; foreground chainsaw and three background pickup trucks conserved from start.png; zero photorealistic texture projection."
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2_first_frame_spatial_alignment",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_frame1_edge_ssim",
+          "title": "Frame 1 structural silhouette & camera layout alignment against inputs/start.png (Edge-SSIM)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "edge_ssim",
+            "ref_image": "inputs/start.png",
+            "frame": 1
+          },
+          "norm": {
+            "tau_floor": 0.28,
+            "tau_ceil": 0.58
+          }
+        },
+        {
+          "id": "CP_D2_frame1_pose_and_layout_vlm",
+          "title": "Frame 1 accurately reproduces start.png camera viewpoint, three-firefighter positions/orientations, edge-on tilted ladder, chainsaw, and background trucks",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "frames": [
+              1,
+              6
+            ],
+            "reference_images": [
+              "inputs/start.png"
+            ],
+            "question": "Does Frame 1 match the spatial composition and actor poses of inputs/start.png: P02 with SCBA tank at left foreground behind the chainsaw on the ground, P01 at center-left facing right holding the raised left end of the tilted edge-on ladder while its far-right tip rests on the ground, P03 standing behind the ladder mid-span facing forward, and the three parked pickup trucks along the back fence?",
+            "pass_criteria": "Accurate Frame 1 match to inputs/start.png across camera perspective, horizon, P01/P02/P03 positions and facing directions, left-raised/right-grounded edge-on ladder tilt, foreground chainsaw, and background trucks."
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3_synchronized_contact_clearance_and_non_penetration",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_initial_ladder_ground_pivot",
+          "title": "Right foot of aluminum ladder rests in true physical contact with paved ground during Phase 1 initial lift (zero floating)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "aluminum_ladder",
+            "entity_b": "ground_asphalt",
+            "frame_range": [
+              1,
+              55
+            ],
+            "stride": 6,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.08
+          }
+        },
+        {
+          "id": "CP_D3_p01_hands_ladder_grip",
+          "title": "P01 hands maintain closed physical contact with aluminum ladder across two-person roll, carry, and shoulder hoist",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "p01_hands",
+            "entity_b": "aluminum_ladder",
+            "frame_range": [
+              90,
+              288
+            ],
+            "stride": 8,
+            "agg": "p90"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.085
+          }
+        },
+        {
+          "id": "CP_D3_p03_hands_synchronized_ladder_grip",
+          "title": "P03 hands maintain synchronized physical contact with moving rigid ladder from mid-span engagement through shoulder hoist (zero detached air-carry)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "p03_hands",
+            "entity_b": "aluminum_ladder",
+            "event_id": "two_person_lift_and_obstacle_clear_walk",
+            "stride": 4,
+            "agg": "p90"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.085
+          }
+        },
+        {
+          "id": "CP_D3_shoulder_hoist_off_ground_elevation",
+          "title": "Entire ladder (including right foot) is lifted well clear above asphalt (>=0.85m minimum ground clearance) during final level shoulder hoist",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "aluminum_ladder",
+            "entity_b": "ground_asphalt",
+            "frame_range": [
+              245,
+              288
+            ],
+            "stride": 4,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 1.05
+          }
+        },
+        {
+          "id": "CP_D3_obstacle_clearance_p02_and_ground_non_penetration",
+          "title": "Zero volumetric mesh interpenetration between aluminum ladder and paved ground across all 288 frames (2.5mm normal-inset BVH check)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "entity_a": "aluminum_ladder",
+            "entity_b": "ground_asphalt",
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              1,
+              288
+            ],
+            "stride": 4
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.002,
+            "eps_max": 0.03
+          }
+        }
+      ]
+    },
+    {
+      "id": "R4_cooperative_roll_carry_and_shoulder_hoist_causality",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_p01_grip_shift_and_p03_90deg_roll_vlm",
+          "title": "Phase 1-2 causal sequence: P01 lifts left end and shifts top-rail grip, then P03 steps in to mid-span and both co-rotate ladder ~90 deg so open rungs face camera",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "event_id": "p03_engage_and_90deg_rung_roll",
+            "clip_pad_frames": 48,
+            "num_frames": 8,
+            "question": "Watch the lift and rotation video clip: does P01 first raise the left end of the ladder and shift one hand onto the upper rail while supporting under the lower rail, after which P03 steps forward to grasp the mid-span and both firefighters together roll the ladder ~90 degrees around its long axis so the row of open rungs faces clearly toward the camera?",
+            "pass_criteria": "P01 raises left end with steady single-rail weight support during grip shift; P03 steps in to grasp mid-span; synchronized ~90-degree axial roll rotates the open rungs to face the camera."
+          }
+        },
+        {
+          "id": "CP_D4_two_person_walk_obstacle_clear_and_shoulder_hoist_vlm",
+          "title": "Phase 3-4 cooperative carry & shoulder hoist: P01 and P03 lift entire ladder off ground, step right clear of P02 and chainsaw, and hoist ladder level onto their shoulders through frame 288",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "event_id": "two_person_level_shoulder_hoist",
+            "clip_pad_frames": 60,
+            "num_frames": 8,
+            "question": "Watch the cooperative carry and finale clip: do P01 and P03 lift the entire ladder (including its right tip) off the asphalt, walk rightward cleanly avoiding any collision with P02 or the foreground chainsaw, and hoist the ladder horizontally onto both of their shoulders in a stable level shoulder carry held through frame 288?",
+            "pass_criteria": "Full ladder lifts clear off ground; P01 and P03 step rightward in sync with zero collision against P02 or chainsaw; ladder rests horizontally on both P01's and P03's shoulders in a balanced hold at frame 288."
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5_dynamic_tracking_camera_and_full_ladder_framing",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_tracking_camera_travel_and_frustum",
+          "title": "Camera executes smooth rightward tracking travel (>=0.80m) while keeping all three firefighters and full ladder inside frustum",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_1_calibrated_and_tracking",
+            "must_frame_entities": [
+              "p01_handler",
+              "p03_partner",
+              "aluminum_ladder"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.80,
+            "stride": 4
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          }
+        },
+        {
+          "id": "CP_D5_unobstructed_full_ladder_and_heads_vlm",
+          "title": "Smooth dolly-arc camera motion keeps both ends of the long ladder and all three firefighters' heads cleanly framed without severe clipping or erratic jitter",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              60,
+              288
+            ],
+            "clip_pad_frames": 12,
+            "num_frames": 8,
+            "question": "Watch the camera movement across the sequence: after starting from the calibrated initial view, does the camera glide smoothly rightward with a subtle arc pan following the two-person carry while keeping both ends of the ladder and the firefighters' heads inside the frame without jerky jumps?",
+            "pass_criteria": "Smooth continuous tracking/arc camera movement; both left and right tips of the ladder and actors' heads stay clearly framed; zero sudden camera jumps."
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_bipedal_gait_and_heavy_load_kinematics",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_planted_footsteps_and_coordinated_lifting_vlm",
+          "title": "Natural knee-bend lifting posture, coordinated bipedal stepping without ice-skating foot slip, and natural head/torso tracking by P02",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "default_window": [
+              40,
+              288
+            ],
+            "clip_pad_frames": 12,
+            "num_frames": 8,
+            "question": "Watch all three characters' lower- and upper-body motion: do P01 and P03 bend knees naturally under load and take genuine alternating footsteps on the asphalt (without sliding like rigid statues on ice), while P02 subtly turns head/upper torso to watch without frozen mannequin stiffness or inverted limb joints?",
+            "pass_criteria": "Authentic alternating foot placement with zero ice-skating translation; natural knee/hip/shoulder flexion during lift and shoulder hoist; subtle natural observer motion on P02."
+          }
+        }
+      ]
+    }
+  ]
+}

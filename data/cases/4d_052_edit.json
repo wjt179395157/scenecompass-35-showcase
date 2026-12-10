@@ -435,6 +435,225 @@
       "criteria": "双人躯干前倾、肩肘屈伸、双手协同及转身步入走廊动作连续自然，无反关节扭曲、肢体跳变或木偶式冻结。"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "70.8 min (8 CPUs · 74 tool calls · 29 Blender runs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4（1280×720，30 fps，900 帧）与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4 (1280x720, 30 fps, 900 frames), and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280×720 · 30 fps · 900 帧）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280×720 · 30 fps · 900 frames)",
+          "path": "media/4d_052_edit/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 100.0,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 · Spatial Layout & Geometry",
+          "normalized": 1.0,
+          "score": 10.0,
+          "max_score": 10.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 · Instruction & Reference Alignment",
+          "normalized": 1.0,
+          "score": 20.0,
+          "max_score": 20.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 · Physical Plausibility & Contact",
+          "normalized": 1.0,
+          "score": 15.0,
+          "max_score": 15.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 · Causal Interaction",
+          "normalized": 1.0,
+          "score": 25.0,
+          "max_score": 25.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 · Camera & Shot Framing",
+          "normalized": 1.0,
+          "score": 15.0,
+          "max_score": 15.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 · Motion & Action Naturalness",
+          "normalized": 1.0,
+          "score": 15.0,
+          "max_score": 15.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_geometry_and_baseline_style",
+          "item": "[D1] All 10 required interactive and architectural entities present and decoupled as editable meshes",
+          "probe_source": "code_blender",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 10/10 required entities; merged_pairs=[]"
+        },
+        {
+          "id": "CP_D1_baseline_granularity_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_geometry_and_baseline_style",
+          "item": "[D1] Redesigned '106' folder, hollow water mug, and puddle match the baseline scene's geometric granularity and untextured flat-color style",
+          "probe_source": "vlm_api",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "[Frame 384..408] The brick-red folder with cream spine and '106' lettering, along with the hollow mug and spilled water, correctly match the untextured matte low-poly aesthetic."
+        },
+        {
+          "id": "CP_D2_map_removed_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_map_removal_and_non_edit_preservation",
+          "item": "[D2] Corridor wall map outside Office 106 completely removed and wall flush-restored while preserving plaque and black wall box",
+          "probe_source": "vlm_api",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "[Frame 301..355] The wall map outside Office 106 is removed, leaving clean wall plaster, while the room plaque and dark box remain intact."
+        },
+        {
+          "id": "CP_D2_unedited_lobby_ssim",
+          "dimension": "D2",
+          "rubric_id": "R2_map_removal_and_non_edit_preservation",
+          "item": "[D2] Non-edited opening lobby walk preservation (RGB-SSIM vs. baseline.mp4 over frames 1-140)",
+          "probe_source": "code_image",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "RGB_SSIM=0.9845 (floor=0.72, ceil=0.94 -> norm=1.00)"
+        },
+        {
+          "id": "CP_D2_unedited_finale_ssim",
+          "dimension": "D2",
+          "rubric_id": "R2_map_removal_and_non_edit_preservation",
+          "item": "[D2] Non-edited second-office finale preservation (RGB-SSIM vs. baseline.mp4 over frames 760-895)",
+          "probe_source": "code_image",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "RGB_SSIM=0.9824 (floor=0.72, ceil=0.94 -> norm=1.00)"
+        },
+        {
+          "id": "CP_D3_mug_desk_support",
+          "dimension": "D3",
+          "rubric_id": "R3_physical_contact_and_non_penetration",
+          "item": "[D3] Water mug rests flush on Office 106 desktop prior to contact (zero floating)",
+          "probe_source": "code_blender",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(desk_mug, office_desk) over frames [1,300] = 0.0 mm"
+        },
+        {
+          "id": "CP_D3_forearm_mug_impact_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_physical_contact_and_non_penetration",
+          "item": "[D3] True physical contact between visitor reaching hand/forearm and desk mug at tip onset (zero phantom air tip)",
+          "probe_source": "code_blender",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(visitor_reaching_hand, desk_mug) over frames [388,394] = 0.3 mm"
+        },
+        {
+          "id": "CP_D3_dual_grip_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_physical_contact_and_non_penetration",
+          "item": "[D3] Employee receiving hand makes true physical contact with folder_106 during dual-grip overlap",
+          "probe_source": "code_blender",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(employee_folder_hand, folder_106) over frames [409,415] = 0.0 mm"
+        },
+        {
+          "id": "CP_D3_desk_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_physical_contact_and_non_penetration",
+          "item": "[D3] Zero volumetric mesh interpenetration between desk_mug and office_desk (2.5mm normal-inset BVH check)",
+          "probe_source": "code_blender",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH overlap ratio(desk_mug, office_desk) over [350,485] = 0.0000"
+        },
+        {
+          "id": "CP_D4_mug_tip_and_spill_causality",
+          "dimension": "D4",
+          "rubric_id": "R4_spill_and_dual_hand_causal_chain",
+          "item": "[D4] Object-scene causality: forearm contact tips mug ~90 deg onto desktop and causally spawns expanding water puddle from rim",
+          "probe_source": "vlm_api",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "[Frame 384..408] The visitor reaches for the folder, brushing against the upright mug. The mug tips onto its side on the desk surface, subsequently spilling a puddle of water."
+        },
+        {
+          "id": "CP_D4_dual_hand_recovery_and_dry_folder",
+          "dimension": "D4",
+          "rubric_id": "R4_spill_and_dual_hand_causal_chain",
+          "item": "[D4] Coupled two-hand reaction: employee grips '106' folder dry above puddle with one hand while uprighting mug to dry corner with the other",
+          "probe_source": "vlm_api",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "[Frame 398..446] The seated employee grasps the brick-red '106' folder while the visitor is still holding it (Frames 398-412), keeping it elevated above the water puddle, while simultaneously using their other hand to right the tipped mug onto a dry spot on the desk (Frames 419-446)."
+        },
+        {
+          "id": "CP_D4_departure_state_persistence",
+          "dimension": "D4",
+          "rubric_id": "R4_spill_and_dual_hand_causal_chain",
+          "item": "[D4] State persistence: departing visitor walks away empty-handed while folder_106, puddle, and uprighted mug persist",
+          "probe_source": "vlm_api",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "[Frame 475..620] Throughout the corridor walk, the visitor's hands remain completely empty with no folder snapping back."
+        },
+        {
+          "id": "CP_D5_shot2_dynamic_arc_and_frustum",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_camera_and_match_cuts",
+          "item": "[D5] Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, and mug safely inside frustum",
+          "probe_source": "code_blender",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_desk_dynamic_arc [368,462] cam=106 Desk Insert | lateral arc: framing_rate=100.00%, cam_travel=1.29m (req>=0.45m)"
+        },
+        {
+          "id": "CP_D5_match_on_action_cuts_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_camera_and_match_cuts",
+          "item": "[D5] Both corridor-to-desk and desk-to-corridor cuts obey 180-deg spatial axis and match-on-action continuity without wall occlusion",
+          "probe_source": "vlm_api",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "[Frame 321..519] The sequence cleanly cuts from the hallway into the desk insert shot and back out to the corridor. The 180-degree axis, match on action with folder '106' and spill, and lack of wall clipping are all properly maintained."
+        },
+        {
+          "id": "CP_D6_whole_body_coordination_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_temporal_motion_naturalness",
+          "item": "[D6] Natural whole-body posture transitions, arm reach/retraction, and two-handed coordination without joint twisting or pose pops",
+          "probe_source": "vlm_api",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "[Frame 360..490] Both characters exhibit coordinated body movement, natural arm and torso bends during the folder handoff, and a smooth turnaround into the corridor without popping or limb inversions."
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; unified Checklist -> Rubric score = 100.0 / 100."
+    }
+  ]
 }

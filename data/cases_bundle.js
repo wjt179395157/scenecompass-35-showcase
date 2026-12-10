@@ -388,11 +388,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_en": "Match Baseline White-Model",
         "summary_zh": "走廊障碍绕行+跨桌递送碰倒水杯洒水与双手接夹扶杯反应+顺接切镜",
         "summary_en": "Corridor obstacle evasion, cross-desk folder handoff tipping an open mug with liquid spill & dual-hand recovery, plus match-on-action cut.",
-        "has_generation": false,
-        "has_evaluation": false,
+        "has_generation": true,
+        "has_evaluation": true,
         "thumb": "media/4d_052_edit/baseline_corridor_106.jpg",
         "title_en": "Accidental Desk Spill and Coupled Folder Handoff in Office 106",
-        "title_zh": "106 室跨桌碰倒水杯洒水与双手协同递接文件夹组合编辑"
+        "title_zh": "106 室跨桌碰倒水杯洒水与双手协同递接文件夹组合编辑",
+        "top_score": 100.0
       },
       {
         "index": 15,
@@ -781,7 +782,7 @@ window.SCENECOMPASS_BUNDLE = {
         "cell": "G2_C2",
         "cell_label": "关节体块素模 · 物体单色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "单帧驱动：受限空间屈膝双手抬长梯、绕柱旋转调头零碰墙与弧线移轴重构图",
         "category": "generation",
         "category_zh": "生成",
@@ -792,10 +793,13 @@ window.SCENECOMPASS_BUNDLE = {
         "subtype_en": "Single-Frame to 4D",
         "cell_label_zh": "关节体块素模 · 物体单色",
         "cell_label_en": "Articulated Figure · Object Solid",
-        "summary_zh": "单帧驱动：受限空间屈膝双手抬长梯、绕柱旋转调头零碰墙与弧线移轴重构图",
-        "summary_en": "Single-frame driven crouch lift and overhead pivot of a long ladder in a confined room without wall collision, framed by an arcing dolly.",
+        "summary_zh": "首帧空间与姿态严格对齐、关节体块白模全场景要素守恒（油锯/三皮卡）、双人协同 90° 翻梯亮阶、绕障离地步进与同步水平上肩动态跟拍",
+        "summary_en": "First-frame layout grounding, full prop conservation in articulated block-figure proxy style, cooperative 90-deg ladder roll, obstacle-clear walk, and two-person shoulder hoist.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "thumb": "media/4d_147_gen_img/start.png",
+        "title_en": "Cooperative Two-Firefighter Ladder Lift, 90-Degree Rung Roll, Obstacle-Clear Carry, and Shoulder Hoist",
+        "title_zh": "消防训练场双人协同抬梯、90° 翻梯亮阶、绕障行进与同步上肩单帧 4D 生成"
       },
       {
         "index": 31,
@@ -924,8 +928,8 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-10 17:26 UTC",
-    "published_count": 2
+    "updated_at": "2026-12-10 17:46 UTC",
+    "published_count": 3
   },
   "cases": {
     "4d_052_edit": {
@@ -1365,8 +1369,227 @@ window.SCENECOMPASS_BUNDLE = {
           "criteria": "双人躯干前倾、肩肘屈伸、双手协同及转身步入走廊动作连续自然，无反关节扭曲、肢体跳变或木偶式冻结。"
         }
       },
-      "generation_results": [],
-      "evaluation_results": []
+      "generation_results": [
+        {
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "duration": "70.8 min (8 CPUs · 74 tool calls · 29 Blender runs)",
+          "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4（1280×720，30 fps，900 帧）与 submission/scene_manifest.json。",
+          "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4 (1280x720, 30 fps, 900 frames), and submission/scene_manifest.json.",
+          "media": [
+            {
+              "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280×720 · 30 fps · 900 帧）",
+              "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280×720 · 30 fps · 900 frames)",
+              "path": "media/4d_052_edit/output_codex_gpt62.mp4",
+              "kind": "video"
+            }
+          ]
+        }
+      ],
+      "evaluation_results": [
+        {
+          "g0_passed": true,
+          "total_score": 100.0,
+          "dimensions": [
+            {
+              "id": "D1",
+              "name": "D1 · Spatial Layout & Geometry",
+              "normalized": 1.0,
+              "score": 10.0,
+              "max_score": 10.0
+            },
+            {
+              "id": "D2",
+              "name": "D2 · Instruction & Reference Alignment",
+              "normalized": 1.0,
+              "score": 20.0,
+              "max_score": 20.0
+            },
+            {
+              "id": "D3",
+              "name": "D3 · Physical Plausibility & Contact",
+              "normalized": 1.0,
+              "score": 15.0,
+              "max_score": 15.0
+            },
+            {
+              "id": "D4",
+              "name": "D4 · Causal Interaction",
+              "normalized": 1.0,
+              "score": 25.0,
+              "max_score": 25.0
+            },
+            {
+              "id": "D5",
+              "name": "D5 · Camera & Shot Framing",
+              "normalized": 1.0,
+              "score": 15.0,
+              "max_score": 15.0
+            },
+            {
+              "id": "D6",
+              "name": "D6 · Motion & Action Naturalness",
+              "normalized": 1.0,
+              "score": 15.0,
+              "max_score": 15.0
+            }
+          ],
+          "checkpoints": [
+            {
+              "id": "CP_D1_entities_decoupled",
+              "dimension": "D1",
+              "rubric_id": "R1_geometry_and_baseline_style",
+              "item": "[D1] All 10 required interactive and architectural entities present and decoupled as editable meshes",
+              "probe_source": "code_blender",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Resolved 10/10 required entities; merged_pairs=[]"
+            },
+            {
+              "id": "CP_D1_baseline_granularity_vlm",
+              "dimension": "D1",
+              "rubric_id": "R1_geometry_and_baseline_style",
+              "item": "[D1] Redesigned '106' folder, hollow water mug, and puddle match the baseline scene's geometric granularity and untextured flat-color style",
+              "probe_source": "vlm_api",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "[Frame 384..408] The brick-red folder with cream spine and '106' lettering, along with the hollow mug and spilled water, correctly match the untextured matte low-poly aesthetic."
+            },
+            {
+              "id": "CP_D2_map_removed_vlm",
+              "dimension": "D2",
+              "rubric_id": "R2_map_removal_and_non_edit_preservation",
+              "item": "[D2] Corridor wall map outside Office 106 completely removed and wall flush-restored while preserving plaque and black wall box",
+              "probe_source": "vlm_api",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "[Frame 301..355] The wall map outside Office 106 is removed, leaving clean wall plaster, while the room plaque and dark box remain intact."
+            },
+            {
+              "id": "CP_D2_unedited_lobby_ssim",
+              "dimension": "D2",
+              "rubric_id": "R2_map_removal_and_non_edit_preservation",
+              "item": "[D2] Non-edited opening lobby walk preservation (RGB-SSIM vs. baseline.mp4 over frames 1-140)",
+              "probe_source": "code_image",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "RGB_SSIM=0.9845 (floor=0.72, ceil=0.94 -> norm=1.00)"
+            },
+            {
+              "id": "CP_D2_unedited_finale_ssim",
+              "dimension": "D2",
+              "rubric_id": "R2_map_removal_and_non_edit_preservation",
+              "item": "[D2] Non-edited second-office finale preservation (RGB-SSIM vs. baseline.mp4 over frames 760-895)",
+              "probe_source": "code_image",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "RGB_SSIM=0.9824 (floor=0.72, ceil=0.94 -> norm=1.00)"
+            },
+            {
+              "id": "CP_D3_mug_desk_support",
+              "dimension": "D3",
+              "rubric_id": "R3_physical_contact_and_non_penetration",
+              "item": "[D3] Water mug rests flush on Office 106 desktop prior to contact (zero floating)",
+              "probe_source": "code_blender",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "mean surface gap(desk_mug, office_desk) over frames [1,300] = 0.0 mm"
+            },
+            {
+              "id": "CP_D3_forearm_mug_impact_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_physical_contact_and_non_penetration",
+              "item": "[D3] True physical contact between visitor reaching hand/forearm and desk mug at tip onset (zero phantom air tip)",
+              "probe_source": "code_blender",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(visitor_reaching_hand, desk_mug) over frames [388,394] = 0.3 mm"
+            },
+            {
+              "id": "CP_D3_dual_grip_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_physical_contact_and_non_penetration",
+              "item": "[D3] Employee receiving hand makes true physical contact with folder_106 during dual-grip overlap",
+              "probe_source": "code_blender",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(employee_folder_hand, folder_106) over frames [409,415] = 0.0 mm"
+            },
+            {
+              "id": "CP_D3_desk_non_penetration",
+              "dimension": "D3",
+              "rubric_id": "R3_physical_contact_and_non_penetration",
+              "item": "[D3] Zero volumetric mesh interpenetration between desk_mug and office_desk (2.5mm normal-inset BVH check)",
+              "probe_source": "code_blender",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Peak normal-inset (2.5mm) BVH overlap ratio(desk_mug, office_desk) over [350,485] = 0.0000"
+            },
+            {
+              "id": "CP_D4_mug_tip_and_spill_causality",
+              "dimension": "D4",
+              "rubric_id": "R4_spill_and_dual_hand_causal_chain",
+              "item": "[D4] Object-scene causality: forearm contact tips mug ~90 deg onto desktop and causally spawns expanding water puddle from rim",
+              "probe_source": "vlm_api",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "[Frame 384..408] The visitor reaches for the folder, brushing against the upright mug. The mug tips onto its side on the desk surface, subsequently spilling a puddle of water."
+            },
+            {
+              "id": "CP_D4_dual_hand_recovery_and_dry_folder",
+              "dimension": "D4",
+              "rubric_id": "R4_spill_and_dual_hand_causal_chain",
+              "item": "[D4] Coupled two-hand reaction: employee grips '106' folder dry above puddle with one hand while uprighting mug to dry corner with the other",
+              "probe_source": "vlm_api",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "[Frame 398..446] The seated employee grasps the brick-red '106' folder while the visitor is still holding it (Frames 398-412), keeping it elevated above the water puddle, while simultaneously using their other hand to right the tipped mug onto a dry spot on the desk (Frames 419-446)."
+            },
+            {
+              "id": "CP_D4_departure_state_persistence",
+              "dimension": "D4",
+              "rubric_id": "R4_spill_and_dual_hand_causal_chain",
+              "item": "[D4] State persistence: departing visitor walks away empty-handed while folder_106, puddle, and uprighted mug persist",
+              "probe_source": "vlm_api",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "[Frame 475..620] Throughout the corridor walk, the visitor's hands remain completely empty with no folder snapping back."
+            },
+            {
+              "id": "CP_D5_shot2_dynamic_arc_and_frustum",
+              "dimension": "D5",
+              "rubric_id": "R5_dynamic_camera_and_match_cuts",
+              "item": "[D5] Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, and mug safely inside frustum",
+              "probe_source": "code_blender",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_2_desk_dynamic_arc [368,462] cam=106 Desk Insert | lateral arc: framing_rate=100.00%, cam_travel=1.29m (req>=0.45m)"
+            },
+            {
+              "id": "CP_D5_match_on_action_cuts_vlm",
+              "dimension": "D5",
+              "rubric_id": "R5_dynamic_camera_and_match_cuts",
+              "item": "[D5] Both corridor-to-desk and desk-to-corridor cuts obey 180-deg spatial axis and match-on-action continuity without wall occlusion",
+              "probe_source": "vlm_api",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "[Frame 321..519] The sequence cleanly cuts from the hallway into the desk insert shot and back out to the corridor. The 180-degree axis, match on action with folder '106' and spill, and lack of wall clipping are all properly maintained."
+            },
+            {
+              "id": "CP_D6_whole_body_coordination_vlm",
+              "dimension": "D6",
+              "rubric_id": "R6_temporal_motion_naturalness",
+              "item": "[D6] Natural whole-body posture transitions, arm reach/retraction, and two-handed coordination without joint twisting or pose pops",
+              "probe_source": "vlm_api",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "[Frame 360..490] Both characters exhibit coordinated body movement, natural arm and torso bends during the folder handoff, and a smooth turnaround into the corridor without popping or limb inversions."
+            }
+          ],
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "g0_reasons": [],
+          "takeaway": "G0 Validity Gate PASSED; unified Checklist -> Rubric score = 100.0 / 100."
+        }
+      ]
     },
     "4d_056_edit": {
       "task_id": "4d_056_edit",
@@ -1865,7 +2088,430 @@ window.SCENECOMPASS_BUNDLE = {
       },
       "generation_results": [],
       "evaluation_results": []
+    },
+    "4d_147_gen_img": {
+      "task_id": "4d_147_gen_img",
+      "title_en": "Cooperative Two-Firefighter Ladder Lift, 90-Degree Rung Roll, Obstacle-Clear Carry, and Shoulder Hoist",
+      "title_zh": "消防训练场双人协同抬梯、90° 翻梯亮阶、绕障行进与同步上肩单帧 4D 生成",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "单帧参考图 4D 动态世界生成",
+      "subtype_en": "Single-Frame Image-to-4D Generation",
+      "granularity_label_zh": "关节体块素模 · 物体级纯色",
+      "granularity_label_en": "Articulated Figure · Object Solid",
+      "specs": {
+        "resolution": "1280 × 720",
+        "fps": "24 fps",
+        "frames": 288,
+        "duration": "12.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/build.py",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "media": [
+        {
+          "label_zh": "inputs/start.png（首帧空间布局与姿态参考图）",
+          "label_en": "inputs/start.png (First-Frame Spatial & Pose Reference)",
+          "path": "media/4d_147_gen_img/start.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/granularity_reference.png（无字 4D 白模粒度与纯色着色标尺图）",
+          "label_en": "inputs/granularity_reference.png (Text-Free 4D White-Model Granularity Ruler)",
+          "path": "media/4d_147_gen_img/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Cooperative Two-Firefighter Ladder Lift, 90-Degree Rung Roll, Obstacle-Clear Carry, and Shoulder Hoist\n\nGenerate a **12.0-second (`288 frames` at `24 fps`, `1280 × 720`)** 4D dynamic scene in Blender starting from the first-frame layout in [inputs/start.png](inputs/start.png) and adhering strictly to the geometric granularity and untextured solid-color representation defined by [inputs/granularity_reference.png](inputs/granularity_reference.png).\n\n## 1. 4D White-Model Granularity & Full Scene Conservation\n\nUse [inputs/granularity_reference.png](inputs/granularity_reference.png) solely to calibrate per-object geometric abstraction and untextured shading, while reconstructing **all** foreground and background elements visible in [inputs/start.png](inputs/start.png):\n\n- **Articulated Block-Figure & Functional Prop Granularity**:\n  - **Characters (`P01`, `P02`, `P03`)**: Model all three firefighters at the articulated block-figure level shown in [inputs/granularity_reference.png](inputs/granularity_reference.png)—a spherical head with a clear front-facing visor/helmet orientation band, separated upper and lower box torso segments with front chest orientation detail and distinct back-mounted SCBA cylinder geometry where present (`P01` and `P02`), two-segment articulated upper/lower rectangular arms and legs, and distinct box hands and boots.\n  - **Functional Structural Props**: Preserve true functional openings and structural silhouettes without collapsing hollow props into solid blocks—specifically, model the extension ladder (`O01`) with **two parallel longitudinal side rails connected by discrete cross-rungs with open pass-through gaps between every rung** (never a solid plank).\n  - **Full Scene Element Conservation**: Do not omit scene props or background context from [inputs/start.png](inputs/start.png). Include the paved asphalt training lot, the **foreground chainsaw** resting near `P02`'s boots, the **three parked pickup trucks** along the chain-link perimeter fence (silver truck rear at far left, dark gray crew-cab pickup at back-left, red pickup truck with nearby stacked tires at back-center-right), and the winter tree-line backdrop.\n- **Untextured Object-Level Matte Solid Shading**: Shade each semantic entity or garment/prop assembly using clean, uniform matte solid `Base Color` materials aligned with [inputs/granularity_reference.png](inputs/granularity_reference.png) and grounded in the color cues of [inputs/start.png](inputs/start.png) (tan turnout figures, dark helmets, metallic-gray ladder and SCBA cylinders, orange-accented chainsaw, gray/red/silver trucks, neutral gray asphalt), with **zero external UV photo textures, normal maps, or photorealistic image projections**.\n\n## 2. First-Frame Grounding & Multi-Actor Physical Choreography\n\n1. **Frame 1 Spatial & Camera Calibration ([inputs/start.png](inputs/start.png))**:\n   - On Frame `1`, match the camera viewpoint, horizon height, actor positions/orientations, and prop layout of [inputs/start.png](inputs/start.png):\n     - **`P02` (Left-Foreground SCBA Observer)**: Standing at left foreground with back/right profile to camera, wearing SCBA air cylinder, positioned just behind the resting foreground chainsaw.\n     - **`P01` (Center-Left Primary Handler)**: Bending slightly forward facing right, holding the raised left end of the long aluminum ladder (`O01`) edge-on (one rail above the other) at hip/waist height while the **far-right tip of `O01` rests firmly on the asphalt** at bottom-right.\n     - **`P03` (Center-Right Partner)**: Standing behind the mid-span of `O01` facing forward/left toward the ladder.\n2. **Phase 1 — `P01` Left-End Lift & Single-Rail Support Grip Shift**:\n   - Extending naturally from Frame `1`, `P01` straightens their knees and lifts the left end of `O01` up to chest/shoulder height while the far-right ladder foot pivots firmly on the paved ground without sliding erratically or penetrating the asphalt.\n   - Supporting the raised weight securely beneath the lower rail with one hand, `P01` shifts their other hand cleanly onto the upper rail without dropping or jerking the ladder.\n3. **Phase 2 — `P03` Mid-Span Engagement & Synchronized 90° Axial Ladder Roll**:\n   - Rather than standing idle, **`P03` steps forward to the mid-span of `O01`**, flexes knees, and **grasps both rails near the middle of the ladder**.\n   - Coordinating torsion together, **`P01` and `P03` roll `O01` approximately 90° around its longitudinal axis** so the ladder face rotates from edge-on into a **flat-rung-forward orientation** where the row of cross-rungs and open inter-rung gaps face clearly toward the camera.\n4. **Phase 3 — Two-Person Ground Lift, Obstacle-Clear Advance & Balanced Shoulder Hoist**:\n   - Acting as a synchronized two-person carry team, `P01` (at the left/front end) and `P03` (past mid-span toward the right) **lift the entire ladder completely clear off the asphalt** (including its far-right foot) and **walk two coordinated strides toward screen-right**, maintaining safe physical clearance from both **`P02` (and `P02`'s SCBA cylinder)** and the **foreground chainsaw** on the ground (`P02` rotates head and upper torso slightly to watch the ladder pass while keeping boots planted clear of the chainsaw).\n   - Coming to a balanced halt, `P01` and `P03` **hoist `O01` cleanly onto their matching shoulders in a level horizontal two-person shoulder carry**—with the ladder rail resting stably on both `P01`'s and `P03`'s shoulders, hands wrapped onto the rail/rungs, feet planted firmly on the asphalt without foot-skating, and the entire ladder held level well above the ground through Frame `288`.\n5. **Dynamic Tracking Follow Camera**:\n   - Hold the calibrated [inputs/start.png](inputs/start.png) framing across the opening lift so Frame `1` aligns accurately with the reference image, then smoothly transition into a **continuous rightward tracking dolly and subtle ~20°–30° arc pan (`camera travel >= 0.80 m`)** as `P03` engages and the team advances—keeping **both tips of the full-length ladder `O01` and all three firefighters' heads** unobstructed inside the frame through Frame `288`.\n\n## 3. Authorized Input References\n\n- [First-Frame Spatial & Pose Reference (`inputs/start.png`)](inputs/start.png)\n- [4D White-Model Granularity & Shading Ruler (`inputs/granularity_reference.png`)](inputs/granularity_reference.png)\n\n## 4. Time Limit & Deliverables\n\nComplete all work within **4 hours (240 minutes; 14,400 seconds)**. Deliver `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `288 frames`, `12.0 s`), `submission/build.py`, and `submission/scene_manifest.json` in full compliance with [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json).\n",
+      "prompt_md_zh": "# 消防训练场双人协同抬梯、90° 翻梯亮阶、绕障行进与同步上肩单帧 4D 生成\n\n以 [inputs/start.png](inputs/start.png) 标定第 `1` 帧的空间布局、机位构图与人物初始姿态，并严格遵循 [inputs/granularity_reference.png](inputs/granularity_reference.png) 所示的几何建模抽象度与无贴图纯色风格，在 Blender 中构建并渲染一段 **12.0 秒（`24 fps`，共 `288 帧`，分辨率 `1280 × 720`）** 的双人协同重梯操纵与动态跟拍 4D 场景。\n\n## 1. 4D 白模几何粒度、无贴图着色与全要素守恒\n\n[inputs/granularity_reference.png](inputs/granularity_reference.png) 仅用于标定单物体的三维几何抽象层级与无贴图着色方式（不代表本题室外场地布局），原图 [inputs/start.png](inputs/start.png) 中的前景道具与背景环境要素必须完整保留、不得删减：\n\n- **关节体块人物与功能结构道具粒度**：\n  - **三名消防员（`P01`、`P02`、`P03`）**：严格对齐 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的可动关节体块人体粒度——圆球头部配清晰的正面横向眼罩/头盔朝向结构、上下分体方盒躯干（带正面朝向标识，且 `P01` 与 `P02` 背部须建出独立气瓶结构）、两段式可屈伸方柱上下肢，以及独立的方盒手部与靴部，确保角色朝向、弯腰角度、肩肘膝屈伸与抓握姿态清晰可读。\n  - **真实镂空功能道具**：交互道具须保留真实功能镂空结构，严禁用实心板材代替——长铝合金梯（`O01`）必须建为**双侧平行纵梁 + 逐根独立横档（每两根横档之间完全镂空贯通）**的真实梯体几何。\n  - **原图全场景要素守恒（严禁丢件）**：完整重建沥青训练场地面、`P02` 脚边地面的**前景橙白救援油锯**、铁丝围栏外停放的**三辆背景皮卡车**（最左侧银色车尾、左后方深灰双排皮卡、右后方红色皮卡及旁侧堆叠轮胎）以及后方冬季林木线轮廓。\n- **无贴图物体级哑光纯色着色**：对齐 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的无贴图纯色表征，参照 [inputs/start.png](inputs/start.png) 固有色为各语义实体/装备赋予干净均匀的哑光纯色 `Base Color`（卡其棕防护服体块、深色头盔、金属灰铝合金梯与背负气瓶、橙黑油锯、银/深灰/红色背景皮卡、中性灰沥青地面），**严禁使用外部 UV 照片纹理贴图、照片投影或高光环境反射**。\n\n## 2. 首帧对齐与多主体协同物理动作要求\n\n1. **第 1 帧空间构图与初始姿态标定（对齐 [inputs/start.png](inputs/start.png)）**：\n   - 第 `1` 帧的相机视角、地平线高度、三名角色站位朝向及道具位置须准确还原 [inputs/start.png](inputs/start.png)：\n     - **`P02`（左前景背气瓶观察员）**：位于左前景背对偏右朝向，背部背负银灰气瓶，站在地面前景油锯后方；\n     - **`P01`（中左主操梯员）**：微屈膝前倾面朝右侧，双手在腰胯高度托握长铝合金梯（`O01`）抬起的左端（此时梯子呈侧立姿态，上下两根纵梁一上一下），梯子**右远端梯脚稳固抵靠在画面右下方的沥青地面上**；\n     - **`P03`（中右协同队员）**：站在梯子中段后方面朝前方/左侧待命。\n2. **阶段一 —— `P01` 左端起抬与单梁承重换手**：\n   - 自第 `1` 帧起，`P01` 伸膝发力将 `O01` 左端平稳抬升至胸肩高度，期间梯子右远端梯脚在沥青地面上做真实支点枢转（零悬空、零打滑乱飘、零穿透地面）。\n   - `P01` 一只手稳托下侧纵梁持续承重，另一只手松开并干净利落地换握至上侧纵梁，换手期间梯身平稳不跌落。\n3. **阶段二 —— `P03` 上前接应与双人协同 `90°` 轴向翻梯亮阶**：\n   - `P03` 不再原地呆立，而是**迈步上前贴近梯子中段**，微屈膝**双手抓握 `O01` 中段两侧纵梁**共同分担载荷。\n   - **`P01` 与 `P03` 双人同步发力扭转**，使铝合金梯 `O01` **绕其纵向长轴旋转约 `90°`**，从原本的侧立姿态翻转至**梯面正对镜头（整排横档与档间镂空清晰朝向相机）**。\n4. **阶段三 —— 双人协同离地提梯、绕障横移步进与水平上肩稳持**：\n   - `P01`（执左前端）与 `P03`（执中后段）组成双人抬梯小组，**协同发力将整架铝合金梯（含右远端梯脚）完全提离地面**，并**同步向右前方迈出两步协调步伐**；行进全程梯身左端与两名队员均须与左前景的 **`P02`（及其背部气瓶）** 和地面 **前景油锯** 保持安全避障净空（`P02` 头部与上身自然微转目送梯子移过，双脚稳立原地不踩碰油锯）。\n   - 步进站定后，`P01` 与 `P03` **协同将 `O01` 平稳架上各自同侧肩膀，进入水平双人肩扛稳持姿态**——梯梁同时稳固贴合承托在 `P01` 与 `P03` 肩部、双手环握梯梁/横档固定、双脚稳踏地面零滑步、整架梯子保持水平离地悬持直至第 `288 帧` 结束。\n5. **动态侧移弧线跟拍运镜**：\n   - 开场起抬阶段保持与 [inputs/start.png](inputs/start.png) 一致的标定构图以确保第 `1` 帧精确对齐；当 `P03` 上前接应并开始双人提梯行进时，相机平滑启动**连续向右的侧移跟拍与约 `20°–30°` 微弧线摇摄重构图（相机三维移动距离 `>= 0.80 m`）**，全程将**整架长梯 `O01` 的左右两端以及三名消防员的完整头部**安全保留在画幅内（零切头、零梯端出画）直至第 `288 帧`。\n\n## 3. 授权输入文件\n\n- [首帧空间布局与姿态参考图 (`inputs/start.png`)](inputs/start.png)\n- [4D 白模几何粒度与纯色着色标尺图 (`inputs/granularity_reference.png`)](inputs/granularity_reference.png)\n\n## 4. 时限与交付物\n\n在 **4 小时（240 分钟；14,400 秒）** 内完成构建、动画、渲染与校验，严格按 [PROTOCOL.md](PROTOCOL.md)、[SCENE_MANIFEST.md](SCENE_MANIFEST.md) 与 [CASE.json](CASE.json) 交付 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`24 fps`，`288 帧`，`12.0 秒`）、`submission/build.py` 及 `submission/scene_manifest.json`。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric/BVH probes, camera-frustum checks, and event-window video slicing during evaluation, write `submission/scene_manifest.json` adhering strictly to the fixed top-level structure and semantic keys below.\n\n## 1. Schema Template\n\nReplace `\"<blender_object_name>\"` strings and `0` integer frame placeholders with the **exact Blender object/camera names** and **exact 1-based integer frame indices (`1..288`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_147_gen_img\",\n  \"entities\": {\n    \"p01_handler\": {\n      \"object_names\": [\"<p01_firefighter_mesh_or_armature_names>\"]\n    },\n    \"p01_hands\": {\n      \"object_names\": [\"<p01_left_and_right_hand_mesh_names>\"]\n    },\n    \"p02_observer\": {\n      \"object_names\": [\"<p02_left_foreground_scba_firefighter_mesh_names>\"]\n    },\n    \"p03_partner\": {\n      \"object_names\": [\"<p03_center_right_partner_firefighter_mesh_names>\"]\n    },\n    \"p03_hands\": {\n      \"object_names\": [\"<p03_left_and_right_hand_mesh_names>\"]\n    },\n    \"aluminum_ladder\": {\n      \"object_names\": [\"<open_rung_twin_rail_ladder_mesh_names>\"]\n    },\n    \"foreground_chainsaw\": {\n      \"object_names\": [\"<foreground_rescue_chainsaw_mesh_names>\"]\n    },\n    \"background_trucks\": {\n      \"object_names\": [\"<all_three_background_pickup_truck_mesh_names>\"]\n    },\n    \"ground_asphalt\": {\n      \"object_names\": [\"<paved_training_lot_ground_mesh_names>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_calibrated_and_tracking\": {\n      \"camera_object\": \"<active_tracking_camera_object_name>\",\n      \"start_frame\": 1,\n      \"end_frame\": 288\n    }\n  },\n  \"events\": {\n    \"p01_initial_lift_and_grip_shift\": {\n      \"start_frame\": 1,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p03_engage_and_90deg_rung_roll\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"two_person_lift_and_obstacle_clear_walk\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"two_person_level_shoulder_hoist\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 288\n    }\n  }\n}\n```\n\n## 2. Field Rules\n\n1. **`entities`**: Every listed semantic key must resolve to one or more renderable `MESH` (or parent `ARMATURE`/`EMPTY` owning mesh children) objects inside `submission/scene.blend`. All three firefighters, character hands, the open-rung ladder, the foreground chainsaw, the three background pickup trucks, and the ground plane must remain separate, decoupled objects.\n2. **`shots`**: `shot_1_calibrated_and_tracking` spans frames `1..288` using the animated camera that matches `inputs/start.png` on Frame `1` and executes the rightward tracking follow shot during the two-person carry.\n3. **`events`**:\n   - `p01_initial_lift_and_grip_shift`: opening phase where `p01_handler` raises the left end while the right ladder foot pivots on `ground_asphalt` and `p01_hands` completes the rail grip shift (`contact_frame` during active grip shift).\n   - `p03_engage_and_90deg_rung_roll`: phase where `p03_partner` steps in, `p03_hands` grips mid-span (`contact_frame`), and `p01_handler` + `p03_partner` co-rotate `aluminum_ladder` ~90° so the rungs face the camera.\n   - `two_person_lift_and_obstacle_clear_walk`: phase where both firefighters lift the entire ladder off `ground_asphalt` and step rightward past `p02_observer` and `foreground_chainsaw` (`contact_frame` at mid-carry stride).\n   - `two_person_level_shoulder_hoist`: closing phase where `aluminum_ladder` is hoisted onto `p01_handler` and `p03_partner` shoulders and held level off the ground through Frame `288` (`contact_frame` once seated on both shoulders).\n",
+      "manifest_md_zh": "# 场景结构化绑定清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何/BVH 碰撞与净空检测、首帧边缘结构相似度校验、视锥构图投影及事件窗口视频切片评测，请在交付时生成 `submission/scene_manifest.json`，严格遵循下方固定的顶层结构与语义键名。\n\n## 1. JSON 结构模板\n\n请将模板中的 `\"<blender_object_name>\"` 字符串占位符与 `0` 帧号占位符替换为你最终保存的 `submission/scene.blend` 中的**真实 Blender 对象/相机名称**及**真实整数帧号（`1..288`）**：\n\n```json\n{\n  \"task_id\": \"4d_147_gen_img\",\n  \"entities\": {\n    \"p01_handler\": {\n      \"object_names\": [\"<P01主操梯消防员网格或父节点名称列表>\"]\n    },\n    \"p01_hands\": {\n      \"object_names\": [\"<P01左右手部网格名称列表>\"]\n    },\n    \"p02_observer\": {\n      \"object_names\": [\"<P02左前景背气瓶消防员网格名称列表>\"]\n    },\n    \"p03_partner\": {\n      \"object_names\": [\"<P03中右协同消防员网格名称列表>\"]\n    },\n    \"p03_hands\": {\n      \"object_names\": [\"<P03左右手部网格名称列表>\"]\n    },\n    \"aluminum_ladder\": {\n      \"object_names\": [\"<镂空横档双梁铝合金梯网格名称列表>\"]\n    },\n    \"foreground_chainsaw\": {\n      \"object_names\": [\"<左前景地面救援油锯网格名称列表>\"]\n    },\n    \"background_trucks\": {\n      \"object_names\": [\"<围栏外三辆背景皮卡车全部网格名称列表>\"]\n    },\n    \"ground_asphalt\": {\n      \"object_names\": [\"<沥青训练场地面网格名称列表>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_calibrated_and_tracking\": {\n      \"camera_object\": \"<首帧标定并执行动态侧移跟拍的相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 288\n    }\n  },\n  \"events\": {\n    \"p01_initial_lift_and_grip_shift\": {\n      \"start_frame\": 1,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p03_engage_and_90deg_rung_roll\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"two_person_lift_and_obstacle_clear_walk\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"two_person_level_shoulder_hoist\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 288\n    }\n  }\n}\n```\n\n## 2. 字段填写规则\n\n1. **`entities`（场景实体绑定）**：每个固定键名下的 `object_names` 必须对应 `submission/scene.blend` 中真实存在的可渲染 `MESH`（或下挂网格子对象的 `ARMATURE`/`EMPTY`）。三名角色、手部、镂空长梯、前景油锯、三辆背景皮卡与地面必须保持独立解耦，不得合并为单一静态死网格。\n2. **`shots`（机位区间）**：`shot_1_calibrated_and_tracking` 覆盖第 `1..288` 帧，对应第 1 帧严格对齐 `inputs/start.png` 并在双人协同移梯阶段平滑侧移弧线跟拍的相机。\n3. **`events`（四阶段协同动作帧窗）**：\n   - `p01_initial_lift_and_grip_shift`：`p01_handler` 起抬左端（右梯脚抵地枢转）并完成单手托梁换握的起止帧区间，`contact_frame` 填写换握到位帧。\n   - `p03_engage_and_90deg_rung_roll`：`p03_partner` 上前双手握住梯子中段（`contact_frame`）并与 `p01_handler` 同步将 `aluminum_ladder` 轴向翻转约 `90°` 使横档正对镜头的起止帧区间。\n   - `two_person_lift_and_obstacle_clear_walk`：双人将整架梯子完全提离地面、避开 `p02_observer` 与 `foreground_chainsaw` 向右迈步推进的起止帧区间（`contact_frame` 填写离地行进中段帧）。\n   - `two_person_level_shoulder_hoist`：双人将长梯同步架上各自同侧肩部并保持水平离地稳持至第 `288 帧` 的区间（`contact_frame` 填写梯梁平稳落肩承托帧）。\n",
+      "protocol_md_en": "# 4D Image-Grounded Generation & Submission Protocol\n\nAll relative paths refer to this task directory. Authorized input assets and their SHA-256 checksums are recorded in `CASE.json`. Keep every file under `inputs/` unmodified.\n\n## 1. Blender Environment & Reproducible Build Script\n\nBuild, animate, and save the scene for **Blender 4.5 LTS**. Both `submission/scene.blend` and `submission/build.py` must run and render cleanly offline without missing external dependencies or network access:\n\n```bash\nblender -b -t 4 --factory-startup --python-exit-code 1 -P submission/build.py\n```\n\n## 2. Required Deliverables\n\nWrite all deliverables into `submission/`:\n\n- `submission/scene.blend`: Editable Blender 4.5 LTS scene containing all decoupled 3D character/prop/environment meshes, rigs/animation curves, dynamic camera, and full timeline (`frames 1–288` at `24 fps`).\n- `submission/output.mp4`: Full video rendered directly from `submission/scene.blend` (`1280 × 720`, constant `24 fps`, `288 frames`, `12.0 s`, H.264).\n- `submission/build.py`: Self-contained Python build script that deterministically constructs `submission/scene.blend`.\n- `submission/scene_manifest.json`: Machine-readable scene binding manifest adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. White-Model Granularity, Untextured Shading & Scene Conservation\n\n- **Granularity & Solid Shading Alignment ([inputs/granularity_reference.png](inputs/granularity_reference.png))**: Model characters as articulated block-figures (spherical head with front visor orientation band, upper/lower torso blocks, two-segment articulated limbs, box hands/boots) and props with true functional 3D silhouettes and open cavities (open-rung twin-rail ladder), shaded exclusively with uniform matte object-level solid `Base Color` materials (zero UV photo textures or image projections).\n- **Full Scene Conservation ([inputs/start.png](inputs/start.png))**: `inputs/granularity_reference.png` specifies geometric abstraction and shading only; reconstruct **all** foreground and background objects from `inputs/start.png` (three firefighters with SCBA gear, open-rung ladder, foreground chainsaw, three parked pickup trucks, fence, and tree line).\n\n## 4. Physical Plausibility, Multi-Actor Coupling & Framing\n\n- **Synchronized Contact & Ground/Obstacle Clearance**: During two-person manipulation, both actors' hands (and shoulders during the shoulder carry) must maintain true closed contact with the rigid ladder without desynchronized floating grips; footsteps must plant firmly on the asphalt without foot-skating; moving props must maintain safe clearance from uninvolved actors and ground obstacles without interpenetration.\n- **Time Limit**: Complete modeling, animation, rendering, and verification within **4 hours (240 minutes; 14,400 seconds)**.\n",
+      "protocol_md_zh": "# 4D 图像驱动生成与提交协议\n\n所有路径均相对于本题目目录，授权输入文件及其 SHA-256 校验和记录于 `CASE.json`，请保持 `inputs/` 下所有输入文件原样不变。\n\n## 1. Blender 版本与离线可复现构建脚本\n\n使用 **Blender 4.5 LTS** 构建、绑定动画并保存场景。交付的 `submission/scene.blend` 与构建脚本 `submission/build.py` 均须支持离线无报错运行与渲染，不依赖任何缺失外部资源或联网下载：\n\n```bash\nblender -b -t 4 --factory-startup --python-exit-code 1 -P submission/build.py\n```\n\n## 2. 标准交付物\n\n所有交付文件统一写入 `submission/` 目录：\n\n- `submission/scene.blend`：包含完整解耦的三维角色/道具/背景环境网格、动画关键帧、动态跟拍相机及完整帧范围（`24 fps` 下第 `1–288` 帧）的可编辑 Blender 4.5 LTS 工程。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 实际完整渲染导出的视频（`1280 × 720`，恒定 `24 fps`，共 `288 帧`，时长 `12.0 s`，H.264 编码）。\n- `submission/build.py`：可独立复现构建该场景的 Blender Python 脚本。\n- `submission/scene_manifest.json`：严格遵循独立规范文档 [SCENE_MANIFEST.md](SCENE_MANIFEST.md) 的场景结构化绑定清单。\n\n## 3. 白模几何粒度、无贴图纯色与全场景要素守恒\n\n- **对齐白模粒度与纯色规范（[inputs/granularity_reference.png](inputs/granularity_reference.png)）**：角色采用可动关节体块人表征（球头配正面眼罩朝向条、上下分体方盒躯干、两段式方柱四肢与独立手靴），交互道具保留真实三维功能镂空结构（双梁逐档镂空长梯）；材质统一采用无 UV 贴图的哑光纯色 `Base Color`（严禁把原图照片投影贴到网格上）。\n- **原图全要素守恒（[inputs/start.png](inputs/start.png)）**：`inputs/granularity_reference.png` 仅标定几何抽象度与纯色着色方式，必须完整重建 `inputs/start.png` 中的全部核心前景与背景物体（三名消防员及背负气瓶、长铝合金梯、前景地面油锯、围栏外三辆皮卡车与林木线背景），严禁偷工减料删减环境物体。\n\n## 4. 物理合理性、双人刚体协同与安全运镜\n\n- **双人同步接触与避障净空**：双人共同抬梯、翻梯与上肩期间，两名队员的手部（及上肩阶段的肩部）必须与同一刚体长梯保持真实同步贴合（严禁一人手部脱离梯身悬空空抓）；迈步落脚须稳踏地面零滑步；移动全过程须与旁侧观察员及地面油锯保持真实避障净空且零网格互穿。\n- **时间限制**：在 **4 小时（240 分钟；14,400 秒）** 内完成建模、动画、渲染与自检交付。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_147_gen_img\",\n  \"original_task_id\": \"4d_109_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"single_frame\",\n  \"modality\": \"text_and_first_frame\",\n  \"title\": \"Cooperative Two-Firefighter Ladder Lift, 90-Degree Rung Roll, Obstacle-Clear Carry, and Shoulder Hoist\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/start.png\",\n      \"role\": \"first_frame\",\n      \"bytes\": 731289,\n      \"sha256\": \"c69aa3c3e4623b31559ad268a390cb352c99ef77baa56e2c68764d4253ac1e31\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 985839,\n      \"sha256\": \"91ff524b80d1da6d478dd337278124786201cd6015a8845e5caddb1c9dcfa0d1\"\n    }\n  ],\n  \"output_specification\": {\n    \"frames\": 288,\n    \"fps\": 24,\n    \"duration_seconds\": 12.0,\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"build_script\": \"submission/build.py\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.2,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"industrial_workshop\",\n    \"spatial_complexity\": \"single_zone\",\n    \"capabilities\": [\n      \"reference_image_grounding\",\n      \"two_actor_rigid_body_coupling\",\n      \"obstacle_clear_bipedal_carry\",\n      \"dynamic_tracking_camera\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 2,\n      \"edit_or_interaction_count\": 4,\n      \"shot_count\": 1,\n      \"duration_seconds\": 12.0,\n      \"frames\": 288,\n      \"deliverable_count\": 4\n    }\n  },\n  \"plausibility_score\": 97\n}\n",
+      "eval_spec": {
+        "task_id": "4d_147_gen_img",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 15.0,
+          "D2": 15.0,
+          "D3": 20.0,
+          "D4": 20.0,
+          "D5": 15.0,
+          "D6": 15.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_granularity_and_scene_conservation",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_entities_decoupled_and_complete",
+                "title": "All 9 required actors, hands, open-rung ladder, foreground chainsaw, background pickup trucks, and asphalt ground present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_handler",
+                    "p01_hands",
+                    "p02_observer",
+                    "p03_partner",
+                    "p03_hands",
+                    "aluminum_ladder",
+                    "foreground_chainsaw",
+                    "background_trucks",
+                    "ground_asphalt"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.65,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_white_model_granularity_and_open_rungs_vlm",
+                "title": "Articulated block-figure anatomy, open-rung twin-rail ladder geometry, and untextured object-solid shading match granularity_reference.png while conserving all start.png props",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "default_window": [
+                    1,
+                    180
+                  ],
+                  "num_frames": 6,
+                  "reference_images": [
+                    "inputs/start.png",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Comparing the rendered scene against inputs/granularity_reference.png and inputs/start.png: (1) Are the three firefighters built as articulated block-figures with front head visor bands, two-part box torsos, SCBA cylinders on P01/P02, and segmented rectangular limbs shaded in untextured matte solid colors (zero UV photo projection)? (2) Is the ladder modeled with two rails and open pass-through gaps between discrete rungs (not a solid plank)? (3) Are the foreground chainsaw and three background pickup trucks present?",
+                  "pass_criteria": "Untextured matte solid-color articulated block-figures matching granularity_reference.png; twin-rail ladder with genuinely open spaces between rungs; foreground chainsaw and three background pickup trucks conserved from start.png; zero photorealistic texture projection."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_first_frame_spatial_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_frame1_edge_ssim",
+                "title": "Frame 1 structural silhouette & camera layout alignment against inputs/start.png (Edge-SSIM)",
+                "source": "code_image",
+                "critical": false,
+                "params": {
+                  "metric": "edge_ssim",
+                  "ref_image": "inputs/start.png",
+                  "frame": 1
+                },
+                "norm": {
+                  "tau_floor": 0.28,
+                  "tau_ceil": 0.58
+                }
+              },
+              {
+                "id": "CP_D2_frame1_pose_and_layout_vlm",
+                "title": "Frame 1 accurately reproduces start.png camera viewpoint, three-firefighter positions/orientations, edge-on tilted ladder, chainsaw, and background trucks",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "frames": [
+                    1,
+                    6
+                  ],
+                  "reference_images": [
+                    "inputs/start.png"
+                  ],
+                  "question": "Does Frame 1 match the spatial composition and actor poses of inputs/start.png: P02 with SCBA tank at left foreground behind the chainsaw on the ground, P01 at center-left facing right holding the raised left end of the tilted edge-on ladder while its far-right tip rests on the ground, P03 standing behind the ladder mid-span facing forward, and the three parked pickup trucks along the back fence?",
+                  "pass_criteria": "Accurate Frame 1 match to inputs/start.png across camera perspective, horizon, P01/P02/P03 positions and facing directions, left-raised/right-grounded edge-on ladder tilt, foreground chainsaw, and background trucks."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_synchronized_contact_clearance_and_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_initial_ladder_ground_pivot",
+                "title": "Right foot of aluminum ladder rests in true physical contact with paved ground during Phase 1 initial lift (zero floating)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "aluminum_ladder",
+                  "entity_b": "ground_asphalt",
+                  "frame_range": [
+                    1,
+                    55
+                  ],
+                  "stride": 6,
+                  "agg": "mean"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D3_p01_hands_ladder_grip",
+                "title": "P01 hands maintain closed physical contact with aluminum ladder across two-person roll, carry, and shoulder hoist",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_hands",
+                  "entity_b": "aluminum_ladder",
+                  "frame_range": [
+                    90,
+                    288
+                  ],
+                  "stride": 8,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.085
+                }
+              },
+              {
+                "id": "CP_D3_p03_hands_synchronized_ladder_grip",
+                "title": "P03 hands maintain synchronized physical contact with moving rigid ladder from mid-span engagement through shoulder hoist (zero detached air-carry)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p03_hands",
+                  "entity_b": "aluminum_ladder",
+                  "event_id": "two_person_lift_and_obstacle_clear_walk",
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.085
+                }
+              },
+              {
+                "id": "CP_D3_shoulder_hoist_off_ground_elevation",
+                "title": "Entire ladder (including right foot) is lifted well clear above asphalt (>=0.85m minimum ground clearance) during final level shoulder hoist",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "aluminum_ladder",
+                  "entity_b": "ground_asphalt",
+                  "frame_range": [
+                    245,
+                    288
+                  ],
+                  "stride": 4,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 1.05
+                }
+              },
+              {
+                "id": "CP_D3_obstacle_clearance_p02_and_ground_non_penetration",
+                "title": "Zero volumetric mesh interpenetration between aluminum ladder and paved ground across all 288 frames (2.5mm normal-inset BVH check)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "entity_a": "aluminum_ladder",
+                  "entity_b": "ground_asphalt",
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    288
+                  ],
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.03
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_cooperative_roll_carry_and_shoulder_hoist_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_p01_grip_shift_and_p03_90deg_roll_vlm",
+                "title": "Phase 1-2 causal sequence: P01 lifts left end and shifts top-rail grip, then P03 steps in to mid-span and both co-rotate ladder ~90 deg so open rungs face camera",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "event_id": "p03_engage_and_90deg_rung_roll",
+                  "clip_pad_frames": 48,
+                  "num_frames": 8,
+                  "question": "Watch the lift and rotation video clip: does P01 first raise the left end of the ladder and shift one hand onto the upper rail while supporting under the lower rail, after which P03 steps forward to grasp the mid-span and both firefighters together roll the ladder ~90 degrees around its long axis so the row of open rungs faces clearly toward the camera?",
+                  "pass_criteria": "P01 raises left end with steady single-rail weight support during grip shift; P03 steps in to grasp mid-span; synchronized ~90-degree axial roll rotates the open rungs to face the camera."
+                }
+              },
+              {
+                "id": "CP_D4_two_person_walk_obstacle_clear_and_shoulder_hoist_vlm",
+                "title": "Phase 3-4 cooperative carry & shoulder hoist: P01 and P03 lift entire ladder off ground, step right clear of P02 and chainsaw, and hoist ladder level onto their shoulders through frame 288",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "event_id": "two_person_level_shoulder_hoist",
+                  "clip_pad_frames": 60,
+                  "num_frames": 8,
+                  "question": "Watch the cooperative carry and finale clip: do P01 and P03 lift the entire ladder (including its right tip) off the asphalt, walk rightward cleanly avoiding any collision with P02 or the foreground chainsaw, and hoist the ladder horizontally onto both of their shoulders in a stable level shoulder carry held through frame 288?",
+                  "pass_criteria": "Full ladder lifts clear off ground; P01 and P03 step rightward in sync with zero collision against P02 or chainsaw; ladder rests horizontally on both P01's and P03's shoulders in a balanced hold at frame 288."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_dynamic_tracking_camera_and_full_ladder_framing",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_tracking_camera_travel_and_frustum",
+                "title": "Camera executes smooth rightward tracking travel (>=0.80m) while keeping all three firefighters and full ladder inside frustum",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_calibrated_and_tracking",
+                  "must_frame_entities": [
+                    "p01_handler",
+                    "p03_partner",
+                    "aluminum_ladder"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.8,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_unobstructed_full_ladder_and_heads_vlm",
+                "title": "Smooth dolly-arc camera motion keeps both ends of the long ladder and all three firefighters' heads cleanly framed without severe clipping or erratic jitter",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "default_window": [
+                    60,
+                    288
+                  ],
+                  "clip_pad_frames": 12,
+                  "num_frames": 8,
+                  "question": "Watch the camera movement across the sequence: after starting from the calibrated initial view, does the camera glide smoothly rightward with a subtle arc pan following the two-person carry while keeping both ends of the ladder and the firefighters' heads inside the frame without jerky jumps?",
+                  "pass_criteria": "Smooth continuous tracking/arc camera movement; both left and right tips of the ladder and actors' heads stay clearly framed; zero sudden camera jumps."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_bipedal_gait_and_heavy_load_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_planted_footsteps_and_coordinated_lifting_vlm",
+                "title": "Natural knee-bend lifting posture, coordinated bipedal stepping without ice-skating foot slip, and natural head/torso tracking by P02",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "default_window": [
+                    40,
+                    288
+                  ],
+                  "clip_pad_frames": 12,
+                  "num_frames": 8,
+                  "question": "Watch all three characters' lower- and upper-body motion: do P01 and P03 bend knees naturally under load and take genuine alternating footsteps on the asphalt (without sliding like rigid statues on ice), while P02 subtly turns head/upper torso to watch without frozen mannequin stiffness or inverted limb joints?",
+                  "pass_criteria": "Authentic alternating foot placement with zero ice-skating translation; natural knee/hip/shoulder flexion during lift and shoulder hoist; subtle natural observer motion on P02."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_entities_decoupled_and_complete": {
+          "title": "9 个核心实体（三名消防员、双人手部、镂空长梯、前景油锯、三辆背景皮卡与沥青地面）完整建模且独立解耦"
+        },
+        "CP_D1_white_model_granularity_and_open_rungs_vlm": {
+          "title": "关节体块人物、双梁逐档镂空长梯与无贴图纯色风格严格对齐 granularity_reference.png，且完整保留原图油锯与背景三辆皮卡",
+          "criteria": "角色为带眼罩朝向条、分体躯干、背负气瓶与分段方柱四肢的无贴图纯色体块人；长梯具备真实双梁与逐档镂空；前景油锯与三辆背景皮卡完整保留，零原图照片贴图投射。"
+        },
+        "CP_D2_frame1_edge_ssim": {
+          "title": "第 1 帧结构边缘与相机布局还原度（相对 inputs/start.png 的 Edge-SSIM）"
+        },
+        "CP_D2_frame1_pose_and_layout_vlm": {
+          "title": "第 1 帧准确还原 start.png 的相机视角、三人站位朝向、侧立斜靠地面长梯、前景油锯与后方皮卡布局",
+          "criteria": "第 1 帧视角、地平线、P01/P02/P03 站位朝向、左端托起/右脚抵地的侧立长梯倾角、前景油锯与后方皮卡与 start.png 准确一致。"
+        },
+        "CP_D3_initial_ladder_ground_pivot": {
+          "title": "起抬阶段（Frames 1–55）长梯右远端梯脚与沥青地面保持真实物理支点贴合（零悬空）"
+        },
+        "CP_D3_p01_hands_ladder_grip": {
+          "title": "双人翻梯、移梯与上肩全程 P01 手部与刚体长梯保持闭合抓握接触"
+        },
+        "CP_D3_p03_hands_synchronized_ladder_grip": {
+          "title": "P03 自上前接应至移梯全程手部与移动中的同一刚体长梯保持同步贴合（防双人不同步隔空假抬）"
+        },
+        "CP_D3_shoulder_hoist_off_ground_elevation": {
+          "title": "收尾双人水平上肩阶段（Frames 245–288）整架长梯（含右梯脚）离地净空高度 >= 0.85m"
+        },
+        "CP_D3_obstacle_clearance_p02_and_ground_non_penetration": {
+          "title": "全片 288 帧长梯对沥青地面零实质体积穿模（2.5mm 法向内缩 BVH 重叠率检测）"
+        },
+        "CP_D4_p01_grip_shift_and_p03_90deg_roll_vlm": {
+          "title": "阶段一至二因果：P01 起抬左端并单梁承重换握上梁 → P03 上前握中段 → 双人同步将长梯轴向翻转约 90° 使镂空横档正对镜头",
+          "criteria": "P01 先抬升左端并平稳完成单手承重换握；P03 迈步上前抓握中段；双人同步将梯身沿长轴翻转约 90°，整排横档与档间镂空正对相机。"
+        },
+        "CP_D4_two_person_walk_obstacle_clear_and_shoulder_hoist_vlm": {
+          "title": "阶段三至四双人协同：双人将整梯完全提离地面、向右步进避开 P02 与地面油锯，并同步水平架上双人同侧肩膀稳持至第 288 帧",
+          "criteria": "整梯完全离地；P01 与 P03 同步向右迈步推进且与 P02 及地面油锯零碰撞；最终梯梁水平架在两人同侧肩上平稳保持至第 288 帧。"
+        },
+        "CP_D5_tracking_camera_travel_and_frustum": {
+          "title": "相机执行平滑连续向右跟拍（三维移动距离 >= 0.80m）且全程将主操梯双人与整架长梯保留在视锥内"
+        },
+        "CP_D5_unobstructed_full_ladder_and_heads_vlm": {
+          "title": "平滑侧移微弧线跟拍全程无跳变抖动，整架长梯左右两端及三名消防员头部完整入画无切边",
+          "criteria": "自首帧标定视角平滑过渡至连续向右跟拍；长梯左右两端点与角色头部全程完整保留在画面内，无跳帧抖动。"
+        },
+        "CP_D6_planted_footsteps_and_coordinated_lifting_vlm": {
+          "title": "双人负重屈膝发力与交替迈步落脚真实自然（零溜冰滑步），旁侧 P02 头部与上身微转目送自然无木偶式僵死",
+          "criteria": "双人交替迈步落脚扎实无溜冰平移；屈膝发力、翻梯与架肩动作协调自然无反关节；P02 具有自然的目送微动。"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
     }
   },
-  "evaluator_source": "#!/usr/bin/env python3\n\"\"\"\nSceneCompass Canonical Parameterized Evaluation Engine (Unified 3D & 4D)\n========================================================================\n- Unified Dimensions:\n    G0 : Deliverable Validity Gate (0-pt multiplicative prerequisite gate)\n    D1 : Spatial Layout & Geometry (3D & 4D)\n    D2 : Instruction & Reference Alignment (3D & 4D)\n    D3 : Physical Plausibility & Contact (3D & 4D)\n    D4 : Causal Interaction (3D optional & 4D)\n    D5 : Camera & Shot Framing (3D optional & 4D)\n    D6 : Motion & Action Naturalness (4D only)\n- Unified 4-Stage Score Aggregation:\n    1) Every Code Probe & Internal-API VLM Probe -> normalized s_i in [0, 1] + critical flag + evidence\n    2) Checklist -> Rubric:  R_r = (1 if all critical CPs > 0 else 0) * mean(s_i for i in r)\n    3) Rubric -> Dimension:  D_k = mean(R_r for r in D_k)\n    4) Dimension -> Total:   S_total = G0 * sum(W_k * D_k)   (where sum(W_k) == 100)\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport base64\nimport io\nimport json\nimport os\nimport re\nimport subprocess\nimport tempfile\nfrom pathlib import Path\nfrom typing import Any\n\nimport cv2\nimport numpy as np\nfrom openai import OpenAI\nfrom PIL import Image\n\nDIMENSION_META = {\n    \"D1\": \"Spatial Layout & Geometry\",\n    \"D2\": \"Instruction & Reference Alignment\",\n    \"D3\": \"Physical Plausibility & Contact\",\n    \"D4\": \"Causal Interaction\",\n    \"D5\": \"Camera & Shot Framing\",\n    \"D6\": \"Motion & Action Naturalness\",\n}\n\n\ndef load_internal_klink_client() -> tuple[OpenAI, str]:\n    \"\"\"Load internal KLink multimodal VLM API credentials on server (zero local heuristics).\"\"\"\n    base_url = os.environ.get(\"KLINK_BASE_URL\", \"http://klink.internal/v1\").strip()\n    api_key = os.environ.get(\"KLINK_API_KEY\", \"\").strip()\n    vlm_model = os.environ.get(\"SCENECOMPASS_VLM_MODEL\", \"gemini-3.8-flash\").strip()\n\n    env_file = Path(\"/m2v_intern/wujiangtao03/.env\")\n    if env_file.is_file() and not api_key:\n        for ln in env_file.read_text(encoding=\"utf-8\").splitlines():\n            m_env = re.match(r'^\\s*(?:export\\s+)?KLINK_API_KEY\\s*=\\s*[\"\\']?([^\"\\'\\s]+)[\"\\']?', ln)\n            if m_env:\n                api_key = m_env.group(1).strip()\n\n    cfg_toml = Path(\"/root/.codex/config.toml\")\n    if cfg_toml.is_file():\n        txt = cfg_toml.read_text(encoding=\"utf-8\")\n        m_url = re.search(r'^\\s*base_url\\s*=\\s*\"([^\"]+)\"', txt, re.M)\n        if m_url:\n            base_url = m_url.group(1).strip()\n        m_key = re.search(r'Bearer\\s+(sk-[A-Za-z0-9._-]+)', txt)\n        if m_key and not api_key:\n            api_key = m_key.group(1).strip()\n    if not api_key:\n        raise RuntimeError(\"Internal KLink API key missing; configure KLINK_API_KEY or /root/.codex/config.toml\")\n    return OpenAI(base_url=base_url, api_key=api_key, timeout=240.0, max_retries=4), vlm_model\n\n\ndef ramp_higher_better(value: float, tau_floor: float, tau_ceil: float) -> float:\n    if tau_ceil <= tau_floor:\n        return 1.0 if value >= tau_ceil else 0.0\n    return float(max(0.0, min(1.0, (value - tau_floor) / (tau_ceil - tau_floor))))\n\n\ndef ramp_lower_better(error: float, eps_tol: float, eps_max: float) -> float:\n    if eps_max <= eps_tol:\n        return 1.0 if error <= eps_tol else 0.0\n    return float(max(0.0, min(1.0, (eps_max - error) / (eps_max - eps_tol))))\n\n\ndef normalize_scene_manifest(raw: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"\n    Canonicalize agent-authored scene_manifest.json before running probes:\n      - Coerces entity bindings (str | list | dict) into {\"object_names\": [str, ...]}\n      - Coerces frame indices to 1-based integers and orders start_frame <= contact_frame <= end_frame\n    \"\"\"\n    if not isinstance(raw, dict):\n        return {}\n    out = dict(raw)\n\n    norm_ents: dict[str, dict[str, list[str]]] = {}\n    raw_ents = raw.get(\"entities\")\n    if isinstance(raw_ents, dict):\n        for eid, spec in raw_ents.items():\n            names: list[str] = []\n            if isinstance(spec, str) and spec.strip():\n                names = [spec.strip()]\n            elif isinstance(spec, list):\n                names = [str(x).strip() for x in spec if str(x).strip()]\n            elif isinstance(spec, dict):\n                if isinstance(spec.get(\"object_names\"), list):\n                    names.extend(str(x).strip() for x in spec[\"object_names\"] if str(x).strip())\n                elif isinstance(spec.get(\"object_names\"), str) and spec[\"object_names\"].strip():\n                    names.append(spec[\"object_names\"].strip())\n                for k in (\"object_name\", \"mesh_object\", \"armature_name\"):\n                    v = spec.get(k)\n                    if isinstance(v, str) and v.strip():\n                        names.append(v.strip())\n            dedup = list(dict.fromkeys(names))\n            norm_ents[str(eid)] = {\"object_names\": dedup}\n    if norm_ents:\n        out[\"entities\"] = norm_ents\n\n    for sec_key in (\"shots\", \"events\"):\n        sec = raw.get(sec_key)\n        if isinstance(sec, dict):\n            norm_sec: dict[str, dict[str, Any]] = {}\n            for k, item in sec.items():\n                if not isinstance(item, dict):\n                    continue\n                d = dict(item)\n                for fk in (\"start_frame\", \"end_frame\", \"contact_frame\"):\n                    if fk in d and d[fk] is not None:\n                        try:\n                            d[fk] = max(1, int(round(float(d[fk]))))\n                        except Exception:\n                            pass\n                if isinstance(d.get(\"start_frame\"), int) and isinstance(d.get(\"end_frame\"), int):\n                    if d[\"start_frame\"] > d[\"end_frame\"]:\n                        d[\"start_frame\"], d[\"end_frame\"] = d[\"end_frame\"], d[\"start_frame\"]\n                    if isinstance(d.get(\"contact_frame\"), int):\n                        d[\"contact_frame\"] = max(d[\"start_frame\"], min(d[\"end_frame\"], d[\"contact_frame\"]))\n                norm_sec[str(k)] = d\n            out[sec_key] = norm_sec\n    return out\n\n\ndef _channel_ssim(ch_a: np.ndarray, ch_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    ga = ch_a.astype(np.float64)\n    gb = ch_b.astype(np.float64)\n    c1, c2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2\n    mu1 = cv2.GaussianBlur(ga, (11, 11), 1.5)\n    mu2 = cv2.GaussianBlur(gb, (11, 11), 1.5)\n    mu1_sq, mu2_sq, mu1_mu2 = mu1 * mu1, mu2 * mu2, mu1 * mu2\n    sigma1_sq = cv2.GaussianBlur(ga * ga, (11, 11), 1.5) - mu1_sq\n    sigma2_sq = cv2.GaussianBlur(gb * gb, (11, 11), 1.5) - mu2_sq\n    sigma12 = cv2.GaussianBlur(ga * gb, (11, 11), 1.5) - mu1_mu2\n    ssim_map = ((2 * mu1_mu2 + c1) * (2 * sigma12 + c2)) / ((mu1_sq + mu2_sq + c1) * (sigma1_sq + sigma2_sq + c2))\n    if mask is not None:\n        m = mask > 0\n        if np.any(m):\n            return float(np.mean(ssim_map[m]))\n    return float(np.mean(ssim_map))\n\n\ndef compute_rgb_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    \"\"\"Mean per-channel Structural Similarity (Wang et al., 2004) across R, G, B with optional ROI mask.\"\"\"\n    if img_a.shape[:2] != img_b.shape[:2]:\n        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)\n    if img_a.ndim == 2 or img_b.ndim == 2:\n        ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY) if img_a.ndim == 3 else img_a\n        gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY) if img_b.ndim == 3 else img_b\n        return _channel_ssim(ga, gb, mask=mask)\n    return float(np.mean([_channel_ssim(img_a[:, :, c], img_b[:, :, c], mask=mask) for c in range(3)]))\n\n\ndef compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    if img_a.shape[:2] != img_b.shape[:2]:\n        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)\n    ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY)\n    gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY)\n    ea = cv2.Sobel(ga, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(ga, cv2.CV_64F, 0, 1, ksize=3) ** 2\n    eb = cv2.Sobel(gb, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(gb, cv2.CV_64F, 0, 1, ksize=3) ** 2\n    ea = np.clip(np.sqrt(ea), 0, 255).astype(np.uint8)\n    eb = np.clip(np.sqrt(eb), 0, 255).astype(np.uint8)\n    return _channel_ssim(ea, eb, mask=mask)\n\n\nBLENDER_PROBE_HARNESS = r'''\nimport bpy, json, sys\nfrom mathutils import Vector\nfrom mathutils.bvhtree import BVHTree\nfrom bpy_extras.object_utils import world_to_camera_view\n\nargv = sys.argv[sys.argv.index(\"--\") + 1:]\ncfg_path, out_path = argv[0], argv[1]\ncfg = json.loads(open(cfg_path, encoding=\"utf-8\").read())\n\nscene = bpy.context.scene\nmanifest = cfg.get(\"manifest\") or {}\nent_map = manifest.get(\"entities\") or {}\nshot_map = manifest.get(\"shots\") or {}\nevt_map = manifest.get(\"events\") or {}\n\ndef resolve_objs(entity_id):\n    spec = ent_map.get(entity_id)\n    names = []\n    if isinstance(spec, str):\n        names = [spec]\n    elif isinstance(spec, list):\n        names = [x for x in spec if isinstance(x, str)]\n    elif isinstance(spec, dict):\n        if isinstance(spec.get(\"object_names\"), list):\n            names.extend(spec[\"object_names\"])\n        for k in (\"object_name\", \"mesh_object\", \"armature_name\"):\n            if isinstance(spec.get(k), str):\n                names.append(spec[k])\n    objs = [bpy.data.objects[n] for n in names if n in bpy.data.objects]\n    other_explicit = set()\n    for other_id, other_spec in ent_map.items():\n        if other_id == entity_id:\n            continue\n        if isinstance(other_spec, dict) and isinstance(other_spec.get(\"object_names\"), list):\n            other_explicit.update(other_spec[\"object_names\"])\n    expanded = []\n    for o in objs:\n        expanded.append(o)\n        if o.type in (\"ARMATURE\", \"EMPTY\"):\n            expanded.extend([\n                ch for ch in o.children_recursive\n                if ch.type == \"MESH\" and ch.name not in other_explicit\n            ])\n    seen, uniq = set(), []\n    for o in expanded:\n        if o.name not in seen:\n            seen.add(o.name)\n            uniq.append(o)\n    return uniq\n\ndef build_world_bvh(objs, dg, inset_m=0.0):\n    verts, polys, sample_pts = [], [], []\n    offset = 0\n    for o in objs:\n        if o.type != \"MESH\" or o.hide_render:\n            continue\n        eo = o.evaluated_get(dg)\n        me = eo.to_mesh()\n        mw = eo.matrix_world\n        nmat = mw.to_3x3().inverted_safe().transposed()\n        local_v = []\n        for v in me.vertices:\n            wv = mw @ v.co\n            if inset_m > 0.0:\n                wn = (nmat @ v.normal).normalized()\n                wv = wv - wn * inset_m\n            verts.append(wv)\n            local_v.append(wv)\n            sample_pts.append(wv)\n        me.calc_loop_triangles()\n        for tri in me.loop_triangles:\n            i0, i1, i2 = tri.vertices[0], tri.vertices[1], tri.vertices[2]\n            polys.append((i0 + offset, i1 + offset, i2 + offset))\n            if len(local_v) < 256:\n                v0, v1, v2 = local_v[i0], local_v[i1], local_v[i2]\n                sample_pts.append((v0 + v1 + v2) / 3.0)\n                sample_pts.append((v0 + v1) * 0.5)\n        offset += len(me.vertices)\n        eo.to_mesh_clear()\n    if not verts or not polys:\n        return None, [], []\n    return BVHTree.FromPolygons(verts, polys), verts, sample_pts\n\ndef min_surface_distance(pts_a, bvh_b, pts_b, bvh_a):\n    if bvh_a.overlap(bvh_b):\n        return 0.0\n    best = 1e9\n    for v in pts_a[::max(1, len(pts_a) // 500)]:\n        _, _, _, dist = bvh_b.find_nearest(v)\n        if dist is not None and dist < best:\n            best = dist\n    for v in pts_b[::max(1, len(pts_b) // 500)]:\n        _, _, _, dist = bvh_a.find_nearest(v)\n        if dist is not None and dist < best:\n            best = dist\n    return best\n\ndef resolve_window(params):\n    if \"frame_range\" in params:\n        return int(params[\"frame_range\"][0]), int(params[\"frame_range\"][1])\n    eid = params.get(\"event_id\")\n    if eid and eid in evt_map:\n        ev = evt_map[eid]\n        sf = int(ev.get(\"start_frame\", scene.frame_start))\n        ef = int(ev.get(\"end_frame\", sf))\n        if params.get(\"use_contact_frame\") and \"contact_frame\" in ev:\n            cf = int(ev[\"contact_frame\"])\n            pad = int(params.get(\"contact_pad_frames\", 2))\n            return max(scene.frame_start, cf - pad), min(scene.frame_end, cf + pad)\n        return sf, ef\n    return scene.frame_start, scene.frame_end\n\nresults = {}\nfor probe in cfg.get(\"blender_probes\", []):\n    pid = probe[\"id\"]\n    ptype = probe[\"probe_type\"]\n    p = probe.get(\"params\") or {}\n    try:\n        if ptype == \"entity_presence_and_bounds\":\n            req_ids = p.get(\"entity_ids\", [])\n            missing, resolved_mesh_sets = [], []\n            for eid in req_ids:\n                objs = [o for o in resolve_objs(eid) if o.type == \"MESH\"]\n                if not objs:\n                    missing.append(eid)\n                else:\n                    resolved_mesh_sets.append((eid, set(o.name for o in objs)))\n            merged_pairs = []\n            for i in range(len(resolved_mesh_sets)):\n                for j in range(i + 1, len(resolved_mesh_sets)):\n                    if resolved_mesh_sets[i][1] == resolved_mesh_sets[j][1]:\n                        merged_pairs.append(f\"{resolved_mesh_sets[i][0]}=={resolved_mesh_sets[j][0]}\")\n            ratio = (len(req_ids) - len(missing)) / max(1, len(req_ids))\n            if merged_pairs:\n                ratio *= 0.5\n            results[pid] = {\n                \"raw_value\": ratio,\n                \"missing\": missing,\n                \"merged_pairs\": merged_pairs,\n                \"evidence\": f\"Resolved {len(req_ids)-len(missing)}/{len(req_ids)} required entities; merged_pairs={merged_pairs}\"\n            }\n\n        elif ptype == \"object_removed_check\":\n            forbidden = [s.lower() for s in p.get(\"forbidden_name_substrings\", [])]\n            remaining = [\n                o.name for o in scene.objects\n                if o.type in (\"MESH\", \"CURVE\") and not o.hide_render and any(sub in o.name.lower() for sub in forbidden)\n            ]\n            results[pid] = {\n                \"raw_value\": 1.0 if not remaining else 0.0,\n                \"remaining\": remaining,\n                \"evidence\": f\"Remaining forbidden visible objects: {remaining}\"\n            }\n\n        elif ptype == \"vessel_fill_and_depletion\":\n            sf = int(p.get(\"start_frame\", scene.frame_start))\n            ef = int(p.get(\"end_frame\", scene.frame_end))\n\n            def eval_fill(vessel_id, liq_id, f_idx):\n                scene.frame_set(f_idx)\n                dg = bpy.context.evaluated_depsgraph_get()\n                _, v_verts, _ = build_world_bvh(resolve_objs(vessel_id), dg)\n                _, l_verts, _ = build_world_bvh(resolve_objs(liq_id), dg)\n                if not v_verts:\n                    return None\n                z0 = min(v.z for v in v_verts)\n                z1 = max(v.z for v in v_verts)\n                hv = max(1e-4, z1 - z0)\n                if not l_verts:\n                    return 0.0\n                zl = max(v.z for v in l_verts)\n                if zl <= z0 + 0.004:\n                    return 0.0\n                return max(0.0, min(1.2, (zl - z0) / hv))\n\n            f1_s = eval_fill(p[\"glass_1\"], p[\"glass_1_liquid\"], sf)\n            f2_s = eval_fill(p[\"glass_2\"], p[\"glass_2_liquid\"], sf)\n            f1_e = eval_fill(p[\"glass_1\"], p[\"glass_1_liquid\"], ef)\n            f2_e = eval_fill(p[\"glass_2\"], p[\"glass_2_liquid\"], ef)\n            fp_s = eval_fill(p[\"source_pitcher\"], p[\"source_liquid\"], sf)\n            fp_e = eval_fill(p[\"source_pitcher\"], p[\"source_liquid\"], ef)\n\n            if None in (f1_s, f2_s, f1_e, f2_e, fp_s, fp_e):\n                results[pid] = {\"raw_value\": 0.0, \"evidence\": \"Missing bound vessel or liquid mesh\"}\n            else:\n                min_f, max_f = float(p.get(\"min_fill\", 0.35)), float(p.get(\"max_fill\", 0.85))\n                max_diff = float(p.get(\"max_level_diff\", 0.12))\n                min_drop = float(p.get(\"min_source_drop_ratio\", 0.30))\n\n                s_empty = 1.0 if (f1_s <= 0.10 and f2_s <= 0.10) else 0.0\n                s_g1 = 1.0 if (min_f <= f1_e <= max_f) else max(0.0, 1.0 - min(abs(f1_e - min_f), abs(f1_e - max_f)) / 0.20)\n                s_g2 = 1.0 if (min_f <= f2_e <= max_f) else max(0.0, 1.0 - min(abs(f2_e - min_f), abs(f2_e - max_f)) / 0.20)\n                diff = abs(f1_e - f2_e)\n                s_sym = 1.0 if diff <= max_diff else max(0.0, 1.0 - (diff - max_diff) / 0.18)\n                drop = (fp_s - fp_e) / max(1e-4, fp_s)\n                s_drop = min(1.0, max(0.0, drop / max(1e-4, min_drop)))\n                val = 0.20 * s_empty + 0.30 * (0.5 * (s_g1 + s_g2)) + 0.20 * s_sym + 0.30 * s_drop\n                results[pid] = {\n                    \"raw_value\": float(val),\n                    \"evidence\": f\"Glass1 {f1_s:.2f}->{f1_e:.2f}, Glass2 {f2_s:.2f}->{f2_e:.2f} (|diff|={diff:.2f}), Pitcher {fp_s:.2f}->{fp_e:.2f} (drop={drop:.1%})\"\n                }\n\n        elif ptype == \"surface_contact_distance\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 1)))\n            mode = p.get(\"agg\", \"min\")\n            dists = []\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                bvh_a, _, pa = build_world_bvh(resolve_objs(p[\"entity_a\"]), dg)\n                bvh_b, _, pb = build_world_bvh(resolve_objs(p[\"entity_b\"]), dg)\n                if bvh_a and bvh_b:\n                    dists.append(min_surface_distance(pa, bvh_b, pb, bvh_a))\n            if not dists:\n                val = 9.99\n            elif mode == \"min\":\n                val = float(min(dists))\n            elif mode == \"p90\":\n                val = float(sorted(dists)[int(0.9 * (len(dists) - 1))])\n            else:\n                val = float(sum(dists) / len(dists))\n            results[pid] = {\n                \"raw_value\": val,\n                \"window\": [sf, ef],\n                \"evidence\": f\"{mode} surface gap({p['entity_a']}, {p['entity_b']}) over frames [{sf},{ef}] = {val*1000:.1f} mm\"\n            }\n\n        elif ptype == \"bvh_interpenetration\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 3)))\n            skin_m = float(p.get(\"contact_skin_m\", 0.0025))\n            ratios = []\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                bvh_a, va, _ = build_world_bvh(resolve_objs(p[\"entity_a\"]), dg, inset_m=skin_m)\n                bvh_b, vb, _ = build_world_bvh(resolve_objs(p[\"entity_b\"]), dg, inset_m=skin_m)\n                if bvh_a and bvh_b:\n                    ov = bvh_a.overlap(bvh_b)\n                    ratios.append(len(ov) / max(1, min(len(va), len(vb))))\n            worst = float(max(ratios)) if ratios else 0.0\n            results[pid] = {\n                \"raw_value\": worst,\n                \"evidence\": f\"Peak normal-inset ({skin_m*1000:.1f}mm) BVH overlap ratio({p['entity_a']}, {p['entity_b']}) over [{sf},{ef}] = {worst:.4f}\"\n            }\n\n        elif ptype == \"camera_shot_and_frustum\":\n            sid = p.get(\"shot_id\")\n            sh = shot_map.get(sid) or {}\n            sf = int(sh.get(\"start_frame\", p.get(\"default_start\", scene.frame_start)))\n            ef = int(sh.get(\"end_frame\", p.get(\"default_end\", scene.frame_end)))\n            cam_name = sh.get(\"camera_object\")\n            cam_obj = bpy.data.objects.get(cam_name) if cam_name else None\n            stride = max(1, int(p.get(\"stride\", 4)))\n            target_ids = p.get(\"must_frame_entities\", [])\n            margin = float(p.get(\"ndc_margin\", 0.02))\n\n            in_frame_hits, total_checks = 0, 0\n            cam_positions = []\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                active_cam = cam_obj or scene.camera\n                if not active_cam or active_cam.type != \"CAMERA\":\n                    continue\n                cam_positions.append(active_cam.evaluated_get(dg).matrix_world.translation.copy())\n                for tid in target_ids:\n                    _, verts, _ = build_world_bvh(resolve_objs(tid), dg)\n                    if not verts:\n                        total_checks += 1\n                        continue\n                    center = sum(verts, Vector((0, 0, 0))) / len(verts)\n                    top_pt = max(verts, key=lambda v: v.z)\n                    ndc_c = world_to_camera_view(scene, active_cam, center)\n                    ndc_t = world_to_camera_view(scene, active_cam, top_pt)\n                    ok_c = (margin <= ndc_c.x <= 1.0 - margin) and (margin <= ndc_c.y <= 1.0 - margin) and (ndc_c.z > 0)\n                    ok_t = (0.0 <= ndc_t.x <= 1.0) and (margin <= ndc_t.y <= 1.0 - margin) and (ndc_t.z > 0)\n                    in_frame_hits += int(ok_c and ok_t)\n                    total_checks += 1\n            travel_m = sum((cam_positions[i] - cam_positions[i-1]).length for i in range(1, len(cam_positions)))\n            vis_rate = in_frame_hits / max(1, total_checks)\n            min_travel = float(p.get(\"min_camera_travel_m\", 0.0))\n            travel_factor = 1.0 if min_travel <= 0 else min(1.0, travel_m / min_travel)\n            results[pid] = {\n                \"raw_value\": vis_rate * travel_factor,\n                \"vis_rate\": vis_rate,\n                \"camera_travel_m\": travel_m,\n                \"evidence\": f\"Shot {sid} [{sf},{ef}] cam={cam_name or (scene.camera.name if scene.camera else None)}: framing_rate={vis_rate:.2%}, cam_travel={travel_m:.2f}m (req>={min_travel:.2f}m)\"\n            }\n    except Exception as exc:\n        results[pid] = {\"raw_value\": 0.0, \"error\": str(exc), \"evidence\": f\"Probe error: {exc}\"}\n\nopen(out_path, \"w\", encoding=\"utf-8\").write(json.dumps(results, indent=2, ensure_ascii=False))\n'''\n\n\ndef extract_mp4_clip_data_url(video_path: Path, start_frame: int, end_frame: int, pad_frames: int = 24) -> tuple[str, int, int]:\n    \"\"\"Slice an H.264 MP4 clip covering [start_frame - pad_frames, end_frame + pad_frames] for direct VLM video inspection.\"\"\"\n    cap = cv2.VideoCapture(str(video_path))\n    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0\n    total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))\n    cap.release()\n\n    sf = max(1, start_frame - pad_frames)\n    ef = min(total_f, end_frame + pad_frames)\n    t_start = max(0.0, (sf - 1) / fps)\n    duration = max(0.5, (ef - sf + 1) / fps)\n\n    with tempfile.NamedTemporaryFile(suffix=\".mp4\", delete=False) as tmp:\n        clip_path = Path(tmp.name)\n    try:\n        subprocess.run(\n            [\n                \"ffmpeg\", \"-y\", \"-ss\", f\"{t_start:.3f}\", \"-i\", str(video_path),\n                \"-t\", f\"{duration:.3f}\", \"-vf\", \"scale='min(960,iw)':-2\",\n                \"-c:v\", \"libx264\", \"-pix_fmt\", \"yuv420p\", \"-crf\", \"24\", \"-an\",\n                str(clip_path),\n            ],\n            check=True,\n            stdout=subprocess.DEVNULL,\n            stderr=subprocess.DEVNULL,\n        )\n        b64 = base64.b64encode(clip_path.read_bytes()).decode(\"ascii\")\n        return f\"data:video/mp4;base64,{b64}\", sf, ef\n    finally:\n        clip_path.unlink(missing_ok=True)\n\n\ndef build_timestamped_mosaic(video_path: Path, frame_indices: list[int], title: str) -> str:\n    \"\"\"Extract exact native frames with burned-in Frame # / timestamp labels as frame-accurate evidence anchors.\"\"\"\n    cap = cv2.VideoCapture(str(video_path))\n    total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))\n    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0\n    w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 1280\n    h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 720\n\n    cols = min(4, max(1, len(frame_indices)))\n    rows = (len(frame_indices) + cols - 1) // cols\n    tw = 420\n    th = int(round(tw * h / max(1, w)))\n    canvas = np.zeros((rows * th + 32, cols * tw, 3), dtype=np.uint8)\n    canvas[:] = (22, 22, 26)\n    cv2.putText(canvas, title[:96], (10, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 225, 255), 1, cv2.LINE_AA)\n\n    for idx, f_num in enumerate(frame_indices):\n        f0 = max(0, min(total_f - 1, f_num - 1))\n        cap.set(cv2.CAP_PROP_POS_FRAMES, f0)\n        ok, frame = cap.read()\n        tile = cv2.resize(frame, (tw, th)) if (ok and frame is not None) else np.zeros((th, tw, 3), dtype=np.uint8)\n        cv2.rectangle(tile, (0, 0), (210, 24), (12, 12, 16), -1)\n        cv2.putText(tile, f\"Frame {f0+1} ({f0/fps:.2f}s)\", (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 235, 130), 1, cv2.LINE_AA)\n        r, c = divmod(idx, cols)\n        canvas[32 + r * th : 32 + (r + 1) * th, c * tw : (c + 1) * tw] = tile\n    cap.release()\n\n    pil_im = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))\n    buf = io.BytesIO()\n    pil_im.save(buf, format=\"JPEG\", quality=86)\n    return \"data:image/jpeg;base64,\" + base64.b64encode(buf.getvalue()).decode(\"ascii\")\n\n\ndef run_vlm_checkpoint(\n    client: OpenAI,\n    vlm_model: str,\n    cp_spec: dict[str, Any],\n    video_path: Path | None,\n    task_dir: Path,\n    manifest: dict[str, Any],\n) -> dict[str, Any]:\n    \"\"\"Query internal KLink VLM API at temperature=0 using continuous MP4 video clip + timestamped frame anchors.\"\"\"\n    p = cp_spec.get(\"params\") or {}\n    evt_map = manifest.get(\"events\") or {}\n    if \"frames\" in p:\n        frames = [int(x) for x in p[\"frames\"]]\n        sf, ef = min(frames), max(frames)\n    elif p.get(\"event_id\") in evt_map:\n        ev = evt_map[p[\"event_id\"]]\n        sf, ef = int(ev.get(\"start_frame\", 1)), int(ev.get(\"end_frame\", 60))\n        n_samples = int(p.get(\"num_frames\", 8))\n        frames = [int(round(sf + i * (ef - sf) / max(1, n_samples - 1))) for i in range(n_samples)]\n    else:\n        sf, ef = int(p.get(\"default_window\", [1, 120])[0]), int(p.get(\"default_window\", [1, 120])[1])\n        n_samples = int(p.get(\"num_frames\", 8))\n        frames = [int(round(sf + i * (ef - sf) / max(1, n_samples - 1))) for i in range(n_samples)]\n\n    base_content: list[dict[str, Any]] = []\n    for ref_rel in p.get(\"reference_images\", []):\n        rfp = task_dir / ref_rel\n        if rfp.is_file():\n            im = Image.open(rfp).convert(\"RGB\")\n            im.thumbnail((1024, 1024))\n            buf = io.BytesIO()\n            im.save(buf, format=\"JPEG\", quality=85)\n            b64 = base64.b64encode(buf.getvalue()).decode(\"ascii\")\n            base_content.append({\"type\": \"text\", \"text\": f\"Reference image `{ref_rel}`:\"})\n            base_content.append({\"type\": \"image_url\", \"image_url\": {\"url\": f\"data:image/jpeg;base64,{b64}\"}})\n\n    if \"ref_video\" in p:\n        ref_vp = task_dir / p[\"ref_video\"]\n        if ref_vp.is_file():\n            ref_mosaic = build_timestamped_mosaic(ref_vp, frames, f\"Baseline Reference `{p['ref_video']}` · Frames {frames[0]}..{frames[-1]}\")\n            base_content.append({\"type\": \"text\", \"text\": f\"Baseline scene reference `{p['ref_video']}` over frames {frames}:\"})\n            base_content.append({\"type\": \"image_url\", \"image_url\": {\"url\": ref_mosaic}})\n\n    video_part: list[dict[str, Any]] = []\n    mosaic_part: list[dict[str, Any]] = []\n    if video_path and video_path.is_file():\n        pad_f = int(p.get(\"clip_pad_frames\", 24))\n        clip_url, clip_sf, clip_ef = extract_mp4_clip_data_url(video_path, sf, ef, pad_frames=pad_f)\n        video_part = [\n            {\"type\": \"text\", \"text\": f\"Candidate rendered video clip (`submission/output.mp4`, Frames {clip_sf}..{clip_ef}):\"},\n            {\"type\": \"image_url\", \"image_url\": {\"url\": clip_url}},\n        ]\n        mosaic_url = build_timestamped_mosaic(video_path, frames, f\"{cp_spec['id']} · Frames {frames[0]}..{frames[-1]}\")\n        mosaic_part = [\n            {\"type\": \"text\", \"text\": f\"Timestamped frame-index anchor strip ({frames}):\"},\n            {\"type\": \"image_url\", \"image_url\": {\"url\": mosaic_url}},\n        ]\n\n    sys_prompt = (\n        \"You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. \"\n        \"Watch the rendered video clip (and inspect the timestamped frame-anchor strip & reference assets) to evaluate ONLY the binary checkpoint below. \"\n        \"Return strict JSON: {\\\"passed\\\": true|false, \\\"checked_frames\\\": \\\"Frame X..Y\\\", \\\"evidence\\\": \\\"...\\\"}.\"\n    )\n    user_q = (\n        f\"Checkpoint ID: {cp_spec['id']}\\n\"\n        f\"Question: {p['question']}\\n\"\n        f\"Pass Criteria (ALL must hold): {p['pass_criteria']}\\n\"\n        f\"Fail Triggers: {p.get('fail_triggers', 'Missing action, interpenetration, floating, or wrong causal order.')}\"\n    )\n\n    try:\n        resp = client.chat.completions.create(\n            model=vlm_model,\n            temperature=0.0,\n            response_format={\"type\": \"json_object\"},\n            messages=[\n                {\"role\": \"system\", \"content\": sys_prompt},\n                {\"role\": \"user\", \"content\": base_content + video_part + mosaic_part + [{\"type\": \"text\", \"text\": user_q}]},\n            ],\n        )\n    except Exception:\n        resp = client.chat.completions.create(\n            model=vlm_model,\n            temperature=0.0,\n            response_format={\"type\": \"json_object\"},\n            messages=[\n                {\"role\": \"system\", \"content\": sys_prompt},\n                {\"role\": \"user\", \"content\": base_content + mosaic_part + [{\"type\": \"text\", \"text\": user_q}]},\n            ],\n        )\n\n    parsed = json.loads(resp.choices[0].message.content)\n    passed = bool(parsed.get(\"passed\", False))\n    ev = f\"[{parsed.get('checked_frames', '')}] {parsed.get('evidence', '')}\".strip()\n    return {\n        \"score\": 1.0 if passed else 0.0,\n        \"passed\": passed,\n        \"evidence\": ev,\n    }\n\n\ndef aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, dict[str, Any]], g0_passed: bool) -> dict[str, Any]:\n    \"\"\"Unified 4-stage score aggregator shared identically across 3D_Track and 4D_Track.\"\"\"\n    weights: dict[str, float] = eval_spec[\"dimension_weights\"]\n    assert abs(sum(weights.values()) - 100.0) < 1e-5, f\"Dimension weights must sum to 100, got {sum(weights.values())}\"\n\n    dim_records = []\n    checkpoint_rows = []\n    total_score = 0.0\n\n    for dim_id, w_k in weights.items():\n        if w_k <= 0:\n            continue\n        rubrics = [r for r in eval_spec[\"rubrics\"] if r[\"dimension\"] == dim_id]\n        rubric_scores = []\n        for rub in rubrics:\n            cps = rub[\"checkpoints\"]\n            crit_ok = True\n            s_vals = []\n            for cp in cps:\n                out = cp_outcomes[cp[\"id\"]]\n                s_i = float(out[\"score\"])\n                if cp.get(\"critical\", False) and s_i <= 0.0:\n                    crit_ok = False\n                s_vals.append(s_i)\n                checkpoint_rows.append({\n                    \"id\": cp[\"id\"],\n                    \"dimension\": dim_id,\n                    \"rubric_id\": rub[\"id\"],\n                    \"item\": f\"[{dim_id}] {cp['title']}\",\n                    \"probe_source\": cp[\"source\"],\n                    \"score\": round(s_i, 3),\n                    \"passed\": s_i >= 0.5,\n                    \"evidence\": out.get(\"evidence\", \"\"),\n                })\n            r_score = (sum(s_vals) / max(1, len(s_vals))) if crit_ok else 0.0\n            rubric_scores.append(r_score)\n\n        d_k = (sum(rubric_scores) / max(1, len(rubric_scores))) if rubrics else 0.0\n        weighted_pts = (1.0 if g0_passed else 0.0) * w_k * d_k\n        total_score += weighted_pts\n        dim_records.append({\n            \"id\": dim_id,\n            \"name\": f\"{dim_id} · {DIMENSION_META[dim_id]}\",\n            \"normalized\": round(d_k, 4),\n            \"score\": round(weighted_pts, 2),\n            \"max_score\": w_k,\n        })\n\n    return {\n        \"g0_passed\": g0_passed,\n        \"total_score\": round(total_score, 2),\n        \"dimensions\": dim_records,\n        \"checkpoints\": checkpoint_rows,\n    }\n\n\ndef evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Path, model_label: str) -> dict[str, Any]:\n    eval_spec = json.loads(eval_spec_path.read_text(encoding=\"utf-8\"))\n    manifest_path = submission_dir / \"scene_manifest.json\"\n    blend_path = submission_dir / \"scene.blend\"\n    video_path = submission_dir / \"output.mp4\"\n\n    # Stage 0: G0 Deliverable Validity Gate\n    g0_reasons = []\n    if not blend_path.is_file():\n        g0_reasons.append(\"Missing submission/scene.blend\")\n    if not manifest_path.is_file():\n        g0_reasons.append(\"Missing submission/scene_manifest.json\")\n    if eval_spec.get(\"require_video\", True):\n        if not video_path.is_file():\n            g0_reasons.append(\"Missing submission/output.mp4\")\n        else:\n            cap_chk = cv2.VideoCapture(str(video_path))\n            fc = int(cap_chk.get(cv2.CAP_PROP_FRAME_COUNT))\n            vw = int(cap_chk.get(cv2.CAP_PROP_FRAME_WIDTH))\n            vh = int(cap_chk.get(cv2.CAP_PROP_FRAME_HEIGHT))\n            cap_chk.release()\n            if fc <= 0 or vw <= 0 or vh <= 0:\n                g0_reasons.append(\"Unreadable or empty submission/output.mp4\")\n\n    manifest: dict[str, Any] = {}\n    if manifest_path.is_file():\n        try:\n            manifest = normalize_scene_manifest(json.loads(manifest_path.read_text(encoding=\"utf-8\")))\n        except Exception as exc:\n            g0_reasons.append(f\"Invalid JSON in submission/scene_manifest.json: {exc}\")\n    for req_key in eval_spec.get(\"required_manifest_top_keys\", [\"entities\"]):\n        if req_key not in manifest:\n            g0_reasons.append(f\"scene_manifest.json missing required top key '{req_key}'\")\n\n    blender_probes, vlm_probes, image_probes = [], [], []\n    for rub in eval_spec[\"rubrics\"]:\n        for cp in rub[\"checkpoints\"]:\n            if cp[\"source\"] == \"code_blender\":\n                blender_probes.append(cp)\n            elif cp[\"source\"] == \"code_image\":\n                image_probes.append(cp)\n            elif cp[\"source\"] == \"vlm_api\":\n                vlm_probes.append(cp)\n\n    cp_outcomes: dict[str, dict[str, Any]] = {}\n\n    # 1) Run headless Blender deterministic geometric/physical probes\n    if blend_path.is_file() and blender_probes:\n        with tempfile.TemporaryDirectory() as td:\n            td_p = Path(td)\n            cfg_f = td_p / \"probe_cfg.json\"\n            out_f = td_p / \"probe_out.json\"\n            script_f = td_p / \"run_probes.py\"\n            cfg_f.write_text(json.dumps({\"manifest\": manifest, \"blender_probes\": blender_probes}), encoding=\"utf-8\")\n            script_f.write_text(BLENDER_PROBE_HARNESS, encoding=\"utf-8\")\n            proc = subprocess.run(\n                [\"blender\", \"-b\", str(blend_path), \"--python\", str(script_f), \"--\", str(cfg_f), str(out_f)],\n                capture_output=True,\n                text=True,\n            )\n            if proc.returncode != 0 or not out_f.is_file():\n                g0_reasons.append(\"Blender failed to open or evaluate submission/scene.blend\")\n                raw_b = {}\n            else:\n                raw_b = json.loads(out_f.read_text(encoding=\"utf-8\"))\n        for cp in blender_probes:\n            ro = raw_b.get(cp[\"id\"], {\"raw_value\": 0.0, \"evidence\": \"Not evaluated\"})\n            rv = float(ro.get(\"raw_value\", 0.0))\n            norm = cp.get(\"norm\") or {\"kind\": \"identity\"}\n            if norm[\"kind\"] == \"higher_better\":\n                s = ramp_higher_better(rv, norm[\"tau_floor\"], norm[\"tau_ceil\"])\n            elif norm[\"kind\"] == \"lower_better\":\n                s = ramp_lower_better(rv, norm[\"eps_tol\"], norm[\"eps_max\"])\n            else:\n                s = max(0.0, min(1.0, rv))\n            cp_outcomes[cp[\"id\"]] = {\"score\": s, \"evidence\": ro.get(\"evidence\", f\"raw={rv:.4f}\")}\n    else:\n        for cp in blender_probes:\n            cp_outcomes[cp[\"id\"]] = {\"score\": 0.0, \"evidence\": \"scene.blend missing\"}\n\n    g0_passed = len(g0_reasons) == 0\n\n    # 2) Run deterministic visual similarity probes (RGB-SSIM / Edge-SSIM on unedited / boundary frames)\n    for cp in image_probes:\n        p = cp.get(\"params\") or {}\n        mode = p.get(\"metric\", \"rgb_ssim\")\n        ref_video = task_dir / p[\"ref_video\"] if \"ref_video\" in p else None\n        score_vals = []\n        if ref_video and ref_video.is_file() and video_path.is_file():\n            cap_r = cv2.VideoCapture(str(ref_video))\n            cap_c = cv2.VideoCapture(str(video_path))\n            for f_num in p.get(\"frames\", [1]):\n                cap_r.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))\n                cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))\n                ok1, im_r = cap_r.read()\n                ok2, im_c = cap_c.read()\n                if ok1 and ok2:\n                    mask = None\n                    if \"roi_xywh_norm\" in p:\n                        h, w = im_r.shape[:2]\n                        rx, ry, rw, rh = p[\"roi_xywh_norm\"]\n                        mask = np.zeros((h, w), dtype=np.uint8)\n                        mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255\n                    v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == \"edge_ssim\" else compute_rgb_ssim(im_r, im_c, mask=mask)\n                    score_vals.append(v)\n            cap_r.release()\n            cap_c.release()\n        raw_sim = float(np.mean(score_vals)) if score_vals else 0.0\n        norm = cp.get(\"norm\") or {\"tau_floor\": 0.55, \"tau_ceil\": 0.92}\n        s = ramp_higher_better(raw_sim, norm[\"tau_floor\"], norm[\"tau_ceil\"])\n        ev = f\"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})\"\n        cp_outcomes[cp[\"id\"]] = {\"score\": s, \"evidence\": ev}\n\n    # 3) Run Internal KLink API VLM probes (continuous MP4 video clip + timestamped frame anchors)\n    if vlm_probes and g0_passed:\n        client, vlm_model = load_internal_klink_client()\n        for cp in vlm_probes:\n            cp_outcomes[cp[\"id\"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest)\n    else:\n        for cp in vlm_probes:\n            cp_outcomes[cp[\"id\"]] = {\"score\": 0.0, \"evidence\": \"Skipped due to G0 gate failure\"}\n\n    agg = aggregate_unified_scores(eval_spec, cp_outcomes, g0_passed=g0_passed)\n    agg[\"model_name\"] = model_label\n    agg[\"g0_reasons\"] = g0_reasons\n    agg[\"takeaway\"] = (\n        f\"G0 Validity Gate {'PASSED' if g0_passed else 'FAILED (' + '; '.join(g0_reasons) + ')'}; \"\n        f\"unified Checklist -> Rubric score = {agg['total_score']} / 100.\"\n    )\n    return agg\n\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--task-dir\", type=Path, required=True)\n    ap.add_argument(\"--submission-dir\", type=Path, required=True)\n    ap.add_argument(\"--eval-spec\", type=Path, required=True)\n    ap.add_argument(\"--model-label\", default=\"Codex · gpt-6.2-sol (max)\")\n    ap.add_argument(\"--output-json\", type=Path, required=True)\n    args = ap.parse_args()\n\n    res = evaluate_submission(args.task_dir, args.submission_dir, args.eval_spec, args.model_label)\n    args.output_json.parent.mkdir(parents=True, exist_ok=True)\n    args.output_json.write_text(json.dumps(res, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\")\n    print(f\"[EVAL_DONE] {args.task_dir.name} -> {res['total_score']} / 100 ({args.output_json})\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+  "evaluator_source": "#!/usr/bin/env python3\n\"\"\"\nSceneCompass Canonical Parameterized Evaluation Engine (Unified 3D & 4D)\n========================================================================\n- Unified Dimensions:\n    G0 : Deliverable Validity Gate (0-pt multiplicative prerequisite gate)\n    D1 : Spatial Layout & Geometry (3D & 4D)\n    D2 : Instruction & Reference Alignment (3D & 4D)\n    D3 : Physical Plausibility & Contact (3D & 4D)\n    D4 : Causal Interaction (3D optional & 4D)\n    D5 : Camera & Shot Framing (3D optional & 4D)\n    D6 : Motion & Action Naturalness (4D only)\n- Unified 4-Stage Score Aggregation:\n    1) Every Code Probe & Internal-API VLM Probe -> normalized s_i in [0, 1] + critical flag + evidence\n    2) Checklist -> Rubric:  R_r = (1 if all critical CPs > 0 else 0) * mean(s_i for i in r)\n    3) Rubric -> Dimension:  D_k = mean(R_r for r in D_k)\n    4) Dimension -> Total:   S_total = G0 * sum(W_k * D_k)   (where sum(W_k) == 100)\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport base64\nimport io\nimport json\nimport os\nimport re\nimport subprocess\nimport tempfile\nfrom pathlib import Path\nfrom typing import Any\n\nimport cv2\nimport numpy as np\nfrom openai import OpenAI\nfrom PIL import Image\n\nDIMENSION_META = {\n    \"D1\": \"Spatial Layout & Geometry\",\n    \"D2\": \"Instruction & Reference Alignment\",\n    \"D3\": \"Physical Plausibility & Contact\",\n    \"D4\": \"Causal Interaction\",\n    \"D5\": \"Camera & Shot Framing\",\n    \"D6\": \"Motion & Action Naturalness\",\n}\n\n\ndef load_internal_klink_client() -> tuple[OpenAI, str]:\n    \"\"\"Load internal KLink multimodal VLM API credentials on server (zero local heuristics).\"\"\"\n    base_url = os.environ.get(\"KLINK_BASE_URL\", \"http://klink.internal/v1\").strip()\n    api_key = os.environ.get(\"KLINK_API_KEY\", \"\").strip()\n    vlm_model = os.environ.get(\"SCENECOMPASS_VLM_MODEL\", \"gemini-3.8-flash\").strip()\n\n    env_file = Path(\"/m2v_intern/wujiangtao03/.env\")\n    if env_file.is_file() and not api_key:\n        for ln in env_file.read_text(encoding=\"utf-8\").splitlines():\n            m_env = re.match(r'^\\s*(?:export\\s+)?KLINK_API_KEY\\s*=\\s*[\"\\']?([^\"\\'\\s]+)[\"\\']?', ln)\n            if m_env:\n                api_key = m_env.group(1).strip()\n\n    cfg_toml = Path(\"/root/.codex/config.toml\")\n    if cfg_toml.is_file():\n        txt = cfg_toml.read_text(encoding=\"utf-8\")\n        m_url = re.search(r'^\\s*base_url\\s*=\\s*\"([^\"]+)\"', txt, re.M)\n        if m_url:\n            base_url = m_url.group(1).strip()\n        m_key = re.search(r'Bearer\\s+(sk-[A-Za-z0-9._-]+)', txt)\n        if m_key and not api_key:\n            api_key = m_key.group(1).strip()\n    if not api_key:\n        raise RuntimeError(\"Internal KLink API key missing; configure KLINK_API_KEY or /root/.codex/config.toml\")\n    return OpenAI(base_url=base_url, api_key=api_key, timeout=240.0, max_retries=4), vlm_model\n\n\ndef ramp_higher_better(value: float, tau_floor: float, tau_ceil: float) -> float:\n    if tau_ceil <= tau_floor:\n        return 1.0 if value >= tau_ceil else 0.0\n    return float(max(0.0, min(1.0, (value - tau_floor) / (tau_ceil - tau_floor))))\n\n\ndef ramp_lower_better(error: float, eps_tol: float, eps_max: float) -> float:\n    if eps_max <= eps_tol:\n        return 1.0 if error <= eps_tol else 0.0\n    return float(max(0.0, min(1.0, (eps_max - error) / (eps_max - eps_tol))))\n\n\ndef normalize_scene_manifest(raw: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"\n    Canonicalize agent-authored scene_manifest.json before running probes:\n      - Coerces entity bindings (str | list | dict) into {\"object_names\": [str, ...]}\n      - Coerces frame indices to 1-based integers and orders start_frame <= contact_frame <= end_frame\n    \"\"\"\n    if not isinstance(raw, dict):\n        return {}\n    out = dict(raw)\n\n    norm_ents: dict[str, dict[str, list[str]]] = {}\n    raw_ents = raw.get(\"entities\")\n    if isinstance(raw_ents, dict):\n        for eid, spec in raw_ents.items():\n            names: list[str] = []\n            if isinstance(spec, str) and spec.strip():\n                names = [spec.strip()]\n            elif isinstance(spec, list):\n                names = [str(x).strip() for x in spec if str(x).strip()]\n            elif isinstance(spec, dict):\n                if isinstance(spec.get(\"object_names\"), list):\n                    names.extend(str(x).strip() for x in spec[\"object_names\"] if str(x).strip())\n                elif isinstance(spec.get(\"object_names\"), str) and spec[\"object_names\"].strip():\n                    names.append(spec[\"object_names\"].strip())\n                for k in (\"object_name\", \"mesh_object\", \"armature_name\"):\n                    v = spec.get(k)\n                    if isinstance(v, str) and v.strip():\n                        names.append(v.strip())\n            dedup = list(dict.fromkeys(names))\n            norm_ents[str(eid)] = {\"object_names\": dedup}\n    if norm_ents:\n        out[\"entities\"] = norm_ents\n\n    for sec_key in (\"shots\", \"events\"):\n        sec = raw.get(sec_key)\n        if isinstance(sec, dict):\n            norm_sec: dict[str, dict[str, Any]] = {}\n            for k, item in sec.items():\n                if not isinstance(item, dict):\n                    continue\n                d = dict(item)\n                for fk in (\"start_frame\", \"end_frame\", \"contact_frame\"):\n                    if fk in d and d[fk] is not None:\n                        try:\n                            d[fk] = max(1, int(round(float(d[fk]))))\n                        except Exception:\n                            pass\n                if isinstance(d.get(\"start_frame\"), int) and isinstance(d.get(\"end_frame\"), int):\n                    if d[\"start_frame\"] > d[\"end_frame\"]:\n                        d[\"start_frame\"], d[\"end_frame\"] = d[\"end_frame\"], d[\"start_frame\"]\n                    if isinstance(d.get(\"contact_frame\"), int):\n                        d[\"contact_frame\"] = max(d[\"start_frame\"], min(d[\"end_frame\"], d[\"contact_frame\"]))\n                norm_sec[str(k)] = d\n            out[sec_key] = norm_sec\n    return out\n\n\ndef _channel_ssim(ch_a: np.ndarray, ch_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    ga = ch_a.astype(np.float64)\n    gb = ch_b.astype(np.float64)\n    c1, c2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2\n    mu1 = cv2.GaussianBlur(ga, (11, 11), 1.5)\n    mu2 = cv2.GaussianBlur(gb, (11, 11), 1.5)\n    mu1_sq, mu2_sq, mu1_mu2 = mu1 * mu1, mu2 * mu2, mu1 * mu2\n    sigma1_sq = cv2.GaussianBlur(ga * ga, (11, 11), 1.5) - mu1_sq\n    sigma2_sq = cv2.GaussianBlur(gb * gb, (11, 11), 1.5) - mu2_sq\n    sigma12 = cv2.GaussianBlur(ga * gb, (11, 11), 1.5) - mu1_mu2\n    ssim_map = ((2 * mu1_mu2 + c1) * (2 * sigma12 + c2)) / ((mu1_sq + mu2_sq + c1) * (sigma1_sq + sigma2_sq + c2))\n    if mask is not None:\n        m = mask > 0\n        if np.any(m):\n            return float(np.mean(ssim_map[m]))\n    return float(np.mean(ssim_map))\n\n\ndef compute_rgb_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    \"\"\"Mean per-channel Structural Similarity (Wang et al., 2004) across R, G, B with optional ROI mask.\"\"\"\n    if img_a.shape[:2] != img_b.shape[:2]:\n        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)\n    if img_a.ndim == 2 or img_b.ndim == 2:\n        ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY) if img_a.ndim == 3 else img_a\n        gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY) if img_b.ndim == 3 else img_b\n        return _channel_ssim(ga, gb, mask=mask)\n    return float(np.mean([_channel_ssim(img_a[:, :, c], img_b[:, :, c], mask=mask) for c in range(3)]))\n\n\ndef compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    if img_a.shape[:2] != img_b.shape[:2]:\n        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)\n    ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY)\n    gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY)\n    ea = cv2.Sobel(ga, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(ga, cv2.CV_64F, 0, 1, ksize=3) ** 2\n    eb = cv2.Sobel(gb, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(gb, cv2.CV_64F, 0, 1, ksize=3) ** 2\n    ea = np.clip(np.sqrt(ea), 0, 255).astype(np.uint8)\n    eb = np.clip(np.sqrt(eb), 0, 255).astype(np.uint8)\n    return _channel_ssim(ea, eb, mask=mask)\n\n\nBLENDER_PROBE_HARNESS = r'''\nimport bpy, json, sys\nfrom mathutils import Vector\nfrom mathutils.bvhtree import BVHTree\nfrom bpy_extras.object_utils import world_to_camera_view\n\nargv = sys.argv[sys.argv.index(\"--\") + 1:]\ncfg_path, out_path = argv[0], argv[1]\ncfg = json.loads(open(cfg_path, encoding=\"utf-8\").read())\n\nscene = bpy.context.scene\nmanifest = cfg.get(\"manifest\") or {}\nent_map = manifest.get(\"entities\") or {}\nshot_map = manifest.get(\"shots\") or {}\nevt_map = manifest.get(\"events\") or {}\n\ndef resolve_objs(entity_id):\n    spec = ent_map.get(entity_id)\n    names = []\n    if isinstance(spec, str):\n        names = [spec]\n    elif isinstance(spec, list):\n        names = [x for x in spec if isinstance(x, str)]\n    elif isinstance(spec, dict):\n        if isinstance(spec.get(\"object_names\"), list):\n            names.extend(spec[\"object_names\"])\n        for k in (\"object_name\", \"mesh_object\", \"armature_name\"):\n            if isinstance(spec.get(k), str):\n                names.append(spec[k])\n    objs = [bpy.data.objects[n] for n in names if n in bpy.data.objects]\n    other_explicit = set()\n    for other_id, other_spec in ent_map.items():\n        if other_id == entity_id:\n            continue\n        if isinstance(other_spec, dict) and isinstance(other_spec.get(\"object_names\"), list):\n            other_explicit.update(other_spec[\"object_names\"])\n    expanded = []\n    for o in objs:\n        expanded.append(o)\n        if o.type in (\"ARMATURE\", \"EMPTY\"):\n            expanded.extend([\n                ch for ch in o.children_recursive\n                if ch.type == \"MESH\" and ch.name not in other_explicit\n            ])\n    seen, uniq = set(), []\n    for o in expanded:\n        if o.name not in seen:\n            seen.add(o.name)\n            uniq.append(o)\n    return uniq\n\ndef build_world_bvh(objs, dg, inset_m=0.0):\n    verts, polys, sample_pts = [], [], []\n    offset = 0\n    for o in objs:\n        if o.type != \"MESH\" or o.hide_render:\n            continue\n        eo = o.evaluated_get(dg)\n        me = eo.to_mesh()\n        mw = eo.matrix_world\n        nmat = mw.to_3x3().inverted_safe().transposed()\n        local_v = []\n        for v in me.vertices:\n            wv = mw @ v.co\n            if inset_m > 0.0:\n                wn = (nmat @ v.normal).normalized()\n                wv = wv - wn * inset_m\n            verts.append(wv)\n            local_v.append(wv)\n            sample_pts.append(wv)\n        me.calc_loop_triangles()\n        for tri in me.loop_triangles:\n            i0, i1, i2 = tri.vertices[0], tri.vertices[1], tri.vertices[2]\n            polys.append((i0 + offset, i1 + offset, i2 + offset))\n            if len(local_v) < 256:\n                v0, v1, v2 = local_v[i0], local_v[i1], local_v[i2]\n                sample_pts.append((v0 + v1 + v2) / 3.0)\n                sample_pts.append((v0 + v1) * 0.5)\n        offset += len(me.vertices)\n        eo.to_mesh_clear()\n    if not verts or not polys:\n        return None, [], []\n    return BVHTree.FromPolygons(verts, polys), verts, sample_pts\n\ndef min_surface_distance(pts_a, bvh_b, pts_b, bvh_a):\n    if bvh_a.overlap(bvh_b):\n        return 0.0\n    best = 1e9\n    for v in pts_a[::max(1, len(pts_a) // 500)]:\n        _, _, _, dist = bvh_b.find_nearest(v)\n        if dist is not None and dist < best:\n            best = dist\n    for v in pts_b[::max(1, len(pts_b) // 500)]:\n        _, _, _, dist = bvh_a.find_nearest(v)\n        if dist is not None and dist < best:\n            best = dist\n    return best\n\ndef resolve_window(params):\n    if \"frame_range\" in params:\n        return int(params[\"frame_range\"][0]), int(params[\"frame_range\"][1])\n    eid = params.get(\"event_id\")\n    if eid and eid in evt_map:\n        ev = evt_map[eid]\n        sf = int(ev.get(\"start_frame\", scene.frame_start))\n        ef = int(ev.get(\"end_frame\", sf))\n        if params.get(\"use_contact_frame\") and \"contact_frame\" in ev:\n            cf = int(ev[\"contact_frame\"])\n            pad = int(params.get(\"contact_pad_frames\", 2))\n            return max(scene.frame_start, cf - pad), min(scene.frame_end, cf + pad)\n        return sf, ef\n    return scene.frame_start, scene.frame_end\n\nresults = {}\nfor probe in cfg.get(\"blender_probes\", []):\n    pid = probe[\"id\"]\n    ptype = probe[\"probe_type\"]\n    p = probe.get(\"params\") or {}\n    try:\n        if ptype == \"entity_presence_and_bounds\":\n            req_ids = p.get(\"entity_ids\", [])\n            missing, resolved_mesh_sets = [], []\n            for eid in req_ids:\n                objs = [o for o in resolve_objs(eid) if o.type == \"MESH\"]\n                if not objs:\n                    missing.append(eid)\n                else:\n                    resolved_mesh_sets.append((eid, set(o.name for o in objs)))\n            merged_pairs = []\n            for i in range(len(resolved_mesh_sets)):\n                for j in range(i + 1, len(resolved_mesh_sets)):\n                    if resolved_mesh_sets[i][1] == resolved_mesh_sets[j][1]:\n                        merged_pairs.append(f\"{resolved_mesh_sets[i][0]}=={resolved_mesh_sets[j][0]}\")\n            ratio = (len(req_ids) - len(missing)) / max(1, len(req_ids))\n            if merged_pairs:\n                ratio *= 0.5\n            results[pid] = {\n                \"raw_value\": ratio,\n                \"missing\": missing,\n                \"merged_pairs\": merged_pairs,\n                \"evidence\": f\"Resolved {len(req_ids)-len(missing)}/{len(req_ids)} required entities; merged_pairs={merged_pairs}\"\n            }\n\n        elif ptype == \"object_removed_check\":\n            forbidden = [s.lower() for s in p.get(\"forbidden_name_substrings\", [])]\n            remaining = [\n                o.name for o in scene.objects\n                if o.type in (\"MESH\", \"CURVE\") and not o.hide_render and any(sub in o.name.lower() for sub in forbidden)\n            ]\n            results[pid] = {\n                \"raw_value\": 1.0 if not remaining else 0.0,\n                \"remaining\": remaining,\n                \"evidence\": f\"Remaining forbidden visible objects: {remaining}\"\n            }\n\n        elif ptype == \"vessel_fill_and_depletion\":\n            sf = int(p.get(\"start_frame\", scene.frame_start))\n            ef = int(p.get(\"end_frame\", scene.frame_end))\n\n            def eval_fill(vessel_id, liq_id, f_idx):\n                scene.frame_set(f_idx)\n                dg = bpy.context.evaluated_depsgraph_get()\n                _, v_verts, _ = build_world_bvh(resolve_objs(vessel_id), dg)\n                _, l_verts, _ = build_world_bvh(resolve_objs(liq_id), dg)\n                if not v_verts:\n                    return None\n                z0 = min(v.z for v in v_verts)\n                z1 = max(v.z for v in v_verts)\n                hv = max(1e-4, z1 - z0)\n                if not l_verts:\n                    return 0.0\n                zl = max(v.z for v in l_verts)\n                if zl <= z0 + 0.004:\n                    return 0.0\n                return max(0.0, min(1.2, (zl - z0) / hv))\n\n            f1_s = eval_fill(p[\"glass_1\"], p[\"glass_1_liquid\"], sf)\n            f2_s = eval_fill(p[\"glass_2\"], p[\"glass_2_liquid\"], sf)\n            f1_e = eval_fill(p[\"glass_1\"], p[\"glass_1_liquid\"], ef)\n            f2_e = eval_fill(p[\"glass_2\"], p[\"glass_2_liquid\"], ef)\n            fp_s = eval_fill(p[\"source_pitcher\"], p[\"source_liquid\"], sf)\n            fp_e = eval_fill(p[\"source_pitcher\"], p[\"source_liquid\"], ef)\n\n            if None in (f1_s, f2_s, f1_e, f2_e, fp_s, fp_e):\n                results[pid] = {\"raw_value\": 0.0, \"evidence\": \"Missing bound vessel or liquid mesh\"}\n            else:\n                min_f, max_f = float(p.get(\"min_fill\", 0.35)), float(p.get(\"max_fill\", 0.85))\n                max_diff = float(p.get(\"max_level_diff\", 0.12))\n                min_drop = float(p.get(\"min_source_drop_ratio\", 0.30))\n\n                s_empty = 1.0 if (f1_s <= 0.10 and f2_s <= 0.10) else 0.0\n                s_g1 = 1.0 if (min_f <= f1_e <= max_f) else max(0.0, 1.0 - min(abs(f1_e - min_f), abs(f1_e - max_f)) / 0.20)\n                s_g2 = 1.0 if (min_f <= f2_e <= max_f) else max(0.0, 1.0 - min(abs(f2_e - min_f), abs(f2_e - max_f)) / 0.20)\n                diff = abs(f1_e - f2_e)\n                s_sym = 1.0 if diff <= max_diff else max(0.0, 1.0 - (diff - max_diff) / 0.18)\n                drop = (fp_s - fp_e) / max(1e-4, fp_s)\n                s_drop = min(1.0, max(0.0, drop / max(1e-4, min_drop)))\n                val = 0.20 * s_empty + 0.30 * (0.5 * (s_g1 + s_g2)) + 0.20 * s_sym + 0.30 * s_drop\n                results[pid] = {\n                    \"raw_value\": float(val),\n                    \"evidence\": f\"Glass1 {f1_s:.2f}->{f1_e:.2f}, Glass2 {f2_s:.2f}->{f2_e:.2f} (|diff|={diff:.2f}), Pitcher {fp_s:.2f}->{fp_e:.2f} (drop={drop:.1%})\"\n                }\n\n        elif ptype == \"surface_contact_distance\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 1)))\n            mode = p.get(\"agg\", \"min\")\n            dists = []\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                bvh_a, _, pa = build_world_bvh(resolve_objs(p[\"entity_a\"]), dg)\n                bvh_b, _, pb = build_world_bvh(resolve_objs(p[\"entity_b\"]), dg)\n                if bvh_a and bvh_b:\n                    dists.append(min_surface_distance(pa, bvh_b, pb, bvh_a))\n            if not dists:\n                val = 9.99\n            elif mode == \"min\":\n                val = float(min(dists))\n            elif mode == \"p90\":\n                val = float(sorted(dists)[int(0.9 * (len(dists) - 1))])\n            else:\n                val = float(sum(dists) / len(dists))\n            results[pid] = {\n                \"raw_value\": val,\n                \"window\": [sf, ef],\n                \"evidence\": f\"{mode} surface gap({p['entity_a']}, {p['entity_b']}) over frames [{sf},{ef}] = {val*1000:.1f} mm\"\n            }\n\n        elif ptype == \"bvh_interpenetration\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 3)))\n            skin_m = float(p.get(\"contact_skin_m\", 0.0025))\n            ratios = []\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                bvh_a, va, _ = build_world_bvh(resolve_objs(p[\"entity_a\"]), dg, inset_m=skin_m)\n                bvh_b, vb, _ = build_world_bvh(resolve_objs(p[\"entity_b\"]), dg, inset_m=skin_m)\n                if bvh_a and bvh_b:\n                    ov = bvh_a.overlap(bvh_b)\n                    ratios.append(len(ov) / max(1, min(len(va), len(vb))))\n            worst = float(max(ratios)) if ratios else 0.0\n            results[pid] = {\n                \"raw_value\": worst,\n                \"evidence\": f\"Peak normal-inset ({skin_m*1000:.1f}mm) BVH overlap ratio({p['entity_a']}, {p['entity_b']}) over [{sf},{ef}] = {worst:.4f}\"\n            }\n\n        elif ptype == \"camera_shot_and_frustum\":\n            sid = p.get(\"shot_id\")\n            sh = shot_map.get(sid) or {}\n            sf = int(sh.get(\"start_frame\", p.get(\"default_start\", scene.frame_start)))\n            ef = int(sh.get(\"end_frame\", p.get(\"default_end\", scene.frame_end)))\n            cam_name = sh.get(\"camera_object\")\n            cam_obj = bpy.data.objects.get(cam_name) if cam_name else None\n            stride = max(1, int(p.get(\"stride\", 4)))\n            target_ids = p.get(\"must_frame_entities\", [])\n            margin = float(p.get(\"ndc_margin\", 0.02))\n\n            in_frame_hits, total_checks = 0, 0\n            cam_positions = []\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                active_cam = cam_obj or scene.camera\n                if not active_cam or active_cam.type != \"CAMERA\":\n                    continue\n                cam_positions.append(active_cam.evaluated_get(dg).matrix_world.translation.copy())\n                for tid in target_ids:\n                    _, verts, _ = build_world_bvh(resolve_objs(tid), dg)\n                    if not verts:\n                        total_checks += 1\n                        continue\n                    center = sum(verts, Vector((0, 0, 0))) / len(verts)\n                    top_pt = max(verts, key=lambda v: v.z)\n                    ndc_c = world_to_camera_view(scene, active_cam, center)\n                    ndc_t = world_to_camera_view(scene, active_cam, top_pt)\n                    ok_c = (margin <= ndc_c.x <= 1.0 - margin) and (margin <= ndc_c.y <= 1.0 - margin) and (ndc_c.z > 0)\n                    ok_t = (0.0 <= ndc_t.x <= 1.0) and (margin <= ndc_t.y <= 1.0 - margin) and (ndc_t.z > 0)\n                    in_frame_hits += int(ok_c and ok_t)\n                    total_checks += 1\n            travel_m = sum((cam_positions[i] - cam_positions[i-1]).length for i in range(1, len(cam_positions)))\n            vis_rate = in_frame_hits / max(1, total_checks)\n            min_travel = float(p.get(\"min_camera_travel_m\", 0.0))\n            travel_factor = 1.0 if min_travel <= 0 else min(1.0, travel_m / min_travel)\n            results[pid] = {\n                \"raw_value\": vis_rate * travel_factor,\n                \"vis_rate\": vis_rate,\n                \"camera_travel_m\": travel_m,\n                \"evidence\": f\"Shot {sid} [{sf},{ef}] cam={cam_name or (scene.camera.name if scene.camera else None)}: framing_rate={vis_rate:.2%}, cam_travel={travel_m:.2f}m (req>={min_travel:.2f}m)\"\n            }\n    except Exception as exc:\n        results[pid] = {\"raw_value\": 0.0, \"error\": str(exc), \"evidence\": f\"Probe error: {exc}\"}\n\nopen(out_path, \"w\", encoding=\"utf-8\").write(json.dumps(results, indent=2, ensure_ascii=False))\n'''\n\n\ndef extract_mp4_clip_data_url(video_path: Path, start_frame: int, end_frame: int, pad_frames: int = 24) -> tuple[str, int, int]:\n    \"\"\"Slice an H.264 MP4 clip covering [start_frame - pad_frames, end_frame + pad_frames] for direct VLM video inspection.\"\"\"\n    cap = cv2.VideoCapture(str(video_path))\n    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0\n    total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))\n    cap.release()\n\n    sf = max(1, start_frame - pad_frames)\n    ef = min(total_f, end_frame + pad_frames)\n    t_start = max(0.0, (sf - 1) / fps)\n    duration = max(0.5, (ef - sf + 1) / fps)\n\n    with tempfile.NamedTemporaryFile(suffix=\".mp4\", delete=False) as tmp:\n        clip_path = Path(tmp.name)\n    try:\n        subprocess.run(\n            [\n                \"ffmpeg\", \"-y\", \"-ss\", f\"{t_start:.3f}\", \"-i\", str(video_path),\n                \"-t\", f\"{duration:.3f}\", \"-vf\", \"scale='min(960,iw)':-2\",\n                \"-c:v\", \"libx264\", \"-pix_fmt\", \"yuv420p\", \"-crf\", \"24\", \"-an\",\n                str(clip_path),\n            ],\n            check=True,\n            stdout=subprocess.DEVNULL,\n            stderr=subprocess.DEVNULL,\n        )\n        b64 = base64.b64encode(clip_path.read_bytes()).decode(\"ascii\")\n        return f\"data:video/mp4;base64,{b64}\", sf, ef\n    finally:\n        clip_path.unlink(missing_ok=True)\n\n\ndef build_timestamped_mosaic(video_path: Path, frame_indices: list[int], title: str) -> str:\n    \"\"\"Extract exact native frames with burned-in Frame # / timestamp labels as frame-accurate evidence anchors.\"\"\"\n    cap = cv2.VideoCapture(str(video_path))\n    total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))\n    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0\n    w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 1280\n    h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 720\n\n    cols = min(4, max(1, len(frame_indices)))\n    rows = (len(frame_indices) + cols - 1) // cols\n    tw = 420\n    th = int(round(tw * h / max(1, w)))\n    canvas = np.zeros((rows * th + 32, cols * tw, 3), dtype=np.uint8)\n    canvas[:] = (22, 22, 26)\n    cv2.putText(canvas, title[:96], (10, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 225, 255), 1, cv2.LINE_AA)\n\n    for idx, f_num in enumerate(frame_indices):\n        f0 = max(0, min(total_f - 1, f_num - 1))\n        cap.set(cv2.CAP_PROP_POS_FRAMES, f0)\n        ok, frame = cap.read()\n        tile = cv2.resize(frame, (tw, th)) if (ok and frame is not None) else np.zeros((th, tw, 3), dtype=np.uint8)\n        cv2.rectangle(tile, (0, 0), (210, 24), (12, 12, 16), -1)\n        cv2.putText(tile, f\"Frame {f0+1} ({f0/fps:.2f}s)\", (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 235, 130), 1, cv2.LINE_AA)\n        r, c = divmod(idx, cols)\n        canvas[32 + r * th : 32 + (r + 1) * th, c * tw : (c + 1) * tw] = tile\n    cap.release()\n\n    pil_im = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))\n    buf = io.BytesIO()\n    pil_im.save(buf, format=\"JPEG\", quality=86)\n    return \"data:image/jpeg;base64,\" + base64.b64encode(buf.getvalue()).decode(\"ascii\")\n\n\ndef run_vlm_checkpoint(\n    client: OpenAI,\n    vlm_model: str,\n    cp_spec: dict[str, Any],\n    video_path: Path | None,\n    task_dir: Path,\n    manifest: dict[str, Any],\n) -> dict[str, Any]:\n    \"\"\"Query internal KLink VLM API at temperature=0 using continuous MP4 video clip + timestamped frame anchors.\"\"\"\n    p = cp_spec.get(\"params\") or {}\n    evt_map = manifest.get(\"events\") or {}\n    if \"frames\" in p:\n        frames = [int(x) for x in p[\"frames\"]]\n        sf, ef = min(frames), max(frames)\n    elif p.get(\"event_id\") in evt_map:\n        ev = evt_map[p[\"event_id\"]]\n        sf, ef = int(ev.get(\"start_frame\", 1)), int(ev.get(\"end_frame\", 60))\n        n_samples = int(p.get(\"num_frames\", 8))\n        frames = [int(round(sf + i * (ef - sf) / max(1, n_samples - 1))) for i in range(n_samples)]\n    else:\n        sf, ef = int(p.get(\"default_window\", [1, 120])[0]), int(p.get(\"default_window\", [1, 120])[1])\n        n_samples = int(p.get(\"num_frames\", 8))\n        frames = [int(round(sf + i * (ef - sf) / max(1, n_samples - 1))) for i in range(n_samples)]\n\n    base_content: list[dict[str, Any]] = []\n    for ref_rel in p.get(\"reference_images\", []):\n        rfp = task_dir / ref_rel\n        if rfp.is_file():\n            im = Image.open(rfp).convert(\"RGB\")\n            im.thumbnail((1024, 1024))\n            buf = io.BytesIO()\n            im.save(buf, format=\"JPEG\", quality=85)\n            b64 = base64.b64encode(buf.getvalue()).decode(\"ascii\")\n            base_content.append({\"type\": \"text\", \"text\": f\"Reference image `{ref_rel}`:\"})\n            base_content.append({\"type\": \"image_url\", \"image_url\": {\"url\": f\"data:image/jpeg;base64,{b64}\"}})\n\n    if \"ref_video\" in p:\n        ref_vp = task_dir / p[\"ref_video\"]\n        if ref_vp.is_file():\n            ref_mosaic = build_timestamped_mosaic(ref_vp, frames, f\"Baseline Reference `{p['ref_video']}` · Frames {frames[0]}..{frames[-1]}\")\n            base_content.append({\"type\": \"text\", \"text\": f\"Baseline scene reference `{p['ref_video']}` over frames {frames}:\"})\n            base_content.append({\"type\": \"image_url\", \"image_url\": {\"url\": ref_mosaic}})\n\n    video_part: list[dict[str, Any]] = []\n    mosaic_part: list[dict[str, Any]] = []\n    if video_path and video_path.is_file():\n        pad_f = int(p.get(\"clip_pad_frames\", 24))\n        clip_url, clip_sf, clip_ef = extract_mp4_clip_data_url(video_path, sf, ef, pad_frames=pad_f)\n        video_part = [\n            {\"type\": \"text\", \"text\": f\"Candidate rendered video clip (`submission/output.mp4`, Frames {clip_sf}..{clip_ef}):\"},\n            {\"type\": \"image_url\", \"image_url\": {\"url\": clip_url}},\n        ]\n        mosaic_url = build_timestamped_mosaic(video_path, frames, f\"{cp_spec['id']} · Frames {frames[0]}..{frames[-1]}\")\n        mosaic_part = [\n            {\"type\": \"text\", \"text\": f\"Timestamped frame-index anchor strip ({frames}):\"},\n            {\"type\": \"image_url\", \"image_url\": {\"url\": mosaic_url}},\n        ]\n\n    sys_prompt = (\n        \"You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. \"\n        \"Watch the rendered video clip (and inspect the timestamped frame-anchor strip & reference assets) to evaluate ONLY the binary checkpoint below. \"\n        \"Return strict JSON: {\\\"passed\\\": true|false, \\\"checked_frames\\\": \\\"Frame X..Y\\\", \\\"evidence\\\": \\\"...\\\"}.\"\n    )\n    user_q = (\n        f\"Checkpoint ID: {cp_spec['id']}\\n\"\n        f\"Question: {p['question']}\\n\"\n        f\"Pass Criteria (ALL must hold): {p['pass_criteria']}\\n\"\n        f\"Fail Triggers: {p.get('fail_triggers', 'Missing action, interpenetration, floating, or wrong causal order.')}\"\n    )\n\n    try:\n        resp = client.chat.completions.create(\n            model=vlm_model,\n            temperature=0.0,\n            response_format={\"type\": \"json_object\"},\n            messages=[\n                {\"role\": \"system\", \"content\": sys_prompt},\n                {\"role\": \"user\", \"content\": base_content + video_part + mosaic_part + [{\"type\": \"text\", \"text\": user_q}]},\n            ],\n        )\n    except Exception:\n        resp = client.chat.completions.create(\n            model=vlm_model,\n            temperature=0.0,\n            response_format={\"type\": \"json_object\"},\n            messages=[\n                {\"role\": \"system\", \"content\": sys_prompt},\n                {\"role\": \"user\", \"content\": base_content + mosaic_part + [{\"type\": \"text\", \"text\": user_q}]},\n            ],\n        )\n\n    parsed = json.loads(resp.choices[0].message.content)\n    passed = bool(parsed.get(\"passed\", False))\n    ev = f\"[{parsed.get('checked_frames', '')}] {parsed.get('evidence', '')}\".strip()\n    return {\n        \"score\": 1.0 if passed else 0.0,\n        \"passed\": passed,\n        \"evidence\": ev,\n    }\n\n\ndef aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, dict[str, Any]], g0_passed: bool) -> dict[str, Any]:\n    \"\"\"Unified 4-stage score aggregator shared identically across 3D_Track and 4D_Track.\"\"\"\n    weights: dict[str, float] = eval_spec[\"dimension_weights\"]\n    assert abs(sum(weights.values()) - 100.0) < 1e-5, f\"Dimension weights must sum to 100, got {sum(weights.values())}\"\n\n    dim_records = []\n    checkpoint_rows = []\n    total_score = 0.0\n\n    for dim_id, w_k in weights.items():\n        if w_k <= 0:\n            continue\n        rubrics = [r for r in eval_spec[\"rubrics\"] if r[\"dimension\"] == dim_id]\n        rubric_scores = []\n        for rub in rubrics:\n            cps = rub[\"checkpoints\"]\n            crit_ok = True\n            s_vals = []\n            for cp in cps:\n                out = cp_outcomes[cp[\"id\"]]\n                s_i = float(out[\"score\"])\n                if cp.get(\"critical\", False) and s_i <= 0.0:\n                    crit_ok = False\n                s_vals.append(s_i)\n                checkpoint_rows.append({\n                    \"id\": cp[\"id\"],\n                    \"dimension\": dim_id,\n                    \"rubric_id\": rub[\"id\"],\n                    \"item\": f\"[{dim_id}] {cp['title']}\",\n                    \"probe_source\": cp[\"source\"],\n                    \"score\": round(s_i, 3),\n                    \"passed\": s_i >= 0.5,\n                    \"evidence\": out.get(\"evidence\", \"\"),\n                })\n            r_score = (sum(s_vals) / max(1, len(s_vals))) if crit_ok else 0.0\n            rubric_scores.append(r_score)\n\n        d_k = (sum(rubric_scores) / max(1, len(rubric_scores))) if rubrics else 0.0\n        weighted_pts = (1.0 if g0_passed else 0.0) * w_k * d_k\n        total_score += weighted_pts\n        dim_records.append({\n            \"id\": dim_id,\n            \"name\": f\"{dim_id} · {DIMENSION_META[dim_id]}\",\n            \"normalized\": round(d_k, 4),\n            \"score\": round(weighted_pts, 2),\n            \"max_score\": w_k,\n        })\n\n    return {\n        \"g0_passed\": g0_passed,\n        \"total_score\": round(total_score, 2),\n        \"dimensions\": dim_records,\n        \"checkpoints\": checkpoint_rows,\n    }\n\n\ndef evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Path, model_label: str) -> dict[str, Any]:\n    eval_spec = json.loads(eval_spec_path.read_text(encoding=\"utf-8\"))\n    manifest_path = submission_dir / \"scene_manifest.json\"\n    blend_path = submission_dir / \"scene.blend\"\n    video_path = submission_dir / \"output.mp4\"\n\n    # Stage 0: G0 Deliverable Validity Gate\n    g0_reasons = []\n    if not blend_path.is_file():\n        g0_reasons.append(\"Missing submission/scene.blend\")\n    if not manifest_path.is_file():\n        g0_reasons.append(\"Missing submission/scene_manifest.json\")\n    if eval_spec.get(\"require_video\", True):\n        if not video_path.is_file():\n            g0_reasons.append(\"Missing submission/output.mp4\")\n        else:\n            cap_chk = cv2.VideoCapture(str(video_path))\n            fc = int(cap_chk.get(cv2.CAP_PROP_FRAME_COUNT))\n            vw = int(cap_chk.get(cv2.CAP_PROP_FRAME_WIDTH))\n            vh = int(cap_chk.get(cv2.CAP_PROP_FRAME_HEIGHT))\n            cap_chk.release()\n            if fc <= 0 or vw <= 0 or vh <= 0:\n                g0_reasons.append(\"Unreadable or empty submission/output.mp4\")\n\n    manifest: dict[str, Any] = {}\n    if manifest_path.is_file():\n        try:\n            manifest = normalize_scene_manifest(json.loads(manifest_path.read_text(encoding=\"utf-8\")))\n        except Exception as exc:\n            g0_reasons.append(f\"Invalid JSON in submission/scene_manifest.json: {exc}\")\n    for req_key in eval_spec.get(\"required_manifest_top_keys\", [\"entities\"]):\n        if req_key not in manifest:\n            g0_reasons.append(f\"scene_manifest.json missing required top key '{req_key}'\")\n\n    blender_probes, vlm_probes, image_probes = [], [], []\n    for rub in eval_spec[\"rubrics\"]:\n        for cp in rub[\"checkpoints\"]:\n            if cp[\"source\"] == \"code_blender\":\n                blender_probes.append(cp)\n            elif cp[\"source\"] == \"code_image\":\n                image_probes.append(cp)\n            elif cp[\"source\"] == \"vlm_api\":\n                vlm_probes.append(cp)\n\n    cp_outcomes: dict[str, dict[str, Any]] = {}\n\n    # 1) Run headless Blender deterministic geometric/physical probes\n    if blend_path.is_file() and blender_probes:\n        with tempfile.TemporaryDirectory() as td:\n            td_p = Path(td)\n            cfg_f = td_p / \"probe_cfg.json\"\n            out_f = td_p / \"probe_out.json\"\n            script_f = td_p / \"run_probes.py\"\n            cfg_f.write_text(json.dumps({\"manifest\": manifest, \"blender_probes\": blender_probes}), encoding=\"utf-8\")\n            script_f.write_text(BLENDER_PROBE_HARNESS, encoding=\"utf-8\")\n            proc = subprocess.run(\n                [\"blender\", \"-b\", str(blend_path), \"--python\", str(script_f), \"--\", str(cfg_f), str(out_f)],\n                capture_output=True,\n                text=True,\n            )\n            if proc.returncode != 0 or not out_f.is_file():\n                g0_reasons.append(\"Blender failed to open or evaluate submission/scene.blend\")\n                raw_b = {}\n            else:\n                raw_b = json.loads(out_f.read_text(encoding=\"utf-8\"))\n        for cp in blender_probes:\n            ro = raw_b.get(cp[\"id\"], {\"raw_value\": 0.0, \"evidence\": \"Not evaluated\"})\n            rv = float(ro.get(\"raw_value\", 0.0))\n            norm = cp.get(\"norm\") or {\"kind\": \"identity\"}\n            if norm[\"kind\"] == \"higher_better\":\n                s = ramp_higher_better(rv, norm[\"tau_floor\"], norm[\"tau_ceil\"])\n            elif norm[\"kind\"] == \"lower_better\":\n                s = ramp_lower_better(rv, norm[\"eps_tol\"], norm[\"eps_max\"])\n            else:\n                s = max(0.0, min(1.0, rv))\n            cp_outcomes[cp[\"id\"]] = {\"score\": s, \"evidence\": ro.get(\"evidence\", f\"raw={rv:.4f}\")}\n    else:\n        for cp in blender_probes:\n            cp_outcomes[cp[\"id\"]] = {\"score\": 0.0, \"evidence\": \"scene.blend missing\"}\n\n    g0_passed = len(g0_reasons) == 0\n\n    # 2) Run deterministic visual similarity probes (RGB-SSIM / Edge-SSIM on unedited / boundary frames)\n    for cp in image_probes:\n        p = cp.get(\"params\") or {}\n        mode = p.get(\"metric\", \"rgb_ssim\")\n        ref_video = task_dir / p[\"ref_video\"] if \"ref_video\" in p else None\n        ref_image = task_dir / p[\"ref_image\"] if \"ref_image\" in p else None\n        score_vals = []\n        if ref_image and ref_image.is_file() and video_path.is_file():\n            im_r = cv2.imread(str(ref_image))\n            cap_c = cv2.VideoCapture(str(video_path))\n            target_frame = int(p.get(\"frame\", 1))\n            cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, target_frame - 1))\n            ok2, im_c = cap_c.read()\n            cap_c.release()\n            if im_r is not None and ok2 and im_c is not None:\n                v = compute_edge_ssim(im_r, im_c) if mode == \"edge_ssim\" else compute_rgb_ssim(im_r, im_c)\n                score_vals.append(v)\n        elif ref_video and ref_video.is_file() and video_path.is_file():\n            cap_r = cv2.VideoCapture(str(ref_video))\n            cap_c = cv2.VideoCapture(str(video_path))\n            for f_num in p.get(\"frames\", [1]):\n                cap_r.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))\n                cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))\n                ok1, im_r = cap_r.read()\n                ok2, im_c = cap_c.read()\n                if ok1 and ok2:\n                    mask = None\n                    if \"roi_xywh_norm\" in p:\n                        h, w = im_r.shape[:2]\n                        rx, ry, rw, rh = p[\"roi_xywh_norm\"]\n                        mask = np.zeros((h, w), dtype=np.uint8)\n                        mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255\n                    v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == \"edge_ssim\" else compute_rgb_ssim(im_r, im_c, mask=mask)\n                    score_vals.append(v)\n            cap_r.release()\n            cap_c.release()\n        raw_sim = float(np.mean(score_vals)) if score_vals else 0.0\n        norm = cp.get(\"norm\") or {\"tau_floor\": 0.55, \"tau_ceil\": 0.92}\n        s = ramp_higher_better(raw_sim, norm[\"tau_floor\"], norm[\"tau_ceil\"])\n        ev = f\"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})\"\n        cp_outcomes[cp[\"id\"]] = {\"score\": s, \"evidence\": ev}\n\n    # 3) Run Internal KLink API VLM probes (continuous MP4 video clip + timestamped frame anchors)\n    if vlm_probes and g0_passed:\n        client, vlm_model = load_internal_klink_client()\n        for cp in vlm_probes:\n            cp_outcomes[cp[\"id\"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest)\n    else:\n        for cp in vlm_probes:\n            cp_outcomes[cp[\"id\"]] = {\"score\": 0.0, \"evidence\": \"Skipped due to G0 gate failure\"}\n\n    agg = aggregate_unified_scores(eval_spec, cp_outcomes, g0_passed=g0_passed)\n    agg[\"model_name\"] = model_label\n    agg[\"g0_reasons\"] = g0_reasons\n    agg[\"takeaway\"] = (\n        f\"G0 Validity Gate {'PASSED' if g0_passed else 'FAILED (' + '; '.join(g0_reasons) + ')'}; \"\n        f\"unified Checklist -> Rubric score = {agg['total_score']} / 100.\"\n    )\n    return agg\n\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--task-dir\", type=Path, required=True)\n    ap.add_argument(\"--submission-dir\", type=Path, required=True)\n    ap.add_argument(\"--eval-spec\", type=Path, required=True)\n    ap.add_argument(\"--model-label\", default=\"Codex · gpt-6.2-sol (max)\")\n    ap.add_argument(\"--output-json\", type=Path, required=True)\n    args = ap.parse_args()\n\n    res = evaluate_submission(args.task_dir, args.submission_dir, args.eval_spec, args.model_label)\n    args.output_json.parent.mkdir(parents=True, exist_ok=True)\n    args.output_json.write_text(json.dumps(res, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\")\n    print(f\"[EVAL_DONE] {args.task_dir.name} -> {res['total_score']} / 100 ({args.output_json})\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
 };
