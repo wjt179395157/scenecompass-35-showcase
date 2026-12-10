@@ -83,6 +83,63 @@ def ramp_lower_better(error: float, eps_tol: float, eps_max: float) -> float:
     return float(max(0.0, min(1.0, (eps_max - error) / (eps_max - eps_tol))))
 
 
+def normalize_scene_manifest(raw: dict[str, Any]) -> dict[str, Any]:
+    """
+    Canonicalize agent-authored scene_manifest.json before running probes:
+      - Coerces entity bindings (str | list | dict) into {"object_names": [str, ...]}
+      - Coerces frame indices to 1-based integers and orders start_frame <= contact_frame <= end_frame
+    """
+    if not isinstance(raw, dict):
+        return {}
+    out = dict(raw)
+
+    norm_ents: dict[str, dict[str, list[str]]] = {}
+    raw_ents = raw.get("entities")
+    if isinstance(raw_ents, dict):
+        for eid, spec in raw_ents.items():
+            names: list[str] = []
+            if isinstance(spec, str) and spec.strip():
+                names = [spec.strip()]
+            elif isinstance(spec, list):
+                names = [str(x).strip() for x in spec if str(x).strip()]
+            elif isinstance(spec, dict):
+                if isinstance(spec.get("object_names"), list):
+                    names.extend(str(x).strip() for x in spec["object_names"] if str(x).strip())
+                elif isinstance(spec.get("object_names"), str) and spec["object_names"].strip():
+                    names.append(spec["object_names"].strip())
+                for k in ("object_name", "mesh_object", "armature_name"):
+                    v = spec.get(k)
+                    if isinstance(v, str) and v.strip():
+                        names.append(v.strip())
+            dedup = list(dict.fromkeys(names))
+            norm_ents[str(eid)] = {"object_names": dedup}
+    if norm_ents:
+        out["entities"] = norm_ents
+
+    for sec_key in ("shots", "events"):
+        sec = raw.get(sec_key)
+        if isinstance(sec, dict):
+            norm_sec: dict[str, dict[str, Any]] = {}
+            for k, item in sec.items():
+                if not isinstance(item, dict):
+                    continue
+                d = dict(item)
+                for fk in ("start_frame", "end_frame", "contact_frame"):
+                    if fk in d and d[fk] is not None:
+                        try:
+                            d[fk] = max(1, int(round(float(d[fk]))))
+                        except Exception:
+                            pass
+                if isinstance(d.get("start_frame"), int) and isinstance(d.get("end_frame"), int):
+                    if d["start_frame"] > d["end_frame"]:
+                        d["start_frame"], d["end_frame"] = d["end_frame"], d["start_frame"]
+                    if isinstance(d.get("contact_frame"), int):
+                        d["contact_frame"] = max(d["start_frame"], min(d["end_frame"], d["contact_frame"]))
+                norm_sec[str(k)] = d
+            out[sec_key] = norm_sec
+    return out
+
+
 def _channel_ssim(ch_a: np.ndarray, ch_b: np.ndarray, mask: np.ndarray | None = None) -> float:
     ga = ch_a.astype(np.float64)
     gb = ch_b.astype(np.float64)
@@ -154,11 +211,20 @@ def resolve_objs(entity_id):
             if isinstance(spec.get(k), str):
                 names.append(spec[k])
     objs = [bpy.data.objects[n] for n in names if n in bpy.data.objects]
+    other_explicit = set()
+    for other_id, other_spec in ent_map.items():
+        if other_id == entity_id:
+            continue
+        if isinstance(other_spec, dict) and isinstance(other_spec.get("object_names"), list):
+            other_explicit.update(other_spec["object_names"])
     expanded = []
     for o in objs:
         expanded.append(o)
-        if o.type == "ARMATURE":
-            expanded.extend([ch for ch in o.children_recursive if ch.type == "MESH"])
+        if o.type in ("ARMATURE", "EMPTY"):
+            expanded.extend([
+                ch for ch in o.children_recursive
+                if ch.type == "MESH" and ch.name not in other_explicit
+            ])
     seen, uniq = set(), []
     for o in expanded:
         if o.name not in seen:
@@ -662,7 +728,7 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
     manifest: dict[str, Any] = {}
     if manifest_path.is_file():
         try:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest = normalize_scene_manifest(json.loads(manifest_path.read_text(encoding="utf-8")))
         except Exception as exc:
             g0_reasons.append(f"Invalid JSON in submission/scene_manifest.json: {exc}")
     for req_key in eval_spec.get("required_manifest_top_keys", ["entities"]):

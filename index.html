@@ -1128,17 +1128,18 @@
 
           function getProbeSnippet(cp) {
             if (!evalSrc) return "";
+            const normFns = (evalSrc.match(/(def ramp_higher_better[\s\S]*?)(?=\ndef normalize_scene_manifest)/) || ["", ""])[1].trim();
             if (cp.source === "code_blender") {
               const pt = cp.probe_type || "";
               const m = evalSrc.match(new RegExp(`((?:if|elif)\\s+ptype\\s*==\\s*"${pt}"[\\s\\S]*?)(?=\\n\\s*elif\\s+ptype|\\n\\s*except\\s+Exception)`));
-              const helper = pt === "surface_contact_distance" || pt === "bvh_interpenetration"
+              const helper = (pt === "surface_contact_distance" || pt === "bvh_interpenetration" || pt === "vessel_fill_and_depletion")
                 ? (evalSrc.match(/(def build_world_bvh[\s\S]*?def resolve_window)/) || ["", ""])[1].replace(/\ndef resolve_window$/, "") + "\n\n"
                 : "";
-              return (helper + (m ? m[1] : "")).trim();
+              return (helper + (m ? m[1] : "") + (normFns ? `\n\n# Score Normalization -> [0, 1]\n${normFns}` : "")).trim();
             }
             if (cp.source === "code_image") {
               const m = evalSrc.match(/(def _channel_ssim[\s\S]*?)(?=\nBLENDER_PROBE_HARNESS)/);
-              return (m ? m[1] : "").trim();
+              return ((m ? m[1] : "") + (normFns ? `\n\n# Score Normalization -> [0, 1]\n${normFns}` : "")).trim();
             }
             if (cp.source === "vlm_api") {
               const m = evalSrc.match(/(def extract_mp4_clip_data_url[\s\S]*?)(?=\ndef aggregate_unified_scores)/);
