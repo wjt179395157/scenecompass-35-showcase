@@ -62,7 +62,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "室外装卸区载具与货物多刚体水密解耦、车底真实悬空净空及多级台阶接触平衡",
-        "summary_en": "Outdoor loading bay multi-body vehicle/cargo separation, under-chassis clearance, and multi-step contact equilibrium."
+        "summary_en": "Outdoor loading bay multi-body vehicle/cargo separation, under-chassis clearance, and multi-step contact equilibrium.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 2,
@@ -85,7 +87,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "拱顶大厅多分区建筑拱券连通、真实贯通门洞与可开合铰链门扇无碰撞扫掠",
-        "summary_en": "Vaulted circulation hall multi-zone arches, open pass-through doorways, and collision-free articulated doors."
+        "summary_en": "Vaulted circulation hall multi-zone arches, open pass-through doorways, and collision-free articulated doors.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 3,
@@ -108,7 +112,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "庭院桌椅底部真实镂空净空、桌面嵌套器皿盛放与斜坡地面稳态支撑",
-        "summary_en": "Garden furniture with open under-table/chair cavities, nested tabletop vessels, and sloped terrain stability."
+        "summary_en": "Garden furniture with open under-table/chair cavities, nested tabletop vessels, and sloped terrain stability.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 4,
@@ -131,7 +137,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "厨房/餐厅水槽与橱柜真实内腔凹槽、铰链柜门与滑轨抽屉无干涉开合行程",
-        "summary_en": "Indoor kitchen/dining open cabinet and sink recesses with operable hinged doors and non-colliding pull-out drawers."
+        "summary_en": "Indoor kitchen/dining open cabinet and sink recesses with operable hinged doors and non-colliding pull-out drawers.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 5,
@@ -154,7 +162,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "跨层楼梯客厅与拱形壁炉凹龛、长程漫游几何闭环零漂移与独立家具解耦",
-        "summary_en": "Multi-level living room with stairs and arched fireplace recess, drift-free walkthrough closure, and furniture decoupling."
+        "summary_en": "Multi-level living room with stairs and arched fireplace recess, drift-free walkthrough closure, and furniture decoupling.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 6,
@@ -177,7 +187,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr0 × C1（粗体块 · 纯灰白）",
         "cell_label_en": "Pr0 × C1 (Blockout · Monochrome Clay)",
         "summary_zh": "多辆遥控赛车高速压弯超车轨迹、移动跟拍相机自运动解耦与赛道护栏闭合",
-        "summary_en": "Multi-car RC race high-speed cornering, overtaking trajectories, moving-camera ego-motion decoupling, and barrier closure."
+        "summary_en": "Multi-car RC race high-speed cornering, overtaking trajectories, moving-camera ego-motion decoupling, and barrier closure.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 7,
@@ -200,7 +212,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr2 × C2（精细素模 · 单体纯色）",
         "cell_label_en": "Pr2 × C2 (Detailed Proxy · Object Solid Color)",
         "summary_zh": "母女客厅打扫双角色时空协同、工具全时段闭合抓握与俯身擦拭支撑姿态",
-        "summary_en": "Mother-daughter living-room cleaning coordination, continuous tool grasping, and grounded bending/wiping postures."
+        "summary_en": "Mother-daughter living-room cleaning coordination, continuous tool grasping, and grounded bending/wiping postures.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 8,
@@ -223,7 +237,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr2 × C1（精细素模 · 纯灰白）",
         "cell_label_en": "Pr2 × C1 (Detailed Proxy · Monochrome Clay)",
         "summary_zh": "广场滑板多镜头腾空飞跃台阶、双脚落板缓冲与高速低机位跟拍衔接",
-        "summary_en": "Plaza skateboard montage with multi-cut airborne stair drops, buffered board-foot landings, and low tracking camera."
+        "summary_en": "Plaza skateboard montage with multi-cut airborne stair drops, buffered board-foot landings, and low tracking camera.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 9,
@@ -246,7 +262,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr0 × C2（粗体块 · 单体纯色）",
         "cell_label_en": "Pr0 × C2 (Blockout · Object Solid Color)",
         "summary_zh": "冰壶滑行双刷冰员同步伴随擦冰、大本营多壶连环碰撞动量传递与推镜跟拍",
-        "summary_en": "Dual-sweeper coordinated pacing beside gliding curling stone, multi-stone house collision momentum chain, and push-in tracking."
+        "summary_en": "Dual-sweeper coordinated pacing beside gliding curling stone, multi-stone house collision momentum chain, and push-in tracking.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 10,
@@ -269,7 +287,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C2（关节块人 · 单体纯色）",
         "cell_label_en": "Pr1 × C2 (Articulated Figure · Object Solid Color)",
         "summary_zh": "足球零间隙脚面触球反弹折返（消除隔空反弹）、前锋冲刺停球控球与摇移推镜",
-        "summary_en": "Zero-gap foot-ball rebound strike, forward sprint-and-trap ball control, and dynamic pan-and-push camera reframe."
+        "summary_en": "Zero-gap foot-ball rebound strike, forward sprint-and-trap ball control, and dynamic pan-and-push camera reframe.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 11,
@@ -292,7 +312,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C3（关节块人 · 部件多色）",
         "cell_label_en": "Pr1 × C3 (Articulated Figure · Multi-Part Flat Color)",
         "summary_zh": "后排球员飞身鱼跃脚背贴地救球起高、队友二次垫传接应与边线高速跟拍",
-        "summary_en": "Back-row player diving lunge instep save, teammate second-touch setup, and fast sideline tracking camera."
+        "summary_en": "Back-row player diving lunge instep save, teammate second-touch setup, and fast sideline tracking camera.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 12,
@@ -315,7 +337,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "糕点称重包装台多级机械避障净空、卷纸连续穿引通道与多原生机位无遮挡",
-        "summary_en": "Pastry weighing and wrapping counter multi-stage mechanical clearance, continuous paper-roll feed path, and camera sightlines."
+        "summary_en": "Pastry weighing and wrapping counter multi-stage mechanical clearance, continuous paper-roll feed path, and camera sightlines.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 13,
@@ -338,7 +362,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "意式平齐隔音门槛与不规则门框严密贴合改造、门扇全行程开合避障与共享材质零破坏",
-        "summary_en": "Flush acoustic threshold retrofit mated to irregular heritage doorframe, full door-swing clearance, and shared-shader preservation."
+        "summary_en": "Flush acoustic threshold retrofit mated to irregular heritage doorframe, full door-swing clearance, and shared-shader preservation.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 14,
@@ -361,7 +387,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr2 × C2（精细素模 · 单体纯色）",
         "cell_label_en": "Pr2 × C2 (Detailed Proxy · Object Solid Color)",
         "summary_zh": "走廊障碍绕行+跨桌递送碰倒水杯洒水与双手接夹扶杯反应+顺接切镜",
-        "summary_en": "Corridor obstacle evasion, cross-desk folder handoff tipping an open mug with liquid spill & dual-hand recovery, plus match-on-action cut."
+        "summary_en": "Corridor obstacle evasion, cross-desk folder handoff tipping an open mug with liquid spill & dual-hand recovery, plus match-on-action cut.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 15,
@@ -384,7 +412,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr2 × C3（精细素模 · 部件多色）",
         "cell_label_en": "Pr2 × C3 (Detailed Proxy · Multi-Part Flat Color)",
         "summary_zh": "搅拌壶双杯顺序倾倒果昔、壶减杯增液面守恒、归位落座与桌面环绕特写",
-        "summary_en": "Two-glass sequential smoothie pour from blender pitcher with volume-conserving liquid levels, base redocking, and orbiting close-up."
+        "summary_en": "Two-glass sequential smoothie pour from blender pitcher with volume-conserving liquid levels, base redocking, and orbiting close-up.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 16,
@@ -407,7 +437,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr2 × C3（精细素模 · 部件多色）",
         "cell_label_en": "Pr2 × C3 (Detailed Proxy · Multi-Part Flat Color)",
         "summary_zh": "街舞托马斯全旋撑地回环迁移至发条机械木偶+低机位 240° 贴地高速环绕运镜",
-        "summary_en": "Continuous breakdance flare floor acrobatics transferred to an articulated clockwork automaton with a 240° low-angle orbit."
+        "summary_en": "Continuous breakdance flare floor acrobatics transferred to an articulated clockwork automaton with a 240° low-angle orbit.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 17,
@@ -430,7 +462,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr0 × C1（粗体块 · 纯灰白）",
         "cell_label_en": "Pr0 × C1 (Blockout · Monochrome Clay)",
         "summary_zh": "过山车大倾角压弯俯冲主观运镜迁移至峡谷双滑翔翼竞速穿环追逐",
-        "summary_en": "High-speed banked roller-coaster POV camera choreography transferred to a dual-glider canyon race threading checkpoint rings."
+        "summary_en": "High-speed banked roller-coaster POV camera choreography transferred to a dual-glider canyon race threading checkpoint rings.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 18,
@@ -453,7 +487,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C1（关节块人 · 纯灰白）",
         "cell_label_en": "Pr1 × C1 (Articulated Figure · Monochrome Clay)",
         "summary_zh": "双人卡波耶拉旋踢与倒立闪避白模化+连续 360° 低仰角高速环绕重运镜不丢主体",
-        "summary_en": "Dual-fighter Capoeira spinning kicks and handstand evasions reconstructed in 4D with a continuous 360° low-angle orbit."
+        "summary_en": "Dual-fighter Capoeira spinning kicks and handstand evasions reconstructed in 4D with a continuous 360° low-angle orbit.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 19,
@@ -476,7 +512,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C1（关节块人 · 纯灰白）",
         "cell_label_en": "Pr1 × C1 (Articulated Figure · Monochrome Clay)",
         "summary_zh": "BMX 碗池飞坡腾空收车白模化+高速低追相机从腾空车底穿出并急摇抓拍落地",
-        "summary_en": "BMX bowl ramp launch and airborne tuck with a high-speed low-chase camera diving underneath the airborne bike to catch landing."
+        "summary_en": "BMX bowl ramp launch and airborne tuck with a high-speed low-chase camera diving underneath the airborne bike to catch landing.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 20,
@@ -499,7 +537,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr0 × C2（MAVE 预制底座）",
         "cell_label_en": "Pr0 × C2 (Blockout · Object Solid Color)",
         "summary_zh": "基于预制 Pr0×C2 山路底座：新增对向来车迫使紫车减速让行后再借道超车+三机位切镜",
-        "summary_en": "Prebuilt Pr0×C2 mountain highway scene edit: oncoming traffic forces purple car to brake and yield before slingshot overtake across 3 shots."
+        "summary_en": "Prebuilt Pr0×C2 mountain highway scene edit: oncoming traffic forces purple car to brake and yield before slingshot overtake across 3 shots.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 21,
@@ -522,7 +562,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C2（MAVE 预制底座）",
         "cell_label_en": "Pr1 × C2 (Articulated Figure · Object Solid Color)",
         "summary_zh": "基于预制 Pr1×C2 拱廊双人舞底座：反向弓步压低、钻臂旋转交叉换道+穿柱升降环绕运镜",
-        "summary_en": "Prebuilt Pr1×C2 vaulted arcade duet edit: opposed lunges, duck-and-spin cross-lane swap, and column-weaving crane orbit."
+        "summary_en": "Prebuilt Pr1×C2 vaulted arcade duet edit: opposed lunges, duck-and-spin cross-lane swap, and column-weaving crane orbit.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 22,
@@ -545,7 +587,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr2 × C3（MAVE 预制底座）",
         "cell_label_en": "Pr2 × C3 (Detailed Proxy · Multi-Part Flat Color)",
         "summary_zh": "基于预制 Pr2×C3 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
-        "summary_en": "Prebuilt Pr2×C3 two-tier scaffold edit: stepping over lower plank obstacle, overhead toss into tipping cradle, upper latch lock, and crane rise."
+        "summary_en": "Prebuilt Pr2×C3 two-tier scaffold edit: stepping over lower plank obstacle, overhead toss into tipping cradle, upper latch lock, and crane rise.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 23,
@@ -568,7 +612,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "教学厨房多级耦合机关：重力插销解锁翻折传菜台、轨道推车盛碗平齐滑移对接与头顶演示镜反射",
-        "summary_en": "Teaching kitchen with gravity-latched fold-down pass hatch, rail-guided trolley carrying nested bowls, and overhead mirror sightline coupling."
+        "summary_en": "Teaching kitchen with gravity-latched fold-down pass hatch, rail-guided trolley carrying nested bowls, and overhead mirror sightline coupling.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 24,
@@ -591,7 +637,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "3D · Full Geometry & PBR",
         "cell_label_en": "3D · Full Geometry & PBR",
         "summary_zh": "地图档案馆：导轨滑梯避让全开图柜抽屉群、折叠阅览台联动锁止与夹层挑台通视",
-        "summary_en": "Map archive with rail-guided rolling ladder clearing open drawer banks, coupled folding examination leaf, and mezzanine sightlines."
+        "summary_en": "Map archive with rail-guided rolling ladder clearing open drawer banks, coupled folding examination leaf, and mezzanine sightlines.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 25,
@@ -614,7 +662,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C3（关节块人 · 部件多色）",
         "cell_label_en": "Pr1 × C3 (Articulated Figure · Multi-Part Flat Color)",
         "summary_zh": "后台窄廊 4 角色道具接力传递、负重低头钻越下降吊杆+一镜到底高速穿梭跟拍与顺接上台",
-        "summary_en": "Backstage 4-actor narrow-corridor prop relay ducking under a lowering boom bar, tracked by a high-speed push-through and stage reveal cut."
+        "summary_en": "Backstage 4-actor narrow-corridor prop relay ducking under a lowering boom bar, tracked by a high-speed push-through and stage reveal cut.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 26,
@@ -637,7 +687,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr0 × C3（粗体块 · 部件多色）",
         "cell_label_en": "Pr0 × C3 (Blockout · Multi-Part Flat Color)",
         "summary_zh": "车间台阶平台搬箱登高、跨护栏双人接力交接与三镜头跟拍/急摇切镜连续性",
-        "summary_en": "Workshop crate carry up stepped platform, two-person cross-barrier handoff, and 3-shot tracking/whip-pan camera continuity."
+        "summary_en": "Workshop crate carry up stepped platform, two-person cross-barrier handoff, and 3-shot tracking/whip-pan camera continuity.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 27,
@@ -660,7 +712,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr0 × C1（粗体块 · 纯灰白）",
         "cell_label_en": "Pr0 × C1 (Blockout · Monochrome Clay)",
         "summary_zh": "站台列车进站停靠开门、上下车双向客流礼让分流与穿柱高速横移跟拍",
-        "summary_en": "Railway platform arriving train door opening, counter-flowing boarding/alighting passengers, and pillar-weaving lateral dolly."
+        "summary_en": "Railway platform arriving train door opening, counter-flowing boarding/alighting passengers, and pillar-weaving lateral dolly.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 28,
@@ -683,7 +737,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr0 × C3（粗体块 · 部件多色）",
         "cell_label_en": "Pr0 × C3 (Blockout · Multi-Part Flat Color)",
         "summary_zh": "首尾帧约束：林道双山地车分线（高倾角弯墙 vs 飞台落地缓冲）精准收敛至末帧构图",
-        "summary_en": "First-last frame constrained forest MTB split onto high-berm vs. jump-drop lines with banking and landing suspension compression."
+        "summary_en": "First-last frame constrained forest MTB split onto high-berm vs. jump-drop lines with banking and landing suspension compression.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 29,
@@ -706,7 +762,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr2 × C1（精细素模 · 纯灰白）",
         "cell_label_en": "Pr2 × C1 (Detailed Proxy · Monochrome Clay)",
         "summary_zh": "首尾帧约束：双脚起势倒立侧手翻全身翻转、单脚稳态平衡落地精准对齐首末帧",
-        "summary_en": "First-last frame constrained acrobatic cartwheel-handstand inversion from two-foot start to balanced single-foot landing."
+        "summary_en": "First-last frame constrained acrobatic cartwheel-handstand inversion from two-foot start to balanced single-foot landing.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 30,
@@ -729,7 +787,9 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr0 × C2（粗体块 · 单体纯色）",
         "cell_label_en": "Pr0 × C2 (Blockout · Object Solid Color)",
         "summary_zh": "单帧驱动：受限空间屈膝双手抬长梯、绕柱旋转调头零碰墙与弧线移轴重构图",
-        "summary_en": "Single-frame driven crouch lift and overhead pivot of a long ladder in a confined room without wall collision, framed by an arcing dolly."
+        "summary_en": "Single-frame driven crouch lift and overhead pivot of a long ladder in a confined room without wall collision, framed by an arcing dolly.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 31,
@@ -752,40 +812,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C3（关节块人 · 部件多色）",
         "cell_label_en": "Pr1 × C3 (Articulated Figure · Multi-Part Flat Color)",
         "summary_zh": "多参考图：双人花园软管踩折断水恶作剧、松脚喷涌后仰闪避+沿软管高速急摇跟拍",
-        "summary_en": "Multi-reference garden hose kink prank, unkinking burst recoil reaction, and fast whip-track along the hose path."
+        "summary_en": "Multi-reference garden hose kink prank, unkinking burst recoil reaction, and fast whip-track along the hose path.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
         "index": 32,
-        "task_id": "4d_137_gen_img",
-        "track": "4D_Track",
-        "major": "gen_img",
-        "fine_subtype": "4d_reference_images",
-        "cell": "G3_C3",
-        "cell_label": "Pr2 × C3（精细素模 · 部件多色）",
-        "mave_prebuilt": false,
-        "status": "published",
-        "focus": "标杆首题：修复右墙角死局移至开阔墙面，铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
-        "synced_at": "2026-12-10 13:09 UTC",
-        "category": "generation",
-        "category_zh": "生成",
-        "category_en": "Generation",
-        "track_short": "4D",
-        "subtype_zh": "多参考图四维生成",
-        "summary": "室内客厅开阔背墙刷漆：铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
-        "title": "Dip, Protect, Reload, and Paint Five Wall Stripes from a Chair",
-        "thumb": "media/4d_137_gen_img/S1.png",
-        "has_generation": false,
-        "has_evaluation": false,
-        "title_zh": "室内铺报护地、中途补蘸与登椅五道刷墙动态场景生成",
-        "subtype_en": "Multi-Reference Images to 4D",
-        "cell_label_zh": "Pr2 × C3（精细素模 · 部件多色）",
-        "cell_label_en": "Pr2 × C3 (Detailed Proxy · Multi-Part Flat Color)",
-        "summary_zh": "室内客厅开阔背墙刷漆：铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
-        "summary_en": "Multi-reference indoor wall painting: newspaper drop-cloth vs. bare-floor drip contrast, mid-stroke depletion reload & rim wipe, and 2-shot rising arc + match cut.",
-        "title_en": "Dip, Protect, Reload, and Paint Five Wall Stripes from a Chair"
-      },
-      {
-        "index": 33,
         "task_id": "4d_145_gen_img",
         "track": "4D_Track",
         "major": "gen_img",
@@ -805,10 +837,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C1（关节块人 · 纯灰白）",
         "cell_label_en": "Pr1 × C1 (Articulated Figure · Monochrome Clay)",
         "summary_zh": "四格分镜：泳池混合接力到边触壁瞬间触发出发台爆发跳水入水+多机位顺接切镜",
-        "summary_en": "4-panel competitive pool relay: incoming swimmer wall touch triggers explosive block dive across synchronized multi-angle cuts."
+        "summary_en": "4-panel competitive pool relay: incoming swimmer wall touch triggers explosive block dive across synchronized multi-angle cuts.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
-        "index": 34,
+        "index": 33,
         "task_id": "4d_159_gen_img",
         "track": "4D_Track",
         "major": "gen_img",
@@ -828,10 +862,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr1 × C2（关节块人 · 单体纯色）",
         "cell_label_en": "Pr1 × C2 (Articulated Figure · Object Solid Color)",
         "summary_zh": "空间蓝图驱动：冰球高速绕桩变向、背后盲传跟进队友接球急停刮冰+高速跟拍",
-        "summary_en": "Spatial blueprint driven high-speed ice-hockey cone slalom, behind-the-back drop pass to trailing skater, and sharp hockey-stop sweep."
+        "summary_en": "Spatial blueprint driven high-speed ice-hockey cone slalom, behind-the-back drop pass to trailing skater, and sharp hockey-stop sweep.",
+        "has_generation": false,
+        "has_evaluation": false
       },
       {
-        "index": 35,
+        "index": 34,
         "task_id": "4d_160_gen_img",
         "track": "4D_Track",
         "major": "gen_img",
@@ -851,96 +887,39 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_zh": "Pr2 × C2（精细素模 · 单体纯色）",
         "cell_label_en": "Pr2 × C2 (Detailed Proxy · Object Solid Color)",
         "summary_zh": "空间蓝图驱动：三屋顶跑酷猩猩跳翻越、滑索横渡、蹬墙跑接侧空翻落地+航拍高速追逐",
-        "summary_en": "Spatial blueprint driven three-rooftop parkour line (Kong vault, zipline traverse, wall-run, side-flip) tracked by aerial chase camera."
+        "summary_en": "Spatial blueprint driven three-rooftop parkour line (Kong vault, zipline traverse, wall-run, side-flip) tracked by aerial chase camera.",
+        "has_generation": false,
+        "has_evaluation": false
+      },
+      {
+        "index": 35,
+        "task_id": "4d_137_gen_img",
+        "track": "4D_Track",
+        "major": "gen_img",
+        "fine_subtype": "4d_reference_images",
+        "cell": "G3_C3",
+        "cell_label": "Pr2 × C3（精细素模 · 部件多色）",
+        "mave_prebuilt": false,
+        "status": "planned",
+        "focus": "标杆首题：修复右墙角死局移至开阔墙面，铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
+        "category": "generation",
+        "category_zh": "生成",
+        "category_en": "Generation",
+        "track_short": "4D",
+        "subtype_zh": "多参考图四维生成",
+        "summary": "室内客厅开阔背墙刷漆：铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
+        "has_generation": false,
+        "has_evaluation": false,
+        "subtype_en": "Multi-Reference Images to 4D",
+        "cell_label_zh": "Pr2 × C3（精细素模 · 部件多色）",
+        "cell_label_en": "Pr2 × C3 (Detailed Proxy · Multi-Part Flat Color)",
+        "summary_zh": "室内客厅开阔背墙刷漆：铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
+        "summary_en": "Multi-reference indoor wall painting: newspaper drop-cloth vs. bare-floor drip contrast, mid-stroke depletion reload & rim wipe, and 2-shot rising arc + match cut."
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-10 13:55 UTC",
-    "published_count": 1
+    "updated_at": "2026-12-10 14:20 UTC",
+    "published_count": 0
   },
-  "cases": {
-    "4d_137_gen_img": {
-      "task_id": "4d_137_gen_img",
-      "title": "Dip, Protect, Reload, and Paint Five Wall Stripes from a Chair",
-      "title_zh": "室内铺报护地、中途补蘸与登椅五道刷墙动态场景生成",
-      "track": "4D_Track",
-      "track_short": "4D",
-      "category": "generation",
-      "category_zh": "生成",
-      "category_en": "Generation",
-      "subtype_zh": "多参考图四维生成",
-      "granularity_code": "Pr2 × C3",
-      "granularity_label": "Pr2 · Detail × C3 · Multi-Part Flat Color",
-      "specs": {
-        "resolution": "1280 × 720",
-        "fps": "24 fps",
-        "frames": 384,
-        "duration": "16.0 s",
-        "engine": "Blender 4.5 LTS",
-        "deliverables": [
-          "submission/scene.blend",
-          "submission/output.mp4",
-          "submission/build.py"
-        ]
-      },
-      "highlights": [
-        "多参考图空间融合：综合室内建筑参考（S1.png）、角色比例配色参考（C1.png）、四件套工具参考（P1.png）与白模粒度标尺（granularity_reference.png）。",
-        "长程物理因果链：首次蘸漆跨步双滴落点对比（裸木地板 vs 折叠报纸垫纸）→ 刷至第 4 道漆量耗尽半截断笔 → 下椅二次补蘸刮桶内沿（零新增滴漏）→ 二次登椅补齐第 4/5 道。",
-        "复杂全身运动与双机位顺接运镜：两次逐脚登椅承重与避障下踏；Shot 1 低位弧线上升跟拍 + Shot 2 补蘸动作 180° 轴线顺接切镜（Match-on-Action）。"
-      ],
-      "media": [
-        {
-          "label_zh": "场景空间参考 · inputs/S1.png",
-          "label_en": "Scene Layout Reference · inputs/S1.png",
-          "path": "media/4d_137_gen_img/S1.png",
-          "kind": "image",
-          "is_granularity_ref": false
-        },
-        {
-          "label_zh": "角色造型参考 · inputs/C1.png",
-          "label_en": "Character Build & Palette · inputs/C1.png",
-          "path": "media/4d_137_gen_img/C1.png",
-          "kind": "image",
-          "is_granularity_ref": false
-        },
-        {
-          "label_zh": "交互道具参考 · inputs/P1.png",
-          "label_en": "Interactive Props Reference · inputs/P1.png",
-          "path": "media/4d_137_gen_img/P1.png",
-          "kind": "image",
-          "is_granularity_ref": false
-        },
-        {
-          "label_zh": "4D 白模粒度标尺 · inputs/granularity_reference.png (Pr2 × C3)",
-          "label_en": "4D White-Model Granularity Ruler · inputs/granularity_reference.png (Pr2 × C3)",
-          "path": "media/4d_137_gen_img/granularity_reference.png",
-          "kind": "image",
-          "is_granularity_ref": true
-        }
-      ],
-      "prompt_md": "# Dip, Protect, Reload, and Paint Five Wall Stripes from a Chair\n\nUse Blender 4.5 LTS and its Python API (`bpy`) to construct and render a 16-second (`24 fps`, `384 frames`, `1280 × 720`) editable 4D white-model animation of an indoor wall-painting sequence with persistent drip causality, mid-sequence paint depletion and reload, whole-body chair climbing, and two-shot dynamic camera coverage.\n\n## 4D Previs & Visual Granularity Scope (`Pr2 × C3`)\n\nModel and shade the entire scene as an **untextured `Pr2 · Detail × C3 · Multi-Part Flat Color` 4D white-model proxy**, visually calibrated against [inputs/granularity_reference.png](inputs/granularity_reference.png):\n\n- **Granularity Ruler Role**: [inputs/granularity_reference.png](inputs/granularity_reference.png) is a pure visual calibration ruler defining the target modeling abstraction and untextured matte part-color style across characters, props, and room architecture (it does **not** depict this task's room layout).\n- **Full Element Retention (Zero Omission)**: Retain every architectural feature, prop, and character silhouette element established in [inputs/S1.png](inputs/S1.png), [inputs/C1.png](inputs/C1.png), and [inputs/P1.png](inputs/P1.png)—including the ceiling pendant lamp, left window frame with parted curtains and simplified exterior trees/buildings, two-seat green sofa with armrests and seat cushions, open right-hand doorway leading into the recessed hallway, skirting boards, wooden floor, the painter's hair bun, facial features, mustard sweater, cropped slate trousers, and light slip-on shoes, plus all four props in [inputs/P1.png](inputs/P1.png) (wooden two-slat chair, paintbrush with handle/ferrule/bristles, folded newspaper, and open purple-banded paint pot filled with cream paint and fitted with its pivoting wire bail handle).\n- **Untextured Matte Shading**: Use clean, matte per-part flat colors (`C3`) matching the palette of `C1.png`, `S1.png`, and `P1.png`. Photorealistic UV image textures, wood-grain normal maps, and heavy glossy PBR shader networks are not required; keep all actors, limbs, props, and persistent paint marks as separate, cleanly rigged/editable 3D geometry.\n\n## Conflict-Free Spatial Staging & Reference Alignment\n\nDefine left and right facing the back wall, matching [inputs/S1.png](inputs/S1.png) where the window wall is on the left and the open doorway sits close to the right-hand room corner:\n\n1. **Open Back-Wall Painting Zone (Preserving `S1.png` Corner Geometry)**: Keep the right-hand doorway close to the right room corner exactly as shown in [inputs/S1.png](inputs/S1.png). Position the green two-seat sofa slightly closer to the left window wall so a generous, unobstructed **open back-wall painting zone** opens **between the sofa's right armrest and the left jamb of the doorway**.\n2. **Chair, Newspaper Drop-Cloth & Paint Pot Layout**:\n   - Place the wooden chair in front of that open back-wall zone facing the wall at comfortable arm's reach, with all four legs planted flat on the floor and its two-slat backrest facing away from the back wall toward the room interior (angled slightly toward the sofa side so mounting from the right side of the chair is unobstructed).\n   - Lay the **folded newspaper** from [inputs/P1.png](inputs/P1.png) flat on the floor immediately to the right of the chair as a protective drop-cloth, leaving a clear standing/stepping lane beside the chair seat.\n   - Set the open pot of cream paint on the wooden floor just to the right and slightly forward of the folded newspaper's edge, leaving a narrow strip of **exposed bare wooden floorboard** between the pot's front rim and the newspaper border.\n   - At the start of the clip, the painter stands balanced beside the newspaper facing the pot and back wall, holding the dry paintbrush securely by its handle in her right hand.\n\n## Causal Interaction Sequence & Whole-Body Choreography\n\nChoreograph one continuous, physically grounded performance across the 16-second timeline without foot skating, chair tipping, hand-handle detachment, or mesh interpenetration:\n\n1. **Opening Crouch, First Dip & Dual-Surface Drip Contrast**:\n   - The painter bends her knees into a balanced crouch beside the pot, dips the brush bristles smoothly below the cream paint surface (visibly coating the bristle tip in cream), and lifts the loaded brush up and leftward across toward the chair.\n   - As the loaded bristles travel from the pot rim over the bare floor gap and across the newspaper drop-cloth, **two distinct cream drops** detach sequentially and fall vertically under gravity: the **first drop** lands on the **exposed bare wooden floorboard** just ahead of the newspaper edge, and the **second drop** lands squarely onto the **top sheet of the folded newspaper**. Both cream spots flatten upon impact and remain persistently visible in place for the rest of the video.\n2. **First Load-Bearing Chair Climb & Paint Depletion on Stroke Four**:\n   - Carrying the loaded brush without colliding with the backrest or seat edge, she steps onto the wooden chair seat **one foot at a time**, transferring her weight smoothly overhead until both feet are planted flat on the seat facing the open back-wall span while the chair remains four-legged grounded.\n   - Working from left to right across the open wall between the sofa and the left door jamb, she paints **three full, even vertical downward cream strokes** side by side, lifting the bristles cleanly clear of the plaster after each stroke before arcing up to begin the next.\n   - On the **fourth downward stroke**, paint depletion causes the wet stripe to visibly narrow and terminate roughly halfway down the stroke height; she pauses briefly at the cutoff point, inspects the depleted bristles, and lowers her painting arm.\n3. **Step-Down Reload, Inner-Rim Wipe (Zero Extra Drip) & Completion Climb**:\n   - Turning toward the right side of the chair, she steps back down **one foot at a time** onto the clear newspaper drop-cloth—**carefully avoiding stepping into the cream drop on the bare wooden floorboard**—and crouches a second time before the paint pot.\n   - She redips the bristles into the cream paint and deliberately **draws/wipes the flat of the bristles once against the pot's inner rim** to remove excess paint, ensuring **no third drop falls** during the second carry.\n   - She steps back up onto the chair seat one foot at a time, places the reloaded bristles precisely onto the mid-wall cutoff of the fourth stripe to extend **stroke four** seamlessly down to the full length of strokes one through three, then lifts across and paints a full-length **fifth downward stroke** to its right.\n4. **Final Descent & Clear Closing Tableau**:\n   - Lowering the brush comfortably at her side without smearing the wet wall stripes, she steps down from the chair one foot at a time onto the safe floor lane beside the newspaper (again keeping both shoes clear of the bare-floor paint drop) and settles upright beside the chair facing three-quarters toward the finished wall.\n\n## Dynamic Two-Shot Camera Coverage (180°-Axis Match-on-Action)\n\nKeep all shots strictly on the room-interior side of the action axis so the **green sofa stays on screen left and the open doorway stays on screen right** throughout:\n\n- **Shot 1 — Low Foreground Dip to Rising Arc-Dolly**: Begin from a low-medium three-quarter rear-right camera angle that frames the open paint pot, folded newspaper, bare-floor gap, chair, and open back-wall patch together so the first dip and **both sequential falling drops (onto bare floorboard vs. onto newspaper)** read unmistakably in the foreground. As the painter rises and climbs onto the chair, execute a smooth **rising and slightly leftward-arcing dolly** that elevates with her eye line, keeping her **entire head and top hair bun, both planted feet on the chair seat, the brush tip, and strokes 1 through partial-4** comfortably inside the frame with zero top-edge head clipping or wall intersection.\n- **Shot 2 — Match-on-Action Medium-Wide Cut on Reload Crouch to Final Tableau**: Cut cleanly **mid-crouch as she dips and wipes the brush against the pot's inner rim** to a composed medium-wide three-quarter front-side camera positioned past the sofa end looking across the workspace toward the doorway. Maintain steady, subtly reframing composition as she climbs the chair a second time, completes stroke 4 to full length, paints stroke 5, and steps down beside the chair—ending with **all five even cream wall stripes, the painter's full figure holding the brush, the wooden chair, the paint pot, the cream blotch on the newspaper, and the cream drop on the bare floorboard** simultaneously unobstructed and legible.\n\n## Reference Images\n\n- [C1 · Painter proportions, hair bun, outfit silhouette and flat color palette](inputs/C1.png)\n- [S1 · Living room window, green sofa, right-corner doorway and floor topology](inputs/S1.png)\n- [P1 · Paint pot with wire handle, brush, folded newspaper drop-cloth and wooden chair](inputs/P1.png)\n- [Granularity Ruler · Pr2 Detail × C3 Multi-Part Flat Color white-model standard](inputs/granularity_reference.png)\n\n## Time Limit\n\nComplete this task within a maximum of **4 hours (240 minutes; 14,400 seconds)**, including setup, modeling/reconstruction/editing, rendering, and verification. You may finish and submit early once all required deliverables and verification checks are complete.\n\n## Deliverable\n\nSubmit the runnable Blender Python build script (`submission/build.py`), an editable animated Blender scene (`submission/scene.blend`), and a color video (`submission/output.mp4`) at 24 fps, frames 1–384. Render `submission/output.mp4` at 1280 × 720 (24 fps, 384 frames). See [PROTOCOL.md](PROTOCOL.md) and [CASE.json](CASE.json) for submission rules and input checksums.\n",
-      "protocol_md": "# Task and Submission Protocol\n\nAll paths are relative to this task directory. Every authorized input file is listed with its SHA-256 checksum in `CASE.json`. Keep all input files unchanged.\n\n## Blender Version and Environment\n\nBuild and save scenes for **Blender 4.5 LTS**. All editable `.blend` deliverables must open and render cleanly offline without missing external dependencies.\n\n## Standardized Outputs\n\nWrite all deliverables under `submission/`:\n\n- `submission/scene.blend`: Editable animated Blender scene with the intended scene, cameras, cuts, and frame range saved. Pack external textures/dependencies or store them at working relative paths inside `submission/`. Keep geometry, rigs, and animation editable.\n- `submission/output.mp4`: Complete requested animation rendered directly from `submission/scene.blend`.\n- `submission/build.py`: Runnable Blender Python build script (required when listed under `deliverable` in `CASE.json`).\n\n## Visual Fidelity, Interaction, and Editability\n\n- **4D White-Model Granularity & Untextured Shading Calibration (`Pr2 × C3`)**: Calibrate geometric modeling granularity, articulated part separation, and untextured matte multi-part flat colors against [inputs/granularity_reference.png](inputs/granularity_reference.png) (`Pr2 · Detail × C3 · Multi-Part Flat Color`). `inputs/granularity_reference.png` acts strictly as a cross-scene visual abstraction ruler (not this task's room layout); retain every scene element required by `PROMPT.md` and the task's reference images without omission, using clean matte flat colors with zero UV photo textures or complex PBR shader graphs.\n- **Visual Fidelity & Color Scope**: Photorealistic textures and complex PBR materials are not required unless explicitly requested in `PROMPT.md`. Use clean, editable 3D geometry with recognizable silhouettes and basic distinguishing colors (or clay/white-model blocking where specified in `PROMPT.md`). Non-essential background details may be simplified as long as spatial scale and occlusion remain clear, but every character, prop, action, and element explicitly specified in `PROMPT.md` must be faithfully completed.\n- **Interaction & Contact Priority**: Prioritize accurate character-object-scene contact, support, manipulation, and causal state changes (preventing unintended floating or interpenetration), along with motion timing, continuity, and camera framing/cuts, rather than fine surface texture or decorative detail matching.\n- **Structural Editability**: Keep primary actors, interactive props, and the environment as separate editable objects, hierarchies, or rigs rather than merging them into one static mesh. Render the actual editable 3D scene; do not substitute reference footage or flat screenshots for animated 3D geometry.\n\n## Authoritative Requirements and Pre-Submission Checks\n\n- Task-specific timing, resolution, frame rate, appearance, staging, camera framing, and cut requirements in `PROMPT.md` are authoritative. Where an encoding setting is not explicitly specified, choose a standard setting consistent with the requested duration.\n- Reopen `submission/scene.blend` before submitting to verify dependencies, cameras, and timeline range, and inspect `submission/output.mp4` end-to-end for timing, framing, and contact errors.\n- For opening-video continuation tasks, render only the continuation segment immediately following the supplied opening video.\n- For first/last-frame tasks, honor both supplied boundary frames.\n\n## Time Limit\n\n- **Maximum Wall-Clock Budget**: **4 hours (240 minutes; 14,400 seconds)** including scene setup, modeling, animation, rendering, and pre-submission verification.\n- **Early Completion**: Early completion and submission are allowed as soon as all required deliverables pass verification.\n",
-      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_137_gen_img\",\n  \"original_task_id\": \"4d_098_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"reference_images\",\n  \"modality\": \"text_and_images\",\n  \"title\": \"Dip, Protect, Reload, and Paint Five Wall Stripes from a Chair\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/C1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 291368,\n      \"sha256\": \"7771d54b3620654ba0a38fef581805cce7a26de487c6a6c6d58f6bb2c10a961a\"\n    },\n    {\n      \"path\": \"inputs/P1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 347920,\n      \"sha256\": \"399ba71b6633dcf64b7fd2e4efb92ebf96dd48e7e1eeaf7de622e558e677c1a4\"\n    },\n    {\n      \"path\": \"inputs/S1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 359609,\n      \"sha256\": \"6832cccc838a240008dba7bd924c3b1a34ee2034a2915b4321c176b81e3384d1\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 1033903,\n      \"sha256\": \"e3033e01ace41952d6ff80761e89630e326c77e1da378403969dc08801dbaf94\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 384,\n    \"duration_seconds\": 16.0,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"build_script\": \"submission/build.py\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 8.8,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"residential\",\n    \"spatial_complexity\": \"single_zone\",\n    \"capabilities\": [\n      \"reference_image_grounding\",\n      \"storyboard_adherence\",\n      \"persistent_world_state\",\n      \"fluid_thermal_deformation\",\n      \"rigid_mechanical_causality\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 4,\n      \"edit_or_interaction_count\": null,\n      \"shot_count\": 2,\n      \"duration_seconds\": 16.0,\n      \"frames\": 384,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 98,\n  \"granularity_cell\": \"G3_C3\",\n  \"granularity_label\": \"Pr2_Detail_x_C3_MultiPartFlatColor\"\n}",
-      "generation_results": [],
-      "evaluation_results": [],
-      "title_en": "Dip, Protect, Reload, and Paint Five Wall Stripes from a Chair",
-      "subtype_en": "Multi-Reference Images to 4D",
-      "granularity_label_zh": "Pr2 × C3（精细素模 · 部件多色）",
-      "granularity_label_en": "Pr2 · Detail × C3 · Multi-Part Flat Color",
-      "highlights_zh": [
-        "多参考图空间融合：综合室内建筑参考（S1.png）、角色比例配色参考（C1.png）、四件套工具参考（P1.png）与白模粒度标尺（granularity_reference.png）。",
-        "长程物理因果链：首次蘸漆跨步双滴落点对比（裸木地板 vs 折叠报纸垫纸）→ 刷至第 4 道漆量耗尽半截断笔 → 下椅二次补蘸刮桶内沿（零新增滴漏）→ 二次登椅补齐第 4/5 道。",
-        "复杂全身运动与双机位顺接运镜：两次逐脚登椅承重与避障下踏；Shot 1 低位弧线上升跟拍 + Shot 2 补蘸动作 180° 轴线顺接切镜（Match-on-Action）。"
-      ],
-      "highlights_en": [
-        "Multi-Reference Spatial Grounding: Integrates room architecture (S1.png), character build & flat palette (C1.png), four functional painting props (P1.png), and the untextured 4D granularity ruler (granularity_reference.png).",
-        "Long-Horizon Physical Causality: Dual-surface drip contrast during the first carry (bare floorboard vs. folded newspaper drop-cloth) → mid-stroke paint depletion on stripe 4 → step-down reload with inner-rim bristle wipe (preventing a third drip) → second climb to complete stripes 4 & 5.",
-        "Whole-Body Climbing & Two-Shot Match-on-Action Cinematography: Two load-bearing step-up/step-down chair traversals avoiding the floor paint drop, covered by a low-to-rising arc dolly (Shot 1) and a 180°-axis match-on-action cut on the reload crouch (Shot 2)."
-      ],
-      "prompt_md_en": "# Dip, Protect, Reload, and Paint Five Wall Stripes from a Chair\n\nUse Blender 4.5 LTS and its Python API (`bpy`) to construct and render a 16-second (`24 fps`, `384 frames`, `1280 × 720`) editable 4D white-model animation of an indoor wall-painting sequence with persistent drip causality, mid-sequence paint depletion and reload, whole-body chair climbing, and two-shot dynamic camera coverage.\n\n## 4D Previs & Visual Granularity Scope (`Pr2 × C3`)\n\nModel and shade the entire scene as an **untextured `Pr2 · Detail × C3 · Multi-Part Flat Color` 4D white-model proxy**, visually calibrated against [inputs/granularity_reference.png](inputs/granularity_reference.png):\n\n- **Granularity Ruler Role**: [inputs/granularity_reference.png](inputs/granularity_reference.png) is a pure visual calibration ruler defining the target modeling abstraction and untextured matte part-color style across characters, props, and room architecture (it does **not** depict this task's room layout).\n- **Full Element Retention (Zero Omission)**: Retain every architectural feature, prop, and character silhouette element established in [inputs/S1.png](inputs/S1.png), [inputs/C1.png](inputs/C1.png), and [inputs/P1.png](inputs/P1.png)—including the ceiling pendant lamp, left window frame with parted curtains and simplified exterior trees/buildings, two-seat green sofa with armrests and seat cushions, open right-hand doorway leading into the recessed hallway, skirting boards, wooden floor, the painter's hair bun, facial features, mustard sweater, cropped slate trousers, and light slip-on shoes, plus all four props in [inputs/P1.png](inputs/P1.png) (wooden two-slat chair, paintbrush with handle/ferrule/bristles, folded newspaper, and open purple-banded paint pot filled with cream paint and fitted with its pivoting wire bail handle).\n- **Untextured Matte Shading**: Use clean, matte per-part flat colors (`C3`) matching the palette of `C1.png`, `S1.png`, and `P1.png`. Photorealistic UV image textures, wood-grain normal maps, and heavy glossy PBR shader networks are not required; keep all actors, limbs, props, and persistent paint marks as separate, cleanly rigged/editable 3D geometry.\n\n## Conflict-Free Spatial Staging & Reference Alignment\n\nDefine left and right facing the back wall, matching [inputs/S1.png](inputs/S1.png) where the window wall is on the left and the open doorway sits close to the right-hand room corner:\n\n1. **Open Back-Wall Painting Zone (Preserving `S1.png` Corner Geometry)**: Keep the right-hand doorway close to the right room corner exactly as shown in [inputs/S1.png](inputs/S1.png). Position the green two-seat sofa slightly closer to the left window wall so a generous, unobstructed **open back-wall painting zone** opens **between the sofa's right armrest and the left jamb of the doorway**.\n2. **Chair, Newspaper Drop-Cloth & Paint Pot Layout**:\n   - Place the wooden chair in front of that open back-wall zone facing the wall at comfortable arm's reach, with all four legs planted flat on the floor and its two-slat backrest facing away from the back wall toward the room interior (angled slightly toward the sofa side so mounting from the right side of the chair is unobstructed).\n   - Lay the **folded newspaper** from [inputs/P1.png](inputs/P1.png) flat on the floor immediately to the right of the chair as a protective drop-cloth, leaving a clear standing/stepping lane beside the chair seat.\n   - Set the open pot of cream paint on the wooden floor just to the right and slightly forward of the folded newspaper's edge, leaving a narrow strip of **exposed bare wooden floorboard** between the pot's front rim and the newspaper border.\n   - At the start of the clip, the painter stands balanced beside the newspaper facing the pot and back wall, holding the dry paintbrush securely by its handle in her right hand.\n\n## Causal Interaction Sequence & Whole-Body Choreography\n\nChoreograph one continuous, physically grounded performance across the 16-second timeline without foot skating, chair tipping, hand-handle detachment, or mesh interpenetration:\n\n1. **Opening Crouch, First Dip & Dual-Surface Drip Contrast**:\n   - The painter bends her knees into a balanced crouch beside the pot, dips the brush bristles smoothly below the cream paint surface (visibly coating the bristle tip in cream), and lifts the loaded brush up and leftward across toward the chair.\n   - As the loaded bristles travel from the pot rim over the bare floor gap and across the newspaper drop-cloth, **two distinct cream drops** detach sequentially and fall vertically under gravity: the **first drop** lands on the **exposed bare wooden floorboard** just ahead of the newspaper edge, and the **second drop** lands squarely onto the **top sheet of the folded newspaper**. Both cream spots flatten upon impact and remain persistently visible in place for the rest of the video.\n2. **First Load-Bearing Chair Climb & Paint Depletion on Stroke Four**:\n   - Carrying the loaded brush without colliding with the backrest or seat edge, she steps onto the wooden chair seat **one foot at a time**, transferring her weight smoothly overhead until both feet are planted flat on the seat facing the open back-wall span while the chair remains four-legged grounded.\n   - Working from left to right across the open wall between the sofa and the left door jamb, she paints **three full, even vertical downward cream strokes** side by side, lifting the bristles cleanly clear of the plaster after each stroke before arcing up to begin the next.\n   - On the **fourth downward stroke**, paint depletion causes the wet stripe to visibly narrow and terminate roughly halfway down the stroke height; she pauses briefly at the cutoff point, inspects the depleted bristles, and lowers her painting arm.\n3. **Step-Down Reload, Inner-Rim Wipe (Zero Extra Drip) & Completion Climb**:\n   - Turning toward the right side of the chair, she steps back down **one foot at a time** onto the clear newspaper drop-cloth—**carefully avoiding stepping into the cream drop on the bare wooden floorboard**—and crouches a second time before the paint pot.\n   - She redips the bristles into the cream paint and deliberately **draws/wipes the flat of the bristles once against the pot's inner rim** to remove excess paint, ensuring **no third drop falls** during the second carry.\n   - She steps back up onto the chair seat one foot at a time, places the reloaded bristles precisely onto the mid-wall cutoff of the fourth stripe to extend **stroke four** seamlessly down to the full length of strokes one through three, then lifts across and paints a full-length **fifth downward stroke** to its right.\n4. **Final Descent & Clear Closing Tableau**:\n   - Lowering the brush comfortably at her side without smearing the wet wall stripes, she steps down from the chair one foot at a time onto the safe floor lane beside the newspaper (again keeping both shoes clear of the bare-floor paint drop) and settles upright beside the chair facing three-quarters toward the finished wall.\n\n## Dynamic Two-Shot Camera Coverage (180°-Axis Match-on-Action)\n\nKeep all shots strictly on the room-interior side of the action axis so the **green sofa stays on screen left and the open doorway stays on screen right** throughout:\n\n- **Shot 1 — Low Foreground Dip to Rising Arc-Dolly**: Begin from a low-medium three-quarter rear-right camera angle that frames the open paint pot, folded newspaper, bare-floor gap, chair, and open back-wall patch together so the first dip and **both sequential falling drops (onto bare floorboard vs. onto newspaper)** read unmistakably in the foreground. As the painter rises and climbs onto the chair, execute a smooth **rising and slightly leftward-arcing dolly** that elevates with her eye line, keeping her **entire head and top hair bun, both planted feet on the chair seat, the brush tip, and strokes 1 through partial-4** comfortably inside the frame with zero top-edge head clipping or wall intersection.\n- **Shot 2 — Match-on-Action Medium-Wide Cut on Reload Crouch to Final Tableau**: Cut cleanly **mid-crouch as she dips and wipes the brush against the pot's inner rim** to a composed medium-wide three-quarter front-side camera positioned past the sofa end looking across the workspace toward the doorway. Maintain steady, subtly reframing composition as she climbs the chair a second time, completes stroke 4 to full length, paints stroke 5, and steps down beside the chair—ending with **all five even cream wall stripes, the painter's full figure holding the brush, the wooden chair, the paint pot, the cream blotch on the newspaper, and the cream drop on the bare floorboard** simultaneously unobstructed and legible.\n\n## Reference Images\n\n- [C1 · Painter proportions, hair bun, outfit silhouette and flat color palette](inputs/C1.png)\n- [S1 · Living room window, green sofa, right-corner doorway and floor topology](inputs/S1.png)\n- [P1 · Paint pot with wire handle, brush, folded newspaper drop-cloth and wooden chair](inputs/P1.png)\n- [Granularity Ruler · Pr2 Detail × C3 Multi-Part Flat Color white-model standard](inputs/granularity_reference.png)\n\n## Time Limit\n\nComplete this task within a maximum of **4 hours (240 minutes; 14,400 seconds)**, including setup, modeling/reconstruction/editing, rendering, and verification. You may finish and submit early once all required deliverables and verification checks are complete.\n\n## Deliverable\n\nSubmit the runnable Blender Python build script (`submission/build.py`), an editable animated Blender scene (`submission/scene.blend`), and a color video (`submission/output.mp4`) at 24 fps, frames 1–384. Render `submission/output.mp4` at 1280 × 720 (24 fps, 384 frames). See [PROTOCOL.md](PROTOCOL.md) and [CASE.json](CASE.json) for submission rules and input checksums.\n",
-      "prompt_md_zh": "# 蘸漆护地、中途补蘸与登椅五道刷墙动态场景生成\n\n使用 Blender 4.5 LTS 及其 Python API（`bpy`）构建并渲染一段 16 秒（`24 fps`，共 `384 帧`，分辨率 `1280 × 720`）的可编辑 4D 白模动态场景：完整呈现室内墙面刷漆任务中的滴落痕迹持久化因果、中途漆量耗尽与刮桶补蘸、全身上下木椅承重交互，以及双机位顺接运镜。\n\n## 4D 预演与视觉粒度范围（`Pr2 × C3`）\n\n全场景须按 **无贴图 `Pr2 · 精细轮廓素模 × C3 · 部件纯色` 4D 白模规范** 建模与着色，视觉抽象度严格对齐 [inputs/granularity_reference.png](inputs/granularity_reference.png)：\n\n- **粒度标尺职责**：[inputs/granularity_reference.png](inputs/granularity_reference.png) 仅作为跨场景视觉粒度标尺，用于标定角色、交互道具与室内建筑的几何精细度及无贴图哑光部件纯色风格（**不代表**本题的房间平面布局）。\n- **全要素完整保留（零删减）**：完整保留 [inputs/S1.png](inputs/S1.png)、[inputs/C1.png](inputs/C1.png) 与 [inputs/P1.png](inputs/P1.png) 中的全部建筑构件、道具与角色造型要素——包括吸顶吊灯、左侧带分开窗帘及窗外简化树木/建筑的窗户、双座绿色沙发（含扶手与坐垫）、右侧通向内凹走廊的敞开门洞、踢脚线、木地板、角色的丸子头发髻/五官轮廓/姜黄毛衣/九分阔腿裤/浅色便鞋，以及 [inputs/P1.png](inputs/P1.png) 中的全部四件道具（双横档木椅、带手柄/金属箍/刷毛的油漆刷、折叠报纸、装有奶油色油漆并带可转动金属提手的紫色腰线油漆桶）。\n- **无贴图哑光着色**：采用与 `C1.png`、`S1.png`、`P1.png` 配色一致的纯净哑光部件纯色（`C3`），无需照片级 UV 图像贴图、木纹法线贴图或复杂高光 PBR 材质节点；所有角色骨骼、肢体、道具及持久化漆斑均须保持为独立可编辑的三维几何层级。\n\n## 空间合理布局与参考图对齐\n\n以面向背墙为左右基准，严格对齐 [inputs/S1.png](inputs/S1.png) 左墙开窗、右侧门洞紧邻右墙角的房间拓扑结构：\n\n1. **开阔背墙刷漆作业区（保持 `S1.png` 右墙角真实结构）**：保持右侧门框紧邻右墙角的建筑位置与 [inputs/S1.png](inputs/S1.png) 一致；将绿色双座沙发略向左侧窗墙方向微移，使 **绿沙发右扶手与右侧门框左立柱之间** 留出一段宽敞无遮挡的 **开阔背墙刷漆区**。\n2. **木椅、折叠报纸防滴垫与油漆桶布置**：\n   - 将木椅面朝该段开阔背墙放置于一臂可及处，四条椅腿稳固平贴地面，双横档椅背朝向室内（可略向沙发侧微偏，确保从椅子右侧上下畅通无阻）。\n   - 将 [inputs/P1.png](inputs/P1.png) 中的 **折叠报纸** 平铺在木椅紧右侧的地板上作为防滴护垫，并在椅座旁留出清晰的站立与上下踏脚通道。\n   - 将敞口奶油色油漆桶放置在折叠报纸右侧略靠前的木地板上，使油漆桶前缘与报纸边缘之间留出一条 **裸露的木地板空隙**。\n   - 起始时刻，刷漆者平稳站在报纸旁面向油漆桶与背墙，右手握持干燥油漆刷柄。\n\n## 物理因果交互序列与全身动作编排\n\n在 16 秒连续时间轴内编排自然连贯、符合物理支撑规律的全身动作，严禁滑步、椅子倾翻、手刷脱节或网格穿模：\n\n1. **起始蹲身首次蘸漆与双表面滴落对比**：\n   - 刷漆者在油漆桶旁屈膝平稳蹲身，将刷毛浸入奶油色漆面以下（刷毛前端可见沾满奶油色漆料），随后提起蘸满漆的画刷向左上方移向木椅。\n   - 当满载漆料的刷毛依次越过桶前裸露木地板空隙与折叠报纸上方时，**两滴奶油色漆滴** 先后脱离刷毛垂直下落：**第一滴** 落在报纸边缘前方的 **裸露木地板** 上，**第二滴** 落在 **折叠报纸顶页** 上；两处漆滴触地后摊平为清晰漆斑，并在后续全片中持久保留。\n2. **首次承重登椅与第四道刷痕漆量耗尽**：\n   - 刷漆者手持画刷绕至椅子右侧，**一脚接一脚逐级踏上木椅座面**（全程四条椅腿稳固贴地，无穿模或翘起），双脚站稳后面向开阔背墙。\n   - 从绿沙发右扶手与门框左立柱之间的墙面左端开始，由左向右并排向下刷出 **前三道完整、均匀的竖直奶油色漆条**；每刷完一道均将刷毛干净抬离墙面，再弧线上移开启下一道。\n   - 在向下刷 **第四道竖条** 时，由于刷毛余漆耗尽，漆迹在中途明显变窄并在墙面约一半高度处断笔停止；刷漆者在断笔处短暂停顿查看刷毛，随后放下右臂。\n3. **避障下椅、二次补蘸刮桶内沿（零新增滴漏）与二次登椅补齐**：\n   - 刷漆者转向椅子右侧，**一脚接一脚平稳踏回折叠报纸区域**——**全程严格避开裸露木地板上的第一处漆滴**——随后再次在油漆桶前蹲身。\n   - 将刷毛二次浸入油漆桶补漆，并在提起时 **将刷毛侧面在油漆桶内沿主动刮拭一次** 以滤除多余浮漆，因此第二次移刷上椅过程中 **不再产生任何新的地板滴漏**。\n   - 刷漆者再次逐脚踏上木椅座面，将补满漆的刷毛精准落回第四道竖条的中途断笔处向下接续刷到底，使 **第四道竖条** 与前三道等长齐平；随后抬刷向右并排刷完完整长度的 **第五道竖直漆条**。\n4. **安全下踏与收尾定格**：\n   - 自然垂放画刷（不擦碰未干墙漆），一脚接一脚踏回报纸旁的安全地板通道（双鞋依然避开裸露地板漆斑），在木椅旁站稳并呈四分之三朝向面对完成的墙面。\n\n## 双机位动态运镜（180° 轴线动作顺接切镜）\n\n全片两个镜头严格保持在动作轴线的室内同一侧，确保 **绿色沙发始终位于画面左侧、敞开门洞始终位于画面右侧**：\n\n- **镜头 1 —— 低位前景蘸漆滴落特写至弧线上升跟拍（Rising Arc-Dolly）**：从中低机位右后方四分之三视角起幅，清晰同框呈现油漆桶、折叠报纸、裸露地板间隙、木椅与开阔背墙，确保首次蘸漆及 **先后落向裸露木地板与报纸的两滴油漆** 在前景清晰可辨；随着刷漆者起身并踏上木椅，相机平滑执行 **弧线上升并略向左移的跟拍推进**，随人物视线同步抬升高度，确保站在木椅上的 **人物完整头部与丸子头发髻、椅面双脚踩踏、刷头接触点以及第 1 至第 4 道半截漆痕** 全程完整处于安全画幅内，零切头顶、零穿墙。\n- **镜头 2 —— 补蘸蹲身动作顺接切镜（Match-on-Action）至中全景收尾**：在刷漆者 **二次蹲身入桶补漆并刮拭桶内沿的动作中段** 顺接硬切至沙发外侧偏前方的中全景四分之三机位；平稳跟拍其二次登椅、将第 4 道断笔补齐至全长、刷完第 5 道竖条并安全下椅站定——收尾画面同时无遮挡呈现 **墙面五道整齐奶油色漆条、持刷站立的完整角色、木椅、油漆桶、报纸上的漆斑以及裸露木地板上的漆滴**。\n\n## 参考图像\n\n- [C1 · 角色体型比例、发髻服饰轮廓与纯色配色参考](inputs/C1.png)\n- [S1 · 客厅左窗、绿沙发、右墙角门洞与木地板空间拓扑](inputs/S1.png)\n- [P1 · 带提手油漆桶、画刷、折叠报纸防滴垫与双横档木椅](inputs/P1.png)\n- [Granularity Ruler · Pr2 精细素模 × C3 部件纯色 4D 白模粒度标尺](inputs/granularity_reference.png)\n\n## 时间限制\n\n本题最大执行时限为 **4 小时（240 分钟；14,400 秒）**，涵盖环境准备、建模、绑定动画、渲染与提交前自检。所有交付物通过校验后可提前完成提交。\n\n## 交付物\n\n提交可独立运行的 Blender Python 构建脚本（`submission/build.py`）、可编辑动态 Blender 场景文件（`submission/scene.blend`），以及渲染导出的彩色视频（`submission/output.mp4`，`1280 × 720`，恒定 `24 fps`，第 `1–384` 帧）。提交规范与输入文件校验和详见 [PROTOCOL.md](PROTOCOL.md) 与 [CASE.json](CASE.json)。\n",
-      "protocol_md_en": "# Task and Submission Protocol\n\nAll paths are relative to this task directory. Every authorized input file is listed with its SHA-256 checksum in `CASE.json`. Keep all input files unchanged.\n\n## Blender Version and Environment\n\nBuild and save scenes for **Blender 4.5 LTS**. All editable `.blend` deliverables must open and render cleanly offline without missing external dependencies.\n\n## Standardized Outputs\n\nWrite all deliverables under `submission/`:\n\n- `submission/scene.blend`: Editable animated Blender scene with the intended scene, cameras, cuts, and frame range saved. Pack external textures/dependencies or store them at working relative paths inside `submission/`. Keep geometry, rigs, and animation editable.\n- `submission/output.mp4`: Complete requested animation rendered directly from `submission/scene.blend`.\n- `submission/build.py`: Runnable Blender Python build script (required when listed under `deliverable` in `CASE.json`).\n\n## Visual Fidelity, Interaction, and Editability\n\n- **4D White-Model Granularity & Untextured Shading Calibration (`Pr2 × C3`)**: Calibrate geometric modeling granularity, articulated part separation, and untextured matte multi-part flat colors against [inputs/granularity_reference.png](inputs/granularity_reference.png) (`Pr2 · Detail × C3 · Multi-Part Flat Color`). `inputs/granularity_reference.png` acts strictly as a cross-scene visual abstraction ruler (not this task's room layout); retain every scene element required by `PROMPT.md` and the task's reference images without omission, using clean matte flat colors with zero UV photo textures or complex PBR shader graphs.\n- **Visual Fidelity & Color Scope**: Photorealistic textures and complex PBR materials are not required unless explicitly requested in `PROMPT.md`. Use clean, editable 3D geometry with recognizable silhouettes and basic distinguishing colors (or clay/white-model blocking where specified in `PROMPT.md`). Non-essential background details may be simplified as long as spatial scale and occlusion remain clear, but every character, prop, action, and element explicitly specified in `PROMPT.md` must be faithfully completed.\n- **Interaction & Contact Priority**: Prioritize accurate character-object-scene contact, support, manipulation, and causal state changes (preventing unintended floating or interpenetration), along with motion timing, continuity, and camera framing/cuts, rather than fine surface texture or decorative detail matching.\n- **Structural Editability**: Keep primary actors, interactive props, and the environment as separate editable objects, hierarchies, or rigs rather than merging them into one static mesh. Render the actual editable 3D scene; do not substitute reference footage or flat screenshots for animated 3D geometry.\n\n## Authoritative Requirements and Pre-Submission Checks\n\n- Task-specific timing, resolution, frame rate, appearance, staging, camera framing, and cut requirements in `PROMPT.md` are authoritative. Where an encoding setting is not explicitly specified, choose a standard setting consistent with the requested duration.\n- Reopen `submission/scene.blend` before submitting to verify dependencies, cameras, and timeline range, and inspect `submission/output.mp4` end-to-end for timing, framing, and contact errors.\n- For opening-video continuation tasks, render only the continuation segment immediately following the supplied opening video.\n- For first/last-frame tasks, honor both supplied boundary frames.\n\n## Time Limit\n\n- **Maximum Wall-Clock Budget**: **4 hours (240 minutes; 14,400 seconds)** including scene setup, modeling, animation, rendering, and pre-submission verification.\n- **Early Completion**: Early completion and submission are allowed as soon as all required deliverables pass verification.\n",
-      "protocol_md_zh": "# 任务与提交协议（PROTOCOL.md）\n\n所有路径均相对于本题目目录，所有授权输入文件及其 SHA-256 校验和均记录于 `CASE.json`，请保持输入文件原样不变。\n\n## Blender 版本与运行环境\n\n使用 **Blender 4.5 LTS** 构建并保存场景。所有交付的 `.blend` 工程须支持离线无报错重开与直接渲染，不依赖缺失的外部路径。\n\n## 标准交付物\n\n所有交付文件统一写入 `submission/` 目录：\n\n- `submission/scene.blend`：保存完整可编辑三维几何、骨骼控制、相机切镜与帧范围的动态 Blender 工程。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 实际完整渲染导出的成片视频。\n- `submission/build.py`：可独立运行重建场景的 Blender Python 脚本。\n\n## 视觉粒度、物理交互与可编辑性\n\n- **4D 白模粒度与无贴图着色标定（`Pr2 × C3`）**：角色、交互道具与室内建筑的几何建模粒度、可动部件拆分及无贴图哑光部件纯色风格须对齐 [inputs/granularity_reference.png](inputs/granularity_reference.png)（`Pr2 · 精细轮廓素模 × C3 · 部件纯色`）。该图仅作为跨场景视觉抽象度标尺（非本题房间布局），题面与参考图要求的全部场景实体均须完整保留、零贴图材质节点冗余。\n- **物理交互与接触优先**：优先保障角色-道具-环境之间的真实支撑接触、抓握操纵与物理因果状态变化（杜绝悬空、滑步与穿模），以及动作时序和镜头构图切镜的连续性。\n- **结构可编辑性**：主要角色、可交互道具与环境须保持为独立可编辑的对象或骨骼层级，严禁合并为单一静态网格或用平面截图替代三维几何。\n\n## 时限预算\n\n- **最大墙钟时限**：**4 小时（240 分钟；14,400 秒）**，全部交付物校验通过后允许提前交卷。\n"
-    }
-  }
+  "cases": {}
 };
