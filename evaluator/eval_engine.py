@@ -48,7 +48,7 @@ def load_internal_klink_client() -> tuple[OpenAI, str]:
     """Load internal KLink multimodal VLM API credentials on server (zero local heuristics)."""
     base_url = os.environ.get("KLINK_BASE_URL", "http://klink.internal/v1").strip()
     api_key = os.environ.get("KLINK_API_KEY", "").strip()
-    vlm_model = os.environ.get("SCENECOMPASS_VLM_MODEL", "gemini-3.1-pro").strip()
+    vlm_model = os.environ.get("SCENECOMPASS_VLM_MODEL", "gemini-3.8-flash").strip()
 
     env_file = Path("/m2v_intern/wujiangtao03/.env")
     if env_file.is_file() and not api_key:
