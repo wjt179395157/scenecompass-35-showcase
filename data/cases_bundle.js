@@ -494,23 +494,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "edit",
         "fine_subtype": "4d_story_transfer",
         "cell": "Match Baseline White-Model",
-        "cell_label": "延续原白模粒度",
+        "cell_label": "关节分段体块白模 · 分件纯色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "过山车大倾角压弯俯冲主观运镜迁移至峡谷双滑翔翼竞速穿环追逐",
         "category": "editing",
         "category_zh": "编辑",
         "category_en": "Editing",
         "track_short": "4D",
         "subtype_zh": "动作与运镜跨主体迁移",
-        "summary": "过山车大倾角压弯俯冲主观运镜迁移至峡谷双滑翔翼竞速穿环追逐",
+        "summary": "18秒三分镜跨场景六自由度运镜迁移与多主体峡谷竞速扩编（关节分段体块白模 · 分件纯色）：从 10 秒过山车 POV（reference.mp4）剥离车体固定镀铬压杆与乘客双膝，提取真实俯冲、顺时针右倾压坡大回旋与爬升回收 6-DOF 轨迹注入分镜 1（1–240帧）暮色折纸峡谷追逐镜头 + 三架带独立铰接后缘控制舵面的折纸滑翔机（glider_cyan、glider_orange、glider_violet）依次穿越 6 座交替青/琥珀灯带六边形门环（每门顶部冠部 3 片赛手色机械确认翻板仅在整机尾部越过出口平面后弹开并持久锁死）+ 阶段二 glider_orange 沿峡谷东壁提前压坡切紧内线无接触反超 glider_cyan + @241 切入分镜 2 西壁岩台高速横移推轨（>=18m）：三机穿行双旋转三叶风力风机夹峙的双石峰窄谷（上空观测飞艇巡航），横风迫使 cyan/violet 急促压坡改平避峰 + @337 切入分镜 3 悬挑终点甲板升降摇臂（>=12m）：两名关节体块地勤（P01 挥舞方格信号挥板、P02 推行四轮勤务推车）引导冠亚军抬头拉平腹橇滑跑着陆，violet 外缘压坡爬升凯旋通场",
         "subtype_en": "Motion & Camera Cross-Subject Transfer",
-        "cell_label_zh": "延续原白模粒度",
-        "cell_label_en": "Match Baseline White-Model",
-        "summary_zh": "过山车大倾角压弯俯冲主观运镜迁移至峡谷双滑翔翼竞速穿环追逐",
-        "summary_en": "High-speed banked roller-coaster POV camera choreography transferred to a dual-glider canyon race threading checkpoint rings.",
+        "cell_label_zh": "关节分段体块白模 · 分件纯色",
+        "cell_label_en": "Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color",
+        "summary_zh": "18秒三分镜跨场景六自由度运镜迁移与多主体峡谷竞速扩编（关节分段体块白模 · 分件纯色）：从 10 秒过山车 POV（reference.mp4）剥离车体固定镀铬压杆与乘客双膝，提取真实俯冲、顺时针右倾压坡大回旋与爬升回收 6-DOF 轨迹注入分镜 1（1–240帧）暮色折纸峡谷追逐镜头 + 三架带独立铰接后缘控制舵面的折纸滑翔机（glider_cyan、glider_orange、glider_violet）依次穿越 6 座交替青/琥珀灯带六边形门环（每门顶部冠部 3 片赛手色机械确认翻板仅在整机尾部越过出口平面后弹开并持久锁死）+ 阶段二 glider_orange 沿峡谷东壁提前压坡切紧内线无接触反超 glider_cyan + @241 切入分镜 2 西壁岩台高速横移推轨（>=18m）：三机穿行双旋转三叶风力风机夹峙的双石峰窄谷（上空观测飞艇巡航），横风迫使 cyan/violet 急促压坡改平避峰 + @337 切入分镜 3 悬挑终点甲板升降摇臂（>=12m）：两名关节体块地勤（P01 挥舞方格信号挥板、P02 推行四轮勤务推车）引导冠亚军抬头拉平腹橇滑跑着陆，violet 外缘压坡爬升凯旋通场",
+        "summary_en": "18.0s 3-shot 6-DOF camera motion transfer and multi-craft canyon air-race expansion in Articulated/Segmented Blockout Proxy Multi-Part Flat Solid Color white-model tier: decouples the vehicle-fixed chrome lap bar and rider knees of the 10.0s boardwalk coaster POV (inputs/reference.mp4) to transfer its steep plunge, clockwise right-banked sweep, and climbing recovery into Shot 1 (Frames 1-240) chasing 3 articulated origami gliders (glider_cyan, glider_orange, glider_violet) through 6 alternating cyan/amber hexagonal gates whose 18 crown-mounted confirmation tabs hinge open and latch permanently strictly upon tail-exit -> Phase-2 inside-banked Canyon-East-Wall overtake by glider_orange -> @241 Shot-2 West-terrace lateral tracking dolly (>=18.0m) through a twin-spire crosswind gorge flanked by 2 spinning 3-blade wind turbines and an overhead observation airship -> @337 Shot-3 finish-deck crane (>=12.0m) where 2 articulated block-figure marshals (P01 waving checkered_signal_paddle, P02 rolling arrestor_service_cart) guide staggered nose-high flared belly-skid touchdowns for glider_orange (1st) and glider_cyan (2nd) while glider_violet executes a banked victory fly-by.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Three-Shot Coaster-POV 6-DOF Camera Transfer into a Three-Craft Canyon Origami Glider Race: Six Mechanical Latching Scoring Gates, Crosswind Turbine Gorge & Cliffside Marshal Landing Deck",
+        "title_zh": "过山车 POV 六自由度运镜迁移至三机折纸峡谷竞速：六座机械锁止计分门环、横风双峰风力峡口与悬崖地勤着陆甲板（三分镜 · 18秒）",
+        "thumb": "media/4d_080_edit/targets__checkpoint_ring.jpg"
       },
       {
         "index": 18,
@@ -681,23 +684,25 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_txt",
         "fine_subtype": "3d_text_to_interactive_scene",
         "cell": "Detailed 3D Geometry & Materials",
-        "cell_label": "精细三维几何与材质",
+        "cell_label": "完整 PBR 真实材质 · MuJoCo 可交互物理孪生",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "地图档案馆：导轨滑梯避让全开图柜抽屉群、折叠阅览台联动锁止与夹层挑台通视",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "3D",
         "subtype_zh": "文生可交互三维场景",
-        "summary": "地图档案馆：导轨滑梯避让全开图柜抽屉群、折叠阅览台联动锁止与夹层挑台通视",
+        "summary": "双层五分区舆图档案馆三维建筑与四机构业务流耦合交互生成：上层 Z=0.000m 公共基准面与下沉 2.40m 投递庭院/卸货壁龛上下分流 + 桥底通行净高 >=2.10m 的高透玻璃阅览连桥俯视追踪带蓝色圆柱定位标的跨层收件升降托盘（+Z 提升 2.40m 对接上接收口）+ 北向高侧窗下 90° 铰链透明红格对位框与双黑十字漫射灯板叠合配准 + 东侧藏图库 A/B/C 三联高架与 2.00m 顶轨双底轮滚动爬梯 + 玻璃顶窗下五壁中空平图柜顶抽屉向西拉出 0.55m 运载非焊接蓝色河流测绘地图 + >=11 自由度刚体与 >=6 铰接关节 MuJoCo 4.x 物理核验",
         "subtype_en": "Text-to-Interactive 3D Scene",
-        "cell_label_zh": "精细三维几何与材质",
-        "cell_label_en": "Detailed 3D Geometry & Materials",
-        "summary_zh": "地图档案馆：导轨滑梯避让全开图柜抽屉群、折叠阅览台联动锁止与夹层挑台通视",
-        "summary_en": "Map archive with rail-guided rolling ladder clearing open drawer banks, coupled folding examination leaf, and mezzanine sightlines.",
+        "cell_label_zh": "完整 PBR 真实材质 · MuJoCo 可交互物理孪生",
+        "cell_label_en": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin",
+        "summary_zh": "双层五分区舆图档案馆三维建筑与四机构业务流耦合交互生成：上层 Z=0.000m 公共基准面与下沉 2.40m 投递庭院/卸货壁龛上下分流 + 桥底通行净高 >=2.10m 的高透玻璃阅览连桥俯视追踪带蓝色圆柱定位标的跨层收件升降托盘（+Z 提升 2.40m 对接上接收口）+ 北向高侧窗下 90° 铰链透明红格对位框与双黑十字漫射灯板叠合配准 + 东侧藏图库 A/B/C 三联高架与 2.00m 顶轨双底轮滚动爬梯 + 玻璃顶窗下五壁中空平图柜顶抽屉向西拉出 0.55m 运载非焊接蓝色河流测绘地图 + >=11 自由度刚体与 >=6 铰接关节 MuJoCo 4.x 物理核验",
+        "summary_en": "Two-level, 5-zone cartographic map archive 3D architecture & 4-mechanism MuJoCo physics twin generation: Z=0.000m upper public datum separated from a 2.40m-sunken delivery court & unloading niche, >=2.10m-headroom transparent glazed reading bridge overlooking a +2.40m vertical map-intake hoist tray with integral blue locator, north-clerestory reading table with a 90-deg hinged red-grid registration frame aligning over a two-cross white diffuser light panel, eastern map stacks combining a 2.00m Bay A-to-C rolling track ladder with a glass-vitrine 5-wall hollow flat-file drawer carrying a non-welded blue-river survey map, and MuJoCo 4.x passive-settling & unit-pure sweep verification across >=11 movable DOF bodies and >=6 articulated joints.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Multi-Level Cartographic Map Archive: Glazed Reading Bridge Over Sunken Unloading Niche, Four Coupled Archive Mechanisms, Hollow Flat-File Survey-Map Drawer, Rolling Track Ladder & MuJoCo Physics Twin",
+        "title_zh": "双层舆图与测绘档案馆：跨越下沉卸货壁龛的玻璃阅览连桥、四组耦合档案交互机构、五壁中空平图柜测绘地图抽屉、轨道滚动爬梯与 MuJoCo 物理孪生"
       },
       {
         "index": 25,
@@ -866,23 +871,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_img",
         "fine_subtype": "4d_reference_images",
         "cell": "Articulated Figure · Multi-Part Flat",
-        "cell_label": "关节体块素模 · 部件多色",
+        "cell_label": "关节体块 · 分件纯色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "多参考图：双人花园软管踩折断水恶作剧、松脚喷涌后仰闪避+沿软管高速急摇跟拍",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "4D",
         "subtype_zh": "多参考图四维生成",
-        "summary": "多参考图：双人花园软管踩折断水恶作剧、松脚喷涌后仰闪避+沿软管高速急摇跟拍",
+        "summary": "基于五张语义参考图与关节体块分件纯色粒度标尺图的 24 秒（576 帧）五分镜后院多角色物理因果喜剧序列：阶段一主园丁 P01 持枪浇灌三色抬高花坛、红衣男孩 P02 自大树后猫腰潜行逼近软管中段，背景中助手 P03 推行自转前轮育苗独轮车、绿篱园丁 P05 开合绿篱剪修枝 → 阶段二低机位双景深同框呈现 P02 双手对折 180° 软管并用蓝运动鞋死死踩住（上游软管紧绷），经 ~0.35–0.50s 真实流体静力延迟后水弧塌缩归零，P01 疑惑将干喷嘴翻转直接对准自己面部查看 → 阶段三 P02 坏笑跳开松脚，相机一镜到底沿软管高速横向急摇跟拍（>=2.5m）追随压力波直抵喷嘴，~0.50–0.60s 延迟后高压水柱迎面暴发破碎飞溅，震得 P01 急仰踉跄后退 >=1.15m、宽檐草帽沿重力抛物线翻落草坪、喷嘴失控高仰挥洒令 P05 侧闪躲避 → 阶段四 P02 以 ~2.4 m/s 沿弧线冲刺绕回大树后、P03 避水落腿驻车、院门帮手 P04 以 ~2.0 m/s 快跑切入顺时针旋紧立柱水龙头十字阀柄令水流平顺衰减归零 → 阶段五高位全景摇臂后拉收束：P01 弯腰拾回草帽、P02 从大树后探头张望，展开软管、关闭水阀、停妥独轮车与深色湿迹跨切镜持久保持。",
         "subtype_en": "Multi-Reference Images to 4D",
-        "cell_label_zh": "关节体块素模 · 部件多色",
-        "cell_label_en": "Articulated Figure · Multi-Part Flat",
-        "summary_zh": "多参考图：双人花园软管踩折断水恶作剧、松脚喷涌后仰闪避+沿软管高速急摇跟拍",
-        "summary_en": "Multi-reference garden hose kink prank, unkinking burst recoil reaction, and fast whip-track along the hose path.",
+        "cell_label_zh": "关节体块 · 分件纯色",
+        "cell_label_en": "Articulated Volumetric Blockout · Multi-Part Semantic Solid Color",
+        "summary_zh": "基于五张语义参考图与关节体块分件纯色粒度标尺图的 24 秒（576 帧）五分镜后院多角色物理因果喜剧序列：阶段一主园丁 P01 持枪浇灌三色抬高花坛、红衣男孩 P02 自大树后猫腰潜行逼近软管中段，背景中助手 P03 推行自转前轮育苗独轮车、绿篱园丁 P05 开合绿篱剪修枝 → 阶段二低机位双景深同框呈现 P02 双手对折 180° 软管并用蓝运动鞋死死踩住（上游软管紧绷），经 ~0.35–0.50s 真实流体静力延迟后水弧塌缩归零，P01 疑惑将干喷嘴翻转直接对准自己面部查看 → 阶段三 P02 坏笑跳开松脚，相机一镜到底沿软管高速横向急摇跟拍（>=2.5m）追随压力波直抵喷嘴，~0.50–0.60s 延迟后高压水柱迎面暴发破碎飞溅，震得 P01 急仰踉跄后退 >=1.15m、宽檐草帽沿重力抛物线翻落草坪、喷嘴失控高仰挥洒令 P05 侧闪躲避 → 阶段四 P02 以 ~2.4 m/s 沿弧线冲刺绕回大树后、P03 避水落腿驻车、院门帮手 P04 以 ~2.0 m/s 快跑切入顺时针旋紧立柱水龙头十字阀柄令水流平顺衰减归零 → 阶段五高位全景摇臂后拉收束：P01 弯腰拾回草帽、P02 从大树后探头张望，展开软管、关闭水阀、停妥独轮车与深色湿迹跨切镜持久保持。",
+        "summary_en": "24.0s (576-frame) 5-shot backyard physical-causality and multi-actor comedy sequence grounded to 5 semantic reference images at the Articulated Volumetric Blockout · Multi-Part Semantic Solid-Color tier: Phase 1 gardener P01 waters raised-bed flower clusters while prankster boy P02 sneaks out from behind the shade tree, P03 wheels a seedling-loaded wheelbarrow along the rear hedge aisle, and P05 trims the hedge -> Phase 2 low two-depth staging where P02 folds and clamps a sharp 180-deg hose kink under his blue sneaker, triggering a ~0.35-0.50s delayed hydrostatic trickle-to-zero cutoff as P01 turns the dry nozzle toward his own face -> Phase 3 unbroken >=2.5m lateral hose-line whip-pan racing from P02's released kink straight into a ~0.50-0.60s delayed full-pressure face splash, driving P01's >=1.15m startled backward stumble-dodge, gravity sun-hat drop onto the lawn, and upward spray whip as P05 sidesteps -> Phase 4 P02's ~2.4 m/s curved getaway sprint behind the shade tree, P03's spray-clear wheelbarrow park, and P04's ~2.0 m/s brisk entry to rotate the brass tap cross-handle clockwise for clean flow decay -> Phase 5 elevated master crane pullback with hat pickup, mischievous tree peek-out, and complete world-state persistence.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Backyard Hose-Kink Pressure Prank: Hydrostatic Cutoff & Nozzle Inspection, Hose-Line Whip-Pan Surge Splash & Hat-Drop Recoil, Getaway Chase, and Multi-Actor Tap Shutoff",
+        "title_zh": "后院踩折软管水压恶作剧：流体静力延迟断水与对脸查枪、沿管高速急摇跟拍水锤喷涌震落草帽、绕树逃跑追逐及多角色顺时针关阀收束（五分镜 · 24秒）",
+        "thumb": "media/4d_132_gen_img/S1_garden_path.png"
       },
       {
         "index": 32,
@@ -986,8 +994,8 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-11 06:44 UTC",
-    "published_count": 21
+    "updated_at": "2026-12-11 06:49 UTC",
+    "published_count": 24
   },
   "cases": {
     "3d_001_rec_img": {
@@ -14883,6 +14891,1084 @@ window.SCENECOMPASS_BUNDLE = {
       "generation_results": [],
       "evaluation_results": []
     },
+    "4d_080_edit": {
+      "task_id": "4d_080_edit",
+      "title_en": "Three-Shot Coaster-POV 6-DOF Camera Transfer into a Three-Craft Canyon Origami Glider Race: Six Mechanical Latching Scoring Gates, Crosswind Turbine Gorge & Cliffside Marshal Landing Deck",
+      "title_zh": "过山车 POV 六自由度运镜迁移至三机折纸峡谷竞速：六座机械锁止计分门环、横风双峰风力峡口与悬崖地勤着陆甲板（三分镜 · 18秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "editing",
+      "category_zh": "编辑",
+      "category_en": "Editing",
+      "subtype_zh": "动作与运镜跨主体迁移",
+      "subtype_en": "Motion & Camera Cross-Subject Transfer",
+      "granularity_label_zh": "关节分段体块白模 · 分件纯色",
+      "granularity_label_en": "Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color",
+      "specs": {
+        "resolution": "1280 × 720",
+        "fps": "24 fps",
+        "frames": 432,
+        "duration": "18.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "过山车车体前景剥离与 6-DOF 运镜精准迁移：彻底滤除 reference.mp4 中固定于车体的镀铬压杆、乘客双膝及游乐园背景，将越顶急坠、约 35°–45° 顺时针右倾压坡螺旋大回旋与末段爬升回收完整注入分镜 1 峡谷第一人称追逐视差",
+        "三机气动内线超车与 18 片出口触发持久锁止机械翻板：舵面偏转先导压坡姿态，glider_orange 在 gate_03–04 沿峡谷东壁切更短内弧干净反超 glider_cyan；6 座门环顶冠各设青/橙/紫 3 片铰接确认翻板，严格在整机尾部穿出通道出口后逐片弹开贴合限位挡块并持久锁死至第 432 帧",
+        "横风双峰风力窄谷与悬崖地勤着陆甲板多维联动：阶段三在双旋转三叶风机（色标主桨叶）与高空巡航观测飞艇伴随下完成石峰侧风横滚改平修正；阶段四两名关节体块地勤挥旗推车接应，引导 orange（冠军）与 cyan（亚军）错位抬头拉平腹橇滑跑停驻，violet 完成外缘空中通场",
+        "严守西侧/上游偏西 180° 半球的三分镜多景别调度：分镜 1（1–240）6-DOF 峡谷追逐（>=120m）→ @241 西壁岩台高速平行横移推轨（>=18m）同框双峰双风机与飞艇 → @337 悬崖甲板高机位全景升降摇臂（>=12m）不翻轴收束着陆与通场"
+      ],
+      "highlights_en": [
+        "Vehicle-Foreground Decoupling & 6-DOF Coaster Camera Transfer: Strips away the vehicle-fixed chrome lap bar, rider knees, and boardwalk rides of inputs/reference.mp4 while transferring its plunge, ~35-45 deg clockwise right-banked sweep, and climbing recovery directly into Shot 1's canyon wall parallax",
+        "Three-Craft Inside-Line Overtake & 18 Exit-Triggered Persistent Gate Tabs: Control-flap deflections lead attitude changes as glider_orange carves a tighter Canyon-East-Wall inside arc across gate_03..04 to cleanly overtake glider_cyan; each of gate_01..06 carries cyan/orange/violet crown confirmation tabs that hinge open against exterior stops strictly after tail exit and stay permanently latched through Frame 432",
+        "Crosswind Turbine Gorge & Marshal-Guided Belly-Skid Landing Deck: Phase 3 threads twin stone spires flanked by two spinning color-tipped 3-blade wind turbines and an overhead observation blimp with sharp crosswind roll corrections on cyan/violet; Phase 4 lands orange (1st) and staggered cyan (2nd) via nose-high flares onto a flat cantilevered deck beside flag-waving P01 and cart-pushing P02 while violet banks past in a victory fly-by",
+        "Consistent West/Upstream-West 180-Deg Hemisphere 3-Shot Cinematography: Shot 1 (1-240) 6-DOF coaster FPV chase (>=120m) -> @241 Canyon-West terrace lateral tracking dolly (>=18m) -> @337 Upstream-West cliffside landing crane (>=12m) preserving seamless upstream-left-to-downstream-right flight continuity"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/reference.mp4",
+          "label_en": "inputs/reference.mp4",
+          "path": "media/4d_080_edit/reference.mp4",
+          "kind": "video",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/targets/checkpoint_ring.jpg",
+          "label_en": "inputs/targets/checkpoint_ring.jpg",
+          "path": "media/4d_080_edit/targets__checkpoint_ring.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/targets/environment.jpg",
+          "label_en": "inputs/targets/environment.jpg",
+          "path": "media/4d_080_edit/targets__environment.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/targets/glider_cyan.jpg",
+          "label_en": "inputs/targets/glider_cyan.jpg",
+          "path": "media/4d_080_edit/targets__glider_cyan.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/targets/glider_orange.jpg",
+          "label_en": "inputs/targets/glider_orange.jpg",
+          "path": "media/4d_080_edit/targets__glider_orange.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png",
+          "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png",
+          "path": "media/4d_080_edit/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Coaster-POV 6-DOF Camera Transfer into a Three-Craft Canyon Origami Glider Race, Mechanical Latching Gates, Crosswind Turbine Gorge & Cliffside Marshal Landing Deck\n\n**Task ID:** `4d_080_edit` · **Track:** `4D_Track` · **Task Type:** `editing` (`story_transfer`)  \n**Output Specification:** `1280 × 720` · `24 fps` · `432 frames` (`18.00 seconds`) · **4 Narrative Phases · 3 Camera Shots**\n\nTransfer the **six-degree-of-freedom (6-DOF) vehicle camera motion** of [inputs/reference.mp4](inputs/reference.mp4) (`Frames 1–240`, `0.0–10.0 s`) into the opening first-person canyon chase shot of an **18.0-second (`432 frames`), 4-phase, 3-shot origami glider air race**, then extend the race seamlessly beyond the sixth gate through a **crosswind twin-spire turbine gorge (`Frames 241–336`)** and onto a **cantilevered cliffside marshal landing deck (`Frames 337–432`)**. Construct the entire world strictly at the **Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color** white-model tier defined by [inputs/granularity_reference.png](inputs/granularity_reference.png), translating the twilight canyon palette and racer/gate silhouettes from [inputs/targets/environment.jpg](inputs/targets/environment.jpg), [inputs/targets/glider_cyan.jpg](inputs/targets/glider_cyan.jpg), [inputs/targets/glider_orange.jpg](inputs/targets/glider_orange.jpg), and [inputs/targets/checkpoint_ring.jpg](inputs/targets/checkpoint_ring.jpg) into clean, decoupled, untextured multi-part flat-color 3D geometry.\n\n---\n\n## 1. White-Model Granularity & Multi-Source Reference Decoupling\n\n1. **Target White-Model Tier — Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color (`inputs/granularity_reference.png`)**:\n   - Build every racing glider, movable control flap, hexagonal checkpoint gate, hinged confirmation tab, cliffside wind turbine, observation airship, cantilevered deck, ground-crew marshal (`P01_finish_flagger`, `P02_deck_catcher`), and deck prop (`checkered_signal_paddle`, `arrestor_service_cart`) strictly at the geometric and shading granularity shown in [inputs/granularity_reference.png](inputs/granularity_reference.png):\n     - **Segmented Multi-Part Articulated Geometry**: Model the gliders with crisp folded planar fuselage/wing facets, distinct fins/winglets, separately hinged trailing-edge control flaps, and molded ventral belly skids; model the two ground-crew marshals (`~1.75 m` tall) using rounded head blocks with a horizontal front visor orientation bar and helmet/cap block, segmented chest and pelvis blocks, two-segment upper/lower arm and thigh/shin prism blocks, and distinct rectangular block hands and boots.\n     - **Multi-Part Flat Solid-Color Shading**: Assign clean, matte untextured flat solid colors (`Roughness ~ 0.70–0.90`, with clean solid emissive accent strips on the gate rims) so every craft, articulated flap, color-matched confirmation tab, color-tipped primary turbine blade, marshal vest/limb segment, and stepped canyon terrace reads distinctly. Do **not** project photographic UV textures, bitmap decals, normal/roughness maps, or source video frames onto any mesh, and do **not** sculpt five-finger human hands or facial features.\n   - Keep every craft, articulated control surface, gate ring, confirmation tab, turbine tower/blade, airship, marshal rig, prop, and camera separately editable in Blender object or rig hierarchies; never merge dynamic entities into a static mesh.\n\n2. **Strict Reference Role Separation**:\n   - **6-DOF Camera Motion Only (`Shot 1`: `Frames 1–240`) — `inputs/reference.mp4`**: In the 10-second boardwalk roller-coaster POV clip, a chrome front lap bar and the rider's knees stay fixed to the coaster car in the lower foreground while the vehicle crests beneath an upper orange rail, plunges into a steep **clockwise right-banked descent** (`0.0–5.0 s`, rolling ~`35°–45°` rightward past a Ferris wheel, water slides, and a dark ship hull), holds a **sustained high-speed right-banked helical sweep** (`5.0–8.5 s` curving past the beach), and eases bank angle into an **upward climbing recovery ramp** (`8.5–10.0 s`). Decouple the vehicle-fixed lap bar and rider knees from the moving background to recover that true 6-DOF trajectory—preserving the order, relative timing, speed changes, clockwise signed roll, turn-rate progression, and climbing recovery across **Shot 1 (`Frames 1–240`)**. **Import zero coaster rails, trestles, chrome lap bars, rider knees/clothing, globe lamps, Ferris wheel, ship hull, boardwalk, beach, or daytime sky.**\n   - **Twilight Canyon Palette & Landmarks — `inputs/targets/environment.jpg`**: Build a 3D faceted origami-style canyon enclosure in deep twilight-indigo, slate-violet, and warm canyon-rim bounce tones with opposing faceted cliff walls, stepped ledges/terraces, a deep canyon floor bed, plateau rims, distant low-poly mountain ridges, and a twilight sky gradient. Its static aerial viewpoint and pictured ring placement are **not** the required camera angle, gate count, or route layout.\n   - **Racer Silhouettes — `inputs/targets/glider_cyan.jpg` & `inputs/targets/glider_orange.jpg` (+ Third Pack Racer `glider_violet`)**:\n     - `glider_cyan` (`~3.4 m` length, `~2.8 m` wingspan): Sleek pointed delta-fold silhouette with twin raised angled dorsal tail fins, electric-cyan flat body panels, darker teal separately hinged left/right trailing-edge control flaps, and a ventral belly-skid keel.\n     - `glider_orange` (`~3.1 m` length, `~3.0 m` wingspan): Wide triangular swept-wing silhouette with central dorsal spine and sharply upturned wingtip winglets, warm tangerine-orange flat body panels, deep-amber separately hinged left/right control flaps, and a ventral belly-skid keel.\n     - `glider_violet` (`~3.2 m` length, `~2.7 m` wingspan): Third origami racing glider featuring a forward-creased dart/arrow wing with canted twin stabilizers in royal-violet and plum-indigo multi-part flat solid colors with separately hinged left/right control flaps.\n   - **Hexagonal Gate Aesthetic — `inputs/targets/checkpoint_ring.jpg`**: Build **exactly six faceted hexagonal checkpoint rings (`gate_01`–`gate_06`)** (`~9.5–11.0 m` clear hexagonal throat inner diameter, `~1.1 m` radial rim thickness × `~1.4 m` axial throat depth), alternating **electric-cyan** (`gate_01`, `gate_03`, `gate_05`) and **warm-amber** (`gate_02`, `gate_04`, `gate_06`) rim accent strips in race order, suspended on understated dark-slate stay struts anchored to the opposing canyon walls well outside the flight and chase envelopes.\n\n---\n\n## 2. Fixed 4-Way Canyon World Compass & `180°` Camera Hemisphere Rule\n\nAnchor the entire metric 3D world (`+Z` Up) to a fixed 4-way canyon compass—do not use scrolling terrain or moving walls to fake flight speed:\n\n- **`Canyon-Downstream / North`**: Primary race flight direction from the high upstream launch drop (`gate_01`) down through the sweeping gorge (`gate_02`–`gate_06`), through the twin-spire crosswind turbine narrows, and out onto the downstream landing deck.\n- **`Canyon-Upstream / South`**: High launch headwall behind Shot 1's chase camera at Frame 1.\n- **`Canyon-West-Wall`**: Left-hand faceted cliff wall and stepped terraces when looking `Canyon-Downstream / North` (outer wall of the main clockwise right-banked canyon sweep; hosts the West cliffside wind turbine and Shot 2's elevated lateral tracking dolly ledge).\n- **`Canyon-East-Wall`**: Right-hand faceted cliff wall and stepped terraces when looking `Canyon-Downstream / North` (inside wall of the main rightward canyon sweep carved by `glider_orange`'s inside overtake; hosts the East cliffside wind turbine and anchors the cantilevered `cliffside_landing_deck` at the downstream gorge mouth).\n- **Consistent `180°` Camera Hemisphere Across Cuts**:\n  - **Shot 1 (`Frames 1–240`)** chases behind the pack looking `Canyon-Downstream / North` (`Canyon-West-Wall` on screen-left, `Canyon-East-Wall` on screen-right).\n  - **Shot 2 (`Frames 241–336`)** and **Shot 3 (`Frames 337–432`)** both remain strictly on the **`Canyon-West` / `Upstream-West` `180°` hemisphere** looking `North-East` across the gorge and finish deck so downstream flight travels consistently from **upstream-left toward downstream-right** across both cuts without flipping screen geography.\n\n---\n\n## 3. Concurrently Active Cast, Mechanisms & Finish-Deck Crew\n\n1. **Three Racing Origami Gliders (`glider_cyan`, `glider_orange`, `glider_violet`)**: All three gliders start airborne inside the Frame-1 chase frustum ahead of Shot 1's camera and fly `~230–320 m` along the canyon corridor at realistic canyon-glider speeds (`~16–24 m/s` in flight, with `glider_orange` and `glider_cyan` flaring and decelerating down to `~0–1.5 m/s` during their Phase-4 belly-skid rollout).\n2. **Six Three-Tab Mechanical Latching Checkpoint Gates (`gate_01`–`gate_06` + `gate_scoring_tabs`)**:\n   - Orient every gate's finite hexagonal throat perpendicular to the actual 3D flight corridor so all three gliders traverse `gate_01` through `gate_06` cleanly in forward sequence through the open aperture.\n   - Along the **upper crown approach-facing rim** of each gate (strictly outside the `~9.5–11.0 m` clear hexagonal aperture), mount **three independently hinged mechanical confirmation tabs** (`~1.0 m` radial length × `~1.1 m` width)—one in **electric-cyan** (upper-left crown facet), one in **tangerine-orange** (top-center crown facet), and one in **royal-violet** (upper-right crown facet). Keep static hinge housings and exterior stop blocks on `gate_01`–`gate_06` while binding the 18 pivoting tab flap plates exclusively to `gate_scoring_tabs`.\n   - **Exit-Triggered Persistent Latch Rule**: All 18 tabs (`3 tabs × 6 gates`) start folded flat inward against their rim housings. Use the downstream exit plane of each gate throat as the scoring boundary: **only after** a glider's entire body and tail fins have cleared that exit plane through the aperture, briefly pulse the gate's rim accent brightness and pivot **only that glider's matching confirmation tab** upward and radially outward (`~75°–85°`) until it seats cleanly against a modeled exterior stop block—where it **latches permanently** for the remainder of the `432`-frame scene (`zero` tab resets, even after gates leave camera view!).\n3. **Crosswind Turbine Gorge & Overhead Observation Airship (`crosswind_twin_spires`, `canyon_wind_turbines`, `turbine_west_primary_blade`, `turbine_east_primary_blade`, `race_marshal_blimp`)**:\n   - Downstream of `gate_06`, the gorge narrows around **two tall faceted stone pillar spires (`crosswind_twin_spires`)** flanked on opposing `Canyon-West-Wall` and `Canyon-East-Wall` ledges by **two spinning 3-blade cliffside wind turbines (`canyon_wind_turbines`)**.\n   - Both 3-blade turbine rotors spin continuously across `Frames 1–432` (`~20–28 RPM`, i.e., `~120°–170°/s`; rotor blade radius `~6.5–8.5 m`). Model the #1 index blade of the West turbine as a standalone radially extending single-vane mesh from root to warm-amber tip (`turbine_west_primary_blade`, excluding hub/counterweight) and the #1 index blade of the East turbine from root to electric-cyan tip (`turbine_east_primary_blade`, excluding hub/counterweight) so rotor speed, phase, and orbital blade motion read unmistakably.\n   - High above the upper canyon rim, a faceted origami observation airship (`race_marshal_blimp`, `~14–18 m` hull length with ventral gondola and cruciform tail fins) cruises steadily `Canyon-Downstream / North` (`~6.0–9.0 m/s`, covering `>= 70 m` across `Frames 1–432`), establishing upper-airspace scale and parallax across Shots 2 and 3.\n4. **Cantilevered Finish Landing Deck & Two Ground-Crew Marshals (`cliffside_landing_deck`, `P01_finish_flagger` + `checkered_signal_paddle`, `P02_deck_catcher` + `arrestor_service_cart`)**:\n   - At the downstream mouth of the crosswind gorge, `Canyon-East-Wall` supports a wide cantilevered landing platform (`cliffside_landing_deck`, `~38–45 m` downstream length × `~16–20 m` width). Model `cliffside_landing_deck` with **finite slab thickness `>= 0.25 m` (e.g., `0.40–0.80 m`)**, **subdivided mesh density `>= 300` triangles (`<= 1.5 m` grid spacing)**, and a **strictly flat horizontal top runway plane (`max(v.z) == Z_deck`, with zero merged guardrails, curbs, or bollards)**, placing underside cantilever trusses and outer edge bollards in `canyon_walls_and_terraces`.\n   - Stationed at the downstream finish deck (naturally outside Shot 1's upstream canyon view and revealed prominently in Shot 3):\n     - **`P01_finish_flagger` (`p01_finish_flagger`) + `checkered_signal_paddle`**: Articulated block-figure finish marshal stationed along the safe **West marshal margin** of `cliffside_landing_deck` (clear of the central skid lane), holding a decoupled two-tone **`checkered_signal_paddle`** (`~0.75 m` handle + `~0.42 m × 0.32 m` checkered flat-color board) in closed block-hand contact while walking continuously across `Frames 337–415+` (`>= 2.6 m` downstream at `~0.85–1.20 m/s`, maintaining `>= 75%` active walking steps across `Frames 337–415`) and sweeping overhead finish-flag arcs.\n     - **`P02_deck_catcher` (`p02_deck_catcher`) + `arrestor_service_cart`**: Second articulated block-figure deck crewman stationed along the **East service lane** of `cliffside_landing_deck`, maintaining two-hand grip on the push bar of a decoupled 4-wheel **`arrestor_service_cart`** (`~1.15 m L × 0.72 m W × 0.88 m` height) while walking continuously across `Frames 337–415+` (`>= 3.2 m` downstream at `~1.00–1.30 m/s`, maintaining `>= 75%` active walking steps across `Frames 337–415`) parallel to the rollout lane to meet the landing gliders.\n\n---\n\n## 4. Four-Phase Narrative & Physical Choreography (`0.0 – 18.0 s`, `Frames 1 – 432`)\n\n### Phase 1 (`Frames 1 – 120`, `0.0 – 5.0 s`, inside `Shot 1`) — Coaster Plunge & Opening Dive Through `gate_01` and `gate_02`\n- Matching the crest-and-plunge rhythm of `inputs/reference.mp4` (`Frames 1–120`), all three gliders dive steeply `Canyon-Downstream / North` into the upper chasm as the corridor rolls into a pronounced clockwise right-banked drop.\n- **`glider_cyan` leads (1st)** on the center-fast line, **`glider_orange` tracks close behind (2nd)** slightly offset toward the `Canyon-East-Wall` side, and **`glider_violet` trails in 3rd** battling wake wash with slightly sharper corrective aileron/roll inputs.\n- All three gliders thread **`gate_01`** (cyan accent) and **`gate_02`** (amber accent) in `cyan -> orange -> violet` order, accelerating smoothly in the descent (`~16 -> 24 m/s`) and actuating the three crown confirmation tabs (`cyan`, then `orange`, then `violet`) sequentially as each tail clears each gate throat.\n\n### Phase 2 (`Frames 121 – 240`, `5.0 – 10.0 s`, inside `Shot 1`) — Sustained Right-Banked Sweep, Clean Inside Overtake (`gate_03`–`gate_04`) & Climbing Recovery Through `gate_06`\n- Matching the sustained high-speed right-banked helical sweep and climbing recovery of `inputs/reference.mp4` (`Frames 121–240`), the chasm opens into a broad rightward sweep framed by stepped terraces across **`gate_03`** (cyan), **`gate_04`** (amber), **`gate_05`** (cyan), and **`gate_06`** (amber).\n- **Aerodynamic Inside-Line Overtake (`gate_03` -> `gate_04`)**: Entering the main sweep, `glider_orange` deflects its control flaps and establishes inward right bank earlier than `glider_cyan`, carving a **visibly tighter, shorter inside arc** closer to the `Canyon-East-Wall` side while faster-diving `glider_cyan` drifts onto a wider outer arc toward `Canyon-West-Wall`. Maintaining positive vertical and lateral 3D wingspan separation (`zero` glider-to-glider or glider-to-rim contact), `glider_orange` pulls abreast and **cleanly overtakes `glider_cyan`** across the `gate_03`–`gate_04` sweep, unloading its bank smoothly onto the exit line to lead through **`gate_05`** and **`gate_06`** (`orange -> cyan -> violet` scoring-tab actuation order on `gate_04`, `gate_05`, and `gate_06`).\n- During the late-Phase-2 climbing recovery ramp (`Frames 190–240`), all three craft pitch upward—visibly spending airspeed (`~23 -> 17 m/s`) rather than gaining speed—and **all three gliders completely clear `gate_06` and latch all three `gate_06` confirmation tabs before `Frame 240`**.\n\n### Phase 3 (`Frames 241 – 336`, `10.0 – 14.0 s`, `Shot 2`) — Twin-Spire Crosswind Turbine Gorge & Corrective Spire Roll\n- Emerging downstream of `gate_06` in `orange (1st) -> cyan (2nd) -> violet (3rd)` order, the three gliders enter the narrow twin-spire crosswind chicane flanked by the two spinning 3-blade **`canyon_wind_turbines`** while **`race_marshal_blimp`** cruises overhead along the upper ridge.\n- Leader `glider_orange` threads cleanly between the upstream/west and downstream/east stone spires (`crosswind_twin_spires`) on a smooth S-bend line. Crosswind rotor wash from the flanking turbines catches trailing `glider_cyan` and `glider_violet`, forcing visible control-flap counter-deflections and a **sharp corrective bank-and-level roll** (`glider_violet` banking steepest through the combined wake!) to carve cleanly past the stone spire face with positive wingtip clearance (`zero` cliff, spire, or turbine-blade collision).\n\n### Phase 4 (`Frames 337 – 432`, `14.0 – 18.0 s`, `Shot 3`) — Cliffside Marshal Landing Deck Flared Belly-Skid Touchdowns & Victory Fly-By\n- The crosswind narrows open onto the flat cantilevered **`cliffside_landing_deck`**, where **`P01_finish_flagger`** walks continuously across `Frames 337–415+` (`>= 2.6 m` downstream at `~0.85–1.20 m/s`) along the West marshal margin waving **`checkered_signal_paddle`** overhead and **`P02_deck_catcher`** walks continuously across `Frames 337–415+` rolling **`arrestor_service_cart`** (`>= 3.2 m` downstream at `~1.00–1.30 m/s`) along the East service lane.\n- **1st & 2nd Place Flared Belly-Skid Touchdowns**:\n  - Race winner **`glider_orange`** (`1st`) pitches up into a controlled nose-high aerodynamic flare above the upstream threshold of `cliffside_landing_deck`, settles its ventral belly skid smoothly onto the flat deck surface (`around ~14.6–15.3 s`), and slides downstream in a friction-damped `~18–22 m` belly-skid rollout along the right-center runway lane, decelerating smoothly to a halt (or near-halt crawl `<= 1.0 m/s`) on the deck by `Frame 432`.\n  - Runner-up **`glider_cyan`** (`2nd`, staggered behind and laterally offset onto the left-center runway lane so the two craft never overlap!) flares and touches its ventral belly skid smoothly onto `cliffside_landing_deck` (`around ~15.4–16.1 s`), executing a matching decelerating belly-skid rollout onto the deck behind/beside `glider_orange` through `Frame 432`.\n- **3rd Place Victory Fly-By**: Trailing **`glider_violet`** (`3rd`) holds flying speed (`~16 m/s`) just outside the West edge of `cliffside_landing_deck`, dipping a wing salute past waving `P01_finish_flagger` before banking upward into an ascending victory climb above the downstream end of the deck—remaining visible in Shot 3's elevated panoramic frame without touching the deck.\n\n---\n\n## 5. Three-Shot Camera Cinematography (`432 Frames` @ `24 fps`)\n\nRender `submission/output.mp4` as **3 contiguous moving camera shots** cutting cleanly at `Frame 241` (`10.0 s`) and `Frame 337` (`14.0 s`):\n\n1. **Shot 1 — `shot_1_coaster_pov_canyon_chase` (`Frames 1 – 240`, `0.0 – 10.0 s`)**:\n   - **6-DOF Coaster-POV First-Person Chase (`camera 3D travel >= 120.0 m`)**: Faithfully transfers the plunge, clockwise right-banked roll, sustained banked sweep, turn-rate progression, and climbing recovery of `inputs/reference.mp4` into the canyon corridor. Keep **all three complete glider silhouettes (`glider_cyan`, `glider_orange`, and `glider_violet`)** ahead of the camera and cleanly inside the `16:9` frame with safe screen margins across all `240` frames, while keeping race order, the `gate_03`–`gate_04` inside overtake, aperture clearances, and the upward-latching crown confirmation tabs on `gate_01`–`gate_06` unobstructed by cliffs, stay struts, or near-plane clipping.\n2. **Shot 2 — `shot_2_crosswind_terrace_lateral_dolly` (`Frames 241 – 336`, `10.0 – 14.0 s`)**:\n   - **Cliff-Terrace Crosswind Chicane Lateral Tracking Dolly (`camera 3D travel >= 18.0 m`)**: Positioned along an elevated `Canyon-West-Wall` terrace looking `North-East` across the twin-spire narrows (`preserving the West 180° hemisphere`: flight travels upstream-left to downstream-right), dolly smoothly **`>= 18.0 m` downstream** parallel to the pack (`~4.8–6.2 m/s`). Keep **all three gliders (`glider_orange`, `glider_cyan`, `glider_violet`)** cleanly framed inside the `16:9` frustum while showcasing `crosswind_twin_spires`, both spinning 3-blade `canyon_wind_turbines` (with their color-tipped index blades), the corrective spire bank of `glider_cyan`/`glider_violet`, and cruising `race_marshal_blimp` overhead.\n3. **Shot 3 — `shot_3_finish_deck_landing_crane` (`Frames 337 – 432`, `14.0 – 18.0 s`)**:\n   - **Cliffside Finish-Deck Landing Crane (`camera 3D travel >= 12.0 m`)**: Remaining on the consistent **`Upstream-West` `180°` hemisphere** looking `North-East` across `cliffside_landing_deck`, crane smoothly **`>= 12.0 m` forward and upward** into an elevated wide landing panorama. Keep **`glider_orange`, `glider_cyan`, `P01_finish_flagger` (waving `checkered_signal_paddle`), and `P02_deck_catcher` (rolling `arrestor_service_cart`)** continuously inside the `16:9` safe frustum across `Frames 337–432`, while clearly framing both nose-high flared belly-skid touchdowns, `glider_violet`'s banked outer-edge victory fly-by, and `race_marshal_blimp` cruising above the downstream horizon.\n\n---\n\n## 6. Deliverables & Verification Summary\n\n- `submission/scene.blend` — Complete editable Blender 4.5 LTS scene (`frames 1..432` at `24 fps`) retaining all articulated craft, persistent latched gate states, spinning turbines, cruising airship, flat subdivided landing deck, marshals, props, and 3-shot camera rigs.\n- `submission/output.mp4` — Direct render (`1280 × 720`, `24 fps`, `432 frames`, `18.00 s`, H.264 `yuv420p`, zero overlays/watermarks).\n- `submission/scene_manifest.json` — Exact object, shot, and 1-based event frame bindings matching [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\nRefer to [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json) for offline execution rules, entity decoupling constraints, input SHA-256 checksums, and the **4-hour (`14,400 s`)** time limit.\n",
+      "prompt_md_zh": "# 过山车 POV 六自由度运镜迁移至三机折纸峡谷竞速：六座机械锁止计分门环、横风双峰风力峡口与悬崖地勤着陆甲板（三分镜 · 18秒）\n\n**任务 ID：** `4d_080_edit` · **赛道：** `4D_Track` · **任务类型：** `editing`（`story_transfer` 故事与运镜迁移）  \n**输出规格：** `1280 × 720` · `24 fps` · `432 帧`（`18.00 秒`） · **4 个叙事阶段 · 3 个运动相机分镜**\n\n将参考视频 [inputs/reference.mp4](inputs/reference.mp4)（`第 1–240 帧`，`0.0–10.0 秒`）中的 **六自由度（6-DOF）载具第一人称相机运动** 迁移为一场 **18.0 秒（`432 帧`）、四阶段、三分镜折纸滑翔机峡谷竞速赛** 的开篇追逐镜头，并在穿越第 6 座门环后无缝延展至 **横风双石峰风力峡口（`第 241–336 帧`）** 与 **悬挑悬崖终点地勤着陆甲板（`第 337–432 帧`）**。全场景必须严格按照 [inputs/granularity_reference.png](inputs/granularity_reference.png) 定义的 **关节分段体块白模 · 分件纯色**（Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color）白模层级构建，将 [inputs/targets/environment.jpg](inputs/targets/environment.jpg)、[inputs/targets/glider_cyan.jpg](inputs/targets/glider_cyan.jpg)、[inputs/targets/glider_orange.jpg](inputs/targets/glider_orange.jpg) 与 [inputs/targets/checkpoint_ring.jpg](inputs/targets/checkpoint_ring.jpg) 中的暮色低多边形峡谷色调及赛机/门环轮廓转译为结构解耦、无照片贴图的分件纯色三维几何体。\n\n---\n\n## 1. 白模表现粒度与多源参考职责解耦\n\n1. **目标白模层级 —— 关节分段体块白模 · 分件纯色（`inputs/granularity_reference.png`）**：\n   - 全场 3 架竞速折纸滑翔机、可动后缘控制舵面、6 座六边形检查点门环、18 片独立铰接机械确认翻板、2 座悬崖风力风机、巡航观测飞艇、悬挑着陆甲板、2 名甲板地勤人员（`P01_finish_flagger`、`P02_deck_catcher`）以及 2 件跨尺度甲板道具（`checkered_signal_paddle`、`arrestor_service_cart`）必须严格遵循 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的几何与材质粒度：\n     - **关节分段多部件可编辑几何**：滑翔机采用利落的折面机身与主翼平面、独立垂尾或上翘翼尖小翼、独立铰接的后缘升降副翼/控制舵面及腹下着陆滑橇；2 名地勤人员（身高 `~1.75 m`）采用带横向眼罩定位条与头盔帽块的圆润头块、独立胸块与骨盆块、两段式上/下臂与大/小腿棱柱体块，以及分明的矩形手掌块与靴块。\n     - **无贴图分件纯色着色**：赋予干净的哑光分件纯色（`Roughness ~ 0.70–0.90`，门环边缘灯带可使用干净纯色自发光条），清晰区分每架滑翔机、活动控制舵面、对应赛手配色的门环确认翻板、带翼尖色标的 1 号主桨叶、地勤马甲/肢体分段与峡谷阶梯台地。**严禁**投影照片 UV 纹理、位图贴花、法线/粗糙度贴图或源视频帧，**严禁**雕刻五指写实人手或面部五官。\n   - 保持每架飞行器、可动舵面、门环框体、确认翻板、风机塔筒/主桨叶、观测飞艇、地勤绑定、道具及相机在 Blender 对象或骨骼层级中独立可编辑，严禁将动态实体合并为静态单一网格。\n\n2. **多源参考严格解耦**：\n   - **仅提取 6-DOF 相机运动（用于 `分镜 1`：`第 1–240 帧`）—— `inputs/reference.mp4`**：在这段 10 秒滨海游乐园过山车 POV 视频中，画面下方的镀铬安全压杆与乘客双膝随车体固定不动，而载具从上方橙色轨道下方越顶，猛然扎入 **顺时针向右大倾角俯冲急坠**（`0.0–5.0 s`，向右横滚压坡约 `35°–45°` 掠过摩天轮、水滑道与深色海盗船船体），随后进入 **持续高速右倾螺旋回旋大弯**（`5.0–8.5 s`，沿沙滩海岸大弧度右转），并在末段减小坡度拉入 **向上爬升回收坡道**（`8.5–10.0 s`）。请将固定于车体的镀铬压杆/双膝与背景运动彻底剥离，提取真实的 6-DOF 三维运动轨迹，在 **分镜 1（`第 1–240 帧`）** 中完整保留其俯冲加速、顺时针有符号横滚坡度、转弯角速度变化及末段爬升回收的先后顺序与相对节奏。**严禁导入任何过山车铁轨、钢架、镀铬压杆、乘客膝盖/衣物、球形路灯、摩天轮、船体、木栈道、沙滩或白昼天空。**\n   - **暮色折纸峡谷配色与地貌 —— `inputs/targets/environment.jpg`**：构建具有暮色靛蓝、暗紫灰岩与暖金崖壁反光色调的三维切面低多边形峡谷围合环境，包含东西相对的切面峭壁、阶梯状岩台、深谷底床、高原顶面、远景低多边形折线山脊及暮色渐变天空。注意：该静态参考图的俯瞰视角与图中光环排布**不是**本任务的相机机位、门环数量或航线布局。\n   - **三架竞速折纸滑翔机轮廓 —— `inputs/targets/glider_cyan.jpg`、`inputs/targets/glider_orange.jpg`（及第 3 架追击机 `glider_violet`）**：\n     - `glider_cyan`（机长 `~3.4 m`，翼展 `~2.8 m`）：修长尖头三角折面轮廓配双倾斜高耸垂尾，电光青分件纯色机身，深青蓝独立铰接左/右后缘控制舵面及腹下滑橇龙骨。\n     - `glider_orange`（机长 `~3.1 m`，翼展 `~3.0 m`）：宽三角后掠翼轮廓配中央背脊与鲜明上翘翼尖小翼，暖橘橙分件纯色机身，深琥珀色独立铰接左/右控制舵面及腹下滑橇龙骨。\n     - `glider_violet`（机长 `~3.2 m`，翼展 `~2.7 m`）：第 3 架竞速滑翔机，采用前折箭形翼配外倾双安定面，电光紫罗兰与深梅紫分件纯色涂装，同样配备独立铰接左/右后缘控制舵面。\n   - **六边形机械门环设计 —— `inputs/targets/checkpoint_ring.jpg`**：按竞速顺序建造 **严格 6 座切面六边形检查点门环（`gate_01`–`gate_06`）**（六边形净空通道内径 `~9.5–11.0 m`，框体径向厚度 `~1.1 m` × 轴向通道进深 `~1.4 m`），按 `gate_01`、`gate_03`、`gate_05` **电光青** 与 `gate_02`、`gate_04`、`gate_06` **暖琥珀色** 交替配置门环灯带，并以不侵入飞行与追逐通道的深灰岩结构拉杆锚固于两侧峡谷岩壁。\n\n---\n\n## 2. 固定四向峡谷世界罗盘与 `180°` 相机轴线法则\n\n将整个公制三维世界（`+Z` 向上）锚定于固定四向峡谷世界罗盘（严禁任何硬编码坐标伪造或滚动地面作弊）：\n\n- **`Canyon-Downstream / North`（峡谷下游 / 北）**：主竞速飞行方向——从上游高处发车俯冲口（`gate_01`）一路向下游穿越回旋大峡谷（`gate_02`–`gate_06`）、横风双石峰风力窄谷，直抵下游出口处的悬挑终点着陆甲板。\n- **`Canyon-Upstream / South`（峡谷上游 / 南）**：第 1 帧追逐相机后方的高耸起始崖壁。\n- **`Canyon-West-Wall`（峡谷西壁）**：面朝 `Canyon-Downstream / North` 时的左侧切面峭壁与阶梯台地（主顺时针右倾大回旋弯的外侧岩壁；布置西侧悬崖风力风机，并承载分镜 2 的高台侧向跟移推轨机位）。\n- **`Canyon-East-Wall`（峡谷东壁）**：面朝 `Canyon-Downstream / North` 时的右侧切面峭壁与阶梯台地（主右倾大回旋弯的内侧岩壁，供 `glider_orange` 切内线超车；布置东侧悬崖风力风机，并在下游谷口悬挑支撑 `cliffside_landing_deck`）。\n- **跨切镜一致的 `180°` 相机空间半球法则**：\n  - **分镜 1（`第 1–240 帧`）** 紧随三机编队后方朝 `Canyon-Downstream / North` 追逐拍摄（`Canyon-West-Wall` 在画面左侧，`Canyon-East-Wall` 在画面右侧）。\n  - **分镜 2（`第 241–336 帧`）** 与 **分镜 3（`第 337–432 帧`）** 均严守 **`Canyon-West` / `Upstream-West`（西侧/上游偏西）`180°` 空间半球**，朝东北（`North-East`）俯瞰横风窄谷与终点甲板，确保跨 `@241` 与 `@337` 两次切镜时，机群始终保持一致的 **由画面左后上游飞向右前下游** 的空间连续运动方向，绝不翻轴。\n\n---\n\n## 3. 全场并发竞速梯队、机械锁止门环与终点甲板地勤组\n\n1. **三架竞速折纸滑翔机（`glider_cyan`、`glider_orange`、`glider_violet`）**：3 架滑翔机在第 1 帧均已处于分镜 1 追逐视锥前方的空中编队状态，全程沿峡谷航道飞行约 `230–320 m`，保持真实合理的轻型峡谷滑翔机速度（空中飞行 `~16–24 m/s`；阶段四 `glider_orange` 与 `glider_cyan` 抬头拉平触地后经腹下滑橇滑跑平顺减速至 `~0–1.5 m/s`）。\n2. **六座三翻板机械锁止计分门环（`gate_01`–`gate_06` + `gate_scoring_tabs`）**：\n   - 每座门环具有有限轴向进深的六边形通道须正对三机实际接近与穿出航线，确保 3 架滑翔机依次正向穿过 `gate_01` 至 `gate_06` 净空开口。\n   - 在每座门环迎向来流一侧的 **顶部冠部外缘（upper crown rim，`~9.5–11.0 m` 净空开口之外）** 并排安装 **3 片独立铰接的机械确认翻板**（每片径向长 `~1.0 m` × 宽 `~1.1 m`）：左冠面为 **电光青翻板**，顶冠正中为 **暖橘橙翻板**，右冠面为 **紫罗兰翻板**。将静止铰链座与外部限位挡块保留在 `gate_01`–`gate_06` 上，仅将 18 片可旋转翻板叶片本身绑定至 `gate_scoring_tabs`。\n   - **出口触发持久机械锁止规则**：全部 18 片翻板（`3 片/门 × 6 座门`）初始均向内平折贴合于门框外缘槽位。以每座门环通道的**下游出口平面**作为唯一有效计分边界：**仅当**某架滑翔机整机（含机尾垂尾）经开口完全穿出该出口平面后，门环灯带短暂增亮脉冲，且**仅驱动对应赛手颜色的那一片确认翻板**绕固定铰链向上、向外旋转（`~75°–85°`）贴靠外部机械限位挡块（零穿模），并在剩余直至第 `432` 帧的全时间轴内 **永久保持锁死开启状态**（严禁复位，即使门环移出画面后也必须在场景中保持已锁止状态！）。\n3. **横风双峰风力峡口与上空巡航观测飞艇（`crosswind_twin_spires`、`canyon_wind_turbines`、`turbine_west_primary_blade`、`turbine_east_primary_blade`、`race_marshal_blimp`）**：\n   - `gate_06` 下游峡谷收窄，谷心耸立 **两座切面石峰柱体（`crosswind_twin_spires`）**，东西两侧崖壁岩台上对峙矗立 **两座旋转三叶风力发电机（`canyon_wind_turbines`）**。\n   - 两座三叶风机转子在 `第 1–432 帧` 全程持续旋转（转速 `~20–28 RPM`，即 `~120°–170°/s`；桨叶半径 `~6.5–8.5 m`）。将西侧风机 1 号主桨叶建模为仅含从叶根径向延伸至暖琥珀色叶尖的单支独立桨叶网格（`turbine_west_primary_blade`，不含中心轮毂与配重），东侧风机 1 号主桨叶建模为仅含从叶根径向延伸至电光青叶尖的单支独立桨叶网格（`turbine_east_primary_blade`，不含中心轮毂与配重），使旋转相位与轨道运动清晰可辨。\n   - 峡谷顶部上空有一艘切面折纸风格观测飞艇（`race_marshal_blimp`，艇长 `~14–18 m`，带腹下吊舱与十字尾翼）全程沿上层空域朝 `Canyon-Downstream / North` 平稳巡航（`~6.0–9.0 m/s`，全片位移 `>= 70 m`），在分镜 2 与分镜 3 中提供高空运动视差。\n4. **悬挑终点着陆甲板与双名关节体块地勤组（`cliffside_landing_deck`、`P01_finish_flagger` + `checkered_signal_paddle`、`P02_deck_catcher` + `arrestor_service_cart`）**：\n   - 在横风窄谷下游出口，`Canyon-East-Wall` 向外悬挑出一座宽阔的终点着陆平台（`cliffside_landing_deck`，顺流长 `~38–45 m` × 宽 `~16–20 m`）。`cliffside_landing_deck` 必须建模为 **具有有限实体板厚 `>= 0.25 m`（例如 `0.40–0.80 m`）**、**细分网格密度 `>= 300` 个三角形（网格间距 `<= 1.5 m`）** 且 **顶面严格水平（`max(v.z) == Z_deck`，严禁合并任何护栏、路缘或护桩）** 的纯跑道顶层平板（下方悬挑支撑桁架与边缘护桩归入 `canyon_walls_and_terraces`）。\n   - 部署于下游终点甲板的两名关节体块地勤人员（在分镜 1 上游峡谷阶段自然位于远下游视锥外，于分镜 3 清晰完整呈现）：\n     - **`P01_finish_flagger`（`p01_finish_flagger`）+ `checkered_signal_paddle`**：终点挥旗引导员，位于 `cliffside_landing_deck` 安全的 **西侧引导边线**（避开中央滑橇降落道），手掌块闭合握持独立双色 **`checkered_signal_paddle`**（`~0.75 m` 握柄 + `~0.42 m × 0.32 m` 双色分块信号板），在 `第 337–415+ 帧` 期间沿甲板边缘向下游持续稳步行走（`>= 2.6 m`，步速 `~0.85–1.20 m/s`，在 `第 337–415 帧` 窗口内保持 `>= 75%` 的活跃迈步步态）并大幅度挥动冲线信号板。\n     - **`P02_deck_catcher`（`p02_deck_catcher`）+ `arrestor_service_cart`**：甲板接应机务员，位于 `cliffside_landing_deck` **东侧勤务通道**，双手闭合扶握独立四轮 **`arrestor_service_cart`**（长 `~1.15 m × 宽 0.72 m × 高 0.88 m`）推杆，在 `第 337–415+ 帧` 期间平行于降落滑跑道向下游持续行走推行 `>= 3.2 m`（步速 `~1.00–1.30 m/s`，在 `第 337–415 帧` 窗口内保持 `>= 75%` 的活跃迈步步态）上前接应着陆赛机。\n\n---\n\n## 4. 四阶段叙事与物理编排（`0.0 – 18.0 s`，`第 1 – 432 帧`）\n\n### 阶段一（`第 1 – 120 帧`，`0.0 – 5.0 s`，位于 `分镜 1` 内）—— 过山车急坠开局与连续穿越 `gate_01`、`gate_02`\n- 承接 `inputs/reference.mp4`（`第 1–120 帧`）越顶急坠并向右顺时针压坡的运动节奏，3 架滑翔机朝 `Canyon-Downstream / North` 俯冲扎入上游深谷。\n- **`glider_cyan` 抢占中线领跑（第 1 名）**，**`glider_orange` 紧咬其后（第 2 名）** 略偏 `Canyon-East-Wall` 一侧蓄势，**`glider_violet` 居第 3 名** 在前两机尾流扰动中做出更明显的副翼横滚修正。\n- 三机按 `cyan -> orange -> violet` 顺序依次穿出 **`gate_01`**（青色灯带）与 **`gate_02`**（琥珀灯带）并在下坠中自然加速（`~16 -> 24 m/s`），每当一架赛机尾部完全越过门环出口，顶部对应的确认翻板（`青 -> 橙 -> 紫`）随即弹开锁死。\n\n### 阶段二（`第 121 – 240 帧`，`5.0 – 10.0 s`，位于 `分镜 1` 内）—— 持续右倾回旋大弯、内线无接触超车（`gate_03`–`gate_04`）与爬升穿越 `gate_06`\n- 承接 `inputs/reference.mp4`（`第 121–240 帧`）持续高速右倾螺旋回旋与末段爬升回收节奏，峡谷豁然展开为阶梯岩台环抱的向右大弧度弯道，依次串联 **`gate_03`**（青）、**`gate_04`**（琥珀）、**`gate_05`**（青）与 **`gate_06`**（琥珀）。\n- **气动内线超车因果（`gate_03` -> `gate_04`）**：进入主回旋弯时，`glider_orange` 提前偏转后缘舵面建立更深的内侧右倾坡度，紧贴 `Canyon-East-Wall` 内侧切出一条 **明显更短、更紧的内弧航线**；而俯冲余速较高的 `glider_cyan` 被离心惯性推向偏 `Canyon-West-Wall` 的宽外弧。两机并排交会期间利用峡谷宽度与高度差保持充足的三维翼展正净空（零机间擦碰、零门框擦碰），`glider_orange` 在 `gate_03` 至 `gate_04` 弯心段平滑并排反超 `glider_cyan`，改平卸坡切入出弯线，稳守头名领跑穿过 **`gate_05`** 与 **`gate_06`**（`gate_04`、`gate_05`、`gate_06` 翻板按 `orange -> cyan -> violet` 顺序依次弹开锁死）。\n- 在阶段二末段爬升回收坡道（`第 190–240 帧`），三机仰头爬升——动能转化为势能使空速自然回落（`~23 -> 17 m/s`）而非凭空加速——且 **全部 3 架滑翔机必须在 `第 240 帧` 结束前完全穿出 `gate_06` 并锁死 `gate_06` 的全部 3 片确认翻板**。\n\n### 阶段三（`第 241 – 336 帧`，`10.0 – 14.0 s`，`分镜 2`）—— 横风双石峰风力峡口穿行与石峰侧风横滚修正\n- 穿出 `gate_06` 后，三机保持 `orange（第 1）-> cyan（第 2）-> violet（第 3）` 次序进入两侧旋转三叶 **`canyon_wind_turbines`** 夹峙的横风双石峰窄谷，上空 **`race_marshal_blimp`** 沿山脊稳步巡航。\n- 头名 `glider_orange` 以流畅 S 弯穿行于两座石峰柱体（`crosswind_twin_spires`）之间；两侧旋转风机卷起的横风乱流冲击后方 `glider_cyan` 与 `glider_violet`，迫使两机先偏转控制舵面再做出 **急促的压坡避让与改平横滚修正**（尾随的 `glider_violet` 修正坡度最陡），以清晰正翼尖净空绕过石峰切面（零岩壁、零石峰、零风机桨叶碰撞）。\n\n### 阶段四（`第 337 – 432 帧`，`14.0 – 18.0 s`，`分镜 3`）—— 悬崖地勤甲板抬头拉平腹橇滑跑着陆与致敬通场\n- 横风窄谷下游豁然开朗，衔接水平悬挑的 **`cliffside_landing_deck`**：西侧边线上 **`P01_finish_flagger`** 在 `第 337–415+ 帧` 持续向下游行走（`>= 2.6 m`，`~0.85–1.20 m/s`）高举挥舞 **`checkered_signal_paddle`**，东侧勤务道上 **`P02_deck_catcher`** 在 `第 337–415+ 帧` 持续向下游行走双手推行 **`arrestor_service_cart`**（`>= 3.2 m`，`~1.00–1.30 m/s`）迎向降落区。\n- **冠亚军抬头拉平（Flare）腹下滑橇着陆**：\n  - 冠军 **`glider_orange`**（第 1 名）在甲板上游入口上方柔和拉杆抬头（nose-high flare）卸除下沉率，腹下滑橇平顺贴合 `cliffside_landing_deck` 水平顶面（约 `14.6–15.3 s` 触地），沿偏右主降落道贴地摩擦滑跑 `~18–22 m`，于 `第 432 帧` 前平顺减速停稳（或降至 `<= 1.0 m/s` 末段蠕行）。\n  - 亚军 **`glider_cyan`**（第 2 名，纵向滞后且横向错开至偏左降落道，确保两机全程绝不重叠碰撞！）同样完成抬头拉平，腹下滑橇平顺触碰 `cliffside_landing_deck`（约 `15.4–16.1 s` 触地），在甲板上持续贴地减速滑跑至 `第 432 帧`。\n- **季军空中致敬通场（Victory Fly-By）**：第 3 名 **`glider_violet`** 保持巡航飞速（`~16 m/s`）从 `cliffside_landing_deck` 西侧外缘掠过，向挥旗的 `P01_finish_flagger` 压坡摇翼致意后向上拉起爬升，在分镜 3 全景画面中完成不触碰甲板的空中凯旋通场。\n\n---\n\n## 5. 三分镜相机运镜调度（`432 帧` @ `24 fps`）\n\n将 `submission/output.mp4` 渲染为在 `第 241 帧`（`10.0 s`）与 `第 337 帧`（`14.0 s`）准时切镜的 **3 段连续运动相机镜头**：\n\n1. **分镜 1 —— `shot_1_coaster_pov_canyon_chase`（`第 1 – 240 帧`，`0.0 – 10.0 s`）**：\n   - **6-DOF 过山车 POV 第一人称峡谷追逐（相机三维位移 `>= 120.0 m`）**：将 `inputs/reference.mp4` 的俯冲急坠、顺时针右倾压坡、持续回旋大弯、转弯速率变化与爬升回收精准迁移至峡谷航道。在全部 `240` 帧内将 **3 架滑翔机（`glider_cyan`、`glider_orange`、`glider_violet`）的完整轮廓（含最大坡度时的翼尖）** 稳定保持在相机前方及 `16:9` 安全画幅内，确保名次关系、`gate_03`–`gate_04` 内线超车、门环通道净空以及 `gate_01`–`gate_06` 顶部确认翻板向上弹开锁死的动作不被岩壁、拉杆或近裁剪面遮挡切穿。\n2. **分镜 2 —— `shot_2_crosswind_terrace_lateral_dolly`（`第 241 – 336 帧`，`10.0 – 14.0 s`）**：\n   - **西壁阶地横风 S 弯侧向高速跟移推轨（相机三维位移 `>= 18.0 m`）**：机位架设于 `Canyon-West-Wall` 高处岩台朝东北（`North-East`）俯瞰双石峰窄谷（严守西侧 `180°` 半球：机群由左后上游飞向右前下游），平行于机群向下游平顺横移 **`>= 18.0 m`**（`~4.8–6.2 m/s`）。全程将 **全部 3 架滑翔机（`glider_orange`、`glider_cyan`、`glider_violet`）** 稳定框入 `16:9` 视锥，同时清晰同框 `crosswind_twin_spires`、两座旋转三叶 `canyon_wind_turbines`（及带色标 1 号主桨叶）、`glider_cyan`/`glider_violet` 的石峰横滚修正以及高空巡航的 `race_marshal_blimp`。\n3. **分镜 3 —— `shot_3_finish_deck_landing_crane`（`第 337 – 432 帧`，`14.0 – 18.0 s`）**：\n   - **悬崖终点着陆甲板全景升降摇臂（相机三维位移 `>= 12.0 m`）**：继续驻留一致的 **`Upstream-West`（上游偏西）`180°` 半球** 朝东北俯瞰 `cliffside_landing_deck`，向前上方平滑推进拉升 **`>= 12.0 m`** 进入高机位着陆全景。在 `第 337–432 帧` 全程将 **`glider_orange`、`glider_cyan`、`P01_finish_flagger`（挥舞 `checkered_signal_paddle`）与 `P02_deck_catcher`（推行 `arrestor_service_cart`）** 持续保持在 `16:9` 安全视锥内，同时清晰捕捉冠亚军抬头拉平腹橇滑跑触地、`glider_violet` 外缘压坡爬升通场以及远方天际巡航的 `race_marshal_blimp`。\n\n---\n\n## 6. 交付物与协议索引\n\n- `submission/scene.blend` —— 完整可编辑的 Blender 4.5 LTS 场景（`第 1..432 帧`，`24 fps`），完整保留可动滑翔机、持久锁止的 6 座门环状态、旋转风机、巡航飞艇、水平细分着陆甲板、地勤角色、道具与三分镜相机绑定。\n- `submission/output.mp4` —— 直接渲染视频（`1280 × 720`，`24 fps`，`432 帧`，`18.00 s`，H.264 `yuv420p`，无叠加水印或字幕）。\n- `submission/scene_manifest.json` —— 与 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)（中文见 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)）严格一致的对象、分镜与 1 基事件帧号清单。\n\n离线运行规范、实体解耦约束、输入文件 SHA-256 校验及 **4 小时（`14,400 秒`）** 时限详见 [PROTOCOL.md](PROTOCOL.md)（中文见 [PROTOCOL.zh.md](PROTOCOL.zh.md)）与 [CASE.json](CASE.json)。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric/BVH clearance and touchdown probes, 11-entity race/turbine/airship/marshal trajectory verification, mechanical scoring-tab actuation & persistent-latch audits, static canyon world-lock checks, and 3-shot camera frustum auditing, save `submission/scene_manifest.json` adhering strictly to the fixed top-level schema and semantic keys below.\n\n## 1. Schema Template\n\nReplace every `\"<...>\"` string placeholder and `0` integer frame placeholder with the **exact Blender object/camera names** and **exact 1-based integer frame indices (`1..432`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_080_edit\",\n  \"entities\": {\n    \"glider_cyan\": {\n      \"object_names\": [\"<delta_fold_body_wings_twin_fins_control_flaps_and_belly_skid_of_glider_cyan>\"]\n    },\n    \"glider_orange\": {\n      \"object_names\": [\"<swept_wing_body_upturned_winglets_control_flaps_and_belly_skid_of_glider_orange>\"]\n    },\n    \"glider_violet\": {\n      \"object_names\": [\"<dart_wing_body_canted_fins_and_control_flaps_of_glider_violet>\"]\n    },\n    \"gate_01\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_01_cyan_accent_excluding_tabs>\"]\n    },\n    \"gate_02\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_02_amber_accent_excluding_tabs>\"]\n    },\n    \"gate_03\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_03_cyan_accent_excluding_tabs>\"]\n    },\n    \"gate_04\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_04_amber_accent_excluding_tabs>\"]\n    },\n    \"gate_05\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_05_cyan_accent_excluding_tabs>\"]\n    },\n    \"gate_06\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_06_amber_accent_excluding_tabs>\"]\n    },\n    \"gate_scoring_tabs\": {\n      \"object_names\": [\"<all_18_pivoting_crown_tab_flap_plates_only_excluding_static_hinge_housings_and_stops>\"]\n    },\n    \"canyon_walls_and_terraces\": {\n      \"object_names\": [\"<faceted_west_and_east_canyon_walls_stepped_terraces_bed_horizon_ridges_and_deck_trusses>\"]\n    },\n    \"crosswind_twin_spires\": {\n      \"object_names\": [\"<twin_faceted_stone_gorge_spires_in_phase_3_crosswind_narrows>\"]\n    },\n    \"canyon_wind_turbines\": {\n      \"object_names\": [\"<west_and_east_cliffside_turbine_towers_nacelles_hubs_and_secondary_blades_excluding_primary_blades>\"]\n    },\n    \"turbine_west_primary_blade\": {\n      \"object_names\": [\"<single_radially_extending_blade_1_mesh_from_root_to_amber_tip_only_excluding_hub>\"]\n    },\n    \"turbine_east_primary_blade\": {\n      \"object_names\": [\"<single_radially_extending_blade_1_mesh_from_root_to_cyan_tip_only_excluding_hub>\"]\n    },\n    \"race_marshal_blimp\": {\n      \"object_names\": [\"<faceted_overhead_observation_airship_hull_gondola_and_tail_fins>\"]\n    },\n    \"cliffside_landing_deck\": {\n      \"object_names\": [\"<flat_horizontal_top_runway_slab_thickness_ge_0_25m_and_ge_300_triangles_only>\"]\n    },\n    \"p01_finish_flagger\": {\n      \"object_names\": [\"<articulated_visor_head_body_limb_hand_and_boot_meshes_of_P01_finish_flagger>\"]\n    },\n    \"checkered_signal_paddle\": {\n      \"object_names\": [\"<decoupled_checkered_finish_signal_paddle_held_by_P01>\"]\n    },\n    \"p02_deck_catcher\": {\n      \"object_names\": [\"<articulated_visor_head_body_limb_hand_and_boot_meshes_of_P02_deck_catcher>\"]\n    },\n    \"arrestor_service_cart\": {\n      \"object_names\": [\"<decoupled_four_wheel_arrestor_service_cart_pushed_by_P02>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_coaster_pov_canyon_chase\": {\n      \"camera_object\": \"<camera_name_for_shot_1_6dof_coaster_pov_canyon_chase>\",\n      \"start_frame\": 1,\n      \"end_frame\": 240\n    },\n    \"shot_2_crosswind_terrace_lateral_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_2_west_terrace_lateral_tracking_dolly>\",\n      \"start_frame\": 241,\n      \"end_frame\": 336\n    },\n    \"shot_3_finish_deck_landing_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3_cliffside_finish_deck_landing_crane>\",\n      \"start_frame\": 337,\n      \"end_frame\": 432\n    }\n  },\n  \"events\": {\n    \"opening_plunge_gates_01_02\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_orange_inside_overtake\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"gate_06_pack_completion\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"crosswind_spire_chicane_correction\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_orange_deck_touchdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_cyan_deck_touchdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_arrestor_cart_rollout\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Field & Decoupling Rules\n\n1. **`entities`**:\n   - Every semantic key must resolve to one or more existing `MESH` objects (or a parent `ARMATURE` / `EMPTY` owning `MESH` children) inside `bpy.data.objects` of `submission/scene.blend`. Never bind two entity keys to the same merged mesh set.\n   - **Gate Ring vs. Pivoting Confirmation Tab Flap Exclusion Rule**: Bind `gate_01`..`gate_06` strictly to the static structural hexagonal ring frames, accent strips, static hinge housings/sleeves, exterior mechanical stop blocks, and cliff-anchor stay struts (**excluding** the 18 pivoting tab flap plates). Bind `\"gate_scoring_tabs\"` **strictly to the 18 pivoting crown-mounted tab flap plates** (`3 color-coded flap plates × 6 gates`, keeping static hinge housings and exterior stop blocks on `gate_01`..`gate_06`). Because all 3 flap plates on each gate sit along the upper crown rim and hinge upward/outward (`+Z` and radially outward) when latched without static hinge-housing vertex dilution, `\"gate_scoring_tabs\"` exhibits a clean upward/outward net centroid shift during `Frames 1..242` and zero world drift after `Frame 248` while `gate_01`..`gate_06` remain rigidly world-locked across `Frames 1..432`.\n   - **Turbine Primary Blade Single-Vane Exclusion Rule**: Bind `\"turbine_west_primary_blade\"` and `\"turbine_east_primary_blade\"` **strictly to the single radially extending blade #1 mesh from blade root to its color-marked tip** (amber tip on West, cyan tip on East—**excluding** the central rotor hub, spinner cone, counterweight, and sibling blades #2/#3) so each primary blade's vertex centroid orbits cleanly at radius `~3–4 m` around the rotor spin axis. Bind both turbine towers, nacelles, rotor hubs, and remaining secondary blades to `\"canyon_wind_turbines\"`.\n   - **Flat `cliffside_landing_deck` Runway Slab Rule (`Thickness >= 0.25 m`, `>= 300` Triangles)**: Bind `\"cliffside_landing_deck\"` **exclusively** to the flat, horizontal top runway slab modeled with **finite slab thickness `>= 0.25 m` (e.g., `0.40–0.80 m`)** and **subdivided mesh density `>= 300` triangles (`<= 1.5 m` grid spacing)** whose level upper face forms a uniform horizontal plane (`max(v.z) == Z_deck`, with **zero merged guardrails, curbs, or bollards**). Place underside cantilever support trusses, edge bollards, and perimeter railings in `\"canyon_walls_and_terraces\"` so `max(v.z)` of `\"cliffside_landing_deck\"` equals the exact walking and belly-skid touchdown elevation and normal-inset BVH anti-sinking probes remain well-conditioned.\n2. **`shots`**:\n   - The three shot intervals (`1..240`, `241..336`, `337..432`) partition `1..432` contiguously with zero skipped frames and must match the active camera cuts rendered into `submission/output.mp4`.\n3. **`events`** (`1 <= start_frame <= contact_frame <= end_frame <= 432`):\n   - `opening_plunge_gates_01_02`: Phase-1 opening coaster plunge (`within 1..120`) from `glider_cyan` entering `gate_01` through `glider_violet` clearing `gate_02` (`contact_frame` as `glider_cyan` exits `gate_02` and triggers its cyan tab).\n   - `glider_orange_inside_overtake`: Phase-2 sustained banked sweep overtake window (`within 121..215`, across `gate_03` and `gate_04`) from `glider_orange` initiating its tighter inside bank along the `Canyon-East-Wall` side through pulling cleanly ahead of `glider_cyan` (`contact_frame` at the abreast nose-passing frame near `gate_04`).\n   - `gate_06_pack_completion`: Late-Phase-2 climbing recovery window (`within 185..240`) spanning all 3 gliders (`glider_orange` 1st, `glider_cyan` 2nd, `glider_violet` 3rd) clearing the exit plane of `gate_06` and latching all three `gate_06` confirmation tabs before the Frame-241 cut (`contact_frame` as `glider_violet` clears `gate_06`).\n   - `crosswind_spire_chicane_correction`: Phase-3 crosswind gorge maneuver (`within 241..336`, Shot 2) as the 3 gliders thread `crosswind_twin_spires` between the spinning `canyon_wind_turbines` and crosswind turbulence forces `glider_cyan` and `glider_violet` into a sharp bank-and-level spire correction (`contact_frame` at peak corrective roll angle).\n   - `glider_orange_deck_touchdown`: Phase-4 1st-place flared landing window (`within 345..432`, Shot 3) from `glider_orange`'s initial ventral belly-skid touchdown (`contact_frame` at initial skid contact with `cliffside_landing_deck`) through its decelerating rollout on `cliffside_landing_deck`.\n   - `glider_cyan_deck_touchdown`: Phase-4 2nd-place staggered flared landing window (`within 360..432`, Shot 3) from `glider_cyan`'s initial ventral belly-skid touchdown (`contact_frame` at initial skid contact with `cliffside_landing_deck`) through its rollout on `cliffside_landing_deck`.\n   - `p02_arrestor_cart_rollout`: Phase-4 ground-crew cart transit window (`within 337..432`, Shot 3) while `p02_deck_catcher` walks downstream with both hands on `arrestor_service_cart` along `cliffside_landing_deck` (`contact_frame` near midpoint of active cart rollout).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持确定性三维几何/BVH 净空与触地探针、11 个运动体（竞速滑翔机/风力风机/观测飞艇/甲板地勤与推车）轨迹校验、门环机械确认翻板弹开与持久锁止审计、静态峡谷建筑世界锁定检测及三分镜相机视锥评估，请按以下固定顶层结构与语义键名保存 `submission/scene_manifest.json`。\n\n## 1. 结构模板\n\n请将下方模板中所有 `\"<...>\"` 字符串占位符与 `0` 整数帧号占位符替换为 `submission/scene.blend` 中实际保存的 **精确 Blender 对象/相机名称** 与 **1 基整数帧号（`1..432`）**：\n\n```json\n{\n  \"task_id\": \"4d_080_edit\",\n  \"entities\": {\n    \"glider_cyan\": {\n      \"object_names\": [\"<glider_cyan_折面机身_主翼_双垂尾_可动控制舵面及腹下滑橇网格>\"]\n    },\n    \"glider_orange\": {\n      \"object_names\": [\"<glider_orange_后掠翼机身_上翘小翼_可动控制舵面及腹下滑橇网格>\"]\n    },\n    \"glider_violet\": {\n      \"object_names\": [\"<glider_violet_箭形机身_斜置尾翼及可动控制舵面网格>\"]\n    },\n    \"gate_01\": {\n      \"object_names\": [\"<gate_01_青色灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_02\": {\n      \"object_names\": [\"<gate_02_琥珀灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_03\": {\n      \"object_names\": [\"<gate_03_青色灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_04\": {\n      \"object_names\": [\"<gate_04_琥珀灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_05\": {\n      \"object_names\": [\"<gate_05_青色灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_06\": {\n      \"object_names\": [\"<gate_06_琥珀灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_scoring_tabs\": {\n      \"object_names\": [\"<gate_01至gate_06顶部外缘共18片旋转翻板叶片网格_不含静止铰链座与限位挡块>\"]\n    },\n    \"canyon_walls_and_terraces\": {\n      \"object_names\": [\"<东西两侧切面峡谷岩壁_阶梯台地_谷底_远景山脊及着陆甲板下方悬挑桁架>\"]\n    },\n    \"crosswind_twin_spires\": {\n      \"object_names\": [\"<阶段三横风窄谷内的两座切面石峰柱体网格>\"]\n    },\n    \"canyon_wind_turbines\": {\n      \"object_names\": [\"<东西崖壁两座风力风机塔筒_机舱_轮毂及次级桨叶_不含标识主桨叶>\"]\n    },\n    \"turbine_west_primary_blade\": {\n      \"object_names\": [\"<西侧风机仅含从叶根延伸至琥珀色叶尖的单支1号主桨叶网格_不含轮毂>\"]\n    },\n    \"turbine_east_primary_blade\": {\n      \"object_names\": [\"<东侧风机仅含从叶根延伸至青色叶尖的单支1号主桨叶网格_不含轮毂>\"]\n    },\n    \"race_marshal_blimp\": {\n      \"object_names\": [\"<上空巡航的切面观测飞艇艇身_吊舱与十字尾翼网格>\"]\n    },\n    \"cliffside_landing_deck\": {\n      \"object_names\": [\"<仅绑定严格水平_板厚不少于0.25m且不少于300个细分三角形的跑道顶层平板网格>\"]\n    },\n    \"p01_finish_flagger\": {\n      \"object_names\": [\"<P01_finish_flagger_眼罩头块_躯干_四肢_手块与靴块网格>\"]\n    },\n    \"checkered_signal_paddle\": {\n      \"object_names\": [\"<由P01握持挥舞的独立双色方格终点信号挥板网格>\"]\n    },\n    \"p02_deck_catcher\": {\n      \"object_names\": [\"<P02_deck_catcher_眼罩头块_躯干_四肢_手块与靴块网格>\"]\n    },\n    \"arrestor_service_cart\": {\n      \"object_names\": [\"<由P02推行的独立四轮拦阻勤务推车网格>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_coaster_pov_canyon_chase\": {\n      \"camera_object\": \"<分镜1_6DOF过山车POV峡谷追逐相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 240\n    },\n    \"shot_2_crosswind_terrace_lateral_dolly\": {\n      \"camera_object\": \"<分镜2_西壁阶地横风S弯侧向高速跟移相机对象名>\",\n      \"start_frame\": 241,\n      \"end_frame\": 336\n    },\n    \"shot_3_finish_deck_landing_crane\": {\n      \"camera_object\": \"<分镜3_悬崖终点甲板降落升降摇臂相机对象名>\",\n      \"start_frame\": 337,\n      \"end_frame\": 432\n    }\n  },\n  \"events\": {\n    \"opening_plunge_gates_01_02\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_orange_inside_overtake\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"gate_06_pack_completion\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"crosswind_spire_chicane_correction\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_orange_deck_touchdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_cyan_deck_touchdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_arrestor_cart_rollout\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 字段与解耦规则\n\n1. **`entities`（实体绑定与解耦规则）**：\n   - 每个语义键必须解析为 `submission/scene.blend` 中 `bpy.data.objects` 内真实存在的一个或多个 `MESH` 对象（或拥有 `MESH` 子级的 `ARMATURE` / `EMPTY` 父节点），严禁将两个不同实体键绑定到同一合并网格集合。\n   - **门环主体与旋转确认翻板叶片分离规则**：`gate_01`..`gate_06` 仅绑定静止的六边形门环框架、灯带、静止铰链底座/套筒、外部机械限位挡块与岩壁支撑拉杆（**不含** 18 片旋转翻板叶片）；`\"gate_scoring_tabs\"` **严格且仅绑定全部 18 片安装在门环顶部外缘（upper crown rim）的可旋转翻板叶片本身**（`每门 3 色翻板叶片 × 6 座门`，将静止铰链座与外部限位挡块保留在 `gate_01`..`gate_06` 上）。由于每座门的 3 片翻板叶片均位于顶部冠部并向上/向外弹开锁止且不受静止铰链座顶点稀释，`\"gate_scoring_tabs\"` 在 `Frames 1..242` 期间产生清晰的向上/向外质心净位移，并在 `Frame 248` 之后保持零漂移锁死，同时确保 `gate_01`..`gate_06` 在 `Frames 1..432` 全程通过世界坐标静止锁定检测。\n   - **风力风机单支径向主桨叶分离规则**：`\"turbine_west_primary_blade\"` 与 `\"turbine_east_primary_blade\"` **必须仅包含从叶根径向延伸至彩色标识叶尖的单支 1 号主桨叶网格**（西侧为琥珀色叶尖，东侧为青色叶尖——**严禁包含中心轮毂、整流罩、配重块或第 2/3 号次级桨叶**），使其顶点质心以 `~3–4 m` 轨道半径绕转子旋转轴做清晰圆周运动；两座风机的塔筒、机舱、中心轮毂及其余次级桨叶统一绑定至 `\"canyon_wind_turbines\"`。\n   - **`cliffside_landing_deck` 严格水平跑道平板规则（板厚 `>= 0.25 m`，`>= 300` 个细分三角形）**：`\"cliffside_landing_deck\"` **仅允许**绑定严格水平的顶层跑道平板，且必须具备 **有限实体板厚 `>= 0.25 m`（例如 `0.40–0.80 m`）** 与 **细分网格密度 `>= 300` 个三角形（网格间距 `<= 1.5 m`）**，其顶面构成统一水平面（`max(v.z) == Z_deck`，**严禁合并任何护栏、路缘或护桩**）。甲板下方的悬挑支撑桁架、边缘护桩或围栏请归入 `\"canyon_walls_and_terraces\"`，确保 `\"cliffside_landing_deck\"` 的 `max(v.z)` 精确等于地勤行走与滑翔机腹下滑橇触地的水平高度，且法向内缩 BVH 防下陷探针稳定可靠。\n2. **`shots`（三分镜区间）**：\n   - 三个连续分镜区间（`1..240`、`241..336`、`337..432`）无缝覆盖 `1..432` 全部帧且不跳帧，必须与渲染输出 `submission/output.mp4` 的实际切镜完全一致。\n3. **`events`（关键事件帧窗口，`1 <= start_frame <= contact_frame <= end_frame <= 432`）**：\n   - `opening_plunge_gates_01_02`：阶段一俯冲开局（`1..120` 内），从 `glider_cyan` 进入 `gate_01` 起至 `glider_violet` 完全穿出 `gate_02` 止（`contact_frame` 取 `glider_cyan` 越过 `gate_02` 出口并触发青色翻板帧）。\n   - `glider_orange_inside_overtake`：阶段二大倾角回旋弯内线超车窗口（`121..215` 内，横跨 `gate_03` 至 `gate_04`），从 `glider_orange` 沿 `Canyon-East-Wall` 内侧提前压坡切入更紧弧线起，至无接触干净超越 `glider_cyan` 确立领跑止（`contact_frame` 取 `gate_04` 附近机头并排反超帧）。\n   - `gate_06_pack_completion`：阶段二末段爬升收束窗口（`185..240` 内），覆盖 3 架滑翔机（`glider_orange` 第 1、`glider_cyan` 第 2、`glider_violet` 第 3）在 `Frame 241` 切镜前全部越过 `gate_06` 出口平面并锁死 `gate_06` 三片确认翻板的过程（`contact_frame` 取 `glider_violet` 穿出 `gate_06` 出口帧）。\n   - `crosswind_spire_chicane_correction`：阶段三横风窄谷机动窗口（`241..336` 分镜 2 内），3 架滑翔机穿行于双旋转风机与 `crosswind_twin_spires` 之间，侧风湍流迫使 `glider_cyan` 与 `glider_violet` 绕石峰做出急促压坡—改平修正（`contact_frame` 取石峰旁峰值修正横滚角帧）。\n   - `glider_orange_deck_touchdown`：阶段四冠军抬头拉平着陆窗口（`345..432` 分镜 3 内），从 `glider_orange` 腹下滑橇首次触碰 `cliffside_landing_deck`（`contact_frame` 取首次触地帧）至其在甲板上持续贴地减速滑跑止。\n   - `glider_cyan_deck_touchdown`：阶段四亚军错位拉平着陆窗口（`360..432` 分镜 3 内），从 `glider_cyan` 腹下滑橇首次触碰 `cliffside_landing_deck`（`contact_frame` 取首次触地帧）至其在甲板上贴地滑跑止。\n   - `p02_arrestor_cart_rollout`：阶段四甲板推车接应窗口（`337..432` 分镜 3 内），`p02_deck_catcher` 双手扶推 `arrestor_service_cart` 沿 `cliffside_landing_deck` 向下游行走接应的过程（`contact_frame` 取推行中段帧）。\n",
+      "protocol_md_en": "# 4D Editing & Story-Transfer Previsualization Submission Protocol\n\nAll relative paths refer to this task directory. Every authorized input file and its SHA-256 checksum is listed in [CASE.json](CASE.json). Keep all files under `inputs/` unmodified.\n\n## 1. Blender Version & Offline Reproducibility\n\nBuild, animate, and save the complete 4D scene in **Blender 4.5 LTS**. Every `.blend` deliverable must open, evaluate, and render cleanly offline without missing external assets, relative-path breakages, or network calls.\n\n## 2. Required Deliverables\n\nWrite all deliverables strictly under `submission/`:\n\n- `submission/scene.blend`: Editable animated Blender 4.5 LTS scene spanning `frames 1–432` inclusive at `24 fps` (`18.0 seconds`, `1280 × 720`), containing all 3 articulated origami gliders, all 6 hexagonal checkpoint gates and their 18 decoupled mechanical confirmation tabs, the faceted twilight canyon and twin crosswind spires, both spinning cliffside wind turbines, the cruising observation airship, the flat cantilevered landing deck, both articulated ground-crew marshals with their handheld/wheeled props, and all 3 camera rigs.\n- `submission/output.mp4`: Complete rendered video exported directly from `submission/scene.blend` at `1280 × 720` (`16:9`), constant `24 fps`, `frames 1–432` inclusive (`18.00 seconds`), H.264 `yuv420p`, with zero reference-video overlays, captions, or watermarks.\n- `submission/scene_manifest.json`: Machine-readable scene binding manifest adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Target White-Model Granularity (`Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color`)\n\nConstruct the entire scene strictly at the **Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color** white-model tier defined by [inputs/granularity_reference.png](inputs/granularity_reference.png):\n\n- **Segmented Multi-Part Articulated Proxies**: Model the 3 racing gliders (distinct folded fuselage/wing planes, vertical tail fins or upturned winglets, separately hinged trailing-edge control flaps, and ventral belly skids), the 6 faceted hexagonal gates with independently hinged confirmation tabs and mechanical stops, the 2 spinning 3-blade wind turbines, the faceted observation airship, the 2 cross-scale deck props (`checkered_signal_paddle` and 4-wheel `arrestor_service_cart`), and the 2 ground-crew marshals (`P01_finish_flagger` and `P02_deck_catcher` built with visor-band head blocks, helmet/cap blocks, segmented chest and pelvis blocks, two-segment upper/lower arms and thighs/shins, and rectangular block hands and boots) as clean, separately editable 3D objects or rig hierarchies. Never merge dynamic craft, mechanisms, props, or marshals into a static mesh.\n- **Multi-Part Flat Solid-Color Shading**: Assign clean, untextured flat/matte solid colors (`Roughness ~ 0.70–0.90`, plus clean solid emissive accent strips on gate rims) to distinguish every craft, movable control flap, color-coded gate confirmation tab, turbine index blade, marshal vest/limb segment, and canyon terrace tier. Do **not** project photographic UV textures, bitmap decals, normal/roughness maps, or source video frames onto any geometry, and do **not** sculpt photorealistic five-finger human hands or facial anatomy.\n- **Subdivided Collision & Landing Surfaces**: Model `cliffside_landing_deck` with **finite slab thickness `>= 0.25 m` (e.g., `0.40–0.80 m`)**, **subdivided mesh density `>= 300` triangles (`<= 1.5 m` grid spacing)**, and a **strictly flat horizontal top runway plane (`max(v.z) == Z_deck`, with zero merged guardrails, curbs, or bollards)**, and subdivide nearby `canyon_walls_and_terraces` / `crosswind_twin_spires` faces so triangle-level BVH clearance, belly-skid anti-sinking touchdown, and planted-foot anti-skating probes evaluate accurately.\n\n## 4. Physical Causality, Persistent World State & Camera Discipline\n\n- **World-Locked Canyon Architecture**: Keep all canyon walls, terraces, twin stone spires, all 6 structural gate rings, and the cantilevered landing deck rigidly locked in world space (`zero` scrolling-terrain shortcuts).\n- **Aerodynamic & Mechanical Causality**: Control-flap deflections must precede roll/pitch changes; inward bank must match turn curvature; gate confirmation tabs may pivot and latch open **only after** each glider completely exits the gate throat through the clear hexagonal aperture, and every latched tab must remain permanently open through frame `432`.\n- **Swept-Volume Non-Penetration & Grounded Deck Contacts**: Maintain positive 3D clearance (`zero` mesh interpenetration) across all 3 gliders, all 6 gate rims and stay struts, canyon cliffs, twin spires, and wind turbines. On `cliffside_landing_deck`, maintain closed hand-to-prop contact (`P01` holding `checkered_signal_paddle`, `P02` pushing `arrestor_service_cart`), slip-free planted footsteps during active marshal walking, and smooth nose-high flared belly-skid touchdown and decelerating rollout for `glider_orange` (1st) and `glider_cyan` (2nd).\n- **Time Limit**: Complete setup, modeling, animation, rendering, and verification within **4 hours (240 minutes; 14,400 seconds)**. Early submission is permitted once all deliverables and checks pass.\n",
+      "protocol_md_zh": "# 4D 编辑与故事迁移预演提交协议（Submission Protocol）\n\n所有相对路径均以本任务目录为基准。全部授权输入文件及其 SHA-256 校验值已在 [CASE.json](CASE.json) 中登记，请保持 `inputs/` 下所有文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n请使用 **Blender 4.5 LTS** 构建、绑定动画并保存完整 4D 场景。所有提交的 `.blend` 文件必须在无外部缺失依赖、无路径失效且完全离线的环境下正常打开、求值与渲染。\n\n## 2. 标准交付物\n\n所有交付文件必须严格写入 `submission/` 目录：\n\n- `submission/scene.blend`：完整可编辑的 Blender 4.5 LTS 动画场景，时间轴覆盖 `第 1–432 帧`（含首尾，`24 fps`，共 `18.0 秒`，分辨率 `1280 × 720`），包含 3 架可动折纸滑翔机、6 座六边形检查点门环及其 18 片独立铰接机械确认翻板、暮色低多边形峡谷与横风双石峰、2 座旋转悬崖风力风机、巡航观测飞艇、水平悬挑终点着陆甲板、2 名关节分段体块地勤引导员及手持/推车道具，以及全部 3 台分镜相机绑定。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 渲染导出的完整视频，规格严格为 `1280 × 720`（`16:9`）、恒定 `24 fps`、`第 1–432 帧`（`18.00 秒`）、H.264 `yuv420p` 编码，严禁叠加参考视频画面、字幕或水印。\n- `submission/scene_manifest.json`：严格遵循 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)（中文说明见 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)）的机器可读场景绑定清单。\n\n## 3. 目标白模表现粒度（`关节分段体块白模 · 分件纯色`）\n\n全场景必须严格按照 [inputs/granularity_reference.png](inputs/granularity_reference.png) 定义的 **关节分段体块白模 · 分件纯色**（Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color）层级构建：\n\n- **关节分段多部件可编辑代理几何**：3 架竞速折纸滑翔机（分明的折面机身与主翼、双垂尾或上翘翼尖小翼、独立铰接的后缘控制舵面及腹下着陆滑橇）、6 座切面六边形门环及独立铰接确认翻板与限位挡块、2 座旋转三叶风力风机、切面观测飞艇、2 件跨尺度甲板道具（`checkered_signal_paddle` 方格信号挥板与四轮 `arrestor_service_cart` 拦阻勤务推车），以及 2 名甲板地勤人员（`P01_finish_flagger` 与 `P02_deck_catcher`，采用带横向眼罩条的圆润头块、头盔/帽块、分体胸块与骨盆块、两段式上/下臂与大/小腿棱柱体块，以及矩形手掌块与靴块）均须保持独立层级可编辑，严禁将动态飞行器、机构、道具或角色合并为静态单一网格。\n- **分件纯色无贴图着色**：为各飞行器机身、可动控制舵面、对应赛手配色的门环机械翻板、风机标识主桨叶、地勤马甲/肢体分段及峡谷阶地赋予干净的无贴图哑光分件纯色（`Roughness ~ 0.70–0.90`，门环灯带可使用干净纯色自发光条）。**严禁**投影照片级 UV 纹理、位图贴花、法线/粗糙度贴图或源视频帧，亦**严禁**雕刻五指写实人手或面部五官。\n- **细分碰撞与着陆甲板网格**：将 `cliffside_landing_deck` 建模为 **具有有限板厚 `>= 0.25 m`（例如 `0.40–0.80 m`）**、**细分网格密度 `>= 300` 个三角形（网格间距 `<= 1.5 m`）** 且 **顶面严格水平（`max(v.z) == Z_deck`，严禁合并护栏、路缘或护桩）** 的纯跑道平板，并对邻近的 `canyon_walls_and_terraces`、`crosswind_twin_spires` 进行适度网格细分，以确保三角形级 BVH 净空检测、滑橇防下陷触地滑行与支撑脚防滑步探针精确求值。\n\n## 4. 物理因果、世界状态持久化与运镜纪律\n\n- **峡谷建筑世界坐标刚性锁定**：峡谷两侧岩壁、阶地、横风双石峰、全部 6 座门环主体结构及悬挑着陆甲板必须在世界坐标系中保持绝对静止（严禁通过滚动地形伪造飞行或运镜）。\n- **气动姿态与机械锁止因果**：控制舵面偏转必须先于横滚/俯仰姿态变化，向内压坡度须与转弯曲率一致；门环机械确认翻板**仅在**滑翔机整机完全穿过门环净空通道并越过出口平面后方可铰接弹开并锁死在限位挡块上，且一旦触发必须在剩余直至第 `432` 帧的全时间轴内持久保持开启状态，严禁复位。\n- **扫掠体积零穿模与甲板接地耦合**：3 架滑翔机相互之间，以及滑翔机与 6 座门环框体/拉杆、峡谷岩壁、双石峰与风力风机之间全程保持正净空（零网格穿模）。在 `cliffside_landing_deck` 上，`P01` 握持 `checkered_signal_paddle`、`P02` 推行 `arrestor_service_cart` 须保持闭合手部接触，地勤人员行走支撑脚零滑步，且 `glider_orange`（第 1 名）与 `glider_cyan`（第 2 名）完成抬头拉平（flare）腹下滑橇触地与减速滑跑。\n- **时间限制**：建模、动画、渲染与校验总时限为 **4 小时（240 分钟；14,400 秒）**；完成全部交付与自检后可提前提交。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_080_edit\",\n  \"original_task_id\": \"4d_161_edit\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"editing\",\n  \"subtype\": \"story_transfer\",\n  \"modality\": \"video_and_images\",\n  \"title\": \"Three-Shot Coaster-POV 6-DOF Camera Transfer into a Three-Craft Canyon Origami Glider Race: Six Mechanical Latching Scoring Gates, Crosswind Turbine Gorge & Cliffside Marshal Landing Deck\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/reference.mp4\",\n      \"role\": \"reference_video\",\n      \"bytes\": 15181718,\n      \"sha256\": \"b02c29711cbdcd11ac9dec1d1e81d1fee9c94b0ae5dde8c4879b9d4eb474d5ea\"\n    },\n    {\n      \"path\": \"inputs/targets/environment.jpg\",\n      \"role\": \"reference_image\",\n      \"bytes\": 564788,\n      \"sha256\": \"a035bb44d126c12cf25132c7582e21228640dbec4c4f4ebaa45dedce3f92fadb\"\n    },\n    {\n      \"path\": \"inputs/targets/glider_cyan.jpg\",\n      \"role\": \"reference_image\",\n      \"bytes\": 469121,\n      \"sha256\": \"36e6968de0bafbfd2642053a9b534c8aa1029cf2a96c7b70d544217be55187ed\"\n    },\n    {\n      \"path\": \"inputs/targets/glider_orange.jpg\",\n      \"role\": \"reference_image\",\n      \"bytes\": 386809,\n      \"sha256\": \"2c5748a912fff9e562b992bbaa4f2c5b1bc38390203a64688ffc4986dfc72bee\"\n    },\n    {\n      \"path\": \"inputs/targets/checkpoint_ring.jpg\",\n      \"role\": \"reference_image\",\n      \"bytes\": 488972,\n      \"sha256\": \"f4e2acda3d47616a315b6786144dc5a7f7a0499a5fb4c872dbf41b1c00a54c56\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 432,\n    \"duration_seconds\": 18.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.4,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"origami_canyon_air_race_and_cliffside_deck\",\n    \"spatial_complexity\": \"multi_zone_canyon_corridor_and_cantilevered_deck\",\n    \"capabilities\": [\n      \"coaster_6dof_camera_motion_transfer\",\n      \"reference_role_decoupling_to_segmented_multipart_flat_color\",\n      \"three_craft_aerodynamic_inside_bank_overtake\",\n      \"exit_triggered_persistent_mechanical_gate_latching\",\n      \"crosswind_turbine_chicane_and_marshal_belly_skid_landing\",\n      \"three_shot_canyon_to_deck_cinematography\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 6,\n      \"edit_or_interaction_count\": 8,\n      \"shot_count\": 3,\n      \"duration_seconds\": 18.0,\n      \"frames\": 432,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+      "eval_spec": {
+        "task_id": "4d_080_edit",
+        "track": "4D_Track",
+        "category": "editing",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 14.0,
+          "D2": 16.0,
+          "D3": 22.0,
+          "D4": 22.0,
+          "D5": 14.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_segmented_multipart_flat_color_granularity_and_21_entity_completeness",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_21_entities_decoupled",
+                "title": "All 21 required racing gliders, six hexagonal checkpoint gates, 18 pivoting scoring tabs, canyon/spire/deck structures, spinning wind turbines & primary blades, observation airship, and two finish-deck marshals with props present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "glider_cyan",
+                    "glider_orange",
+                    "glider_violet",
+                    "gate_01",
+                    "gate_02",
+                    "gate_03",
+                    "gate_04",
+                    "gate_05",
+                    "gate_06",
+                    "gate_scoring_tabs",
+                    "canyon_walls_and_terraces",
+                    "crosswind_twin_spires",
+                    "canyon_wind_turbines",
+                    "turbine_west_primary_blade",
+                    "turbine_east_primary_blade",
+                    "race_marshal_blimp",
+                    "cliffside_landing_deck",
+                    "p01_finish_flagger",
+                    "checkered_signal_paddle",
+                    "p02_deck_catcher",
+                    "arrestor_service_cart"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.72,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_segmented_multipart_flat_color_granularity_and_canyon_vlm",
+                "title": "All three origami gliders, six three-tab hexagonal gates, spinning wind turbines, airship, faceted twilight canyon, flat landing deck, and two articulated block-figure marshals match inputs/granularity_reference.png and target design silhouettes (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 10,
+                  "reference_images": [
+                    "inputs/granularity_reference.png",
+                    "inputs/targets/environment.jpg",
+                    "inputs/targets/glider_cyan.jpg",
+                    "inputs/targets/glider_orange.jpg",
+                    "inputs/targets/checkpoint_ring.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 ONLY 3D geometric completeness, silhouette grounding, and fidelity to the Articulated/Segmented Blockout Proxy Multi-Part Flat Solid Color white-model tier defined by inputs/granularity_reference.png: (1) do glider_cyan (pointed delta-fold fuselage/wings with twin raised angled tail fins matching inputs/targets/glider_cyan.jpg), glider_orange (wide swept delta wing with upturned wingtip winglets matching inputs/targets/glider_orange.jpg), and glider_violet (royal-violet dart/arrow wing with canted stabilizers) feature crisp multi-part flat solid colors and separately articulated trailing-edge control flaps; (2) are there 6 faceted hexagonal checkpoint rings (alternating cyan and warm-amber rim accents inspired by inputs/targets/checkpoint_ring.jpg) suspended on canyon-wall stays with 3 color-coded crown confirmation tabs (cyan, tangerine-orange, violet) mounted outside each clear aperture; (3) do the twilight-indigo faceted canyon walls, stepped terraces, crosswind_twin_spires, two 3-blade canyon_wind_turbines (with color-tipped primary index blades), overhead race_marshal_blimp, and flat cantilevered cliffside_landing_deck form a complete 3D world with zero empty void; and (4) do P01_finish_flagger (with checkered_signal_paddle) and P02_deck_catcher (with 4-wheel arrestor_service_cart) match the articulated visor-head multi-part flat-color block-figure anatomy of inputs/granularity_reference.png with zero projected photographic textures?",
+                  "pass_criteria": "100% of craft, gates, tabs, turbines, airship, canyon structures, marshals, and deck props match the untextured multi-part flat solid-color articulated/segmented blockout tier of inputs/granularity_reference.png; glider_cyan and glider_orange match their distinct origami target silhouettes and colors while glider_violet adds a distinct third origami silhouette; 6 alternating cyan/amber hexagonal gates carry 3 crown confirmation tabs outside clear apertures; twilight faceted canyon, twin spires, 2 wind turbines, blimp, flat landing deck, and 2 visor-head block-figure marshals with paddle and cart are complete with zero photographic UV textures and zero empty background void.",
+                  "deduction_focus": "Audit D1 3D geometry, target silhouette grounding, and multi-part flat solid-color white-model granularity ONLY (do NOT penalize rectangular block hands for lacking 5 fingers, and do NOT deduct for animation timing or camera cuts): deduct if photographic/bitmap textures or source footage are projected onto meshes; if gliders are generic identical cones/boxes lacking their distinct delta-twin-fin vs swept-upturned-wingtip origami silhouettes and articulated flaps; if gates lack hexagonal faceted rims or exterior crown confirmation tabs; if wind turbines, twin spires, blimp, landing deck, or marshals/props are missing or sculpted as photorealistic humans; or if background canyon geometry is omitted exposing empty void.",
+                  "anchors": {
+                    "4": "Studio-grade multi-part flat-color blockout & full 21-entity completeness (1.00): Distinct origami silhouettes and articulated flaps on all 3 gliders, 6 alternating cyan/amber hexagonal gates with 3 crown confirmation tabs, rich faceted twilight canyon + twin spires + 2 color-tipped 3-blade turbines + blimp + flat deck, and 2 visor-head articulated block-figure marshals with checkered paddle and 4-wheel cart matching inputs/granularity_reference.png.",
+                    "3": "Strong granularity and design fidelity with 1-2 minor geometric simplifications (0.75): All 3 gliders, 6 gates with tabs, canyon/spires/turbines/blimp/deck, and 2 block-figure marshals match the multi-part flat-color tier cleanly, with minor simplification on stay brackets or cart details.",
+                    "2": "Noticeable style drift or silhouette loss (0.50): Glider silhouettes blur together or lack visible control flaps, gate tabs or turbine blades are overly crude, or marshals use unsegmented capsules/mismatching shading relative to inputs/granularity_reference.png.",
+                    "1": "Major geometric omissions or granularity violation (0.25): Missing third glider, turbines, blimp, or marshals/deck; photographic textures mixed into the flat-color blockout; or large background voids.",
+                    "0": "Failed scene construction (0.00): Required canyon air-race world and multi-part blockout entities are absent or corrupted."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_coaster_6dof_camera_transfer_world_lock_and_role_decoupling",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_canyon_gates_spires_and_deck_world_lock_code",
+                "title": "All static canyon walls/terraces, twin crosswind spires, cantilevered landing deck, and all six structural gate rings (gate_01..gate_06) remain rigidly locked in world space across Frames 1-432",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "canyon_walls_and_terraces",
+                    "crosswind_twin_spires",
+                    "cliffside_landing_deck",
+                    "gate_01",
+                    "gate_02",
+                    "gate_03",
+                    "gate_04",
+                    "gate_05",
+                    "gate_06"
+                  ],
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "stride": 12
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D2_coaster_6dof_camera_transfer_and_boardwalk_removal_vlm",
+                "title": "Shot 1 (Frames 1-240) faithfully transfers the 6-DOF plunges, clockwise right-banked sweeps, turn-rate progression, and climbing recovery of inputs/reference.mp4 into the twilight canyon corridor with zero residual coaster/lap-bar/boardwalk elements (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    1,
+                    24,
+                    52,
+                    80,
+                    108,
+                    134,
+                    160,
+                    186,
+                    212,
+                    240
+                  ],
+                  "clip_pad_frames": 0,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Compare Shot 1 (Frames 1-240) of submission/output.mp4 directly against inputs/reference.mp4 (Frames 1-240) and evaluate on 0-4 ONLY 6-DOF camera motion transfer, reference role decoupling, and 4-way canyon corridor layout: (1) does Shot 1 faithfully transfer the coaster's true 6-DOF vehicle motion sequence—cresting into a steep downward plunge with pronounced clockwise rightward roll/bank (tilting the horizon upward-right and cliff verticals upward-left in screen space, matching inputs/reference.mp4 during Frames 1-120 across gate_01 and gate_02), holding a sustained high-speed right-banked sweeping curve through the main canyon bend (Frames 121-195 across gate_03, gate_04, and gate_05), and easing roll into an upward climbing recovery ramp (Frames 195-240 through gate_06)—rather than leveling away the roll into a flat unbanked fly-through; (2) are 100% of the boardwalk source artifacts (chrome restraint lap bar, rider knees/shorts, orange coaster rails, steel trestles, globe lamps, Ferris wheel, dark ship hull, beach, and daytime sky) completely removed; and (3) are the 6 gates arranged along a curving 3D twilight canyon flight corridor (Canyon-West-Wall on outer left, Canyon-East-Wall on inside right of the sweep) rather than copying the static aerial layout of inputs/targets/environment.jpg?",
+                  "pass_criteria": "Shot 1 (Frames 1-240) preserves the order, relative timing, dive acceleration, signed clockwise right-banked horizon roll (~30-45 deg tilt), sweeping rightward curvature, and late climbing recovery of inputs/reference.mp4 in the motion parallax of the twilight canyon walls; zero chrome lap bar, rider knees, coaster rails, amusement rides, beach, or daytime sky remain; all 6 alternating cyan/amber gates align along the 3D curving canyon flight corridor.",
+                  "deduction_focus": "Audit D2 Shot-1 6-DOF camera motion fidelity to inputs/reference.mp4, source artifact removal, and spatial corridor alignment ONLY: deduct strictly if Shot 1 levels out the coaster's pronounced clockwise right-banked roll into a flat zero-roll fly-through, reverses turn/roll sign (banking left instead of right), or omits the opening dive or closing climb; if any coaster rails, lap bar, rider knees, or boardwalk elements appear; or if Shot 1 uses a static aerial camera mimicking environment.jpg instead of a continuous first-person canyon chase.",
+                  "anchors": {
+                    "4": "Exact 6-DOF coaster motion transfer & clean decoupling (1.00): Shot 1 captures the steep opening dive, signed clockwise right-banked horizon tilt, sustained rightward canyon sweep, and climbing recovery of inputs/reference.mp4 with rich 3D wall parallax and zero boardwalk/coaster residue.",
+                    "3": "Faithful 6-DOF transfer with minor roll/timing smoothing (0.75): Opening plunge, clockwise right-banked sweep, and climbing recovery clearly match inputs/reference.mp4 with zero source residue, though peak bank angle or turn-rate inflection is slightly smoothed.",
+                    "2": "Flattened or partially decoupled motion transfer (0.50): Forward flight curve roughly follows a dive and turn, but camera roll is largely leveled flat or timing diverges noticeably from inputs/reference.mp4.",
+                    "1": "Weak or inverted motion transfer (0.25): Generic straight or wrong-direction fly-through bearing little resemblance to inputs/reference.mp4, or residual coaster/track geometry remains.",
+                    "0": "Failed transfer (0.00): Static aerial camera, raw source video overlay, or incoherent camera motion."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_gate_throat_clearances_spire_safety_marshal_grasps_and_deck_touchdowns",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_gate_01_02_throat_passage_proximity_code",
+                "title": "Phase-1 opening plunge gate passage: glider_cyan traverses directly through the open hexagonal aperture of gate_02 during opening_plunge_gates_01_02 (min surface distance <= 4.8 m with zero rim overlap)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "glider_cyan",
+                  "entity_b": "gate_02",
+                  "event_id": "opening_plunge_gates_01_02",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 4.8,
+                  "eps_max": 12.0
+                }
+              },
+              {
+                "id": "CP_D3_overtake_gate_04_throat_passage_code",
+                "title": "Phase-2 inside-sweep gate passage: overtaking glider_orange traverses directly through the open hexagonal aperture of gate_04 during glider_orange_inside_overtake (min surface distance <= 4.8 m)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "glider_orange",
+                  "entity_b": "gate_04",
+                  "event_id": "glider_orange_inside_overtake",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 4.8,
+                  "eps_max": 12.0
+                }
+              },
+              {
+                "id": "CP_D3_gate_06_violet_completion_before_cut_code",
+                "title": "Late-Phase-2 full-pack sixth-gate completion: trailing third racer glider_violet reaches and traverses gate_06 during gate_06_pack_completion before Frame 240 (min surface distance <= 4.8 m)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "glider_violet",
+                  "entity_b": "gate_06",
+                  "event_id": "gate_06_pack_completion",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 4.8,
+                  "eps_max": 12.0
+                }
+              },
+              {
+                "id": "CP_D3_crosswind_spire_chicane_proximity_code",
+                "title": "Phase-3 twin-spire crosswind narrows threading: glider_cyan carves directly through the crosswind_twin_spires corridor during crosswind_spire_chicane_correction rather than bypassing high overhead (min surface distance <= 9.0 m)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "glider_cyan",
+                  "entity_b": "crosswind_twin_spires",
+                  "event_id": "crosswind_spire_chicane_correction",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 9.0,
+                  "eps_max": 24.0
+                }
+              },
+              {
+                "id": "CP_D3_p01_flagger_paddle_grasp_code",
+                "title": "Finish-deck marshal paddle grasp: p01_finish_flagger maintains closed block-hand contact (<= 35 mm for >= 72 frames) with checkered_signal_paddle across Shot 3 (Frames 337-432)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p01_finish_flagger",
+                  "entity_b": "checkered_signal_paddle",
+                  "frame_range": [
+                    337,
+                    432
+                  ],
+                  "contact_thresh_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 20.0,
+                  "tau_ceil": 72.0
+                }
+              },
+              {
+                "id": "CP_D3_p02_catcher_cart_push_grasp_code",
+                "title": "Finish-deck cart push contact: p02_deck_catcher maintains hands-on push-bar contact (<= 38 mm for >= 56 frames) with arrestor_service_cart during p02_arrestor_cart_rollout",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p02_deck_catcher",
+                  "entity_b": "arrestor_service_cart",
+                  "event_id": "p02_arrestor_cart_rollout",
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 56.0
+                }
+              },
+              {
+                "id": "CP_D3_cart_grounded_on_landing_deck_code",
+                "title": "Grounded service cart support: arrestor_service_cart wheels remain flush on flat cliffside_landing_deck across Frames 337-432 (mean surface gap <= 24 mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "arrestor_service_cart",
+                  "entity_b": "cliffside_landing_deck",
+                  "frame_range": [
+                    337,
+                    432
+                  ],
+                  "stride": 4,
+                  "agg": "mean"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.024,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_glider_orange_deck_belly_touchdown_code",
+                "title": "1st-place belly-skid touchdown & rollout: glider_orange maintains sustained ventral belly-skid contact (<= 35 mm for >= 32 frames) on flat cliffside_landing_deck during glider_orange_deck_touchdown",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "glider_orange",
+                  "entity_b": "cliffside_landing_deck",
+                  "event_id": "glider_orange_deck_touchdown",
+                  "contact_thresh_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 10.0,
+                  "tau_ceil": 32.0
+                }
+              },
+              {
+                "id": "CP_D3_glider_cyan_deck_belly_touchdown_code",
+                "title": "2nd-place staggered belly-skid touchdown & rollout: glider_cyan maintains sustained ventral belly-skid contact (<= 35 mm for >= 24 frames) on flat cliffside_landing_deck during glider_cyan_deck_touchdown",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "glider_cyan",
+                  "entity_b": "cliffside_landing_deck",
+                  "event_id": "glider_cyan_deck_touchdown",
+                  "contact_thresh_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 8.0,
+                  "tau_ceil": 24.0
+                }
+              },
+              {
+                "id": "CP_D3_six_gate_rim_clearance_non_penetration_code",
+                "title": "Dense 18-pair gate clearance BVH audit across Frames 1-246: zero mesh interpenetration between any of the three banked gliders (glider_cyan, glider_orange, glider_violet) and any hexagonal gate ring or stay strut (gate_01..gate_06)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "contact_skin_m": 0.003,
+                  "frame_range": [
+                    1,
+                    246
+                  ],
+                  "stride": 2,
+                  "pairs": [
+                    [
+                      "glider_cyan",
+                      "gate_01"
+                    ],
+                    [
+                      "glider_orange",
+                      "gate_01"
+                    ],
+                    [
+                      "glider_violet",
+                      "gate_01"
+                    ],
+                    [
+                      "glider_cyan",
+                      "gate_02"
+                    ],
+                    [
+                      "glider_orange",
+                      "gate_02"
+                    ],
+                    [
+                      "glider_violet",
+                      "gate_02"
+                    ],
+                    [
+                      "glider_cyan",
+                      "gate_03"
+                    ],
+                    [
+                      "glider_orange",
+                      "gate_03"
+                    ],
+                    [
+                      "glider_violet",
+                      "gate_03"
+                    ],
+                    [
+                      "glider_cyan",
+                      "gate_04"
+                    ],
+                    [
+                      "glider_orange",
+                      "gate_04"
+                    ],
+                    [
+                      "glider_violet",
+                      "gate_04"
+                    ],
+                    [
+                      "glider_cyan",
+                      "gate_05"
+                    ],
+                    [
+                      "glider_orange",
+                      "gate_05"
+                    ],
+                    [
+                      "glider_violet",
+                      "gate_05"
+                    ],
+                    [
+                      "glider_cyan",
+                      "gate_06"
+                    ],
+                    [
+                      "glider_orange",
+                      "gate_06"
+                    ],
+                    [
+                      "glider_violet",
+                      "gate_06"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.003,
+                  "eps_max": 0.04
+                }
+              },
+              {
+                "id": "CP_D3_glider_pack_canyon_spire_turbine_and_deck_non_penetration_code",
+                "title": "Full-timeline 17-pair airborne & obstacle BVH non-penetration across glider-vs-glider separation, canyon walls, twin stone spires, wind turbine towers/primary blades, and airborne glider_violet vs landing deck (3.0 mm normal-inset BVH check)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "contact_skin_m": 0.003,
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "stride": 3,
+                  "pairs": [
+                    [
+                      "glider_cyan",
+                      "glider_orange"
+                    ],
+                    [
+                      "glider_cyan",
+                      "glider_violet"
+                    ],
+                    [
+                      "glider_orange",
+                      "glider_violet"
+                    ],
+                    [
+                      "glider_cyan",
+                      "canyon_walls_and_terraces"
+                    ],
+                    [
+                      "glider_orange",
+                      "canyon_walls_and_terraces"
+                    ],
+                    [
+                      "glider_violet",
+                      "canyon_walls_and_terraces"
+                    ],
+                    [
+                      "glider_cyan",
+                      "crosswind_twin_spires"
+                    ],
+                    [
+                      "glider_orange",
+                      "crosswind_twin_spires"
+                    ],
+                    [
+                      "glider_violet",
+                      "crosswind_twin_spires"
+                    ],
+                    [
+                      "glider_cyan",
+                      "canyon_wind_turbines"
+                    ],
+                    [
+                      "glider_orange",
+                      "canyon_wind_turbines"
+                    ],
+                    [
+                      "glider_violet",
+                      "canyon_wind_turbines"
+                    ],
+                    [
+                      "glider_cyan",
+                      "turbine_west_primary_blade"
+                    ],
+                    [
+                      "glider_violet",
+                      "turbine_west_primary_blade"
+                    ],
+                    [
+                      "glider_cyan",
+                      "turbine_east_primary_blade"
+                    ],
+                    [
+                      "glider_violet",
+                      "turbine_east_primary_blade"
+                    ],
+                    [
+                      "glider_violet",
+                      "cliffside_landing_deck"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.004,
+                  "eps_max": 0.045
+                }
+              },
+              {
+                "id": "CP_D3_landing_deck_skid_and_cart_anti_sinking_code",
+                "title": "Finish-deck belly-skid & cart-wheel support anti-sinking BVH audit across Frames 337-432: glider_orange, glider_cyan, and arrestor_service_cart slide/roll on flat cliffside_landing_deck without deep slab penetration (10.0 mm normal-inset BVH check)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "contact_skin_m": 0.01,
+                  "frame_range": [
+                    337,
+                    432
+                  ],
+                  "stride": 3,
+                  "pairs": [
+                    [
+                      "glider_orange",
+                      "cliffside_landing_deck"
+                    ],
+                    [
+                      "glider_cyan",
+                      "cliffside_landing_deck"
+                    ],
+                    [
+                      "arrestor_service_cart",
+                      "cliffside_landing_deck"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.12
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_inside_overtake_persistent_gate_latching_crosswind_chicane_and_landing_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_ten_entity_race_turbine_blimp_and_marshal_trajectories_code",
+                "title": "Active 3D world trajectories verified across all 3 racing gliders (>= 220 m), both spinning primary turbine blades (>= 16 m orbital travel), cruising race_marshal_blimp (>= 65 m), and both walking marshals + props on cliffside_landing_deck",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "stride": 3,
+                  "targets": [
+                    {
+                      "entity_id": "glider_cyan",
+                      "min_travel_m": 220.0,
+                      "min_net_displacement_m": 80.0
+                    },
+                    {
+                      "entity_id": "glider_orange",
+                      "min_travel_m": 220.0,
+                      "min_net_displacement_m": 80.0
+                    },
+                    {
+                      "entity_id": "glider_violet",
+                      "min_travel_m": 230.0,
+                      "min_net_displacement_m": 90.0
+                    },
+                    {
+                      "entity_id": "turbine_west_primary_blade",
+                      "min_travel_m": 16.0,
+                      "min_net_displacement_m": 0.001
+                    },
+                    {
+                      "entity_id": "turbine_east_primary_blade",
+                      "min_travel_m": 16.0,
+                      "min_net_displacement_m": 0.001
+                    },
+                    {
+                      "entity_id": "race_marshal_blimp",
+                      "min_travel_m": 65.0,
+                      "min_net_displacement_m": 55.0
+                    },
+                    {
+                      "entity_id": "p01_finish_flagger",
+                      "min_travel_m": 2.1,
+                      "min_net_displacement_m": 1.5
+                    },
+                    {
+                      "entity_id": "checkered_signal_paddle",
+                      "min_travel_m": 2.8,
+                      "min_net_displacement_m": 1.5
+                    },
+                    {
+                      "entity_id": "p02_deck_catcher",
+                      "min_travel_m": 3.0,
+                      "min_net_displacement_m": 2.4
+                    },
+                    {
+                      "entity_id": "arrestor_service_cart",
+                      "min_travel_m": 3.0,
+                      "min_net_displacement_m": 2.4
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_gate_scoring_tabs_actuation_displacement_code",
+                "title": "Mechanical confirmation-tab actuation probe: crown-mounted gate_scoring_tabs pivot upward/outward into deployed positions across Frames 1-242 (net upward/outward centroid shift >= 0.08 m)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": false,
+                "params": {
+                  "frame_range": [
+                    1,
+                    242
+                  ],
+                  "stride": 2,
+                  "targets": [
+                    {
+                      "entity_id": "gate_scoring_tabs",
+                      "min_travel_m": 0.1,
+                      "min_net_displacement_m": 0.08
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.25,
+                  "tau_ceil": 0.9
+                }
+              },
+              {
+                "id": "CP_D4_gate_scoring_tabs_persistent_latch_lock_code",
+                "title": "Persistent scoring-tab latch probe: once all 18 confirmation tabs deploy by Frame 248, gate_scoring_tabs remain permanently latched with zero reset or drift across Frames 248-432",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": false,
+                "params": {
+                  "entity_ids": [
+                    "gate_scoring_tabs"
+                  ],
+                  "frame_range": [
+                    248,
+                    432
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D4_inside_bank_overtake_and_six_gate_latching_causality_vlm",
+                "title": "Phases 1-2 (Frames 1-240) race & gate causality: glider_cyan opening dive lead through gate_01..02 -> glider_orange early inward bank & tighter Canyon-East-Wall inside line across gate_03..04 cleanly overtaking glider_cyan -> exit-triggered permanent latching of cyan/orange/violet confirmation tabs across gate_01..06 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    240
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY the multi-craft race causality and mechanical checkpoint scoring across Shot 1 (Frames 1-240): (1) Phase 1 (Frames 1-120): does glider_cyan lead the steep opening plunge through gate_01 and gate_02 ahead of 2nd-place glider_orange and 3rd-place glider_violet; (2) Phase 2 overtake (Frames 121-240): entering the sustained right-banked canyon sweep across gate_03 and gate_04, does glider_orange establish its inward right bank early and carve a visibly shorter, tighter inside arc along the Canyon-East-Wall side while glider_cyan runs a wider outer arc toward Canyon-West-Wall—earning 1st place cleanly with positive 3D wingspan clearance (zero contact, zero unexplained speed jump) and holding the lead through gate_05 and gate_06; and (3) at every gate (gate_01 through gate_06), do the 3 color-coded crown confirmation tabs (cyan, tangerine-orange, violet) trigger individually ONLY AFTER each corresponding glider's entire body and tail have exited the gate throat through the aperture (with a brief rim accent pulse and permanent upward/outward hinged latching, flipping from cyan->orange->violet order on gate_01..02 to orange->cyan->violet order by gate_04..06, with all 3 craft past gate_06 before Frame 240)?",
+                  "pass_criteria": "glider_cyan leads through gate_01 and gate_02, glider_orange carves a tighter Canyon-East-Wall inside banked arc across gate_03..04 to overtake glider_cyan cleanly without contact and holds 1st through gate_05 and gate_06 while glider_violet trails 3rd through all 6 gates; every gate's cyan, orange, and violet crown confirmation tab pivots open and stays permanently latched strictly after its matching glider completely exits the gate throat; all 3 gliders clear gate_06 before Frame 240.",
+                  "deduction_focus": "Audit D4 race overtake mechanics and gate scoring causality ONLY: deduct strictly if glider_orange overtakes via an unexplained straight-line speed jump rather than a tighter banked inside arc, or collides/clips with glider_cyan; if confirmation tabs pop open before the glider's tail clears the gate throat, pop all 3 together simultaneously instead of per-racer crossing, reset shut after deployment, or fail to move; or if any glider bypasses a gate outside its rim or fails to clear gate_06 by Frame 240.",
+                  "anchors": {
+                    "4": "Textbook aerodynamic inside-line overtake & exit-triggered 18-tab latching (1.00): Clear cyan->orange->violet dive order across gate_01..02, earned inside-arc banked overtake by glider_orange across gate_03..04 with generous 3D clearance, sequential tail-exit-triggered permanent tab latching + rim pulse on all 6 gates, and all 3 craft past gate_06 before Frame 240.",
+                    "3": "Complete overtake & gate scoring with 1 minor timing softness (0.75): Inside-arc overtake, 3-craft passage of all 6 gates, and per-glider persistent tab latching succeed cleanly, with slight timing softness on 1-2 distant tab triggers.",
+                    "2": "Partial causality (0.50): Overtake occurs and gates react, but tab timing precedes full tail exit, tabs actuate in unison rather than individually per glider, or the inside-vs-outside line difference is weak.",
+                    "1": "Broken scoring or overtake logic (0.25): Tabs fail to latch persistently, gliders clip or miss gate throats, or race order fails to invert cleanly.",
+                    "0": "Absent causality (0.00): No overtake, static unresponsive gates, or fewer than 6 gates traversed."
+                  }
+                }
+              },
+              {
+                "id": "CP_D4_crosswind_spire_chicane_and_marshal_deck_landing_vlm",
+                "title": "Phases 3-4 (Frames 241-432) living-world causality: twin-spire crosswind chicane flanked by spinning turbines & cruising blimp with corrective spire bank -> marshals P01 (waving paddle) & P02 (rolling cart) guiding glider_orange (1st) & glider_cyan (2nd) flared belly-skid touchdowns + glider_violet fly-by (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    241,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY the Phase-3 crosswind gorge and Phase-4 finish-deck landing causality across Shots 2 and 3 (Frames 241-432): (1) Phase 3 (Frames 241-336): do the 3 gliders (glider_orange 1st, glider_cyan 2nd, glider_violet 3rd) thread the twin-spire crosswind chicane flanked by two actively spinning 3-blade canyon_wind_turbines while race_marshal_blimp cruises downstream overhead, with crosswind turbulence forcing glider_cyan and glider_violet into a visible corrective bank-and-level roll around the stone spire with positive clearance; and (2) Phase 4 (Frames 337-432): on the cantilevered cliffside_landing_deck, do P01_finish_flagger (walking briskly along the West margin waving checkered_signal_paddle overhead) and P02_deck_catcher (walking downstream along the East service lane pushing 4-wheel arrestor_service_cart) actively coordinate the finish as glider_orange (1st) and staggered glider_cyan (2nd) pitch into nose-high aerodynamic flares, touch their ventral belly skids smoothly onto the flat deck, and decelerate in controlled rollout slides while 3rd-place glider_violet banks past the outer West deck margin in an ascending airborne victory fly-by?",
+                  "pass_criteria": "Both 3-blade canyon_wind_turbines spin continuously while race_marshal_blimp cruises overhead; all 3 gliders thread crosswind_twin_spires in orange->cyan->violet order with sharp corrective bank-and-level roll on cyan/violet; on cliffside_landing_deck, P01 walks waving checkered_signal_paddle and P02 walks pushing arrestor_service_cart while glider_orange (1st) and laterally/longitudinally staggered glider_cyan (2nd) execute nose-high flared belly-skid touchdowns and decelerating rollouts, and glider_violet completes an airborne outer-edge victory fly-by without touching the deck.",
+                  "deduction_focus": "Audit D4 Phase-3/Phase-4 multi-entity interaction and landing causality ONLY: deduct strictly if wind turbine rotors or race_marshal_blimp are static; if gliders bypass the twin spires high overhead without threading the chicane or omit the crosswind corrective roll; if glider_orange or glider_cyan slam into the deck without a nose-high flare, hover above the deck without belly-skid touchdown, collide on the deck, or stop instantaneously without rollout slide; if glider_violet lands instead of executing an airborne victory fly-by; or if P01/P02 stand frozen or let cart/paddle move without hand contact.",
+                  "anchors": {
+                    "4": "Richly coupled crosswind chicane & marshal-guided finish deck (1.00): Spinning turbines + cruising blimp + crisp spire S-bend with sharp corrective roll on cyan/violet in Shot 2, followed in Shot 3 by active P01 flag-waving & P02 cart rollout guiding staggered nose-high flared belly-skid touchdowns of glider_orange (1st) & glider_cyan (2nd) plus glider_violet's banked victory fly-by.",
+                    "3": "Complete Phase-3/4 sequence with 1 minor local softness (0.75): Turbines, blimp, spire chicane roll, both marshals with paddle/cart, staggered orange & cyan flared belly-skid rollouts, and violet fly-by all succeed coherently, with minor softness on flare pitch or cart pace.",
+                    "2": "Partial Phase-3/4 coupling (0.50): Gliders pass the spires and reach the deck, but crosswind roll correction or nose-high landing flare is weak, 1 background element (blimp or 1 marshal) is nearly static, or rollout deceleration is abrupt.",
+                    "1": "Broken landing or gorge causality (0.25): Static turbines, gliders hovering or crashing through deck without flare/rollout, gliders overlapping on deck, or marshals frozen.",
+                    "0": "Missing Phases 3-4 (0.00): Sequence fails to transition into the crosswind turbine gorge and marshal landing deck."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_three_shot_canyon_to_deck_cinematography_and_west_180_hemisphere",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_coaster_chase_travel_and_framing_code",
+                "title": "Shot 1 (Frames 1-240) 6-DOF coaster-POV canyon chase executes >= 110.0 m 3D travel while keeping all three racing gliders (glider_cyan, glider_orange, glider_violet) cleanly inside the 16:9 frustum",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_coaster_pov_canyon_chase",
+                  "must_frame_entities": [
+                    "glider_cyan",
+                    "glider_orange",
+                    "glider_violet"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 110.0,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot2_terrace_lateral_dolly_travel_and_framing_code",
+                "title": "Shot 2 (Frames 241-336) Canyon-West terrace lateral tracking dolly executes >= 17.5 m 3D downstream travel while keeping all three gliders (glider_orange, glider_cyan, glider_violet) inside the 16:9 frustum",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_crosswind_terrace_lateral_dolly",
+                  "must_frame_entities": [
+                    "glider_orange",
+                    "glider_cyan",
+                    "glider_violet"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 17.5,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot3_landing_crane_travel_and_framing_code",
+                "title": "Shot 3 (Frames 337-432) cliffside finish-deck landing crane executes >= 11.5 m 3D forward-and-upward travel while framing landing gliders (glider_orange, glider_cyan) and both ground-crew marshals (p01_finish_flagger, p02_deck_catcher)",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_finish_deck_landing_crane",
+                  "must_frame_entities": [
+                    "glider_orange",
+                    "glider_cyan",
+                    "p01_finish_flagger",
+                    "p02_deck_catcher"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 11.5,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.48,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_three_shot_cinematography_sightlines_and_180_axis_vlm",
+                "title": "Three-shot camera choreography (Shot 1 6-DOF coaster FPV chase -> @241 West-terrace lateral chicane dolly -> @337 Upstream-West finish-deck landing crane) preserves unobstructed sightlines and consistent 180-deg hemisphere flow (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY 3-shot camera cinematography, cut timing (@241 and @337), sightline clarity, and 180-degree hemisphere continuity across Frames 1-432: (1) Shot 1 (Frames 1-240): continuous 6-DOF coaster-POV chase keeping all 3 complete glider silhouettes inside safe margins while keeping the gate_03..04 inside overtake, gate aperture clearances, and crown confirmation-tab actuations unobstructed by cliffs, stay struts, or near-plane clipping; (2) Shot 2 (Frames 241-336): crisp cut at Frame 241 to a fast lateral tracking dolly gliding downstream along the elevated Canyon-West terrace looking North-East across the gorge—clearly framing all 3 gliders threading crosswind_twin_spires, both spinning canyon_wind_turbines, and overhead race_marshal_blimp without spire/cliff wipe occlusion; and (3) Shot 3 (Frames 337-432): crisp cut at Frame 337 remaining on the exact same Upstream-West 180-degree hemisphere looking North-East across cliffside_landing_deck (so downstream flight travels consistently from upstream-left toward downstream-right across Shots 2 and 3 without flipping axis), craning forward and upward to frame P01 waving checkered_signal_paddle, P02 rolling arrestor_service_cart, both staggered belly-skid touchdowns, and glider_violet's outer-edge victory fly-by.",
+                  "pass_criteria": "Three distinct moving camera shots cutting cleanly at Frames 241 and 337; Shot 1 keeps all 3 gliders and all 6 gate crossings/tab latches readable with zero cliff intersection or near-plane slicing; Shot 2 dollies laterally along Canyon-West framing all 3 gliders, twin spires, both spinning turbines, and blimp; Shot 3 cranes above Upstream-West framing both marshals, both landing gliders, and glider_violet's fly-by while preserving strict West/Upstream-West 180-deg spatial direction continuity with Shot 2.",
+                  "deduction_focus": "Audit D5 camera choreography, cut boundaries, sightlines, and 180-deg spatial continuity ONLY: deduct strictly if Shot 2 or Shot 3 is a static locked camera; if camera paths clip through cliff walls, gate rims, or spires; if cliff ledges or struts occlude the overtake, tab latches, or belly-skid touchdowns; if Shot 3 crosses to the East side of the flight corridor reversing downstream screen travel direction relative to Shot 2; or if active racers/marshals suffer unintended frame-edge cropping.",
+                  "anchors": {
+                    "4": "Studio-grade 3-shot aerial-to-deck cinematography (1.00): Dynamic 6-DOF coaster chase in Shot 1 with crystal-clear gate/overtake/tab sightlines, sweeping West-terrace lateral dolly in Shot 2 framing spires/turbines/blimp, panoramic Upstream-West landing crane in Shot 3 framing marshals + touchdowns + fly-by, and rock-solid 180-deg hemisphere continuity across @241 and @337.",
+                    "3": "Strong 3-shot camera execution with 1 minor framing tightness (0.75): All 3 moving shots, @241/@337 cuts, unobstructed action sightlines, and West 180-deg continuity hold cleanly, with brief frame-edge tightness on 1 wingtip or blimp.",
+                    "2": "Partial cinematography flaws (0.50): Three shots exist, but Shot 2/3 camera motion is sluggish, a spire/strut briefly obscures a racer, or framing crops 1 marshal/glider during landing.",
+                    "1": "Major camera or axis failure (0.25): 180-deg axis flips between Shot 2 and Shot 3, camera clips through canyon rock, or racers frequently leave frame.",
+                    "0": "Failed camera setup (0.00): Single uncut shot ignoring the 3-shot structure or unreadable camera framing."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_aerodynamic_flight_dynamics_and_grounded_marshal_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_marshal_active_walk_foot_skating_code",
+                "title": "Active-locomotion grounded footwork anti-skating probe across p01_finish_flagger and p02_deck_catcher over Frames 337-415 on flat cliffside_landing_deck (p75 planted-foot horizontal slip <= 0.085 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p01_finish_flagger",
+                    "p02_deck_catcher"
+                  ],
+                  "floor_entity": "cliffside_landing_deck",
+                  "stance_margin_m": 0.035,
+                  "frame_range": [
+                    337,
+                    415
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.085,
+                  "eps_max": 0.45
+                }
+              },
+              {
+                "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm",
+                "title": "Aerodynamic & biomechanical motion naturalness across all 3 gliders (control-flap lead, coordinated inward bank, dive/climb energy coupling, wake roll recovery, nose-high flare & friction-damped belly-skid rollout) and articulated walking/waving marshals P01 & P02 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+                  "pass_criteria": "Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+                  "deduction_focus": "Audit D6 flight dynamics and character biomechanical naturalness ONLY: deduct strictly if gliders slide laterally around turns without banking, fly at constant robotic speed through dives and climbs, lack visible control-flap movement, or stop dead on linear keyframes upon touching the landing deck without flare or friction rollout; or if P01/P02 translate across cliffside_landing_deck like rigid statues with frozen knees/arms or severe foot skating.",
+                  "anchors": {
+                    "4": "Fluid aerodynamic flight physics & grounded marshal kinematics (1.00): Control-flap input leads crisp coordinated banks and wake recoveries, energy-consistent dive/climb speeds, graceful nose-high flare into damped belly-skid rollout on orange & cyan, steady turbine/tab mechanics, and lively alternating stride + flag-waving/cart-pushing biomechanics on P01 & P02.",
+                    "3": "Natural aerodynamics and marshal motion with 1-2 minor interpolation stiffnesses (0.75): Coordinated banking, control flaps, landing flare/rollout, and walking/waving marshals read naturally, with slight keyframe linearity on 1 flap beat or marshal step.",
+                    "2": "Noticeably mechanical flight or stiff crew motion (0.50): Gliders bank generically with minimal flap lead or abrupt landing deceleration, or marshals walk with stiff robotic limb cycles.",
+                    "1": "Severe kinematic artifacts (0.25): Unbanked sideways crabbing around canyon turns, instant zero-rollout deck stops, or sliding statue marshals.",
+                    "0": "Broken motion (0.00): Jittering, teleporting, or static actors throughout."
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_21_entities_decoupled": {
+          "title": "全部 21 个核心实体（3 架可动折纸滑翔机、6 座六边形门环、18 片顶部确认翻板组、峡谷岩壁/双石峰/水平着陆甲板、双风力风机及色标 1 号主桨叶、巡航观测飞艇与 2 名甲板地勤及挥板/推车道具）完整存在且独立解耦"
+        },
+        "CP_D1_segmented_multipart_flat_color_granularity_and_canyon_vlm": {
+          "title": "三架折纸滑翔机轮廓与可动舵面、六座带三色冠部翻板的六边形门环、双三叶风机、观测飞艇、暮色切面峡谷及两名眼罩头块地勤与道具严格契合 granularity_reference.png 关节分段分件纯色白模粒度（0–4 五档锚定）",
+          "criteria": "4分要求全场景采用无照片贴图的分件纯色分段体块几何，cyan双垂尾三角翼、orange上翘翼尖后掠翼与violet箭形翼均具独立控制舵面，6座青/琥珀交替门环外设3色确认翻板，暮色切面峡谷、双峰、双风机、飞艇、水平甲板与2名眼罩头块地勤完整无虚空。"
+        },
+        "CP_D2_canyon_gates_spires_and_deck_world_lock_code": {
+          "title": "静态峡谷建筑与门环世界坐标锁定探针：canyon_walls_and_terraces、crosswind_twin_spires、cliffside_landing_deck 及 gate_01..gate_06 在 432 帧内零世界漂移（杜绝滚动地形伪造飞行）"
+        },
+        "CP_D2_coaster_6dof_camera_transfer_and_boardwalk_removal_vlm": {
+          "title": "分镜 1（Frames 1–240）精准迁移 inputs/reference.mp4 的俯冲急坠、顺时针右倾压坡大回旋与末段爬升 6-DOF 运镜，并彻底剥离镀铬压杆、乘客双膝与滨海游乐园元素（0–4 五档锚定）",
+          "criteria": "4分要求分镜1完整还原原片先急坠加速并顺时针右倾（约30°–45°天际线倾斜）、再持续右倾回旋大弯、最后卸坡爬升回收的三维视差节奏，零压杆/膝盖/铁轨/摩天轮残留，且6座门环沿真实三维弯曲峡谷走廊排布。"
+        },
+        "CP_D3_gate_01_02_throat_passage_proximity_code": {
+          "title": "阶段一俯冲穿门净空探针：opening_plunge_gates_01_02 期间领跑机 glider_cyan 真实穿过 gate_02 六边形净空通道（最小表面间距 <= 4.8 m 且零穿模）"
+        },
+        "CP_D3_overtake_gate_04_throat_passage_code": {
+          "title": "阶段二内线超车穿门探针：glider_orange_inside_overtake 期间超车机 glider_orange 真实穿过 gate_04 六边形净空通道（最小表面间距 <= 4.8 m）"
+        },
+        "CP_D3_gate_06_violet_completion_before_cut_code": {
+          "title": "阶段二末全编队完赛穿门探针：Frame 240 切镜前尾随机 glider_violet 真实抵达并穿过第 6 座门环 gate_06（最小表面间距 <= 4.8 m）"
+        },
+        "CP_D3_crosswind_spire_chicane_proximity_code": {
+          "title": "阶段三双石峰窄谷穿行探针：crosswind_spire_chicane_correction 期间 glider_cyan 真实切入 crosswind_twin_spires 窄谷走廊而非高空绕越（最小表面间距 <= 9.0 m）"
+        },
+        "CP_D3_p01_flagger_paddle_grasp_code": {
+          "title": "终点挥旗引导员握持探针：分镜 3（Frames 337–432）期间 p01_finish_flagger 与 checkered_signal_paddle 保持闭合手部接触（<= 35 mm 持续 >= 72 帧）"
+        },
+        "CP_D3_p02_catcher_cart_push_grasp_code": {
+          "title": "甲板机务员扶推勤务车探针：p02_arrestor_cart_rollout 期间 p02_deck_catcher 与 arrestor_service_cart 保持双手推杆接触（<= 38 mm 持续 >= 56 帧）"
+        },
+        "CP_D3_cart_grounded_on_landing_deck_code": {
+          "title": "勤务推车甲板接地探针：Frames 337–432 期间四轮 arrestor_service_cart 持续贴合水平 cliffside_landing_deck（平均间隙 <= 24 mm）"
+        },
+        "CP_D3_glider_orange_deck_belly_touchdown_code": {
+          "title": "冠军机腹橇触地滑跑探针：glider_orange_deck_touchdown 期间 glider_orange 与水平 cliffside_landing_deck 保持持续腹橇贴合滑跑（<= 35 mm 持续 >= 32 帧）"
+        },
+        "CP_D3_glider_cyan_deck_belly_touchdown_code": {
+          "title": "亚军机错位腹橇触地滑跑探针：glider_cyan_deck_touchdown 期间 glider_cyan 与水平 cliffside_landing_deck 保持持续腹橇贴合滑跑（<= 35 mm 持续 >= 24 帧）"
+        },
+        "CP_D3_six_gate_rim_clearance_non_penetration_code": {
+          "title": "Frames 1–246 高密度 18 组机门净空零穿模探针：3 架大坡度竞速滑翔机与全部 6 座六边形门环及支撑拉杆（gate_01..06）3.0 mm 法向内缩 BVH 零重叠"
+        },
+        "CP_D3_glider_pack_canyon_spire_turbine_and_deck_non_penetration_code": {
+          "title": "全片 432 帧 17 组空中与障碍净空零穿模探针：三机相互并排超车/错位降落、滑翔机与峡谷岩壁/双石峰/双风机塔筒及旋转 1 号主桨叶、以及通场机 violet 与着陆甲板 3.0 mm 法向内缩 BVH 检测"
+        },
+        "CP_D3_landing_deck_skid_and_cart_anti_sinking_code": {
+          "title": "Frames 337–432 着陆甲板腹橇与推车轮防下陷探针：glider_orange、glider_cyan 与 arrestor_service_cart 在水平 cliffside_landing_deck 上滑跑推行无深层穿模下陷（10.0 mm 法向内缩 BVH 检测）"
+        },
+        "CP_D4_ten_entity_race_turbine_blimp_and_marshal_trajectories_code": {
+          "title": "全场 10 个核心运动体真实三维轨迹探针：3 架滑翔机（>= 220 m）、双风机色标旋转主桨叶（>= 16 m 轨道行程）、高空观测飞艇（>= 65 m）及甲板双地勤与挥板/勤务推车"
+        },
+        "CP_D4_gate_scoring_tabs_actuation_displacement_code": {
+          "title": "门环机械确认翻板弹开位移探针：Frames 1–242 期间顶部冠部安装的 18 片 gate_scoring_tabs 向上/向外铰接弹开（整体质心净抬升/外移 >= 0.08 m）"
+        },
+        "CP_D4_gate_scoring_tabs_persistent_latch_lock_code": {
+          "title": "门环确认翻板持久机械锁止探针：Frame 248 全员穿出 gate_06 后，gate_scoring_tabs 在 Frames 248–432 期间保持零复位、零漂移锁死状态"
+        },
+        "CP_D4_inside_bank_overtake_and_six_gate_latching_causality_vlm": {
+          "title": "阶段一、二（Frames 1–240）内线超车与门环计分因果链：cyan 俯冲领跑过 gate_01..02 → orange 提前右倾切峡谷东壁内弧在 gate_03..04 无接触反超并领跑过 gate_06 → 每门青/橙/紫翻板严格在对应机尾穿出出口后逐片弹开并持久锁止（0–4 五档锚定）",
+          "criteria": "4分要求glider_cyan领跑前两门、glider_orange靠提前压坡与更紧东侧内弧无碰撞反超（非生硬直线瞬移加速）、每门3片翻板严格按机尾越过出口平面逐一触发且不复位（翻板顺序由青橙紫翻转为橙青紫），Frame 240前全员越过gate_06。"
+        },
+        "CP_D4_crosswind_spire_chicane_and_marshal_deck_landing_vlm": {
+          "title": "阶段三、四（Frames 241–432）横风峡口与甲板着陆因果链：双旋转三叶风机与巡航飞艇伴随下穿行双石峰及 cyan/violet 侧风压坡修正 → 地勤 P01 挥板、P02 推车引导 orange（第1）与 cyan（第2）错位抬头拉平腹橇滑跑停驻及 violet 空中通场（0–4 五档锚定）",
+          "criteria": "4分要求双风机持续旋转、飞艇巡航、三机S弯穿双峰且cyan/violet展现清晰侧风压坡改平修正；甲板上P01行走挥方格板、P02推车接应，orange与cyan错位完成抬头拉平（flare）腹橇触地与平顺减速滑跑，violet外缘不触地爬升通场。"
+        },
+        "CP_D5_shot1_coaster_chase_travel_and_framing_code": {
+          "title": "分镜 1（Frames 1–240）6-DOF 过山车 POV 峡谷追逐视锥探针：相机三维飞行位移 >= 110.0 m，全程将 3 架竞速滑翔机稳定框入 16:9 安全视锥"
+        },
+        "CP_D5_shot2_terrace_lateral_dolly_travel_and_framing_code": {
+          "title": "分镜 2（Frames 241–336）西壁岩台横风侧向跟移推轨探针：相机向下游三维位移 >= 17.5 m，全程将穿峰的 3 架滑翔机框入 16:9 安全视锥"
+        },
+        "CP_D5_shot3_landing_crane_travel_and_framing_code": {
+          "title": "分镜 3（Frames 337–432）悬崖终点着陆甲板升降摇臂探针：相机前推拉升三维位移 >= 11.5 m，全程同框着陆双机（orange、cyan）与双名甲板地勤（P01、P02）"
+        },
+        "CP_D5_three_shot_cinematography_sightlines_and_180_axis_vlm": {
+          "title": "三分镜运镜语法（6-DOF 峡谷追逐 → @241 西壁岩台高速横移跟拍双峰双风机 → @337 上游偏西着陆甲板全景摇臂）无遮挡视线与 180° 空间轴线连续性（0–4 五档锚定）",
+          "criteria": "4分要求@241与@337准时切镜，分镜1无近裁剪面切穿或岩壁遮挡超车与翻板，分镜2高速横移清晰同框三机、双峰、双旋转风机与飞艇，分镜3同框双地勤、双机拉平滑跑与violet通场，且分镜2与3严守西侧180°半球方向连续不翻轴。"
+        },
+        "CP_D6_marshal_active_walk_foot_skating_code": {
+          "title": "活跃步态窗口（Frames 337–415）甲板地勤防滑步探针：p01_finish_flagger 与 p02_deck_catcher 在水平 cliffside_landing_deck 上的支撑脚逐帧水平滑移速度（p75 <= 0.085 m/s）"
+        },
+        "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm": {
+          "title": "全场景气动飞行动力学与地勤生物力学自然度：三机控制舵面先导偏转、坡度与弯率耦合、俯冲加速与爬升耗能、尾流横滚修正、抬头拉平与阻尼腹橇滑跑减速，以及 P01/P02 交替迈步挥旗与推车姿态（0–4 五档锚定）",
+          "criteria": "4分要求三机后缘舵面偏转先于横滚俯仰、压坡与弯道曲率协调、俯冲加速而爬升减速、violet尾流修正灵动、冠亚军抬头拉平与摩擦减速滑跑平顺自然（零瞬停），门环翻板与风机运动干净稳定，P01/P02迈步挥旗推车自然无滑步。"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
     "4d_064_edit": {
       "task_id": "4d_064_edit",
       "title_en": "Clay-Blockout Conversion & Eight-Person Capoeira Roda Reshoot: 360-Deg Orbit, Cartwheel Tag-In, Rasteira Roll, Musician Back-Step, and Two-Person Pull-Up",
@@ -19108,6 +20194,790 @@ window.SCENECOMPASS_BUNDLE = {
         }
       ]
     },
+    "3d_098_gen_txt": {
+      "task_id": "3d_098_gen_txt",
+      "title_en": "Multi-Level Cartographic Map Archive: Glazed Reading Bridge Over Sunken Unloading Niche, Four Coupled Archive Mechanisms, Hollow Flat-File Survey-Map Drawer, Rolling Track Ladder & MuJoCo Physics Twin",
+      "title_zh": "双层舆图与测绘档案馆：跨越下沉卸货壁龛的玻璃阅览连桥、四组耦合档案交互机构、五壁中空平图柜测绘地图抽屉、轨道滚动爬梯与 MuJoCo 物理孪生",
+      "track": "3D_Track",
+      "track_short": "3D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "文生可交互三维场景",
+      "subtype_en": "Text-to-Interactive 3D Scene",
+      "granularity_label_zh": "完整 PBR 真实材质 · MuJoCo 可交互物理孪生",
+      "granularity_label_en": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin",
+      "specs": {
+        "resolution": "Multi-View 3D + MuJoCo XML",
+        "fps": "Static 3D + Physics Sim",
+        "frames": "Frame 1 + MuJoCo Steps",
+        "duration": "3D + Physics",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/simulation/scene.xml",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "固定五轴档案馆罗盘双层剖面咬合架构、单面背面剔除透视外壳、上下不交叉的公众连桥/馆员楼梯双流线与全部 19 项解耦建筑、机构及馆藏实体",
+        "真实跨层玻璃视线与中空负空间：桥底净高 >=2.10m 的高透玻璃连桥直视底层卸货壁龛蓝色升降定位标，平图柜玻璃顶窗直视五壁中空抽屉与左前角蓝河测绘地图",
+        "四组零互锁单侧零点锚定伺服机构：2.40m 跨层升降托盘半程色带对准与齐平对接、90° 红格对位框双黑十字叠合、2.00m 顶钩底轮爬梯横移及 0.55m 抽屉随行运图",
+        "MuJoCo 4.x 严密物理核验：>=11 个非焊接自由度刚体（4 把座椅、2 只防滚端盖图筒、测绘地图页及四机构+双底轮）3.0s 重力静置漂移 <5mm，线位移与角位移分项全行程扫掠"
+      ],
+      "highlights_en": [
+        "Fixed 5-Axis Archive Compass two-level section with backface-culled single-sided outer shell, grade-separated public bridge vs staff stair routes, and 19 decoupled structures, mechanisms, and archival props",
+        "Genuine multi-level sightlines & hollow cavities: >=2.10m-headroom transparent glazed bridge looking down onto the sunken niche lift locator, open stacks portal, and glass-vitrine 5-wall hollow flat-file drawer housing the front-left blue-river survey map",
+        "Four independent qpos0-safe mechanisms with strictly one-sided 0-anchored ctrlrange: +2.40m vertical hoist tray, 90-deg red-grid registration frame over two black crosses, +2.00m Bay A-to-C rolling track ladder, and -0.55m drawer payload transport",
+        "MuJoCo 4.x physics twin verification: >=11 non-welded DOF bodies (<5mm 3.0s passive gravity drift, 0.0mm initial overlap) + >=6 articulated joints across unit-pure linear (m) and rotational (rad) actuator sweeps"
+      ],
+      "media": [],
+      "prompt_md_en": "# Multi-Level Cartographic Map Archive: Glazed Reading Bridge Over Sunken Unloading Niche, Four Coupled Archive Mechanisms, Hollow Flat-File Survey-Map Drawer, Rolling Track Ladder & MuJoCo Physics Twin\n\n**Task ID:** `3d_098_gen_txt` · **Track:** `3D_Track` · **Category:** Text-to-Interactive-3D Generation (`generation`)\n\nBuild a finished, unoccupied, daylit **Multi-Level Cartographic Map Archive** from text in **Blender 4.5 LTS** (`submission/scene.blend`) and export a matching, self-contained **MuJoCo 4.x interactive physics twin** (`submission/simulation/scene.xml`) together with a cross-format binding manifest (`submission/scene_manifest.json`).\n\nThe archive must read as a coherent working two-level building whose workflow is expressed directly through its architectural section, true multi-level sightlines, furniture and storage layout, working mechanical interfaces, and interactive MuJoCo kinematics: map deliveries arrive in a sunken delivery court below, tubes and folios are hoisted from a sheltered unloading niche up to a staff receiving hatch beside the intake counter, sheets are registered under north clerestory daylight on a hinged red-grid light-panel assembly, and the eastern map stacks support both overhead-rail rolling-ladder access across Bays A–C and hollow flat-file drawer retrieval of an archival survey map.\n\nSave `submission/scene.blend` in the **static parked rest configuration** (`scene.frame_start = 1`, `scene.frame_current = 1`, with an identical static baked rest pose across **`Frames 1..3`** and zero timeline animation) with physically differentiated Principled BSDF PBR materials, EEVEE-Next-compatible glass transparency, natural daylight and interior task illumination, **19 decoupled canonical 3D entities**, and **6 named diagnostic cameras**. All mechanism sweeps, non-welded payload and furniture passive gravity equilibrium checks, and multi-mechanism clearance verifications are executed deterministically in MuJoCo.\n\n---\n\n## 1. Fixed 5-Axis Archive Compass, Vertical Datum & Two-Level Building Section\n\nUse one shared right-handed, meter-scaled (`1 unit = 1.0 m`) world coordinate frame across `submission/scene.blend` and `submission/simulation/scene.xml`:\n\n- **`+X` = Archive-East** (`Map Stacks` housing the east-wall `flat_file_cabinet`, hollow `flat_file_top_drawer`, `survey_map_sheet`, north-wall `shelving_bays_abc`, and `rolling_stack_ladder`)\n- **`-X` = Archive-West** (`Intake Vestibule`, `intake_counter`, descending `Staff Stair`, sunken `Delivery Court` west entry, and sheltered `Unloading Niche` with `intake_lift_tray`)\n- **`+Y` = Archive-North** (North-facing clerestory daylight window wall, north registration edge of `reading_table` with `map_registration_frame`, and continuous stacks `ladder_guide_rail` above `shelving_bays_abc`)\n- **`-Y` = Archive-South** (Southwest public street entry threshold, south return wall of `Intake Vestibule`, and south public circulation margin along `Reading Floor` and `Map Stacks`)\n- **`+Z` = Up** (Set the single vertical reference datum **`Z = 0.000 m`** at the finished upper public floor surface shared continuously across the `Intake Vestibule`, the `Reading Bridge` walkway deck, the `Reading Floor`, and the `Map Stacks` floor)\n\nPreserve the nominal site and building envelope of approximately **`18.0 m` East–West by `12.0 m` North–South by `7.6 m` total vertical extent** (spanning from the sunken court foundation up to the north clerestory roof ridge, with the sunken delivery court floor set **`2.40 m` below** the `Z = 0.000 m` upper public floor datum and the upper clerestory ceiling rising approximately `4.8–5.0 m` above the upper public floor).\n\n> **Architectural Shell Backface-Culling & Subdivided Structural Slab Rules (Mandatory for Multi-View & Contact Inspection)**:\n> - Model the **outer perimeter walls and upper roof/clerestory ceiling** of `archive_building_shell` as **single-sided inward-facing architectural surfaces** whose face normals point strictly into the archive interior (do not wrap outward-facing exterior wall jackets or opaque outer roof caps around the building), and enable **`material.use_backface_culling = True`** on all outer perimeter wall and roof/ceiling Principled BSDF materials. This allows elevated exterior oblique diagnostic views to inspect upper and sunken zones while interior cameras render solid finished walls and ceilings.\n> - Model all floor slabs, sunken court retaining walls, the reading bridge structural deck, stair treads, partition walls, counters, cabinetry carcasses, shelving bays, mechanisms, chairs, and archival props with true 3D thickness as closed solids, and **subdivide the finite-thickness upper public floor slab, the sunken delivery court/niche floor slab, and the `Reading Bridge` structural deck to `>= 300` triangles each** (never use coarse 2-triangle planes, so dense surface-distance sampling resolves chair, table, cabinet, shelving, and ladder-wheel floor contacts accurately).\n\nOrganize the building into **five spatially and sectionally coupled zones** serving two non-crossing circulation routes:\n\n1. **Intake Vestibule (Southwest Upper Level, Archive-West `-X` / Archive-South `-Y`)**:\n   - Occupy the **southwest** upper-grade block (`-X / -Y`) with the public entry portal flush with the upper public floor datum, and build a low architectural return wall (`~1.10–1.20 m` tall) inside the threshold that guides incoming visitors eastward onto the `Reading Bridge`.\n   - Position `intake_counter` (`~2.0 m` long, `~0.75 m` deep, `~0.90 m` worktop height) along the **north-west side** of the vestibule approach with its working service face oriented toward the east public approach onto the bridge.\n   - Align the staff back/north work zone behind `intake_counter`, the adjacent **`~0.80 m`-high upper receiving hatch and horizontal receiving ledge** (at the top of `intake_lift_guide_rail`), the descending **Staff Stair** (`~1.05 m` tread width), and the lower **`Unloading Niche`** along the sunken-court retaining wall **just north-west of the `Reading Bridge` span**. This allows staff to retrieve hoisted map deliveries directly from the counter side without stepping onto the stair treads or crossing the public walkway, while matching the downward West-North-West sightline through the north `reading_bridge_glazing`.\n2. **Sunken Delivery Court & Sheltered Unloading Niche (`2.40 m` Below Upper Floor Datum)**:\n   - Between the southwest entrance block and the central `Reading Floor`, excavate a rectangular sunken delivery court (`~3.8 m` East–West span) set **`2.40 m` below** the upper public floor, open to sky daylight outside the overhead bridge span and opening directly to the **northwest/west perimeter** north of the southwest vestibule foundation.\n   - Bring the lower delivery lane (`~2.5 m` clear width) in unobstructed from the northwest/west sunken-grade entry so it passes **East-South-East beneath the center of the `Reading Bridge`** (`>= 2.10 m` clear standing headroom) and reaches the localized sheltered **`Unloading Niche`** recessed along the retaining wall beside the bottom landing of the `Staff Stair` just north-west of the bridge span.\n   - Recess `intake_lift_guide_rail` and `intake_lift_tray` on the niche side of the circulation line above a **`~0.80 m`-high lower unloading sill** inside the niche (giving a **`2.40 m` vertical hoist stroke** up to the `~0.80 m`-high upper receiving ledge beside `intake_counter`) so neither the parked tray nor its full vertical travel intrudes into the delivery lane, stair treads, or stair landings.\n   - Paint or inlay a crisp horizontal **mid-travel calibration stripe** halfway up the local retaining-wall face beside the open-front lift guide so the tray's integral blue cylindrical locator aligns directly with the stripe at `50%` vertical travel. Do not place any opaque canopy over the niche that blocks downward West-North-West views from the `Reading Bridge` onto the parked tray and locator.\n3. **Glazed Reading Bridge (Upper Public Route Spanning the Sunken Court)**:\n   - Carry the upper public route East–West across the sunken court in a single structural bridge span (`~3.8 m` span, `~2.4 m` clear walkway width) keeping its top walking surface completely flush with the `Intake Vestibule` and `Reading Floor`.\n   - Detail a slim structural bridge deck and soffit (`<= 0.22 m` total structural thickness) so the **clear vertical standing headroom** from the lower delivery lane up to the lowest bridge soffit or beam is **`>= 2.10 m`** (`~2.18–2.20 m`).\n   - Enclose the bridge sides with low curbs/sills (`~0.15 m` high), slender vertical steel mullions, an upper guard/transom frame, and large **clear transparent tempered-glass side panels** (`reading_bridge_glazing`) so a viewer standing on the bridge can look directly down through the glass into the `Unloading Niche` and track the blue cylindrical locator on `intake_lift_tray` continuously from its lower parked sill through the mid-wall stripe to upper hatch docking.\n4. **Central Reading Floor (Middle Upper Level Beneath North Clerestory `+Y`)**:\n   - Keep the central hall (`~6.0 m` East–West span) open between the east end of the `Reading Bridge` and the west partition wall of `Map Stacks`, illuminated by a high **north-facing clerestory window band** along Archive-North (`+Y`).\n   - Place the freestanding open-leg `reading_table` (`~2.60 m` East–West by `~1.30 m` North–South, `~0.76 m` tabletop height) beneath the north clerestory with its long axis running East–West and aligned directly with the wide open portal into `Map Stacks`.\n   - Preserve **two unobstructed interior sightlines**: (a) an eye-height view eastward across `reading_table` looking straight into `Map Stacks` through the open west partition portal, and (b) an oblique view from the `Intake Vestibule` / west bridge threshold reaching `reading_table`, the upright red-grid `map_registration_frame`, and its white light-panel working bed.\n5. **Eastern Map Stacks (Partitioned Eastern `~4.0–4.2 m` Zone, Archive-East `+X`)**:\n   - Separate the eastern `~4.0–4.2 m` of the upper floor with an interior west partition wall pierced by a **wide unglazed open portal** (`~2.4 m` clear width by `~2.5 m` clear height) aligned with `reading_table`.\n   - Along the inside of the **north wall (`+Y`)**, set the three open-front high archival shelving bays (`shelving_bays_abc`, labeled **`A`**, **`B`**, **`C`** from west to east at **`1.00 m` center-to-center spacing**) beneath one continuous horizontal steel `ladder_guide_rail` carrying `rolling_stack_ladder` (occupying only the northern `~1.45 m` lane of the `12.0 m`-deep stacks room).\n   - Against the **east wall (`+X`)**, positioned well south (`>= 1.20 m` clear lateral margin) of the entire east–west travel lane of `rolling_stack_ladder`, place `flat_file_cabinet` (`~1.30 m` wide North–South by `~0.95 m` deep East–West, `~1.05 m` tall) with its drawers facing **west (`-X`)**, leaving a wide **`>= 2.4 m` working aisle** west of the cabinet so that even when `rolling_stack_ladder` is rolled `2.00 m` east to **Bay C** AND `flat_file_top_drawer` is pulled `0.55 m` west, both assemblies clear each other by **`>= 1.0 m`** and leave a continuous unobstructed public path back to the west partition portal.\n\nVerify both separation-of-grade circulation routes in the saved rest state and in the fully deployed mechanism state:\n- **Upper Public Route**: `Intake Vestibule` → `Reading Bridge` (above delivery lane) → `Reading Floor` → `Map Stacks` (never crossing the lower delivery lane at grade).\n- **Lower Staff Route**: `Unloading Niche` → `Staff Stair` → staff side of `intake_counter` & receiving hatch (never stepping onto the public `Reading Bridge`).\n\n---\n\n## 2. Complete Decoupled Entity Inventory (19 Canonical Entities)\n\nModel every entity listed below as its own **distinct, non-merged mesh object (or dedicated mesh group)** in `submission/scene.blend` and bind it 1-to-1 in `submission/scene_manifest.json`. Never fuse map tubes, chairs, the survey map sheet, the hollow top drawer, the rolling ladder, the lift tray, or the hinged registration frame to floors, walls, tables, or cabinet carcasses. Maintain **`0.5–2.0 mm` clean non-interpenetrating mechanical clearances** at drawer runners, ladder rail hooks, lift guide channels, hinge knuckles, and resting payload contacts.\n\n| # | Manifest Entity ID | Architectural / Archival Role & Saved Rest-State Configuration | MuJoCo Body / Joint Representation |\n|---:|---|---|---|\n| 1 | `archive_building_shell` | Upper public floor slab (`Z = 0.000 m` finished top across vestibule, bridge deck, reading floor & stacks, `>= 2.10 m` clear headroom beneath bridge soffit), `2.40 m`-sunken delivery court & unloading niche floor/retaining walls (with mid-height horizontal locator calibration stripe), descending staff stair, vestibule low return wall, stacks west partition with wide open portal, and **single-sided inward-facing backface-culled outer perimeter walls & north-clerestory roof/ceiling** (`use_backface_culling = True`). | Static world, floor slabs, bridge deck, stair, retaining walls & partition collision/visual geoms |\n| 2 | `reading_bridge_glazing` | Clear low-iron tempered-glass side panels installed above the low `~0.15 m` bridge sills along the enclosed `Reading Bridge` span, preserving true transparent downward sightlines into the `Unloading Niche` onto `intake_lift_tray` and its blue locator. | Static bridge side glazing geoms |\n| 3 | `intake_counter` | Map-intake reception counter (`~0.90 m` worktop height) against the vestibule return wall with its working face toward the east public approach, integrated with the adjacent staff-side **upper receiving hatch and horizontal receiving ledge** (`~0.80 m` above the upper floor). | Static multi-part convex counter & receiving-ledge geoms |\n| 4 | `intake_lift_guide_rail` | Open-front vertical steel hoist guide channel and `~0.80 m`-high lower unloading sill stop recessed into the `Unloading Niche` clear of the delivery lane and `Staff Stair`, extending vertically up to the staff receiving hatch beside `intake_counter`. | Static vertical guide-channel & lower-sill stop geoms |\n| 5 | `intake_lift_tray` | Movable map-intake hoist tray fitted with an **integral upright blue cylindrical locator post** (captive part of the tray, not loose cargo), parked flush on the lower unloading sill of `intake_lift_guide_rail` (`qpos0 = 0.0 m`). | Movable DOF body (`slide` joint `intake_lift_tray` along `+Z`, actuator `intake_lift_tray_motor`) |\n| 6 | `counter_map_tube` | Archival cylindrical map tube (`~0.85 m` long, `~0.10 m` tube diameter) fitted with **flat-faceted squared or hexagonal anti-roll end caps**, resting lengthwise by gravity on `intake_counter` clear of the upper receiving hatch. | Non-welded 6-DOF `freejoint` body |\n| 7 | `reading_table` | Freestanding open-leg timber reading table (`~2.60 m x 1.30 m x 0.76 m` high, East–West long axis beneath north clerestory), carrying the stationary **white backlit diffuser light-panel bed** (marked with **two crisp black registration crosses**) and east–west hinge mount along a portion of its north long edge. | Static open-leg table & white light-panel base convex geoms |\n| 8 | `map_registration_frame` | Rigid clear-acrylic registration overlay frame inlaid with a **legible red orthogonal registration grid**, hinged along the north edge of `reading_table`'s white light panel and **saved upright (`qpos0 = 0.0 rad`)** against its vertical backstop so the white diffuser panel and two black crosses remain exposed at rest. | Movable DOF body (`hinge` joint `registration_frame_hinge`, actuator `registration_frame_hinge_motor`) |\n| 9 | `reading_table_map_tube` | Second archival cylindrical map tube (`~0.85 m` long) fitted with **flat-faceted squared or hexagonal anti-roll end caps**, resting diagonally by gravity on the south-east portion of `reading_table` completely outside the full `90°` closing sweep of `map_registration_frame`. | Non-welded 6-DOF `freejoint` body |\n| 10 | `reading_chair_nw` | North-west reading chair resting on four legs on the `Z = 0.000 m` reading floor along the north side of `reading_table`, positioned outside the `map_registration_frame` assembly and sweep. | Non-welded 6-DOF `freejoint` body |\n| 11 | `reading_chair_ne` | North-east reading chair resting on four legs on the `Z = 0.000 m` reading floor along the north side of `reading_table`, **pulled out slightly (`~0.22–0.30 m`)** and angled naturally without blocking the stacks portal route or registration sweep. | Non-welded 6-DOF `freejoint` body |\n| 12 | `reading_chair_sw` | South-west reading chair resting on four legs on the `Z = 0.000 m` reading floor along the south side of `reading_table`. | Non-welded 6-DOF `freejoint` body |\n| 13 | `reading_chair_se` | South-east reading chair resting on four legs on the `Z = 0.000 m` reading floor along the south side of `reading_table`. | Non-welded 6-DOF `freejoint` body |\n| 14 | `shelving_bays_abc` | Three edge-to-edge open-front high archival map shelving bays (`~2.85 m` tall) set against the north wall (`+Y`) of `Map Stacks`, visibly labeled **`A`**, **`B`**, **`C`** from west to east at **`1.00 m` center-to-center spacing**. | Static multi-bay open shelf-deck & upright post convex geoms |\n| 15 | `ladder_guide_rail` | Continuous horizontal cylindrical steel overhead guide rail and stand-off brackets mounted along the upper front of `shelving_bays_abc` across Bays A, B, and C without snagging joints. | Static horizontal cylindrical guide-rail geoms |\n| 16 | `rolling_stack_ladder` | Angled archival rolling track ladder **parked at Bay A (`qpos0 = 0.0 m`)** with **two upper rail hooks** captured on `ladder_guide_rail`, open climbing rungs reaching upper shelves, and **two rolling lower wheels** seated directly on the `Z = 0.000 m` floor in front of Bay A. | Movable DOF ladder frame (`slide` joint `rolling_ladder_rail`, actuator `rolling_ladder_rail_motor`) + 2 passive wheel bodies (`hinge` joints `ladder_wheel_west_hinge`, `ladder_wheel_east_hinge`) |\n| 17 | `flat_file_cabinet` | Multi-drawer archival flat-file cabinet carcass set against the east wall (`+X`) of `Map Stacks` with drawers facing west (`-X`) south of the ladder lane, featuring a **flush clear tempered-glass top vitrine inspection window** framed into its upper deck so the hollow top drawer cavity and survey map are directly inspectable from above even when closed. | Static cabinet carcass, runner channels & glass vitrine top convex geoms |\n| 18 | `flat_file_top_drawer` | Genuinely **hollow five-wall pull-out top map drawer** (`~0.075 m` interior wall depth, west pull bar, side runner rails) **saved closed (`qpos0 = 0.0 m`)** flush inside `flat_file_cabinet` beneath the clear glass vitrine top panel. | Movable DOF body (`slide` joint `flat_file_top_drawer` pulling `-X`, actuator `flat_file_top_drawer_motor`; 5 separate convex bed + perimeter wall geoms) |\n| 19 | `survey_map_sheet` | Separate archival survey map folio sheet (`~4–6 mm` rigid archival board/folio collision thickness so flat contact resolves cleanly without thin-plane tunneling) lying flat by gravity on the interior bed of `flat_file_top_drawer`, printed with topographic lines and a **distinct blue river crossing its front-left (north-west, `-X / +Y`) corner** as viewed facing the drawer front from the west working aisle. | Non-welded 6-DOF `freejoint` body |\n\n---\n\n## 3. Four Coupled Archive Mechanisms & MuJoCo 4.x Physics Twin (`submission/simulation/scene.xml`)\n\nBuild a faithful, self-contained physical twin in `submission/simulation/scene.xml` containing **at least `11` movable DOF bodies** (`13` canonical movable bodies: `4` actuated mechanism bodies + `2` passive rolling ladder wheel bodies + `7` non-welded `<freejoint/>` bodies for the `4` reading chairs, `2` anti-roll map tubes, and `survey_map_sheet`; static welding of loose furniture, tubes, or the survey map is strictly prohibited) and **at least `6` articulated `hinge`/`slide` joints** (`4` commanded mechanism joints + `2` passive rolling bottom wheel hinges on `rolling_stack_ladder`).\n\n> **Mandatory Per-Actuator Reset Independence & Strictly One-Sided `<position>` `ctrlrange` Rule**:\n> Every mechanism is evaluated both in combined multi-stage operation and **individually from a fresh `qpos0 = 0.0` reset** with `data.ctrl[:] = 0.0` on all other actuators. Therefore:\n> 1. **Zero Mutual Blocking at `qpos0 = 0.0`**: None of the four mechanisms may require another actuator to move out of the way before executing its full functional stroke from `qpos0 = 0.0`.\n> 2. **Strictly One-Sided `ctrlrange` Anchored at `0.0`**: Orient each joint axis along its positive deployment direction (or match joint `range` and actuator `ctrlrange` strictly one-sided from `0.0`) so every `<position>` actuator declares **`ctrlrange=\"0.0 <+max>\"`** (or `\"-max 0.0\"` if negative-signed; **never declare symmetric `[-a, +a]` `ctrlrange` bounds**!). At `ctrl = 0.0`, each servo actively latches its saved rest pose `qpos0 = 0.0` in agreement with its physical rest seat/backstop during the `3.0 s` passive gravity-settling test (`< 5.0 mm` drift across all movable DOF bodies, `0.0 mm` initial contact penetration).\n> 3. **Well-Damped Full-Stroke Servo Gains**: Configure realistic rigid-body masses/inertias, joint damping, and `<position>` actuator gains (`kp`, `kv`/`dampratio`, and sufficient `forcerange` to overcome gravity on `intake_lift_tray_motor`) so a step command from `0.0` to full `ctrlrange` smoothly reaches full functional travel within `~1.0 s` (`<= 600` simulation steps at `timestep=\"0.002\"`) without `NaN` states, rebound collisions, or launching `survey_map_sheet`.\n\n### Mechanism 1 — Hollow Five-Wall Flat-File Top Drawer & Carried Survey Map (`flat_file_top_drawer_motor`)\n- **Joint & Actuator**: `flat_file_top_drawer` (`slide` joint translating **westward along `-X`**, `axis=\"-1 0 0\"`, `range=\"0.0 0.55\"`) paired with `<position>` actuator `flat_file_top_drawer_motor` (`ctrlrange=\"0.0 0.55\"`, functional pull-out **`0.55 m` west, required `>= 0.42 m`**).\n- **Multi-Piece Convex Hollow Cavity & Payload Transport**:\n  - Decompose `flat_file_top_drawer_body` into **5 separate convex collision geoms** (flat drawer bed + west front face, east back wall, north side wall, and south side wall) so the non-welded `<freejoint/>` `survey_map_sheet_body` rests flat on the interior bed at `0.0 mm` initial overlap (`mu >= 0.75`).\n  - Pulling the drawer `0.55 m` west (`-X`) retains runner overlap inside `flat_file_cabinet`, carries `survey_map_sheet` flat and undisturbed to expose its front-left (north-west) blue-river corner directly into the west working aisle, and maintains `>= 1.0 m` clearance from `rolling_stack_ladder` (even at Bay C) and `>= 2.0 m` unobstructed aisle width to the stacks portal.\n\n### Mechanism 2 — Overhead-Hooked Rolling Stack Ladder Across Bays A, B & C (`rolling_ladder_rail_motor`)\n- **Joints & Actuators**: `rolling_ladder_rail` (`slide` joint translating **eastward along `+X`**, `axis=\"1 0 0\"`, `range=\"0.0 2.00\"`) paired with `<position>` actuator `rolling_ladder_rail_motor` (`ctrlrange=\"0.0 2.00\"`, functional travel **`2.00 m` east from Bay A through Bay B to Bay C, required `>= 1.80 m`**), plus two passive wheel `hinge` joints (`ladder_wheel_west_hinge`, `ladder_wheel_east_hinge`) on the bottom floor wheels.\n- **Rail Capture, Floor Rolling & Aisle Clearance**:\n  - Starting parked at **Bay A (`0.0 m`)**, rolling `2.00 m` east (`+X`) moves the ladder smoothly past **Bay B (`1.00 m`)** to **Bay C (`2.00 m`)** where its rungs give direct climbing access to Bay C's upper shelves. Throughout travel, the top hooks remain captured on `ladder_guide_rail`, both bottom wheels maintain continuous floor contact with passive rotational compliance, `shelving_bays_abc` stay stationary, and the ladder clears the full `0.55 m` open envelope of `flat_file_top_drawer`.\n\n### Mechanism 3 — Two-Level Map Intake Lift Tray & Integral Blue Locator (`intake_lift_tray_motor`)\n- **Joint & Actuator**: `intake_lift_tray` (`slide` joint hoisting **vertically upward along `+Z`**, `axis=\"0 0 1\"`, `range=\"0.0 2.40\"`) paired with `<position>` actuator `intake_lift_tray_motor` (`ctrlrange=\"0.0 2.40\"`, functional vertical hoist **`2.40 m` upward from the lower unloading niche sill to the upper counter receiving hatch ledge, required `>= 0.90 m`**).\n- **Section Alignment, Flush Docking & Bridge Sightline**:\n  - `intake_lift_guide_rail` restrains lateral sway while keeping the lower delivery lane and `Staff Stair` completely unobstructed.\n  - At **`50%` travel (`+1.20 m`)**, the tray's integral blue cylindrical locator aligns with the horizontal calibration stripe midway up the retaining wall; at **`100%` travel (`+2.40 m`)**, the tray lip docks flush within **`±3 mm`** against the upper receiving ledge beside `intake_counter` without running through the ledge. Throughout the entire hoist stroke, the blue locator remains continuously visible looking down through `reading_bridge_glazing`.\n\n### Mechanism 4 — Hinged Clear Red-Grid Map Registration Frame (`registration_frame_hinge_motor`)\n- **Joint & Actuator**: `registration_frame_hinge` (`hinge` joint folding **downward/inward `90°` (`1.5708 rad`)** about the east–west hinge axle along the north edge of `reading_table`'s white light panel, `range=\"0.0 1.5708\"`) paired with `<position>` actuator `registration_frame_hinge_motor` (`ctrlrange=\"0.0 1.5708\"`, required `>= 1.20 rad`).\n- **Overlay Registration & Zero-Collision Sweep**:\n  - Starting upright (`0.0 rad`) with the white light panel and two black registration crosses exposed, lowering the rigid clear frame `90°` (`1.5708 rad`) sweeps cleanly above the white light panel—maintaining a readable mid-stroke air gap from the oblique bridge-entrance sightline and completely clearing the diagonal `reading_table_map_tube` and all `4` reading chairs—until its closed perimeter stop seats `~2–4 mm` above the diffuser surface (preventing surface flicker while aligning **two red grid intersections directly over the two black registration crosses** in plan).\n\n---\n\n## 4. Six Named Diagnostic Cameras, PBR Material Finish & Daylighting (`submission/scene.blend`)\n\n### Six Required Diagnostic Cameras (`1280 x 720`, Perspective, `hide_render = False`)\nPlace all six diagnostic cameras in unobstructed interior/court air space (never embedded inside walls, retaining masonry, bridge decks, or shelving) and bind them 1-to-1 under `\"shots\"` in `submission/scene_manifest.json` so both the 3D centroid and uppermost vertex of every listed target entity project cleanly inside the camera frame (`2%` NDC border margin):\n\n1. `cam_01_vestibule_to_reading_sightline` (`~24 mm` wide lens, elevated public-approach vantage `~1.75 m` above `Z = 0.000 m` inside `Intake Vestibule` `~1.5–2.0 m` west of the bridge's west glazed panel, looking East-North-East across the glazed bridge): Frames `reading_table`, the upright red-grid `map_registration_frame` (and white light panel), and `reading_table_map_tube` along the prescribed oblique entrance sightline across `reading_bridge_glazing`.\n2. `cam_02_bridge_to_niche_lift_sightline` (`~20–22 mm` wide lens, viewer height `~1.65 m` above `Z = 0.000 m` positioned on the **eastern half of `Reading Bridge`** looking downward and West-North-West **through** the north `reading_bridge_glazing` into the sunken `Unloading Niche` and up toward the vestibule hatch): Cleanly frames both sunken `intake_lift_tray` (with its blue cylindrical locator on the lower sill) and `intake_lift_guide_rail` (showing the mid-wall calibration stripe) together with upper `intake_counter` and `counter_map_tube` inside `2%` NDC margins.\n3. `cam_03_reading_table_and_stacks_portal` (`~26 mm` lens, eye height `~1.55 m` above `Z = 0.000 m` west-south-west of `reading_table` looking East-North-East across the table and straight through the wide open west partition portal into `Map Stacks`): Frames `reading_table`, upright `map_registration_frame` (exposing the white light panel and two black crosses), diagonal `reading_table_map_tube`, and all four decoupled chairs (`reading_chair_nw`, slightly pulled-out `reading_chair_ne`, `reading_chair_sw`, `reading_chair_se`).\n4. `cam_04_stacks_ladder_and_bays_abc` (`~26 mm` lens, standing height `~1.65 m` above `Z = 0.000 m` in the south-west working area of `Map Stacks` looking North-North-East): Cleanly frames all three labeled north-wall bays **A, B, C** (`shelving_bays_abc`), the continuous overhead `ladder_guide_rail`, and `rolling_stack_ladder` parked at Bay A with top hooks engaged and both bottom wheels seated on the floor.\n5. `cam_05_hollow_flat_file_and_survey_map` (`~32 mm` lens, elevated oblique inspection vantage `~1.75 m` above `Z = 0.000 m` in the west working aisle of `Map Stacks` looking downward and East-South-East through the clear tempered-glass top vitrine panel of `flat_file_cabinet`): Frames `flat_file_cabinet`, the five-wall hollow `flat_file_top_drawer`, and `survey_map_sheet` inside the drawer bed with its **blue river crossing the front-left (north-west) corner** clearly legible.\n6. `cam_06_lower_court_under_bridge_clearance` (`~22–24 mm` wide lens, sunken-court vantage `~1.35 m` above the `2.40 m`-sunken northwest/west delivery lane looking East-South-East beneath the `Reading Bridge` soffit toward the `Unloading Niche` and `Staff Stair` lower landing): Frames `intake_lift_tray` and `intake_lift_guide_rail` cleanly inside `2%` NDC margins while visibly showing the `>= 2.10 m` standing headroom beneath the overhead `Reading Bridge` soffit and the unobstructed lower delivery lane.\n\n### Principled BSDF PBR Materials, EEVEE-Next Glass Transparency, Legible Markings & Daylighting\n- Author physically differentiated **Principled BSDF** materials (`use_backface_culling = True` mandatory on single-sided inward-facing outer walls and roof/ceiling of `archive_building_shell`): board-formed architectural concrete for the sunken retaining walls (with crisp inlaid/painted **horizontal mid-wall calibration stripe**), honed stone or timber reading/bridge flooring, architectural timber joinery (`intake_counter`, `reading_table`, `reading_chair_*`), powder-coated archival steel (`flat_file_cabinet`, `flat_file_top_drawer`, `shelving_bays_abc` with legible **`A`**, **`B`**, **`C`** bay header labels), brushed stainless/gunmetal hardware (`ladder_guide_rail`, `intake_lift_guide_rail`, hinges, drawer pulls), **EEVEE-Next-transparent tempered glass** (`reading_bridge_glazing`, `flat_file_cabinet`'s top vitrine window, and the clear `map_registration_frame` sheet carrying a crisp **red orthogonal grid** — configure Principled BSDF `Alpha ~ 0.15–0.28` with `material.surface_render_method = 'BLENDED'` or active EEVEE Next raytraced glass refraction so glazing never renders opaque under `BLENDER_EEVEE_NEXT`, where default `'DITHERED'` + `Alpha = 1.0` renders `Transmission = 1.0` completely opaque!), translucent white acrylic diffuser (`reading_table` light panel marked with **two crisp black registration crosses** illuminated by a real area/panel light source rather than an unlit flat Emission shortcut), matte archival map paper (`survey_map_sheet` with contour lines and a distinct **blue river** across its front-left north-west corner), kraft/linen archival tubes with dark molded anti-roll end caps, and vivid cobalt-blue anodized metal/polymer for the integral cylindrical locator on `intake_lift_tray`.\n- Light the archive with physically plausible sun + sky daylight entering through the north clerestory, sunken court, and glazed bridge, balanced with warm interior architectural fill lights so the sunken unloading niche and hollow flat-file drawer interior are crisp and readable.\n\n---\n\n## 5. Verification Checklist & Deliverables (Time Limit: 4 Hours / 14,400 Seconds)\n\nBefore submitting, verify:\n1. **Static Rest Agreement (`Frames 1..3`), Subdivided Slabs, Backface Culling & Zero Penetration**: `submission/scene.blend` (`scene.frame_start = 1`, `scene.frame_current = 1`, identical static baked pose across `Frames 1..3`, zero timeline animation) and `submission/simulation/scene.xml` match at the saved zero pose (`0.0 mm` initial MuJoCo contact penetration; `< 0.4%` `2.0 mm` normal-inset BVH overlap across all 12 separated obstacle/clearance pairs; `>= 300` triangles on upper floor, sunken court floor, and bridge deck slabs; `use_backface_culling = True` on single-sided inward-facing outer walls/roof; EEVEE-Next `'BLENDED'` or raytraced glass transparency active on all glazing).\n2. **Passive Gravity Equilibrium (`>= 11` Movable DOF Bodies)**: With `data.ctrl[:] = 0.0`, stepping `submission/simulation/scene.xml` under gravity for **`3.0 s`** across all **`>= 11` movable DOF bodies** (`13` canonical: `4` actuated mechanisms + `2` passive ladder wheels + `7` non-welded `freejoint` chairs, anti-roll map tubes, and survey map) yields **`< 5.0 mm` maximum 3D body drift**.\n3. **Independent & Combined Four-Mechanism Sweeps (`>= 6` Articulated Joints)**: Across **`>= 6` articulated `hinge`/`slide` joints** with strictly one-sided `ctrlrange` anchored at `0.0`, sweeping each actuator individually from a fresh `qpos0 = 0.0` reset achieves clean full travel without `NaN` states, mutual blocking, or payload ejection:\n   - `flat_file_top_drawer_motor`: `0.55 m` (`>= 0.42 m`, probed `>= 0.32 m`) `-X` westward pull-out carrying `survey_map_sheet`;\n   - `rolling_ladder_rail_motor`: `2.00 m` (`>= 1.80 m`, probed `>= 0.85 m`) `+X` eastward translation from Bay A across Bay B to Bay C;\n   - `intake_lift_tray_motor`: `2.40 m` (`>= 0.90 m`, probed `>= 0.85 m`) `+Z` vertical hoist from lower niche sill to upper counter receiving ledge;\n   - `registration_frame_hinge_motor`: `90°` (`1.5708 rad`, `>= 1.20 rad`) downward fold onto `reading_table`'s white light panel.\n4. **Deliverable Package (`submission/`)**:\n   - `submission/scene.blend`\n   - `submission/simulation/scene.xml` (all referenced `.stl`/`.obj` meshes stored at working relative paths inside `submission/simulation/`)\n   - `submission/scene_manifest.json` (conforming strictly to `SCENE_MANIFEST.md`)\n",
+      "prompt_md_zh": "# 双层舆图与测绘档案馆：跨越下沉卸货壁龛的玻璃阅览连桥、四组耦合档案交互机构、五壁中空平图柜测绘地图抽屉、轨道滚动爬梯与 MuJoCo 物理孪生\n\n**任务编号：** `3d_098_gen_txt` · **赛道：** `3D_Track` · **任务类别：** 文本生成可交互三维场景（`generation`）\n\n请在 **Blender 4.5 LTS** 中依据文本规范从零构建一座完工、无人驻留且自然采光充足的**双层舆图与测绘档案馆（Multi-Level Cartographic Map Archive）**（保存为 `submission/scene.blend`），并同步导出空间几何、支撑接触与四组档案耦合工作流机构严格一致的自包含 **MuJoCo 4.x 可交互物理孪生场景**（`submission/simulation/scene.xml`）及跨格式对象绑定清单（`submission/scene_manifest.json`）。\n\n整座档案馆必须通过双层建筑剖面、真实跨层通透视线、家具与藏品柜布局、机械导向接口以及 MuJoCo 可交互运动学直观传达完整的档案业务流线：地图投递车辆由下沉庭院进入底层卸货壁龛，升降托盘携一体式蓝色圆柱定位标将图卷垂直提升至上层收件台侧后方的接收口，单张舆图在北向高侧天窗日光下通过铰链透明红格对位框与白色透光灯板完成十字配准，而东侧藏图库则同时支持沿顶轨横跨 A/B/C 三组高架书架的轨道滚动爬梯取阅以及五壁中空平图柜顶层抽屉对馆藏测绘地图的平顺抽拉调阅。\n\n提交的 `submission/scene.blend` 须保存于**静态初始停驻姿态（`scene.frame_start = 1`、`scene.frame_current = 1`，在 `Frames 1..3` 保持完全一致的静态烘焙停驻姿态，时间轴播放严禁包含任何动画）**，具备物理区分明确的 Principled BSDF PBR 材质、兼容 EEVEE Next 的真实透明玻璃配置、自然天光与室内照明、**19 项相互解耦的标准三维实体**以及 **6 台命名诊断相机**。所有机构行程扫掠、非焊接自由刚体被动重力静置平衡核验及多机构无干涉耦合检验均在 MuJoCo 中通过确定性物理仿真完成。\n\n---\n\n## 1. 固定五轴档案馆世界罗盘、垂直基准面与双层剖面架构\n\n`submission/scene.blend` 与 `submission/simulation/scene.xml` 必须严格共用同一右手系、以米为单位（`1 unit = 1.0 m`）的三维世界坐标系：\n\n- **`+X` = 档案馆东侧（Archive-East）**：东侧藏图库（`Map Stacks`），内设贴东墙布置的平图柜 `flat_file_cabinet`、五壁中空顶层抽屉 `flat_file_top_drawer`、测绘地图页 `survey_map_sheet`、贴北墙并排的 A/B/C 高架藏图架 `shelving_bays_abc` 及轨道滚动爬梯 `rolling_stack_ladder`\n- **`-X` = 档案馆西侧（Archive-West）**：上层收件门厅（`Intake Vestibule`）、收件服务台 `intake_counter`、沿挡土墙下行的内部工作楼梯（`Staff Stair`）、下沉投递庭院西入口及带升降托盘 `intake_lift_tray` 的底层遮蔽卸货壁龛（`Unloading Niche`）\n- **`+Y` = 档案馆北侧（Archive-North）**：北向高侧采光天窗墙、阅览大桌北沿的舆图对位框 `map_registration_frame` 铰接边，以及藏图库北墙内侧连续贯通的爬梯顶导轨 `ladder_guide_rail`\n- **`-Y` = 档案馆南侧（Archive-South）**：西南角上层公共主入口门槛、门厅低矮折返矮墙及南侧公共通行走道边界\n- **`+Z` = 垂直向上（Up）**：以贯通上层收件门厅、玻璃阅览连桥桥面、中央阅览大厅与东侧藏图库的**上层公共完成面地面顶面作为唯一垂直基准面 `Z = 0.000 m`**\n\n建筑整体包络维持约 **`18.0 m`（东西）× `12.0 m`（南北）× `7.6 m`（含下沉庭院基础至北向高侧窗屋脊的总垂直剖面高度）** 的合理建筑尺度：其中下沉投递庭院与底层卸货壁龛完成面地面严格位于上层公共基准面**下方 `2.40 m`**，上层高侧采光顶棚位于上层地面上方约 `4.8–5.0 m`。\n\n> **建筑外壳单面背面剔除与高密度细分结构楼板强制规范（适配多视角与接触检测）**：\n> - `archive_building_shell` 的**四周外围墙体与上层屋顶/高侧天窗顶棚**必须建模为**法向严格朝向室内的单面建筑表皮**（严禁在外墙外侧或屋顶上方包裹法向朝外的封闭外墙壳或实心屋盖盒），且所有外围墙体与屋顶/顶棚的 Principled BSDF 材质必须开启 **`material.use_backface_culling = True`（背面剔除）**。\n> - 上层与下沉庭院结构楼板、挡土墙、阅览连桥结构桥面板、楼梯踏步、室内隔墙、收件台、平图柜壳体、藏图架、机构构件、座椅及馆藏图筒等必须建模为具有真实三维厚度的封闭实体，且**上层公共结构楼板、下沉投递庭院/壁龛结构底板及 `Reading Bridge` 结构桥面板均须细分至 `>= 300` 个三角面**（严禁使用仅含 2 个大三角面的粗糙平面，以确保表面接触距离采样能精确解析椅腿、桌腿、柜脚、书架与爬梯底轮的落地接触）。\n\n全馆划分为**五个在平面与剖面上紧密咬合的功能分区**，并组织两条互不平面交叉的独立流线：\n\n1. **西南收件门厅（Intake Vestibule，上层公共基准面，西侧 `-X` / 南侧 `-Y`）**：\n   - 上层门厅体块占据建筑**西南角（`-X / -Y`）**，公众主入口门槛与上层公共地面齐平；入口内侧设高约 `1.10–1.20 m` 的折返矮墙，引导进入馆内的公众向东步入阅览连桥。\n   - 将收件服务台 `intake_counter`（长约 `2.0 m`、进深约 `0.75 m`、台面高约 `0.90 m`）布置于门厅通道**西北侧**，工作服务正面朝向通往连桥的东侧出口。\n   - 使 `intake_counter` 后方/北侧的内部馆员工作区、高约 **`0.80 m` 的上接收口与水平齐平接收台沿**（位于 `intake_lift_guide_rail` 顶端）、下行的**内部员工楼梯（Staff Stair，净踏步宽约 `1.05 m`）**以及底层的**卸货壁龛（Unloading Niche）**沿下沉庭院挡土墙对齐布置在**阅览连桥跨度西北侧紧邻位置**：既让馆员在收件台内侧即可直接取放提升图卷而无需踏上楼梯或横穿公众流线，又与连桥桥面透过北侧 `reading_bridge_glazing` 朝西北偏西向下俯视的视线完全吻合。\n2. **下沉投递庭院与底层卸货壁龛（Delivery Court & Unloading Niche，上层地面以下 `2.40 m`）**：\n   - 在西南门厅体块与中央阅览大厅之间设矩形下沉庭院（东西跨度约 `3.8 m`），地面位于上层公共地面**下方 `2.40 m`**，连桥以外区域向天空敞开采光，并在西南门厅基础以北**直接向西北/西侧边界敞开连通**。\n   - 底层投递通道（净宽约 `2.5 m`）自西北/西侧下沉标高入口无遮挡进入，**朝东南偏东方向从阅览连桥跨中正下方穿过**（桥底通行净高 `>= 2.10 m`），抵达紧邻连桥西北侧挡土墙与员工楼梯下休息平台旁的局部遮蔽**卸货壁龛（Unloading Niche）**。\n   - 将前侧敞开式垂直升降导轨 `intake_lift_guide_rail` 与升降托盘 `intake_lift_tray` 内凹布置于流线靠壁龛一侧、高约 **`0.80 m` 的底层卸货台槛**上方（自距底层地面 `0.80 m` 的下台槛垂直提升 **`2.40 m`** 恰好与上层收件台旁高约 `0.80 m` 的上接收台沿齐平对接），确保托盘停驻位及全行程扫掠包络均不侵占底层车道、楼梯踏步或上下平台。\n   - 在升降导轨旁侧挡土墙立面的半程高度处绘制/嵌设一条醒目的**水平半程校准色带**，使托盘上的一体式蓝色圆柱定位标在 `50%` 升降行程处恰好与该色带水平对准。壁龛上方严禁设置遮挡从阅览连桥朝西北偏西向下俯视托盘与定位标的实心顶盖。\n3. **跨越下沉庭院的玻璃阅览连桥（Reading Bridge，上层公共流线）**：\n   - 以单跨结构连桥（跨度约 `3.8 m`，桥面净通行宽约 `2.4 m`）承载上层公共通道东西向跨越下沉庭院，桥面完成面与门厅、阅览大厅及藏图库地面严格齐平。\n   - 采用纤薄桥面结构层（含底梁总结构厚度 `<= 0.22 m`），确保从底层投递通道地面至连桥最低实际梁底/底面的**垂直通行净空高度 `>= 2.10 m`**（约 `2.18–2.20 m`，满足成年人直立穿过跨中）。\n   - 连桥两侧设低矮挡槛（高约 `0.15 m`）、纤细竖向金属窗梃、顶部扶手横梁及大面积**高透钢化玻璃侧墙 `reading_bridge_glazing`**，确保站在连桥上的观察者能够直接透过玻璃侧墙向下清晰俯视底层卸货壁龛，并从下台槛停驻位、半程墙面色带直至上层接收口对接全程追踪 `intake_lift_tray` 上的蓝色圆柱定位标（严禁被不透明桥面板、实心栏板或遮雨顶遮挡）。\n4. **中央阅览大厅（Reading Floor，北向高侧天窗下方）**：\n   - 在连桥东端与东侧藏图库西隔墙之间保留开敞通透的中央阅览区（东西跨度约 `6.0 m`），由北侧（`+Y`）高侧采光天窗引入充足自然天光。\n   - 在北向高侧窗下方独立布置开放式桌腿的阅览大桌 `reading_table`（东西长约 `2.60 m`、南北宽约 `1.30 m`、桌面高约 `0.76 m`），长轴呈东西向并与藏图库西隔墙敞开门洞中心对齐。\n   - 严格保持**两条真实室内通透视线**：（a）从阅览大桌人眼高度向东直视，透过西隔墙宽敞门洞直接望入东侧藏图库；（b）从门厅步入连桥西端入口处向东北斜视，无遮挡地看到阅览大桌北沿竖立的红格对位框 `map_registration_frame` 及其白色透光灯板工作台面。\n5. **东侧藏图库（Map Stacks，东端约 `4.0–4.2 m` 分区，东侧 `+X`）**：\n   - 将建筑东端约 `4.0–4.2 m` 进深划分为独立藏图室，其西隔墙开设与阅览大桌对齐的**宽敞无遮挡敞开门洞**（净宽约 `2.4 m`、净高约 `2.5 m`）。\n   - 沿**北墙（`+Y`）内侧**连续安装一根水平钢制爬梯顶导轨 `ladder_guide_rail`，导轨下方自西向东紧贴并排布置三组标注 **`A`、`B`、`C`** 的开放式高架藏图架 `shelving_bays_abc`（中心距严格为 **`1.00 m`**），并将轨道滚动爬梯 `rolling_stack_ladder` 挂靠停驻于 **A 架位**（整套书架与爬梯运行带仅占用 `12.0 m` 南北进深北端约 `1.45 m` 宽度）。\n   - 靠**东墙（`+X`）**并在爬梯运行带以南留出 `>= 1.20 m` 充足横向间距处，朝**西（`-X`）**布置平图柜 `flat_file_cabinet`（南北宽约 `1.30 m`、东西深约 `0.95 m`、高约 `1.05 m`），柜前西侧留出宽达 **`>= 2.4 m` 的真实调阅操作通道**：确保即使 `rolling_stack_ladder` 向东滚动 `2.00 m` 停在 **C 架位**、同时 `flat_file_top_drawer` 向西拉出 `0.55 m` 全开，两套展开机构之间仍保持 **`>= 1.0 m`** 无干涉间距，且均不会阻断通往西隔墙敞开门洞的通行路径。\n\n上下两条分流路线在静态停驻态与四机构全部展开态下均须保持畅通：\n- **上层公众流线**：收件门厅 → 玻璃阅览连桥（跨越底层车道上方）→ 中央阅览大厅 → 东侧藏图库。\n- **底层馆员流线**：底层卸货壁龛 → 内部员工楼梯 → 收件台员工侧及上接收口（全程不借道公众连桥）。\n\n---\n\n## 2. 全部 19 项解耦标准实体清单（Canonical Entities）\n\n下表所列 **19 项标准实体**必须在 `submission/scene.blend` 中建模为各自独立、未合并的网格对象（或专属子网格集合），并在 `submission/scene_manifest.json` 中一一绑定。严禁将图筒、阅览椅、测绘地图页、五壁中空顶抽屉、滚动爬梯、升降托盘或铰链对位框与地面、墙体、桌面或柜壳合并焊接。所有抽屉滑轨、爬梯顶钩与滚轮、升降导槽、铰链轴套及松散承载物接触面之间须保留 **`0.5–2.0 mm` 的干净非穿插机械配合间隙**。\n\n| # | 清单实体键名（Entity ID） | 建筑/档案功能角色与静态初始停驻配置 | MuJoCo 刚体与关节表示 |\n|---:|---|---|---|\n| 1 | `archive_building_shell` | 上层公共完成面结构楼板（顶面基准 `Z = 0.000 m`，贯通门厅、连桥结构桥面板、阅览厅与藏图库，连桥底面下方通行净高 `>= 2.10 m`）、下沉 `2.40 m` 的投递庭院与卸货壁龛底板及挡土墙（带半程水平校准色带）、内部员工楼梯、门厅折返矮墙、藏图库带敞开门洞的西隔墙，以及**法向严格朝内且开启 `use_backface_culling = True` 的单面四周外墙与北向高侧天窗屋顶**。 | 静态世界、双层楼板、桥面板、楼梯、挡土墙与隔墙碰撞/视觉几何体 |\n| 2 | `reading_bridge_glazing` | 安装于阅览连桥两侧低矮挡槛（高约 `0.15 m`）上方的高透钢化玻璃侧窗面板，确保从连桥桥面向下俯视底层卸货壁龛内 `intake_lift_tray` 及其蓝色定位标的真实透明视线。 | 静态连桥透明玻璃侧墙几何体 |\n| 3 | `intake_counter` | 靠门厅折返矮墙布置的收件服务台（台面高约 `0.90 m`，工作正面朝东），后侧员工区集成距上层地面高约 `0.80 m` 的**上接收口与水平齐平接收台沿**。 | 静态多分块凸包服务台与上接收台沿几何体 |\n| 4 | `intake_lift_guide_rail` | 内凹安装于底层卸货壁龛（避开车道与员工楼梯）并垂直贯通至 `intake_counter` 后侧接收口的前侧敞开式钢制升降导轨及高约 `0.80 m` 的底层卸货台槛止挡座。 | 静态垂直导槽与下台槛止挡凸包几何体 |\n| 5 | `intake_lift_tray` | 可动收件升降托盘，顶面带**一体式竖立蓝色圆柱定位标**（托盘固有结构而非松散货物），初始停驻于 `intake_lift_guide_rail` 底层卸货台槛齐平位置（`qpos0 = 0.0 m`）。 | 可动自由度刚体（沿 `+Z` 垂直提升的 `slide` 关节 `intake_lift_tray`，执行器 `intake_lift_tray_motor`） |\n| 6 | `counter_map_tube` | 馆藏圆柱形地图储藏筒（长约 `0.85 m`、筒径约 `0.10 m`），两端配**方形或六角形平底防滚端盖**，仅靠重力纵向平放于 `intake_counter` 台面上并避开上接收口操作区。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 7 | `reading_table` | 北向高侧天窗下独立布置的开放式四腿木制阅览大桌（约 `2.60 m x 1.30 m x 0.76 m` 高，东西长轴对齐藏图库门洞），桌面北长边局部固定安装**白色漫射透光灯板底座**（表面带**两处清晰黑色配准十字标**）及东西向铰链支座。 | 静态开放桌腿大桌与白色透光灯板底座凸包几何体 |\n| 8 | `map_registration_frame` | 嵌有**清晰红色正交配准网格线**的刚性透明亚克力舆图对位框，铰接于 `reading_table` 白色透光灯板北沿，**初始竖直立起停驻（`qpos0 = 0.0 rad`）** 靠于后止挡上，使白色灯板与两处黑色十字标完全外露可见。 | 可动自由度刚体（`hinge` 关节 `registration_frame_hinge`，执行器 `registration_frame_hinge_motor`） |\n| 9 | `reading_table_map_tube` | 第二只配**方形或六角形平底防滚端盖**的馆藏圆柱地图筒（长约 `0.85 m`），仅靠重力斜向平放于 `reading_table` 东南侧台面，完全避开 `map_registration_frame` 全程 `90°` 闭合扫掠空间。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 10 | `reading_chair_nw` | 阅览大桌北长边西侧阅览椅，四腿稳固落座于 `Z = 0.000 m` 地面，避开对位框组件与闭合包络。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 11 | `reading_chair_ne` | 阅览大桌北长边东侧阅览椅，四腿稳固落座于 `Z = 0.000 m` 地面，呈**向外轻微拉出约 `0.22–0.30 m`** 的自然工作状态，且不阻挡通往藏图库门洞的走道。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 12 | `reading_chair_sw` | 阅览大桌南长边西侧阅览椅，四腿稳固落座于 `Z = 0.000 m` 地面。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 13 | `reading_chair_se` | 阅览大桌南长边东侧阅览椅，四腿稳固落座于 `Z = 0.000 m` 地面。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 14 | `shelving_bays_abc` | 靠藏图库北墙（`+Y`）无缝并排布置的三组开放式高架档案藏图架（高约 `2.85 m`），自西向东清晰标有 **`A`、`B`、`C`** 铭牌，**相邻架位中心距为 `1.00 m`**。 | 静态三联开放层板与立柱凸包几何体 |\n| 15 | `ladder_guide_rail` | 沿 `shelving_bays_abc` 上部前侧/北墙内侧连续水平架设的圆柱钢制爬梯顶导轨及支座，平顺跨越 A、B、C 三架位无卡阻接缝。 | 静态连续水平圆柱导轨几何体 |\n| 16 | `rolling_stack_ladder` | 斜置式馆藏轨道滚动爬梯，**初始停驻于 A 架位（`qpos0 = 0.0 m`）**，顶部**双挂钩**扣合于 `ladder_guide_rail` 上，中部设开放攀登踏棍直达高架上层，底部**两只滚轮**稳固贴合在 A 架位前方的 `Z = 0.000 m` 地面上。 | 可动自由度梯架（沿 `+X` 的 `slide` 关节 `rolling_ladder_rail`，执行器 `rolling_ladder_rail_motor`）+ 2 个被动滚轮刚体（`hinge` 关节 `ladder_wheel_west_hinge`、`ladder_wheel_east_hinge`） |\n| 17 | `flat_file_cabinet` | 靠藏图库东墙（`+X`）、位于爬梯运行通道以南且抽屉朝西（`-X`）的多层平图档案柜固定壳体，柜顶顶板嵌设**齐平高透钢化玻璃展陈观察顶窗**，以便在顶抽屉闭合停驻态下仍能从上方直观检视五壁中空顶抽屉内腔及测绘地图。 | 静态柜体外壳、滑轨槽与透明玻璃顶窗凸包几何体 |\n| 18 | `flat_file_top_drawer` | 真实**五壁开放中空顶层平图抽屉**（内腔壁深约 `0.075 m`，配西侧拉手与两侧滑轨条），**初始闭合停驻（`qpos0 = 0.0 m`）** 于 `flat_file_cabinet` 透明玻璃观察顶窗正下方。 | 可动自由度刚体（沿 `-X` 西向拉出的 `slide` 关节 `flat_file_top_drawer`，执行器 `flat_file_top_drawer_motor`；底板 + 四周侧壁共 5 块独立凸包） |\n| 19 | `survey_map_sheet` | 独立计数的馆藏测绘地图图幅（碰撞体赋予约 `4–6 mm` 厚硬质裱褙图板厚度以保证平面接触稳定无薄片穿模），仅靠重力平铺于 `flat_file_top_drawer` 五壁中空内底板上，图面绘有等高线且**一条醒目的蓝色河流斜穿其左前角（即面向抽屉正面站立于西侧工作走道观察时的西北角 `-X / +Y`）**。 | 非焊接 6 自由度 `freejoint` 刚体 |\n\n---\n\n## 3. 四组档案业务流耦合机构与 MuJoCo 4.x 物理孪生规范（`submission/simulation/scene.xml`）\n\n在 `submission/simulation/scene.xml` 中构建自包含的物理孪生模型，须至少包含 **`11` 个带自由度的可动刚体**（标准配置为 `13` 个可动刚体：`4` 个受控机构刚体 + `2` 个滚动爬梯底部被动滚轮刚体 + `7` 个非焊接 `<freejoint/>` 自由刚体——含 `4` 把阅览椅、`2` 只防滚端盖图筒与 `survey_map_sheet`；严禁将座椅、图筒或测绘地图静态焊死在地面/桌面/抽屉上）以及至少 **`6` 个 `hinge`/`slide` 铰接关节**（`4` 个受控机构关节 + `rolling_stack_ladder` 底部 `2` 个被动滚轮铰链）。\n\n> **单执行器 `MjData` 独立重置安全与单侧零点锚定 `<position>` `ctrlrange` 铁律**：\n> 评测引擎既检验多机构联动，也会**每次从全新 `qpos0 = 0.0` 静态初始态（其余执行器 `data.ctrl[:] = 0.0`）单独测试每一个执行器**。因此必须严格遵守：\n> 1. **`qpos0 = 0.0` 零互锁/零阻挡**：四组机构在 `qpos0 = 0.0` 下彼此完全独立可动，绝不允许任何机构需要先移动另一执行器才能走完自身全行程。\n> 2. **严格单侧锚定于 `0.0` 的 `ctrlrange`**：将各受控关节坐标轴正向与机构展开方向一致对齐（或使关节 `range` 与执行器 `ctrlrange` 严格同号单侧锚定于 `0.0`），即声明 **`ctrlrange=\"0.0 <+max>\"`**（或 `\"-max 0.0\"`，**严禁声明对称区间 `[-a, +a]`**！）。在 `ctrl = 0.0` 时，位置伺服执行器与物理限位/止挡协同将机构稳固锁定在 `qpos0 = 0.0`，确保在 `3.0 s` 被动重力静置测试中全部可动自由度刚体的最大漂移 **`< 5.0 mm`** 且初始接触穿插为 **`0.0 mm`**。\n> 3. **合理阻尼与充足伺服推力**：配置真实质量惯量、关节阻尼与 `<position>` 执行器参数（`kp`、`kv`/`dampratio` 以及足以克服 `intake_lift_tray` 重力的 `forcerange`），使执行器在阶跃给定满行程目标后能在约 `1.0 s`（`timestep=\"0.002\"` 下 `<= 600` 步）内平稳走完功能行程，无 `NaN`、无撞击弹跳、亦不抛飞抽屉内的 `survey_map_sheet`。\n\n### 机构一：五壁中空平图柜顶抽屉与随行测绘地图（`flat_file_top_drawer_motor`）\n- **关节与执行器**：`flat_file_top_drawer`（沿 **`-X` 向西平动拉出**的 `slide` 关节，`axis=\"-1 0 0\"`，`range=\"0.0 0.55\"`）配位置执行器 `flat_file_top_drawer_motor`（`ctrlrange=\"0.0 0.55\"`，设计拉出行程 **`0.55 m`，硬性要求 `>= 0.42 m`**）。\n- **五块凸包中空腔体与图幅平稳随行**：将 `flat_file_top_drawer_body` 分解为底板 + 前后左右四壁共 **5 块独立凸包碰撞体**，使非焊接 `<freejoint/>` `survey_map_sheet_body` 依靠重力与摩擦（`mu >= 0.75`）平铺于抽屉内底面；向西拉出 `0.55 m` 全程中滑轨保持可靠搭接，测绘地图平顺随抽屉移出并将西北左前角的蓝色河流完整展露于西侧调阅走道，同时与 C 架位上的 `rolling_stack_ladder` 保持 `>= 1.0 m` 安全净距。\n\n### 机构二：横跨 A/B/C 三架位的顶轨滚动藏图爬梯（`rolling_ladder_rail_motor`）\n- **关节与执行器**：`rolling_ladder_rail`（沿 **`+X` 向东平动**的 `slide` 关节，`axis=\"1 0 0\"`，`range=\"0.0 2.00\"`）配位置执行器 `rolling_ladder_rail_motor`（`ctrlrange=\"0.0 2.00\"`，设计行程 **`2.00 m` 由 A 架位经 B 架位滚至 C 架位，硬性要求 `>= 1.80 m`**），底部两只滚轮配被动旋转 `hinge` 关节（`ladder_wheel_west_hinge`、`ladder_wheel_east_hinge`）。\n- **顶钩骑轨、底轮接地与走道避让**：自 A 架位（`0.0 m`）向东滚动 `2.00 m` 经 B 架位（`1.00 m`）抵达 C 架位（`2.00 m`）以便攀登取阅 C 架顶层图卷；全程顶钩稳固挂扣于 `ladder_guide_rail`、双底轮连续贴地顺畅滚动、`shelving_bays_abc` 保持静止，且爬梯运行包络完全避开 `flat_file_top_drawer` 全开区域及藏图库门洞通道。\n\n### 机构三：跨层地图收件升降托盘与一体式蓝色圆柱定位标（`intake_lift_tray_motor`）\n- **关节与执行器**：`intake_lift_tray`（沿 **`+Z` 垂直向上提升**的 `slide` 关节，`axis=\"0 0 1\"`，`range=\"0.0 2.40\"`）配位置执行器 `intake_lift_tray_motor`（`ctrlrange=\"0.0 2.40\"`，设计垂直提升行程 **`2.40 m` 由底层卸货壁龛下台槛升至上层收件台接收口台沿，硬性要求 `>= 0.90 m`**）。\n- **半程色带对准、齐平对接与连桥透视追踪**：`intake_lift_guide_rail` 约束横向摆动并避开底层车道与员工楼梯；在 **`50%` 半程（`+1.20 m`）** 处蓝色圆柱定位标与挡土墙半高水平校准色带对齐；在 **`100%` 满程（`+2.40 m`）** 处托盘口沿与 `intake_counter` 旁接收台沿在 **`±3 mm`** 内齐平对接且不穿透台沿；全程从 `reading_bridge_glazing` 向下俯视均可连续追踪蓝色定位标。\n\n### 机构四：铰链透明红格舆图对位框（`registration_frame_hinge_motor`）\n- **关节与执行器**：`registration_frame_hinge`（绕 `reading_table` 北侧白色透光灯板沿东西向铰链轴向下翻转 **`90°`（`1.5708 rad`）** 的 `hinge` 关节，`range=\"0.0 1.5708\"`）配位置执行器 `registration_frame_hinge_motor`（`ctrlrange=\"0.0 1.5708\"`，硬性要求 `>= 1.20 rad`）。\n- **十字配准叠合与无干涉挥掠**：从竖直停驻态（`0.0 rad`）向下翻转 `90°` 覆盖于白色灯板上方，全程完全避开斜放的 `reading_table_map_tube` 与全部 `4` 把阅览椅；半程处从连桥西入口斜视可见框面与灯板之间的清晰空气间隙；闭合落座于边框止挡后与灯板表面保持约 `2–4 mm` 防闪烁微距，且**两处红色网格交点在俯视平面上精准叠合于白色灯板的两处黑色配准十字标正上方**。\n\n---\n\n## 4. 六台命名诊断相机、PBR 材质与自然天光规范（`submission/scene.blend`）\n\n在 `submission/scene.blend` 无遮挡空间内布置以下 **6 台透视诊断相机**（分辨率 `1280 x 720`，`hide_render = False`，严禁嵌入墙体、挡土墙、桥面板或书架内部），并在 `submission/scene_manifest.json` 的 `\"shots\"` 下逐一绑定，确保各镜头所列目标实体的三维几何中心与最高顶点均投影于画幅安全边界（`2%` NDC 边距）内：\n\n1. `cam_01_vestibule_to_reading_sightline`（约 `24 mm` 广角镜头，门厅东出口、`Reading Bridge` 西侧玻璃端面以西约 `1.5–2.0 m` 处约 `1.75 m` 视高朝东北偏东穿过连桥望向阅览厅）：沿公众入馆斜视线清晰框入 `reading_table`、竖立红格 `map_registration_frame`（含外露白色灯板）及 `reading_table_map_tube`。\n2. `cam_02_bridge_to_niche_lift_sightline`（约 **`20–22 mm` 广角镜头**，位于 **`Reading Bridge` 东半段**桥面上约 `1.65 m` 人眼高度朝西北偏西**透过北侧 `reading_bridge_glazing` 向下俯视**底层卸货壁龛并同时覆盖上层接收口）：在 `2%` NDC 边距内完整框入下台槛上的 `intake_lift_tray`（及蓝色圆柱定位标）、带半程色带的 `intake_lift_guide_rail`、上层 `intake_counter` 与 `counter_map_tube`。\n3. `cam_03_reading_table_and_stacks_portal`（约 `26 mm` 镜头，阅览大厅大桌西南偏西约 `1.55 m` 人眼高度朝东北偏东跨越桌面并透过西隔墙敞开门洞直视藏图库）：完整框入 `reading_table`、竖立 `map_registration_frame`（露出白色灯板与两处黑色十字标）、斜放 `reading_table_map_tube` 及四把独立阅览椅（`reading_chair_nw`、微拉出的 `reading_chair_ne`、`reading_chair_sw`、`reading_chair_se`）。\n4. `cam_04_stacks_ladder_and_bays_abc`（约 `26 mm` 镜头，藏图库西南侧工作区约 `1.65 m` 人眼高度朝北偏东望）：完整框入北墙标有 **`A`、`B`、`C`** 的三组高架藏图架 `shelving_bays_abc`、连续顶导轨 `ladder_guide_rail` 以及停驻于 A 架位且顶钩扣轨、底轮接地的 `rolling_stack_ladder`。\n5. `cam_05_hollow_flat_file_and_survey_map`（约 `32 mm` 镜头，藏图库平图柜西侧操作走道约 `1.75 m` 高机位朝东南偏东斜俯，透过 `flat_file_cabinet` 顶部透明钢化玻璃展陈观察窗下视顶抽屉内腔）：清晰框入 `flat_file_cabinet`、五壁中空 `flat_file_top_drawer` 以及平铺于抽屉内底、**西北左前角带清晰蓝色河流**的 `survey_map_sheet`。\n6. `cam_06_lower_court_under_bridge_clearance`（约 `22–24 mm` 广角镜头，下沉 `2.40 m` 的西北/西侧投递车道约 `1.35 m` 视高朝东南偏东穿过阅览连桥底面望向卸货壁龛与员工楼梯下平台）：在 `2%` NDC 边距内清晰框入 `intake_lift_tray` 与 `intake_lift_guide_rail`，同时直观呈现上方阅览连桥底面 **`>= 2.10 m` 的直立通行净高**及畅通的底层投递通道。\n\n材质、EEVEE Next 透明玻璃与采光要求：全部表面均须采用物理区分明确的 **Principled BSDF** 材质（单面朝内的 `archive_building_shell` 外围墙体与屋顶/顶棚材质必须开启 `use_backface_culling = True`），包括木模清水混凝土挡土墙（带醒目半高水平校准色带）、石材/实木地板与桥面板、木作家具（收件台、阅览大桌、四把阅览椅）、烤漆钢制平图柜与带 **`A`、`B`、`C`** 铭牌的高架藏图架、拉丝金属导轨与五金件、**兼容 EEVEE Next 的真实高透钢化玻璃**（连桥玻璃侧墙 `reading_bridge_glazing`、平图柜玻璃观察顶窗，以及带**红色正交网格线**的透明对位框面板——须配置 Principled BSDF `Alpha ~ 0.15–0.28` 并设置 `material.surface_render_method = 'BLENDED'`，或启用 EEVEE Next 光线追踪折射透明，严禁保留默认 `'DITHERED'` + `Alpha = 1.0` 导致 `Transmission = 1.0` 在 `BLENDER_EEVEE_NEXT` 下渲染为完全不透明灰黑板！）、由真实面光源背光照明而非无光照 Emission 贴图顶替的半透明白色漫射灯板（带**两处清晰黑色配准十字标**）、绘有等高线与**左前角蓝色河流**的哑光馆藏测绘地图纸、带深色防滚平底端盖的档案图筒，以及 `intake_lift_tray` 上高饱和钴蓝圆柱定位标。结合北向高侧天窗、下沉庭院及连桥侧窗的自然日光与柔和室内补光，确保下沉壁龛与平图柜中空顶抽屉内腔清晰可读。\n\n---\n\n## 5. 提交前自检与交付目录（限时 4 小时 / 14,400 秒）\n\n1. **静态一致性（`Frames 1..3`）、细分楼板、单面外壳背面剔除与零穿插**：`submission/scene.blend`（`scene.frame_start = 1`、`scene.frame_current = 1`，在 `Frames 1..3` 保持完全一致的静态停驻姿态，零时间轴动画）与 `submission/simulation/scene.xml` 静态初始姿态严格一致，MuJoCo 初始接触穿插为 `0.0 mm`，Blender `2.0 mm` 法向内缩 BVH 在全部 12 组分离障碍/间隙配对上无体积穿模，上层楼板、下沉庭院底板与连桥结构桥面板均细分至 `>= 300` 个三角面，单面朝内的 `archive_building_shell` 外墙与屋顶已开启 `use_backface_culling = True`，且所有玻璃材质在 `BLENDER_EEVEE_NEXT` 下真实透明。\n2. **被动重力静置平衡（`>= 11` 个可动自由度刚体）**：在 `data.ctrl[:] = 0.0` 下对 `submission/simulation/scene.xml` 进行 **`3.0 s`** 重力步进，全部 **`>= 11` 个可动自由度刚体**（标准 `13` 个：`4` 个受控机构 + `2` 个爬梯滚轮 + `7` 个非焊接 `freejoint` 座椅、防滚图筒与测绘地图）的最大三维漂移 **`< 5.0 mm`**。\n3. **四组机构单执行器独立与联动扫掠（`>= 6` 个铰接关节）**：在具备 **`>= 6` 个 `hinge`/`slide` 铰接关节**且全部 `<position>` 执行器均采用锚定于 `0.0` 的严格单侧 `ctrlrange` 条件下，从全新 `qpos0 = 0.0` 重置态分别单独驱动 `flat_file_top_drawer_motor`（西拉 `0.55 m`，`>= 0.42 m`）、`rolling_ladder_rail_motor`（东滚 `2.00 m`，`>= 1.80 m`）、`intake_lift_tray_motor`（垂直提升 `2.40 m`，`>= 0.90 m`）与 `registration_frame_hinge_motor`（下翻 `90° / 1.5708 rad`，`>= 1.20 rad`），全程平滑无 `NaN`、无互锁阻挡、无载荷滑脱。\n4. **交付文件（`submission/`）**：`submission/scene.blend`、`submission/simulation/scene.xml`（引用的网格资源全部以相对路径置于 `submission/simulation/` 下）、`submission/scene_manifest.json`（严格符合 `SCENE_MANIFEST.md`）。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with the exact Blender mesh and camera object names from `submission/scene.blend` and the exact MuJoCo body, joint, and actuator names from `submission/simulation/scene.xml`. Every key under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n\n```json\n{\n  \"entities\": {\n    \"archive_building_shell\": {\n      \"object_names\": [\"<upper_floor_slab_sunken_court_niche_retaining_walls_staff_stair_bridge_deck_stacks_partition_and_single_sided_backface_culled_outer_walls_roof_meshes>\"],\n      \"mujoco_bodies\": [\"world\"]\n    },\n    \"reading_bridge_glazing\": {\n      \"object_names\": [\"<clear_tempered_glass_reading_bridge_side_glazing_panels_mesh>\"],\n      \"mujoco_bodies\": [\"<static_reading_bridge_glazing_body>\"]\n    },\n    \"intake_counter\": {\n      \"object_names\": [\"<vestibule_intake_counter_and_adjacent_upper_receiving_hatch_ledge_mesh>\"],\n      \"mujoco_bodies\": [\"<static_intake_counter_body>\"]\n    },\n    \"intake_lift_guide_rail\": {\n      \"object_names\": [\"<open_front_vertical_hoist_guide_channel_and_lower_niche_sill_stop_mesh>\"],\n      \"mujoco_bodies\": [\"<static_intake_lift_guide_rail_body>\"]\n    },\n    \"intake_lift_tray\": {\n      \"object_names\": [\"<movable_intake_lift_tray_and_integral_blue_cylindrical_locator_mesh>\"],\n      \"mujoco_bodies\": [\"intake_lift_tray_body\"]\n    },\n    \"counter_map_tube\": {\n      \"object_names\": [\"<decoupled_anti_roll_end_capped_map_tube_on_intake_counter_mesh>\"],\n      \"mujoco_bodies\": [\"counter_map_tube_body\"]\n    },\n    \"reading_table\": {\n      \"object_names\": [\"<open_leg_reading_table_and_north_edge_white_diffuser_light_panel_with_black_crosses_mesh>\"],\n      \"mujoco_bodies\": [\"<static_reading_table_and_light_panel_body>\"]\n    },\n    \"map_registration_frame\": {\n      \"object_names\": [\"<upright_hinged_clear_red_grid_map_registration_frame_mesh>\"],\n      \"mujoco_bodies\": [\"map_registration_frame_body\"]\n    },\n    \"reading_table_map_tube\": {\n      \"object_names\": [\"<decoupled_diagonal_anti_roll_end_capped_map_tube_on_reading_table_mesh>\"],\n      \"mujoco_bodies\": [\"reading_table_map_tube_body\"]\n    },\n    \"reading_chair_nw\": {\n      \"object_names\": [\"<decoupled_northwest_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_nw_body\"]\n    },\n    \"reading_chair_ne\": {\n      \"object_names\": [\"<decoupled_slightly_pulled_out_northeast_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_ne_body\"]\n    },\n    \"reading_chair_sw\": {\n      \"object_names\": [\"<decoupled_southwest_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_sw_body\"]\n    },\n    \"reading_chair_se\": {\n      \"object_names\": [\"<decoupled_southeast_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_se_body\"]\n    },\n    \"shelving_bays_abc\": {\n      \"object_names\": [\n        \"<north_wall_shelving_bay_a_mesh>\",\n        \"<north_wall_shelving_bay_b_mesh>\",\n        \"<north_wall_shelving_bay_c_mesh>\"\n      ],\n      \"mujoco_bodies\": [\"<static_shelving_bays_abc_body>\"]\n    },\n    \"ladder_guide_rail\": {\n      \"object_names\": [\"<continuous_north_wall_overhead_steel_ladder_guide_rail_mesh>\"],\n      \"mujoco_bodies\": [\"<static_ladder_guide_rail_body>\"]\n    },\n    \"rolling_stack_ladder\": {\n      \"object_names\": [\"<rolling_stack_ladder_frame_top_hooks_rungs_and_two_bottom_wheels_meshes>\"],\n      \"mujoco_bodies\": [\n        \"rolling_stack_ladder_body\",\n        \"ladder_wheel_west_body\",\n        \"ladder_wheel_east_body\"\n      ]\n    },\n    \"flat_file_cabinet\": {\n      \"object_names\": [\"<east_wall_flat_file_cabinet_carcass_lower_drawers_and_clear_glass_top_vitrine_window_mesh>\"],\n      \"mujoco_bodies\": [\"<static_flat_file_cabinet_body>\"]\n    },\n    \"flat_file_top_drawer\": {\n      \"object_names\": [\"<hollow_five_wall_flat_file_top_drawer_box_and_west_pull_handle_mesh>\"],\n      \"mujoco_bodies\": [\"flat_file_top_drawer_body\"]\n    },\n    \"survey_map_sheet\": {\n      \"object_names\": [\"<decoupled_survey_map_sheet_with_front_left_blue_river_resting_inside_top_drawer_mesh>\"],\n      \"mujoco_bodies\": [\"survey_map_sheet_body\"]\n    }\n  },\n  \"shots\": {\n    \"shot_01_vestibule_to_reading_sightline\": {\n      \"camera_object\": \"cam_01_vestibule_to_reading_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_02_bridge_to_niche_lift_sightline\": {\n      \"camera_object\": \"cam_02_bridge_to_niche_lift_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_03_reading_table_and_stacks_portal\": {\n      \"camera_object\": \"cam_03_reading_table_and_stacks_portal\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_04_stacks_ladder_and_bays_abc\": {\n      \"camera_object\": \"cam_04_stacks_ladder_and_bays_abc\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_05_hollow_flat_file_and_survey_map\": {\n      \"camera_object\": \"cam_05_hollow_flat_file_and_survey_map\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_06_lower_court_under_bridge_clearance\": {\n      \"camera_object\": \"cam_06_lower_court_under_bridge_clearance\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"flat_file_top_drawer_body\",\n      \"rolling_stack_ladder_body\",\n      \"ladder_wheel_west_body\",\n      \"ladder_wheel_east_body\",\n      \"intake_lift_tray_body\",\n      \"map_registration_frame_body\",\n      \"survey_map_sheet_body\",\n      \"counter_map_tube_body\",\n      \"reading_table_map_tube_body\",\n      \"reading_chair_nw_body\",\n      \"reading_chair_ne_body\",\n      \"reading_chair_sw_body\",\n      \"reading_chair_se_body\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"flat_file_top_drawer\": {\n        \"joint_name\": \"flat_file_top_drawer\",\n        \"actuator_name\": \"flat_file_top_drawer_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 0.55],\n        \"stroke_m\": 0.55\n      },\n      \"rolling_ladder_rail\": {\n        \"joint_name\": \"rolling_ladder_rail\",\n        \"actuator_name\": \"rolling_ladder_rail_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 2.0],\n        \"stroke_m\": 2.0\n      },\n      \"intake_lift_tray\": {\n        \"joint_name\": \"intake_lift_tray\",\n        \"actuator_name\": \"intake_lift_tray_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 2.4],\n        \"stroke_m\": 2.4\n      },\n      \"registration_frame_hinge\": {\n        \"joint_name\": \"registration_frame_hinge\",\n        \"actuator_name\": \"registration_frame_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"ctrlrange_one_sided\": [0.0, 1.5708],\n        \"stroke_rad\": 1.5708\n      }\n    },\n    \"passive_articulated_joints\": [\n      \"ladder_wheel_west_hinge\",\n      \"ladder_wheel_east_hinge\"\n    ]\n  }\n}\n```\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n请使用 `submission/scene.blend` 中准确的 Blender 网格对象名、相机对象名，以及 `submission/simulation/scene.xml` 中准确的 MuJoCo 刚体（`body`）、关节（`joint`）与执行器（`actuator`）名称填充 `submission/scene_manifest.json`。`\"entities\"` 下的每一个键都必须解析为各自独立、未合并的 Blender 网格对象：\n\n```json\n{\n  \"entities\": {\n    \"archive_building_shell\": {\n      \"object_names\": [\"<upper_floor_slab_sunken_court_niche_retaining_walls_staff_stair_bridge_deck_stacks_partition_and_single_sided_backface_culled_outer_walls_roof_meshes>\"],\n      \"mujoco_bodies\": [\"world\"]\n    },\n    \"reading_bridge_glazing\": {\n      \"object_names\": [\"<clear_tempered_glass_reading_bridge_side_glazing_panels_mesh>\"],\n      \"mujoco_bodies\": [\"<static_reading_bridge_glazing_body>\"]\n    },\n    \"intake_counter\": {\n      \"object_names\": [\"<vestibule_intake_counter_and_adjacent_upper_receiving_hatch_ledge_mesh>\"],\n      \"mujoco_bodies\": [\"<static_intake_counter_body>\"]\n    },\n    \"intake_lift_guide_rail\": {\n      \"object_names\": [\"<open_front_vertical_hoist_guide_channel_and_lower_niche_sill_stop_mesh>\"],\n      \"mujoco_bodies\": [\"<static_intake_lift_guide_rail_body>\"]\n    },\n    \"intake_lift_tray\": {\n      \"object_names\": [\"<movable_intake_lift_tray_and_integral_blue_cylindrical_locator_mesh>\"],\n      \"mujoco_bodies\": [\"intake_lift_tray_body\"]\n    },\n    \"counter_map_tube\": {\n      \"object_names\": [\"<decoupled_anti_roll_end_capped_map_tube_on_intake_counter_mesh>\"],\n      \"mujoco_bodies\": [\"counter_map_tube_body\"]\n    },\n    \"reading_table\": {\n      \"object_names\": [\"<open_leg_reading_table_and_north_edge_white_diffuser_light_panel_with_black_crosses_mesh>\"],\n      \"mujoco_bodies\": [\"<static_reading_table_and_light_panel_body>\"]\n    },\n    \"map_registration_frame\": {\n      \"object_names\": [\"<upright_hinged_clear_red_grid_map_registration_frame_mesh>\"],\n      \"mujoco_bodies\": [\"map_registration_frame_body\"]\n    },\n    \"reading_table_map_tube\": {\n      \"object_names\": [\"<decoupled_diagonal_anti_roll_end_capped_map_tube_on_reading_table_mesh>\"],\n      \"mujoco_bodies\": [\"reading_table_map_tube_body\"]\n    },\n    \"reading_chair_nw\": {\n      \"object_names\": [\"<decoupled_northwest_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_nw_body\"]\n    },\n    \"reading_chair_ne\": {\n      \"object_names\": [\"<decoupled_slightly_pulled_out_northeast_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_ne_body\"]\n    },\n    \"reading_chair_sw\": {\n      \"object_names\": [\"<decoupled_southwest_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_sw_body\"]\n    },\n    \"reading_chair_se\": {\n      \"object_names\": [\"<decoupled_southeast_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_se_body\"]\n    },\n    \"shelving_bays_abc\": {\n      \"object_names\": [\n        \"<north_wall_shelving_bay_a_mesh>\",\n        \"<north_wall_shelving_bay_b_mesh>\",\n        \"<north_wall_shelving_bay_c_mesh>\"\n      ],\n      \"mujoco_bodies\": [\"<static_shelving_bays_abc_body>\"]\n    },\n    \"ladder_guide_rail\": {\n      \"object_names\": [\"<continuous_north_wall_overhead_steel_ladder_guide_rail_mesh>\"],\n      \"mujoco_bodies\": [\"<static_ladder_guide_rail_body>\"]\n    },\n    \"rolling_stack_ladder\": {\n      \"object_names\": [\"<rolling_stack_ladder_frame_top_hooks_rungs_and_two_bottom_wheels_meshes>\"],\n      \"mujoco_bodies\": [\n        \"rolling_stack_ladder_body\",\n        \"ladder_wheel_west_body\",\n        \"ladder_wheel_east_body\"\n      ]\n    },\n    \"flat_file_cabinet\": {\n      \"object_names\": [\"<east_wall_flat_file_cabinet_carcass_lower_drawers_and_clear_glass_top_vitrine_window_mesh>\"],\n      \"mujoco_bodies\": [\"<static_flat_file_cabinet_body>\"]\n    },\n    \"flat_file_top_drawer\": {\n      \"object_names\": [\"<hollow_five_wall_flat_file_top_drawer_box_and_west_pull_handle_mesh>\"],\n      \"mujoco_bodies\": [\"flat_file_top_drawer_body\"]\n    },\n    \"survey_map_sheet\": {\n      \"object_names\": [\"<decoupled_survey_map_sheet_with_front_left_blue_river_resting_inside_top_drawer_mesh>\"],\n      \"mujoco_bodies\": [\"survey_map_sheet_body\"]\n    }\n  },\n  \"shots\": {\n    \"shot_01_vestibule_to_reading_sightline\": {\n      \"camera_object\": \"cam_01_vestibule_to_reading_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_02_bridge_to_niche_lift_sightline\": {\n      \"camera_object\": \"cam_02_bridge_to_niche_lift_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_03_reading_table_and_stacks_portal\": {\n      \"camera_object\": \"cam_03_reading_table_and_stacks_portal\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_04_stacks_ladder_and_bays_abc\": {\n      \"camera_object\": \"cam_04_stacks_ladder_and_bays_abc\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_05_hollow_flat_file_and_survey_map\": {\n      \"camera_object\": \"cam_05_hollow_flat_file_and_survey_map\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_06_lower_court_under_bridge_clearance\": {\n      \"camera_object\": \"cam_06_lower_court_under_bridge_clearance\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"flat_file_top_drawer_body\",\n      \"rolling_stack_ladder_body\",\n      \"ladder_wheel_west_body\",\n      \"ladder_wheel_east_body\",\n      \"intake_lift_tray_body\",\n      \"map_registration_frame_body\",\n      \"survey_map_sheet_body\",\n      \"counter_map_tube_body\",\n      \"reading_table_map_tube_body\",\n      \"reading_chair_nw_body\",\n      \"reading_chair_ne_body\",\n      \"reading_chair_sw_body\",\n      \"reading_chair_se_body\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"flat_file_top_drawer\": {\n        \"joint_name\": \"flat_file_top_drawer\",\n        \"actuator_name\": \"flat_file_top_drawer_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 0.55],\n        \"stroke_m\": 0.55\n      },\n      \"rolling_ladder_rail\": {\n        \"joint_name\": \"rolling_ladder_rail\",\n        \"actuator_name\": \"rolling_ladder_rail_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 2.0],\n        \"stroke_m\": 2.0\n      },\n      \"intake_lift_tray\": {\n        \"joint_name\": \"intake_lift_tray\",\n        \"actuator_name\": \"intake_lift_tray_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 2.4],\n        \"stroke_m\": 2.4\n      },\n      \"registration_frame_hinge\": {\n        \"joint_name\": \"registration_frame_hinge\",\n        \"actuator_name\": \"registration_frame_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"ctrlrange_one_sided\": [0.0, 1.5708],\n        \"stroke_rad\": 1.5708\n      }\n    },\n    \"passive_articulated_joints\": [\n      \"ladder_wheel_west_hinge\",\n      \"ladder_wheel_east_hinge\"\n    ]\n  }\n}\n```\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — Text-to-Interactive-3D Multi-Level Cartographic Map Archive & MuJoCo Physics Twin)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`.\n   - Zero external reference images or starter 3D assets are supplied (`inputs: []`); construct all two-level archive architecture, glazed bridge framing, open-front hoist guide, furniture, shelving bays, four coupled mechanisms, hollow flat-file drawer cavity, Principled BSDF materials, daylighting, and MuJoCo physics twin directly from text specification.\n\n2. **Coordinate Frame, Single-Sided Shell Backface Culling & Multi-Level Hollow Topology**:\n   - Use one shared right-handed, `+Z`-up, meter-scaled (`1 unit = 1.0 m`) world coordinate frame across Blender and MuJoCo: **`+X` Archive-East** (`Map Stacks`), **`-X` Archive-West** (`Intake Vestibule`, `Staff Stair`, `Delivery Court` & `Unloading Niche`), **`+Y` Archive-North** (clerestory window wall, `map_registration_frame` hinge edge & `ladder_guide_rail`), **`-Y` Archive-South**, with the single vertical reference datum **`Z = 0.000 m`** set at the finished upper public floor surface shared across `Intake Vestibule`, `Reading Bridge`, `Reading Floor`, and `Map Stacks` (and the sunken `Delivery Court` & `Unloading Niche` floor set `2.40 m` below the upper public floor).\n   - Model the **outer perimeter walls and upper roof/clerestory ceiling** of `archive_building_shell` as **single-sided inward-facing architectural surfaces** (normals pointing into the archive interior, zero outward-facing exterior roof/wall boxes) with **`material.use_backface_culling = True`** enabled. Model all floor slabs, retaining walls, the shallow bridge deck (`>= 2.10 m` clear under-bridge standing headroom), stair treads, interior partitions, counters, tables, cabinets, shelving bays, mechanisms, chairs, and archival tubes/maps as true-thickness closed 3D solids, and **subdivide the finite-thickness upper public floor slab, sunken delivery court/niche floor slab, and `Reading Bridge` structural deck to `>= 300` triangles each** (banning 2-triangle coarse planes).\n   - Instantiate all **19 canonical entities** defined in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects in `submission/scene.blend` saved in the static parked rest pose (`scene.frame_start = 1`, `scene.frame_current = 1`, with an identical static baked rest pose across **`Frames 1..3`** and zero timeline animation), leaving `0.5–2.0 mm` non-interpenetrating clearances at drawer runners, ladder rail hooks and floor wheels, hoist guides, hinge knuckles, and resting payload seats.\n   - Preserve genuine open sightlines, EEVEE-Next-compatible glass transparency, and hollow negative spaces in both Blender geometry and MuJoCo multi-piece convex collision decomposition:\n     - Transparent glazed `reading_bridge_glazing` above low `~0.15 m` bridge sills, `flat_file_cabinet`'s flush clear glass top vitrine window, and `map_registration_frame`'s clear red-grid sheet configured with **EEVEE-Next-compatible transparency** (Principled BSDF `Alpha ~ 0.15–0.28` with `material.surface_render_method = 'BLENDED'`, or active EEVEE Next raytraced refraction so glazing never renders opaque under `BLENDER_EEVEE_NEXT`), allowing unobstructed downward West-North-West sightlines from the bridge deck into the sunken `Unloading Niche` onto `intake_lift_tray` and its integral blue cylindrical locator;\n     - Unobstructed `>= 2.10 m` standing headroom beneath the `Reading Bridge` soffit along the lower delivery lane, and an unglazed wide open portal through the west partition of `Map Stacks` aligned with the open-leg `reading_table`;\n     - Genuinely **hollow five-wall `flat_file_top_drawer`** (`5` separate convex bed + perimeter wall geoms in MuJoCo) parked closed inside `flat_file_cabinet` directly beneath a **flush clear tempered-glass top vitrine inspection window**, housing the decoupled non-welded `survey_map_sheet` (with its blue river crossing the front-left north-west corner).\n   - Instantiate all **6 named diagnostic cameras** (`cam_01_vestibule_to_reading_sightline` through `cam_06_lower_court_under_bridge_clearance`) inside `submission/scene.blend` (`1280 x 720`, `hide_render = False`).\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS static rest scene (`scene.frame_start = 1`, `scene.frame_current = 1`, identical static pose across `Frames 1..3`) with packed or local relative textures under `submission/`, `>= 300`-triangle subdivided floor and bridge deck slabs, physically differentiated Principled BSDF PBR materials (`use_backface_culling = True` on single-sided outer walls and ceiling, `'BLENDED'` alpha or raytraced EEVEE Next glass transparency on all glazing), natural clerestory/court daylight + interior task lighting, all 19 decoupled entities, and all 6 named diagnostic cameras.\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo 4.x MJCF physics twin (all referenced collision/visual mesh assets stored at relative paths inside `submission/simulation/`) initialized at `0.0 mm` penetration in the rest state (`qpos0 = 0`, `ctrl = 0`), containing **`>= 11` movable DOF bodies** (`13` canonical: `4` actuated mechanisms + `2` passive rolling ladder wheels + `7` non-welded `<freejoint/>` bodies for the `4` reading chairs, `2` anti-roll map tubes, and `survey_map_sheet`; `< 5.0 mm` passive gravity drift over `3.0 s` with `ctrl = 0`) and **`>= 6` articulated `hinge`/`slide` joints** paired with the **4 canonical `<position>` actuators** (`flat_file_top_drawer_motor`, `rolling_ladder_rail_motor`, `intake_lift_tray_motor`, `registration_frame_hinge_motor`), each declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** (forbidding symmetric `[-a, +a]`) and operating cleanly from `qpos0 = 0.0` without requiring any other actuator to move first.\n   - `submission/scene_manifest.json`: Valid JSON cross-format binding manifest matching `SCENE_MANIFEST.md`.\n",
+      "protocol_md_zh": "# 执行与交付规范（`3D_Track` — 文本生成双层舆图档案馆与四机构耦合 MuJoCo 物理孪生）\n\n1. **授权只读输入**：\n   - `CASE.json`、`PROMPT.md`（及 `PROMPT.zh.md`）、`PROTOCOL.md`（及 `PROTOCOL.zh.md`）、`SCENE_MANIFEST.md`（及 `SCENE_MANIFEST.zh.md`）。\n   - 本任务为纯文本生成可交互三维场景（`inputs: []`），不提供外部参考图像或初始白模；所有双层档案馆剖面建筑、高透玻璃连桥、前敞开式升降导轨、家具与藏图架、四组耦合交互机构、五壁中空平图柜顶抽屉腔体、Principled BSDF PBR 材质、自然天光与室内照明以及物理仿真模型均须严格依据文本规范从零构建。\n\n2. **统一世界坐标系、单面外壳背面剔除与跨层中空拓扑约束**：\n   - Blender 与 MuJoCo 必须严格共用同一右手系、`+Z` 朝上、以米为单位（`1 unit = 1.0 m`）的世界坐标系：**`+X` 为档案馆东侧藏图库（Archive-East）**、**`-X` 为档案馆西侧门厅、工作楼梯与下沉卸货庭院/壁龛（Archive-West）**、**`+Y` 为档案馆北侧高侧天窗、对位框铰链边与爬梯顶导轨（Archive-North）**、**`-Y` 为档案馆南侧公共主入口与走道（Archive-South）**，并以贯通门厅、阅览连桥、中央阅览厅与藏图库的**上层公共完成面地面顶面作为唯一垂直基准面 `Z = 0.000 m`**（下沉投递庭院与卸货壁龛地面位于上层公共地面下方 `2.40 m`）。\n   - `archive_building_shell` 的**四周外围墙体与上层屋顶/高侧天窗顶棚**必须建模为**法向严格朝向室内的单面建筑表皮**（严禁在外侧包裹法向朝外的屋盖盒或双层外壁），并在其 Principled BSDF 材质上开启 **`material.use_backface_culling = True`（背面剔除）**；双层结构楼板、挡土墙、纤薄连桥结构桥面板（桥底通行净高 `>= 2.10 m`）、楼梯踏步、室内隔墙、服务台、大桌、平图柜、藏图架、机构构件、座椅与图筒/地图页则必须建模为带真实三维厚度的封闭实体，且**上层公共结构楼板、下沉投递庭院/壁龛结构底板及 `Reading Bridge` 结构桥面板均须细分至 `>= 300` 个三角面**（严禁使用 2 个三角面的粗糙大平面）。\n   - 在 `submission/scene.blend` 中将 `SCENE_MANIFEST.md` 规定的全部 **19 项标准实体**建模为彼此独立、未合并的网格对象，并以静态初始停驻姿态（`scene.frame_start = 1`、`scene.frame_current = 1`，在 **`Frames 1..3`** 保持完全一致的静态烘焙停驻姿态，时间轴播放零动画）保存，在抽屉滑轨、爬梯顶钩与底轮、升降导槽、铰链轴套及松散承载物接触面之间预留 `0.5–2.0 mm` 非穿插配合间隙。\n   - 在 Blender 几何拓扑、EEVEE Next 玻璃透明材质及 MuJoCo 多分块凸包碰撞体分解中同时保持真实通透视线与开放中空负空间：\n     - 阅览连桥两侧低矮挡槛（高约 `0.15 m`）上方的 `reading_bridge_glazing`、`flat_file_cabinet` 顶部玻璃展陈观察窗以及 `map_registration_frame` 透明红格板均须配置**兼容 EEVEE Next 的真实透明材质**（设置 Principled BSDF `Alpha ~ 0.15–0.28` 且 `material.surface_render_method = 'BLENDED'`，或启用 EEVEE Next 光线追踪折射透明，严禁保留默认 `'DITHERED'` + `Alpha = 1.0` 导致在 `BLENDER_EEVEE_NEXT` 下渲染为不透明板），保证从桥面朝西北偏西向下无遮挡俯视底层卸货壁龛内的 `intake_lift_tray` 及其一体式蓝色圆柱定位标；\n     - 连桥底面下方保留 `>= 2.10 m` 直立通行净高，藏图库西隔墙开设与开放桌腿 `reading_table` 对齐的宽敞无玻璃敞开门洞；\n     - 在 `flat_file_cabinet` 顶部嵌设**齐平高透钢化玻璃展陈观察顶窗**，其正下方配置真实**五壁开放中空顶层抽屉 `flat_file_top_drawer`**（MuJoCo 中拆分为底板 + 四壁共 5 块凸包），内部仅靠重力平铺非焊接 `survey_map_sheet`（西北左前角带清晰蓝色河流）。\n   - 在 `submission/scene.blend` 中实例化全部 **6 台命名诊断相机**（`cam_01_vestibule_to_reading_sightline` 至 `cam_06_lower_court_under_bridge_clearance`，分辨率 `1280 x 720`，`hide_render = False`）。\n\n3. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：自包含的 Blender 4.5 LTS 静态场景文件（`scene.frame_start = 1`、`scene.frame_current = 1`，`Frames 1..3` 静态姿态一致，贴图打包或存放于 `submission/` 相对路径下），包含细分至 `>= 300` 个三角面的双层结构楼板与连桥桥面板、区分明确的 Principled BSDF PBR 材质（单面外墙与屋顶开启 `use_backface_culling = True`，所有玻璃开启 `'BLENDED'` 混合透明或 EEVEE Next 光追透明）、自然采光与室内照明、全部 19 项解耦实体及 6 台命名诊断相机。\n   - `submission/simulation/scene.xml`：自包含的 MuJoCo 4.x MJCF 物理孪生文件（引用的所有碰撞/视觉网格均以相对路径存放于 `submission/simulation/` 内），初始停驻状态（`qpos0 = 0`、`ctrl = 0`）几何穿插为 `0.0 mm`，包含 **`>= 11` 个带自由度的可动刚体**（标准 `13` 个：`4` 个受控机构 + `2` 个爬梯被动底轮 + `7` 个非焊接 `<freejoint/>` 自由刚体——含 `4` 把阅览椅、`2` 只防滚图筒与 `survey_map_sheet`；在 `ctrl = 0` 被动重力下静置 `3.0 s` 的最大三维漂移 `< 5.0 mm`）以及 **`>= 6` 个 `hinge`/`slide` 铰接关节**，并完整配置 **4 个标准 `<position>` 位置执行器**（`flat_file_top_drawer_motor`、`rolling_ladder_rail_motor`、`intake_lift_tray_motor`、`registration_frame_hinge_motor`），每个执行器均须声明**严格单侧锚定于 `0.0` 的 `ctrlrange`**（严禁对称区间 `[-a, +a]`），且在从 `qpos0 = 0.0` 单独触发时无需任何其他执行器先行避让即可顺畅走完功能行程。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 规范的跨格式对象绑定清单。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_098_gen_txt\",\n  \"original_task_id\": \"3d_144_gen_txt\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"generation\",\n  \"subtype\": \"text_to_3d_interactive\",\n  \"modality\": \"text\",\n  \"title\": \"Multi-Level Cartographic Map Archive: Glazed Reading Bridge Over Sunken Unloading Niche, Four Coupled Archive Mechanisms, Hollow Flat-File Survey-Map Drawer, Rolling Track Ladder & MuJoCo Physics Twin\",\n  \"status\": \"active\",\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [],\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"scene_specification\": {\n    \"category\": \"Multi-level cartographic archive & conservation hall\",\n    \"approximate_dimensions_m\": {\n      \"east_west\": 18.0,\n      \"north_south\": 12.0,\n      \"vertical_extent\": 7.6\n    },\n    \"axes\": {\n      \"east\": \"+X\",\n      \"west\": \"-X\",\n      \"north\": \"+Y\",\n      \"south\": \"-Y\",\n      \"up\": \"+Z\"\n    },\n    \"vertical_datum\": \"Z = 0.000 m at the finished upper public floor surface shared across Intake Vestibule, Reading Bridge, Reading Floor, and Map Stacks; sunken Delivery Court and Unloading Niche floor set 2.40 m below the upper floor datum\",\n    \"people\": 0,\n    \"saved_state\": \"static_rest_pose\",\n    \"zones\": [\n      {\n        \"name\": \"Intake Vestibule (Archive-West -X / Archive-South -Y, Upper Floor Datum)\",\n        \"layout\": \"Upper-grade southwest vestibule block (-X / -Y) with southwest public entry flush with the upper floor datum and a low return wall guiding visitors eastward onto Reading Bridge; intake_counter (~0.90 m worktop height, carrying anti-roll counter_map_tube) sits along the north-west side of the vestibule approach so its staff back/north zone, ~0.80 m upper receiving hatch ledge, descending Staff Stair, and lower Unloading Niche align along the sunken-court retaining wall just north-west of the Reading Bridge span.\"\n      },\n      {\n        \"name\": \"Sunken Delivery Court & Sheltered Unloading Niche (2.40 m Below Upper Floor Datum)\",\n        \"layout\": \"Open-to-sky rectangular sunken court (2.40 m below the upper floor datum) opening directly to the northwest/west perimeter north of the southwest vestibule foundation so the lower delivery lane enters unobstructed at sunken grade, passes East-South-East beneath the center of Reading Bridge (>= 2.10 m clear headroom), and reaches the sheltered Unloading Niche beside the Staff Stair landing just north-west of the bridge span, housing open-front intake_lift_guide_rail, a ~0.80 m lower sill, parked intake_lift_tray with integral blue cylindrical locator, and a horizontal mid-travel calibration stripe halfway up the retaining wall.\"\n      },\n      {\n        \"name\": \"Glazed Reading Bridge (Upper Public Span Over Delivery Court)\",\n        \"layout\": \"Single-span public bridge carrying the upper route across the sunken court flush with the upper floor datum, detailed with a slim deck (>= 2.10 m clear standing headroom beneath its lowest soffit above the lower lane), low ~0.15 m side sills, slender mullions, and transparent reading_bridge_glazing providing direct downward sightlines onto intake_lift_tray throughout its hoist stroke.\"\n      },\n      {\n        \"name\": \"Central Reading Floor (Middle Upper Hall Beneath North Clerestory +Y)\",\n        \"layout\": \"Open daylit central hall beneath a north-facing clerestory window band, featuring freestanding open-leg reading_table (East-West long axis aligned with the wide open Map Stacks portal), stationary white diffuser light-panel bed with two black registration crosses, upright hinged red-grid map_registration_frame, diagonal anti-roll reading_table_map_tube, and four decoupled chairs (reading_chair_nw, slightly pulled-out reading_chair_ne, reading_chair_sw, reading_chair_se).\"\n      },\n      {\n        \"name\": \"Eastern Map Stacks (Partitioned Eastern ~4.0-4.2 m Zone, Archive-East +X)\",\n        \"layout\": \"Eastern stacks room accessed through a wide open west partition portal aligned with reading_table: three north-wall high shelving bays (shelving_bays_abc labeled A, B, C at 1.00 m centers) below continuous ladder_guide_rail with rolling_stack_ladder parked at Bay A, and east-wall flat_file_cabinet (with flush clear tempered-glass top vitrine panel) housing hollow 5-wall flat_file_top_drawer and loose survey_map_sheet (blue river across front-left north-west corner) across a wide unobstructed west working aisle.\"\n      }\n    ],\n    \"required_entity_count\": 19,\n    \"interactions\": [\n      {\n        \"target\": \"flat_file_top_drawer + survey_map_sheet\",\n        \"operation\": \"From closed rest (qpos0 = 0.0 m) beneath the clear glass vitrine top panel of flat_file_cabinet, pull hollow 5-wall flat_file_top_drawer 0.55 m (>= 0.42 m) westward (-X) carrying non-welded freejoint survey_map_sheet flat on its bed to expose the front-left blue-river corner into the working aisle while clearing rolling_stack_ladder even at Bay C.\",\n        \"mujoco_joints\": [\n          \"flat_file_top_drawer\"\n        ],\n        \"mujoco_actuators\": [\n          \"flat_file_top_drawer_motor\"\n        ]\n      },\n      {\n        \"target\": \"rolling_stack_ladder + shelving_bays_abc\",\n        \"operation\": \"From parked Bay A (qpos0 = 0.0 m), translate rolling_stack_ladder 2.00 m (>= 1.80 m) eastward (+X) across Bay B to Bay C along continuous ladder_guide_rail with top hooks captured and two passive bottom wheels rolling continuously on the floor, clearing the full open envelope of flat_file_top_drawer.\",\n        \"mujoco_joints\": [\n          \"rolling_ladder_rail\",\n          \"ladder_wheel_west_hinge\",\n          \"ladder_wheel_east_hinge\"\n        ],\n        \"mujoco_actuators\": [\n          \"rolling_ladder_rail_motor\"\n        ]\n      },\n      {\n        \"target\": \"intake_lift_tray + intake_lift_guide_rail\",\n        \"operation\": \"From the lower Unloading Niche sill (qpos0 = 0.0 m), hoist intake_lift_tray and its integral blue cylindrical locator 2.40 m (>= 0.90 m) vertically (+Z) along open-front intake_lift_guide_rail, aligning with the mid-wall calibration stripe at 50% travel and docking flush (±3 mm) with the upper receiving hatch ledge beside intake_counter while remaining continuously visible through reading_bridge_glazing.\",\n        \"mujoco_joints\": [\n          \"intake_lift_tray\"\n        ],\n        \"mujoco_actuators\": [\n          \"intake_lift_tray_motor\"\n        ]\n      },\n      {\n        \"target\": \"map_registration_frame + reading_table\",\n        \"operation\": \"From upright rest (qpos0 = 0.0 rad) along the north edge of reading_table, fold rigid clear red-grid map_registration_frame 90 deg (1.5708 rad, >= 1.20 rad) downward over the white diffuser light-panel bed so two red grid intersections register directly over the two black crosses without striking reading_table_map_tube or any of the four reading chairs.\",\n        \"mujoco_joints\": [\n          \"registration_frame_hinge\"\n        ],\n        \"mujoco_actuators\": [\n          \"registration_frame_hinge_motor\"\n        ]\n      }\n    ]\n  },\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.6,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"hybrid\",\n    \"scene_domain\": \"cultural_archive_stage\",\n    \"spatial_complexity\": \"multi_level_coupled\",\n    \"capabilities\": [\n      \"multi_level_architecture\",\n      \"glazed_bridge_section_sightlines\",\n      \"four_coupled_archive_mechanisms\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_verification\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 0,\n      \"edit_or_interaction_count\": 4,\n      \"shot_count\": 6,\n      \"duration_seconds\": null,\n      \"frames\": 1,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 98,\n  \"physics_engine\": \"MuJoCo\"\n}",
+      "eval_spec": {
+        "task_id": "3d_098_gen_txt",
+        "track": "3D_Track",
+        "category": "generation",
+        "require_video": false,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "mujoco_assemblies"
+        ],
+        "dimension_weights": {
+          "D1": 22.0,
+          "D2": 16.0,
+          "D3": 22.0,
+          "D4": 16.0,
+          "D5": 10.0,
+          "D6": 14.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_multilevel_archive_topology_and_hollow_clearances",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_19_archive_entities_present_and_decoupled",
+                "title": "All 19 multi-level map archive structures, glazed bridge panels, 4 coupled archive mechanisms, hollow flat-file top drawer, shelving bays, chairs, and archival map/tube props present as distinct non-merged Blender meshes",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "archive_building_shell",
+                    "reading_bridge_glazing",
+                    "intake_counter",
+                    "intake_lift_guide_rail",
+                    "intake_lift_tray",
+                    "counter_map_tube",
+                    "reading_table",
+                    "map_registration_frame",
+                    "reading_table_map_tube",
+                    "reading_chair_nw",
+                    "reading_chair_ne",
+                    "reading_chair_sw",
+                    "reading_chair_se",
+                    "shelving_bays_abc",
+                    "ladder_guide_rail",
+                    "rolling_stack_ladder",
+                    "flat_file_cabinet",
+                    "flat_file_top_drawer",
+                    "survey_map_sheet"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.7,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_stacks_ladder_to_flat_file_aisle_clearance",
+                "title": "True open working-aisle clearance in Map Stacks: rolling_stack_ladder and east-wall flat_file_cabinet maintain >=0.90m open spatial separation so drawer pull-out and ladder travel do not crowd the stacks aisle",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "rolling_stack_ladder",
+                  "entity_b": "flat_file_cabinet",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.9
+                }
+              },
+              {
+                "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm",
+                "title": "Two-level archive architectural topology & genuine open sightlines/cavities: >=2.10m standing headroom under glazed reading bridge over 2.40m-sunken delivery court & unloading niche, open stacks partition portal, open-leg reading table, 3-bay open shelving with hooked rung ladder, and 5-wall hollow flat-file top drawer beneath clear glass vitrine top (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Inspect the renders on 0-4 strictly for 3D structural completeness, two-level architectural section fidelity, and hollow negative-space topology: (1) does a sunken delivery court and unloading niche sit 2.40m below the upper public floor, crossed by an enclosed single-span reading bridge with low sills, clear transparent reading_bridge_glazing, and full adult standing headroom (>=2.10m) beneath its center soffit, paired with a separate descending staff stair? (2) do reading_table (open under-table leg space) and the wide unglazed west partition portal into Map Stacks preserve true open sightlines? (3) are shelving_bays_abc three open-front high archival shelving bays beneath continuous ladder_guide_rail with open-rung rolling_stack_ladder, and does flat_file_cabinet feature a clear tempered-glass top vitrine panel exposing a genuinely hollow 5-wall flat_file_top_drawer housing decoupled survey_map_sheet?",
+                  "pass_criteria": "Complete 5-zone, two-level cartographic archive verified across cam_01..cam_06 and quad_NE/NW/SE/SW with sunken 2.40m delivery court & unloading niche, transparent glazed reading bridge with >=2.10m under-bridge headroom, descending staff stair, open stacks partition portal, open-leg reading table with hinged clear registration frame, 3 open shelving bays + open-rung rolling track ladder, and clear-glass-topped flat-file cabinet revealing a true 5-wall hollow top drawer containing survey_map_sheet.",
+                  "deduction_focus": "Audit ONLY 3D geometric completeness, two-level section proportions, transparent bridge/vitrine glazing sightlines, and preservation of hollow cavities and open clearances. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct ONLY if the sunken court/under-bridge lane is missing or lacks standing headroom, if reading_bridge_glazing is opaque or solid-walled blocking views from the bridge into the unloading niche, if the stacks portal is sealed, or if flat_file_top_drawer is a solid block / hidden beneath an opaque uninspectable cap.",
+                  "anchors": {
+                    "4": "Studio-grade two-level 3D architectural & hollow-cavity topology (1.00): Across cam_01..cam_06 (with quad_* evaluated jointly without penalizing exterior shell/partition occlusion), the 2.40m-sunken court, unloading niche, staff stair, >=2.10m-headroom transparent glazed bridge, open stacks portal, open-leg table, 3-bay shelving, hooked rolling ladder, and glass-topped 5-wall hollow flat-file top drawer with survey_map_sheet are crisply modeled with true thicknesses and zero solid-block shortcuts.",
+                    "3": "Strong two-level 3D topology with minor detail simplifications (0.75): All 5 zones, both levels, transparent bridge glazing, open stacks portal, open-rung ladder, and hollow 5-wall top drawer are genuinely open and properly proportioned across cam_01..cam_06, with at most 1-2 minor trim or hardware simplifications.",
+                    "2": "Partial / blocky geometry or lost section sightlines / hollow cavities (0.50): Macro archive layout is recognizable, but 1-2 critical multi-level/hollow features fail in cam_01..cam_06 (e.g., bridge lacks transparent glazing or standing under-clearance, unloading niche/stair section is flattened, or top drawer cavity is solid/opaque).",
+                    "1": "Severely incomplete or flattened 3D geometry (0.25): Fails to resolve the two-level court/bridge section or omits multiple zones, mechanisms, or hollow enclosures.",
+                    "0": "Absent or unrecognizable (0.00): Does not construct the two-level cartographic map archive and interactive assemblies in 3D."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_archive_compass_routes_and_pbr_material_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_archive_compass_routes_and_rest_staging_vlm",
+                "title": "Adherence to Fixed 5-Axis Archive Compass (+X East Map Stacks, -X West Vestibule/Court/Niche/Stair, +Y North Clerestory/Registration Edge/Ladder Rail, -Y South Entry), grade-separated public vs staff routes, and exact rest-pose staging of all 19 entities (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Evaluate the renders on 0-4 strictly for spatial instruction alignment against the Fixed 5-Axis Archive Compass, separated upper-public vs lower-staff circulation routes, and required saved rest-pose configurations: (1) is Intake Vestibule at the southwest upper level (-X/-Y) with a low return wall turning visitors eastward onto Reading Bridge, intake_counter along the north-west side of the vestibule approach facing the east exit, lengthwise counter_map_tube clear of the upper receiving hatch, and a descending Staff Stair reaching the lower Unloading Niche just north-west of the bridge span without using the bridge? (2) is reading_table placed east-west beneath the +Y north clerestory on Reading Floor aligned with the Map Stacks portal, with upright clear red-grid map_registration_frame along its north edge exposing the white light panel and two black crosses, diagonal reading_table_map_tube clear of the frame sweep, and 4 chairs (two per long side with northeast reading_chair_ne pulled out slightly)? (3) in +X Map Stacks, are shelving_bays_abc set along the +Y north wall labeled A, B, C from west to east below continuous ladder_guide_rail with rolling_stack_ladder parked at Bay A, flat_file_cabinet set against the +X east wall facing -X west with closed hollow flat_file_top_drawer holding survey_map_sheet (blue river crossing its front-left north-west corner), and intake_lift_tray (with integral blue cylindrical locator) parked on the lower niche sill?",
+                  "pass_criteria": "Exact 5-zone Archive Compass orientation, grade-separated public bridge route vs staff stair route, and faithful rest-pose placement of all 4 mechanisms and archival props (parked niche lift tray with blue locator, upright red-grid registration frame exposing white panel & two black crosses, diagonal & counter anti-roll tubes, 4 chairs with NE chair slightly pulled out, Bay-A parked ladder across labeled Bays A-B-C, and east-wall flat file housing survey_map_sheet with front-left blue river).",
+                  "deduction_focus": "Audit ONLY spatial adherence to the specified Archive Compass directions, route separation, and saved rest-pose staging required by PROMPT.md. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for mirrored East/West or North/South zones, public and delivery routes crossing at grade, staff stair missing or routing over the bridge, ladder not parked at Bay A or bays misordered, registration frame saved closed instead of upright, NE chair not pulled out or missing chairs/tubes, or survey map river placed in the wrong corner.",
+                  "anchors": {
+                    "4": "Exact Archive Compass, dual-route & rest-pose fidelity (1.00): All 5 zones, compass axes, separated upper/lower circulation routes, and every rest-state detail across all 4 mechanisms, tubes, chairs (including slightly pulled-out NE chair), labeled Bays A-B-C, blue lift locator, and front-left blue-river survey map match instructions cleanly.",
+                    "3": "Accurate archive layout with 1 minor rest-staging offset (0.75): All 5 compass zones, separated two-level routes, and all 4 mechanism rest states are in their correct positions, with at most 1 minor detail deviation (such as subtle NE chair pull-out angle or minor label placement).",
+                    "2": "Noticeable layout, route, or rest-pose discrepancies (0.50): Two-level archive is recognizable, but 1-2 zones or rest states deviate from instructions (e.g., swapped compass orientation, ladder parked at wrong bay, registration frame saved flat, or staff/delivery routes interfering).",
+                    "1": "Major spatial contradiction (0.25): Multiple zones, routes, or mechanisms contradict the specified Archive Compass and workflow layout.",
+                    "0": "Unaligned layout (0.00): Fails to follow the specified multi-level map archive layout."
+                  }
+                }
+              },
+              {
+                "id": "CP_D2_pbr_materials_legible_markings_and_daylight_vlm",
+                "title": "Principled BSDF PBR material differentiation, legible functional markings (blue river, bay labels A/B/C, retaining-wall mid-travel stripe, red registration grid, two black crosses, blue locator), real light-panel diffuser shading, and clerestory/bridge daylighting (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for Principled BSDF PBR material differentiation, legibility of required archival markings, and physically plausible daylight + interior illumination: (1) are architectural concrete retaining walls, stone/wood floor and bridge decking, timber furniture joinery, powder-coated steel cabinets/shelving, brushed metal guide rails/hardware, clear refractive/transmissive bridge and vitrine glazing, matte archival map paper, anti-roll end-capped tubes, and the cobalt-blue cylindrical lift locator visually differentiated with realistic roughness/metallic/transmission responses? (2) are all five functional markings clearly legible on their actual 3D surfaces: the blue river crossing the front-left corner of survey_map_sheet, bay labels A, B, C on shelving_bays_abc, the horizontal mid-travel calibration stripe on the retaining wall beside intake_lift_guide_rail, the red orthogonal grid on clear map_registration_frame, and the two black registration crosses on the white diffuser light panel? (3) does natural daylight enter through the north clerestory, sunken court, and glazed bridge with balanced interior fill lighting and real light-source illumination rather than flat clay or unlit Emission shortcuts?",
+                  "pass_criteria": "Distinct Principled BSDF PBR materials across concrete, timber, powder-coated steel, brushed metal, clear glass, paper, and blue locator; crisp legibility of all 5 required functional markings (river, A/B/C labels, mid-wall stripe, red grid, black crosses); and natural clerestory/court daylighting + interior lighting.",
+                  "deduction_focus": "Audit ONLY PBR material realism, glazing transparency, legibility of the 5 functional markings, light-panel diffuser shading, and lighting quality. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for uniform clay/plastic shading, opaque black glazing in interior/bridge views, missing or unreadable functional markings (missing river, missing A/B/C bay labels, missing mid-wall stripe, missing red grid or black crosses), unlit flat Emission substitutes, or dark unreadable niche/drawer interiors.",
+                  "anchors": {
+                    "4": "Studio-grade PBR finish, crisp functional markings & architectural daylighting (1.00): Convincing Principled BSDF responses across concrete, wood, painted/brushed metals, clear glass, paper, and blue locator; all 5 functional markings (blue river, A/B/C labels, retaining-wall stripe, red grid, two black crosses) are sharp and readable under natural north clerestory daylight and balanced interior fill.",
+                    "3": "Good PBR materials, markings & lighting with minor simplifications (0.75): Clear material separation, transparent glass, and readable functional markings under balanced daylight, with at most 1 minor procedural texture or label simplification.",
+                    "2": "Flat/plastic materials or missing 1-2 functional markings (0.50): Basic color coding exists, but materials appear overly uniform/plastic, lighting is flat or dim in the sunken niche, or 1-2 required markings (such as the mid-wall stripe, bay labels, or crosses) are faint/missing.",
+                    "1": "Untextured clay, opaque glazing, or missing markings (0.25): Mostly monochrome shading, opaque glass panels, or most functional archival markings omitted.",
+                    "0": "Broken rendering (0.00): Untextured, black, or corrupted render output."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_counter_map_tube_seated_on_intake_counter",
+                "title": "Closed gravity seating on intake counter: anti-roll counter_map_tube rests flush on intake_counter worktop within <=12mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "counter_map_tube",
+                  "entity_b": "intake_counter",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.012,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D3_table_tube_and_registration_frame_on_reading_table",
+                "title": "Reading-table bearing contact closure: diagonal reading_table_map_tube and hinged map_registration_frame maintain physical bearing contact (<=12mm) with reading_table",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "reading_table_map_tube",
+                    "map_registration_frame"
+                  ],
+                  "entity_b": "reading_table",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.012,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D3_lift_tray_parked_on_niche_guide_sill",
+                "title": "Lower unloading-sill hoist seating: intake_lift_tray rests in closed physical contact (<=12mm) with intake_lift_guide_rail and its lower sill stop",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "intake_lift_tray",
+                  "entity_b": "intake_lift_guide_rail",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.012,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D3_survey_map_seated_in_hollow_top_drawer",
+                "title": "Hollow flat-file drawer payload seating: decoupled survey_map_sheet lies flush on the interior bed of 5-wall flat_file_top_drawer within <=12mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "survey_map_sheet",
+                  "entity_b": "flat_file_top_drawer",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.012,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D3_ladder_top_hooks_engaged_on_guide_rail",
+                "title": "Overhead ladder rail capture: upper hooks of rolling_stack_ladder engage continuous ladder_guide_rail within <=15mm bearing contact",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "rolling_stack_ladder",
+                  "entity_b": "ladder_guide_rail",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D3_ladder_wheels_chairs_and_fixtures_grounded_on_floor",
+                "title": "Complete floor grounding closure: rolling_stack_ladder bottom wheels, reading_table, all 4 reading chairs, shelving_bays_abc, flat_file_cabinet, and intake_counter rest flush on archive_building_shell floor within <=15mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "rolling_stack_ladder",
+                    "reading_table",
+                    "reading_chair_nw",
+                    "reading_chair_ne",
+                    "reading_chair_sw",
+                    "reading_chair_se",
+                    "shelving_bays_abc",
+                    "flat_file_cabinet",
+                    "intake_counter"
+                  ],
+                  "entity_b": "archive_building_shell",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D3_twelve_pair_separated_clearance_bvh_non_penetration",
+                "title": "Zero volumetric mesh interpenetration across 12 separated obstacle, chair-to-table, tube-to-mechanism, and stacks ladder-to-cabinet clearance pairs (2.0mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "reading_table_map_tube",
+                      "map_registration_frame"
+                    ],
+                    [
+                      "reading_chair_nw",
+                      "reading_table"
+                    ],
+                    [
+                      "reading_chair_ne",
+                      "reading_table"
+                    ],
+                    [
+                      "reading_chair_sw",
+                      "reading_table"
+                    ],
+                    [
+                      "reading_chair_se",
+                      "reading_table"
+                    ],
+                    [
+                      "reading_chair_nw",
+                      "map_registration_frame"
+                    ],
+                    [
+                      "reading_chair_ne",
+                      "map_registration_frame"
+                    ],
+                    [
+                      "rolling_stack_ladder",
+                      "shelving_bays_abc"
+                    ],
+                    [
+                      "rolling_stack_ladder",
+                      "flat_file_cabinet"
+                    ],
+                    [
+                      "rolling_stack_ladder",
+                      "flat_file_top_drawer"
+                    ],
+                    [
+                      "counter_map_tube",
+                      "intake_lift_guide_rail"
+                    ],
+                    [
+                      "counter_map_tube",
+                      "intake_lift_tray"
+                    ]
+                  ],
+                  "contact_skin_m": 0.002,
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.004,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D3_visual_support_closure_antiroll_and_non_clipping_vlm",
+                "title": "Visual support closure, anti-roll map-tube seating & zero clipping: hooked ladder on rail + both wheels on floor, anti-roll end-capped tubes flush on counter & table, 4 chairs grounded, lift tray seated on niche sill, and survey map flat inside hollow drawer (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for physical support closure, credible anti-roll bearing details, and zero mesh clipping: (1) do both counter_map_tube and reading_table_map_tube feature visible flat-sided/shaped anti-roll end caps or retaining seats resting flush on their tabletops without hovering or sinking? (2) does rolling_stack_ladder hook cleanly onto ladder_guide_rail at the top while both bottom wheels sit directly on the stacks floor without floating or clipping into shelving_bays_abc? (3) does survey_map_sheet lie flat inside the 5-wall hollow flat_file_top_drawer without poking through drawer walls? (4) does intake_lift_tray sit cleanly on its lower niche sill inside intake_lift_guide_rail, and do all 4 reading chairs, reading_table, shelving_bays_abc, flat_file_cabinet, and intake_counter sit flush on the floor?",
+                  "pass_criteria": "All 19 entities exhibit closed physical bearing contact with zero mid-air hovering, credible anti-roll geometry on both map tubes, hooked top guides and floor-seated wheels on rolling_stack_ladder, flat non-clipping survey map inside the hollow top drawer, and grounded chairs and furniture.",
+                  "deduction_focus": "Audit ONLY physical contact closure, anti-roll tube support plausibility, and absence of mesh interpenetration. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for floating tubes/chairs/ladder wheels, smooth round uncapped cylinders lacking anti-roll geometry, ladder hooks detached from or piercing the rail, map sheet clipping through drawer faces, or furniture sinking into floors/walls.",
+                  "anchors": {
+                    "4": "Flawless contact seating, anti-roll detailing & zero clipping (1.00): Every ladder hook, wheel, anti-roll end-capped map tube, survey map sheet, lift tray guide, hinge, and chair/table leg makes crisp, non-penetrating physical contact.",
+                    "3": "Clean physical grounding with 1-2 minor contact imperfections (0.75): All major mechanisms, anti-roll tubes, chairs, and map sheet are properly seated with at most a tiny millimeter-scale gap or minor hardware touch simplification.",
+                    "2": "Noticeable hovering, missing anti-roll tube detail, or mesh clipping (0.50): One or more items visibly hover or clip into adjacent surfaces, or map tubes lack credible anti-roll end caps/retaining geometry.",
+                    "1": "Severe physical contact breakdown (0.25): Multiple floating props/furniture, detached mid-air ladder hooks/wheels, or deep mesh interpenetrations.",
+                    "0": "Broken physical grounding (0.00): Objects lack coherent physical support across the archive."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_mujoco_11body_passive_gravity_settling",
+                "title": "MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies in submission/simulation/scene.xml (4 actuated mechanisms + passive ladder wheels + freejoint chairs, anti-roll tubes & survey map) settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_gravity_settling",
+                "critical": true,
+                "params": {
+                  "min_movable_bodies": 11,
+                  "settle_seconds": 3.0
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.045
+                }
+              },
+              {
+                "id": "CP_D4_four_mechanism_workflow_coupling_and_clearances_vlm",
+                "title": "Four-mechanism kinematic coupling & zero-interference workflow geometry: niche-to-counter vertical hoist & flush receiving hatch alignment, 90-deg red-grid registration frame <-> two black crosses overlay geometry clear of diagonal tube & chairs, 2.0m Bay A->C ladder rail sweep clear of 0.55m west drawer opening (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for mechanical cause-and-effect geometry, cross-mechanism clearance envelopes, and independent qpos0 operability across all four archive mechanisms: (1) does intake_lift_guide_rail connect the lower Unloading Niche sill vertically to the upper receiving hatch ledge beside intake_counter clear of the delivery lane, staff stair, and counter_map_tube, with the mid-wall calibration stripe positioned halfway up and the blue locator visible through reading_bridge_glazing? (2) do the dimensions, north-edge hinge axis, and red grid spacing of upright map_registration_frame match the white diffuser light panel so folding 90 deg downward overlays red grid intersections onto the two black crosses while completely clearing diagonal reading_table_map_tube and all 4 chairs? (3) does continuous ladder_guide_rail allow rolling_stack_ladder to travel ~2.0m east from Bay A across Bay B to Bay C without snagging, while flat_file_cabinet sits far enough south/clear that flat_file_top_drawer can pull ~0.55m west simultaneously with ladder at Bay C without collision or closing the aisle to the stacks portal?",
+                  "pass_criteria": "All four mechanisms are independently operable from rest and spatially coordinated: unobstructed vertical lift channel docking flush at the counter receiving ledge with mid-wall stripe & bridge visibility, span- and grid-matched 90-deg registration frame clearing the diagonal tube and 4 chairs, and non-overlapping Bay A-to-C rolling ladder lane and 0.55m west flat-file drawer pull-out preserving the stacks working aisle.",
+                  "deduction_focus": "Audit ONLY mechanical coupling alignment, swept-volume obstacle clearances, registration grid-to-cross geometric correspondence, lift-to-hatch alignment, and ladder-to-drawer aisle non-interference. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct if counter_map_tube or reading_table_map_tube/chairs block mechanism sweeps, if registration frame dimensions/hinge cannot overlay the white light panel crosses, if lift guide blocks the stair/lane or misses the upper receiving ledge, or if rolling_stack_ladder at Bay C collides with flat_file_top_drawer's westward pull-out.",
+                  "anchors": {
+                    "4": "Precision archive mechanical coordination & zero-interference sweeps (1.00): All four mechanisms exhibit exact kinematic alignment -- flush vertical lift-to-hatch guide clear of stair/lane with mid-wall stripe, grid-matched 90-deg registration frame clearing tube and chairs, and ample >=1.0m lateral clearance between the Bay A->C ladder envelope and the 0.55m open flat-file drawer.",
+                    "3": "Sound mechanical alignment with minor hardware simplification (0.75): All four swept envelopes are unobstructed and geometrically matched to their targets (receiving hatch, light-panel crosses, Bay C shelves, and west drawer aisle), with only minor runner/hinge hardware simplification.",
+                    "2": "Questionable alignment or swept-envelope interference risk (0.50): Mechanisms are recognizable, but 1 assembly shows clear geometric mismatch or tight collision risk (e.g., table tube/chair encroaching on registration frame fold, lift hatch misaligned with counter, or ladder lane crowding the open drawer).",
+                    "1": "Broken mechanical coupling (0.25): Multiple assemblies lack functional guides/hinges or visibly block each other's travel envelopes.",
+                    "0": "Non-functional static props (0.00): Assemblies cannot operate coherently."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot01_vestibule_to_reading_sightline_frustum_code",
+                "title": "Diagnostic camera cam_01_vestibule_to_reading_sightline frames reading_table, map_registration_frame, and reading_table_map_tube across the glazed bridge inside valid NDC bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_01_vestibule_to_reading_sightline",
+                  "must_frame_entities": [
+                    "reading_table",
+                    "map_registration_frame",
+                    "reading_table_map_tube"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_shot02_bridge_to_niche_lift_sightline_frustum_code",
+                "title": "Diagnostic camera cam_02_bridge_to_niche_lift_sightline frames intake_lift_tray, intake_lift_guide_rail, intake_counter, and counter_map_tube looking through the glazed bridge inside valid NDC bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_02_bridge_to_niche_lift_sightline",
+                  "must_frame_entities": [
+                    "intake_lift_tray",
+                    "intake_lift_guide_rail",
+                    "intake_counter",
+                    "counter_map_tube"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_shot03_reading_table_and_stacks_portal_frustum_code",
+                "title": "Diagnostic camera cam_03_reading_table_and_stacks_portal frames reading_table, map_registration_frame, reading_table_map_tube, and all 4 reading chairs inside valid NDC bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_03_reading_table_and_stacks_portal",
+                  "must_frame_entities": [
+                    "reading_table",
+                    "map_registration_frame",
+                    "reading_table_map_tube",
+                    "reading_chair_nw",
+                    "reading_chair_ne",
+                    "reading_chair_sw",
+                    "reading_chair_se"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_shot04_stacks_ladder_and_bays_abc_frustum_code",
+                "title": "Diagnostic camera cam_04_stacks_ladder_and_bays_abc frames shelving_bays_abc, ladder_guide_rail, and rolling_stack_ladder inside valid NDC bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_04_stacks_ladder_and_bays_abc",
+                  "must_frame_entities": [
+                    "shelving_bays_abc",
+                    "ladder_guide_rail",
+                    "rolling_stack_ladder"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_shot05_hollow_flat_file_and_survey_map_frustum_code",
+                "title": "Diagnostic camera cam_05_hollow_flat_file_and_survey_map frames flat_file_cabinet, flat_file_top_drawer, and survey_map_sheet inside valid NDC bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_05_hollow_flat_file_and_survey_map",
+                  "must_frame_entities": [
+                    "flat_file_cabinet",
+                    "flat_file_top_drawer",
+                    "survey_map_sheet"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_shot06_lower_court_under_bridge_clearance_frustum_code",
+                "title": "Diagnostic camera cam_06_lower_court_under_bridge_clearance frames intake_lift_tray and intake_lift_guide_rail beneath the reading bridge soffit from the sunken delivery lane inside valid NDC bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_06_lower_court_under_bridge_clearance",
+                  "must_frame_entities": [
+                    "intake_lift_tray",
+                    "intake_lift_guide_rail"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_six_diagnostic_views_and_archive_sightlines_vlm",
+                "title": "Six diagnostic camera compositions (cam_01..cam_06) verifying real glazed-bridge-to-niche, bridge-entrance-to-registration-frame, reading-table-to-stacks-portal, vitrine-top-drawer, and under-bridge headroom sightlines without wall clipping (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "question": "Audit strictly the 6 named diagnostic camera renders (cam_01_vestibule_to_reading_sightline through cam_06_lower_court_under_bridge_clearance; do NOT log defects or deduct points for exterior wall/roof/partition occlusion in quad_* tiles) on 0-4 for camera placement, framing margin, and verification of the archive's prescribed architectural sightlines: (1) does cam_01 show the oblique view from the vestibule/bridge entrance across the bridge to reading_table and upright map_registration_frame? (2) does cam_02 look directly through transparent reading_bridge_glazing down into the lower Unloading Niche onto intake_lift_tray and its blue cylindrical locator without being blocked by an opaque deck edge, solid guardrail, or niche canopy? (3) does cam_03 verify the eye-height eastward sightline across reading_table straight into Map Stacks through the wide open west partition portal? (4) do cam_04, cam_05, and cam_06 cleanly frame Bays A-B-C + rolling_stack_ladder, the clear-glass vitrine view into hollow flat_file_top_drawer + front-left blue-river survey_map_sheet, and the sunken-lane under-bridge headroom + unloading niche lift assembly without any camera clipping inside walls or slabs?",
+                  "pass_criteria": "All 6 diagnostic cameras render unobstructed, well-framed views verifying every prescribed archive sightline (oblique entrance-to-registration view, downward glazed-bridge-to-niche locator view, table-to-stacks portal view, north shelving & ladder wall, glass-vitrine hollow drawer + survey map river view, and sunken under-bridge lane clearance) with zero wall/slab clipping.",
+                  "deduction_focus": "Audit ONLY diagnostic camera placement, framing completeness, real glass/portal sightlines, and absence of near-plane wall/slab clipping. Deduct if cam_02's sightline from the bridge to the lift locator is blocked by opaque geometry, if cam_03's sightline into Map Stacks is obstructed, if cam_05 cannot see survey_map_sheet inside the top drawer, or if any camera is embedded inside a wall or floor.",
+                  "anchors": {
+                    "4": "Complete 6-camera diagnostic coverage & verified multi-level sightlines (1.00): All 6 cameras render crisp, unclipped compositions proving every prescribed bridge, niche, registration, stacks-portal, vitrine-drawer, and under-bridge sightline.",
+                    "3": "Good diagnostic framing with minor angle/margin imperfection (0.75): All 6 cameras render unobstructed views verifying the required sightlines, with at most 1 view slightly tight or off-center.",
+                    "2": "Partial camera coverage or 1 blocked sightline (0.50): Most views work, but 1-2 views clip a wall/mullion or fail to establish a clean sightline through the bridge glazing, stacks portal, or drawer vitrine.",
+                    "1": "Severely broken camera setup (0.25): Multiple cameras are occluded by walls/slabs or miss their assigned zones.",
+                    "0": "No usable diagnostic camera views (0.00): Cameras fail to frame the archive."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_mujoco_flat_file_drawer_linear_slide_sweep",
+                "title": "MuJoCo linear drawer kinematics (meters): >=6 articulated hinge/slide joints present and flat_file_top_drawer_motor smoothly pulls hollow flat_file_top_drawer >=0.32m westward (-X) from qpos0=0 carrying survey_map_sheet without NaNs or jamming",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 6,
+                  "actuator_names": [
+                    "flat_file_top_drawer_motor"
+                  ],
+                  "min_travel_rad_or_m": 0.32
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D6_mujoco_ladder_rail_and_lift_hoist_linear_sweeps",
+                "title": "MuJoCo macro linear archive kinematics (meters): >=6 articulated joints present and both rolling_ladder_rail_motor (+X across Bays A->C) and intake_lift_tray_motor (+Z niche-to-counter hoist) independently achieve >=0.85m clean linear travel from qpos0=0 without lockup or instability",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 6,
+                  "actuator_names": [
+                    "rolling_ladder_rail_motor",
+                    "intake_lift_tray_motor"
+                  ],
+                  "min_travel_rad_or_m": 0.85
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D6_mujoco_registration_frame_rotational_hinge_sweep",
+                "title": "MuJoCo rotational registration-frame kinematics (radians): >=6 articulated joints present and registration_frame_hinge_motor smoothly folds upright map_registration_frame >=1.20 rad downward onto reading_table light panel from qpos0=0 without hitting tubes or chairs",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 6,
+                  "actuator_names": [
+                    "registration_frame_hinge_motor"
+                  ],
+                  "min_travel_rad_or_m": 1.2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_19_archive_entities_present_and_decoupled": {
+          "title": "全部 19 项双层舆图档案馆建筑结构、高透连桥玻璃、四组耦合机构、五壁中空平图抽屉、三联藏图架、四把座椅及图筒/地图页网格齐全且独立解耦"
+        },
+        "CP_D1_stacks_ladder_to_flat_file_aisle_clearance": {
+          "title": "东侧藏图库真实调阅走道开放净空：北墙轨道滚动爬梯与东墙平图柜保持 >=0.90m 空间分离间距，确保爬梯横移与抽屉全开互不拥挤"
+        },
+        "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm": {
+          "title": "双层剖面负空间拓扑与真实中空腔体审计：桥底净高 >=2.10m 高透玻璃连桥跨越 2.40m 下沉庭院壁龛、敞开藏图库门洞及玻璃顶窗五壁中空抽屉（0–4 锚定）"
+        },
+        "CP_D2_archive_compass_routes_and_rest_staging_vlm": {
+          "title": "固定五轴档案馆世界罗盘方位、上下分流公众/馆员双路线及全部 19 项实体初始停驻状态（含微拉出东北椅、A 位爬梯、竖立红格框与左前蓝河地图）严格对齐（0–4 锚定）"
+        },
+        "CP_D2_pbr_materials_legible_markings_and_daylight_vlm": {
+          "title": "Principled BSDF 真实材质区分度、五项业务标识可读性（地图蓝河、A/B/C 架牌、挡土墙半程色带、透明红格、灯板双黑十字）与高侧窗自然天光照明（0–4 锚定）"
+        },
+        "CP_D3_counter_map_tube_seated_on_intake_counter": {
+          "title": "门厅收件台图筒重力贴合承托：防滚端盖图筒 counter_map_tube 平稳贴合于 intake_counter 台面（间距 <=12mm）"
+        },
+        "CP_D3_table_tube_and_registration_frame_on_reading_table": {
+          "title": "阅览大桌双组件接触闭合：斜放防滚图筒 reading_table_map_tube 与铰链对位框 map_registration_frame 稳固贴合于 reading_table（间距 <=12mm）"
+        },
+        "CP_D3_lift_tray_parked_on_niche_guide_sill": {
+          "title": "底层卸货壁龛升降托盘落座闭合：intake_lift_tray 稳固停靠于 intake_lift_guide_rail 下台槛与导槽内（间距 <=12mm）"
+        },
+        "CP_D3_survey_map_seated_in_hollow_top_drawer": {
+          "title": "五壁中空平图顶抽屉图幅贴合承托：独立测绘地图页 survey_map_sheet 平整贴合于 flat_file_top_drawer 内底板（间距 <=12mm）"
+        },
+        "CP_D3_ladder_top_hooks_engaged_on_guide_rail": {
+          "title": "藏图库滚动爬梯顶钩扣轨闭合：rolling_stack_ladder 顶部双挂钩准确扣合接触连续顶导轨 ladder_guide_rail（间距 <=15mm）"
+        },
+        "CP_D3_ladder_wheels_chairs_and_fixtures_grounded_on_floor": {
+          "title": "全馆落地家具与滚轮接地闭合：滚动爬梯双底轮、阅览大桌、四把阅览椅、A/B/C 藏图架、平图柜与收件台底脚全部稳固贴合地面（间距 <=15mm）"
+        },
+        "CP_D3_twelve_pair_separated_clearance_bvh_non_penetration": {
+          "title": "桌面图筒/对位框、四把阅览椅/大桌与对位框、滚动爬梯/藏图架与平图柜抽屉、收件台图筒/升降导轨与托盘等 12 组分离间隙配对零体积穿模（2.0mm 法向内缩 BVH）"
+        },
+        "CP_D3_visual_support_closure_antiroll_and_non_clipping_vlm": {
+          "title": "多视角视觉支撑闭合、图筒防滚端盖细节与零穿模审计：爬梯顶钩骑轨与双轮接地、双图筒防滚落座、四椅接地及抽屉内图幅平铺（0–4 锚定）"
+        },
+        "CP_D4_mujoco_11body_passive_gravity_settling": {
+          "title": "MuJoCo 多体被动重力静置平衡：>=11 个非焊接自由度刚体（4 机构+爬梯滚轮+自由座椅/图筒/地图）在 3.0s 重力仿真下漂移 <5.0mm 且初始零穿插"
+        },
+        "CP_D4_four_mechanism_workflow_coupling_and_clearances_vlm": {
+          "title": "四组档案机构工作流耦合与零干涉包络几何审计：跨层升降台齐平接收口、90° 红格框避让图筒/四椅叠合双黑十字、爬梯 A->C 与平图抽屉西拉无冲突（0–4 锚定）"
+        },
+        "CP_D5_shot01_vestibule_to_reading_sightline_frustum_code": {
+          "title": "诊断相机 cam_01_vestibule_to_reading_sightline 跨越玻璃连桥视锥准确框入阅览大桌、竖立红格对位框与桌面防滚图筒"
+        },
+        "CP_D5_shot02_bridge_to_niche_lift_sightline_frustum_code": {
+          "title": "诊断相机 cam_02_bridge_to_niche_lift_sightline 透过连桥玻璃视锥准确框入底层升降托盘、垂直升降导轨、上层收件台与台面图筒"
+        },
+        "CP_D5_shot03_reading_table_and_stacks_portal_frustum_code": {
+          "title": "诊断相机 cam_03_reading_table_and_stacks_portal 视锥准确框入阅览大桌、竖立对位框、斜放图筒及全部四把独立阅览椅"
+        },
+        "CP_D5_shot04_stacks_ladder_and_bays_abc_frustum_code": {
+          "title": "诊断相机 cam_04_stacks_ladder_and_bays_abc 视锥准确框入北墙 A/B/C 三联高架藏图架、连续爬梯顶导轨与 A 架位滚动爬梯"
+        },
+        "CP_D5_shot05_hollow_flat_file_and_survey_map_frustum_code": {
+          "title": "诊断相机 cam_05_hollow_flat_file_and_survey_map 透过玻璃顶窗视锥准确框入平图柜壳体、五壁中空顶抽屉与测绘地图页"
+        },
+        "CP_D5_shot06_lower_court_under_bridge_clearance_frustum_code": {
+          "title": "诊断相机 cam_06_lower_court_under_bridge_clearance 从下沉投递车道穿过连桥底面视锥准确框入底层卸货升降托盘与垂直升降导轨"
+        },
+        "CP_D5_six_diagnostic_views_and_archive_sightlines_vlm": {
+          "title": "六台命名诊断相机构图完整性及连桥俯视壁龛定位标、入口斜视对位框、大桌直视藏图库门洞、玻璃顶窗俯视地图与桥底净高真实视线审计（0–4 锚定）"
+        },
+        "CP_D6_mujoco_flat_file_drawer_linear_slide_sweep": {
+          "title": "MuJoCo 平图柜中空顶抽屉线位移运动学核验（米）：具备 >=6 个铰接关节且 flat_file_top_drawer_motor 从 qpos0=0 平滑向西拉出 >=0.32m 携图无卡滞"
+        },
+        "CP_D6_mujoco_ladder_rail_and_lift_hoist_linear_sweeps": {
+          "title": "MuJoCo 宏行程爬梯横移与跨层升降线位移运动学核验（米）：具备 >=6 个铰接关节且 rolling_ladder_rail_motor 与 intake_lift_tray_motor 各自从 qpos0=0 平滑走完 >=0.85m"
+        },
+        "CP_D6_mujoco_registration_frame_rotational_hinge_sweep": {
+          "title": "MuJoCo 舆图红格对位框角位移铰链运动学核验（弧度）：具备 >=6 个铰接关节且 registration_frame_hinge_motor 从 qpos0=0 平滑下翻 >=1.20 rad 无碰撞死锁"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
     "4d_122_gen_txt": {
       "task_id": "4d_122_gen_txt",
       "title_en": "Metro Platform Two Rush-Hour Ensemble: High-Speed Train Arrival & Sliding Doors, Narrow-Turnstile Suitcase Snag & Thermos Rescue, Nine-Commuter Bidirectional Counter-Flow, Dual-Person Threshold Boarding, and Pillar-Threading Cinematography",
@@ -22072,6 +23942,1141 @@ window.SCENECOMPASS_BUNDLE = {
           "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 69.19 / 100."
         }
       ]
+    },
+    "4d_132_gen_img": {
+      "task_id": "4d_132_gen_img",
+      "title_en": "Backyard Hose-Kink Pressure Prank: Hydrostatic Cutoff & Nozzle Inspection, Hose-Line Whip-Pan Surge Splash & Hat-Drop Recoil, Getaway Chase, and Multi-Actor Tap Shutoff",
+      "title_zh": "后院踩折软管水压恶作剧：流体静力延迟断水与对脸查枪、沿管高速急摇跟拍水锤喷涌震落草帽、绕树逃跑追逐及多角色顺时针关阀收束（五分镜 · 24秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "多参考图四维生成",
+      "subtype_en": "Multi-Reference Images to 4D",
+      "granularity_label_zh": "关节体块 · 分件纯色",
+      "granularity_label_en": "Articulated Volumetric Blockout · Multi-Part Semantic Solid Color",
+      "specs": {
+        "resolution": "1280 × 720",
+        "fps": "24 fps",
+        "frames": 576,
+        "duration": "24.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "五张语义参考图与关节体块分件纯色标尺职责解耦：S1_garden_path.png、C1_gardener.png、C2_boy.png、P1_hose_and_nozzle.png、X1_tap.png 锚定封闭后院四向罗盘、孩童及胸比例与多部件配色，inputs/granularity_reference.png 锁定无贴图哑光分件纯色关节体块与无贴图浅青色 MESH 动态水流",
+        "三段式有限流体静力延迟与可变形软管耦合：180° 踩折锁死后延迟 ~0.35–0.50s 塌缩断水（上游紧绷） → 松脚回圆后延迟 ~0.50–0.60s 高压水锤迎面破碎飞溅 → 顺时针旋紧十字阀柄后延迟 ~0.35–0.45s 泄压归零",
+        "五名活跃院落角色与跨尺度道具全耦合联动：主园丁 >=1.15m 踉跄后退震落草帽并在尾声弯腰拾回 + 恶作剧男孩猫腰潜行/踩管/弧线冲刺绕树探头 + 独轮车自转前轮推行载苗与避水落腿驻车 + 院门帮手快跑顺时针关阀 + 绿篱园丁修枝与躲避水弧",
+        "严守南侧 180° 半球的五分镜喜剧视听语言：中全景横移建置 → @121 低机位双景深同框踩管与对脸查枪 → @253 一镜到底沿软管高速横向急摇跟拍（>=2.5m）直击喷脸受惊不切镜 → @349 中全景逃跑追逐与关阀交叉动作 → @457 高位全景摇臂后拉收束"
+      ],
+      "highlights_en": [
+        "Clean Role Decoupling Across 6 Input Images: S1_garden_path.png, C1_gardener.png, C2_boy.png, P1_hose_and_nozzle.png, and X1_tap.png ground spatial compass layout, child-to-adult proportions, and multi-part colors while granularity_reference.png enforces untextured matte articulated volumetric blockout geometry",
+        "Three-Stage Finite Hydrostatic Transport Delays & Continuous Deformable MESH Hose: ~0.35-0.50s delayed trickle-to-zero cutoff after 180-deg shoe kink clamp (taut upstream line) -> ~0.50-0.60s delayed surge eruption upon release with deflected face splash -> ~0.35-0.45s depressurization decay after clockwise tap-handle shutoff",
+        "Five-Actor Living Backyard Coupling: Gardener >=1.15m startled stumble-dodge knocking off detachable sun hat & Phase-5 stooping pickup + boy tiptoe sneak, kink stomp, ~2.4 m/s curved tree sprint & peek-out + rotating-wheel seedling wheelbarrow push & leg-down park + ~2.0 m/s tap-shutoff helper + hedge trimmer spray dodge",
+        "Five-Shot Multi-Camera Comedy Grammar in Strict Garden-South 180-Deg Hemisphere: Medium-wide establishing track -> @121 low two-depth split-focus push-in -> @253 unbroken >=2.5m high-speed lateral hose-line whip-pan from kink release straight to face splash -> @349 cross-action chase & tap shutoff -> @457 elevated backyard crane pullback"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/S1_garden_path.png（花园环境布局参考：左西侧抬高石砌三色花坛与遮阴大树、中部踏步石弯道、北侧高绿篱围墙与右东侧石砌立柱水栓）",
+          "label_en": "inputs/S1_garden_path.png (Garden Layout Reference: Garden-West Raised Stone Flowerbed & Shade Tree, Stepping-Stone Path, Rear Hedge & Garden-East Standpipe Pillar)",
+          "path": "media/4d_132_gen_img/S1_garden_path.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/C1_gardener.png（主园丁身份与分件配色参考：宽檐草帽、浅米挽袖衬衫、橄榄绿前袋围裙、棕黄手套与深棕长裤工装靴）",
+          "label_en": "inputs/C1_gardener.png (Gardener Identity & Palette Reference: Wide Straw Sun Hat, Pale Rolled-Sleeve Shirt, Olive Bib Apron, Tan Gloves & Brown Work Boots)",
+          "path": "media/4d_132_gen_img/C1_gardener.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/C2_boy.png（恶作剧男孩身份与比例参考：约及园丁胸高、深棕刺猬短发、珊瑚红 T 恤、棕色短裤与白袜灰蓝运动鞋）",
+          "label_en": "inputs/C2_boy.png (Prankster Boy Identity & Scale Reference: Chest-High Child Scale, Spiky Brown Hair, Coral-Red Shirt, Brown Shorts & Slate-Blue Sneakers)",
+          "path": "media/4d_132_gen_img/C2_boy.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/P1_hose_and_nozzle.png（供水软管与喷嘴参考：展开铺设的森林绿圆截面软管与带棱纹螺母套环及圆孔喷口的金黄铜锥形水枪）",
+          "label_en": "inputs/P1_hose_and_nozzle.png (Hose & Nozzle Reference: Forest-Green Cylindrical Garden Hose & Tapered Gold-Brass Spray Nozzle with Open Outlet Bore)",
+          "path": "media/4d_132_gen_img/P1_hose_and_nozzle.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/X1_tap.png（室外水龙头与十字阀柄参考：贴柱八角黄铜法兰、下弯出水口软管接头与顶部可独立顺时针旋转的黄铜十字阀柄）",
+          "label_en": "inputs/X1_tap.png (Standpipe Tap Reference: Octagonal Brass Wall Flange, Downward Spout Hose Coupling & Rotatable Top Brass Cross-Bar Valve Handle)",
+          "path": "media/4d_132_gen_img/X1_tap.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "4D 白模粒度标尺 · inputs/granularity_reference.png（关节体块 · 无贴图哑光分件语义纯色）",
+          "label_en": "4D White-Model Granularity Ruler · inputs/granularity_reference.png (Articulated Volumetric Blockout · Multi-Part Semantic Solid Color)",
+          "path": "media/4d_132_gen_img/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Task: Backyard Hose-Kink Pressure Prank — Hydrostatic Cutoff & Nozzle Inspection, Hose-Line Whip-Pan Surge Splash & Hat-Drop Recoil, Getaway Chase, and Multi-Actor Tap Shutoff\n\nBuild an editable, fully animated 4D scene in **Blender 4.5 LTS** grounded semantically to the five design reference images (`inputs/S1_garden_path.png`, `inputs/C1_gardener.png`, `inputs/C2_boy.png`, `inputs/P1_hose_and_nozzle.png`, and `inputs/X1_tap.png`) while strictly enforcing the **articulated volumetric blockout geometry and untextured matte multi-part semantic solid-color shading** shown in `inputs/granularity_reference.png`. Render a **24.0-second** (`576 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **5-phase, 5-shot multi-camera physical-causality and multi-actor backyard comedy sequence** featuring five active yard actors, a continuous deformable garden hose, delayed hydrostatic cutoff and surge eruption, an unbroken lateral hose-line whip-pan into a hat-dropping face-splash recoil, a curved tree getaway chase, wheelbarrow parking, and a clockwise standpipe tap-valve shutoff.\n\n---\n\n## 1. Role Decoupling of the Six Input References & White-Model Granularity\n\n1. **Five Semantic Identity, Layout & Mechanism References**:\n   - **`inputs/S1_garden_path.png` (Backyard Spatial Layout & Enclosure)**: Governs the enclosed backyard layout, relative proportions, and palette—a curved beige stone-block raised flowerbed (`raised_stone_flowerbed`) planted with coral-pink, golden-yellow, and lavender-purple flower clusters (`flowerbed_bloom_clusters`) in front of a branching brown/green shade tree (`shade_tree_trunk`) on the left; flat beige stepping stones (`stepping_stones`) curving through a dirt-and-lawn path (`garden_lawn_and_path_slab`) down the middle; a continuous tall clipped green perimeter hedge (`rear_garden_hedge`) across the rear boundary with surrounding tree crowns and side enclosure; and a vertical beige stone standpipe post with low base catch-basin (`standpipe_tap_pillar`) set back on the right. Use `inputs/S1_garden_path.png` to infer metric walkable clearances and spatial relationships, not as a locked single camera view.\n   - **`inputs/C1_gardener.png` (`p01_gardener` & Detachable `gardener_sun_hat`)**: Governs the adult gardener's (`~1.75 m` height without hat) proportions and multi-part garment palette: wide-brimmed straw-tan sun hat (`gardener_sun_hat`, modeled as an independent detachable prop), pale cream rolled-sleeve shirt, olive-green bib apron with front pocket, tan garden gloves, dark-brown cuffed trousers, and chunky brown work boots.\n   - **`inputs/C2_boy.png` (`p02_prankster_boy`)**: Governs the mischievous boy's (`~1.28 m` height, roughly chest height to `p01_gardener`) silhouette and multi-part palette: spiky dark-brown hair blockout cap, coral-red short-sleeve T-shirt, medium-brown knee-length shorts, white socks, and slate-blue sneakers with off-white soles.\n   - **`inputs/P1_hose_and_nozzle.png` (`garden_hose_line` & `hose_spray_nozzle`)**: Governs the forest-green cylindrical garden hose profile (`~0.035 m` outer diameter) and the tapered gold/brass spray nozzle (`~0.18 m` length) with ribbed brass coupling collar and open cylindrical outlet bore. Uncoil the product-pose hose into one continuous `~8.5–10.0 m` supply line laid across the garden path.\n   - **`inputs/X1_tap.png` (`standpipe_tap_valve` & `tap_cross_handle`)**: Governs the brass outdoor faucet mounted on `standpipe_tap_pillar`—octagonal wall flange, horizontal valve barrel, downward-curved spout with ribbed brass hose coupling permanently attached to the upstream end of `garden_hose_line`, and a top vertical valve stem fitted with an independently rotatable brass cross-bar handle (`tap_cross_handle`).\n\n2. **Target Geometric & Shading Granularity (`inputs/granularity_reference.png`)**:\n   - Construct all five human actors (`p01_gardener`, `p02_prankster_boy`, `p03_yard_assistant`, `p04_tap_helper`, `p05_hedge_gardener`) and all garden mechanisms/props at the **articulated volumetric blockout · multi-part semantic solid-color** tier of `inputs/granularity_reference.png`: rounded head blocks with simple directional brow/visor bands or hair/hat caps (zero sculpted eyes, mouths, or skin pores; optional simple flat dark-brown moustache block on `p01_gardener`), segmented upper/lower torsos with distinct flat-color garment blocks, articulated upper/lower arm and thigh/shin blocks with clean joint pivots, rectangular block grasping hands (zero individual finger phalanges), and flat-soled shoe/boot blocks.\n   - Assign **untextured matte solid colors** across every object (`zero photographic or UV-projected bitmap textures`, `zero noisy procedural grunge`). Model `water_spray_jet` as clean untextured translucent or light-cyan solid stream and splash-droplet **`MESH`** geometry.\n\n---\n\n## 2. Fixed World-Space Garden Compass, Strict 180° Hemisphere & 21 Decoupled `MESH` Entities\n\n1. **Fixed Four-Way World-Space Garden Compass (Anchored to `inputs/S1_garden_path.png`)**:\n   - **`Garden-North` (Rear Hedge Wall)**: Into the background depth of `inputs/S1_garden_path.png` toward `rear_garden_hedge`.\n   - **`Garden-South` (Foreground Path Entry & Camera Hemisphere)**: Toward the foreground entry of the stepping-stone path and the southern camera hemisphere.\n   - **`Garden-West` (Screen-Left in `inputs/S1_garden_path.png`)**: Toward `raised_stone_flowerbed`, `flowerbed_bloom_clusters`, `shade_tree_trunk`, and `p01_gardener`'s watering station.\n   - **`Garden-East` (Screen-Right in `inputs/S1_garden_path.png`)**: Toward `standpipe_tap_pillar`, `standpipe_tap_valve`, the open rear-east lawn aisle, and the far-east patio/gate entry apron.\n   - **Strict 180-Degree Camera Hemisphere Rule**: Keep all five cameras strictly on the **`Garden-South` (`Garden-Southwest` to `Garden-Southeast`) `180°` hemisphere** looking generally northward (`Garden-Northwest` to `Garden-Northeast`) so **`Garden-West` (`raised_stone_flowerbed` and `p01_gardener`) stays consistently on screen-left** and **`Garden-East` (`standpipe_tap_pillar` and `standpipe_tap_valve`) stays consistently on screen-right** across every cut without flipping spatial left and right.\n\n2. **Complete Cast, Prop & Environment Roster (`21` Decoupled `MESH` Entities)**:\n   - **Five Active Articulated Yard Actors**:\n     1. **`p01_gardener`** + **`gardener_sun_hat`**: Waters `flowerbed_bloom_clusters` along the path edge on `Garden-West`, inspects the dry `hose_spray_nozzle`, recoils `>= 1.1 m` backward/laterally onto the grass when splashed (knocking `gardener_sun_hat` onto `garden_lawn_and_path_slab`), and stoops to recover `gardener_sun_hat` in Phase 5.\n     2. **`p02_prankster_boy`**: Sneaks out from behind `shade_tree_trunk` (`Garden-Northwest`) to mid-hose, folds and clamps `garden_hose_line` into a sharp `180°` kink loop under his slate-blue sneaker, jumps off to unleash the surge, sprints `~2.4 m/s` along a curved getaway arc back behind `shade_tree_trunk`, and peeks out around the trunk in Phase 5.\n     3. **`p03_yard_assistant`** (`~1.72 m` adult in sky-blue polo shirt, khaki work trousers, tan cap, brown boots) + **`garden_wheelbarrow`** (`~1.38 m` single-wheel barrow with open hollow hopper tray, twin rear handles, dual rear support legs, and a `~0.38 m` rotating front wheel) + **`potted_seedling_tray`** (`~0.48 m × 0.34 m` nursery tray with potted green/yellow seedling blocks seated decoupleably inside the hollow barrow tray): Wheels the loaded barrow steadily eastward (`~1.05 m/s`) along the `Garden-North` lawn aisle in front of `rear_garden_hedge`, then steers clear of the runaway spray and parks the barrow on its rear support legs in Phase 4.\n     4. **`p04_tap_helper`** (`~1.66 m` older sibling / yard helper in mustard-yellow T-shirt, navy trousers, dark hair cap, off-white sneakers): **Starts strictly OFF-CAMERA outside `Shot 1`'s camera frustum on Frame `1`** at the far-`Garden-East` patio/gate apron, enters briskly (`~2.0 m/s` jog) in Phase 4 straight to `standpipe_tap_pillar`, and rotates `tap_cross_handle` clockwise to shut off the water supply.\n     5. **`p05_hedge_gardener`** (`~1.70 m` secondary gardener in sage-teal shirt, charcoal work trousers, straw visor cap, dark boots) + **`hedge_shears_tool`** (`~0.52 m` two-handled manual hedge shears): Trims `rear_garden_hedge` between `shade_tree_trunk` and the center-north lawn during Phases 1–2, flinches and sidesteps `~1.5 m` toward `Garden-Northwest` away from the wild Phase 3 spray arc, points out `p02_prankster_boy`'s hiding tree during Phase 4, and chuckles beside the hedge in Phase 5.\n   - **Pressurized Supply Line (`garden_hose_line`, `hose_spray_nozzle`, `water_spray_jet`, `standpipe_tap_pillar`, `standpipe_tap_valve`, `tap_cross_handle`)**:\n     - Every entity—explicitly including deformable `garden_hose_line` and dynamic `water_spray_jet`—must be built as actual **`MESH`** objects (`obj.type == \"MESH\"`, never left as raw `CURVE` objects).\n     - `tap_cross_handle` starts open (`Frames 1–419`) and rotates clockwise around its vertical stem during `Frames 420–444`.\n   - **Dedicated Flat-Top Ground Slab & Garden Landmarks (`garden_lawn_and_path_slab`, `stepping_stones`, `raised_stone_flowerbed`, `flowerbed_bloom_clusters`, `shade_tree_trunk`, `rear_garden_hedge`)**:\n     - Construct **`garden_lawn_and_path_slab`** as a dedicated, strictly flat-topped (`max(v.z) == 0.000 m` across its entire upper surface), subdivided (`>= 400` triangles), finite-thickness (`>= 0.20 m`) ground slab. Keep `stepping_stones` (`Z = 0.000..0.010 m` low-relief flush pavers), `raised_stone_flowerbed` (`~0.35 m` stone curbing), `flowerbed_bloom_clusters`, `shade_tree_trunk`, `rear_garden_hedge` (`~2.0 m` perimeter enclosure), and `standpipe_tap_pillar` (`~1.18 m` stone post) strictly decoupled—never merged into `garden_lawn_and_path_slab`.\n\n---\n\n## 3. Five-Phase Narrative & Five-Shot Multi-Camera Choreography (`24.0 s` / `576 Frames` @ `24 fps`)\n\n1. **Phase 1 · Shot 1 (`0.00 s – 5.00 s`, `Frames 1 – 120`) — `shot_1_garden_establishing_track` (Medium-Wide Garden Path Establishing Lateral-Forward Tracking Shot)**:\n   - **Camera (`Shot 1`)**: Medium-wide eye/chest-level tracking camera (`~1.40 m` height, `3D camera travel >= 1.6 m`) on the `Garden-South` / `Garden-Southeast` side gliding smoothly along the path to establish `p01_gardener` (head-to-toe with `gardener_sun_hat`), `raised_stone_flowerbed` on screen-left, `standpipe_tap_pillar` + `standpipe_tap_valve` on screen-right, and the continuous green `garden_hose_line` linking tap to `hose_spray_nozzle`. Keep `p04_tap_helper` strictly outside `Shot 1`'s frustum on Frame `1`.\n   - **Action**: `p01_gardener` sweeps `hose_spray_nozzle` steadily across `flowerbed_bloom_clusters`; `water_spray_jet` forms a gravity-curved parabolic stream (`~1.8 m` arc) that causes struck flower heads to yield gently and leaves darker flat-color wet marks on the blooms and stone rim. From behind `shade_tree_trunk` (`Garden-Northwest`), `p02_prankster_boy` sneaks out in a crouched tiptoe walk (`~0.85–0.95 m/s`, `>= 3.0 m` curved path) toward a firm, flat mid-garden segment of `garden_hose_line`, checking that `p01_gardener` is facing the flowerbed. In the background, `p03_yard_assistant` pushes `garden_wheelbarrow` (carrying `potted_seedling_tray`, front wheel rotating proportionally to travel) eastward at `~1.05 m/s` along the rear lawn aisle while `p05_hedge_gardener` clips `rear_garden_hedge` with `hedge_shears_tool`.\n\n2. **Phase 2 · Shot 2 (`5.00 s – 10.50 s`, `Frames 121 – 252`) — `shot_2_low_split_depth_kink_and_cutoff` (Low Two-Depth Split-Focus Oblique Push-In Along the Stepping-Stone Hose Line)**:\n   - **Camera (`Shot 2`)**: Hard match-on-action cut at `Frame 121` (`5.00 s`) to a low oblique two-depth camera (`~0.50–0.65 m` height, `3D camera travel >= 0.9 m` gradual oblique push-in) on the `Garden-South` side of the hose line, staging `p02_prankster_boy` and the mid-path hose prominently in the lower-right foreground while keeping `p01_gardener` (full head/hat silhouette), `hose_spray_nozzle`, `water_spray_jet`, and `flowerbed_bloom_clusters` unobstructed in the upper-left midground.\n   - **180° Hose Kink & Finite Hydrostatic Cutoff Delay**: Across `Frames 125–148`, `p02_prankster_boy` crouches, folds `garden_hose_line` with both hands into a **sharp `180°` kink loop**, and plants his slate-blue sneaker onto the folded kink against the firm path surface at **`~Frame 148` (`6.17 s`)**, holding body weight on the seal through `Frame 257` while the upstream hose segment back to `standpipe_tap_valve` stays taut. Strictly obeying **hydrostatic transport delay (`~0.35–0.50 s` / `~8–12 frames` AFTER kink closure—never before or instantaneously)**, `water_spray_jet` collapses across `Frames 156–172` from full arc to a brief drooping trickle (as previously emitted water finishes falling) and **complete zero-flow nozzle cutoff (`Frames 173–270`)**.\n   - **Inward Nozzle Inspection**: `p01_gardener`'s hand sweeps partway further before registering the dry nozzle, pauses, shakes `hose_spray_nozzle` lightly, and across **`Frames 200–252`** lowers and tilts `hose_spray_nozzle` **pointing directly back toward his own upper chest and face** (`~0.30–0.38 m` standoff, clear of `gardener_sun_hat`'s brim) to peer straight into the dry outlet bore. In the background (`~Frame 235`), `p03_yard_assistant` completes a `>= 4.8 m` rear-aisle barrow push and slows to a brief pause.\n\n3. **Phase 3 · Shot 3 (`10.50 s – 14.50 s`, `Frames 253 – 348`) — `shot_3_hose_surge_whip_pan_and_recoil` (High-Speed Lateral Hose-Line Whip-Pan / Tracking Dolly from Kink Release Straight to Face Splash & Hat-Drop Stumble-Dodge)**:\n   - **Camera (`Shot 3`)**: Hard cut at `Frame 253` (`10.50 s`) onto `p02_prankster_boy`'s clamped `180°` hose kink on the `Garden-South` side. The instant `p02_prankster_boy` releases the kink at **`Frame 258` (`10.75 s`)**, the camera executes an **unbroken high-speed lateral whip-pan and fast tracking dolly (`3D camera travel >= 2.5 m` from `Garden-East` toward `Garden-West`)** racing directly along `garden_hose_line` to follow the pressure surge into `hose_spray_nozzle` and `p01_gardener`'s peering face, then holding smoothly on `p01_gardener`'s full recoil (`Frames 271–348`)—**do NOT cut between kink release (`Frame 258`) and face splash (`~Frame 272`)**!\n   - **Surge Eruption, `>= 1.1 m` Stumble-Dodge & Knocked-Off Hat**: At `Frame 258`, `p02_prankster_boy` grins, hops his blue sneaker off `garden_hose_line`, and releases the fold so the hose springs back to a smooth round cross-section. Following a **`~0.50–0.60 s` (`~12–14 frame`) surge-propagation delay**, `water_spray_jet` **erupts back at full pressure (`~Frame 272`, `11.33 s`) straight into `p01_gardener`'s face and upper chest**, breaking into deflected splash droplets and leaving a persistent darker wet mark on his face/shirt! Startled, `p01_gardener` snaps backward and executes a rapid **`>= 1.15 m` backward-and-lateral stumble-dodge** off the stepping stone onto the lawn (`staying clear of raised_stone_flowerbed`): **`gardener_sun_hat` dislodges from his head** and tumbles under Earth gravity (`g = 9.81 m/s²`) onto `garden_lawn_and_path_slab` (`landing ~Frame 303` and remaining world-locked on the grass), while `hose_spray_nozzle` whips upward (`>= 1.5 m` 3D nozzle arc) spraying a wild stream across the central path (`causing p05_hedge_gardener to flinch and sidestep ~1.5 m toward Garden-Northwest`) before `p01_gardener` aims the nozzle down toward the path and wipes his face with his free gloved hand.\n\n4. **Phase 4 · Shot 4 (`14.50 s – 19.00 s`, `Frames 349 – 456`) — `shot_4_getaway_chase_and_tap_shutoff` (Dynamic Medium-Wide Cross-Action Shot: Curved Tree Getaway Sprint, Wheelbarrow Spray-Clear Park & Clockwise Tap Shutoff)**:\n   - **Camera (`Shot 4`)**: Hard match-on-action cut at `Frame 349` (`14.50 s`) to a dynamic medium-wide cross-action tracking camera (`~1.45 m` height, `3D camera travel >= 1.8 m`) on the `Garden-South` hemisphere framing `shade_tree_trunk` on screen-left, `p01_gardener` and the grounded `gardener_sun_hat` in center-left, and `standpipe_tap_pillar` + `garden_wheelbarrow` on screen-right.\n   - **Concurrent Cross-Action**:\n     - **`p02_prankster_boy` Getaway Sprint**: Bolts laughing from mid-path along a **curved `>= 7.2 m` getaway sprint (`~2.3–2.5 m/s` over `Frames 349–445`)** across the open lawn (clearing `p01_gardener`, `raised_stone_flowerbed`, and `p05_hedge_gardener`) to duck behind `shade_tree_trunk`.\n     - **`p03_yard_assistant` Spray-Avoidance Park**: Wheels `garden_wheelbarrow` `>= 1.4 m` farther `Garden-East` out of spray range and lowers its twin rear rest legs solidly onto `garden_lawn_and_path_slab` (`potted_seedling_tray` remaining seated inside).\n     - **`p04_tap_helper` Brisk Entry & Clockwise Valve Shutoff**: Jogs briskly (`~2.0 m/s`, `>= 5.0 m` travel over `Frames 349–418`) from the `Garden-East` gate apron straight to `standpipe_tap_pillar`, grips **`tap_cross_handle`**, and **rotates `tap_cross_handle` clockwise (`>= 180°` rotary closure across `Frames 420–444`)**. Following a `~0.35–0.45 s` line-depressurization delay, `water_spray_jet` decays cleanly to **zero flow by `~Frame 452`** as `p05_hedge_gardener` points toward `shade_tree_trunk`.\n\n5. **Phase 5 · Shot 5 (`19.00 s – 24.00 s`, `Frames 457 – 576`) — `shot_5_elevated_backyard_aftermath_pullback` (Elevated Backyard Master Crane Pullback: Hat Recovery, Tree Peek-Out & Complete Persistent World State)**:\n   - **Camera (`Shot 5`)**: Hard match-on-action cut at `Frame 457` (`19.00 s`) to an elevated panoramic crane pullback (`rising to ~3.0–3.2 m` height on the `Garden-South` hemisphere, `3D camera travel >= 2.0 m`) framing all five actors and the complete enclosed backyard.\n   - **Aftermath & Persistent World State**: With the tap shut off and `hose_spray_nozzle` dry, `p01_gardener` walks a step over to the fallen `gardener_sun_hat`, bends his knees/hips smoothly (`Frames 480–505`) to **pick up `gardener_sun_hat` from the grass**, shakes droplets off the brim, and gestures in mock scolding toward `shade_tree_trunk`. Behind `shade_tree_trunk`, **`p02_prankster_boy` leans out in a mischievous lateral peek** (`Frames 485–576`, zero trunk clipping), `p04_tap_helper` waves reassurance beside `standpipe_tap_pillar`, `p03_yard_assistant` steadies `potted_seedling_tray` in the parked `garden_wheelbarrow`, `p05_hedge_gardener` lowers `hedge_shears_tool` beside `rear_garden_hedge`, and the unkinked `garden_hose_line`, closed `tap_cross_handle`, dry nozzle, and darker wet surface marks persist consistently through `Frame 576`.\n\n---\n\n## 4. Physical Continuity & Deliverable Summary\n\n- **Hose Constraints, Deflected Splash & Non-Skating Gait**: Keep `garden_hose_line` permanently coupled to `standpipe_tap_valve` and `hose_spray_nozzle` with realistic slack propagation (never stretching unphysically or resetting at cuts); deflect `water_spray_jet` upon hitting `p01_gardener`'s face rather than passing through the head mesh; lock planted stance feet on the flat `Z = 0.000 m` `garden_lawn_and_path_slab` without horizontal skating; and maintain zero volumetric mesh interpenetration across actors, `raised_stone_flowerbed`, `shade_tree_trunk`, `standpipe_tap_pillar`, and `garden_wheelbarrow`.\n- **Deliverables**: Submit `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`), and `submission/scene_manifest.json` adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md) and [PROTOCOL.md](PROTOCOL.md).\n",
+      "prompt_md_zh": "# 任务：后院踩折软管水压恶作剧 —— 流体静力延迟断水与对脸查枪、沿管高速急摇跟拍水锤喷涌震落草帽、绕树逃跑追逐及多角色顺时针关阀收束\n\n请在 **Blender 4.5 LTS** 中构建一个可编辑的完整 4D 动画场景：在语义身份、空间布局与配色上严格锚定五张设计参考图（`inputs/S1_garden_path.png`、`inputs/C1_gardener.png`、`inputs/C2_boy.png`、`inputs/P1_hose_and_nozzle.png` 与 `inputs/X1_tap.png`），同时在几何与材质粒度上严格执行 `inputs/granularity_reference.png` 所示的**关节体块代理几何与无贴图哑光分件语义纯色**白模规范。请渲染输出一段 **24.0 秒**（`24 fps` 下精确 `576 帧`，分辨率 `1280 × 720`，H.264 `.mp4`，无音频）的**五阶段、五分镜多机位物理因果与多角色后院喜剧序列**，完整呈现 5 名活跃院落角色、连续可变形花园软管、具真实流体延迟的踩折断水与松脚喷涌、沿软管一镜到底横向高速急摇跟拍迎面喷水震落草帽、绕树冲刺逃跑、独轮手推车避水驻车以及立柱水栓顺时针旋阀断水全过程。\n\n---\n\n## 1. 六张输入参考图的职责解耦与白模粒度规范\n\n1. **五张语义身份、空间布局与机构参考图**：\n   - **`inputs/S1_garden_path.png`（后院空间布局与三维围合）**：决定封闭后院的总体方位、相对尺度与色彩层次——左侧为分叉棕干绿冠遮阴大树（`shade_tree_trunk`）前方的弧形米色石块围边抬高花坛（`raised_stone_flowerbed`），坛内栽种珊瑚粉、金黄与淡紫三组低多边形花丛（`flowerbed_bloom_clusters`）；中部为蜿蜒穿过泥土草坪基底（`garden_lawn_and_path_slab`）的扁平米色踏步石步道（`stepping_stones`）；后方横贯连续高大修剪绿篱围墙（`rear_garden_hedge`）及院外树冠与侧翼围合；右侧靠后草坪边竖立带底部接水石槽的米色石砌立柱水栓（`standpipe_tap_pillar`）。请据此推断真实可行走宽度与避障净空，而非将其当作锁死机位背景图。\n   - **`inputs/C1_gardener.png`（主园丁 `p01_gardener` 与可脱落草帽 `gardener_sun_hat`）**：决定成年园丁（不含帽身高约 `1.75 m`）的体块比例与分件配色：宽檐草黄色遮阳草帽（`gardener_sun_hat`，须作为独立可脱落道具建模）、浅米色挽袖衬衫、带前袋的橄榄绿背带围裙、棕黄色园艺手套、深棕色挽边长裤与厚底棕色工装靴。\n   - **`inputs/C2_boy.png`（恶作剧男孩 `p02_prankster_boy`）**：决定调皮男孩（身高约 `1.28 m`，约及 `p01_gardener` 胸口高度）的剪影与分件配色：深棕刺猬短发体块帽、珊瑚红短袖 T 恤、中棕色及膝短裤、白短袜与浅底灰蓝色运动鞋。\n   - **`inputs/P1_hose_and_nozzle.png`（花园软管 `garden_hose_line` 与水枪喷嘴 `hose_spray_nozzle`）**：决定森林绿圆柱软管截面（外径约 `0.035 m`）与带棱纹黄铜连接螺母套环及圆孔出水口的金黄铜锥形水枪喷嘴（长约 `0.18 m`）。参考图中的盘管仅为商品展示姿态，请将其展开为一条铺设在花园步道上的连续 `~8.5–10.0 m` 供水软管。\n   - **`inputs/X1_tap.png`（固定水龙头阀体 `standpipe_tap_valve` 与十字阀柄 `tap_cross_handle`）**：决定安装在 `standpipe_tap_pillar` 侧面的黄铜室外水龙头结构——八角贴墙法兰、水平阀体、下弯出水口及与 `garden_hose_line` 上游端永久连接固定的棱纹黄铜软管接头，顶部阀杆上方安装可独立绕竖轴旋转的黄铜十字阀柄（`tap_cross_handle`）。\n\n2. **目标几何与着色粒度（`inputs/granularity_reference.png`）**：\n   - 全部 5 名人物角色（`p01_gardener`、`p02_prankster_boy`、`p03_yard_assistant`、`p04_tap_helper`、`p05_hedge_gardener`）及所有园艺机构/道具必须严格匹配 `inputs/granularity_reference.png` 的**关节体块 · 分件语义纯色**白模层级：圆润体块头配简洁朝向眉带/帽发块（零五官眼口或皮肤孔隙雕刻；`p01_gardener` 可配简洁纯色深棕八字胡体块）、分件纯色上下躯干与衣着/围裙块、带清晰关节枢轴的两段式上下臂与大小腿体块、矩形抓握手掌块（零独立五指指节）以及平底鞋靴块。\n   - 全场景统一采用**无贴图哑光分件纯色着色**（`零照片/位图 UV 贴图`、`零噪波脏迹纹理`）；`water_spray_jet` 须采用干净的无贴图半透明或浅青色实体水柱与飞溅水滴 **`MESH` 网格**几何表达。\n\n---\n\n## 2. 固定世界空间花园罗盘、严格 180° 南侧半球与 21 项解耦 `MESH` 实体\n\n1. **固定四向世界空间花园罗盘（锚定 `inputs/S1_garden_path.png`）**：\n   - **`Garden-North`（北 / 后方绿篱围墙方向）**：朝向 `inputs/S1_garden_path.png` 纵深背景的 `rear_garden_hedge`。\n   - **`Garden-South`（南 / 前景步道入口与摄影机半球方向）**：朝向踏步石步道前景端与南侧机位半球。\n   - **`Garden-West`（西 / `inputs/S1_garden_path.png` 画面左侧）**：朝向 `raised_stone_flowerbed`、`flowerbed_bloom_clusters`、`shade_tree_trunk` 与 `p01_gardener` 浇水站位一侧。\n   - **`Garden-East`（东 / `inputs/S1_garden_path.png` 画面右侧）**：朝向 `standpipe_tap_pillar`、`standpipe_tap_valve`、右后方开阔草坪通道及远东侧院门/露台入口坪一侧。\n   - **严格 180° 摄影机半球规则**：全部 5 台相机必须严格保持在 **`Garden-South`（西南至东南）`180°` 南侧半球**内总体朝北（西北至东北）拍摄，使 **`Garden-West`（花坛与 `p01_gardener`）在全片所有切镜中始终位于画面左侧**，**`Garden-East`（立柱水栓与 `standpipe_tap_valve`）始终位于画面右侧**，严禁越轴导致左右空间翻转。\n\n2. **完整角色、机构道具与院落地标清单（`21` 个独立解耦 `MESH` 实体）**：\n   - **五名活跃关节体块院落角色**：\n     1. **`p01_gardener`** + **`gardener_sun_hat`**：站在 `Garden-West` 花坛步道侧浇灌花丛，断水后对脸查验干喷嘴，被恢复喷涌的水柱迎面击中后向后侧方草坪急退踉跄闪避 `>= 1.1 m`（将 `gardener_sun_hat` 震落至 `garden_lawn_and_path_slab`），并在阶段五弯腰拾回草帽。\n     2. **`p02_prankster_boy`**：从 `Garden-Northwest` 的 `shade_tree_trunk` 树后猫腰潜行至软管中段，双手将 `garden_hose_line` 弯折成 `180°` 急折环并用灰蓝运动鞋死死踩住，随后松脚跳开释放高压水锤，沿弧线以 `~2.4 m/s` 冲刺绕回 `shade_tree_trunk` 后躲藏，并在阶段五从树干旁探头张望。\n     3. **`p03_yard_assistant`**（身高约 `1.72 m`，天蓝 Polo 衫、卡其工装裤、浅棕帽与棕靴）+ **`garden_wheelbarrow`**（长约 `1.38 m` 中空料斗独轮手推车，带双后握把、双后支撑腿与直径约 `0.38 m` 可独立滚动前轮）+ **`potted_seedling_tray`**（约 `0.48 m × 0.34 m` 独立解耦放置在独轮车中空槽内的育苗托盘与绿/黄盆栽幼苗块）：阶段一至二沿 `rear_garden_hedge` 前方的北侧草坪通道以 `~1.05 m/s` 向东平稳推车（前轮随行进距离真实自转），阶段四推离失控水雾区并落腿稳固驻车。\n     4. **`p04_tap_helper`**（身高约 `1.66 m` 的兄姐/院落帮手，姜黄 T 恤、藏青长裤、深色发块与白运动鞋）：**在第 `1` 帧严格位于 `Shot 1` 摄影机视锥之外（远东侧 `Garden-East` 院门入口坪）**，于阶段四以 `~2.0 m/s` 快跑进入画面直抵 `standpipe_tap_pillar`，顺时针旋紧 `tap_cross_handle` 切断水源。\n     5. **`p05_hedge_gardener`**（身高约 `1.70 m` 的绿篱修剪园丁，鼠尾草青工作衫、深灰工装裤、草编遮阳帽檐与深色靴）+ **`hedge_shears_tool`**（长约 `0.52 m` 双柄手动绿篱剪）：阶段一至二在 `shade_tree_trunk` 与北侧草坪之间的 `rear_garden_hedge` 前开合绿篱剪修枝，阶段三在喷嘴失控向上挥洒水弧时受惊向 `Garden-Northwest` 侧移闪避约 `1.5 m`，阶段四抬剪指向躲入树后的恶作剧男孩，阶段五在绿篱旁忍俊不禁。\n   - **带压供水管路（`garden_hose_line`、`hose_spray_nozzle`、`water_spray_jet`、`standpipe_tap_pillar`、`standpipe_tap_valve`、`tap_cross_handle`）**：\n     - 每一项绑定实体——特别是可变形软管 `garden_hose_line` 与动态喷射水流 `water_spray_jet`——必须构建为真实的 **`MESH` 网格对象**（`obj.type == \"MESH\"`，严禁保留为纯 `CURVE` 曲线对象）。\n     - `tap_cross_handle` 在 `Frames 1–419` 保持开启状态，并在 `Frames 420–444` 期间由 `p04_tap_helper` 绕竖直阀杆顺时针旋转关闭。\n   - **专用平顶地面基底板与花园地标（`garden_lawn_and_path_slab`、`stepping_stones`、`raised_stone_flowerbed`、`flowerbed_bloom_clusters`、`shade_tree_trunk`、`rear_garden_hedge`）**：\n     - 将 **`garden_lawn_and_path_slab`** 构建为上表面各处严格平坦（`max(v.z) == 0.000 m`）、充分细分（`>= 400` 个三角面）且厚度 `>= 0.20 m` 的专用地面基底板；保持 `stepping_stones`（`Z = 0.000..0.010 m` 薄平踏步石）、`raised_stone_flowerbed`（高约 `0.35 m` 石块花坛）、`flowerbed_bloom_clusters`、`shade_tree_trunk`、`rear_garden_hedge`（高约 `2.0 m` 封闭绿篱）与 `standpipe_tap_pillar`（高约 `1.18 m` 石柱）严格独立解耦，严禁合并进 `garden_lawn_and_path_slab`。\n\n---\n\n## 3. 五阶段叙事与五分镜多机位运镜时间轴（`24.0 s` / `576 帧` @ `24 fps`）\n\n1. **阶段一 · 分镜 1（`0.00 s – 5.00 s`，`Frames 1 – 120`）— `shot_1_garden_establishing_track`（中全景花园步道建置横移前推跟拍）**：\n   - **机位（`Shot 1`）**：位于 `Garden-South` / `Garden-Southeast` 侧的眼胸高度中全景跟拍机位（高约 `1.40 m`，`三维相机位移 >= 1.6 m`），沿步道平稳横移微推，清晰交代画面左侧全身入画的 `p01_gardener`（头戴 `gardener_sun_hat`）与 `raised_stone_flowerbed`、画面右侧的 `standpipe_tap_pillar` + `standpipe_tap_valve` 以及横跨踏步石连接两端的绿色 `garden_hose_line`。第 `1` 帧 `p04_tap_helper` 严格位于 `Shot 1` 视锥之外。\n   - **动作**：`p01_gardener` 手持 `hose_spray_nozzle` 在 `flowerbed_bloom_clusters` 间平稳扫掠浇水；`water_spray_jet` 呈受重力弯曲的抛物线水弧（射程约 `1.8 m`），被击中的花头柔和俯仰回弹并在花丛与花坛石沿留下深色纯色湿迹。`p02_prankster_boy` 从左后方 `shade_tree_trunk` 树后猫腰踮脚潜行而出（速度 `~0.85–0.95 m/s`，弧线行进 `>= 3.0 m`），一边偷瞄背对自己的园丁一边逼近花园中段平实步道上的 `garden_hose_line`。背景北侧草坪通道上，`p03_yard_assistant` 以 `~1.05 m/s` 向东推行装有 `potted_seedling_tray` 的 `garden_wheelbarrow`（前轮真实滚动），`p05_hedge_gardener` 双手开合 `hedge_shears_tool` 修剪 `rear_garden_hedge`。\n\n2. **阶段二 · 分镜 2（`5.00 s – 10.50 s`，`Frames 121 – 252`）— `shot_2_low_split_depth_kink_and_cutoff`（沿踏步石软管线低机位双景深斜向缓推镜头）**：\n   - **机位（`Shot 2`）**：第 `121` 帧（`5.00 s`）顺动作硬切至软管南侧的**低机位双景深斜向机位**（高约 `0.50–0.65 m`，`三维相机斜向缓推位移 >= 0.9 m`），将右下近景 `p02_prankster_boy` 的双手、灰蓝运动鞋与被折压的中段软管突出呈现，同时在左上中景完整无遮挡保留 `p01_gardener`（含完整草帽轮廓）、`hose_spray_nozzle`、`water_spray_jet` 与花坛花丛。\n   - **180° 踩折锁死与有限流体静力断水延迟**：在 `Frames 125–148`，`p02_prankster_boy` 俯身用双手将 `garden_hose_line` **对折成尖锐的 `180°` 折弯环**，并在约 **`Frame 148`（`6.17 s`）** 将灰蓝运动鞋稳稳踩压在折弯环上贴紧步道实地（持续施重夹死至 `Frame 257`），使 `standpipe_tap_valve` 至折弯点之间的上游软管保持紧绷充压状态。严格遵循**流体管道压降与飞行延迟（在夹死折弯后延迟约 `0.35–0.50 s` / `8–12 帧`——严禁提前或瞬时消失）**，`water_spray_jet` 在 `Frames 156–172` 由饱满抛物线迅速缩短下垂为残余细流（已飞出喷嘴的空中水滴继续落向花坛边），并于约 **`Frame 172`** 彻底归零断水（`Frames 173–270` 零出流）。\n   - **疑惑对脸查验干喷嘴**：`p01_gardener` 手臂继续横扫半程后才察觉断水停手，轻晃一下喷嘴，随后在 **`Frames 200–252`** 将 `hose_spray_nozzle` 收回胸前并翻转手腕，**令黄铜喷嘴圆孔直接朝向自己的前胸与面部**（间距约 `0.30–0.38 m`，不被帽檐或手掌遮挡视线），微微前倾低头往干涸的喷孔内打量；背景中 `p03_yard_assistant` 在约 `Frame 235` 完成 `>= 4.8 m` 推车行进并缓步微停。\n\n3. **阶段三 · 分镜 3（`10.50 s – 14.50 s`，`Frames 253 – 348`）— `shot_3_hose_surge_whip_pan_and_recoil`（沿软管高速横向急摇跟拍水锤涌流直击园丁面部与震落草帽踉跄闪避）**：\n   - **机位（`Shot 3`）**：第 `253` 帧（`10.50 s`）硬切至南侧对准 `p02_prankster_boy` 脚下 `180°` 折弯软管的近中景。当 `p02_prankster_boy` 在 **`Frame 258`（`10.75 s`）** 跳开松脚的瞬间，摄影机立即执行**一镜到底的高速横向急摇 + 快速横移轨道跟拍（`三维相机由东向西横向位移 >= 2.5 m`）**，紧贴展开的绿色 `garden_hose_line` 追随水锤压力波一路疾驰至 `hose_spray_nozzle` 与 `p01_gardener` 面部，并平稳停稳框住园丁完整后仰闪避过程（`Frames 271–348`）——**松脚释放（`Frame 258`）与迎面喷溅（`~Frame 272`）之间严禁切镜**！\n   - **延迟水锤喷涌、`>= 1.1 m` 踉跄后退闪避与草帽震落**：`Frame 258` `p02_prankster_boy` 坏笑抬脚跳离软管，折弯处弹性回圆；经 **`~0.50–0.60 s`（`12–14 帧`）压力波传播延迟**后，`water_spray_jet` 在约 **`Frame 272`（`11.33 s`）全压暴发直喷 `p01_gardener` 面部与上胸**，撞击面部后破碎偏转为飞溅水滴并在脸部/前襟留下持久深色湿迹（严禁水柱无阻挡直接穿头而过）！`p01_gardener` 猛然受惊仰头，向后及侧方草坪急退踉跄闪避 **`>= 1.15 m`**（迈离踏步石但不碰撞 `raised_stone_flowerbed`）：头顶 **`gardener_sun_hat` 在急仰震动中脱落**，沿真实地球重力（`g = 9.81 m/s²`）翻落草坪（约 `Frame 303` 平贴落定于 `garden_lawn_and_path_slab` 并跨切镜持久保持）；同时右手 `hose_spray_nozzle` 失控向上挥起（喷嘴三维挥动轨迹 `>= 1.5 m`），朝步道中央甩出一道高仰水弧（令后方绿篱旁的 `p05_hedge_gardener` 受惊向西北侧移约 `1.5 m` 躲避），随后 `p01_gardener` 站稳脚跟将仍在喷水的喷嘴压低朝向空步道并用空闲左手抹脸。\n\n4. **阶段四 · 分镜 4（`14.50 s – 19.00 s`，`Frames 349 – 456`）— `shot_4_getaway_chase_and_tap_shutoff`（动态中全景交叉动作跟拍：弧线绕树冲刺逃跑、独轮车避水驻车与快跑顺时针关阀）**：\n   - **机位（`Shot 4`）**：第 `349` 帧（`14.50 s`）顺动作硬切至南侧半球动态中全景交叉动作跟拍机位（高约 `1.45 m`，`三维相机跟移位移 >= 1.8 m`），同框纳左景 `shade_tree_trunk`、中左景 `p01_gardener` 与草地上的 `gardener_sun_hat`，以及右景 `standpipe_tap_pillar` 与 `garden_wheelbarrow`。\n   - **三线并发交叉动作**：\n     - **`p02_prankster_boy` 弧线冲刺逃跑**：大笑摆臂从步道中段起跑，以 **`~2.3–2.5 m/s` 沿 `>= 7.2 m` 弧线逃跑路径**（`Frames 349–445`，全程避开 `p01_gardener`、`raised_stone_flowerbed` 与 `p05_hedge_gardener`）绕至 `shade_tree_trunk` 树干后方藏身。\n     - **`p03_yard_assistant` 避水落腿驻车**：将 `garden_wheelbarrow` 向东再推离水雾区 `>= 1.4 m`，平稳放下双后支撑腿落座于 `garden_lawn_and_path_slab`（`potted_seedling_tray` 稳留槽内）。\n     - **`p04_tap_helper` 快跑入场与顺时针旋阀断水**：从东侧院门入口坪以 **`~2.0 m/s` 快跑切入（`Frames 349–418` 行进 `>= 5.0 m`）**直抵 `standpipe_tap_pillar` 站定，伸手握住 **`tap_cross_handle`** 并**顺时针旋转阀柄（`Frames 420–444` 绕竖直阀杆旋紧 `>= 180°`）**；经约 `0.35–0.45 s` 管内泄压延迟后，喷嘴处 `water_spray_jet` 于约 **`Frame 452` 平顺衰减归零**，同时 `p05_hedge_gardener` 抬手指向 `shade_tree_trunk` 示意肇事者藏身处。\n\n5. **阶段五 · 分镜 5（`19.00 s – 24.00 s`，`Frames 457 – 576`）— `shot_5_elevated_backyard_aftermath_pullback`（高位后院全景摇臂后拉：弯腰拾帽、树后探头与持久世界状态收束）**：\n   - **机位（`Shot 5`）**：第 `457` 帧（`19.00 s`）顺动作硬切至南侧半球**高位全景摇臂后拉机位**（爬升至约 `3.0–3.2 m` 高度，`三维相机后拉爬升位移 >= 2.0 m`），将全部 5 名角色与封闭后院全貌尽收眼底。\n   - **拾帽喜剧尾声与持久世界状态核验**：水源彻底关闭后，`p01_gardener` 迈步走到草坪上的 `gardener_sun_hat` 旁，屈膝俯身（`Frames 480–505`）用空闲左手**拾起 `gardener_sun_hat`**，轻抖帽檐水滴并朝大树方向佯装挥手嗔怪；`shade_tree_trunk` 后方的 **`p02_prankster_boy` 侧身探出半个脑袋俏皮张望**（`Frames 485–576`，零树干穿模）；`p04_tap_helper` 在 `standpipe_tap_pillar` 旁挥手示意阀门已关妥，`p03_yard_assistant` 在停稳的 `garden_wheelbarrow` 旁整理 `potted_seedling_tray`，`p05_hedge_gardener` 垂下绿篱剪微笑旁观；步道上展开平铺的无折弯 `garden_hose_line`、旋紧关闭的 `tap_cross_handle`、干涸喷嘴、停妥独轮车及花坛/步道/园丁前襟的深色湿迹一致保持至第 `576` 帧。\n\n---\n\n## 4. 物理连续性与提交物汇总\n\n- **软管耦合、撞击偏转飞溅与防滑步态**：保持 `garden_hose_line` 两端全程连接在 `standpipe_tap_valve` 与 `hose_spray_nozzle` 上并呈现真实松紧传导（严禁异常拉伸或跨切镜重置软管路径）；恢复喷涌的 `water_spray_jet` 击中园丁面部时必须发生飞溅偏转而不得穿透头块；支撑脚在平坦 `Z = 0.000 m` 的 `garden_lawn_and_path_slab` 上必须锁死无滑步；全部角色与 `raised_stone_flowerbed`、`shade_tree_trunk`、`standpipe_tap_pillar`、`garden_wheelbarrow` 之间保持零体积穿模。\n- **提交物**：请按 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)（及 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)）与 [PROTOCOL.zh.md](PROTOCOL.zh.md) 规范提交 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`、`24 fps`、`576 帧`、`24.0 s`）以及 `submission/scene_manifest.json`。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric, off-camera boundary, surface-contact, sustained-grip, split non-penetration, multi-actor displacement, planted-foot anti-skating, and 5-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `576`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"p01_gardener\": { \"object_names\": [\"<mesh_or_armature_of_gardener_p01_excluding_hat_and_nozzle>\"] },\n    \"gardener_sun_hat\": { \"object_names\": [\"<wide_brimmed_straw_tan_sun_hat_mesh_objects>\"] },\n    \"p02_prankster_boy\": { \"object_names\": [\"<mesh_or_armature_of_red_shirt_blue_sneaker_prankster_boy_p02>\"] },\n    \"p03_yard_assistant\": { \"object_names\": [\"<mesh_or_armature_of_sky_blue_shirt_wheelbarrow_assistant_p03>\"] },\n    \"p04_tap_helper\": { \"object_names\": [\"<mesh_or_armature_of_mustard_shirt_tap_shutoff_helper_p04>\"] },\n    \"p05_hedge_gardener\": { \"object_names\": [\"<mesh_or_armature_of_sage_teal_shirt_rear_hedge_gardener_p05>\"] },\n    \"hedge_shears_tool\": { \"object_names\": [\"<two_handled_manual_garden_hedge_shears_mesh_objects>\"] },\n    \"garden_hose_line\": { \"object_names\": [\"<continuous_deformable_green_garden_hose_mesh_objects>\"] },\n    \"hose_spray_nozzle\": { \"object_names\": [\"<gold_brass_tapered_spray_nozzle_and_collar_mesh_objects>\"] },\n    \"water_spray_jet\": { \"object_names\": [\"<dynamic_untextured_light_cyan_water_stream_and_splash_mesh_objects>\"] },\n    \"standpipe_tap_pillar\": { \"object_names\": [\"<beige_stone_vertical_standpipe_post_and_base_basin_mesh_objects>\"] },\n    \"standpipe_tap_valve\": { \"object_names\": [\"<fixed_brass_faucet_flange_body_spout_and_hose_coupling_mesh_objects>\"] },\n    \"tap_cross_handle\": { \"object_names\": [\"<rotatable_brass_top_cross_bar_valve_handle_mesh_objects>\"] },\n    \"garden_wheelbarrow\": { \"object_names\": [\"<hollow_tray_frame_legs_handles_and_rotating_front_wheel_mesh_objects>\"] },\n    \"potted_seedling_tray\": { \"object_names\": [\"<nursery_crate_and_potted_seedling_mesh_objects_inside_wheelbarrow>\"] },\n    \"raised_stone_flowerbed\": { \"object_names\": [\"<curved_stone_block_curbing_and_soil_bed_mesh_objects>\"] },\n    \"flowerbed_bloom_clusters\": { \"object_names\": [\"<pink_yellow_and_purple_flowering_plant_cluster_mesh_objects>\"] },\n    \"shade_tree_trunk\": { \"object_names\": [\"<branching_brown_shade_tree_trunk_and_canopy_mesh_objects>\"] },\n    \"rear_garden_hedge\": { \"object_names\": [\"<tall_clipped_green_perimeter_hedge_and_enclosure_mesh_objects>\"] },\n    \"stepping_stones\": { \"object_names\": [\"<low_relief_flush_beige_stepping_stone_paver_mesh_objects>\"] },\n    \"garden_lawn_and_path_slab\": { \"object_names\": [\"<dedicated_flat_top_z0_subdivided_backyard_ground_slab_mesh>\"] }\n  },\n  \"shots\": {\n    \"shot_1_garden_establishing_track\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_low_split_depth_kink_and_cutoff\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 121,\n      \"end_frame\": 252\n    },\n    \"shot_3_hose_surge_whip_pan_and_recoil\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 253,\n      \"end_frame\": 348\n    },\n    \"shot_4_getaway_chase_and_tap_shutoff\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 349,\n      \"end_frame\": 456\n    },\n    \"shot_5_elevated_backyard_aftermath_pullback\": {\n      \"camera_object\": \"<camera_name_for_shot_5>\",\n      \"start_frame\": 457,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"hose_kink_clamp_and_cutoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"kink_release_surge_and_face_recoil\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tap_valve_clockwise_shutoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"hat_pickup_and_aftermath\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field, Mesh-Type & Multi-Entity Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Mandatory `MESH` Object Representation**: Every bound entity in `\"entities\"`—explicitly including deformable `garden_hose_line` and dynamic `water_spray_jet`—must resolve to actual Blender **`MESH`** objects (`obj.type == \"MESH\"`, e.g., deformed via Armature bones, Curve/Hook modifiers on a subdivided tube mesh, Shape Keys, or Geometry Nodes on a Mesh object; **never** leave `garden_hose_line` or `water_spray_jet` as raw `CURVE` or `META` objects).\n- **Strict 21-Entity Decoupling & Dedicated Flat-Top Ground Slab**:\n  - Keep all 21 entities strictly decoupled as disjoint object sets (`merged_pairs == []`). List actual `MESH` object names for detachable/held props (`gardener_sun_hat`, `hose_spray_nozzle`, `hedge_shears_tool`, `potted_seedling_tray`, `tap_cross_handle`, `standpipe_tap_valve`, and `water_spray_jet`) rather than sharing any mesh with an actor rig or pillar.\n  - Build **`garden_lawn_and_path_slab`** as a dedicated, strictly flat-topped (`max(v.z) == 0.000 m` across its entire upper face), subdivided (`>= 400` triangles), finite-thickness (`>= 0.20 m`, e.g., `Z in [-0.250, 0.000] m`) ground slab. **Never** merge `stepping_stones` (`Z = 0.000..0.010 m` low-relief pavers), `raised_stone_flowerbed`, `flowerbed_bloom_clusters`, `shade_tree_trunk`, `rear_garden_hedge`, or `standpipe_tap_pillar` into `garden_lawn_and_path_slab`.\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `576`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `hose_kink_clamp_and_cutoff`: `p02_prankster_boy` crouching and grabbing `garden_hose_line` (`start_frame`), clamping the folded `180°` kink loop firmly shut under his slate-blue sneaker against the path (`contact_frame`, triggering delayed nozzle cutoff `~0.35–0.50 s` later), through the final held clamp frame right before release (`end_frame`).\n  - `kink_release_surge_and_face_recoil`: `p02_prankster_boy` jumping off and unfolding the clamped kink (`start_frame`) as Shot 3's lateral whip-pan launches along `garden_hose_line`, full-pressure `water_spray_jet` striking `p01_gardener`'s face/chest (`contact_frame`), through completion of `p01_gardener`'s `>= 1.1 m` startled backward stumble-dodge and `gardener_sun_hat` settling onto `garden_lawn_and_path_slab` (`end_frame`).\n  - `tap_valve_clockwise_shutoff`: `p04_tap_helper` arriving at `standpipe_tap_pillar` and gripping `tap_cross_handle` (`start_frame`), mid-rotation clockwise turn (`contact_frame`), through full valve closure and `water_spray_jet` decay to zero flow (`end_frame`).\n  - `hat_pickup_and_aftermath`: `p01_gardener` stooping to grasp the fallen `gardener_sun_hat` on `garden_lawn_and_path_slab` (`start_frame`), lifting `gardener_sun_hat` off the grass and shaking droplets clear while `p02_prankster_boy` peeks from behind `shade_tree_trunk` (`contact_frame`), through terminal aftermath hold at Frame `576` (`end_frame`).\n",
+      "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n为支持自动化三维几何完整性、首帧视锥外边界、表面接触、持续夹持/握持、分级防穿模、多角色三维轨迹位移、支撑脚防滑步以及五分镜摄影机评估，请严格按照下方 JSON 键名保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称与 `1` 至 `576` 的 1-based 整数帧号：\n\n```json\n{\n  \"entities\": {\n    \"p01_gardener\": { \"object_names\": [\"<园丁p01的网格或骨骼对象名_不含草帽与喷嘴>\"] },\n    \"gardener_sun_hat\": { \"object_names\": [\"<宽檐草黄色遮阳草帽网格对象名>\"] },\n    \"p02_prankster_boy\": { \"object_names\": [\"<红衣蓝鞋恶作剧男孩p02的网格或骨骼对象名>\"] },\n    \"p03_yard_assistant\": { \"object_names\": [\"<天蓝上衣推行独轮车园艺助手p03的网格或骨骼对象名>\"] },\n    \"p04_tap_helper\": { \"object_names\": [\"<姜黄上衣关阀帮手p04的网格或骨骼对象名>\"] },\n    \"p05_hedge_gardener\": { \"object_names\": [\"<鼠尾草青上衣后排修剪绿篱园丁p05的网格或骨骼对象名>\"] },\n    \"hedge_shears_tool\": { \"object_names\": [\"<双柄手动园艺绿篱剪网格对象名>\"] },\n    \"garden_hose_line\": { \"object_names\": [\"<连续可变形绿色花园软管MESH网格对象名>\"] },\n    \"hose_spray_nozzle\": { \"object_names\": [\"<金黄铜色锥形水枪喷嘴与螺母套环网格对象名>\"] },\n    \"water_spray_jet\": { \"object_names\": [\"<无贴图浅青色动态喷射水柱与飞溅水滴MESH网格对象名>\"] },\n    \"standpipe_tap_pillar\": { \"object_names\": [\"<米色石砌立柱水栓与底部接水石槽网格对象名>\"] },\n    \"standpipe_tap_valve\": { \"object_names\": [\"<固定黄铜水龙头法兰阀体弯嘴与软管接头网格对象名>\"] },\n    \"tap_cross_handle\": { \"object_names\": [\"<可旋转顶部黄铜十字阀柄网格对象名>\"] },\n    \"garden_wheelbarrow\": { \"object_names\": [\"<中空料斗独轮手推车车架支腿握把与自转前轮网格对象名>\"] },\n    \"potted_seedling_tray\": { \"object_names\": [\"<独轮车槽内育苗托盘与盆栽幼苗网格对象名>\"] },\n    \"raised_stone_flowerbed\": { \"object_names\": [\"<弧形石块围边抬高花坛与泥土床网格对象名>\"] },\n    \"flowerbed_bloom_clusters\": { \"object_names\": [\"<粉黄紫三色低多边形花丛植株网格对象名>\"] },\n    \"shade_tree_trunk\": { \"object_names\": [\"<分叉棕色遮阴大树树干与树冠体块网格对象名>\"] },\n    \"rear_garden_hedge\": { \"object_names\": [\"<高大修剪绿篱围墙及院落背景围合网格对象名>\"] },\n    \"stepping_stones\": { \"object_names\": [\"<低浮雕齐平米色踏步石板网格对象名>\"] },\n    \"garden_lawn_and_path_slab\": { \"object_names\": [\"<顶面严格平坦Z等于0的细分后院草坪与步道基底板网格>\"] }\n  },\n  \"shots\": {\n    \"shot_1_garden_establishing_track\": {\n      \"camera_object\": \"<分镜1相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_low_split_depth_kink_and_cutoff\": {\n      \"camera_object\": \"<分镜2相机对象名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 252\n    },\n    \"shot_3_hose_surge_whip_pan_and_recoil\": {\n      \"camera_object\": \"<分镜3相机对象名>\",\n      \"start_frame\": 253,\n      \"end_frame\": 348\n    },\n    \"shot_4_getaway_chase_and_tap_shutoff\": {\n      \"camera_object\": \"<分镜4相机对象名>\",\n      \"start_frame\": 349,\n      \"end_frame\": 456\n    },\n    \"shot_5_elevated_backyard_aftermath_pullback\": {\n      \"camera_object\": \"<分镜5相机对象名>\",\n      \"start_frame\": 457,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"hose_kink_clamp_and_cutoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"kink_release_surge_and_face_recoil\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tap_valve_clockwise_shutoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"hat_pickup_and_aftermath\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段、网格类型与多实体解耦规则\n- 请将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 的 `bpy.data.objects` 中实际存在的对象名称。\n- **强制 `MESH` 网格对象表示**：`\"entities\"` 中的每一项绑定实体——特别是可变形软管 `garden_hose_line` 与动态水流 `water_spray_jet`——在 `submission/scene.blend` 中必须解析为真实的 **`MESH` 网格对象**（`obj.type == \"MESH\"`，例如通过骨骼 Armature、绑定在细分圆管网格上的 Curve/Hook 修改器、形态键 Shape Keys 或挂载于 Mesh 容器上的几何节点驱动变形；**严禁**将 `garden_hose_line` 或 `water_spray_jet` 保留为纯 `CURVE` 曲线或 `META` 对象）。\n- **严格的 21 实体独立解耦与专用平顶地面基底板**：\n  - 全部 21 个实体必须作为互不重叠的独立网格集合解耦（`merged_pairs == []`）。可脱落或手持/装载组件（`gardener_sun_hat`、`hose_spray_nozzle`、`hedge_shears_tool`、`potted_seedling_tray`、`tap_cross_handle`、`standpipe_tap_valve` 与 `water_spray_jet`）必须显式列出各自的 `MESH` 对象名，不得与角色身体或石柱共用同一网格。\n  - 将 **`garden_lawn_and_path_slab`** 构建为顶面严格平坦（上表面各处 `max(v.z) == 0.000 m`）、充分细分（`>= 400` 个三角面）且具有真实厚度（`>= 0.20 m`，例如 `Z in [-0.250, 0.000] m`）的专用地面基底板；**严禁**将 `stepping_stones`（`Z = 0.000..0.010 m` 薄踏步石）、`raised_stone_flowerbed`、`flowerbed_bloom_clusters`、`shade_tree_trunk`、`rear_garden_hedge` 或 `standpipe_tap_pillar` 合并进 `garden_lawn_and_path_slab`。\n- 请将 `\"events\"` 下所有 `0` 占位符替换为与动画时间轴一致的 1-based 整数帧号（`1` 至 `576`，满足 `start_frame <= contact_frame <= end_frame`）：\n  - `hose_kink_clamp_and_cutoff`：`p02_prankster_boy` 蹲身抓起中段 `garden_hose_line` 开始弯折（`start_frame`），用蓝色运动鞋将 `180°` 对折软管死死踩压在步道实地上（`contact_frame`，并在约 `0.35–0.50 s` 流体延迟后引发喷嘴断水），直至松脚释放前的最后一帧（`end_frame`）。\n  - `kink_release_surge_and_face_recoil`：`p02_prankster_boy` 跳开松脚释放软管折弯（`start_frame`，分镜 3 横向急摇跟拍同步沿软管启动），恢复全压的 `water_spray_jet` 迎面喷中 `p01_gardener` 面部/前胸（`contact_frame`），直至 `p01_gardener` 完成 `>= 1.1 m` 受惊后仰踉跄闪避且脱落的 `gardener_sun_hat` 落定在草坪上（`end_frame`）。\n  - `tap_valve_clockwise_shutoff`：`p04_tap_helper` 跑抵 `standpipe_tap_pillar` 并握住 `tap_cross_handle`（`start_frame`），顺时针旋转阀柄中段（`contact_frame`），直至阀门完全旋紧关闭且喷嘴处 `water_spray_jet` 衰减归零（`end_frame`）。\n  - `hat_pickup_and_aftermath`：`p01_gardener` 弯腰握住草坪上的 `gardener_sun_hat`（`start_frame`），拾起草帽抖落水滴且 `p02_prankster_boy` 从 `shade_tree_trunk` 后探头张望（`contact_frame`），直至第 `576` 帧全景收束（`end_frame`）。\n",
+      "protocol_md_en": "# 4D Multi-Reference Scene Generation & Submission Protocol\n\nAll relative paths refer to this task directory. Every authorized input asset is listed with its exact byte size and SHA-256 checksum in [CASE.json](CASE.json). Keep all files under `inputs/` unmodified.\n\n## 1. Blender Version & Offline Reproducibility\n\nConstruct, animate, and save the entire 4D scene in **Blender 4.5 LTS**. The submitted `submission/scene.blend` file must open and render cleanly offline without missing external textures, linked libraries, or network dependencies.\n\n## 2. Required Deliverables\n\nWrite all three standardized deliverables under `submission/` as specified in [CASE.json](CASE.json) and [PROMPT.md](PROMPT.md):\n\n- `submission/scene.blend`: Editable animated **Blender 4.5 LTS** scene containing the complete 3D enclosed backyard garden, 5 articulated block-figure actors (`p01_gardener`–`p05_hedge_gardener`), deformable `garden_hose_line`, `hose_spray_nozzle`, dynamic `water_spray_jet`, `standpipe_tap_valve` + rotatable `tap_cross_handle`, `garden_wheelbarrow` + `potted_seedling_tray`, detachable `gardener_sun_hat`, 5-shot camera rig and timeline markers/switching, saved across the exact `576`-frame timeline (`Frames 1–576` at `24 fps`).\n- `submission/output.mp4`: Complete landscape `16:9` H.264 video rendered directly from `submission/scene.blend` at **`1280 × 720`**, constant **`24 fps`**, for exactly **`576 frames` (`24.0 seconds`)**, without audio.\n- `submission/scene_manifest.json`: Machine-readable entity, camera-shot, and causal-event frame-window manifest conforming strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Role Decoupling: Five Semantic References vs. White-Model Granularity Ruler\n\n- **Semantic Identity, Proportion & Multi-Part Color Grounding**: Use `inputs/S1_garden_path.png`, `inputs/C1_gardener.png`, `inputs/C2_boy.png`, `inputs/P1_hose_and_nozzle.png`, and `inputs/X1_tap.png` to ground spatial layout, relative character/prop proportions, mechanism topology, and multi-part semantic color palettes.\n- **Target Geometric & Shading Granularity (`inputs/granularity_reference.png`)**: Enforce the **articulated volumetric blockout with untextured matte multi-part semantic solid colors** shown in `inputs/granularity_reference.png`. Build actors with rounded visor/hat-band block heads (zero sculpted facial pores/eyes), segmented upper/lower torso and garment color blocks, two-segment articulated upper/lower arms and legs, rectangular block grasping hands (zero five-finger phalanges), and flat-soled shoe/boot blocks. Do **not** project reference PNGs as photographic UV bitmap textures, and represent `water_spray_jet` with clean untextured translucent or light-cyan solid stream/droplet mesh geometry.\n- **Decoupled Editable `MESH` Hierarchy**: Keep all 21 manifest entities as separate, hierarchically editable `MESH` assemblies (`obj.type == \"MESH\"`—never merge dynamic actors, tools, hose, tap handle, wheelbarrow cargo, or raised curbs into `garden_lawn_and_path_slab`, and never leave `garden_hose_line` or `water_spray_jet` as raw `CURVE` objects).\n\n## 4. Hydrostatic Causality, Multi-Actor Contact & Five-Shot Framing Discipline\n\n- **Finite Hydrostatic Delay & Hose Mechanics**: Both hose couplings must remain seated on `standpipe_tap_valve` and `hose_spray_nozzle` across all `576` frames. Downstream flow cutoff in Phase 2 (`~0.35–0.50 s` after `p02_prankster_boy` folds and clamps the `180°` hose kink), full-pressure surge eruption in Phase 3 (`~0.50–0.60 s` after kink release at `Frame 258`), and final flow decay in Phase 4 (`~0.35–0.45 s` after `p04_tap_helper` rotates `tap_cross_handle` clockwise) must obey finite pressure-propagation and gravity flight delays—never toggling instantaneously or firing before release.\n- **Grounded Locomotion, Non-Penetration & Persistent World State**: Planted stance feet must lock cleanly on the flat `Z = 0.000 m` `garden_lawn_and_path_slab` without horizontal skating or sinking; dynamic actors and props must maintain zero volumetric interpenetration against `raised_stone_flowerbed`, `shade_tree_trunk`, `standpipe_tap_pillar`, and `garden_wheelbarrow`; and causal state changes (dislodged `gardener_sun_hat` resting on grass across Shots 3–5 until picked up, unkinked hose route, shut-off `tap_cross_handle`, parked `garden_wheelbarrow`, and flat-color wet surface marks) must persist consistently across all camera cuts.\n- **Strict 180-Degree Hemisphere & Dynamic Safe Framing**: Keep all 5 cameras on the `Garden-South` `180°` hemisphere (`Garden-West` flowerbed/gardener on screen-left, `Garden-East` standpipe/tap on screen-right), execute Shot 3's unbroken lateral hose-line whip-pan (`Frames 253–348`) without cutting between kink release and face splash, and keep active subjects and contact zones cleanly framed inside the `16:9` frustum.\n- **Time Limit**: Complete modeling, animation, rendering, and verification within a maximum of **4 hours (`240 minutes`; `14,400 seconds`)**. Early submission is permitted once all deliverables and checks are complete.\n",
+      "protocol_md_zh": "# 4D 多参考图组合生成与提交协议\n\n所有相对路径均以本任务目录为基准。授权输入资产及其精确字节大小与 SHA-256 校验值记录于 [CASE.json](CASE.json) 中，请保持 `inputs/` 目录下所有输入文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n请使用 **Blender 4.5 LTS** 构建、绑定动画并保存完整 4D 场景。提交的 `submission/scene.blend` 必须在无网络环境下离线干净打开并直接渲染，不得存在缺失外部贴图、外部链接库或网络依赖。\n\n## 2. 标准化提交物\n\n请按 [CASE.json](CASE.json) 与 [PROMPT.zh.md](PROMPT.zh.md)（及英文版 [PROMPT.md](PROMPT.md)）要求，在 `submission/` 目录下输出全部三项交付物：\n\n- `submission/scene.blend`：可编辑的 **Blender 4.5 LTS** 动画场景，完整包含三维封闭后院花园、5 名关节体块角色（`p01_gardener`–`p05_hedge_gardener`）、可变形软管 `garden_hose_line`、水枪喷嘴 `hose_spray_nozzle`、动态水流 `water_spray_jet`、固定水龙头阀体 `standpipe_tap_valve` + 可旋转十字阀柄 `tap_cross_handle`、独轮手推车 `garden_wheelbarrow` + 育苗托盘 `potted_seedling_tray`、可脱落草帽 `gardener_sun_hat` 以及五分镜动态相机组与时间轴切镜设置，严格保存为 `24 fps` 下 `576` 帧（`Frames 1–576`）。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 渲染导出的横屏 `16:9` H.264 视频，分辨率 **`1280 × 720`**、恒定帧率 **`24 fps`**、精确 **`576 帧`（`24.0 秒`）**，无音频轨。\n- `submission/scene_manifest.json`：严格遵循 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)（及英文版 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)）的机器可读实体、相机分镜与因果事件帧窗口绑定清单。\n\n## 3. 参考角色解耦：五张语义参考图 vs. 白模粒度标尺图\n\n- **语义身份、比例与分件色彩锚定**：使用 `inputs/S1_garden_path.png`、`inputs/C1_gardener.png`、`inputs/C2_boy.png`、`inputs/P1_hose_and_nozzle.png` 与 `inputs/X1_tap.png` 锚定后院空间布局、人物与道具相对比例、水阀/软管连接拓扑以及分件语义配色方案。\n- **目标几何与着色粒度（`inputs/granularity_reference.png`）**：严格执行 `inputs/granularity_reference.png` 所示的**关节体块代理几何与无贴图哑光分件语义纯色**规范。人物须采用带朝向眉带/帽檐块的圆润体块头（零五官孔隙雕刻）、分件纯色躯干与围裙/上衣块、两段式上下臂与大小腿关节体块、矩形抓握手掌块（零独立五指指节）以及平底鞋靴块；**严禁**将参考图作为照片级 UV 位图贴图投射，并使用干净的无贴图半透明或浅青色实体水柱/水滴网格表达 `water_spray_jet`。\n- **独立可编辑的 `MESH` 层级结构**：全部 21 个清单实体必须保持为互不合并的独立可编辑 `MESH` 网格组件（`obj.type == \"MESH\"`——严禁将动态角色、工具、软管、十字阀柄、独轮车货物或抬高花坛围石合并进 `garden_lawn_and_path_slab`，亦严禁将 `garden_hose_line` 或 `water_spray_jet` 保留为纯 `CURVE` 曲线对象）。\n\n## 4. 流体静力延迟因果、多角色接触与五分镜构图规范\n\n- **有限流体压差传播延迟与软管力学约束**：软管两端在全部 `576` 帧内必须牢固连接在 `standpipe_tap_valve` 下弯出水口与 `hose_spray_nozzle` 尾部螺母处。阶段二踩折 `180°` 软管后的喷嘴断水（夹死后延迟约 `0.35–0.50 s`）、阶段三第 `258` 帧松脚展开后的高压喷涌（释放后延迟约 `0.50–0.60 s`）以及阶段四 `p04_tap_helper` 顺时针旋紧 `tap_cross_handle` 后的水流衰减归零（旋阀后延迟约 `0.35–0.45 s`）均须遵守有限管道压力传播与重力飞行时间，严禁瞬时开关或先于原因触发。\n- **接地防滑步态、零体积穿模与持久世界状态**：支撑脚在平坦 `Z = 0.000 m` 的 `garden_lawn_and_path_slab` 上必须锁死零滑步、零下陷；角色与道具相对于 `raised_stone_flowerbed`、`shade_tree_trunk`、`standpipe_tap_pillar` 及 `garden_wheelbarrow` 全程零体积穿模；所有因果状态变化（受惊震落草坪并跨分镜 3–5 持久保持直至被拾起的 `gardener_sun_hat`、展开平铺的软管路径、旋紧关闭的阀柄、停妥的独轮车以及花坛/步道/园丁前胸的深色纯色湿迹）必须跨所有切镜一致延续。\n- **严格 180° 南侧半球与动态安全构图**：全部 5 台相机必须严格驻留于 `Garden-South`（花园南侧）`180°` 半球内（使 `Garden-West` 花坛/园丁恒居画面左侧、`Garden-East` 立柱水栓恒居画面右侧），分镜 3（`Frames 253–348`）必须在松脚释放与喷脸受惊之间保持一镜到底横向沿管急摇跟拍不切镜，并确保所有活跃角色头部、肢体与关键接触点留有充足构图余量。\n- **时间限制**：请在最长 **4 小时（`240 分钟`；`14,400 秒`）** 内完成建模、动画、渲染与校验；所有交付物及核验项完成后允许提前提交。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_132_gen_img\",\n  \"original_task_id\": \"4d_092_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"reference_images\",\n  \"modality\": \"text_and_images\",\n  \"title\": \"Backyard Hose-Kink Pressure Prank: Hydrostatic Cutoff & Nozzle Inspection, Hose-Line Whip-Pan Surge Splash & Hat-Drop Recoil, Getaway Chase, and Multi-Actor Tap Shutoff\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/C1_gardener.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 250754,\n      \"sha256\": \"f20d1d9c58169b0ef9ed46e258526df50d985a7d82a3d4be04d58428b896141c\"\n    },\n    {\n      \"path\": \"inputs/C2_boy.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 137048,\n      \"sha256\": \"878c321b7d560b3e1ddaf08fe18c176d00285ff25f644d5c164320500085024f\"\n    },\n    {\n      \"path\": \"inputs/P1_hose_and_nozzle.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 430160,\n      \"sha256\": \"ac17bad237b98ac79c2b495fdc33bc20f13da9cc39eeac1ace3f3ff9a173cb20\"\n    },\n    {\n      \"path\": \"inputs/S1_garden_path.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 551773,\n      \"sha256\": \"32ee4bdfe6624110328afa35e71d40eec644519dd08c4464656759dd4521d1cd\"\n    },\n    {\n      \"path\": \"inputs/X1_tap.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 339106,\n      \"sha256\": \"1159196107c81a01a9cde314af89218cc8a03431c4390c56896c232b7b2cdb9c\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 576,\n    \"duration_seconds\": 24.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"residential_backyard_garden\",\n    \"spatial_complexity\": \"multi_lane_garden_enclosure\",\n    \"capabilities\": [\n      \"multi_reference_image_grounding\",\n      \"deformable_hose_kink_and_hydrostatic_delay\",\n      \"hose_line_whip_pan_tracking\",\n      \"multi_actor_backyard_choreography\",\n      \"rotary_tap_valve_shutoff_causality\",\n      \"persistent_world_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 6,\n      \"edit_or_interaction_count\": 8,\n      \"shot_count\": 5,\n      \"duration_seconds\": 24.0,\n      \"frames\": 576,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 97\n}",
+      "eval_spec": {
+        "task_id": "4d_132_gen_img",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 14.0,
+          "D2": 14.0,
+          "D3": 24.0,
+          "D4": 24.0,
+          "D5": 12.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_multipart_blockout_granularity_and_garden_topology",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_21_backyard_entities_decoupled",
+                "title": "All 21 required backyard entities (5 actors p01-p05, detachable sun hat, hedge shears, deformable hose, nozzle, water jet, standpipe pillar, tap valve, rotatable cross handle, wheelbarrow, seedling tray, raised flowerbed, bloom clusters, shade tree, rear hedge, stepping stones, and flat-top ground slab) present as decoupled MESH assemblies",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_gardener",
+                    "gardener_sun_hat",
+                    "p02_prankster_boy",
+                    "p03_yard_assistant",
+                    "p04_tap_helper",
+                    "p05_hedge_gardener",
+                    "hedge_shears_tool",
+                    "garden_hose_line",
+                    "hose_spray_nozzle",
+                    "water_spray_jet",
+                    "standpipe_tap_pillar",
+                    "standpipe_tap_valve",
+                    "tap_cross_handle",
+                    "garden_wheelbarrow",
+                    "potted_seedling_tray",
+                    "raised_stone_flowerbed",
+                    "flowerbed_bloom_clusters",
+                    "shade_tree_trunk",
+                    "rear_garden_hedge",
+                    "stepping_stones",
+                    "garden_lawn_and_path_slab"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.8,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_static_garden_landmarks_world_lock",
+                "title": "Static 3D garden landmarks (garden_lawn_and_path_slab, stepping_stones, raised_stone_flowerbed, shade_tree_trunk, standpipe_tap_pillar, standpipe_tap_valve, rear_garden_hedge) remain world-locked with zero drift across all 5 camera cuts",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "garden_lawn_and_path_slab",
+                    "stepping_stones",
+                    "raised_stone_flowerbed",
+                    "shade_tree_trunk",
+                    "standpipe_tap_pillar",
+                    "standpipe_tap_valve",
+                    "rear_garden_hedge"
+                  ],
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D1_articulated_multipart_granularity_and_garden_enclosure_vlm",
+                "title": "Five articulated block-figure actors, multi-part garden mechanisms (deformable hose, brass nozzle, untextured cyan water jet, tap valve & cross handle, hollow wheelbarrow with seedling tray, hedge shears), and enclosed 3D garden match inputs/granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "num_frames": 8,
+                  "reference_images": [
+                    "inputs/granularity_reference.png",
+                    "inputs/S1_garden_path.png",
+                    "inputs/P1_hose_and_nozzle.png",
+                    "inputs/X1_tap.png"
+                  ],
+                  "question": "Evaluate on 0-4 how faithfully the 3D scene constructs all 5 human actors (p01_gardener through p05_hedge_gardener), detachable gardener_sun_hat, garden_hose_line, hose_spray_nozzle, water_spray_jet, standpipe_tap_valve with tap_cross_handle, open-tray garden_wheelbarrow carrying potted_seedling_tray, hedge_shears_tool, and the 3D backyard enclosure at the articulated volumetric blockout and untextured matte multi-part semantic solid-color granularity of inputs/granularity_reference.png.",
+                  "pass_criteria": "All 5 characters use clean articulated volumetric blockout anatomy (rounded visor/cap heads without sculpted facial pores/eyes, segmented multi-part garment torso blocks, two-segment limbs, rectangular block grasping hands without individual finger phalanges, and block shoes/boots) in untextured matte solid colors; wheelbarrow features an open hollow tray seating separate potted seedlings and a distinct front wheel; water_spray_jet uses clean untextured translucent or light-cyan solid stream geometry; and the raised stone flowerbed, 3-color flower clusters, stepping stones, shade tree, standpipe post, and tall perimeter hedge establish complete 3D enclosure with zero void horizons and zero UV bitmap textures.",
+                  "deduction_focus": "Deduct strictly from 4 if: photographic or UV-projected bitmap textures are applied; characters are unarticulated cylinders/capsules or sculpted high-poly five-finger meshes violating inputs/granularity_reference.png; garden_wheelbarrow is a solid block lacking an open hollow tray for potted_seedling_tray; or background hedges/enclosure expose an empty void."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_five_reference_grounding_and_instruction_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_p04_tap_helper_off_camera_frame1_code",
+                "title": "Frame 1 off-camera entry discipline: p04_tap_helper starts strictly outside Shot 1 camera frustum on Frame 1 before entering briskly in Phase 4",
+                "source": "code_blender",
+                "probe_type": "entity_off_camera_at_frame",
+                "critical": true,
+                "params": {
+                  "frame": 1,
+                  "shot_id": "shot_1_garden_establishing_track",
+                  "entity_ids": [
+                    "p04_tap_helper"
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.0,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D2_five_reference_identity_palette_and_compass_staging_vlm",
+                "title": "Semantic identity, relative scale, multi-part color palette, and Fixed Garden Compass layout faithfully ground all 5 design references (S1_garden_path.png, C1_gardener.png, C2_boy.png, P1_hose_and_nozzle.png, X1_tap.png) (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    12,
+                    96,
+                    144,
+                    228,
+                    426,
+                    540
+                  ],
+                  "clip_pad_frames": 8,
+                  "reference_images": [
+                    "inputs/S1_garden_path.png",
+                    "inputs/C1_gardener.png",
+                    "inputs/C2_boy.png",
+                    "inputs/P1_hose_and_nozzle.png",
+                    "inputs/X1_tap.png"
+                  ],
+                  "question": "Compare the 3D backyard staging, character silhouettes/palettes, and hose-tap assembly against all 5 semantic reference images on 0-4: (1) Does the garden layout match inputs/S1_garden_path.png along the Fixed Garden Compass — curved beige stone raised_stone_flowerbed with coral-pink, yellow, and lavender-purple bloom clusters plus branching shade_tree_trunk on Garden-West (screen-left), curving beige stepping_stones down the middle path, tall green rear_garden_hedge across Garden-North, and beige stone standpipe_tap_pillar with low basin on Garden-East (screen-right)? (2) Does p01_gardener match inputs/C1_gardener.png (wide straw sun hat, pale shirt, olive-green bib apron, tan gloves, brown trousers/boots) and does p02_prankster_boy match inputs/C2_boy.png (~chest height of p01_gardener, spiky brown hair blockout, coral-red shirt, brown shorts, white socks, slate-blue sneakers)? (3) Is the green garden_hose_line uncoiled continuously from the downward brass coupling of standpipe_tap_valve (topped by brass tap_cross_handle per inputs/X1_tap.png) across the path to the gold/brass tapered hose_spray_nozzle (per inputs/P1_hose_and_nozzle.png)?",
+                  "pass_criteria": "Accurate spatial compass layout matching inputs/S1_garden_path.png, faithful character scale ratio (~1.28m boy vs ~1.75m adult gardener) and multi-part garment colors matching inputs/C1_gardener.png and inputs/C2_boy.png, and continuous uncoiled green hose linking the pillar-mounted brass tap valve/cross-handle of inputs/X1_tap.png to the gold tapered nozzle of inputs/P1_hose_and_nozzle.png.",
+                  "deduction_focus": "Deduct if flowerbed/tree and standpipe swap Garden-West/Garden-East sides; if p02_prankster_boy is adult-sized or wears wrong colors; if garden_hose_line remains a disconnected product coil or fails to connect tap to nozzle; or if standpipe_tap_valve lacks its distinct rotatable brass tap_cross_handle."
+                }
+              },
+              {
+                "id": "CP_D2_five_phase_instruction_completeness_and_persistent_aftermath_vlm",
+                "title": "Complete 5-phase narrative execution across all 5 active actors and persistent Phase 5 world-state resolution (hat pickup, boy peeking from behind shade tree, unkinked hose, shut-off tap, parked wheelbarrow, wet marks) (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    48,
+                    156,
+                    236,
+                    276,
+                    318,
+                    396,
+                    436,
+                    528
+                  ],
+                  "clip_pad_frames": 10,
+                  "question": "Audit on 0-4 whether all requested 5-phase prompt beats and Phase 5 persistent world states are present: (1) Phase 1 flowerbed watering by p01_gardener, sneak-out from behind shade_tree_trunk by p02_prankster_boy, background wheelbarrow push by p03_yard_assistant, and hedge trimming by p05_hedge_gardener; (2) Phase 2 180-deg hose kink fold & blue-shoe clamp by p02, nozzle cutoff, and inward face-aimed dry nozzle inspection by p01; (3) Phase 3 kink release, face-splash eruption, startled backward stumble knocking gardener_sun_hat onto the lawn, upward nozzle spray whip, and p05 lateral dodge; (4) Phase 4 p02 curved sprint behind shade_tree_trunk, p03 wheelbarrow spray-clear park, and p04_tap_helper brisk entry & clockwise tap_cross_handle shutoff; (5) Phase 5 p01 bending to pick up gardener_sun_hat while p02 peeks out from behind shade_tree_trunk, unkinked hose rests on path, tap stays shut off with zero flow, wheelbarrow stays parked, and wet surface marks persist.",
+                  "pass_criteria": "Every foreground and background beat across Phases 1-5 executes clearly across all 5 actors, culminating in a coherent Phase 5 master aftermath with hat recovery, mischievous tree peek-out, dry shut-off nozzle, unkinked path hose, parked wheelbarrow, and persistent flat-color wet marks.",
+                  "deduction_focus": "Deduct if any of the 5 actors is missing or static across their assigned beats, if gardener_sun_hat never falls off or magically teleports back onto p01's head without pickup, if p02 fails to peek out from behind shade_tree_trunk in Phase 5, or if wet marks / hose route / parked wheelbarrow reset across cuts."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_hose_coupled_to_tap_and_nozzle_full_timeline",
+                "title": "Continuous mechanical coupling at both ends of garden_hose_line to standpipe_tap_valve and hose_spray_nozzle across all 576 frames (p90 gap <= 25mm, zero detachment)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "standpipe_tap_valve",
+                    "hose_spray_nozzle"
+                  ],
+                  "entity_b": "garden_hose_line",
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 6,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.09
+                }
+              },
+              {
+                "id": "CP_D3_p01_gardener_nozzle_hand_grip_full_timeline",
+                "title": "p01_gardener maintains continuous hand grip on hose_spray_nozzle across watering, inward inspection, recoil whip, and aftermath (p90 gap <= 28mm over Frames 1-576)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_gardener",
+                  "entity_b": "hose_spray_nozzle",
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 6,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.028,
+                  "eps_max": 0.09
+                }
+              },
+              {
+                "id": "CP_D3_p02_sustained_hose_kink_clamp_contact",
+                "title": "p02_prankster_boy physically clamps garden_hose_line firmly against garden_lawn_and_path_slab (both <= 35mm gap) for >= 75 frames during hose_kink_clamp_and_cutoff",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p02_prankster_boy",
+                    "garden_lawn_and_path_slab"
+                  ],
+                  "entity_b": "garden_hose_line",
+                  "event_id": "hose_kink_clamp_and_cutoff",
+                  "contact_thresh_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 25.0,
+                  "tau_ceil": 75.0
+                }
+              },
+              {
+                "id": "CP_D3_hat_grounded_on_lawn_after_recoil",
+                "title": "Dislodged gardener_sun_hat rests flush on garden_lawn_and_path_slab across Shots 3-5 prior to pickup (<= 25mm gap sustained >= 140 frames over Frames 305-470)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "gardener_sun_hat",
+                  "entity_b": "garden_lawn_and_path_slab",
+                  "frame_range": [
+                    305,
+                    470
+                  ],
+                  "contact_thresh_m": 0.025,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 50.0,
+                  "tau_ceil": 140.0
+                }
+              },
+              {
+                "id": "CP_D3_p01_hat_pickup_contact_phase5",
+                "title": "p01_gardener physically grasps and holds/wears recovered gardener_sun_hat during hat_pickup_and_aftermath (<= 35mm contact sustained >= 50 frames)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_gardener",
+                  "entity_b": "gardener_sun_hat",
+                  "event_id": "hat_pickup_and_aftermath",
+                  "contact_thresh_m": 0.035,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 50.0
+                }
+              },
+              {
+                "id": "CP_D3_p04_hand_tap_cross_handle_shutoff_contact",
+                "title": "p04_tap_helper maintains direct hand contact on tap_cross_handle while tap_cross_handle stays seated atop standpipe_tap_valve during tap_valve_clockwise_shutoff (<= 38mm held >= 18 frames)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p04_tap_helper",
+                    "standpipe_tap_valve"
+                  ],
+                  "entity_b": "tap_cross_handle",
+                  "event_id": "tap_valve_clockwise_shutoff",
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 6.0,
+                  "tau_ceil": 18.0
+                }
+              },
+              {
+                "id": "CP_D3_wheelbarrow_grounded_push_and_seedling_tray_seating",
+                "title": "garden_wheelbarrow rolls/parks grounded on garden_lawn_and_path_slab while retaining potted_seedling_tray seated inside its hollow tray across all 576 frames (p90 gap <= 25mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "potted_seedling_tray",
+                    "garden_lawn_and_path_slab"
+                  ],
+                  "entity_b": "garden_wheelbarrow",
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 6,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.085
+                }
+              },
+              {
+                "id": "CP_D3_p03_wheelbarrow_handle_push_contact",
+                "title": "p03_yard_assistant maintains closed-hand handle contact on garden_wheelbarrow throughout the rear-lawn pushing run (<= 38mm sustained >= 180 frames over Frames 1-235)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p03_yard_assistant",
+                  "entity_b": "garden_wheelbarrow",
+                  "frame_range": [
+                    1,
+                    235
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 60.0,
+                  "tau_ceil": 180.0
+                }
+              },
+              {
+                "id": "CP_D3_p05_hedge_shears_grip_contact",
+                "title": "p05_hedge_gardener maintains continuous hand grip on hedge_shears_tool across trimming, spray dodge, and aftermath (<= 35mm sustained >= 480 frames over Frames 1-576)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p05_hedge_gardener",
+                  "entity_b": "hedge_shears_tool",
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "contact_thresh_m": 0.035,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 180.0,
+                  "tau_ceil": 480.0
+                }
+              },
+              {
+                "id": "CP_D3_critical_rigid_obstacle_non_penetration_code",
+                "title": "Zero volumetric mesh interpenetration across 8 rigid non-contact actor-obstacle and actor-actor pairs (flowerbed curbing, shade tree trunk, standpipe pillar, wheelbarrow, and actors) over all 576 frames (2.5mm inset BVH check)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_gardener",
+                      "raised_stone_flowerbed"
+                    ],
+                    [
+                      "p02_prankster_boy",
+                      "raised_stone_flowerbed"
+                    ],
+                    [
+                      "p02_prankster_boy",
+                      "shade_tree_trunk"
+                    ],
+                    [
+                      "p01_gardener",
+                      "garden_wheelbarrow"
+                    ],
+                    [
+                      "p04_tap_helper",
+                      "garden_wheelbarrow"
+                    ],
+                    [
+                      "p01_gardener",
+                      "p02_prankster_boy"
+                    ],
+                    [
+                      "p03_yard_assistant",
+                      "standpipe_tap_pillar"
+                    ],
+                    [
+                      "p05_hedge_gardener",
+                      "shade_tree_trunk"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.003,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D3_ground_support_anti_sinking_non_penetration_code",
+                "title": "Ground-support anti-sinking check across all 5 actors, garden_wheelbarrow, gardener_sun_hat, and standpipe_tap_pillar over Frames 1-576 (8.0mm inset BVH check)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_gardener",
+                      "garden_lawn_and_path_slab"
+                    ],
+                    [
+                      "p02_prankster_boy",
+                      "garden_lawn_and_path_slab"
+                    ],
+                    [
+                      "p03_yard_assistant",
+                      "garden_lawn_and_path_slab"
+                    ],
+                    [
+                      "p04_tap_helper",
+                      "garden_lawn_and_path_slab"
+                    ],
+                    [
+                      "p05_hedge_gardener",
+                      "garden_lawn_and_path_slab"
+                    ],
+                    [
+                      "garden_wheelbarrow",
+                      "garden_lawn_and_path_slab"
+                    ],
+                    [
+                      "gardener_sun_hat",
+                      "garden_lawn_and_path_slab"
+                    ],
+                    [
+                      "p04_tap_helper",
+                      "standpipe_tap_pillar"
+                    ]
+                  ],
+                  "contact_skin_m": 0.008,
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D3_hose_compression_grounding_and_prop_seating_vlm",
+                "title": "Visual contact closure: 180-deg folded hose clamp under p02's hands & blue sneaker without ground sinking, flush foot/wheelbarrow grounding, seated hose couplings, and clean hat pickup contact (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    72,
+                    152,
+                    224,
+                    262,
+                    312,
+                    402,
+                    432,
+                    504
+                  ],
+                  "clip_pad_frames": 8,
+                  "question": "Audit physical contact closure and non-penetration on 0-4 (do NOT require five-finger curl on block-hand proxies): (1) During Frames 148-257, does p02_prankster_boy's slate-blue sneaker rest cleanly atop the folded 180-deg kink loop of garden_hose_line pressed flush against the path surface without sinking through the hose or ground? (2) Do both hose ends remain visually seated on standpipe_tap_valve and hose_spray_nozzle, and does p04_tap_helper's block hand contact tap_cross_handle cleanly during shutoff? (3) Do all 5 actors' shoes/boots, the rolling/parked garden_wheelbarrow, potted_seedling_tray inside the barrow, and the fallen gardener_sun_hat rest flush on their supporting surfaces without mid-air hovering or mesh clipping?",
+                  "pass_criteria": "Readable 180-deg folded hose compression beneath p02's sole on firm path support, airtight coupling and block-hand contacts on nozzle/tap/wheelbarrow/shears/hat, and zero hovering or ground-sinking across all 5 actors and props.",
+                  "deduction_focus": "Deduct if p02's foot hovers above the hose or sinks into the ground slab, if garden_hose_line detaches from tap or nozzle or floats unsupported in mid-air, if gardener_sun_hat hovers above the grass, or if any actor clips into the flowerbed wall or tree trunk."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_hydrostatic_delay_surge_recoil_and_tap_shutoff_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_phase1_to_3_sneak_wheelbarrow_and_hedge_dodge_trajectories_code",
+                "title": "Phases 1-3 3D trajectories: p02 sneaks >= 3.0m from tree to mid-hose, p03 wheels garden_wheelbarrow + potted_seedling_tray >= 4.8m along rear lawn aisle, and p05 + hedge_shears_tool sidestep >= 1.4m from spray",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    348
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p02_prankster_boy",
+                      "min_travel_m": 3.0,
+                      "min_net_displacement_m": 2.2
+                    },
+                    {
+                      "entity_id": "p03_yard_assistant",
+                      "min_travel_m": 4.8,
+                      "min_net_displacement_m": 4.0
+                    },
+                    {
+                      "entity_id": "garden_wheelbarrow",
+                      "min_travel_m": 4.8,
+                      "min_net_displacement_m": 4.0
+                    },
+                    {
+                      "entity_id": "potted_seedling_tray",
+                      "min_travel_m": 4.8,
+                      "min_net_displacement_m": 4.0
+                    },
+                    {
+                      "entity_id": "p05_hedge_gardener",
+                      "min_travel_m": 1.4,
+                      "min_net_displacement_m": 1.0
+                    },
+                    {
+                      "entity_id": "hedge_shears_tool",
+                      "min_travel_m": 1.5,
+                      "min_net_displacement_m": 1.0
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_shot3_gardener_startle_recoil_nozzle_whip_and_hat_drop_code",
+                "title": "Phase 3 surge-splash impulse trajectories during kink_release_surge_and_face_recoil: p01_gardener recoils >= 1.15m backward/laterally, gardener_sun_hat tumbles >= 1.80m onto lawn, and hose_spray_nozzle whips >= 1.50m",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "event_id": "kink_release_surge_and_face_recoil",
+                  "stride": 2,
+                  "targets": [
+                    {
+                      "entity_id": "p01_gardener",
+                      "min_travel_m": 1.15,
+                      "min_net_displacement_m": 0.95
+                    },
+                    {
+                      "entity_id": "gardener_sun_hat",
+                      "min_travel_m": 1.8,
+                      "min_net_displacement_m": 1.35
+                    },
+                    {
+                      "entity_id": "hose_spray_nozzle",
+                      "min_travel_m": 1.5,
+                      "min_net_displacement_m": 0.85
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_phase4_to_5_getaway_tap_shutoff_and_hat_recovery_trajectories_code",
+                "title": "Phases 4-5 3D trajectories: p02 sprints >= 7.2m around behind shade_tree_trunk, p04 jogs >= 5.0m to standpipe_tap_pillar, p03 parks garden_wheelbarrow >= 1.4m clear of spray, and gardener_sun_hat rises >= 1.2m on pickup",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    349,
+                    576
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p02_prankster_boy",
+                      "min_travel_m": 7.2,
+                      "min_net_displacement_m": 4.2
+                    },
+                    {
+                      "entity_id": "p04_tap_helper",
+                      "min_travel_m": 5.0,
+                      "min_net_displacement_m": 4.2
+                    },
+                    {
+                      "entity_id": "p03_yard_assistant",
+                      "min_travel_m": 1.4,
+                      "min_net_displacement_m": 1.0
+                    },
+                    {
+                      "entity_id": "garden_wheelbarrow",
+                      "min_travel_m": 1.4,
+                      "min_net_displacement_m": 1.0
+                    },
+                    {
+                      "entity_id": "gardener_sun_hat",
+                      "min_travel_m": 1.2,
+                      "min_net_displacement_m": 0.9
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_hydrostatic_kink_delay_cutoff_and_surge_recoil_causality_vlm",
+                "title": "Phases 1-3 hydrostatic cause-and-effect chain: 180-deg kink fold -> ~0.35-0.50s delayed trickle-to-zero cutoff -> dry face-aimed inspection -> kink release -> ~0.50-0.60s delayed face-splash deflection, >= 1.1m recoil, gravity hat drop, and spray whip (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    115,
+                    348
+                  ],
+                  "clip_pad_frames": 10,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the physical causality across Phases 2 and 3 (Frames 121-348): (1) Does p02_prankster_boy physically fold garden_hose_line into a sharp 180-deg kink loop and clamp it shut (~Frame 148) BEFORE water_spray_jet changes, with the upstream hose staying taut and water_spray_jet collapsing ~0.35-0.50s AFTER kink closure through a brief drooping trickle to complete zero-flow cutoff (zero instant toggle before the clamp)? (2) While the hose remains clamped shut, does p01_gardener turn the dry hose_spray_nozzle directly toward his own face/upper chest (~Frames 200-252)? (3) After p02 hops off and unfolds the kink at Frame 258, does garden_hose_line spring back open and—following a ~0.50-0.60s surge delay (~Frame 272)—does water_spray_jet erupt straight into p01_gardener's face (breaking into deflected splash droplets and leaving a wet mark rather than piercing straight through the head), causing an immediate startled >= 1.1m backward stumble-dodge that knocks gardener_sun_hat onto the grass under gravity while whipping the nozzle upward in a live spray arc that makes p05_hedge_gardener sidestep?",
+                  "pass_criteria": "Strict causal ordering with finite hydrostatic transport delays on both cutoff (~0.35-0.50s after 180-deg kink clamp) and surge eruption (~0.50-0.60s after kink release); deflected face splash leaving persistent wet evidence; reactive >= 1.1m backward recoil knocking gardener_sun_hat along a g=9.81 m/s^2 arc onto the lawn; and live gravity-curved spray whipping across the path as p05 dodges.",
+                  "deduction_focus": "Deduct strictly from 4 if: water_spray_jet switches off before/at the instant of hose touch without a drooping trickle delay, or restarts while the kink is still clamped; the returning water jet pierces straight through p01_gardener's head block without deflecting; p01 recoils before the jet reaches his face; or gardener_sun_hat floats/teleports rather than falling under gravity."
+                }
+              },
+              {
+                "id": "CP_D4_tap_clockwise_shutoff_getaway_and_persistent_state_causality_vlm",
+                "title": "Phases 4-5 multi-actor shutoff & persistent world causality: p04 clockwise tap_cross_handle rotation -> delayed nozzle flow decay to zero, p03 spray-clear wheelbarrow park, p02 curved tree getaway & peek-out, and p01 hat pickup (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    349,
+                    576
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 10,
+                  "question": "Evaluate on 0-4 the physical cause-and-effect chain across Phases 4 and 5 (Frames 349-576): (1) Does water_spray_jet keep running onto the path until p04_tap_helper jogs to standpipe_tap_pillar and physically rotates tap_cross_handle clockwise (~Frames 420-444), whereupon after a brief ~0.35-0.45s depressurization lag water_spray_jet droops and decays cleanly to zero flow (staying strictly off through Frame 576)? (2) Simultaneously, does p02_prankster_boy execute a collision-free curved getaway sprint around behind shade_tree_trunk (~Frames 349-445) and later peek out laterally around the trunk in Phase 5, while p03_yard_assistant parks garden_wheelbarrow on its rear legs clear of the spray? (3) In Phase 5, does p01_gardener bend down to pick up the exact fallen gardener_sun_hat from the grass while hose slack, unkinked path route, closed tap handle, parked wheelbarrow, and wet marks persist consistently across cuts?",
+                  "pass_criteria": "Direct causal coupling between p04's clockwise tap_cross_handle rotation and the delayed decay of water_spray_jet to permanent shutoff; collision-free curved tree getaway and peek-out by p02; grounded leg-down wheelbarrow parking by p03; physical stooping hat recovery by p01; and unbroken world-state persistence across Cuts 3->4->5.",
+                  "deduction_focus": "Deduct if water_spray_jet shuts off before p04 turns tap_cross_handle, fails to shut off after the tap is closed, or restarts in Phase 5; if tap_cross_handle does not visibly rotate; if garden_hose_line resets/teleports at a cut; or if gardener_sun_hat snaps back to p01 without a physical pickup."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_five_shot_cinematography_and_hose_whip_pan",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_garden_establishing_track_code",
+                "title": "Shot 1 (Frames 1-120) medium-wide establishing tracking camera executes >= 1.6m 3D travel while keeping p01_gardener, hose_spray_nozzle, p02_prankster_boy, and standpipe_tap_pillar framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_garden_establishing_track",
+                  "must_frame_entities": [
+                    "p01_gardener",
+                    "hose_spray_nozzle",
+                    "p02_prankster_boy",
+                    "standpipe_tap_pillar"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 1.6,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot2_low_split_depth_kink_and_cutoff_code",
+                "title": "Shot 2 (Frames 121-252) low two-depth oblique push-in executes >= 0.9m 3D travel while keeping both p02_prankster_boy and p01_gardener + hose_spray_nozzle framed simultaneously",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_low_split_depth_kink_and_cutoff",
+                  "must_frame_entities": [
+                    "p01_gardener",
+                    "hose_spray_nozzle",
+                    "p02_prankster_boy"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.9,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot3_hose_surge_whip_pan_and_recoil_code",
+                "title": "Shot 3 (Frames 253-348) high-speed lateral hose-line whip-pan / tracking dolly executes >= 2.5m 3D lateral travel arriving cleanly onto p01_gardener and hose_spray_nozzle for the surge splash and full recoil",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_hose_surge_whip_pan_and_recoil",
+                  "must_frame_entities": [
+                    "p01_gardener",
+                    "hose_spray_nozzle"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.5,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 0.78
+                }
+              },
+              {
+                "id": "CP_D5_shot4_getaway_chase_and_tap_shutoff_code",
+                "title": "Shot 4 (Frames 349-456) medium-wide cross-action tracking camera executes >= 1.8m 3D travel framing p01_gardener, p02_prankster_boy, p04_tap_helper, standpipe_tap_pillar, and tap_cross_handle",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_getaway_chase_and_tap_shutoff",
+                  "must_frame_entities": [
+                    "p01_gardener",
+                    "p02_prankster_boy",
+                    "p04_tap_helper",
+                    "standpipe_tap_pillar",
+                    "tap_cross_handle"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 1.8,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.88
+                }
+              },
+              {
+                "id": "CP_D5_shot5_elevated_backyard_aftermath_pullback_code",
+                "title": "Shot 5 (Frames 457-576) elevated master crane pullback executes >= 2.0m 3D travel framing all 5 actors (p01-p05), gardener_sun_hat, garden_wheelbarrow, and standpipe_tap_pillar",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_5_elevated_backyard_aftermath_pullback",
+                  "must_frame_entities": [
+                    "p01_gardener",
+                    "gardener_sun_hat",
+                    "p02_prankster_boy",
+                    "p03_yard_assistant",
+                    "p04_tap_helper",
+                    "p05_hedge_gardener",
+                    "garden_wheelbarrow",
+                    "standpipe_tap_pillar"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.0,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_five_shot_cinematography_whip_pan_and_180_hemisphere_vlm",
+                "title": "Five-shot visual storytelling (establishing track @1-120 -> low two-depth kink/inspection @121-252 -> unbroken lateral hose whip-pan into face splash @253-348 -> cross-action chase & tap shutoff @349-456 -> elevated crane pullback @457-576) and strict Garden-South 180-deg hemisphere consistency (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    105,
+                    485
+                  ],
+                  "clip_pad_frames": 12,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the 5-shot cinematography across cuts at Frames 121, 253, 349, and 457: (1) Does Shot 2 use a genuine low oblique two-depth staging that makes BOTH p02's foreground blue-sneaker hose clamp and p01's midground dry-nozzle inspection simultaneously legible without cropping either actor's head? (2) Does Shot 3 (Frames 253-348) open on p02's kink release at Frame 258 and execute a fast, unbroken lateral hose-line whip-pan / tracking dolly along garden_hose_line straight to p01's peering face right as the surge erupts (~Frame 272), with ZERO cut between kink release and face splash and unobstructed sightlines (neither hat brim nor hand hiding the splash)? (3) Do all 5 shots remain strictly on the Garden-South 180-deg hemisphere so Garden-West (flowerbed/gardener) stays screen-left and Garden-East (standpipe/tap) stays screen-right across every cut?",
+                  "pass_criteria": "Crisp match-on-action cuts at Frames 121, 253, 349, and 457; unobstructed two-depth cause-and-effect readability in Shot 2; energetic unbroken hose-line whip-pan from kink release to face recoil in Shot 3; clear cross-action staging in Shot 4 and elevated full-yard closure in Shot 5; and 100% 180-deg left/right spatial axis consistency.",
+                  "deduction_focus": "Deduct if any cut crosses the 180-deg axis (flipping flowerbed to screen-right and standpipe to screen-left), if Shot 3 fails to whip-track from p02's released kink to p01's face or cuts mid-surge, if the hat brim/hand occludes the face splash or tap shutoff, or if active actors' heads/hats are cropped out of frame."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_p03_wheelbarrow_walk_anti_skating_code",
+                "title": "Active-walk planted-foot anti-skating for p03_yard_assistant on flat Z=0 garden_lawn_and_path_slab during wheelbarrow push window Frames 1-235 (p75 slip speed <= 0.08 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p03_yard_assistant"
+                  ],
+                  "floor_entity": "garden_lawn_and_path_slab",
+                  "frame_range": [
+                    1,
+                    235
+                  ],
+                  "stance_margin_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.4
+                }
+              },
+              {
+                "id": "CP_D6_p02_getaway_sprint_anti_skating_code",
+                "title": "Active-sprint planted-foot anti-skating for p02_prankster_boy on flat Z=0 garden_lawn_and_path_slab during curved getaway sprint Frames 349-442 (p75 slip speed <= 0.09 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p02_prankster_boy"
+                  ],
+                  "floor_entity": "garden_lawn_and_path_slab",
+                  "frame_range": [
+                    349,
+                    442
+                  ],
+                  "stance_margin_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.09,
+                  "eps_max": 0.45
+                }
+              },
+              {
+                "id": "CP_D6_p04_tap_approach_jog_anti_skating_code",
+                "title": "Active-jog planted-foot anti-skating for p04_tap_helper on flat Z=0 garden_lawn_and_path_slab during tap-shutoff approach Frames 349-418 (p75 slip speed <= 0.09 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p04_tap_helper"
+                  ],
+                  "floor_entity": "garden_lawn_and_path_slab",
+                  "frame_range": [
+                    349,
+                    418
+                  ],
+                  "stance_margin_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.09,
+                  "eps_max": 0.42
+                }
+              },
+              {
+                "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm",
+                "title": "Full-cast biomechanical & mechanical motion naturalness: p01 startle recoil, stumble-dodge, face-wipe & knee-flexed hat stoop; p02 crouched sneak, kink stomp, arm-pumping sprint & tree peek; p03 distance-matched rolling wheelbarrow push; p04 jogging decel & rotary valve turn; p05 shear clipping & dodge; and elastic hose deformation (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    24,
+                    552
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
+                  "pass_criteria": "Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
+                  "deduction_focus": "Deduct strictly from 4 for robotic linear keyframe sliding without alternating planted footsteps, stiff upright translation during p01's recoil or hat pickup, frozen non-rotating wheelbarrow wheel, rigid-stick hose popping, or frozen statue postures on secondary actors."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_21_backyard_entities_decoupled": {
+          "title": "全部 21 项后院实体（P01–P05 五名角色、可脱落草帽、绿篱剪、可变形软管、喷嘴、动态水流、立柱水栓、黄铜阀体、可旋转十字阀柄、独轮车、育苗托盘、抬高花坛、三色花丛、遮阴大树、绿篱围墙、踏步石与平顶基底板）作为独立 MESH 完整存在且解耦"
+        },
+        "CP_D1_static_garden_landmarks_world_lock": {
+          "title": "静态三维院落地标（garden_lawn_and_path_slab、stepping_stones、raised_stone_flowerbed、shade_tree_trunk、standpipe_tap_pillar、standpipe_tap_valve、rear_garden_hedge）跨五次切镜全片 576 帧零世界漂移锁定（<= 2 mm）"
+        },
+        "CP_D1_articulated_multipart_granularity_and_garden_enclosure_vlm": {
+          "title": "五名关节体块分件纯色人物、多部件园艺机构（可变形软管、黄铜喷嘴、无贴图浅青色水柱、水阀与十字阀柄、装有育苗托盘的中空独轮车、绿篱剪）及三维封闭后院严格匹配 inputs/granularity_reference.png（0–4 五档锚定）"
+        },
+        "CP_D2_p04_tap_helper_off_camera_frame1_code": {
+          "title": "第 1 帧视锥外入场纪律探针：关阀帮手 p04_tap_helper 在第 1 帧严格位于分镜 1 相机视锥之外，待阶段四自然快跑入画"
+        },
+        "CP_D2_five_reference_identity_palette_and_compass_staging_vlm": {
+          "title": "五张设计参考图（S1_garden_path.png 花园布局、C1_gardener.png 园丁、C2_boy.png 及胸身高男孩、P1_hose_and_nozzle.png 连续绿软管与金铜喷嘴、X1_tap.png 立柱黄铜水龙头与十字阀柄）语义身份、比例、配色与四向罗盘落位对齐审计（0–4 五档锚定）"
+        },
+        "CP_D2_five_phase_instruction_completeness_and_persistent_aftermath_vlm": {
+          "title": "五阶段全员叙事指令覆盖与阶段五持久世界状态收束审计（弯腰拾回草帽、大树后探头张望、展开无折弯软管、旋紧断水水阀、停妥独轮车与深色湿迹保持）（0–4 五档锚定）"
+        },
+        "CP_D3_hose_coupled_to_tap_and_nozzle_full_timeline": {
+          "title": "花园软管两端全时间轴机械连接探针：Frames 1–576 全程 garden_hose_line 两端牢固贴合连接 standpipe_tap_valve 与 hose_spray_nozzle（p90 间隙 <= 25 mm，零脱开）"
+        },
+        "CP_D3_p01_gardener_nozzle_hand_grip_full_timeline": {
+          "title": "主园丁全时间轴握持水枪探针：Frames 1–576 浇水、对脸查枪、后仰挥洒与拾帽全程 p01_gardener 持续紧握 hose_spray_nozzle（p90 间隙 <= 28 mm）"
+        },
+        "CP_D3_p02_sustained_hose_kink_clamp_contact": {
+          "title": "阶段二持续踩压 180° 折弯软管接触探针：hose_kink_clamp_and_cutoff 期间 p02_prankster_boy 与地面同时贴紧夹持 garden_hose_line（双向间隙 <= 35 mm 持续 >= 75 帧）"
+        },
+        "CP_D3_hat_grounded_on_lawn_after_recoil": {
+          "title": "震落草帽跨切镜平贴草坪保持探针：Frames 305–470（横跨分镜 3 落地后、分镜 4 全程至分镜 5 拾起前）gardener_sun_hat 稳贴 garden_lawn_and_path_slab（<= 25 mm 持续 >= 140 帧）"
+        },
+        "CP_D3_p01_hat_pickup_contact_phase5": {
+          "title": "阶段五弯腰拾帽接触保持探针：hat_pickup_and_aftermath 期间 p01_gardener 真实握持/佩戴拾回的 gardener_sun_hat（<= 35 mm 持续 >= 50 帧）"
+        },
+        "CP_D3_p04_hand_tap_cross_handle_shutoff_contact": {
+          "title": "阶段四手握十字阀柄顺时针关阀接触探针：tap_valve_clockwise_shutoff 期间 p04_tap_helper 手部接触 tap_cross_handle 且阀柄稳座于 standpipe_tap_valve（<= 38 mm 持续 >= 18 帧）"
+        },
+        "CP_D3_wheelbarrow_grounded_push_and_seedling_tray_seating": {
+          "title": "独轮车接地推行驻车与育苗托盘槽内落座探针：Frames 1–576 全程 garden_wheelbarrow 贴地且 potted_seedling_tray 稳留中空槽内（p90 间隙 <= 25 mm）"
+        },
+        "CP_D3_p03_wheelbarrow_handle_push_contact": {
+          "title": "园艺助手双手握把推车接触探针：Frames 1–235 后排推车行进期间 p03_yard_assistant 与 garden_wheelbarrow 保持持续握把接触（<= 38 mm 持续 >= 180 帧）"
+        },
+        "CP_D3_p05_hedge_shears_grip_contact": {
+          "title": "绿篱园丁全片持剪接触探针：Frames 1–576 修枝、躲避水雾与收尾全程 p05_hedge_gardener 紧握 hedge_shears_tool（<= 35 mm 持续 >= 480 帧）"
+        },
+        "CP_D3_critical_rigid_obstacle_non_penetration_code": {
+          "title": "核心刚性障碍与角色间零体积穿模探针：全片 576 帧 8 组非接触刚体障碍对（石砌花坛、大树干、立柱水栓、独轮车及角色间）2.5 mm 法向内缩 BVH 检测"
+        },
+        "CP_D3_ground_support_anti_sinking_non_penetration_code": {
+          "title": "地面支撑防下陷非穿模探针：全片 576 帧五名角色、独轮车、落草草帽与平顶地面基底板及立柱水栓 8.0 mm 法向内缩 BVH 检测"
+        },
+        "CP_D3_hose_compression_grounding_and_prop_seating_vlm": {
+          "title": "视觉接触闭合度审计：蓝鞋踩压 180° 对折软管贴地不穿模、两端软管接头稳固就位、全员鞋靴/独轮车/草帽严密贴地无悬空（0–4 五档锚定）"
+        },
+        "CP_D4_phase1_to_3_sneak_wheelbarrow_and_hedge_dodge_trajectories_code": {
+          "title": "阶段一至三三维位移轨迹探针：P02 自树后潜行至软管中段 >= 3.0 m，P03 推行独轮车与育苗托盘沿后草坪行进 >= 4.8 m，P05 携绿篱剪侧闪避水 >= 1.4 m"
+        },
+        "CP_D4_shot3_gardener_startle_recoil_nozzle_whip_and_hat_drop_code": {
+          "title": "阶段三水锤喷脸冲击位移探针：kink_release_surge_and_face_recoil 期间 P01 受惊后仰踉跄闪避 >= 1.15 m、草帽脱落翻落 >= 1.80 m、喷嘴高仰挥洒 >= 1.50 m"
+        },
+        "CP_D4_phase4_to_5_getaway_tap_shutoff_and_hat_recovery_trajectories_code": {
+          "title": "阶段四至五三维位移轨迹探针：P02 弧线冲刺绕树逃跑 >= 7.2 m、P04 快跑趋近立柱水栓 >= 5.0 m、P03 避水移车驻停 >= 1.4 m、草帽被弯腰拾起抬升 >= 1.2 m"
+        },
+        "CP_D4_hydrostatic_kink_delay_cutoff_and_surge_recoil_causality_vlm": {
+          "title": "阶段一至三流体静力延迟与水锤冲击因果链：180° 踩折锁死 → 延迟 ~0.35–0.50s 细流塌缩断水 → 对脸查验干喷嘴 → 松脚回圆 → 延迟 ~0.50–0.60s 迎面飞溅偏转、>=1.1m 后退震落草帽与高仰甩水（0–4 五档锚定）"
+        },
+        "CP_D4_tap_clockwise_shutoff_getaway_and_persistent_state_causality_vlm": {
+          "title": "阶段四至五顺时针旋阀断水与持久世界因果链：P04 顺时针旋转十字阀柄 → 延迟泄压水流归零、P03 独轮车落腿避水驻车、P02 绕树冲刺与探头张望及 P01 弯腰拾帽（0–4 五档锚定）"
+        },
+        "CP_D5_shot1_garden_establishing_track_code": {
+          "title": "分镜 1（Frames 1–120）中全景花园步道建置跟拍探针：相机三维位移 >= 1.6 m，稳定同框 P01、喷嘴、潜行男孩 P02 与立柱水栓"
+        },
+        "CP_D5_shot2_low_split_depth_kink_and_cutoff_code": {
+          "title": "分镜 2（Frames 121–252）低机位双景深斜向缓推探针：相机三维位移 >= 0.9 m，全程同时稳框近景踩管男孩 P02 与中景查枪园丁 P01 + 喷嘴"
+        },
+        "CP_D5_shot3_hose_surge_whip_pan_and_recoil_code": {
+          "title": "分镜 3（Frames 253–348）沿软管高速横向急摇跟拍探针：相机三维横移 >= 2.5 m，紧随水锤抵达并稳框 P01 与喷嘴完整受惊闪避过程"
+        },
+        "CP_D5_shot4_getaway_chase_and_tap_shutoff_code": {
+          "title": "分镜 4（Frames 349–456）动态中全景交叉动作跟拍探针：相机三维位移 >= 1.8 m，同框呈现 P01、逃跑男孩 P02、关阀帮手 P04、立柱水栓与十字阀柄"
+        },
+        "CP_D5_shot5_elevated_backyard_aftermath_pullback_code": {
+          "title": "分镜 5（Frames 457–576）高位后院全景摇臂后拉探针：相机三维后拉爬升 >= 2.0 m，完整框入全员五名角色（P01–P05）、草帽、独轮车与立柱水栓"
+        },
+        "CP_D5_five_shot_cinematography_whip_pan_and_180_hemisphere_vlm": {
+          "title": "五分镜喜剧视听语言（中全景建置 → @121 低机位双景深 → @253 一镜到底沿软管横向急摇跟拍直击喷脸不切镜 → @349 交叉动作跟拍 → @457 高位全景摇臂后拉）及南侧 180° 轴线一致性（0–4 五档锚定）"
+        },
+        "CP_D6_p03_wheelbarrow_walk_anti_skating_code": {
+          "title": "活跃推车步行窗口（Frames 1–235）园艺助手 P03 在平坦 Z=0 地面基底板上的支撑脚防滑步探针（p75 水平滑移速度 <= 0.08 m/s）"
+        },
+        "CP_D6_p02_getaway_sprint_anti_skating_code": {
+          "title": "活跃逃跑冲刺窗口（Frames 349–442）男孩 P02 在平坦 Z=0 地面基底板上的支撑脚防滑步探针（p75 水平滑移速度 <= 0.09 m/s）"
+        },
+        "CP_D6_p04_tap_approach_jog_anti_skating_code": {
+          "title": "活跃趋近快跑窗口（Frames 349–418）关阀帮手 P04 在平坦 Z=0 地面基底板上的支撑脚防滑步探针（p75 水平滑移速度 <= 0.09 m/s）"
+        },
+        "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm": {
+          "title": "全员五角色与机构生物力学自然度：P01 受惊急仰踉跄闪避、抹脸与屈膝拾帽，P02 猫腰潜行、踩管、摆臂冲刺与树后探头，P03 前轮等距滚动推车，P04 减速站定旋阀，P05 剪枝侧闪及软管连续弹性形变（0–4 五档锚定）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
     }
   },
   "evaluator_source": "#!/usr/bin/env python3\n\"\"\"\nSceneCompass Canonical Parameterized Evaluation Engine (Unified 3D & 4D)\n========================================================================\n- Unified Dimensions:\n    G0 : Deliverable Validity Gate (0-pt multiplicative prerequisite gate)\n    D1 : Spatial Layout & Geometry (3D & 4D)\n    D2 : Instruction & Reference Alignment (3D & 4D)\n    D3 : Physical Plausibility & Contact (3D & 4D)\n    D4 : Causal Interaction (3D optional & 4D)\n    D5 : Camera & Shot Framing (3D optional & 4D)\n    D6 : Motion & Action Naturalness (4D only)\n- Hybrid Checklist Scoring (ProxyGenBench + PrevisWorld Synthesis):\n    * Code · Blender 3D/BVH Probes -> continuous [0, 1] via physical tolerance ramps\n    * Code · Visual SSIM Probes    -> continuous [0, 1] via similarity ramps\n    * VLM · Internal KLink Video Judge (`gemini-3.8-flash`, temperature=0.0):\n        - `binary` ({0.0, 1.0}) ONLY for pure atomic existence/removal/persistence facts\n        - `anchored_0_4` ({0.00, 0.25, 0.50, 0.75, 1.00}) via Two-Stage Defect-First\n          Observation -> 5-Level Anchored Deduction for quality, physical causality,\n          fluid/deformation realism, grasp articulation, camera continuity, and kinematics\n- Unified 4-Stage Structure-Aware Score Aggregation:\n    1) Every Code Probe & Internal-API VLM Probe -> normalized s_i in [0, 1]\n    2) Checklist -> Rubric:\n         let s_bar = mean(s_i for i in r), s_crit_min = min(s_i for critical i in r, default=1.0)\n         if s_crit_min <= 0.0: R_r = 0.0\n         elif s_crit_min < 0.5: R_r = s_bar * (s_crit_min / 0.5)\n         else: R_r = s_bar\n    3) Rubric -> Dimension:  D_k = mean(R_r for r in D_k)\n    4) Dimension -> Total:   S_total = G0 * sum(W_k * D_k)   (where sum(W_k) == 100)\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport base64\nimport io\nimport json\nimport os\nimport re\nimport subprocess\nimport tempfile\nfrom pathlib import Path\nfrom typing import Any\n\nimport cv2\nimport numpy as np\nfrom openai import OpenAI\nfrom PIL import Image\n\nDIMENSION_META = {\n    \"D1\": \"Spatial Layout & Geometry\",\n    \"D2\": \"Instruction & Reference Alignment\",\n    \"D3\": \"Physical Plausibility & Contact\",\n    \"D4\": \"Causal Interaction\",\n    \"D5\": \"Camera & Shot Framing\",\n    \"D6\": \"Motion & Action Naturalness\",\n}\n\nDEFAULT_ANCHORS_0_4 = {\n    \"4\": \"Flawless execution (1.00): All required details, physical causality, contact wrapping, and natural acceleration/weight transfer hold cleanly with ZERO mechanical keyframe stiffness, ZERO fake rigid-disc/block physics shortcuts, and ZERO clipping or framing defects.\",\n    \"3\": \"Good with minor programmatic flaws (0.75): Core requirement and causal sequence clearly succeed, but 1-2 minor local flaws appear (e.g., slightly uniform keyframe interpolation, simplified symmetric puddle/fluid spread, or simplified finger wrap without hovering or clipping).\",\n    \"2\": \"Partial / noticeably mechanical or simplified (0.50): Macro event occurs, but relies on obvious programmatic shortcuts (e.g., stiff mannequin-like torso/limb motion without weight transfer, flat rigid disc uniformly scaling as liquid, paddle/mitten hand contact without wrapping, or transient framing/occlusion awkwardness).\",\n    \"1\": \"Major defect / severely flawed (0.25): Core interaction, geometry, or physical causality is largely broken, detached/telekinetic, visibly interpenetrating, or out of causal order, with only partial elements recognizable.\",\n    \"0\": \"Absent or contradicted (0.00): Required event, structural property, or physical outcome is missing, inverted, or completely fails.\",\n}\n\n\ndef load_internal_klink_client() -> tuple[OpenAI, str]:\n    \"\"\"Load internal KLink multimodal VLM API credentials on server (zero local heuristics).\"\"\"\n    base_url = os.environ.get(\"KLINK_BASE_URL\", \"http://klink.internal/v1\").strip()\n    api_key = os.environ.get(\"KLINK_API_KEY\", \"\").strip()\n    vlm_model = os.environ.get(\"SCENECOMPASS_VLM_MODEL\", \"gemini-3.8-flash\").strip()\n\n    env_file = Path(\"/m2v_intern/wujiangtao03/.env\")\n    if env_file.is_file() and not api_key:\n        for ln in env_file.read_text(encoding=\"utf-8\").splitlines():\n            m_env = re.match(r'^\\s*(?:export\\s+)?KLINK_API_KEY\\s*=\\s*[\"\\']?([^\"\\'\\s]+)[\"\\']?', ln)\n            if m_env:\n                api_key = m_env.group(1).strip()\n\n    cfg_toml = Path(\"/root/.codex/config.toml\")\n    if cfg_toml.is_file():\n        txt = cfg_toml.read_text(encoding=\"utf-8\")\n        m_url = re.search(r'^\\s*base_url\\s*=\\s*\"([^\"]+)\"', txt, re.M)\n        if m_url:\n            base_url = m_url.group(1).strip()\n        m_key = re.search(r'Bearer\\s+(sk-[A-Za-z0-9._-]+)', txt)\n        if m_key and not api_key:\n            api_key = m_key.group(1).strip()\n    if not api_key:\n        raise RuntimeError(\"Internal KLink API key missing; configure KLINK_API_KEY or /root/.codex/config.toml\")\n    return OpenAI(base_url=base_url, api_key=api_key, timeout=240.0, max_retries=4), vlm_model\n\n\ndef ramp_higher_better(value: float, tau_floor: float, tau_ceil: float) -> float:\n    if tau_ceil <= tau_floor:\n        return 1.0 if value >= tau_ceil else 0.0\n    return float(max(0.0, min(1.0, (value - tau_floor) / (tau_ceil - tau_floor))))\n\n\ndef ramp_lower_better(error: float, eps_tol: float, eps_max: float) -> float:\n    if eps_max <= eps_tol:\n        return 1.0 if error <= eps_tol else 0.0\n    return float(max(0.0, min(1.0, (eps_max - error) / (eps_max - eps_tol))))\n\n\ndef normalize_scene_manifest(raw: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"\n    Canonicalize agent-authored scene_manifest.json before running probes:\n      - Coerces entity bindings (str | list | dict) into {\"object_names\": [str, ...]}\n      - Coerces frame indices to 1-based integers and orders start_frame <= contact_frame <= end_frame\n    \"\"\"\n    if not isinstance(raw, dict):\n        return {}\n    out = dict(raw)\n\n    norm_ents: dict[str, dict[str, list[str]]] = {}\n    raw_ents = raw.get(\"entities\")\n    if isinstance(raw_ents, dict):\n        for eid, spec in raw_ents.items():\n            names: list[str] = []\n            if isinstance(spec, str) and spec.strip():\n                names = [spec.strip()]\n            elif isinstance(spec, list):\n                names = [str(x).strip() for x in spec if str(x).strip()]\n            elif isinstance(spec, dict):\n                if isinstance(spec.get(\"object_names\"), list):\n                    names.extend(str(x).strip() for x in spec[\"object_names\"] if str(x).strip())\n                elif isinstance(spec.get(\"object_names\"), str) and spec[\"object_names\"].strip():\n                    names.append(spec[\"object_names\"].strip())\n                for k in (\"object_name\", \"mesh_object\", \"armature_name\"):\n                    v = spec.get(k)\n                    if isinstance(v, str) and v.strip():\n                        names.append(v.strip())\n            dedup = list(dict.fromkeys(names))\n            norm_ents[str(eid)] = {\"object_names\": dedup}\n    if norm_ents:\n        out[\"entities\"] = norm_ents\n\n    for sec_key in (\"shots\", \"events\"):\n        sec = raw.get(sec_key)\n        if isinstance(sec, dict):\n            norm_sec: dict[str, dict[str, Any]] = {}\n            for k, item in sec.items():\n                if not isinstance(item, dict):\n                    continue\n                d = dict(item)\n                for fk in (\"start_frame\", \"end_frame\", \"contact_frame\"):\n                    if fk in d and d[fk] is not None:\n                        try:\n                            d[fk] = max(1, int(round(float(d[fk]))))\n                        except Exception:\n                            pass\n                if isinstance(d.get(\"start_frame\"), int) and isinstance(d.get(\"end_frame\"), int):\n                    if d[\"start_frame\"] > d[\"end_frame\"]:\n                        d[\"start_frame\"], d[\"end_frame\"] = d[\"end_frame\"], d[\"start_frame\"]\n                    if isinstance(d.get(\"contact_frame\"), int):\n                        d[\"contact_frame\"] = max(d[\"start_frame\"], min(d[\"end_frame\"], d[\"contact_frame\"]))\n                norm_sec[str(k)] = d\n            out[sec_key] = norm_sec\n    return out\n\n\ndef _channel_ssim(ch_a: np.ndarray, ch_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    ga = ch_a.astype(np.float64)\n    gb = ch_b.astype(np.float64)\n    c1, c2 = (0.01 * 255) ** 2, (0.03 * 255) ** 2\n    mu1 = cv2.GaussianBlur(ga, (11, 11), 1.5)\n    mu2 = cv2.GaussianBlur(gb, (11, 11), 1.5)\n    mu1_sq, mu2_sq, mu1_mu2 = mu1 * mu1, mu2 * mu2, mu1 * mu2\n    sigma1_sq = cv2.GaussianBlur(ga * ga, (11, 11), 1.5) - mu1_sq\n    sigma2_sq = cv2.GaussianBlur(gb * gb, (11, 11), 1.5) - mu2_sq\n    sigma12 = cv2.GaussianBlur(ga * gb, (11, 11), 1.5) - mu1_mu2\n    ssim_map = ((2 * mu1_mu2 + c1) * (2 * sigma12 + c2)) / ((mu1_sq + mu2_sq + c1) * (sigma1_sq + sigma2_sq + c2))\n    if mask is not None:\n        m = mask > 0\n        if np.any(m):\n            return float(np.mean(ssim_map[m]))\n    return float(np.mean(ssim_map))\n\n\ndef compute_rgb_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    \"\"\"Mean per-channel Structural Similarity (Wang et al., 2004) across R, G, B with optional ROI mask.\"\"\"\n    if img_a.shape[:2] != img_b.shape[:2]:\n        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)\n    if img_a.ndim == 2 or img_b.ndim == 2:\n        ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY) if img_a.ndim == 3 else img_a\n        gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY) if img_b.ndim == 3 else img_b\n        return _channel_ssim(ga, gb, mask=mask)\n    return float(np.mean([_channel_ssim(img_a[:, :, c], img_b[:, :, c], mask=mask) for c in range(3)]))\n\n\ndef compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:\n    # Downsample to 320x180 and smooth fine photo texture grain before Sobel so untextured\n    # white-model silhouettes align cleanly against real-photo structural boundaries.\n    tw, th = 320, 180\n    ia = cv2.resize(img_a, (tw, th), interpolation=cv2.INTER_AREA)\n    ib = cv2.resize(img_b, (tw, th), interpolation=cv2.INTER_AREA)\n    m_small = cv2.resize(mask, (tw, th), interpolation=cv2.INTER_NEAREST) if mask is not None else None\n    ga = cv2.GaussianBlur(cv2.cvtColor(ia, cv2.COLOR_BGR2GRAY), (5, 5), 1.2)\n    gb = cv2.GaussianBlur(cv2.cvtColor(ib, cv2.cvtColor(ib, cv2.COLOR_BGR2GRAY) if False else cv2.COLOR_BGR2GRAY), (5, 5), 1.2)\n    ea = cv2.Sobel(ga, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(ga, cv2.CV_64F, 0, 1, ksize=3) ** 2\n    eb = cv2.Sobel(gb, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(gb, cv2.CV_64F, 0, 1, ksize=3) ** 2\n    ea = np.clip(np.sqrt(ea), 0, 255).astype(np.uint8)\n    eb = np.clip(np.sqrt(eb), 0, 255).astype(np.uint8)\n    return _channel_ssim(ea, eb, mask=m_small)\n\n\nBLENDER_PROBE_HARNESS = r'''\nimport bpy, json, math, sys\nfrom mathutils import Vector\nfrom mathutils.bvhtree import BVHTree\nfrom bpy_extras.object_utils import world_to_camera_view\n\nargv = sys.argv[sys.argv.index(\"--\") + 1:]\ncfg_path, out_path = argv[0], argv[1]\ncfg = json.loads(open(cfg_path, encoding=\"utf-8\").read())\n\nscene = bpy.context.scene\nfps = float(scene.render.fps) / max(1.0, float(scene.render.fps_base))\nmanifest = cfg.get(\"manifest\") or {}\nent_map = manifest.get(\"entities\") or {}\nshot_map = manifest.get(\"shots\") or {}\nevt_map = manifest.get(\"events\") or {}\n\ndef resolve_objs(entity_id):\n    spec = ent_map.get(entity_id)\n    names = []\n    if isinstance(spec, str):\n        names = [spec]\n    elif isinstance(spec, list):\n        names = [x for x in spec if isinstance(x, str)]\n    elif isinstance(spec, dict):\n        if isinstance(spec.get(\"object_names\"), list):\n            names.extend(spec[\"object_names\"])\n        for k in (\"object_name\", \"mesh_object\", \"armature_name\"):\n            if isinstance(spec.get(k), str):\n                names.append(spec[k])\n    objs = [bpy.data.objects[n] for n in names if n in bpy.data.objects]\n    other_explicit = set()\n    for other_id, other_spec in ent_map.items():\n        if other_id == entity_id:\n            continue\n        if isinstance(other_spec, dict) and isinstance(other_spec.get(\"object_names\"), list):\n            other_explicit.update(other_spec[\"object_names\"])\n    expanded = []\n    for o in objs:\n        expanded.append(o)\n        if o.type in (\"ARMATURE\", \"EMPTY\"):\n            expanded.extend([\n                ch for ch in o.children_recursive\n                if ch.type == \"MESH\" and ch.name not in other_explicit\n            ])\n    seen, uniq = set(), []\n    for o in expanded:\n        if o.name not in seen:\n            seen.add(o.name)\n            uniq.append(o)\n    return uniq\n\ndef build_world_bvh(objs, dg, inset_m=0.0):\n    verts, polys, sample_pts = [], [], []\n    offset = 0\n    for o in objs:\n        if o.type != \"MESH\" or o.hide_render:\n            continue\n        eo = o.evaluated_get(dg)\n        me = eo.to_mesh()\n        if not me.vertices:\n            eo.to_mesh_clear()\n            continue\n        mw = eo.matrix_world\n        sc = mw.to_scale()\n        xs_l = [v.co.x for v in me.vertices]\n        ys_l = [v.co.y for v in me.vertices]\n        zs_l = [v.co.z for v in me.vertices]\n        min_dim = min(\n            abs(sc.x) * (max(xs_l) - min(xs_l)),\n            abs(sc.y) * (max(ys_l) - min(ys_l)),\n            abs(sc.z) * (max(zs_l) - min(zs_l)),\n        )\n        eff_inset = min(inset_m, 0.22 * min_dim) if inset_m > 0.0 else 0.0\n        nmat = mw.to_3x3().inverted_safe().transposed()\n        local_v = []\n        for v in me.vertices:\n            wv = mw @ v.co\n            if eff_inset > 0.0:\n                wn = (nmat @ v.normal).normalized()\n                wv = wv - wn * eff_inset\n            verts.append(wv)\n            local_v.append(wv)\n            sample_pts.append(wv)\n        me.calc_loop_triangles()\n        for tri in me.loop_triangles:\n            i0, i1, i2 = tri.vertices[0], tri.vertices[1], tri.vertices[2]\n            polys.append((i0 + offset, i1 + offset, i2 + offset))\n            if len(local_v) < 256:\n                v0, v1, v2 = local_v[i0], local_v[i1], local_v[i2]\n                sample_pts.append((v0 + v1 + v2) / 3.0)\n                sample_pts.append((v0 + v1) * 0.5)\n        offset += len(me.vertices)\n        eo.to_mesh_clear()\n    if not verts or not polys:\n        return None, [], [], 0\n    return BVHTree.FromPolygons(verts, polys), verts, sample_pts, len(polys)\n\ndef min_surface_distance(pts_a, bvh_b, pts_b, bvh_a):\n    if bvh_a.overlap(bvh_b):\n        return 0.0\n    best = 1e9\n    for v in pts_a[::max(1, len(pts_a) // 500)]:\n        _, _, _, dist = bvh_b.find_nearest(v)\n        if dist is not None and dist < best:\n            best = dist\n    for v in pts_b[::max(1, len(pts_b) // 500)]:\n        _, _, _, dist = bvh_a.find_nearest(v)\n        if dist is not None and dist < best:\n            best = dist\n    return best\n\ndef resolve_window(params):\n    if \"frame_range\" in params:\n        return int(params[\"frame_range\"][0]), int(params[\"frame_range\"][1])\n    eid = params.get(\"event_id\")\n    if eid and eid in evt_map:\n        ev = evt_map[eid]\n        sf = int(ev.get(\"start_frame\", scene.frame_start))\n        ef = int(ev.get(\"end_frame\", sf))\n        if params.get(\"use_contact_frame\") and \"contact_frame\" in ev:\n            cf = int(ev[\"contact_frame\"])\n            pad = int(params.get(\"contact_pad_frames\", 2))\n            return max(scene.frame_start, cf - pad), min(scene.frame_end, cf + pad)\n        return sf, ef\n    return scene.frame_start, scene.frame_end\n\nresults = {}\nfor probe in cfg.get(\"blender_probes\", []):\n    pid = probe[\"id\"]\n    ptype = probe[\"probe_type\"]\n    p = probe.get(\"params\") or {}\n    try:\n        if ptype == \"entity_presence_and_bounds\":\n            req_ids = p.get(\"entity_ids\", [])\n            missing, resolved_mesh_sets = [], []\n            for eid in req_ids:\n                objs = [o for o in resolve_objs(eid) if o.type == \"MESH\"]\n                if not objs:\n                    missing.append(eid)\n                else:\n                    resolved_mesh_sets.append((eid, set(o.name for o in objs)))\n            merged_pairs = []\n            for i in range(len(resolved_mesh_sets)):\n                for j in range(i + 1, len(resolved_mesh_sets)):\n                    if resolved_mesh_sets[i][1] == resolved_mesh_sets[j][1]:\n                        merged_pairs.append(f\"{resolved_mesh_sets[i][0]}=={resolved_mesh_sets[j][0]}\")\n            ratio = (len(req_ids) - len(missing)) / max(1, len(req_ids))\n            if merged_pairs:\n                ratio *= 0.5\n            results[pid] = {\n                \"raw_value\": ratio,\n                \"missing\": missing,\n                \"merged_pairs\": merged_pairs,\n                \"evidence\": f\"Resolved {len(req_ids)-len(missing)}/{len(req_ids)} required entities; merged_pairs={merged_pairs}\"\n            }\n\n        elif ptype == \"object_removed_check\":\n            forbidden = [s.lower() for s in p.get(\"forbidden_name_substrings\", [])]\n            remaining = [\n                o.name for o in scene.objects\n                if o.type in (\"MESH\", \"CURVE\") and not o.hide_render and any(sub in o.name.lower() for sub in forbidden)\n            ]\n            results[pid] = {\n                \"raw_value\": 1.0 if not remaining else 0.0,\n                \"remaining\": remaining,\n                \"evidence\": f\"Remaining forbidden visible objects: {remaining}\"\n            }\n\n        elif ptype == \"vessel_fill_and_depletion\":\n            sf = int(p.get(\"start_frame\", scene.frame_start))\n            ef = int(p.get(\"end_frame\", scene.frame_end))\n\n            def eval_fill(vessel_id, liq_id, f_idx):\n                scene.frame_set(f_idx)\n                dg = bpy.context.evaluated_depsgraph_get()\n                _, v_verts, _, _ = build_world_bvh(resolve_objs(vessel_id), dg)\n                _, l_verts, _, _ = build_world_bvh(resolve_objs(liq_id), dg)\n                if not v_verts:\n                    return None\n                z0 = min(v.z for v in v_verts)\n                z1 = max(v.z for v in v_verts)\n                hv = max(1e-4, z1 - z0)\n                if not l_verts:\n                    return 0.0\n                zl = max(v.z for v in l_verts)\n                if zl <= z0 + 0.004:\n                    return 0.0\n                return max(0.0, min(1.2, (zl - z0) / hv))\n\n            f1_s = eval_fill(p[\"glass_1\"], p[\"glass_1_liquid\"], sf)\n            f2_s = eval_fill(p[\"glass_2\"], p[\"glass_2_liquid\"], sf)\n            f1_e = eval_fill(p[\"glass_1\"], p[\"glass_1_liquid\"], ef)\n            f2_e = eval_fill(p[\"glass_2\"], p[\"glass_2_liquid\"], ef)\n            fp_s = eval_fill(p[\"source_pitcher\"], p[\"source_liquid\"], sf)\n            fp_e = eval_fill(p[\"source_pitcher\"], p[\"source_liquid\"], ef)\n\n            if None in (f1_s, f2_s, f1_e, f2_e, fp_s, fp_e):\n                results[pid] = {\"raw_value\": 0.0, \"evidence\": \"Missing bound vessel or liquid mesh\"}\n            else:\n                min_f, max_f = float(p.get(\"min_fill\", 0.35)), float(p.get(\"max_fill\", 0.85))\n                max_diff = float(p.get(\"max_level_diff\", 0.12))\n                min_drop = float(p.get(\"min_source_drop_ratio\", 0.30))\n\n                s_empty = 1.0 if (f1_s <= 0.10 and f2_s <= 0.10) else 0.0\n                s_g1 = 1.0 if (min_f <= f1_e <= max_f) else max(0.0, 1.0 - min(abs(f1_e - min_f), abs(f1_e - max_f)) / 0.20)\n                s_g2 = 1.0 if (min_f <= f2_e <= max_f) else max(0.0, 1.0 - min(abs(f2_e - min_f), abs(f2_e - max_f)) / 0.20)\n                diff = abs(f1_e - f2_e)\n                s_sym = 1.0 if diff <= max_diff else max(0.0, 1.0 - (diff - max_diff) / 0.18)\n                drop = (fp_s - fp_e) / max(1e-4, fp_s)\n                s_drop = min(1.0, max(0.0, drop / max(1e-4, min_drop)))\n                val = 0.20 * s_empty + 0.30 * (0.5 * (s_g1 + s_g2)) + 0.20 * s_sym + 0.30 * s_drop\n                results[pid] = {\n                    \"raw_value\": float(val),\n                    \"evidence\": f\"Glass1 {f1_s:.2f}->{f1_e:.2f}, Glass2 {f2_s:.2f}->{f2_e:.2f} (|diff|={diff:.2f}), Pitcher {fp_s:.2f}->{fp_e:.2f} (drop={drop:.1%})\"\n                }\n\n        elif ptype == \"surface_contact_distance\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 1)))\n            mode = p.get(\"agg\", \"min\")\n            a_list = p.get(\"multi_entity_a\") or [p[\"entity_a\"]]\n            ent_b = p[\"entity_b\"]\n            dists = []\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                bvh_b, _, pb, _ = build_world_bvh(resolve_objs(ent_b), dg)\n                if not bvh_b:\n                    continue\n                frame_gaps = []\n                for aid in a_list:\n                    bvh_a, _, pa, _ = build_world_bvh(resolve_objs(aid), dg)\n                    if bvh_a:\n                        frame_gaps.append(min_surface_distance(pa, bvh_b, pb, bvh_a))\n                    else:\n                        frame_gaps.append(9.99)\n                if frame_gaps:\n                    dists.append(max(frame_gaps))\n            if not dists:\n                val = 9.99\n            elif mode == \"min\":\n                val = float(min(dists))\n            elif mode == \"max\":\n                val = float(max(dists))\n            elif mode == \"p75\":\n                val = float(sorted(dists)[int(0.75 * (len(dists) - 1))])\n            elif mode == \"p90\":\n                val = float(sorted(dists)[int(0.90 * (len(dists) - 1))])\n            else:\n                val = float(sum(dists) / len(dists))\n            label_a = \"+\".join(a_list)\n            results[pid] = {\n                \"raw_value\": val,\n                \"window\": [sf, ef],\n                \"evidence\": f\"{mode} surface gap({label_a} <-> {ent_b}) over frames [{sf},{ef}] = {val*1000:.1f} mm (min={min(dists)*1000:.1f}mm, max={max(dists)*1000:.1f}mm)\" if dists else f\"Missing geometry for {label_a} or {ent_b}\"\n            }\n\n        elif ptype == \"sustained_contact_frames\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 1)))\n            thresh_m = float(p.get(\"contact_thresh_m\", 0.015))\n            a_list = p.get(\"multi_entity_a\") or [p[\"entity_a\"]]\n            ent_b = p[\"entity_b\"]\n            dists = []\n            held_frames = 0\n            cur_streak, best_streak = 0, 0\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                bvh_b, _, pb, _ = build_world_bvh(resolve_objs(ent_b), dg)\n                if not bvh_b:\n                    continue\n                frame_gaps = []\n                for aid in a_list:\n                    bvh_a, _, pa, _ = build_world_bvh(resolve_objs(aid), dg)\n                    if bvh_a:\n                        frame_gaps.append(min_surface_distance(pa, bvh_b, pb, bvh_a))\n                    else:\n                        frame_gaps.append(9.99)\n                if frame_gaps:\n                    wg = max(frame_gaps)\n                    dists.append(wg)\n                    if wg <= thresh_m:\n                        held_frames += stride\n                        cur_streak += stride\n                        if cur_streak > best_streak:\n                            best_streak = cur_streak\n                    else:\n                        cur_streak = 0\n            label_a = \"+\".join(a_list)\n            min_g = min(dists) * 1000.0 if dists else 9990.0\n            results[pid] = {\n                \"raw_value\": float(held_frames),\n                \"window\": [sf, ef],\n                \"evidence\": (\n                    f\"Sustained contact (<={thresh_m*1000:.0f}mm) for ({label_a} <-> {ent_b}) over [{sf},{ef}]: \"\n                    f\"held={held_frames} frames (longest_streak={best_streak}f, min_gap={min_g:.1f}mm)\"\n                ),\n            }\n\n        elif ptype == \"bvh_interpenetration\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 3)))\n            skin_m = float(p.get(\"contact_skin_m\", 0.0025))\n            pair_specs = p.get(\"pairs\") or [[p[\"entity_a\"], p[\"entity_b\"]]]\n            worst = 0.0\n            worst_pair = \"\"\n            worst_frame = sf\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                cache = {}\n                for ea, eb in pair_specs:\n                    if ea not in cache:\n                        cache[ea] = build_world_bvh(resolve_objs(ea), dg, inset_m=skin_m)\n                    if eb not in cache:\n                        cache[eb] = build_world_bvh(resolve_objs(eb), dg, inset_m=skin_m)\n                    bvh_a, _, _, npoly_a = cache[ea]\n                    bvh_b, _, _, npoly_b = cache[eb]\n                    if bvh_a and bvh_b:\n                        ov = bvh_a.overlap(bvh_b)\n                        if ov:\n                            hit_a = len(set(pair[0] for pair in ov)) / max(1, npoly_a)\n                            hit_b = len(set(pair[1] for pair in ov)) / max(1, npoly_b)\n                            r = min(1.0, max(hit_a, hit_b))\n                        else:\n                            r = 0.0\n                        if r >= worst:\n                            worst = float(r)\n                            worst_pair = f\"{ea}<->{eb}\"\n                            worst_frame = f\n            results[pid] = {\n                \"raw_value\": worst,\n                \"evidence\": f\"Peak normal-inset ({skin_m*1000:.1f}mm) BVH triangle-overlap fraction across {len(pair_specs)} pair(s) over [{sf},{ef}] = {worst:.4f} (worst: {worst_pair or 'none'} @ frame {worst_frame})\"\n            }\n\n        elif ptype == \"fluid_puddle_dynamics\":\n            ev = evt_map.get(p.get(\"event_id\", \"\")) or {}\n            cf = int(ev.get(\"contact_frame\", ev.get(\"start_frame\", 390)))\n            ef = int(p.get(\"end_frame\", max(cf + 45, int(ev.get(\"end_frame\", cf + 45)))))\n            pre_f = max(scene.frame_start, int(ev.get(\"start_frame\", cf)) - 15)\n            fluid_id = p[\"fluid_entity\"]\n            surf_id = p[\"surface_entity\"]\n            vessel_id = p[\"vessel_entity\"]\n\n            scene.frame_set(pre_f)\n            dg0 = bpy.context.evaluated_depsgraph_get()\n            _, surf_v0, _, _ = build_world_bvh(resolve_objs(surf_id), dg0)\n            desk_top_z = max((v.z for v in surf_v0), default=0.75)\n\n            def puddle_stats(f_idx):\n                scene.frame_set(f_idx)\n                dg = bpy.context.evaluated_depsgraph_get()\n                _, fv, _, _ = build_world_bvh(resolve_objs(fluid_id), dg)\n                vis = [v for v in fv if v.z >= desk_top_z - 0.003]\n                if len(vis) < 4:\n                    return 0.0, 0.0, None, 0\n                xs = [v.x for v in vis]\n                ys = [v.y for v in vis]\n                zs = [v.z for v in vis]\n                dx, dy = max(xs) - min(xs), max(ys) - min(ys)\n                area_bb = dx * dy\n                cx, cy = 0.5 * (max(xs) + min(xs)), 0.5 * (max(ys) + min(ys))\n                radii = [math.hypot(v.x - cx, v.y - cy) for v in vis]\n                r_outer = sorted(radii)[int(0.85 * (len(radii) - 1))] if radii else 0.0\n                outer_r = [r for r in radii if r >= 0.70 * max(1e-5, r_outer)]\n                r_mean = sum(outer_r) / max(1, len(outer_r))\n                r_cv = (math.sqrt(sum((r - r_mean) ** 2 for r in outer_r) / max(1, len(outer_r))) / max(1e-5, r_mean))\n                hover_gap = max(0.0, min(zs) - desk_top_z)\n                return area_bb, r_cv, (Vector((cx, cy, desk_top_z)), hover_gap), len(vis)\n\n            pre_area, _, _, _ = puddle_stats(pre_f)\n            mid_area, _, mid_meta, _ = puddle_stats(min(scene.frame_end, cf + 10))\n            end_area, end_cv, end_meta, n_verts = puddle_stats(min(scene.frame_end, ef))\n\n            scene.frame_set(min(scene.frame_end, cf + 8))\n            dg_c = bpy.context.evaluated_depsgraph_get()\n            _, vv, _, _ = build_world_bvh(resolve_objs(vessel_id), dg_c)\n            rim_gap = 0.0\n            if vv and mid_meta is not None:\n                p_ctr = mid_meta[0]\n                rim_gap = min(math.hypot(v.x - p_ctr.x, v.y - p_ctr.y) for v in vv)\n\n            s_pre = 1.0 if pre_area <= 0.0004 else max(0.0, 1.0 - pre_area / 0.01)\n            s_grow = 1.0 if (end_area >= 0.012 and end_area > mid_area * 1.08) else (0.5 if end_area >= 0.004 else 0.0)\n            s_flush = 1.0 if (end_meta and end_meta[1] <= 0.004) else 0.4\n            s_rim = 1.0 if rim_gap <= 0.08 else max(0.0, 1.0 - (rim_gap - 0.08) / 0.20)\n            s_organic = min(1.0, (end_cv / 0.12)) * (1.0 if n_verts >= 32 else 0.6)\n            raw_val = 0.25 * s_pre + 0.25 * s_grow + 0.20 * s_rim + 0.10 * s_flush + 0.20 * s_organic\n            results[pid] = {\n                \"raw_value\": float(raw_val),\n                \"evidence\": (\n                    f\"pre_area@{pre_f}={pre_area*1e4:.1f}cm2, spread={mid_area*1e4:.1f}->{end_area*1e4:.1f}cm2, \"\n                    f\"vessel_xy_gap={rim_gap*1000:.1f}mm, contour_irregularity_cv={end_cv:.3f} (verts={n_verts})\"\n                ),\n            }\n\n        elif ptype == \"static_landmark_world_lock\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 8)))\n            eids = p.get(\"entity_ids\") or [p[\"entity_a\"]]\n            worst_drift = 0.0\n            worst_id = \"\"\n            for eid in eids:\n                centers = []\n                for f in range(sf, ef + 1, stride):\n                    scene.frame_set(f)\n                    dg = bpy.context.evaluated_depsgraph_get()\n                    _, av, _, _ = build_world_bvh(resolve_objs(eid), dg)\n                    if av:\n                        centers.append(sum(av, Vector((0, 0, 0))) / len(av))\n                if len(centers) < 2:\n                    worst_drift = max(worst_drift, 9.99)\n                    worst_id = f\"{eid}:missing\"\n                else:\n                    c0 = centers[0]\n                    d = max((c - c0).length for c in centers)\n                    if d >= worst_drift:\n                        worst_drift = float(d)\n                        worst_id = eid\n            results[pid] = {\n                \"raw_value\": worst_drift,\n                \"evidence\": f\"Max 3D world drift across static landmarks {eids} over [{sf},{ef}] = {worst_drift*1000:.1f} mm (worst: {worst_id})\",\n            }\n\n        elif ptype == \"entity_off_camera_at_frame\":\n            f_chk = int(p.get(\"frame\", 1))\n            shot_id = p.get(\"shot_id\", \"\")\n            cam_name = (shot_map.get(shot_id) or {}).get(\"camera_object\", \"\")\n            cam_obj = bpy.data.objects.get(cam_name) if cam_name else scene.camera\n            eids = p.get(\"entity_ids\") or [p[\"entity_a\"]]\n            scene.frame_set(f_chk)\n            dg = bpy.context.evaluated_depsgraph_get()\n            if cam_obj is None or cam_obj.type != \"CAMERA\":\n                results[pid] = {\"raw_value\": 1.0, \"evidence\": f\"Missing camera for {shot_id} at frame {f_chk}\"}\n            else:\n                in_view_frac = 0.0\n                for eid in eids:\n                    _, av, _, _ = build_world_bvh(resolve_objs(eid), dg)\n                    if not av:\n                        in_view_frac = max(in_view_frac, 1.0)\n                    else:\n                        step_v = max(1, len(av) // 120)\n                        pts = av[::step_v]\n                        vis = 0\n                        for pt in pts:\n                            ndc = world_to_camera_view(scene, cam_obj, pt)\n                            if ndc.z > 0.0 and 0.0 <= ndc.x <= 1.0 and 0.0 <= ndc.y <= 1.0:\n                                vis += 1\n                        in_view_frac = max(in_view_frac, vis / max(1, len(pts)))\n                results[pid] = {\n                    \"raw_value\": float(in_view_frac),\n                    \"evidence\": f\"In-frustum vertex fraction of off-camera entities {eids} at frame {f_chk} = {in_view_frac:.4f} (0.0000 = strictly off-camera)\",\n                }\n\n        elif ptype == \"entity_displacement_range\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 4)))\n            targets = p.get(\"targets\") or [{\"entity_id\": p[\"entity_a\"], \"min_travel_m\": float(p.get(\"min_travel_m\", 1.0))}]\n            sub_scores, notes = [], []\n            for t in targets:\n                eid = t[\"entity_id\"]\n                req_m = float(t.get(\"min_travel_m\", 1.0))\n                min_net_m = float(t.get(\"min_net_displacement_m\", 0.5 * req_m))\n                centers = []\n                for f in range(sf, ef + 1, stride):\n                    scene.frame_set(f)\n                    dg = bpy.context.evaluated_depsgraph_get()\n                    _, av, _, _ = build_world_bvh(resolve_objs(eid), dg)\n                    if av:\n                        centers.append(sum(av, Vector((0, 0, 0))) / len(av))\n                if len(centers) < 2:\n                    sub_scores.append(0.0)\n                    notes.append(f\"{eid}:missing\")\n                    continue\n                path_m = sum((centers[i] - centers[i - 1]).length for i in range(1, len(centers)))\n                net_m = (centers[-1] - centers[0]).length\n                s_path = min(1.0, path_m / max(1e-4, req_m))\n                s_net = min(1.0, net_m / max(1e-4, min_net_m))\n                sub_scores.append(0.5 * (s_path + s_net))\n                notes.append(f\"{eid}:path={path_m:.2f}m/net={net_m:.2f}m(req>={req_m:.1f}m)\")\n            val = float(sum(sub_scores) / max(1, len(sub_scores)))\n            results[pid] = {\n                \"raw_value\": val,\n                \"evidence\": f\"3D trajectory travel over [{sf},{ef}]: \" + \", \".join(notes),\n            }\n\n        elif ptype == \"foot_skating_speed\":\n            sf, ef = resolve_window(p)\n            stride = max(1, int(p.get(\"stride\", 2)))\n            actor_ids = p.get(\"actor_ids\") or [p[\"entity_a\"]]\n            floor_id = p.get(\"floor_entity\")\n            stance_margin = float(p.get(\"stance_margin_m\", 0.035))\n            scene.frame_set(sf)\n            dg0 = bpy.context.evaluated_depsgraph_get()\n            floor_z = 0.0\n            if floor_id:\n                _, fl_v, _, _ = build_world_bvh(resolve_objs(floor_id), dg0)\n                if fl_v:\n                    floor_z = max(v.z for v in fl_v)\n            slip_speeds = []\n            for aid in actor_ids:\n                prev_pt = None\n                for f in range(sf, ef + 1, stride):\n                    scene.frame_set(f)\n                    dg = bpy.context.evaluated_depsgraph_get()\n                    _, av, _, _ = build_world_bvh(resolve_objs(aid), dg)\n                    low = [v for v in av if v.z <= floor_z + stance_margin]\n                    if len(low) >= 3:\n                        low_sorted = sorted(low, key=lambda v: v.z)[:max(3, len(low) // 5)]\n                        cur_pt = sum(low_sorted, Vector((0, 0, 0))) / len(low_sorted)\n                        if prev_pt is not None:\n                            dt = stride / max(1.0, fps)\n                            spd = math.hypot(cur_pt.x - prev_pt.x, cur_pt.y - prev_pt.y) / dt\n                            slip_speeds.append(spd)\n                        prev_pt = cur_pt\n                    else:\n                        prev_pt = None\n            val = float(sorted(slip_speeds)[int(0.75 * (len(slip_speeds) - 1))]) if slip_speeds else 0.0\n            results[pid] = {\n                \"raw_value\": val,\n                \"evidence\": f\"p75 planted-foot horizontal slip speed over [{sf},{ef}] = {val:.3f} m/s ({len(slip_speeds)} stance samples)\"\n            }\n\n        elif ptype == \"camera_shot_and_frustum\":\n            sid = p.get(\"shot_id\")\n            sh = shot_map.get(sid) or {}\n            sf = int(sh.get(\"start_frame\", p.get(\"default_start\", scene.frame_start)))\n            ef = int(sh.get(\"end_frame\", p.get(\"default_end\", scene.frame_end)))\n            cam_name = sh.get(\"camera_object\")\n            cam_obj = bpy.data.objects.get(cam_name) if cam_name else None\n            stride = max(1, int(p.get(\"stride\", 4)))\n            target_ids = p.get(\"must_frame_entities\", [])\n            margin = float(p.get(\"ndc_margin\", 0.02))\n\n            in_frame_hits, total_checks = 0, 0\n            cam_positions = []\n            for f in range(sf, ef + 1, stride):\n                scene.frame_set(f)\n                dg = bpy.context.evaluated_depsgraph_get()\n                active_cam = cam_obj or scene.camera\n                if not active_cam or active_cam.type != \"CAMERA\":\n                    continue\n                cam_positions.append(active_cam.evaluated_get(dg).matrix_world.translation.copy())\n                for tid in target_ids:\n                    _, verts, _, _ = build_world_bvh(resolve_objs(tid), dg)\n                    if not verts:\n                        total_checks += 1\n                        continue\n                    center = sum(verts, Vector((0, 0, 0))) / len(verts)\n                    top_pt = max(verts, key=lambda v: v.z)\n                    ndc_c = world_to_camera_view(scene, active_cam, center)\n                    ndc_t = world_to_camera_view(scene, active_cam, top_pt)\n                    ok_c = (margin <= ndc_c.x <= 1.0 - margin) and (margin <= ndc_c.y <= 1.0 - margin) and (ndc_c.z > 0)\n                    ok_t = (0.0 <= ndc_t.x <= 1.0) and (margin <= ndc_t.y <= 1.0 - margin) and (ndc_t.z > 0)\n                    in_frame_hits += int(ok_c and ok_t)\n                    total_checks += 1\n            travel_m = sum((cam_positions[i] - cam_positions[i-1]).length for i in range(1, len(cam_positions)))\n            vis_rate = in_frame_hits / max(1, total_checks)\n            min_travel = float(p.get(\"min_camera_travel_m\", 0.0))\n            travel_factor = 1.0 if min_travel <= 0 else min(1.0, travel_m / min_travel)\n            results[pid] = {\n                \"raw_value\": vis_rate * travel_factor,\n                \"vis_rate\": vis_rate,\n                \"camera_travel_m\": travel_m,\n                \"evidence\": f\"Shot {sid} [{sf},{ef}] cam={cam_name or (scene.camera.name if scene.camera else None)}: framing_rate={vis_rate:.2%}, cam_travel={travel_m:.2f}m (req>={min_travel:.2f}m)\"\n            }\n    except Exception as exc:\n        results[pid] = {\"raw_value\": 0.0, \"error\": str(exc), \"evidence\": f\"Probe error: {exc}\"}\n\nopen(out_path, \"w\", encoding=\"utf-8\").write(json.dumps(results, indent=2, ensure_ascii=False))\n'''\n\n\ndef extract_mp4_clip_data_url(video_path: Path, start_frame: int, end_frame: int, pad_frames: int = 24) -> tuple[str, int, int]:\n    \"\"\"Slice an H.264 MP4 clip covering [start_frame - pad_frames, end_frame + pad_frames] for direct VLM video inspection.\"\"\"\n    cap = cv2.VideoCapture(str(video_path))\n    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0\n    total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))\n    cap.release()\n\n    sf = max(1, start_frame - pad_frames)\n    ef = min(total_f, end_frame + pad_frames)\n    t_start = max(0.0, (sf - 1) / fps)\n    duration = max(0.5, (ef - sf + 1) / fps)\n\n    with tempfile.NamedTemporaryFile(suffix=\".mp4\", delete=False) as tmp:\n        clip_path = Path(tmp.name)\n    try:\n        subprocess.run(\n            [\n                \"ffmpeg\", \"-y\", \"-ss\", f\"{t_start:.3f}\", \"-i\", str(video_path),\n                \"-t\", f\"{duration:.3f}\", \"-vf\", \"scale='min(960,iw)':-2\",\n                \"-c:v\", \"libx264\", \"-pix_fmt\", \"yuv420p\", \"-crf\", \"24\", \"-an\",\n                str(clip_path),\n            ],\n            check=True,\n            stdout=subprocess.DEVNULL,\n            stderr=subprocess.DEVNULL,\n        )\n        b64 = base64.b64encode(clip_path.read_bytes()).decode(\"ascii\")\n        return f\"data:video/mp4;base64,{b64}\", sf, ef\n    finally:\n        clip_path.unlink(missing_ok=True)\n\n\ndef build_timestamped_mosaic(video_path: Path, frame_indices: list[int], title: str) -> str:\n    \"\"\"Extract exact native frames with burned-in Frame # / timestamp labels as frame-accurate evidence anchors.\"\"\"\n    cap = cv2.VideoCapture(str(video_path))\n    total_f = max(1, int(cap.get(cv2.CAP_PROP_FRAME_COUNT)))\n    fps = cap.get(cv2.CAP_PROP_FPS) or 30.0\n    w = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)) or 1280\n    h = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)) or 720\n\n    cols = min(4, max(1, len(frame_indices)))\n    rows = (len(frame_indices) + cols - 1) // cols\n    tw = 420\n    th = int(round(tw * h / max(1, w)))\n    canvas = np.zeros((rows * th + 32, cols * tw, 3), dtype=np.uint8)\n    canvas[:] = (22, 22, 26)\n    cv2.putText(canvas, title[:96], (10, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 225, 255), 1, cv2.LINE_AA)\n\n    for idx, f_num in enumerate(frame_indices):\n        f0 = max(0, min(total_f - 1, f_num - 1))\n        cap.set(cv2.CAP_PROP_POS_FRAMES, f0)\n        ok, frame = cap.read()\n        tile = cv2.resize(frame, (tw, th)) if (ok and frame is not None) else np.zeros((th, tw, 3), dtype=np.uint8)\n        cv2.rectangle(tile, (0, 0), (210, 24), (12, 12, 16), -1)\n        cv2.putText(tile, f\"Frame {f0+1} ({f0/fps:.2f}s)\", (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 235, 130), 1, cv2.LINE_AA)\n        r, c = divmod(idx, cols)\n        canvas[32 + r * th : 32 + (r + 1) * th, c * tw : (c + 1) * tw] = tile\n    cap.release()\n\n    pil_im = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))\n    buf = io.BytesIO()\n    pil_im.save(buf, format=\"JPEG\", quality=86)\n    return \"data:image/jpeg;base64,\" + base64.b64encode(buf.getvalue()).decode(\"ascii\")\n\n\ndef build_static_views_mosaic(image_paths: list[Path], title: str) -> str:\n    \"\"\"Arrange rendered 3D multi-view inspection PNGs into a labeled 2xN mosaic for VLM evaluation.\"\"\"\n    cols = min(3, max(1, len(image_paths)))\n    rows = (len(image_paths) + cols - 1) // cols\n    tw, th = 480, 270\n    canvas = np.zeros((rows * th + 32, cols * tw, 3), dtype=np.uint8)\n    canvas[:] = (22, 22, 26)\n    cv2.putText(canvas, title[:96], (10, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 225, 255), 1, cv2.LINE_AA)\n    for idx, pth in enumerate(image_paths):\n        im = cv2.imread(str(pth))\n        tile = cv2.resize(im, (tw, th)) if im is not None else np.zeros((th, tw, 3), dtype=np.uint8)\n        cv2.rectangle(tile, (0, 0), (260, 24), (12, 12, 16), -1)\n        cv2.putText(tile, pth.stem[:32], (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 235, 130), 1, cv2.LINE_AA)\n        r, c = divmod(idx, cols)\n        canvas[32 + r * th : 32 + (r + 1) * th, c * tw : (c + 1) * tw] = tile\n    pil_im = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))\n    buf = io.BytesIO()\n    pil_im.save(buf, format=\"JPEG\", quality=86)\n    return \"data:image/jpeg;base64,\" + base64.b64encode(buf.getvalue()).decode(\"ascii\")\n\n\nBLENDER_3D_MULTIVIEW_HARNESS = r'''\nimport bpy, math, os, sys\nfrom pathlib import Path\nfrom mathutils import Vector\n\nout_dir = Path(sys.argv[sys.argv.index(\"--\") + 1])\nout_dir.mkdir(parents=True, exist_ok=True)\nscene = bpy.context.scene\nscene.frame_set(scene.frame_start)\n\ndef configure_cycles_cpu():\n    scene.render.engine = \"CYCLES\"\n    if hasattr(scene, \"cycles\"):\n        scene.cycles.device = \"CPU\"\n        scene.cycles.samples = 12\n        scene.cycles.use_denoising = False\n        scene.cycles.max_bounces = 3\n        scene.cycles.transparent_max_bounces = 6\n\n# Headless Linux without X11/Wayland cannot initialize OpenGL for EEVEE/Workbench; use Cycles CPU directly\nif not os.environ.get(\"DISPLAY\") and not os.environ.get(\"WAYLAND_DISPLAY\"):\n    configure_cycles_cpu()\nelse:\n    for eng in (\"BLENDER_EEVEE_NEXT\", \"BLENDER_EEVEE\", \"CYCLES\"):\n        try:\n            if eng == \"CYCLES\":\n                configure_cycles_cpu()\n            else:\n                scene.render.engine = eng\n            break\n        except Exception:\n            continue\n\ndef render_still(out_path: Path):\n    scene.render.filepath = str(out_path)\n    try:\n        bpy.ops.render.render(write_still=True)\n    except Exception:\n        pass\n    if not out_path.is_file() and scene.render.engine != \"CYCLES\":\n        configure_cycles_cpu()\n        scene.render.filepath = str(out_path)\n        bpy.ops.render.render(write_still=True)\n\nscene.render.resolution_x = 1280\nscene.render.resolution_y = 720\nscene.render.resolution_percentage = 100\nscene.render.image_settings.file_format = \"PNG\"\n\n# 1) Render up to 8 native/calibrated cameras evenly distributed across all scene cameras\nall_cams = sorted([o for o in scene.objects if o.type == \"CAMERA\" and not o.hide_render], key=lambda o: o.name)\nif len(all_cams) <= 8:\n    cams = all_cams\nelse:\n    pick = sorted(set(\n        [int(round(i * (len(all_cams) - 1) / 7.0)) for i in range(8)]\n        + [i for i, o in enumerate(all_cams) if \"0005\" in o.name or \"wide\" in o.name.lower()]\n    ))[:8]\n    cams = [all_cams[i] for i in pick]\nfor c in cams:\n    scene.camera = c\n    safe = \"\".join(ch if ch.isalnum() or ch in (\"_\", \"-\") else \"_\" for ch in c.name)\n    render_still(out_dir / f\"cam_{safe}.png\")\n\n# 2) Render 4 diagnostic quadrant oblique views covering the scene bounding box\ndg = bpy.context.evaluated_depsgraph_get()\npts = []\nfor o in scene.objects:\n    if o.type == \"MESH\" and not o.hide_render:\n        eo = o.evaluated_get(dg)\n        for corner in eo.bound_box:\n            pts.append(eo.matrix_world @ Vector(corner))\nif pts:\n    xs, ys, zs = [p.x for p in pts], [p.y for p in pts], [p.z for p in pts]\n    center = Vector((0.5 * (min(xs) + max(xs)), 0.5 * (min(ys) + max(ys)), 0.45 * (min(zs) + max(zs))))\n    span = max(2.5, min(35.0, math.hypot(max(xs) - min(xs), max(ys) - min(ys))))\n    cam_data = bpy.data.cameras.new(\"_EvalDiagCam\")\n    cam_data.lens = 30.0\n    cam_obj = bpy.data.objects.new(\"_EvalDiagCam\", cam_data)\n    scene.collection.objects.link(cam_obj)\n    for tag, (dx, dy, dz) in [(\"quad_SE\", (0.85, -0.85, 0.52)), (\"quad_SW\", (-0.85, -0.85, 0.52)), (\"quad_NE\", (0.85, 0.85, 0.52)), (\"quad_NW\", (-0.85, 0.85, 0.52))]:\n        cam_obj.location = center + Vector((dx * span, dy * span, dz * span))\n        direction = center - cam_obj.location\n        cam_obj.rotation_euler = direction.to_track_quat(\"-Z\", \"Y\").to_euler()\n        scene.camera = cam_obj\n        render_still(out_dir / f\"{tag}.png\")\n'''\n\n\ndef ensure_3d_inspection_renders(blend_path: Path, submission_dir: Path) -> list[Path]:\n    \"\"\"Render deterministic native-camera + 4-quadrant inspection PNGs for 3D_Track submissions.\"\"\"\n    render_dir = submission_dir / \"_eval_renders\"\n    existing = sorted(render_dir.glob(\"*.png\")) if render_dir.is_dir() else []\n    if len(existing) >= 4:\n        return existing\n    if not blend_path.is_file():\n        return []\n    with tempfile.NamedTemporaryFile(suffix=\".py\", mode=\"w\", encoding=\"utf-8\", delete=False) as tf:\n        tf.write(BLENDER_3D_MULTIVIEW_HARNESS)\n        script_p = Path(tf.name)\n    try:\n        subprocess.run(\n            [\"blender\", \"-b\", str(blend_path), \"--python\", str(script_p), \"--\", str(render_dir)],\n            stdout=subprocess.DEVNULL,\n            stderr=subprocess.DEVNULL,\n            timeout=900,\n            check=False,\n        )\n    except Exception:\n        pass\n    finally:\n        script_p.unlink(missing_ok=True)\n    return sorted(render_dir.glob(\"*.png\")) if render_dir.is_dir() else []\n\n\ndef run_mujoco_probes(submission_dir: Path, mujoco_probes: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:\n    \"\"\"Deterministic MuJoCo 4.x passive gravity-settling & actuator-sweep physics probes for 3D_Track.\"\"\"\n    out: dict[str, dict[str, Any]] = {}\n    xml_path = submission_dir / \"simulation\" / \"scene.xml\"\n    if not xml_path.is_file():\n        for cp in mujoco_probes:\n            out[cp[\"id\"]] = {\"raw_value\": 9.99 if (cp.get(\"norm\", {}).get(\"kind\") == \"lower_better\") else 0.0, \"evidence\": \"Missing submission/simulation/scene.xml\"}\n        return out\n    try:\n        import mujoco\n        model = mujoco.MjModel.from_xml_path(str(xml_path))\n    except Exception as exc:\n        for cp in mujoco_probes:\n            out[cp[\"id\"]] = {\"raw_value\": 9.99 if (cp.get(\"norm\", {}).get(\"kind\") == \"lower_better\") else 0.0, \"evidence\": f\"MuJoCo XML load error: {exc}\"}\n        return out\n\n    for cp in mujoco_probes:\n        pid = cp[\"id\"]\n        ptype = cp.get(\"probe_type\", \"mujoco_gravity_settling\")\n        p = cp.get(\"params\") or {}\n        try:\n            if ptype == \"mujoco_gravity_settling\":\n                data = mujoco.MjData(model)\n                mujoco.mj_forward(model, data)\n                # Identify non-world bodies that possess degrees of freedom (free or articulated)\n                movable_bids = [b for b in range(1, model.nbody) if model.body_dofnum[b] > 0]\n                min_movable = int(p.get(\"min_movable_bodies\", 3))\n                if len(movable_bids) < min_movable:\n                    out[pid] = {\n                        \"raw_value\": 9.99,\n                        \"evidence\": f\"Only {len(movable_bids)} movable MuJoCo bodies with DOFs found (req>={min_movable}; movable props must not be welded static)\",\n                    }\n                    continue\n                init_pos = {b: data.xpos[b].copy() for b in movable_bids}\n                init_pen = max([0.0] + [max(0.0, -float(data.contact[i].dist)) for i in range(data.ncon)])\n                sim_sec = float(p.get(\"settle_seconds\", 2.5))\n                n_steps = max(100, min(5000, int(round(sim_sec / max(1e-4, model.opt.timestep)))))\n                for _ in range(n_steps):\n                    mujoco.mj_step(model, data)\n                drifts = [float(np.linalg.norm(data.xpos[b] - init_pos[b])) for b in movable_bids]\n                max_drift = max(drifts) if drifts else 0.0\n                worst_err = max(max_drift, init_pen * 2.0)\n                out[pid] = {\n                    \"raw_value\": worst_err,\n                    \"evidence\": f\"MuJoCo gravity settle ({sim_sec:.1f}s across {len(movable_bids)} DOF bodies): max_drift={max_drift*1000:.2f}mm, max_init_pen={init_pen*1000:.2f}mm\",\n                }\n            elif ptype == \"mujoco_actuator_sweep\":\n                req_acts = p.get(\"actuator_names\") or []\n                min_joints = int(p.get(\"min_articulated_joints\", max(1, len(req_acts))))\n                hinge_slide_jnts = [\n                    j for j in range(model.njnt)\n                    if int(model.jnt_type[j]) in (int(mujoco.mjtJoint.mjJNT_HINGE), int(mujoco.mjtJoint.mjJNT_SLIDE))\n                ]\n                if len(hinge_slide_jnts) < min_joints:\n                    out[pid] = {\"raw_value\": 0.0, \"evidence\": f\"Found {len(hinge_slide_jnts)} hinge/slide joints (req>={min_joints})\"}\n                    continue\n                passed_sweeps, notes = 0, []\n                sweep_steps = max(600, min(4000, int(round(2.0 / max(1e-4, model.opt.timestep)))))\n                targets = req_acts if req_acts else [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, j) or f\"jnt_{j}\" for j in hinge_slide_jnts[:4]]\n                for tgt in targets:\n                    data = mujoco.MjData(model)\n                    mujoco.mj_forward(model, data)\n                    aid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, tgt)\n                    jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, tgt.replace(\"_motor\", \"\"))\n                    if aid >= 0:\n                        jid = int(model.actuator_trnid[aid, 0]) if jid < 0 else jid\n                        qadr = int(model.jnt_qposadr[jid])\n                        q0 = float(data.qpos[qadr])\n                        cr = model.actuator_ctrlrange[aid]\n                        hi = float(cr[1]) if abs(cr[1] - q0) >= abs(cr[0] - q0) else float(cr[0])\n                        data.ctrl[aid] = hi\n                        for _ in range(sweep_steps):\n                            mujoco.mj_step(model, data)\n                        travel = abs(float(data.qpos[qadr]) - q0)\n                    elif jid >= 0:\n                        qadr, dadr = int(model.jnt_qposadr[jid]), int(model.jnt_dofadr[jid])\n                        q0 = float(data.qpos[qadr])\n                        data.qfrc_applied[dadr] = 15.0\n                        for _ in range(400):\n                            mujoco.mj_step(model, data)\n                        travel = abs(float(data.qpos[qadr]) - q0)\n                    else:\n                        notes.append(f\"{tgt}:missing\")\n                        continue\n                    ok = (not np.any(np.isnan(data.qpos))) and travel >= float(p.get(\"min_travel_rad_or_m\", 0.25))\n                    passed_sweeps += int(ok)\n                    notes.append(f\"{tgt}:travel={travel:.3f}({'ok' if ok else 'short'})\")\n                ratio = passed_sweeps / max(1, len(targets))\n                out[pid] = {\"raw_value\": float(ratio), \"evidence\": \"MuJoCo sweep: \" + \", \".join(notes)}\n        except Exception as exc:\n            out[pid] = {\"raw_value\": 0.0, \"evidence\": f\"MuJoCo probe error: {exc}\"}\n    return out\n\n\ndef run_vlm_checkpoint(\n    client: OpenAI,\n    vlm_model: str,\n    cp_spec: dict[str, Any],\n    video_path: Path | None,\n    task_dir: Path,\n    manifest: dict[str, Any],\n    static_renders: list[Path] | None = None,\n) -> dict[str, Any]:\n    \"\"\"\n    Query internal KLink VLM API (`gemini-3.8-flash`) at temperature=0 using continuous MP4 video clip\n    + timestamped frame anchors. Supports:\n      - `scoring_mode == \"binary\"`: {0.0, 1.0} ONLY for pure atomic existence/removal/persistence facts\n      - `scoring_mode == \"anchored_0_4\"` (default): Two-Stage Defect-First Observation -> 0..4 integer\n        anchored deduction normalized to {0.00, 0.25, 0.50, 0.75, 1.00}.\n    \"\"\"\n    p = cp_spec.get(\"params\") or {}\n    scoring_mode = p.get(\"scoring_mode\", \"anchored_0_4\")\n    evt_map = manifest.get(\"events\") or {}\n    if \"frames\" in p:\n        frames = [int(x) for x in p[\"frames\"]]\n        sf, ef = min(frames), max(frames)\n    elif p.get(\"event_id\") in evt_map:\n        ev = evt_map[p[\"event_id\"]]\n        sf, ef = int(ev.get(\"start_frame\", 1)), int(ev.get(\"end_frame\", 60))\n        n_samples = int(p.get(\"num_frames\", 8))\n        frames = [int(round(sf + i * (ef - sf) / max(1, n_samples - 1))) for i in range(n_samples)]\n    else:\n        sf, ef = int(p.get(\"default_window\", [1, 120])[0]), int(p.get(\"default_window\", [1, 120])[1])\n        n_samples = int(p.get(\"num_frames\", 8))\n        frames = [int(round(sf + i * (ef - sf) / max(1, n_samples - 1))) for i in range(n_samples)]\n\n    base_content: list[dict[str, Any]] = []\n    for ref_rel in p.get(\"reference_images\", []):\n        rfp = task_dir / ref_rel\n        if rfp.is_file():\n            im = Image.open(rfp).convert(\"RGB\")\n            im.thumbnail((1024, 1024))\n            buf = io.BytesIO()\n            im.save(buf, format=\"JPEG\", quality=85)\n            b64 = base64.b64encode(buf.getvalue()).decode(\"ascii\")\n            base_content.append({\"type\": \"text\", \"text\": f\"Reference image `{ref_rel}`:\"})\n            base_content.append({\"type\": \"image_url\", \"image_url\": {\"url\": f\"data:image/jpeg;base64,{b64}\"}})\n\n    if \"ref_video\" in p:\n        ref_vp = task_dir / p[\"ref_video\"]\n        if ref_vp.is_file():\n            ref_mosaic = build_timestamped_mosaic(ref_vp, frames, f\"Baseline Reference `{p['ref_video']}` - Frames {frames[0]}..{frames[-1]}\")\n            base_content.append({\"type\": \"text\", \"text\": f\"Baseline scene reference `{p['ref_video']}` over frames {frames}:\"})\n            base_content.append({\"type\": \"image_url\", \"image_url\": {\"url\": ref_mosaic}})\n\n    video_part: list[dict[str, Any]] = []\n    mosaic_part: list[dict[str, Any]] = []\n    if video_path and video_path.is_file():\n        pad_f = int(p.get(\"clip_pad_frames\", 24))\n        clip_url, clip_sf, clip_ef = extract_mp4_clip_data_url(video_path, sf, ef, pad_frames=pad_f)\n        video_part = [\n            {\"type\": \"text\", \"text\": f\"Candidate rendered video clip (`submission/output.mp4`, Frames {clip_sf}..{clip_ef}):\"},\n            {\"type\": \"image_url\", \"image_url\": {\"url\": clip_url}},\n        ]\n        mosaic_url = build_timestamped_mosaic(video_path, frames, f\"{cp_spec['id']} - Frames {frames[0]}..{frames[-1]}\")\n        mosaic_part = [\n            {\"type\": \"text\", \"text\": f\"Timestamped frame-index anchor strip ({frames}):\"},\n            {\"type\": \"image_url\", \"image_url\": {\"url\": mosaic_url}},\n        ]\n    elif static_renders:\n        mosaic_url = build_static_views_mosaic(static_renders[:10], f\"{cp_spec['id']} - 3D Multi-View Inspection Renders\")\n        mosaic_part = [\n            {\"type\": \"text\", \"text\": f\"Candidate 3D scene multi-view renders (`submission/scene.blend`, {[r.stem for r in static_renders[:10]]}):\"},\n            {\"type\": \"image_url\", \"image_url\": {\"url\": mosaic_url}},\n        ]\n\n    DIMENSION_VLM_SCOPE = {\n        \"D1\": (\n            \"DIMENSION D1 SCOPE LOCK (Spatial Layout & 3D White-Model Geometry ONLY): \"\n            \"Audit ONLY 3D object completeness, spatial proportions, structural topology (e.g., hollow cavities, open rungs, handles, strike bands, architectural enclosure), \"\n            \"and fidelity to the target white-model granularity & flat/solid shading style (`granularity_reference.png` or `baseline.mp4`). \"\n            \"STRICT EXCLUSION: Do NOT log or deduct points in D1 for animation stiffness, foot skating, motion trajectories (those belong exclusively to D6), or camera cuts (D5). \"\n            \"If the target white-model granularity uses block/mitten hand proxies, do NOT penalize hands for lacking five-finger curl.\"\n        ),\n        \"D2\": (\n            \"DIMENSION D2 SCOPE LOCK (Reference & Instruction Alignment ONLY): \"\n            \"Audit ONLY spatial/pose/camera seam fidelity to the reference image/video anchor on the specified anchor frames, \"\n            \"requested object additions/removals, and preservation of unedited background regions. \"\n            \"STRICT EXCLUSION: Do NOT deduct points in D2 for later-phase motion stiffness (D6) or for block-figure proxy styling required by `granularity_reference.png`.\"\n        ),\n        \"D3\": (\n            \"DIMENSION D3 SCOPE LOCK (Physical Contact, Support & Non-Penetration ONLY): \"\n            \"Audit ONLY physical contact closure (zero mid-air floating, zero mesh interpenetration, grounded support equilibrium, \"\n            \"and hand-to-prop contact seating appropriate to the proxy's hand geometry—never require five-finger wrapping on block-hand proxies).\"\n        ),\n        \"D4\": (\n            \"DIMENSION D4 SCOPE LOCK (Physical Causality & Multi-Entity Event Logic ONLY): \"\n            \"Audit ONLY physical cause-and-effect chains: zero-gap collision impulse directions, momentum/spin transfer, fluid/volume conservation, \"\n            \"fake-physics shortcuts (such as uniform flat-disc scaling instead of directional liquid spread, or non-contact rebounds), and multi-agent event ordering.\"\n        ),\n        \"D5\": (\n            \"DIMENSION D5 SCOPE LOCK (Camera Cinematography & Shot Framing ONLY): \"\n            \"Audit ONLY shot cut boundaries, 3D camera trajectory smoothness, 180-degree spatial axis preservation across cuts, \"\n            \"subject framing inside the frustum, and unobstructed sightlines onto key interactions. Do NOT deduct for character limb stiffness (D6).\"\n        ),\n        \"D6\": (\n            \"DIMENSION D6 SCOPE LOCK (Motion Trajectories & Biomechanical Action Naturalness ONLY): \"\n            \"Audit rigorously for programmatic 3D animation artifacts: robotic/linear limb or torso keyframe interpolation lacking weight transfer, anticipation, or follow-through; \"\n            \"foot skating/sliding on planted steps; unnatural wrist/joint stiffness during tool use; and abrupt linear keyframe stops instead of smooth friction/gravity curves.\"\n        ),\n    }\n\n    if scoring_mode == \"binary\":\n        sys_prompt = (\n            \"You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. \"\n            \"Watch the rendered video clip and inspect the timestamped frame-anchor strip & reference assets to verify ONLY the atomic factual checkpoint below. \"\n            \"Return strict JSON: {\\\"passed\\\": true|false, \\\"checked_frames\\\": \\\"Frame X..Y\\\", \\\"evidence\\\": \\\"...\\\"}.\"\n        )\n        user_q = (\n            f\"Checkpoint ID: {cp_spec['id']} (Mode: binary atomic check)\\n\"\n            f\"Question: {p['question']}\\n\"\n            f\"Pass Criteria (ALL must hold): {p['pass_criteria']}\\n\"\n            f\"Fail Triggers: {p.get('fail_triggers', 'Missing requirement, residual artifact, or contradiction.')}\"\n        )\n    else:\n        dim_id = str(cp_spec.get(\"_dimension\", \"\")).upper()\n        dim_scope = DIMENSION_VLM_SCOPE.get(\n            dim_id,\n            \"Audit strictly within the scope of the Evaluation Question below without cross-penalizing unrelated dimensions.\",\n        )\n        anchors = p.get(\"anchors\") or DEFAULT_ANCHORS_0_4\n        anchor_lines = \"\\n\".join(f\"  Level {lvl} ({int(lvl)/4.0:.2f}): {anchors[str(lvl)]}\" for lvl in (4, 3, 2, 1, 0))\n        deduction_focus = p.get(\"deduction_focus\", dim_scope)\n        sys_prompt = (\n            \"You are an unforgiving, dimension-orthogonal studio technical auditor for SceneCompass. \"\n            \"You MUST execute a strict TWO-STAGE protocol strictly confined to the assigned Dimension Scope:\\n\"\n            f\"  Assigned Scope: {dim_scope}\\n\"\n            \"  Stage 1 (`observed_defects`): Before scoring, inspect the video clip, timestamped frame anchors, and reference assets to list EVERY visible defect THAT BELONGS TO THIS ASSIGNED DIMENSION SCOPE with exact frame citations (`Frame X..Y: ...`). Never log defects belonging to other dimensions, and never penalize block-figure hands for lacking 5 fingers when `granularity_reference.png` specifies block hands.\\n\"\n            \"  Stage 2 (`level` in {0, 1, 2, 3, 4}): Assign an integer level from 0 to 4 strictly matching the anchors below.\\n\"\n            \"CALIBRATION RULE: Level 4 (1.00) is reserved EXCLUSIVELY for studio-grade execution on THIS dimension with ZERO in-scope defects in `observed_defects`. \"\n            \"If ANY in-scope defect is observed, `level` MUST NOT exceed 3 (and MUST be 2 or lower whenever in-scope flaws are clearly noticeable).\\n\"\n            \"Return strict JSON: {\\\"checked_frames\\\": \\\"Frame X..Y\\\", \\\"observed_defects\\\": [\\\"Frame ...: ...\\\"], \\\"level\\\": 0|1|2|3|4, \\\"justification\\\": \\\"...\\\"}.\"\n        )\n        user_q = (\n            f\"Checkpoint ID: {cp_spec['id']} (Dimension: {dim_id} | Mode: anchored_0_4 -> normalized 0.00 / 0.25 / 0.50 / 0.75 / 1.00)\\n\"\n            f\"Dimension Scope Lock: {dim_scope}\\n\"\n            f\"Evaluation Question: {p['question']}\\n\"\n            f\"Full-Credit Target Requirement: {p['pass_criteria']}\\n\"\n            f\"In-Scope Defect Audit Checklist: {deduction_focus}\\n\"\n            f\"Anchored 0-4 Grading Scale:\\n{anchor_lines}\"\n        )\n\n    try:\n        resp = client.chat.completions.create(\n            model=vlm_model,\n            temperature=0.0,\n            response_format={\"type\": \"json_object\"},\n            messages=[\n                {\"role\": \"system\", \"content\": sys_prompt},\n                {\"role\": \"user\", \"content\": base_content + video_part + mosaic_part + [{\"type\": \"text\", \"text\": user_q}]},\n            ],\n        )\n    except Exception:\n        resp = client.chat.completions.create(\n            model=vlm_model,\n            temperature=0.0,\n            response_format={\"type\": \"json_object\"},\n            messages=[\n                {\"role\": \"system\", \"content\": sys_prompt},\n                {\"role\": \"user\", \"content\": base_content + mosaic_part + [{\"type\": \"text\", \"text\": user_q}]},\n            ],\n        )\n\n    parsed = json.loads(resp.choices[0].message.content)\n    if scoring_mode == \"binary\":\n        passed = bool(parsed.get(\"passed\", False))\n        ev = f\"[Binary | {parsed.get('checked_frames', '')}] {parsed.get('evidence', '')}\".strip()\n        return {\n            \"score\": 1.0 if passed else 0.0,\n            \"passed\": passed,\n            \"scoring_mode\": \"binary\",\n            \"evidence\": ev,\n        }\n\n    raw_lvl = max(0, min(4, int(round(float(parsed.get(\"level\", 0))))))\n    defects = parsed.get(\"observed_defects\") or []\n    if isinstance(defects, str):\n        defects = [defects] if defects.strip() else []\n    if defects and raw_lvl == 4:\n        raw_lvl = 3\n    norm_score = raw_lvl / 4.0\n    defect_str = \"; \".join(str(d) for d in defects) if defects else \"None\"\n    ev = (\n        f\"[Level {raw_lvl}/4 ({norm_score:.2f}) | {parsed.get('checked_frames', '')}] \"\n        f\"{parsed.get('justification', '').strip()} | Observed Defects: {defect_str}\"\n    )\n    return {\n        \"score\": norm_score,\n        \"raw_level\": raw_lvl,\n        \"observed_defects\": defects,\n        \"passed\": norm_score >= 0.5,\n        \"scoring_mode\": \"anchored_0_4\",\n        \"evidence\": ev,\n    }\n\n\ndef aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, dict[str, Any]], g0_passed: bool) -> dict[str, Any]:\n    \"\"\"Unified 4-stage structure-aware score aggregator shared identically across 3D_Track and 4D_Track.\"\"\"\n    weights: dict[str, float] = eval_spec[\"dimension_weights\"]\n    assert abs(sum(weights.values()) - 100.0) < 1e-5, f\"Dimension weights must sum to 100, got {sum(weights.values())}\"\n\n    dim_records = []\n    checkpoint_rows = []\n    total_score = 0.0\n\n    for dim_id, w_k in weights.items():\n        if w_k <= 0:\n            continue\n        rubrics = [r for r in eval_spec[\"rubrics\"] if r[\"dimension\"] == dim_id]\n        rubric_scores = []\n        for rub in rubrics:\n            cps = rub[\"checkpoints\"]\n            crit_scores = []\n            s_vals = []\n            for cp in cps:\n                out = cp_outcomes[cp[\"id\"]]\n                s_i = float(out[\"score\"])\n                if cp.get(\"critical\", False):\n                    crit_scores.append(s_i)\n                s_vals.append(s_i)\n                row = {\n                    \"id\": cp[\"id\"],\n                    \"dimension\": dim_id,\n                    \"rubric_id\": rub[\"id\"],\n                    \"item\": f\"[{dim_id}] {cp['title']}\",\n                    \"probe_source\": cp[\"source\"],\n                    \"scoring_mode\": out.get(\"scoring_mode\", \"continuous_ramp\"),\n                    \"score\": round(s_i, 3),\n                    \"passed\": s_i >= 0.5,\n                    \"evidence\": out.get(\"evidence\", \"\"),\n                }\n                if \"raw_level\" in out:\n                    row[\"raw_level\"] = out[\"raw_level\"]\n                if \"observed_defects\" in out:\n                    row[\"observed_defects\"] = out[\"observed_defects\"]\n                checkpoint_rows.append(row)\n\n            s_bar = sum(s_vals) / max(1, len(s_vals))\n            s_crit_min = min(crit_scores) if crit_scores else 1.0\n            if s_crit_min <= 0.0:\n                r_score = 0.0\n            elif s_crit_min < 0.5:\n                r_score = s_bar * (s_crit_min / 0.5)\n            else:\n                r_score = s_bar\n            rubric_scores.append(r_score)\n\n        d_k = (sum(rubric_scores) / max(1, len(rubric_scores))) if rubrics else 0.0\n        weighted_pts = (1.0 if g0_passed else 0.0) * w_k * d_k\n        total_score += weighted_pts\n        dim_records.append({\n            \"id\": dim_id,\n            \"name\": f\"{dim_id} - {DIMENSION_META[dim_id]}\",\n            \"normalized\": round(d_k, 4),\n            \"score\": round(weighted_pts, 2),\n            \"max_score\": w_k,\n        })\n\n    return {\n        \"g0_passed\": g0_passed,\n        \"total_score\": round(total_score, 2),\n        \"dimensions\": dim_records,\n        \"checkpoints\": checkpoint_rows,\n    }\n\n\ndef evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Path, model_label: str) -> dict[str, Any]:\n    eval_spec = json.loads(eval_spec_path.read_text(encoding=\"utf-8\"))\n    manifest_path = submission_dir / \"scene_manifest.json\"\n    blend_path = submission_dir / \"scene.blend\"\n    video_path = submission_dir / \"output.mp4\"\n\n    # Stage 0: G0 Deliverable Validity Gate\n    g0_reasons = []\n    if not blend_path.is_file():\n        g0_reasons.append(\"Missing submission/scene.blend\")\n    if not manifest_path.is_file():\n        g0_reasons.append(\"Missing submission/scene_manifest.json\")\n    if eval_spec.get(\"require_video\", True):\n        if not video_path.is_file():\n            g0_reasons.append(\"Missing submission/output.mp4\")\n        else:\n            cap_chk = cv2.VideoCapture(str(video_path))\n            fc = int(cap_chk.get(cv2.CAP_PROP_FRAME_COUNT))\n            vw = int(cap_chk.get(cv2.CAP_PROP_FRAME_WIDTH))\n            vh = int(cap_chk.get(cv2.CAP_PROP_FRAME_HEIGHT))\n            cap_chk.release()\n            if fc <= 0 or vw <= 0 or vh <= 0:\n                g0_reasons.append(\"Unreadable or empty submission/output.mp4\")\n\n    manifest: dict[str, Any] = {}\n    if manifest_path.is_file():\n        try:\n            manifest = normalize_scene_manifest(json.loads(manifest_path.read_text(encoding=\"utf-8\")))\n        except Exception as exc:\n            g0_reasons.append(f\"Invalid JSON in submission/scene_manifest.json: {exc}\")\n    for req_key in eval_spec.get(\"required_manifest_top_keys\", [\"entities\"]):\n        if req_key not in manifest:\n            g0_reasons.append(f\"scene_manifest.json missing required top key '{req_key}'\")\n\n    blender_probes, mujoco_probes, vlm_probes, image_probes = [], [], [], []\n    for rub in eval_spec[\"rubrics\"]:\n        for cp in rub[\"checkpoints\"]:\n            cp_tagged = dict(cp, _dimension=rub.get(\"dimension\", \"\"))\n            if cp[\"source\"] == \"code_blender\":\n                blender_probes.append(cp_tagged)\n            elif cp[\"source\"] == \"code_mujoco\":\n                mujoco_probes.append(cp_tagged)\n            elif cp[\"source\"] == \"code_image\":\n                image_probes.append(cp_tagged)\n            elif cp[\"source\"] == \"vlm_api\":\n                vlm_probes.append(cp_tagged)\n\n    static_renders: list[Path] = []\n    if not eval_spec.get(\"require_video\", True) and blend_path.is_file():\n        static_renders = ensure_3d_inspection_renders(blend_path, submission_dir)\n\n    cp_outcomes: dict[str, dict[str, Any]] = {}\n\n    # 1) Run headless Blender deterministic geometric/physical probes\n    if blend_path.is_file() and blender_probes:\n        with tempfile.TemporaryDirectory() as td:\n            td_p = Path(td)\n            cfg_f = td_p / \"probe_cfg.json\"\n            out_f = td_p / \"probe_out.json\"\n            script_f = td_p / \"run_probes.py\"\n            cfg_f.write_text(json.dumps({\"manifest\": manifest, \"blender_probes\": blender_probes}), encoding=\"utf-8\")\n            script_f.write_text(BLENDER_PROBE_HARNESS, encoding=\"utf-8\")\n            proc = subprocess.run(\n                [\"blender\", \"-b\", str(blend_path), \"--python\", str(script_f), \"--\", str(cfg_f), str(out_f)],\n                capture_output=True,\n                text=True,\n            )\n            if proc.returncode != 0 or not out_f.is_file():\n                g0_reasons.append(\"Blender failed to open or evaluate submission/scene.blend\")\n                raw_b = {}\n            else:\n                raw_b = json.loads(out_f.read_text(encoding=\"utf-8\"))\n        for cp in blender_probes:\n            ro = raw_b.get(cp[\"id\"], {\"raw_value\": 0.0, \"evidence\": \"Not evaluated\"})\n            rv = float(ro.get(\"raw_value\", 0.0))\n            norm = cp.get(\"norm\") or {\"kind\": \"identity\"}\n            if norm[\"kind\"] == \"higher_better\":\n                s = ramp_higher_better(rv, norm[\"tau_floor\"], norm[\"tau_ceil\"])\n            elif norm[\"kind\"] == \"lower_better\":\n                s = ramp_lower_better(rv, norm[\"eps_tol\"], norm[\"eps_max\"])\n            else:\n                s = max(0.0, min(1.0, rv))\n            cp_outcomes[cp[\"id\"]] = {\n                \"score\": s,\n                \"scoring_mode\": \"continuous_ramp\",\n                \"evidence\": ro.get(\"evidence\", f\"raw={rv:.4f}\") + f\" -> norm={s:.2f}\",\n            }\n    else:\n        for cp in blender_probes:\n            cp_outcomes[cp[\"id\"]] = {\"score\": 0.0, \"scoring_mode\": \"continuous_ramp\", \"evidence\": \"scene.blend missing\"}\n\n    g0_passed = len(g0_reasons) == 0\n\n    # 1b) Run deterministic MuJoCo 4.x physics probes when present (3D_Track)\n    if mujoco_probes:\n        raw_mj = run_mujoco_probes(submission_dir, mujoco_probes)\n        for cp in mujoco_probes:\n            ro = raw_mj.get(cp[\"id\"], {\"raw_value\": 0.0, \"evidence\": \"Not evaluated\"})\n            rv = float(ro.get(\"raw_value\", 0.0))\n            norm = cp.get(\"norm\") or {\"kind\": \"identity\"}\n            if norm[\"kind\"] == \"higher_better\":\n                s = ramp_higher_better(rv, norm[\"tau_floor\"], norm[\"tau_ceil\"])\n            elif norm[\"kind\"] == \"lower_better\":\n                s = ramp_lower_better(rv, norm[\"eps_tol\"], norm[\"eps_max\"])\n            else:\n                s = max(0.0, min(1.0, rv))\n            cp_outcomes[cp[\"id\"]] = {\n                \"score\": s,\n                \"scoring_mode\": \"continuous_ramp\",\n                \"evidence\": ro.get(\"evidence\", f\"raw={rv:.4f}\") + f\" -> norm={s:.2f}\",\n            }\n\n    # 2) Run deterministic visual similarity probes (RGB-SSIM / Edge-SSIM on unedited / boundary / calibrated views)\n    for cp in image_probes:\n        p = cp.get(\"params\") or {}\n        mode = p.get(\"metric\", \"rgb_ssim\")\n        ref_video = task_dir / p[\"ref_video\"] if \"ref_video\" in p else None\n        ref_image = task_dir / p[\"ref_image\"] if \"ref_image\" in p else None\n        cand_image_glob = p.get(\"cand_render_substr\")\n        score_vals = []\n        if ref_image and ref_image.is_file() and cand_image_glob and static_renders:\n            im_r = cv2.imread(str(ref_image))\n            matched = [r for r in static_renders if cand_image_glob.lower() in r.stem.lower()]\n            if matched and im_r is not None:\n                im_c = cv2.imread(str(matched[0]))\n                if im_c is not None:\n                    mask = None\n                    if \"roi_xywh_norm\" in p:\n                        h, w = im_r.shape[:2]\n                        rx, ry, rw, rh = p[\"roi_xywh_norm\"]\n                        mask = np.zeros((h, w), dtype=np.uint8)\n                        mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255\n                    v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == \"edge_ssim\" else compute_rgb_ssim(im_r, im_c, mask=mask)\n                    score_vals.append(v)\n        elif ref_image and ref_image.is_file() and video_path.is_file():\n            im_r = cv2.imread(str(ref_image))\n            cap_c = cv2.VideoCapture(str(video_path))\n            target_frame = int(p.get(\"frame\", 1))\n            cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, target_frame - 1))\n            ok2, im_c = cap_c.read()\n            cap_c.release()\n            if im_r is not None and ok2 and im_c is not None:\n                mask = None\n                if \"roi_xywh_norm\" in p:\n                    h, w = im_r.shape[:2]\n                    rx, ry, rw, rh = p[\"roi_xywh_norm\"]\n                    mask = np.zeros((h, w), dtype=np.uint8)\n                    mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255\n                v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == \"edge_ssim\" else compute_rgb_ssim(im_r, im_c, mask=mask)\n                score_vals.append(v)\n        elif ref_video and ref_video.is_file() and video_path.is_file():\n            cap_r = cv2.VideoCapture(str(ref_video))\n            cap_c = cv2.VideoCapture(str(video_path))\n            ref_fs = p.get(\"frames\", [1])\n            cand_fs = p.get(\"cand_frames\", ref_fs)\n            for idx_f, f_num in enumerate(ref_fs):\n                cf_num = cand_fs[min(idx_f, len(cand_fs) - 1)]\n                cap_r.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))\n                cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, cf_num - 1))\n                ok1, im_r = cap_r.read()\n                ok2, im_c = cap_c.read()\n                if ok1 and ok2:\n                    mask = None\n                    if \"roi_xywh_norm\" in p:\n                        h, w = im_r.shape[:2]\n                        rx, ry, rw, rh = p[\"roi_xywh_norm\"]\n                        mask = np.zeros((h, w), dtype=np.uint8)\n                        mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255\n                    v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == \"edge_ssim\" else compute_rgb_ssim(im_r, im_c, mask=mask)\n                    score_vals.append(v)\n            cap_r.release()\n            cap_c.release()\n        raw_sim = float(np.mean(score_vals)) if score_vals else 0.0\n        norm = cp.get(\"norm\") or {\"tau_floor\": 0.55, \"tau_ceil\": 0.92}\n        s = ramp_higher_better(raw_sim, norm[\"tau_floor\"], norm[\"tau_ceil\"])\n        ev = f\"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})\"\n        cp_outcomes[cp[\"id\"]] = {\"score\": s, \"scoring_mode\": \"continuous_ramp\", \"evidence\": ev}\n\n    # 3) Run Internal KLink API VLM probes (continuous MP4 video clip or 3D multi-view renders)\n    if vlm_probes and g0_passed:\n        client, vlm_model = load_internal_klink_client()\n        for cp in vlm_probes:\n            cp_outcomes[cp[\"id\"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest, static_renders=static_renders)\n    else:\n        for cp in vlm_probes:\n            cp_outcomes[cp[\"id\"]] = {\"score\": 0.0, \"scoring_mode\": \"skipped\", \"evidence\": \"Skipped due to G0 gate failure\"}\n\n    agg = aggregate_unified_scores(eval_spec, cp_outcomes, g0_passed=g0_passed)\n    agg[\"model_name\"] = model_label\n    agg[\"g0_reasons\"] = g0_reasons\n    agg[\"takeaway\"] = (\n        f\"G0 Validity Gate {'PASSED' if g0_passed else 'FAILED (' + '; '.join(g0_reasons) + ')'}; \"\n        f\"Hybrid Checklist -> Structure-Aware Rubric score = {agg['total_score']} / 100.\"\n    )\n    return agg\n\n\ndef main():\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--task-dir\", type=Path, required=True)\n    ap.add_argument(\"--submission-dir\", type=Path, required=True)\n    ap.add_argument(\"--eval-spec\", type=Path, required=True)\n    ap.add_argument(\"--model-label\", default=\"Codex - gpt-6.2-sol (max)\")\n    ap.add_argument(\"--output-json\", type=Path, required=True)\n    args = ap.parse_args()\n\n    res = evaluate_submission(args.task_dir, args.submission_dir, args.eval_spec, args.model_label)\n    args.output_json.parent.mkdir(parents=True, exist_ok=True)\n    args.output_json.write_text(json.dumps(res, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\")\n    print(f\"[EVAL_DONE] {args.task_dir.name} -> {res['total_score']} / 100 ({args.output_json})\")\n\n\nif __name__ == \"__main__\":\n    main()\n"

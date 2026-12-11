@@ -1,0 +1,1078 @@
+{
+  "task_id": "4d_080_edit",
+  "title_en": "Three-Shot Coaster-POV 6-DOF Camera Transfer into a Three-Craft Canyon Origami Glider Race: Six Mechanical Latching Scoring Gates, Crosswind Turbine Gorge & Cliffside Marshal Landing Deck",
+  "title_zh": "过山车 POV 六自由度运镜迁移至三机折纸峡谷竞速：六座机械锁止计分门环、横风双峰风力峡口与悬崖地勤着陆甲板（三分镜 · 18秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "editing",
+  "category_zh": "编辑",
+  "category_en": "Editing",
+  "subtype_zh": "动作与运镜跨主体迁移",
+  "subtype_en": "Motion & Camera Cross-Subject Transfer",
+  "granularity_label_zh": "关节分段体块白模 · 分件纯色",
+  "granularity_label_en": "Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color",
+  "specs": {
+    "resolution": "1280 × 720",
+    "fps": "24 fps",
+    "frames": 432,
+    "duration": "18.0 s",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "过山车车体前景剥离与 6-DOF 运镜精准迁移：彻底滤除 reference.mp4 中固定于车体的镀铬压杆、乘客双膝及游乐园背景，将越顶急坠、约 35°–45° 顺时针右倾压坡螺旋大回旋与末段爬升回收完整注入分镜 1 峡谷第一人称追逐视差",
+    "三机气动内线超车与 18 片出口触发持久锁止机械翻板：舵面偏转先导压坡姿态，glider_orange 在 gate_03–04 沿峡谷东壁切更短内弧干净反超 glider_cyan；6 座门环顶冠各设青/橙/紫 3 片铰接确认翻板，严格在整机尾部穿出通道出口后逐片弹开贴合限位挡块并持久锁死至第 432 帧",
+    "横风双峰风力窄谷与悬崖地勤着陆甲板多维联动：阶段三在双旋转三叶风机（色标主桨叶）与高空巡航观测飞艇伴随下完成石峰侧风横滚改平修正；阶段四两名关节体块地勤挥旗推车接应，引导 orange（冠军）与 cyan（亚军）错位抬头拉平腹橇滑跑停驻，violet 完成外缘空中通场",
+    "严守西侧/上游偏西 180° 半球的三分镜多景别调度：分镜 1（1–240）6-DOF 峡谷追逐（>=120m）→ @241 西壁岩台高速平行横移推轨（>=18m）同框双峰双风机与飞艇 → @337 悬崖甲板高机位全景升降摇臂（>=12m）不翻轴收束着陆与通场"
+  ],
+  "highlights_en": [
+    "Vehicle-Foreground Decoupling & 6-DOF Coaster Camera Transfer: Strips away the vehicle-fixed chrome lap bar, rider knees, and boardwalk rides of inputs/reference.mp4 while transferring its plunge, ~35-45 deg clockwise right-banked sweep, and climbing recovery directly into Shot 1's canyon wall parallax",
+    "Three-Craft Inside-Line Overtake & 18 Exit-Triggered Persistent Gate Tabs: Control-flap deflections lead attitude changes as glider_orange carves a tighter Canyon-East-Wall inside arc across gate_03..04 to cleanly overtake glider_cyan; each of gate_01..06 carries cyan/orange/violet crown confirmation tabs that hinge open against exterior stops strictly after tail exit and stay permanently latched through Frame 432",
+    "Crosswind Turbine Gorge & Marshal-Guided Belly-Skid Landing Deck: Phase 3 threads twin stone spires flanked by two spinning color-tipped 3-blade wind turbines and an overhead observation blimp with sharp crosswind roll corrections on cyan/violet; Phase 4 lands orange (1st) and staggered cyan (2nd) via nose-high flares onto a flat cantilevered deck beside flag-waving P01 and cart-pushing P02 while violet banks past in a victory fly-by",
+    "Consistent West/Upstream-West 180-Deg Hemisphere 3-Shot Cinematography: Shot 1 (1-240) 6-DOF coaster FPV chase (>=120m) -> @241 Canyon-West terrace lateral tracking dolly (>=18m) -> @337 Upstream-West cliffside landing crane (>=12m) preserving seamless upstream-left-to-downstream-right flight continuity"
+  ],
+  "media": [
+    {
+      "label_zh": "inputs/reference.mp4",
+      "label_en": "inputs/reference.mp4",
+      "path": "media/4d_080_edit/reference.mp4",
+      "kind": "video",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/targets/checkpoint_ring.jpg",
+      "label_en": "inputs/targets/checkpoint_ring.jpg",
+      "path": "media/4d_080_edit/targets__checkpoint_ring.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/targets/environment.jpg",
+      "label_en": "inputs/targets/environment.jpg",
+      "path": "media/4d_080_edit/targets__environment.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/targets/glider_cyan.jpg",
+      "label_en": "inputs/targets/glider_cyan.jpg",
+      "path": "media/4d_080_edit/targets__glider_cyan.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/targets/glider_orange.jpg",
+      "label_en": "inputs/targets/glider_orange.jpg",
+      "path": "media/4d_080_edit/targets__glider_orange.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png",
+      "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png",
+      "path": "media/4d_080_edit/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Coaster-POV 6-DOF Camera Transfer into a Three-Craft Canyon Origami Glider Race, Mechanical Latching Gates, Crosswind Turbine Gorge & Cliffside Marshal Landing Deck\n\n**Task ID:** `4d_080_edit` · **Track:** `4D_Track` · **Task Type:** `editing` (`story_transfer`)  \n**Output Specification:** `1280 × 720` · `24 fps` · `432 frames` (`18.00 seconds`) · **4 Narrative Phases · 3 Camera Shots**\n\nTransfer the **six-degree-of-freedom (6-DOF) vehicle camera motion** of [inputs/reference.mp4](inputs/reference.mp4) (`Frames 1–240`, `0.0–10.0 s`) into the opening first-person canyon chase shot of an **18.0-second (`432 frames`), 4-phase, 3-shot origami glider air race**, then extend the race seamlessly beyond the sixth gate through a **crosswind twin-spire turbine gorge (`Frames 241–336`)** and onto a **cantilevered cliffside marshal landing deck (`Frames 337–432`)**. Construct the entire world strictly at the **Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color** white-model tier defined by [inputs/granularity_reference.png](inputs/granularity_reference.png), translating the twilight canyon palette and racer/gate silhouettes from [inputs/targets/environment.jpg](inputs/targets/environment.jpg), [inputs/targets/glider_cyan.jpg](inputs/targets/glider_cyan.jpg), [inputs/targets/glider_orange.jpg](inputs/targets/glider_orange.jpg), and [inputs/targets/checkpoint_ring.jpg](inputs/targets/checkpoint_ring.jpg) into clean, decoupled, untextured multi-part flat-color 3D geometry.\n\n---\n\n## 1. White-Model Granularity & Multi-Source Reference Decoupling\n\n1. **Target White-Model Tier — Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color (`inputs/granularity_reference.png`)**:\n   - Build every racing glider, movable control flap, hexagonal checkpoint gate, hinged confirmation tab, cliffside wind turbine, observation airship, cantilevered deck, ground-crew marshal (`P01_finish_flagger`, `P02_deck_catcher`), and deck prop (`checkered_signal_paddle`, `arrestor_service_cart`) strictly at the geometric and shading granularity shown in [inputs/granularity_reference.png](inputs/granularity_reference.png):\n     - **Segmented Multi-Part Articulated Geometry**: Model the gliders with crisp folded planar fuselage/wing facets, distinct fins/winglets, separately hinged trailing-edge control flaps, and molded ventral belly skids; model the two ground-crew marshals (`~1.75 m` tall) using rounded head blocks with a horizontal front visor orientation bar and helmet/cap block, segmented chest and pelvis blocks, two-segment upper/lower arm and thigh/shin prism blocks, and distinct rectangular block hands and boots.\n     - **Multi-Part Flat Solid-Color Shading**: Assign clean, matte untextured flat solid colors (`Roughness ~ 0.70–0.90`, with clean solid emissive accent strips on the gate rims) so every craft, articulated flap, color-matched confirmation tab, color-tipped primary turbine blade, marshal vest/limb segment, and stepped canyon terrace reads distinctly. Do **not** project photographic UV textures, bitmap decals, normal/roughness maps, or source video frames onto any mesh, and do **not** sculpt five-finger human hands or facial features.\n   - Keep every craft, articulated control surface, gate ring, confirmation tab, turbine tower/blade, airship, marshal rig, prop, and camera separately editable in Blender object or rig hierarchies; never merge dynamic entities into a static mesh.\n\n2. **Strict Reference Role Separation**:\n   - **6-DOF Camera Motion Only (`Shot 1`: `Frames 1–240`) — `inputs/reference.mp4`**: In the 10-second boardwalk roller-coaster POV clip, a chrome front lap bar and the rider's knees stay fixed to the coaster car in the lower foreground while the vehicle crests beneath an upper orange rail, plunges into a steep **clockwise right-banked descent** (`0.0–5.0 s`, rolling ~`35°–45°` rightward past a Ferris wheel, water slides, and a dark ship hull), holds a **sustained high-speed right-banked helical sweep** (`5.0–8.5 s` curving past the beach), and eases bank angle into an **upward climbing recovery ramp** (`8.5–10.0 s`). Decouple the vehicle-fixed lap bar and rider knees from the moving background to recover that true 6-DOF trajectory—preserving the order, relative timing, speed changes, clockwise signed roll, turn-rate progression, and climbing recovery across **Shot 1 (`Frames 1–240`)**. **Import zero coaster rails, trestles, chrome lap bars, rider knees/clothing, globe lamps, Ferris wheel, ship hull, boardwalk, beach, or daytime sky.**\n   - **Twilight Canyon Palette & Landmarks — `inputs/targets/environment.jpg`**: Build a 3D faceted origami-style canyon enclosure in deep twilight-indigo, slate-violet, and warm canyon-rim bounce tones with opposing faceted cliff walls, stepped ledges/terraces, a deep canyon floor bed, plateau rims, distant low-poly mountain ridges, and a twilight sky gradient. Its static aerial viewpoint and pictured ring placement are **not** the required camera angle, gate count, or route layout.\n   - **Racer Silhouettes — `inputs/targets/glider_cyan.jpg` & `inputs/targets/glider_orange.jpg` (+ Third Pack Racer `glider_violet`)**:\n     - `glider_cyan` (`~3.4 m` length, `~2.8 m` wingspan): Sleek pointed delta-fold silhouette with twin raised angled dorsal tail fins, electric-cyan flat body panels, darker teal separately hinged left/right trailing-edge control flaps, and a ventral belly-skid keel.\n     - `glider_orange` (`~3.1 m` length, `~3.0 m` wingspan): Wide triangular swept-wing silhouette with central dorsal spine and sharply upturned wingtip winglets, warm tangerine-orange flat body panels, deep-amber separately hinged left/right control flaps, and a ventral belly-skid keel.\n     - `glider_violet` (`~3.2 m` length, `~2.7 m` wingspan): Third origami racing glider featuring a forward-creased dart/arrow wing with canted twin stabilizers in royal-violet and plum-indigo multi-part flat solid colors with separately hinged left/right control flaps.\n   - **Hexagonal Gate Aesthetic — `inputs/targets/checkpoint_ring.jpg`**: Build **exactly six faceted hexagonal checkpoint rings (`gate_01`–`gate_06`)** (`~9.5–11.0 m` clear hexagonal throat inner diameter, `~1.1 m` radial rim thickness × `~1.4 m` axial throat depth), alternating **electric-cyan** (`gate_01`, `gate_03`, `gate_05`) and **warm-amber** (`gate_02`, `gate_04`, `gate_06`) rim accent strips in race order, suspended on understated dark-slate stay struts anchored to the opposing canyon walls well outside the flight and chase envelopes.\n\n---\n\n## 2. Fixed 4-Way Canyon World Compass & `180°` Camera Hemisphere Rule\n\nAnchor the entire metric 3D world (`+Z` Up) to a fixed 4-way canyon compass—do not use scrolling terrain or moving walls to fake flight speed:\n\n- **`Canyon-Downstream / North`**: Primary race flight direction from the high upstream launch drop (`gate_01`) down through the sweeping gorge (`gate_02`–`gate_06`), through the twin-spire crosswind turbine narrows, and out onto the downstream landing deck.\n- **`Canyon-Upstream / South`**: High launch headwall behind Shot 1's chase camera at Frame 1.\n- **`Canyon-West-Wall`**: Left-hand faceted cliff wall and stepped terraces when looking `Canyon-Downstream / North` (outer wall of the main clockwise right-banked canyon sweep; hosts the West cliffside wind turbine and Shot 2's elevated lateral tracking dolly ledge).\n- **`Canyon-East-Wall`**: Right-hand faceted cliff wall and stepped terraces when looking `Canyon-Downstream / North` (inside wall of the main rightward canyon sweep carved by `glider_orange`'s inside overtake; hosts the East cliffside wind turbine and anchors the cantilevered `cliffside_landing_deck` at the downstream gorge mouth).\n- **Consistent `180°` Camera Hemisphere Across Cuts**:\n  - **Shot 1 (`Frames 1–240`)** chases behind the pack looking `Canyon-Downstream / North` (`Canyon-West-Wall` on screen-left, `Canyon-East-Wall` on screen-right).\n  - **Shot 2 (`Frames 241–336`)** and **Shot 3 (`Frames 337–432`)** both remain strictly on the **`Canyon-West` / `Upstream-West` `180°` hemisphere** looking `North-East` across the gorge and finish deck so downstream flight travels consistently from **upstream-left toward downstream-right** across both cuts without flipping screen geography.\n\n---\n\n## 3. Concurrently Active Cast, Mechanisms & Finish-Deck Crew\n\n1. **Three Racing Origami Gliders (`glider_cyan`, `glider_orange`, `glider_violet`)**: All three gliders start airborne inside the Frame-1 chase frustum ahead of Shot 1's camera and fly `~230–320 m` along the canyon corridor at realistic canyon-glider speeds (`~16–24 m/s` in flight, with `glider_orange` and `glider_cyan` flaring and decelerating down to `~0–1.5 m/s` during their Phase-4 belly-skid rollout).\n2. **Six Three-Tab Mechanical Latching Checkpoint Gates (`gate_01`–`gate_06` + `gate_scoring_tabs`)**:\n   - Orient every gate's finite hexagonal throat perpendicular to the actual 3D flight corridor so all three gliders traverse `gate_01` through `gate_06` cleanly in forward sequence through the open aperture.\n   - Along the **upper crown approach-facing rim** of each gate (strictly outside the `~9.5–11.0 m` clear hexagonal aperture), mount **three independently hinged mechanical confirmation tabs** (`~1.0 m` radial length × `~1.1 m` width)—one in **electric-cyan** (upper-left crown facet), one in **tangerine-orange** (top-center crown facet), and one in **royal-violet** (upper-right crown facet). Keep static hinge housings and exterior stop blocks on `gate_01`–`gate_06` while binding the 18 pivoting tab flap plates exclusively to `gate_scoring_tabs`.\n   - **Exit-Triggered Persistent Latch Rule**: All 18 tabs (`3 tabs × 6 gates`) start folded flat inward against their rim housings. Use the downstream exit plane of each gate throat as the scoring boundary: **only after** a glider's entire body and tail fins have cleared that exit plane through the aperture, briefly pulse the gate's rim accent brightness and pivot **only that glider's matching confirmation tab** upward and radially outward (`~75°–85°`) until it seats cleanly against a modeled exterior stop block—where it **latches permanently** for the remainder of the `432`-frame scene (`zero` tab resets, even after gates leave camera view!).\n3. **Crosswind Turbine Gorge & Overhead Observation Airship (`crosswind_twin_spires`, `canyon_wind_turbines`, `turbine_west_primary_blade`, `turbine_east_primary_blade`, `race_marshal_blimp`)**:\n   - Downstream of `gate_06`, the gorge narrows around **two tall faceted stone pillar spires (`crosswind_twin_spires`)** flanked on opposing `Canyon-West-Wall` and `Canyon-East-Wall` ledges by **two spinning 3-blade cliffside wind turbines (`canyon_wind_turbines`)**.\n   - Both 3-blade turbine rotors spin continuously across `Frames 1–432` (`~20–28 RPM`, i.e., `~120°–170°/s`; rotor blade radius `~6.5–8.5 m`). Model the #1 index blade of the West turbine as a standalone radially extending single-vane mesh from root to warm-amber tip (`turbine_west_primary_blade`, excluding hub/counterweight) and the #1 index blade of the East turbine from root to electric-cyan tip (`turbine_east_primary_blade`, excluding hub/counterweight) so rotor speed, phase, and orbital blade motion read unmistakably.\n   - High above the upper canyon rim, a faceted origami observation airship (`race_marshal_blimp`, `~14–18 m` hull length with ventral gondola and cruciform tail fins) cruises steadily `Canyon-Downstream / North` (`~6.0–9.0 m/s`, covering `>= 70 m` across `Frames 1–432`), establishing upper-airspace scale and parallax across Shots 2 and 3.\n4. **Cantilevered Finish Landing Deck & Two Ground-Crew Marshals (`cliffside_landing_deck`, `P01_finish_flagger` + `checkered_signal_paddle`, `P02_deck_catcher` + `arrestor_service_cart`)**:\n   - At the downstream mouth of the crosswind gorge, `Canyon-East-Wall` supports a wide cantilevered landing platform (`cliffside_landing_deck`, `~38–45 m` downstream length × `~16–20 m` width). Model `cliffside_landing_deck` with **finite slab thickness `>= 0.25 m` (e.g., `0.40–0.80 m`)**, **subdivided mesh density `>= 300` triangles (`<= 1.5 m` grid spacing)**, and a **strictly flat horizontal top runway plane (`max(v.z) == Z_deck`, with zero merged guardrails, curbs, or bollards)**, placing underside cantilever trusses and outer edge bollards in `canyon_walls_and_terraces`.\n   - Stationed at the downstream finish deck (naturally outside Shot 1's upstream canyon view and revealed prominently in Shot 3):\n     - **`P01_finish_flagger` (`p01_finish_flagger`) + `checkered_signal_paddle`**: Articulated block-figure finish marshal stationed along the safe **West marshal margin** of `cliffside_landing_deck` (clear of the central skid lane), holding a decoupled two-tone **`checkered_signal_paddle`** (`~0.75 m` handle + `~0.42 m × 0.32 m` checkered flat-color board) in closed block-hand contact while walking continuously across `Frames 337–415+` (`>= 2.6 m` downstream at `~0.85–1.20 m/s`, maintaining `>= 75%` active walking steps across `Frames 337–415`) and sweeping overhead finish-flag arcs.\n     - **`P02_deck_catcher` (`p02_deck_catcher`) + `arrestor_service_cart`**: Second articulated block-figure deck crewman stationed along the **East service lane** of `cliffside_landing_deck`, maintaining two-hand grip on the push bar of a decoupled 4-wheel **`arrestor_service_cart`** (`~1.15 m L × 0.72 m W × 0.88 m` height) while walking continuously across `Frames 337–415+` (`>= 3.2 m` downstream at `~1.00–1.30 m/s`, maintaining `>= 75%` active walking steps across `Frames 337–415`) parallel to the rollout lane to meet the landing gliders.\n\n---\n\n## 4. Four-Phase Narrative & Physical Choreography (`0.0 – 18.0 s`, `Frames 1 – 432`)\n\n### Phase 1 (`Frames 1 – 120`, `0.0 – 5.0 s`, inside `Shot 1`) — Coaster Plunge & Opening Dive Through `gate_01` and `gate_02`\n- Matching the crest-and-plunge rhythm of `inputs/reference.mp4` (`Frames 1–120`), all three gliders dive steeply `Canyon-Downstream / North` into the upper chasm as the corridor rolls into a pronounced clockwise right-banked drop.\n- **`glider_cyan` leads (1st)** on the center-fast line, **`glider_orange` tracks close behind (2nd)** slightly offset toward the `Canyon-East-Wall` side, and **`glider_violet` trails in 3rd** battling wake wash with slightly sharper corrective aileron/roll inputs.\n- All three gliders thread **`gate_01`** (cyan accent) and **`gate_02`** (amber accent) in `cyan -> orange -> violet` order, accelerating smoothly in the descent (`~16 -> 24 m/s`) and actuating the three crown confirmation tabs (`cyan`, then `orange`, then `violet`) sequentially as each tail clears each gate throat.\n\n### Phase 2 (`Frames 121 – 240`, `5.0 – 10.0 s`, inside `Shot 1`) — Sustained Right-Banked Sweep, Clean Inside Overtake (`gate_03`–`gate_04`) & Climbing Recovery Through `gate_06`\n- Matching the sustained high-speed right-banked helical sweep and climbing recovery of `inputs/reference.mp4` (`Frames 121–240`), the chasm opens into a broad rightward sweep framed by stepped terraces across **`gate_03`** (cyan), **`gate_04`** (amber), **`gate_05`** (cyan), and **`gate_06`** (amber).\n- **Aerodynamic Inside-Line Overtake (`gate_03` -> `gate_04`)**: Entering the main sweep, `glider_orange` deflects its control flaps and establishes inward right bank earlier than `glider_cyan`, carving a **visibly tighter, shorter inside arc** closer to the `Canyon-East-Wall` side while faster-diving `glider_cyan` drifts onto a wider outer arc toward `Canyon-West-Wall`. Maintaining positive vertical and lateral 3D wingspan separation (`zero` glider-to-glider or glider-to-rim contact), `glider_orange` pulls abreast and **cleanly overtakes `glider_cyan`** across the `gate_03`–`gate_04` sweep, unloading its bank smoothly onto the exit line to lead through **`gate_05`** and **`gate_06`** (`orange -> cyan -> violet` scoring-tab actuation order on `gate_04`, `gate_05`, and `gate_06`).\n- During the late-Phase-2 climbing recovery ramp (`Frames 190–240`), all three craft pitch upward—visibly spending airspeed (`~23 -> 17 m/s`) rather than gaining speed—and **all three gliders completely clear `gate_06` and latch all three `gate_06` confirmation tabs before `Frame 240`**.\n\n### Phase 3 (`Frames 241 – 336`, `10.0 – 14.0 s`, `Shot 2`) — Twin-Spire Crosswind Turbine Gorge & Corrective Spire Roll\n- Emerging downstream of `gate_06` in `orange (1st) -> cyan (2nd) -> violet (3rd)` order, the three gliders enter the narrow twin-spire crosswind chicane flanked by the two spinning 3-blade **`canyon_wind_turbines`** while **`race_marshal_blimp`** cruises overhead along the upper ridge.\n- Leader `glider_orange` threads cleanly between the upstream/west and downstream/east stone spires (`crosswind_twin_spires`) on a smooth S-bend line. Crosswind rotor wash from the flanking turbines catches trailing `glider_cyan` and `glider_violet`, forcing visible control-flap counter-deflections and a **sharp corrective bank-and-level roll** (`glider_violet` banking steepest through the combined wake!) to carve cleanly past the stone spire face with positive wingtip clearance (`zero` cliff, spire, or turbine-blade collision).\n\n### Phase 4 (`Frames 337 – 432`, `14.0 – 18.0 s`, `Shot 3`) — Cliffside Marshal Landing Deck Flared Belly-Skid Touchdowns & Victory Fly-By\n- The crosswind narrows open onto the flat cantilevered **`cliffside_landing_deck`**, where **`P01_finish_flagger`** walks continuously across `Frames 337–415+` (`>= 2.6 m` downstream at `~0.85–1.20 m/s`) along the West marshal margin waving **`checkered_signal_paddle`** overhead and **`P02_deck_catcher`** walks continuously across `Frames 337–415+` rolling **`arrestor_service_cart`** (`>= 3.2 m` downstream at `~1.00–1.30 m/s`) along the East service lane.\n- **1st & 2nd Place Flared Belly-Skid Touchdowns**:\n  - Race winner **`glider_orange`** (`1st`) pitches up into a controlled nose-high aerodynamic flare above the upstream threshold of `cliffside_landing_deck`, settles its ventral belly skid smoothly onto the flat deck surface (`around ~14.6–15.3 s`), and slides downstream in a friction-damped `~18–22 m` belly-skid rollout along the right-center runway lane, decelerating smoothly to a halt (or near-halt crawl `<= 1.0 m/s`) on the deck by `Frame 432`.\n  - Runner-up **`glider_cyan`** (`2nd`, staggered behind and laterally offset onto the left-center runway lane so the two craft never overlap!) flares and touches its ventral belly skid smoothly onto `cliffside_landing_deck` (`around ~15.4–16.1 s`), executing a matching decelerating belly-skid rollout onto the deck behind/beside `glider_orange` through `Frame 432`.\n- **3rd Place Victory Fly-By**: Trailing **`glider_violet`** (`3rd`) holds flying speed (`~16 m/s`) just outside the West edge of `cliffside_landing_deck`, dipping a wing salute past waving `P01_finish_flagger` before banking upward into an ascending victory climb above the downstream end of the deck—remaining visible in Shot 3's elevated panoramic frame without touching the deck.\n\n---\n\n## 5. Three-Shot Camera Cinematography (`432 Frames` @ `24 fps`)\n\nRender `submission/output.mp4` as **3 contiguous moving camera shots** cutting cleanly at `Frame 241` (`10.0 s`) and `Frame 337` (`14.0 s`):\n\n1. **Shot 1 — `shot_1_coaster_pov_canyon_chase` (`Frames 1 – 240`, `0.0 – 10.0 s`)**:\n   - **6-DOF Coaster-POV First-Person Chase (`camera 3D travel >= 120.0 m`)**: Faithfully transfers the plunge, clockwise right-banked roll, sustained banked sweep, turn-rate progression, and climbing recovery of `inputs/reference.mp4` into the canyon corridor. Keep **all three complete glider silhouettes (`glider_cyan`, `glider_orange`, and `glider_violet`)** ahead of the camera and cleanly inside the `16:9` frame with safe screen margins across all `240` frames, while keeping race order, the `gate_03`–`gate_04` inside overtake, aperture clearances, and the upward-latching crown confirmation tabs on `gate_01`–`gate_06` unobstructed by cliffs, stay struts, or near-plane clipping.\n2. **Shot 2 — `shot_2_crosswind_terrace_lateral_dolly` (`Frames 241 – 336`, `10.0 – 14.0 s`)**:\n   - **Cliff-Terrace Crosswind Chicane Lateral Tracking Dolly (`camera 3D travel >= 18.0 m`)**: Positioned along an elevated `Canyon-West-Wall` terrace looking `North-East` across the twin-spire narrows (`preserving the West 180° hemisphere`: flight travels upstream-left to downstream-right), dolly smoothly **`>= 18.0 m` downstream** parallel to the pack (`~4.8–6.2 m/s`). Keep **all three gliders (`glider_orange`, `glider_cyan`, `glider_violet`)** cleanly framed inside the `16:9` frustum while showcasing `crosswind_twin_spires`, both spinning 3-blade `canyon_wind_turbines` (with their color-tipped index blades), the corrective spire bank of `glider_cyan`/`glider_violet`, and cruising `race_marshal_blimp` overhead.\n3. **Shot 3 — `shot_3_finish_deck_landing_crane` (`Frames 337 – 432`, `14.0 – 18.0 s`)**:\n   - **Cliffside Finish-Deck Landing Crane (`camera 3D travel >= 12.0 m`)**: Remaining on the consistent **`Upstream-West` `180°` hemisphere** looking `North-East` across `cliffside_landing_deck`, crane smoothly **`>= 12.0 m` forward and upward** into an elevated wide landing panorama. Keep **`glider_orange`, `glider_cyan`, `P01_finish_flagger` (waving `checkered_signal_paddle`), and `P02_deck_catcher` (rolling `arrestor_service_cart`)** continuously inside the `16:9` safe frustum across `Frames 337–432`, while clearly framing both nose-high flared belly-skid touchdowns, `glider_violet`'s banked outer-edge victory fly-by, and `race_marshal_blimp` cruising above the downstream horizon.\n\n---\n\n## 6. Deliverables & Verification Summary\n\n- `submission/scene.blend` — Complete editable Blender 4.5 LTS scene (`frames 1..432` at `24 fps`) retaining all articulated craft, persistent latched gate states, spinning turbines, cruising airship, flat subdivided landing deck, marshals, props, and 3-shot camera rigs.\n- `submission/output.mp4` — Direct render (`1280 × 720`, `24 fps`, `432 frames`, `18.00 s`, H.264 `yuv420p`, zero overlays/watermarks).\n- `submission/scene_manifest.json` — Exact object, shot, and 1-based event frame bindings matching [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\nRefer to [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json) for offline execution rules, entity decoupling constraints, input SHA-256 checksums, and the **4-hour (`14,400 s`)** time limit.\n",
+  "prompt_md_zh": "# 过山车 POV 六自由度运镜迁移至三机折纸峡谷竞速：六座机械锁止计分门环、横风双峰风力峡口与悬崖地勤着陆甲板（三分镜 · 18秒）\n\n**任务 ID：** `4d_080_edit` · **赛道：** `4D_Track` · **任务类型：** `editing`（`story_transfer` 故事与运镜迁移）  \n**输出规格：** `1280 × 720` · `24 fps` · `432 帧`（`18.00 秒`） · **4 个叙事阶段 · 3 个运动相机分镜**\n\n将参考视频 [inputs/reference.mp4](inputs/reference.mp4)（`第 1–240 帧`，`0.0–10.0 秒`）中的 **六自由度（6-DOF）载具第一人称相机运动** 迁移为一场 **18.0 秒（`432 帧`）、四阶段、三分镜折纸滑翔机峡谷竞速赛** 的开篇追逐镜头，并在穿越第 6 座门环后无缝延展至 **横风双石峰风力峡口（`第 241–336 帧`）** 与 **悬挑悬崖终点地勤着陆甲板（`第 337–432 帧`）**。全场景必须严格按照 [inputs/granularity_reference.png](inputs/granularity_reference.png) 定义的 **关节分段体块白模 · 分件纯色**（Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color）白模层级构建，将 [inputs/targets/environment.jpg](inputs/targets/environment.jpg)、[inputs/targets/glider_cyan.jpg](inputs/targets/glider_cyan.jpg)、[inputs/targets/glider_orange.jpg](inputs/targets/glider_orange.jpg) 与 [inputs/targets/checkpoint_ring.jpg](inputs/targets/checkpoint_ring.jpg) 中的暮色低多边形峡谷色调及赛机/门环轮廓转译为结构解耦、无照片贴图的分件纯色三维几何体。\n\n---\n\n## 1. 白模表现粒度与多源参考职责解耦\n\n1. **目标白模层级 —— 关节分段体块白模 · 分件纯色（`inputs/granularity_reference.png`）**：\n   - 全场 3 架竞速折纸滑翔机、可动后缘控制舵面、6 座六边形检查点门环、18 片独立铰接机械确认翻板、2 座悬崖风力风机、巡航观测飞艇、悬挑着陆甲板、2 名甲板地勤人员（`P01_finish_flagger`、`P02_deck_catcher`）以及 2 件跨尺度甲板道具（`checkered_signal_paddle`、`arrestor_service_cart`）必须严格遵循 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的几何与材质粒度：\n     - **关节分段多部件可编辑几何**：滑翔机采用利落的折面机身与主翼平面、独立垂尾或上翘翼尖小翼、独立铰接的后缘升降副翼/控制舵面及腹下着陆滑橇；2 名地勤人员（身高 `~1.75 m`）采用带横向眼罩定位条与头盔帽块的圆润头块、独立胸块与骨盆块、两段式上/下臂与大/小腿棱柱体块，以及分明的矩形手掌块与靴块。\n     - **无贴图分件纯色着色**：赋予干净的哑光分件纯色（`Roughness ~ 0.70–0.90`，门环边缘灯带可使用干净纯色自发光条），清晰区分每架滑翔机、活动控制舵面、对应赛手配色的门环确认翻板、带翼尖色标的 1 号主桨叶、地勤马甲/肢体分段与峡谷阶梯台地。**严禁**投影照片 UV 纹理、位图贴花、法线/粗糙度贴图或源视频帧，**严禁**雕刻五指写实人手或面部五官。\n   - 保持每架飞行器、可动舵面、门环框体、确认翻板、风机塔筒/主桨叶、观测飞艇、地勤绑定、道具及相机在 Blender 对象或骨骼层级中独立可编辑，严禁将动态实体合并为静态单一网格。\n\n2. **多源参考严格解耦**：\n   - **仅提取 6-DOF 相机运动（用于 `分镜 1`：`第 1–240 帧`）—— `inputs/reference.mp4`**：在这段 10 秒滨海游乐园过山车 POV 视频中，画面下方的镀铬安全压杆与乘客双膝随车体固定不动，而载具从上方橙色轨道下方越顶，猛然扎入 **顺时针向右大倾角俯冲急坠**（`0.0–5.0 s`，向右横滚压坡约 `35°–45°` 掠过摩天轮、水滑道与深色海盗船船体），随后进入 **持续高速右倾螺旋回旋大弯**（`5.0–8.5 s`，沿沙滩海岸大弧度右转），并在末段减小坡度拉入 **向上爬升回收坡道**（`8.5–10.0 s`）。请将固定于车体的镀铬压杆/双膝与背景运动彻底剥离，提取真实的 6-DOF 三维运动轨迹，在 **分镜 1（`第 1–240 帧`）** 中完整保留其俯冲加速、顺时针有符号横滚坡度、转弯角速度变化及末段爬升回收的先后顺序与相对节奏。**严禁导入任何过山车铁轨、钢架、镀铬压杆、乘客膝盖/衣物、球形路灯、摩天轮、船体、木栈道、沙滩或白昼天空。**\n   - **暮色折纸峡谷配色与地貌 —— `inputs/targets/environment.jpg`**：构建具有暮色靛蓝、暗紫灰岩与暖金崖壁反光色调的三维切面低多边形峡谷围合环境，包含东西相对的切面峭壁、阶梯状岩台、深谷底床、高原顶面、远景低多边形折线山脊及暮色渐变天空。注意：该静态参考图的俯瞰视角与图中光环排布**不是**本任务的相机机位、门环数量或航线布局。\n   - **三架竞速折纸滑翔机轮廓 —— `inputs/targets/glider_cyan.jpg`、`inputs/targets/glider_orange.jpg`（及第 3 架追击机 `glider_violet`）**：\n     - `glider_cyan`（机长 `~3.4 m`，翼展 `~2.8 m`）：修长尖头三角折面轮廓配双倾斜高耸垂尾，电光青分件纯色机身，深青蓝独立铰接左/右后缘控制舵面及腹下滑橇龙骨。\n     - `glider_orange`（机长 `~3.1 m`，翼展 `~3.0 m`）：宽三角后掠翼轮廓配中央背脊与鲜明上翘翼尖小翼，暖橘橙分件纯色机身，深琥珀色独立铰接左/右控制舵面及腹下滑橇龙骨。\n     - `glider_violet`（机长 `~3.2 m`，翼展 `~2.7 m`）：第 3 架竞速滑翔机，采用前折箭形翼配外倾双安定面，电光紫罗兰与深梅紫分件纯色涂装，同样配备独立铰接左/右后缘控制舵面。\n   - **六边形机械门环设计 —— `inputs/targets/checkpoint_ring.jpg`**：按竞速顺序建造 **严格 6 座切面六边形检查点门环（`gate_01`–`gate_06`）**（六边形净空通道内径 `~9.5–11.0 m`，框体径向厚度 `~1.1 m` × 轴向通道进深 `~1.4 m`），按 `gate_01`、`gate_03`、`gate_05` **电光青** 与 `gate_02`、`gate_04`、`gate_06` **暖琥珀色** 交替配置门环灯带，并以不侵入飞行与追逐通道的深灰岩结构拉杆锚固于两侧峡谷岩壁。\n\n---\n\n## 2. 固定四向峡谷世界罗盘与 `180°` 相机轴线法则\n\n将整个公制三维世界（`+Z` 向上）锚定于固定四向峡谷世界罗盘（严禁任何硬编码坐标伪造或滚动地面作弊）：\n\n- **`Canyon-Downstream / North`（峡谷下游 / 北）**：主竞速飞行方向——从上游高处发车俯冲口（`gate_01`）一路向下游穿越回旋大峡谷（`gate_02`–`gate_06`）、横风双石峰风力窄谷，直抵下游出口处的悬挑终点着陆甲板。\n- **`Canyon-Upstream / South`（峡谷上游 / 南）**：第 1 帧追逐相机后方的高耸起始崖壁。\n- **`Canyon-West-Wall`（峡谷西壁）**：面朝 `Canyon-Downstream / North` 时的左侧切面峭壁与阶梯台地（主顺时针右倾大回旋弯的外侧岩壁；布置西侧悬崖风力风机，并承载分镜 2 的高台侧向跟移推轨机位）。\n- **`Canyon-East-Wall`（峡谷东壁）**：面朝 `Canyon-Downstream / North` 时的右侧切面峭壁与阶梯台地（主右倾大回旋弯的内侧岩壁，供 `glider_orange` 切内线超车；布置东侧悬崖风力风机，并在下游谷口悬挑支撑 `cliffside_landing_deck`）。\n- **跨切镜一致的 `180°` 相机空间半球法则**：\n  - **分镜 1（`第 1–240 帧`）** 紧随三机编队后方朝 `Canyon-Downstream / North` 追逐拍摄（`Canyon-West-Wall` 在画面左侧，`Canyon-East-Wall` 在画面右侧）。\n  - **分镜 2（`第 241–336 帧`）** 与 **分镜 3（`第 337–432 帧`）** 均严守 **`Canyon-West` / `Upstream-West`（西侧/上游偏西）`180°` 空间半球**，朝东北（`North-East`）俯瞰横风窄谷与终点甲板，确保跨 `@241` 与 `@337` 两次切镜时，机群始终保持一致的 **由画面左后上游飞向右前下游** 的空间连续运动方向，绝不翻轴。\n\n---\n\n## 3. 全场并发竞速梯队、机械锁止门环与终点甲板地勤组\n\n1. **三架竞速折纸滑翔机（`glider_cyan`、`glider_orange`、`glider_violet`）**：3 架滑翔机在第 1 帧均已处于分镜 1 追逐视锥前方的空中编队状态，全程沿峡谷航道飞行约 `230–320 m`，保持真实合理的轻型峡谷滑翔机速度（空中飞行 `~16–24 m/s`；阶段四 `glider_orange` 与 `glider_cyan` 抬头拉平触地后经腹下滑橇滑跑平顺减速至 `~0–1.5 m/s`）。\n2. **六座三翻板机械锁止计分门环（`gate_01`–`gate_06` + `gate_scoring_tabs`）**：\n   - 每座门环具有有限轴向进深的六边形通道须正对三机实际接近与穿出航线，确保 3 架滑翔机依次正向穿过 `gate_01` 至 `gate_06` 净空开口。\n   - 在每座门环迎向来流一侧的 **顶部冠部外缘（upper crown rim，`~9.5–11.0 m` 净空开口之外）** 并排安装 **3 片独立铰接的机械确认翻板**（每片径向长 `~1.0 m` × 宽 `~1.1 m`）：左冠面为 **电光青翻板**，顶冠正中为 **暖橘橙翻板**，右冠面为 **紫罗兰翻板**。将静止铰链座与外部限位挡块保留在 `gate_01`–`gate_06` 上，仅将 18 片可旋转翻板叶片本身绑定至 `gate_scoring_tabs`。\n   - **出口触发持久机械锁止规则**：全部 18 片翻板（`3 片/门 × 6 座门`）初始均向内平折贴合于门框外缘槽位。以每座门环通道的**下游出口平面**作为唯一有效计分边界：**仅当**某架滑翔机整机（含机尾垂尾）经开口完全穿出该出口平面后，门环灯带短暂增亮脉冲，且**仅驱动对应赛手颜色的那一片确认翻板**绕固定铰链向上、向外旋转（`~75°–85°`）贴靠外部机械限位挡块（零穿模），并在剩余直至第 `432` 帧的全时间轴内 **永久保持锁死开启状态**（严禁复位，即使门环移出画面后也必须在场景中保持已锁止状态！）。\n3. **横风双峰风力峡口与上空巡航观测飞艇（`crosswind_twin_spires`、`canyon_wind_turbines`、`turbine_west_primary_blade`、`turbine_east_primary_blade`、`race_marshal_blimp`）**：\n   - `gate_06` 下游峡谷收窄，谷心耸立 **两座切面石峰柱体（`crosswind_twin_spires`）**，东西两侧崖壁岩台上对峙矗立 **两座旋转三叶风力发电机（`canyon_wind_turbines`）**。\n   - 两座三叶风机转子在 `第 1–432 帧` 全程持续旋转（转速 `~20–28 RPM`，即 `~120°–170°/s`；桨叶半径 `~6.5–8.5 m`）。将西侧风机 1 号主桨叶建模为仅含从叶根径向延伸至暖琥珀色叶尖的单支独立桨叶网格（`turbine_west_primary_blade`，不含中心轮毂与配重），东侧风机 1 号主桨叶建模为仅含从叶根径向延伸至电光青叶尖的单支独立桨叶网格（`turbine_east_primary_blade`，不含中心轮毂与配重），使旋转相位与轨道运动清晰可辨。\n   - 峡谷顶部上空有一艘切面折纸风格观测飞艇（`race_marshal_blimp`，艇长 `~14–18 m`，带腹下吊舱与十字尾翼）全程沿上层空域朝 `Canyon-Downstream / North` 平稳巡航（`~6.0–9.0 m/s`，全片位移 `>= 70 m`），在分镜 2 与分镜 3 中提供高空运动视差。\n4. **悬挑终点着陆甲板与双名关节体块地勤组（`cliffside_landing_deck`、`P01_finish_flagger` + `checkered_signal_paddle`、`P02_deck_catcher` + `arrestor_service_cart`）**：\n   - 在横风窄谷下游出口，`Canyon-East-Wall` 向外悬挑出一座宽阔的终点着陆平台（`cliffside_landing_deck`，顺流长 `~38–45 m` × 宽 `~16–20 m`）。`cliffside_landing_deck` 必须建模为 **具有有限实体板厚 `>= 0.25 m`（例如 `0.40–0.80 m`）**、**细分网格密度 `>= 300` 个三角形（网格间距 `<= 1.5 m`）** 且 **顶面严格水平（`max(v.z) == Z_deck`，严禁合并任何护栏、路缘或护桩）** 的纯跑道顶层平板（下方悬挑支撑桁架与边缘护桩归入 `canyon_walls_and_terraces`）。\n   - 部署于下游终点甲板的两名关节体块地勤人员（在分镜 1 上游峡谷阶段自然位于远下游视锥外，于分镜 3 清晰完整呈现）：\n     - **`P01_finish_flagger`（`p01_finish_flagger`）+ `checkered_signal_paddle`**：终点挥旗引导员，位于 `cliffside_landing_deck` 安全的 **西侧引导边线**（避开中央滑橇降落道），手掌块闭合握持独立双色 **`checkered_signal_paddle`**（`~0.75 m` 握柄 + `~0.42 m × 0.32 m` 双色分块信号板），在 `第 337–415+ 帧` 期间沿甲板边缘向下游持续稳步行走（`>= 2.6 m`，步速 `~0.85–1.20 m/s`，在 `第 337–415 帧` 窗口内保持 `>= 75%` 的活跃迈步步态）并大幅度挥动冲线信号板。\n     - **`P02_deck_catcher`（`p02_deck_catcher`）+ `arrestor_service_cart`**：甲板接应机务员，位于 `cliffside_landing_deck` **东侧勤务通道**，双手闭合扶握独立四轮 **`arrestor_service_cart`**（长 `~1.15 m × 宽 0.72 m × 高 0.88 m`）推杆，在 `第 337–415+ 帧` 期间平行于降落滑跑道向下游持续行走推行 `>= 3.2 m`（步速 `~1.00–1.30 m/s`，在 `第 337–415 帧` 窗口内保持 `>= 75%` 的活跃迈步步态）上前接应着陆赛机。\n\n---\n\n## 4. 四阶段叙事与物理编排（`0.0 – 18.0 s`，`第 1 – 432 帧`）\n\n### 阶段一（`第 1 – 120 帧`，`0.0 – 5.0 s`，位于 `分镜 1` 内）—— 过山车急坠开局与连续穿越 `gate_01`、`gate_02`\n- 承接 `inputs/reference.mp4`（`第 1–120 帧`）越顶急坠并向右顺时针压坡的运动节奏，3 架滑翔机朝 `Canyon-Downstream / North` 俯冲扎入上游深谷。\n- **`glider_cyan` 抢占中线领跑（第 1 名）**，**`glider_orange` 紧咬其后（第 2 名）** 略偏 `Canyon-East-Wall` 一侧蓄势，**`glider_violet` 居第 3 名** 在前两机尾流扰动中做出更明显的副翼横滚修正。\n- 三机按 `cyan -> orange -> violet` 顺序依次穿出 **`gate_01`**（青色灯带）与 **`gate_02`**（琥珀灯带）并在下坠中自然加速（`~16 -> 24 m/s`），每当一架赛机尾部完全越过门环出口，顶部对应的确认翻板（`青 -> 橙 -> 紫`）随即弹开锁死。\n\n### 阶段二（`第 121 – 240 帧`，`5.0 – 10.0 s`，位于 `分镜 1` 内）—— 持续右倾回旋大弯、内线无接触超车（`gate_03`–`gate_04`）与爬升穿越 `gate_06`\n- 承接 `inputs/reference.mp4`（`第 121–240 帧`）持续高速右倾螺旋回旋与末段爬升回收节奏，峡谷豁然展开为阶梯岩台环抱的向右大弧度弯道，依次串联 **`gate_03`**（青）、**`gate_04`**（琥珀）、**`gate_05`**（青）与 **`gate_06`**（琥珀）。\n- **气动内线超车因果（`gate_03` -> `gate_04`）**：进入主回旋弯时，`glider_orange` 提前偏转后缘舵面建立更深的内侧右倾坡度，紧贴 `Canyon-East-Wall` 内侧切出一条 **明显更短、更紧的内弧航线**；而俯冲余速较高的 `glider_cyan` 被离心惯性推向偏 `Canyon-West-Wall` 的宽外弧。两机并排交会期间利用峡谷宽度与高度差保持充足的三维翼展正净空（零机间擦碰、零门框擦碰），`glider_orange` 在 `gate_03` 至 `gate_04` 弯心段平滑并排反超 `glider_cyan`，改平卸坡切入出弯线，稳守头名领跑穿过 **`gate_05`** 与 **`gate_06`**（`gate_04`、`gate_05`、`gate_06` 翻板按 `orange -> cyan -> violet` 顺序依次弹开锁死）。\n- 在阶段二末段爬升回收坡道（`第 190–240 帧`），三机仰头爬升——动能转化为势能使空速自然回落（`~23 -> 17 m/s`）而非凭空加速——且 **全部 3 架滑翔机必须在 `第 240 帧` 结束前完全穿出 `gate_06` 并锁死 `gate_06` 的全部 3 片确认翻板**。\n\n### 阶段三（`第 241 – 336 帧`，`10.0 – 14.0 s`，`分镜 2`）—— 横风双石峰风力峡口穿行与石峰侧风横滚修正\n- 穿出 `gate_06` 后，三机保持 `orange（第 1）-> cyan（第 2）-> violet（第 3）` 次序进入两侧旋转三叶 **`canyon_wind_turbines`** 夹峙的横风双石峰窄谷，上空 **`race_marshal_blimp`** 沿山脊稳步巡航。\n- 头名 `glider_orange` 以流畅 S 弯穿行于两座石峰柱体（`crosswind_twin_spires`）之间；两侧旋转风机卷起的横风乱流冲击后方 `glider_cyan` 与 `glider_violet`，迫使两机先偏转控制舵面再做出 **急促的压坡避让与改平横滚修正**（尾随的 `glider_violet` 修正坡度最陡），以清晰正翼尖净空绕过石峰切面（零岩壁、零石峰、零风机桨叶碰撞）。\n\n### 阶段四（`第 337 – 432 帧`，`14.0 – 18.0 s`，`分镜 3`）—— 悬崖地勤甲板抬头拉平腹橇滑跑着陆与致敬通场\n- 横风窄谷下游豁然开朗，衔接水平悬挑的 **`cliffside_landing_deck`**：西侧边线上 **`P01_finish_flagger`** 在 `第 337–415+ 帧` 持续向下游行走（`>= 2.6 m`，`~0.85–1.20 m/s`）高举挥舞 **`checkered_signal_paddle`**，东侧勤务道上 **`P02_deck_catcher`** 在 `第 337–415+ 帧` 持续向下游行走双手推行 **`arrestor_service_cart`**（`>= 3.2 m`，`~1.00–1.30 m/s`）迎向降落区。\n- **冠亚军抬头拉平（Flare）腹下滑橇着陆**：\n  - 冠军 **`glider_orange`**（第 1 名）在甲板上游入口上方柔和拉杆抬头（nose-high flare）卸除下沉率，腹下滑橇平顺贴合 `cliffside_landing_deck` 水平顶面（约 `14.6–15.3 s` 触地），沿偏右主降落道贴地摩擦滑跑 `~18–22 m`，于 `第 432 帧` 前平顺减速停稳（或降至 `<= 1.0 m/s` 末段蠕行）。\n  - 亚军 **`glider_cyan`**（第 2 名，纵向滞后且横向错开至偏左降落道，确保两机全程绝不重叠碰撞！）同样完成抬头拉平，腹下滑橇平顺触碰 `cliffside_landing_deck`（约 `15.4–16.1 s` 触地），在甲板上持续贴地减速滑跑至 `第 432 帧`。\n- **季军空中致敬通场（Victory Fly-By）**：第 3 名 **`glider_violet`** 保持巡航飞速（`~16 m/s`）从 `cliffside_landing_deck` 西侧外缘掠过，向挥旗的 `P01_finish_flagger` 压坡摇翼致意后向上拉起爬升，在分镜 3 全景画面中完成不触碰甲板的空中凯旋通场。\n\n---\n\n## 5. 三分镜相机运镜调度（`432 帧` @ `24 fps`）\n\n将 `submission/output.mp4` 渲染为在 `第 241 帧`（`10.0 s`）与 `第 337 帧`（`14.0 s`）准时切镜的 **3 段连续运动相机镜头**：\n\n1. **分镜 1 —— `shot_1_coaster_pov_canyon_chase`（`第 1 – 240 帧`，`0.0 – 10.0 s`）**：\n   - **6-DOF 过山车 POV 第一人称峡谷追逐（相机三维位移 `>= 120.0 m`）**：将 `inputs/reference.mp4` 的俯冲急坠、顺时针右倾压坡、持续回旋大弯、转弯速率变化与爬升回收精准迁移至峡谷航道。在全部 `240` 帧内将 **3 架滑翔机（`glider_cyan`、`glider_orange`、`glider_violet`）的完整轮廓（含最大坡度时的翼尖）** 稳定保持在相机前方及 `16:9` 安全画幅内，确保名次关系、`gate_03`–`gate_04` 内线超车、门环通道净空以及 `gate_01`–`gate_06` 顶部确认翻板向上弹开锁死的动作不被岩壁、拉杆或近裁剪面遮挡切穿。\n2. **分镜 2 —— `shot_2_crosswind_terrace_lateral_dolly`（`第 241 – 336 帧`，`10.0 – 14.0 s`）**：\n   - **西壁阶地横风 S 弯侧向高速跟移推轨（相机三维位移 `>= 18.0 m`）**：机位架设于 `Canyon-West-Wall` 高处岩台朝东北（`North-East`）俯瞰双石峰窄谷（严守西侧 `180°` 半球：机群由左后上游飞向右前下游），平行于机群向下游平顺横移 **`>= 18.0 m`**（`~4.8–6.2 m/s`）。全程将 **全部 3 架滑翔机（`glider_orange`、`glider_cyan`、`glider_violet`）** 稳定框入 `16:9` 视锥，同时清晰同框 `crosswind_twin_spires`、两座旋转三叶 `canyon_wind_turbines`（及带色标 1 号主桨叶）、`glider_cyan`/`glider_violet` 的石峰横滚修正以及高空巡航的 `race_marshal_blimp`。\n3. **分镜 3 —— `shot_3_finish_deck_landing_crane`（`第 337 – 432 帧`，`14.0 – 18.0 s`）**：\n   - **悬崖终点着陆甲板全景升降摇臂（相机三维位移 `>= 12.0 m`）**：继续驻留一致的 **`Upstream-West`（上游偏西）`180°` 半球** 朝东北俯瞰 `cliffside_landing_deck`，向前上方平滑推进拉升 **`>= 12.0 m`** 进入高机位着陆全景。在 `第 337–432 帧` 全程将 **`glider_orange`、`glider_cyan`、`P01_finish_flagger`（挥舞 `checkered_signal_paddle`）与 `P02_deck_catcher`（推行 `arrestor_service_cart`）** 持续保持在 `16:9` 安全视锥内，同时清晰捕捉冠亚军抬头拉平腹橇滑跑触地、`glider_violet` 外缘压坡爬升通场以及远方天际巡航的 `race_marshal_blimp`。\n\n---\n\n## 6. 交付物与协议索引\n\n- `submission/scene.blend` —— 完整可编辑的 Blender 4.5 LTS 场景（`第 1..432 帧`，`24 fps`），完整保留可动滑翔机、持久锁止的 6 座门环状态、旋转风机、巡航飞艇、水平细分着陆甲板、地勤角色、道具与三分镜相机绑定。\n- `submission/output.mp4` —— 直接渲染视频（`1280 × 720`，`24 fps`，`432 帧`，`18.00 s`，H.264 `yuv420p`，无叠加水印或字幕）。\n- `submission/scene_manifest.json` —— 与 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)（中文见 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)）严格一致的对象、分镜与 1 基事件帧号清单。\n\n离线运行规范、实体解耦约束、输入文件 SHA-256 校验及 **4 小时（`14,400 秒`）** 时限详见 [PROTOCOL.md](PROTOCOL.md)（中文见 [PROTOCOL.zh.md](PROTOCOL.zh.md)）与 [CASE.json](CASE.json)。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric/BVH clearance and touchdown probes, 11-entity race/turbine/airship/marshal trajectory verification, mechanical scoring-tab actuation & persistent-latch audits, static canyon world-lock checks, and 3-shot camera frustum auditing, save `submission/scene_manifest.json` adhering strictly to the fixed top-level schema and semantic keys below.\n\n## 1. Schema Template\n\nReplace every `\"<...>\"` string placeholder and `0` integer frame placeholder with the **exact Blender object/camera names** and **exact 1-based integer frame indices (`1..432`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_080_edit\",\n  \"entities\": {\n    \"glider_cyan\": {\n      \"object_names\": [\"<delta_fold_body_wings_twin_fins_control_flaps_and_belly_skid_of_glider_cyan>\"]\n    },\n    \"glider_orange\": {\n      \"object_names\": [\"<swept_wing_body_upturned_winglets_control_flaps_and_belly_skid_of_glider_orange>\"]\n    },\n    \"glider_violet\": {\n      \"object_names\": [\"<dart_wing_body_canted_fins_and_control_flaps_of_glider_violet>\"]\n    },\n    \"gate_01\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_01_cyan_accent_excluding_tabs>\"]\n    },\n    \"gate_02\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_02_amber_accent_excluding_tabs>\"]\n    },\n    \"gate_03\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_03_cyan_accent_excluding_tabs>\"]\n    },\n    \"gate_04\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_04_amber_accent_excluding_tabs>\"]\n    },\n    \"gate_05\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_05_cyan_accent_excluding_tabs>\"]\n    },\n    \"gate_06\": {\n      \"object_names\": [\"<hexagonal_rim_and_wall_stays_of_gate_06_amber_accent_excluding_tabs>\"]\n    },\n    \"gate_scoring_tabs\": {\n      \"object_names\": [\"<all_18_pivoting_crown_tab_flap_plates_only_excluding_static_hinge_housings_and_stops>\"]\n    },\n    \"canyon_walls_and_terraces\": {\n      \"object_names\": [\"<faceted_west_and_east_canyon_walls_stepped_terraces_bed_horizon_ridges_and_deck_trusses>\"]\n    },\n    \"crosswind_twin_spires\": {\n      \"object_names\": [\"<twin_faceted_stone_gorge_spires_in_phase_3_crosswind_narrows>\"]\n    },\n    \"canyon_wind_turbines\": {\n      \"object_names\": [\"<west_and_east_cliffside_turbine_towers_nacelles_hubs_and_secondary_blades_excluding_primary_blades>\"]\n    },\n    \"turbine_west_primary_blade\": {\n      \"object_names\": [\"<single_radially_extending_blade_1_mesh_from_root_to_amber_tip_only_excluding_hub>\"]\n    },\n    \"turbine_east_primary_blade\": {\n      \"object_names\": [\"<single_radially_extending_blade_1_mesh_from_root_to_cyan_tip_only_excluding_hub>\"]\n    },\n    \"race_marshal_blimp\": {\n      \"object_names\": [\"<faceted_overhead_observation_airship_hull_gondola_and_tail_fins>\"]\n    },\n    \"cliffside_landing_deck\": {\n      \"object_names\": [\"<flat_horizontal_top_runway_slab_thickness_ge_0_25m_and_ge_300_triangles_only>\"]\n    },\n    \"p01_finish_flagger\": {\n      \"object_names\": [\"<articulated_visor_head_body_limb_hand_and_boot_meshes_of_P01_finish_flagger>\"]\n    },\n    \"checkered_signal_paddle\": {\n      \"object_names\": [\"<decoupled_checkered_finish_signal_paddle_held_by_P01>\"]\n    },\n    \"p02_deck_catcher\": {\n      \"object_names\": [\"<articulated_visor_head_body_limb_hand_and_boot_meshes_of_P02_deck_catcher>\"]\n    },\n    \"arrestor_service_cart\": {\n      \"object_names\": [\"<decoupled_four_wheel_arrestor_service_cart_pushed_by_P02>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_coaster_pov_canyon_chase\": {\n      \"camera_object\": \"<camera_name_for_shot_1_6dof_coaster_pov_canyon_chase>\",\n      \"start_frame\": 1,\n      \"end_frame\": 240\n    },\n    \"shot_2_crosswind_terrace_lateral_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_2_west_terrace_lateral_tracking_dolly>\",\n      \"start_frame\": 241,\n      \"end_frame\": 336\n    },\n    \"shot_3_finish_deck_landing_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3_cliffside_finish_deck_landing_crane>\",\n      \"start_frame\": 337,\n      \"end_frame\": 432\n    }\n  },\n  \"events\": {\n    \"opening_plunge_gates_01_02\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_orange_inside_overtake\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"gate_06_pack_completion\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"crosswind_spire_chicane_correction\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_orange_deck_touchdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_cyan_deck_touchdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_arrestor_cart_rollout\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Field & Decoupling Rules\n\n1. **`entities`**:\n   - Every semantic key must resolve to one or more existing `MESH` objects (or a parent `ARMATURE` / `EMPTY` owning `MESH` children) inside `bpy.data.objects` of `submission/scene.blend`. Never bind two entity keys to the same merged mesh set.\n   - **Gate Ring vs. Pivoting Confirmation Tab Flap Exclusion Rule**: Bind `gate_01`..`gate_06` strictly to the static structural hexagonal ring frames, accent strips, static hinge housings/sleeves, exterior mechanical stop blocks, and cliff-anchor stay struts (**excluding** the 18 pivoting tab flap plates). Bind `\"gate_scoring_tabs\"` **strictly to the 18 pivoting crown-mounted tab flap plates** (`3 color-coded flap plates × 6 gates`, keeping static hinge housings and exterior stop blocks on `gate_01`..`gate_06`). Because all 3 flap plates on each gate sit along the upper crown rim and hinge upward/outward (`+Z` and radially outward) when latched without static hinge-housing vertex dilution, `\"gate_scoring_tabs\"` exhibits a clean upward/outward net centroid shift during `Frames 1..242` and zero world drift after `Frame 248` while `gate_01`..`gate_06` remain rigidly world-locked across `Frames 1..432`.\n   - **Turbine Primary Blade Single-Vane Exclusion Rule**: Bind `\"turbine_west_primary_blade\"` and `\"turbine_east_primary_blade\"` **strictly to the single radially extending blade #1 mesh from blade root to its color-marked tip** (amber tip on West, cyan tip on East—**excluding** the central rotor hub, spinner cone, counterweight, and sibling blades #2/#3) so each primary blade's vertex centroid orbits cleanly at radius `~3–4 m` around the rotor spin axis. Bind both turbine towers, nacelles, rotor hubs, and remaining secondary blades to `\"canyon_wind_turbines\"`.\n   - **Flat `cliffside_landing_deck` Runway Slab Rule (`Thickness >= 0.25 m`, `>= 300` Triangles)**: Bind `\"cliffside_landing_deck\"` **exclusively** to the flat, horizontal top runway slab modeled with **finite slab thickness `>= 0.25 m` (e.g., `0.40–0.80 m`)** and **subdivided mesh density `>= 300` triangles (`<= 1.5 m` grid spacing)** whose level upper face forms a uniform horizontal plane (`max(v.z) == Z_deck`, with **zero merged guardrails, curbs, or bollards**). Place underside cantilever support trusses, edge bollards, and perimeter railings in `\"canyon_walls_and_terraces\"` so `max(v.z)` of `\"cliffside_landing_deck\"` equals the exact walking and belly-skid touchdown elevation and normal-inset BVH anti-sinking probes remain well-conditioned.\n2. **`shots`**:\n   - The three shot intervals (`1..240`, `241..336`, `337..432`) partition `1..432` contiguously with zero skipped frames and must match the active camera cuts rendered into `submission/output.mp4`.\n3. **`events`** (`1 <= start_frame <= contact_frame <= end_frame <= 432`):\n   - `opening_plunge_gates_01_02`: Phase-1 opening coaster plunge (`within 1..120`) from `glider_cyan` entering `gate_01` through `glider_violet` clearing `gate_02` (`contact_frame` as `glider_cyan` exits `gate_02` and triggers its cyan tab).\n   - `glider_orange_inside_overtake`: Phase-2 sustained banked sweep overtake window (`within 121..215`, across `gate_03` and `gate_04`) from `glider_orange` initiating its tighter inside bank along the `Canyon-East-Wall` side through pulling cleanly ahead of `glider_cyan` (`contact_frame` at the abreast nose-passing frame near `gate_04`).\n   - `gate_06_pack_completion`: Late-Phase-2 climbing recovery window (`within 185..240`) spanning all 3 gliders (`glider_orange` 1st, `glider_cyan` 2nd, `glider_violet` 3rd) clearing the exit plane of `gate_06` and latching all three `gate_06` confirmation tabs before the Frame-241 cut (`contact_frame` as `glider_violet` clears `gate_06`).\n   - `crosswind_spire_chicane_correction`: Phase-3 crosswind gorge maneuver (`within 241..336`, Shot 2) as the 3 gliders thread `crosswind_twin_spires` between the spinning `canyon_wind_turbines` and crosswind turbulence forces `glider_cyan` and `glider_violet` into a sharp bank-and-level spire correction (`contact_frame` at peak corrective roll angle).\n   - `glider_orange_deck_touchdown`: Phase-4 1st-place flared landing window (`within 345..432`, Shot 3) from `glider_orange`'s initial ventral belly-skid touchdown (`contact_frame` at initial skid contact with `cliffside_landing_deck`) through its decelerating rollout on `cliffside_landing_deck`.\n   - `glider_cyan_deck_touchdown`: Phase-4 2nd-place staggered flared landing window (`within 360..432`, Shot 3) from `glider_cyan`'s initial ventral belly-skid touchdown (`contact_frame` at initial skid contact with `cliffside_landing_deck`) through its rollout on `cliffside_landing_deck`.\n   - `p02_arrestor_cart_rollout`: Phase-4 ground-crew cart transit window (`within 337..432`, Shot 3) while `p02_deck_catcher` walks downstream with both hands on `arrestor_service_cart` along `cliffside_landing_deck` (`contact_frame` near midpoint of active cart rollout).\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持确定性三维几何/BVH 净空与触地探针、11 个运动体（竞速滑翔机/风力风机/观测飞艇/甲板地勤与推车）轨迹校验、门环机械确认翻板弹开与持久锁止审计、静态峡谷建筑世界锁定检测及三分镜相机视锥评估，请按以下固定顶层结构与语义键名保存 `submission/scene_manifest.json`。\n\n## 1. 结构模板\n\n请将下方模板中所有 `\"<...>\"` 字符串占位符与 `0` 整数帧号占位符替换为 `submission/scene.blend` 中实际保存的 **精确 Blender 对象/相机名称** 与 **1 基整数帧号（`1..432`）**：\n\n```json\n{\n  \"task_id\": \"4d_080_edit\",\n  \"entities\": {\n    \"glider_cyan\": {\n      \"object_names\": [\"<glider_cyan_折面机身_主翼_双垂尾_可动控制舵面及腹下滑橇网格>\"]\n    },\n    \"glider_orange\": {\n      \"object_names\": [\"<glider_orange_后掠翼机身_上翘小翼_可动控制舵面及腹下滑橇网格>\"]\n    },\n    \"glider_violet\": {\n      \"object_names\": [\"<glider_violet_箭形机身_斜置尾翼及可动控制舵面网格>\"]\n    },\n    \"gate_01\": {\n      \"object_names\": [\"<gate_01_青色灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_02\": {\n      \"object_names\": [\"<gate_02_琥珀灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_03\": {\n      \"object_names\": [\"<gate_03_青色灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_04\": {\n      \"object_names\": [\"<gate_04_琥珀灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_05\": {\n      \"object_names\": [\"<gate_05_青色灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_06\": {\n      \"object_names\": [\"<gate_06_琥珀灯带六边形门环框体与岩壁支撑拉杆_不含活动翻板>\"]\n    },\n    \"gate_scoring_tabs\": {\n      \"object_names\": [\"<gate_01至gate_06顶部外缘共18片旋转翻板叶片网格_不含静止铰链座与限位挡块>\"]\n    },\n    \"canyon_walls_and_terraces\": {\n      \"object_names\": [\"<东西两侧切面峡谷岩壁_阶梯台地_谷底_远景山脊及着陆甲板下方悬挑桁架>\"]\n    },\n    \"crosswind_twin_spires\": {\n      \"object_names\": [\"<阶段三横风窄谷内的两座切面石峰柱体网格>\"]\n    },\n    \"canyon_wind_turbines\": {\n      \"object_names\": [\"<东西崖壁两座风力风机塔筒_机舱_轮毂及次级桨叶_不含标识主桨叶>\"]\n    },\n    \"turbine_west_primary_blade\": {\n      \"object_names\": [\"<西侧风机仅含从叶根延伸至琥珀色叶尖的单支1号主桨叶网格_不含轮毂>\"]\n    },\n    \"turbine_east_primary_blade\": {\n      \"object_names\": [\"<东侧风机仅含从叶根延伸至青色叶尖的单支1号主桨叶网格_不含轮毂>\"]\n    },\n    \"race_marshal_blimp\": {\n      \"object_names\": [\"<上空巡航的切面观测飞艇艇身_吊舱与十字尾翼网格>\"]\n    },\n    \"cliffside_landing_deck\": {\n      \"object_names\": [\"<仅绑定严格水平_板厚不少于0.25m且不少于300个细分三角形的跑道顶层平板网格>\"]\n    },\n    \"p01_finish_flagger\": {\n      \"object_names\": [\"<P01_finish_flagger_眼罩头块_躯干_四肢_手块与靴块网格>\"]\n    },\n    \"checkered_signal_paddle\": {\n      \"object_names\": [\"<由P01握持挥舞的独立双色方格终点信号挥板网格>\"]\n    },\n    \"p02_deck_catcher\": {\n      \"object_names\": [\"<P02_deck_catcher_眼罩头块_躯干_四肢_手块与靴块网格>\"]\n    },\n    \"arrestor_service_cart\": {\n      \"object_names\": [\"<由P02推行的独立四轮拦阻勤务推车网格>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_coaster_pov_canyon_chase\": {\n      \"camera_object\": \"<分镜1_6DOF过山车POV峡谷追逐相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 240\n    },\n    \"shot_2_crosswind_terrace_lateral_dolly\": {\n      \"camera_object\": \"<分镜2_西壁阶地横风S弯侧向高速跟移相机对象名>\",\n      \"start_frame\": 241,\n      \"end_frame\": 336\n    },\n    \"shot_3_finish_deck_landing_crane\": {\n      \"camera_object\": \"<分镜3_悬崖终点甲板降落升降摇臂相机对象名>\",\n      \"start_frame\": 337,\n      \"end_frame\": 432\n    }\n  },\n  \"events\": {\n    \"opening_plunge_gates_01_02\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_orange_inside_overtake\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"gate_06_pack_completion\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"crosswind_spire_chicane_correction\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_orange_deck_touchdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"glider_cyan_deck_touchdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_arrestor_cart_rollout\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 字段与解耦规则\n\n1. **`entities`（实体绑定与解耦规则）**：\n   - 每个语义键必须解析为 `submission/scene.blend` 中 `bpy.data.objects` 内真实存在的一个或多个 `MESH` 对象（或拥有 `MESH` 子级的 `ARMATURE` / `EMPTY` 父节点），严禁将两个不同实体键绑定到同一合并网格集合。\n   - **门环主体与旋转确认翻板叶片分离规则**：`gate_01`..`gate_06` 仅绑定静止的六边形门环框架、灯带、静止铰链底座/套筒、外部机械限位挡块与岩壁支撑拉杆（**不含** 18 片旋转翻板叶片）；`\"gate_scoring_tabs\"` **严格且仅绑定全部 18 片安装在门环顶部外缘（upper crown rim）的可旋转翻板叶片本身**（`每门 3 色翻板叶片 × 6 座门`，将静止铰链座与外部限位挡块保留在 `gate_01`..`gate_06` 上）。由于每座门的 3 片翻板叶片均位于顶部冠部并向上/向外弹开锁止且不受静止铰链座顶点稀释，`\"gate_scoring_tabs\"` 在 `Frames 1..242` 期间产生清晰的向上/向外质心净位移，并在 `Frame 248` 之后保持零漂移锁死，同时确保 `gate_01`..`gate_06` 在 `Frames 1..432` 全程通过世界坐标静止锁定检测。\n   - **风力风机单支径向主桨叶分离规则**：`\"turbine_west_primary_blade\"` 与 `\"turbine_east_primary_blade\"` **必须仅包含从叶根径向延伸至彩色标识叶尖的单支 1 号主桨叶网格**（西侧为琥珀色叶尖，东侧为青色叶尖——**严禁包含中心轮毂、整流罩、配重块或第 2/3 号次级桨叶**），使其顶点质心以 `~3–4 m` 轨道半径绕转子旋转轴做清晰圆周运动；两座风机的塔筒、机舱、中心轮毂及其余次级桨叶统一绑定至 `\"canyon_wind_turbines\"`。\n   - **`cliffside_landing_deck` 严格水平跑道平板规则（板厚 `>= 0.25 m`，`>= 300` 个细分三角形）**：`\"cliffside_landing_deck\"` **仅允许**绑定严格水平的顶层跑道平板，且必须具备 **有限实体板厚 `>= 0.25 m`（例如 `0.40–0.80 m`）** 与 **细分网格密度 `>= 300` 个三角形（网格间距 `<= 1.5 m`）**，其顶面构成统一水平面（`max(v.z) == Z_deck`，**严禁合并任何护栏、路缘或护桩**）。甲板下方的悬挑支撑桁架、边缘护桩或围栏请归入 `\"canyon_walls_and_terraces\"`，确保 `\"cliffside_landing_deck\"` 的 `max(v.z)` 精确等于地勤行走与滑翔机腹下滑橇触地的水平高度，且法向内缩 BVH 防下陷探针稳定可靠。\n2. **`shots`（三分镜区间）**：\n   - 三个连续分镜区间（`1..240`、`241..336`、`337..432`）无缝覆盖 `1..432` 全部帧且不跳帧，必须与渲染输出 `submission/output.mp4` 的实际切镜完全一致。\n3. **`events`（关键事件帧窗口，`1 <= start_frame <= contact_frame <= end_frame <= 432`）**：\n   - `opening_plunge_gates_01_02`：阶段一俯冲开局（`1..120` 内），从 `glider_cyan` 进入 `gate_01` 起至 `glider_violet` 完全穿出 `gate_02` 止（`contact_frame` 取 `glider_cyan` 越过 `gate_02` 出口并触发青色翻板帧）。\n   - `glider_orange_inside_overtake`：阶段二大倾角回旋弯内线超车窗口（`121..215` 内，横跨 `gate_03` 至 `gate_04`），从 `glider_orange` 沿 `Canyon-East-Wall` 内侧提前压坡切入更紧弧线起，至无接触干净超越 `glider_cyan` 确立领跑止（`contact_frame` 取 `gate_04` 附近机头并排反超帧）。\n   - `gate_06_pack_completion`：阶段二末段爬升收束窗口（`185..240` 内），覆盖 3 架滑翔机（`glider_orange` 第 1、`glider_cyan` 第 2、`glider_violet` 第 3）在 `Frame 241` 切镜前全部越过 `gate_06` 出口平面并锁死 `gate_06` 三片确认翻板的过程（`contact_frame` 取 `glider_violet` 穿出 `gate_06` 出口帧）。\n   - `crosswind_spire_chicane_correction`：阶段三横风窄谷机动窗口（`241..336` 分镜 2 内），3 架滑翔机穿行于双旋转风机与 `crosswind_twin_spires` 之间，侧风湍流迫使 `glider_cyan` 与 `glider_violet` 绕石峰做出急促压坡—改平修正（`contact_frame` 取石峰旁峰值修正横滚角帧）。\n   - `glider_orange_deck_touchdown`：阶段四冠军抬头拉平着陆窗口（`345..432` 分镜 3 内），从 `glider_orange` 腹下滑橇首次触碰 `cliffside_landing_deck`（`contact_frame` 取首次触地帧）至其在甲板上持续贴地减速滑跑止。\n   - `glider_cyan_deck_touchdown`：阶段四亚军错位拉平着陆窗口（`360..432` 分镜 3 内），从 `glider_cyan` 腹下滑橇首次触碰 `cliffside_landing_deck`（`contact_frame` 取首次触地帧）至其在甲板上贴地滑跑止。\n   - `p02_arrestor_cart_rollout`：阶段四甲板推车接应窗口（`337..432` 分镜 3 内），`p02_deck_catcher` 双手扶推 `arrestor_service_cart` 沿 `cliffside_landing_deck` 向下游行走接应的过程（`contact_frame` 取推行中段帧）。\n",
+  "protocol_md_en": "# 4D Editing & Story-Transfer Previsualization Submission Protocol\n\nAll relative paths refer to this task directory. Every authorized input file and its SHA-256 checksum is listed in [CASE.json](CASE.json). Keep all files under `inputs/` unmodified.\n\n## 1. Blender Version & Offline Reproducibility\n\nBuild, animate, and save the complete 4D scene in **Blender 4.5 LTS**. Every `.blend` deliverable must open, evaluate, and render cleanly offline without missing external assets, relative-path breakages, or network calls.\n\n## 2. Required Deliverables\n\nWrite all deliverables strictly under `submission/`:\n\n- `submission/scene.blend`: Editable animated Blender 4.5 LTS scene spanning `frames 1–432` inclusive at `24 fps` (`18.0 seconds`, `1280 × 720`), containing all 3 articulated origami gliders, all 6 hexagonal checkpoint gates and their 18 decoupled mechanical confirmation tabs, the faceted twilight canyon and twin crosswind spires, both spinning cliffside wind turbines, the cruising observation airship, the flat cantilevered landing deck, both articulated ground-crew marshals with their handheld/wheeled props, and all 3 camera rigs.\n- `submission/output.mp4`: Complete rendered video exported directly from `submission/scene.blend` at `1280 × 720` (`16:9`), constant `24 fps`, `frames 1–432` inclusive (`18.00 seconds`), H.264 `yuv420p`, with zero reference-video overlays, captions, or watermarks.\n- `submission/scene_manifest.json`: Machine-readable scene binding manifest adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Target White-Model Granularity (`Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color`)\n\nConstruct the entire scene strictly at the **Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color** white-model tier defined by [inputs/granularity_reference.png](inputs/granularity_reference.png):\n\n- **Segmented Multi-Part Articulated Proxies**: Model the 3 racing gliders (distinct folded fuselage/wing planes, vertical tail fins or upturned winglets, separately hinged trailing-edge control flaps, and ventral belly skids), the 6 faceted hexagonal gates with independently hinged confirmation tabs and mechanical stops, the 2 spinning 3-blade wind turbines, the faceted observation airship, the 2 cross-scale deck props (`checkered_signal_paddle` and 4-wheel `arrestor_service_cart`), and the 2 ground-crew marshals (`P01_finish_flagger` and `P02_deck_catcher` built with visor-band head blocks, helmet/cap blocks, segmented chest and pelvis blocks, two-segment upper/lower arms and thighs/shins, and rectangular block hands and boots) as clean, separately editable 3D objects or rig hierarchies. Never merge dynamic craft, mechanisms, props, or marshals into a static mesh.\n- **Multi-Part Flat Solid-Color Shading**: Assign clean, untextured flat/matte solid colors (`Roughness ~ 0.70–0.90`, plus clean solid emissive accent strips on gate rims) to distinguish every craft, movable control flap, color-coded gate confirmation tab, turbine index blade, marshal vest/limb segment, and canyon terrace tier. Do **not** project photographic UV textures, bitmap decals, normal/roughness maps, or source video frames onto any geometry, and do **not** sculpt photorealistic five-finger human hands or facial anatomy.\n- **Subdivided Collision & Landing Surfaces**: Model `cliffside_landing_deck` with **finite slab thickness `>= 0.25 m` (e.g., `0.40–0.80 m`)**, **subdivided mesh density `>= 300` triangles (`<= 1.5 m` grid spacing)**, and a **strictly flat horizontal top runway plane (`max(v.z) == Z_deck`, with zero merged guardrails, curbs, or bollards)**, and subdivide nearby `canyon_walls_and_terraces` / `crosswind_twin_spires` faces so triangle-level BVH clearance, belly-skid anti-sinking touchdown, and planted-foot anti-skating probes evaluate accurately.\n\n## 4. Physical Causality, Persistent World State & Camera Discipline\n\n- **World-Locked Canyon Architecture**: Keep all canyon walls, terraces, twin stone spires, all 6 structural gate rings, and the cantilevered landing deck rigidly locked in world space (`zero` scrolling-terrain shortcuts).\n- **Aerodynamic & Mechanical Causality**: Control-flap deflections must precede roll/pitch changes; inward bank must match turn curvature; gate confirmation tabs may pivot and latch open **only after** each glider completely exits the gate throat through the clear hexagonal aperture, and every latched tab must remain permanently open through frame `432`.\n- **Swept-Volume Non-Penetration & Grounded Deck Contacts**: Maintain positive 3D clearance (`zero` mesh interpenetration) across all 3 gliders, all 6 gate rims and stay struts, canyon cliffs, twin spires, and wind turbines. On `cliffside_landing_deck`, maintain closed hand-to-prop contact (`P01` holding `checkered_signal_paddle`, `P02` pushing `arrestor_service_cart`), slip-free planted footsteps during active marshal walking, and smooth nose-high flared belly-skid touchdown and decelerating rollout for `glider_orange` (1st) and `glider_cyan` (2nd).\n- **Time Limit**: Complete setup, modeling, animation, rendering, and verification within **4 hours (240 minutes; 14,400 seconds)**. Early submission is permitted once all deliverables and checks pass.\n",
+  "protocol_md_zh": "# 4D 编辑与故事迁移预演提交协议（Submission Protocol）\n\n所有相对路径均以本任务目录为基准。全部授权输入文件及其 SHA-256 校验值已在 [CASE.json](CASE.json) 中登记，请保持 `inputs/` 下所有文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n请使用 **Blender 4.5 LTS** 构建、绑定动画并保存完整 4D 场景。所有提交的 `.blend` 文件必须在无外部缺失依赖、无路径失效且完全离线的环境下正常打开、求值与渲染。\n\n## 2. 标准交付物\n\n所有交付文件必须严格写入 `submission/` 目录：\n\n- `submission/scene.blend`：完整可编辑的 Blender 4.5 LTS 动画场景，时间轴覆盖 `第 1–432 帧`（含首尾，`24 fps`，共 `18.0 秒`，分辨率 `1280 × 720`），包含 3 架可动折纸滑翔机、6 座六边形检查点门环及其 18 片独立铰接机械确认翻板、暮色低多边形峡谷与横风双石峰、2 座旋转悬崖风力风机、巡航观测飞艇、水平悬挑终点着陆甲板、2 名关节分段体块地勤引导员及手持/推车道具，以及全部 3 台分镜相机绑定。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 渲染导出的完整视频，规格严格为 `1280 × 720`（`16:9`）、恒定 `24 fps`、`第 1–432 帧`（`18.00 秒`）、H.264 `yuv420p` 编码，严禁叠加参考视频画面、字幕或水印。\n- `submission/scene_manifest.json`：严格遵循 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)（中文说明见 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)）的机器可读场景绑定清单。\n\n## 3. 目标白模表现粒度（`关节分段体块白模 · 分件纯色`）\n\n全场景必须严格按照 [inputs/granularity_reference.png](inputs/granularity_reference.png) 定义的 **关节分段体块白模 · 分件纯色**（Articulated/Segmented Blockout Proxy · Multi-Part Flat Solid Color）层级构建：\n\n- **关节分段多部件可编辑代理几何**：3 架竞速折纸滑翔机（分明的折面机身与主翼、双垂尾或上翘翼尖小翼、独立铰接的后缘控制舵面及腹下着陆滑橇）、6 座切面六边形门环及独立铰接确认翻板与限位挡块、2 座旋转三叶风力风机、切面观测飞艇、2 件跨尺度甲板道具（`checkered_signal_paddle` 方格信号挥板与四轮 `arrestor_service_cart` 拦阻勤务推车），以及 2 名甲板地勤人员（`P01_finish_flagger` 与 `P02_deck_catcher`，采用带横向眼罩条的圆润头块、头盔/帽块、分体胸块与骨盆块、两段式上/下臂与大/小腿棱柱体块，以及矩形手掌块与靴块）均须保持独立层级可编辑，严禁将动态飞行器、机构、道具或角色合并为静态单一网格。\n- **分件纯色无贴图着色**：为各飞行器机身、可动控制舵面、对应赛手配色的门环机械翻板、风机标识主桨叶、地勤马甲/肢体分段及峡谷阶地赋予干净的无贴图哑光分件纯色（`Roughness ~ 0.70–0.90`，门环灯带可使用干净纯色自发光条）。**严禁**投影照片级 UV 纹理、位图贴花、法线/粗糙度贴图或源视频帧，亦**严禁**雕刻五指写实人手或面部五官。\n- **细分碰撞与着陆甲板网格**：将 `cliffside_landing_deck` 建模为 **具有有限板厚 `>= 0.25 m`（例如 `0.40–0.80 m`）**、**细分网格密度 `>= 300` 个三角形（网格间距 `<= 1.5 m`）** 且 **顶面严格水平（`max(v.z) == Z_deck`，严禁合并护栏、路缘或护桩）** 的纯跑道平板，并对邻近的 `canyon_walls_and_terraces`、`crosswind_twin_spires` 进行适度网格细分，以确保三角形级 BVH 净空检测、滑橇防下陷触地滑行与支撑脚防滑步探针精确求值。\n\n## 4. 物理因果、世界状态持久化与运镜纪律\n\n- **峡谷建筑世界坐标刚性锁定**：峡谷两侧岩壁、阶地、横风双石峰、全部 6 座门环主体结构及悬挑着陆甲板必须在世界坐标系中保持绝对静止（严禁通过滚动地形伪造飞行或运镜）。\n- **气动姿态与机械锁止因果**：控制舵面偏转必须先于横滚/俯仰姿态变化，向内压坡度须与转弯曲率一致；门环机械确认翻板**仅在**滑翔机整机完全穿过门环净空通道并越过出口平面后方可铰接弹开并锁死在限位挡块上，且一旦触发必须在剩余直至第 `432` 帧的全时间轴内持久保持开启状态，严禁复位。\n- **扫掠体积零穿模与甲板接地耦合**：3 架滑翔机相互之间，以及滑翔机与 6 座门环框体/拉杆、峡谷岩壁、双石峰与风力风机之间全程保持正净空（零网格穿模）。在 `cliffside_landing_deck` 上，`P01` 握持 `checkered_signal_paddle`、`P02` 推行 `arrestor_service_cart` 须保持闭合手部接触，地勤人员行走支撑脚零滑步，且 `glider_orange`（第 1 名）与 `glider_cyan`（第 2 名）完成抬头拉平（flare）腹下滑橇触地与减速滑跑。\n- **时间限制**：建模、动画、渲染与校验总时限为 **4 小时（240 分钟；14,400 秒）**；完成全部交付与自检后可提前提交。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_080_edit\",\n  \"original_task_id\": \"4d_161_edit\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"editing\",\n  \"subtype\": \"story_transfer\",\n  \"modality\": \"video_and_images\",\n  \"title\": \"Three-Shot Coaster-POV 6-DOF Camera Transfer into a Three-Craft Canyon Origami Glider Race: Six Mechanical Latching Scoring Gates, Crosswind Turbine Gorge & Cliffside Marshal Landing Deck\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/reference.mp4\",\n      \"role\": \"reference_video\",\n      \"bytes\": 15181718,\n      \"sha256\": \"b02c29711cbdcd11ac9dec1d1e81d1fee9c94b0ae5dde8c4879b9d4eb474d5ea\"\n    },\n    {\n      \"path\": \"inputs/targets/environment.jpg\",\n      \"role\": \"reference_image\",\n      \"bytes\": 564788,\n      \"sha256\": \"a035bb44d126c12cf25132c7582e21228640dbec4c4f4ebaa45dedce3f92fadb\"\n    },\n    {\n      \"path\": \"inputs/targets/glider_cyan.jpg\",\n      \"role\": \"reference_image\",\n      \"bytes\": 469121,\n      \"sha256\": \"36e6968de0bafbfd2642053a9b534c8aa1029cf2a96c7b70d544217be55187ed\"\n    },\n    {\n      \"path\": \"inputs/targets/glider_orange.jpg\",\n      \"role\": \"reference_image\",\n      \"bytes\": 386809,\n      \"sha256\": \"2c5748a912fff9e562b992bbaa4f2c5b1bc38390203a64688ffc4986dfc72bee\"\n    },\n    {\n      \"path\": \"inputs/targets/checkpoint_ring.jpg\",\n      \"role\": \"reference_image\",\n      \"bytes\": 488972,\n      \"sha256\": \"f4e2acda3d47616a315b6786144dc5a7f7a0499a5fb4c872dbf41b1c00a54c56\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 432,\n    \"duration_seconds\": 18.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.4,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"origami_canyon_air_race_and_cliffside_deck\",\n    \"spatial_complexity\": \"multi_zone_canyon_corridor_and_cantilevered_deck\",\n    \"capabilities\": [\n      \"coaster_6dof_camera_motion_transfer\",\n      \"reference_role_decoupling_to_segmented_multipart_flat_color\",\n      \"three_craft_aerodynamic_inside_bank_overtake\",\n      \"exit_triggered_persistent_mechanical_gate_latching\",\n      \"crosswind_turbine_chicane_and_marshal_belly_skid_landing\",\n      \"three_shot_canyon_to_deck_cinematography\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 6,\n      \"edit_or_interaction_count\": 8,\n      \"shot_count\": 3,\n      \"duration_seconds\": 18.0,\n      \"frames\": 432,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+  "eval_spec": {
+    "task_id": "4d_080_edit",
+    "track": "4D_Track",
+    "category": "editing",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 14.0,
+      "D2": 16.0,
+      "D3": 22.0,
+      "D4": 22.0,
+      "D5": 14.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_segmented_multipart_flat_color_granularity_and_21_entity_completeness",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_21_entities_decoupled",
+            "title": "All 21 required racing gliders, six hexagonal checkpoint gates, 18 pivoting scoring tabs, canyon/spire/deck structures, spinning wind turbines & primary blades, observation airship, and two finish-deck marshals with props present and decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "glider_cyan",
+                "glider_orange",
+                "glider_violet",
+                "gate_01",
+                "gate_02",
+                "gate_03",
+                "gate_04",
+                "gate_05",
+                "gate_06",
+                "gate_scoring_tabs",
+                "canyon_walls_and_terraces",
+                "crosswind_twin_spires",
+                "canyon_wind_turbines",
+                "turbine_west_primary_blade",
+                "turbine_east_primary_blade",
+                "race_marshal_blimp",
+                "cliffside_landing_deck",
+                "p01_finish_flagger",
+                "checkered_signal_paddle",
+                "p02_deck_catcher",
+                "arrestor_service_cart"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.72,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_segmented_multipart_flat_color_granularity_and_canyon_vlm",
+            "title": "All three origami gliders, six three-tab hexagonal gates, spinning wind turbines, airship, faceted twilight canyon, flat landing deck, and two articulated block-figure marshals match inputs/granularity_reference.png and target design silhouettes (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 10,
+              "reference_images": [
+                "inputs/granularity_reference.png",
+                "inputs/targets/environment.jpg",
+                "inputs/targets/glider_cyan.jpg",
+                "inputs/targets/glider_orange.jpg",
+                "inputs/targets/checkpoint_ring.jpg"
+              ],
+              "question": "Evaluate on 0-4 ONLY 3D geometric completeness, silhouette grounding, and fidelity to the Articulated/Segmented Blockout Proxy Multi-Part Flat Solid Color white-model tier defined by inputs/granularity_reference.png: (1) do glider_cyan (pointed delta-fold fuselage/wings with twin raised angled tail fins matching inputs/targets/glider_cyan.jpg), glider_orange (wide swept delta wing with upturned wingtip winglets matching inputs/targets/glider_orange.jpg), and glider_violet (royal-violet dart/arrow wing with canted stabilizers) feature crisp multi-part flat solid colors and separately articulated trailing-edge control flaps; (2) are there 6 faceted hexagonal checkpoint rings (alternating cyan and warm-amber rim accents inspired by inputs/targets/checkpoint_ring.jpg) suspended on canyon-wall stays with 3 color-coded crown confirmation tabs (cyan, tangerine-orange, violet) mounted outside each clear aperture; (3) do the twilight-indigo faceted canyon walls, stepped terraces, crosswind_twin_spires, two 3-blade canyon_wind_turbines (with color-tipped primary index blades), overhead race_marshal_blimp, and flat cantilevered cliffside_landing_deck form a complete 3D world with zero empty void; and (4) do P01_finish_flagger (with checkered_signal_paddle) and P02_deck_catcher (with 4-wheel arrestor_service_cart) match the articulated visor-head multi-part flat-color block-figure anatomy of inputs/granularity_reference.png with zero projected photographic textures?",
+              "pass_criteria": "100% of craft, gates, tabs, turbines, airship, canyon structures, marshals, and deck props match the untextured multi-part flat solid-color articulated/segmented blockout tier of inputs/granularity_reference.png; glider_cyan and glider_orange match their distinct origami target silhouettes and colors while glider_violet adds a distinct third origami silhouette; 6 alternating cyan/amber hexagonal gates carry 3 crown confirmation tabs outside clear apertures; twilight faceted canyon, twin spires, 2 wind turbines, blimp, flat landing deck, and 2 visor-head block-figure marshals with paddle and cart are complete with zero photographic UV textures and zero empty background void.",
+              "deduction_focus": "Audit D1 3D geometry, target silhouette grounding, and multi-part flat solid-color white-model granularity ONLY (do NOT penalize rectangular block hands for lacking 5 fingers, and do NOT deduct for animation timing or camera cuts): deduct if photographic/bitmap textures or source footage are projected onto meshes; if gliders are generic identical cones/boxes lacking their distinct delta-twin-fin vs swept-upturned-wingtip origami silhouettes and articulated flaps; if gates lack hexagonal faceted rims or exterior crown confirmation tabs; if wind turbines, twin spires, blimp, landing deck, or marshals/props are missing or sculpted as photorealistic humans; or if background canyon geometry is omitted exposing empty void.",
+              "anchors": {
+                "4": "Studio-grade multi-part flat-color blockout & full 21-entity completeness (1.00): Distinct origami silhouettes and articulated flaps on all 3 gliders, 6 alternating cyan/amber hexagonal gates with 3 crown confirmation tabs, rich faceted twilight canyon + twin spires + 2 color-tipped 3-blade turbines + blimp + flat deck, and 2 visor-head articulated block-figure marshals with checkered paddle and 4-wheel cart matching inputs/granularity_reference.png.",
+                "3": "Strong granularity and design fidelity with 1-2 minor geometric simplifications (0.75): All 3 gliders, 6 gates with tabs, canyon/spires/turbines/blimp/deck, and 2 block-figure marshals match the multi-part flat-color tier cleanly, with minor simplification on stay brackets or cart details.",
+                "2": "Noticeable style drift or silhouette loss (0.50): Glider silhouettes blur together or lack visible control flaps, gate tabs or turbine blades are overly crude, or marshals use unsegmented capsules/mismatching shading relative to inputs/granularity_reference.png.",
+                "1": "Major geometric omissions or granularity violation (0.25): Missing third glider, turbines, blimp, or marshals/deck; photographic textures mixed into the flat-color blockout; or large background voids.",
+                "0": "Failed scene construction (0.00): Required canyon air-race world and multi-part blockout entities are absent or corrupted."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_coaster_6dof_camera_transfer_world_lock_and_role_decoupling",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_canyon_gates_spires_and_deck_world_lock_code",
+            "title": "All static canyon walls/terraces, twin crosswind spires, cantilevered landing deck, and all six structural gate rings (gate_01..gate_06) remain rigidly locked in world space across Frames 1-432",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "canyon_walls_and_terraces",
+                "crosswind_twin_spires",
+                "cliffside_landing_deck",
+                "gate_01",
+                "gate_02",
+                "gate_03",
+                "gate_04",
+                "gate_05",
+                "gate_06"
+              ],
+              "frame_range": [
+                1,
+                432
+              ],
+              "stride": 12
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D2_coaster_6dof_camera_transfer_and_boardwalk_removal_vlm",
+            "title": "Shot 1 (Frames 1-240) faithfully transfers the 6-DOF plunges, clockwise right-banked sweeps, turn-rate progression, and climbing recovery of inputs/reference.mp4 into the twilight canyon corridor with zero residual coaster/lap-bar/boardwalk elements (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                24,
+                52,
+                80,
+                108,
+                134,
+                160,
+                186,
+                212,
+                240
+              ],
+              "clip_pad_frames": 0,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Compare Shot 1 (Frames 1-240) of submission/output.mp4 directly against inputs/reference.mp4 (Frames 1-240) and evaluate on 0-4 ONLY 6-DOF camera motion transfer, reference role decoupling, and 4-way canyon corridor layout: (1) does Shot 1 faithfully transfer the coaster's true 6-DOF vehicle motion sequence—cresting into a steep downward plunge with pronounced clockwise rightward roll/bank (tilting the horizon upward-right and cliff verticals upward-left in screen space, matching inputs/reference.mp4 during Frames 1-120 across gate_01 and gate_02), holding a sustained high-speed right-banked sweeping curve through the main canyon bend (Frames 121-195 across gate_03, gate_04, and gate_05), and easing roll into an upward climbing recovery ramp (Frames 195-240 through gate_06)—rather than leveling away the roll into a flat unbanked fly-through; (2) are 100% of the boardwalk source artifacts (chrome restraint lap bar, rider knees/shorts, orange coaster rails, steel trestles, globe lamps, Ferris wheel, dark ship hull, beach, and daytime sky) completely removed; and (3) are the 6 gates arranged along a curving 3D twilight canyon flight corridor (Canyon-West-Wall on outer left, Canyon-East-Wall on inside right of the sweep) rather than copying the static aerial layout of inputs/targets/environment.jpg?",
+              "pass_criteria": "Shot 1 (Frames 1-240) preserves the order, relative timing, dive acceleration, signed clockwise right-banked horizon roll (~30-45 deg tilt), sweeping rightward curvature, and late climbing recovery of inputs/reference.mp4 in the motion parallax of the twilight canyon walls; zero chrome lap bar, rider knees, coaster rails, amusement rides, beach, or daytime sky remain; all 6 alternating cyan/amber gates align along the 3D curving canyon flight corridor.",
+              "deduction_focus": "Audit D2 Shot-1 6-DOF camera motion fidelity to inputs/reference.mp4, source artifact removal, and spatial corridor alignment ONLY: deduct strictly if Shot 1 levels out the coaster's pronounced clockwise right-banked roll into a flat zero-roll fly-through, reverses turn/roll sign (banking left instead of right), or omits the opening dive or closing climb; if any coaster rails, lap bar, rider knees, or boardwalk elements appear; or if Shot 1 uses a static aerial camera mimicking environment.jpg instead of a continuous first-person canyon chase.",
+              "anchors": {
+                "4": "Exact 6-DOF coaster motion transfer & clean decoupling (1.00): Shot 1 captures the steep opening dive, signed clockwise right-banked horizon tilt, sustained rightward canyon sweep, and climbing recovery of inputs/reference.mp4 with rich 3D wall parallax and zero boardwalk/coaster residue.",
+                "3": "Faithful 6-DOF transfer with minor roll/timing smoothing (0.75): Opening plunge, clockwise right-banked sweep, and climbing recovery clearly match inputs/reference.mp4 with zero source residue, though peak bank angle or turn-rate inflection is slightly smoothed.",
+                "2": "Flattened or partially decoupled motion transfer (0.50): Forward flight curve roughly follows a dive and turn, but camera roll is largely leveled flat or timing diverges noticeably from inputs/reference.mp4.",
+                "1": "Weak or inverted motion transfer (0.25): Generic straight or wrong-direction fly-through bearing little resemblance to inputs/reference.mp4, or residual coaster/track geometry remains.",
+                "0": "Failed transfer (0.00): Static aerial camera, raw source video overlay, or incoherent camera motion."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_gate_throat_clearances_spire_safety_marshal_grasps_and_deck_touchdowns",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_gate_01_02_throat_passage_proximity_code",
+            "title": "Phase-1 opening plunge gate passage: glider_cyan traverses directly through the open hexagonal aperture of gate_02 during opening_plunge_gates_01_02 (min surface distance <= 4.8 m with zero rim overlap)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "glider_cyan",
+              "entity_b": "gate_02",
+              "event_id": "opening_plunge_gates_01_02",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 4.8,
+              "eps_max": 12.0
+            }
+          },
+          {
+            "id": "CP_D3_overtake_gate_04_throat_passage_code",
+            "title": "Phase-2 inside-sweep gate passage: overtaking glider_orange traverses directly through the open hexagonal aperture of gate_04 during glider_orange_inside_overtake (min surface distance <= 4.8 m)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "glider_orange",
+              "entity_b": "gate_04",
+              "event_id": "glider_orange_inside_overtake",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 4.8,
+              "eps_max": 12.0
+            }
+          },
+          {
+            "id": "CP_D3_gate_06_violet_completion_before_cut_code",
+            "title": "Late-Phase-2 full-pack sixth-gate completion: trailing third racer glider_violet reaches and traverses gate_06 during gate_06_pack_completion before Frame 240 (min surface distance <= 4.8 m)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "glider_violet",
+              "entity_b": "gate_06",
+              "event_id": "gate_06_pack_completion",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 4.8,
+              "eps_max": 12.0
+            }
+          },
+          {
+            "id": "CP_D3_crosswind_spire_chicane_proximity_code",
+            "title": "Phase-3 twin-spire crosswind narrows threading: glider_cyan carves directly through the crosswind_twin_spires corridor during crosswind_spire_chicane_correction rather than bypassing high overhead (min surface distance <= 9.0 m)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "glider_cyan",
+              "entity_b": "crosswind_twin_spires",
+              "event_id": "crosswind_spire_chicane_correction",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 9.0,
+              "eps_max": 24.0
+            }
+          },
+          {
+            "id": "CP_D3_p01_flagger_paddle_grasp_code",
+            "title": "Finish-deck marshal paddle grasp: p01_finish_flagger maintains closed block-hand contact (<= 35 mm for >= 72 frames) with checkered_signal_paddle across Shot 3 (Frames 337-432)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "entity_a": "p01_finish_flagger",
+              "entity_b": "checkered_signal_paddle",
+              "frame_range": [
+                337,
+                432
+              ],
+              "contact_thresh_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 20.0,
+              "tau_ceil": 72.0
+            }
+          },
+          {
+            "id": "CP_D3_p02_catcher_cart_push_grasp_code",
+            "title": "Finish-deck cart push contact: p02_deck_catcher maintains hands-on push-bar contact (<= 38 mm for >= 56 frames) with arrestor_service_cart during p02_arrestor_cart_rollout",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "entity_a": "p02_deck_catcher",
+              "entity_b": "arrestor_service_cart",
+              "event_id": "p02_arrestor_cart_rollout",
+              "contact_thresh_m": 0.038,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 16.0,
+              "tau_ceil": 56.0
+            }
+          },
+          {
+            "id": "CP_D3_cart_grounded_on_landing_deck_code",
+            "title": "Grounded service cart support: arrestor_service_cart wheels remain flush on flat cliffside_landing_deck across Frames 337-432 (mean surface gap <= 24 mm)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "arrestor_service_cart",
+              "entity_b": "cliffside_landing_deck",
+              "frame_range": [
+                337,
+                432
+              ],
+              "stride": 4,
+              "agg": "mean"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.024,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_glider_orange_deck_belly_touchdown_code",
+            "title": "1st-place belly-skid touchdown & rollout: glider_orange maintains sustained ventral belly-skid contact (<= 35 mm for >= 32 frames) on flat cliffside_landing_deck during glider_orange_deck_touchdown",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "glider_orange",
+              "entity_b": "cliffside_landing_deck",
+              "event_id": "glider_orange_deck_touchdown",
+              "contact_thresh_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 10.0,
+              "tau_ceil": 32.0
+            }
+          },
+          {
+            "id": "CP_D3_glider_cyan_deck_belly_touchdown_code",
+            "title": "2nd-place staggered belly-skid touchdown & rollout: glider_cyan maintains sustained ventral belly-skid contact (<= 35 mm for >= 24 frames) on flat cliffside_landing_deck during glider_cyan_deck_touchdown",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "glider_cyan",
+              "entity_b": "cliffside_landing_deck",
+              "event_id": "glider_cyan_deck_touchdown",
+              "contact_thresh_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 8.0,
+              "tau_ceil": 24.0
+            }
+          },
+          {
+            "id": "CP_D3_six_gate_rim_clearance_non_penetration_code",
+            "title": "Dense 18-pair gate clearance BVH audit across Frames 1-246: zero mesh interpenetration between any of the three banked gliders (glider_cyan, glider_orange, glider_violet) and any hexagonal gate ring or stay strut (gate_01..gate_06)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "contact_skin_m": 0.003,
+              "frame_range": [
+                1,
+                246
+              ],
+              "stride": 2,
+              "pairs": [
+                [
+                  "glider_cyan",
+                  "gate_01"
+                ],
+                [
+                  "glider_orange",
+                  "gate_01"
+                ],
+                [
+                  "glider_violet",
+                  "gate_01"
+                ],
+                [
+                  "glider_cyan",
+                  "gate_02"
+                ],
+                [
+                  "glider_orange",
+                  "gate_02"
+                ],
+                [
+                  "glider_violet",
+                  "gate_02"
+                ],
+                [
+                  "glider_cyan",
+                  "gate_03"
+                ],
+                [
+                  "glider_orange",
+                  "gate_03"
+                ],
+                [
+                  "glider_violet",
+                  "gate_03"
+                ],
+                [
+                  "glider_cyan",
+                  "gate_04"
+                ],
+                [
+                  "glider_orange",
+                  "gate_04"
+                ],
+                [
+                  "glider_violet",
+                  "gate_04"
+                ],
+                [
+                  "glider_cyan",
+                  "gate_05"
+                ],
+                [
+                  "glider_orange",
+                  "gate_05"
+                ],
+                [
+                  "glider_violet",
+                  "gate_05"
+                ],
+                [
+                  "glider_cyan",
+                  "gate_06"
+                ],
+                [
+                  "glider_orange",
+                  "gate_06"
+                ],
+                [
+                  "glider_violet",
+                  "gate_06"
+                ]
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.003,
+              "eps_max": 0.04
+            }
+          },
+          {
+            "id": "CP_D3_glider_pack_canyon_spire_turbine_and_deck_non_penetration_code",
+            "title": "Full-timeline 17-pair airborne & obstacle BVH non-penetration across glider-vs-glider separation, canyon walls, twin stone spires, wind turbine towers/primary blades, and airborne glider_violet vs landing deck (3.0 mm normal-inset BVH check)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "contact_skin_m": 0.003,
+              "frame_range": [
+                1,
+                432
+              ],
+              "stride": 3,
+              "pairs": [
+                [
+                  "glider_cyan",
+                  "glider_orange"
+                ],
+                [
+                  "glider_cyan",
+                  "glider_violet"
+                ],
+                [
+                  "glider_orange",
+                  "glider_violet"
+                ],
+                [
+                  "glider_cyan",
+                  "canyon_walls_and_terraces"
+                ],
+                [
+                  "glider_orange",
+                  "canyon_walls_and_terraces"
+                ],
+                [
+                  "glider_violet",
+                  "canyon_walls_and_terraces"
+                ],
+                [
+                  "glider_cyan",
+                  "crosswind_twin_spires"
+                ],
+                [
+                  "glider_orange",
+                  "crosswind_twin_spires"
+                ],
+                [
+                  "glider_violet",
+                  "crosswind_twin_spires"
+                ],
+                [
+                  "glider_cyan",
+                  "canyon_wind_turbines"
+                ],
+                [
+                  "glider_orange",
+                  "canyon_wind_turbines"
+                ],
+                [
+                  "glider_violet",
+                  "canyon_wind_turbines"
+                ],
+                [
+                  "glider_cyan",
+                  "turbine_west_primary_blade"
+                ],
+                [
+                  "glider_violet",
+                  "turbine_west_primary_blade"
+                ],
+                [
+                  "glider_cyan",
+                  "turbine_east_primary_blade"
+                ],
+                [
+                  "glider_violet",
+                  "turbine_east_primary_blade"
+                ],
+                [
+                  "glider_violet",
+                  "cliffside_landing_deck"
+                ]
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.004,
+              "eps_max": 0.045
+            }
+          },
+          {
+            "id": "CP_D3_landing_deck_skid_and_cart_anti_sinking_code",
+            "title": "Finish-deck belly-skid & cart-wheel support anti-sinking BVH audit across Frames 337-432: glider_orange, glider_cyan, and arrestor_service_cart slide/roll on flat cliffside_landing_deck without deep slab penetration (10.0 mm normal-inset BVH check)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "contact_skin_m": 0.01,
+              "frame_range": [
+                337,
+                432
+              ],
+              "stride": 3,
+              "pairs": [
+                [
+                  "glider_orange",
+                  "cliffside_landing_deck"
+                ],
+                [
+                  "glider_cyan",
+                  "cliffside_landing_deck"
+                ],
+                [
+                  "arrestor_service_cart",
+                  "cliffside_landing_deck"
+                ]
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.12
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_inside_overtake_persistent_gate_latching_crosswind_chicane_and_landing_causality",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_ten_entity_race_turbine_blimp_and_marshal_trajectories_code",
+            "title": "Active 3D world trajectories verified across all 3 racing gliders (>= 220 m), both spinning primary turbine blades (>= 16 m orbital travel), cruising race_marshal_blimp (>= 65 m), and both walking marshals + props on cliffside_landing_deck",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                432
+              ],
+              "stride": 3,
+              "targets": [
+                {
+                  "entity_id": "glider_cyan",
+                  "min_travel_m": 220.0,
+                  "min_net_displacement_m": 80.0
+                },
+                {
+                  "entity_id": "glider_orange",
+                  "min_travel_m": 220.0,
+                  "min_net_displacement_m": 80.0
+                },
+                {
+                  "entity_id": "glider_violet",
+                  "min_travel_m": 230.0,
+                  "min_net_displacement_m": 90.0
+                },
+                {
+                  "entity_id": "turbine_west_primary_blade",
+                  "min_travel_m": 16.0,
+                  "min_net_displacement_m": 0.001
+                },
+                {
+                  "entity_id": "turbine_east_primary_blade",
+                  "min_travel_m": 16.0,
+                  "min_net_displacement_m": 0.001
+                },
+                {
+                  "entity_id": "race_marshal_blimp",
+                  "min_travel_m": 65.0,
+                  "min_net_displacement_m": 55.0
+                },
+                {
+                  "entity_id": "p01_finish_flagger",
+                  "min_travel_m": 2.1,
+                  "min_net_displacement_m": 1.5
+                },
+                {
+                  "entity_id": "checkered_signal_paddle",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 1.5
+                },
+                {
+                  "entity_id": "p02_deck_catcher",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "arrestor_service_cart",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_gate_scoring_tabs_actuation_displacement_code",
+            "title": "Mechanical confirmation-tab actuation probe: crown-mounted gate_scoring_tabs pivot upward/outward into deployed positions across Frames 1-242 (net upward/outward centroid shift >= 0.08 m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": false,
+            "params": {
+              "frame_range": [
+                1,
+                242
+              ],
+              "stride": 2,
+              "targets": [
+                {
+                  "entity_id": "gate_scoring_tabs",
+                  "min_travel_m": 0.1,
+                  "min_net_displacement_m": 0.08
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.25,
+              "tau_ceil": 0.9
+            }
+          },
+          {
+            "id": "CP_D4_gate_scoring_tabs_persistent_latch_lock_code",
+            "title": "Persistent scoring-tab latch probe: once all 18 confirmation tabs deploy by Frame 248, gate_scoring_tabs remain permanently latched with zero reset or drift across Frames 248-432",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": false,
+            "params": {
+              "entity_ids": [
+                "gate_scoring_tabs"
+              ],
+              "frame_range": [
+                248,
+                432
+              ],
+              "stride": 8
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D4_inside_bank_overtake_and_six_gate_latching_causality_vlm",
+            "title": "Phases 1-2 (Frames 1-240) race & gate causality: glider_cyan opening dive lead through gate_01..02 -> glider_orange early inward bank & tighter Canyon-East-Wall inside line across gate_03..04 cleanly overtaking glider_cyan -> exit-triggered permanent latching of cyan/orange/violet confirmation tabs across gate_01..06 (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                240
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 ONLY the multi-craft race causality and mechanical checkpoint scoring across Shot 1 (Frames 1-240): (1) Phase 1 (Frames 1-120): does glider_cyan lead the steep opening plunge through gate_01 and gate_02 ahead of 2nd-place glider_orange and 3rd-place glider_violet; (2) Phase 2 overtake (Frames 121-240): entering the sustained right-banked canyon sweep across gate_03 and gate_04, does glider_orange establish its inward right bank early and carve a visibly shorter, tighter inside arc along the Canyon-East-Wall side while glider_cyan runs a wider outer arc toward Canyon-West-Wall—earning 1st place cleanly with positive 3D wingspan clearance (zero contact, zero unexplained speed jump) and holding the lead through gate_05 and gate_06; and (3) at every gate (gate_01 through gate_06), do the 3 color-coded crown confirmation tabs (cyan, tangerine-orange, violet) trigger individually ONLY AFTER each corresponding glider's entire body and tail have exited the gate throat through the aperture (with a brief rim accent pulse and permanent upward/outward hinged latching, flipping from cyan->orange->violet order on gate_01..02 to orange->cyan->violet order by gate_04..06, with all 3 craft past gate_06 before Frame 240)?",
+              "pass_criteria": "glider_cyan leads through gate_01 and gate_02, glider_orange carves a tighter Canyon-East-Wall inside banked arc across gate_03..04 to overtake glider_cyan cleanly without contact and holds 1st through gate_05 and gate_06 while glider_violet trails 3rd through all 6 gates; every gate's cyan, orange, and violet crown confirmation tab pivots open and stays permanently latched strictly after its matching glider completely exits the gate throat; all 3 gliders clear gate_06 before Frame 240.",
+              "deduction_focus": "Audit D4 race overtake mechanics and gate scoring causality ONLY: deduct strictly if glider_orange overtakes via an unexplained straight-line speed jump rather than a tighter banked inside arc, or collides/clips with glider_cyan; if confirmation tabs pop open before the glider's tail clears the gate throat, pop all 3 together simultaneously instead of per-racer crossing, reset shut after deployment, or fail to move; or if any glider bypasses a gate outside its rim or fails to clear gate_06 by Frame 240.",
+              "anchors": {
+                "4": "Textbook aerodynamic inside-line overtake & exit-triggered 18-tab latching (1.00): Clear cyan->orange->violet dive order across gate_01..02, earned inside-arc banked overtake by glider_orange across gate_03..04 with generous 3D clearance, sequential tail-exit-triggered permanent tab latching + rim pulse on all 6 gates, and all 3 craft past gate_06 before Frame 240.",
+                "3": "Complete overtake & gate scoring with 1 minor timing softness (0.75): Inside-arc overtake, 3-craft passage of all 6 gates, and per-glider persistent tab latching succeed cleanly, with slight timing softness on 1-2 distant tab triggers.",
+                "2": "Partial causality (0.50): Overtake occurs and gates react, but tab timing precedes full tail exit, tabs actuate in unison rather than individually per glider, or the inside-vs-outside line difference is weak.",
+                "1": "Broken scoring or overtake logic (0.25): Tabs fail to latch persistently, gliders clip or miss gate throats, or race order fails to invert cleanly.",
+                "0": "Absent causality (0.00): No overtake, static unresponsive gates, or fewer than 6 gates traversed."
+              }
+            }
+          },
+          {
+            "id": "CP_D4_crosswind_spire_chicane_and_marshal_deck_landing_vlm",
+            "title": "Phases 3-4 (Frames 241-432) living-world causality: twin-spire crosswind chicane flanked by spinning turbines & cruising blimp with corrective spire bank -> marshals P01 (waving paddle) & P02 (rolling cart) guiding glider_orange (1st) & glider_cyan (2nd) flared belly-skid touchdowns + glider_violet fly-by (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                241,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 ONLY the Phase-3 crosswind gorge and Phase-4 finish-deck landing causality across Shots 2 and 3 (Frames 241-432): (1) Phase 3 (Frames 241-336): do the 3 gliders (glider_orange 1st, glider_cyan 2nd, glider_violet 3rd) thread the twin-spire crosswind chicane flanked by two actively spinning 3-blade canyon_wind_turbines while race_marshal_blimp cruises downstream overhead, with crosswind turbulence forcing glider_cyan and glider_violet into a visible corrective bank-and-level roll around the stone spire with positive clearance; and (2) Phase 4 (Frames 337-432): on the cantilevered cliffside_landing_deck, do P01_finish_flagger (walking briskly along the West margin waving checkered_signal_paddle overhead) and P02_deck_catcher (walking downstream along the East service lane pushing 4-wheel arrestor_service_cart) actively coordinate the finish as glider_orange (1st) and staggered glider_cyan (2nd) pitch into nose-high aerodynamic flares, touch their ventral belly skids smoothly onto the flat deck, and decelerate in controlled rollout slides while 3rd-place glider_violet banks past the outer West deck margin in an ascending airborne victory fly-by?",
+              "pass_criteria": "Both 3-blade canyon_wind_turbines spin continuously while race_marshal_blimp cruises overhead; all 3 gliders thread crosswind_twin_spires in orange->cyan->violet order with sharp corrective bank-and-level roll on cyan/violet; on cliffside_landing_deck, P01 walks waving checkered_signal_paddle and P02 walks pushing arrestor_service_cart while glider_orange (1st) and laterally/longitudinally staggered glider_cyan (2nd) execute nose-high flared belly-skid touchdowns and decelerating rollouts, and glider_violet completes an airborne outer-edge victory fly-by without touching the deck.",
+              "deduction_focus": "Audit D4 Phase-3/Phase-4 multi-entity interaction and landing causality ONLY: deduct strictly if wind turbine rotors or race_marshal_blimp are static; if gliders bypass the twin spires high overhead without threading the chicane or omit the crosswind corrective roll; if glider_orange or glider_cyan slam into the deck without a nose-high flare, hover above the deck without belly-skid touchdown, collide on the deck, or stop instantaneously without rollout slide; if glider_violet lands instead of executing an airborne victory fly-by; or if P01/P02 stand frozen or let cart/paddle move without hand contact.",
+              "anchors": {
+                "4": "Richly coupled crosswind chicane & marshal-guided finish deck (1.00): Spinning turbines + cruising blimp + crisp spire S-bend with sharp corrective roll on cyan/violet in Shot 2, followed in Shot 3 by active P01 flag-waving & P02 cart rollout guiding staggered nose-high flared belly-skid touchdowns of glider_orange (1st) & glider_cyan (2nd) plus glider_violet's banked victory fly-by.",
+                "3": "Complete Phase-3/4 sequence with 1 minor local softness (0.75): Turbines, blimp, spire chicane roll, both marshals with paddle/cart, staggered orange & cyan flared belly-skid rollouts, and violet fly-by all succeed coherently, with minor softness on flare pitch or cart pace.",
+                "2": "Partial Phase-3/4 coupling (0.50): Gliders pass the spires and reach the deck, but crosswind roll correction or nose-high landing flare is weak, 1 background element (blimp or 1 marshal) is nearly static, or rollout deceleration is abrupt.",
+                "1": "Broken landing or gorge causality (0.25): Static turbines, gliders hovering or crashing through deck without flare/rollout, gliders overlapping on deck, or marshals frozen.",
+                "0": "Missing Phases 3-4 (0.00): Sequence fails to transition into the crosswind turbine gorge and marshal landing deck."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_three_shot_canyon_to_deck_cinematography_and_west_180_hemisphere",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_coaster_chase_travel_and_framing_code",
+            "title": "Shot 1 (Frames 1-240) 6-DOF coaster-POV canyon chase executes >= 110.0 m 3D travel while keeping all three racing gliders (glider_cyan, glider_orange, glider_violet) cleanly inside the 16:9 frustum",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_coaster_pov_canyon_chase",
+              "must_frame_entities": [
+                "glider_cyan",
+                "glider_orange",
+                "glider_violet"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 110.0,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot2_terrace_lateral_dolly_travel_and_framing_code",
+            "title": "Shot 2 (Frames 241-336) Canyon-West terrace lateral tracking dolly executes >= 17.5 m 3D downstream travel while keeping all three gliders (glider_orange, glider_cyan, glider_violet) inside the 16:9 frustum",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_crosswind_terrace_lateral_dolly",
+              "must_frame_entities": [
+                "glider_orange",
+                "glider_cyan",
+                "glider_violet"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 17.5,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot3_landing_crane_travel_and_framing_code",
+            "title": "Shot 3 (Frames 337-432) cliffside finish-deck landing crane executes >= 11.5 m 3D forward-and-upward travel while framing landing gliders (glider_orange, glider_cyan) and both ground-crew marshals (p01_finish_flagger, p02_deck_catcher)",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_finish_deck_landing_crane",
+              "must_frame_entities": [
+                "glider_orange",
+                "glider_cyan",
+                "p01_finish_flagger",
+                "p02_deck_catcher"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 11.5,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.48,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_three_shot_cinematography_sightlines_and_180_axis_vlm",
+            "title": "Three-shot camera choreography (Shot 1 6-DOF coaster FPV chase -> @241 West-terrace lateral chicane dolly -> @337 Upstream-West finish-deck landing crane) preserves unobstructed sightlines and consistent 180-deg hemisphere flow (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 ONLY 3-shot camera cinematography, cut timing (@241 and @337), sightline clarity, and 180-degree hemisphere continuity across Frames 1-432: (1) Shot 1 (Frames 1-240): continuous 6-DOF coaster-POV chase keeping all 3 complete glider silhouettes inside safe margins while keeping the gate_03..04 inside overtake, gate aperture clearances, and crown confirmation-tab actuations unobstructed by cliffs, stay struts, or near-plane clipping; (2) Shot 2 (Frames 241-336): crisp cut at Frame 241 to a fast lateral tracking dolly gliding downstream along the elevated Canyon-West terrace looking North-East across the gorge—clearly framing all 3 gliders threading crosswind_twin_spires, both spinning canyon_wind_turbines, and overhead race_marshal_blimp without spire/cliff wipe occlusion; and (3) Shot 3 (Frames 337-432): crisp cut at Frame 337 remaining on the exact same Upstream-West 180-degree hemisphere looking North-East across cliffside_landing_deck (so downstream flight travels consistently from upstream-left toward downstream-right across Shots 2 and 3 without flipping axis), craning forward and upward to frame P01 waving checkered_signal_paddle, P02 rolling arrestor_service_cart, both staggered belly-skid touchdowns, and glider_violet's outer-edge victory fly-by.",
+              "pass_criteria": "Three distinct moving camera shots cutting cleanly at Frames 241 and 337; Shot 1 keeps all 3 gliders and all 6 gate crossings/tab latches readable with zero cliff intersection or near-plane slicing; Shot 2 dollies laterally along Canyon-West framing all 3 gliders, twin spires, both spinning turbines, and blimp; Shot 3 cranes above Upstream-West framing both marshals, both landing gliders, and glider_violet's fly-by while preserving strict West/Upstream-West 180-deg spatial direction continuity with Shot 2.",
+              "deduction_focus": "Audit D5 camera choreography, cut boundaries, sightlines, and 180-deg spatial continuity ONLY: deduct strictly if Shot 2 or Shot 3 is a static locked camera; if camera paths clip through cliff walls, gate rims, or spires; if cliff ledges or struts occlude the overtake, tab latches, or belly-skid touchdowns; if Shot 3 crosses to the East side of the flight corridor reversing downstream screen travel direction relative to Shot 2; or if active racers/marshals suffer unintended frame-edge cropping.",
+              "anchors": {
+                "4": "Studio-grade 3-shot aerial-to-deck cinematography (1.00): Dynamic 6-DOF coaster chase in Shot 1 with crystal-clear gate/overtake/tab sightlines, sweeping West-terrace lateral dolly in Shot 2 framing spires/turbines/blimp, panoramic Upstream-West landing crane in Shot 3 framing marshals + touchdowns + fly-by, and rock-solid 180-deg hemisphere continuity across @241 and @337.",
+                "3": "Strong 3-shot camera execution with 1 minor framing tightness (0.75): All 3 moving shots, @241/@337 cuts, unobstructed action sightlines, and West 180-deg continuity hold cleanly, with brief frame-edge tightness on 1 wingtip or blimp.",
+                "2": "Partial cinematography flaws (0.50): Three shots exist, but Shot 2/3 camera motion is sluggish, a spire/strut briefly obscures a racer, or framing crops 1 marshal/glider during landing.",
+                "1": "Major camera or axis failure (0.25): 180-deg axis flips between Shot 2 and Shot 3, camera clips through canyon rock, or racers frequently leave frame.",
+                "0": "Failed camera setup (0.00): Single uncut shot ignoring the 3-shot structure or unreadable camera framing."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_aerodynamic_flight_dynamics_and_grounded_marshal_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_marshal_active_walk_foot_skating_code",
+            "title": "Active-locomotion grounded footwork anti-skating probe across p01_finish_flagger and p02_deck_catcher over Frames 337-415 on flat cliffside_landing_deck (p75 planted-foot horizontal slip <= 0.085 m/s)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": true,
+            "params": {
+              "actor_ids": [
+                "p01_finish_flagger",
+                "p02_deck_catcher"
+              ],
+              "floor_entity": "cliffside_landing_deck",
+              "stance_margin_m": 0.035,
+              "frame_range": [
+                337,
+                415
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.085,
+              "eps_max": 0.45
+            }
+          },
+          {
+            "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm",
+            "title": "Aerodynamic & biomechanical motion naturalness across all 3 gliders (control-flap lead, coordinated inward bank, dive/climb energy coupling, wake roll recovery, nose-high flare & friction-damped belly-skid rollout) and articulated walking/waving marshals P01 & P02 (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+              "pass_criteria": "Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+              "deduction_focus": "Audit D6 flight dynamics and character biomechanical naturalness ONLY: deduct strictly if gliders slide laterally around turns without banking, fly at constant robotic speed through dives and climbs, lack visible control-flap movement, or stop dead on linear keyframes upon touching the landing deck without flare or friction rollout; or if P01/P02 translate across cliffside_landing_deck like rigid statues with frozen knees/arms or severe foot skating.",
+              "anchors": {
+                "4": "Fluid aerodynamic flight physics & grounded marshal kinematics (1.00): Control-flap input leads crisp coordinated banks and wake recoveries, energy-consistent dive/climb speeds, graceful nose-high flare into damped belly-skid rollout on orange & cyan, steady turbine/tab mechanics, and lively alternating stride + flag-waving/cart-pushing biomechanics on P01 & P02.",
+                "3": "Natural aerodynamics and marshal motion with 1-2 minor interpolation stiffnesses (0.75): Coordinated banking, control flaps, landing flare/rollout, and walking/waving marshals read naturally, with slight keyframe linearity on 1 flap beat or marshal step.",
+                "2": "Noticeably mechanical flight or stiff crew motion (0.50): Gliders bank generically with minimal flap lead or abrupt landing deceleration, or marshals walk with stiff robotic limb cycles.",
+                "1": "Severe kinematic artifacts (0.25): Unbanked sideways crabbing around canyon turns, instant zero-rollout deck stops, or sliding statue marshals.",
+                "0": "Broken motion (0.00): Jittering, teleporting, or static actors throughout."
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_21_entities_decoupled": {
+      "title": "全部 21 个核心实体（3 架可动折纸滑翔机、6 座六边形门环、18 片顶部确认翻板组、峡谷岩壁/双石峰/水平着陆甲板、双风力风机及色标 1 号主桨叶、巡航观测飞艇与 2 名甲板地勤及挥板/推车道具）完整存在且独立解耦"
+    },
+    "CP_D1_segmented_multipart_flat_color_granularity_and_canyon_vlm": {
+      "title": "三架折纸滑翔机轮廓与可动舵面、六座带三色冠部翻板的六边形门环、双三叶风机、观测飞艇、暮色切面峡谷及两名眼罩头块地勤与道具严格契合 granularity_reference.png 关节分段分件纯色白模粒度（0–4 五档锚定）",
+      "criteria": "4分要求全场景采用无照片贴图的分件纯色分段体块几何，cyan双垂尾三角翼、orange上翘翼尖后掠翼与violet箭形翼均具独立控制舵面，6座青/琥珀交替门环外设3色确认翻板，暮色切面峡谷、双峰、双风机、飞艇、水平甲板与2名眼罩头块地勤完整无虚空。"
+    },
+    "CP_D2_canyon_gates_spires_and_deck_world_lock_code": {
+      "title": "静态峡谷建筑与门环世界坐标锁定探针：canyon_walls_and_terraces、crosswind_twin_spires、cliffside_landing_deck 及 gate_01..gate_06 在 432 帧内零世界漂移（杜绝滚动地形伪造飞行）"
+    },
+    "CP_D2_coaster_6dof_camera_transfer_and_boardwalk_removal_vlm": {
+      "title": "分镜 1（Frames 1–240）精准迁移 inputs/reference.mp4 的俯冲急坠、顺时针右倾压坡大回旋与末段爬升 6-DOF 运镜，并彻底剥离镀铬压杆、乘客双膝与滨海游乐园元素（0–4 五档锚定）",
+      "criteria": "4分要求分镜1完整还原原片先急坠加速并顺时针右倾（约30°–45°天际线倾斜）、再持续右倾回旋大弯、最后卸坡爬升回收的三维视差节奏，零压杆/膝盖/铁轨/摩天轮残留，且6座门环沿真实三维弯曲峡谷走廊排布。"
+    },
+    "CP_D3_gate_01_02_throat_passage_proximity_code": {
+      "title": "阶段一俯冲穿门净空探针：opening_plunge_gates_01_02 期间领跑机 glider_cyan 真实穿过 gate_02 六边形净空通道（最小表面间距 <= 4.8 m 且零穿模）"
+    },
+    "CP_D3_overtake_gate_04_throat_passage_code": {
+      "title": "阶段二内线超车穿门探针：glider_orange_inside_overtake 期间超车机 glider_orange 真实穿过 gate_04 六边形净空通道（最小表面间距 <= 4.8 m）"
+    },
+    "CP_D3_gate_06_violet_completion_before_cut_code": {
+      "title": "阶段二末全编队完赛穿门探针：Frame 240 切镜前尾随机 glider_violet 真实抵达并穿过第 6 座门环 gate_06（最小表面间距 <= 4.8 m）"
+    },
+    "CP_D3_crosswind_spire_chicane_proximity_code": {
+      "title": "阶段三双石峰窄谷穿行探针：crosswind_spire_chicane_correction 期间 glider_cyan 真实切入 crosswind_twin_spires 窄谷走廊而非高空绕越（最小表面间距 <= 9.0 m）"
+    },
+    "CP_D3_p01_flagger_paddle_grasp_code": {
+      "title": "终点挥旗引导员握持探针：分镜 3（Frames 337–432）期间 p01_finish_flagger 与 checkered_signal_paddle 保持闭合手部接触（<= 35 mm 持续 >= 72 帧）"
+    },
+    "CP_D3_p02_catcher_cart_push_grasp_code": {
+      "title": "甲板机务员扶推勤务车探针：p02_arrestor_cart_rollout 期间 p02_deck_catcher 与 arrestor_service_cart 保持双手推杆接触（<= 38 mm 持续 >= 56 帧）"
+    },
+    "CP_D3_cart_grounded_on_landing_deck_code": {
+      "title": "勤务推车甲板接地探针：Frames 337–432 期间四轮 arrestor_service_cart 持续贴合水平 cliffside_landing_deck（平均间隙 <= 24 mm）"
+    },
+    "CP_D3_glider_orange_deck_belly_touchdown_code": {
+      "title": "冠军机腹橇触地滑跑探针：glider_orange_deck_touchdown 期间 glider_orange 与水平 cliffside_landing_deck 保持持续腹橇贴合滑跑（<= 35 mm 持续 >= 32 帧）"
+    },
+    "CP_D3_glider_cyan_deck_belly_touchdown_code": {
+      "title": "亚军机错位腹橇触地滑跑探针：glider_cyan_deck_touchdown 期间 glider_cyan 与水平 cliffside_landing_deck 保持持续腹橇贴合滑跑（<= 35 mm 持续 >= 24 帧）"
+    },
+    "CP_D3_six_gate_rim_clearance_non_penetration_code": {
+      "title": "Frames 1–246 高密度 18 组机门净空零穿模探针：3 架大坡度竞速滑翔机与全部 6 座六边形门环及支撑拉杆（gate_01..06）3.0 mm 法向内缩 BVH 零重叠"
+    },
+    "CP_D3_glider_pack_canyon_spire_turbine_and_deck_non_penetration_code": {
+      "title": "全片 432 帧 17 组空中与障碍净空零穿模探针：三机相互并排超车/错位降落、滑翔机与峡谷岩壁/双石峰/双风机塔筒及旋转 1 号主桨叶、以及通场机 violet 与着陆甲板 3.0 mm 法向内缩 BVH 检测"
+    },
+    "CP_D3_landing_deck_skid_and_cart_anti_sinking_code": {
+      "title": "Frames 337–432 着陆甲板腹橇与推车轮防下陷探针：glider_orange、glider_cyan 与 arrestor_service_cart 在水平 cliffside_landing_deck 上滑跑推行无深层穿模下陷（10.0 mm 法向内缩 BVH 检测）"
+    },
+    "CP_D4_ten_entity_race_turbine_blimp_and_marshal_trajectories_code": {
+      "title": "全场 10 个核心运动体真实三维轨迹探针：3 架滑翔机（>= 220 m）、双风机色标旋转主桨叶（>= 16 m 轨道行程）、高空观测飞艇（>= 65 m）及甲板双地勤与挥板/勤务推车"
+    },
+    "CP_D4_gate_scoring_tabs_actuation_displacement_code": {
+      "title": "门环机械确认翻板弹开位移探针：Frames 1–242 期间顶部冠部安装的 18 片 gate_scoring_tabs 向上/向外铰接弹开（整体质心净抬升/外移 >= 0.08 m）"
+    },
+    "CP_D4_gate_scoring_tabs_persistent_latch_lock_code": {
+      "title": "门环确认翻板持久机械锁止探针：Frame 248 全员穿出 gate_06 后，gate_scoring_tabs 在 Frames 248–432 期间保持零复位、零漂移锁死状态"
+    },
+    "CP_D4_inside_bank_overtake_and_six_gate_latching_causality_vlm": {
+      "title": "阶段一、二（Frames 1–240）内线超车与门环计分因果链：cyan 俯冲领跑过 gate_01..02 → orange 提前右倾切峡谷东壁内弧在 gate_03..04 无接触反超并领跑过 gate_06 → 每门青/橙/紫翻板严格在对应机尾穿出出口后逐片弹开并持久锁止（0–4 五档锚定）",
+      "criteria": "4分要求glider_cyan领跑前两门、glider_orange靠提前压坡与更紧东侧内弧无碰撞反超（非生硬直线瞬移加速）、每门3片翻板严格按机尾越过出口平面逐一触发且不复位（翻板顺序由青橙紫翻转为橙青紫），Frame 240前全员越过gate_06。"
+    },
+    "CP_D4_crosswind_spire_chicane_and_marshal_deck_landing_vlm": {
+      "title": "阶段三、四（Frames 241–432）横风峡口与甲板着陆因果链：双旋转三叶风机与巡航飞艇伴随下穿行双石峰及 cyan/violet 侧风压坡修正 → 地勤 P01 挥板、P02 推车引导 orange（第1）与 cyan（第2）错位抬头拉平腹橇滑跑停驻及 violet 空中通场（0–4 五档锚定）",
+      "criteria": "4分要求双风机持续旋转、飞艇巡航、三机S弯穿双峰且cyan/violet展现清晰侧风压坡改平修正；甲板上P01行走挥方格板、P02推车接应，orange与cyan错位完成抬头拉平（flare）腹橇触地与平顺减速滑跑，violet外缘不触地爬升通场。"
+    },
+    "CP_D5_shot1_coaster_chase_travel_and_framing_code": {
+      "title": "分镜 1（Frames 1–240）6-DOF 过山车 POV 峡谷追逐视锥探针：相机三维飞行位移 >= 110.0 m，全程将 3 架竞速滑翔机稳定框入 16:9 安全视锥"
+    },
+    "CP_D5_shot2_terrace_lateral_dolly_travel_and_framing_code": {
+      "title": "分镜 2（Frames 241–336）西壁岩台横风侧向跟移推轨探针：相机向下游三维位移 >= 17.5 m，全程将穿峰的 3 架滑翔机框入 16:9 安全视锥"
+    },
+    "CP_D5_shot3_landing_crane_travel_and_framing_code": {
+      "title": "分镜 3（Frames 337–432）悬崖终点着陆甲板升降摇臂探针：相机前推拉升三维位移 >= 11.5 m，全程同框着陆双机（orange、cyan）与双名甲板地勤（P01、P02）"
+    },
+    "CP_D5_three_shot_cinematography_sightlines_and_180_axis_vlm": {
+      "title": "三分镜运镜语法（6-DOF 峡谷追逐 → @241 西壁岩台高速横移跟拍双峰双风机 → @337 上游偏西着陆甲板全景摇臂）无遮挡视线与 180° 空间轴线连续性（0–4 五档锚定）",
+      "criteria": "4分要求@241与@337准时切镜，分镜1无近裁剪面切穿或岩壁遮挡超车与翻板，分镜2高速横移清晰同框三机、双峰、双旋转风机与飞艇，分镜3同框双地勤、双机拉平滑跑与violet通场，且分镜2与3严守西侧180°半球方向连续不翻轴。"
+    },
+    "CP_D6_marshal_active_walk_foot_skating_code": {
+      "title": "活跃步态窗口（Frames 337–415）甲板地勤防滑步探针：p01_finish_flagger 与 p02_deck_catcher 在水平 cliffside_landing_deck 上的支撑脚逐帧水平滑移速度（p75 <= 0.085 m/s）"
+    },
+    "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm": {
+      "title": "全场景气动飞行动力学与地勤生物力学自然度：三机控制舵面先导偏转、坡度与弯率耦合、俯冲加速与爬升耗能、尾流横滚修正、抬头拉平与阻尼腹橇滑跑减速，以及 P01/P02 交替迈步挥旗与推车姿态（0–4 五档锚定）",
+      "criteria": "4分要求三机后缘舵面偏转先于横滚俯仰、压坡与弯道曲率协调、俯冲加速而爬升减速、violet尾流修正灵动、冠亚军抬头拉平与摩擦减速滑跑平顺自然（零瞬停），门环翻板与风机运动干净稳定，P01/P02迈步挥旗推车自然无滑步。"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

@@ -1,0 +1,784 @@
+{
+  "task_id": "3d_098_gen_txt",
+  "title_en": "Multi-Level Cartographic Map Archive: Glazed Reading Bridge Over Sunken Unloading Niche, Four Coupled Archive Mechanisms, Hollow Flat-File Survey-Map Drawer, Rolling Track Ladder & MuJoCo Physics Twin",
+  "title_zh": "双层舆图与测绘档案馆：跨越下沉卸货壁龛的玻璃阅览连桥、四组耦合档案交互机构、五壁中空平图柜测绘地图抽屉、轨道滚动爬梯与 MuJoCo 物理孪生",
+  "track": "3D_Track",
+  "track_short": "3D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "文生可交互三维场景",
+  "subtype_en": "Text-to-Interactive 3D Scene",
+  "granularity_label_zh": "完整 PBR 真实材质 · MuJoCo 可交互物理孪生",
+  "granularity_label_en": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin",
+  "specs": {
+    "resolution": "Multi-View 3D + MuJoCo XML",
+    "fps": "Static 3D + Physics Sim",
+    "frames": "Frame 1 + MuJoCo Steps",
+    "duration": "3D + Physics",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/simulation/scene.xml",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "固定五轴档案馆罗盘双层剖面咬合架构、单面背面剔除透视外壳、上下不交叉的公众连桥/馆员楼梯双流线与全部 19 项解耦建筑、机构及馆藏实体",
+    "真实跨层玻璃视线与中空负空间：桥底净高 >=2.10m 的高透玻璃连桥直视底层卸货壁龛蓝色升降定位标，平图柜玻璃顶窗直视五壁中空抽屉与左前角蓝河测绘地图",
+    "四组零互锁单侧零点锚定伺服机构：2.40m 跨层升降托盘半程色带对准与齐平对接、90° 红格对位框双黑十字叠合、2.00m 顶钩底轮爬梯横移及 0.55m 抽屉随行运图",
+    "MuJoCo 4.x 严密物理核验：>=11 个非焊接自由度刚体（4 把座椅、2 只防滚端盖图筒、测绘地图页及四机构+双底轮）3.0s 重力静置漂移 <5mm，线位移与角位移分项全行程扫掠"
+  ],
+  "highlights_en": [
+    "Fixed 5-Axis Archive Compass two-level section with backface-culled single-sided outer shell, grade-separated public bridge vs staff stair routes, and 19 decoupled structures, mechanisms, and archival props",
+    "Genuine multi-level sightlines & hollow cavities: >=2.10m-headroom transparent glazed bridge looking down onto the sunken niche lift locator, open stacks portal, and glass-vitrine 5-wall hollow flat-file drawer housing the front-left blue-river survey map",
+    "Four independent qpos0-safe mechanisms with strictly one-sided 0-anchored ctrlrange: +2.40m vertical hoist tray, 90-deg red-grid registration frame over two black crosses, +2.00m Bay A-to-C rolling track ladder, and -0.55m drawer payload transport",
+    "MuJoCo 4.x physics twin verification: >=11 non-welded DOF bodies (<5mm 3.0s passive gravity drift, 0.0mm initial overlap) + >=6 articulated joints across unit-pure linear (m) and rotational (rad) actuator sweeps"
+  ],
+  "media": [],
+  "prompt_md_en": "# Multi-Level Cartographic Map Archive: Glazed Reading Bridge Over Sunken Unloading Niche, Four Coupled Archive Mechanisms, Hollow Flat-File Survey-Map Drawer, Rolling Track Ladder & MuJoCo Physics Twin\n\n**Task ID:** `3d_098_gen_txt` · **Track:** `3D_Track` · **Category:** Text-to-Interactive-3D Generation (`generation`)\n\nBuild a finished, unoccupied, daylit **Multi-Level Cartographic Map Archive** from text in **Blender 4.5 LTS** (`submission/scene.blend`) and export a matching, self-contained **MuJoCo 4.x interactive physics twin** (`submission/simulation/scene.xml`) together with a cross-format binding manifest (`submission/scene_manifest.json`).\n\nThe archive must read as a coherent working two-level building whose workflow is expressed directly through its architectural section, true multi-level sightlines, furniture and storage layout, working mechanical interfaces, and interactive MuJoCo kinematics: map deliveries arrive in a sunken delivery court below, tubes and folios are hoisted from a sheltered unloading niche up to a staff receiving hatch beside the intake counter, sheets are registered under north clerestory daylight on a hinged red-grid light-panel assembly, and the eastern map stacks support both overhead-rail rolling-ladder access across Bays A–C and hollow flat-file drawer retrieval of an archival survey map.\n\nSave `submission/scene.blend` in the **static parked rest configuration** (`scene.frame_start = 1`, `scene.frame_current = 1`, with an identical static baked rest pose across **`Frames 1..3`** and zero timeline animation) with physically differentiated Principled BSDF PBR materials, EEVEE-Next-compatible glass transparency, natural daylight and interior task illumination, **19 decoupled canonical 3D entities**, and **6 named diagnostic cameras**. All mechanism sweeps, non-welded payload and furniture passive gravity equilibrium checks, and multi-mechanism clearance verifications are executed deterministically in MuJoCo.\n\n---\n\n## 1. Fixed 5-Axis Archive Compass, Vertical Datum & Two-Level Building Section\n\nUse one shared right-handed, meter-scaled (`1 unit = 1.0 m`) world coordinate frame across `submission/scene.blend` and `submission/simulation/scene.xml`:\n\n- **`+X` = Archive-East** (`Map Stacks` housing the east-wall `flat_file_cabinet`, hollow `flat_file_top_drawer`, `survey_map_sheet`, north-wall `shelving_bays_abc`, and `rolling_stack_ladder`)\n- **`-X` = Archive-West** (`Intake Vestibule`, `intake_counter`, descending `Staff Stair`, sunken `Delivery Court` west entry, and sheltered `Unloading Niche` with `intake_lift_tray`)\n- **`+Y` = Archive-North** (North-facing clerestory daylight window wall, north registration edge of `reading_table` with `map_registration_frame`, and continuous stacks `ladder_guide_rail` above `shelving_bays_abc`)\n- **`-Y` = Archive-South** (Southwest public street entry threshold, south return wall of `Intake Vestibule`, and south public circulation margin along `Reading Floor` and `Map Stacks`)\n- **`+Z` = Up** (Set the single vertical reference datum **`Z = 0.000 m`** at the finished upper public floor surface shared continuously across the `Intake Vestibule`, the `Reading Bridge` walkway deck, the `Reading Floor`, and the `Map Stacks` floor)\n\nPreserve the nominal site and building envelope of approximately **`18.0 m` East–West by `12.0 m` North–South by `7.6 m` total vertical extent** (spanning from the sunken court foundation up to the north clerestory roof ridge, with the sunken delivery court floor set **`2.40 m` below** the `Z = 0.000 m` upper public floor datum and the upper clerestory ceiling rising approximately `4.8–5.0 m` above the upper public floor).\n\n> **Architectural Shell Backface-Culling & Subdivided Structural Slab Rules (Mandatory for Multi-View & Contact Inspection)**:\n> - Model the **outer perimeter walls and upper roof/clerestory ceiling** of `archive_building_shell` as **single-sided inward-facing architectural surfaces** whose face normals point strictly into the archive interior (do not wrap outward-facing exterior wall jackets or opaque outer roof caps around the building), and enable **`material.use_backface_culling = True`** on all outer perimeter wall and roof/ceiling Principled BSDF materials. This allows elevated exterior oblique diagnostic views to inspect upper and sunken zones while interior cameras render solid finished walls and ceilings.\n> - Model all floor slabs, sunken court retaining walls, the reading bridge structural deck, stair treads, partition walls, counters, cabinetry carcasses, shelving bays, mechanisms, chairs, and archival props with true 3D thickness as closed solids, and **subdivide the finite-thickness upper public floor slab, the sunken delivery court/niche floor slab, and the `Reading Bridge` structural deck to `>= 300` triangles each** (never use coarse 2-triangle planes, so dense surface-distance sampling resolves chair, table, cabinet, shelving, and ladder-wheel floor contacts accurately).\n\nOrganize the building into **five spatially and sectionally coupled zones** serving two non-crossing circulation routes:\n\n1. **Intake Vestibule (Southwest Upper Level, Archive-West `-X` / Archive-South `-Y`)**:\n   - Occupy the **southwest** upper-grade block (`-X / -Y`) with the public entry portal flush with the upper public floor datum, and build a low architectural return wall (`~1.10–1.20 m` tall) inside the threshold that guides incoming visitors eastward onto the `Reading Bridge`.\n   - Position `intake_counter` (`~2.0 m` long, `~0.75 m` deep, `~0.90 m` worktop height) along the **north-west side** of the vestibule approach with its working service face oriented toward the east public approach onto the bridge.\n   - Align the staff back/north work zone behind `intake_counter`, the adjacent **`~0.80 m`-high upper receiving hatch and horizontal receiving ledge** (at the top of `intake_lift_guide_rail`), the descending **Staff Stair** (`~1.05 m` tread width), and the lower **`Unloading Niche`** along the sunken-court retaining wall **just north-west of the `Reading Bridge` span**. This allows staff to retrieve hoisted map deliveries directly from the counter side without stepping onto the stair treads or crossing the public walkway, while matching the downward West-North-West sightline through the north `reading_bridge_glazing`.\n2. **Sunken Delivery Court & Sheltered Unloading Niche (`2.40 m` Below Upper Floor Datum)**:\n   - Between the southwest entrance block and the central `Reading Floor`, excavate a rectangular sunken delivery court (`~3.8 m` East–West span) set **`2.40 m` below** the upper public floor, open to sky daylight outside the overhead bridge span and opening directly to the **northwest/west perimeter** north of the southwest vestibule foundation.\n   - Bring the lower delivery lane (`~2.5 m` clear width) in unobstructed from the northwest/west sunken-grade entry so it passes **East-South-East beneath the center of the `Reading Bridge`** (`>= 2.10 m` clear standing headroom) and reaches the localized sheltered **`Unloading Niche`** recessed along the retaining wall beside the bottom landing of the `Staff Stair` just north-west of the bridge span.\n   - Recess `intake_lift_guide_rail` and `intake_lift_tray` on the niche side of the circulation line above a **`~0.80 m`-high lower unloading sill** inside the niche (giving a **`2.40 m` vertical hoist stroke** up to the `~0.80 m`-high upper receiving ledge beside `intake_counter`) so neither the parked tray nor its full vertical travel intrudes into the delivery lane, stair treads, or stair landings.\n   - Paint or inlay a crisp horizontal **mid-travel calibration stripe** halfway up the local retaining-wall face beside the open-front lift guide so the tray's integral blue cylindrical locator aligns directly with the stripe at `50%` vertical travel. Do not place any opaque canopy over the niche that blocks downward West-North-West views from the `Reading Bridge` onto the parked tray and locator.\n3. **Glazed Reading Bridge (Upper Public Route Spanning the Sunken Court)**:\n   - Carry the upper public route East–West across the sunken court in a single structural bridge span (`~3.8 m` span, `~2.4 m` clear walkway width) keeping its top walking surface completely flush with the `Intake Vestibule` and `Reading Floor`.\n   - Detail a slim structural bridge deck and soffit (`<= 0.22 m` total structural thickness) so the **clear vertical standing headroom** from the lower delivery lane up to the lowest bridge soffit or beam is **`>= 2.10 m`** (`~2.18–2.20 m`).\n   - Enclose the bridge sides with low curbs/sills (`~0.15 m` high), slender vertical steel mullions, an upper guard/transom frame, and large **clear transparent tempered-glass side panels** (`reading_bridge_glazing`) so a viewer standing on the bridge can look directly down through the glass into the `Unloading Niche` and track the blue cylindrical locator on `intake_lift_tray` continuously from its lower parked sill through the mid-wall stripe to upper hatch docking.\n4. **Central Reading Floor (Middle Upper Level Beneath North Clerestory `+Y`)**:\n   - Keep the central hall (`~6.0 m` East–West span) open between the east end of the `Reading Bridge` and the west partition wall of `Map Stacks`, illuminated by a high **north-facing clerestory window band** along Archive-North (`+Y`).\n   - Place the freestanding open-leg `reading_table` (`~2.60 m` East–West by `~1.30 m` North–South, `~0.76 m` tabletop height) beneath the north clerestory with its long axis running East–West and aligned directly with the wide open portal into `Map Stacks`.\n   - Preserve **two unobstructed interior sightlines**: (a) an eye-height view eastward across `reading_table` looking straight into `Map Stacks` through the open west partition portal, and (b) an oblique view from the `Intake Vestibule` / west bridge threshold reaching `reading_table`, the upright red-grid `map_registration_frame`, and its white light-panel working bed.\n5. **Eastern Map Stacks (Partitioned Eastern `~4.0–4.2 m` Zone, Archive-East `+X`)**:\n   - Separate the eastern `~4.0–4.2 m` of the upper floor with an interior west partition wall pierced by a **wide unglazed open portal** (`~2.4 m` clear width by `~2.5 m` clear height) aligned with `reading_table`.\n   - Along the inside of the **north wall (`+Y`)**, set the three open-front high archival shelving bays (`shelving_bays_abc`, labeled **`A`**, **`B`**, **`C`** from west to east at **`1.00 m` center-to-center spacing**) beneath one continuous horizontal steel `ladder_guide_rail` carrying `rolling_stack_ladder` (occupying only the northern `~1.45 m` lane of the `12.0 m`-deep stacks room).\n   - Against the **east wall (`+X`)**, positioned well south (`>= 1.20 m` clear lateral margin) of the entire east–west travel lane of `rolling_stack_ladder`, place `flat_file_cabinet` (`~1.30 m` wide North–South by `~0.95 m` deep East–West, `~1.05 m` tall) with its drawers facing **west (`-X`)**, leaving a wide **`>= 2.4 m` working aisle** west of the cabinet so that even when `rolling_stack_ladder` is rolled `2.00 m` east to **Bay C** AND `flat_file_top_drawer` is pulled `0.55 m` west, both assemblies clear each other by **`>= 1.0 m`** and leave a continuous unobstructed public path back to the west partition portal.\n\nVerify both separation-of-grade circulation routes in the saved rest state and in the fully deployed mechanism state:\n- **Upper Public Route**: `Intake Vestibule` → `Reading Bridge` (above delivery lane) → `Reading Floor` → `Map Stacks` (never crossing the lower delivery lane at grade).\n- **Lower Staff Route**: `Unloading Niche` → `Staff Stair` → staff side of `intake_counter` & receiving hatch (never stepping onto the public `Reading Bridge`).\n\n---\n\n## 2. Complete Decoupled Entity Inventory (19 Canonical Entities)\n\nModel every entity listed below as its own **distinct, non-merged mesh object (or dedicated mesh group)** in `submission/scene.blend` and bind it 1-to-1 in `submission/scene_manifest.json`. Never fuse map tubes, chairs, the survey map sheet, the hollow top drawer, the rolling ladder, the lift tray, or the hinged registration frame to floors, walls, tables, or cabinet carcasses. Maintain **`0.5–2.0 mm` clean non-interpenetrating mechanical clearances** at drawer runners, ladder rail hooks, lift guide channels, hinge knuckles, and resting payload contacts.\n\n| # | Manifest Entity ID | Architectural / Archival Role & Saved Rest-State Configuration | MuJoCo Body / Joint Representation |\n|---:|---|---|---|\n| 1 | `archive_building_shell` | Upper public floor slab (`Z = 0.000 m` finished top across vestibule, bridge deck, reading floor & stacks, `>= 2.10 m` clear headroom beneath bridge soffit), `2.40 m`-sunken delivery court & unloading niche floor/retaining walls (with mid-height horizontal locator calibration stripe), descending staff stair, vestibule low return wall, stacks west partition with wide open portal, and **single-sided inward-facing backface-culled outer perimeter walls & north-clerestory roof/ceiling** (`use_backface_culling = True`). | Static world, floor slabs, bridge deck, stair, retaining walls & partition collision/visual geoms |\n| 2 | `reading_bridge_glazing` | Clear low-iron tempered-glass side panels installed above the low `~0.15 m` bridge sills along the enclosed `Reading Bridge` span, preserving true transparent downward sightlines into the `Unloading Niche` onto `intake_lift_tray` and its blue locator. | Static bridge side glazing geoms |\n| 3 | `intake_counter` | Map-intake reception counter (`~0.90 m` worktop height) against the vestibule return wall with its working face toward the east public approach, integrated with the adjacent staff-side **upper receiving hatch and horizontal receiving ledge** (`~0.80 m` above the upper floor). | Static multi-part convex counter & receiving-ledge geoms |\n| 4 | `intake_lift_guide_rail` | Open-front vertical steel hoist guide channel and `~0.80 m`-high lower unloading sill stop recessed into the `Unloading Niche` clear of the delivery lane and `Staff Stair`, extending vertically up to the staff receiving hatch beside `intake_counter`. | Static vertical guide-channel & lower-sill stop geoms |\n| 5 | `intake_lift_tray` | Movable map-intake hoist tray fitted with an **integral upright blue cylindrical locator post** (captive part of the tray, not loose cargo), parked flush on the lower unloading sill of `intake_lift_guide_rail` (`qpos0 = 0.0 m`). | Movable DOF body (`slide` joint `intake_lift_tray` along `+Z`, actuator `intake_lift_tray_motor`) |\n| 6 | `counter_map_tube` | Archival cylindrical map tube (`~0.85 m` long, `~0.10 m` tube diameter) fitted with **flat-faceted squared or hexagonal anti-roll end caps**, resting lengthwise by gravity on `intake_counter` clear of the upper receiving hatch. | Non-welded 6-DOF `freejoint` body |\n| 7 | `reading_table` | Freestanding open-leg timber reading table (`~2.60 m x 1.30 m x 0.76 m` high, East–West long axis beneath north clerestory), carrying the stationary **white backlit diffuser light-panel bed** (marked with **two crisp black registration crosses**) and east–west hinge mount along a portion of its north long edge. | Static open-leg table & white light-panel base convex geoms |\n| 8 | `map_registration_frame` | Rigid clear-acrylic registration overlay frame inlaid with a **legible red orthogonal registration grid**, hinged along the north edge of `reading_table`'s white light panel and **saved upright (`qpos0 = 0.0 rad`)** against its vertical backstop so the white diffuser panel and two black crosses remain exposed at rest. | Movable DOF body (`hinge` joint `registration_frame_hinge`, actuator `registration_frame_hinge_motor`) |\n| 9 | `reading_table_map_tube` | Second archival cylindrical map tube (`~0.85 m` long) fitted with **flat-faceted squared or hexagonal anti-roll end caps**, resting diagonally by gravity on the south-east portion of `reading_table` completely outside the full `90°` closing sweep of `map_registration_frame`. | Non-welded 6-DOF `freejoint` body |\n| 10 | `reading_chair_nw` | North-west reading chair resting on four legs on the `Z = 0.000 m` reading floor along the north side of `reading_table`, positioned outside the `map_registration_frame` assembly and sweep. | Non-welded 6-DOF `freejoint` body |\n| 11 | `reading_chair_ne` | North-east reading chair resting on four legs on the `Z = 0.000 m` reading floor along the north side of `reading_table`, **pulled out slightly (`~0.22–0.30 m`)** and angled naturally without blocking the stacks portal route or registration sweep. | Non-welded 6-DOF `freejoint` body |\n| 12 | `reading_chair_sw` | South-west reading chair resting on four legs on the `Z = 0.000 m` reading floor along the south side of `reading_table`. | Non-welded 6-DOF `freejoint` body |\n| 13 | `reading_chair_se` | South-east reading chair resting on four legs on the `Z = 0.000 m` reading floor along the south side of `reading_table`. | Non-welded 6-DOF `freejoint` body |\n| 14 | `shelving_bays_abc` | Three edge-to-edge open-front high archival map shelving bays (`~2.85 m` tall) set against the north wall (`+Y`) of `Map Stacks`, visibly labeled **`A`**, **`B`**, **`C`** from west to east at **`1.00 m` center-to-center spacing**. | Static multi-bay open shelf-deck & upright post convex geoms |\n| 15 | `ladder_guide_rail` | Continuous horizontal cylindrical steel overhead guide rail and stand-off brackets mounted along the upper front of `shelving_bays_abc` across Bays A, B, and C without snagging joints. | Static horizontal cylindrical guide-rail geoms |\n| 16 | `rolling_stack_ladder` | Angled archival rolling track ladder **parked at Bay A (`qpos0 = 0.0 m`)** with **two upper rail hooks** captured on `ladder_guide_rail`, open climbing rungs reaching upper shelves, and **two rolling lower wheels** seated directly on the `Z = 0.000 m` floor in front of Bay A. | Movable DOF ladder frame (`slide` joint `rolling_ladder_rail`, actuator `rolling_ladder_rail_motor`) + 2 passive wheel bodies (`hinge` joints `ladder_wheel_west_hinge`, `ladder_wheel_east_hinge`) |\n| 17 | `flat_file_cabinet` | Multi-drawer archival flat-file cabinet carcass set against the east wall (`+X`) of `Map Stacks` with drawers facing west (`-X`) south of the ladder lane, featuring a **flush clear tempered-glass top vitrine inspection window** framed into its upper deck so the hollow top drawer cavity and survey map are directly inspectable from above even when closed. | Static cabinet carcass, runner channels & glass vitrine top convex geoms |\n| 18 | `flat_file_top_drawer` | Genuinely **hollow five-wall pull-out top map drawer** (`~0.075 m` interior wall depth, west pull bar, side runner rails) **saved closed (`qpos0 = 0.0 m`)** flush inside `flat_file_cabinet` beneath the clear glass vitrine top panel. | Movable DOF body (`slide` joint `flat_file_top_drawer` pulling `-X`, actuator `flat_file_top_drawer_motor`; 5 separate convex bed + perimeter wall geoms) |\n| 19 | `survey_map_sheet` | Separate archival survey map folio sheet (`~4–6 mm` rigid archival board/folio collision thickness so flat contact resolves cleanly without thin-plane tunneling) lying flat by gravity on the interior bed of `flat_file_top_drawer`, printed with topographic lines and a **distinct blue river crossing its front-left (north-west, `-X / +Y`) corner** as viewed facing the drawer front from the west working aisle. | Non-welded 6-DOF `freejoint` body |\n\n---\n\n## 3. Four Coupled Archive Mechanisms & MuJoCo 4.x Physics Twin (`submission/simulation/scene.xml`)\n\nBuild a faithful, self-contained physical twin in `submission/simulation/scene.xml` containing **at least `11` movable DOF bodies** (`13` canonical movable bodies: `4` actuated mechanism bodies + `2` passive rolling ladder wheel bodies + `7` non-welded `<freejoint/>` bodies for the `4` reading chairs, `2` anti-roll map tubes, and `survey_map_sheet`; static welding of loose furniture, tubes, or the survey map is strictly prohibited) and **at least `6` articulated `hinge`/`slide` joints** (`4` commanded mechanism joints + `2` passive rolling bottom wheel hinges on `rolling_stack_ladder`).\n\n> **Mandatory Per-Actuator Reset Independence & Strictly One-Sided `<position>` `ctrlrange` Rule**:\n> Every mechanism is evaluated both in combined multi-stage operation and **individually from a fresh `qpos0 = 0.0` reset** with `data.ctrl[:] = 0.0` on all other actuators. Therefore:\n> 1. **Zero Mutual Blocking at `qpos0 = 0.0`**: None of the four mechanisms may require another actuator to move out of the way before executing its full functional stroke from `qpos0 = 0.0`.\n> 2. **Strictly One-Sided `ctrlrange` Anchored at `0.0`**: Orient each joint axis along its positive deployment direction (or match joint `range` and actuator `ctrlrange` strictly one-sided from `0.0`) so every `<position>` actuator declares **`ctrlrange=\"0.0 <+max>\"`** (or `\"-max 0.0\"` if negative-signed; **never declare symmetric `[-a, +a]` `ctrlrange` bounds**!). At `ctrl = 0.0`, each servo actively latches its saved rest pose `qpos0 = 0.0` in agreement with its physical rest seat/backstop during the `3.0 s` passive gravity-settling test (`< 5.0 mm` drift across all movable DOF bodies, `0.0 mm` initial contact penetration).\n> 3. **Well-Damped Full-Stroke Servo Gains**: Configure realistic rigid-body masses/inertias, joint damping, and `<position>` actuator gains (`kp`, `kv`/`dampratio`, and sufficient `forcerange` to overcome gravity on `intake_lift_tray_motor`) so a step command from `0.0` to full `ctrlrange` smoothly reaches full functional travel within `~1.0 s` (`<= 600` simulation steps at `timestep=\"0.002\"`) without `NaN` states, rebound collisions, or launching `survey_map_sheet`.\n\n### Mechanism 1 — Hollow Five-Wall Flat-File Top Drawer & Carried Survey Map (`flat_file_top_drawer_motor`)\n- **Joint & Actuator**: `flat_file_top_drawer` (`slide` joint translating **westward along `-X`**, `axis=\"-1 0 0\"`, `range=\"0.0 0.55\"`) paired with `<position>` actuator `flat_file_top_drawer_motor` (`ctrlrange=\"0.0 0.55\"`, functional pull-out **`0.55 m` west, required `>= 0.42 m`**).\n- **Multi-Piece Convex Hollow Cavity & Payload Transport**:\n  - Decompose `flat_file_top_drawer_body` into **5 separate convex collision geoms** (flat drawer bed + west front face, east back wall, north side wall, and south side wall) so the non-welded `<freejoint/>` `survey_map_sheet_body` rests flat on the interior bed at `0.0 mm` initial overlap (`mu >= 0.75`).\n  - Pulling the drawer `0.55 m` west (`-X`) retains runner overlap inside `flat_file_cabinet`, carries `survey_map_sheet` flat and undisturbed to expose its front-left (north-west) blue-river corner directly into the west working aisle, and maintains `>= 1.0 m` clearance from `rolling_stack_ladder` (even at Bay C) and `>= 2.0 m` unobstructed aisle width to the stacks portal.\n\n### Mechanism 2 — Overhead-Hooked Rolling Stack Ladder Across Bays A, B & C (`rolling_ladder_rail_motor`)\n- **Joints & Actuators**: `rolling_ladder_rail` (`slide` joint translating **eastward along `+X`**, `axis=\"1 0 0\"`, `range=\"0.0 2.00\"`) paired with `<position>` actuator `rolling_ladder_rail_motor` (`ctrlrange=\"0.0 2.00\"`, functional travel **`2.00 m` east from Bay A through Bay B to Bay C, required `>= 1.80 m`**), plus two passive wheel `hinge` joints (`ladder_wheel_west_hinge`, `ladder_wheel_east_hinge`) on the bottom floor wheels.\n- **Rail Capture, Floor Rolling & Aisle Clearance**:\n  - Starting parked at **Bay A (`0.0 m`)**, rolling `2.00 m` east (`+X`) moves the ladder smoothly past **Bay B (`1.00 m`)** to **Bay C (`2.00 m`)** where its rungs give direct climbing access to Bay C's upper shelves. Throughout travel, the top hooks remain captured on `ladder_guide_rail`, both bottom wheels maintain continuous floor contact with passive rotational compliance, `shelving_bays_abc` stay stationary, and the ladder clears the full `0.55 m` open envelope of `flat_file_top_drawer`.\n\n### Mechanism 3 — Two-Level Map Intake Lift Tray & Integral Blue Locator (`intake_lift_tray_motor`)\n- **Joint & Actuator**: `intake_lift_tray` (`slide` joint hoisting **vertically upward along `+Z`**, `axis=\"0 0 1\"`, `range=\"0.0 2.40\"`) paired with `<position>` actuator `intake_lift_tray_motor` (`ctrlrange=\"0.0 2.40\"`, functional vertical hoist **`2.40 m` upward from the lower unloading niche sill to the upper counter receiving hatch ledge, required `>= 0.90 m`**).\n- **Section Alignment, Flush Docking & Bridge Sightline**:\n  - `intake_lift_guide_rail` restrains lateral sway while keeping the lower delivery lane and `Staff Stair` completely unobstructed.\n  - At **`50%` travel (`+1.20 m`)**, the tray's integral blue cylindrical locator aligns with the horizontal calibration stripe midway up the retaining wall; at **`100%` travel (`+2.40 m`)**, the tray lip docks flush within **`±3 mm`** against the upper receiving ledge beside `intake_counter` without running through the ledge. Throughout the entire hoist stroke, the blue locator remains continuously visible looking down through `reading_bridge_glazing`.\n\n### Mechanism 4 — Hinged Clear Red-Grid Map Registration Frame (`registration_frame_hinge_motor`)\n- **Joint & Actuator**: `registration_frame_hinge` (`hinge` joint folding **downward/inward `90°` (`1.5708 rad`)** about the east–west hinge axle along the north edge of `reading_table`'s white light panel, `range=\"0.0 1.5708\"`) paired with `<position>` actuator `registration_frame_hinge_motor` (`ctrlrange=\"0.0 1.5708\"`, required `>= 1.20 rad`).\n- **Overlay Registration & Zero-Collision Sweep**:\n  - Starting upright (`0.0 rad`) with the white light panel and two black registration crosses exposed, lowering the rigid clear frame `90°` (`1.5708 rad`) sweeps cleanly above the white light panel—maintaining a readable mid-stroke air gap from the oblique bridge-entrance sightline and completely clearing the diagonal `reading_table_map_tube` and all `4` reading chairs—until its closed perimeter stop seats `~2–4 mm` above the diffuser surface (preventing surface flicker while aligning **two red grid intersections directly over the two black registration crosses** in plan).\n\n---\n\n## 4. Six Named Diagnostic Cameras, PBR Material Finish & Daylighting (`submission/scene.blend`)\n\n### Six Required Diagnostic Cameras (`1280 x 720`, Perspective, `hide_render = False`)\nPlace all six diagnostic cameras in unobstructed interior/court air space (never embedded inside walls, retaining masonry, bridge decks, or shelving) and bind them 1-to-1 under `\"shots\"` in `submission/scene_manifest.json` so both the 3D centroid and uppermost vertex of every listed target entity project cleanly inside the camera frame (`2%` NDC border margin):\n\n1. `cam_01_vestibule_to_reading_sightline` (`~24 mm` wide lens, elevated public-approach vantage `~1.75 m` above `Z = 0.000 m` inside `Intake Vestibule` `~1.5–2.0 m` west of the bridge's west glazed panel, looking East-North-East across the glazed bridge): Frames `reading_table`, the upright red-grid `map_registration_frame` (and white light panel), and `reading_table_map_tube` along the prescribed oblique entrance sightline across `reading_bridge_glazing`.\n2. `cam_02_bridge_to_niche_lift_sightline` (`~20–22 mm` wide lens, viewer height `~1.65 m` above `Z = 0.000 m` positioned on the **eastern half of `Reading Bridge`** looking downward and West-North-West **through** the north `reading_bridge_glazing` into the sunken `Unloading Niche` and up toward the vestibule hatch): Cleanly frames both sunken `intake_lift_tray` (with its blue cylindrical locator on the lower sill) and `intake_lift_guide_rail` (showing the mid-wall calibration stripe) together with upper `intake_counter` and `counter_map_tube` inside `2%` NDC margins.\n3. `cam_03_reading_table_and_stacks_portal` (`~26 mm` lens, eye height `~1.55 m` above `Z = 0.000 m` west-south-west of `reading_table` looking East-North-East across the table and straight through the wide open west partition portal into `Map Stacks`): Frames `reading_table`, upright `map_registration_frame` (exposing the white light panel and two black crosses), diagonal `reading_table_map_tube`, and all four decoupled chairs (`reading_chair_nw`, slightly pulled-out `reading_chair_ne`, `reading_chair_sw`, `reading_chair_se`).\n4. `cam_04_stacks_ladder_and_bays_abc` (`~26 mm` lens, standing height `~1.65 m` above `Z = 0.000 m` in the south-west working area of `Map Stacks` looking North-North-East): Cleanly frames all three labeled north-wall bays **A, B, C** (`shelving_bays_abc`), the continuous overhead `ladder_guide_rail`, and `rolling_stack_ladder` parked at Bay A with top hooks engaged and both bottom wheels seated on the floor.\n5. `cam_05_hollow_flat_file_and_survey_map` (`~32 mm` lens, elevated oblique inspection vantage `~1.75 m` above `Z = 0.000 m` in the west working aisle of `Map Stacks` looking downward and East-South-East through the clear tempered-glass top vitrine panel of `flat_file_cabinet`): Frames `flat_file_cabinet`, the five-wall hollow `flat_file_top_drawer`, and `survey_map_sheet` inside the drawer bed with its **blue river crossing the front-left (north-west) corner** clearly legible.\n6. `cam_06_lower_court_under_bridge_clearance` (`~22–24 mm` wide lens, sunken-court vantage `~1.35 m` above the `2.40 m`-sunken northwest/west delivery lane looking East-South-East beneath the `Reading Bridge` soffit toward the `Unloading Niche` and `Staff Stair` lower landing): Frames `intake_lift_tray` and `intake_lift_guide_rail` cleanly inside `2%` NDC margins while visibly showing the `>= 2.10 m` standing headroom beneath the overhead `Reading Bridge` soffit and the unobstructed lower delivery lane.\n\n### Principled BSDF PBR Materials, EEVEE-Next Glass Transparency, Legible Markings & Daylighting\n- Author physically differentiated **Principled BSDF** materials (`use_backface_culling = True` mandatory on single-sided inward-facing outer walls and roof/ceiling of `archive_building_shell`): board-formed architectural concrete for the sunken retaining walls (with crisp inlaid/painted **horizontal mid-wall calibration stripe**), honed stone or timber reading/bridge flooring, architectural timber joinery (`intake_counter`, `reading_table`, `reading_chair_*`), powder-coated archival steel (`flat_file_cabinet`, `flat_file_top_drawer`, `shelving_bays_abc` with legible **`A`**, **`B`**, **`C`** bay header labels), brushed stainless/gunmetal hardware (`ladder_guide_rail`, `intake_lift_guide_rail`, hinges, drawer pulls), **EEVEE-Next-transparent tempered glass** (`reading_bridge_glazing`, `flat_file_cabinet`'s top vitrine window, and the clear `map_registration_frame` sheet carrying a crisp **red orthogonal grid** — configure Principled BSDF `Alpha ~ 0.15–0.28` with `material.surface_render_method = 'BLENDED'` or active EEVEE Next raytraced glass refraction so glazing never renders opaque under `BLENDER_EEVEE_NEXT`, where default `'DITHERED'` + `Alpha = 1.0` renders `Transmission = 1.0` completely opaque!), translucent white acrylic diffuser (`reading_table` light panel marked with **two crisp black registration crosses** illuminated by a real area/panel light source rather than an unlit flat Emission shortcut), matte archival map paper (`survey_map_sheet` with contour lines and a distinct **blue river** across its front-left north-west corner), kraft/linen archival tubes with dark molded anti-roll end caps, and vivid cobalt-blue anodized metal/polymer for the integral cylindrical locator on `intake_lift_tray`.\n- Light the archive with physically plausible sun + sky daylight entering through the north clerestory, sunken court, and glazed bridge, balanced with warm interior architectural fill lights so the sunken unloading niche and hollow flat-file drawer interior are crisp and readable.\n\n---\n\n## 5. Verification Checklist & Deliverables (Time Limit: 4 Hours / 14,400 Seconds)\n\nBefore submitting, verify:\n1. **Static Rest Agreement (`Frames 1..3`), Subdivided Slabs, Backface Culling & Zero Penetration**: `submission/scene.blend` (`scene.frame_start = 1`, `scene.frame_current = 1`, identical static baked pose across `Frames 1..3`, zero timeline animation) and `submission/simulation/scene.xml` match at the saved zero pose (`0.0 mm` initial MuJoCo contact penetration; `< 0.4%` `2.0 mm` normal-inset BVH overlap across all 12 separated obstacle/clearance pairs; `>= 300` triangles on upper floor, sunken court floor, and bridge deck slabs; `use_backface_culling = True` on single-sided inward-facing outer walls/roof; EEVEE-Next `'BLENDED'` or raytraced glass transparency active on all glazing).\n2. **Passive Gravity Equilibrium (`>= 11` Movable DOF Bodies)**: With `data.ctrl[:] = 0.0`, stepping `submission/simulation/scene.xml` under gravity for **`3.0 s`** across all **`>= 11` movable DOF bodies** (`13` canonical: `4` actuated mechanisms + `2` passive ladder wheels + `7` non-welded `freejoint` chairs, anti-roll map tubes, and survey map) yields **`< 5.0 mm` maximum 3D body drift**.\n3. **Independent & Combined Four-Mechanism Sweeps (`>= 6` Articulated Joints)**: Across **`>= 6` articulated `hinge`/`slide` joints** with strictly one-sided `ctrlrange` anchored at `0.0`, sweeping each actuator individually from a fresh `qpos0 = 0.0` reset achieves clean full travel without `NaN` states, mutual blocking, or payload ejection:\n   - `flat_file_top_drawer_motor`: `0.55 m` (`>= 0.42 m`, probed `>= 0.32 m`) `-X` westward pull-out carrying `survey_map_sheet`;\n   - `rolling_ladder_rail_motor`: `2.00 m` (`>= 1.80 m`, probed `>= 0.85 m`) `+X` eastward translation from Bay A across Bay B to Bay C;\n   - `intake_lift_tray_motor`: `2.40 m` (`>= 0.90 m`, probed `>= 0.85 m`) `+Z` vertical hoist from lower niche sill to upper counter receiving ledge;\n   - `registration_frame_hinge_motor`: `90°` (`1.5708 rad`, `>= 1.20 rad`) downward fold onto `reading_table`'s white light panel.\n4. **Deliverable Package (`submission/`)**:\n   - `submission/scene.blend`\n   - `submission/simulation/scene.xml` (all referenced `.stl`/`.obj` meshes stored at working relative paths inside `submission/simulation/`)\n   - `submission/scene_manifest.json` (conforming strictly to `SCENE_MANIFEST.md`)\n",
+  "prompt_md_zh": "# 双层舆图与测绘档案馆：跨越下沉卸货壁龛的玻璃阅览连桥、四组耦合档案交互机构、五壁中空平图柜测绘地图抽屉、轨道滚动爬梯与 MuJoCo 物理孪生\n\n**任务编号：** `3d_098_gen_txt` · **赛道：** `3D_Track` · **任务类别：** 文本生成可交互三维场景（`generation`）\n\n请在 **Blender 4.5 LTS** 中依据文本规范从零构建一座完工、无人驻留且自然采光充足的**双层舆图与测绘档案馆（Multi-Level Cartographic Map Archive）**（保存为 `submission/scene.blend`），并同步导出空间几何、支撑接触与四组档案耦合工作流机构严格一致的自包含 **MuJoCo 4.x 可交互物理孪生场景**（`submission/simulation/scene.xml`）及跨格式对象绑定清单（`submission/scene_manifest.json`）。\n\n整座档案馆必须通过双层建筑剖面、真实跨层通透视线、家具与藏品柜布局、机械导向接口以及 MuJoCo 可交互运动学直观传达完整的档案业务流线：地图投递车辆由下沉庭院进入底层卸货壁龛，升降托盘携一体式蓝色圆柱定位标将图卷垂直提升至上层收件台侧后方的接收口，单张舆图在北向高侧天窗日光下通过铰链透明红格对位框与白色透光灯板完成十字配准，而东侧藏图库则同时支持沿顶轨横跨 A/B/C 三组高架书架的轨道滚动爬梯取阅以及五壁中空平图柜顶层抽屉对馆藏测绘地图的平顺抽拉调阅。\n\n提交的 `submission/scene.blend` 须保存于**静态初始停驻姿态（`scene.frame_start = 1`、`scene.frame_current = 1`，在 `Frames 1..3` 保持完全一致的静态烘焙停驻姿态，时间轴播放严禁包含任何动画）**，具备物理区分明确的 Principled BSDF PBR 材质、兼容 EEVEE Next 的真实透明玻璃配置、自然天光与室内照明、**19 项相互解耦的标准三维实体**以及 **6 台命名诊断相机**。所有机构行程扫掠、非焊接自由刚体被动重力静置平衡核验及多机构无干涉耦合检验均在 MuJoCo 中通过确定性物理仿真完成。\n\n---\n\n## 1. 固定五轴档案馆世界罗盘、垂直基准面与双层剖面架构\n\n`submission/scene.blend` 与 `submission/simulation/scene.xml` 必须严格共用同一右手系、以米为单位（`1 unit = 1.0 m`）的三维世界坐标系：\n\n- **`+X` = 档案馆东侧（Archive-East）**：东侧藏图库（`Map Stacks`），内设贴东墙布置的平图柜 `flat_file_cabinet`、五壁中空顶层抽屉 `flat_file_top_drawer`、测绘地图页 `survey_map_sheet`、贴北墙并排的 A/B/C 高架藏图架 `shelving_bays_abc` 及轨道滚动爬梯 `rolling_stack_ladder`\n- **`-X` = 档案馆西侧（Archive-West）**：上层收件门厅（`Intake Vestibule`）、收件服务台 `intake_counter`、沿挡土墙下行的内部工作楼梯（`Staff Stair`）、下沉投递庭院西入口及带升降托盘 `intake_lift_tray` 的底层遮蔽卸货壁龛（`Unloading Niche`）\n- **`+Y` = 档案馆北侧（Archive-North）**：北向高侧采光天窗墙、阅览大桌北沿的舆图对位框 `map_registration_frame` 铰接边，以及藏图库北墙内侧连续贯通的爬梯顶导轨 `ladder_guide_rail`\n- **`-Y` = 档案馆南侧（Archive-South）**：西南角上层公共主入口门槛、门厅低矮折返矮墙及南侧公共通行走道边界\n- **`+Z` = 垂直向上（Up）**：以贯通上层收件门厅、玻璃阅览连桥桥面、中央阅览大厅与东侧藏图库的**上层公共完成面地面顶面作为唯一垂直基准面 `Z = 0.000 m`**\n\n建筑整体包络维持约 **`18.0 m`（东西）× `12.0 m`（南北）× `7.6 m`（含下沉庭院基础至北向高侧窗屋脊的总垂直剖面高度）** 的合理建筑尺度：其中下沉投递庭院与底层卸货壁龛完成面地面严格位于上层公共基准面**下方 `2.40 m`**，上层高侧采光顶棚位于上层地面上方约 `4.8–5.0 m`。\n\n> **建筑外壳单面背面剔除与高密度细分结构楼板强制规范（适配多视角与接触检测）**：\n> - `archive_building_shell` 的**四周外围墙体与上层屋顶/高侧天窗顶棚**必须建模为**法向严格朝向室内的单面建筑表皮**（严禁在外墙外侧或屋顶上方包裹法向朝外的封闭外墙壳或实心屋盖盒），且所有外围墙体与屋顶/顶棚的 Principled BSDF 材质必须开启 **`material.use_backface_culling = True`（背面剔除）**。\n> - 上层与下沉庭院结构楼板、挡土墙、阅览连桥结构桥面板、楼梯踏步、室内隔墙、收件台、平图柜壳体、藏图架、机构构件、座椅及馆藏图筒等必须建模为具有真实三维厚度的封闭实体，且**上层公共结构楼板、下沉投递庭院/壁龛结构底板及 `Reading Bridge` 结构桥面板均须细分至 `>= 300` 个三角面**（严禁使用仅含 2 个大三角面的粗糙平面，以确保表面接触距离采样能精确解析椅腿、桌腿、柜脚、书架与爬梯底轮的落地接触）。\n\n全馆划分为**五个在平面与剖面上紧密咬合的功能分区**，并组织两条互不平面交叉的独立流线：\n\n1. **西南收件门厅（Intake Vestibule，上层公共基准面，西侧 `-X` / 南侧 `-Y`）**：\n   - 上层门厅体块占据建筑**西南角（`-X / -Y`）**，公众主入口门槛与上层公共地面齐平；入口内侧设高约 `1.10–1.20 m` 的折返矮墙，引导进入馆内的公众向东步入阅览连桥。\n   - 将收件服务台 `intake_counter`（长约 `2.0 m`、进深约 `0.75 m`、台面高约 `0.90 m`）布置于门厅通道**西北侧**，工作服务正面朝向通往连桥的东侧出口。\n   - 使 `intake_counter` 后方/北侧的内部馆员工作区、高约 **`0.80 m` 的上接收口与水平齐平接收台沿**（位于 `intake_lift_guide_rail` 顶端）、下行的**内部员工楼梯（Staff Stair，净踏步宽约 `1.05 m`）**以及底层的**卸货壁龛（Unloading Niche）**沿下沉庭院挡土墙对齐布置在**阅览连桥跨度西北侧紧邻位置**：既让馆员在收件台内侧即可直接取放提升图卷而无需踏上楼梯或横穿公众流线，又与连桥桥面透过北侧 `reading_bridge_glazing` 朝西北偏西向下俯视的视线完全吻合。\n2. **下沉投递庭院与底层卸货壁龛（Delivery Court & Unloading Niche，上层地面以下 `2.40 m`）**：\n   - 在西南门厅体块与中央阅览大厅之间设矩形下沉庭院（东西跨度约 `3.8 m`），地面位于上层公共地面**下方 `2.40 m`**，连桥以外区域向天空敞开采光，并在西南门厅基础以北**直接向西北/西侧边界敞开连通**。\n   - 底层投递通道（净宽约 `2.5 m`）自西北/西侧下沉标高入口无遮挡进入，**朝东南偏东方向从阅览连桥跨中正下方穿过**（桥底通行净高 `>= 2.10 m`），抵达紧邻连桥西北侧挡土墙与员工楼梯下休息平台旁的局部遮蔽**卸货壁龛（Unloading Niche）**。\n   - 将前侧敞开式垂直升降导轨 `intake_lift_guide_rail` 与升降托盘 `intake_lift_tray` 内凹布置于流线靠壁龛一侧、高约 **`0.80 m` 的底层卸货台槛**上方（自距底层地面 `0.80 m` 的下台槛垂直提升 **`2.40 m`** 恰好与上层收件台旁高约 `0.80 m` 的上接收台沿齐平对接），确保托盘停驻位及全行程扫掠包络均不侵占底层车道、楼梯踏步或上下平台。\n   - 在升降导轨旁侧挡土墙立面的半程高度处绘制/嵌设一条醒目的**水平半程校准色带**，使托盘上的一体式蓝色圆柱定位标在 `50%` 升降行程处恰好与该色带水平对准。壁龛上方严禁设置遮挡从阅览连桥朝西北偏西向下俯视托盘与定位标的实心顶盖。\n3. **跨越下沉庭院的玻璃阅览连桥（Reading Bridge，上层公共流线）**：\n   - 以单跨结构连桥（跨度约 `3.8 m`，桥面净通行宽约 `2.4 m`）承载上层公共通道东西向跨越下沉庭院，桥面完成面与门厅、阅览大厅及藏图库地面严格齐平。\n   - 采用纤薄桥面结构层（含底梁总结构厚度 `<= 0.22 m`），确保从底层投递通道地面至连桥最低实际梁底/底面的**垂直通行净空高度 `>= 2.10 m`**（约 `2.18–2.20 m`，满足成年人直立穿过跨中）。\n   - 连桥两侧设低矮挡槛（高约 `0.15 m`）、纤细竖向金属窗梃、顶部扶手横梁及大面积**高透钢化玻璃侧墙 `reading_bridge_glazing`**，确保站在连桥上的观察者能够直接透过玻璃侧墙向下清晰俯视底层卸货壁龛，并从下台槛停驻位、半程墙面色带直至上层接收口对接全程追踪 `intake_lift_tray` 上的蓝色圆柱定位标（严禁被不透明桥面板、实心栏板或遮雨顶遮挡）。\n4. **中央阅览大厅（Reading Floor，北向高侧天窗下方）**：\n   - 在连桥东端与东侧藏图库西隔墙之间保留开敞通透的中央阅览区（东西跨度约 `6.0 m`），由北侧（`+Y`）高侧采光天窗引入充足自然天光。\n   - 在北向高侧窗下方独立布置开放式桌腿的阅览大桌 `reading_table`（东西长约 `2.60 m`、南北宽约 `1.30 m`、桌面高约 `0.76 m`），长轴呈东西向并与藏图库西隔墙敞开门洞中心对齐。\n   - 严格保持**两条真实室内通透视线**：（a）从阅览大桌人眼高度向东直视，透过西隔墙宽敞门洞直接望入东侧藏图库；（b）从门厅步入连桥西端入口处向东北斜视，无遮挡地看到阅览大桌北沿竖立的红格对位框 `map_registration_frame` 及其白色透光灯板工作台面。\n5. **东侧藏图库（Map Stacks，东端约 `4.0–4.2 m` 分区，东侧 `+X`）**：\n   - 将建筑东端约 `4.0–4.2 m` 进深划分为独立藏图室，其西隔墙开设与阅览大桌对齐的**宽敞无遮挡敞开门洞**（净宽约 `2.4 m`、净高约 `2.5 m`）。\n   - 沿**北墙（`+Y`）内侧**连续安装一根水平钢制爬梯顶导轨 `ladder_guide_rail`，导轨下方自西向东紧贴并排布置三组标注 **`A`、`B`、`C`** 的开放式高架藏图架 `shelving_bays_abc`（中心距严格为 **`1.00 m`**），并将轨道滚动爬梯 `rolling_stack_ladder` 挂靠停驻于 **A 架位**（整套书架与爬梯运行带仅占用 `12.0 m` 南北进深北端约 `1.45 m` 宽度）。\n   - 靠**东墙（`+X`）**并在爬梯运行带以南留出 `>= 1.20 m` 充足横向间距处，朝**西（`-X`）**布置平图柜 `flat_file_cabinet`（南北宽约 `1.30 m`、东西深约 `0.95 m`、高约 `1.05 m`），柜前西侧留出宽达 **`>= 2.4 m` 的真实调阅操作通道**：确保即使 `rolling_stack_ladder` 向东滚动 `2.00 m` 停在 **C 架位**、同时 `flat_file_top_drawer` 向西拉出 `0.55 m` 全开，两套展开机构之间仍保持 **`>= 1.0 m`** 无干涉间距，且均不会阻断通往西隔墙敞开门洞的通行路径。\n\n上下两条分流路线在静态停驻态与四机构全部展开态下均须保持畅通：\n- **上层公众流线**：收件门厅 → 玻璃阅览连桥（跨越底层车道上方）→ 中央阅览大厅 → 东侧藏图库。\n- **底层馆员流线**：底层卸货壁龛 → 内部员工楼梯 → 收件台员工侧及上接收口（全程不借道公众连桥）。\n\n---\n\n## 2. 全部 19 项解耦标准实体清单（Canonical Entities）\n\n下表所列 **19 项标准实体**必须在 `submission/scene.blend` 中建模为各自独立、未合并的网格对象（或专属子网格集合），并在 `submission/scene_manifest.json` 中一一绑定。严禁将图筒、阅览椅、测绘地图页、五壁中空顶抽屉、滚动爬梯、升降托盘或铰链对位框与地面、墙体、桌面或柜壳合并焊接。所有抽屉滑轨、爬梯顶钩与滚轮、升降导槽、铰链轴套及松散承载物接触面之间须保留 **`0.5–2.0 mm` 的干净非穿插机械配合间隙**。\n\n| # | 清单实体键名（Entity ID） | 建筑/档案功能角色与静态初始停驻配置 | MuJoCo 刚体与关节表示 |\n|---:|---|---|---|\n| 1 | `archive_building_shell` | 上层公共完成面结构楼板（顶面基准 `Z = 0.000 m`，贯通门厅、连桥结构桥面板、阅览厅与藏图库，连桥底面下方通行净高 `>= 2.10 m`）、下沉 `2.40 m` 的投递庭院与卸货壁龛底板及挡土墙（带半程水平校准色带）、内部员工楼梯、门厅折返矮墙、藏图库带敞开门洞的西隔墙，以及**法向严格朝内且开启 `use_backface_culling = True` 的单面四周外墙与北向高侧天窗屋顶**。 | 静态世界、双层楼板、桥面板、楼梯、挡土墙与隔墙碰撞/视觉几何体 |\n| 2 | `reading_bridge_glazing` | 安装于阅览连桥两侧低矮挡槛（高约 `0.15 m`）上方的高透钢化玻璃侧窗面板，确保从连桥桥面向下俯视底层卸货壁龛内 `intake_lift_tray` 及其蓝色定位标的真实透明视线。 | 静态连桥透明玻璃侧墙几何体 |\n| 3 | `intake_counter` | 靠门厅折返矮墙布置的收件服务台（台面高约 `0.90 m`，工作正面朝东），后侧员工区集成距上层地面高约 `0.80 m` 的**上接收口与水平齐平接收台沿**。 | 静态多分块凸包服务台与上接收台沿几何体 |\n| 4 | `intake_lift_guide_rail` | 内凹安装于底层卸货壁龛（避开车道与员工楼梯）并垂直贯通至 `intake_counter` 后侧接收口的前侧敞开式钢制升降导轨及高约 `0.80 m` 的底层卸货台槛止挡座。 | 静态垂直导槽与下台槛止挡凸包几何体 |\n| 5 | `intake_lift_tray` | 可动收件升降托盘，顶面带**一体式竖立蓝色圆柱定位标**（托盘固有结构而非松散货物），初始停驻于 `intake_lift_guide_rail` 底层卸货台槛齐平位置（`qpos0 = 0.0 m`）。 | 可动自由度刚体（沿 `+Z` 垂直提升的 `slide` 关节 `intake_lift_tray`，执行器 `intake_lift_tray_motor`） |\n| 6 | `counter_map_tube` | 馆藏圆柱形地图储藏筒（长约 `0.85 m`、筒径约 `0.10 m`），两端配**方形或六角形平底防滚端盖**，仅靠重力纵向平放于 `intake_counter` 台面上并避开上接收口操作区。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 7 | `reading_table` | 北向高侧天窗下独立布置的开放式四腿木制阅览大桌（约 `2.60 m x 1.30 m x 0.76 m` 高，东西长轴对齐藏图库门洞），桌面北长边局部固定安装**白色漫射透光灯板底座**（表面带**两处清晰黑色配准十字标**）及东西向铰链支座。 | 静态开放桌腿大桌与白色透光灯板底座凸包几何体 |\n| 8 | `map_registration_frame` | 嵌有**清晰红色正交配准网格线**的刚性透明亚克力舆图对位框，铰接于 `reading_table` 白色透光灯板北沿，**初始竖直立起停驻（`qpos0 = 0.0 rad`）** 靠于后止挡上，使白色灯板与两处黑色十字标完全外露可见。 | 可动自由度刚体（`hinge` 关节 `registration_frame_hinge`，执行器 `registration_frame_hinge_motor`） |\n| 9 | `reading_table_map_tube` | 第二只配**方形或六角形平底防滚端盖**的馆藏圆柱地图筒（长约 `0.85 m`），仅靠重力斜向平放于 `reading_table` 东南侧台面，完全避开 `map_registration_frame` 全程 `90°` 闭合扫掠空间。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 10 | `reading_chair_nw` | 阅览大桌北长边西侧阅览椅，四腿稳固落座于 `Z = 0.000 m` 地面，避开对位框组件与闭合包络。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 11 | `reading_chair_ne` | 阅览大桌北长边东侧阅览椅，四腿稳固落座于 `Z = 0.000 m` 地面，呈**向外轻微拉出约 `0.22–0.30 m`** 的自然工作状态，且不阻挡通往藏图库门洞的走道。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 12 | `reading_chair_sw` | 阅览大桌南长边西侧阅览椅，四腿稳固落座于 `Z = 0.000 m` 地面。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 13 | `reading_chair_se` | 阅览大桌南长边东侧阅览椅，四腿稳固落座于 `Z = 0.000 m` 地面。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 14 | `shelving_bays_abc` | 靠藏图库北墙（`+Y`）无缝并排布置的三组开放式高架档案藏图架（高约 `2.85 m`），自西向东清晰标有 **`A`、`B`、`C`** 铭牌，**相邻架位中心距为 `1.00 m`**。 | 静态三联开放层板与立柱凸包几何体 |\n| 15 | `ladder_guide_rail` | 沿 `shelving_bays_abc` 上部前侧/北墙内侧连续水平架设的圆柱钢制爬梯顶导轨及支座，平顺跨越 A、B、C 三架位无卡阻接缝。 | 静态连续水平圆柱导轨几何体 |\n| 16 | `rolling_stack_ladder` | 斜置式馆藏轨道滚动爬梯，**初始停驻于 A 架位（`qpos0 = 0.0 m`）**，顶部**双挂钩**扣合于 `ladder_guide_rail` 上，中部设开放攀登踏棍直达高架上层，底部**两只滚轮**稳固贴合在 A 架位前方的 `Z = 0.000 m` 地面上。 | 可动自由度梯架（沿 `+X` 的 `slide` 关节 `rolling_ladder_rail`，执行器 `rolling_ladder_rail_motor`）+ 2 个被动滚轮刚体（`hinge` 关节 `ladder_wheel_west_hinge`、`ladder_wheel_east_hinge`） |\n| 17 | `flat_file_cabinet` | 靠藏图库东墙（`+X`）、位于爬梯运行通道以南且抽屉朝西（`-X`）的多层平图档案柜固定壳体，柜顶顶板嵌设**齐平高透钢化玻璃展陈观察顶窗**，以便在顶抽屉闭合停驻态下仍能从上方直观检视五壁中空顶抽屉内腔及测绘地图。 | 静态柜体外壳、滑轨槽与透明玻璃顶窗凸包几何体 |\n| 18 | `flat_file_top_drawer` | 真实**五壁开放中空顶层平图抽屉**（内腔壁深约 `0.075 m`，配西侧拉手与两侧滑轨条），**初始闭合停驻（`qpos0 = 0.0 m`）** 于 `flat_file_cabinet` 透明玻璃观察顶窗正下方。 | 可动自由度刚体（沿 `-X` 西向拉出的 `slide` 关节 `flat_file_top_drawer`，执行器 `flat_file_top_drawer_motor`；底板 + 四周侧壁共 5 块独立凸包） |\n| 19 | `survey_map_sheet` | 独立计数的馆藏测绘地图图幅（碰撞体赋予约 `4–6 mm` 厚硬质裱褙图板厚度以保证平面接触稳定无薄片穿模），仅靠重力平铺于 `flat_file_top_drawer` 五壁中空内底板上，图面绘有等高线且**一条醒目的蓝色河流斜穿其左前角（即面向抽屉正面站立于西侧工作走道观察时的西北角 `-X / +Y`）**。 | 非焊接 6 自由度 `freejoint` 刚体 |\n\n---\n\n## 3. 四组档案业务流耦合机构与 MuJoCo 4.x 物理孪生规范（`submission/simulation/scene.xml`）\n\n在 `submission/simulation/scene.xml` 中构建自包含的物理孪生模型，须至少包含 **`11` 个带自由度的可动刚体**（标准配置为 `13` 个可动刚体：`4` 个受控机构刚体 + `2` 个滚动爬梯底部被动滚轮刚体 + `7` 个非焊接 `<freejoint/>` 自由刚体——含 `4` 把阅览椅、`2` 只防滚端盖图筒与 `survey_map_sheet`；严禁将座椅、图筒或测绘地图静态焊死在地面/桌面/抽屉上）以及至少 **`6` 个 `hinge`/`slide` 铰接关节**（`4` 个受控机构关节 + `rolling_stack_ladder` 底部 `2` 个被动滚轮铰链）。\n\n> **单执行器 `MjData` 独立重置安全与单侧零点锚定 `<position>` `ctrlrange` 铁律**：\n> 评测引擎既检验多机构联动，也会**每次从全新 `qpos0 = 0.0` 静态初始态（其余执行器 `data.ctrl[:] = 0.0`）单独测试每一个执行器**。因此必须严格遵守：\n> 1. **`qpos0 = 0.0` 零互锁/零阻挡**：四组机构在 `qpos0 = 0.0` 下彼此完全独立可动，绝不允许任何机构需要先移动另一执行器才能走完自身全行程。\n> 2. **严格单侧锚定于 `0.0` 的 `ctrlrange`**：将各受控关节坐标轴正向与机构展开方向一致对齐（或使关节 `range` 与执行器 `ctrlrange` 严格同号单侧锚定于 `0.0`），即声明 **`ctrlrange=\"0.0 <+max>\"`**（或 `\"-max 0.0\"`，**严禁声明对称区间 `[-a, +a]`**！）。在 `ctrl = 0.0` 时，位置伺服执行器与物理限位/止挡协同将机构稳固锁定在 `qpos0 = 0.0`，确保在 `3.0 s` 被动重力静置测试中全部可动自由度刚体的最大漂移 **`< 5.0 mm`** 且初始接触穿插为 **`0.0 mm`**。\n> 3. **合理阻尼与充足伺服推力**：配置真实质量惯量、关节阻尼与 `<position>` 执行器参数（`kp`、`kv`/`dampratio` 以及足以克服 `intake_lift_tray` 重力的 `forcerange`），使执行器在阶跃给定满行程目标后能在约 `1.0 s`（`timestep=\"0.002\"` 下 `<= 600` 步）内平稳走完功能行程，无 `NaN`、无撞击弹跳、亦不抛飞抽屉内的 `survey_map_sheet`。\n\n### 机构一：五壁中空平图柜顶抽屉与随行测绘地图（`flat_file_top_drawer_motor`）\n- **关节与执行器**：`flat_file_top_drawer`（沿 **`-X` 向西平动拉出**的 `slide` 关节，`axis=\"-1 0 0\"`，`range=\"0.0 0.55\"`）配位置执行器 `flat_file_top_drawer_motor`（`ctrlrange=\"0.0 0.55\"`，设计拉出行程 **`0.55 m`，硬性要求 `>= 0.42 m`**）。\n- **五块凸包中空腔体与图幅平稳随行**：将 `flat_file_top_drawer_body` 分解为底板 + 前后左右四壁共 **5 块独立凸包碰撞体**，使非焊接 `<freejoint/>` `survey_map_sheet_body` 依靠重力与摩擦（`mu >= 0.75`）平铺于抽屉内底面；向西拉出 `0.55 m` 全程中滑轨保持可靠搭接，测绘地图平顺随抽屉移出并将西北左前角的蓝色河流完整展露于西侧调阅走道，同时与 C 架位上的 `rolling_stack_ladder` 保持 `>= 1.0 m` 安全净距。\n\n### 机构二：横跨 A/B/C 三架位的顶轨滚动藏图爬梯（`rolling_ladder_rail_motor`）\n- **关节与执行器**：`rolling_ladder_rail`（沿 **`+X` 向东平动**的 `slide` 关节，`axis=\"1 0 0\"`，`range=\"0.0 2.00\"`）配位置执行器 `rolling_ladder_rail_motor`（`ctrlrange=\"0.0 2.00\"`，设计行程 **`2.00 m` 由 A 架位经 B 架位滚至 C 架位，硬性要求 `>= 1.80 m`**），底部两只滚轮配被动旋转 `hinge` 关节（`ladder_wheel_west_hinge`、`ladder_wheel_east_hinge`）。\n- **顶钩骑轨、底轮接地与走道避让**：自 A 架位（`0.0 m`）向东滚动 `2.00 m` 经 B 架位（`1.00 m`）抵达 C 架位（`2.00 m`）以便攀登取阅 C 架顶层图卷；全程顶钩稳固挂扣于 `ladder_guide_rail`、双底轮连续贴地顺畅滚动、`shelving_bays_abc` 保持静止，且爬梯运行包络完全避开 `flat_file_top_drawer` 全开区域及藏图库门洞通道。\n\n### 机构三：跨层地图收件升降托盘与一体式蓝色圆柱定位标（`intake_lift_tray_motor`）\n- **关节与执行器**：`intake_lift_tray`（沿 **`+Z` 垂直向上提升**的 `slide` 关节，`axis=\"0 0 1\"`，`range=\"0.0 2.40\"`）配位置执行器 `intake_lift_tray_motor`（`ctrlrange=\"0.0 2.40\"`，设计垂直提升行程 **`2.40 m` 由底层卸货壁龛下台槛升至上层收件台接收口台沿，硬性要求 `>= 0.90 m`**）。\n- **半程色带对准、齐平对接与连桥透视追踪**：`intake_lift_guide_rail` 约束横向摆动并避开底层车道与员工楼梯；在 **`50%` 半程（`+1.20 m`）** 处蓝色圆柱定位标与挡土墙半高水平校准色带对齐；在 **`100%` 满程（`+2.40 m`）** 处托盘口沿与 `intake_counter` 旁接收台沿在 **`±3 mm`** 内齐平对接且不穿透台沿；全程从 `reading_bridge_glazing` 向下俯视均可连续追踪蓝色定位标。\n\n### 机构四：铰链透明红格舆图对位框（`registration_frame_hinge_motor`）\n- **关节与执行器**：`registration_frame_hinge`（绕 `reading_table` 北侧白色透光灯板沿东西向铰链轴向下翻转 **`90°`（`1.5708 rad`）** 的 `hinge` 关节，`range=\"0.0 1.5708\"`）配位置执行器 `registration_frame_hinge_motor`（`ctrlrange=\"0.0 1.5708\"`，硬性要求 `>= 1.20 rad`）。\n- **十字配准叠合与无干涉挥掠**：从竖直停驻态（`0.0 rad`）向下翻转 `90°` 覆盖于白色灯板上方，全程完全避开斜放的 `reading_table_map_tube` 与全部 `4` 把阅览椅；半程处从连桥西入口斜视可见框面与灯板之间的清晰空气间隙；闭合落座于边框止挡后与灯板表面保持约 `2–4 mm` 防闪烁微距，且**两处红色网格交点在俯视平面上精准叠合于白色灯板的两处黑色配准十字标正上方**。\n\n---\n\n## 4. 六台命名诊断相机、PBR 材质与自然天光规范（`submission/scene.blend`）\n\n在 `submission/scene.blend` 无遮挡空间内布置以下 **6 台透视诊断相机**（分辨率 `1280 x 720`，`hide_render = False`，严禁嵌入墙体、挡土墙、桥面板或书架内部），并在 `submission/scene_manifest.json` 的 `\"shots\"` 下逐一绑定，确保各镜头所列目标实体的三维几何中心与最高顶点均投影于画幅安全边界（`2%` NDC 边距）内：\n\n1. `cam_01_vestibule_to_reading_sightline`（约 `24 mm` 广角镜头，门厅东出口、`Reading Bridge` 西侧玻璃端面以西约 `1.5–2.0 m` 处约 `1.75 m` 视高朝东北偏东穿过连桥望向阅览厅）：沿公众入馆斜视线清晰框入 `reading_table`、竖立红格 `map_registration_frame`（含外露白色灯板）及 `reading_table_map_tube`。\n2. `cam_02_bridge_to_niche_lift_sightline`（约 **`20–22 mm` 广角镜头**，位于 **`Reading Bridge` 东半段**桥面上约 `1.65 m` 人眼高度朝西北偏西**透过北侧 `reading_bridge_glazing` 向下俯视**底层卸货壁龛并同时覆盖上层接收口）：在 `2%` NDC 边距内完整框入下台槛上的 `intake_lift_tray`（及蓝色圆柱定位标）、带半程色带的 `intake_lift_guide_rail`、上层 `intake_counter` 与 `counter_map_tube`。\n3. `cam_03_reading_table_and_stacks_portal`（约 `26 mm` 镜头，阅览大厅大桌西南偏西约 `1.55 m` 人眼高度朝东北偏东跨越桌面并透过西隔墙敞开门洞直视藏图库）：完整框入 `reading_table`、竖立 `map_registration_frame`（露出白色灯板与两处黑色十字标）、斜放 `reading_table_map_tube` 及四把独立阅览椅（`reading_chair_nw`、微拉出的 `reading_chair_ne`、`reading_chair_sw`、`reading_chair_se`）。\n4. `cam_04_stacks_ladder_and_bays_abc`（约 `26 mm` 镜头，藏图库西南侧工作区约 `1.65 m` 人眼高度朝北偏东望）：完整框入北墙标有 **`A`、`B`、`C`** 的三组高架藏图架 `shelving_bays_abc`、连续顶导轨 `ladder_guide_rail` 以及停驻于 A 架位且顶钩扣轨、底轮接地的 `rolling_stack_ladder`。\n5. `cam_05_hollow_flat_file_and_survey_map`（约 `32 mm` 镜头，藏图库平图柜西侧操作走道约 `1.75 m` 高机位朝东南偏东斜俯，透过 `flat_file_cabinet` 顶部透明钢化玻璃展陈观察窗下视顶抽屉内腔）：清晰框入 `flat_file_cabinet`、五壁中空 `flat_file_top_drawer` 以及平铺于抽屉内底、**西北左前角带清晰蓝色河流**的 `survey_map_sheet`。\n6. `cam_06_lower_court_under_bridge_clearance`（约 `22–24 mm` 广角镜头，下沉 `2.40 m` 的西北/西侧投递车道约 `1.35 m` 视高朝东南偏东穿过阅览连桥底面望向卸货壁龛与员工楼梯下平台）：在 `2%` NDC 边距内清晰框入 `intake_lift_tray` 与 `intake_lift_guide_rail`，同时直观呈现上方阅览连桥底面 **`>= 2.10 m` 的直立通行净高**及畅通的底层投递通道。\n\n材质、EEVEE Next 透明玻璃与采光要求：全部表面均须采用物理区分明确的 **Principled BSDF** 材质（单面朝内的 `archive_building_shell` 外围墙体与屋顶/顶棚材质必须开启 `use_backface_culling = True`），包括木模清水混凝土挡土墙（带醒目半高水平校准色带）、石材/实木地板与桥面板、木作家具（收件台、阅览大桌、四把阅览椅）、烤漆钢制平图柜与带 **`A`、`B`、`C`** 铭牌的高架藏图架、拉丝金属导轨与五金件、**兼容 EEVEE Next 的真实高透钢化玻璃**（连桥玻璃侧墙 `reading_bridge_glazing`、平图柜玻璃观察顶窗，以及带**红色正交网格线**的透明对位框面板——须配置 Principled BSDF `Alpha ~ 0.15–0.28` 并设置 `material.surface_render_method = 'BLENDED'`，或启用 EEVEE Next 光线追踪折射透明，严禁保留默认 `'DITHERED'` + `Alpha = 1.0` 导致 `Transmission = 1.0` 在 `BLENDER_EEVEE_NEXT` 下渲染为完全不透明灰黑板！）、由真实面光源背光照明而非无光照 Emission 贴图顶替的半透明白色漫射灯板（带**两处清晰黑色配准十字标**）、绘有等高线与**左前角蓝色河流**的哑光馆藏测绘地图纸、带深色防滚平底端盖的档案图筒，以及 `intake_lift_tray` 上高饱和钴蓝圆柱定位标。结合北向高侧天窗、下沉庭院及连桥侧窗的自然日光与柔和室内补光，确保下沉壁龛与平图柜中空顶抽屉内腔清晰可读。\n\n---\n\n## 5. 提交前自检与交付目录（限时 4 小时 / 14,400 秒）\n\n1. **静态一致性（`Frames 1..3`）、细分楼板、单面外壳背面剔除与零穿插**：`submission/scene.blend`（`scene.frame_start = 1`、`scene.frame_current = 1`，在 `Frames 1..3` 保持完全一致的静态停驻姿态，零时间轴动画）与 `submission/simulation/scene.xml` 静态初始姿态严格一致，MuJoCo 初始接触穿插为 `0.0 mm`，Blender `2.0 mm` 法向内缩 BVH 在全部 12 组分离障碍/间隙配对上无体积穿模，上层楼板、下沉庭院底板与连桥结构桥面板均细分至 `>= 300` 个三角面，单面朝内的 `archive_building_shell` 外墙与屋顶已开启 `use_backface_culling = True`，且所有玻璃材质在 `BLENDER_EEVEE_NEXT` 下真实透明。\n2. **被动重力静置平衡（`>= 11` 个可动自由度刚体）**：在 `data.ctrl[:] = 0.0` 下对 `submission/simulation/scene.xml` 进行 **`3.0 s`** 重力步进，全部 **`>= 11` 个可动自由度刚体**（标准 `13` 个：`4` 个受控机构 + `2` 个爬梯滚轮 + `7` 个非焊接 `freejoint` 座椅、防滚图筒与测绘地图）的最大三维漂移 **`< 5.0 mm`**。\n3. **四组机构单执行器独立与联动扫掠（`>= 6` 个铰接关节）**：在具备 **`>= 6` 个 `hinge`/`slide` 铰接关节**且全部 `<position>` 执行器均采用锚定于 `0.0` 的严格单侧 `ctrlrange` 条件下，从全新 `qpos0 = 0.0` 重置态分别单独驱动 `flat_file_top_drawer_motor`（西拉 `0.55 m`，`>= 0.42 m`）、`rolling_ladder_rail_motor`（东滚 `2.00 m`，`>= 1.80 m`）、`intake_lift_tray_motor`（垂直提升 `2.40 m`，`>= 0.90 m`）与 `registration_frame_hinge_motor`（下翻 `90° / 1.5708 rad`，`>= 1.20 rad`），全程平滑无 `NaN`、无互锁阻挡、无载荷滑脱。\n4. **交付文件（`submission/`）**：`submission/scene.blend`、`submission/simulation/scene.xml`（引用的网格资源全部以相对路径置于 `submission/simulation/` 下）、`submission/scene_manifest.json`（严格符合 `SCENE_MANIFEST.md`）。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with the exact Blender mesh and camera object names from `submission/scene.blend` and the exact MuJoCo body, joint, and actuator names from `submission/simulation/scene.xml`. Every key under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n\n```json\n{\n  \"entities\": {\n    \"archive_building_shell\": {\n      \"object_names\": [\"<upper_floor_slab_sunken_court_niche_retaining_walls_staff_stair_bridge_deck_stacks_partition_and_single_sided_backface_culled_outer_walls_roof_meshes>\"],\n      \"mujoco_bodies\": [\"world\"]\n    },\n    \"reading_bridge_glazing\": {\n      \"object_names\": [\"<clear_tempered_glass_reading_bridge_side_glazing_panels_mesh>\"],\n      \"mujoco_bodies\": [\"<static_reading_bridge_glazing_body>\"]\n    },\n    \"intake_counter\": {\n      \"object_names\": [\"<vestibule_intake_counter_and_adjacent_upper_receiving_hatch_ledge_mesh>\"],\n      \"mujoco_bodies\": [\"<static_intake_counter_body>\"]\n    },\n    \"intake_lift_guide_rail\": {\n      \"object_names\": [\"<open_front_vertical_hoist_guide_channel_and_lower_niche_sill_stop_mesh>\"],\n      \"mujoco_bodies\": [\"<static_intake_lift_guide_rail_body>\"]\n    },\n    \"intake_lift_tray\": {\n      \"object_names\": [\"<movable_intake_lift_tray_and_integral_blue_cylindrical_locator_mesh>\"],\n      \"mujoco_bodies\": [\"intake_lift_tray_body\"]\n    },\n    \"counter_map_tube\": {\n      \"object_names\": [\"<decoupled_anti_roll_end_capped_map_tube_on_intake_counter_mesh>\"],\n      \"mujoco_bodies\": [\"counter_map_tube_body\"]\n    },\n    \"reading_table\": {\n      \"object_names\": [\"<open_leg_reading_table_and_north_edge_white_diffuser_light_panel_with_black_crosses_mesh>\"],\n      \"mujoco_bodies\": [\"<static_reading_table_and_light_panel_body>\"]\n    },\n    \"map_registration_frame\": {\n      \"object_names\": [\"<upright_hinged_clear_red_grid_map_registration_frame_mesh>\"],\n      \"mujoco_bodies\": [\"map_registration_frame_body\"]\n    },\n    \"reading_table_map_tube\": {\n      \"object_names\": [\"<decoupled_diagonal_anti_roll_end_capped_map_tube_on_reading_table_mesh>\"],\n      \"mujoco_bodies\": [\"reading_table_map_tube_body\"]\n    },\n    \"reading_chair_nw\": {\n      \"object_names\": [\"<decoupled_northwest_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_nw_body\"]\n    },\n    \"reading_chair_ne\": {\n      \"object_names\": [\"<decoupled_slightly_pulled_out_northeast_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_ne_body\"]\n    },\n    \"reading_chair_sw\": {\n      \"object_names\": [\"<decoupled_southwest_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_sw_body\"]\n    },\n    \"reading_chair_se\": {\n      \"object_names\": [\"<decoupled_southeast_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_se_body\"]\n    },\n    \"shelving_bays_abc\": {\n      \"object_names\": [\n        \"<north_wall_shelving_bay_a_mesh>\",\n        \"<north_wall_shelving_bay_b_mesh>\",\n        \"<north_wall_shelving_bay_c_mesh>\"\n      ],\n      \"mujoco_bodies\": [\"<static_shelving_bays_abc_body>\"]\n    },\n    \"ladder_guide_rail\": {\n      \"object_names\": [\"<continuous_north_wall_overhead_steel_ladder_guide_rail_mesh>\"],\n      \"mujoco_bodies\": [\"<static_ladder_guide_rail_body>\"]\n    },\n    \"rolling_stack_ladder\": {\n      \"object_names\": [\"<rolling_stack_ladder_frame_top_hooks_rungs_and_two_bottom_wheels_meshes>\"],\n      \"mujoco_bodies\": [\n        \"rolling_stack_ladder_body\",\n        \"ladder_wheel_west_body\",\n        \"ladder_wheel_east_body\"\n      ]\n    },\n    \"flat_file_cabinet\": {\n      \"object_names\": [\"<east_wall_flat_file_cabinet_carcass_lower_drawers_and_clear_glass_top_vitrine_window_mesh>\"],\n      \"mujoco_bodies\": [\"<static_flat_file_cabinet_body>\"]\n    },\n    \"flat_file_top_drawer\": {\n      \"object_names\": [\"<hollow_five_wall_flat_file_top_drawer_box_and_west_pull_handle_mesh>\"],\n      \"mujoco_bodies\": [\"flat_file_top_drawer_body\"]\n    },\n    \"survey_map_sheet\": {\n      \"object_names\": [\"<decoupled_survey_map_sheet_with_front_left_blue_river_resting_inside_top_drawer_mesh>\"],\n      \"mujoco_bodies\": [\"survey_map_sheet_body\"]\n    }\n  },\n  \"shots\": {\n    \"shot_01_vestibule_to_reading_sightline\": {\n      \"camera_object\": \"cam_01_vestibule_to_reading_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_02_bridge_to_niche_lift_sightline\": {\n      \"camera_object\": \"cam_02_bridge_to_niche_lift_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_03_reading_table_and_stacks_portal\": {\n      \"camera_object\": \"cam_03_reading_table_and_stacks_portal\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_04_stacks_ladder_and_bays_abc\": {\n      \"camera_object\": \"cam_04_stacks_ladder_and_bays_abc\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_05_hollow_flat_file_and_survey_map\": {\n      \"camera_object\": \"cam_05_hollow_flat_file_and_survey_map\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_06_lower_court_under_bridge_clearance\": {\n      \"camera_object\": \"cam_06_lower_court_under_bridge_clearance\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"flat_file_top_drawer_body\",\n      \"rolling_stack_ladder_body\",\n      \"ladder_wheel_west_body\",\n      \"ladder_wheel_east_body\",\n      \"intake_lift_tray_body\",\n      \"map_registration_frame_body\",\n      \"survey_map_sheet_body\",\n      \"counter_map_tube_body\",\n      \"reading_table_map_tube_body\",\n      \"reading_chair_nw_body\",\n      \"reading_chair_ne_body\",\n      \"reading_chair_sw_body\",\n      \"reading_chair_se_body\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"flat_file_top_drawer\": {\n        \"joint_name\": \"flat_file_top_drawer\",\n        \"actuator_name\": \"flat_file_top_drawer_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 0.55],\n        \"stroke_m\": 0.55\n      },\n      \"rolling_ladder_rail\": {\n        \"joint_name\": \"rolling_ladder_rail\",\n        \"actuator_name\": \"rolling_ladder_rail_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 2.0],\n        \"stroke_m\": 2.0\n      },\n      \"intake_lift_tray\": {\n        \"joint_name\": \"intake_lift_tray\",\n        \"actuator_name\": \"intake_lift_tray_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 2.4],\n        \"stroke_m\": 2.4\n      },\n      \"registration_frame_hinge\": {\n        \"joint_name\": \"registration_frame_hinge\",\n        \"actuator_name\": \"registration_frame_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"ctrlrange_one_sided\": [0.0, 1.5708],\n        \"stroke_rad\": 1.5708\n      }\n    },\n    \"passive_articulated_joints\": [\n      \"ladder_wheel_west_hinge\",\n      \"ladder_wheel_east_hinge\"\n    ]\n  }\n}\n```\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n请使用 `submission/scene.blend` 中准确的 Blender 网格对象名、相机对象名，以及 `submission/simulation/scene.xml` 中准确的 MuJoCo 刚体（`body`）、关节（`joint`）与执行器（`actuator`）名称填充 `submission/scene_manifest.json`。`\"entities\"` 下的每一个键都必须解析为各自独立、未合并的 Blender 网格对象：\n\n```json\n{\n  \"entities\": {\n    \"archive_building_shell\": {\n      \"object_names\": [\"<upper_floor_slab_sunken_court_niche_retaining_walls_staff_stair_bridge_deck_stacks_partition_and_single_sided_backface_culled_outer_walls_roof_meshes>\"],\n      \"mujoco_bodies\": [\"world\"]\n    },\n    \"reading_bridge_glazing\": {\n      \"object_names\": [\"<clear_tempered_glass_reading_bridge_side_glazing_panels_mesh>\"],\n      \"mujoco_bodies\": [\"<static_reading_bridge_glazing_body>\"]\n    },\n    \"intake_counter\": {\n      \"object_names\": [\"<vestibule_intake_counter_and_adjacent_upper_receiving_hatch_ledge_mesh>\"],\n      \"mujoco_bodies\": [\"<static_intake_counter_body>\"]\n    },\n    \"intake_lift_guide_rail\": {\n      \"object_names\": [\"<open_front_vertical_hoist_guide_channel_and_lower_niche_sill_stop_mesh>\"],\n      \"mujoco_bodies\": [\"<static_intake_lift_guide_rail_body>\"]\n    },\n    \"intake_lift_tray\": {\n      \"object_names\": [\"<movable_intake_lift_tray_and_integral_blue_cylindrical_locator_mesh>\"],\n      \"mujoco_bodies\": [\"intake_lift_tray_body\"]\n    },\n    \"counter_map_tube\": {\n      \"object_names\": [\"<decoupled_anti_roll_end_capped_map_tube_on_intake_counter_mesh>\"],\n      \"mujoco_bodies\": [\"counter_map_tube_body\"]\n    },\n    \"reading_table\": {\n      \"object_names\": [\"<open_leg_reading_table_and_north_edge_white_diffuser_light_panel_with_black_crosses_mesh>\"],\n      \"mujoco_bodies\": [\"<static_reading_table_and_light_panel_body>\"]\n    },\n    \"map_registration_frame\": {\n      \"object_names\": [\"<upright_hinged_clear_red_grid_map_registration_frame_mesh>\"],\n      \"mujoco_bodies\": [\"map_registration_frame_body\"]\n    },\n    \"reading_table_map_tube\": {\n      \"object_names\": [\"<decoupled_diagonal_anti_roll_end_capped_map_tube_on_reading_table_mesh>\"],\n      \"mujoco_bodies\": [\"reading_table_map_tube_body\"]\n    },\n    \"reading_chair_nw\": {\n      \"object_names\": [\"<decoupled_northwest_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_nw_body\"]\n    },\n    \"reading_chair_ne\": {\n      \"object_names\": [\"<decoupled_slightly_pulled_out_northeast_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_ne_body\"]\n    },\n    \"reading_chair_sw\": {\n      \"object_names\": [\"<decoupled_southwest_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_sw_body\"]\n    },\n    \"reading_chair_se\": {\n      \"object_names\": [\"<decoupled_southeast_reading_chair_mesh>\"],\n      \"mujoco_bodies\": [\"reading_chair_se_body\"]\n    },\n    \"shelving_bays_abc\": {\n      \"object_names\": [\n        \"<north_wall_shelving_bay_a_mesh>\",\n        \"<north_wall_shelving_bay_b_mesh>\",\n        \"<north_wall_shelving_bay_c_mesh>\"\n      ],\n      \"mujoco_bodies\": [\"<static_shelving_bays_abc_body>\"]\n    },\n    \"ladder_guide_rail\": {\n      \"object_names\": [\"<continuous_north_wall_overhead_steel_ladder_guide_rail_mesh>\"],\n      \"mujoco_bodies\": [\"<static_ladder_guide_rail_body>\"]\n    },\n    \"rolling_stack_ladder\": {\n      \"object_names\": [\"<rolling_stack_ladder_frame_top_hooks_rungs_and_two_bottom_wheels_meshes>\"],\n      \"mujoco_bodies\": [\n        \"rolling_stack_ladder_body\",\n        \"ladder_wheel_west_body\",\n        \"ladder_wheel_east_body\"\n      ]\n    },\n    \"flat_file_cabinet\": {\n      \"object_names\": [\"<east_wall_flat_file_cabinet_carcass_lower_drawers_and_clear_glass_top_vitrine_window_mesh>\"],\n      \"mujoco_bodies\": [\"<static_flat_file_cabinet_body>\"]\n    },\n    \"flat_file_top_drawer\": {\n      \"object_names\": [\"<hollow_five_wall_flat_file_top_drawer_box_and_west_pull_handle_mesh>\"],\n      \"mujoco_bodies\": [\"flat_file_top_drawer_body\"]\n    },\n    \"survey_map_sheet\": {\n      \"object_names\": [\"<decoupled_survey_map_sheet_with_front_left_blue_river_resting_inside_top_drawer_mesh>\"],\n      \"mujoco_bodies\": [\"survey_map_sheet_body\"]\n    }\n  },\n  \"shots\": {\n    \"shot_01_vestibule_to_reading_sightline\": {\n      \"camera_object\": \"cam_01_vestibule_to_reading_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_02_bridge_to_niche_lift_sightline\": {\n      \"camera_object\": \"cam_02_bridge_to_niche_lift_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_03_reading_table_and_stacks_portal\": {\n      \"camera_object\": \"cam_03_reading_table_and_stacks_portal\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_04_stacks_ladder_and_bays_abc\": {\n      \"camera_object\": \"cam_04_stacks_ladder_and_bays_abc\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_05_hollow_flat_file_and_survey_map\": {\n      \"camera_object\": \"cam_05_hollow_flat_file_and_survey_map\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_06_lower_court_under_bridge_clearance\": {\n      \"camera_object\": \"cam_06_lower_court_under_bridge_clearance\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"flat_file_top_drawer_body\",\n      \"rolling_stack_ladder_body\",\n      \"ladder_wheel_west_body\",\n      \"ladder_wheel_east_body\",\n      \"intake_lift_tray_body\",\n      \"map_registration_frame_body\",\n      \"survey_map_sheet_body\",\n      \"counter_map_tube_body\",\n      \"reading_table_map_tube_body\",\n      \"reading_chair_nw_body\",\n      \"reading_chair_ne_body\",\n      \"reading_chair_sw_body\",\n      \"reading_chair_se_body\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"flat_file_top_drawer\": {\n        \"joint_name\": \"flat_file_top_drawer\",\n        \"actuator_name\": \"flat_file_top_drawer_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 0.55],\n        \"stroke_m\": 0.55\n      },\n      \"rolling_ladder_rail\": {\n        \"joint_name\": \"rolling_ladder_rail\",\n        \"actuator_name\": \"rolling_ladder_rail_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 2.0],\n        \"stroke_m\": 2.0\n      },\n      \"intake_lift_tray\": {\n        \"joint_name\": \"intake_lift_tray\",\n        \"actuator_name\": \"intake_lift_tray_motor\",\n        \"joint_type\": \"slide\",\n        \"ctrlrange_one_sided\": [0.0, 2.4],\n        \"stroke_m\": 2.4\n      },\n      \"registration_frame_hinge\": {\n        \"joint_name\": \"registration_frame_hinge\",\n        \"actuator_name\": \"registration_frame_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"ctrlrange_one_sided\": [0.0, 1.5708],\n        \"stroke_rad\": 1.5708\n      }\n    },\n    \"passive_articulated_joints\": [\n      \"ladder_wheel_west_hinge\",\n      \"ladder_wheel_east_hinge\"\n    ]\n  }\n}\n```\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — Text-to-Interactive-3D Multi-Level Cartographic Map Archive & MuJoCo Physics Twin)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`.\n   - Zero external reference images or starter 3D assets are supplied (`inputs: []`); construct all two-level archive architecture, glazed bridge framing, open-front hoist guide, furniture, shelving bays, four coupled mechanisms, hollow flat-file drawer cavity, Principled BSDF materials, daylighting, and MuJoCo physics twin directly from text specification.\n\n2. **Coordinate Frame, Single-Sided Shell Backface Culling & Multi-Level Hollow Topology**:\n   - Use one shared right-handed, `+Z`-up, meter-scaled (`1 unit = 1.0 m`) world coordinate frame across Blender and MuJoCo: **`+X` Archive-East** (`Map Stacks`), **`-X` Archive-West** (`Intake Vestibule`, `Staff Stair`, `Delivery Court` & `Unloading Niche`), **`+Y` Archive-North** (clerestory window wall, `map_registration_frame` hinge edge & `ladder_guide_rail`), **`-Y` Archive-South**, with the single vertical reference datum **`Z = 0.000 m`** set at the finished upper public floor surface shared across `Intake Vestibule`, `Reading Bridge`, `Reading Floor`, and `Map Stacks` (and the sunken `Delivery Court` & `Unloading Niche` floor set `2.40 m` below the upper public floor).\n   - Model the **outer perimeter walls and upper roof/clerestory ceiling** of `archive_building_shell` as **single-sided inward-facing architectural surfaces** (normals pointing into the archive interior, zero outward-facing exterior roof/wall boxes) with **`material.use_backface_culling = True`** enabled. Model all floor slabs, retaining walls, the shallow bridge deck (`>= 2.10 m` clear under-bridge standing headroom), stair treads, interior partitions, counters, tables, cabinets, shelving bays, mechanisms, chairs, and archival tubes/maps as true-thickness closed 3D solids, and **subdivide the finite-thickness upper public floor slab, sunken delivery court/niche floor slab, and `Reading Bridge` structural deck to `>= 300` triangles each** (banning 2-triangle coarse planes).\n   - Instantiate all **19 canonical entities** defined in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects in `submission/scene.blend` saved in the static parked rest pose (`scene.frame_start = 1`, `scene.frame_current = 1`, with an identical static baked rest pose across **`Frames 1..3`** and zero timeline animation), leaving `0.5–2.0 mm` non-interpenetrating clearances at drawer runners, ladder rail hooks and floor wheels, hoist guides, hinge knuckles, and resting payload seats.\n   - Preserve genuine open sightlines, EEVEE-Next-compatible glass transparency, and hollow negative spaces in both Blender geometry and MuJoCo multi-piece convex collision decomposition:\n     - Transparent glazed `reading_bridge_glazing` above low `~0.15 m` bridge sills, `flat_file_cabinet`'s flush clear glass top vitrine window, and `map_registration_frame`'s clear red-grid sheet configured with **EEVEE-Next-compatible transparency** (Principled BSDF `Alpha ~ 0.15–0.28` with `material.surface_render_method = 'BLENDED'`, or active EEVEE Next raytraced refraction so glazing never renders opaque under `BLENDER_EEVEE_NEXT`), allowing unobstructed downward West-North-West sightlines from the bridge deck into the sunken `Unloading Niche` onto `intake_lift_tray` and its integral blue cylindrical locator;\n     - Unobstructed `>= 2.10 m` standing headroom beneath the `Reading Bridge` soffit along the lower delivery lane, and an unglazed wide open portal through the west partition of `Map Stacks` aligned with the open-leg `reading_table`;\n     - Genuinely **hollow five-wall `flat_file_top_drawer`** (`5` separate convex bed + perimeter wall geoms in MuJoCo) parked closed inside `flat_file_cabinet` directly beneath a **flush clear tempered-glass top vitrine inspection window**, housing the decoupled non-welded `survey_map_sheet` (with its blue river crossing the front-left north-west corner).\n   - Instantiate all **6 named diagnostic cameras** (`cam_01_vestibule_to_reading_sightline` through `cam_06_lower_court_under_bridge_clearance`) inside `submission/scene.blend` (`1280 x 720`, `hide_render = False`).\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS static rest scene (`scene.frame_start = 1`, `scene.frame_current = 1`, identical static pose across `Frames 1..3`) with packed or local relative textures under `submission/`, `>= 300`-triangle subdivided floor and bridge deck slabs, physically differentiated Principled BSDF PBR materials (`use_backface_culling = True` on single-sided outer walls and ceiling, `'BLENDED'` alpha or raytraced EEVEE Next glass transparency on all glazing), natural clerestory/court daylight + interior task lighting, all 19 decoupled entities, and all 6 named diagnostic cameras.\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo 4.x MJCF physics twin (all referenced collision/visual mesh assets stored at relative paths inside `submission/simulation/`) initialized at `0.0 mm` penetration in the rest state (`qpos0 = 0`, `ctrl = 0`), containing **`>= 11` movable DOF bodies** (`13` canonical: `4` actuated mechanisms + `2` passive rolling ladder wheels + `7` non-welded `<freejoint/>` bodies for the `4` reading chairs, `2` anti-roll map tubes, and `survey_map_sheet`; `< 5.0 mm` passive gravity drift over `3.0 s` with `ctrl = 0`) and **`>= 6` articulated `hinge`/`slide` joints** paired with the **4 canonical `<position>` actuators** (`flat_file_top_drawer_motor`, `rolling_ladder_rail_motor`, `intake_lift_tray_motor`, `registration_frame_hinge_motor`), each declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** (forbidding symmetric `[-a, +a]`) and operating cleanly from `qpos0 = 0.0` without requiring any other actuator to move first.\n   - `submission/scene_manifest.json`: Valid JSON cross-format binding manifest matching `SCENE_MANIFEST.md`.\n",
+  "protocol_md_zh": "# 执行与交付规范（`3D_Track` — 文本生成双层舆图档案馆与四机构耦合 MuJoCo 物理孪生）\n\n1. **授权只读输入**：\n   - `CASE.json`、`PROMPT.md`（及 `PROMPT.zh.md`）、`PROTOCOL.md`（及 `PROTOCOL.zh.md`）、`SCENE_MANIFEST.md`（及 `SCENE_MANIFEST.zh.md`）。\n   - 本任务为纯文本生成可交互三维场景（`inputs: []`），不提供外部参考图像或初始白模；所有双层档案馆剖面建筑、高透玻璃连桥、前敞开式升降导轨、家具与藏图架、四组耦合交互机构、五壁中空平图柜顶抽屉腔体、Principled BSDF PBR 材质、自然天光与室内照明以及物理仿真模型均须严格依据文本规范从零构建。\n\n2. **统一世界坐标系、单面外壳背面剔除与跨层中空拓扑约束**：\n   - Blender 与 MuJoCo 必须严格共用同一右手系、`+Z` 朝上、以米为单位（`1 unit = 1.0 m`）的世界坐标系：**`+X` 为档案馆东侧藏图库（Archive-East）**、**`-X` 为档案馆西侧门厅、工作楼梯与下沉卸货庭院/壁龛（Archive-West）**、**`+Y` 为档案馆北侧高侧天窗、对位框铰链边与爬梯顶导轨（Archive-North）**、**`-Y` 为档案馆南侧公共主入口与走道（Archive-South）**，并以贯通门厅、阅览连桥、中央阅览厅与藏图库的**上层公共完成面地面顶面作为唯一垂直基准面 `Z = 0.000 m`**（下沉投递庭院与卸货壁龛地面位于上层公共地面下方 `2.40 m`）。\n   - `archive_building_shell` 的**四周外围墙体与上层屋顶/高侧天窗顶棚**必须建模为**法向严格朝向室内的单面建筑表皮**（严禁在外侧包裹法向朝外的屋盖盒或双层外壁），并在其 Principled BSDF 材质上开启 **`material.use_backface_culling = True`（背面剔除）**；双层结构楼板、挡土墙、纤薄连桥结构桥面板（桥底通行净高 `>= 2.10 m`）、楼梯踏步、室内隔墙、服务台、大桌、平图柜、藏图架、机构构件、座椅与图筒/地图页则必须建模为带真实三维厚度的封闭实体，且**上层公共结构楼板、下沉投递庭院/壁龛结构底板及 `Reading Bridge` 结构桥面板均须细分至 `>= 300` 个三角面**（严禁使用 2 个三角面的粗糙大平面）。\n   - 在 `submission/scene.blend` 中将 `SCENE_MANIFEST.md` 规定的全部 **19 项标准实体**建模为彼此独立、未合并的网格对象，并以静态初始停驻姿态（`scene.frame_start = 1`、`scene.frame_current = 1`，在 **`Frames 1..3`** 保持完全一致的静态烘焙停驻姿态，时间轴播放零动画）保存，在抽屉滑轨、爬梯顶钩与底轮、升降导槽、铰链轴套及松散承载物接触面之间预留 `0.5–2.0 mm` 非穿插配合间隙。\n   - 在 Blender 几何拓扑、EEVEE Next 玻璃透明材质及 MuJoCo 多分块凸包碰撞体分解中同时保持真实通透视线与开放中空负空间：\n     - 阅览连桥两侧低矮挡槛（高约 `0.15 m`）上方的 `reading_bridge_glazing`、`flat_file_cabinet` 顶部玻璃展陈观察窗以及 `map_registration_frame` 透明红格板均须配置**兼容 EEVEE Next 的真实透明材质**（设置 Principled BSDF `Alpha ~ 0.15–0.28` 且 `material.surface_render_method = 'BLENDED'`，或启用 EEVEE Next 光线追踪折射透明，严禁保留默认 `'DITHERED'` + `Alpha = 1.0` 导致在 `BLENDER_EEVEE_NEXT` 下渲染为不透明板），保证从桥面朝西北偏西向下无遮挡俯视底层卸货壁龛内的 `intake_lift_tray` 及其一体式蓝色圆柱定位标；\n     - 连桥底面下方保留 `>= 2.10 m` 直立通行净高，藏图库西隔墙开设与开放桌腿 `reading_table` 对齐的宽敞无玻璃敞开门洞；\n     - 在 `flat_file_cabinet` 顶部嵌设**齐平高透钢化玻璃展陈观察顶窗**，其正下方配置真实**五壁开放中空顶层抽屉 `flat_file_top_drawer`**（MuJoCo 中拆分为底板 + 四壁共 5 块凸包），内部仅靠重力平铺非焊接 `survey_map_sheet`（西北左前角带清晰蓝色河流）。\n   - 在 `submission/scene.blend` 中实例化全部 **6 台命名诊断相机**（`cam_01_vestibule_to_reading_sightline` 至 `cam_06_lower_court_under_bridge_clearance`，分辨率 `1280 x 720`，`hide_render = False`）。\n\n3. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：自包含的 Blender 4.5 LTS 静态场景文件（`scene.frame_start = 1`、`scene.frame_current = 1`，`Frames 1..3` 静态姿态一致，贴图打包或存放于 `submission/` 相对路径下），包含细分至 `>= 300` 个三角面的双层结构楼板与连桥桥面板、区分明确的 Principled BSDF PBR 材质（单面外墙与屋顶开启 `use_backface_culling = True`，所有玻璃开启 `'BLENDED'` 混合透明或 EEVEE Next 光追透明）、自然采光与室内照明、全部 19 项解耦实体及 6 台命名诊断相机。\n   - `submission/simulation/scene.xml`：自包含的 MuJoCo 4.x MJCF 物理孪生文件（引用的所有碰撞/视觉网格均以相对路径存放于 `submission/simulation/` 内），初始停驻状态（`qpos0 = 0`、`ctrl = 0`）几何穿插为 `0.0 mm`，包含 **`>= 11` 个带自由度的可动刚体**（标准 `13` 个：`4` 个受控机构 + `2` 个爬梯被动底轮 + `7` 个非焊接 `<freejoint/>` 自由刚体——含 `4` 把阅览椅、`2` 只防滚图筒与 `survey_map_sheet`；在 `ctrl = 0` 被动重力下静置 `3.0 s` 的最大三维漂移 `< 5.0 mm`）以及 **`>= 6` 个 `hinge`/`slide` 铰接关节**，并完整配置 **4 个标准 `<position>` 位置执行器**（`flat_file_top_drawer_motor`、`rolling_ladder_rail_motor`、`intake_lift_tray_motor`、`registration_frame_hinge_motor`），每个执行器均须声明**严格单侧锚定于 `0.0` 的 `ctrlrange`**（严禁对称区间 `[-a, +a]`），且在从 `qpos0 = 0.0` 单独触发时无需任何其他执行器先行避让即可顺畅走完功能行程。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 规范的跨格式对象绑定清单。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_098_gen_txt\",\n  \"original_task_id\": \"3d_144_gen_txt\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"generation\",\n  \"subtype\": \"text_to_3d_interactive\",\n  \"modality\": \"text\",\n  \"title\": \"Multi-Level Cartographic Map Archive: Glazed Reading Bridge Over Sunken Unloading Niche, Four Coupled Archive Mechanisms, Hollow Flat-File Survey-Map Drawer, Rolling Track Ladder & MuJoCo Physics Twin\",\n  \"status\": \"active\",\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [],\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"scene_specification\": {\n    \"category\": \"Multi-level cartographic archive & conservation hall\",\n    \"approximate_dimensions_m\": {\n      \"east_west\": 18.0,\n      \"north_south\": 12.0,\n      \"vertical_extent\": 7.6\n    },\n    \"axes\": {\n      \"east\": \"+X\",\n      \"west\": \"-X\",\n      \"north\": \"+Y\",\n      \"south\": \"-Y\",\n      \"up\": \"+Z\"\n    },\n    \"vertical_datum\": \"Z = 0.000 m at the finished upper public floor surface shared across Intake Vestibule, Reading Bridge, Reading Floor, and Map Stacks; sunken Delivery Court and Unloading Niche floor set 2.40 m below the upper floor datum\",\n    \"people\": 0,\n    \"saved_state\": \"static_rest_pose\",\n    \"zones\": [\n      {\n        \"name\": \"Intake Vestibule (Archive-West -X / Archive-South -Y, Upper Floor Datum)\",\n        \"layout\": \"Upper-grade southwest vestibule block (-X / -Y) with southwest public entry flush with the upper floor datum and a low return wall guiding visitors eastward onto Reading Bridge; intake_counter (~0.90 m worktop height, carrying anti-roll counter_map_tube) sits along the north-west side of the vestibule approach so its staff back/north zone, ~0.80 m upper receiving hatch ledge, descending Staff Stair, and lower Unloading Niche align along the sunken-court retaining wall just north-west of the Reading Bridge span.\"\n      },\n      {\n        \"name\": \"Sunken Delivery Court & Sheltered Unloading Niche (2.40 m Below Upper Floor Datum)\",\n        \"layout\": \"Open-to-sky rectangular sunken court (2.40 m below the upper floor datum) opening directly to the northwest/west perimeter north of the southwest vestibule foundation so the lower delivery lane enters unobstructed at sunken grade, passes East-South-East beneath the center of Reading Bridge (>= 2.10 m clear headroom), and reaches the sheltered Unloading Niche beside the Staff Stair landing just north-west of the bridge span, housing open-front intake_lift_guide_rail, a ~0.80 m lower sill, parked intake_lift_tray with integral blue cylindrical locator, and a horizontal mid-travel calibration stripe halfway up the retaining wall.\"\n      },\n      {\n        \"name\": \"Glazed Reading Bridge (Upper Public Span Over Delivery Court)\",\n        \"layout\": \"Single-span public bridge carrying the upper route across the sunken court flush with the upper floor datum, detailed with a slim deck (>= 2.10 m clear standing headroom beneath its lowest soffit above the lower lane), low ~0.15 m side sills, slender mullions, and transparent reading_bridge_glazing providing direct downward sightlines onto intake_lift_tray throughout its hoist stroke.\"\n      },\n      {\n        \"name\": \"Central Reading Floor (Middle Upper Hall Beneath North Clerestory +Y)\",\n        \"layout\": \"Open daylit central hall beneath a north-facing clerestory window band, featuring freestanding open-leg reading_table (East-West long axis aligned with the wide open Map Stacks portal), stationary white diffuser light-panel bed with two black registration crosses, upright hinged red-grid map_registration_frame, diagonal anti-roll reading_table_map_tube, and four decoupled chairs (reading_chair_nw, slightly pulled-out reading_chair_ne, reading_chair_sw, reading_chair_se).\"\n      },\n      {\n        \"name\": \"Eastern Map Stacks (Partitioned Eastern ~4.0-4.2 m Zone, Archive-East +X)\",\n        \"layout\": \"Eastern stacks room accessed through a wide open west partition portal aligned with reading_table: three north-wall high shelving bays (shelving_bays_abc labeled A, B, C at 1.00 m centers) below continuous ladder_guide_rail with rolling_stack_ladder parked at Bay A, and east-wall flat_file_cabinet (with flush clear tempered-glass top vitrine panel) housing hollow 5-wall flat_file_top_drawer and loose survey_map_sheet (blue river across front-left north-west corner) across a wide unobstructed west working aisle.\"\n      }\n    ],\n    \"required_entity_count\": 19,\n    \"interactions\": [\n      {\n        \"target\": \"flat_file_top_drawer + survey_map_sheet\",\n        \"operation\": \"From closed rest (qpos0 = 0.0 m) beneath the clear glass vitrine top panel of flat_file_cabinet, pull hollow 5-wall flat_file_top_drawer 0.55 m (>= 0.42 m) westward (-X) carrying non-welded freejoint survey_map_sheet flat on its bed to expose the front-left blue-river corner into the working aisle while clearing rolling_stack_ladder even at Bay C.\",\n        \"mujoco_joints\": [\n          \"flat_file_top_drawer\"\n        ],\n        \"mujoco_actuators\": [\n          \"flat_file_top_drawer_motor\"\n        ]\n      },\n      {\n        \"target\": \"rolling_stack_ladder + shelving_bays_abc\",\n        \"operation\": \"From parked Bay A (qpos0 = 0.0 m), translate rolling_stack_ladder 2.00 m (>= 1.80 m) eastward (+X) across Bay B to Bay C along continuous ladder_guide_rail with top hooks captured and two passive bottom wheels rolling continuously on the floor, clearing the full open envelope of flat_file_top_drawer.\",\n        \"mujoco_joints\": [\n          \"rolling_ladder_rail\",\n          \"ladder_wheel_west_hinge\",\n          \"ladder_wheel_east_hinge\"\n        ],\n        \"mujoco_actuators\": [\n          \"rolling_ladder_rail_motor\"\n        ]\n      },\n      {\n        \"target\": \"intake_lift_tray + intake_lift_guide_rail\",\n        \"operation\": \"From the lower Unloading Niche sill (qpos0 = 0.0 m), hoist intake_lift_tray and its integral blue cylindrical locator 2.40 m (>= 0.90 m) vertically (+Z) along open-front intake_lift_guide_rail, aligning with the mid-wall calibration stripe at 50% travel and docking flush (±3 mm) with the upper receiving hatch ledge beside intake_counter while remaining continuously visible through reading_bridge_glazing.\",\n        \"mujoco_joints\": [\n          \"intake_lift_tray\"\n        ],\n        \"mujoco_actuators\": [\n          \"intake_lift_tray_motor\"\n        ]\n      },\n      {\n        \"target\": \"map_registration_frame + reading_table\",\n        \"operation\": \"From upright rest (qpos0 = 0.0 rad) along the north edge of reading_table, fold rigid clear red-grid map_registration_frame 90 deg (1.5708 rad, >= 1.20 rad) downward over the white diffuser light-panel bed so two red grid intersections register directly over the two black crosses without striking reading_table_map_tube or any of the four reading chairs.\",\n        \"mujoco_joints\": [\n          \"registration_frame_hinge\"\n        ],\n        \"mujoco_actuators\": [\n          \"registration_frame_hinge_motor\"\n        ]\n      }\n    ]\n  },\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.6,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"hybrid\",\n    \"scene_domain\": \"cultural_archive_stage\",\n    \"spatial_complexity\": \"multi_level_coupled\",\n    \"capabilities\": [\n      \"multi_level_architecture\",\n      \"glazed_bridge_section_sightlines\",\n      \"four_coupled_archive_mechanisms\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_verification\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 0,\n      \"edit_or_interaction_count\": 4,\n      \"shot_count\": 6,\n      \"duration_seconds\": null,\n      \"frames\": 1,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 98,\n  \"physics_engine\": \"MuJoCo\"\n}",
+  "eval_spec": {
+    "task_id": "3d_098_gen_txt",
+    "track": "3D_Track",
+    "category": "generation",
+    "require_video": false,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "mujoco_assemblies"
+    ],
+    "dimension_weights": {
+      "D1": 22.0,
+      "D2": 16.0,
+      "D3": 22.0,
+      "D4": 16.0,
+      "D5": 10.0,
+      "D6": 14.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_multilevel_archive_topology_and_hollow_clearances",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_19_archive_entities_present_and_decoupled",
+            "title": "All 19 multi-level map archive structures, glazed bridge panels, 4 coupled archive mechanisms, hollow flat-file top drawer, shelving bays, chairs, and archival map/tube props present as distinct non-merged Blender meshes",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "archive_building_shell",
+                "reading_bridge_glazing",
+                "intake_counter",
+                "intake_lift_guide_rail",
+                "intake_lift_tray",
+                "counter_map_tube",
+                "reading_table",
+                "map_registration_frame",
+                "reading_table_map_tube",
+                "reading_chair_nw",
+                "reading_chair_ne",
+                "reading_chair_sw",
+                "reading_chair_se",
+                "shelving_bays_abc",
+                "ladder_guide_rail",
+                "rolling_stack_ladder",
+                "flat_file_cabinet",
+                "flat_file_top_drawer",
+                "survey_map_sheet"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.7,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_stacks_ladder_to_flat_file_aisle_clearance",
+            "title": "True open working-aisle clearance in Map Stacks: rolling_stack_ladder and east-wall flat_file_cabinet maintain >=0.90m open spatial separation so drawer pull-out and ladder travel do not crowd the stacks aisle",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "rolling_stack_ladder",
+              "entity_b": "flat_file_cabinet",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.9
+            }
+          },
+          {
+            "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm",
+            "title": "Two-level archive architectural topology & genuine open sightlines/cavities: >=2.10m standing headroom under glazed reading bridge over 2.40m-sunken delivery court & unloading niche, open stacks partition portal, open-leg reading table, 3-bay open shelving with hooked rung ladder, and 5-wall hollow flat-file top drawer beneath clear glass vitrine top (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Inspect the renders on 0-4 strictly for 3D structural completeness, two-level architectural section fidelity, and hollow negative-space topology: (1) does a sunken delivery court and unloading niche sit 2.40m below the upper public floor, crossed by an enclosed single-span reading bridge with low sills, clear transparent reading_bridge_glazing, and full adult standing headroom (>=2.10m) beneath its center soffit, paired with a separate descending staff stair? (2) do reading_table (open under-table leg space) and the wide unglazed west partition portal into Map Stacks preserve true open sightlines? (3) are shelving_bays_abc three open-front high archival shelving bays beneath continuous ladder_guide_rail with open-rung rolling_stack_ladder, and does flat_file_cabinet feature a clear tempered-glass top vitrine panel exposing a genuinely hollow 5-wall flat_file_top_drawer housing decoupled survey_map_sheet?",
+              "pass_criteria": "Complete 5-zone, two-level cartographic archive verified across cam_01..cam_06 and quad_NE/NW/SE/SW with sunken 2.40m delivery court & unloading niche, transparent glazed reading bridge with >=2.10m under-bridge headroom, descending staff stair, open stacks partition portal, open-leg reading table with hinged clear registration frame, 3 open shelving bays + open-rung rolling track ladder, and clear-glass-topped flat-file cabinet revealing a true 5-wall hollow top drawer containing survey_map_sheet.",
+              "deduction_focus": "Audit ONLY 3D geometric completeness, two-level section proportions, transparent bridge/vitrine glazing sightlines, and preservation of hollow cavities and open clearances. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct ONLY if the sunken court/under-bridge lane is missing or lacks standing headroom, if reading_bridge_glazing is opaque or solid-walled blocking views from the bridge into the unloading niche, if the stacks portal is sealed, or if flat_file_top_drawer is a solid block / hidden beneath an opaque uninspectable cap.",
+              "anchors": {
+                "4": "Studio-grade two-level 3D architectural & hollow-cavity topology (1.00): Across cam_01..cam_06 (with quad_* evaluated jointly without penalizing exterior shell/partition occlusion), the 2.40m-sunken court, unloading niche, staff stair, >=2.10m-headroom transparent glazed bridge, open stacks portal, open-leg table, 3-bay shelving, hooked rolling ladder, and glass-topped 5-wall hollow flat-file top drawer with survey_map_sheet are crisply modeled with true thicknesses and zero solid-block shortcuts.",
+                "3": "Strong two-level 3D topology with minor detail simplifications (0.75): All 5 zones, both levels, transparent bridge glazing, open stacks portal, open-rung ladder, and hollow 5-wall top drawer are genuinely open and properly proportioned across cam_01..cam_06, with at most 1-2 minor trim or hardware simplifications.",
+                "2": "Partial / blocky geometry or lost section sightlines / hollow cavities (0.50): Macro archive layout is recognizable, but 1-2 critical multi-level/hollow features fail in cam_01..cam_06 (e.g., bridge lacks transparent glazing or standing under-clearance, unloading niche/stair section is flattened, or top drawer cavity is solid/opaque).",
+                "1": "Severely incomplete or flattened 3D geometry (0.25): Fails to resolve the two-level court/bridge section or omits multiple zones, mechanisms, or hollow enclosures.",
+                "0": "Absent or unrecognizable (0.00): Does not construct the two-level cartographic map archive and interactive assemblies in 3D."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_archive_compass_routes_and_pbr_material_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_archive_compass_routes_and_rest_staging_vlm",
+            "title": "Adherence to Fixed 5-Axis Archive Compass (+X East Map Stacks, -X West Vestibule/Court/Niche/Stair, +Y North Clerestory/Registration Edge/Ladder Rail, -Y South Entry), grade-separated public vs staff routes, and exact rest-pose staging of all 19 entities (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Evaluate the renders on 0-4 strictly for spatial instruction alignment against the Fixed 5-Axis Archive Compass, separated upper-public vs lower-staff circulation routes, and required saved rest-pose configurations: (1) is Intake Vestibule at the southwest upper level (-X/-Y) with a low return wall turning visitors eastward onto Reading Bridge, intake_counter along the north-west side of the vestibule approach facing the east exit, lengthwise counter_map_tube clear of the upper receiving hatch, and a descending Staff Stair reaching the lower Unloading Niche just north-west of the bridge span without using the bridge? (2) is reading_table placed east-west beneath the +Y north clerestory on Reading Floor aligned with the Map Stacks portal, with upright clear red-grid map_registration_frame along its north edge exposing the white light panel and two black crosses, diagonal reading_table_map_tube clear of the frame sweep, and 4 chairs (two per long side with northeast reading_chair_ne pulled out slightly)? (3) in +X Map Stacks, are shelving_bays_abc set along the +Y north wall labeled A, B, C from west to east below continuous ladder_guide_rail with rolling_stack_ladder parked at Bay A, flat_file_cabinet set against the +X east wall facing -X west with closed hollow flat_file_top_drawer holding survey_map_sheet (blue river crossing its front-left north-west corner), and intake_lift_tray (with integral blue cylindrical locator) parked on the lower niche sill?",
+              "pass_criteria": "Exact 5-zone Archive Compass orientation, grade-separated public bridge route vs staff stair route, and faithful rest-pose placement of all 4 mechanisms and archival props (parked niche lift tray with blue locator, upright red-grid registration frame exposing white panel & two black crosses, diagonal & counter anti-roll tubes, 4 chairs with NE chair slightly pulled out, Bay-A parked ladder across labeled Bays A-B-C, and east-wall flat file housing survey_map_sheet with front-left blue river).",
+              "deduction_focus": "Audit ONLY spatial adherence to the specified Archive Compass directions, route separation, and saved rest-pose staging required by PROMPT.md. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for mirrored East/West or North/South zones, public and delivery routes crossing at grade, staff stair missing or routing over the bridge, ladder not parked at Bay A or bays misordered, registration frame saved closed instead of upright, NE chair not pulled out or missing chairs/tubes, or survey map river placed in the wrong corner.",
+              "anchors": {
+                "4": "Exact Archive Compass, dual-route & rest-pose fidelity (1.00): All 5 zones, compass axes, separated upper/lower circulation routes, and every rest-state detail across all 4 mechanisms, tubes, chairs (including slightly pulled-out NE chair), labeled Bays A-B-C, blue lift locator, and front-left blue-river survey map match instructions cleanly.",
+                "3": "Accurate archive layout with 1 minor rest-staging offset (0.75): All 5 compass zones, separated two-level routes, and all 4 mechanism rest states are in their correct positions, with at most 1 minor detail deviation (such as subtle NE chair pull-out angle or minor label placement).",
+                "2": "Noticeable layout, route, or rest-pose discrepancies (0.50): Two-level archive is recognizable, but 1-2 zones or rest states deviate from instructions (e.g., swapped compass orientation, ladder parked at wrong bay, registration frame saved flat, or staff/delivery routes interfering).",
+                "1": "Major spatial contradiction (0.25): Multiple zones, routes, or mechanisms contradict the specified Archive Compass and workflow layout.",
+                "0": "Unaligned layout (0.00): Fails to follow the specified multi-level map archive layout."
+              }
+            }
+          },
+          {
+            "id": "CP_D2_pbr_materials_legible_markings_and_daylight_vlm",
+            "title": "Principled BSDF PBR material differentiation, legible functional markings (blue river, bay labels A/B/C, retaining-wall mid-travel stripe, red registration grid, two black crosses, blue locator), real light-panel diffuser shading, and clerestory/bridge daylighting (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for Principled BSDF PBR material differentiation, legibility of required archival markings, and physically plausible daylight + interior illumination: (1) are architectural concrete retaining walls, stone/wood floor and bridge decking, timber furniture joinery, powder-coated steel cabinets/shelving, brushed metal guide rails/hardware, clear refractive/transmissive bridge and vitrine glazing, matte archival map paper, anti-roll end-capped tubes, and the cobalt-blue cylindrical lift locator visually differentiated with realistic roughness/metallic/transmission responses? (2) are all five functional markings clearly legible on their actual 3D surfaces: the blue river crossing the front-left corner of survey_map_sheet, bay labels A, B, C on shelving_bays_abc, the horizontal mid-travel calibration stripe on the retaining wall beside intake_lift_guide_rail, the red orthogonal grid on clear map_registration_frame, and the two black registration crosses on the white diffuser light panel? (3) does natural daylight enter through the north clerestory, sunken court, and glazed bridge with balanced interior fill lighting and real light-source illumination rather than flat clay or unlit Emission shortcuts?",
+              "pass_criteria": "Distinct Principled BSDF PBR materials across concrete, timber, powder-coated steel, brushed metal, clear glass, paper, and blue locator; crisp legibility of all 5 required functional markings (river, A/B/C labels, mid-wall stripe, red grid, black crosses); and natural clerestory/court daylighting + interior lighting.",
+              "deduction_focus": "Audit ONLY PBR material realism, glazing transparency, legibility of the 5 functional markings, light-panel diffuser shading, and lighting quality. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for uniform clay/plastic shading, opaque black glazing in interior/bridge views, missing or unreadable functional markings (missing river, missing A/B/C bay labels, missing mid-wall stripe, missing red grid or black crosses), unlit flat Emission substitutes, or dark unreadable niche/drawer interiors.",
+              "anchors": {
+                "4": "Studio-grade PBR finish, crisp functional markings & architectural daylighting (1.00): Convincing Principled BSDF responses across concrete, wood, painted/brushed metals, clear glass, paper, and blue locator; all 5 functional markings (blue river, A/B/C labels, retaining-wall stripe, red grid, two black crosses) are sharp and readable under natural north clerestory daylight and balanced interior fill.",
+                "3": "Good PBR materials, markings & lighting with minor simplifications (0.75): Clear material separation, transparent glass, and readable functional markings under balanced daylight, with at most 1 minor procedural texture or label simplification.",
+                "2": "Flat/plastic materials or missing 1-2 functional markings (0.50): Basic color coding exists, but materials appear overly uniform/plastic, lighting is flat or dim in the sunken niche, or 1-2 required markings (such as the mid-wall stripe, bay labels, or crosses) are faint/missing.",
+                "1": "Untextured clay, opaque glazing, or missing markings (0.25): Mostly monochrome shading, opaque glass panels, or most functional archival markings omitted.",
+                "0": "Broken rendering (0.00): Untextured, black, or corrupted render output."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_counter_map_tube_seated_on_intake_counter",
+            "title": "Closed gravity seating on intake counter: anti-roll counter_map_tube rests flush on intake_counter worktop within <=12mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "counter_map_tube",
+              "entity_b": "intake_counter",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_table_tube_and_registration_frame_on_reading_table",
+            "title": "Reading-table bearing contact closure: diagonal reading_table_map_tube and hinged map_registration_frame maintain physical bearing contact (<=12mm) with reading_table",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "reading_table_map_tube",
+                "map_registration_frame"
+              ],
+              "entity_b": "reading_table",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_lift_tray_parked_on_niche_guide_sill",
+            "title": "Lower unloading-sill hoist seating: intake_lift_tray rests in closed physical contact (<=12mm) with intake_lift_guide_rail and its lower sill stop",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "intake_lift_tray",
+              "entity_b": "intake_lift_guide_rail",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_survey_map_seated_in_hollow_top_drawer",
+            "title": "Hollow flat-file drawer payload seating: decoupled survey_map_sheet lies flush on the interior bed of 5-wall flat_file_top_drawer within <=12mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "survey_map_sheet",
+              "entity_b": "flat_file_top_drawer",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_ladder_top_hooks_engaged_on_guide_rail",
+            "title": "Overhead ladder rail capture: upper hooks of rolling_stack_ladder engage continuous ladder_guide_rail within <=15mm bearing contact",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "rolling_stack_ladder",
+              "entity_b": "ladder_guide_rail",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_ladder_wheels_chairs_and_fixtures_grounded_on_floor",
+            "title": "Complete floor grounding closure: rolling_stack_ladder bottom wheels, reading_table, all 4 reading chairs, shelving_bays_abc, flat_file_cabinet, and intake_counter rest flush on archive_building_shell floor within <=15mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "rolling_stack_ladder",
+                "reading_table",
+                "reading_chair_nw",
+                "reading_chair_ne",
+                "reading_chair_sw",
+                "reading_chair_se",
+                "shelving_bays_abc",
+                "flat_file_cabinet",
+                "intake_counter"
+              ],
+              "entity_b": "archive_building_shell",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_twelve_pair_separated_clearance_bvh_non_penetration",
+            "title": "Zero volumetric mesh interpenetration across 12 separated obstacle, chair-to-table, tube-to-mechanism, and stacks ladder-to-cabinet clearance pairs (2.0mm normal-inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "reading_table_map_tube",
+                  "map_registration_frame"
+                ],
+                [
+                  "reading_chair_nw",
+                  "reading_table"
+                ],
+                [
+                  "reading_chair_ne",
+                  "reading_table"
+                ],
+                [
+                  "reading_chair_sw",
+                  "reading_table"
+                ],
+                [
+                  "reading_chair_se",
+                  "reading_table"
+                ],
+                [
+                  "reading_chair_nw",
+                  "map_registration_frame"
+                ],
+                [
+                  "reading_chair_ne",
+                  "map_registration_frame"
+                ],
+                [
+                  "rolling_stack_ladder",
+                  "shelving_bays_abc"
+                ],
+                [
+                  "rolling_stack_ladder",
+                  "flat_file_cabinet"
+                ],
+                [
+                  "rolling_stack_ladder",
+                  "flat_file_top_drawer"
+                ],
+                [
+                  "counter_map_tube",
+                  "intake_lift_guide_rail"
+                ],
+                [
+                  "counter_map_tube",
+                  "intake_lift_tray"
+                ]
+              ],
+              "contact_skin_m": 0.002,
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.004,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_visual_support_closure_antiroll_and_non_clipping_vlm",
+            "title": "Visual support closure, anti-roll map-tube seating & zero clipping: hooked ladder on rail + both wheels on floor, anti-roll end-capped tubes flush on counter & table, 4 chairs grounded, lift tray seated on niche sill, and survey map flat inside hollow drawer (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for physical support closure, credible anti-roll bearing details, and zero mesh clipping: (1) do both counter_map_tube and reading_table_map_tube feature visible flat-sided/shaped anti-roll end caps or retaining seats resting flush on their tabletops without hovering or sinking? (2) does rolling_stack_ladder hook cleanly onto ladder_guide_rail at the top while both bottom wheels sit directly on the stacks floor without floating or clipping into shelving_bays_abc? (3) does survey_map_sheet lie flat inside the 5-wall hollow flat_file_top_drawer without poking through drawer walls? (4) does intake_lift_tray sit cleanly on its lower niche sill inside intake_lift_guide_rail, and do all 4 reading chairs, reading_table, shelving_bays_abc, flat_file_cabinet, and intake_counter sit flush on the floor?",
+              "pass_criteria": "All 19 entities exhibit closed physical bearing contact with zero mid-air hovering, credible anti-roll geometry on both map tubes, hooked top guides and floor-seated wheels on rolling_stack_ladder, flat non-clipping survey map inside the hollow top drawer, and grounded chairs and furniture.",
+              "deduction_focus": "Audit ONLY physical contact closure, anti-roll tube support plausibility, and absence of mesh interpenetration. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for floating tubes/chairs/ladder wheels, smooth round uncapped cylinders lacking anti-roll geometry, ladder hooks detached from or piercing the rail, map sheet clipping through drawer faces, or furniture sinking into floors/walls.",
+              "anchors": {
+                "4": "Flawless contact seating, anti-roll detailing & zero clipping (1.00): Every ladder hook, wheel, anti-roll end-capped map tube, survey map sheet, lift tray guide, hinge, and chair/table leg makes crisp, non-penetrating physical contact.",
+                "3": "Clean physical grounding with 1-2 minor contact imperfections (0.75): All major mechanisms, anti-roll tubes, chairs, and map sheet are properly seated with at most a tiny millimeter-scale gap or minor hardware touch simplification.",
+                "2": "Noticeable hovering, missing anti-roll tube detail, or mesh clipping (0.50): One or more items visibly hover or clip into adjacent surfaces, or map tubes lack credible anti-roll end caps/retaining geometry.",
+                "1": "Severe physical contact breakdown (0.25): Multiple floating props/furniture, detached mid-air ladder hooks/wheels, or deep mesh interpenetrations.",
+                "0": "Broken physical grounding (0.00): Objects lack coherent physical support across the archive."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_mujoco_11body_passive_gravity_settling",
+            "title": "MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies in submission/simulation/scene.xml (4 actuated mechanisms + passive ladder wheels + freejoint chairs, anti-roll tubes & survey map) settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_gravity_settling",
+            "critical": true,
+            "params": {
+              "min_movable_bodies": 11,
+              "settle_seconds": 3.0
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.045
+            }
+          },
+          {
+            "id": "CP_D4_four_mechanism_workflow_coupling_and_clearances_vlm",
+            "title": "Four-mechanism kinematic coupling & zero-interference workflow geometry: niche-to-counter vertical hoist & flush receiving hatch alignment, 90-deg red-grid registration frame <-> two black crosses overlay geometry clear of diagonal tube & chairs, 2.0m Bay A->C ladder rail sweep clear of 0.55m west drawer opening (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for mechanical cause-and-effect geometry, cross-mechanism clearance envelopes, and independent qpos0 operability across all four archive mechanisms: (1) does intake_lift_guide_rail connect the lower Unloading Niche sill vertically to the upper receiving hatch ledge beside intake_counter clear of the delivery lane, staff stair, and counter_map_tube, with the mid-wall calibration stripe positioned halfway up and the blue locator visible through reading_bridge_glazing? (2) do the dimensions, north-edge hinge axis, and red grid spacing of upright map_registration_frame match the white diffuser light panel so folding 90 deg downward overlays red grid intersections onto the two black crosses while completely clearing diagonal reading_table_map_tube and all 4 chairs? (3) does continuous ladder_guide_rail allow rolling_stack_ladder to travel ~2.0m east from Bay A across Bay B to Bay C without snagging, while flat_file_cabinet sits far enough south/clear that flat_file_top_drawer can pull ~0.55m west simultaneously with ladder at Bay C without collision or closing the aisle to the stacks portal?",
+              "pass_criteria": "All four mechanisms are independently operable from rest and spatially coordinated: unobstructed vertical lift channel docking flush at the counter receiving ledge with mid-wall stripe & bridge visibility, span- and grid-matched 90-deg registration frame clearing the diagonal tube and 4 chairs, and non-overlapping Bay A-to-C rolling ladder lane and 0.55m west flat-file drawer pull-out preserving the stacks working aisle.",
+              "deduction_focus": "Audit ONLY mechanical coupling alignment, swept-volume obstacle clearances, registration grid-to-cross geometric correspondence, lift-to-hatch alignment, and ladder-to-drawer aisle non-interference. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct if counter_map_tube or reading_table_map_tube/chairs block mechanism sweeps, if registration frame dimensions/hinge cannot overlay the white light panel crosses, if lift guide blocks the stair/lane or misses the upper receiving ledge, or if rolling_stack_ladder at Bay C collides with flat_file_top_drawer's westward pull-out.",
+              "anchors": {
+                "4": "Precision archive mechanical coordination & zero-interference sweeps (1.00): All four mechanisms exhibit exact kinematic alignment -- flush vertical lift-to-hatch guide clear of stair/lane with mid-wall stripe, grid-matched 90-deg registration frame clearing tube and chairs, and ample >=1.0m lateral clearance between the Bay A->C ladder envelope and the 0.55m open flat-file drawer.",
+                "3": "Sound mechanical alignment with minor hardware simplification (0.75): All four swept envelopes are unobstructed and geometrically matched to their targets (receiving hatch, light-panel crosses, Bay C shelves, and west drawer aisle), with only minor runner/hinge hardware simplification.",
+                "2": "Questionable alignment or swept-envelope interference risk (0.50): Mechanisms are recognizable, but 1 assembly shows clear geometric mismatch or tight collision risk (e.g., table tube/chair encroaching on registration frame fold, lift hatch misaligned with counter, or ladder lane crowding the open drawer).",
+                "1": "Broken mechanical coupling (0.25): Multiple assemblies lack functional guides/hinges or visibly block each other's travel envelopes.",
+                "0": "Non-functional static props (0.00): Assemblies cannot operate coherently."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot01_vestibule_to_reading_sightline_frustum_code",
+            "title": "Diagnostic camera cam_01_vestibule_to_reading_sightline frames reading_table, map_registration_frame, and reading_table_map_tube across the glazed bridge inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_01_vestibule_to_reading_sightline",
+              "must_frame_entities": [
+                "reading_table",
+                "map_registration_frame",
+                "reading_table_map_tube"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot02_bridge_to_niche_lift_sightline_frustum_code",
+            "title": "Diagnostic camera cam_02_bridge_to_niche_lift_sightline frames intake_lift_tray, intake_lift_guide_rail, intake_counter, and counter_map_tube looking through the glazed bridge inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_02_bridge_to_niche_lift_sightline",
+              "must_frame_entities": [
+                "intake_lift_tray",
+                "intake_lift_guide_rail",
+                "intake_counter",
+                "counter_map_tube"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot03_reading_table_and_stacks_portal_frustum_code",
+            "title": "Diagnostic camera cam_03_reading_table_and_stacks_portal frames reading_table, map_registration_frame, reading_table_map_tube, and all 4 reading chairs inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_03_reading_table_and_stacks_portal",
+              "must_frame_entities": [
+                "reading_table",
+                "map_registration_frame",
+                "reading_table_map_tube",
+                "reading_chair_nw",
+                "reading_chair_ne",
+                "reading_chair_sw",
+                "reading_chair_se"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot04_stacks_ladder_and_bays_abc_frustum_code",
+            "title": "Diagnostic camera cam_04_stacks_ladder_and_bays_abc frames shelving_bays_abc, ladder_guide_rail, and rolling_stack_ladder inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_04_stacks_ladder_and_bays_abc",
+              "must_frame_entities": [
+                "shelving_bays_abc",
+                "ladder_guide_rail",
+                "rolling_stack_ladder"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot05_hollow_flat_file_and_survey_map_frustum_code",
+            "title": "Diagnostic camera cam_05_hollow_flat_file_and_survey_map frames flat_file_cabinet, flat_file_top_drawer, and survey_map_sheet inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_05_hollow_flat_file_and_survey_map",
+              "must_frame_entities": [
+                "flat_file_cabinet",
+                "flat_file_top_drawer",
+                "survey_map_sheet"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot06_lower_court_under_bridge_clearance_frustum_code",
+            "title": "Diagnostic camera cam_06_lower_court_under_bridge_clearance frames intake_lift_tray and intake_lift_guide_rail beneath the reading bridge soffit from the sunken delivery lane inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_06_lower_court_under_bridge_clearance",
+              "must_frame_entities": [
+                "intake_lift_tray",
+                "intake_lift_guide_rail"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_six_diagnostic_views_and_archive_sightlines_vlm",
+            "title": "Six diagnostic camera compositions (cam_01..cam_06) verifying real glazed-bridge-to-niche, bridge-entrance-to-registration-frame, reading-table-to-stacks-portal, vitrine-top-drawer, and under-bridge headroom sightlines without wall clipping (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Audit strictly the 6 named diagnostic camera renders (cam_01_vestibule_to_reading_sightline through cam_06_lower_court_under_bridge_clearance; do NOT log defects or deduct points for exterior wall/roof/partition occlusion in quad_* tiles) on 0-4 for camera placement, framing margin, and verification of the archive's prescribed architectural sightlines: (1) does cam_01 show the oblique view from the vestibule/bridge entrance across the bridge to reading_table and upright map_registration_frame? (2) does cam_02 look directly through transparent reading_bridge_glazing down into the lower Unloading Niche onto intake_lift_tray and its blue cylindrical locator without being blocked by an opaque deck edge, solid guardrail, or niche canopy? (3) does cam_03 verify the eye-height eastward sightline across reading_table straight into Map Stacks through the wide open west partition portal? (4) do cam_04, cam_05, and cam_06 cleanly frame Bays A-B-C + rolling_stack_ladder, the clear-glass vitrine view into hollow flat_file_top_drawer + front-left blue-river survey_map_sheet, and the sunken-lane under-bridge headroom + unloading niche lift assembly without any camera clipping inside walls or slabs?",
+              "pass_criteria": "All 6 diagnostic cameras render unobstructed, well-framed views verifying every prescribed archive sightline (oblique entrance-to-registration view, downward glazed-bridge-to-niche locator view, table-to-stacks portal view, north shelving & ladder wall, glass-vitrine hollow drawer + survey map river view, and sunken under-bridge lane clearance) with zero wall/slab clipping.",
+              "deduction_focus": "Audit ONLY diagnostic camera placement, framing completeness, real glass/portal sightlines, and absence of near-plane wall/slab clipping. Deduct if cam_02's sightline from the bridge to the lift locator is blocked by opaque geometry, if cam_03's sightline into Map Stacks is obstructed, if cam_05 cannot see survey_map_sheet inside the top drawer, or if any camera is embedded inside a wall or floor.",
+              "anchors": {
+                "4": "Complete 6-camera diagnostic coverage & verified multi-level sightlines (1.00): All 6 cameras render crisp, unclipped compositions proving every prescribed bridge, niche, registration, stacks-portal, vitrine-drawer, and under-bridge sightline.",
+                "3": "Good diagnostic framing with minor angle/margin imperfection (0.75): All 6 cameras render unobstructed views verifying the required sightlines, with at most 1 view slightly tight or off-center.",
+                "2": "Partial camera coverage or 1 blocked sightline (0.50): Most views work, but 1-2 views clip a wall/mullion or fail to establish a clean sightline through the bridge glazing, stacks portal, or drawer vitrine.",
+                "1": "Severely broken camera setup (0.25): Multiple cameras are occluded by walls/slabs or miss their assigned zones.",
+                "0": "No usable diagnostic camera views (0.00): Cameras fail to frame the archive."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_mujoco_flat_file_drawer_linear_slide_sweep",
+            "title": "MuJoCo linear drawer kinematics (meters): >=6 articulated hinge/slide joints present and flat_file_top_drawer_motor smoothly pulls hollow flat_file_top_drawer >=0.32m westward (-X) from qpos0=0 carrying survey_map_sheet without NaNs or jamming",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "flat_file_top_drawer_motor"
+              ],
+              "min_travel_rad_or_m": 0.32
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D6_mujoco_ladder_rail_and_lift_hoist_linear_sweeps",
+            "title": "MuJoCo macro linear archive kinematics (meters): >=6 articulated joints present and both rolling_ladder_rail_motor (+X across Bays A->C) and intake_lift_tray_motor (+Z niche-to-counter hoist) independently achieve >=0.85m clean linear travel from qpos0=0 without lockup or instability",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "rolling_ladder_rail_motor",
+                "intake_lift_tray_motor"
+              ],
+              "min_travel_rad_or_m": 0.85
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D6_mujoco_registration_frame_rotational_hinge_sweep",
+            "title": "MuJoCo rotational registration-frame kinematics (radians): >=6 articulated joints present and registration_frame_hinge_motor smoothly folds upright map_registration_frame >=1.20 rad downward onto reading_table light panel from qpos0=0 without hitting tubes or chairs",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "registration_frame_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 1.2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_19_archive_entities_present_and_decoupled": {
+      "title": "全部 19 项双层舆图档案馆建筑结构、高透连桥玻璃、四组耦合机构、五壁中空平图抽屉、三联藏图架、四把座椅及图筒/地图页网格齐全且独立解耦"
+    },
+    "CP_D1_stacks_ladder_to_flat_file_aisle_clearance": {
+      "title": "东侧藏图库真实调阅走道开放净空：北墙轨道滚动爬梯与东墙平图柜保持 >=0.90m 空间分离间距，确保爬梯横移与抽屉全开互不拥挤"
+    },
+    "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm": {
+      "title": "双层剖面负空间拓扑与真实中空腔体审计：桥底净高 >=2.10m 高透玻璃连桥跨越 2.40m 下沉庭院壁龛、敞开藏图库门洞及玻璃顶窗五壁中空抽屉（0–4 锚定）"
+    },
+    "CP_D2_archive_compass_routes_and_rest_staging_vlm": {
+      "title": "固定五轴档案馆世界罗盘方位、上下分流公众/馆员双路线及全部 19 项实体初始停驻状态（含微拉出东北椅、A 位爬梯、竖立红格框与左前蓝河地图）严格对齐（0–4 锚定）"
+    },
+    "CP_D2_pbr_materials_legible_markings_and_daylight_vlm": {
+      "title": "Principled BSDF 真实材质区分度、五项业务标识可读性（地图蓝河、A/B/C 架牌、挡土墙半程色带、透明红格、灯板双黑十字）与高侧窗自然天光照明（0–4 锚定）"
+    },
+    "CP_D3_counter_map_tube_seated_on_intake_counter": {
+      "title": "门厅收件台图筒重力贴合承托：防滚端盖图筒 counter_map_tube 平稳贴合于 intake_counter 台面（间距 <=12mm）"
+    },
+    "CP_D3_table_tube_and_registration_frame_on_reading_table": {
+      "title": "阅览大桌双组件接触闭合：斜放防滚图筒 reading_table_map_tube 与铰链对位框 map_registration_frame 稳固贴合于 reading_table（间距 <=12mm）"
+    },
+    "CP_D3_lift_tray_parked_on_niche_guide_sill": {
+      "title": "底层卸货壁龛升降托盘落座闭合：intake_lift_tray 稳固停靠于 intake_lift_guide_rail 下台槛与导槽内（间距 <=12mm）"
+    },
+    "CP_D3_survey_map_seated_in_hollow_top_drawer": {
+      "title": "五壁中空平图顶抽屉图幅贴合承托：独立测绘地图页 survey_map_sheet 平整贴合于 flat_file_top_drawer 内底板（间距 <=12mm）"
+    },
+    "CP_D3_ladder_top_hooks_engaged_on_guide_rail": {
+      "title": "藏图库滚动爬梯顶钩扣轨闭合：rolling_stack_ladder 顶部双挂钩准确扣合接触连续顶导轨 ladder_guide_rail（间距 <=15mm）"
+    },
+    "CP_D3_ladder_wheels_chairs_and_fixtures_grounded_on_floor": {
+      "title": "全馆落地家具与滚轮接地闭合：滚动爬梯双底轮、阅览大桌、四把阅览椅、A/B/C 藏图架、平图柜与收件台底脚全部稳固贴合地面（间距 <=15mm）"
+    },
+    "CP_D3_twelve_pair_separated_clearance_bvh_non_penetration": {
+      "title": "桌面图筒/对位框、四把阅览椅/大桌与对位框、滚动爬梯/藏图架与平图柜抽屉、收件台图筒/升降导轨与托盘等 12 组分离间隙配对零体积穿模（2.0mm 法向内缩 BVH）"
+    },
+    "CP_D3_visual_support_closure_antiroll_and_non_clipping_vlm": {
+      "title": "多视角视觉支撑闭合、图筒防滚端盖细节与零穿模审计：爬梯顶钩骑轨与双轮接地、双图筒防滚落座、四椅接地及抽屉内图幅平铺（0–4 锚定）"
+    },
+    "CP_D4_mujoco_11body_passive_gravity_settling": {
+      "title": "MuJoCo 多体被动重力静置平衡：>=11 个非焊接自由度刚体（4 机构+爬梯滚轮+自由座椅/图筒/地图）在 3.0s 重力仿真下漂移 <5.0mm 且初始零穿插"
+    },
+    "CP_D4_four_mechanism_workflow_coupling_and_clearances_vlm": {
+      "title": "四组档案机构工作流耦合与零干涉包络几何审计：跨层升降台齐平接收口、90° 红格框避让图筒/四椅叠合双黑十字、爬梯 A->C 与平图抽屉西拉无冲突（0–4 锚定）"
+    },
+    "CP_D5_shot01_vestibule_to_reading_sightline_frustum_code": {
+      "title": "诊断相机 cam_01_vestibule_to_reading_sightline 跨越玻璃连桥视锥准确框入阅览大桌、竖立红格对位框与桌面防滚图筒"
+    },
+    "CP_D5_shot02_bridge_to_niche_lift_sightline_frustum_code": {
+      "title": "诊断相机 cam_02_bridge_to_niche_lift_sightline 透过连桥玻璃视锥准确框入底层升降托盘、垂直升降导轨、上层收件台与台面图筒"
+    },
+    "CP_D5_shot03_reading_table_and_stacks_portal_frustum_code": {
+      "title": "诊断相机 cam_03_reading_table_and_stacks_portal 视锥准确框入阅览大桌、竖立对位框、斜放图筒及全部四把独立阅览椅"
+    },
+    "CP_D5_shot04_stacks_ladder_and_bays_abc_frustum_code": {
+      "title": "诊断相机 cam_04_stacks_ladder_and_bays_abc 视锥准确框入北墙 A/B/C 三联高架藏图架、连续爬梯顶导轨与 A 架位滚动爬梯"
+    },
+    "CP_D5_shot05_hollow_flat_file_and_survey_map_frustum_code": {
+      "title": "诊断相机 cam_05_hollow_flat_file_and_survey_map 透过玻璃顶窗视锥准确框入平图柜壳体、五壁中空顶抽屉与测绘地图页"
+    },
+    "CP_D5_shot06_lower_court_under_bridge_clearance_frustum_code": {
+      "title": "诊断相机 cam_06_lower_court_under_bridge_clearance 从下沉投递车道穿过连桥底面视锥准确框入底层卸货升降托盘与垂直升降导轨"
+    },
+    "CP_D5_six_diagnostic_views_and_archive_sightlines_vlm": {
+      "title": "六台命名诊断相机构图完整性及连桥俯视壁龛定位标、入口斜视对位框、大桌直视藏图库门洞、玻璃顶窗俯视地图与桥底净高真实视线审计（0–4 锚定）"
+    },
+    "CP_D6_mujoco_flat_file_drawer_linear_slide_sweep": {
+      "title": "MuJoCo 平图柜中空顶抽屉线位移运动学核验（米）：具备 >=6 个铰接关节且 flat_file_top_drawer_motor 从 qpos0=0 平滑向西拉出 >=0.32m 携图无卡滞"
+    },
+    "CP_D6_mujoco_ladder_rail_and_lift_hoist_linear_sweeps": {
+      "title": "MuJoCo 宏行程爬梯横移与跨层升降线位移运动学核验（米）：具备 >=6 个铰接关节且 rolling_ladder_rail_motor 与 intake_lift_tray_motor 各自从 qpos0=0 平滑走完 >=0.85m"
+    },
+    "CP_D6_mujoco_registration_frame_rotational_hinge_sweep": {
+      "title": "MuJoCo 舆图红格对位框角位移铰链运动学核验（弧度）：具备 >=6 个铰接关节且 registration_frame_hinge_motor 从 qpos0=0 平滑下翻 >=1.20 rad 无碰撞死锁"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

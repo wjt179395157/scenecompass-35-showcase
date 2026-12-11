@@ -1,0 +1,1135 @@
+{
+  "task_id": "4d_132_gen_img",
+  "title_en": "Backyard Hose-Kink Pressure Prank: Hydrostatic Cutoff & Nozzle Inspection, Hose-Line Whip-Pan Surge Splash & Hat-Drop Recoil, Getaway Chase, and Multi-Actor Tap Shutoff",
+  "title_zh": "后院踩折软管水压恶作剧：流体静力延迟断水与对脸查枪、沿管高速急摇跟拍水锤喷涌震落草帽、绕树逃跑追逐及多角色顺时针关阀收束（五分镜 · 24秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "多参考图四维生成",
+  "subtype_en": "Multi-Reference Images to 4D",
+  "granularity_label_zh": "关节体块 · 分件纯色",
+  "granularity_label_en": "Articulated Volumetric Blockout · Multi-Part Semantic Solid Color",
+  "specs": {
+    "resolution": "1280 × 720",
+    "fps": "24 fps",
+    "frames": 576,
+    "duration": "24.0 s",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "五张语义参考图与关节体块分件纯色标尺职责解耦：S1_garden_path.png、C1_gardener.png、C2_boy.png、P1_hose_and_nozzle.png、X1_tap.png 锚定封闭后院四向罗盘、孩童及胸比例与多部件配色，inputs/granularity_reference.png 锁定无贴图哑光分件纯色关节体块与无贴图浅青色 MESH 动态水流",
+    "三段式有限流体静力延迟与可变形软管耦合：180° 踩折锁死后延迟 ~0.35–0.50s 塌缩断水（上游紧绷） → 松脚回圆后延迟 ~0.50–0.60s 高压水锤迎面破碎飞溅 → 顺时针旋紧十字阀柄后延迟 ~0.35–0.45s 泄压归零",
+    "五名活跃院落角色与跨尺度道具全耦合联动：主园丁 >=1.15m 踉跄后退震落草帽并在尾声弯腰拾回 + 恶作剧男孩猫腰潜行/踩管/弧线冲刺绕树探头 + 独轮车自转前轮推行载苗与避水落腿驻车 + 院门帮手快跑顺时针关阀 + 绿篱园丁修枝与躲避水弧",
+    "严守南侧 180° 半球的五分镜喜剧视听语言：中全景横移建置 → @121 低机位双景深同框踩管与对脸查枪 → @253 一镜到底沿软管高速横向急摇跟拍（>=2.5m）直击喷脸受惊不切镜 → @349 中全景逃跑追逐与关阀交叉动作 → @457 高位全景摇臂后拉收束"
+  ],
+  "highlights_en": [
+    "Clean Role Decoupling Across 6 Input Images: S1_garden_path.png, C1_gardener.png, C2_boy.png, P1_hose_and_nozzle.png, and X1_tap.png ground spatial compass layout, child-to-adult proportions, and multi-part colors while granularity_reference.png enforces untextured matte articulated volumetric blockout geometry",
+    "Three-Stage Finite Hydrostatic Transport Delays & Continuous Deformable MESH Hose: ~0.35-0.50s delayed trickle-to-zero cutoff after 180-deg shoe kink clamp (taut upstream line) -> ~0.50-0.60s delayed surge eruption upon release with deflected face splash -> ~0.35-0.45s depressurization decay after clockwise tap-handle shutoff",
+    "Five-Actor Living Backyard Coupling: Gardener >=1.15m startled stumble-dodge knocking off detachable sun hat & Phase-5 stooping pickup + boy tiptoe sneak, kink stomp, ~2.4 m/s curved tree sprint & peek-out + rotating-wheel seedling wheelbarrow push & leg-down park + ~2.0 m/s tap-shutoff helper + hedge trimmer spray dodge",
+    "Five-Shot Multi-Camera Comedy Grammar in Strict Garden-South 180-Deg Hemisphere: Medium-wide establishing track -> @121 low two-depth split-focus push-in -> @253 unbroken >=2.5m high-speed lateral hose-line whip-pan from kink release straight to face splash -> @349 cross-action chase & tap shutoff -> @457 elevated backyard crane pullback"
+  ],
+  "media": [
+    {
+      "label_zh": "inputs/S1_garden_path.png（花园环境布局参考：左西侧抬高石砌三色花坛与遮阴大树、中部踏步石弯道、北侧高绿篱围墙与右东侧石砌立柱水栓）",
+      "label_en": "inputs/S1_garden_path.png (Garden Layout Reference: Garden-West Raised Stone Flowerbed & Shade Tree, Stepping-Stone Path, Rear Hedge & Garden-East Standpipe Pillar)",
+      "path": "media/4d_132_gen_img/S1_garden_path.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/C1_gardener.png（主园丁身份与分件配色参考：宽檐草帽、浅米挽袖衬衫、橄榄绿前袋围裙、棕黄手套与深棕长裤工装靴）",
+      "label_en": "inputs/C1_gardener.png (Gardener Identity & Palette Reference: Wide Straw Sun Hat, Pale Rolled-Sleeve Shirt, Olive Bib Apron, Tan Gloves & Brown Work Boots)",
+      "path": "media/4d_132_gen_img/C1_gardener.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/C2_boy.png（恶作剧男孩身份与比例参考：约及园丁胸高、深棕刺猬短发、珊瑚红 T 恤、棕色短裤与白袜灰蓝运动鞋）",
+      "label_en": "inputs/C2_boy.png (Prankster Boy Identity & Scale Reference: Chest-High Child Scale, Spiky Brown Hair, Coral-Red Shirt, Brown Shorts & Slate-Blue Sneakers)",
+      "path": "media/4d_132_gen_img/C2_boy.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/P1_hose_and_nozzle.png（供水软管与喷嘴参考：展开铺设的森林绿圆截面软管与带棱纹螺母套环及圆孔喷口的金黄铜锥形水枪）",
+      "label_en": "inputs/P1_hose_and_nozzle.png (Hose & Nozzle Reference: Forest-Green Cylindrical Garden Hose & Tapered Gold-Brass Spray Nozzle with Open Outlet Bore)",
+      "path": "media/4d_132_gen_img/P1_hose_and_nozzle.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/X1_tap.png（室外水龙头与十字阀柄参考：贴柱八角黄铜法兰、下弯出水口软管接头与顶部可独立顺时针旋转的黄铜十字阀柄）",
+      "label_en": "inputs/X1_tap.png (Standpipe Tap Reference: Octagonal Brass Wall Flange, Downward Spout Hose Coupling & Rotatable Top Brass Cross-Bar Valve Handle)",
+      "path": "media/4d_132_gen_img/X1_tap.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "4D 白模粒度标尺 · inputs/granularity_reference.png（关节体块 · 无贴图哑光分件语义纯色）",
+      "label_en": "4D White-Model Granularity Ruler · inputs/granularity_reference.png (Articulated Volumetric Blockout · Multi-Part Semantic Solid Color)",
+      "path": "media/4d_132_gen_img/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Task: Backyard Hose-Kink Pressure Prank — Hydrostatic Cutoff & Nozzle Inspection, Hose-Line Whip-Pan Surge Splash & Hat-Drop Recoil, Getaway Chase, and Multi-Actor Tap Shutoff\n\nBuild an editable, fully animated 4D scene in **Blender 4.5 LTS** grounded semantically to the five design reference images (`inputs/S1_garden_path.png`, `inputs/C1_gardener.png`, `inputs/C2_boy.png`, `inputs/P1_hose_and_nozzle.png`, and `inputs/X1_tap.png`) while strictly enforcing the **articulated volumetric blockout geometry and untextured matte multi-part semantic solid-color shading** shown in `inputs/granularity_reference.png`. Render a **24.0-second** (`576 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **5-phase, 5-shot multi-camera physical-causality and multi-actor backyard comedy sequence** featuring five active yard actors, a continuous deformable garden hose, delayed hydrostatic cutoff and surge eruption, an unbroken lateral hose-line whip-pan into a hat-dropping face-splash recoil, a curved tree getaway chase, wheelbarrow parking, and a clockwise standpipe tap-valve shutoff.\n\n---\n\n## 1. Role Decoupling of the Six Input References & White-Model Granularity\n\n1. **Five Semantic Identity, Layout & Mechanism References**:\n   - **`inputs/S1_garden_path.png` (Backyard Spatial Layout & Enclosure)**: Governs the enclosed backyard layout, relative proportions, and palette—a curved beige stone-block raised flowerbed (`raised_stone_flowerbed`) planted with coral-pink, golden-yellow, and lavender-purple flower clusters (`flowerbed_bloom_clusters`) in front of a branching brown/green shade tree (`shade_tree_trunk`) on the left; flat beige stepping stones (`stepping_stones`) curving through a dirt-and-lawn path (`garden_lawn_and_path_slab`) down the middle; a continuous tall clipped green perimeter hedge (`rear_garden_hedge`) across the rear boundary with surrounding tree crowns and side enclosure; and a vertical beige stone standpipe post with low base catch-basin (`standpipe_tap_pillar`) set back on the right. Use `inputs/S1_garden_path.png` to infer metric walkable clearances and spatial relationships, not as a locked single camera view.\n   - **`inputs/C1_gardener.png` (`p01_gardener` & Detachable `gardener_sun_hat`)**: Governs the adult gardener's (`~1.75 m` height without hat) proportions and multi-part garment palette: wide-brimmed straw-tan sun hat (`gardener_sun_hat`, modeled as an independent detachable prop), pale cream rolled-sleeve shirt, olive-green bib apron with front pocket, tan garden gloves, dark-brown cuffed trousers, and chunky brown work boots.\n   - **`inputs/C2_boy.png` (`p02_prankster_boy`)**: Governs the mischievous boy's (`~1.28 m` height, roughly chest height to `p01_gardener`) silhouette and multi-part palette: spiky dark-brown hair blockout cap, coral-red short-sleeve T-shirt, medium-brown knee-length shorts, white socks, and slate-blue sneakers with off-white soles.\n   - **`inputs/P1_hose_and_nozzle.png` (`garden_hose_line` & `hose_spray_nozzle`)**: Governs the forest-green cylindrical garden hose profile (`~0.035 m` outer diameter) and the tapered gold/brass spray nozzle (`~0.18 m` length) with ribbed brass coupling collar and open cylindrical outlet bore. Uncoil the product-pose hose into one continuous `~8.5–10.0 m` supply line laid across the garden path.\n   - **`inputs/X1_tap.png` (`standpipe_tap_valve` & `tap_cross_handle`)**: Governs the brass outdoor faucet mounted on `standpipe_tap_pillar`—octagonal wall flange, horizontal valve barrel, downward-curved spout with ribbed brass hose coupling permanently attached to the upstream end of `garden_hose_line`, and a top vertical valve stem fitted with an independently rotatable brass cross-bar handle (`tap_cross_handle`).\n\n2. **Target Geometric & Shading Granularity (`inputs/granularity_reference.png`)**:\n   - Construct all five human actors (`p01_gardener`, `p02_prankster_boy`, `p03_yard_assistant`, `p04_tap_helper`, `p05_hedge_gardener`) and all garden mechanisms/props at the **articulated volumetric blockout · multi-part semantic solid-color** tier of `inputs/granularity_reference.png`: rounded head blocks with simple directional brow/visor bands or hair/hat caps (zero sculpted eyes, mouths, or skin pores; optional simple flat dark-brown moustache block on `p01_gardener`), segmented upper/lower torsos with distinct flat-color garment blocks, articulated upper/lower arm and thigh/shin blocks with clean joint pivots, rectangular block grasping hands (zero individual finger phalanges), and flat-soled shoe/boot blocks.\n   - Assign **untextured matte solid colors** across every object (`zero photographic or UV-projected bitmap textures`, `zero noisy procedural grunge`). Model `water_spray_jet` as clean untextured translucent or light-cyan solid stream and splash-droplet **`MESH`** geometry.\n\n---\n\n## 2. Fixed World-Space Garden Compass, Strict 180° Hemisphere & 21 Decoupled `MESH` Entities\n\n1. **Fixed Four-Way World-Space Garden Compass (Anchored to `inputs/S1_garden_path.png`)**:\n   - **`Garden-North` (Rear Hedge Wall)**: Into the background depth of `inputs/S1_garden_path.png` toward `rear_garden_hedge`.\n   - **`Garden-South` (Foreground Path Entry & Camera Hemisphere)**: Toward the foreground entry of the stepping-stone path and the southern camera hemisphere.\n   - **`Garden-West` (Screen-Left in `inputs/S1_garden_path.png`)**: Toward `raised_stone_flowerbed`, `flowerbed_bloom_clusters`, `shade_tree_trunk`, and `p01_gardener`'s watering station.\n   - **`Garden-East` (Screen-Right in `inputs/S1_garden_path.png`)**: Toward `standpipe_tap_pillar`, `standpipe_tap_valve`, the open rear-east lawn aisle, and the far-east patio/gate entry apron.\n   - **Strict 180-Degree Camera Hemisphere Rule**: Keep all five cameras strictly on the **`Garden-South` (`Garden-Southwest` to `Garden-Southeast`) `180°` hemisphere** looking generally northward (`Garden-Northwest` to `Garden-Northeast`) so **`Garden-West` (`raised_stone_flowerbed` and `p01_gardener`) stays consistently on screen-left** and **`Garden-East` (`standpipe_tap_pillar` and `standpipe_tap_valve`) stays consistently on screen-right** across every cut without flipping spatial left and right.\n\n2. **Complete Cast, Prop & Environment Roster (`21` Decoupled `MESH` Entities)**:\n   - **Five Active Articulated Yard Actors**:\n     1. **`p01_gardener`** + **`gardener_sun_hat`**: Waters `flowerbed_bloom_clusters` along the path edge on `Garden-West`, inspects the dry `hose_spray_nozzle`, recoils `>= 1.1 m` backward/laterally onto the grass when splashed (knocking `gardener_sun_hat` onto `garden_lawn_and_path_slab`), and stoops to recover `gardener_sun_hat` in Phase 5.\n     2. **`p02_prankster_boy`**: Sneaks out from behind `shade_tree_trunk` (`Garden-Northwest`) to mid-hose, folds and clamps `garden_hose_line` into a sharp `180°` kink loop under his slate-blue sneaker, jumps off to unleash the surge, sprints `~2.4 m/s` along a curved getaway arc back behind `shade_tree_trunk`, and peeks out around the trunk in Phase 5.\n     3. **`p03_yard_assistant`** (`~1.72 m` adult in sky-blue polo shirt, khaki work trousers, tan cap, brown boots) + **`garden_wheelbarrow`** (`~1.38 m` single-wheel barrow with open hollow hopper tray, twin rear handles, dual rear support legs, and a `~0.38 m` rotating front wheel) + **`potted_seedling_tray`** (`~0.48 m × 0.34 m` nursery tray with potted green/yellow seedling blocks seated decoupleably inside the hollow barrow tray): Wheels the loaded barrow steadily eastward (`~1.05 m/s`) along the `Garden-North` lawn aisle in front of `rear_garden_hedge`, then steers clear of the runaway spray and parks the barrow on its rear support legs in Phase 4.\n     4. **`p04_tap_helper`** (`~1.66 m` older sibling / yard helper in mustard-yellow T-shirt, navy trousers, dark hair cap, off-white sneakers): **Starts strictly OFF-CAMERA outside `Shot 1`'s camera frustum on Frame `1`** at the far-`Garden-East` patio/gate apron, enters briskly (`~2.0 m/s` jog) in Phase 4 straight to `standpipe_tap_pillar`, and rotates `tap_cross_handle` clockwise to shut off the water supply.\n     5. **`p05_hedge_gardener`** (`~1.70 m` secondary gardener in sage-teal shirt, charcoal work trousers, straw visor cap, dark boots) + **`hedge_shears_tool`** (`~0.52 m` two-handled manual hedge shears): Trims `rear_garden_hedge` between `shade_tree_trunk` and the center-north lawn during Phases 1–2, flinches and sidesteps `~1.5 m` toward `Garden-Northwest` away from the wild Phase 3 spray arc, points out `p02_prankster_boy`'s hiding tree during Phase 4, and chuckles beside the hedge in Phase 5.\n   - **Pressurized Supply Line (`garden_hose_line`, `hose_spray_nozzle`, `water_spray_jet`, `standpipe_tap_pillar`, `standpipe_tap_valve`, `tap_cross_handle`)**:\n     - Every entity—explicitly including deformable `garden_hose_line` and dynamic `water_spray_jet`—must be built as actual **`MESH`** objects (`obj.type == \"MESH\"`, never left as raw `CURVE` objects).\n     - `tap_cross_handle` starts open (`Frames 1–419`) and rotates clockwise around its vertical stem during `Frames 420–444`.\n   - **Dedicated Flat-Top Ground Slab & Garden Landmarks (`garden_lawn_and_path_slab`, `stepping_stones`, `raised_stone_flowerbed`, `flowerbed_bloom_clusters`, `shade_tree_trunk`, `rear_garden_hedge`)**:\n     - Construct **`garden_lawn_and_path_slab`** as a dedicated, strictly flat-topped (`max(v.z) == 0.000 m` across its entire upper surface), subdivided (`>= 400` triangles), finite-thickness (`>= 0.20 m`) ground slab. Keep `stepping_stones` (`Z = 0.000..0.010 m` low-relief flush pavers), `raised_stone_flowerbed` (`~0.35 m` stone curbing), `flowerbed_bloom_clusters`, `shade_tree_trunk`, `rear_garden_hedge` (`~2.0 m` perimeter enclosure), and `standpipe_tap_pillar` (`~1.18 m` stone post) strictly decoupled—never merged into `garden_lawn_and_path_slab`.\n\n---\n\n## 3. Five-Phase Narrative & Five-Shot Multi-Camera Choreography (`24.0 s` / `576 Frames` @ `24 fps`)\n\n1. **Phase 1 · Shot 1 (`0.00 s – 5.00 s`, `Frames 1 – 120`) — `shot_1_garden_establishing_track` (Medium-Wide Garden Path Establishing Lateral-Forward Tracking Shot)**:\n   - **Camera (`Shot 1`)**: Medium-wide eye/chest-level tracking camera (`~1.40 m` height, `3D camera travel >= 1.6 m`) on the `Garden-South` / `Garden-Southeast` side gliding smoothly along the path to establish `p01_gardener` (head-to-toe with `gardener_sun_hat`), `raised_stone_flowerbed` on screen-left, `standpipe_tap_pillar` + `standpipe_tap_valve` on screen-right, and the continuous green `garden_hose_line` linking tap to `hose_spray_nozzle`. Keep `p04_tap_helper` strictly outside `Shot 1`'s frustum on Frame `1`.\n   - **Action**: `p01_gardener` sweeps `hose_spray_nozzle` steadily across `flowerbed_bloom_clusters`; `water_spray_jet` forms a gravity-curved parabolic stream (`~1.8 m` arc) that causes struck flower heads to yield gently and leaves darker flat-color wet marks on the blooms and stone rim. From behind `shade_tree_trunk` (`Garden-Northwest`), `p02_prankster_boy` sneaks out in a crouched tiptoe walk (`~0.85–0.95 m/s`, `>= 3.0 m` curved path) toward a firm, flat mid-garden segment of `garden_hose_line`, checking that `p01_gardener` is facing the flowerbed. In the background, `p03_yard_assistant` pushes `garden_wheelbarrow` (carrying `potted_seedling_tray`, front wheel rotating proportionally to travel) eastward at `~1.05 m/s` along the rear lawn aisle while `p05_hedge_gardener` clips `rear_garden_hedge` with `hedge_shears_tool`.\n\n2. **Phase 2 · Shot 2 (`5.00 s – 10.50 s`, `Frames 121 – 252`) — `shot_2_low_split_depth_kink_and_cutoff` (Low Two-Depth Split-Focus Oblique Push-In Along the Stepping-Stone Hose Line)**:\n   - **Camera (`Shot 2`)**: Hard match-on-action cut at `Frame 121` (`5.00 s`) to a low oblique two-depth camera (`~0.50–0.65 m` height, `3D camera travel >= 0.9 m` gradual oblique push-in) on the `Garden-South` side of the hose line, staging `p02_prankster_boy` and the mid-path hose prominently in the lower-right foreground while keeping `p01_gardener` (full head/hat silhouette), `hose_spray_nozzle`, `water_spray_jet`, and `flowerbed_bloom_clusters` unobstructed in the upper-left midground.\n   - **180° Hose Kink & Finite Hydrostatic Cutoff Delay**: Across `Frames 125–148`, `p02_prankster_boy` crouches, folds `garden_hose_line` with both hands into a **sharp `180°` kink loop**, and plants his slate-blue sneaker onto the folded kink against the firm path surface at **`~Frame 148` (`6.17 s`)**, holding body weight on the seal through `Frame 257` while the upstream hose segment back to `standpipe_tap_valve` stays taut. Strictly obeying **hydrostatic transport delay (`~0.35–0.50 s` / `~8–12 frames` AFTER kink closure—never before or instantaneously)**, `water_spray_jet` collapses across `Frames 156–172` from full arc to a brief drooping trickle (as previously emitted water finishes falling) and **complete zero-flow nozzle cutoff (`Frames 173–270`)**.\n   - **Inward Nozzle Inspection**: `p01_gardener`'s hand sweeps partway further before registering the dry nozzle, pauses, shakes `hose_spray_nozzle` lightly, and across **`Frames 200–252`** lowers and tilts `hose_spray_nozzle` **pointing directly back toward his own upper chest and face** (`~0.30–0.38 m` standoff, clear of `gardener_sun_hat`'s brim) to peer straight into the dry outlet bore. In the background (`~Frame 235`), `p03_yard_assistant` completes a `>= 4.8 m` rear-aisle barrow push and slows to a brief pause.\n\n3. **Phase 3 · Shot 3 (`10.50 s – 14.50 s`, `Frames 253 – 348`) — `shot_3_hose_surge_whip_pan_and_recoil` (High-Speed Lateral Hose-Line Whip-Pan / Tracking Dolly from Kink Release Straight to Face Splash & Hat-Drop Stumble-Dodge)**:\n   - **Camera (`Shot 3`)**: Hard cut at `Frame 253` (`10.50 s`) onto `p02_prankster_boy`'s clamped `180°` hose kink on the `Garden-South` side. The instant `p02_prankster_boy` releases the kink at **`Frame 258` (`10.75 s`)**, the camera executes an **unbroken high-speed lateral whip-pan and fast tracking dolly (`3D camera travel >= 2.5 m` from `Garden-East` toward `Garden-West`)** racing directly along `garden_hose_line` to follow the pressure surge into `hose_spray_nozzle` and `p01_gardener`'s peering face, then holding smoothly on `p01_gardener`'s full recoil (`Frames 271–348`)—**do NOT cut between kink release (`Frame 258`) and face splash (`~Frame 272`)**!\n   - **Surge Eruption, `>= 1.1 m` Stumble-Dodge & Knocked-Off Hat**: At `Frame 258`, `p02_prankster_boy` grins, hops his blue sneaker off `garden_hose_line`, and releases the fold so the hose springs back to a smooth round cross-section. Following a **`~0.50–0.60 s` (`~12–14 frame`) surge-propagation delay**, `water_spray_jet` **erupts back at full pressure (`~Frame 272`, `11.33 s`) straight into `p01_gardener`'s face and upper chest**, breaking into deflected splash droplets and leaving a persistent darker wet mark on his face/shirt! Startled, `p01_gardener` snaps backward and executes a rapid **`>= 1.15 m` backward-and-lateral stumble-dodge** off the stepping stone onto the lawn (`staying clear of raised_stone_flowerbed`): **`gardener_sun_hat` dislodges from his head** and tumbles under Earth gravity (`g = 9.81 m/s²`) onto `garden_lawn_and_path_slab` (`landing ~Frame 303` and remaining world-locked on the grass), while `hose_spray_nozzle` whips upward (`>= 1.5 m` 3D nozzle arc) spraying a wild stream across the central path (`causing p05_hedge_gardener to flinch and sidestep ~1.5 m toward Garden-Northwest`) before `p01_gardener` aims the nozzle down toward the path and wipes his face with his free gloved hand.\n\n4. **Phase 4 · Shot 4 (`14.50 s – 19.00 s`, `Frames 349 – 456`) — `shot_4_getaway_chase_and_tap_shutoff` (Dynamic Medium-Wide Cross-Action Shot: Curved Tree Getaway Sprint, Wheelbarrow Spray-Clear Park & Clockwise Tap Shutoff)**:\n   - **Camera (`Shot 4`)**: Hard match-on-action cut at `Frame 349` (`14.50 s`) to a dynamic medium-wide cross-action tracking camera (`~1.45 m` height, `3D camera travel >= 1.8 m`) on the `Garden-South` hemisphere framing `shade_tree_trunk` on screen-left, `p01_gardener` and the grounded `gardener_sun_hat` in center-left, and `standpipe_tap_pillar` + `garden_wheelbarrow` on screen-right.\n   - **Concurrent Cross-Action**:\n     - **`p02_prankster_boy` Getaway Sprint**: Bolts laughing from mid-path along a **curved `>= 7.2 m` getaway sprint (`~2.3–2.5 m/s` over `Frames 349–445`)** across the open lawn (clearing `p01_gardener`, `raised_stone_flowerbed`, and `p05_hedge_gardener`) to duck behind `shade_tree_trunk`.\n     - **`p03_yard_assistant` Spray-Avoidance Park**: Wheels `garden_wheelbarrow` `>= 1.4 m` farther `Garden-East` out of spray range and lowers its twin rear rest legs solidly onto `garden_lawn_and_path_slab` (`potted_seedling_tray` remaining seated inside).\n     - **`p04_tap_helper` Brisk Entry & Clockwise Valve Shutoff**: Jogs briskly (`~2.0 m/s`, `>= 5.0 m` travel over `Frames 349–418`) from the `Garden-East` gate apron straight to `standpipe_tap_pillar`, grips **`tap_cross_handle`**, and **rotates `tap_cross_handle` clockwise (`>= 180°` rotary closure across `Frames 420–444`)**. Following a `~0.35–0.45 s` line-depressurization delay, `water_spray_jet` decays cleanly to **zero flow by `~Frame 452`** as `p05_hedge_gardener` points toward `shade_tree_trunk`.\n\n5. **Phase 5 · Shot 5 (`19.00 s – 24.00 s`, `Frames 457 – 576`) — `shot_5_elevated_backyard_aftermath_pullback` (Elevated Backyard Master Crane Pullback: Hat Recovery, Tree Peek-Out & Complete Persistent World State)**:\n   - **Camera (`Shot 5`)**: Hard match-on-action cut at `Frame 457` (`19.00 s`) to an elevated panoramic crane pullback (`rising to ~3.0–3.2 m` height on the `Garden-South` hemisphere, `3D camera travel >= 2.0 m`) framing all five actors and the complete enclosed backyard.\n   - **Aftermath & Persistent World State**: With the tap shut off and `hose_spray_nozzle` dry, `p01_gardener` walks a step over to the fallen `gardener_sun_hat`, bends his knees/hips smoothly (`Frames 480–505`) to **pick up `gardener_sun_hat` from the grass**, shakes droplets off the brim, and gestures in mock scolding toward `shade_tree_trunk`. Behind `shade_tree_trunk`, **`p02_prankster_boy` leans out in a mischievous lateral peek** (`Frames 485–576`, zero trunk clipping), `p04_tap_helper` waves reassurance beside `standpipe_tap_pillar`, `p03_yard_assistant` steadies `potted_seedling_tray` in the parked `garden_wheelbarrow`, `p05_hedge_gardener` lowers `hedge_shears_tool` beside `rear_garden_hedge`, and the unkinked `garden_hose_line`, closed `tap_cross_handle`, dry nozzle, and darker wet surface marks persist consistently through `Frame 576`.\n\n---\n\n## 4. Physical Continuity & Deliverable Summary\n\n- **Hose Constraints, Deflected Splash & Non-Skating Gait**: Keep `garden_hose_line` permanently coupled to `standpipe_tap_valve` and `hose_spray_nozzle` with realistic slack propagation (never stretching unphysically or resetting at cuts); deflect `water_spray_jet` upon hitting `p01_gardener`'s face rather than passing through the head mesh; lock planted stance feet on the flat `Z = 0.000 m` `garden_lawn_and_path_slab` without horizontal skating; and maintain zero volumetric mesh interpenetration across actors, `raised_stone_flowerbed`, `shade_tree_trunk`, `standpipe_tap_pillar`, and `garden_wheelbarrow`.\n- **Deliverables**: Submit `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`), and `submission/scene_manifest.json` adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md) and [PROTOCOL.md](PROTOCOL.md).\n",
+  "prompt_md_zh": "# 任务：后院踩折软管水压恶作剧 —— 流体静力延迟断水与对脸查枪、沿管高速急摇跟拍水锤喷涌震落草帽、绕树逃跑追逐及多角色顺时针关阀收束\n\n请在 **Blender 4.5 LTS** 中构建一个可编辑的完整 4D 动画场景：在语义身份、空间布局与配色上严格锚定五张设计参考图（`inputs/S1_garden_path.png`、`inputs/C1_gardener.png`、`inputs/C2_boy.png`、`inputs/P1_hose_and_nozzle.png` 与 `inputs/X1_tap.png`），同时在几何与材质粒度上严格执行 `inputs/granularity_reference.png` 所示的**关节体块代理几何与无贴图哑光分件语义纯色**白模规范。请渲染输出一段 **24.0 秒**（`24 fps` 下精确 `576 帧`，分辨率 `1280 × 720`，H.264 `.mp4`，无音频）的**五阶段、五分镜多机位物理因果与多角色后院喜剧序列**，完整呈现 5 名活跃院落角色、连续可变形花园软管、具真实流体延迟的踩折断水与松脚喷涌、沿软管一镜到底横向高速急摇跟拍迎面喷水震落草帽、绕树冲刺逃跑、独轮手推车避水驻车以及立柱水栓顺时针旋阀断水全过程。\n\n---\n\n## 1. 六张输入参考图的职责解耦与白模粒度规范\n\n1. **五张语义身份、空间布局与机构参考图**：\n   - **`inputs/S1_garden_path.png`（后院空间布局与三维围合）**：决定封闭后院的总体方位、相对尺度与色彩层次——左侧为分叉棕干绿冠遮阴大树（`shade_tree_trunk`）前方的弧形米色石块围边抬高花坛（`raised_stone_flowerbed`），坛内栽种珊瑚粉、金黄与淡紫三组低多边形花丛（`flowerbed_bloom_clusters`）；中部为蜿蜒穿过泥土草坪基底（`garden_lawn_and_path_slab`）的扁平米色踏步石步道（`stepping_stones`）；后方横贯连续高大修剪绿篱围墙（`rear_garden_hedge`）及院外树冠与侧翼围合；右侧靠后草坪边竖立带底部接水石槽的米色石砌立柱水栓（`standpipe_tap_pillar`）。请据此推断真实可行走宽度与避障净空，而非将其当作锁死机位背景图。\n   - **`inputs/C1_gardener.png`（主园丁 `p01_gardener` 与可脱落草帽 `gardener_sun_hat`）**：决定成年园丁（不含帽身高约 `1.75 m`）的体块比例与分件配色：宽檐草黄色遮阳草帽（`gardener_sun_hat`，须作为独立可脱落道具建模）、浅米色挽袖衬衫、带前袋的橄榄绿背带围裙、棕黄色园艺手套、深棕色挽边长裤与厚底棕色工装靴。\n   - **`inputs/C2_boy.png`（恶作剧男孩 `p02_prankster_boy`）**：决定调皮男孩（身高约 `1.28 m`，约及 `p01_gardener` 胸口高度）的剪影与分件配色：深棕刺猬短发体块帽、珊瑚红短袖 T 恤、中棕色及膝短裤、白短袜与浅底灰蓝色运动鞋。\n   - **`inputs/P1_hose_and_nozzle.png`（花园软管 `garden_hose_line` 与水枪喷嘴 `hose_spray_nozzle`）**：决定森林绿圆柱软管截面（外径约 `0.035 m`）与带棱纹黄铜连接螺母套环及圆孔出水口的金黄铜锥形水枪喷嘴（长约 `0.18 m`）。参考图中的盘管仅为商品展示姿态，请将其展开为一条铺设在花园步道上的连续 `~8.5–10.0 m` 供水软管。\n   - **`inputs/X1_tap.png`（固定水龙头阀体 `standpipe_tap_valve` 与十字阀柄 `tap_cross_handle`）**：决定安装在 `standpipe_tap_pillar` 侧面的黄铜室外水龙头结构——八角贴墙法兰、水平阀体、下弯出水口及与 `garden_hose_line` 上游端永久连接固定的棱纹黄铜软管接头，顶部阀杆上方安装可独立绕竖轴旋转的黄铜十字阀柄（`tap_cross_handle`）。\n\n2. **目标几何与着色粒度（`inputs/granularity_reference.png`）**：\n   - 全部 5 名人物角色（`p01_gardener`、`p02_prankster_boy`、`p03_yard_assistant`、`p04_tap_helper`、`p05_hedge_gardener`）及所有园艺机构/道具必须严格匹配 `inputs/granularity_reference.png` 的**关节体块 · 分件语义纯色**白模层级：圆润体块头配简洁朝向眉带/帽发块（零五官眼口或皮肤孔隙雕刻；`p01_gardener` 可配简洁纯色深棕八字胡体块）、分件纯色上下躯干与衣着/围裙块、带清晰关节枢轴的两段式上下臂与大小腿体块、矩形抓握手掌块（零独立五指指节）以及平底鞋靴块。\n   - 全场景统一采用**无贴图哑光分件纯色着色**（`零照片/位图 UV 贴图`、`零噪波脏迹纹理`）；`water_spray_jet` 须采用干净的无贴图半透明或浅青色实体水柱与飞溅水滴 **`MESH` 网格**几何表达。\n\n---\n\n## 2. 固定世界空间花园罗盘、严格 180° 南侧半球与 21 项解耦 `MESH` 实体\n\n1. **固定四向世界空间花园罗盘（锚定 `inputs/S1_garden_path.png`）**：\n   - **`Garden-North`（北 / 后方绿篱围墙方向）**：朝向 `inputs/S1_garden_path.png` 纵深背景的 `rear_garden_hedge`。\n   - **`Garden-South`（南 / 前景步道入口与摄影机半球方向）**：朝向踏步石步道前景端与南侧机位半球。\n   - **`Garden-West`（西 / `inputs/S1_garden_path.png` 画面左侧）**：朝向 `raised_stone_flowerbed`、`flowerbed_bloom_clusters`、`shade_tree_trunk` 与 `p01_gardener` 浇水站位一侧。\n   - **`Garden-East`（东 / `inputs/S1_garden_path.png` 画面右侧）**：朝向 `standpipe_tap_pillar`、`standpipe_tap_valve`、右后方开阔草坪通道及远东侧院门/露台入口坪一侧。\n   - **严格 180° 摄影机半球规则**：全部 5 台相机必须严格保持在 **`Garden-South`（西南至东南）`180°` 南侧半球**内总体朝北（西北至东北）拍摄，使 **`Garden-West`（花坛与 `p01_gardener`）在全片所有切镜中始终位于画面左侧**，**`Garden-East`（立柱水栓与 `standpipe_tap_valve`）始终位于画面右侧**，严禁越轴导致左右空间翻转。\n\n2. **完整角色、机构道具与院落地标清单（`21` 个独立解耦 `MESH` 实体）**：\n   - **五名活跃关节体块院落角色**：\n     1. **`p01_gardener`** + **`gardener_sun_hat`**：站在 `Garden-West` 花坛步道侧浇灌花丛，断水后对脸查验干喷嘴，被恢复喷涌的水柱迎面击中后向后侧方草坪急退踉跄闪避 `>= 1.1 m`（将 `gardener_sun_hat` 震落至 `garden_lawn_and_path_slab`），并在阶段五弯腰拾回草帽。\n     2. **`p02_prankster_boy`**：从 `Garden-Northwest` 的 `shade_tree_trunk` 树后猫腰潜行至软管中段，双手将 `garden_hose_line` 弯折成 `180°` 急折环并用灰蓝运动鞋死死踩住，随后松脚跳开释放高压水锤，沿弧线以 `~2.4 m/s` 冲刺绕回 `shade_tree_trunk` 后躲藏，并在阶段五从树干旁探头张望。\n     3. **`p03_yard_assistant`**（身高约 `1.72 m`，天蓝 Polo 衫、卡其工装裤、浅棕帽与棕靴）+ **`garden_wheelbarrow`**（长约 `1.38 m` 中空料斗独轮手推车，带双后握把、双后支撑腿与直径约 `0.38 m` 可独立滚动前轮）+ **`potted_seedling_tray`**（约 `0.48 m × 0.34 m` 独立解耦放置在独轮车中空槽内的育苗托盘与绿/黄盆栽幼苗块）：阶段一至二沿 `rear_garden_hedge` 前方的北侧草坪通道以 `~1.05 m/s` 向东平稳推车（前轮随行进距离真实自转），阶段四推离失控水雾区并落腿稳固驻车。\n     4. **`p04_tap_helper`**（身高约 `1.66 m` 的兄姐/院落帮手，姜黄 T 恤、藏青长裤、深色发块与白运动鞋）：**在第 `1` 帧严格位于 `Shot 1` 摄影机视锥之外（远东侧 `Garden-East` 院门入口坪）**，于阶段四以 `~2.0 m/s` 快跑进入画面直抵 `standpipe_tap_pillar`，顺时针旋紧 `tap_cross_handle` 切断水源。\n     5. **`p05_hedge_gardener`**（身高约 `1.70 m` 的绿篱修剪园丁，鼠尾草青工作衫、深灰工装裤、草编遮阳帽檐与深色靴）+ **`hedge_shears_tool`**（长约 `0.52 m` 双柄手动绿篱剪）：阶段一至二在 `shade_tree_trunk` 与北侧草坪之间的 `rear_garden_hedge` 前开合绿篱剪修枝，阶段三在喷嘴失控向上挥洒水弧时受惊向 `Garden-Northwest` 侧移闪避约 `1.5 m`，阶段四抬剪指向躲入树后的恶作剧男孩，阶段五在绿篱旁忍俊不禁。\n   - **带压供水管路（`garden_hose_line`、`hose_spray_nozzle`、`water_spray_jet`、`standpipe_tap_pillar`、`standpipe_tap_valve`、`tap_cross_handle`）**：\n     - 每一项绑定实体——特别是可变形软管 `garden_hose_line` 与动态喷射水流 `water_spray_jet`——必须构建为真实的 **`MESH` 网格对象**（`obj.type == \"MESH\"`，严禁保留为纯 `CURVE` 曲线对象）。\n     - `tap_cross_handle` 在 `Frames 1–419` 保持开启状态，并在 `Frames 420–444` 期间由 `p04_tap_helper` 绕竖直阀杆顺时针旋转关闭。\n   - **专用平顶地面基底板与花园地标（`garden_lawn_and_path_slab`、`stepping_stones`、`raised_stone_flowerbed`、`flowerbed_bloom_clusters`、`shade_tree_trunk`、`rear_garden_hedge`）**：\n     - 将 **`garden_lawn_and_path_slab`** 构建为上表面各处严格平坦（`max(v.z) == 0.000 m`）、充分细分（`>= 400` 个三角面）且厚度 `>= 0.20 m` 的专用地面基底板；保持 `stepping_stones`（`Z = 0.000..0.010 m` 薄平踏步石）、`raised_stone_flowerbed`（高约 `0.35 m` 石块花坛）、`flowerbed_bloom_clusters`、`shade_tree_trunk`、`rear_garden_hedge`（高约 `2.0 m` 封闭绿篱）与 `standpipe_tap_pillar`（高约 `1.18 m` 石柱）严格独立解耦，严禁合并进 `garden_lawn_and_path_slab`。\n\n---\n\n## 3. 五阶段叙事与五分镜多机位运镜时间轴（`24.0 s` / `576 帧` @ `24 fps`）\n\n1. **阶段一 · 分镜 1（`0.00 s – 5.00 s`，`Frames 1 – 120`）— `shot_1_garden_establishing_track`（中全景花园步道建置横移前推跟拍）**：\n   - **机位（`Shot 1`）**：位于 `Garden-South` / `Garden-Southeast` 侧的眼胸高度中全景跟拍机位（高约 `1.40 m`，`三维相机位移 >= 1.6 m`），沿步道平稳横移微推，清晰交代画面左侧全身入画的 `p01_gardener`（头戴 `gardener_sun_hat`）与 `raised_stone_flowerbed`、画面右侧的 `standpipe_tap_pillar` + `standpipe_tap_valve` 以及横跨踏步石连接两端的绿色 `garden_hose_line`。第 `1` 帧 `p04_tap_helper` 严格位于 `Shot 1` 视锥之外。\n   - **动作**：`p01_gardener` 手持 `hose_spray_nozzle` 在 `flowerbed_bloom_clusters` 间平稳扫掠浇水；`water_spray_jet` 呈受重力弯曲的抛物线水弧（射程约 `1.8 m`），被击中的花头柔和俯仰回弹并在花丛与花坛石沿留下深色纯色湿迹。`p02_prankster_boy` 从左后方 `shade_tree_trunk` 树后猫腰踮脚潜行而出（速度 `~0.85–0.95 m/s`，弧线行进 `>= 3.0 m`），一边偷瞄背对自己的园丁一边逼近花园中段平实步道上的 `garden_hose_line`。背景北侧草坪通道上，`p03_yard_assistant` 以 `~1.05 m/s` 向东推行装有 `potted_seedling_tray` 的 `garden_wheelbarrow`（前轮真实滚动），`p05_hedge_gardener` 双手开合 `hedge_shears_tool` 修剪 `rear_garden_hedge`。\n\n2. **阶段二 · 分镜 2（`5.00 s – 10.50 s`，`Frames 121 – 252`）— `shot_2_low_split_depth_kink_and_cutoff`（沿踏步石软管线低机位双景深斜向缓推镜头）**：\n   - **机位（`Shot 2`）**：第 `121` 帧（`5.00 s`）顺动作硬切至软管南侧的**低机位双景深斜向机位**（高约 `0.50–0.65 m`，`三维相机斜向缓推位移 >= 0.9 m`），将右下近景 `p02_prankster_boy` 的双手、灰蓝运动鞋与被折压的中段软管突出呈现，同时在左上中景完整无遮挡保留 `p01_gardener`（含完整草帽轮廓）、`hose_spray_nozzle`、`water_spray_jet` 与花坛花丛。\n   - **180° 踩折锁死与有限流体静力断水延迟**：在 `Frames 125–148`，`p02_prankster_boy` 俯身用双手将 `garden_hose_line` **对折成尖锐的 `180°` 折弯环**，并在约 **`Frame 148`（`6.17 s`）** 将灰蓝运动鞋稳稳踩压在折弯环上贴紧步道实地（持续施重夹死至 `Frame 257`），使 `standpipe_tap_valve` 至折弯点之间的上游软管保持紧绷充压状态。严格遵循**流体管道压降与飞行延迟（在夹死折弯后延迟约 `0.35–0.50 s` / `8–12 帧`——严禁提前或瞬时消失）**，`water_spray_jet` 在 `Frames 156–172` 由饱满抛物线迅速缩短下垂为残余细流（已飞出喷嘴的空中水滴继续落向花坛边），并于约 **`Frame 172`** 彻底归零断水（`Frames 173–270` 零出流）。\n   - **疑惑对脸查验干喷嘴**：`p01_gardener` 手臂继续横扫半程后才察觉断水停手，轻晃一下喷嘴，随后在 **`Frames 200–252`** 将 `hose_spray_nozzle` 收回胸前并翻转手腕，**令黄铜喷嘴圆孔直接朝向自己的前胸与面部**（间距约 `0.30–0.38 m`，不被帽檐或手掌遮挡视线），微微前倾低头往干涸的喷孔内打量；背景中 `p03_yard_assistant` 在约 `Frame 235` 完成 `>= 4.8 m` 推车行进并缓步微停。\n\n3. **阶段三 · 分镜 3（`10.50 s – 14.50 s`，`Frames 253 – 348`）— `shot_3_hose_surge_whip_pan_and_recoil`（沿软管高速横向急摇跟拍水锤涌流直击园丁面部与震落草帽踉跄闪避）**：\n   - **机位（`Shot 3`）**：第 `253` 帧（`10.50 s`）硬切至南侧对准 `p02_prankster_boy` 脚下 `180°` 折弯软管的近中景。当 `p02_prankster_boy` 在 **`Frame 258`（`10.75 s`）** 跳开松脚的瞬间，摄影机立即执行**一镜到底的高速横向急摇 + 快速横移轨道跟拍（`三维相机由东向西横向位移 >= 2.5 m`）**，紧贴展开的绿色 `garden_hose_line` 追随水锤压力波一路疾驰至 `hose_spray_nozzle` 与 `p01_gardener` 面部，并平稳停稳框住园丁完整后仰闪避过程（`Frames 271–348`）——**松脚释放（`Frame 258`）与迎面喷溅（`~Frame 272`）之间严禁切镜**！\n   - **延迟水锤喷涌、`>= 1.1 m` 踉跄后退闪避与草帽震落**：`Frame 258` `p02_prankster_boy` 坏笑抬脚跳离软管，折弯处弹性回圆；经 **`~0.50–0.60 s`（`12–14 帧`）压力波传播延迟**后，`water_spray_jet` 在约 **`Frame 272`（`11.33 s`）全压暴发直喷 `p01_gardener` 面部与上胸**，撞击面部后破碎偏转为飞溅水滴并在脸部/前襟留下持久深色湿迹（严禁水柱无阻挡直接穿头而过）！`p01_gardener` 猛然受惊仰头，向后及侧方草坪急退踉跄闪避 **`>= 1.15 m`**（迈离踏步石但不碰撞 `raised_stone_flowerbed`）：头顶 **`gardener_sun_hat` 在急仰震动中脱落**，沿真实地球重力（`g = 9.81 m/s²`）翻落草坪（约 `Frame 303` 平贴落定于 `garden_lawn_and_path_slab` 并跨切镜持久保持）；同时右手 `hose_spray_nozzle` 失控向上挥起（喷嘴三维挥动轨迹 `>= 1.5 m`），朝步道中央甩出一道高仰水弧（令后方绿篱旁的 `p05_hedge_gardener` 受惊向西北侧移约 `1.5 m` 躲避），随后 `p01_gardener` 站稳脚跟将仍在喷水的喷嘴压低朝向空步道并用空闲左手抹脸。\n\n4. **阶段四 · 分镜 4（`14.50 s – 19.00 s`，`Frames 349 – 456`）— `shot_4_getaway_chase_and_tap_shutoff`（动态中全景交叉动作跟拍：弧线绕树冲刺逃跑、独轮车避水驻车与快跑顺时针关阀）**：\n   - **机位（`Shot 4`）**：第 `349` 帧（`14.50 s`）顺动作硬切至南侧半球动态中全景交叉动作跟拍机位（高约 `1.45 m`，`三维相机跟移位移 >= 1.8 m`），同框纳左景 `shade_tree_trunk`、中左景 `p01_gardener` 与草地上的 `gardener_sun_hat`，以及右景 `standpipe_tap_pillar` 与 `garden_wheelbarrow`。\n   - **三线并发交叉动作**：\n     - **`p02_prankster_boy` 弧线冲刺逃跑**：大笑摆臂从步道中段起跑，以 **`~2.3–2.5 m/s` 沿 `>= 7.2 m` 弧线逃跑路径**（`Frames 349–445`，全程避开 `p01_gardener`、`raised_stone_flowerbed` 与 `p05_hedge_gardener`）绕至 `shade_tree_trunk` 树干后方藏身。\n     - **`p03_yard_assistant` 避水落腿驻车**：将 `garden_wheelbarrow` 向东再推离水雾区 `>= 1.4 m`，平稳放下双后支撑腿落座于 `garden_lawn_and_path_slab`（`potted_seedling_tray` 稳留槽内）。\n     - **`p04_tap_helper` 快跑入场与顺时针旋阀断水**：从东侧院门入口坪以 **`~2.0 m/s` 快跑切入（`Frames 349–418` 行进 `>= 5.0 m`）**直抵 `standpipe_tap_pillar` 站定，伸手握住 **`tap_cross_handle`** 并**顺时针旋转阀柄（`Frames 420–444` 绕竖直阀杆旋紧 `>= 180°`）**；经约 `0.35–0.45 s` 管内泄压延迟后，喷嘴处 `water_spray_jet` 于约 **`Frame 452` 平顺衰减归零**，同时 `p05_hedge_gardener` 抬手指向 `shade_tree_trunk` 示意肇事者藏身处。\n\n5. **阶段五 · 分镜 5（`19.00 s – 24.00 s`，`Frames 457 – 576`）— `shot_5_elevated_backyard_aftermath_pullback`（高位后院全景摇臂后拉：弯腰拾帽、树后探头与持久世界状态收束）**：\n   - **机位（`Shot 5`）**：第 `457` 帧（`19.00 s`）顺动作硬切至南侧半球**高位全景摇臂后拉机位**（爬升至约 `3.0–3.2 m` 高度，`三维相机后拉爬升位移 >= 2.0 m`），将全部 5 名角色与封闭后院全貌尽收眼底。\n   - **拾帽喜剧尾声与持久世界状态核验**：水源彻底关闭后，`p01_gardener` 迈步走到草坪上的 `gardener_sun_hat` 旁，屈膝俯身（`Frames 480–505`）用空闲左手**拾起 `gardener_sun_hat`**，轻抖帽檐水滴并朝大树方向佯装挥手嗔怪；`shade_tree_trunk` 后方的 **`p02_prankster_boy` 侧身探出半个脑袋俏皮张望**（`Frames 485–576`，零树干穿模）；`p04_tap_helper` 在 `standpipe_tap_pillar` 旁挥手示意阀门已关妥，`p03_yard_assistant` 在停稳的 `garden_wheelbarrow` 旁整理 `potted_seedling_tray`，`p05_hedge_gardener` 垂下绿篱剪微笑旁观；步道上展开平铺的无折弯 `garden_hose_line`、旋紧关闭的 `tap_cross_handle`、干涸喷嘴、停妥独轮车及花坛/步道/园丁前襟的深色湿迹一致保持至第 `576` 帧。\n\n---\n\n## 4. 物理连续性与提交物汇总\n\n- **软管耦合、撞击偏转飞溅与防滑步态**：保持 `garden_hose_line` 两端全程连接在 `standpipe_tap_valve` 与 `hose_spray_nozzle` 上并呈现真实松紧传导（严禁异常拉伸或跨切镜重置软管路径）；恢复喷涌的 `water_spray_jet` 击中园丁面部时必须发生飞溅偏转而不得穿透头块；支撑脚在平坦 `Z = 0.000 m` 的 `garden_lawn_and_path_slab` 上必须锁死无滑步；全部角色与 `raised_stone_flowerbed`、`shade_tree_trunk`、`standpipe_tap_pillar`、`garden_wheelbarrow` 之间保持零体积穿模。\n- **提交物**：请按 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)（及 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)）与 [PROTOCOL.zh.md](PROTOCOL.zh.md) 规范提交 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`、`24 fps`、`576 帧`、`24.0 s`）以及 `submission/scene_manifest.json`。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric, off-camera boundary, surface-contact, sustained-grip, split non-penetration, multi-actor displacement, planted-foot anti-skating, and 5-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `576`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"p01_gardener\": { \"object_names\": [\"<mesh_or_armature_of_gardener_p01_excluding_hat_and_nozzle>\"] },\n    \"gardener_sun_hat\": { \"object_names\": [\"<wide_brimmed_straw_tan_sun_hat_mesh_objects>\"] },\n    \"p02_prankster_boy\": { \"object_names\": [\"<mesh_or_armature_of_red_shirt_blue_sneaker_prankster_boy_p02>\"] },\n    \"p03_yard_assistant\": { \"object_names\": [\"<mesh_or_armature_of_sky_blue_shirt_wheelbarrow_assistant_p03>\"] },\n    \"p04_tap_helper\": { \"object_names\": [\"<mesh_or_armature_of_mustard_shirt_tap_shutoff_helper_p04>\"] },\n    \"p05_hedge_gardener\": { \"object_names\": [\"<mesh_or_armature_of_sage_teal_shirt_rear_hedge_gardener_p05>\"] },\n    \"hedge_shears_tool\": { \"object_names\": [\"<two_handled_manual_garden_hedge_shears_mesh_objects>\"] },\n    \"garden_hose_line\": { \"object_names\": [\"<continuous_deformable_green_garden_hose_mesh_objects>\"] },\n    \"hose_spray_nozzle\": { \"object_names\": [\"<gold_brass_tapered_spray_nozzle_and_collar_mesh_objects>\"] },\n    \"water_spray_jet\": { \"object_names\": [\"<dynamic_untextured_light_cyan_water_stream_and_splash_mesh_objects>\"] },\n    \"standpipe_tap_pillar\": { \"object_names\": [\"<beige_stone_vertical_standpipe_post_and_base_basin_mesh_objects>\"] },\n    \"standpipe_tap_valve\": { \"object_names\": [\"<fixed_brass_faucet_flange_body_spout_and_hose_coupling_mesh_objects>\"] },\n    \"tap_cross_handle\": { \"object_names\": [\"<rotatable_brass_top_cross_bar_valve_handle_mesh_objects>\"] },\n    \"garden_wheelbarrow\": { \"object_names\": [\"<hollow_tray_frame_legs_handles_and_rotating_front_wheel_mesh_objects>\"] },\n    \"potted_seedling_tray\": { \"object_names\": [\"<nursery_crate_and_potted_seedling_mesh_objects_inside_wheelbarrow>\"] },\n    \"raised_stone_flowerbed\": { \"object_names\": [\"<curved_stone_block_curbing_and_soil_bed_mesh_objects>\"] },\n    \"flowerbed_bloom_clusters\": { \"object_names\": [\"<pink_yellow_and_purple_flowering_plant_cluster_mesh_objects>\"] },\n    \"shade_tree_trunk\": { \"object_names\": [\"<branching_brown_shade_tree_trunk_and_canopy_mesh_objects>\"] },\n    \"rear_garden_hedge\": { \"object_names\": [\"<tall_clipped_green_perimeter_hedge_and_enclosure_mesh_objects>\"] },\n    \"stepping_stones\": { \"object_names\": [\"<low_relief_flush_beige_stepping_stone_paver_mesh_objects>\"] },\n    \"garden_lawn_and_path_slab\": { \"object_names\": [\"<dedicated_flat_top_z0_subdivided_backyard_ground_slab_mesh>\"] }\n  },\n  \"shots\": {\n    \"shot_1_garden_establishing_track\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_low_split_depth_kink_and_cutoff\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 121,\n      \"end_frame\": 252\n    },\n    \"shot_3_hose_surge_whip_pan_and_recoil\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 253,\n      \"end_frame\": 348\n    },\n    \"shot_4_getaway_chase_and_tap_shutoff\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 349,\n      \"end_frame\": 456\n    },\n    \"shot_5_elevated_backyard_aftermath_pullback\": {\n      \"camera_object\": \"<camera_name_for_shot_5>\",\n      \"start_frame\": 457,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"hose_kink_clamp_and_cutoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"kink_release_surge_and_face_recoil\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tap_valve_clockwise_shutoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"hat_pickup_and_aftermath\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field, Mesh-Type & Multi-Entity Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Mandatory `MESH` Object Representation**: Every bound entity in `\"entities\"`—explicitly including deformable `garden_hose_line` and dynamic `water_spray_jet`—must resolve to actual Blender **`MESH`** objects (`obj.type == \"MESH\"`, e.g., deformed via Armature bones, Curve/Hook modifiers on a subdivided tube mesh, Shape Keys, or Geometry Nodes on a Mesh object; **never** leave `garden_hose_line` or `water_spray_jet` as raw `CURVE` or `META` objects).\n- **Strict 21-Entity Decoupling & Dedicated Flat-Top Ground Slab**:\n  - Keep all 21 entities strictly decoupled as disjoint object sets (`merged_pairs == []`). List actual `MESH` object names for detachable/held props (`gardener_sun_hat`, `hose_spray_nozzle`, `hedge_shears_tool`, `potted_seedling_tray`, `tap_cross_handle`, `standpipe_tap_valve`, and `water_spray_jet`) rather than sharing any mesh with an actor rig or pillar.\n  - Build **`garden_lawn_and_path_slab`** as a dedicated, strictly flat-topped (`max(v.z) == 0.000 m` across its entire upper face), subdivided (`>= 400` triangles), finite-thickness (`>= 0.20 m`, e.g., `Z in [-0.250, 0.000] m`) ground slab. **Never** merge `stepping_stones` (`Z = 0.000..0.010 m` low-relief pavers), `raised_stone_flowerbed`, `flowerbed_bloom_clusters`, `shade_tree_trunk`, `rear_garden_hedge`, or `standpipe_tap_pillar` into `garden_lawn_and_path_slab`.\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `576`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `hose_kink_clamp_and_cutoff`: `p02_prankster_boy` crouching and grabbing `garden_hose_line` (`start_frame`), clamping the folded `180°` kink loop firmly shut under his slate-blue sneaker against the path (`contact_frame`, triggering delayed nozzle cutoff `~0.35–0.50 s` later), through the final held clamp frame right before release (`end_frame`).\n  - `kink_release_surge_and_face_recoil`: `p02_prankster_boy` jumping off and unfolding the clamped kink (`start_frame`) as Shot 3's lateral whip-pan launches along `garden_hose_line`, full-pressure `water_spray_jet` striking `p01_gardener`'s face/chest (`contact_frame`), through completion of `p01_gardener`'s `>= 1.1 m` startled backward stumble-dodge and `gardener_sun_hat` settling onto `garden_lawn_and_path_slab` (`end_frame`).\n  - `tap_valve_clockwise_shutoff`: `p04_tap_helper` arriving at `standpipe_tap_pillar` and gripping `tap_cross_handle` (`start_frame`), mid-rotation clockwise turn (`contact_frame`), through full valve closure and `water_spray_jet` decay to zero flow (`end_frame`).\n  - `hat_pickup_and_aftermath`: `p01_gardener` stooping to grasp the fallen `gardener_sun_hat` on `garden_lawn_and_path_slab` (`start_frame`), lifting `gardener_sun_hat` off the grass and shaking droplets clear while `p02_prankster_boy` peeks from behind `shade_tree_trunk` (`contact_frame`), through terminal aftermath hold at Frame `576` (`end_frame`).\n",
+  "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n为支持自动化三维几何完整性、首帧视锥外边界、表面接触、持续夹持/握持、分级防穿模、多角色三维轨迹位移、支撑脚防滑步以及五分镜摄影机评估，请严格按照下方 JSON 键名保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称与 `1` 至 `576` 的 1-based 整数帧号：\n\n```json\n{\n  \"entities\": {\n    \"p01_gardener\": { \"object_names\": [\"<园丁p01的网格或骨骼对象名_不含草帽与喷嘴>\"] },\n    \"gardener_sun_hat\": { \"object_names\": [\"<宽檐草黄色遮阳草帽网格对象名>\"] },\n    \"p02_prankster_boy\": { \"object_names\": [\"<红衣蓝鞋恶作剧男孩p02的网格或骨骼对象名>\"] },\n    \"p03_yard_assistant\": { \"object_names\": [\"<天蓝上衣推行独轮车园艺助手p03的网格或骨骼对象名>\"] },\n    \"p04_tap_helper\": { \"object_names\": [\"<姜黄上衣关阀帮手p04的网格或骨骼对象名>\"] },\n    \"p05_hedge_gardener\": { \"object_names\": [\"<鼠尾草青上衣后排修剪绿篱园丁p05的网格或骨骼对象名>\"] },\n    \"hedge_shears_tool\": { \"object_names\": [\"<双柄手动园艺绿篱剪网格对象名>\"] },\n    \"garden_hose_line\": { \"object_names\": [\"<连续可变形绿色花园软管MESH网格对象名>\"] },\n    \"hose_spray_nozzle\": { \"object_names\": [\"<金黄铜色锥形水枪喷嘴与螺母套环网格对象名>\"] },\n    \"water_spray_jet\": { \"object_names\": [\"<无贴图浅青色动态喷射水柱与飞溅水滴MESH网格对象名>\"] },\n    \"standpipe_tap_pillar\": { \"object_names\": [\"<米色石砌立柱水栓与底部接水石槽网格对象名>\"] },\n    \"standpipe_tap_valve\": { \"object_names\": [\"<固定黄铜水龙头法兰阀体弯嘴与软管接头网格对象名>\"] },\n    \"tap_cross_handle\": { \"object_names\": [\"<可旋转顶部黄铜十字阀柄网格对象名>\"] },\n    \"garden_wheelbarrow\": { \"object_names\": [\"<中空料斗独轮手推车车架支腿握把与自转前轮网格对象名>\"] },\n    \"potted_seedling_tray\": { \"object_names\": [\"<独轮车槽内育苗托盘与盆栽幼苗网格对象名>\"] },\n    \"raised_stone_flowerbed\": { \"object_names\": [\"<弧形石块围边抬高花坛与泥土床网格对象名>\"] },\n    \"flowerbed_bloom_clusters\": { \"object_names\": [\"<粉黄紫三色低多边形花丛植株网格对象名>\"] },\n    \"shade_tree_trunk\": { \"object_names\": [\"<分叉棕色遮阴大树树干与树冠体块网格对象名>\"] },\n    \"rear_garden_hedge\": { \"object_names\": [\"<高大修剪绿篱围墙及院落背景围合网格对象名>\"] },\n    \"stepping_stones\": { \"object_names\": [\"<低浮雕齐平米色踏步石板网格对象名>\"] },\n    \"garden_lawn_and_path_slab\": { \"object_names\": [\"<顶面严格平坦Z等于0的细分后院草坪与步道基底板网格>\"] }\n  },\n  \"shots\": {\n    \"shot_1_garden_establishing_track\": {\n      \"camera_object\": \"<分镜1相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_low_split_depth_kink_and_cutoff\": {\n      \"camera_object\": \"<分镜2相机对象名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 252\n    },\n    \"shot_3_hose_surge_whip_pan_and_recoil\": {\n      \"camera_object\": \"<分镜3相机对象名>\",\n      \"start_frame\": 253,\n      \"end_frame\": 348\n    },\n    \"shot_4_getaway_chase_and_tap_shutoff\": {\n      \"camera_object\": \"<分镜4相机对象名>\",\n      \"start_frame\": 349,\n      \"end_frame\": 456\n    },\n    \"shot_5_elevated_backyard_aftermath_pullback\": {\n      \"camera_object\": \"<分镜5相机对象名>\",\n      \"start_frame\": 457,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"hose_kink_clamp_and_cutoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"kink_release_surge_and_face_recoil\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tap_valve_clockwise_shutoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"hat_pickup_and_aftermath\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段、网格类型与多实体解耦规则\n- 请将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 的 `bpy.data.objects` 中实际存在的对象名称。\n- **强制 `MESH` 网格对象表示**：`\"entities\"` 中的每一项绑定实体——特别是可变形软管 `garden_hose_line` 与动态水流 `water_spray_jet`——在 `submission/scene.blend` 中必须解析为真实的 **`MESH` 网格对象**（`obj.type == \"MESH\"`，例如通过骨骼 Armature、绑定在细分圆管网格上的 Curve/Hook 修改器、形态键 Shape Keys 或挂载于 Mesh 容器上的几何节点驱动变形；**严禁**将 `garden_hose_line` 或 `water_spray_jet` 保留为纯 `CURVE` 曲线或 `META` 对象）。\n- **严格的 21 实体独立解耦与专用平顶地面基底板**：\n  - 全部 21 个实体必须作为互不重叠的独立网格集合解耦（`merged_pairs == []`）。可脱落或手持/装载组件（`gardener_sun_hat`、`hose_spray_nozzle`、`hedge_shears_tool`、`potted_seedling_tray`、`tap_cross_handle`、`standpipe_tap_valve` 与 `water_spray_jet`）必须显式列出各自的 `MESH` 对象名，不得与角色身体或石柱共用同一网格。\n  - 将 **`garden_lawn_and_path_slab`** 构建为顶面严格平坦（上表面各处 `max(v.z) == 0.000 m`）、充分细分（`>= 400` 个三角面）且具有真实厚度（`>= 0.20 m`，例如 `Z in [-0.250, 0.000] m`）的专用地面基底板；**严禁**将 `stepping_stones`（`Z = 0.000..0.010 m` 薄踏步石）、`raised_stone_flowerbed`、`flowerbed_bloom_clusters`、`shade_tree_trunk`、`rear_garden_hedge` 或 `standpipe_tap_pillar` 合并进 `garden_lawn_and_path_slab`。\n- 请将 `\"events\"` 下所有 `0` 占位符替换为与动画时间轴一致的 1-based 整数帧号（`1` 至 `576`，满足 `start_frame <= contact_frame <= end_frame`）：\n  - `hose_kink_clamp_and_cutoff`：`p02_prankster_boy` 蹲身抓起中段 `garden_hose_line` 开始弯折（`start_frame`），用蓝色运动鞋将 `180°` 对折软管死死踩压在步道实地上（`contact_frame`，并在约 `0.35–0.50 s` 流体延迟后引发喷嘴断水），直至松脚释放前的最后一帧（`end_frame`）。\n  - `kink_release_surge_and_face_recoil`：`p02_prankster_boy` 跳开松脚释放软管折弯（`start_frame`，分镜 3 横向急摇跟拍同步沿软管启动），恢复全压的 `water_spray_jet` 迎面喷中 `p01_gardener` 面部/前胸（`contact_frame`），直至 `p01_gardener` 完成 `>= 1.1 m` 受惊后仰踉跄闪避且脱落的 `gardener_sun_hat` 落定在草坪上（`end_frame`）。\n  - `tap_valve_clockwise_shutoff`：`p04_tap_helper` 跑抵 `standpipe_tap_pillar` 并握住 `tap_cross_handle`（`start_frame`），顺时针旋转阀柄中段（`contact_frame`），直至阀门完全旋紧关闭且喷嘴处 `water_spray_jet` 衰减归零（`end_frame`）。\n  - `hat_pickup_and_aftermath`：`p01_gardener` 弯腰握住草坪上的 `gardener_sun_hat`（`start_frame`），拾起草帽抖落水滴且 `p02_prankster_boy` 从 `shade_tree_trunk` 后探头张望（`contact_frame`），直至第 `576` 帧全景收束（`end_frame`）。\n",
+  "protocol_md_en": "# 4D Multi-Reference Scene Generation & Submission Protocol\n\nAll relative paths refer to this task directory. Every authorized input asset is listed with its exact byte size and SHA-256 checksum in [CASE.json](CASE.json). Keep all files under `inputs/` unmodified.\n\n## 1. Blender Version & Offline Reproducibility\n\nConstruct, animate, and save the entire 4D scene in **Blender 4.5 LTS**. The submitted `submission/scene.blend` file must open and render cleanly offline without missing external textures, linked libraries, or network dependencies.\n\n## 2. Required Deliverables\n\nWrite all three standardized deliverables under `submission/` as specified in [CASE.json](CASE.json) and [PROMPT.md](PROMPT.md):\n\n- `submission/scene.blend`: Editable animated **Blender 4.5 LTS** scene containing the complete 3D enclosed backyard garden, 5 articulated block-figure actors (`p01_gardener`–`p05_hedge_gardener`), deformable `garden_hose_line`, `hose_spray_nozzle`, dynamic `water_spray_jet`, `standpipe_tap_valve` + rotatable `tap_cross_handle`, `garden_wheelbarrow` + `potted_seedling_tray`, detachable `gardener_sun_hat`, 5-shot camera rig and timeline markers/switching, saved across the exact `576`-frame timeline (`Frames 1–576` at `24 fps`).\n- `submission/output.mp4`: Complete landscape `16:9` H.264 video rendered directly from `submission/scene.blend` at **`1280 × 720`**, constant **`24 fps`**, for exactly **`576 frames` (`24.0 seconds`)**, without audio.\n- `submission/scene_manifest.json`: Machine-readable entity, camera-shot, and causal-event frame-window manifest conforming strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Role Decoupling: Five Semantic References vs. White-Model Granularity Ruler\n\n- **Semantic Identity, Proportion & Multi-Part Color Grounding**: Use `inputs/S1_garden_path.png`, `inputs/C1_gardener.png`, `inputs/C2_boy.png`, `inputs/P1_hose_and_nozzle.png`, and `inputs/X1_tap.png` to ground spatial layout, relative character/prop proportions, mechanism topology, and multi-part semantic color palettes.\n- **Target Geometric & Shading Granularity (`inputs/granularity_reference.png`)**: Enforce the **articulated volumetric blockout with untextured matte multi-part semantic solid colors** shown in `inputs/granularity_reference.png`. Build actors with rounded visor/hat-band block heads (zero sculpted facial pores/eyes), segmented upper/lower torso and garment color blocks, two-segment articulated upper/lower arms and legs, rectangular block grasping hands (zero five-finger phalanges), and flat-soled shoe/boot blocks. Do **not** project reference PNGs as photographic UV bitmap textures, and represent `water_spray_jet` with clean untextured translucent or light-cyan solid stream/droplet mesh geometry.\n- **Decoupled Editable `MESH` Hierarchy**: Keep all 21 manifest entities as separate, hierarchically editable `MESH` assemblies (`obj.type == \"MESH\"`—never merge dynamic actors, tools, hose, tap handle, wheelbarrow cargo, or raised curbs into `garden_lawn_and_path_slab`, and never leave `garden_hose_line` or `water_spray_jet` as raw `CURVE` objects).\n\n## 4. Hydrostatic Causality, Multi-Actor Contact & Five-Shot Framing Discipline\n\n- **Finite Hydrostatic Delay & Hose Mechanics**: Both hose couplings must remain seated on `standpipe_tap_valve` and `hose_spray_nozzle` across all `576` frames. Downstream flow cutoff in Phase 2 (`~0.35–0.50 s` after `p02_prankster_boy` folds and clamps the `180°` hose kink), full-pressure surge eruption in Phase 3 (`~0.50–0.60 s` after kink release at `Frame 258`), and final flow decay in Phase 4 (`~0.35–0.45 s` after `p04_tap_helper` rotates `tap_cross_handle` clockwise) must obey finite pressure-propagation and gravity flight delays—never toggling instantaneously or firing before release.\n- **Grounded Locomotion, Non-Penetration & Persistent World State**: Planted stance feet must lock cleanly on the flat `Z = 0.000 m` `garden_lawn_and_path_slab` without horizontal skating or sinking; dynamic actors and props must maintain zero volumetric interpenetration against `raised_stone_flowerbed`, `shade_tree_trunk`, `standpipe_tap_pillar`, and `garden_wheelbarrow`; and causal state changes (dislodged `gardener_sun_hat` resting on grass across Shots 3–5 until picked up, unkinked hose route, shut-off `tap_cross_handle`, parked `garden_wheelbarrow`, and flat-color wet surface marks) must persist consistently across all camera cuts.\n- **Strict 180-Degree Hemisphere & Dynamic Safe Framing**: Keep all 5 cameras on the `Garden-South` `180°` hemisphere (`Garden-West` flowerbed/gardener on screen-left, `Garden-East` standpipe/tap on screen-right), execute Shot 3's unbroken lateral hose-line whip-pan (`Frames 253–348`) without cutting between kink release and face splash, and keep active subjects and contact zones cleanly framed inside the `16:9` frustum.\n- **Time Limit**: Complete modeling, animation, rendering, and verification within a maximum of **4 hours (`240 minutes`; `14,400 seconds`)**. Early submission is permitted once all deliverables and checks are complete.\n",
+  "protocol_md_zh": "# 4D 多参考图组合生成与提交协议\n\n所有相对路径均以本任务目录为基准。授权输入资产及其精确字节大小与 SHA-256 校验值记录于 [CASE.json](CASE.json) 中，请保持 `inputs/` 目录下所有输入文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n请使用 **Blender 4.5 LTS** 构建、绑定动画并保存完整 4D 场景。提交的 `submission/scene.blend` 必须在无网络环境下离线干净打开并直接渲染，不得存在缺失外部贴图、外部链接库或网络依赖。\n\n## 2. 标准化提交物\n\n请按 [CASE.json](CASE.json) 与 [PROMPT.zh.md](PROMPT.zh.md)（及英文版 [PROMPT.md](PROMPT.md)）要求，在 `submission/` 目录下输出全部三项交付物：\n\n- `submission/scene.blend`：可编辑的 **Blender 4.5 LTS** 动画场景，完整包含三维封闭后院花园、5 名关节体块角色（`p01_gardener`–`p05_hedge_gardener`）、可变形软管 `garden_hose_line`、水枪喷嘴 `hose_spray_nozzle`、动态水流 `water_spray_jet`、固定水龙头阀体 `standpipe_tap_valve` + 可旋转十字阀柄 `tap_cross_handle`、独轮手推车 `garden_wheelbarrow` + 育苗托盘 `potted_seedling_tray`、可脱落草帽 `gardener_sun_hat` 以及五分镜动态相机组与时间轴切镜设置，严格保存为 `24 fps` 下 `576` 帧（`Frames 1–576`）。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 渲染导出的横屏 `16:9` H.264 视频，分辨率 **`1280 × 720`**、恒定帧率 **`24 fps`**、精确 **`576 帧`（`24.0 秒`）**，无音频轨。\n- `submission/scene_manifest.json`：严格遵循 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)（及英文版 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)）的机器可读实体、相机分镜与因果事件帧窗口绑定清单。\n\n## 3. 参考角色解耦：五张语义参考图 vs. 白模粒度标尺图\n\n- **语义身份、比例与分件色彩锚定**：使用 `inputs/S1_garden_path.png`、`inputs/C1_gardener.png`、`inputs/C2_boy.png`、`inputs/P1_hose_and_nozzle.png` 与 `inputs/X1_tap.png` 锚定后院空间布局、人物与道具相对比例、水阀/软管连接拓扑以及分件语义配色方案。\n- **目标几何与着色粒度（`inputs/granularity_reference.png`）**：严格执行 `inputs/granularity_reference.png` 所示的**关节体块代理几何与无贴图哑光分件语义纯色**规范。人物须采用带朝向眉带/帽檐块的圆润体块头（零五官孔隙雕刻）、分件纯色躯干与围裙/上衣块、两段式上下臂与大小腿关节体块、矩形抓握手掌块（零独立五指指节）以及平底鞋靴块；**严禁**将参考图作为照片级 UV 位图贴图投射，并使用干净的无贴图半透明或浅青色实体水柱/水滴网格表达 `water_spray_jet`。\n- **独立可编辑的 `MESH` 层级结构**：全部 21 个清单实体必须保持为互不合并的独立可编辑 `MESH` 网格组件（`obj.type == \"MESH\"`——严禁将动态角色、工具、软管、十字阀柄、独轮车货物或抬高花坛围石合并进 `garden_lawn_and_path_slab`，亦严禁将 `garden_hose_line` 或 `water_spray_jet` 保留为纯 `CURVE` 曲线对象）。\n\n## 4. 流体静力延迟因果、多角色接触与五分镜构图规范\n\n- **有限流体压差传播延迟与软管力学约束**：软管两端在全部 `576` 帧内必须牢固连接在 `standpipe_tap_valve` 下弯出水口与 `hose_spray_nozzle` 尾部螺母处。阶段二踩折 `180°` 软管后的喷嘴断水（夹死后延迟约 `0.35–0.50 s`）、阶段三第 `258` 帧松脚展开后的高压喷涌（释放后延迟约 `0.50–0.60 s`）以及阶段四 `p04_tap_helper` 顺时针旋紧 `tap_cross_handle` 后的水流衰减归零（旋阀后延迟约 `0.35–0.45 s`）均须遵守有限管道压力传播与重力飞行时间，严禁瞬时开关或先于原因触发。\n- **接地防滑步态、零体积穿模与持久世界状态**：支撑脚在平坦 `Z = 0.000 m` 的 `garden_lawn_and_path_slab` 上必须锁死零滑步、零下陷；角色与道具相对于 `raised_stone_flowerbed`、`shade_tree_trunk`、`standpipe_tap_pillar` 及 `garden_wheelbarrow` 全程零体积穿模；所有因果状态变化（受惊震落草坪并跨分镜 3–5 持久保持直至被拾起的 `gardener_sun_hat`、展开平铺的软管路径、旋紧关闭的阀柄、停妥的独轮车以及花坛/步道/园丁前胸的深色纯色湿迹）必须跨所有切镜一致延续。\n- **严格 180° 南侧半球与动态安全构图**：全部 5 台相机必须严格驻留于 `Garden-South`（花园南侧）`180°` 半球内（使 `Garden-West` 花坛/园丁恒居画面左侧、`Garden-East` 立柱水栓恒居画面右侧），分镜 3（`Frames 253–348`）必须在松脚释放与喷脸受惊之间保持一镜到底横向沿管急摇跟拍不切镜，并确保所有活跃角色头部、肢体与关键接触点留有充足构图余量。\n- **时间限制**：请在最长 **4 小时（`240 分钟`；`14,400 秒`）** 内完成建模、动画、渲染与校验；所有交付物及核验项完成后允许提前提交。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_132_gen_img\",\n  \"original_task_id\": \"4d_092_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"reference_images\",\n  \"modality\": \"text_and_images\",\n  \"title\": \"Backyard Hose-Kink Pressure Prank: Hydrostatic Cutoff & Nozzle Inspection, Hose-Line Whip-Pan Surge Splash & Hat-Drop Recoil, Getaway Chase, and Multi-Actor Tap Shutoff\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/C1_gardener.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 250754,\n      \"sha256\": \"f20d1d9c58169b0ef9ed46e258526df50d985a7d82a3d4be04d58428b896141c\"\n    },\n    {\n      \"path\": \"inputs/C2_boy.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 137048,\n      \"sha256\": \"878c321b7d560b3e1ddaf08fe18c176d00285ff25f644d5c164320500085024f\"\n    },\n    {\n      \"path\": \"inputs/P1_hose_and_nozzle.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 430160,\n      \"sha256\": \"ac17bad237b98ac79c2b495fdc33bc20f13da9cc39eeac1ace3f3ff9a173cb20\"\n    },\n    {\n      \"path\": \"inputs/S1_garden_path.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 551773,\n      \"sha256\": \"32ee4bdfe6624110328afa35e71d40eec644519dd08c4464656759dd4521d1cd\"\n    },\n    {\n      \"path\": \"inputs/X1_tap.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 339106,\n      \"sha256\": \"1159196107c81a01a9cde314af89218cc8a03431c4390c56896c232b7b2cdb9c\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 576,\n    \"duration_seconds\": 24.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"residential_backyard_garden\",\n    \"spatial_complexity\": \"multi_lane_garden_enclosure\",\n    \"capabilities\": [\n      \"multi_reference_image_grounding\",\n      \"deformable_hose_kink_and_hydrostatic_delay\",\n      \"hose_line_whip_pan_tracking\",\n      \"multi_actor_backyard_choreography\",\n      \"rotary_tap_valve_shutoff_causality\",\n      \"persistent_world_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 6,\n      \"edit_or_interaction_count\": 8,\n      \"shot_count\": 5,\n      \"duration_seconds\": 24.0,\n      \"frames\": 576,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 97\n}",
+  "eval_spec": {
+    "task_id": "4d_132_gen_img",
+    "track": "4D_Track",
+    "category": "generation",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 14.0,
+      "D2": 14.0,
+      "D3": 24.0,
+      "D4": 24.0,
+      "D5": 12.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_multipart_blockout_granularity_and_garden_topology",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_21_backyard_entities_decoupled",
+            "title": "All 21 required backyard entities (5 actors p01-p05, detachable sun hat, hedge shears, deformable hose, nozzle, water jet, standpipe pillar, tap valve, rotatable cross handle, wheelbarrow, seedling tray, raised flowerbed, bloom clusters, shade tree, rear hedge, stepping stones, and flat-top ground slab) present as decoupled MESH assemblies",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "p01_gardener",
+                "gardener_sun_hat",
+                "p02_prankster_boy",
+                "p03_yard_assistant",
+                "p04_tap_helper",
+                "p05_hedge_gardener",
+                "hedge_shears_tool",
+                "garden_hose_line",
+                "hose_spray_nozzle",
+                "water_spray_jet",
+                "standpipe_tap_pillar",
+                "standpipe_tap_valve",
+                "tap_cross_handle",
+                "garden_wheelbarrow",
+                "potted_seedling_tray",
+                "raised_stone_flowerbed",
+                "flowerbed_bloom_clusters",
+                "shade_tree_trunk",
+                "rear_garden_hedge",
+                "stepping_stones",
+                "garden_lawn_and_path_slab"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.8,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_static_garden_landmarks_world_lock",
+            "title": "Static 3D garden landmarks (garden_lawn_and_path_slab, stepping_stones, raised_stone_flowerbed, shade_tree_trunk, standpipe_tap_pillar, standpipe_tap_valve, rear_garden_hedge) remain world-locked with zero drift across all 5 camera cuts",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "garden_lawn_and_path_slab",
+                "stepping_stones",
+                "raised_stone_flowerbed",
+                "shade_tree_trunk",
+                "standpipe_tap_pillar",
+                "standpipe_tap_valve",
+                "rear_garden_hedge"
+              ],
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 8
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.002,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D1_articulated_multipart_granularity_and_garden_enclosure_vlm",
+            "title": "Five articulated block-figure actors, multi-part garden mechanisms (deformable hose, brass nozzle, untextured cyan water jet, tap valve & cross handle, hollow wheelbarrow with seedling tray, hedge shears), and enclosed 3D garden match inputs/granularity_reference.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/granularity_reference.png",
+                "inputs/S1_garden_path.png",
+                "inputs/P1_hose_and_nozzle.png",
+                "inputs/X1_tap.png"
+              ],
+              "question": "Evaluate on 0-4 how faithfully the 3D scene constructs all 5 human actors (p01_gardener through p05_hedge_gardener), detachable gardener_sun_hat, garden_hose_line, hose_spray_nozzle, water_spray_jet, standpipe_tap_valve with tap_cross_handle, open-tray garden_wheelbarrow carrying potted_seedling_tray, hedge_shears_tool, and the 3D backyard enclosure at the articulated volumetric blockout and untextured matte multi-part semantic solid-color granularity of inputs/granularity_reference.png.",
+              "pass_criteria": "All 5 characters use clean articulated volumetric blockout anatomy (rounded visor/cap heads without sculpted facial pores/eyes, segmented multi-part garment torso blocks, two-segment limbs, rectangular block grasping hands without individual finger phalanges, and block shoes/boots) in untextured matte solid colors; wheelbarrow features an open hollow tray seating separate potted seedlings and a distinct front wheel; water_spray_jet uses clean untextured translucent or light-cyan solid stream geometry; and the raised stone flowerbed, 3-color flower clusters, stepping stones, shade tree, standpipe post, and tall perimeter hedge establish complete 3D enclosure with zero void horizons and zero UV bitmap textures.",
+              "deduction_focus": "Deduct strictly from 4 if: photographic or UV-projected bitmap textures are applied; characters are unarticulated cylinders/capsules or sculpted high-poly five-finger meshes violating inputs/granularity_reference.png; garden_wheelbarrow is a solid block lacking an open hollow tray for potted_seedling_tray; or background hedges/enclosure expose an empty void."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_five_reference_grounding_and_instruction_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_p04_tap_helper_off_camera_frame1_code",
+            "title": "Frame 1 off-camera entry discipline: p04_tap_helper starts strictly outside Shot 1 camera frustum on Frame 1 before entering briskly in Phase 4",
+            "source": "code_blender",
+            "probe_type": "entity_off_camera_at_frame",
+            "critical": true,
+            "params": {
+              "frame": 1,
+              "shot_id": "shot_1_garden_establishing_track",
+              "entity_ids": [
+                "p04_tap_helper"
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.0,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D2_five_reference_identity_palette_and_compass_staging_vlm",
+            "title": "Semantic identity, relative scale, multi-part color palette, and Fixed Garden Compass layout faithfully ground all 5 design references (S1_garden_path.png, C1_gardener.png, C2_boy.png, P1_hose_and_nozzle.png, X1_tap.png) (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                12,
+                96,
+                144,
+                228,
+                426,
+                540
+              ],
+              "clip_pad_frames": 8,
+              "reference_images": [
+                "inputs/S1_garden_path.png",
+                "inputs/C1_gardener.png",
+                "inputs/C2_boy.png",
+                "inputs/P1_hose_and_nozzle.png",
+                "inputs/X1_tap.png"
+              ],
+              "question": "Compare the 3D backyard staging, character silhouettes/palettes, and hose-tap assembly against all 5 semantic reference images on 0-4: (1) Does the garden layout match inputs/S1_garden_path.png along the Fixed Garden Compass — curved beige stone raised_stone_flowerbed with coral-pink, yellow, and lavender-purple bloom clusters plus branching shade_tree_trunk on Garden-West (screen-left), curving beige stepping_stones down the middle path, tall green rear_garden_hedge across Garden-North, and beige stone standpipe_tap_pillar with low basin on Garden-East (screen-right)? (2) Does p01_gardener match inputs/C1_gardener.png (wide straw sun hat, pale shirt, olive-green bib apron, tan gloves, brown trousers/boots) and does p02_prankster_boy match inputs/C2_boy.png (~chest height of p01_gardener, spiky brown hair blockout, coral-red shirt, brown shorts, white socks, slate-blue sneakers)? (3) Is the green garden_hose_line uncoiled continuously from the downward brass coupling of standpipe_tap_valve (topped by brass tap_cross_handle per inputs/X1_tap.png) across the path to the gold/brass tapered hose_spray_nozzle (per inputs/P1_hose_and_nozzle.png)?",
+              "pass_criteria": "Accurate spatial compass layout matching inputs/S1_garden_path.png, faithful character scale ratio (~1.28m boy vs ~1.75m adult gardener) and multi-part garment colors matching inputs/C1_gardener.png and inputs/C2_boy.png, and continuous uncoiled green hose linking the pillar-mounted brass tap valve/cross-handle of inputs/X1_tap.png to the gold tapered nozzle of inputs/P1_hose_and_nozzle.png.",
+              "deduction_focus": "Deduct if flowerbed/tree and standpipe swap Garden-West/Garden-East sides; if p02_prankster_boy is adult-sized or wears wrong colors; if garden_hose_line remains a disconnected product coil or fails to connect tap to nozzle; or if standpipe_tap_valve lacks its distinct rotatable brass tap_cross_handle."
+            }
+          },
+          {
+            "id": "CP_D2_five_phase_instruction_completeness_and_persistent_aftermath_vlm",
+            "title": "Complete 5-phase narrative execution across all 5 active actors and persistent Phase 5 world-state resolution (hat pickup, boy peeking from behind shade tree, unkinked hose, shut-off tap, parked wheelbarrow, wet marks) (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                48,
+                156,
+                236,
+                276,
+                318,
+                396,
+                436,
+                528
+              ],
+              "clip_pad_frames": 10,
+              "question": "Audit on 0-4 whether all requested 5-phase prompt beats and Phase 5 persistent world states are present: (1) Phase 1 flowerbed watering by p01_gardener, sneak-out from behind shade_tree_trunk by p02_prankster_boy, background wheelbarrow push by p03_yard_assistant, and hedge trimming by p05_hedge_gardener; (2) Phase 2 180-deg hose kink fold & blue-shoe clamp by p02, nozzle cutoff, and inward face-aimed dry nozzle inspection by p01; (3) Phase 3 kink release, face-splash eruption, startled backward stumble knocking gardener_sun_hat onto the lawn, upward nozzle spray whip, and p05 lateral dodge; (4) Phase 4 p02 curved sprint behind shade_tree_trunk, p03 wheelbarrow spray-clear park, and p04_tap_helper brisk entry & clockwise tap_cross_handle shutoff; (5) Phase 5 p01 bending to pick up gardener_sun_hat while p02 peeks out from behind shade_tree_trunk, unkinked hose rests on path, tap stays shut off with zero flow, wheelbarrow stays parked, and wet surface marks persist.",
+              "pass_criteria": "Every foreground and background beat across Phases 1-5 executes clearly across all 5 actors, culminating in a coherent Phase 5 master aftermath with hat recovery, mischievous tree peek-out, dry shut-off nozzle, unkinked path hose, parked wheelbarrow, and persistent flat-color wet marks.",
+              "deduction_focus": "Deduct if any of the 5 actors is missing or static across their assigned beats, if gardener_sun_hat never falls off or magically teleports back onto p01's head without pickup, if p02 fails to peek out from behind shade_tree_trunk in Phase 5, or if wet marks / hose route / parked wheelbarrow reset across cuts."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_hose_coupled_to_tap_and_nozzle_full_timeline",
+            "title": "Continuous mechanical coupling at both ends of garden_hose_line to standpipe_tap_valve and hose_spray_nozzle across all 576 frames (p90 gap <= 25mm, zero detachment)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "standpipe_tap_valve",
+                "hose_spray_nozzle"
+              ],
+              "entity_b": "garden_hose_line",
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 6,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D3_p01_gardener_nozzle_hand_grip_full_timeline",
+            "title": "p01_gardener maintains continuous hand grip on hose_spray_nozzle across watering, inward inspection, recoil whip, and aftermath (p90 gap <= 28mm over Frames 1-576)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_gardener",
+              "entity_b": "hose_spray_nozzle",
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 6,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.028,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D3_p02_sustained_hose_kink_clamp_contact",
+            "title": "p02_prankster_boy physically clamps garden_hose_line firmly against garden_lawn_and_path_slab (both <= 35mm gap) for >= 75 frames during hose_kink_clamp_and_cutoff",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p02_prankster_boy",
+                "garden_lawn_and_path_slab"
+              ],
+              "entity_b": "garden_hose_line",
+              "event_id": "hose_kink_clamp_and_cutoff",
+              "contact_thresh_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 25.0,
+              "tau_ceil": 75.0
+            }
+          },
+          {
+            "id": "CP_D3_hat_grounded_on_lawn_after_recoil",
+            "title": "Dislodged gardener_sun_hat rests flush on garden_lawn_and_path_slab across Shots 3-5 prior to pickup (<= 25mm gap sustained >= 140 frames over Frames 305-470)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "gardener_sun_hat",
+              "entity_b": "garden_lawn_and_path_slab",
+              "frame_range": [
+                305,
+                470
+              ],
+              "contact_thresh_m": 0.025,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 50.0,
+              "tau_ceil": 140.0
+            }
+          },
+          {
+            "id": "CP_D3_p01_hat_pickup_contact_phase5",
+            "title": "p01_gardener physically grasps and holds/wears recovered gardener_sun_hat during hat_pickup_and_aftermath (<= 35mm contact sustained >= 50 frames)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_gardener",
+              "entity_b": "gardener_sun_hat",
+              "event_id": "hat_pickup_and_aftermath",
+              "contact_thresh_m": 0.035,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 16.0,
+              "tau_ceil": 50.0
+            }
+          },
+          {
+            "id": "CP_D3_p04_hand_tap_cross_handle_shutoff_contact",
+            "title": "p04_tap_helper maintains direct hand contact on tap_cross_handle while tap_cross_handle stays seated atop standpipe_tap_valve during tap_valve_clockwise_shutoff (<= 38mm held >= 18 frames)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p04_tap_helper",
+                "standpipe_tap_valve"
+              ],
+              "entity_b": "tap_cross_handle",
+              "event_id": "tap_valve_clockwise_shutoff",
+              "contact_thresh_m": 0.038,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 6.0,
+              "tau_ceil": 18.0
+            }
+          },
+          {
+            "id": "CP_D3_wheelbarrow_grounded_push_and_seedling_tray_seating",
+            "title": "garden_wheelbarrow rolls/parks grounded on garden_lawn_and_path_slab while retaining potted_seedling_tray seated inside its hollow tray across all 576 frames (p90 gap <= 25mm)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "multi_entity_a": [
+                "potted_seedling_tray",
+                "garden_lawn_and_path_slab"
+              ],
+              "entity_b": "garden_wheelbarrow",
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 6,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.085
+            }
+          },
+          {
+            "id": "CP_D3_p03_wheelbarrow_handle_push_contact",
+            "title": "p03_yard_assistant maintains closed-hand handle contact on garden_wheelbarrow throughout the rear-lawn pushing run (<= 38mm sustained >= 180 frames over Frames 1-235)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "entity_a": "p03_yard_assistant",
+              "entity_b": "garden_wheelbarrow",
+              "frame_range": [
+                1,
+                235
+              ],
+              "contact_thresh_m": 0.038,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 60.0,
+              "tau_ceil": 180.0
+            }
+          },
+          {
+            "id": "CP_D3_p05_hedge_shears_grip_contact",
+            "title": "p05_hedge_gardener maintains continuous hand grip on hedge_shears_tool across trimming, spray dodge, and aftermath (<= 35mm sustained >= 480 frames over Frames 1-576)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "entity_a": "p05_hedge_gardener",
+              "entity_b": "hedge_shears_tool",
+              "frame_range": [
+                1,
+                576
+              ],
+              "contact_thresh_m": 0.035,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 180.0,
+              "tau_ceil": 480.0
+            }
+          },
+          {
+            "id": "CP_D3_critical_rigid_obstacle_non_penetration_code",
+            "title": "Zero volumetric mesh interpenetration across 8 rigid non-contact actor-obstacle and actor-actor pairs (flowerbed curbing, shade tree trunk, standpipe pillar, wheelbarrow, and actors) over all 576 frames (2.5mm inset BVH check)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "p01_gardener",
+                  "raised_stone_flowerbed"
+                ],
+                [
+                  "p02_prankster_boy",
+                  "raised_stone_flowerbed"
+                ],
+                [
+                  "p02_prankster_boy",
+                  "shade_tree_trunk"
+                ],
+                [
+                  "p01_gardener",
+                  "garden_wheelbarrow"
+                ],
+                [
+                  "p04_tap_helper",
+                  "garden_wheelbarrow"
+                ],
+                [
+                  "p01_gardener",
+                  "p02_prankster_boy"
+                ],
+                [
+                  "p03_yard_assistant",
+                  "standpipe_tap_pillar"
+                ],
+                [
+                  "p05_hedge_gardener",
+                  "shade_tree_trunk"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.003,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_ground_support_anti_sinking_non_penetration_code",
+            "title": "Ground-support anti-sinking check across all 5 actors, garden_wheelbarrow, gardener_sun_hat, and standpipe_tap_pillar over Frames 1-576 (8.0mm inset BVH check)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "p01_gardener",
+                  "garden_lawn_and_path_slab"
+                ],
+                [
+                  "p02_prankster_boy",
+                  "garden_lawn_and_path_slab"
+                ],
+                [
+                  "p03_yard_assistant",
+                  "garden_lawn_and_path_slab"
+                ],
+                [
+                  "p04_tap_helper",
+                  "garden_lawn_and_path_slab"
+                ],
+                [
+                  "p05_hedge_gardener",
+                  "garden_lawn_and_path_slab"
+                ],
+                [
+                  "garden_wheelbarrow",
+                  "garden_lawn_and_path_slab"
+                ],
+                [
+                  "gardener_sun_hat",
+                  "garden_lawn_and_path_slab"
+                ],
+                [
+                  "p04_tap_helper",
+                  "standpipe_tap_pillar"
+                ]
+              ],
+              "contact_skin_m": 0.008,
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 4
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_hose_compression_grounding_and_prop_seating_vlm",
+            "title": "Visual contact closure: 180-deg folded hose clamp under p02's hands & blue sneaker without ground sinking, flush foot/wheelbarrow grounding, seated hose couplings, and clean hat pickup contact (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                72,
+                152,
+                224,
+                262,
+                312,
+                402,
+                432,
+                504
+              ],
+              "clip_pad_frames": 8,
+              "question": "Audit physical contact closure and non-penetration on 0-4 (do NOT require five-finger curl on block-hand proxies): (1) During Frames 148-257, does p02_prankster_boy's slate-blue sneaker rest cleanly atop the folded 180-deg kink loop of garden_hose_line pressed flush against the path surface without sinking through the hose or ground? (2) Do both hose ends remain visually seated on standpipe_tap_valve and hose_spray_nozzle, and does p04_tap_helper's block hand contact tap_cross_handle cleanly during shutoff? (3) Do all 5 actors' shoes/boots, the rolling/parked garden_wheelbarrow, potted_seedling_tray inside the barrow, and the fallen gardener_sun_hat rest flush on their supporting surfaces without mid-air hovering or mesh clipping?",
+              "pass_criteria": "Readable 180-deg folded hose compression beneath p02's sole on firm path support, airtight coupling and block-hand contacts on nozzle/tap/wheelbarrow/shears/hat, and zero hovering or ground-sinking across all 5 actors and props.",
+              "deduction_focus": "Deduct if p02's foot hovers above the hose or sinks into the ground slab, if garden_hose_line detaches from tap or nozzle or floats unsupported in mid-air, if gardener_sun_hat hovers above the grass, or if any actor clips into the flowerbed wall or tree trunk."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_hydrostatic_delay_surge_recoil_and_tap_shutoff_causality",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_phase1_to_3_sneak_wheelbarrow_and_hedge_dodge_trajectories_code",
+            "title": "Phases 1-3 3D trajectories: p02 sneaks >= 3.0m from tree to mid-hose, p03 wheels garden_wheelbarrow + potted_seedling_tray >= 4.8m along rear lawn aisle, and p05 + hedge_shears_tool sidestep >= 1.4m from spray",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                348
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "p02_prankster_boy",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.2
+                },
+                {
+                  "entity_id": "p03_yard_assistant",
+                  "min_travel_m": 4.8,
+                  "min_net_displacement_m": 4.0
+                },
+                {
+                  "entity_id": "garden_wheelbarrow",
+                  "min_travel_m": 4.8,
+                  "min_net_displacement_m": 4.0
+                },
+                {
+                  "entity_id": "potted_seedling_tray",
+                  "min_travel_m": 4.8,
+                  "min_net_displacement_m": 4.0
+                },
+                {
+                  "entity_id": "p05_hedge_gardener",
+                  "min_travel_m": 1.4,
+                  "min_net_displacement_m": 1.0
+                },
+                {
+                  "entity_id": "hedge_shears_tool",
+                  "min_travel_m": 1.5,
+                  "min_net_displacement_m": 1.0
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_shot3_gardener_startle_recoil_nozzle_whip_and_hat_drop_code",
+            "title": "Phase 3 surge-splash impulse trajectories during kink_release_surge_and_face_recoil: p01_gardener recoils >= 1.15m backward/laterally, gardener_sun_hat tumbles >= 1.80m onto lawn, and hose_spray_nozzle whips >= 1.50m",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "event_id": "kink_release_surge_and_face_recoil",
+              "stride": 2,
+              "targets": [
+                {
+                  "entity_id": "p01_gardener",
+                  "min_travel_m": 1.15,
+                  "min_net_displacement_m": 0.95
+                },
+                {
+                  "entity_id": "gardener_sun_hat",
+                  "min_travel_m": 1.8,
+                  "min_net_displacement_m": 1.35
+                },
+                {
+                  "entity_id": "hose_spray_nozzle",
+                  "min_travel_m": 1.5,
+                  "min_net_displacement_m": 0.85
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_phase4_to_5_getaway_tap_shutoff_and_hat_recovery_trajectories_code",
+            "title": "Phases 4-5 3D trajectories: p02 sprints >= 7.2m around behind shade_tree_trunk, p04 jogs >= 5.0m to standpipe_tap_pillar, p03 parks garden_wheelbarrow >= 1.4m clear of spray, and gardener_sun_hat rises >= 1.2m on pickup",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                349,
+                576
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "p02_prankster_boy",
+                  "min_travel_m": 7.2,
+                  "min_net_displacement_m": 4.2
+                },
+                {
+                  "entity_id": "p04_tap_helper",
+                  "min_travel_m": 5.0,
+                  "min_net_displacement_m": 4.2
+                },
+                {
+                  "entity_id": "p03_yard_assistant",
+                  "min_travel_m": 1.4,
+                  "min_net_displacement_m": 1.0
+                },
+                {
+                  "entity_id": "garden_wheelbarrow",
+                  "min_travel_m": 1.4,
+                  "min_net_displacement_m": 1.0
+                },
+                {
+                  "entity_id": "gardener_sun_hat",
+                  "min_travel_m": 1.2,
+                  "min_net_displacement_m": 0.9
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_hydrostatic_kink_delay_cutoff_and_surge_recoil_causality_vlm",
+            "title": "Phases 1-3 hydrostatic cause-and-effect chain: 180-deg kink fold -> ~0.35-0.50s delayed trickle-to-zero cutoff -> dry face-aimed inspection -> kink release -> ~0.50-0.60s delayed face-splash deflection, >= 1.1m recoil, gravity hat drop, and spray whip (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                115,
+                348
+              ],
+              "clip_pad_frames": 10,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the physical causality across Phases 2 and 3 (Frames 121-348): (1) Does p02_prankster_boy physically fold garden_hose_line into a sharp 180-deg kink loop and clamp it shut (~Frame 148) BEFORE water_spray_jet changes, with the upstream hose staying taut and water_spray_jet collapsing ~0.35-0.50s AFTER kink closure through a brief drooping trickle to complete zero-flow cutoff (zero instant toggle before the clamp)? (2) While the hose remains clamped shut, does p01_gardener turn the dry hose_spray_nozzle directly toward his own face/upper chest (~Frames 200-252)? (3) After p02 hops off and unfolds the kink at Frame 258, does garden_hose_line spring back open and—following a ~0.50-0.60s surge delay (~Frame 272)—does water_spray_jet erupt straight into p01_gardener's face (breaking into deflected splash droplets and leaving a wet mark rather than piercing straight through the head), causing an immediate startled >= 1.1m backward stumble-dodge that knocks gardener_sun_hat onto the grass under gravity while whipping the nozzle upward in a live spray arc that makes p05_hedge_gardener sidestep?",
+              "pass_criteria": "Strict causal ordering with finite hydrostatic transport delays on both cutoff (~0.35-0.50s after 180-deg kink clamp) and surge eruption (~0.50-0.60s after kink release); deflected face splash leaving persistent wet evidence; reactive >= 1.1m backward recoil knocking gardener_sun_hat along a g=9.81 m/s^2 arc onto the lawn; and live gravity-curved spray whipping across the path as p05 dodges.",
+              "deduction_focus": "Deduct strictly from 4 if: water_spray_jet switches off before/at the instant of hose touch without a drooping trickle delay, or restarts while the kink is still clamped; the returning water jet pierces straight through p01_gardener's head block without deflecting; p01 recoils before the jet reaches his face; or gardener_sun_hat floats/teleports rather than falling under gravity."
+            }
+          },
+          {
+            "id": "CP_D4_tap_clockwise_shutoff_getaway_and_persistent_state_causality_vlm",
+            "title": "Phases 4-5 multi-actor shutoff & persistent world causality: p04 clockwise tap_cross_handle rotation -> delayed nozzle flow decay to zero, p03 spray-clear wheelbarrow park, p02 curved tree getaway & peek-out, and p01 hat pickup (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                349,
+                576
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 10,
+              "question": "Evaluate on 0-4 the physical cause-and-effect chain across Phases 4 and 5 (Frames 349-576): (1) Does water_spray_jet keep running onto the path until p04_tap_helper jogs to standpipe_tap_pillar and physically rotates tap_cross_handle clockwise (~Frames 420-444), whereupon after a brief ~0.35-0.45s depressurization lag water_spray_jet droops and decays cleanly to zero flow (staying strictly off through Frame 576)? (2) Simultaneously, does p02_prankster_boy execute a collision-free curved getaway sprint around behind shade_tree_trunk (~Frames 349-445) and later peek out laterally around the trunk in Phase 5, while p03_yard_assistant parks garden_wheelbarrow on its rear legs clear of the spray? (3) In Phase 5, does p01_gardener bend down to pick up the exact fallen gardener_sun_hat from the grass while hose slack, unkinked path route, closed tap handle, parked wheelbarrow, and wet marks persist consistently across cuts?",
+              "pass_criteria": "Direct causal coupling between p04's clockwise tap_cross_handle rotation and the delayed decay of water_spray_jet to permanent shutoff; collision-free curved tree getaway and peek-out by p02; grounded leg-down wheelbarrow parking by p03; physical stooping hat recovery by p01; and unbroken world-state persistence across Cuts 3->4->5.",
+              "deduction_focus": "Deduct if water_spray_jet shuts off before p04 turns tap_cross_handle, fails to shut off after the tap is closed, or restarts in Phase 5; if tap_cross_handle does not visibly rotate; if garden_hose_line resets/teleports at a cut; or if gardener_sun_hat snaps back to p01 without a physical pickup."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_five_shot_cinematography_and_hose_whip_pan",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_garden_establishing_track_code",
+            "title": "Shot 1 (Frames 1-120) medium-wide establishing tracking camera executes >= 1.6m 3D travel while keeping p01_gardener, hose_spray_nozzle, p02_prankster_boy, and standpipe_tap_pillar framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_garden_establishing_track",
+              "must_frame_entities": [
+                "p01_gardener",
+                "hose_spray_nozzle",
+                "p02_prankster_boy",
+                "standpipe_tap_pillar"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.6,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot2_low_split_depth_kink_and_cutoff_code",
+            "title": "Shot 2 (Frames 121-252) low two-depth oblique push-in executes >= 0.9m 3D travel while keeping both p02_prankster_boy and p01_gardener + hose_spray_nozzle framed simultaneously",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_low_split_depth_kink_and_cutoff",
+              "must_frame_entities": [
+                "p01_gardener",
+                "hose_spray_nozzle",
+                "p02_prankster_boy"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.9,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot3_hose_surge_whip_pan_and_recoil_code",
+            "title": "Shot 3 (Frames 253-348) high-speed lateral hose-line whip-pan / tracking dolly executes >= 2.5m 3D lateral travel arriving cleanly onto p01_gardener and hose_spray_nozzle for the surge splash and full recoil",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_hose_surge_whip_pan_and_recoil",
+              "must_frame_entities": [
+                "p01_gardener",
+                "hose_spray_nozzle"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.5,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.78
+            }
+          },
+          {
+            "id": "CP_D5_shot4_getaway_chase_and_tap_shutoff_code",
+            "title": "Shot 4 (Frames 349-456) medium-wide cross-action tracking camera executes >= 1.8m 3D travel framing p01_gardener, p02_prankster_boy, p04_tap_helper, standpipe_tap_pillar, and tap_cross_handle",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_4_getaway_chase_and_tap_shutoff",
+              "must_frame_entities": [
+                "p01_gardener",
+                "p02_prankster_boy",
+                "p04_tap_helper",
+                "standpipe_tap_pillar",
+                "tap_cross_handle"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.8,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.88
+            }
+          },
+          {
+            "id": "CP_D5_shot5_elevated_backyard_aftermath_pullback_code",
+            "title": "Shot 5 (Frames 457-576) elevated master crane pullback executes >= 2.0m 3D travel framing all 5 actors (p01-p05), gardener_sun_hat, garden_wheelbarrow, and standpipe_tap_pillar",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_5_elevated_backyard_aftermath_pullback",
+              "must_frame_entities": [
+                "p01_gardener",
+                "gardener_sun_hat",
+                "p02_prankster_boy",
+                "p03_yard_assistant",
+                "p04_tap_helper",
+                "p05_hedge_gardener",
+                "garden_wheelbarrow",
+                "standpipe_tap_pillar"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.0,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_five_shot_cinematography_whip_pan_and_180_hemisphere_vlm",
+            "title": "Five-shot visual storytelling (establishing track @1-120 -> low two-depth kink/inspection @121-252 -> unbroken lateral hose whip-pan into face splash @253-348 -> cross-action chase & tap shutoff @349-456 -> elevated crane pullback @457-576) and strict Garden-South 180-deg hemisphere consistency (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                105,
+                485
+              ],
+              "clip_pad_frames": 12,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the 5-shot cinematography across cuts at Frames 121, 253, 349, and 457: (1) Does Shot 2 use a genuine low oblique two-depth staging that makes BOTH p02's foreground blue-sneaker hose clamp and p01's midground dry-nozzle inspection simultaneously legible without cropping either actor's head? (2) Does Shot 3 (Frames 253-348) open on p02's kink release at Frame 258 and execute a fast, unbroken lateral hose-line whip-pan / tracking dolly along garden_hose_line straight to p01's peering face right as the surge erupts (~Frame 272), with ZERO cut between kink release and face splash and unobstructed sightlines (neither hat brim nor hand hiding the splash)? (3) Do all 5 shots remain strictly on the Garden-South 180-deg hemisphere so Garden-West (flowerbed/gardener) stays screen-left and Garden-East (standpipe/tap) stays screen-right across every cut?",
+              "pass_criteria": "Crisp match-on-action cuts at Frames 121, 253, 349, and 457; unobstructed two-depth cause-and-effect readability in Shot 2; energetic unbroken hose-line whip-pan from kink release to face recoil in Shot 3; clear cross-action staging in Shot 4 and elevated full-yard closure in Shot 5; and 100% 180-deg left/right spatial axis consistency.",
+              "deduction_focus": "Deduct if any cut crosses the 180-deg axis (flipping flowerbed to screen-right and standpipe to screen-left), if Shot 3 fails to whip-track from p02's released kink to p01's face or cuts mid-surge, if the hat brim/hand occludes the face splash or tap shutoff, or if active actors' heads/hats are cropped out of frame."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_p03_wheelbarrow_walk_anti_skating_code",
+            "title": "Active-walk planted-foot anti-skating for p03_yard_assistant on flat Z=0 garden_lawn_and_path_slab during wheelbarrow push window Frames 1-235 (p75 slip speed <= 0.08 m/s)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": false,
+            "params": {
+              "actor_ids": [
+                "p03_yard_assistant"
+              ],
+              "floor_entity": "garden_lawn_and_path_slab",
+              "frame_range": [
+                1,
+                235
+              ],
+              "stance_margin_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.08,
+              "eps_max": 0.4
+            }
+          },
+          {
+            "id": "CP_D6_p02_getaway_sprint_anti_skating_code",
+            "title": "Active-sprint planted-foot anti-skating for p02_prankster_boy on flat Z=0 garden_lawn_and_path_slab during curved getaway sprint Frames 349-442 (p75 slip speed <= 0.09 m/s)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": false,
+            "params": {
+              "actor_ids": [
+                "p02_prankster_boy"
+              ],
+              "floor_entity": "garden_lawn_and_path_slab",
+              "frame_range": [
+                349,
+                442
+              ],
+              "stance_margin_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.09,
+              "eps_max": 0.45
+            }
+          },
+          {
+            "id": "CP_D6_p04_tap_approach_jog_anti_skating_code",
+            "title": "Active-jog planted-foot anti-skating for p04_tap_helper on flat Z=0 garden_lawn_and_path_slab during tap-shutoff approach Frames 349-418 (p75 slip speed <= 0.09 m/s)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": false,
+            "params": {
+              "actor_ids": [
+                "p04_tap_helper"
+              ],
+              "floor_entity": "garden_lawn_and_path_slab",
+              "frame_range": [
+                349,
+                418
+              ],
+              "stance_margin_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.09,
+              "eps_max": 0.42
+            }
+          },
+          {
+            "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm",
+            "title": "Full-cast biomechanical & mechanical motion naturalness: p01 startle recoil, stumble-dodge, face-wipe & knee-flexed hat stoop; p02 crouched sneak, kink stomp, arm-pumping sprint & tree peek; p03 distance-matched rolling wheelbarrow push; p04 jogging decel & rotary valve turn; p05 shear clipping & dodge; and elastic hose deformation (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                24,
+                552
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
+              "pass_criteria": "Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
+              "deduction_focus": "Deduct strictly from 4 for robotic linear keyframe sliding without alternating planted footsteps, stiff upright translation during p01's recoil or hat pickup, frozen non-rotating wheelbarrow wheel, rigid-stick hose popping, or frozen statue postures on secondary actors."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_21_backyard_entities_decoupled": {
+      "title": "全部 21 项后院实体（P01–P05 五名角色、可脱落草帽、绿篱剪、可变形软管、喷嘴、动态水流、立柱水栓、黄铜阀体、可旋转十字阀柄、独轮车、育苗托盘、抬高花坛、三色花丛、遮阴大树、绿篱围墙、踏步石与平顶基底板）作为独立 MESH 完整存在且解耦"
+    },
+    "CP_D1_static_garden_landmarks_world_lock": {
+      "title": "静态三维院落地标（garden_lawn_and_path_slab、stepping_stones、raised_stone_flowerbed、shade_tree_trunk、standpipe_tap_pillar、standpipe_tap_valve、rear_garden_hedge）跨五次切镜全片 576 帧零世界漂移锁定（<= 2 mm）"
+    },
+    "CP_D1_articulated_multipart_granularity_and_garden_enclosure_vlm": {
+      "title": "五名关节体块分件纯色人物、多部件园艺机构（可变形软管、黄铜喷嘴、无贴图浅青色水柱、水阀与十字阀柄、装有育苗托盘的中空独轮车、绿篱剪）及三维封闭后院严格匹配 inputs/granularity_reference.png（0–4 五档锚定）"
+    },
+    "CP_D2_p04_tap_helper_off_camera_frame1_code": {
+      "title": "第 1 帧视锥外入场纪律探针：关阀帮手 p04_tap_helper 在第 1 帧严格位于分镜 1 相机视锥之外，待阶段四自然快跑入画"
+    },
+    "CP_D2_five_reference_identity_palette_and_compass_staging_vlm": {
+      "title": "五张设计参考图（S1_garden_path.png 花园布局、C1_gardener.png 园丁、C2_boy.png 及胸身高男孩、P1_hose_and_nozzle.png 连续绿软管与金铜喷嘴、X1_tap.png 立柱黄铜水龙头与十字阀柄）语义身份、比例、配色与四向罗盘落位对齐审计（0–4 五档锚定）"
+    },
+    "CP_D2_five_phase_instruction_completeness_and_persistent_aftermath_vlm": {
+      "title": "五阶段全员叙事指令覆盖与阶段五持久世界状态收束审计（弯腰拾回草帽、大树后探头张望、展开无折弯软管、旋紧断水水阀、停妥独轮车与深色湿迹保持）（0–4 五档锚定）"
+    },
+    "CP_D3_hose_coupled_to_tap_and_nozzle_full_timeline": {
+      "title": "花园软管两端全时间轴机械连接探针：Frames 1–576 全程 garden_hose_line 两端牢固贴合连接 standpipe_tap_valve 与 hose_spray_nozzle（p90 间隙 <= 25 mm，零脱开）"
+    },
+    "CP_D3_p01_gardener_nozzle_hand_grip_full_timeline": {
+      "title": "主园丁全时间轴握持水枪探针：Frames 1–576 浇水、对脸查枪、后仰挥洒与拾帽全程 p01_gardener 持续紧握 hose_spray_nozzle（p90 间隙 <= 28 mm）"
+    },
+    "CP_D3_p02_sustained_hose_kink_clamp_contact": {
+      "title": "阶段二持续踩压 180° 折弯软管接触探针：hose_kink_clamp_and_cutoff 期间 p02_prankster_boy 与地面同时贴紧夹持 garden_hose_line（双向间隙 <= 35 mm 持续 >= 75 帧）"
+    },
+    "CP_D3_hat_grounded_on_lawn_after_recoil": {
+      "title": "震落草帽跨切镜平贴草坪保持探针：Frames 305–470（横跨分镜 3 落地后、分镜 4 全程至分镜 5 拾起前）gardener_sun_hat 稳贴 garden_lawn_and_path_slab（<= 25 mm 持续 >= 140 帧）"
+    },
+    "CP_D3_p01_hat_pickup_contact_phase5": {
+      "title": "阶段五弯腰拾帽接触保持探针：hat_pickup_and_aftermath 期间 p01_gardener 真实握持/佩戴拾回的 gardener_sun_hat（<= 35 mm 持续 >= 50 帧）"
+    },
+    "CP_D3_p04_hand_tap_cross_handle_shutoff_contact": {
+      "title": "阶段四手握十字阀柄顺时针关阀接触探针：tap_valve_clockwise_shutoff 期间 p04_tap_helper 手部接触 tap_cross_handle 且阀柄稳座于 standpipe_tap_valve（<= 38 mm 持续 >= 18 帧）"
+    },
+    "CP_D3_wheelbarrow_grounded_push_and_seedling_tray_seating": {
+      "title": "独轮车接地推行驻车与育苗托盘槽内落座探针：Frames 1–576 全程 garden_wheelbarrow 贴地且 potted_seedling_tray 稳留中空槽内（p90 间隙 <= 25 mm）"
+    },
+    "CP_D3_p03_wheelbarrow_handle_push_contact": {
+      "title": "园艺助手双手握把推车接触探针：Frames 1–235 后排推车行进期间 p03_yard_assistant 与 garden_wheelbarrow 保持持续握把接触（<= 38 mm 持续 >= 180 帧）"
+    },
+    "CP_D3_p05_hedge_shears_grip_contact": {
+      "title": "绿篱园丁全片持剪接触探针：Frames 1–576 修枝、躲避水雾与收尾全程 p05_hedge_gardener 紧握 hedge_shears_tool（<= 35 mm 持续 >= 480 帧）"
+    },
+    "CP_D3_critical_rigid_obstacle_non_penetration_code": {
+      "title": "核心刚性障碍与角色间零体积穿模探针：全片 576 帧 8 组非接触刚体障碍对（石砌花坛、大树干、立柱水栓、独轮车及角色间）2.5 mm 法向内缩 BVH 检测"
+    },
+    "CP_D3_ground_support_anti_sinking_non_penetration_code": {
+      "title": "地面支撑防下陷非穿模探针：全片 576 帧五名角色、独轮车、落草草帽与平顶地面基底板及立柱水栓 8.0 mm 法向内缩 BVH 检测"
+    },
+    "CP_D3_hose_compression_grounding_and_prop_seating_vlm": {
+      "title": "视觉接触闭合度审计：蓝鞋踩压 180° 对折软管贴地不穿模、两端软管接头稳固就位、全员鞋靴/独轮车/草帽严密贴地无悬空（0–4 五档锚定）"
+    },
+    "CP_D4_phase1_to_3_sneak_wheelbarrow_and_hedge_dodge_trajectories_code": {
+      "title": "阶段一至三三维位移轨迹探针：P02 自树后潜行至软管中段 >= 3.0 m，P03 推行独轮车与育苗托盘沿后草坪行进 >= 4.8 m，P05 携绿篱剪侧闪避水 >= 1.4 m"
+    },
+    "CP_D4_shot3_gardener_startle_recoil_nozzle_whip_and_hat_drop_code": {
+      "title": "阶段三水锤喷脸冲击位移探针：kink_release_surge_and_face_recoil 期间 P01 受惊后仰踉跄闪避 >= 1.15 m、草帽脱落翻落 >= 1.80 m、喷嘴高仰挥洒 >= 1.50 m"
+    },
+    "CP_D4_phase4_to_5_getaway_tap_shutoff_and_hat_recovery_trajectories_code": {
+      "title": "阶段四至五三维位移轨迹探针：P02 弧线冲刺绕树逃跑 >= 7.2 m、P04 快跑趋近立柱水栓 >= 5.0 m、P03 避水移车驻停 >= 1.4 m、草帽被弯腰拾起抬升 >= 1.2 m"
+    },
+    "CP_D4_hydrostatic_kink_delay_cutoff_and_surge_recoil_causality_vlm": {
+      "title": "阶段一至三流体静力延迟与水锤冲击因果链：180° 踩折锁死 → 延迟 ~0.35–0.50s 细流塌缩断水 → 对脸查验干喷嘴 → 松脚回圆 → 延迟 ~0.50–0.60s 迎面飞溅偏转、>=1.1m 后退震落草帽与高仰甩水（0–4 五档锚定）"
+    },
+    "CP_D4_tap_clockwise_shutoff_getaway_and_persistent_state_causality_vlm": {
+      "title": "阶段四至五顺时针旋阀断水与持久世界因果链：P04 顺时针旋转十字阀柄 → 延迟泄压水流归零、P03 独轮车落腿避水驻车、P02 绕树冲刺与探头张望及 P01 弯腰拾帽（0–4 五档锚定）"
+    },
+    "CP_D5_shot1_garden_establishing_track_code": {
+      "title": "分镜 1（Frames 1–120）中全景花园步道建置跟拍探针：相机三维位移 >= 1.6 m，稳定同框 P01、喷嘴、潜行男孩 P02 与立柱水栓"
+    },
+    "CP_D5_shot2_low_split_depth_kink_and_cutoff_code": {
+      "title": "分镜 2（Frames 121–252）低机位双景深斜向缓推探针：相机三维位移 >= 0.9 m，全程同时稳框近景踩管男孩 P02 与中景查枪园丁 P01 + 喷嘴"
+    },
+    "CP_D5_shot3_hose_surge_whip_pan_and_recoil_code": {
+      "title": "分镜 3（Frames 253–348）沿软管高速横向急摇跟拍探针：相机三维横移 >= 2.5 m，紧随水锤抵达并稳框 P01 与喷嘴完整受惊闪避过程"
+    },
+    "CP_D5_shot4_getaway_chase_and_tap_shutoff_code": {
+      "title": "分镜 4（Frames 349–456）动态中全景交叉动作跟拍探针：相机三维位移 >= 1.8 m，同框呈现 P01、逃跑男孩 P02、关阀帮手 P04、立柱水栓与十字阀柄"
+    },
+    "CP_D5_shot5_elevated_backyard_aftermath_pullback_code": {
+      "title": "分镜 5（Frames 457–576）高位后院全景摇臂后拉探针：相机三维后拉爬升 >= 2.0 m，完整框入全员五名角色（P01–P05）、草帽、独轮车与立柱水栓"
+    },
+    "CP_D5_five_shot_cinematography_whip_pan_and_180_hemisphere_vlm": {
+      "title": "五分镜喜剧视听语言（中全景建置 → @121 低机位双景深 → @253 一镜到底沿软管横向急摇跟拍直击喷脸不切镜 → @349 交叉动作跟拍 → @457 高位全景摇臂后拉）及南侧 180° 轴线一致性（0–4 五档锚定）"
+    },
+    "CP_D6_p03_wheelbarrow_walk_anti_skating_code": {
+      "title": "活跃推车步行窗口（Frames 1–235）园艺助手 P03 在平坦 Z=0 地面基底板上的支撑脚防滑步探针（p75 水平滑移速度 <= 0.08 m/s）"
+    },
+    "CP_D6_p02_getaway_sprint_anti_skating_code": {
+      "title": "活跃逃跑冲刺窗口（Frames 349–442）男孩 P02 在平坦 Z=0 地面基底板上的支撑脚防滑步探针（p75 水平滑移速度 <= 0.09 m/s）"
+    },
+    "CP_D6_p04_tap_approach_jog_anti_skating_code": {
+      "title": "活跃趋近快跑窗口（Frames 349–418）关阀帮手 P04 在平坦 Z=0 地面基底板上的支撑脚防滑步探针（p75 水平滑移速度 <= 0.09 m/s）"
+    },
+    "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm": {
+      "title": "全员五角色与机构生物力学自然度：P01 受惊急仰踉跄闪避、抹脸与屈膝拾帽，P02 猫腰潜行、踩管、摆臂冲刺与树后探头，P03 前轮等距滚动推车，P04 减速站定旋阀，P05 剪枝侧闪及软管连续弹性形变（0–4 五档锚定）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}
