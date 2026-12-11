@@ -850,6 +850,369 @@
       "criteria": "4分要求手脚撑地旋转与倒立充满惯性与关节协调、P02 摔倒呈圆弧缓冲滑滚而非直板拍地、拉扶具备屈膝重心上移，且外圈拍手奏乐、P06 顺时针轮转步伐与 P08 扛箱迈步鲜活自然零滑步。"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "105.8 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280 × 720 · 24 fps · 480 frames (20.0 s)）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280 × 720 · 24 fps · 480 frames (20.0 s))",
+          "path": "media/4d_064_edit/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 64.23,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.875,
+          "score": 10.5,
+          "max_score": 12.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.875,
+          "score": 12.25,
+          "max_score": 14.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.0,
+          "score": 0.0,
+          "max_score": 24.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.7993,
+          "score": 19.18,
+          "max_score": 24.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.95,
+          "score": 13.3,
+          "max_score": 14.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.75,
+          "score": 9.0,
+          "max_score": 12.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_18_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_clay_blockout_granularity_and_360_courtyard",
+          "item": "[D1] All 18 required actors (P01-P08), contact hand/foot blocks, cross-scale instruments (berimbau_bow, pandeiro_tambourine), shoulder_crate, and courtyard landmarks present and decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 18/18 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_clay_block_figure_and_360_courtyard_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_clay_blockout_granularity_and_360_courtyard",
+          "item": "[D1] All 8 humans, cross-scale instruments, and full 360-deg courtyard architecture faithfully match inputs/granularity_reference.png articulated neutral-clay white-model tier (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..460] The neutral-clay blockout style, character proportions, and 360-degree courtyard architecture are cleanly realized with only minor prop simplifications. | Observed Defects: Frame 1..460: Small geometric simplifications on secondary props and wire/striker details on the berimbau.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..460: Small geometric simplifications on secondary props and wire/striker details on the berimbau."
+          ]
+        },
+        {
+          "id": "CP_D2_courtyard_landmarks_world_lock_code",
+          "dimension": "D2",
+          "rubric_id": "R2_source_exchange_transfer_and_world_lock",
+          "item": "[D2] Static courtyard landmarks (courtyard_floor, musician_bench, stone_retaining_wall, braced_metal_fence) remain rigidly locked in world space across Frames 1-480 (banning fake turntable rotation)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['courtyard_floor', 'musician_bench', 'stone_retaining_wall', 'braced_metal_fence'] over [1,480] = 0.0 mm (worst: braced_metal_fence) -> norm=1.00"
+        },
+        {
+          "id": "CP_D2_phase1_reference_motion_and_roda_staging_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_source_exchange_transfer_and_world_lock",
+          "item": "[D2] Frames 1-120 faithfully transfer the coupled P01-P02 spinning-kick, four-point crouch, and hand-planted cartwheel exchange from inputs/reference.mp4 while staging the 8-person Roda (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..120] The core Capoeira exchange beats and the staging of the surrounding Roda participants are clearly preserved with only minor timing and pose variations. | Observed Defects: Frame 35..52: The hand-planted spinning kick counter exhibits slight timing and pose drift compared to the source reference.; Frame 69..86: Limb positioning during the inverted exchange shows minor simplification relative to reference choreography.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 35..52: The hand-planted spinning kick counter exhibits slight timing and pose drift compared to the source reference.",
+            "Frame 69..86: Limb positioning during the inverted exchange shows minor simplification relative to reference choreography."
+          ]
+        },
+        {
+          "id": "CP_D3_p01_phase1_handstand_ground_plant_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] P01 Phase-1 inverted handstand support: p01_fighter_a plants flush onto courtyard_floor (Z=0) during the transferred source handstand kick (min gap <= 15 mm)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p01_fighter_a <-> courtyard_floor) over frames [103,111] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p03_cartwheel_hand_ground_plant_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] P03 cartwheel ground support: p03_hands plant flush onto courtyard_floor (Z=0) during the Phase-2 inverted cartwheel tag-in (min gap <= 15 mm)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p03_hands <-> courtyard_floor) over frames [166,176] = 0.0 mm (min=0.0mm, max=20.3mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_crescent_kick_duck_clearance_bvh_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] Every-frame crescent-kick vs. esquiva-duck clearance: zero BVH interpenetration between P03 kicking leg/body and ducking P02 during p03_crescent_kick_and_p02_duck (stride 1)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 2 pair(s) over [194,264] = 0.0000 (worst: p02_fighter_b<->p03_sweep_foot @ frame 264) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_rasteira_ankle_hook_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] Zero-gap rasteira ankle sweep: p03_sweep_foot makes physical contact with p02_fighter_b planted ankle/leg at sweep trigger (min gap <= 25 mm, zero air-trip)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p03_sweep_foot <-> p02_fighter_b) over frames [284,292] = 0.0 mm (min=0.0mm, max=186.6mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_dual_hand_pull_p02_rescue_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] Simultaneous two-person hand-pull rescue: both p03_hands and p06_hands maintain sustained physical contact (<= 32 mm for >= 16 frames) with p02_fighter_b during pull-up recovery",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=32mm) for (p03_hands+p06_hands <-> p02_fighter_b) over [322,370]: held=39 frames (longest_streak=39f, min_gap=0.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_center_handshake_salute_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] Phase-4 center-ring Cumprimento handshake contact: p03_hands make physical hand-clasp contact with p02_fighter_b during center_handshake_and_full_roda_finale (min gap <= 25 mm)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p03_hands <-> p02_fighter_b) over frames [424,434] = 0.1 mm (min=0.1mm, max=16.5mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_berimbau_bow_grip_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] Cross-scale berimbau grip persistence: berimbau_bow stays continuously held in contact with p04_berimbau_player across all 480 frames (p75 gap <= 25 mm, zero floating bow)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p75 surface gap(berimbau_bow <-> p04_berimbau_player) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_musician_tambourine_grip_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] Cross-scale tambourine grip persistence: pandeiro_tambourine stays continuously held by p05_tambourine_player across all 480 frames including the Phase-3 backward leap (p75 gap <= 25 mm)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p75 surface gap(pandeiro_tambourine <-> p05_tambourine_player) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_walkway_crate_carry_grip_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] Walkway crate carry contact persistence: shoulder_crate remains physically supported on p08_walkway_passerby across all 480 frames (p75 gap <= 25 mm, zero detached hovering crate)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p75 surface gap(shoulder_crate <-> p08_walkway_passerby) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_multi_pair_roda_non_penetration_code",
+          "dimension": "D3",
+          "rubric_id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+          "item": "[D3] Full-timeline 10-pair BVH non-penetration across acrobatic fighters, sweep foot, floor roll, retreating P05 & P06, bench, and shoulder crate (2.5 mm normal-inset BVH check)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 10 pair(s) over [1,480] = 0.2253 (worst: p08_walkway_passerby<->shoulder_crate @ frame 457) -> norm=0.00"
+        },
+        {
+          "id": "CP_D4_eight_person_living_roda_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_living_roda_trajectories_and_multi_agent_causality",
+          "item": "[D4] Active 3D world trajectories verified across all 8 humans (P01-P08) and carried shoulder_crate (confirming ~6m P06 clockwise rotation, musician back-step, and >=9.5m rear-walkway traversal)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.898,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,480]: p01_fighter_a:path=9.27m/net=2.77m(req>=4.2m), p02_fighter_b:path=14.30m/net=0.29m(req>=5.5m), p03_challenger:path=14.02m/net=4.31m(req>=5.8m), p04_berimbau_player:path=2.21m/net=0.01m(req>=0.4m), p05_tambourine_player:path=4.17m/net=0.01m(req>=1.4m), p06_ring_clapper_west:path=14.36m/net=5.50m(req>=5.0m), p07_ring_clapper_se:path=6.01m/net=1.40m(req>=1.5m), p08_walkway_passerby:path=12.68m/net=11.71m(req>=9.5m), shoulder_crate:path=12.83m/net=11.71m(req>=9.5m) -> norm=0.90"
+        },
+        {
+          "id": "CP_D4_phase2_cartwheel_tag_in_and_ring_rotation_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_living_roda_trajectories_and_multi_agent_causality",
+          "item": "[D4] Phase 2 multi-agent Compra de Jogo causality: P03 cartwheels two-handed between P01 & P02 -> P01 yields to Roda-West & P06 walks clockwise (~1.4-1.5 m/s) to Roda-North-East -> P03 crescent kick clears ducking P02 (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 145..264] The tag-in sequence, cartwheel entry between fighters, retreat of P01, and subsequent kick-duck dynamic causality are largely preserved with minor timing and ground-contact imperfections. | Observed Defects: Frame 162..196: P03's cartwheel lacks solid ground contact with both hands planted cleanly during the inversion, showing slightly floaty weight transfer.; Frame 213..247: Peripheral ring rebalancing by P06 behind the bench has minor spatial looseness during the transition.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 162..196: P03's cartwheel lacks solid ground contact with both hands planted cleanly during the inversion, showing slightly floaty weight transfer.",
+            "Frame 213..247: Peripheral ring rebalancing by P06 behind the bench has minor spatial looseness during the transition."
+          ]
+        },
+        {
+          "id": "CP_D4_phase3_4_rasteira_roll_evasion_rescue_and_salute_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_living_roda_trajectories_and_multi_agent_causality",
+          "item": "[D4] Phases 3-4 five-link causal chain: zero-gap rasteira ankle hook -> P02 sideways-backward roll -> P05 (tambourine aloft) & P06 leap-back + P08 wide-step -> P03+P06 dual hand-pull rescue -> center handshake & P08 eastward walk (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 253..480] The five-link physical causality sequence is executed with correct multi-agent event ordering, including the sweep, evasion, two-agent assisted pull-up, and closing salute, showing only minor contact penetration and slight grip slippage. | Observed Defects: Frame 289..313: P03's sweep makes contact at an offset angle rather than cleanly hooking behind the planted ankle, leading to minor slippage before the fall impulse registers.; Frame 337..361: The dual pull-up rescue exhibits slight hand-to-wrist penetration and sliding contacts rather than firm, locked grasping.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 289..313: P03's sweep makes contact at an offset angle rather than cleanly hooking behind the planted ankle, leading to minor slippage before the fall impulse registers.",
+            "Frame 337..361: The dual pull-up rescue exhibits slight hand-to-wrist penetration and sliding contacts rather than firm, locked grasping."
+          ]
+        },
+        {
+          "id": "CP_D5_shot1_full_360_orbit_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Shot 1 camera executes genuine continuous 360-deg internal orbital travel (>= 14.0 m) while keeping both sparring fighters P01 and P02 (centers and highest airborne toes) inside the 16:9 frustum",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_1_full_360_low_orbit [1,144] cam=CAM 01 • Clockwise ground-level orbit: framing_rate=100.00%, cam_travel=20.25m (req>=14.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot2_elevated_crane_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Shot 2 elevated diagonal crane executes genuine 3D crane travel (>= 1.8 m) over Frames 145-264 while framing P02 and cartwheeling/kicking challenger P03",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_elevated_tag_in_crane [145,264] cam=CAM 02 • Diagonal tag-in crane: framing_rate=100.00%, cam_travel=2.70m (req>=1.80m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot3_low_lateral_track_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Shot 3 fast low-angle lateral tracking camera executes genuine lateral travel (>= 2.0 m) over Frames 265-372 while framing P02, P03, and retreating tambourine musician P05",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_3_low_lateral_sweep_rescue_track [265,372] cam=CAM 03 • Rasteira lateral track: framing_rate=100.00%, cam_travel=2.39m (req>=2.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Shot 4 ring-to-panoramic crane executes >= 3.0 m 3D pull-back and rise over Frames 373-480 while continuously framing P02, P03, and berimbau leader P04",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_4_musician_pov_to_wide_finale_crane [373,480] cam=CAM 04 • Ring to courtyard crane: framing_rate=100.00%, cam_travel=5.42m (req>=3.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_four_shot_cinematography_orbit_and_180_axis_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Four-shot multi-scale camera choreography (360-deg ultra-wide internal low orbit -> @145 elevated crane -> @265 fast low lateral track -> @373 >=3.8m crane pull-back framing all 8 people) preserves unobstructed sightlines and Roda-South 180-deg axis across Shots 2-4 (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The sequence effectively delivers the four distinct camera shots with consistent spatial axis continuity and smooth motion trajectories, showing only minor edge framing clipping on peripheral subjects. | Observed Defects: Frame 40..60: Feet and head of the central combatant briefly cut off by the low camera framing during the orbit.; Frame 436..480: Shot 4 finale framing marginally clips perimeter figures near frame edges during the wide pull-back.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 40..60: Feet and head of the central combatant briefly cut off by the low camera framing during the orbit.",
+            "Frame 436..480: Shot 4 finale framing marginally clips perimeter figures near frame edges during the wide pull-back."
+          ]
+        },
+        {
+          "id": "CP_D6_planted_foot_skating_roda_code",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_and_living_crowd_biomechanics",
+          "item": "[D6] Settled Phase-4 perimeter footwork anti-skating probe across planted Roda ring participants (P01, P05, P06, P07) over Frames 408-480 on Z=0 courtyard_floor (p75 horizontal slip <= 0.08 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p75 planted-foot horizontal slip speed over [408,480] = 0.000 m/s (144 stance samples) -> norm=1.00"
+        },
+        {
+          "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_and_living_crowd_biomechanics",
+          "item": "[D6] Full-body biomechanical naturalness across coupled spinning kicks, inverted cartwheels, cushioned hip-to-shoulder floor roll, dual pull-up weight transfer, instrument playing, and rear-walkway crate gait (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..480] Animation exhibits mechanical transitions, noticeable foot sliding during steps and pivots, and stiff torso keyframing across acrobatic and crowd actions. | Observed Defects: Frame 45..110: Foot sliding and unnatural pivot mechanics during the acrobatic cartwheels and kicks.; Frame 219..320: Mechanical linear interpolation and rigid torso movement during the fall and recovery sequence.; Frame 349..436: Background characters show stiff rhythmic clapping and sliding during footsteps.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 45..110: Foot sliding and unnatural pivot mechanics during the acrobatic cartwheels and kicks.",
+            "Frame 219..320: Mechanical linear interpolation and rigid torso movement during the fall and recovery sequence.",
+            "Frame 349..436: Background characters show stiff rhythmic clapping and sliding during footsteps."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 64.23 / 100."
+    }
+  ]
 }
