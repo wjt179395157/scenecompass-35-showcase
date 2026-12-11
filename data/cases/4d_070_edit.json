@@ -774,6 +774,333 @@
       "criteria": "4分要求A01大V字旋腿充满离心角动量且支撑掌压实无滑移无悬停、倒立定格与屈膝落脚保持鞠躬自然流畅，P01–P05双手旋扳手、后仰猛拽推车、折髋屈膝深蹲拾壶及登阶拉杆鼓掌鲜活自然零棋子滑移。"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "264.9 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280 × 720 · 24 fps · 480 frames (20.0 s)）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280 × 720 · 24 fps · 480 frames (20.0 s))",
+          "path": "media/4d_070_edit/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 75.64,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.875,
+          "score": 10.5,
+          "max_score": 12.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.875,
+          "score": 12.25,
+          "max_score": 14.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.9829,
+          "score": 23.59,
+          "max_score": 24.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.6667,
+          "score": 16.0,
+          "max_score": 24.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.95,
+          "score": 13.3,
+          "max_score": 14.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.0,
+          "score": 0.0,
+          "max_score": 12.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_19_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_solid_color_block_figure_granularity_and_360_belfry",
+          "item": "[D1] All 19 required figures (A01 + P01-P05), contact hand blocks, cross-scale tools (T_winding_wrench, tool_service_cart, brass_oil_can), coupled gear-pendulum mechanisms, and belfry landmarks present and decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_block_figure_solid_color_granularity_and_360_belfry_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_solid_color_block_figure_granularity_and_360_belfry",
+          "item": "[D1] All 6 figures (A01 + P01-P05), cross-scale tools, flush concentric floor_gear_medallion with recessed Belfry-West pressure_pawl_plate, and full 360-deg belfry hall faithfully match inputs/granularity_reference.png Articulated Block-Figure Object-Level Solid Color tier (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..460] The scene adheres well to the solid-color white-model blockout style with all primary characters, props, and 360-degree environment intact, exhibiting only minor simplifications. | Observed Defects: Frame 1..460: Peripheral architectural details and secondary mechanical trim show minor geometric simplification relative to references.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..460: Peripheral architectural details and secondary mechanical trim show minor geometric simplification relative to references."
+          ]
+        },
+        {
+          "id": "CP_D2_belfry_architecture_world_lock_code",
+          "dimension": "D2",
+          "rubric_id": "R2_cross_subject_flare_retargeting_and_world_lock",
+          "item": "[D2] Static belfry landmarks (belfry_floor and clock_arch_wall) remain rigidly locked in world space across Frames 1-480 (banning fake room turntable rotation during the 240-deg orbit)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['belfry_floor', 'clock_arch_wall'] over [1,480] = 0.0 mm (worst: clock_arch_wall) -> norm=1.00"
+        },
+        {
+          "id": "CP_D2_flare_motion_retargeting_and_role_decoupling_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_cross_subject_flare_retargeting_and_world_lock",
+          "item": "[D2] A01 faithfully retargets the step-in, wind-up, right-palm drop, and alternating wide-V Thomas flare sequence from inputs/reference.mp4 over Frames 56-216 with clean reference-role decoupling and 6-figure belfry staging (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 56..216] The retargeted flare motion, wind-up, and alternating palm plants generally track the reference dance well, with correct role decoupling and staging across the environment, exhibiting only minor drift in straddle width. | Observed Defects: Frame 125..216: The straddle angle narrows somewhat during leg sweeps compared to the source reference breakdancer's full wide-V extension, showing slight simplification during rotation transitions.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 125..216: The straddle angle narrows somewhat during leg sweeps compared to the source reference breakdancer's full wide-V extension, showing slight simplification during rotation transitions."
+          ]
+        },
+        {
+          "id": "CP_D3_p01_wrench_to_automaton_winding_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+          "item": "[D3] Phase-1 dorsal winding engagement: T_winding_wrench maintains physical contact (<= 32 mm for >= 24 frames) with a01_clockwork_automaton dorsal key during winding",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=32mm) for (T_winding_wrench <-> a01_clockwork_automaton) over [1,55]: held=55 frames (longest_streak=55f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_a01_right_palm_pawl_plate_plants_code",
+          "dimension": "D3",
+          "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+          "item": "[D3] Recurring right-palm ratchet plants: a01_right_hand plants flush onto Belfry-West pressure_pawl_plate (<= 25 mm for >= 44 cumulative frames during a01_continuous_thomas_flares)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=25mm) for (a01_right_hand <-> pressure_pawl_plate) over [96,420]: held=228 frames (longest_streak=26f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_a01_left_palm_medallion_plants_code",
+          "dimension": "D3",
+          "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+          "item": "[D3] Alternating left-palm support plants: a01_left_hand plants flush onto Belfry-East floor_gear_medallion sector (<= 25 mm for >= 44 cumulative frames during a01_continuous_thomas_flares)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=25mm) for (a01_left_hand <-> floor_gear_medallion) over [96,420]: held=163 frames (longest_streak=39f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_oil_can_floor_impact_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+          "item": "[D3] Phase-3 oil-can floor touchdown: brass_oil_can physically lands on Z=0 belfry_floor outside the medallion after tipping off tool_service_cart (min gap <= 18 mm)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(brass_oil_can <-> belfry_floor) over frames [273,289] = 0.0 mm (min=0.0mm, max=802.7mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p04_hands_oil_can_rescue_grasp_code",
+          "dimension": "D3",
+          "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+          "item": "[D3] Phase-3 oil-can rescue grasp: p04_hands maintain sustained physical grasp contact (<= 28 mm for >= 22 frames) with brass_oil_can during crouch retrieval and restow",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=28mm) for (p04_hands <-> brass_oil_can) over [289,363]: held=38 frames (longest_streak=38f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p05_brake_lever_pull_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+          "item": "[D3] Phase-4 brake-lever grip: p05_escapement_rigger maintains physical hand contact (<= 35 mm for >= 16 frames) with escapement_brake_lever during the ~17.2 s brake lock",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=35mm) for (p05_escapement_rigger <-> escapement_brake_lever) over [373,480]: held=60 frames (longest_streak=26f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_multi_pair_belfry_non_penetration_code",
+          "dimension": "D3",
+          "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+          "item": "[D3] Full-timeline 8-pair BVH non-penetration across A01 flares, floor/medallion, tool_service_cart near-miss, artisans, and fallen brass_oil_can (2.5 mm normal-inset BVH check)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.88,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 8 pair(s) over [1,480] = 0.0089 (worst: p03_cart_apprentice<->tool_service_cart @ frame 433) -> norm=0.88"
+        },
+        {
+          "id": "CP_D4_nine_entity_living_belfry_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_living_belfry_trajectories_gear_coupling_and_hazard_rescue",
+          "item": "[D4] Active 3D world displacement verified across all 6 figures (A01 + P01-P05), tool_service_cart, brass_oil_can, and swinging/arrested belfry_pendulum",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,480]: a01_clockwork_automaton:path=14.99m/net=0.75m(req>=5.0m), p01_master_clockmaker:path=3.38m/net=2.43m(req>=2.1m), p02_key_apprentice:path=3.21m/net=2.85m(req>=2.1m), p03_cart_apprentice:path=4.62m/net=2.35m(req>=2.2m), p04_floor_technician:path=3.45m/net=1.90m(req>=2.0m), p05_escapement_rigger:path=3.94m/net=3.13m(req>=2.0m), tool_service_cart:path=3.98m/net=1.74m(req>=2.2m), brass_oil_can:path=6.50m/net=1.66m(req>=3.2m), belfry_pendulum:path=11.14m/net=0.73m(req>=1.8m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_winding_and_ratchet_gear_pendulum_coupling_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_living_belfry_trajectories_gear_coupling_and_hazard_rescue",
+          "item": "[D4] Mechanical causal chain across Phases 1, 2, and 4: 3-turn dorsal key winding & >=2.2m retreat to r>=3.35m -> selective Belfry-West right-palm pressure_pawl_plate ratcheting floor_gear_medallion (~22.5-30 deg/step across 8 cycles), wall_great_gear, and belfry_pendulum -> P05 brake-lever lock at ~17.2s (>=0.35m pendulum offset) & A01 freeze-to-held-bow (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..480] Mechanical cause-and-effect sequences are generally present across the phases, but exhibit simplified coupling dynamics and timing looseness during the ratchet strokes and brake arrest. | Observed Defects: Frame 107..374: The floor medallion and pendulum motion exhibit continuous rotation and loose causal coupling with the specific right-palm pawl depressions rather than discrete, strictly locked impulse-driven ratchet steps.; Frame 410..435: The brake lever interaction and arrest of the pendulum/gears show slight timing imprecision relative to the exact off-center lock requirement.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 107..374: The floor medallion and pendulum motion exhibit continuous rotation and loose causal coupling with the specific right-palm pawl depressions rather than discrete, strictly locked impulse-driven ratchet steps.",
+            "Frame 410..435: The brake lever interaction and arrest of the pendulum/gears show slight timing imprecision relative to the exact off-center lock requirement."
+          ]
+        },
+        {
+          "id": "CP_D4_oversweep_cart_yank_and_oil_can_rescue_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_living_belfry_trajectories_gear_coupling_and_hazard_rescue",
+          "item": "[D4] Phase-3 hazard-and-rescue causal chain (Frames 253-372): A01 wide westward boot sweep ~10-15 cm near-miss outside 2.0 m rim -> P03 abrupt brake & ~0.85 m westward cart yank -> inertial brass_oil_can tip & ~0.41 s Newtonian fall outside medallion -> P04 crouch-grasp-restow & cart-side station (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 248..376] The initial near-miss and inertial tumble off the cart execute adequately, but the subsequent retrieval and tray restow causality is only partially realized. | Observed Defects: Frame 321..358: Technician P04 bends down toward the fallen oil can but does not cleanly grasp, lift, and restow it upright onto the cart tray, leaving the causal rescue sequence incomplete.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 321..358: Technician P04 bends down toward the fallen oil can but does not cleanly grasp, lift, and restow it upright onto the cart tray, leaving the causal rescue sequence incomplete."
+          ]
+        },
+        {
+          "id": "CP_D5_shot1_setup_crane_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Shot 1 (Frames 1-108) setup crane executes >= 1.5 m 3D pull-back travel while keeping central automaton a01_clockwork_automaton cleanly framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_1_winding_setup_crane [1,108] cam=shot_1_winding_setup_crane: framing_rate=100.00%, cam_travel=2.25m (req>=1.50m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot2_low_240_orbit_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Shot 2 (Frames 109-252) camera executes genuine continuous 240-deg low-angle orbital travel (>= 9.0 m) while keeping central performer a01_clockwork_automaton (center and highest top) inside the 16:9 frustum",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_low_240_clockwise_orbit [109,252] cam=shot_2_low_240_clockwise_orbit: framing_rate=100.00%, cam_travel=11.94m (req>=9.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot3_hazard_rescue_track_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Shot 3 (Frames 253-372) low diagonal tracking camera travels >= 2.0 m while simultaneously framing both a01_clockwork_automaton and brass_oil_can",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_3_low_diagonal_hazard_rescue_track [253,372] cam=shot_3_low_diagonal_hazard_rescue_track: framing_rate=100.00%, cam_travel=2.39m (req>=2.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Shot 4 (Frames 373-480) elevated panoramic belfry crane travels >= 1.7 m while keeping both central a01_clockwork_automaton and east-platform p05_escapement_rigger framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_4_elevated_belfry_finale_crane [373,480] cam=shot_4_elevated_belfry_finale_crane: framing_rate=100.00%, cam_travel=2.20m (req>=1.70m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_four_shot_belfry_cinematography_and_axis_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Four-shot camera grammar (Shot 1 southwest-to-northeast setup crane -> @109 unbroken 240-deg low-angle clockwise orbit SE-to-NE -> @253 fast low diagonal hazard/rescue track -> @373 elevated 6-figure belfry crane) preserves sightlines and Belfry-South 180-deg axis on Shots 1, 3, and 4 (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The sequence executes the four-shot structure with correct cut points, smooth camera motion, and proper axis consistency. Minor edge proximity and partial sightline obstruction in early Shot 1 prevent a top-tier rating. | Observed Defects: Frame 1..35: In Shot 1, the dorsal wrench interaction behind A01 is partially occluded by A01's torso angle prior to the full push-out.; Frame 205..225: In Shot 2, A01's extended leg sweep approaches very close to the top frame boundary.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..35: In Shot 1, the dorsal wrench interaction behind A01 is partially occluded by A01's torso angle prior to the full push-out.",
+            "Frame 205..225: In Shot 2, A01's extended leg sweep approaches very close to the top frame boundary."
+          ]
+        },
+        {
+          "id": "CP_D6_artisan_planted_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_centrifugal_flare_and_artisan_workshop_biomechanics",
+          "item": "[D6] Active-locomotion grounded footwork anti-skating probe across floor-level artisans (P01, P02, P03, P04) over Frames 50-370 on Z=0 belfry_floor (p75 planted-foot horizontal slip <= 0.07 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [50,370] = 1.018 m/s (1273 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_centrifugal_flare_and_artisan_workshop_biomechanics",
+          "item": "[D6] Full-body biomechanical naturalness across A01's 8 centrifugal wide-V Thomas flare cycles, shoulder/wrist weight transfers, handstand freeze-to-bow recovery, and P01-P05's rotary wrenching, cart yank, deep crouch rescue, and stair climb (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] Overall motion trajectories, flare rotations, freeze, landing, and ensemble interactions are executed well with plausible biomechanics, exhibiting only minor linear interpolation stiffness. | Observed Defects: Frame 132..262: Flares exhibit slight mechanical pacing and linear joint interpolation during hand-to-hand weight transitions on the central floor medallion.; Frame 306..349: P04 shows minor foot sliding and rigid knee articulation during the crouch to retrieve the brass oil can.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 132..262: Flares exhibit slight mechanical pacing and linear joint interpolation during hand-to-hand weight transitions on the central floor medallion.",
+            "Frame 306..349: P04 shows minor foot sliding and rigid knee articulation during the crouch to retrieve the brass oil can."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 75.64 / 100."
+    }
+  ]
 }

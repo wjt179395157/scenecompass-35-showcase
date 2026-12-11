@@ -231,11 +231,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_en": "Detailed Untextured Proxy · Object-Level Solid Color",
         "summary_zh": "43.88 秒十分镜超大玩具舞台攀爬自行车特技重建：分镜 1–3 微距手套按压红色橡皮泥卡座安放巨型绿铅笔横杆 + 分镜 4 长程横移跟拍四色巨型铅笔独木桥与高位 180° 后轮点跳掉头 + 分镜 5 人车分离 Hippie Jump（骑手收腿跃过绿铅笔并左手轻点笔杆、无人单车从铅笔下方滚过再精准落回脚踏）+ 分镜 6–7 三级积木攀上最高蓝台（@882 动作顺接切镜）并跨隙跳上、顺向压塌双跨扑克牌屋 + 分镜 8 靠墙巨型红球前轮点撑 360° 前空翻反弹 + 分镜 9–10 垂直俯拍与 @1160 斜向广角双角度 360° 后空翻飞越红三棱柱并登上双层绿色终点台前轮定格平衡",
         "summary_en": "43.88s (1315-frame @ 29.97 fps) 10-shot oversized toy-arena trials bicycle reconstruction in Detailed Untextured Proxy · Object-Level Solid Color: macro gloved-hand putty seating of a giant green pencil crossbar, >=4.5m lateral tracking across four narrow colored pencil beams with an elevated 180-deg hop-pivot, Shot 5 hippie-jump rider-bike decoupling over the green pencil crossbar while the unmanned bike rolls underneath, 3-tier stepped climb with seamless Frame-882 match cut onto the highest blue block and dynamic forward collapse of a two-bay playing-card house, front-wheel rebound into a 360-deg frontflip off a giant red ball, and nadir overhead + Frame-1160 oblique wide replay of a 360-deg kicker backflip over a red prism finishing in a perched balance atop the high green block.",
-        "has_generation": false,
-        "has_evaluation": false,
+        "has_generation": true,
+        "has_evaluation": true,
         "title_en": "Oversized Toy-Course Trials Bike Run: Gloved Crossbar Setup, Four-Pencil Balance Traverse, Crossbar Hippie-Jump Vault, Collapsing Playing-Card House, Red-Ball Frontflip, and Dual-Angle Kicker Backflip Replay",
         "title_zh": "超大玩具障碍赛场攀爬自行车十分镜重建：手套按压绿铅笔横杆、四色铅笔独木桥点跳、人车分离跃横杆、压塌扑克牌屋、红球点撑前空翻与双角度后空翻回放（43.88秒 · 1315帧）",
-        "thumb": "media/4d_033_rec_vid/granularity_reference.png"
+        "thumb": "media/4d_033_rec_vid/granularity_reference.png",
+        "top_score": 89.67
       },
       {
         "index": 8,
@@ -345,11 +346,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_en": "Articulated Block-Figure · Multi-Part Flat Solid Color",
         "summary_zh": "16.0秒四分镜室内排球馆多主体物理因果续写：像素级承接 16 帧开场片段末帧九名场上角色（含腾空副攻与近网起跳掩护）及高空坠球动量，由远端网口高吊变线入近端西区 + 前景队友横移让出视线 + 后排 P01 鱼跃伸脚平贴地板以脚背零间隙垫起低球（全程活球零触地）并双掌撑地起身 + 二传 P02 冲刺双前臂高垫二传 + 场边教练 P07 沿东侧缓冲带推行带轮备用球车定位 + 主攻 P03 三步助跑起跳重扣擦双人拦网手高弹冲天 + 远端自由人 P06 鱼跃救球回网 + 已起身 P01 举手呼喊示意 P02 侧撤避让防撞后站立上手传球 + P03 假扣真吊落入远端界内空当得分并弹跳滚向场边由 P07 屈膝抄起，近端三人中场汇合双手击掌庆祝",
         "summary_en": "16.0s 4-shot indoor volleyball gymnasium continuation from a 16-frame opening clip: pixel-verified seam handoff of visible court cast and descending high-arc ball into an airborne net-tape lob redirect, foreground sightline clearance by P08, P01 diving instep foot-pancake save (strictly zero ball-to-floor touch) with friction slide and two-palm push-up recovery, P02 mid-court sprint & high two-forearm bump-set, off-camera sideline coach P07 revealed wheeling a spare-ball cart along the East bench apron, P03 3-step approach & parabolic jump-spike deflecting skyward off P04/P05's synchronized two-man block, P06 far-court diving dig back across the net, P01/P02 call-off collision avoidance into P01's standing overhead set, P03 deceptive dink drop-shot landing inside the open Far-East boundary to win the point and rolling out to P07's knee-flexed scoop beside the parked cart while P01, P02, and P03 converge at mid-court for a celebratory two-hand high-five.",
-        "has_generation": false,
-        "has_evaluation": false,
+        "has_generation": true,
+        "has_evaluation": true,
         "title_en": "Four-Shot Indoor Volleyball Rally Continuation: Diving Instep Foot-Pancake Save, Two-Forearm Bump-Set, Jump-Spike Into Two-Blocker Deflection, Far-Court Libero Dive, Call-Off Dink Drop-Shot & Sideline Coach Ball-Cart Interaction",
         "title_zh": "室内排球馆九人多回合全景续写：鱼跃脚背贴地垫救与撑地起身、双前臂高垫二传、三步助跑重扣擦双人拦网手高弹、远端自由人鱼跃救球、呼喊避让上手传配假扣真吊得分与场边教练球车抄球互动（四分镜 · 16秒）",
-        "thumb": "media/4d_051_cont_vid/granularity_reference.png"
+        "thumb": "media/4d_051_cont_vid/granularity_reference.png",
+        "top_score": 77.32
       },
       {
         "index": 12,
@@ -489,11 +491,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_en": "Articulated Block-Figure · Object-Level Solid Color",
         "summary_zh": "20秒四分镜跨主体动作迁移与六角色钟楼工坊扩编：全场景转换为物体级语义纯色关节体块白模 + 阶段一主匠人用T型扳手旋拧侧身蓄势A01背部钥匙3整圈（P02扶左肩）并双人安全撤离>=2.2m至r>=3.35m外圈 + A01连续8圈单/双臂交替托马斯全旋，右手每次压下西侧凹槽棘轮压板驱动嵌地齿轮盘顺时针步进~22.5°–30°并啮合带动北墙大齿轮与东侧大钟摆 + 分镜2（Frames 109–252）在净空内环连续240°超低仰角顺时针环绕（>=9.5m，东南至东北） + @253切入分镜3：西缘宽幅扫腿以~10–15cm间隙险擦工具车致学徒急刹向西猛拽~0.85m、黄铜油壶惯性倾覆重力滚落盘外地面并由技师屈膝深蹲拾回留驻车旁 + @373东台技工拉下制动杆抱死机芯与偏角钟摆（>=0.35m偏移）、A01双手倒立定格转站立鞠躬定格谢幕",
         "summary_en": "20s 4-shot cross-subject flare retargeting & 6-figure clocktower belfry expansion in Articulated Block-Figure Object-Level Solid Color white-model tier: 3-turn dorsal key winding & >=2.2m artisan retreat to r>=3.35m, 8 continuous alternating Thomas flare revolutions selectively ratcheting the flush floor gear medallion (~22.5-30 deg/step via Belfry-West recessed pressure_pawl_plate) to drive the north wall great gear and swinging belfry pendulum, unbroken 240-deg low-angle clockwise orbit (>=9.5m, SE to NE), @253 west-rim ~10-15cm near-miss triggering ~0.85m westward cart yank, Newtonian brass oil-can tumble outside the medallion & crouch rescue, and east-platform brake-lever lock (>=0.35m pendulum offset) as the automaton sticks a two-hand freeze into a held standing bow.",
-        "has_generation": false,
-        "has_evaluation": false,
+        "has_generation": true,
+        "has_evaluation": true,
         "title_en": "Breakdance Flare Motion Retargeting to a Brass Clockwork Automaton in a Six-Figure Living Belfry Calibration Trial: Ratcheting Gear Train, Cart Yank & Oil-Can Rescue, and 240-Deg Low-Angle Orbit",
         "title_zh": "街舞托马斯全旋跨主体迁移至黄铜发条机械人偶与六角色钟楼机芯校准试车：手掌压板棘轮齿轮耦合、推车急拽油壶跌落抢救与 240° 超低仰角环绕（四分镜 · 20秒）",
-        "thumb": "media/4d_070_edit/targets__character.jpg"
+        "thumb": "media/4d_070_edit/targets__character.jpg",
+        "top_score": 75.64
       },
       {
         "index": 17,
@@ -787,11 +790,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_en": "Coarse Connected Volumetric Blockout · Multi-Part Flat Color",
         "summary_zh": "25秒五分镜双分区地铁站群像生成：列车高速进站平滑制动与双扇滑门开启 + 窄闸机卡轮翻箱掉出小型保温杯贴地滚动及跨组蹲捡手递手归还 + 站务员小跑刷卡推开 90° 宽通道门 + 九人双向上下车客流东西对称礼让分流 + 双人合力抬箱跨越 0.12m 站台—车厢门槛间隙登车 + 南站厅前景双立柱 >=4.2m 高速视差横移运镜与双门密闭载客同步西行驶离",
         "summary_en": "25.0s 5-shot two-zone metro hall ensemble generation: ~7.5 m/s braking train arrival & lateral sliding doors, narrow-chute wheel snag tipping a suitcase and spilling a grounded rolling 0.22m thermos with crouch pickup & two-person handoff, attendant jogging to push open a 90-deg wide luggage gate, 9-commuter bidirectional counter-flow into symmetric west/east exit chutes, dual-person suitcase lifts over the 0.12m platform-train gap, >=4.2m foreground two-pillar-threading dolly, and sealed-door synchronized westbound departure.",
-        "has_generation": false,
-        "has_evaluation": false,
+        "has_generation": true,
+        "has_evaluation": true,
         "title_en": "Metro Platform Two Rush-Hour Ensemble: High-Speed Train Arrival & Sliding Doors, Narrow-Turnstile Suitcase Snag & Thermos Rescue, Nine-Commuter Bidirectional Counter-Flow, Dual-Person Threshold Boarding, and Pillar-Threading Cinematography",
         "title_zh": "地铁二号站台早高峰九人全景群像：列车高速进站制动与滑门开启、窄闸机卡箱侧翻滚落保温杯与跨组捡递救援、九人双向客流礼让分流、双人抬箱跨站台间隙登车及穿柱五分镜运镜（五分镜 · 25秒）",
-        "thumb": "media/4d_122_gen_txt/granularity_reference.png"
+        "thumb": "media/4d_122_gen_txt/granularity_reference.png",
+        "top_score": 82.23
       },
       {
         "index": 28,
@@ -1009,7 +1013,7 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-11 09:15 UTC",
+    "updated_at": "2026-12-11 09:52 UTC",
     "published_count": 27
   },
   "cases": {
@@ -7689,8 +7693,625 @@ window.SCENECOMPASS_BUNDLE = {
           "title": "攀爬车滚动运动学与骑手生物力学自然度：弧长匹配车轮自转 vs 点跳锁轮、车把微转向、起跳蓄力与落地屈膝屈肘缓冲、跃横杆收腿及双 360° 空翻角动量流畅度（0–4 五档锚定）"
         }
       },
-      "generation_results": [],
-      "evaluation_results": []
+      "generation_results": [
+        {
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "duration": "193.5 min (8 CPUs)",
+          "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+          "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+          "media": [
+            {
+              "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1920 × 1080 · 29.97 fps · 1315 frames (43.88 s)）",
+              "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1920 × 1080 · 29.97 fps · 1315 frames (43.88 s))",
+              "path": "media/4d_033_rec_vid/output_codex_gpt62.mp4",
+              "kind": "video"
+            }
+          ]
+        }
+      ],
+      "evaluation_results": [
+        {
+          "g0_passed": true,
+          "total_score": 89.67,
+          "dimensions": [
+            {
+              "id": "D1",
+              "name": "D1 - Spatial Layout & Geometry",
+              "normalized": 0.9375,
+              "score": 14.06,
+              "max_score": 15.0
+            },
+            {
+              "id": "D2",
+              "name": "D2 - Instruction & Reference Alignment",
+              "normalized": 0.8307,
+              "score": 12.46,
+              "max_score": 15.0
+            },
+            {
+              "id": "D3",
+              "name": "D3 - Physical Plausibility & Contact",
+              "normalized": 0.9405,
+              "score": 22.57,
+              "max_score": 24.0
+            },
+            {
+              "id": "D4",
+              "name": "D4 - Causal Interaction",
+              "normalized": 0.9583,
+              "score": 19.17,
+              "max_score": 20.0
+            },
+            {
+              "id": "D5",
+              "name": "D5 - Camera & Shot Framing",
+              "normalized": 0.8864,
+              "score": 12.41,
+              "max_score": 14.0
+            },
+            {
+              "id": "D6",
+              "name": "D6 - Motion & Action Naturalness",
+              "normalized": 0.75,
+              "score": 9.0,
+              "max_score": 12.0
+            }
+          ],
+          "checkpoints": [
+            {
+              "id": "CP_D1_all_25_course_entities_decoupled",
+              "dimension": "D1",
+              "rubric_id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+              "item": "[D1] All 25 required entities (articulated rider body & gloves, 3-part trials bike, decoupled yellow_block_putty_cradle, 5 giant pencils, support & climb blocks, collapsing card house, red & blue balls, kicker ramp, red prism, finish green blocks, 3x3 cube, backdrop wall, and subdivided stage floor slab) present and mutually decoupled",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Resolved 25/25 required entities; merged_pairs=[] -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_static_stage_and_rigid_obstacles_world_lock",
+              "dimension": "D1",
+              "rubric_id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+              "item": "[D1] World-space invariance across all 10 shots: continuous stage_floor, stage_backdrop_wall, and all 14 rigid obstacle structures remain fixed over Frames 1-1315 (zero per-shot shifting or rescaling)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Max 3D world drift across static landmarks ['stage_floor', 'stage_backdrop_wall', 'crossbar_letter_blocks', 'blue_pencil_beam', 'red_pencil_beam', 'yellow_pencil_beam', 'purple_pencil_ramp', 'pencil_route_support_blocks', 'lower_climb_steps', 'high_blue_block', 'blue_exercise_ball', 'yellow_kicker_ramp', 'red_prism_block', 'finish_low_green_step', 'finish_high_green_block', 'rubik_cube_landmark'] over [1,1315] = 0.0 mm (worst: rubik_cube_landmark) -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_crossbar_locked_after_opening_placement",
+              "dimension": "D1",
+              "rubric_id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+              "item": "[D1] Post-placement world lock: green_pencil_crossbar and yellow_block_putty_cradle remain seated at their mounted positions across Frames 195-1315 without sliding out of the way during Shot 5",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Max 3D world drift across static landmarks ['green_pencil_crossbar', 'yellow_block_putty_cradle'] over [195,1315] = 0.0 mm (worst: yellow_block_putty_cradle) -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_detailed_untextured_proxy_and_toy_arena_vlm",
+              "dimension": "D1",
+              "rubric_id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+              "item": "[D1] Detailed untextured proxy geometry, object-level matte solid colors, articulated seatless trials bike, oversized toy obstacles, continuous floor, and blue/yellow banded backdrop wall match granularity_reference.png (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 160..1295] The scene successfully recreates the entire toy arena environment, rider proxy, and obstacles with consistent flat solid-color shading matching the reference style, showing only minor geometry simplifications. | Observed Defects: Frame 160..260: Bike model uses slightly simplified tubular geometry without detailed spokes or drive chain components.; Frame 882..955: Playing card house structure collapses into flat geometry rather than maintaining rigid volumetric card proxies.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 160..260: Bike model uses slightly simplified tubular geometry without detailed spokes or drive chain components.",
+                "Frame 882..955: Playing card house structure collapses into flat geometry rather than maintaining rigid volumetric card proxies."
+              ]
+            },
+            {
+              "id": "CP_D2_multishot_10frame_macro_edge_ssim",
+              "dimension": "D2",
+              "rubric_id": "R2_multishot_reference_registration_and_anchor_cuts",
+              "item": "[D2] Frame-aligned multi-shot structural silhouette registration against inputs/reference.mp4 across 10 anchor frames spanning Shots 1-10 (Edge-SSIM)",
+              "probe_source": "code_image",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.742,
+              "passed": true,
+              "evidence": "EDGE_SSIM=0.4775 (floor=0.24, ceil=0.56 -> norm=0.74)"
+            },
+            {
+              "id": "CP_D2_card_house_upright_before_jump_world_lock",
+              "dimension": "D2",
+              "rubric_id": "R2_multishot_reference_registration_and_anchor_cuts",
+              "item": "[D2] Reference state fidelity before gap jump: playing_card_house stands stationary and upright across Frames 191-912 prior to wheel touchdown (zero pre-collapsed ramp shortcut)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Max 3D world drift across static landmarks ['playing_card_house'] over [191,912] = 0.0 mm (worst: playing_card_house) -> norm=1.00"
+            },
+            {
+              "id": "CP_D2_spatiotemporal_blocking_and_anchor_cuts_vlm",
+              "dimension": "D2",
+              "rubric_id": "R2_multishot_reference_registration_and_anchor_cuts",
+              "item": "[D2] Spatiotemporal route registration, 10-shot cut timing (@90/@133/@191/@684/@771/@882/@997/@1094/@1160), Frame-882 blue-block match cut, and Frame-1160 backflip replay alignment against inputs/reference.mp4 (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 105..1201] Cut timing, overall route order, and key match-on-action transitions align well with the reference sequence, showing only minor spatial framing variances. | Observed Defects: Frame 485..620: Minor route framing drift and pencil placement variance relative to reference.; Frame 1160..1196: Oblique angle replay framing slightly offset from original reference trajectory.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 485..620: Minor route framing drift and pencil placement variance relative to reference.",
+                "Frame 1160..1196: Oblique angle replay framing slightly offset from original reference trajectory."
+              ]
+            },
+            {
+              "id": "CP_D3_opening_glove_to_putty_and_pencil_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Shots 1-3 setup contact: rider_gloves maintain closed pressing contact (<=40mm) with yellow_block_putty_cradle for >=45 frames during glove_press_green_pencil_mount",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=40mm) for (rider_gloves <-> yellow_block_putty_cradle) over [1,190]: held=102 frames (longest_streak=102f, min_gap=4.7mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_crossbar_seated_on_letter_blocks_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Mounted crossbar support: green_pencil_crossbar rests in closed contact with crossbar_letter_blocks across Frames 195-770 (p75 gap <=25mm, zero floating bar)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "p75 surface gap(green_pencil_crossbar <-> crossbar_letter_blocks) over frames [195,770] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_rider_to_bike_coupled_grips_and_pedals",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Coupled riding interfaces: both rider_gloves (on handlebars) and rider_body (feet on pedals) simultaneously maintain closed contact (<=48mm) with bike_frame_and_fork across Shot 4 riding",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=48mm) for (rider_gloves+rider_body <-> bike_frame_and_fork) over [205,670]: held=468 frames (longest_streak=468f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_blue_pencil_beam_sustained_tire_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Pencil Beam 1 balance: bike_rear_wheel maintains seated narrow-beam contact (<=38mm) atop blue_pencil_beam across Frames 200-305",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=38mm) for (bike_rear_wheel <-> blue_pencil_beam) over [200,305]: held=80 frames (longest_streak=80f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_mid_deck_and_red_pencil_climb_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Pencil Beam 2 climb: bike_rear_wheel lands on pencil_route_support_blocks green deck and maintains ascending narrow-beam contact (<=38mm) up red_pencil_beam across Frames 360-510",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=38mm) for (bike_rear_wheel <-> red_pencil_beam) over [360,510]: held=98 frames (longest_streak=84f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_mid_green_deck_hop_landing_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Support deck transfer: bike_rear_wheel establishes load-bearing contact (<=30mm) with pencil_route_support_blocks during pencil_beams_and_pivot_traverse",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(bike_rear_wheel <-> pencil_route_support_blocks) over frames [202,665] = 0.0 mm (min=0.0mm, max=3199.3mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_yellow_pencil_beam_sustained_tire_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Pencil Beam 3 lateral hop & traverse: bike_rear_wheel maintains seated contact (<=38mm) atop yellow_pencil_beam across Frames 512-595",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=38mm) for (bike_rear_wheel <-> yellow_pencil_beam) over [512,595]: held=68 frames (longest_streak=68f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_purple_pencil_ramp_descent_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Pencil Beam 4 descent: bike_front_wheel maintains rolling ramp contact (<=38mm) down purple_pencil_ramp across Frames 592-678",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=38mm) for (bike_front_wheel <-> purple_pencil_ramp) over [592,678]: held=42 frames (longest_streak=42f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_hippie_jump_swept_crossbar_non_penetration",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Frame-by-frame (stride=1) swept clearance at green_pencil_crossbar in Shot 5: zero volumetric clipping of vaulting rider_body/gloves above or unmanned bike_frame_and_fork/wheels below",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 5 pair(s) over [684,770] = 0.0000 (worst: bike_rear_wheel<->green_pencil_crossbar @ frame 770) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_lower_climb_steps_tire_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Stepped block climb: bike_rear_wheel establishes load-bearing contact (<=35mm) across lower_climb_steps during stepped_climb_to_high_blue_block",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(bike_rear_wheel <-> lower_climb_steps) over frames [791,914] = 0.0 mm (min=0.0mm, max=935.4mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_high_blue_block_cut882_support_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Anchor Cut #1 (@882) seated support: bike_rear_wheel remains seated on top of high_blue_block (p75 gap <=40mm) across fixed cut window Frames 881-885 without premature jump across the cut",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "p75 surface gap(bike_rear_wheel <-> high_blue_block) over frames [881,885] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_card_house_touchdown_and_ride_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Playing-card house touchdown: bike_front_wheel makes physical landing contact (<=45mm) with playing_card_house at card_house_landing_and_collapse contact_frame",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(bike_front_wheel <-> playing_card_house) over frames [923,931] = 1.0 mm (min=1.0mm, max=273.4mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_red_ball_plant_rebound_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Red-ball frontflip rebound impulse: bike_front_wheel establishes direct contact (<=55mm) against red_exercise_ball at red_ball_plant_and_frontflip contact_frame (zero non-contact mid-air flip)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(bike_front_wheel <-> red_exercise_ball) over frames [1022,1032] = 0.0 mm (min=0.0mm, max=1192.5mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_blue_ball_untouched_clearance",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Neighboring obstacle clearance in Shot 8: bike_frame_and_fork remains physically clear (>=0.25m) of stationary blue_exercise_ball throughout Frames 997-1093",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(bike_frame_and_fork <-> blue_exercise_ball) over frames [997,1093] = 453.3 mm (min=453.3mm, max=9929.3mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_kicker_ramp_dual_angle_takeoff_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Shot 10 replay yellow kicker takeoff contact: bike_rear_wheel compresses against yellow_kicker_ramp (<=40mm) over Frames 1164-1192 prior to backflip launch",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(bike_rear_wheel <-> yellow_kicker_ramp) over frames [1164,1192] = 0.0 mm (min=0.0mm, max=2101.7mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_backflip_apex_clearance_above_red_prism",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] True airborne backflip over red_prism_block: bike_rear_wheel maintains positive airborne clearance (>=0.40m) above red_prism_block at kicker_backflip_replay_and_green_finish apex",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(bike_rear_wheel <-> red_prism_block) over frames [1193,1199] = 1165.6 mm (min=1165.6mm, max=1479.3mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_finish_low_step_and_high_green_block_balance",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Final perched hopping-pivot balance: bike_front_wheel holds sustained seated support (<=48mm) atop finish_high_green_block across Frames 1275-1315 after traversing finish_low_green_step",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=48mm) for (bike_front_wheel <-> finish_high_green_block) over [1275,1315]: held=30 frames (longest_streak=14f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_finish_low_green_step_transfer_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Approach step contact: bike_rear_wheel rolls across finish_low_green_step (<=40mm) over Frames 1245-1274 before hopping onto finish_high_green_block",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(bike_rear_wheel <-> finish_low_green_step) over frames [1245,1274] = 0.0 mm (min=0.0mm, max=933.4mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_pencil_traverse_swept_non_penetration",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Zero tire-through-pencil mesh sinking across fixed outbound Shot 4 window Frames 195-680 (3.5mm normal-inset BVH across all 4 pencil beams and support blocks)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "Peak normal-inset (3.5mm) BVH triangle-overlap fraction across 6 pair(s) over [195,680] = 0.1600 (worst: bike_rear_wheel<->red_pencil_beam @ frame 503) -> norm=0.00"
+            },
+            {
+              "id": "CP_D3_full_timeline_stage_and_obstacle_non_penetration",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Full-timeline (Frames 1-1315) volumetric non-penetration across wheels, frame, rider, blocks, red prism, finish blocks, and subdivided stage_floor slab (4.0mm normal-inset BVH)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Peak normal-inset (4.0mm) BVH triangle-overlap fraction across 9 pair(s) over [1,1315] = 0.0000 (worst: bike_front_wheel<->finish_high_green_block @ frame 1313) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_physical_contact_seating_and_non_penetration_vlm",
+              "dimension": "D3",
+              "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+              "item": "[D3] Visual contact closure & swept clearance audit: glove-putty press, narrow-pencil tire seating, handlebar/pedal coupling, crossbar hippie-jump clearance, zero block/card sinking, and front-wheel finish balance (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 110..1315] Physical contact and support equilibrium are largely maintained throughout, showing solid tire-to-surface interaction with only slight contact misalignment during the vault and final stop. | Observed Defects: Frame 718..732: Minor interpenetration and loose contact clearance between rider proxy and green pencil crossbar during vault; Frame 1260..1310: Slight tire floating and imprecise contact seating against the high green block edge during the final balance",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 718..732: Minor interpenetration and loose contact clearance between rider proxy and green pencil crossbar during vault",
+                "Frame 1260..1310: Slight tire floating and imprecise contact seating against the high green block edge during the final balance"
+              ]
+            },
+            {
+              "id": "CP_D4_full_course_rider_and_bike_3d_travel",
+              "dimension": "D4",
+              "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+              "item": "[D4] Full 3D U-loop course travel: rider_body, rider_gloves, bike_frame_and_fork, bike_front_wheel, and bike_rear_wheel each execute >=22.0m 3D path travel across Frames 191-1315",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [191,1315]: rider_body:path=111.54m/net=5.40m(req>=22.0m), rider_gloves:path=115.64m/net=5.54m(req>=22.0m), bike_frame_and_fork:path=107.15m/net=5.02m(req>=22.0m), bike_front_wheel:path=124.87m/net=5.63m(req>=22.0m), bike_rear_wheel:path=108.35m/net=4.34m(req>=22.0m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_hippie_jump_rider_bike_decoupling_clearance",
+              "dimension": "D4",
+              "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+              "item": "[D4] Shot 5 hippie-jump decoupling: rider_body separates vertically (>=0.18m gap) from bike_frame_and_fork at hippie_jump_over_green_pencil apex as rider vaults over and unmanned bike rolls under",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "max surface gap(rider_body <-> bike_frame_and_fork) over frames [717,721] = 480.4 mm (min=359.0mm, max=480.4mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_hippie_jump_post_vault_recoupling",
+              "dimension": "D4",
+              "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+              "item": "[D4] Shot 5 post-vault re-coupling: rider_gloves and rider_body re-establish closed handlebar and pedal contact (<=48mm) with bike_frame_and_fork across Frames 732-768",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=48mm) for (rider_gloves+rider_body <-> bike_frame_and_fork) over [732,768]: held=36 frames (longest_streak=36f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_card_house_dynamic_collapse_displacement",
+              "dimension": "D4",
+              "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+              "item": "[D4] Causal structural collapse in Shot 7: playing_card_house undergoes >=0.28m 3D collapse displacement onto stage_floor under bike landing over Frames 885-985 (banning static rigid table)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [885,985]: playing_card_house:path=1.42m/net=1.41m(req>=0.3m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_card_house_collapsed_state_persistence",
+              "dimension": "D4",
+              "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+              "item": "[D4] Persistent collapsed world state: flattened playing_card_house remains stationary on stage_floor across Frames 985-1315 without popping back upright",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Max 3D world drift across static landmarks ['playing_card_house'] over [985,1315] = 0.0 mm (worst: playing_card_house) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_multi_stunt_causal_chains_and_replay_vlm",
+              "dimension": "D4",
+              "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+              "item": "[D4] Multi-stunt physical causality: elevated 180-deg hop-pivot, hippie-jump rider-bike decoupling & remount, load-triggered card-house forward collapse, red-ball 360-deg frontflip rebound, and dual-angle kicker backflip replay (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 160..1201] All primary multi-entity causal chains—including the hippie jump decoupling, card house collapse, and ball rebound—occur in correct order, showing minor mechanical keyframing. | Observed Defects: Frame 712..732: During the hippie jump vault, the rider's motion and re-coupling with the bike display simplified mechanical trajectory without natural momentum transfer.; Frame 1025..1036: Rebound impulse off the red exercise ball exhibits rigid, non-deforming bounce dynamics.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 712..732: During the hippie jump vault, the rider's motion and re-coupling with the bike display simplified mechanical trajectory without natural momentum transfer.",
+                "Frame 1025..1036: Rebound impulse off the red exercise ball exhibits rigid, non-deforming bounce dynamics."
+              ]
+            },
+            {
+              "id": "CP_D5_shot01_front_setup_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 1 (Frames 1-89) frontal setup close-up frames rider_gloves manipulation at green_pencil_crossbar before lowered-arm stepping",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_01_front_pencil_setup [1,89] cam=CAM 01 · frontal setup: framing_rate=86.67%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot02_macro_glove_putty_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 2 (Frames 90-132) macro insert frames yellow_block_putty_cradle during gloved-hand putty molding",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_02_macro_glove_putty_press [90,132] cam=CAM 02 · putty macro: framing_rate=100.00%, cam_travel=0.03m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot03_side_seating_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 3 (Frames 133-190) side profile frames rider_gloves seating green_pencil_crossbar inside safe frustum",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "Shot shot_03_side_crossbar_seating [133,190] cam=CAM 03 · side seating: framing_rate=50.00%, cam_travel=0.04m (req>=0.00m) -> norm=0.00"
+            },
+            {
+              "id": "CP_D5_shot04_lateral_tracking_dolly_and_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 4 (Frames 191-683) lateral side-tracking dolly executes >=4.5m smooth camera travel while framing rider_body and bike_frame_and_fork across the 4-pencil traverse",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_04_side_tracking_pencil_course [191,683] cam=CAM 04 · westbound dolly: framing_rate=100.00%, cam_travel=14.65m (req>=4.50m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot05_frontal_hippie_jump_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 5 (Frames 684-770) frontal gate view frames green_pencil_crossbar, crossbar_letter_blocks, and vaulting rider_body",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_05_frontal_crossbar_hippie_jump [684,770] cam=CAM 05 · frontal gate vault: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot06_stepped_climb_wide_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 6 (Frames 771-881) side-wide frames lower_climb_steps, high_blue_block, playing_card_house, and ascending rider_body",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_06_side_stepped_block_climb [771,881] cam=CAM 06 · three-step climb: framing_rate=100.00%, cam_travel=0.74m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot07_overhead_card_collapse_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 7 (Frames 882-996) elevated spotlit overhead frames high_blue_block, collapsing playing_card_house, and rider_body",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_07_overhead_card_house_collapse [882,996] cam=CAM 07 · high card-house pool: framing_rate=97.70%, cam_travel=0.14m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot08_high_oblique_balls_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 8 (Frames 997-1093) high-oblique wall-lane view frames red_exercise_ball, blue_exercise_ball, and frontflipping rider_body",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_08_high_oblique_red_ball_frontflip [997,1093] cam=CAM 08 · rear-wall rebound: framing_rate=92.93%, cam_travel=0.06m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot09_topdown_kicker_backflip_framing",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 9 (Frames 1094-1159) nadir top-down view frames red_prism_block and backflipping rider_body across yellow_kicker_ramp",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_09_topdown_kicker_backflip [1094,1159] cam=CAM 09 · nadir kicker: framing_rate=100.00%, cam_travel=2.88m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot10_oblique_replay_and_finish_tracking",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Shot 10 (Frames 1160-1315) low-oblique replay and finish camera translates >=1.4m north-eastward while framing rubik_cube_landmark and finish_high_green_block",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_10_oblique_replay_and_green_finish [1160,1315] cam=CAM 10 · oblique replay and finish: framing_rate=100.00%, cam_travel=6.11m (req>=1.40m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_ten_shot_grammar_spotlight_and_cut_continuity_vlm",
+              "dimension": "D5",
+              "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+              "item": "[D5] Ten-shot multi-scale camera choreography, 180-deg Stage-Front hemisphere consistency, overhead spotlight framing, and smooth tracking parallax against inputs/reference.mp4 (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 40..1305] Camera cuts, perspectives, and tracking faithfully follow the reference shot grammar across all sequences with minor framing and tracking variations. | Observed Defects: Frame 45..100: Opening shot framing is slightly loose compared to the tighter macro perspective of the reference.; Frame 845..955: Framing during the stepped climb cuts earlier and exhibits minor edge clipping on rapid camera repositions.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 45..100: Opening shot framing is slightly loose compared to the tighter macro perspective of the reference.",
+                "Frame 845..955: Framing during the stepped climb cuts earlier and exhibits minor edge clipping on rapid camera repositions."
+              ]
+            },
+            {
+              "id": "CP_D6_setup_stance_planted_foot_anti_skating",
+              "dimension": "D6",
+              "rubric_id": "R6_trials_bike_rolling_kinematics_and_rider_biomechanics",
+              "item": "[D6] Planted-foot anti-skating probe on rider_body standing on stage_floor while seating green_pencil_crossbar in Shot 3 (Frames 135-188)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "p75 planted-foot horizontal slip speed over [135,188] = 0.024 m/s (26 stance samples) -> norm=1.00"
+            },
+            {
+              "id": "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm",
+              "dimension": "D6",
+              "rubric_id": "R6_trials_bike_rolling_kinematics_and_rider_biomechanics",
+              "item": "[D6] Trials bike & rider biomechanical naturalness: arc-length-matched rolling wheel spin vs brake-locked hops, handlebar steering, preload/landing joint flexion, hippie-jump tuck, and smooth 360-deg flip dynamics (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.5,
+              "passed": true,
+              "evidence": "[Level 2/4 (0.50) | Frame 230..1305] The animation completes the required trials actions, but character movement and aerial tricks rely heavily on rigid, mechanical keyframing without realistic biomechanical compression. | Observed Defects: Frame 230..485: Rider maintains a stiff posture with minimal joint flexion and reduced biomechanical weight transfer during hops.; Frame 712..730: Hippie jump exhibits simplified linear vertical translation and abrupt remount dynamics.; Frame 1034..1200: Ball bounce and kicker backflip show rigid rotational interpolation lacking natural momentum cushioning.",
+              "raw_level": 2,
+              "observed_defects": [
+                "Frame 230..485: Rider maintains a stiff posture with minimal joint flexion and reduced biomechanical weight transfer during hops.",
+                "Frame 712..730: Hippie jump exhibits simplified linear vertical translation and abrupt remount dynamics.",
+                "Frame 1034..1200: Ball bounce and kicker backflip show rigid rotational interpolation lacking natural momentum cushioning."
+              ]
+            }
+          ],
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "g0_reasons": [],
+          "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 89.67 / 100."
+        }
+      ]
     },
     "4d_023_rec_vid": {
       "task_id": "4d_023_rec_vid",
@@ -12811,8 +13432,548 @@ window.SCENECOMPASS_BUNDLE = {
           "title": "排球全身竞技运动学（鱼跃摩擦滑行与双掌撑地起身、三步起跳腾空挥臂与屈膝落地、双人同步拦网、教练屈膝抄球）及 g = 9.81 m/s² 排球旋转弹跳滚动自然度（0–4 锚定）"
         }
       },
-      "generation_results": [],
-      "evaluation_results": []
+      "generation_results": [
+        {
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "duration": "103.2 min (8 CPUs)",
+          "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+          "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+          "media": [
+            {
+              "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 960 × 540 · 24 fps · 384 frames (16.0 s)）",
+              "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 960 × 540 · 24 fps · 384 frames (16.0 s))",
+              "path": "media/4d_051_cont_vid/output_codex_gpt62.mp4",
+              "kind": "video"
+            }
+          ]
+        }
+      ],
+      "evaluation_results": [
+        {
+          "g0_passed": true,
+          "total_score": 77.32,
+          "dimensions": [
+            {
+              "id": "D1",
+              "name": "D1 - Spatial Layout & Geometry",
+              "normalized": 0.9167,
+              "score": 12.83,
+              "max_score": 14.0
+            },
+            {
+              "id": "D2",
+              "name": "D2 - Instruction & Reference Alignment",
+              "normalized": 0.5833,
+              "score": 8.17,
+              "max_score": 14.0
+            },
+            {
+              "id": "D3",
+              "name": "D3 - Physical Plausibility & Contact",
+              "normalized": 0.975,
+              "score": 25.35,
+              "max_score": 26.0
+            },
+            {
+              "id": "D4",
+              "name": "D4 - Causal Interaction",
+              "normalized": 0.9167,
+              "score": 20.17,
+              "max_score": 22.0
+            },
+            {
+              "id": "D5",
+              "name": "D5 - Camera & Shot Framing",
+              "normalized": 0.9,
+              "score": 10.8,
+              "max_score": 12.0
+            },
+            {
+              "id": "D6",
+              "name": "D6 - Motion & Action Naturalness",
+              "normalized": 0.0,
+              "score": 0.0,
+              "max_score": 12.0
+            }
+          ],
+          "checkpoints": [
+            {
+              "id": "CP_D1_all_22_volleyball_gym_entities_decoupled",
+              "dimension": "D1",
+              "rubric_id": "R1_volleyball_gym_cast_and_multi_part_proxy_geometry",
+              "item": "[D1] All 22 required indoor volleyball entities (9 articulated actors P01-P09, 7 contact foot/hand/forearm sub-entities, volleyball, tensioned net assembly, elevated referee stand & referee, wheeled spare-ball cart, sideline bench, and subdivided finite-thickness court floor slab) present and decoupled",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Resolved 22/22 required entities; merged_pairs=[] -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_static_court_net_and_bench_world_lock",
+              "dimension": "D1",
+              "rubric_id": "R1_volleyball_gym_cast_and_multi_part_proxy_geometry",
+              "item": "[D1] Static court structures (court_floor_slab, tensioned_court_net, sideline_bench) remain world-locked across all 4 shots (<=5mm drift)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Max 3D world drift across static landmarks ['court_floor_slab', 'tensioned_court_net', 'sideline_bench'] over [1,384] = 0.0 mm (worst: sideline_bench) -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_articulated_multi_part_proxy_and_gym_enclosure_vlm",
+              "dimension": "D1",
+              "rubric_id": "R1_volleyball_gym_cast_and_multi_part_proxy_geometry",
+              "item": "[D1] Articulated block-figure players/coach/referee in multi-part flat solid colors, tensioned volleyball net with top tape/antennas/posts, referee stand, wheeled hollow-basket spare-ball cart, flush court lines, and enclosed padded gymnasium match granularity_reference.png (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..376] Gym enclosure, characters, and major court props match the target style and reference granularity well, with only minor structural simplifications on peripheral props. | Observed Defects: Frame 1..376: Referee stand ladder lacks open rung hollow topology in lower base segments, appearing partially solid.; Frame 209..376: Ball cart mesh features simplified planar side walls rather than open tubular wireframe geometry.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 1..376: Referee stand ladder lacks open rung hollow topology in lower base segments, appearing partially solid.",
+                "Frame 209..376: Ball cart mesh features simplified planar side walls rather than open tubular wireframe geometry."
+              ]
+            },
+            {
+              "id": "CP_D2_frame1_seam_edge_ssim",
+              "dimension": "D2",
+              "rubric_id": "R2_opening_seam_alignment_and_off_frustum_sideline_staging",
+              "item": "[D2] Frame 1 structural silhouette and Near-West backcourt camera projection seam continuity from inputs/opening.mp4 terminal Frame 16 (Edge-SSIM)",
+              "probe_source": "code_image",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "EDGE_SSIM=0.1229 (floor=0.22, ceil=0.52 -> norm=0.00)"
+            },
+            {
+              "id": "CP_D2_sideline_coach_cart_and_bench_off_camera_at_frame1",
+              "dimension": "D2",
+              "rubric_id": "R2_opening_seam_alignment_and_off_frustum_sideline_staging",
+              "item": "[D2] Out-of-bounds East sideline cast and equipment (p07_sideline_coach, p07_coach_hands, spare_ball_cart, sideline_bench) start strictly outside Shot 1's Frame-1 camera frustum",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "In-frustum vertex fraction of off-camera entities ['p07_sideline_coach', 'p07_coach_hands', 'spare_ball_cart', 'sideline_bench'] at frame 1 = 0.0000 (0.0000 = strictly off-camera) -> norm=1.00"
+            },
+            {
+              "id": "CP_D2_opening_seam_cast_pose_and_ball_velocity_vlm",
+              "dimension": "D2",
+              "rubric_id": "R2_opening_seam_alignment_and_off_frustum_sideline_staging",
+              "item": "[D2] Frame 1 seamless continuation of inputs/opening.mp4 Frame 16 across court perspective, Navy-Blue vs Black team positions/poses (including airborne p04_blocker_a and rising p09_near_front_jumper), elevated referee, and descending high-arc ball velocity without prepending source frames (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..16] The opening seam aligns well overall with the reference camera angle, player configurations, and scene geometry, exhibiting only minor trajectory and posture offsets at the transition. | Observed Defects: Frame 1..4: Minor spatial offset in player P04's arm positioning relative to the net tape compared to reference Frame 16.; Frame 1..8: Slight ball trajectory velocity mismatch at the initial handoff seam.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 1..4: Minor spatial offset in player P04's arm positioning relative to the net tape compared to reference Frame 16.",
+                "Frame 1..8: Slight ball trajectory velocity mismatch at the initial handoff seam."
+              ]
+            },
+            {
+              "id": "CP_D3_seam_net_tape_redirect_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Opening seam net-tape redirect contact between game_ball and airborne p04_block_hands sending the ball deep toward Near-West",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> p04_block_hands) over frames [3,7] = 1.3 mm (min=1.3mm, max=643.4mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p01_instep_foot_pancake_zero_gap_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 1 zero-gap instep foot-pancake save contact (<=15mm) between descending game_ball and p01_save_foot prior to upward rebound",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> p01_save_foot) over frames [52,56] = 1.5 mm (min=1.5mm, max=873.5mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p01_save_foot_grounded_on_floor_during_pancake",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] p01_save_foot slides flat on court_floor_slab (<=22mm for >=12 frames) during P01's low diving instep foot-pancake save",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=22mm) for (p01_save_foot <-> court_floor_slab) over [20,104]: held=63 frames (longest_streak=24f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p01_hands_pushup_recovery_floor_brace",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] p01_hands braces flush on court_floor_slab (<=25mm for >=12 frames) during P01's post-dive push-up recovery back to standing",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=25mm) for (p01_hands <-> court_floor_slab) over [20,104]: held=17 frames (longest_streak=17f, min_gap=0.5mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_zero_ball_floor_touch_throughout_active_rally",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Strictly zero floor touch by game_ball across Phases 1-3 active rally (Frames 1-280 minimum ball-to-floor clearance >=48mm)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> court_floor_slab) over frames [1,280] = 112.5 mm (min=112.5mm, max=7302.3mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p02_two_forearm_bump_set_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 1 zero-gap two-forearm bump-set contact (<=16mm) between game_ball and p02_hands sending set toward front-right attack line",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> p02_hands) over frames [101,105] = 0.8 mm (min=0.8mm, max=830.4mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p03_overhead_jump_spike_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 2 zero-gap overhead jump-spike contact (<=16mm) between game_ball and p03_spike_hand above net top-tape height",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> p03_spike_hand) over frames [147,151] = 0.8 mm (min=0.8mm, max=766.5mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_two_blocker_p04_hand_deflection_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 2 zero-gap block-deflection contact (<=18mm) between spiked game_ball and leaping p04_block_hands in the two-blocker wall",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> p04_block_hands) over frames [152,156] = 0.8 mm (min=0.8mm, max=677.1mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p07_coach_sustained_grasp_wheeling_cart",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Sideline coach p07_coach_hands maintains closed push grasp (<=28mm for >=48 frames) on spare_ball_cart while wheeling it along East bench apron",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=28mm) for (p07_coach_hands <-> spare_ball_cart) over [109,195]: held=78 frames (longest_streak=78f, min_gap=1.7mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_spare_ball_cart_wheels_grounded_on_floor",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Wheeled spare_ball_cart remains continuously grounded on court_floor_slab (<=18mm) across all 384 frames without floating",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=18mm) for (spare_ball_cart <-> court_floor_slab) over [1,384]: held=384 frames (longest_streak=384f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p06_far_court_diving_dig_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 3 zero-gap diving dig contact (<=16mm) between game_ball and p06_dig_arms rescuing the deflected spike in the far court",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> p06_dig_arms) over frames [205,209] = 0.7 mm (min=0.7mm, max=890.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p01_p02_calloff_collision_avoidance_clearance",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 3 call-off collision avoidance: p02_setter peels off cleanly maintaining >=0.38m body separation from p01_backrow_defender throughout p01_calloff_overhead_set",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(p01_backrow_defender <-> p02_setter) over frames [216,270] = 654.2 mm (min=654.2mm, max=2717.3mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p01_standing_overhead_set_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 3 zero-gap standing two-hand overhead set contact (<=16mm) between game_ball and recovered p01_hands",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> p01_hands) over frames [252,256] = 0.8 mm (min=0.8mm, max=817.8mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p03_deceptive_dink_drop_tip_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 3 zero-gap deceptive one-hand dink drop-shot contact (<=16mm) between game_ball and p03_spike_hand tipping over the block",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> p03_spike_hand) over frames [274,321] = 0.8 mm (min=0.8mm, max=4346.1mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_dink_drop_shot_far_court_floor_landing_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 4 point-winning zero-gap floor landing contact (<=14mm) between game_ball and court_floor_slab at p03_deceptive_dink_and_floor_win contact_frame",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(game_ball <-> court_floor_slab) over frames [310,316] = 0.8 mm (min=0.8mm, max=882.1mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p07_coach_scoop_and_hold_rolling_ball_sustained",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 4 sideline coach p07_coach_hands scoops and holds the rolling game_ball in sustained grasp (<=26mm for >=18 frames) beside spare_ball_cart",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=26mm) for (p07_coach_hands <-> game_ball) over [322,384]: held=26 frames (longest_streak=26f, min_gap=1.1mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_midcourt_p01_p03_two_hand_highfive_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Phase 4 celebratory mid-court two-hand high-five contact (<=18mm) between p01_hands and p03_spike_hand",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(p01_hands <-> p03_spike_hand) over frames [360,366] = 1.4 mm (min=1.4mm, max=113.9mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_multi_pair_court_net_cart_actor_bvh_non_penetration",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Zero volumetric BVH mesh interpenetration across 19 true non-contact ball-net/cart/bench/stand, cart-bench/net, coach-bench/net, actor-net, and actor-actor pairs over 384 frames",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 19 pair(s) over [1,384] = 0.0000 (worst: p01_backrow_defender<->p08_near_back_cover @ frame 382) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_support_floor_anti_sinking_bvh_code",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Support-floor anti-sinking BVH check (12mm skin inset) across 8 non-diving actor-floor and wheeled cart-floor pairs over 384 frames",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Peak normal-inset (12.0mm) BVH triangle-overlap fraction across 8 pair(s) over [1,384] = 0.0000 (worst: p09_near_front_jumper<->court_floor_slab @ frame 382) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_contact_closure_net_clearance_and_support_vlm",
+              "dimension": "D3",
+              "rubric_id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+              "item": "[D3] Visual contact closure on instep foot-pancake save (zero floor bounce), forearm bump-set, jump-spike, two-blocker hand deflection, libero diving dig, call-off overhead set, dink drop, coach ball scoop, and high-five with clean net-tape clearance (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.5,
+              "passed": true,
+              "evidence": "[Level 2/4 (0.50) | Frame 1..384] Contact events frequently exhibit air gaps or interpenetrations, reflecting mechanical approximations rather than precise physical contact closures. | Observed Defects: Frame 60..85: Incomplete foot-to-ball contact closure during the low dig, with visible air gap before rebound.; Frame 150..220: Imprecise contact seating during net block deflection and subsequent dig, showing minor surface interpenetration and imprecise touch closure.; Frame 340..380: High-five and ball-scooping interactions exhibit loose alignment and lack definitive contact closure.",
+              "raw_level": 2,
+              "observed_defects": [
+                "Frame 60..85: Incomplete foot-to-ball contact closure during the low dig, with visible air gap before rebound.",
+                "Frame 150..220: Imprecise contact seating during net block deflection and subsequent dig, showing minor surface interpenetration and imprecise touch closure.",
+                "Frame 340..380: High-five and ball-scooping interactions exhibit loose alignment and lack definitive contact closure."
+              ]
+            },
+            {
+              "id": "CP_D4_full_rally_ball_and_core_trio_displacement",
+              "dimension": "D4",
+              "rubric_id": "R4_four_phase_rally_displacements_and_state_persistence",
+              "item": "[D4] 3D rally trajectory travel probe: continuous game_ball path (>=22.0m), P01 dive/recovery/celebration (>=4.5m), P02 sprint/peel-off/celebration (>=4.0m), and P03 approach/jump-spike/dink/celebration (>=4.2m)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [1,384]: game_ball:path=84.41m/net=8.34m(req>=22.0m), p01_backrow_defender:path=14.02m/net=2.98m(req>=4.5m), p02_setter:path=10.34m/net=2.90m(req>=4.0m), p03_spiker:path=17.39m/net=2.66m(req>=4.2m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_opponents_block_and_libero_dive_displacement",
+              "dimension": "D4",
+              "rubric_id": "R4_four_phase_rally_displacements_and_state_persistence",
+              "item": "[D4] Opponent defensive choreography probe: P04 lateral block close & jumps (>=2.2m), P05 double-block positioning & jumps (>=1.3m), and P06 far-court retreat sprint & diving dig (>=3.6m)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [1,384]: p04_blocker_a:path=10.22m/net=1.77m(req>=2.2m), p05_blocker_b:path=8.40m/net=2.37m(req>=1.3m), p06_opponent_libero:path=13.94m/net=2.45m(req>=3.6m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_seam_support_teammates_lane_clear_and_transition",
+              "dimension": "D4",
+              "rubric_id": "R4_four_phase_rally_displacements_and_state_persistence",
+              "item": "[D4] Seam-continuity teammates probe: P08 foreground sightline-clearing side-step (>=1.1m) and P09 opening net-jump landing & tip-coverage transition (>=1.2m)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [1,384]: p08_near_back_cover:path=4.79m/net=1.65m(req>=1.1m), p09_near_front_jumper:path=8.23m/net=2.21m(req>=1.2m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_sideline_coach_wheeling_spare_ball_cart_displacement",
+              "dimension": "D4",
+              "rubric_id": "R4_four_phase_rally_displacements_and_state_persistence",
+              "item": "[D4] Sideline ball-cart positioning probe (Frames 105-204): p07_sideline_coach walks >=1.15m wheeling spare_ball_cart >=1.05m (net >=0.85m) along East bench apron",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [105,204]: p07_sideline_coach:path=2.21m/net=1.51m(req>=1.1m), spare_ball_cart:path=1.73m/net=1.73m(req>=1.1m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_parked_ball_cart_phase3_phase4_persistence_lock",
+              "dimension": "D4",
+              "rubric_id": "R4_four_phase_rally_displacements_and_state_persistence",
+              "item": "[D4] Persistent world-state lock: repositioned spare_ball_cart remains parked stationary (<=12mm drift) at its new East-sideline spot across Phases 3-4 (Frames 212-384)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Max 3D world drift across static landmarks ['spare_ball_cart'] over [212,384] = 0.0 mm (worst: spare_ball_cart) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_four_phase_newtonian_rally_and_sideline_causality_vlm",
+              "dimension": "D4",
+              "rubric_id": "R4_four_phase_rally_displacements_and_state_persistence",
+              "item": "[D4] End-to-end 4-phase Newtonian (g = 9.81 m/s^2) volleyball causality: seam net redirect -> diving instep foot-pancake save & push-up recovery -> forearm bump-set -> 3-step jump-spike into two-blocker sky-ball deflection + coach wheeling cart -> far libero diving dig -> call-off avoidance set & deceptive dink win -> floor roll to coach scoop & mid-court high-five (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.5,
+              "passed": true,
+              "evidence": "[Level 2/4 (0.50) | Frame 1..384] The multi-phase rally generally follows the intended narrative order, but physical causality suffers from noticeable trajectory simplification and weak impulse contacts. | Observed Defects: Frame 36..105: Non-contact ball redirection occurs near the net, lacking realistic impulse transfer from player limbs.; Frame 280..349: Ball trajectory displays linear interpolation shortcuts rather than proper gravity-governed parabolic arcs during the final sequence.",
+              "raw_level": 2,
+              "observed_defects": [
+                "Frame 36..105: Non-contact ball redirection occurs near the net, lacking realistic impulse transfer from player limbs.",
+                "Frame 280..349: Ball trajectory displays linear interpolation shortcuts rather than proper gravity-governed parabolic arcs during the final sequence."
+              ]
+            },
+            {
+              "id": "CP_D5_shot1_seam_follow_track_code",
+              "dimension": "D5",
+              "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+              "item": "[D5] Shot 1 (Frames 1-108) seam-locked Near-West backcourt camera executes smooth follow track (>=0.90m) while framing game_ball, p01_backrow_defender, and p02_setter",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_1_seam_follow_track [1,108] cam=shot_1_seam_follow_track: framing_rate=100.00%, cam_travel=3.97m (req>=0.90m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot2_low_sideline_attack_dolly_code",
+              "dimension": "D5",
+              "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+              "item": "[D5] Shot 2 (Frames 109-204) low South-East sideline net-attack tracking dolly executes >=2.20m 3D travel while framing game_ball, P03, blockers P04/P05, coach P07, and spare_ball_cart",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_2_low_sideline_attack_dolly [109,204] cam=shot_2_low_sideline_attack_dolly: framing_rate=100.00%, cam_travel=2.44m (req>=2.20m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot3_elevated_cross_net_crane_code",
+              "dimension": "D5",
+              "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+              "item": "[D5] Shot 3 (Frames 205-300) elevated cross-net diagonal crane executes >=2.00m 3D travel while framing game_ball, P06, P01, P02, and P03",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_3_elevated_cross_net_crane [205,300] cam=shot_3_elevated_cross_net_crane: framing_rate=100.00%, cam_travel=3.48m (req>=2.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot4_wide_full_court_crane_pullback_code",
+              "dimension": "D5",
+              "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+              "item": "[D5] Shot 4 (Frames 301-384) wide full-court sideline crane pullback executes >=1.80m 3D travel while framing game_ball, P01, P02, P03, P06, coach P07, and spare_ball_cart",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_4_wide_full_court_crane_pullback [301,384] cam=shot_4_wide_full_court_crane_pullback: framing_rate=100.00%, cam_travel=3.02m (req>=1.80m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_four_shot_cuts_hemisphere_axis_and_sightlines_vlm",
+              "dimension": "D5",
+              "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+              "item": "[D5] Four-shot multi-camera choreography (@1-108 seam track -> @109-204 low sideline dolly -> @205-300 cross-net crane -> @301-384 wide full-court crane), strict Court-Near 180-deg hemisphere axis, and unobstructed contact sightlines (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.5,
+              "passed": true,
+              "evidence": "[Level 2/4 (0.50) | Frame 12..384] The camera preserves the general 180-degree axis and keeps the court action framed, but the required multi-camera shot structure and cut boundaries are noticeably simplified or absent. | Observed Defects: Frame 109..204: The expected hard cut at Frame 109 does not switch to a distinctly framed setup, continuing a relatively continuous camera perspective rather than executing a four-shot multi-camera edit structure.; Frame 205..301: Camera transitions lack precise multi-camera coverage changes, resulting in continuous tracking/panning rather than distinct cut boundaries.",
+              "raw_level": 2,
+              "observed_defects": [
+                "Frame 109..204: The expected hard cut at Frame 109 does not switch to a distinctly framed setup, continuing a relatively continuous camera perspective rather than executing a four-shot multi-camera edit structure.",
+                "Frame 205..301: Camera transitions lack precise multi-camera coverage changes, resulting in continuous tracking/panning rather than distinct cut boundaries."
+              ]
+            },
+            {
+              "id": "CP_D6_p02_setter_active_sprint_anti_skating_code",
+              "dimension": "D6",
+              "rubric_id": "R6_athletic_volleyball_biomechanics_and_anti_skating",
+              "item": "[D6] Planted stance-foot anti-skating check scoped strictly to p02_setter's active on-foot mid-court sprint and platform plant window (Frames 56-94, stride 1, p75 slip speed <=0.16 m/s, excluding diving actors)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "p75 planted-foot horizontal slip speed over [56,94] = 5.340 m/s (38 stance samples) -> norm=0.00"
+            },
+            {
+              "id": "CP_D6_p07_coach_cart_walk_anti_skating_code",
+              "dimension": "D6",
+              "rubric_id": "R6_athletic_volleyball_biomechanics_and_anti_skating",
+              "item": "[D6] Planted stance-foot anti-skating check scoped strictly to p07_sideline_coach's active grounded cart-wheeling walk window (Frames 114-172, stride 1, p75 slip speed <=0.12 m/s)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "p75 planted-foot horizontal slip speed over [114,172] = 1.359 m/s (58 stance samples) -> norm=0.00"
+            },
+            {
+              "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm",
+              "dimension": "D6",
+              "rubric_id": "R6_athletic_volleyball_biomechanics_and_anti_skating",
+              "item": "[D6] Full-body volleyball biomechanics (friction-damped floor dives & palm push-up recovery, 3-step jump-spike takeoff/airtime/landing, synchronized double block, knee-flexed coach scoop) and realistic g = 9.81 m/s^2 ball flight/spin/roll dynamics (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.5,
+              "passed": true,
+              "evidence": "[Level 2/4 (0.50) | Frame 1..382] While core acrobatic actions and ballistics occur, character biomechanics display evident programmatic stiffness and foot sliding. | Observed Defects: Frame 36..105: Diving and sliding motions exhibit rigid body rotations lacking realistic athletic weight transfer and spine deformation.; Frame 140..243: Locomotion shows noticeable foot skating and linear keyframe interpolation during running steps and decelerations.",
+              "raw_level": 2,
+              "observed_defects": [
+                "Frame 36..105: Diving and sliding motions exhibit rigid body rotations lacking realistic athletic weight transfer and spine deformation.",
+                "Frame 140..243: Locomotion shows noticeable foot skating and linear keyframe interpolation during running steps and decelerations."
+              ]
+            }
+          ],
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "g0_reasons": [],
+          "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 77.32 / 100."
+        }
+      ]
     },
     "3d_057_edit": {
       "task_id": "3d_057_edit",
@@ -17889,8 +19050,335 @@ window.SCENECOMPASS_BUNDLE = {
           "criteria": "4分要求A01大V字旋腿充满离心角动量且支撑掌压实无滑移无悬停、倒立定格与屈膝落脚保持鞠躬自然流畅，P01–P05双手旋扳手、后仰猛拽推车、折髋屈膝深蹲拾壶及登阶拉杆鼓掌鲜活自然零棋子滑移。"
         }
       },
-      "generation_results": [],
-      "evaluation_results": []
+      "generation_results": [
+        {
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "duration": "264.9 min (8 CPUs)",
+          "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+          "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+          "media": [
+            {
+              "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280 × 720 · 24 fps · 480 frames (20.0 s)）",
+              "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280 × 720 · 24 fps · 480 frames (20.0 s))",
+              "path": "media/4d_070_edit/output_codex_gpt62.mp4",
+              "kind": "video"
+            }
+          ]
+        }
+      ],
+      "evaluation_results": [
+        {
+          "g0_passed": true,
+          "total_score": 75.64,
+          "dimensions": [
+            {
+              "id": "D1",
+              "name": "D1 - Spatial Layout & Geometry",
+              "normalized": 0.875,
+              "score": 10.5,
+              "max_score": 12.0
+            },
+            {
+              "id": "D2",
+              "name": "D2 - Instruction & Reference Alignment",
+              "normalized": 0.875,
+              "score": 12.25,
+              "max_score": 14.0
+            },
+            {
+              "id": "D3",
+              "name": "D3 - Physical Plausibility & Contact",
+              "normalized": 0.9829,
+              "score": 23.59,
+              "max_score": 24.0
+            },
+            {
+              "id": "D4",
+              "name": "D4 - Causal Interaction",
+              "normalized": 0.6667,
+              "score": 16.0,
+              "max_score": 24.0
+            },
+            {
+              "id": "D5",
+              "name": "D5 - Camera & Shot Framing",
+              "normalized": 0.95,
+              "score": 13.3,
+              "max_score": 14.0
+            },
+            {
+              "id": "D6",
+              "name": "D6 - Motion & Action Naturalness",
+              "normalized": 0.0,
+              "score": 0.0,
+              "max_score": 12.0
+            }
+          ],
+          "checkpoints": [
+            {
+              "id": "CP_D1_all_19_entities_decoupled",
+              "dimension": "D1",
+              "rubric_id": "R1_solid_color_block_figure_granularity_and_360_belfry",
+              "item": "[D1] All 19 required figures (A01 + P01-P05), contact hand blocks, cross-scale tools (T_winding_wrench, tool_service_cart, brass_oil_can), coupled gear-pendulum mechanisms, and belfry landmarks present and decoupled",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_block_figure_solid_color_granularity_and_360_belfry_vlm",
+              "dimension": "D1",
+              "rubric_id": "R1_solid_color_block_figure_granularity_and_360_belfry",
+              "item": "[D1] All 6 figures (A01 + P01-P05), cross-scale tools, flush concentric floor_gear_medallion with recessed Belfry-West pressure_pawl_plate, and full 360-deg belfry hall faithfully match inputs/granularity_reference.png Articulated Block-Figure Object-Level Solid Color tier (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..460] The scene adheres well to the solid-color white-model blockout style with all primary characters, props, and 360-degree environment intact, exhibiting only minor simplifications. | Observed Defects: Frame 1..460: Peripheral architectural details and secondary mechanical trim show minor geometric simplification relative to references.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 1..460: Peripheral architectural details and secondary mechanical trim show minor geometric simplification relative to references."
+              ]
+            },
+            {
+              "id": "CP_D2_belfry_architecture_world_lock_code",
+              "dimension": "D2",
+              "rubric_id": "R2_cross_subject_flare_retargeting_and_world_lock",
+              "item": "[D2] Static belfry landmarks (belfry_floor and clock_arch_wall) remain rigidly locked in world space across Frames 1-480 (banning fake room turntable rotation during the 240-deg orbit)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Max 3D world drift across static landmarks ['belfry_floor', 'clock_arch_wall'] over [1,480] = 0.0 mm (worst: clock_arch_wall) -> norm=1.00"
+            },
+            {
+              "id": "CP_D2_flare_motion_retargeting_and_role_decoupling_vlm",
+              "dimension": "D2",
+              "rubric_id": "R2_cross_subject_flare_retargeting_and_world_lock",
+              "item": "[D2] A01 faithfully retargets the step-in, wind-up, right-palm drop, and alternating wide-V Thomas flare sequence from inputs/reference.mp4 over Frames 56-216 with clean reference-role decoupling and 6-figure belfry staging (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 56..216] The retargeted flare motion, wind-up, and alternating palm plants generally track the reference dance well, with correct role decoupling and staging across the environment, exhibiting only minor drift in straddle width. | Observed Defects: Frame 125..216: The straddle angle narrows somewhat during leg sweeps compared to the source reference breakdancer's full wide-V extension, showing slight simplification during rotation transitions.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 125..216: The straddle angle narrows somewhat during leg sweeps compared to the source reference breakdancer's full wide-V extension, showing slight simplification during rotation transitions."
+              ]
+            },
+            {
+              "id": "CP_D3_p01_wrench_to_automaton_winding_contact_code",
+              "dimension": "D3",
+              "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+              "item": "[D3] Phase-1 dorsal winding engagement: T_winding_wrench maintains physical contact (<= 32 mm for >= 24 frames) with a01_clockwork_automaton dorsal key during winding",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=32mm) for (T_winding_wrench <-> a01_clockwork_automaton) over [1,55]: held=55 frames (longest_streak=55f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_a01_right_palm_pawl_plate_plants_code",
+              "dimension": "D3",
+              "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+              "item": "[D3] Recurring right-palm ratchet plants: a01_right_hand plants flush onto Belfry-West pressure_pawl_plate (<= 25 mm for >= 44 cumulative frames during a01_continuous_thomas_flares)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=25mm) for (a01_right_hand <-> pressure_pawl_plate) over [96,420]: held=228 frames (longest_streak=26f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_a01_left_palm_medallion_plants_code",
+              "dimension": "D3",
+              "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+              "item": "[D3] Alternating left-palm support plants: a01_left_hand plants flush onto Belfry-East floor_gear_medallion sector (<= 25 mm for >= 44 cumulative frames during a01_continuous_thomas_flares)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=25mm) for (a01_left_hand <-> floor_gear_medallion) over [96,420]: held=163 frames (longest_streak=39f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_oil_can_floor_impact_contact_code",
+              "dimension": "D3",
+              "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+              "item": "[D3] Phase-3 oil-can floor touchdown: brass_oil_can physically lands on Z=0 belfry_floor outside the medallion after tipping off tool_service_cart (min gap <= 18 mm)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(brass_oil_can <-> belfry_floor) over frames [273,289] = 0.0 mm (min=0.0mm, max=802.7mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p04_hands_oil_can_rescue_grasp_code",
+              "dimension": "D3",
+              "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+              "item": "[D3] Phase-3 oil-can rescue grasp: p04_hands maintain sustained physical grasp contact (<= 28 mm for >= 22 frames) with brass_oil_can during crouch retrieval and restow",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=28mm) for (p04_hands <-> brass_oil_can) over [289,363]: held=38 frames (longest_streak=38f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_p05_brake_lever_pull_contact_code",
+              "dimension": "D3",
+              "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+              "item": "[D3] Phase-4 brake-lever grip: p05_escapement_rigger maintains physical hand contact (<= 35 mm for >= 16 frames) with escapement_brake_lever during the ~17.2 s brake lock",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=35mm) for (p05_escapement_rigger <-> escapement_brake_lever) over [373,480]: held=60 frames (longest_streak=26f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_multi_pair_belfry_non_penetration_code",
+              "dimension": "D3",
+              "rubric_id": "R3_wrench_engagement_alternating_palm_loads_rescue_grasp_and_bvh",
+              "item": "[D3] Full-timeline 8-pair BVH non-penetration across A01 flares, floor/medallion, tool_service_cart near-miss, artisans, and fallen brass_oil_can (2.5 mm normal-inset BVH check)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.88,
+              "passed": true,
+              "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 8 pair(s) over [1,480] = 0.0089 (worst: p03_cart_apprentice<->tool_service_cart @ frame 433) -> norm=0.88"
+            },
+            {
+              "id": "CP_D4_nine_entity_living_belfry_trajectories_code",
+              "dimension": "D4",
+              "rubric_id": "R4_living_belfry_trajectories_gear_coupling_and_hazard_rescue",
+              "item": "[D4] Active 3D world displacement verified across all 6 figures (A01 + P01-P05), tool_service_cart, brass_oil_can, and swinging/arrested belfry_pendulum",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [1,480]: a01_clockwork_automaton:path=14.99m/net=0.75m(req>=5.0m), p01_master_clockmaker:path=3.38m/net=2.43m(req>=2.1m), p02_key_apprentice:path=3.21m/net=2.85m(req>=2.1m), p03_cart_apprentice:path=4.62m/net=2.35m(req>=2.2m), p04_floor_technician:path=3.45m/net=1.90m(req>=2.0m), p05_escapement_rigger:path=3.94m/net=3.13m(req>=2.0m), tool_service_cart:path=3.98m/net=1.74m(req>=2.2m), brass_oil_can:path=6.50m/net=1.66m(req>=3.2m), belfry_pendulum:path=11.14m/net=0.73m(req>=1.8m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_winding_and_ratchet_gear_pendulum_coupling_vlm",
+              "dimension": "D4",
+              "rubric_id": "R4_living_belfry_trajectories_gear_coupling_and_hazard_rescue",
+              "item": "[D4] Mechanical causal chain across Phases 1, 2, and 4: 3-turn dorsal key winding & >=2.2m retreat to r>=3.35m -> selective Belfry-West right-palm pressure_pawl_plate ratcheting floor_gear_medallion (~22.5-30 deg/step across 8 cycles), wall_great_gear, and belfry_pendulum -> P05 brake-lever lock at ~17.2s (>=0.35m pendulum offset) & A01 freeze-to-held-bow (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.5,
+              "passed": true,
+              "evidence": "[Level 2/4 (0.50) | Frame 1..480] Mechanical cause-and-effect sequences are generally present across the phases, but exhibit simplified coupling dynamics and timing looseness during the ratchet strokes and brake arrest. | Observed Defects: Frame 107..374: The floor medallion and pendulum motion exhibit continuous rotation and loose causal coupling with the specific right-palm pawl depressions rather than discrete, strictly locked impulse-driven ratchet steps.; Frame 410..435: The brake lever interaction and arrest of the pendulum/gears show slight timing imprecision relative to the exact off-center lock requirement.",
+              "raw_level": 2,
+              "observed_defects": [
+                "Frame 107..374: The floor medallion and pendulum motion exhibit continuous rotation and loose causal coupling with the specific right-palm pawl depressions rather than discrete, strictly locked impulse-driven ratchet steps.",
+                "Frame 410..435: The brake lever interaction and arrest of the pendulum/gears show slight timing imprecision relative to the exact off-center lock requirement."
+              ]
+            },
+            {
+              "id": "CP_D4_oversweep_cart_yank_and_oil_can_rescue_causality_vlm",
+              "dimension": "D4",
+              "rubric_id": "R4_living_belfry_trajectories_gear_coupling_and_hazard_rescue",
+              "item": "[D4] Phase-3 hazard-and-rescue causal chain (Frames 253-372): A01 wide westward boot sweep ~10-15 cm near-miss outside 2.0 m rim -> P03 abrupt brake & ~0.85 m westward cart yank -> inertial brass_oil_can tip & ~0.41 s Newtonian fall outside medallion -> P04 crouch-grasp-restow & cart-side station (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.5,
+              "passed": true,
+              "evidence": "[Level 2/4 (0.50) | Frame 248..376] The initial near-miss and inertial tumble off the cart execute adequately, but the subsequent retrieval and tray restow causality is only partially realized. | Observed Defects: Frame 321..358: Technician P04 bends down toward the fallen oil can but does not cleanly grasp, lift, and restow it upright onto the cart tray, leaving the causal rescue sequence incomplete.",
+              "raw_level": 2,
+              "observed_defects": [
+                "Frame 321..358: Technician P04 bends down toward the fallen oil can but does not cleanly grasp, lift, and restow it upright onto the cart tray, leaving the causal rescue sequence incomplete."
+              ]
+            },
+            {
+              "id": "CP_D5_shot1_setup_crane_travel_and_framing_code",
+              "dimension": "D5",
+              "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+              "item": "[D5] Shot 1 (Frames 1-108) setup crane executes >= 1.5 m 3D pull-back travel while keeping central automaton a01_clockwork_automaton cleanly framed",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_1_winding_setup_crane [1,108] cam=shot_1_winding_setup_crane: framing_rate=100.00%, cam_travel=2.25m (req>=1.50m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot2_low_240_orbit_travel_and_framing_code",
+              "dimension": "D5",
+              "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+              "item": "[D5] Shot 2 (Frames 109-252) camera executes genuine continuous 240-deg low-angle orbital travel (>= 9.0 m) while keeping central performer a01_clockwork_automaton (center and highest top) inside the 16:9 frustum",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_2_low_240_clockwise_orbit [109,252] cam=shot_2_low_240_clockwise_orbit: framing_rate=100.00%, cam_travel=11.94m (req>=9.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot3_hazard_rescue_track_travel_and_framing_code",
+              "dimension": "D5",
+              "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+              "item": "[D5] Shot 3 (Frames 253-372) low diagonal tracking camera travels >= 2.0 m while simultaneously framing both a01_clockwork_automaton and brass_oil_can",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_3_low_diagonal_hazard_rescue_track [253,372] cam=shot_3_low_diagonal_hazard_rescue_track: framing_rate=100.00%, cam_travel=2.39m (req>=2.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
+              "dimension": "D5",
+              "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+              "item": "[D5] Shot 4 (Frames 373-480) elevated panoramic belfry crane travels >= 1.7 m while keeping both central a01_clockwork_automaton and east-platform p05_escapement_rigger framed",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_4_elevated_belfry_finale_crane [373,480] cam=shot_4_elevated_belfry_finale_crane: framing_rate=100.00%, cam_travel=2.20m (req>=1.70m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_four_shot_belfry_cinematography_and_axis_vlm",
+              "dimension": "D5",
+              "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+              "item": "[D5] Four-shot camera grammar (Shot 1 southwest-to-northeast setup crane -> @109 unbroken 240-deg low-angle clockwise orbit SE-to-NE -> @253 fast low diagonal hazard/rescue track -> @373 elevated 6-figure belfry crane) preserves sightlines and Belfry-South 180-deg axis on Shots 1, 3, and 4 (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..480] The sequence executes the four-shot structure with correct cut points, smooth camera motion, and proper axis consistency. Minor edge proximity and partial sightline obstruction in early Shot 1 prevent a top-tier rating. | Observed Defects: Frame 1..35: In Shot 1, the dorsal wrench interaction behind A01 is partially occluded by A01's torso angle prior to the full push-out.; Frame 205..225: In Shot 2, A01's extended leg sweep approaches very close to the top frame boundary.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 1..35: In Shot 1, the dorsal wrench interaction behind A01 is partially occluded by A01's torso angle prior to the full push-out.",
+                "Frame 205..225: In Shot 2, A01's extended leg sweep approaches very close to the top frame boundary."
+              ]
+            },
+            {
+              "id": "CP_D6_artisan_planted_foot_skating_code",
+              "dimension": "D6",
+              "rubric_id": "R6_centrifugal_flare_and_artisan_workshop_biomechanics",
+              "item": "[D6] Active-locomotion grounded footwork anti-skating probe across floor-level artisans (P01, P02, P03, P04) over Frames 50-370 on Z=0 belfry_floor (p75 planted-foot horizontal slip <= 0.07 m/s)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "p75 planted-foot horizontal slip speed over [50,370] = 1.018 m/s (1273 stance samples) -> norm=0.00"
+            },
+            {
+              "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm",
+              "dimension": "D6",
+              "rubric_id": "R6_centrifugal_flare_and_artisan_workshop_biomechanics",
+              "item": "[D6] Full-body biomechanical naturalness across A01's 8 centrifugal wide-V Thomas flare cycles, shoulder/wrist weight transfers, handstand freeze-to-bow recovery, and P01-P05's rotary wrenching, cart yank, deep crouch rescue, and stair climb (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..480] Overall motion trajectories, flare rotations, freeze, landing, and ensemble interactions are executed well with plausible biomechanics, exhibiting only minor linear interpolation stiffness. | Observed Defects: Frame 132..262: Flares exhibit slight mechanical pacing and linear joint interpolation during hand-to-hand weight transitions on the central floor medallion.; Frame 306..349: P04 shows minor foot sliding and rigid knee articulation during the crouch to retrieve the brass oil can.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 132..262: Flares exhibit slight mechanical pacing and linear joint interpolation during hand-to-hand weight transitions on the central floor medallion.",
+                "Frame 306..349: P04 shows minor foot sliding and rigid knee articulation during the crouch to retrieve the brass oil can."
+              ]
+            }
+          ],
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "g0_reasons": [],
+          "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 75.64 / 100."
+        }
+      ]
     },
     "4d_080_edit": {
       "task_id": "4d_080_edit",
@@ -26029,8 +27517,387 @@ window.SCENECOMPASS_BUNDLE = {
           "title": "列车高速平滑制动与牵引加速曲线、站务员小跑与旅客快慢步态速度对比、单膝跪扶/蹲捡/双人抬箱重心转移与滚动减速自然度（0–4 锚定）"
         }
       },
-      "generation_results": [],
-      "evaluation_results": []
+      "generation_results": [
+        {
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "duration": "251.8 min (8 CPUs)",
+          "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+          "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+          "media": [
+            {
+              "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280 × 720 · 24 fps · 600 frames (25.0 s)）",
+              "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280 × 720 · 24 fps · 600 frames (25.0 s))",
+              "path": "media/4d_122_gen_txt/output_codex_gpt62.mp4",
+              "kind": "video"
+            }
+          ]
+        }
+      ],
+      "evaluation_results": [
+        {
+          "g0_passed": true,
+          "total_score": 82.23,
+          "dimensions": [
+            {
+              "id": "D1",
+              "name": "D1 - Spatial Layout & Geometry",
+              "normalized": 0.9167,
+              "score": 12.83,
+              "max_score": 14.0
+            },
+            {
+              "id": "D2",
+              "name": "D2 - Instruction & Reference Alignment",
+              "normalized": 0.75,
+              "score": 7.5,
+              "max_score": 10.0
+            },
+            {
+              "id": "D3",
+              "name": "D3 - Physical Plausibility & Contact",
+              "normalized": 1.0,
+              "score": 24.0,
+              "max_score": 24.0
+            },
+            {
+              "id": "D4",
+              "name": "D4 - Causal Interaction",
+              "normalized": 0.9643,
+              "score": 25.07,
+              "max_score": 26.0
+            },
+            {
+              "id": "D5",
+              "name": "D5 - Camera & Shot Framing",
+              "normalized": 0.9164,
+              "score": 12.83,
+              "max_score": 14.0
+            },
+            {
+              "id": "D6",
+              "name": "D6 - Motion & Action Naturalness",
+              "normalized": 0.0,
+              "score": 0.0,
+              "max_score": 12.0
+            }
+          ],
+          "checkpoints": [
+            {
+              "id": "CP_D1_all_18_station_entities_decoupled",
+              "dimension": "D1",
+              "rubric_id": "R1_two_zone_metro_architecture_and_blockout_granularity",
+              "item": "[D1] All 18 required entities (9 actors P01-P09, transit_train, train_door_left, train_door_right, west_suitcase, east_suitcase, travel_thermos, wide_luggage_gate, platform_pillars, station_floor) present and decoupled",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Resolved 18/18 required entities; merged_pairs=[] -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_static_station_architecture_world_lock",
+              "dimension": "D1",
+              "rubric_id": "R1_two_zone_metro_architecture_and_blockout_granularity",
+              "item": "[D1] Static station architecture (two-row platform_pillars and station_floor) remains strictly world-locked across all 5 camera cuts (<=2mm drift over frames 1-600)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Max 3D world drift across static landmarks ['platform_pillars', 'station_floor'] over [1,600] = 0.0 mm (worst: station_floor) -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_two_zone_metro_hall_and_blockout_geometry_vlm",
+              "dimension": "D1",
+              "rubric_id": "R1_two_zone_metro_architecture_and_blockout_granularity",
+              "item": "[D1] Connected two-zone metro hall (concourse, symmetric west & east standard turnstiles, hinged wide_luggage_gate, two-row structural colonnade, Platform Two, recessed track, departure board), hollow interior train with sliding twin doors, suitcases, thermos, and 9 connected rectangular blockout actors match granularity_reference.png (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..492] The two-zone metro hall, turnstiles, train interior, and blockout character models generally match the required low-poly geometric style with only minor modeling simplifications. | Observed Defects: Frame 1..492: Minor geometric simplification where the recessed track pit lacks depth under certain camera angles, and small interpenetrations occur around suitcase handle geometry.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 1..492: Minor geometric simplification where the recessed track pit lacks depth under certain camera angles, and small interpenetrations occur around suitcase handle geometry."
+              ]
+            },
+            {
+              "id": "CP_D2_station_compass_and_initial_cast_staging_vlm",
+              "dimension": "D2",
+              "rubric_id": "R2_station_compass_and_multi_zone_staging_alignment",
+              "item": "[D2] Opening spatial staging & Fixed World-Space Station Compass alignment: East-to-West arriving train on North track, West & East luggage pairs converging across South concourse, attendant at booth, P06-P07 inside train, and P08-P09 on opposite Platform Two benches (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..118] The core layout, train direction, and cast staging generally adhere to instructions, with minor spatial positioning discrepancies. | Observed Defects: Frame 1..118: Passenger cast alignment and gate interaction exhibit minor spatial drift relative to the required compass layout.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 1..118: Passenger cast alignment and gate interaction exhibit minor spatial drift relative to the required compass layout."
+              ]
+            },
+            {
+              "id": "CP_D3_spilled_thermos_floor_roll_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+              "item": "[D3] Grounded spilled thermos floor-roll contact (travel_thermos <=25mm on station_floor sustained for >=14 frames during east_suitcase_snag_and_thermos_spill, banning mid-air hovering)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=25mm) for (travel_thermos <-> station_floor) over [121,200]: held=30 frames (longest_streak=30f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_thermos_two_person_handoff_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+              "item": "[D3] True simultaneous two-person physical handoff contact (P01 and P04 both <=35mm on travel_thermos) during spilled thermos rescue (zero telekinetic transfer)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(P01+P04 <-> travel_thermos) over frames [151,226] = 0.2 mm (min=0.2mm, max=2378.3mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_dual_person_west_suitcase_boarding_lift",
+              "dimension": "D3",
+              "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+              "item": "[D3] Simultaneous dual-person boarding contact (P01 and P02 both <=35mm on west_suitcase) sustained for >=20 frames while lifting west_suitcase over the platform-to-train threshold gap",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=35mm) for (P01+P02 <-> west_suitcase) over [385,422]: held=38 frames (longest_streak=38f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_dual_person_east_suitcase_boarding_lift",
+              "dimension": "D3",
+              "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+              "item": "[D3] Simultaneous dual-person boarding contact (P03 and P04 both <=35mm on east_suitcase) sustained for >=20 frames while lifting east_suitcase over the platform-to-train threshold gap",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Sustained contact (<=35mm) for (P03+P04 <-> east_suitcase) over [437,479]: held=43 frames (longest_streak=43f, min_gap=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_boarded_suitcases_supported_inside_train",
+              "dimension": "D3",
+              "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+              "item": "[D3] Both west_suitcase and east_suitcase rest physically supported on transit_train interior floor (<=25mm mean gap) across door closure and departure frames 492-598",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "mean surface gap(west_suitcase+east_suitcase <-> transit_train) over frames [492,598] = 1.0 mm (min=1.0mm, max=1.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_departure_twin_doors_sealed_flush",
+              "dimension": "D3",
+              "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+              "item": "[D3] Twin central sliding doors (train_door_left and train_door_right) remain sealed flush (<=35mm mean seam gap) throughout westbound train departure frames 540-600",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "mean surface gap(train_door_left <-> train_door_right) over frames [540,600] = 4.0 mm (min=4.0mm, max=4.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_multi_pair_crowd_pillar_door_non_penetration",
+              "dimension": "D3",
+              "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+              "item": "[D3] Zero volumetric mesh interpenetration across counter-flowing commuters, suitcases, wide_luggage_gate, sliding train doors, platform_pillars, travel_thermos, and station_floor across frames 1-600 (2.5mm normal-inset BVH check)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 18 pair(s) over [1,600] = 0.0000 (worst: P03<->station_floor @ frame 597) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_concourse_bench_and_train_arrival_displacements",
+              "dimension": "D4",
+              "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+              "item": "[D4] 3D arrival & boarding trajectories over frames 1-490: transit_train (>=18m), luggage pairs P01-P04 (>=7.5-8.0m), attendant P05 (>=2.6m), bench commuters P08 (>=4.5m) & P09 (>=2.5m), both suitcases (>=7.5m), and wide_luggage_gate 90-deg swing (>=0.42m)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [1,490]: transit_train:path=26.09m/net=26.09m(req>=18.0m), P01:path=17.14m/net=11.50m(req>=7.5m), P02:path=17.20m/net=12.84m(req>=7.5m), P03:path=20.09m/net=13.28m(req>=8.0m), P04:path=21.40m/net=13.60m(req>=8.0m), P05:path=8.54m/net=2.11m(req>=2.6m), P08:path=12.09m/net=8.32m(req>=4.5m), P09:path=6.83m/net=4.23m(req>=2.5m), west_suitcase:path=17.42m/net=12.41m(req>=7.5m), east_suitcase:path=19.90m/net=13.19m(req>=7.5m), wide_luggage_gate:path=0.91m/net=0.82m(req>=0.4m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_wide_gate_and_train_doors_open_displacements",
+              "dimension": "D4",
+              "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+              "item": "[D4] Event-bound mechanism opening during wide_gate_and_train_doors_open: wide_luggage_gate swings 90-deg open (>=0.42m) while stopped train slides train_door_left and train_door_right open (>=0.45m each)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [173,221]: wide_luggage_gate:path=0.91m/net=0.82m(req>=0.4m), train_door_left:path=0.70m/net=0.70m(req>=0.5m), train_door_right:path=0.70m/net=0.70m(req>=0.5m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_platform_bidirectional_counterflow_displacements",
+              "dimension": "D4",
+              "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+              "item": "[D4] Event-bound bidirectional counter-flow travel during platform_bidirectional_counterflow across P01-P04, alighting P06-P07, west_suitcase, and east_suitcase (>=3.0m path, >=2.4m net each)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [241,372]: P01:path=6.03m/net=6.02m(req>=3.0m), P02:path=6.57m/net=6.44m(req>=3.0m), P03:path=5.77m/net=4.64m(req>=3.0m), P04:path=5.25m/net=4.00m(req>=3.0m), P06:path=7.07m/net=6.58m(req>=3.0m), P07:path=7.27m/net=6.87m(req>=3.0m), west_suitcase:path=6.73m/net=6.70m(req>=3.0m), east_suitcase:path=5.57m/net=4.59m(req>=3.0m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_stationary_doors_alighting_and_thermos_displacements",
+              "dimension": "D4",
+              "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+              "item": "[D4] Stationary-dwell relative 3D displacements (frames 175-490 while train is stopped): train_door_left & train_door_right slide open (>=0.45m each), alighting P06 & P07 exit across Platform Two into concourse (>=6.0m each), and travel_thermos boards with P04 (>=5.0m)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [175,490]: train_door_left:path=0.70m/net=0.70m(req>=0.5m), train_door_right:path=0.70m/net=0.70m(req>=0.5m), P06:path=13.12m/net=11.23m(req>=6.0m), P07:path=13.48m/net=11.89m(req>=6.0m), travel_thermos:path=14.99m/net=8.88m(req>=5.0m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_pre_departure_gate_and_doors_close_displacements",
+              "dimension": "D4",
+              "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+              "item": "[D4] Pre-departure closure over frames 490-539 (while train is still stationary): wide_luggage_gate swings 90-deg shut (>=0.42m) and train_door_left & train_door_right slide shut (>=0.45m each)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [490,539]: wide_luggage_gate:path=0.91m/net=0.82m(req>=0.4m), train_door_left:path=0.70m/net=0.70m(req>=0.5m), train_door_right:path=0.70m/net=0.70m(req>=0.5m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_synchronized_westbound_train_departure_displacements",
+              "dimension": "D4",
+              "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+              "item": "[D4] Synchronized westbound train departure over frames 540-600: transit_train, closed twin doors, all 6 boarded commuters (P01-P04, P08-P09), both suitcases, and travel_thermos accelerate Station-Westward together (>=2.8m)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "3D trajectory travel over [540,600]: transit_train:path=4.78m/net=4.78m(req>=2.8m), train_door_left:path=4.78m/net=4.78m(req>=2.8m), train_door_right:path=4.78m/net=4.78m(req>=2.8m), P01:path=4.78m/net=4.78m(req>=2.8m), P02:path=4.78m/net=4.78m(req>=2.8m), P03:path=4.78m/net=4.78m(req>=2.8m), P04:path=4.78m/net=4.78m(req>=2.8m), P08:path=4.78m/net=4.78m(req>=2.8m), P09:path=4.78m/net=4.78m(req>=2.8m), west_suitcase:path=4.78m/net=4.78m(req>=2.8m), east_suitcase:path=4.78m/net=4.78m(req>=2.8m), travel_thermos:path=4.78m/net=4.78m(req>=2.8m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_gate_snag_thermos_rescue_and_counterflow_causality_vlm",
+              "dimension": "D4",
+              "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+              "item": "[D4] Multi-entity causal chain across Shots 2-5: narrow-chute wheel snag tipping east_suitcase -> travel_thermos floor roll & P01 crouch-handoff to P04 -> P05 pushing open wide_luggage_gate + stopped train sliding twin doors open -> symmetrical 9-person counter-flow -> dual-person threshold lifts -> gate re-latch, flush door seal & departure (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 121..600] The primary causal sequence across all shots executes properly according to the narrative timeline, exhibiting minor mechanical stiffness in object manipulation and transfer dynamics. | Observed Defects: Frame 165..208: Suitcase tipping and thermos interaction show simplified mechanical keyframing with minimal weight transfer dynamics.; Frame 382..469: Suitcase dual-lift across the train threshold lacks natural physical momentum transfer and dynamic grip deformation.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 165..208: Suitcase tipping and thermos interaction show simplified mechanical keyframing with minimal weight transfer dynamics.",
+                "Frame 382..469: Suitcase dual-lift across the train threshold lacks natural physical momentum transfer and dynamic grip deformation."
+              ]
+            },
+            {
+              "id": "CP_D5_shot1_establishing_crane_code",
+              "dimension": "D5",
+              "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+              "item": "[D5] Shot 1 elevated establishing crane executes >=2.0m 3D camera sweep while keeping wide_luggage_gate and attendant P05 framed",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_1_establishing_crane [1,120] cam=shot_1_establishing_crane: framing_rate=100.00%, cam_travel=2.80m (req>=2.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot2_low_gate_mishap_track_code",
+              "dimension": "D5",
+              "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+              "item": "[D5] Shot 2 low-angle gate-mishap tracking camera executes >=1.8m 3D travel while keeping east_suitcase, spilled travel_thermos, and wide_luggage_gate framed",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_2_low_gate_mishap_track [121,240] cam=shot_2_low_gate_mishap_track: framing_rate=98.89%, cam_travel=2.14m (req>=1.80m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot3_pillar_threading_lateral_dolly_code",
+              "dimension": "D5",
+              "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+              "item": "[D5] Shot 3 lateral pillar-threading tracking camera executes >=4.0m genuine 3D dolly travel while keeping counter-flowing cast (P01, P03, P06, P07) and both suitcases framed",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_3_pillar_threading_dolly [241,372] cam=shot_3_pillar_threading_dolly: framing_rate=98.48%, cam_travel=5.10m (req>=4.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_shot4_threshold_lift_arc_code",
+              "dimension": "D5",
+              "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+              "item": "[D5] Shot 4 doorway-threshold orbital arc executes >=1.4m 3D camera arc travel while keeping both west_suitcase and east_suitcase framed",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.748,
+              "passed": true,
+              "evidence": "Shot shot_4_threshold_lift_arc [373,492] cam=shot_4_threshold_lift_arc: framing_rate=81.67%, cam_travel=2.12m (req>=1.40m) -> norm=0.75"
+            },
+            {
+              "id": "CP_D5_shot5_departure_pullback_crane_code",
+              "dimension": "D5",
+              "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+              "item": "[D5] Shot 5 diagonal platform-length pull-back crane executes >=1.8m 3D pull-back travel while keeping wide_luggage_gate and attendant P05 framed",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot shot_5_departure_pullback_crane [493,600] cam=shot_5_departure_pullback_crane: framing_rate=100.00%, cam_travel=2.50m (req>=1.80m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_five_shot_cinematography_pillar_parallax_and_axis_vlm",
+              "dimension": "D5",
+              "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+              "item": "[D5] Five-shot directorial grammar (establishing crane @1-120 -> low-angle gate track @121-240 -> lateral pillar-threading dolly behind two south-concourse foreground pillars @241-372 -> threshold orbital arc @373-492 -> diagonal pull-back crane @493-600), strict 180-deg Station-South axis, and zero camera-pillar clipping (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..600] The camera cleanly executes the five-shot sequence and adheres to the 180-degree axis rule, with only minor transient framing and pillar occlusion imperfections. | Observed Defects: Frame 121..240: Minor crowding and near-occlusion of action at gate line during low-angle framing in Shot 2.; Frame 241..372: Slight brief obstruction of subject visibility during pillar wipe transitions in Shot 3.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 121..240: Minor crowding and near-occlusion of action at gate line during low-angle framing in Shot 2.",
+                "Frame 241..372: Slight brief obstruction of subject visibility during pillar wipe transitions in Shot 3."
+              ]
+            },
+            {
+              "id": "CP_D6_nine_actor_planted_foot_anti_skating_code",
+              "dimension": "D6",
+              "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+              "item": "[D6] Grounded bipedal gait across all 9 characters (P01-P09) on station_floor during stationary-train platform operations (p75 planted-foot slip speed <=0.12 m/s over frames 175-535)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "p75 planted-foot horizontal slip speed over [175,535] = 1.765 m/s (1074 stance samples) -> norm=0.00"
+            },
+            {
+              "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm",
+              "dimension": "D6",
+              "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+              "item": "[D6] Motion & action naturalness: smooth train service braking (~7.5->0 m/s) & re-acceleration vs. attendant jog (~2.4 m/s) and commuter walk cycles, natural weight transfer during P03 one-knee stumble, P01 crouch pickup, and dual-person suitcase lifts (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..600] The animation successfully establishes the required speed hierarchy, deceleration, and key character actions, but exhibits minor foot sliding and linear interpolation stiffness throughout certain interaction phases. | Observed Defects: Frame 55..110: Characters exhibit minor foot sliding relative to the floor during gait cycles.; Frame 164..219: Weight transfer during the crouch and pickup interaction lacks organic follow-through, appearing somewhat linear in keyframe pacing.; Frame 437..491: Suitcase boarding motion displays slight stiffness in arm and torso coordination.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 55..110: Characters exhibit minor foot sliding relative to the floor during gait cycles.",
+                "Frame 164..219: Weight transfer during the crouch and pickup interaction lacks organic follow-through, appearing somewhat linear in keyframe pacing.",
+                "Frame 437..491: Suitcase boarding motion displays slight stiffness in arm and torso coordination."
+              ]
+            }
+          ],
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "g0_reasons": [],
+          "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 82.23 / 100."
+        }
+      ]
     },
     "4d_153_gen_img": {
       "task_id": "4d_153_gen_img",

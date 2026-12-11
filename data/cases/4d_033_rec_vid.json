@@ -1475,6 +1475,623 @@
       "title": "攀爬车滚动运动学与骑手生物力学自然度：弧长匹配车轮自转 vs 点跳锁轮、车把微转向、起跳蓄力与落地屈膝屈肘缓冲、跃横杆收腿及双 360° 空翻角动量流畅度（0–4 五档锚定）"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "193.5 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1920 × 1080 · 29.97 fps · 1315 frames (43.88 s)）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1920 × 1080 · 29.97 fps · 1315 frames (43.88 s))",
+          "path": "media/4d_033_rec_vid/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 89.67,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.9375,
+          "score": 14.06,
+          "max_score": 15.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.8307,
+          "score": 12.46,
+          "max_score": 15.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.9405,
+          "score": 22.57,
+          "max_score": 24.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.9583,
+          "score": 19.17,
+          "max_score": 20.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.8864,
+          "score": 12.41,
+          "max_score": 14.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.75,
+          "score": 9.0,
+          "max_score": 12.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_25_course_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+          "item": "[D1] All 25 required entities (articulated rider body & gloves, 3-part trials bike, decoupled yellow_block_putty_cradle, 5 giant pencils, support & climb blocks, collapsing card house, red & blue balls, kicker ramp, red prism, finish green blocks, 3x3 cube, backdrop wall, and subdivided stage floor slab) present and mutually decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 25/25 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_static_stage_and_rigid_obstacles_world_lock",
+          "dimension": "D1",
+          "rubric_id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+          "item": "[D1] World-space invariance across all 10 shots: continuous stage_floor, stage_backdrop_wall, and all 14 rigid obstacle structures remain fixed over Frames 1-1315 (zero per-shot shifting or rescaling)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['stage_floor', 'stage_backdrop_wall', 'crossbar_letter_blocks', 'blue_pencil_beam', 'red_pencil_beam', 'yellow_pencil_beam', 'purple_pencil_ramp', 'pencil_route_support_blocks', 'lower_climb_steps', 'high_blue_block', 'blue_exercise_ball', 'yellow_kicker_ramp', 'red_prism_block', 'finish_low_green_step', 'finish_high_green_block', 'rubik_cube_landmark'] over [1,1315] = 0.0 mm (worst: rubik_cube_landmark) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_crossbar_locked_after_opening_placement",
+          "dimension": "D1",
+          "rubric_id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+          "item": "[D1] Post-placement world lock: green_pencil_crossbar and yellow_block_putty_cradle remain seated at their mounted positions across Frames 195-1315 without sliding out of the way during Shot 5",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['green_pencil_crossbar', 'yellow_block_putty_cradle'] over [195,1315] = 0.0 mm (worst: yellow_block_putty_cradle) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_detailed_untextured_proxy_and_toy_arena_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+          "item": "[D1] Detailed untextured proxy geometry, object-level matte solid colors, articulated seatless trials bike, oversized toy obstacles, continuous floor, and blue/yellow banded backdrop wall match granularity_reference.png (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 160..1295] The scene successfully recreates the entire toy arena environment, rider proxy, and obstacles with consistent flat solid-color shading matching the reference style, showing only minor geometry simplifications. | Observed Defects: Frame 160..260: Bike model uses slightly simplified tubular geometry without detailed spokes or drive chain components.; Frame 882..955: Playing card house structure collapses into flat geometry rather than maintaining rigid volumetric card proxies.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 160..260: Bike model uses slightly simplified tubular geometry without detailed spokes or drive chain components.",
+            "Frame 882..955: Playing card house structure collapses into flat geometry rather than maintaining rigid volumetric card proxies."
+          ]
+        },
+        {
+          "id": "CP_D2_multishot_10frame_macro_edge_ssim",
+          "dimension": "D2",
+          "rubric_id": "R2_multishot_reference_registration_and_anchor_cuts",
+          "item": "[D2] Frame-aligned multi-shot structural silhouette registration against inputs/reference.mp4 across 10 anchor frames spanning Shots 1-10 (Edge-SSIM)",
+          "probe_source": "code_image",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.742,
+          "passed": true,
+          "evidence": "EDGE_SSIM=0.4775 (floor=0.24, ceil=0.56 -> norm=0.74)"
+        },
+        {
+          "id": "CP_D2_card_house_upright_before_jump_world_lock",
+          "dimension": "D2",
+          "rubric_id": "R2_multishot_reference_registration_and_anchor_cuts",
+          "item": "[D2] Reference state fidelity before gap jump: playing_card_house stands stationary and upright across Frames 191-912 prior to wheel touchdown (zero pre-collapsed ramp shortcut)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['playing_card_house'] over [191,912] = 0.0 mm (worst: playing_card_house) -> norm=1.00"
+        },
+        {
+          "id": "CP_D2_spatiotemporal_blocking_and_anchor_cuts_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_multishot_reference_registration_and_anchor_cuts",
+          "item": "[D2] Spatiotemporal route registration, 10-shot cut timing (@90/@133/@191/@684/@771/@882/@997/@1094/@1160), Frame-882 blue-block match cut, and Frame-1160 backflip replay alignment against inputs/reference.mp4 (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 105..1201] Cut timing, overall route order, and key match-on-action transitions align well with the reference sequence, showing only minor spatial framing variances. | Observed Defects: Frame 485..620: Minor route framing drift and pencil placement variance relative to reference.; Frame 1160..1196: Oblique angle replay framing slightly offset from original reference trajectory.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 485..620: Minor route framing drift and pencil placement variance relative to reference.",
+            "Frame 1160..1196: Oblique angle replay framing slightly offset from original reference trajectory."
+          ]
+        },
+        {
+          "id": "CP_D3_opening_glove_to_putty_and_pencil_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Shots 1-3 setup contact: rider_gloves maintain closed pressing contact (<=40mm) with yellow_block_putty_cradle for >=45 frames during glove_press_green_pencil_mount",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=40mm) for (rider_gloves <-> yellow_block_putty_cradle) over [1,190]: held=102 frames (longest_streak=102f, min_gap=4.7mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_crossbar_seated_on_letter_blocks_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Mounted crossbar support: green_pencil_crossbar rests in closed contact with crossbar_letter_blocks across Frames 195-770 (p75 gap <=25mm, zero floating bar)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p75 surface gap(green_pencil_crossbar <-> crossbar_letter_blocks) over frames [195,770] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_rider_to_bike_coupled_grips_and_pedals",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Coupled riding interfaces: both rider_gloves (on handlebars) and rider_body (feet on pedals) simultaneously maintain closed contact (<=48mm) with bike_frame_and_fork across Shot 4 riding",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=48mm) for (rider_gloves+rider_body <-> bike_frame_and_fork) over [205,670]: held=468 frames (longest_streak=468f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_blue_pencil_beam_sustained_tire_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Pencil Beam 1 balance: bike_rear_wheel maintains seated narrow-beam contact (<=38mm) atop blue_pencil_beam across Frames 200-305",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (bike_rear_wheel <-> blue_pencil_beam) over [200,305]: held=80 frames (longest_streak=80f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_mid_deck_and_red_pencil_climb_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Pencil Beam 2 climb: bike_rear_wheel lands on pencil_route_support_blocks green deck and maintains ascending narrow-beam contact (<=38mm) up red_pencil_beam across Frames 360-510",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (bike_rear_wheel <-> red_pencil_beam) over [360,510]: held=98 frames (longest_streak=84f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_mid_green_deck_hop_landing_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Support deck transfer: bike_rear_wheel establishes load-bearing contact (<=30mm) with pencil_route_support_blocks during pencil_beams_and_pivot_traverse",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(bike_rear_wheel <-> pencil_route_support_blocks) over frames [202,665] = 0.0 mm (min=0.0mm, max=3199.3mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_yellow_pencil_beam_sustained_tire_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Pencil Beam 3 lateral hop & traverse: bike_rear_wheel maintains seated contact (<=38mm) atop yellow_pencil_beam across Frames 512-595",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (bike_rear_wheel <-> yellow_pencil_beam) over [512,595]: held=68 frames (longest_streak=68f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_purple_pencil_ramp_descent_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Pencil Beam 4 descent: bike_front_wheel maintains rolling ramp contact (<=38mm) down purple_pencil_ramp across Frames 592-678",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (bike_front_wheel <-> purple_pencil_ramp) over [592,678]: held=42 frames (longest_streak=42f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_hippie_jump_swept_crossbar_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Frame-by-frame (stride=1) swept clearance at green_pencil_crossbar in Shot 5: zero volumetric clipping of vaulting rider_body/gloves above or unmanned bike_frame_and_fork/wheels below",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 5 pair(s) over [684,770] = 0.0000 (worst: bike_rear_wheel<->green_pencil_crossbar @ frame 770) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_lower_climb_steps_tire_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Stepped block climb: bike_rear_wheel establishes load-bearing contact (<=35mm) across lower_climb_steps during stepped_climb_to_high_blue_block",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(bike_rear_wheel <-> lower_climb_steps) over frames [791,914] = 0.0 mm (min=0.0mm, max=935.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_high_blue_block_cut882_support_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Anchor Cut #1 (@882) seated support: bike_rear_wheel remains seated on top of high_blue_block (p75 gap <=40mm) across fixed cut window Frames 881-885 without premature jump across the cut",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p75 surface gap(bike_rear_wheel <-> high_blue_block) over frames [881,885] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_card_house_touchdown_and_ride_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Playing-card house touchdown: bike_front_wheel makes physical landing contact (<=45mm) with playing_card_house at card_house_landing_and_collapse contact_frame",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(bike_front_wheel <-> playing_card_house) over frames [923,931] = 1.0 mm (min=1.0mm, max=273.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_red_ball_plant_rebound_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Red-ball frontflip rebound impulse: bike_front_wheel establishes direct contact (<=55mm) against red_exercise_ball at red_ball_plant_and_frontflip contact_frame (zero non-contact mid-air flip)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(bike_front_wheel <-> red_exercise_ball) over frames [1022,1032] = 0.0 mm (min=0.0mm, max=1192.5mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_blue_ball_untouched_clearance",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Neighboring obstacle clearance in Shot 8: bike_frame_and_fork remains physically clear (>=0.25m) of stationary blue_exercise_ball throughout Frames 997-1093",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(bike_frame_and_fork <-> blue_exercise_ball) over frames [997,1093] = 453.3 mm (min=453.3mm, max=9929.3mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_kicker_ramp_dual_angle_takeoff_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Shot 10 replay yellow kicker takeoff contact: bike_rear_wheel compresses against yellow_kicker_ramp (<=40mm) over Frames 1164-1192 prior to backflip launch",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(bike_rear_wheel <-> yellow_kicker_ramp) over frames [1164,1192] = 0.0 mm (min=0.0mm, max=2101.7mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_backflip_apex_clearance_above_red_prism",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] True airborne backflip over red_prism_block: bike_rear_wheel maintains positive airborne clearance (>=0.40m) above red_prism_block at kicker_backflip_replay_and_green_finish apex",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(bike_rear_wheel <-> red_prism_block) over frames [1193,1199] = 1165.6 mm (min=1165.6mm, max=1479.3mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_finish_low_step_and_high_green_block_balance",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Final perched hopping-pivot balance: bike_front_wheel holds sustained seated support (<=48mm) atop finish_high_green_block across Frames 1275-1315 after traversing finish_low_green_step",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=48mm) for (bike_front_wheel <-> finish_high_green_block) over [1275,1315]: held=30 frames (longest_streak=14f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_finish_low_green_step_transfer_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Approach step contact: bike_rear_wheel rolls across finish_low_green_step (<=40mm) over Frames 1245-1274 before hopping onto finish_high_green_block",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(bike_rear_wheel <-> finish_low_green_step) over frames [1245,1274] = 0.0 mm (min=0.0mm, max=933.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_pencil_traverse_swept_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Zero tire-through-pencil mesh sinking across fixed outbound Shot 4 window Frames 195-680 (3.5mm normal-inset BVH across all 4 pencil beams and support blocks)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "Peak normal-inset (3.5mm) BVH triangle-overlap fraction across 6 pair(s) over [195,680] = 0.1600 (worst: bike_rear_wheel<->red_pencil_beam @ frame 503) -> norm=0.00"
+        },
+        {
+          "id": "CP_D3_full_timeline_stage_and_obstacle_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Full-timeline (Frames 1-1315) volumetric non-penetration across wheels, frame, rider, blocks, red prism, finish blocks, and subdivided stage_floor slab (4.0mm normal-inset BVH)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (4.0mm) BVH triangle-overlap fraction across 9 pair(s) over [1,1315] = 0.0000 (worst: bike_front_wheel<->finish_high_green_block @ frame 1313) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_physical_contact_seating_and_non_penetration_vlm",
+          "dimension": "D3",
+          "rubric_id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+          "item": "[D3] Visual contact closure & swept clearance audit: glove-putty press, narrow-pencil tire seating, handlebar/pedal coupling, crossbar hippie-jump clearance, zero block/card sinking, and front-wheel finish balance (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 110..1315] Physical contact and support equilibrium are largely maintained throughout, showing solid tire-to-surface interaction with only slight contact misalignment during the vault and final stop. | Observed Defects: Frame 718..732: Minor interpenetration and loose contact clearance between rider proxy and green pencil crossbar during vault; Frame 1260..1310: Slight tire floating and imprecise contact seating against the high green block edge during the final balance",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 718..732: Minor interpenetration and loose contact clearance between rider proxy and green pencil crossbar during vault",
+            "Frame 1260..1310: Slight tire floating and imprecise contact seating against the high green block edge during the final balance"
+          ]
+        },
+        {
+          "id": "CP_D4_full_course_rider_and_bike_3d_travel",
+          "dimension": "D4",
+          "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+          "item": "[D4] Full 3D U-loop course travel: rider_body, rider_gloves, bike_frame_and_fork, bike_front_wheel, and bike_rear_wheel each execute >=22.0m 3D path travel across Frames 191-1315",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [191,1315]: rider_body:path=111.54m/net=5.40m(req>=22.0m), rider_gloves:path=115.64m/net=5.54m(req>=22.0m), bike_frame_and_fork:path=107.15m/net=5.02m(req>=22.0m), bike_front_wheel:path=124.87m/net=5.63m(req>=22.0m), bike_rear_wheel:path=108.35m/net=4.34m(req>=22.0m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_hippie_jump_rider_bike_decoupling_clearance",
+          "dimension": "D4",
+          "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+          "item": "[D4] Shot 5 hippie-jump decoupling: rider_body separates vertically (>=0.18m gap) from bike_frame_and_fork at hippie_jump_over_green_pencil apex as rider vaults over and unmanned bike rolls under",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "max surface gap(rider_body <-> bike_frame_and_fork) over frames [717,721] = 480.4 mm (min=359.0mm, max=480.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_hippie_jump_post_vault_recoupling",
+          "dimension": "D4",
+          "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+          "item": "[D4] Shot 5 post-vault re-coupling: rider_gloves and rider_body re-establish closed handlebar and pedal contact (<=48mm) with bike_frame_and_fork across Frames 732-768",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=48mm) for (rider_gloves+rider_body <-> bike_frame_and_fork) over [732,768]: held=36 frames (longest_streak=36f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_card_house_dynamic_collapse_displacement",
+          "dimension": "D4",
+          "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+          "item": "[D4] Causal structural collapse in Shot 7: playing_card_house undergoes >=0.28m 3D collapse displacement onto stage_floor under bike landing over Frames 885-985 (banning static rigid table)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [885,985]: playing_card_house:path=1.42m/net=1.41m(req>=0.3m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_card_house_collapsed_state_persistence",
+          "dimension": "D4",
+          "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+          "item": "[D4] Persistent collapsed world state: flattened playing_card_house remains stationary on stage_floor across Frames 985-1315 without popping back upright",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['playing_card_house'] over [985,1315] = 0.0 mm (worst: playing_card_house) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_multi_stunt_causal_chains_and_replay_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+          "item": "[D4] Multi-stunt physical causality: elevated 180-deg hop-pivot, hippie-jump rider-bike decoupling & remount, load-triggered card-house forward collapse, red-ball 360-deg frontflip rebound, and dual-angle kicker backflip replay (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 160..1201] All primary multi-entity causal chains—including the hippie jump decoupling, card house collapse, and ball rebound—occur in correct order, showing minor mechanical keyframing. | Observed Defects: Frame 712..732: During the hippie jump vault, the rider's motion and re-coupling with the bike display simplified mechanical trajectory without natural momentum transfer.; Frame 1025..1036: Rebound impulse off the red exercise ball exhibits rigid, non-deforming bounce dynamics.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 712..732: During the hippie jump vault, the rider's motion and re-coupling with the bike display simplified mechanical trajectory without natural momentum transfer.",
+            "Frame 1025..1036: Rebound impulse off the red exercise ball exhibits rigid, non-deforming bounce dynamics."
+          ]
+        },
+        {
+          "id": "CP_D5_shot01_front_setup_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 1 (Frames 1-89) frontal setup close-up frames rider_gloves manipulation at green_pencil_crossbar before lowered-arm stepping",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_01_front_pencil_setup [1,89] cam=CAM 01 · frontal setup: framing_rate=86.67%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot02_macro_glove_putty_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 2 (Frames 90-132) macro insert frames yellow_block_putty_cradle during gloved-hand putty molding",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_02_macro_glove_putty_press [90,132] cam=CAM 02 · putty macro: framing_rate=100.00%, cam_travel=0.03m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot03_side_seating_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 3 (Frames 133-190) side profile frames rider_gloves seating green_pencil_crossbar inside safe frustum",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "Shot shot_03_side_crossbar_seating [133,190] cam=CAM 03 · side seating: framing_rate=50.00%, cam_travel=0.04m (req>=0.00m) -> norm=0.00"
+        },
+        {
+          "id": "CP_D5_shot04_lateral_tracking_dolly_and_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 4 (Frames 191-683) lateral side-tracking dolly executes >=4.5m smooth camera travel while framing rider_body and bike_frame_and_fork across the 4-pencil traverse",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_04_side_tracking_pencil_course [191,683] cam=CAM 04 · westbound dolly: framing_rate=100.00%, cam_travel=14.65m (req>=4.50m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot05_frontal_hippie_jump_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 5 (Frames 684-770) frontal gate view frames green_pencil_crossbar, crossbar_letter_blocks, and vaulting rider_body",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_05_frontal_crossbar_hippie_jump [684,770] cam=CAM 05 · frontal gate vault: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot06_stepped_climb_wide_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 6 (Frames 771-881) side-wide frames lower_climb_steps, high_blue_block, playing_card_house, and ascending rider_body",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_06_side_stepped_block_climb [771,881] cam=CAM 06 · three-step climb: framing_rate=100.00%, cam_travel=0.74m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot07_overhead_card_collapse_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 7 (Frames 882-996) elevated spotlit overhead frames high_blue_block, collapsing playing_card_house, and rider_body",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_07_overhead_card_house_collapse [882,996] cam=CAM 07 · high card-house pool: framing_rate=97.70%, cam_travel=0.14m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot08_high_oblique_balls_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 8 (Frames 997-1093) high-oblique wall-lane view frames red_exercise_ball, blue_exercise_ball, and frontflipping rider_body",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_08_high_oblique_red_ball_frontflip [997,1093] cam=CAM 08 · rear-wall rebound: framing_rate=92.93%, cam_travel=0.06m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot09_topdown_kicker_backflip_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 9 (Frames 1094-1159) nadir top-down view frames red_prism_block and backflipping rider_body across yellow_kicker_ramp",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_09_topdown_kicker_backflip [1094,1159] cam=CAM 09 · nadir kicker: framing_rate=100.00%, cam_travel=2.88m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot10_oblique_replay_and_finish_tracking",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Shot 10 (Frames 1160-1315) low-oblique replay and finish camera translates >=1.4m north-eastward while framing rubik_cube_landmark and finish_high_green_block",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_10_oblique_replay_and_green_finish [1160,1315] cam=CAM 10 · oblique replay and finish: framing_rate=100.00%, cam_travel=6.11m (req>=1.40m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_ten_shot_grammar_spotlight_and_cut_continuity_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_ten_shot_cinematography_and_frustum_continuity",
+          "item": "[D5] Ten-shot multi-scale camera choreography, 180-deg Stage-Front hemisphere consistency, overhead spotlight framing, and smooth tracking parallax against inputs/reference.mp4 (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 40..1305] Camera cuts, perspectives, and tracking faithfully follow the reference shot grammar across all sequences with minor framing and tracking variations. | Observed Defects: Frame 45..100: Opening shot framing is slightly loose compared to the tighter macro perspective of the reference.; Frame 845..955: Framing during the stepped climb cuts earlier and exhibits minor edge clipping on rapid camera repositions.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 45..100: Opening shot framing is slightly loose compared to the tighter macro perspective of the reference.",
+            "Frame 845..955: Framing during the stepped climb cuts earlier and exhibits minor edge clipping on rapid camera repositions."
+          ]
+        },
+        {
+          "id": "CP_D6_setup_stance_planted_foot_anti_skating",
+          "dimension": "D6",
+          "rubric_id": "R6_trials_bike_rolling_kinematics_and_rider_biomechanics",
+          "item": "[D6] Planted-foot anti-skating probe on rider_body standing on stage_floor while seating green_pencil_crossbar in Shot 3 (Frames 135-188)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p75 planted-foot horizontal slip speed over [135,188] = 0.024 m/s (26 stance samples) -> norm=1.00"
+        },
+        {
+          "id": "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_trials_bike_rolling_kinematics_and_rider_biomechanics",
+          "item": "[D6] Trials bike & rider biomechanical naturalness: arc-length-matched rolling wheel spin vs brake-locked hops, handlebar steering, preload/landing joint flexion, hippie-jump tuck, and smooth 360-deg flip dynamics (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 230..1305] The animation completes the required trials actions, but character movement and aerial tricks rely heavily on rigid, mechanical keyframing without realistic biomechanical compression. | Observed Defects: Frame 230..485: Rider maintains a stiff posture with minimal joint flexion and reduced biomechanical weight transfer during hops.; Frame 712..730: Hippie jump exhibits simplified linear vertical translation and abrupt remount dynamics.; Frame 1034..1200: Ball bounce and kicker backflip show rigid rotational interpolation lacking natural momentum cushioning.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 230..485: Rider maintains a stiff posture with minimal joint flexion and reduced biomechanical weight transfer during hops.",
+            "Frame 712..730: Hippie jump exhibits simplified linear vertical translation and abrupt remount dynamics.",
+            "Frame 1034..1200: Ball bounce and kicker backflip show rigid rotational interpolation lacking natural momentum cushioning."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 89.67 / 100."
+    }
+  ]
 }
