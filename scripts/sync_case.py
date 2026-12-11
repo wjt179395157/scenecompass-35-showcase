@@ -23,8 +23,8 @@ VIDEO_EXTS = {".mp4", ".webm"}
 MAJOR_TO_CAT = {
     "rec_img": ("reconstruction", "重建", "Reconstruction"),
     "rec_vid": ("reconstruction", "重建", "Reconstruction"),
-    "gen_txt": ("text_generation", "文本生成", "Text generation"),
-    "gen_img": ("reference_generation", "参考生成", "Reference-guided generation"),
+    "gen_txt": ("generation", "生成", "Generation"),
+    "gen_img": ("generation", "生成", "Generation"),
     "cont_vid": ("continuation", "视频续写", "Video continuation"),
     "edit": ("editing", "场景编辑", "Scene editing"),
 }
