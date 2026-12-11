@@ -779,6 +779,425 @@
       "title": "MuJoCo 舆图红格对位框角位移铰链运动学核验（弧度）：具备 >=6 个铰接关节且 registration_frame_hinge_motor 从 qpos0=0 平滑下翻 >=1.20 rad 无碰撞死锁"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "29.4 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 Blender 4.5 三维场景（submission/scene.blend）、MuJoCo 物理仿真场景与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering Blender 4.5 3D scene (submission/scene.blend), MuJoCo physics XML, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_cam_01_vestibule_to_reading_sightline.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_cam_01_vestibule_to_reading_sightline.png",
+          "path": "media/3d_098_gen_txt/gen_cam_cam_01_vestibule_to_reading_sightline.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_cam_02_bridge_to_niche_lift_sightline.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_cam_02_bridge_to_niche_lift_sightline.png",
+          "path": "media/3d_098_gen_txt/gen_cam_cam_02_bridge_to_niche_lift_sightline.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_cam_03_reading_table_and_stacks_portal.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_cam_03_reading_table_and_stacks_portal.png",
+          "path": "media/3d_098_gen_txt/gen_cam_cam_03_reading_table_and_stacks_portal.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_cam_04_stacks_ladder_and_bays_abc.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_cam_04_stacks_ladder_and_bays_abc.png",
+          "path": "media/3d_098_gen_txt/gen_cam_cam_04_stacks_ladder_and_bays_abc.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_cam_05_hollow_flat_file_and_survey_map.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_cam_05_hollow_flat_file_and_survey_map.png",
+          "path": "media/3d_098_gen_txt/gen_cam_cam_05_hollow_flat_file_and_survey_map.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_cam_06_lower_court_under_bridge_clearance.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_cam_06_lower_court_under_bridge_clearance.png",
+          "path": "media/3d_098_gen_txt/gen_cam_cam_06_lower_court_under_bridge_clearance.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_NE.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_NE.png",
+          "path": "media/3d_098_gen_txt/gen_quad_NE.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_NW.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_NW.png",
+          "path": "media/3d_098_gen_txt/gen_quad_NW.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_SE.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_SE.png",
+          "path": "media/3d_098_gen_txt/gen_quad_SE.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_SW.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_SW.png",
+          "path": "media/3d_098_gen_txt/gen_quad_SW.png",
+          "kind": "image"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 91.12,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.9167,
+          "score": 20.17,
+          "max_score": 22.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.75,
+          "score": 12.0,
+          "max_score": 16.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.9688,
+          "score": 21.31,
+          "max_score": 22.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.875,
+          "score": 14.0,
+          "max_score": 16.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.9643,
+          "score": 9.64,
+          "max_score": 10.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 1.0,
+          "score": 14.0,
+          "max_score": 14.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_19_archive_entities_present_and_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_multilevel_archive_topology_and_hollow_clearances",
+          "item": "[D1] All 19 multi-level map archive structures, glazed bridge panels, 4 coupled archive mechanisms, hollow flat-file top drawer, shelving bays, chairs, and archival map/tube props present as distinct non-merged Blender meshes",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_stacks_ladder_to_flat_file_aisle_clearance",
+          "dimension": "D1",
+          "rubric_id": "R1_multilevel_archive_topology_and_hollow_clearances",
+          "item": "[D1] True open working-aisle clearance in Map Stacks: rolling_stack_ladder and east-wall flat_file_cabinet maintain >=0.90m open spatial separation so drawer pull-out and ladder travel do not crowd the stacks aisle",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(rolling_stack_ladder <-> flat_file_cabinet) over frames [1,1] = 3937.4 mm (min=3937.4mm, max=3937.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_multilevel_archive_topology_and_hollow_clearances",
+          "item": "[D1] Two-level archive architectural topology & genuine open sightlines/cavities: >=2.10m standing headroom under glazed reading bridge over 2.40m-sunken delivery court & unloading niche, open stacks partition portal, open-leg reading table, 3-bay open shelving with hooked rung ladder, and 5-wall hollow flat-file top drawer beneath clear glass vitrine top (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_01 to cam_06, quad_NE to quad_SW] The two-level architectural layout meets spatial and topological requirements: clear bridge glazing, sunken court clearance, hollow drawer structure, open-rung rolling ladder, and proper volumetric layout across all interior views. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": []
+        },
+        {
+          "id": "CP_D2_archive_compass_routes_and_rest_staging_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_archive_compass_routes_and_pbr_material_alignment",
+          "item": "[D2] Adherence to Fixed 5-Axis Archive Compass (+X East Map Stacks, -X West Vestibule/Court/Niche/Stair, +Y North Clerestory/Registration Edge/Ladder Rail, -Y South Entry), grade-separated public vs staff routes, and exact rest-pose staging of all 19 entities (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_01 to cam_06, quad_NE to quad_SW] The layout accurately executes the five compass zones, split circulation routes, and specified archival mechanism rest-staging. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": []
+        },
+        {
+          "id": "CP_D2_pbr_materials_legible_markings_and_daylight_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_archive_compass_routes_and_pbr_material_alignment",
+          "item": "[D2] Principled BSDF PBR material differentiation, legible functional markings (blue river, bay labels A/B/C, retaining-wall mid-travel stripe, red registration grid, two black crosses, blue locator), real light-panel diffuser shading, and clerestory/bridge daylighting (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_01 to cam_06, quad views] Materials exhibit appropriate PBR differentiation and daylighting is physically plausible. Minor legibility artifacts are present due to sampling noise. | Observed Defects: cam_04: shelf labels A, B, C are somewhat low contrast and noisy due to render sampling; cam_03: registration crosses on the white diffuser panel are slightly faint under strong interior illumination",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_04: shelf labels A, B, C are somewhat low contrast and noisy due to render sampling",
+            "cam_03: registration crosses on the white diffuser panel are slightly faint under strong interior illumination"
+          ]
+        },
+        {
+          "id": "CP_D3_counter_map_tube_seated_on_intake_counter",
+          "dimension": "D3",
+          "rubric_id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+          "item": "[D3] Closed gravity seating on intake counter: anti-roll counter_map_tube rests flush on intake_counter worktop within <=12mm",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(counter_map_tube <-> intake_counter) over frames [1,1] = 1.9 mm (min=1.9mm, max=1.9mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_table_tube_and_registration_frame_on_reading_table",
+          "dimension": "D3",
+          "rubric_id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+          "item": "[D3] Reading-table bearing contact closure: diagonal reading_table_map_tube and hinged map_registration_frame maintain physical bearing contact (<=12mm) with reading_table",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "max surface gap(reading_table_map_tube+map_registration_frame <-> reading_table) over frames [1,1] = 1.9 mm (min=1.9mm, max=1.9mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_lift_tray_parked_on_niche_guide_sill",
+          "dimension": "D3",
+          "rubric_id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+          "item": "[D3] Lower unloading-sill hoist seating: intake_lift_tray rests in closed physical contact (<=12mm) with intake_lift_guide_rail and its lower sill stop",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(intake_lift_tray <-> intake_lift_guide_rail) over frames [1,1] = 1.0 mm (min=1.0mm, max=1.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_survey_map_seated_in_hollow_top_drawer",
+          "dimension": "D3",
+          "rubric_id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+          "item": "[D3] Hollow flat-file drawer payload seating: decoupled survey_map_sheet lies flush on the interior bed of 5-wall flat_file_top_drawer within <=12mm",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(survey_map_sheet <-> flat_file_top_drawer) over frames [1,1] = 0.6 mm (min=0.6mm, max=0.6mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_ladder_top_hooks_engaged_on_guide_rail",
+          "dimension": "D3",
+          "rubric_id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+          "item": "[D3] Overhead ladder rail capture: upper hooks of rolling_stack_ladder engage continuous ladder_guide_rail within <=15mm bearing contact",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(rolling_stack_ladder <-> ladder_guide_rail) over frames [1,1] = 1.8 mm (min=1.8mm, max=1.8mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_ladder_wheels_chairs_and_fixtures_grounded_on_floor",
+          "dimension": "D3",
+          "rubric_id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+          "item": "[D3] Complete floor grounding closure: rolling_stack_ladder bottom wheels, reading_table, all 4 reading chairs, shelving_bays_abc, flat_file_cabinet, and intake_counter rest flush on archive_building_shell floor within <=15mm",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "max surface gap(rolling_stack_ladder+reading_table+reading_chair_nw+reading_chair_ne+reading_chair_sw+reading_chair_se+shelving_bays_abc+flat_file_cabinet+intake_counter <-> archive_building_shell) over frames [1,1] = 1.4 mm (min=1.4mm, max=1.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_twelve_pair_separated_clearance_bvh_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+          "item": "[D3] Zero volumetric mesh interpenetration across 12 separated obstacle, chair-to-table, tube-to-mechanism, and stacks ladder-to-cabinet clearance pairs (2.0mm normal-inset BVH)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,1] = 0.0000 (worst: counter_map_tube<->intake_lift_tray @ frame 1) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_visual_support_closure_antiroll_and_non_clipping_vlm",
+          "dimension": "D3",
+          "rubric_id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+          "item": "[D3] Visual support closure, anti-roll map-tube seating & zero clipping: hooked ladder on rail + both wheels on floor, anti-roll end-capped tubes flush on counter & table, 4 chairs grounded, lift tray seated on niche sill, and survey map flat inside hollow drawer (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_01 to cam_06, quad_NE to quad_SW] Overall physical contact and grounding are well-maintained across furniture, ladder rail, and lift trays, with only minor contact simplifications. | Observed Defects: cam_03: Map tube on table exhibits minimal anti-roll cradle/end-cap differentiation, resting directly on tabletop.; cam_04: Ladder bottom wheels show slight planar ambiguity against floor line.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_03: Map tube on table exhibits minimal anti-roll cradle/end-cap differentiation, resting directly on tabletop.",
+            "cam_04: Ladder bottom wheels show slight planar ambiguity against floor line."
+          ]
+        },
+        {
+          "id": "CP_D4_mujoco_11body_passive_gravity_settling",
+          "dimension": "D4",
+          "rubric_id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling",
+          "item": "[D4] MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies in submission/simulation/scene.xml (4 actuated mechanisms + passive ladder wheels + freejoint chairs, anti-roll tubes & survey map) settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo gravity settle (3.0s across 13 DOF bodies): max_drift=0.94mm, max_init_pen=0.00mm -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_four_mechanism_workflow_coupling_and_clearances_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling",
+          "item": "[D4] Four-mechanism kinematic coupling & zero-interference workflow geometry: niche-to-counter vertical hoist & flush receiving hatch alignment, 90-deg red-grid registration frame <-> two black crosses overlay geometry clear of diagonal tube & chairs, 2.0m Bay A->C ladder rail sweep clear of 0.55m west drawer opening (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_01..cam_06, quad_NE..quad_SW] All mechanical clearances, vertical lift trajectories, registration frame hinges, and rolling ladder clearances operate cleanly without geometric envelope conflicts. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": []
+        },
+        {
+          "id": "CP_D5_shot01_vestibule_to_reading_sightline_frustum_code",
+          "dimension": "D5",
+          "rubric_id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+          "item": "[D5] Diagnostic camera cam_01_vestibule_to_reading_sightline frames reading_table, map_registration_frame, and reading_table_map_tube across the glazed bridge inside valid NDC bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_01_vestibule_to_reading_sightline [1,1] cam=cam_01_vestibule_to_reading_sightline: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot02_bridge_to_niche_lift_sightline_frustum_code",
+          "dimension": "D5",
+          "rubric_id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+          "item": "[D5] Diagnostic camera cam_02_bridge_to_niche_lift_sightline frames intake_lift_tray, intake_lift_guide_rail, intake_counter, and counter_map_tube looking through the glazed bridge inside valid NDC bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_02_bridge_to_niche_lift_sightline [1,1] cam=cam_02_bridge_to_niche_lift_sightline: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot03_reading_table_and_stacks_portal_frustum_code",
+          "dimension": "D5",
+          "rubric_id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+          "item": "[D5] Diagnostic camera cam_03_reading_table_and_stacks_portal frames reading_table, map_registration_frame, reading_table_map_tube, and all 4 reading chairs inside valid NDC bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_03_reading_table_and_stacks_portal [1,1] cam=cam_03_reading_table_and_stacks_portal: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot04_stacks_ladder_and_bays_abc_frustum_code",
+          "dimension": "D5",
+          "rubric_id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+          "item": "[D5] Diagnostic camera cam_04_stacks_ladder_and_bays_abc frames shelving_bays_abc, ladder_guide_rail, and rolling_stack_ladder inside valid NDC bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_04_stacks_ladder_and_bays_abc [1,1] cam=cam_04_stacks_ladder_and_bays_abc: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot05_hollow_flat_file_and_survey_map_frustum_code",
+          "dimension": "D5",
+          "rubric_id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+          "item": "[D5] Diagnostic camera cam_05_hollow_flat_file_and_survey_map frames flat_file_cabinet, flat_file_top_drawer, and survey_map_sheet inside valid NDC bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_05_hollow_flat_file_and_survey_map [1,1] cam=cam_05_hollow_flat_file_and_survey_map: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot06_lower_court_under_bridge_clearance_frustum_code",
+          "dimension": "D5",
+          "rubric_id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+          "item": "[D5] Diagnostic camera cam_06_lower_court_under_bridge_clearance frames intake_lift_tray and intake_lift_guide_rail beneath the reading bridge soffit from the sunken delivery lane inside valid NDC bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_06_lower_court_under_bridge_clearance [1,1] cam=cam_06_lower_court_under_bridge_clearance: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_six_diagnostic_views_and_archive_sightlines_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+          "item": "[D5] Six diagnostic camera compositions (cam_01..cam_06) verifying real glazed-bridge-to-niche, bridge-entrance-to-registration-frame, reading-table-to-stacks-portal, vitrine-top-drawer, and under-bridge headroom sightlines without wall clipping (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_01 to cam_06] All six diagnostic cameras successfully frame their assigned architectural zones and verify required sightlines without clipping through walls or slabs. Minor margin and mullion crowding keep the score centered. | Observed Defects: cam_02: sightline towards the lower niche and lift tray is partially constrained by thick structural frames/mullions and railing geometry, reducing clearance margin; cam_05: camera angle is slightly tight on the vitrine flat file boundary",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_02: sightline towards the lower niche and lift tray is partially constrained by thick structural frames/mullions and railing geometry, reducing clearance margin",
+            "cam_05: camera angle is slightly tight on the vitrine flat file boundary"
+          ]
+        },
+        {
+          "id": "CP_D6_mujoco_flat_file_drawer_linear_slide_sweep",
+          "dimension": "D6",
+          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
+          "item": "[D6] MuJoCo linear drawer kinematics (meters): >=6 articulated hinge/slide joints present and flat_file_top_drawer_motor smoothly pulls hollow flat_file_top_drawer >=0.32m westward (-X) from qpos0=0 carrying survey_map_sheet without NaNs or jamming",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo sweep: flat_file_top_drawer_motor:travel=0.550(ok) -> norm=1.00"
+        },
+        {
+          "id": "CP_D6_mujoco_ladder_rail_and_lift_hoist_linear_sweeps",
+          "dimension": "D6",
+          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
+          "item": "[D6] MuJoCo macro linear archive kinematics (meters): >=6 articulated joints present and both rolling_ladder_rail_motor (+X across Bays A->C) and intake_lift_tray_motor (+Z niche-to-counter hoist) independently achieve >=0.85m clean linear travel from qpos0=0 without lockup or instability",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo sweep: rolling_ladder_rail_motor:travel=2.000(ok), intake_lift_tray_motor:travel=2.400(ok) -> norm=1.00"
+        },
+        {
+          "id": "CP_D6_mujoco_registration_frame_rotational_hinge_sweep",
+          "dimension": "D6",
+          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
+          "item": "[D6] MuJoCo rotational registration-frame kinematics (radians): >=6 articulated joints present and registration_frame_hinge_motor smoothly folds upright map_registration_frame >=1.20 rad downward onto reading_table light panel from qpos0=0 without hitting tubes or chairs",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo sweep: registration_frame_hinge_motor:travel=1.571(ok) -> norm=1.00"
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 91.12 / 100."
+    }
+  ]
 }

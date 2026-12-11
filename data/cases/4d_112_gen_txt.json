@@ -1288,6 +1288,510 @@
       "title": "多工种速度层级对比（~2.0 m/s 急跑 vs ~1.4 m/s 清场 vs ~0.75 m/s 重车推行）、>=0.30m 屈膝髋低姿钻杆、p03 退步拉绳系销、p05 逐级 +0.40m 登阶及三机构平滑加减速自然度（0–4 五档锚定）"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "118.6 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280 × 720 · 24 fps · 576 frames (24.0 s)）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280 × 720 · 24 fps · 576 frames (24.0 s))",
+          "path": "media/4d_112_gen_txt/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 81.74,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.9167,
+          "score": 12.83,
+          "max_score": 14.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.75,
+          "score": 7.5,
+          "max_score": 10.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.984,
+          "score": 23.62,
+          "max_score": 24.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.9375,
+          "score": 24.38,
+          "max_score": 26.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.9583,
+          "score": 13.42,
+          "max_score": 14.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.0,
+          "score": 0.0,
+          "max_score": 12.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_19_theater_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_three_zone_theater_architecture_and_articulated_multipart_blockout",
+          "item": "[D1] All 19 required entities (8 crew & cast p01-p08, hero_lantern_staff, rolling_wardrobe_rack, descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, main_proscenium_curtain_left/right, backstage_prop_rack, wing_masking_legs, and two dedicated coplanar flat-top floor slabs) present and decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_static_three_zone_theater_world_lock",
+          "dimension": "D1",
+          "rubric_id": "R1_three_zone_theater_architecture_and_articulated_multipart_blockout",
+          "item": "[D1] Static theater architecture and floor slabs (backstage_prop_rack, wing_masking_legs, corridor_and_wing_floor_slab, main_stage_deck_slab) remain rigidly world-locked across all 5 camera cuts (<=3 mm drift over frames 1-576)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['backstage_prop_rack', 'wing_masking_legs', 'corridor_and_wing_floor_slab', 'main_stage_deck_slab'] over [1,576] = 0.0 mm (worst: main_stage_deck_slab) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_three_zone_theater_and_articulated_multipart_blockout_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_three_zone_theater_architecture_and_articulated_multipart_blockout",
+          "item": "[D1] Three connected theater zones (L-bend backstage prop corridor, Stage-Left pin-rail & prompt-desk wing gallery, proscenium stage deck with spike marks, generous wing masking bays, curtains & auditorium apron), coupled mechanisms, and all 8 untextured articulated multi-part solid-color block-figure actors match inputs/granularity_reference.png (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The three connected theater zones, multi-part mechanisms, props, and articulated blockout characters match the required granularity reference, with only minor structural simplification in the auditorium seating. | Observed Defects: Frame 524..576: Auditorium seating in the house zone is simplified to flat geometric planes without modeled chairs.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 524..576: Auditorium seating in the house zone is simplified to flat geometric planes without modeled chairs."
+          ]
+        },
+        {
+          "id": "CP_D2_theater_compass_and_three_zone_initial_staging_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_theater_compass_and_three_zone_staging_alignment",
+          "item": "[D2] Fixed World-Space Theater Compass & multi-zone staging alignment across Shots 1-3: West-to-East corridor relay toward Stage-Left wing, Stage-Left pin-rail & prompt desk on screen-left, Stage-Right wagon bay on screen-right, Upstage North & Proscenium Audience South (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..300] The three-zone world-space layout and actor traffic flows conform well to the instructed compass headings, with only minor spatial offset in secondary crew staging. | Observed Defects: Frame 134..234: Secondary crew members in Zone B such as the prompt desk stage manager show slight initial placement offset relative to the specified threshold layout.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 134..234: Secondary crew members in Zone B such as the prompt desk stage manager show slight initial placement offset relative to the specified threshold layout."
+          ]
+        },
+        {
+          "id": "CP_D3_initial_staff_rack_support_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Opening prop support: hero_lantern_staff starts physically supported on backstage_prop_rack before pickup (min surface gap <=35 mm across frames 1-10)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(hero_lantern_staff <-> backstage_prop_rack) over frames [1,10] = 0.0 mm (min=0.0mm, max=18.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p01_corridor_staff_carry_grasp_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Relay Leg 1 closed-hand carry: p01_prop_runner maintains physical grasp contact (<=38 mm for >=90 frames) on hero_lantern_staff across frames 18-145",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p01_prop_runner <-> hero_lantern_staff) over [18,145]: held=128 frames (longest_streak=128f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_wing_crossover_two_person_staff_handoff_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Wing Crossover simultaneous two-person handoff grasp: p01_prop_runner and p02_wing_stagehand both contact hero_lantern_staff (<=38 mm) simultaneously during wing_prop_handoff",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p01_prop_runner+p02_wing_stagehand <-> hero_lantern_staff) over frames [126,156] = 0.0 mm (min=0.0mm, max=819.8mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_wing_handoff_actor_proximity_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Close interpersonal relay proximity at Wing Crossover threshold: p01_prop_runner and p02_wing_stagehand converge within <=0.45 m surface distance during wing_prop_handoff",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p01_prop_runner <-> p02_wing_stagehand) over frames [126,156] = 0.0 mm (min=0.0mm, max=497.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p02_relay_staff_carry_grasp_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Relay Leg 2 closed-hand carry through fly-bar duck to center stage: p02_wing_stagehand maintains continuous grasp (<=38 mm for >=175 frames) on hero_lantern_staff across frames 148-378",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p02_wing_stagehand <-> hero_lantern_staff) over [148,378]: held=231 frames (longest_streak=231f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_center_stage_two_person_staff_delivery_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Center-stage simultaneous two-person delivery grasp (~0.4-0.6 m clear south of the riser step): p02_wing_stagehand and p05_lead_performer both contact hero_lantern_staff (<=38 mm) simultaneously during center_stage_prop_delivery",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p02_wing_stagehand+p05_lead_performer <-> hero_lantern_staff) over frames [364,396] = 0.2 mm (min=0.2mm, max=461.7mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_dual_crew_scenic_wagon_push_grasp_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Dual-crew scenic wagon handling (frames 178-358): both p04_wagon_lead and p07_wagon_tail maintain simultaneous hands-on contact (<=42 mm for >=110 frames) on rolling_scenic_riser_wagon across curved rollout and docking",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=42mm) for (p04_wagon_lead+p07_wagon_tail <-> rolling_scenic_riser_wagon) over [178,358]: held=172 frames (longest_streak=172f, min_gap=0.5mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p06_wardrobe_rack_push_grasp_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Corridor wardrobe-rack push contact: p06_costume_pusher maintains hands-on push contact (<=42 mm for >=120 frames) with rolling_wardrobe_rack across frames 1-175",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=42mm) for (p06_costume_pusher <-> rolling_wardrobe_rack) over [1,175]: held=176 frames (longest_streak=176f, min_gap=1.5mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p05_standing_on_locked_riser_wagon_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Lead performer supported atop locked riser deck: p05_lead_performer maintains planted foot contact (<=28 mm for >=96 frames) on rolling_scenic_riser_wagon across frames 458-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=28mm) for (p05_lead_performer <-> rolling_scenic_riser_wagon) over [458,576]: held=120 frames (longest_streak=120f, min_gap=5.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p05_riser_elevation_above_stage_deck_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] True +0.40 m riser deck elevation gain: p05_lead_performer's lowest shoe sole remains elevated >=0.35 m above main_stage_deck_slab across frames 464-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(p05_lead_performer <-> main_stage_deck_slab) over frames [464,576] = 405.1 mm (min=405.1mm, max=405.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_pre_cue_proscenium_curtains_closed_flush_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Main proscenium curtains (main_proscenium_curtain_left and main_proscenium_curtain_right) remain closed flush at center (mean seam gap <=45 mm) throughout backstage preparation frames 1-468",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(main_proscenium_curtain_left <-> main_proscenium_curtain_right) over frames [1,468] = 8.1 mm (min=8.1mm, max=8.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_non_contact_actor_batten_wagon_bvh_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Strict non-contact 14-pair BVH audit (2.5 mm normal-inset, stride 2): zero volumetric mesh interpenetration across corridor dodge, fly-bar underside duck-under, wagon #2 wing-bay clearance, clear-front delivery, and crew separation over frames 1-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 14 pair(s) over [1,576] = 0.0000 (worst: p07_wagon_tail<->wing_masking_legs @ frame 575) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_floor_and_riser_support_anti_sinking_bvh_code",
+          "dimension": "D3",
+          "rubric_id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+          "item": "[D3] Floor and riser resting/rolling anti-sinking BVH audit (8.0 mm normal-inset) across wardrobe rack, scenic riser wagon, lantern staff, and crew shoes against coplanar floor slabs and riser deck over frames 1-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.792,
+          "passed": true,
+          "evidence": "Peak normal-inset (8.0mm) BVH triangle-overlap fraction across 9 pair(s) over [1,576] = 0.0717 (worst: rolling_scenic_riser_wagon<->main_stage_deck_slab @ frame 574) -> norm=0.79"
+        },
+        {
+          "id": "CP_D4_corridor_relay_and_wardrobe_counterflow_displacements_code",
+          "dimension": "D4",
+          "rubric_id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+          "item": "[D4] Zone A corridor counter-flow trajectories (frames 1-180): p01_prop_runner (>=7.5 m) & hero_lantern_staff (>=7.8 m) jog Eastward around L-bend while p06_costume_pusher & rolling_wardrobe_rack (>=4.2 m each) roll Westward",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,180]: p01_prop_runner:path=9.80m/net=7.17m(req>=7.5m), hero_lantern_staff:path=10.43m/net=9.26m(req>=7.8m), p06_costume_pusher:path=6.77m/net=5.46m(req>=4.2m), rolling_wardrobe_rack:path=6.15m/net=4.78m(req>=4.2m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_coupled_fly_bar_lowering_and_arbor_rise_displacements_code",
+          "dimension": "D4",
+          "rubric_id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+          "item": "[D4] Coupled rigging actuation & stepping rigger haul (frames 85-236): descending_fly_bar_batten lowers (>=1.45 m), rising_counterweight_arbor climbs (>=1.45 m), and p03_flyman_rigger steps backward along the pin-rail walkway while hauling (>=0.45 m travel, >=0.25 m net)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [85,236]: descending_fly_bar_batten:path=1.80m/net=1.80m(req>=1.4m), rising_counterweight_arbor:path=1.80m/net=1.80m(req>=1.4m), p03_flyman_rigger:path=0.83m/net=0.70m(req>=0.5m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_wagon_curved_docking_and_stage_convergence_displacements_code",
+          "dimension": "D4",
+          "rubric_id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+          "item": "[D4] Stage convergence & >=4.0 m curved wagon rollout (frames 175-360): rolling_scenic_riser_wagon, p04_wagon_lead, p07_wagon_tail, and continuously pacing p02_wing_stagehand travel >=4.0 m each while p05_lead_performer (>=1.8 m) and p08_stage_manager (>=1.3 m) advance to cue marks",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [175,360]: rolling_scenic_riser_wagon:path=5.13m/net=5.07m(req>=4.0m), p04_wagon_lead:path=5.81m/net=5.23m(req>=4.0m), p07_wagon_tail:path=5.37m/net=4.95m(req>=4.0m), p02_wing_stagehand:path=4.41m/net=4.02m(req>=4.0m), p05_lead_performer:path=3.90m/net=2.99m(req>=1.8m), p08_stage_manager:path=2.54m/net=2.15m(req>=1.3m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_stagehand_wing_clearance_and_performer_riser_climb_displacements_code",
+          "dimension": "D4",
+          "rubric_id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+          "item": "[D4] Event-bound pre-curtain wing clear-out & riser climb during riser_ascension_and_wing_clearout: p02 (>=3.0 m West), p04 (>=2.6 m East), p07 (>=2.4 m East), and p08 (>=1.2 m to prompt desk) retreat offstage while p05 & hero_lantern_staff ascend rolling_scenic_riser_wagon",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [398,468]: p02_wing_stagehand:path=5.09m/net=4.75m(req>=3.0m), p04_wagon_lead:path=4.71m/net=4.22m(req>=2.6m), p07_wagon_tail:path=4.08m/net=3.79m(req>=2.4m), p08_stage_manager:path=2.73m/net=2.35m(req>=1.2m), p05_lead_performer:path=1.65m/net=1.43m(req>=0.8m), hero_lantern_staff:path=3.17m/net=1.49m(req>=1.0m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_locked_wagon_stability_on_spike_marks_code",
+          "dimension": "D4",
+          "rubric_id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+          "item": "[D4] Engaged floor-lock stability: once docked and locked before Frame 360, rolling_scenic_riser_wagon remains completely stationary on Center-Stage spike marks across frames 362-576 (<=5 mm drift)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['rolling_scenic_riser_wagon'] over [362,576] = 0.0 mm (worst: rolling_scenic_riser_wagon) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_shot5_fly_bar_trim_and_symmetric_curtain_part_displacements_code",
+          "dimension": "D4",
+          "rubric_id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+          "item": "[D4] Opening-cue fly-bar upward trim to ~2.95-3.10 m & symmetric proscenium curtain part (frames 456-576): main_proscenium_curtain_left and main_proscenium_curtain_right part outward (>=2.5 m each) as descending_fly_bar_batten trims upward and rising_counterweight_arbor descends (>=0.85 m each)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [456,576]: main_proscenium_curtain_left:path=2.66m/net=2.66m(req>=2.5m), main_proscenium_curtain_right:path=2.66m/net=2.66m(req>=2.5m), descending_fly_bar_batten:path=1.38m/net=1.38m(req>=0.8m), rising_counterweight_arbor:path=1.38m/net=1.38m(req>=0.8m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_prop_relay_opposite_phase_flybar_duck_and_wagon_lock_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+          "item": "[D4] Shots 1-3 causal chain (frames 1-360): rack lift & corridor dodge past rolling_wardrobe_rack -> clean p01->p02 wing handoff & p01 peel-back -> p03 stepping pin-rail haul with strict opposite-phase batten lowering vs arbor rising & p02 crouch-duck -> curved dual-crew wagon dock & pre-360 floor lock (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..360] The primary causal event chain across shots 1-3 functions coherently: prop pickup, wardrobe dodge, staff handoff, flybar ducking, and dual-crewed wagon positioning all occur in sequence, showing only minor local subtleties in rigging and locking mechanics. | Observed Defects: Frame 132..164: Slight gap/slipping contact during the lantern staff exchange between p01 and p02 before p01 retreats.; Frame 197..229: The vertical displacement of the counterweight arbor relative to the flybar lowering lacks sharp mechanical registration.; Frame 327..360: Floor-lock lever engagement on the scenic wagon prior to halting is visually subtle.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 132..164: Slight gap/slipping contact during the lantern staff exchange between p01 and p02 before p01 retreats.",
+            "Frame 197..229: The vertical displacement of the counterweight arbor relative to the flybar lowering lacks sharp mechanical registration.",
+            "Frame 327..360: Floor-lock lever engagement on the scenic wagon prior to halting is visually subtle."
+          ]
+        },
+        {
+          "id": "CP_D4_stage_delivery_riser_climb_wing_clearout_and_curtain_reveal_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+          "item": "[D4] Shots 4-5 causal finale (frames 361-576): clear-front p02->p05 prop delivery -> p02/p04/p07/p08 full offstage wing clearance behind wing_masking_legs -> p05 +0.40 m two-step climb onto locked riser -> fly-bar trim up to ~2.95-3.10 m & symmetric >=2.5 m curtain reveal (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 361..576] The sequence completes all major causal actions: the lantern is handed over, the crew clears offstage, the lead climbs the riser, and the curtains open symmetrically to reveal the solo performer with raised lighting batten. | Observed Defects: Frame 381..420: Slight sliding of character feet and abrupt handoff transition without clear dual-grip contact phase.; Frame 439..459: Step climb shows slight foot clipping into riser geometry rather than clean collision contact.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 381..420: Slight sliding of character feet and abrupt handoff transition without clear dual-grip contact phase.",
+            "Frame 439..459: Step climb shows slight foot clipping into riser geometry rather than clean collision contact."
+          ]
+        },
+        {
+          "id": "CP_D5_shot1_corridor_steadicam_lead_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_theater_cinematography_and_south_180_hemisphere",
+          "item": "[D5] Shot 1 (frames 1-120) backstage corridor Steadicam lead/back-tracking camera executes >=2.8 m 3D travel while keeping p01_prop_runner and hero_lantern_staff framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_1_corridor_steadicam_lead [1,120] cam=shot_1_corridor_steadicam_lead: framing_rate=100.00%, cam_travel=4.85m (req>=2.80m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot2_wing_handoff_and_flybar_duck_track_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_theater_cinematography_and_south_180_hemisphere",
+          "item": "[D5] Shot 2 (frames 121-240) Stage-Left wing-gallery lateral tracking camera executes >=1.8 m 3D travel while keeping p02_wing_stagehand and hero_lantern_staff framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_wing_handoff_and_flybar_duck_track [121,240] cam=shot_2_wing_handoff_and_flybar_duck_track: framing_rate=100.00%, cam_travel=2.53m (req>=1.80m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot3_stage_diagonal_wagon_crane_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_theater_cinematography_and_south_180_hemisphere",
+          "item": "[D5] Shot 3 (frames 241-360) elevated stage-diagonal crane/dolly executes >=2.4 m 3D travel while keeping rolling_scenic_riser_wagon, p04_wagon_lead, p02_wing_stagehand, and p05_lead_performer framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_3_stage_diagonal_wagon_crane [241,360] cam=shot_3_stage_diagonal_wagon_crane: framing_rate=100.00%, cam_travel=2.69m (req>=2.40m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot4_riser_handoff_and_climb_arc_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_theater_cinematography_and_south_180_hemisphere",
+          "item": "[D5] Shot 4 (frames 361-468) medium-close riser orbital arc executes >=2.6 m 3D arc travel while keeping rolling_scenic_riser_wagon, p05_lead_performer, and hero_lantern_staff framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_4_riser_handoff_and_climb_arc [361,468] cam=shot_4_riser_handoff_and_climb_arc: framing_rate=100.00%, cam_travel=3.14m (req>=2.60m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot5_proscenium_curtain_reveal_master_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_theater_cinematography_and_south_180_hemisphere",
+          "item": "[D5] Shot 5 (frames 469-576) auditorium house-center proscenium pullback master crane executes >=3.0 m 3D pullback travel while framing p05_lead_performer, hero_lantern_staff, and rolling_scenic_riser_wagon",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_5_proscenium_curtain_reveal_master [469,576] cam=shot_5_proscenium_curtain_reveal_master: framing_rate=100.00%, cam_travel=3.26m (req>=3.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_five_shot_theater_cinematography_and_180_axis_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_theater_cinematography_and_south_180_hemisphere",
+          "item": "[D5] Five-shot directorial grammar (@1-120 corridor Steadicam -> @121-240 lateral wing-gallery track -> @241-360 elevated stage-diagonal crane -> @361-468 riser orbital arc -> @469-576 auditorium proscenium pullback), unobstructed sightlines north of closed curtains in Shots 2-4, and strict 180-deg South hemisphere continuity (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The sequence executes the five-shot structure with solid cut timing, smooth trajectories, and maintained 180-degree axis continuity, showing only slight edge crowding in the second shot. | Observed Defects: Frame 158..210: Minor sightline clutter where vertical wing leg geometry and equipment encroach slightly near the left edge of frame during the tracking movement.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 158..210: Minor sightline clutter where vertical wing leg geometry and equipment encroach slightly near the left edge of frame during the tracking movement."
+          ]
+        },
+        {
+          "id": "CP_D6_p01_corridor_jog_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_active_walker_anti_skating_crouch_duck_and_speed_contrast_kinematics",
+          "item": "[D6] Active corridor jog anti-skating (frames 16-136, stride 1): p01_prop_runner exhibits grounded planted-foot stance on coplanar corridor_and_wing_floor_slab (p75 horizontal slip speed <=0.11 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [16,136] = 1.881 m/s (120 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_p06_wardrobe_push_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_active_walker_anti_skating_crouch_duck_and_speed_contrast_kinematics",
+          "item": "[D6] Active wardrobe-push walk anti-skating (frames 1-176, stride 1): p06_costume_pusher exhibits grounded footsteps on coplanar corridor_and_wing_floor_slab (p75 horizontal slip speed <=0.10 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [1,176] = 0.810 m/s (175 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_p02_wing_to_stage_relay_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_active_walker_anti_skating_crouch_duck_and_speed_contrast_kinematics",
+          "item": "[D6] Active continuous wing-to-stage relay & duck walk anti-skating (frames 156-336, stride 1): p02_wing_stagehand exhibits grounded footsteps against coplanar main_stage_deck_slab (p75 horizontal slip speed <=0.10 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [156,336] = 0.810 m/s (180 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_p04_wagon_lead_push_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_active_walker_anti_skating_crouch_duck_and_speed_contrast_kinematics",
+          "item": "[D6] Active wagon-lead steering walk anti-skating (frames 180-340, stride 1): p04_wagon_lead exhibits grounded pushing strides on coplanar main_stage_deck_slab (p75 horizontal slip speed <=0.10 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [180,340] = 0.810 m/s (160 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_p07_wagon_tail_push_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_active_walker_anti_skating_crouch_duck_and_speed_contrast_kinematics",
+          "item": "[D6] Active wagon-tail pushing walk anti-skating (frames 180-340, stride 1): p07_wagon_tail exhibits grounded pushing strides on coplanar main_stage_deck_slab (p75 horizontal slip speed <=0.10 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [180,340] = 0.810 m/s (160 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_active_walker_anti_skating_crouch_duck_and_speed_contrast_kinematics",
+          "item": "[D6] Biomechanical & mechanical motion quality: speed hierarchy (~2.0 m/s runner jog vs ~1.4 m/s wing clear-out vs ~0.75 m/s heavy wagon push), knee/hip flexion during >=0.30 m fly-bar crouch-duck, p03 backward-stepping rope haul, p05 step-by-step +0.40 m riser climb, and smooth mechanism easing (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] Biomechanical articulation shows appropriate speed contrast, grounded steps, and functional crouching/stepping actions, with minor keyframe stiffness. | Observed Defects: Frame 50..120: Minor foot sliding and slight linear stiffness during p01's jog cycle.; Frame 190..230: Crouch-duck motion exhibits somewhat robotic keyframing with limited torso anticipation.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 50..120: Minor foot sliding and slight linear stiffness during p01's jog cycle.",
+            "Frame 190..230: Crouch-duck motion exhibits somewhat robotic keyframing with limited torso anticipation."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 81.74 / 100."
+    }
+  ]
 }

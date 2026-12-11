@@ -1130,6 +1130,478 @@
       "title": "全员五角色与机构生物力学自然度：P01 受惊急仰踉跄闪避、抹脸与屈膝拾帽，P02 猫腰潜行、踩管、摆臂冲刺与树后探头，P03 前轮等距滚动推车，P04 减速站定旋阀，P05 剪枝侧闪及软管连续弹性形变（0–4 五档锚定）"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "192.5 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280 × 720 · 24 fps · 576 frames (24.0 s)）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280 × 720 · 24 fps · 576 frames (24.0 s))",
+          "path": "media/4d_132_gen_img/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 81.01,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.9167,
+          "score": 12.83,
+          "max_score": 14.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.8333,
+          "score": 11.67,
+          "max_score": 14.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.963,
+          "score": 23.11,
+          "max_score": 24.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.85,
+          "score": 20.4,
+          "max_score": 24.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.9583,
+          "score": 11.5,
+          "max_score": 12.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.125,
+          "score": 1.5,
+          "max_score": 12.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_21_backyard_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_multipart_blockout_granularity_and_garden_topology",
+          "item": "[D1] All 21 required backyard entities (5 actors p01-p05, detachable sun hat, hedge shears, deformable hose, nozzle, water jet, standpipe pillar, tap valve, rotatable cross handle, wheelbarrow, seedling tray, raised flowerbed, bloom clusters, shade tree, rear hedge, stepping stones, and flat-top ground slab) present as decoupled MESH assemblies",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 21/21 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_static_garden_landmarks_world_lock",
+          "dimension": "D1",
+          "rubric_id": "R1_multipart_blockout_granularity_and_garden_topology",
+          "item": "[D1] Static 3D garden landmarks (garden_lawn_and_path_slab, stepping_stones, raised_stone_flowerbed, shade_tree_trunk, standpipe_tap_pillar, standpipe_tap_valve, rear_garden_hedge) remain world-locked with zero drift across all 5 camera cuts",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['garden_lawn_and_path_slab', 'stepping_stones', 'raised_stone_flowerbed', 'shade_tree_trunk', 'standpipe_tap_pillar', 'standpipe_tap_valve', 'rear_garden_hedge'] over [1,576] = 0.0 mm (worst: rear_garden_hedge) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_articulated_multipart_granularity_and_garden_enclosure_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_multipart_blockout_granularity_and_garden_topology",
+          "item": "[D1] Five articulated block-figure actors, multi-part garden mechanisms (deformable hose, brass nozzle, untextured cyan water jet, tap valve & cross handle, hollow wheelbarrow with seedling tray, hedge shears), and enclosed 3D garden match inputs/granularity_reference.png (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The 3D environment, character volumetric blockouts, and primary props match the requested untextured solid-shading style with only minor geometric simplifications. | Observed Defects: Frame 1..576: Minor geometrical simplifications on secondary props and background assets relative to the full target blockout granularity.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..576: Minor geometrical simplifications on secondary props and background assets relative to the full target blockout granularity."
+          ]
+        },
+        {
+          "id": "CP_D2_p04_tap_helper_off_camera_frame1_code",
+          "dimension": "D2",
+          "rubric_id": "R2_five_reference_grounding_and_instruction_alignment",
+          "item": "[D2] Frame 1 off-camera entry discipline: p04_tap_helper starts strictly outside Shot 1 camera frustum on Frame 1 before entering briskly in Phase 4",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "In-frustum vertex fraction of off-camera entities ['p04_tap_helper'] at frame 1 = 0.0000 (0.0000 = strictly off-camera) -> norm=1.00"
+        },
+        {
+          "id": "CP_D2_five_reference_identity_palette_and_compass_staging_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_five_reference_grounding_and_instruction_alignment",
+          "item": "[D2] Semantic identity, relative scale, multi-part color palette, and Fixed Garden Compass layout faithfully ground all 5 design references (S1_garden_path.png, C1_gardener.png, C2_boy.png, P1_hose_and_nozzle.png, X1_tap.png) (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 12..540] The spatial staging accurately aligns with the reference compass, character designs, and continuous hose connection, showing only minor discrepancies in extraneous background elements. | Observed Defects: Frame 12..540: Additional extraneous background characters and props are present along the hedge that are not part of the source reference staging.; Frame 12..96: Minor color desaturation and simplified geometry on the tap pillar compared to inputs/S1_garden_path.png and inputs/X1_tap.png.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 12..540: Additional extraneous background characters and props are present along the hedge that are not part of the source reference staging.",
+            "Frame 12..96: Minor color desaturation and simplified geometry on the tap pillar compared to inputs/S1_garden_path.png and inputs/X1_tap.png."
+          ]
+        },
+        {
+          "id": "CP_D2_five_phase_instruction_completeness_and_persistent_aftermath_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_five_reference_grounding_and_instruction_alignment",
+          "item": "[D2] Complete 5-phase narrative execution across all 5 active actors and persistent Phase 5 world-state resolution (hat pickup, boy peeking from behind shade tree, unkinked hose, shut-off tap, parked wheelbarrow, wet marks) (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 38..538] Most 5-phase prompt beats and persistent aftermath elements are present across the actors, with minor omissions in persistent wet decals and slightly simplified tap interaction. | Observed Defects: Frame 276..318: Hat falls cleanly, but persistent wet surface marks on the path/character are lacking after the splash.; Frame 396..528: Hose and tap interaction in Phase 4-5 shows simplified contact alignment during shutoff.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 276..318: Hat falls cleanly, but persistent wet surface marks on the path/character are lacking after the splash.",
+            "Frame 396..528: Hose and tap interaction in Phase 4-5 shows simplified contact alignment during shutoff."
+          ]
+        },
+        {
+          "id": "CP_D3_hose_coupled_to_tap_and_nozzle_full_timeline",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] Continuous mechanical coupling at both ends of garden_hose_line to standpipe_tap_valve and hose_spray_nozzle across all 576 frames (p90 gap <= 25mm, zero detachment)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p90 surface gap(standpipe_tap_valve+hose_spray_nozzle <-> garden_hose_line) over frames [1,576] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p01_gardener_nozzle_hand_grip_full_timeline",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] p01_gardener maintains continuous hand grip on hose_spray_nozzle across watering, inward inspection, recoil whip, and aftermath (p90 gap <= 28mm over Frames 1-576)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p90 surface gap(p01_gardener <-> hose_spray_nozzle) over frames [1,576] = 0.0 mm (min=0.0mm, max=374.8mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p02_sustained_hose_kink_clamp_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] p02_prankster_boy physically clamps garden_hose_line firmly against garden_lawn_and_path_slab (both <= 35mm gap) for >= 75 frames during hose_kink_clamp_and_cutoff",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=35mm) for (p02_prankster_boy+garden_lawn_and_path_slab <-> garden_hose_line) over [125,257]: held=117 frames (longest_streak=117f, min_gap=12.9mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_hat_grounded_on_lawn_after_recoil",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] Dislodged gardener_sun_hat rests flush on garden_lawn_and_path_slab across Shots 3-5 prior to pickup (<= 25mm gap sustained >= 140 frames over Frames 305-470)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=25mm) for (gardener_sun_hat <-> garden_lawn_and_path_slab) over [305,470]: held=164 frames (longest_streak=162f, min_gap=1.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p01_hat_pickup_contact_phase5",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] p01_gardener physically grasps and holds/wears recovered gardener_sun_hat during hat_pickup_and_aftermath (<= 35mm contact sustained >= 50 frames)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=35mm) for (p01_gardener <-> gardener_sun_hat) over [480,576]: held=84 frames (longest_streak=84f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p04_hand_tap_cross_handle_shutoff_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] p04_tap_helper maintains direct hand contact on tap_cross_handle while tap_cross_handle stays seated atop standpipe_tap_valve during tap_valve_clockwise_shutoff (<= 38mm held >= 18 frames)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p04_tap_helper+standpipe_tap_valve <-> tap_cross_handle) over [419,453]: held=35 frames (longest_streak=35f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_wheelbarrow_grounded_push_and_seedling_tray_seating",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] garden_wheelbarrow rolls/parks grounded on garden_lawn_and_path_slab while retaining potted_seedling_tray seated inside its hollow tray across all 576 frames (p90 gap <= 25mm)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p90 surface gap(potted_seedling_tray+garden_lawn_and_path_slab <-> garden_wheelbarrow) over frames [1,576] = 3.0 mm (min=3.0mm, max=3.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p03_wheelbarrow_handle_push_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] p03_yard_assistant maintains closed-hand handle contact on garden_wheelbarrow throughout the rear-lawn pushing run (<= 38mm sustained >= 180 frames over Frames 1-235)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p03_yard_assistant <-> garden_wheelbarrow) over [1,235]: held=236 frames (longest_streak=236f, min_gap=11.3mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p05_hedge_shears_grip_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] p05_hedge_gardener maintains continuous hand grip on hedge_shears_tool across trimming, spray dodge, and aftermath (<= 35mm sustained >= 480 frames over Frames 1-576)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=35mm) for (p05_hedge_gardener <-> hedge_shears_tool) over [1,576]: held=576 frames (longest_streak=576f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_critical_rigid_obstacle_non_penetration_code",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] Zero volumetric mesh interpenetration across 8 rigid non-contact actor-obstacle and actor-actor pairs (flowerbed curbing, shade tree trunk, standpipe pillar, wheelbarrow, and actors) over all 576 frames (2.5mm inset BVH check)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 8 pair(s) over [1,576] = 0.0000 (worst: p05_hedge_gardener<->shade_tree_trunk @ frame 575) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_ground_support_anti_sinking_non_penetration_code",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] Ground-support anti-sinking check across all 5 actors, garden_wheelbarrow, gardener_sun_hat, and standpipe_tap_pillar over Frames 1-576 (8.0mm inset BVH check)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.806,
+          "passed": true,
+          "evidence": "Peak normal-inset (8.0mm) BVH triangle-overlap fraction across 8 pair(s) over [1,576] = 0.0195 (worst: p01_gardener<->garden_lawn_and_path_slab @ frame 509) -> norm=0.81"
+        },
+        {
+          "id": "CP_D3_hose_compression_grounding_and_prop_seating_vlm",
+          "dimension": "D3",
+          "rubric_id": "R3_hose_couplings_kink_clamp_hat_lifecycle_and_split_non_penetration",
+          "item": "[D3] Visual contact closure: 180-deg folded hose clamp under p02's hands & blue sneaker without ground sinking, flush foot/wheelbarrow grounding, seated hose couplings, and clean hat pickup contact (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 72..504] Core contact and grounding interactions are largely preserved across props and characters, with minor contact penetration and slight hovering during the hose step sequence. | Observed Defects: Frame 152..224: The prankster's foot hovers slightly above the hose rather than producing a clean physical compression flush to the path.; Frame 262..312: Minor mesh interpenetration occurs between the hose segments and the gardener's foot as he stumbles.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 152..224: The prankster's foot hovers slightly above the hose rather than producing a clean physical compression flush to the path.",
+            "Frame 262..312: Minor mesh interpenetration occurs between the hose segments and the gardener's foot as he stumbles."
+          ]
+        },
+        {
+          "id": "CP_D4_phase1_to_3_sneak_wheelbarrow_and_hedge_dodge_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_hydrostatic_delay_surge_recoil_and_tap_shutoff_causality",
+          "item": "[D4] Phases 1-3 3D trajectories: p02 sneaks >= 3.0m from tree to mid-hose, p03 wheels garden_wheelbarrow + potted_seedling_tray >= 4.8m along rear lawn aisle, and p05 + hedge_shears_tool sidestep >= 1.4m from spray",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,348]: p02_prankster_boy:path=7.24m/net=5.88m(req>=3.0m), p03_yard_assistant:path=6.27m/net=6.13m(req>=4.8m), garden_wheelbarrow:path=6.58m/net=6.13m(req>=4.8m), potted_seedling_tray:path=6.57m/net=6.13m(req>=4.8m), p05_hedge_gardener:path=2.01m/net=1.59m(req>=1.4m), hedge_shears_tool:path=3.54m/net=1.80m(req>=1.5m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_shot3_gardener_startle_recoil_nozzle_whip_and_hat_drop_code",
+          "dimension": "D4",
+          "rubric_id": "R4_hydrostatic_delay_surge_recoil_and_tap_shutoff_causality",
+          "item": "[D4] Phase 3 surge-splash impulse trajectories during kink_release_surge_and_face_recoil: p01_gardener recoils >= 1.15m backward/laterally, gardener_sun_hat tumbles >= 1.80m onto lawn, and hose_spray_nozzle whips >= 1.50m",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [258,320]: p01_gardener:path=2.35m/net=2.27m(req>=1.1m), gardener_sun_hat:path=3.68m/net=2.61m(req>=1.8m), hose_spray_nozzle:path=3.04m/net=2.61m(req>=1.5m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_phase4_to_5_getaway_tap_shutoff_and_hat_recovery_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_hydrostatic_delay_surge_recoil_and_tap_shutoff_causality",
+          "item": "[D4] Phases 4-5 3D trajectories: p02 sprints >= 7.2m around behind shade_tree_trunk, p04 jogs >= 5.0m to standpipe_tap_pillar, p03 parks garden_wheelbarrow >= 1.4m clear of spray, and gardener_sun_hat rises >= 1.2m on pickup",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [349,576]: p02_prankster_boy:path=9.31m/net=5.93m(req>=7.2m), p04_tap_helper:path=5.73m/net=5.28m(req>=5.0m), p03_yard_assistant:path=4.04m/net=2.44m(req>=1.4m), garden_wheelbarrow:path=1.74m/net=1.66m(req>=1.4m), gardener_sun_hat:path=2.26m/net=1.17m(req>=1.2m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_hydrostatic_kink_delay_cutoff_and_surge_recoil_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_hydrostatic_delay_surge_recoil_and_tap_shutoff_causality",
+          "item": "[D4] Phases 1-3 hydrostatic cause-and-effect chain: 180-deg kink fold -> ~0.35-0.50s delayed trickle-to-zero cutoff -> dry face-aimed inspection -> kink release -> ~0.50-0.60s delayed face-splash deflection, >= 1.1m recoil, gravity hat drop, and spray whip (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 105..358] The primary cause-and-effect sequence occurs (clamping hose, inspecting nozzle, eruption upon release, stumble and hat loss), but physical mechanics such as proper hose deformation, fluid deflection, and delay dynamics are noticeably simplified. | Observed Defects: Frame 136..179: Boy kneels and touches the hose, but there is no clear 180-degree kink loop formed; the water stops almost abruptly without a natural hydrostatic trickle delay.; Frame 284..306: The water spray erupts and clips through the gardener's model without realistic surface deflection or wet-map accumulation, and the hat falls with slightly mechanical linear motion.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 136..179: Boy kneels and touches the hose, but there is no clear 180-degree kink loop formed; the water stops almost abruptly without a natural hydrostatic trickle delay.",
+            "Frame 284..306: The water spray erupts and clips through the gardener's model without realistic surface deflection or wet-map accumulation, and the hat falls with slightly mechanical linear motion."
+          ]
+        },
+        {
+          "id": "CP_D4_tap_clockwise_shutoff_getaway_and_persistent_state_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_hydrostatic_delay_surge_recoil_and_tap_shutoff_causality",
+          "item": "[D4] Phases 4-5 multi-actor shutoff & persistent world causality: p04 clockwise tap_cross_handle rotation -> delayed nozzle flow decay to zero, p03 spray-clear wheelbarrow park, p02 curved tree getaway & peek-out, and p01 hat pickup (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 341..576] The primary causal events occur correctly in sequence: the helper reaches the tap to shut off the water, the spray stops, the boy moves behind the tree, and the gardener retrieves the hat. Minor animation stiffness and contact simplifications are present. | Observed Defects: Frame 425..450: The tap handle interaction lacks precise physical contact wrapping, showing slightly simplified hand alignment during rotation.; Frame 475..526: The gardener stooping motion exhibits mechanical keyframe interpolation and simplified contact when picking up the hat.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 425..450: The tap handle interaction lacks precise physical contact wrapping, showing slightly simplified hand alignment during rotation.",
+            "Frame 475..526: The gardener stooping motion exhibits mechanical keyframe interpolation and simplified contact when picking up the hat."
+          ]
+        },
+        {
+          "id": "CP_D5_shot1_garden_establishing_track_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 1 (Frames 1-120) medium-wide establishing tracking camera executes >= 1.6m 3D travel while keeping p01_gardener, hose_spray_nozzle, p02_prankster_boy, and standpipe_tap_pillar framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_1_garden_establishing_track [1,120] cam=shot_1_garden_establishing_track: framing_rate=100.00%, cam_travel=1.90m (req>=1.60m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot2_low_split_depth_kink_and_cutoff_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 2 (Frames 121-252) low two-depth oblique push-in executes >= 0.9m 3D travel while keeping both p02_prankster_boy and p01_gardener + hose_spray_nozzle framed simultaneously",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_low_split_depth_kink_and_cutoff [121,252] cam=shot_2_low_split_depth_kink_and_cutoff: framing_rate=100.00%, cam_travel=1.11m (req>=0.90m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot3_hose_surge_whip_pan_and_recoil_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 3 (Frames 253-348) high-speed lateral hose-line whip-pan / tracking dolly executes >= 2.5m 3D lateral travel arriving cleanly onto p01_gardener and hose_spray_nozzle for the surge splash and full recoil",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_3_hose_surge_whip_pan_and_recoil [253,348] cam=shot_3_hose_surge_whip_pan_and_recoil: framing_rate=84.38%, cam_travel=5.48m (req>=2.50m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot4_getaway_chase_and_tap_shutoff_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 4 (Frames 349-456) medium-wide cross-action tracking camera executes >= 1.8m 3D travel framing p01_gardener, p02_prankster_boy, p04_tap_helper, standpipe_tap_pillar, and tap_cross_handle",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_4_getaway_chase_and_tap_shutoff [349,456] cam=shot_4_getaway_chase_and_tap_shutoff: framing_rate=93.33%, cam_travel=2.19m (req>=1.80m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot5_elevated_backyard_aftermath_pullback_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 5 (Frames 457-576) elevated master crane pullback executes >= 2.0m 3D travel framing all 5 actors (p01-p05), gardener_sun_hat, garden_wheelbarrow, and standpipe_tap_pillar",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_5_elevated_backyard_aftermath_pullback [457,576] cam=shot_5_elevated_backyard_aftermath_pullback: framing_rate=100.00%, cam_travel=2.31m (req>=2.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_five_shot_cinematography_whip_pan_and_180_hemisphere_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Five-shot visual storytelling (establishing track @1-120 -> low two-depth kink/inspection @121-252 -> unbroken lateral hose whip-pan into face splash @253-348 -> cross-action chase & tap shutoff @349-456 -> elevated crane pullback @457-576) and strict Garden-South 180-deg hemisphere consistency (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 93..497] The 5-shot sequence preserves the 180-degree spatial axis consistently across all cuts, maintaining the flowerbed on screen-left and the standpipe on screen-right. The whip-pan connects the hose release to the splash without breaking continuity, though minor framing tightness and camera instability are observed. | Observed Defects: Frame 140..243: Shot 2 framing cuts slightly tight on the gardener's upper torso and head/hat during the low-angle perspective.; Frame 253..312: Shot 3 whip-pan along the hose line toward the gardener's face exhibits minor tracking and framing instability during the water surge.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 140..243: Shot 2 framing cuts slightly tight on the gardener's upper torso and head/hat during the low-angle perspective.",
+            "Frame 253..312: Shot 3 whip-pan along the hose line toward the gardener's face exhibits minor tracking and framing instability during the water surge."
+          ]
+        },
+        {
+          "id": "CP_D6_p03_wheelbarrow_walk_anti_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
+          "item": "[D6] Active-walk planted-foot anti-skating for p03_yard_assistant on flat Z=0 garden_lawn_and_path_slab during wheelbarrow push window Frames 1-235 (p75 slip speed <= 0.08 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [1,235] = 1.080 m/s (234 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_p02_getaway_sprint_anti_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
+          "item": "[D6] Active-sprint planted-foot anti-skating for p02_prankster_boy on flat Z=0 garden_lawn_and_path_slab during curved getaway sprint Frames 349-442 (p75 slip speed <= 0.09 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [349,442] = 5.417 m/s (93 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_p04_tap_approach_jog_anti_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
+          "item": "[D6] Active-jog planted-foot anti-skating for p04_tap_helper on flat Z=0 garden_lawn_and_path_slab during tap-shutoff approach Frames 349-418 (p75 slip speed <= 0.09 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [349,418] = 5.587 m/s (69 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
+          "item": "[D6] Full-cast biomechanical & mechanical motion naturalness: p01 startle recoil, stumble-dodge, face-wipe & knee-flexed hat stoop; p02 crouched sneak, kink stomp, arm-pumping sprint & tree peek; p03 distance-matched rolling wheelbarrow push; p04 jogging decel & rotary valve turn; p05 shear clipping & dodge; and elastic hose deformation (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 16..560] While all key narrative actions are performed across the characters, noticeable linear interpolation, foot sliding, and mechanical upper-body stiffness persist throughout major movements. | Observed Defects: Frame 120..216: Prankster boy exhibits stiff sliding locomotion and mechanical knee flexion during the hose stomp.; Frame 264..360: Gardener's backward recoil exhibits linear root translation with sliding footwork and limited natural weight transfer.; Frame 456..552: Hat retrieval and valve shutoff show noticeable joint stiffness and simplified keyframe easing.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 120..216: Prankster boy exhibits stiff sliding locomotion and mechanical knee flexion during the hose stomp.",
+            "Frame 264..360: Gardener's backward recoil exhibits linear root translation with sliding footwork and limited natural weight transfer.",
+            "Frame 456..552: Hat retrieval and valve shutoff show noticeable joint stiffness and simplified keyframe easing."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 81.01 / 100."
+    }
+  ]
 }

@@ -1176,6 +1176,475 @@
       "title": "全员七角色生物力学与机械运动自然度：前倾上坡蹬地与 ~1.2->0.75 m/s 平顺减速及车轮真实自转、屈膝楔止轮块与四人重物上举承重转移、悬臂吊阻尼升降回转及全员双足自然步态（0–4 五档锚定）"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "103.0 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280 × 720 · 24 fps · 576 frames (24.0 s)）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280 × 720 · 24 fps · 576 frames (24.0 s))",
+          "path": "media/4d_116_gen_txt/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 83.0,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.9167,
+          "score": 12.83,
+          "max_score": 14.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.75,
+          "score": 7.5,
+          "max_score": 10.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 1.0,
+          "score": 26.0,
+          "max_score": 26.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.9688,
+          "score": 23.25,
+          "max_score": 24.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.9583,
+          "score": 13.42,
+          "max_score": 14.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.0,
+          "score": 0.0,
+          "max_score": 12.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_22_workshop_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_three_tier_workshop_architecture_and_blockout_granularity",
+          "item": "[D1] All 22 required workshop entities (7 articulated crew p01-p07, wheeled_flatbed_cart, primary & secondary crates, safety_wheel_chock, pivoting_jib_crane_arm, hoist_hook_block, manual_pallet_jack, 3 horizontal slabs, inclined ramp, guardrail, loading gate, bench, and enclosure) present and decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 22/22 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_static_workshop_slabs_ramp_and_fixtures_world_lock",
+          "dimension": "D1",
+          "rubric_id": "R1_three_tier_workshop_architecture_and_blockout_granularity",
+          "item": "[D1] Static three-tier workshop structures (lower_ground_floor_slab, inclined_workshop_ramp, mid_level_landing, upper_mezzanine_deck_slab, mezzanine_guardrail, mezzanine_inspection_bench, workshop_enclosure_and_racks) remain world-locked (<= 2mm drift) across frames 1-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['lower_ground_floor_slab', 'inclined_workshop_ramp', 'mid_level_landing', 'upper_mezzanine_deck_slab', 'mezzanine_guardrail', 'mezzanine_inspection_bench', 'workshop_enclosure_and_racks'] over [1,576] = 0.0 mm (worst: workshop_enclosure_and_racks) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_three_tier_workshop_and_articulated_multipart_blockout_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_three_tier_workshop_architecture_and_blockout_granularity",
+          "item": "[D1] Enclosed three-elevation industrial workshop (0.00m lower bay, ~1.00m inclined ramp & landing, ~2.00m mezzanine with open tubular guardrail, hinged loading gate, jib crane, and bench), carts/crates/chock, and 7 visor-head articulated block-figure crew match granularity_reference.png (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The three-tier workshop, props, and characters match the required low-poly white-model reference style and structural topology, exhibiting only minor surface intersections during hand-object interactions. | Observed Defects: Frame 320..448: Minor geometric interpenetration occurs between character hands and crate surfaces during lifting and transfer.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 320..448: Minor geometric interpenetration occurs between character hands and crate surfaces during lifting and transfer."
+          ]
+        },
+        {
+          "id": "CP_D2_workshop_compass_and_initial_seven_worker_staging_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_workshop_compass_and_multi_tier_staging_alignment",
+          "item": "[D2] Opening Fixed 4-Way Workshop Compass alignment & 7-worker multi-tier staging: West-to-East ramp ascent on screen-left-to-right, P01/P02 hauling loaded cart on west apron, P06 yielding with pallet jack in south aisle, P07 patrolling with clipboard, and P03-P05 on north upper mezzanine with closed loading gate (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..180] Spatial layout, ramp orientation, worker staging, and cart propagation align well with core compass instructions, exhibiting only minor staging omissions. | Observed Defects: Frame 1..103: P07 clipboard is missing or indistinct during early signaling sequence.; Frame 129..180: Minor framing drift slightly obscures spatial clearance around foreground pallet jack lane.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..103: P07 clipboard is missing or indistinct during early signaling sequence.",
+            "Frame 129..180: Minor framing drift slightly obscures spatial clearance around foreground pallet jack lane."
+          ]
+        },
+        {
+          "id": "CP_D3_p01_p02_cart_haul_handle_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Sustained two-worker haul grip: both p01_cart_puller_lead and p02_cart_pusher_rear maintain <= 38mm hand contact with wheeled_flatbed_cart for >= 80 frames during ramp_cart_haul_and_grade_ascent",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p01_cart_puller_lead+p02_cart_pusher_rear <-> wheeled_flatbed_cart) over [1,169]: held=170 frames (longest_streak=170f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p02_wheel_chock_placement_hand_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Hands-on wheel-chock deployment: p02_cart_pusher_rear makes direct physical hand contact (<= 35mm min gap) with safety_wheel_chock during cart_halt_and_wheel_chock_lock (banning telekinetic chock snapping)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p02_cart_pusher_rear <-> safety_wheel_chock) over frames [193,243] = 0.0 mm (min=0.0mm, max=563.2mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_wheel_chock_wedged_on_landing_and_cart_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Persistent wheel-chock wedge contact: safety_wheel_chock stays simultaneously flush against wheeled_flatbed_cart and mid_level_landing (<= 28mm) for >= 260 frames across frames 242-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=28mm) for (wheeled_flatbed_cart+mid_level_landing <-> safety_wheel_chock) over [242,576]: held=336 frames (longest_streak=336f, min_gap=0.6mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p01_p02_dual_lift_primary_crate_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Two-worker overhead lift grip: both p01_cart_puller_lead and p02_cart_pusher_rear maintain simultaneous <= 38mm contact on primary_instrument_crate for >= 36 frames during over_guardrail_dual_crate_relay",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p01_cart_puller_lead+p02_cart_pusher_rear <-> primary_instrument_crate) over [271,348]: held=58 frames (longest_streak=58f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_four_worker_over_guardrail_shared_handoff_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Four-worker shared-support handoff closure: p01, p02, p03, and p04 all simultaneously contact primary_instrument_crate (<= 40mm) across mezzanine_guardrail at handoff (zero mid-air drop or telekinetic transfer)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p01_cart_puller_lead+p02_cart_pusher_rear+p03_mezzanine_receiver+p04_mezzanine_stacker <-> primary_instrument_crate) over frames [306,326] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p03_p04_mezzanine_crate_carry_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Synchronized two-worker mezzanine carry grip: both p03_mezzanine_receiver and p04_mezzanine_stacker maintain <= 38mm contact on primary_instrument_crate for >= 64 frames during mezzanine_bench_carry_and_placement",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p03_mezzanine_receiver+p04_mezzanine_stacker <-> primary_instrument_crate) over [348,473]: held=120 frames (longest_streak=120f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_primary_crate_seated_on_inspection_bench_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Delivered primary_instrument_crate rests physically supported on mezzanine_inspection_bench (<= 22mm mean gap) across finale frames 468-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(primary_instrument_crate <-> mezzanine_inspection_bench) over frames [468,576] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p02_hands_on_hoist_hook_rigging_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Hands-on jib-hook latching: p02_cart_pusher_rear makes direct rigging contact (<= 38mm min gap) with hoist_hook_block on mid_level_landing during jib_hook_latch_and_vertical_hoist",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p02_cart_pusher_rear <-> hoist_hook_block) over frames [351,504] = 0.0 mm (min=0.0mm, max=3767.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_hoist_hook_sustained_crate_coupling_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Continuous hook-to-crate hoist coupling: hoist_hook_block remains physically latched (<= 32mm) to secondary_parts_crate for >= 72 frames across vertical hoist and inward swing",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=32mm) for (hoist_hook_block <-> secondary_parts_crate) over [351,504]: held=150 frames (longest_streak=150f, min_gap=6.3mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_secondary_crate_landed_on_mezzanine_deck_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Hoisted secondary_parts_crate rests physically supported directly on flat upper_mezzanine_deck_slab eastern deck drop zone (<= 24mm mean gap) across finale frames 510-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(secondary_parts_crate <-> upper_mezzanine_deck_slab) over frames [510,576] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p06_pallet_jack_grasp_and_floor_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Lower-bay pallet-jack coupling: manual_pallet_jack maintains simultaneous <= 38mm contact with p06_pallet_jack_worker (tow handle grasp) and lower_ground_floor_slab (grounded wheels) for >= 240 frames over frames 1-380",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p06_pallet_jack_worker+lower_ground_floor_slab <-> manual_pallet_jack) over [1,380]: held=336 frames (longest_streak=336f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_critical_guardrail_aisle_and_crew_non_penetration_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Strict zero interpenetration across 14 critical non-contact pairs (crates vs mezzanine_guardrail & loading_gate, flatbed_cart vs manual_pallet_jack, and crew-to-crew clearance) over frames 1-576 (2.5mm normal-inset BVH, stride 2)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 14 pair(s) over [1,576] = 0.0000 (worst: manual_pallet_jack<->inclined_workshop_ramp @ frame 575) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_support_surfaces_and_cargo_seating_non_penetration_code",
+          "dimension": "D3",
+          "rubric_id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+          "item": "[D3] Clean load-bearing surface contact without deep sinking across 9 support pairs (cart on floor/ramp/landing, chock on landing, crates on cart/bench/mezzanine, pallet jack on floor) over frames 1-576 (8.0mm inset BVH)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (8.0mm) BVH triangle-overlap fraction across 9 pair(s) over [1,576] = 0.0048 (worst: primary_instrument_crate<->wheeled_flatbed_cart @ frame 271) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_ramp_cart_haul_and_cargo_ascent_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+          "item": "[D4] 3D ramp haul trajectories over frames 1-240: p01 (>= 7.0m), p02 (>= 7.0m), wheeled_flatbed_cart (>= 7.5m), primary_instrument_crate (>= 7.5m), secondary_parts_crate (>= 7.5m), and safety_wheel_chock (>= 7.5m) ascend onto mid_level_landing",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,240]: p01_cart_puller_lead:path=9.84m/net=7.34m(req>=7.0m), p02_cart_pusher_rear:path=9.52m/net=8.54m(req>=7.0m), wheeled_flatbed_cart:path=8.46m/net=8.36m(req>=7.5m), primary_instrument_crate:path=8.43m/net=8.38m(req>=7.5m), secondary_parts_crate:path=8.43m/net=8.38m(req>=7.5m), safety_wheel_chock:path=9.57m/net=8.28m(req>=7.5m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_chocked_cart_persistent_immobilization_lock_code",
+          "dimension": "D4",
+          "rubric_id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+          "item": "[D4] Persistent wheel-chock immobilization: once chocked on mid_level_landing, both wheeled_flatbed_cart and safety_wheel_chock stay rigidly stationary (<= 15mm drift) across frames 242-576 with zero rollback during crate unloading",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['wheeled_flatbed_cart', 'safety_wheel_chock'] over [242,576] = 0.0 mm (worst: safety_wheel_chock) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_over_guardrail_vertical_lift_and_bench_carry_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+          "item": "[D4] Over-guardrail vertical lift (>= +1.15m) and mezzanine bench carry (>= 2.8m) trajectories over frames 241-470: primary_instrument_crate (>= 4.3m path, >= 3.1m net) carried by p03 and p04 (>= 2.5m walk each) onto mezzanine_inspection_bench",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [241,470]: primary_instrument_crate:path=7.11m/net=5.92m(req>=4.3m), p03_mezzanine_receiver:path=3.80m/net=3.14m(req>=2.5m), p04_mezzanine_stacker:path=3.77m/net=3.12m(req>=2.5m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_jib_outreach_and_loading_gate_open_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+          "item": "[D4] Mezzanine hoist preparation trajectories over frames 1-360: mezzanine_loading_gate swings ~90 deg open (>= 0.25m), pivoting_jib_crane_arm swings outward over mid_level_landing (>= 0.35m), and hoist_hook_block swings out and lowers (>= 2.0m)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,360]: mezzanine_loading_gate:path=0.97m/net=0.87m(req>=0.2m), pivoting_jib_crane_arm:path=2.59m/net=2.42m(req>=0.3m), hoist_hook_block:path=4.79m/net=3.38m(req>=2.0m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_jib_vertical_hoist_and_inward_swing_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+          "item": "[D4] Loaded jib-hoist lift (delta Z >= +1.30m) and inward swing over frames 360-530: secondary_parts_crate (>= 2.6m), hoist_hook_block (>= 2.6m), pivoting_jib_crane_arm inward sweep (>= 0.35m), and p05_hoist_operator guiding step (>= 0.45m travel)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [360,530]: secondary_parts_crate:path=5.29m/net=2.97m(req>=2.6m), hoist_hook_block:path=5.33m/net=3.00m(req>=2.6m), pivoting_jib_crane_arm:path=2.59m/net=2.42m(req>=0.3m), p05_hoist_operator:path=2.08m/net=0.99m(req>=0.5m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_loading_gate_reclose_finale_code",
+          "dimension": "D4",
+          "rubric_id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+          "item": "[D4] Post-hoist safety closure over frames 465-576: p05_hoist_operator swings mezzanine_loading_gate ~90 deg back to its closed safety position (>= 0.25m travel, >= 0.20m net closure)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [465,576]: mezzanine_loading_gate:path=0.97m/net=0.87m(req>=0.2m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_lower_bay_pallet_jack_and_foreman_patrol_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+          "item": "[D4] Living lower-bay traffic trajectories over frames 1-490: p06_pallet_jack_worker (>= 5.5m) pulling manual_pallet_jack (>= 5.5m) after yielding right-of-way, plus p07_floor_foreman inspection patrol (>= 4.8m)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,490]: p06_pallet_jack_worker:path=11.24m/net=8.99m(req>=5.5m), manual_pallet_jack:path=9.64m/net=9.17m(req>=5.5m), p07_floor_foreman:path=7.46m/net=6.79m(req>=4.8m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_multi_tier_relay_jib_hoist_and_yield_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+          "item": "[D4] Complete 5-phase physical causality chain: pallet-jack right-of-way yield -> gravity-decelerated uphill cart haul (~1.2 to 0.75 m/s), pre-bumper stop & hands-on wheel-chock wedge -> 4-worker over-guardrail crate relay onto bench -> hands-on jib-hook latch, >=1.30m vertical hoist through opened loading gate, deck set-down & gate re-close (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The multi-agent workflow sequence is carried out in correct causal order across all phases, but minor mechanical keyframe transitions and slight contact discrepancies are visible during the chock placement and crate handoff. | Observed Defects: Frame 260..275: The wheel chock placement shows mechanical snapping into position with slight hand-contact offset.; Frame 310..325: The crate handoff over the guardrail exhibits slight interpenetration and robotic keyframe motion between the four workers.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 260..275: The wheel chock placement shows mechanical snapping into position with slight hand-contact offset.",
+            "Frame 310..325: The crate handoff over the guardrail exhibits slight interpenetration and robotic keyframe motion between the four workers."
+          ]
+        },
+        {
+          "id": "CP_D5_shot1_ground_bay_yield_track_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 1 (Frames 1-120) low ground-bay tracking camera moves >= 2.0m while keeping p01, p02, wheeled_flatbed_cart, and manual_pallet_jack cleanly framed inside the 16:9 frustum",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_1_ground_bay_yield_and_ramp_entry [1,120] cam=CAM 01 / Transit dolly: framing_rate=100.00%, cam_travel=2.59m (req>=2.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot2_ramp_ascent_crane_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 2 (Frames 121-240) lateral ascending ramp crane/dolly moves >= 2.4m while keeping p01, p02, wheeled_flatbed_cart, primary_instrument_crate, and safety_wheel_chock cleanly framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_ramp_ascent_and_chock_crane [121,240] cam=CAM 02 / Grade crane: framing_rate=100.00%, cam_travel=5.20m (req>=2.40m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot3_over_guardrail_relay_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 3 (Frames 241-360) tight diagonal two-tier vertical camera moves >= 1.1m while keeping p01, p02, p03, p04, and primary_instrument_crate cleanly framed across mezzanine_guardrail",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_3_over_guardrail_relay_framing [241,360] cam=CAM 03 / Rail transfer arc: framing_rate=100.00%, cam_travel=1.79m (req>=1.10m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot4_mezzanine_bench_and_hoist_arc_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 4 (Frames 361-468) mezzanine-level dynamic arc camera moves >= 2.0m while simultaneously framing p03, p04, primary_instrument_crate, p05, and hoisted secondary_parts_crate",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_4_mezzanine_bench_and_jib_hoist_arc [361,468] cam=CAM 04 / Upper delivery sweep: framing_rate=100.00%, cam_travel=3.12m (req>=2.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot5_three_level_master_pullback_code",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 5 (Frames 469-576) wide three-level master pullback crane moves >= 2.2m while framing all 7 workers (p01-p07) and both delivered crates across Lower Bay, Mid-Landing, and Upper Mezzanine",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_5_three_level_master_pullback [469,576] cam=CAM 05 / Hall master pullback: framing_rate=100.00%, cam_travel=2.61m (req>=2.20m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_five_shot_grammar_sightlines_and_180_axis_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Five-shot multi-camera cinematography (low ground-bay track -> @121 ascending ramp dolly/crane -> @241 tight two-tier guardrail relay -> @361 mezzanine dual-delivery arc -> @469 wide 3-level 7-worker master pullback), unobstructed sightlines, and strict Workshop-South 180-deg axis continuity (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The camera grammar successfully establishes the 5-shot structure, preserves the 180-degree axis throughout, and captures key interactions with only minor framing clutter and slight foreground occlusions. | Observed Defects: Frame 121..140: Shot transition to Shot 2 includes brief visual occlusion by a foreground figure head in the lower frustum.; Frame 361..380: Shot 4 high-angle arc framing partially masks the lower tier cart alignment behind the foreground rail.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 121..140: Shot transition to Shot 2 includes brief visual occlusion by a foreground figure head in the lower frustum.",
+            "Frame 361..380: Shot 4 high-angle arc framing partially masks the lower tier cart alignment behind the foreground rail."
+          ]
+        },
+        {
+          "id": "CP_D6_lower_bay_walkers_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_grade_resistance_heavy_lift_and_multi_actor_biomechanics",
+          "item": "[D6] Active-walk anti-skating on flat lower_ground_floor_slab: p06_pallet_jack_worker and p07_floor_foreman maintain planted footsteps (p75 horizontal slip speed <= 0.08 m/s) over frames 80-290",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [80,290] = 1.668 m/s (420 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_mezzanine_crate_carriers_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_grade_resistance_heavy_lift_and_multi_actor_biomechanics",
+          "item": "[D6] Active crate-carry anti-skating on flat upper_mezzanine_deck_slab: p03_mezzanine_receiver and p04_mezzanine_stacker maintain planted footsteps (p75 horizontal slip speed <= 0.08 m/s) over frames 350-432",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [350,432] = 1.766 m/s (164 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_grade_resistance_heavy_lift_and_multi_actor_biomechanics",
+          "item": "[D6] Full-crew biomechanical & mechanical motion naturalness: forward-leaning uphill cart haul with smooth ~1.2->0.75 m/s grade deceleration and rotating wheels, knee-flexed 4-worker overhead crate relay, damped pendulum-controlled jib hoist/swing, and natural bipedal gait across all 7 crew (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..576] Core sequence requirements are executed, but the motion trajectories and biomechanical articulation exhibit persistent mechanical keyframing, foot sliding, and limited weight dynamics. | Observed Defects: Frame 1..129: Workers moving the flatbed cart up the ramp exhibit visible foot skating and stiff keyframe sliding along the incline.; Frame 193..257: Placement of the chock shows rigid knee bending with minimal realistic hip and ankle articulation.; Frame 320..384: Dual overhead crate lift and handoff lack believable mass and weight transfer, showing stiff arm extension without bodily compression.; Frame 448..512: Crane slewing and hoist descent follow linear trajectories lacking inertial damping.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 1..129: Workers moving the flatbed cart up the ramp exhibit visible foot skating and stiff keyframe sliding along the incline.",
+            "Frame 193..257: Placement of the chock shows rigid knee bending with minimal realistic hip and ankle articulation.",
+            "Frame 320..384: Dual overhead crate lift and handoff lack believable mass and weight transfer, showing stiff arm extension without bodily compression.",
+            "Frame 448..512: Crane slewing and hoist descent follow linear trajectories lacking inertial damping."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 83.0 / 100."
+    }
+  ]
 }

@@ -1143,6 +1143,504 @@
       "title": "五连高难跑酷全身生物力学（爆发冲刺、双掌猩猩跳、滑索钟摆悬吊与制动下落、弧形倾斜蹬墙跑、地球重力 360° 团身侧空翻、斜向肩滚翻与微呼吸单膝跪姿）、P02 追击敏捷度、P03/P04 步态与货车四轮滚动自然度（0–4 五档锚定）"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "239.5 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1920 × 1080 · 24 fps · 504 frames (21.0 s)）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1920 × 1080 · 24 fps · 504 frames (21.0 s))",
+          "path": "media/4d_160_gen_img/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 81.84,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.9167,
+          "score": 12.83,
+          "max_score": 14.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.875,
+          "score": 10.5,
+          "max_score": 12.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.986,
+          "score": 23.66,
+          "max_score": 24.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.875,
+          "score": 21.88,
+          "max_score": 25.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.9,
+          "score": 10.8,
+          "max_score": 12.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.1667,
+          "score": 2.17,
+          "max_score": 13.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_21_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_fine_humanoid_object_solid_and_three_roof_geometry",
+          "item": "[D1] All 21 required entities (4 human actors, P01 hand pair, spotter baton, alley delivery van, 4 persistent rooftop mechanical systems, flank stair, 4 subdivided deck/alley slabs, and flush helipad H marking) are present and decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 21/21 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_three_roof_architecture_world_lock",
+          "dimension": "D1",
+          "rubric_id": "R1_fine_humanoid_object_solid_and_three_roof_geometry",
+          "item": "[D1] Static three-roof slabs, alley canyon slab, HVAC housing, zipline masts/cable, curved billboard, flank stair, and helipad H marking remain world-locked (<=2mm drift) across all 504 frames without per-shot landmark shifting",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['roof_a_deck_slab', 'roof_b_deck_slab', 'roof_c_helipad_deck_slab', 'alley_road_and_sidewalk_slab', 'hvac_unit_housing', 'zipline_cable_and_masts', 'curved_billboard_wall', 'roof_a_to_b_flank_stair', 'helipad_h_marking'] over [1,504] = 0.4 mm (worst: hvac_unit_housing) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_fine_humanoid_object_solid_and_stepped_roofs_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_fine_humanoid_object_solid_and_three_roof_geometry",
+          "item": "[D1] Fine Articulated Humanoid and Object-Level Solid Color geometry on all 4 humans, delivery van, 4 functional rooftop mechanisms, and stepped 6/4/2-story industrial roofscape match granularity_reference.png with zero diagram artifacts (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..504] The environment and characters generally capture the stepped industrial layout and solid white-model shading style, showing minor geometric simplifications on secondary props. | Observed Defects: Frame 57..113: HVAC interior fan rotor geometry is simplified and partially clipped.; Frame 392..448: Double yellow gate structure shows simplified tubular framing compared to reference target.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 57..113: HVAC interior fan rotor geometry is simplified and partially clipped.",
+            "Frame 392..448: Double yellow gate structure shows simplified tubular framing compared to reference target."
+          ]
+        },
+        {
+          "id": "CP_D2_off_camera_pursuit_and_alley_traffic_frame1",
+          "dimension": "D2",
+          "rubric_id": "R2_blueprint_role_decoupling_and_frame1_frustum_alignment",
+          "item": "[D2] Frame 1 frustum purity: p02_pursuit_traceur, alley_delivery_van, and p04_alley_sidewalk_walker start strictly outside Shot 1's 3D camera frustum on Frame 1",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "In-frustum vertex fraction of off-camera entities ['p02_pursuit_traceur', 'alley_delivery_van', 'p04_alley_sidewalk_walker'] at frame 1 = 0.0000 (0.0000 = strictly off-camera) -> norm=1.00"
+        },
+        {
+          "id": "CP_D2_blueprint_and_four_panel_state_alignment_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_blueprint_role_decoupling_and_frame1_frustum_alignment",
+          "item": "[D2] Spatial layout, initial closed/undocked mechanism states, and 4-panel milestone progression align faithfully with R1_staging_overview.jpg and R2_shot_state_board.jpg Panels 01-04 (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..496] The staging topology faithfully adheres to the stepped roof heights and major set pieces from the references. Minor state initialization and gate transition timing deviations are present. | Observed Defects: Frame 1..64: HVAC hatch lid is partially ajar and opens abruptly rather than starting fully flush.; Frame 392..426: Yellow gates on Roof C are already open prior to the runner's approach rather than visibly swinging open dynamically during the sequence.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..64: HVAC hatch lid is partially ajar and opens abruptly rather than starting fully flush.",
+            "Frame 392..426: Yellow gates on Roof C are already open prior to the runner's approach rather than visibly swinging open dynamically during the sequence."
+          ]
+        },
+        {
+          "id": "CP_D3_kong_vault_palm_plant_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Kong-vault load-bearing plant: p01_hands establish genuine palm contact (<=32mm) on hvac_unit_housing's eastern top deck for >=6 frames during kong_vault_and_hvac_latch_pop",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=32mm) for (p01_hands <-> hvac_unit_housing) over [43,96]: held=11 frames (longest_streak=11f, min_gap=0.4mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_zipline_trolley_two_hand_hang_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Zipline grip coupling: p01_hands maintain sustained closed two-hand contact (<=35mm) with zipline_pulley_trolley for >=64 frames across alley_zipline_traverse_and_roof_b_drop",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=35mm) for (p01_hands <-> zipline_pulley_trolley) over [112,220]: held=99 frames (longest_streak=99f, min_gap=7.9mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_zipline_trolley_seated_on_cable_code",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Sheave-to-cable seating: zipline_pulley_trolley remains physically seated on zipline_cable_and_masts across all 504 frames (p90 gap <=25mm, zero floating detachment)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p90 surface gap(zipline_pulley_trolley <-> zipline_cable_and_masts) over frames [1,504] = 0.0 mm (min=0.0mm, max=11.8mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_pursuit_flank_stair_descent_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Alternate pursuit route contact: p02_pursuit_traceur physically descends roof_a_to_b_flank_stair (<=45mm contact held >=52 frames over Frames 215-400, banning Roof A-to-B teleportation)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=45mm) for (p02_pursuit_traceur <-> roof_a_to_b_flank_stair) over [215,400]: held=140 frames (longest_streak=84f, min_gap=0.7mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_spotter_north_gate_push_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Spotter physical gate interaction (North leaf): p03_helipad_safety_spotter reaches direct physical hand contact (min gap <=40mm) with gate_leaf_north during spotter_double_gate_open",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p03_helipad_safety_spotter <-> gate_leaf_north) over frames [245,328] = 4.3 mm (min=4.3mm, max=2927.7mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_spotter_south_gate_push_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Spotter physical gate interaction (South leaf): p03_helipad_safety_spotter reaches direct physical hand contact (min gap <=40mm) with gate_leaf_south during spotter_double_gate_open",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p03_helipad_safety_spotter <-> gate_leaf_south) over frames [245,328] = 8.5 mm (min=8.5mm, max=2059.6mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_billboard_wall_run_shoe_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Curved billboard wall-run contact: p01_lead_traceur plants load-bearing diagonal shoe steps (<=38mm) against curved_billboard_wall for >=12 cumulative frames",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=38mm) for (p01_lead_traceur <-> curved_billboard_wall) over [290,333]: held=18 frames (longest_streak=5f, min_gap=2.2mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_billboard_wall_run_elevated_off_deck",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] True elevated horizontal wall-run: around mid-wall contact_frame (+/-6 frames), p01_lead_traceur's lowest body/shoe point clears roof_b_deck_slab by >=0.50m vertically",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p01_lead_traceur <-> roof_b_deck_slab) over frames [305,317] = 933.5 mm (min=933.5mm, max=1031.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_side_flip_apex_airborne_clearance",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Aerial side-flip apex clearance: around aerial_side_flip_and_helipad_roll contact_frame (+/-3 frames), p01_lead_traceur is genuinely airborne >=1.00m above roof_c_helipad_deck_slab",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(p01_lead_traceur <-> roof_c_helipad_deck_slab) over frames [390,396] = 4635.5 mm (min=4635.5mm, max=5741.8mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_finale_roof_c_deck_three_point_grounding",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Roof C deck finale grounding: p01_lead_traceur settles into zero-float grounded 3-point single-knee contact (<=32mm) on roof_c_helipad_deck_slab for >=44 frames over Frames 450-504",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=32mm) for (p01_lead_traceur <-> roof_c_helipad_deck_slab) over [450,504]: held=55 frames (longest_streak=55f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_finale_helipad_h_three_point_kneel_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Helipad H target centering closure: p01_lead_traceur holds 3-point single-knee stance directly across the central H bars of helipad_h_marking (<=0.18m proximity) for >=44 frames over Frames 450-504",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=180mm) for (p01_lead_traceur <-> helipad_h_marking) over [450,504]: held=55 frames (longest_streak=55f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_alley_traffic_and_spotter_baton_grounding",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Street-canyon grounding: both alley_delivery_van tires and p04_alley_sidewalk_walker shoes remain grounded (p90 gap <=25mm) on alley_road_and_sidewalk_slab across Shot 2 (Frames 121-240)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.79,
+          "passed": true,
+          "evidence": "p90 surface gap(alley_delivery_van+p04_alley_sidewalk_walker <-> alley_road_and_sidewalk_slab) over frames [121,240] = 40.8 mm (min=0.0mm, max=54.3mm) -> norm=0.79"
+        },
+        {
+          "id": "CP_D3_spotter_baton_sustained_grasp",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Spotter baton retention: p03_helipad_safety_spotter maintains closed hand grasp (<=35mm) on spotter_signal_baton for >=130 frames across Frames 331-504",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=35mm) for (p03_helipad_safety_spotter <-> spotter_signal_baton) over [331,504]: held=174 frames (longest_streak=174f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_strict_non_contact_clearance_bvh",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] Strict 7-pair non-contact clearance BVH check (stride 2, 2.5mm skin): zero clipping between P01 and yellow gate leaves, P03 spotter, or P02 pursuer, between P02 or fan rotor and HVAC lid, and between alley van and sidewalk pedestrian across Frames 1-504",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 7 pair(s) over [1,504] = 0.0000 (worst: hvac_exhaust_fan_rotor<->hvac_access_hatch_lid @ frame 503) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_support_slabs_and_wall_anti_sinking_bvh",
+          "dimension": "D3",
+          "rubric_id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+          "item": "[D3] 10-pair subdivided support-slab, wall, and hatch-lid anti-sinking BVH check (8.0mm skin): zero deep body or wheel sinking into roof_a/b/c_deck_slab, curved_billboard_wall, hvac_access_hatch_lid, or alley_road_and_sidewalk_slab across Frames 1-504",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (8.0mm) BVH triangle-overlap fraction across 10 pair(s) over [1,504] = 0.0000 (worst: p04_alley_sidewalk_walker<->alley_road_and_sidewalk_slab @ frame 502) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_full_cast_and_trolley_3d_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+          "item": "[D4] Full-cast 3D trajectories: P01 traverses all 3 roofs (>=26m), P02 pursues via flank stair onto Roof B (>=15m), P03 walks clear (>=3.6m), P04 walks alley sidewalk (>=5.0m), delivery van drives canyon (>=15m), and trolley spans alley (>=8.5m)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,504]: p01_lead_traceur:path=75.85m/net=64.37m(req>=26.0m), p02_pursuit_traceur:path=84.35m/net=57.11m(req>=15.0m), p03_helipad_safety_spotter:path=14.18m/net=8.46m(req>=3.6m), p04_alley_sidewalk_walker:path=29.29m/net=29.07m(req>=5.0m), alley_delivery_van:path=50.34m/net=50.34m(req>=15.0m), zipline_pulley_trolley:path=18.32m/net=18.32m(req>=8.5m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_hvac_hatch_lid_pop_open_displacement_code",
+          "dimension": "D4",
+          "rubric_id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+          "item": "[D4] HVAC lid panel hinge actuation: hvac_access_hatch_lid swings open upward (>=55 deg, centroid travel >=0.22m, net >=0.18m) during Shot 1 Kong vault (Frames 42-96)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [42,96]: hvac_access_hatch_lid:path=0.67m/net=0.59m(req>=0.2m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_double_safety_gates_open_displacement_code",
+          "dimension": "D4",
+          "rubric_id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+          "item": "[D4] Double safety-gate inward opening: both gate_leaf_north and gate_leaf_south swing ~85-95 deg inward onto Roof C (centroid travel >=0.35m, net >=0.28m) over Frames 240-332",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [240,332]: gate_leaf_north:path=1.08m/net=0.97m(req>=0.3m), gate_leaf_south:path=1.08m/net=0.97m(req>=0.3m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_hvac_hatch_persistent_open_lock_code",
+          "dimension": "D4",
+          "rubric_id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+          "item": "[D4] Persistent State #1 (Roof A): once propped open by Frame 102, hvac_access_hatch_lid stays permanently latched open (<=5mm world drift) through Frame 504 without closing or resetting",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['hvac_access_hatch_lid'] over [102,504] = 0.0 mm (worst: hvac_access_hatch_lid) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_trolley_persistent_roof_b_dock_lock_code",
+          "dimension": "D4",
+          "rubric_id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+          "item": "[D4] Persistent State #2 (Roof B): once arrested at the lower mast bumper by Frame 224, zipline_pulley_trolley remains permanently docked at Roof B (<=8mm world drift) through Frame 504",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['zipline_pulley_trolley'] over [224,504] = 0.0 mm (worst: zipline_pulley_trolley) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_double_gates_persistent_open_lock_code",
+          "dimension": "D4",
+          "rubric_id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+          "item": "[D4] Persistent States #3 & #4 (Roof C): once latched wide open by Frame 334, both gate_leaf_north and gate_leaf_south remain permanently open (<=5mm world drift) through Frame 504",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['gate_leaf_north', 'gate_leaf_south'] over [334,504] = 0.0 mm (worst: gate_leaf_south) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_shots1_2_vault_zipline_pursuit_and_alley_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+          "item": "[D4] Shots 1-2 multi-level causality: P01 Kong-vault pops HVAC hatch revealing continuously spinning fan rotor -> leaps to load zipline trolley -> accelerates across alley above moving van & walker -> docks at Roof B bumper, stranding pursuing P02 onto flank stair (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..240] The primary causal sequence of the vault, zipline descent, and pursuit diversion is functional, but relies on noticeably mechanical kinematics and simplified momentum transfer. | Observed Defects: Frame 54..81: HVAC lid pops open abruptly without natural hinge damping, and the hand-vault impulse transfer lacks realistic contact weight deformation.; Frame 107..134: Zipline grab shows rigid attachment without dynamic cable sag or spring recoil under P01's landing mass.; Frame 187..213: P01's trolley stop and drop onto Roof B exhibits simplified momentum arrest with limited inertial swing.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 54..81: HVAC lid pops open abruptly without natural hinge damping, and the hand-vault impulse transfer lacks realistic contact weight deformation.",
+            "Frame 107..134: Zipline grab shows rigid attachment without dynamic cable sag or spring recoil under P01's landing mass.",
+            "Frame 187..213: P01's trolley stop and drop onto Roof B exhibits simplified momentum arrest with limited inertial swing."
+          ]
+        },
+        {
+          "id": "CP_D4_shots3_4_wallrun_flip_gates_and_3roof_audit_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+          "item": "[D4] Shots 3-4 causality & 3-roof persistent audit: P03 swings both yellow gates wide open & walks clear -> P01 carves 3-4 elevated wall-run steps & launches g=9.81 m/s^2 360-deg side-flip cleanly between gates -> shoulder-roll to westward 3-point kneel on H while Shot 4 audits all 3 roofs & pursuing P02 on Roof B (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 241..504] The sequence partially realizes the multi-agent events and roof transitions, but relies on simplified keyframe physics and lacks convincing contact causality for the gate interaction and landing momentum. | Observed Defects: Frame 384..408: P01's aerial flip exhibits mechanical linear trajectory without realistic angular momentum and impact absorption.; Frame 408..432: Spotter agent P03 and the yellow gates lack clear physical unlatching interaction prior to P01's landing.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 384..408: P01's aerial flip exhibits mechanical linear trajectory without realistic angular momentum and impact absorption.",
+            "Frame 408..432: Spotter agent P03 and the yellow gates lack clear physical unlatching interaction prior to P01's landing."
+          ]
+        },
+        {
+          "id": "CP_D5_shot1_roof_a_track_travel_and_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Shot 1 (Frames 1-120) executes genuine eastward tracking motion (>=5.5m 3D camera travel) along Roof A's South flank while keeping p01_lead_traceur cleanly framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_1_roof_a_kong_vault_track [1,120] cam=CAM 1 • Eastward roof track: framing_rate=100.00%, cam_travel=16.91m (req>=5.50m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot2_alley_zipline_track_travel_and_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Shot 2 (Frames 121-240) executes aerial canyon tracking (>=7.0m 3D camera travel) across the alley while keeping p01_lead_traceur and zipline_pulley_trolley framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_alley_zipline_and_canyon_track [121,240] cam=CAM 2 • Freight avenue descent: framing_rate=100.00%, cam_travel=16.90m (req>=7.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot3_billboard_flip_chase_travel_and_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Shot 3 (Frames 241-403) executes three-quarter rooftop chase (>=6.0m 3D camera travel) across Roof B while keeping p01_lead_traceur framed through wall-run and side-flip launch",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_3_billboard_wall_run_and_flip_chase [241,403] cam=CAM 3 • Wall and second gap: framing_rate=100.00%, cam_travel=43.07m (req>=6.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot4_helipad_roll_and_3roof_crane_framing",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Shot 4 (Frames 404-504) executes landing follow into elevated South-Southeast crane pullback (>=5.5m 3D camera travel) keeping p01_lead_traceur cleanly framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_4_helipad_roll_and_three_roof_crane [404,504] cam=CAM 4 • Helipad to district crane: framing_rate=100.00%, cam_travel=29.19m (req>=5.50m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_four_shot_match_cuts_hemisphere_and_audit_sightlines_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Four-shot match-on-action cuts (@121, @241, @404), consistent Southern 180-deg hemisphere (West screen-left, East screen-right), deep canyon parallax in Shot 2, and unobstructed three-roof projection separation in Shot 4 (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 90..504] The camera setup maintains reasonable screen direction across the sequence, but cut boundaries exhibit visible match-on-action discrepancies and imperfect framing transitions. | Observed Defects: Frame 121..133: Action discontinuity and spatial jump across the Shot 1 to Shot 2 cut boundary.; Frame 404..430: Cut transition lacks precise match-on-action alignment during the descent.; Frame 467..504: Final wide pullback exhibits slight compositional crowding between Roof A and Roof B structures.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 121..133: Action discontinuity and spatial jump across the Shot 1 to Shot 2 cut boundary.",
+            "Frame 404..430: Cut transition lacks precise match-on-action alignment during the descent.",
+            "Frame 467..504: Final wide pullback exhibits slight compositional crowding between Roof A and Roof B structures."
+          ]
+        },
+        {
+          "id": "CP_D6_spotter_roof_c_active_walk_anti_skating",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_parkour_biomechanics_and_multi_actor_kinematics",
+          "item": "[D6] Planted-foot anti-skating probe on active grounded walk (Frames 331-440): p03_helipad_safety_spotter walks briskly across flat roof_c_helipad_deck_slab with p75 stance slip <=0.08 m/s",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [331,440] = 2.850 m/s (109 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_alley_walker_sidewalk_anti_skating",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_parkour_biomechanics_and_multi_actor_kinematics",
+          "item": "[D6] Planted-foot anti-skating probe on street canyon sidewalk (Frames 121-240): p04_alley_sidewalk_walker walks continuously along flat alley_road_and_sidewalk_slab with p75 stance slip <=0.08 m/s",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [121,240] = 2.918 m/s (119 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_parkour_biomechanics_and_multi_actor_kinematics",
+          "item": "[D6] Full-body parkour acrobatics (Kong vault, pendulum zipline swing & arrest, banked wall-run steps, g=9.81 m/s^2 tucked side-flip, diagonal shoulder-roll & breathing kneel), P02 pursuit agility, P03/P04 gaits, and van rolling-wheel kinematics (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 14..502] The full parkour sequence is recognizable, but character motions display noticeable stiffness, linear interpolation in jumps, and foot sliding during wall interaction. | Observed Defects: Frame 40..80: Vault lacks full fluid hip flexion and natural follow-through, showing stiff torso posing.; Frame 300..340: Wall-run exhibits foot sliding and rigid body orientation against the curved board.; Frame 370..410: Drop and landing trajectory lacks realistic gravity arc, feeling slightly linear with abrupt landing deceleration.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 40..80: Vault lacks full fluid hip flexion and natural follow-through, showing stiff torso posing.",
+            "Frame 300..340: Wall-run exhibits foot sliding and rigid body orientation against the curved board.",
+            "Frame 370..410: Drop and landing trajectory lacks realistic gravity arc, feeling slightly linear with abrupt landing deceleration."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 81.84 / 100."
+    }
+  ]
 }
