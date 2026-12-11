@@ -979,14 +979,14 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Train braking, departure and door easing. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
-              "pass_criteria": "For Train braking, departure and door easing, meet the applicable requirements in this task description: Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
+              "question": "Using the supplied evidence, assess Train braking, departure and door easing. Cite the relevant camera view or frame range.",
+              "pass_criteria": "The train decelerates into the stop and accelerates out; door motion eases through opening and closing.",
               "deduction_focus": "Score only Train braking, departure and door easing. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "reference_images": [
                 "inputs/granularity_reference.png"
               ],
               "anchors": {
-                "4": "All applicable requirements for Train braking, departure and door easing are visibly fulfilled at the specified granularity.",
+                "4": "The train decelerates into the stop and accelerates out; door motion eases through opening and closing.",
                 "3": "The required Train braking, departure and door easing is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1008,14 +1008,14 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Pedestrian speed hierarchy and stumble recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
-              "pass_criteria": "For Pedestrian speed hierarchy and stumble recovery, meet the applicable requirements in this task description: Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
+              "question": "Using the supplied evidence, assess Pedestrian speed hierarchy and stumble recovery. Cite the relevant camera view or frame range.",
+              "pass_criteria": "The attendant, rushing pair and steady commuters show distinct speeds and the stumbling actor recovers balance.",
               "deduction_focus": "Score only Pedestrian speed hierarchy and stumble recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "reference_images": [
                 "inputs/granularity_reference.png"
               ],
               "anchors": {
-                "4": "All applicable requirements for Pedestrian speed hierarchy and stumble recovery are visibly fulfilled at the specified granularity.",
+                "4": "The attendant, rushing pair and steady commuters show distinct speeds and the stumbling actor recovers balance.",
                 "3": "The required Pedestrian speed hierarchy and stumble recovery is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1037,14 +1037,14 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Crouch pickup and shared suitcase boarding lift. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
-              "pass_criteria": "For Crouch pickup and shared suitcase boarding lift, meet the applicable requirements in this task description: Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
+              "question": "Using the supplied evidence, assess Crouch pickup and shared suitcase boarding lift. Cite the relevant camera view or frame range.",
+              "pass_criteria": "The pickup loads the legs and both actors coordinate their suitcase lift during boarding.",
               "deduction_focus": "Score only Crouch pickup and shared suitcase boarding lift. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "reference_images": [
                 "inputs/granularity_reference.png"
               ],
               "anchors": {
-                "4": "All applicable requirements for Crouch pickup and shared suitcase boarding lift are visibly fulfilled at the specified granularity.",
+                "4": "The pickup loads the legs and both actors coordinate their suitcase lift during boarding.",
                 "3": "The required Crouch pickup and shared suitcase boarding lift is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1057,7 +1057,7 @@
       }
     ],
     "visual_target": "Coarse Blockout Proxy · Multi-Part Flat Color. Use coarse rectangular limbs, solid mitten ends and box shoes for the metro ensemble.",
-    "judge_revision": "task-components-v1",
+    "judge_revision": "task-components-v2",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {

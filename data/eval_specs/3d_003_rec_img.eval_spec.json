@@ -146,11 +146,11 @@
               "images/0011_view_0011.jpg",
               "images/0016_view_0016.jpg"
             ],
-            "question": "Assess only courtyard perimeter and buildings. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated courtyard cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) is radial_slatted_garden_table reconstructed with radial tabletop planks, a distinct central circular inset_slate_turntable_disc, 4 separate vertical square timber legs, and crossed lower X-base stretcher rails preserving full open under-table negative space across all four quadrants around under_table_soccer_ball (with ZERO solid cylinder/drum shortcut and ZERO hallucinated dining chairs)? (2) does hollow_cutout_wooden_vase exhibit an open top mouth seating dried_palm_and_sphere_bouquet AND two uncapped opposing circular side cutout apertures on its lower broad faces (a larger North-East circular cutout visible in Views 0006/0008 and a smaller opposite South-West circular cutout visible in Views 0001/0003/0016, opening into a genuine pass-through hollow interior)? (3) are all four surrounding courtyard zones present in coherent 3D proportion: South brick house facade with outward-open glazed French doors, kids slide, folded umbrella, folded wooden chairs, storage chest & hutch; North/West brick shed with black door, timber side gate, fence & grated pond spheres/pots; and East raised beds, concrete steps with black iron handrails, twin terracotta planters, tree trunk & galvanized watering can?",
-            "pass_criteria": "For courtyard perimeter and buildings, meet the applicable requirements in this task description: Complete 360-degree textured PBR 3D courtyard reconstruction with open under-table 4-leg X-stretcher geometry (zero hallucinated chairs), distinct inset slate turntable disc, genuinely hollow wooden vase with open top mouth and two opposing circular side cutouts (larger North-East and smaller South-West) seating the dried palm/sphere bouquet, decoupled under-table soccer ball, outward-open house French doors, brick shed door & side gate, raised East terrace steps/handrails, and full perimeter garden furnishings.",
+            "question": "Using the supplied evidence, assess courtyard perimeter and buildings. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Identify the enclosing courtyard structures and their spatial relationship around the center across the supplied views.",
             "deduction_focus": "Score only courtyard perimeter and buildings. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for courtyard perimeter and buildings are visibly fulfilled at the specified granularity.",
+              "4": "Identify the enclosing courtyard structures and their spatial relationship around the center across the supplied views.",
               "3": "The required courtyard perimeter and buildings is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -174,11 +174,11 @@
               "images/0011_view_0011.jpg",
               "images/0016_view_0016.jpg"
             ],
-            "question": "Assess only table, vase and furniture cavities. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated courtyard cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) is radial_slatted_garden_table reconstructed with radial tabletop planks, a distinct central circular inset_slate_turntable_disc, 4 separate vertical square timber legs, and crossed lower X-base stretcher rails preserving full open under-table negative space across all four quadrants around under_table_soccer_ball (with ZERO solid cylinder/drum shortcut and ZERO hallucinated dining chairs)? (2) does hollow_cutout_wooden_vase exhibit an open top mouth seating dried_palm_and_sphere_bouquet AND two uncapped opposing circular side cutout apertures on its lower broad faces (a larger North-East circular cutout visible in Views 0006/0008 and a smaller opposite South-West circular cutout visible in Views 0001/0003/0016, opening into a genuine pass-through hollow interior)? (3) are all four surrounding courtyard zones present in coherent 3D proportion: South brick house facade with outward-open glazed French doors, kids slide, folded umbrella, folded wooden chairs, storage chest & hutch; North/West brick shed with black door, timber side gate, fence & grated pond spheres/pots; and East raised beds, concrete steps with black iron handrails, twin terracotta planters, tree trunk & galvanized watering can?",
-            "pass_criteria": "For table, vase and furniture cavities, meet the applicable requirements in this task description: Complete 360-degree textured PBR 3D courtyard reconstruction with open under-table 4-leg X-stretcher geometry (zero hallucinated chairs), distinct inset slate turntable disc, genuinely hollow wooden vase with open top mouth and two opposing circular side cutouts (larger North-East and smaller South-West) seating the dried palm/sphere bouquet, decoupled under-table soccer ball, outward-open house French doors, brick shed door & side gate, raised East terrace steps/handrails, and full perimeter garden furnishings.",
+            "question": "Using the supplied evidence, assess table, vase and furniture cavities. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Inspect open space between the table legs and X stretcher, inset turntable and open vase mouth across views.",
             "deduction_focus": "Score only table, vase and furniture cavities. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for table, vase and furniture cavities are visibly fulfilled at the specified granularity.",
+              "4": "Inspect open space between the table legs and X stretcher, inset turntable and open vase mouth across views.",
               "3": "The required table, vase and furniture cavities is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -934,6 +934,6 @@
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect table slats and supports, brick walls, foliage and the calibrated courtyard layout.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }

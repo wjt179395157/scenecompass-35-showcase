@@ -412,14 +412,14 @@
             ],
             "clip_pad_frames": 0,
             "num_frames": 12,
-            "question": "Assess only Sweeper slip and recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
-            "pass_criteria": "For Sweeper slip and recovery, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+            "question": "Using the supplied evidence, assess Sweeper slip and recovery. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The sweeper's slip changes balance and the recovery visibly reloads the supporting legs.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "deduction_focus": "Score only Sweeper slip and recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Sweeper slip and recovery are visibly fulfilled at the specified granularity.",
+              "4": "The sweeper's slip changes balance and the recovery visibly reloads the supporting legs.",
               "3": "The required Sweeper slip and recovery is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -441,14 +441,14 @@
             ],
             "clip_pad_frames": 0,
             "num_frames": 12,
-            "question": "Assess only Player strokes and weight transfer. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
-            "pass_criteria": "For Player strokes and weight transfer, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+            "question": "Using the supplied evidence, assess Player strokes and weight transfer. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Broom strokes and evasion show coordinated arm effort, body lean and changes of support.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "deduction_focus": "Score only Player strokes and weight transfer. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Player strokes and weight transfer are visibly fulfilled at the specified granularity.",
+              "4": "Broom strokes and evasion show coordinated arm effort, body lean and changes of support.",
               "3": "The required Player strokes and weight transfer is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -470,14 +470,14 @@
             ],
             "clip_pad_frames": 0,
             "num_frames": 12,
-            "question": "Assess only Stone collision and frictional deceleration. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
-            "pass_criteria": "For Stone collision and frictional deceleration, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+            "question": "Using the supplied evidence, assess Stone collision and frictional deceleration. Cite the relevant camera view or frame range.",
+            "pass_criteria": "After collision each stone departs along a coherent path and gradually loses speed on the ice.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "deduction_focus": "Score only Stone collision and frictional deceleration. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Stone collision and frictional deceleration are visibly fulfilled at the specified granularity.",
+              "4": "After collision each stone departs along a coherent path and gradually loses speed on the ice.",
               "3": "The required Stone collision and frictional deceleration is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -490,6 +490,6 @@
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Preserve curling cast, segmented limbs and object colors at the continuation seam.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }

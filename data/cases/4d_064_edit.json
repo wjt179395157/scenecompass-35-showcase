@@ -777,11 +777,11 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Hand-supported kicks and inverted cartwheels. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 8 articulated block-figure characters: (1) smooth momentum transfer, torso counter-rotation, hip/knee flexion, and loaded palm/foot pivots during P01, P02, and P03's spinning kicks, four-point crouches, inverted cartwheels, and low rasteira sweep; (2) P02's cushioned curved hip-to-shoulder floor slide-roll deceleration and realistic upward weight transfer when pulled up by P03 and P06 (rather than tipping like a rigid board or popping linearly upright); and (3) continuous rhythmic ginga swaying, clapping, instrument striking (P04 bow strikes, P05 tambourine playing + nimble backward leap), and natural alternating footsteps on P06's ~1.4-1.5 m/s clockwise ring rotation and P08's crate-carrying walkway stride.",
-              "pass_criteria": "For Hand-supported kicks and inverted cartwheels, meet the applicable requirements in this task description: Fluid acrobatic weight transfer on hand-planted kicks and inverted cartwheels; organic curved deceleration during P02's floor roll and knee-flexed dual pull-up recovery; lively continuous ginga/clapping/instrument motion across P04-P07 and planted alternating walking stride on P06 and P08 without stiff mannequin sliding or linear pose pops.",
+              "question": "Using the supplied evidence, assess Hand-supported kicks and inverted cartwheels. Cite the relevant camera view or frame range.",
+              "pass_criteria": "Hand-planted kicks and inverted cartwheels show a continuous transfer of load through the supporting arms.",
               "deduction_focus": "Score only Hand-supported kicks and inverted cartwheels. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Hand-supported kicks and inverted cartwheels are visibly fulfilled at the specified granularity.",
+                "4": "Hand-planted kicks and inverted cartwheels show a continuous transfer of load through the supporting arms.",
                 "3": "The required Hand-supported kicks and inverted cartwheels is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -801,16 +801,16 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                1,
-                480
+                269,
+                372
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Floor roll and assisted recovery. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 8 articulated block-figure characters: (1) smooth momentum transfer, torso counter-rotation, hip/knee flexion, and loaded palm/foot pivots during P01, P02, and P03's spinning kicks, four-point crouches, inverted cartwheels, and low rasteira sweep; (2) P02's cushioned curved hip-to-shoulder floor slide-roll deceleration and realistic upward weight transfer when pulled up by P03 and P06 (rather than tipping like a rigid board or popping linearly upright); and (3) continuous rhythmic ginga swaying, clapping, instrument striking (P04 bow strikes, P05 tambourine playing + nimble backward leap), and natural alternating footsteps on P06's ~1.4-1.5 m/s clockwise ring rotation and P08's crate-carrying walkway stride.",
-              "pass_criteria": "For Floor roll and assisted recovery, meet the applicable requirements in this task description: Fluid acrobatic weight transfer on hand-planted kicks and inverted cartwheels; organic curved deceleration during P02's floor roll and knee-flexed dual pull-up recovery; lively continuous ginga/clapping/instrument motion across P04-P07 and planted alternating walking stride on P06 and P08 without stiff mannequin sliding or linear pose pops.",
+              "question": "Using the supplied evidence, assess Floor roll and assisted recovery. Cite the relevant camera view or frame range.",
+              "pass_criteria": "The floor roll slows progressively and the assisted pull-up visibly loads the knees.",
               "deduction_focus": "Score only Floor roll and assisted recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Floor roll and assisted recovery are visibly fulfilled at the specified granularity.",
+                "4": "The floor roll slows progressively and the assisted pull-up visibly loads the knees.",
                 "3": "The required Floor roll and assisted recovery is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -835,11 +835,11 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Ginga, instrument playing and ensemble timing. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 8 articulated block-figure characters: (1) smooth momentum transfer, torso counter-rotation, hip/knee flexion, and loaded palm/foot pivots during P01, P02, and P03's spinning kicks, four-point crouches, inverted cartwheels, and low rasteira sweep; (2) P02's cushioned curved hip-to-shoulder floor slide-roll deceleration and realistic upward weight transfer when pulled up by P03 and P06 (rather than tipping like a rigid board or popping linearly upright); and (3) continuous rhythmic ginga swaying, clapping, instrument striking (P04 bow strikes, P05 tambourine playing + nimble backward leap), and natural alternating footsteps on P06's ~1.4-1.5 m/s clockwise ring rotation and P08's crate-carrying walkway stride.",
-              "pass_criteria": "For Ginga, instrument playing and ensemble timing, meet the applicable requirements in this task description: Fluid acrobatic weight transfer on hand-planted kicks and inverted cartwheels; organic curved deceleration during P02's floor roll and knee-flexed dual pull-up recovery; lively continuous ginga/clapping/instrument motion across P04-P07 and planted alternating walking stride on P06 and P08 without stiff mannequin sliding or linear pose pops.",
+              "question": "Using the supplied evidence, assess Ginga, instrument playing and ensemble timing. Cite the relevant camera view or frame range.",
+              "pass_criteria": "Ginga, clapping and instrument players maintain legible coordinated motion around the roda.",
               "deduction_focus": "Score only Ginga, instrument playing and ensemble timing. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Ginga, instrument playing and ensemble timing are visibly fulfilled at the specified granularity.",
+                "4": "Ginga, clapping and instrument players maintain legible coordinated motion around the roda.",
                 "3": "The required Ginga, instrument playing and ensemble timing is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -855,7 +855,7 @@
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use clay figures with segmented limbs for the roda and solid instrument silhouettes.",
-    "judge_revision": "task-components-v1",
+    "judge_revision": "task-components-v2",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {

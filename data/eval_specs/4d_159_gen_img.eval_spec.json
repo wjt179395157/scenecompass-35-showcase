@@ -1192,30 +1192,24 @@
           "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "frames": [
-              32,
-              88,
-              120,
-              188,
-              258,
-              290,
-              336,
-              432
-            ],
             "reference_images": [
               "inputs/R2_shot_state_board.jpg",
               "inputs/granularity_reference.png"
             ],
-            "question": "Assess only Crossover skating and slalom banking. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
-            "pass_criteria": "For Crossover skating and slalom banking, meet the applicable requirements in this task description: Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+            "question": "Using the supplied evidence, assess Crossover skating and slalom banking. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Slalom strokes alternate push and recovery, with lean into the arcs.",
             "deduction_focus": "Score only Crossover skating and slalom banking. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Crossover skating and slalom banking are visibly fulfilled at the specified granularity.",
+              "4": "Slalom strokes alternate push and recovery, with lean into the arcs.",
               "3": "The required Crossover skating and slalom banking is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "default_window": [
+              1,
+              156
+            ]
           },
           "max_points": 1.75
         },
@@ -1226,30 +1220,25 @@
           "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "frames": [
-              32,
-              88,
-              120,
-              188,
-              258,
-              290,
-              336,
-              432
-            ],
             "reference_images": [
               "inputs/R2_shot_state_board.jpg",
               "inputs/granularity_reference.png"
             ],
-            "question": "Assess only Mohawk pass, stop and renewed push. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
-            "pass_criteria": "For Mohawk pass, stop and renewed push, meet the applicable requirements in this task description: Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+            "question": "Using the supplied evidence, assess Mohawk pass, stop and renewed push. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The hips open for the Mohawk pass and both blades angle into the supported stop before the renewed push.",
             "deduction_focus": "Score only Mohawk pass, stop and renewed push. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Mohawk pass, stop and renewed push are visibly fulfilled at the specified granularity.",
+              "4": "The hips open for the Mohawk pass and both blades angle into the supported stop before the renewed push.",
               "3": "The required Mohawk pass, stop and renewed push is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "default_window": [
+              1,
+              480
+            ],
+            "num_frames": 16
           },
           "max_points": 1.75
         },
@@ -1260,30 +1249,25 @@
           "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "frames": [
-              32,
-              88,
-              120,
-              188,
-              258,
-              290,
-              336,
-              432
-            ],
             "reference_images": [
               "inputs/R2_shot_state_board.jpg",
               "inputs/granularity_reference.png"
             ],
-            "question": "Assess only Single-skate upright spin. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
-            "pass_criteria": "For Single-skate upright spin, meet the applicable requirements in this task description: Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+            "question": "Using the supplied evidence, assess Single-skate upright spin. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The upright spin completes at least one turn over the left support skate with the right skate lifted.",
             "deduction_focus": "Score only Single-skate upright spin. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Single-skate upright spin are visibly fulfilled at the specified granularity.",
+              "4": "The upright spin completes at least one turn over the left support skate with the right skate lifted.",
               "3": "The required Single-skate upright spin is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "default_window": [
+              1,
+              480
+            ],
+            "num_frames": 16
           },
           "max_points": 1.75
         },
@@ -1294,30 +1278,25 @@
           "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "frames": [
-              32,
-              88,
-              120,
-              188,
-              258,
-              290,
-              336,
-              432
-            ],
             "reference_images": [
               "inputs/R2_shot_state_board.jpg",
               "inputs/granularity_reference.png"
             ],
-            "question": "Assess only Goalie butterfly, dive and recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
-            "pass_criteria": "For Goalie butterfly, dive and recovery, meet the applicable requirements in this task description: Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+            "question": "Using the supplied evidence, assess Goalie butterfly, dive and recovery. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Inspect the goalie and supporting skaters through the required butterfly, dive and recovery for load transfer and inertia.",
             "deduction_focus": "Score only Goalie butterfly, dive and recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Goalie butterfly, dive and recovery are visibly fulfilled at the specified granularity.",
+              "4": "Inspect the goalie and supporting skaters through the required butterfly, dive and recovery for load transfer and inertia.",
               "3": "The required Goalie butterfly, dive and recovery is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "default_window": [
+              1,
+              480
+            ],
+            "num_frames": 16
           },
           "max_points": 1.75
         }
@@ -1325,6 +1304,6 @@
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read skaters by helmet/visor blocks, articulated limbs and semantic object colors.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }

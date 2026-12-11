@@ -141,11 +141,11 @@
               "images/0007_view_07.jpg",
               "images/0010_view_10.jpg"
             ],
-            "question": "Assess only vaults, pier aisles and corridor portals. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated interior cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do the cream groin vaults, interior masonry piers, and backface-culled outer walls form a clean connected vaulted hall with unobstructed under-arch circulation aisles and visible interior geometry in the exterior oblique views? (2) are all three corridor portals (East clock portal into the checkered corridor with its open white side door, North extinguisher portal, and South asymmetric portal with one open leaf and one closed leaf) genuinely open walk-through passages with transparent glazed door frames rather than sealed opaque walls? (3) do the four recessed orange arched niches house cantilevered wall-mounted glass display vitrines with open floor clearance beneath them? (4) are the central 12-sided yellow supercomputer tower + curved C-bench + front transparent electronics case, the two asymmetric flanking stone staircases (with discrete treads/risers rather than ramps), and the South-West monster standee all reconstructed in coherent 3D proportion?",
-            "pass_criteria": "For vaults, pier aisles and corridor portals, meet the applicable requirements in this task description: Textured Principled BSDF / PBR multi-zone groin-vaulted 3D reconstruction with backface-culled exterior inspection visibility, open pier aisles, three unsealed glazed portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete-tread asymmetric staircases, and complete multi-tier yellow supercomputer geometry.",
+            "question": "Using the supplied evidence, assess vaults, pier aisles and corridor portals. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Trace vaulted aisles through the piers and three glazed portals into the deep corridors.",
             "deduction_focus": "Score only vaults, pier aisles and corridor portals. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for vaults, pier aisles and corridor portals are visibly fulfilled at the specified granularity.",
+              "4": "Trace vaulted aisles through the piers and three glazed portals into the deep corridors.",
               "3": "The required vaults, pier aisles and corridor portals is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -169,11 +169,11 @@
               "images/0007_view_07.jpg",
               "images/0010_view_10.jpg"
             ],
-            "question": "Assess only recessed niches and exhibit structures. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated interior cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do the cream groin vaults, interior masonry piers, and backface-culled outer walls form a clean connected vaulted hall with unobstructed under-arch circulation aisles and visible interior geometry in the exterior oblique views? (2) are all three corridor portals (East clock portal into the checkered corridor with its open white side door, North extinguisher portal, and South asymmetric portal with one open leaf and one closed leaf) genuinely open walk-through passages with transparent glazed door frames rather than sealed opaque walls? (3) do the four recessed orange arched niches house cantilevered wall-mounted glass display vitrines with open floor clearance beneath them? (4) are the central 12-sided yellow supercomputer tower + curved C-bench + front transparent electronics case, the two asymmetric flanking stone staircases (with discrete treads/risers rather than ramps), and the South-West monster standee all reconstructed in coherent 3D proportion?",
-            "pass_criteria": "For recessed niches and exhibit structures, meet the applicable requirements in this task description: Textured Principled BSDF / PBR multi-zone groin-vaulted 3D reconstruction with backface-culled exterior inspection visibility, open pier aisles, three unsealed glazed portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete-tread asymmetric staircases, and complete multi-tier yellow supercomputer geometry.",
+            "question": "Using the supplied evidence, assess recessed niches and exhibit structures. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Inspect the four orange recessed niches for visible interior depth and distinguish exhibit structures from flat wall markings.",
             "deduction_focus": "Score only recessed niches and exhibit structures. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for recessed niches and exhibit structures are visibly fulfilled at the specified granularity.",
+              "4": "Inspect the four orange recessed niches for visible interior depth and distinguish exhibit structures from flat wall markings.",
               "3": "The required recessed niches and exhibit structures is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -812,6 +812,6 @@
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect vaults, opening depth and the distinct finishes and glazing of the four hall zones.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }

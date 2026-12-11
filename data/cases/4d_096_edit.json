@@ -1009,15 +1009,15 @@
               "scoring_mode": "anchored_0_4",
               "default_window": [
                 1,
-                480
+                120
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Robot plank step-over and single-foot balance. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
-              "pass_criteria": "For Robot plank step-over and single-foot balance, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+              "question": "Using the supplied evidence, assess Robot plank step-over and single-foot balance. Cite the relevant camera view or frame range.",
+              "pass_criteria": "The robot shifts weight onto one planted foot and flexes the opposite knee to clear the plank.",
               "deduction_focus": "Score only Robot plank step-over and single-foot balance. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Robot plank step-over and single-foot balance are visibly fulfilled at the specified granularity.",
+                "4": "The robot shifts weight onto one planted foot and flexes the opposite knee to clear the plank.",
                 "3": "The required Robot plank step-over and single-foot balance is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1034,16 +1034,16 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                1,
-                480
+                121,
+                252
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Overhead heave and extension. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
-              "pass_criteria": "For Overhead heave and extension, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+              "question": "Using the supplied evidence, assess Overhead heave and extension. Cite the relevant camera view or frame range.",
+              "pass_criteria": "A visible coil precedes the overhead heave and extension continues through release.",
               "deduction_focus": "Score only Overhead heave and extension. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Overhead heave and extension are visibly fulfilled at the specified granularity.",
+                "4": "A visible coil precedes the overhead heave and extension continues through release.",
                 "3": "The required Overhead heave and extension is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1065,11 +1065,11 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Assess only Crew lifting, wheelbarrow and ladder coordination. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
-              "pass_criteria": "For Crew lifting, wheelbarrow and ladder coordination, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+              "question": "Using the supplied evidence, assess Crew lifting, wheelbarrow and ladder coordination. Cite the relevant camera view or frame range.",
+              "pass_criteria": "Crew members transfer weight during lifting, wheelbarrow pushing and rung-by-rung climbing.",
               "deduction_focus": "Score only Crew lifting, wheelbarrow and ladder coordination. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Crew lifting, wheelbarrow and ladder coordination are visibly fulfilled at the specified granularity.",
+                "4": "Crew members transfer weight during lifting, wheelbarrow pushing and rung-by-rung climbing.",
                 "3": "The required Crew lifting, wheelbarrow and ladder coordination is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1082,7 +1082,7 @@
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Preserve baseline scaffold and worker hierarchy, separate joints and flat part colors.",
-    "judge_revision": "task-components-v1",
+    "judge_revision": "task-components-v2",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {

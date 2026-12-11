@@ -499,17 +499,17 @@
             "critical": false,
             "params": {
               "default_window": [
-                220,
-                820
+                1,
+                840
               ],
               "clip_pad_frames": 20,
-              "num_frames": 8,
-              "question": "Assess only Lift and tilt through both pours. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
-              "pass_criteria": "For Lift and tilt through both pours, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+              "num_frames": 16,
+              "question": "Using the supplied evidence, assess Lift and tilt through both pours. Cite the relevant camera view or frame range.",
+              "pass_criteria": "Shoulder, elbow, wrist and torso coordinate pitcher lift, tilt, recovery and the second pour.",
               "scoring_mode": "anchored_0_4",
               "deduction_focus": "Score only Lift and tilt through both pours. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Lift and tilt through both pours are visibly fulfilled at the specified granularity.",
+                "4": "Shoulder, elbow, wrist and torso coordinate pitcher lift, tilt, recovery and the second pour.",
                 "3": "The required Lift and tilt through both pours is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -525,17 +525,17 @@
             "critical": false,
             "params": {
               "default_window": [
-                220,
-                820
+                1,
+                840
               ],
               "clip_pad_frames": 20,
-              "num_frames": 8,
-              "question": "Assess only Cloth pickup and wipe articulation. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
-              "pass_criteria": "For Cloth pickup and wipe articulation, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+              "num_frames": 16,
+              "question": "Using the supplied evidence, assess Cloth pickup and wipe articulation. Cite the relevant camera view or frame range.",
+              "pass_criteria": "The arm approaches, presses and moves the cloth continuously through the wipe.",
               "scoring_mode": "anchored_0_4",
               "deduction_focus": "Score only Cloth pickup and wipe articulation. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Cloth pickup and wipe articulation are visibly fulfilled at the specified granularity.",
+                "4": "The arm approaches, presses and moves the cloth continuously through the wipe.",
                 "3": "The required Cloth pickup and wipe articulation is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -551,17 +551,17 @@
             "critical": false,
             "params": {
               "default_window": [
-                220,
-                820
+                1,
+                840
               ],
               "clip_pad_frames": 20,
-              "num_frames": 8,
-              "question": "Assess only Lid pickup and capping motion. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
-              "pass_criteria": "For Lid pickup and capping motion, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+              "num_frames": 16,
+              "question": "Using the supplied evidence, assess Lid pickup and capping motion. Cite the relevant camera view or frame range.",
+              "pass_criteria": "The free hand approaches the lid, lifts it and presses it onto the pitcher with continuous wrist motion.",
               "scoring_mode": "anchored_0_4",
               "deduction_focus": "Score only Lid pickup and capping motion. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for Lid pickup and capping motion are visibly fulfilled at the specified granularity.",
+                "4": "The free hand approaches the lid, lifts it and presses it onto the pitcher with continuous wrist motion.",
                 "3": "The required Lid pickup and capping motion is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -574,7 +574,7 @@
       }
     ],
     "visual_target": "Match Baseline Granularity and Palette. Use the kitchen baseline for hand shape and palette. Inspect hollow glasses, rimmed tray and folded cloth.",
-    "judge_revision": "task-components-v1",
+    "judge_revision": "task-components-v2",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {

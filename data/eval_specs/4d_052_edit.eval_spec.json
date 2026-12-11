@@ -442,16 +442,16 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
-              350,
-              500
+              1,
+              900
             ],
             "clip_pad_frames": 24,
-            "num_frames": 8,
-            "question": "Assess only Visitor reach, mug impact and recoil. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and motion naturalness of both human characters throughout the doorway arrival, reach/spill, seated bimanual reaction, and pivot back into the corridor walk.",
-            "pass_criteria": "For Visitor reach, mug impact and recoil, meet the applicable requirements in this task description: Lifelike human biomechanics: visitor shifts pelvis/torso weight into the reach and exhibits a natural micro-recoil when brushing the mug, then pivots with planted footsteps (zero foot sliding) back into the corridor stride; seated employee shows natural head/gaze tracking, asymmetric shoulder/spine lean during simultaneous high folder hold and low mug recovery, and organic acceleration curves.",
+            "num_frames": 16,
+            "question": "Using the supplied evidence, assess Visitor reach, mug impact and recoil. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The visitor shifts weight into the reach and recoils visibly at the mug impact.",
             "deduction_focus": "Score only Visitor reach, mug impact and recoil. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Visitor reach, mug impact and recoil are visibly fulfilled at the specified granularity.",
+              "4": "The visitor shifts weight into the reach and recoils visibly at the mug impact.",
               "3": "The required Visitor reach, mug impact and recoil is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -468,16 +468,16 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
-              350,
-              500
+              1,
+              900
             ],
             "clip_pad_frames": 24,
-            "num_frames": 8,
-            "question": "Assess only Employee gaze and asymmetric high-low reach. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and motion naturalness of both human characters throughout the doorway arrival, reach/spill, seated bimanual reaction, and pivot back into the corridor walk.",
-            "pass_criteria": "For Employee gaze and asymmetric high-low reach, meet the applicable requirements in this task description: Lifelike human biomechanics: visitor shifts pelvis/torso weight into the reach and exhibits a natural micro-recoil when brushing the mug, then pivots with planted footsteps (zero foot sliding) back into the corridor stride; seated employee shows natural head/gaze tracking, asymmetric shoulder/spine lean during simultaneous high folder hold and low mug recovery, and organic acceleration curves.",
+            "num_frames": 16,
+            "question": "Using the supplied evidence, assess Employee gaze and asymmetric high-low reach. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The seated employee tracks the exchange while coordinating the elevated folder and lower mug with asymmetric shoulder motion.",
             "deduction_focus": "Score only Employee gaze and asymmetric high-low reach. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Employee gaze and asymmetric high-low reach are visibly fulfilled at the specified granularity.",
+              "4": "The seated employee tracks the exchange while coordinating the elevated folder and lower mug with asymmetric shoulder motion.",
               "3": "The required Employee gaze and asymmetric high-low reach is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -494,16 +494,16 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
-              350,
-              500
+              1,
+              900
             ],
             "clip_pad_frames": 24,
-            "num_frames": 8,
-            "question": "Assess only Pivot and return to corridor stride. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and motion naturalness of both human characters throughout the doorway arrival, reach/spill, seated bimanual reaction, and pivot back into the corridor walk.",
-            "pass_criteria": "For Pivot and return to corridor stride, meet the applicable requirements in this task description: Lifelike human biomechanics: visitor shifts pelvis/torso weight into the reach and exhibits a natural micro-recoil when brushing the mug, then pivots with planted footsteps (zero foot sliding) back into the corridor stride; seated employee shows natural head/gaze tracking, asymmetric shoulder/spine lean during simultaneous high folder hold and low mug recovery, and organic acceleration curves.",
+            "num_frames": 16,
+            "question": "Using the supplied evidence, assess Pivot and return to corridor stride. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The visitor turns with a planted pivot and blends back into the departure stride.",
             "deduction_focus": "Score only Pivot and return to corridor stride. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Pivot and return to corridor stride are visibly fulfilled at the specified granularity.",
+              "4": "The visitor turns with a planted pivot and blends back into the departure stride.",
               "3": "The required Pivot and return to corridor stride is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -516,6 +516,6 @@
     }
   ],
   "visual_target": "Match Baseline Granularity and Palette. Use the supplied office baseline for hand shape and palette. Inspect folder thickness, raised 106, hollow mug and hand-prop coupling.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }

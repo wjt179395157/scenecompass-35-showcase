@@ -255,11 +255,11 @@
                 "images/0009_view_09.jpg",
                 "images/0012_view_12.jpg"
               ],
-              "question": "Assess only connected bays, dock and vehicles. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do dark_hatchback_car, white_commercial_van, white_box_trailer, and low_flatbed_trailer have clean 3D bodies with separated wheels and open under-chassis ground clearance rather than solid floor-fused skirts? (2) do both green_trapezoid_skips and all three wood_sided_crates preserve open hollow interior cavities with real wall thickness rather than flat capped blocks? (3) do blue_orange_pallet_rack, wire_mesh_cages, and red_white_chain_barrier preserve open pass-through bays, see-through mesh framing, and suspended chain clearance rather than solid walls? (4) are rear_loading_dock, blue_timber_cart + strapped_timber_bundle, and the long west truck passage with passage_waste_compactor all present in connected 3D proportion?",
-              "pass_criteria": "For connected bays, dock and vehicles, meet the applicable requirements in this task description: Complete 4-zone connected 3D architecture with decoupled watertight vehicles/trailers, open under-chassis gaps, hollow skip and crate interiors, open rack bays, see-through wire cages, suspended chain span, and raised north loading dock step.",
+              "question": "Using the supplied evidence, assess connected bays, dock and vehicles. Cite the relevant camera view or frame range.",
+              "pass_criteria": "Identify all four connected bays, raised north dock and visible under-chassis clearances.",
               "deduction_focus": "Score only connected bays, dock and vehicles. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for connected bays, dock and vehicles are visibly fulfilled at the specified granularity.",
+                "4": "Identify all four connected bays, raised north dock and visible under-chassis clearances.",
                 "3": "The required connected bays, dock and vehicles is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -282,11 +282,11 @@
                 "images/0009_view_09.jpg",
                 "images/0012_view_12.jpg"
               ],
-              "question": "Assess only open containers, rack and cage topology. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do dark_hatchback_car, white_commercial_van, white_box_trailer, and low_flatbed_trailer have clean 3D bodies with separated wheels and open under-chassis ground clearance rather than solid floor-fused skirts? (2) do both green_trapezoid_skips and all three wood_sided_crates preserve open hollow interior cavities with real wall thickness rather than flat capped blocks? (3) do blue_orange_pallet_rack, wire_mesh_cages, and red_white_chain_barrier preserve open pass-through bays, see-through mesh framing, and suspended chain clearance rather than solid walls? (4) are rear_loading_dock, blue_timber_cart + strapped_timber_bundle, and the long west truck passage with passage_waste_compactor all present in connected 3D proportion?",
-              "pass_criteria": "For open containers, rack and cage topology, meet the applicable requirements in this task description: Complete 4-zone connected 3D architecture with decoupled watertight vehicles/trailers, open under-chassis gaps, hollow skip and crate interiors, open rack bays, see-through wire cages, suspended chain span, and raised north loading dock step.",
+              "question": "Using the supplied evidence, assess open containers, rack and cage topology. Cite the relevant camera view or frame range.",
+              "pass_criteria": "Identify hollow skip and crate interiors, open rack bays and see-through cage boundaries in the corresponding views.",
               "deduction_focus": "Score only open containers, rack and cage topology. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "All applicable requirements for open containers, rack and cage topology are visibly fulfilled at the specified granularity.",
+                "4": "Identify hollow skip and crate interiors, open rack bays and see-through cage boundaries in the corresponding views.",
                 "3": "The required open containers, rack and cage topology is clear with a minor localized deviation.",
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -811,7 +811,7 @@
       }
     ],
     "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-    "judge_revision": "task-components-v1",
+    "judge_revision": "task-components-v2",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {

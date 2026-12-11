@@ -1132,19 +1132,19 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
-              16,
-              520
+              1,
+              144
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Assess only Sofa squat, carry and load sharing. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
-            "pass_criteria": "For Sofa squat, carry and load sharing, meet the applicable requirements in this task description: Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+            "question": "Using the supplied evidence, assess Sofa squat, carry and load sharing. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The sofa carriers squat under load, rise together and share weight while moving.",
             "deduction_focus": "Score only Sofa squat, carry and load sharing. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "anchors": {
-              "4": "All applicable requirements for Sofa squat, carry and load sharing are visibly fulfilled at the specified granularity.",
+              "4": "The sofa carriers squat under load, rise together and share weight while moving.",
               "3": "The required Sofa squat, carry and load sharing is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1166,14 +1166,14 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Assess only Chair ascent, descent and balance. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
-            "pass_criteria": "For Chair ascent, descent and balance, meet the applicable requirements in this task description: Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+            "question": "Using the supplied evidence, assess Chair ascent, descent and balance. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The worker shifts the pelvis over the supporting foot while mounting and descending the chair.",
             "deduction_focus": "Score only Chair ascent, descent and balance. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "anchors": {
-              "4": "All applicable requirements for Chair ascent, descent and balance are visibly fulfilled at the specified granularity.",
+              "4": "The worker shifts the pelvis over the supporting foot while mounting and descending the chair.",
               "3": "The required Chair ascent, descent and balance is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1195,14 +1195,14 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Assess only Five brush strokes and wrist articulation. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
-            "pass_criteria": "For Five brush strokes and wrist articulation, meet the applicable requirements in this task description: Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+            "question": "Using the supplied evidence, assess Five brush strokes and wrist articulation. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Shoulder, elbow and wrist coordinate through each of the five paint strokes.",
             "deduction_focus": "Score only Five brush strokes and wrist articulation. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "anchors": {
-              "4": "All applicable requirements for Five brush strokes and wrist articulation are visibly fulfilled at the specified granularity.",
+              "4": "Shoulder, elbow and wrist coordinate through each of the five paint strokes.",
               "3": "The required Five brush strokes and wrist articulation is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1224,14 +1224,14 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Assess only Supply cart wheel rotation. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
-            "pass_criteria": "For Supply cart wheel rotation, meet the applicable requirements in this task description: Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+            "question": "Using the supplied evidence, assess Supply cart wheel rotation. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Cart casters rotate consistently with the supply cart's ground travel.",
             "deduction_focus": "Score only Supply cart wheel rotation. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "anchors": {
-              "4": "All applicable requirements for Supply cart wheel rotation are visibly fulfilled at the specified granularity.",
+              "4": "Cart casters rotate consistently with the supply cart's ground travel.",
               "3": "The required Supply cart wheel rotation is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -1244,6 +1244,6 @@
     }
   ],
   "visual_target": "Detailed Proxy · Multi-Part Flat Color. Read renovation work through articulated workers, distinct part colors and sculpted thumb/mitten or grouped-finger hands.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }

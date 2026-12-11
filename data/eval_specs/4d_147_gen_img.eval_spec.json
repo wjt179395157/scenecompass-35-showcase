@@ -522,14 +522,14 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Assess only Stumble and assisted recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene kinematic realism across all 4 humans and 3 vehicles: (1) P02's off-balance trip, forward knee/hand impact absorption, and weight-transfer pull-up recovery; (2) synchronized 3-person fast jogging gait with knee drive and planted footsteps (no ice-skating); (3) all 3 pickup trucks following realistic curved Ackermann steering trajectories with wheels rotating proportionally to ground travel rather than crab-sliding sideways with frozen wheels.",
-            "pass_criteria": "For Stumble and assisted recovery, meet the applicable requirements in this task description: Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks.",
+            "question": "Using the supplied evidence, assess Stumble and assisted recovery. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The stumbling actor loses balance, engages the support and rises with a coordinated pull-up.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "deduction_focus": "Score only Stumble and assisted recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Stumble and assisted recovery are visibly fulfilled at the specified granularity.",
+              "4": "The stumbling actor loses balance, engages the support and rises with a coordinated pull-up.",
               "3": "The required Stumble and assisted recovery is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -551,14 +551,14 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Assess only Ladder carrier coordination and guiding gestures. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene kinematic realism across all 4 humans and 3 vehicles: (1) P02's off-balance trip, forward knee/hand impact absorption, and weight-transfer pull-up recovery; (2) synchronized 3-person fast jogging gait with knee drive and planted footsteps (no ice-skating); (3) all 3 pickup trucks following realistic curved Ackermann steering trajectories with wheels rotating proportionally to ground travel rather than crab-sliding sideways with frozen wheels.",
-            "pass_criteria": "For Ladder carrier coordination and guiding gestures, meet the applicable requirements in this task description: Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks.",
+            "question": "Using the supplied evidence, assess Ladder carrier coordination and guiding gestures. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The three carriers coordinate the ladder movement with their running cadence and the guiding gestures.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "deduction_focus": "Score only Ladder carrier coordination and guiding gestures. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Ladder carrier coordination and guiding gestures are visibly fulfilled at the specified granularity.",
+              "4": "The three carriers coordinate the ladder movement with their running cadence and the guiding gestures.",
               "3": "The required Ladder carrier coordination and guiding gestures is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -580,14 +580,14 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Assess only Pickup steering and wheel travel. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene kinematic realism across all 4 humans and 3 vehicles: (1) P02's off-balance trip, forward knee/hand impact absorption, and weight-transfer pull-up recovery; (2) synchronized 3-person fast jogging gait with knee drive and planted footsteps (no ice-skating); (3) all 3 pickup trucks following realistic curved Ackermann steering trajectories with wheels rotating proportionally to ground travel rather than crab-sliding sideways with frozen wheels.",
-            "pass_criteria": "For Pickup steering and wheel travel, meet the applicable requirements in this task description: Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks.",
+            "question": "Using the supplied evidence, assess Pickup steering and wheel travel. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Pickup steering, yaw and wheel rotation follow the curved backing and driving paths.",
             "reference_images": [
               "inputs/granularity_reference.png"
             ],
             "deduction_focus": "Score only Pickup steering and wheel travel. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for Pickup steering and wheel travel are visibly fulfilled at the specified granularity.",
+              "4": "Pickup steering, yaw and wheel rotation follow the curved backing and driving paths.",
               "3": "The required Pickup steering and wheel travel is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -600,6 +600,6 @@
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read firefighters by helmet/visor, SCBA and segmented object-color geometry.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }

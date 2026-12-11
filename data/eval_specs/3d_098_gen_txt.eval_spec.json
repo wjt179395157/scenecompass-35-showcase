@@ -87,11 +87,11 @@
           "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "question": "Assess only level changes, circulation and bridge clearances. Apply the relevant details from the original task question: Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Inspect the renders on 0-4 strictly for 3D structural completeness, two-level architectural section fidelity, and hollow negative-space topology: (1) does a sunken delivery court and unloading niche sit 2.40m below the upper public floor, crossed by an enclosed single-span reading bridge with low sills, clear transparent reading_bridge_glazing, and full adult standing headroom (>=2.10m) beneath its center soffit, paired with a separate descending staff stair? (2) do reading_table (open under-table leg space) and the wide unglazed west partition portal into Map Stacks preserve true open sightlines? (3) are shelving_bays_abc three open-front high archival shelving bays beneath continuous ladder_guide_rail with open-rung rolling_stack_ladder, and does flat_file_cabinet feature a clear tempered-glass top vitrine panel exposing a genuinely hollow 5-wall flat_file_top_drawer housing decoupled survey_map_sheet?",
-            "pass_criteria": "For level changes, circulation and bridge clearances, meet the applicable requirements in this task description: Complete 5-zone, two-level cartographic archive verified across cam_01..cam_06 and quad_NE/NW/SE/SW with sunken 2.40m delivery court & unloading niche, transparent glazed reading bridge with >=2.10m under-bridge headroom, descending staff stair, open stacks partition portal, open-leg reading table with hinged clear registration frame, 3 open shelving bays + open-rung rolling track ladder, and clear-glass-topped flat-file cabinet revealing a true 5-wall hollow top drawer containing survey_map_sheet.",
+            "question": "Using the supplied evidence, assess level changes, circulation and bridge clearances. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Trace circulation between both levels, the sunken court and clear volume beneath the glazed bridge.",
             "deduction_focus": "Score only level changes, circulation and bridge clearances. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for level changes, circulation and bridge clearances are visibly fulfilled at the specified granularity.",
+              "4": "Trace circulation between both levels, the sunken court and clear volume beneath the glazed bridge.",
               "3": "The required level changes, circulation and bridge clearances is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -107,11 +107,11 @@
           "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "question": "Assess only archive furniture, drawers and recesses. Apply the relevant details from the original task question: Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Inspect the renders on 0-4 strictly for 3D structural completeness, two-level architectural section fidelity, and hollow negative-space topology: (1) does a sunken delivery court and unloading niche sit 2.40m below the upper public floor, crossed by an enclosed single-span reading bridge with low sills, clear transparent reading_bridge_glazing, and full adult standing headroom (>=2.10m) beneath its center soffit, paired with a separate descending staff stair? (2) do reading_table (open under-table leg space) and the wide unglazed west partition portal into Map Stacks preserve true open sightlines? (3) are shelving_bays_abc three open-front high archival shelving bays beneath continuous ladder_guide_rail with open-rung rolling_stack_ladder, and does flat_file_cabinet feature a clear tempered-glass top vitrine panel exposing a genuinely hollow 5-wall flat_file_top_drawer housing decoupled survey_map_sheet?",
-            "pass_criteria": "For archive furniture, drawers and recesses, meet the applicable requirements in this task description: Complete 5-zone, two-level cartographic archive verified across cam_01..cam_06 and quad_NE/NW/SE/SW with sunken 2.40m delivery court & unloading niche, transparent glazed reading bridge with >=2.10m under-bridge headroom, descending staff stair, open stacks partition portal, open-leg reading table with hinged clear registration frame, 3 open shelving bays + open-rung rolling track ladder, and clear-glass-topped flat-file cabinet revealing a true 5-wall hollow top drawer containing survey_map_sheet.",
+            "question": "Using the supplied evidence, assess archive furniture, drawers and recesses. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Inspect visible depth and usable openings of the archive drawer, storage recesses and integrated furnishings.",
             "deduction_focus": "Score only archive furniture, drawers and recesses. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for archive furniture, drawers and recesses are visibly fulfilled at the specified granularity.",
+              "4": "Inspect visible depth and usable openings of the archive drawer, storage recesses and integrated furnishings.",
               "3": "The required archive furniture, drawers and recesses is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -727,6 +727,6 @@
     }
   ],
   "visual_target": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin. Inspect the bridge, court clearances, archive circulation and visible glazing from the named cameras.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }

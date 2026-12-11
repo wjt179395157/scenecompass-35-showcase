@@ -87,11 +87,11 @@
           "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "question": "Assess only room shell, zones and pass-through. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view inspection renders (diagnostic cameras cam_01..cam_06 and exterior oblique quadrant views quad_NE/NW/SE/SW) on 0-4 strictly for 3D structural completeness, single-sided backface-culled shell visibility, and genuine hollow negative-space topology: (1) do the exterior quadrant views see cleanly into the studio interior (single-sided inward-facing walls/ceiling with backface culling rather than an opaque outer roof/wall box blocking the quadrant views), while pass_through_counter_frame features a genuinely open serving window portal and south_plating_island preserves open under-island leg/shelf clearance? (2) is stainless_sink_basin recessed into a real rectangular countertop cutout (never capped over by a flat counter plane) above a hollow under-sink plumbing cavity visible behind clear-glass under_sink_hinged_door? (3) is hollow_cutlery_drawer a true 5-wall hollow open drawer box containing decoupled chef_cleaver and whisk_tool? (4) is ceramic_soup_tureen an open-mouth hollow bowl with real wall thickness sitting inside the 4-wall recessed gallery rim of service_rail_cart with serving_ladle nested inside its cavity and tureen_lid beside it? (5) is east_pantry_rack a 4-tier open-frame shelving unit holding decoupled stacked_stockpots?",
-            "pass_criteria": "For room shell, zones and pass-through, meet the applicable requirements in this task description: Complete 5-zone teaching kitchen geometry with backface-culled single-sided outer walls/ceiling allowing unobstructed quadrant inspection, open central pass-through serving window, open under-island frame, genuinely recessed 5-wall sink cutout + hollow under-sink P-trap cavity, genuinely hollow 5-wall pull-out cutlery drawer with loose utensils, open-mouth hollow ceramic soup tureen inside a 4-wall recessed cart tray with nested ladle, and 4-tier open east pantry rack.",
+            "question": "Using the supplied evidence, assess room shell, zones and pass-through. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Trace the five kitchen zones and the open serving window; inspect visibility through the exterior inspection shell.",
             "deduction_focus": "Score only room shell, zones and pass-through. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for room shell, zones and pass-through are visibly fulfilled at the specified granularity.",
+              "4": "Trace the five kitchen zones and the open serving window; inspect visibility through the exterior inspection shell.",
               "3": "The required room shell, zones and pass-through is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -107,11 +107,11 @@
           "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "question": "Assess only island frame, recessed fittings and mechanisms. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view inspection renders (diagnostic cameras cam_01..cam_06 and exterior oblique quadrant views quad_NE/NW/SE/SW) on 0-4 strictly for 3D structural completeness, single-sided backface-culled shell visibility, and genuine hollow negative-space topology: (1) do the exterior quadrant views see cleanly into the studio interior (single-sided inward-facing walls/ceiling with backface culling rather than an opaque outer roof/wall box blocking the quadrant views), while pass_through_counter_frame features a genuinely open serving window portal and south_plating_island preserves open under-island leg/shelf clearance? (2) is stainless_sink_basin recessed into a real rectangular countertop cutout (never capped over by a flat counter plane) above a hollow under-sink plumbing cavity visible behind clear-glass under_sink_hinged_door? (3) is hollow_cutlery_drawer a true 5-wall hollow open drawer box containing decoupled chef_cleaver and whisk_tool? (4) is ceramic_soup_tureen an open-mouth hollow bowl with real wall thickness sitting inside the 4-wall recessed gallery rim of service_rail_cart with serving_ladle nested inside its cavity and tureen_lid beside it? (5) is east_pantry_rack a 4-tier open-frame shelving unit holding decoupled stacked_stockpots?",
-            "pass_criteria": "For island frame, recessed fittings and mechanisms, meet the applicable requirements in this task description: Complete 5-zone teaching kitchen geometry with backface-culled single-sided outer walls/ceiling allowing unobstructed quadrant inspection, open central pass-through serving window, open under-island frame, genuinely recessed 5-wall sink cutout + hollow under-sink P-trap cavity, genuinely hollow 5-wall pull-out cutlery drawer with loose utensils, open-mouth hollow ceramic soup tureen inside a 4-wall recessed cart tray with nested ladle, and 4-tier open east pantry rack.",
+            "question": "Using the supplied evidence, assess island frame, recessed fittings and mechanisms. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Inspect the open under-island frame, recessed drawer and functional cavities at the named diagnostic views.",
             "deduction_focus": "Score only island frame, recessed fittings and mechanisms. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "anchors": {
-              "4": "All applicable requirements for island frame, recessed fittings and mechanisms are visibly fulfilled at the specified granularity.",
+              "4": "Inspect the open under-island frame, recessed drawer and functional cavities at the named diagnostic views.",
               "3": "The required island frame, recessed fittings and mechanisms is clear with a minor localized deviation.",
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
@@ -768,6 +768,6 @@
     }
   ],
   "visual_target": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin. Inspect teaching-kitchen zones, bolt and folding bridge geometry, named views and specified PBR finish.",
-  "judge_revision": "task-components-v1",
+  "judge_revision": "task-components-v2",
   "aggregation_revision": "independent-v1"
 }
