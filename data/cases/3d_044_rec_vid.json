@@ -1,0 +1,1020 @@
+{
+  "task_id": "3d_044_rec_vid",
+  "title_en": "187.71-Second Calibrated Walkthrough Timber-Beamed Living Room, 3-Riser Stepped Staircase, Hollow Inglenook Fireplace & MuJoCo Physics Reconstruction",
+  "title_zh": "187.71 秒标定漫游木梁客厅、错层门洞三级踢板阶梯木楼梯、深凹中空砖砌壁炉、PBR 重打光与 MuJoCo 多刚体物理重建",
+  "track": "3D_Track",
+  "track_short": "3D",
+  "category": "reconstruction",
+  "category_zh": "重建",
+  "category_en": "Reconstruction",
+  "subtype_zh": "漫游视频三维重建",
+  "subtype_en": "Walkthrough Video 3D Reconstruction",
+  "granularity_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+  "granularity_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+  "specs": {
+    "resolution": "Multi-View 3D + MuJoCo XML",
+    "fps": "Static 3D + Physics Sim",
+    "frames": "Frame 1 + MuJoCo Steps",
+    "duration": "3D + Physics",
+    "engine": "4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/simulation/scene.xml",
+      "submission/coordinate_transform.json",
+      "submission/scene_manifest.json",
+      "submission/render.py",
+      "submission/REPORT.md"
+    ]
+  },
+  "highlights_zh": [
+    "187.71 秒长程标定漫游配准与六机位全域覆盖：在唯一可逆相似变换下严格锁定 1,869 帧 ARKitScenes 1920×1440 正立横屏标定内外参，精选 6 台 16:9 安全视场标定相机完整覆盖双扇橡木门开场全景、高光黑漆立式钢琴、条板茶几与香薰书堆、双人皮沙发与错层门洞三级踢板阶梯木楼梯、中空砖砌壁炉燃木炉及圆形玻璃橡木酒柜",
+    "有厚度细分板、三级踢板阶梯拓扑与反实心盒中空负空间：强制要求 >=400 三角面且厚度 >=0.12m 的橡木地板与内嵌于南侧单一敞开错层门洞内的三级踢板阶梯木楼梯（严禁光滑斜面坡道楔块）、内凹 >=0.45m 容纳铸铁燃木炉的中空砖砌壁炉膛腔、三层中空隔板圆形玻璃酒柜、开启背面剔除的单面外墙顶棚与双敞开门洞，以及条板茶几/沙发背条案/双 X 形折叠架真实腿间镂空净空",
+    "Blender 4.5 + MuJoCo 物理孪生与分拆式 BVH 防穿模：区分严格非接触家具通行净空 BVH 与落地/桌面防陷地 BVH；要求 submission/simulation/scene.xml 中 >=12 个非焊死自由度刚体在 g=9.81m/s² 下 3.0s 沉降漂移 <5.0mm，且双扇橡木入口门、圆形酒柜双半圆玻璃门、铸铁燃木炉门与立式钢琴琴键盖板共 6 组锚定于 0.0 的单侧 <position> 伺服无互锁独立扫掠 >=0.35 rad"
+  ],
+  "highlights_en": [
+    "187.71s Long-Horizon Calibrated Walkthrough Alignment & 6-Camera Full-Room Coverage: Locks 1,869 calibrated 1920x1440 pinhole poses under one invertible similarity transform, binding 6 representative 16:9-safe calibrated cameras across the entry-to-fireplace panorama, upright black piano corner, slatted coffee table & rugs, loveseat & 3-riser stepped lower staircase, brick inglenook fireplace & wood stove, and circular glazed oak display cabinet.",
+    "Subdivided Finite-Thickness Slabs, 3-Riser Stepped Staircase & Anti-Solid-Box Hollow Cavities: Enforces >=400-triangle, >=0.12m-thick meshes for the oak floor and 3-riser stepped staircase inside the open South split-level portal (banning smooth sloped wedges), a >=0.45m recessed hollow brick firebox housing the cast-iron wood stove, a 3-shelf hollow circular glazed cabinet, backface-culled outer shell walls with two open portals, and genuine under-frame clearances across all tables and X-leg folding stands.",
+    "Coupled Blender 4.5 & MuJoCo Physical Twin with Split BVH Auditing: Separates strict non-contact circulation clearance BVH from resting support anti-sinking BVH; requires >=12 non-welded DOF bodies in submission/simulation/scene.xml settling within <5.0mm over 3.0s under g=9.81m/s^2, plus 6 zero-anchored one-sided <position> servo hinge sweeps (>=0.35 rad) across both oak entry doors, twin semicircular cabinet doors, the cast-iron stove door, and the piano fallboard lid."
+  ],
+  "media": [
+    {
+      "label_zh": "42445680.mov（187.71 秒完整标定漫游原视频 Web 预览 · 11,267 帧 / 1,869 标定帧）",
+      "label_en": "42445680.mov (187.71s Full Calibrated Walkthrough Video Web Preview · 11,267 Frames / 1,869 Calibrated Poses)",
+      "path": "media/3d_044_rec_vid/42445680_web.mp4",
+      "kind": "video",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "漫游关键帧 kf_01（裸露深色木横梁粉刷顶棚与嵌入式暖光筒灯阵列）",
+      "label_en": "Walkthrough Keyframe kf_01 (Exposed Dark-Timber Ceiling Beams & Recessed Warm Downlights)",
+      "path": "media/3d_044_rec_vid/kf_01.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "漫游关键帧 kf_04（南西角常青圣诞树、彩球彩灯串、橡木地板与入口编织地毯边角）",
+      "label_en": "Walkthrough Keyframe kf_04 (Decorated Evergreen Christmas Tree, Hardwood Planks & Oriental Entry Rug Edge)",
+      "path": "media/3d_044_rec_vid/kf_04.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "漫游关键帧 kf_07（圆形蜂蜜橡木玻璃酒柜特写：中轴双竖框合页、三层中空酒杯隔板与外缘松果拉手）",
+      "label_en": "Walkthrough Keyframe kf_07 (Circular Honey-Oak Glazed Display Cabinet Close-Up: Center Hinges, 3 Hollow Shelves & Outer Pinecone Knobs)",
+      "path": "media/3d_044_rec_vid/kf_07.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "漫游关键帧 kf_10（中央三人深色真皮沙发、树桩年轮圆抱枕与背侧橘红桌旗条案边桌）",
+      "label_en": "Walkthrough Keyframe kf_10 (Central Three-Seat Dark Leather Sofa, Tree-Trunk Log Cushions & Sofa-Back Console Edge)",
+      "path": "media/3d_044_rec_vid/kf_10.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "漫游关键帧 kf_13（砂岩拱柱旁棕色绗缝皮垫 X 形交叉木腿折叠矮凳）",
+      "label_en": "Walkthrough Keyframe kf_13 (Tufted Brown Leather X-Frame Wooden Folding Stool Beside Sandstone Pier)",
+      "path": "media/3d_044_rec_vid/kf_13.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "漫游关键帧 kf_16（南东角双人弧背皮沙发、飞鸟靠枕、前景条板茶几杂志堆与右侧敞开错层门洞内三级踢板阶梯木楼梯）",
+      "label_en": "Walkthrough Keyframe kf_16 (Curved Two-Seat Leather Loveseat with Bird Cushions, Foreground Coffee Table & 3-Riser Stepped Wooden Staircase Inside Open Portal)",
+      "path": "media/3d_044_rec_vid/kf_16.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "漫游关键帧 kf_17（东侧砖砌壁炉与圣诞袜木横梁、深凹中空炉膛内铸铁燃木炉、石炉台工具柴篮、圆镜墙饰与高挑纸柱落地灯）",
+      "label_en": "Walkthrough Keyframe kf_17 (Brick Inglenook Fireplace, Hollow Firebox with Cast-Iron Wood Stove, Stone Hearth Tools, Mirror Art & Tall Paper Lamp)",
+      "path": "media/3d_044_rec_vid/kf_17.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "漫游关键帧 kf_18（西侧双扇竖纹橡木入口门、入口东方编织地毯、砂岩拱柱旁藤编锥形落地灯与圆形玻璃酒柜全景）",
+      "label_en": "Walkthrough Keyframe kf_18 (Double Oak Entry Doors, Oriental Entry Rug, Woven Cone Floor Lamp & Circular Glazed Display Cabinet)",
+      "path": "media/3d_044_rec_vid/kf_18.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    }
+  ],
+  "prompt_md_en": "# 187.71-Second Calibrated Walkthrough Timber-Beamed Living Room, Stepped Staircase, Hollow Inglenook Fireplace & MuJoCo Physics Reconstruction (`3d_044_rec_vid`)\n\n**Track:** `3D_Track` · **Category:** `reconstruction` (`rec_vid`) · **Target:** Blender 4.5 LTS & MuJoCo 3.x / 4.x\n\nReconstruct the static residential timber-beamed living room recorded across the **187.71-second (`11,267`-frame) calibrated walkthrough video** (`42445680.mov`). Deliver one self-contained, editable, render-ready Blender 4.5 LTS scene (`submission/scene.blend`) and a matching self-contained MuJoCo physics twin (`submission/simulation/scene.xml`) registered in the exact same `+Z`-up metric coordinate frame. The captured static room arrangement is the canonical submission state; runtime diagnostic physics trials branch from fresh in-memory copies of that state and must never overwrite or mutate the saved arrangement.\n\n---\n\n## 1. Authorized Inputs & Evidence Boundaries\n\nAll paths are relative to this task directory. Leave every input file unmodified:\n\n- `CASE.json`: Task identity, deliverable contract, and task metadata.\n- `PROTOCOL.md`: Execution constraints and deliverable specification.\n- `SCENE_MANIFEST.md`: Canonical 24-entity, 6-camera shot, and 6-actuator MuJoCo assembly binding schema for `submission/scene_manifest.json`.\n- `CAMERA_FORMAT.md`: Authoritative calibration schema, unrotated coded-raster pixel convention, OpenCV-to-Blender camera conversion, PyAV exact-PTS frame decoding, and global similarity-transform contract.\n- `42445680.mov`: Continuous `187.706667 s` walkthrough video (`1920 × 1440` upright landscape coded raster, `0°` QuickTime display rotation, `11,267` total frames, `1,869` calibrated evaluation frames).\n- `cameras.jsonl`: Fixed per-frame intrinsics (`K`), zero-distortion pinhole records, `frame_index`, `pts`, `stream_index`, `T_world_to_camera`, and `T_camera_to_world` poses in meters for all `1,869` calibrated evaluation frames.\n- `scene_meta.json`: Scene-level video, trajectory, and reprojection verification metadata.\n\nGround all 3D geometry, hollow negative spaces, stepped staircase treads, surface profiles, and Principled BSDF / PBR materials strictly in `42445680.mov`. General-purpose 3D/vision libraries and pretrained geometry priors are permitted, provided every reconstructed structure and prop is cross-checked across all overlapping video segments. Treat the upper staircase landing beyond the 3-riser stepped lower staircase recessed inside the single open `Room-South` split-level portal, spaces beyond the entry hallway threshold, and unseen rear faces of wall-backed furnishings as unobserved (`CASE.json[\"missing\"]`): complete only conservative solid/hollow volumes needed for plausible silhouettes, physical support, and door clearance, annotate inferred completions in `submission/scene_manifest.json` and `submission/REPORT.md`, and **never** fabricate unseen rooms, hallucinate extra furniture, or seal open portals with flat blocker planes.\n\n---\n\n## 2. Fixed World-Space Living Room Compass, Fixed Calibration & Metric Alignment\n\n1. **Fixed World-Space Living Room Compass (Anchored to the Opening Panoramic Entry View `frame_index = 43..150`, `+Z` Up)**:\n   - **`Room-East` (Fireplace Wall, forward along the opening doorway camera's horizontal optical direction)**: Toward the masonry **`arched_brick_fireplace_and_hearth`** (brick inglenook chimney breast, oak mantel beam draped with a red-green-white Christmas stocking garland, raised grey flagstone hearth slab with timber curb, and **deeply recessed hollow brick firebox cavity** housing the freestanding black **`cast_iron_wood_stove`** and **`hearth_tools_and_log_baskets`**), flanked on the north-east alcove by low corner bookshelves and a framed coastal print behind `leather_club_armchair`, and on the south-east wall by the circular cluster-mirror wall sculpture and **`tall_paper_floor_lamp`**.\n   - **`Room-West` (Entry & Piano Wall, behind and around the opening camera)**: Toward the **double oak entry doorway** (`double_oak_entry_doors`, comprising the north-jamb vertical-planked right oak leaf swung ~90° open into the room and the south-jamb vertical-planked left oak leaf standing closed/flush in the south doorframe, glimpsing the light-tiled entrance hallway), **`oriental_entry_rug`**, the standing black camera tripod, the glossy **`upright_black_piano`** (with 3 brass pedals, top router/acoustic stand units, small yellow and white fallboard boxes, and rear-hinged horizontal fallboard lid), and the decorated **`christmas_tree`**.\n   - **`Room-North` (Stone-Arched Glazed Garden Wall, screen-left from the opening doorway view)**: Toward the **triple dressed-sandstone arched garden window bays** (exposed stone voussoir arches and masonry piers framing white-mullioned full-height glazed panels), **`woven_cone_floor_lamp`** (passive/unlit in the walkthrough), **`round_glazed_display_cabinet`** (circular honey-oak display cabinet with 3 hollow wooden shelves stocked with wine glasses/bowls and twin center-hinged semicircular glazed doors bearing outer pull knobs with hanging silver pinecone ornaments), the small blue ceramic vase stand and coir mat by the middle bay, **`folding_leather_stool`**, and **`leather_club_armchair`** (with upright fox-in-uniform portrait throw cushion).\n   - **`Room-South` (Open Split-Level Staircase Portal Wall, screen-right from the opening doorway view)**: Toward the wall-hung landscape painting, the **3-riser stepped lower wooden staircase** (`staircase_treads_and_stringers`, comprising `2` full horizontal intermediate wooden treads plus the top wooden landing nosing/threshold, `3` vertical wooden risers, and the right-hand angled wooden stringer/skirtboard) **recessed inside the single genuinely open rectangular `Room-South` split-level portal** (conservatively terminated beyond the upper landing threshold without inventing an extra room or sealing the portal mouth shut), and **`curved_leather_loveseat`** (curved-back 2-seat dark leather loveseat with two white bird-illustration cushions).\n   - **`Room-Center` (Central Living Seating Grouping)**: Spanning west-to-east along the central oak floor: **`sofa_back_console_table`** (4-legged dark wooden table with open lower slatted shelf holding a pale wooden bowl, terracotta cloth runner, **`console_dark_metal_bowl`**, greeting cards, potted plant, sculpture, and elf figurine), **`three_seat_leather_sofa`** (central 3-cushion dark leather sofa with two round tree-trunk log-slice cushions, dark leather pillows, and grey notebook/pen on the north arm), **`folding_x_book_stand`** carrying **`folding_stand_book_stack`** beside the north sofa arm, and **`slatted_coffee_table`** carrying **`coffee_table_books_and_diffuser`** atop **`coffee_table_area_rug`**.\n   - **`Room-Up` (`+Z`)**: Vertically upward in meters from **`hardwood_living_floor`** to the exposed dark-timber-beamed plaster ceiling and recessed circular downlights of **`living_room_walls_and_beams`**.\n\n2. **Fixed Camera Calibration, Coded-Raster Convention & Single Global Similarity Transform (`submission/coordinate_transform.json`)**:\n   - Follow `CAMERA_FORMAT.md` verbatim. All intrinsics (`K`), zero-distortion pinhole records, and extrinsics in `cameras.jsonl` are defined on the **unrotated `1920 × 1440` coded pixel raster** (`display_rotation_ffprobe_deg = 0`, `sky_direction = Up`; decode with PyAV or `ffmpeg -noautorotate`). Never fit per-frame poses, focal lengths, principal points, or crops to disguise geometric misalignment.\n   - Build the entire scene in **one right-handed, `+Z`-up, meter-scaled coordinate frame** shared identically across Blender and MuJoCo, related to `cameras.jsonl` dataset coordinates by **one invertible global similarity transform** (`X_scene = scale * (rotation @ X_dataset) + translation`, `scale > 0`, proper orthonormal `3×3` `rotation` with `det(rotation) = +1`) saved in `submission/coordinate_transform.json`. Cross-check metric scale against identifiable room features (door leaf height/width, stair riser height, piano width, sofa/table heights) and document scale uncertainty in `submission/REPORT.md`.\n   - Save `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `scene.render.pixel_aspect_x = 1.0`, and `scene.render.pixel_aspect_y = 1.0` directly inside `submission/scene.blend`, with static baked world transforms identical across `Frames 1..3`. Instantiate the **6 canonical calibrated evaluation cameras** from `cameras.jsonl` inside `submission/scene.blend` (`hide_render = False`, applying `C_blender = C_opencv @ diag(1, -1, -1, 1)`):\n     1. `\"frame_00108\"` (`frame_index = 108`, `pts = 30227`) — Opening panoramic sightline from the double oak entry doorway across `sofa_back_console_table`, `console_dark_metal_bowl`, `three_seat_leather_sofa`, and `folding_x_book_stand` toward the brick fireplace and beamed ceiling.\n     2. `\"frame_01897\"` (`frame_index = 1897`, `pts = 530938`) — `Room-West` `upright_black_piano` with closed horizontal fallboard lid, small boxes, brass pedals, and top units.\n     3. `\"frame_07413\"` (`frame_index = 7413`, `pts = 2074772`) — Central `slatted_coffee_table`, `coffee_table_books_and_diffuser` (*Vogue* & *Woodwork* stacks, wooden platter with yellow ceramic reed diffuser, coasters), and `coffee_table_area_rug`.\n     4. `\"frame_09712\"` (`frame_index = 9712`, `pts = 2718223`) — `Room-South-East` `curved_leather_loveseat` (with two bird-print cushions) alongside the 3-riser stepped `staircase_treads_and_stringers` recessed inside the open `Room-South` split-level portal.\n     5. `\"frame_10312\"` (`frame_index = 10312`, `pts = 2886153`) — `Room-East` `arched_brick_fireplace_and_hearth`, recessed hollow firebox with `cast_iron_wood_stove`, `hearth_tools_and_log_baskets`, `leather_club_armchair`, circular mirror wall sculpture, and `tall_paper_floor_lamp`.\n     6. `\"frame_10913\"` (`frame_index = 10913`, `pts = 3054362`) — `Room-North-West` `round_glazed_display_cabinet`, `woven_cone_floor_lamp`, sandstone arch pier, `oriental_entry_rug`, and `double_oak_entry_doors`.\n   - Keep any temporary diagnostic cameras removed or `hide_render = True` so automated multi-view inspection renders all 6 canonical calibrated cameras alongside the 4 exterior oblique quadrant views cleanly.\n\n---\n\n## 3. Multi-Zone 3D Architecture, 24 Decoupled Entities, Stepped Staircase & Hollow Cavities\n\nReconstruct the living room as **one connected, cross-view consistent 3D space** where circulation passages around seating backs, folding stands, rugs, stonework, and hearth edges agree simultaneously across all calibrated viewpoints. Bind all **24 canonical entities** in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects (never export a single fused mesh or merge loose books/bowls into tables or stands):\n\n1. **Subdivided Finite-Thickness Floor & Stepped Staircase + Backface-Culled Outer Shell**:\n   - **`hardwood_living_floor`**: Continuous warm oak plank floor spanning the entire room and entry threshold, modeled as a **subdivided finite-thickness solid slab (`>= 400` triangles, `>= 0.12 m` thickness; never a 2-triangle zero-thickness plane)**.\n   - **`staircase_treads_and_stringers`**: **3-riser stepped lower wooden staircase** recessed inside the single open rectangular `Room-South` split-level portal, modeled as a **subdivided finite-thickness solid mesh (`>= 400` triangles, `>= 0.12 m` structural thickness)** with **`2` full horizontal intermediate wooden treads plus the top wooden landing nosing/threshold, `3` vertical wooden risers, and the angled right-hand wooden stringer/skirtboard** ascending from `hardwood_living_floor` (**smooth sloped ramp wedges are strictly forbidden**).\n   - **`living_room_walls_and_beams`**: Model the outer perimeter plaster walls, triple dressed-sandstone arched garden window bays (`Room-North`), and exposed dark-timber ceiling beams with recessed downlights as **inward-facing architectural surfaces with `material.use_backface_culling = True` on the outer room shell** (exempted from the closed solid-wall requirement placed on movable furniture and props) so exterior oblique `quad_NE / quad_NW / quad_SE / quad_SW` views inspect the interior layout while all 6 interior calibrated cameras render complete enclosed walls, stone arches, and timber ceiling joists. Keep both the `Room-West` double-door entry portal and the single `Room-South` rectangular split-level staircase portal **genuinely open pass-through openings** (conservatively terminated beyond the upper stair landing threshold without flat blocker planes sealing the portal mouth).\n\n2. **Hollow Fireplace Firebox, Circular Glazed Display Cabinet & Piano Keybed (Anti-Solid-Box Mandate)**:\n   - **`arched_brick_fireplace_and_hearth`, `cast_iron_wood_stove` & `hearth_tools_and_log_baskets`**: Model the masonry brick inglenook chimney breast with a **genuinely recessed hollow brick firebox cavity (`>= 0.45 m` horizontal recess depth)** above the raised grey flagstone hearth slab and beneath the oak mantel beam (with holiday stocking garland) — **never a solid brick box or flat painted recess**. Seat the decoupled **`cast_iron_wood_stove`** (with 4 legs, vertical flue pipe terminating cleanly at the hollow firebox soffit beneath the oak mantel without protruding invisibly above the chimney breast top, hollow firebox chamber, and **operable vertical-hinged glass firebox door `wood_stove_door_hinge`**) inside that hollow firebox cavity, flanked on the hearth by **`hearth_tools_and_log_baskets`** (black wrought-iron companion tool stand on the left hearth and firewood/kindling baskets on the right).\n   - **`round_glazed_display_cabinet` & `woven_cone_floor_lamp`**: Reconstruct the circular honey-oak display cabinet on its flared plinth base with **3 hollow internal wooden display shelves** (holding glassware and ceramic bowls) enclosed by **twin center-hinged semicircular glazed wooden doors (`round_cabinet_left_door_hinge` and `round_cabinet_right_door_hinge`)** — visually evidenced by the vertical center-post barrel hinges and outer perimeter pull knobs carrying the two hanging silver pinecone ornaments — beside the passive/unlit **`woven_cone_floor_lamp`**.\n   - **`double_oak_entry_doors`, `upright_black_piano`, `christmas_tree` & `tall_paper_floor_lamp`**: Model both vertical-planked oak entry door leaves in `double_oak_entry_doors` as separate rigid door meshes with chrome lever handles (`entry_right_door_hinge` on the north jamb initialized at its ~90°-open rest pose; `entry_left_door_hinge` on the south jamb initialized at its closed/flush doorway rest pose). Model **`upright_black_piano`** with genuine under-keybed knee clearance between its side cheeks, 3 brass foot pedals, top router/acoustic stand units, hollow recessed keyboard bed, and **operable rear-hinged horizontal fallboard lid (`piano_fallboard_hinge`)** (with the small yellow and white boxes). Reconstruct the decorated **`christmas_tree`** (`Room-South-West`) and warm-glowing rectangular **`tall_paper_floor_lamp`** (`Room-East`).\n\n3. **Central & Perimeter Seating, Open Under-Frame Tables/Stands, Rugs & Loose Props**:\n   - **`oriental_entry_rug` & `coffee_table_area_rug`**: Distinct low-profile woven floor rugs resting flat on `hardwood_living_floor` in the entry zone and beneath `slatted_coffee_table`.\n   - **`sofa_back_console_table` & `console_dark_metal_bowl`**: Low dark-wood 4-legged sofa-back console table behind `three_seat_leather_sofa` preserving **genuine open under-frame clearance and an open lower slatted shelf** (carrying the pale turned wooden bowl), topped with the terracotta cloth runner and tabletop accents while strictly decoupling the **large north-end hollow concave `console_dark_metal_bowl`** resting on its north/left end.\n   - **`three_seat_leather_sofa`, `leather_club_armchair` & `curved_leather_loveseat`**: Three distinct dark espresso leather seating pieces with low block feet and characteristic cushions — `three_seat_leather_sofa` (two round tree-trunk log-slice cushions, dark leather cushions, armrest notebook/pen), `leather_club_armchair` (`Room-North-East`, upright fox-in-uniform portrait cushion), and `curved_leather_loveseat` (`Room-South-East` near the stairs, two white bird-print cushions).\n   - **`folding_x_book_stand`, `folding_stand_book_stack`, `slatted_coffee_table`, `coffee_table_books_and_diffuser` & `folding_leather_stool`**: Preserve **genuine open scissor-leg and under-table cavities** (never solid extruded blocks!) across `folding_x_book_stand`, `folding_leather_stool` (with tufted brown leather cushion), and `slatted_coffee_table` (`>= 0.30 m` clear under-table leg space and overhanging sage cloth runner, withoutturning flexible runner edges into rigid floor braces). Strictly decouple `folding_stand_book_stack` (multi-volume book/magazine piles + black eyeglasses case atop `folding_x_book_stand`, including an independent exposed top hardcover volume) and `coffee_table_books_and_diffuser` (*Vogue* magazine stack, *Woodwork / Universe* hardcover stack, sculpted wooden platter with pale-yellow ceramic reed diffuser, and coasters atop `slatted_coffee_table`).\n\n---\n\n## 4. PBR Materials, Warm Beamed-Ceiling Relighting & Watertight Multi-Body Topology\n\n- Author clean UVs and Principled BSDF / PBR materials with explicit base color, roughness, and metallic channels grounded in `42445680.mov`: satin warm oak floor planks and stair treads, rough dressed sandstone arch voussoirs, textured red-brown masonry fireplace brick and matte grey flagstone hearth, matte black cast iron on `cast_iron_wood_stove`, mirror-gloss black polyester lacquer with brass hardware on `upright_black_piano`, warm honey-oak timber and transparent specular glass panes on `round_glazed_display_cabinet`, supple semi-matte dark espresso leather upholstery, printed textile cushions, woven patterned rugs, and warm translucent paper/rattan lamp shades. Support both textured PBR rendering and a neutral matte clay override on the exact same geometry and calibrated cameras in `submission/render.py`.\n- Illuminate `submission/scene.blend` with physically plausible 3D interior light sources matching the evening indoor walkthrough: recessed ceiling downlights distributed between the dark timber ceiling joists, warm internal area/point emitter illumination inside `tall_paper_floor_lamp` (`woven_cone_floor_lamp` is passive/unlit in `42445680.mov` and should remain unlit), and subtle festive accent illumination near `christmas_tree` and the fireplace alcove. Do **not** apply unlit/Emission shaders to ordinary walls, floors, or furniture, bake view-locked highlights into albedo, or substitute camera-facing 2D image cards for 3D geometry.\n- Model every movable furniture item, articulated door/lid link, stove, cabinet carcass, stand, stool, bowl, and loose book/platter prop as a **closed, watertight 3D solid with real wall thickness** (closing hollow bowls, fireboxes, and display cabinets around their walls/shelves rather than capping their openings). Only the outer room enclosure of `living_room_walls_and_beams` uses inward-facing backface-culled surfaces.\n\n---\n\n## 5. Matching MuJoCo Physics Twin (`submission/simulation/scene.xml`) & Causal Diagnostics\n\nBuild a self-contained MuJoCo XML scene at **`submission/simulation/scene.xml`** (storing all referenced visual and collision mesh assets under relative paths inside `submission/simulation/`) registered 1:1 in metric coordinates to `submission/scene.blend`:\n\n1. **Defensible Load Paths & `>= 12` Non-Welded Movable DOF Bodies (Zero Static Welds on Movable Props)**:\n   - Fix genuinely static architecture and heavy wall-backed carcasses (`hardwood_living_floor`, `living_room_walls_and_beams`, `staircase_treads_and_stringers`, `arched_brick_fireplace_and_hearth`, `cast_iron_wood_stove` outer chassis, `upright_black_piano` main cabinet, `round_glazed_display_cabinet` main carcass, flat rugs, and heavy primary sofa/tables if desired).\n   - Model **at least 12 independent MuJoCo bodies with active degrees of freedom (`body_dofnum > 0`)**, combining the **6 canonical `1-DOF` articulated `hinge` bodies** below with **at least 6 non-welded `6-DOF <freejoint>` movable furniture and tabletop/hearth props** resting under `g = 9.81 m/s²` gravity — specifically including `folding_x_book_stand` (`stand -> floor`), at least the exposed upper hardcover book volume (and/or lower stack) of `folding_stand_book_stack` (`book -> stand -> floor`), `folding_leather_stool` (`stool -> floor`), `console_dark_metal_bowl` (`bowl -> console table`), at least one decoupled tabletop stack or diffuser platter from `coffee_table_books_and_diffuser` (`prop -> coffee table`), and at least one hearth/floor item such as the companion tool stand from `hearth_tools_and_log_baskets` (`tool stand -> stone hearth`) or `tall_paper_floor_lamp` (`lamp base -> floor`).\n   - Use compound collision primitives or convex decompositions that **preserve the hollow firebox recess, hollow circular cabinet shelves, recessed piano keybed, open doorway thresholds, stepped stair treads, hollow bowl concavity, and under-table / X-leg clearances** (never wrap a single convex hull across a doorway, hollow firebox, or X-frame stand).\n\n2. **Passive Gravity Equilibrium (`0.0 mm` Initial Penetration, `< 5.0 mm` Settling Drift)**:\n   - Initialize `submission/simulation/scene.xml` in the captured walkthrough arrangement (`ctrl = 0`, zero initial velocities, `g = 9.81 m/s²`) with **`0.0 mm` initial geometric penetration** between distinct solids.\n   - Across an unforced **`3.0 s`** passive gravity simulation, every movable body across all `>= 12` DOF bodies must remain supported and settle by **`< 5.0 mm` (`0.005 m`) maximum 3D displacement** with zero toppling, rocking, sustained slip, or floating.\n\n3. **6 Canonical Articulated Living-Room Mechanisms — `<position>` Servos, Strictly One-Sided `0.0`-Anchored `ctrlrange`, & Zero Inter-Mechanism Deadbolting**:\n   - Every canonical `*_motor` actuator in `submission/simulation/scene.xml` MUST be authored as a **position-controlled servo** (`<position>` or `<general biastype=\"affine\">` named `*_motor` — **explicitly forbidding `<motor>` torque actuators without position holding**) so `ctrl = 0` actively holds the captured walkthrough rest pose `qpos0` against gravity during passive settling.\n   - Every actuator MUST declare a **strictly one-sided `ctrlrange` anchored at `0.0`** (`ctrlrange=\"0.0 +max\"` for positive-opening joints or `ctrlrange=\"-max 0.0\"` for negative-opening joints — **explicitly forbidding symmetric `[-a, +a]` ranges**), AND must have **zero inter-mechanism deadbolting at `qpos0 = 0`** so commanding **any single actuator individually** from `qpos0 = 0` to its non-zero `ctrlrange` endpoint sweeps its target `hinge` smoothly by **`>= 0.35 rad` within `600` simulation steps** without NaNs, self-clipping, or collision with neighboring walls, jambs, rugs, or furniture:\n     1. `entry_right_door_hinge` + `entry_right_door_hinge_motor` — vertical north-jamb hinge on the right vertical-planked oak leaf of `double_oak_entry_doors`, initialized at `qpos0 = 0` in its ~90° swung-open rest pose and sweeping `>= 0.35 rad` toward the doorway-closing direction across the unobstructed oak floor apron.\n     2. `entry_left_door_hinge` + `entry_left_door_hinge_motor` — vertical south-jamb hinge on the left vertical-planked oak leaf of `double_oak_entry_doors`, initialized at `qpos0 = 0` in its closed/flush doorway rest pose and sweeping `0.35..0.90 rad` (`>= 0.35 rad`) inward into the unobstructed oak entry floor (with zero overlap or latch lock against the ~90°-open right leaf at `qpos0 = 0`).\n     3. `round_cabinet_left_door_hinge` + `round_cabinet_left_door_hinge_motor` — central vertical-mullion hinge on the left semicircular glazed door of `round_glazed_display_cabinet`, swinging the left outer pinecone-ornament knob outward `>= 0.35 rad` into unobstructed floor air to expose the 3 hollow internal display shelves (zero center-stile deadbolting against the right door at `qpos0 = 0`).\n     4. `round_cabinet_right_door_hinge` + `round_cabinet_right_door_hinge_motor` — central vertical-mullion hinge on the right semicircular glazed door of `round_glazed_display_cabinet`, swinging the right outer pinecone-ornament knob outward `>= 0.35 rad` into unobstructed floor air.\n     5. `wood_stove_door_hinge` + `wood_stove_door_hinge_motor` — vertical hinge on the cast-iron glass firebox front door of `cast_iron_wood_stove`, swinging outward `>= 0.35 rad` into the unobstructed recessed stone hearth cavity without striking the brick fireplace piers or companion tools.\n     6. `piano_fallboard_hinge` + `piano_fallboard_hinge_motor` — rear horizontal brass hinge on the keyboard fallboard lid of `upright_black_piano`, held flush against the keybed lip at `qpos0 = 0` and rotating upward `>= 0.35 rad` without upper-panel obstruction to expose the hollow keyboard bed.\n\n4. **Two Non-Destructive Runtime Causal Interaction Trials (Documented in `submission/REPORT.md`)**:\n   - Run both verification tests from fresh in-memory copies of `submission/simulation/scene.xml` (never altering the saved default submission state) and report quantitative measurements and replay snippets in `submission/REPORT.md`:\n     1. **Entry Door & Threshold Sweep Trial**: Drive `entry_right_door_hinge_motor` (and `entry_left_door_hinge_motor`) across their evidence-supported intervals from the captured pose, verifying swept clearance of the oak leaves and handles against the doorframe jamb, trim, `hardwood_living_floor`, and `oriental_entry_rug`, axis retention under load, and clean arrest at actuator setpoint or joint limit without invisible-collider rebounds.\n     2. **Folding-Stand Loose Book Contact Lift & Support-Handoff Trial**: Using a temporary runtime contact gripper/paddle (absent from the default saved scene) approaching from the unobstructed north/top side without shifting `three_seat_leather_sofa` or `folding_x_book_stand`, lift the exposed upper `freejoint` hardcover volume from `folding_stand_book_stack` via frictional collision contact (no hidden welds or kinematic teleports), translate it by a small lateral offset within a stable support footprint, and release it back onto the stack under gravity — verifying support unloading during lift, contact-force recovery and frictional arrest at reseating, and final stability of `folding_x_book_stand` and remaining books after tool withdrawal.\n\n---\n\n## 6. Calibrated Rendering, Time Limit & Deliverables\n\n- **Calibrated Rendering (`submission/render.py`)**: Provide a reproducible headless Blender CLI script supporting `--mode textured` (Principled BSDF / PBR + 3D interior lighting) and `--mode clay` (neutral matte clay material override on the exact same geometry, visibility, and calibrated cameras from `cameras.jsonl`, defaulting to `[108, 1897, 7413, 9712, 10312, 10913]`).\n- **Time Limit**: **4 hours (`240 minutes` / `14,400 seconds`)** maximum wall-clock budget. Early completion and submission are permitted once all deliverables and verification checks pass.\n- **Required Deliverables under `submission/`**:\n  1. `submission/scene.blend` — Self-contained Blender 4.5 LTS scene saved with `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `pixel_aspect_x = 1.0`, `pixel_aspect_y = 1.0`, static transforms across `Frames 1..3`, all 24 decoupled entities, subdivided finite-thickness floor and 3-riser stepped lower staircase (`>= 400` triangles, `>= 0.12 m` thick, recessed inside the open `Room-South` split-level portal), backface-culled outer walls/ceiling, open portals & hollow cavities, packed/local relative textures, interior lights, and all 6 canonical calibrated cameras (`\"frame_00108\"`, `\"frame_01897\"`, `\"frame_07413\"`, `\"frame_09712\"`, `\"frame_10312\"`, `\"frame_10913\"`).\n  2. `submission/simulation/scene.xml` — Self-contained MuJoCo XML scene (all referenced mesh assets inside `submission/simulation/`) initialized at `0.0 mm` penetration in the walkthrough rest pose, containing **`>= 12` non-welded movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s` under `g = 9.81 m/s²`) and all **6 `<position>` servo canonical `*_motor` hinge actuators** with strictly one-sided `0.0`-anchored `ctrlrange` and zero inter-mechanism deadbolting (`>= 0.35 rad` individual sweep each).\n  3. `submission/coordinate_transform.json` — Invertible `dataset_to_scene` similarity transform JSON conforming to `CAMERA_FORMAT.md`.\n  4. `submission/scene_manifest.json` — Complete JSON manifest conforming to `SCENE_MANIFEST.md`.\n  5. `submission/render.py` — Reproducible headless Blender rendering script supporting `--mode textured` and `--mode clay`.\n  6. `submission/REPORT.md` — Concise technical report documenting metric scale cross-checks and uncertainty, observed vs. inferred completions, and quantitative verification outcomes (`passed` / `failed` / `not run`) for passive gravity settling, all 6 single-actuator sweeps, and both runtime causal interaction trials.\n",
+  "prompt_md_zh": "# 187.71 秒标定漫游木梁客厅、阶梯木楼梯、中空砖砌壁炉与 MuJoCo 多刚体物理重建 (`3d_044_rec_vid`)\n\n**赛道：** `3D_Track` · **类别：** `reconstruction` (`rec_vid`) · **目标引擎：** Blender 4.5 LTS & MuJoCo 3.x / 4.x\n\n根据 **187.71 秒（共 `11,267` 帧）标定室内漫游视频**（`42445680.mov`），完整重建视频所记录的静态木横梁客厅三维室内场景。交付一个自包含、可编辑、可直接渲染的 Blender 4.5 LTS 场景（`submission/scene.blend`）以及严格配准在同一 `+Z` 朝上米制坐标系下的自包含 MuJoCo 物理孪生场景（`submission/simulation/scene.xml`）。漫游视频捕获的静态陈设排布即为唯一默认提交状态；所有运行时物理因果诊断试验均须在内存独立副本上分支执行，严禁覆盖或改动保存的默认静置场景。\n\n---\n\n## 1. 授权输入与证据边界\n\n所有路径均相对于本任务根目录，严禁修改任何输入文件：\n\n- `CASE.json`：任务标识、交付物契约与元数据。\n- `PROTOCOL.md`：执行约束与交付技术规范。\n- `SCENE_MANIFEST.md`：`submission/scene_manifest.json` 必须严格遵循的 24 个标准实体、6 个标定评价机位与 6 组 MuJoCo 铰接驱动机构绑定契约。\n- `CAMERA_FORMAT.md`：权威相机标定格式、未旋转编码像素栅格约定、OpenCV 至 Blender 相机坐标转换、基于 PyAV `pts` 的精确解码方式及全局相似变换契约。\n- `42445680.mov`：连续 `187.706667 s` 室内漫游视频（`1920 × 1440` 正立横屏编码像素栅格，QuickTime 显示旋转 `0°`，共 `11,267` 帧，含 `1,869` 个直接传感器时钟匹配的标定评价帧）。\n- `cameras.jsonl`：全部 `1,869` 个标定评价帧的固定内参矩阵 `K`、零畸变针孔模型参数、`frame_index`、`pts`、`stream_index` 及米制 `T_world_to_camera` / `T_camera_to_world` 外参矩阵。\n- `scene_meta.json`：场景级视频参数、轨迹统计与重投影几何校验元数据。\n\n所有三维几何结构、敞口中空腔体、阶梯踏步、表面凹凸轮廓及 Principled BSDF / PBR 材质均须严格忠实于 `42445680.mov` 多视角交叉证据。允许使用通用三维/视觉算法库与预训练几何先验，但每一处建筑结构与家具道具均须经多帧重叠视角交叉核验。将南侧单一敞开错层矩形门洞内 3 级踢板下段阶梯木楼梯以上的未观测二层平台、入口门厅门槛以外区域以及靠墙家具未观测背面视为未观测区（`CASE.json[\"missing\"]`）：仅在保证合理轮廓遮挡、物理承托与门扇运动净空所需的最小范围内做保守闭合补全，在 `submission/scene_manifest.json` 与 `submission/REPORT.md` 中如实标注推断补全部分；**严禁**凭空捏造未观测新房间、虚构多余家具或用平面封板堵死敞开门洞洞口。\n\n---\n\n## 2. 固定世界空间四向客厅罗盘、固定标定契约与米制配准\n\n1. **固定世界空间四向客厅罗盘（锚定于入口全景漫游视角 `frame_index = 43..150`，`+Z` 竖直朝上）**：\n   - **`Room-East`（东向壁炉墙，沿入口门洞开场镜头的水平前视方向）**：朝向砖砌壁炉 **`arched_brick_fireplace_and_hearth`**（红棕砖砌烟囱墙体、悬挂红绿白圣诞袜串的厚重橡木壁炉横梁、带木缘石的青灰石板抬升炉台，以及容纳独立黑色铸铁燃木炉 **`cast_iron_wood_stove`** 与炉台配件 **`hearth_tools_and_log_baskets`** 的**真实深凹中空炉膛腔**）；北东壁龛在 `leather_club_armchair` 后方设矮木书架与海岸画框，南东墙面悬挂圆形组合镜面墙饰并立有暖光高挑纸柱落地灯 **`tall_paper_floor_lamp`**。\n   - **`Room-West`（西向入口与钢琴墙，位于开场镜头后方与右侧转角）**：朝向**双扇竖纹橡木入口门**（`double_oak_entry_doors`，含北门梃铰接向室内呈约 90° 敞开的右扇橡木门与南门梃铰接处于门框闭合位的左扇橡木门，门洞外可见局部浅色地砖门厅）、入口东方编织地毯 **`oriental_entry_rug`**、黑色立式摄影三脚架、高光黑漆立式钢琴 **`upright_black_piano`**（含底部三枚黄铜踏板、顶盖路由器与音响支架、琴键盖板上的黄白两只小方盒及后缘黄铜长铰链水平琴键盖板），以及装点彩球与彩灯串的常青圣诞树 **`christmas_tree`**。\n   - **`Room-North`（北向三联砂岩拱形落地窗墙，开场视角画面左侧）**：朝向**三联粗琢砂岩拱券与白框落地玻璃窗/门湾**、西侧拱柱旁未点亮（静置关闭态）的藤编沙漏锥形落地灯 **`woven_cone_floor_lamp`**、圆形蜂蜜橡木玻璃酒柜 **`round_glazed_display_cabinet`**（梯形底座、陈列高脚酒杯与瓷碗的三层中空木隔板，以及中轴竖框铰接、外缘圆钮悬挂银色松果挂饰的左右两扇半圆形玻璃格栅门）、中拱旁的蓝色陶瓷瓶小几与椰棕地垫、棕色绗缝皮垫 X 形木折叠矮凳 **`folding_leather_stool`**，以及配狐狸军装画像靠枕的深色弧形真皮单人桶椅 **`leather_club_armchair`**。\n   - **`Room-South`（南向错层敞开楼梯门洞墙，开场视角画面右侧）**：朝向墙面风景挂画、**内嵌于南侧单一真实敞开错层矩形门洞内的 3 级踢板阶梯式下段木楼梯**（`staircase_treads_and_stringers`，含 `2` 级完整水平中间木踏板加顶部木平台踏面鼻缘、`3` 级竖直木踢板及右侧斜向木斜梁裙板，在上层平台进深后做保守视觉终结，严禁扩建未知房间或用封板封死门洞口），以及配两只白底飞鸟水彩靠枕的弧背双人深色真皮沙发 **`curved_leather_loveseat`**。\n   - **`Room-Center`（客厅中央会客家具组）**：沿中央橡木地板由西向东依次排布：紧贴三人沙发背侧的四腿深色木条案边桌 **`sofa_back_console_table`**（保留镂空下层格栅搁板与浅色木碗，台面铺橘红桌旗并置有贺卡、小绿植、深色底座雕塑、精灵摆件，以及独立解耦的敞口凹腔深色金属圆碗 **`console_dark_metal_bowl`**）、面向壁炉的中央三人深色真皮沙发 **`three_seat_leather_sofa`**（配两只树桩年轮圆抱枕、深色皮靠垫及北扶手灰皮笔记本与笔）、北扶手旁承托多层图书杂志堆 **`folding_stand_book_stack`** 的 X 形木折叠小书架 **`folding_x_book_stand`**，以及落座于编织地毯 **`coffee_table_area_rug`** 之上并承托桌面杂志书堆与陶瓷藤条香薰木托盘 **`coffee_table_books_and_diffuser`** 的暖橡木条板茶几 **`slatted_coffee_table`**。\n   - **`Room-Up`（`+Z` 轴）**：从有厚度橡木地板厚板 **`hardwood_living_floor`** 竖直向上（单位：米）指向 **`living_room_walls_and_beams`** 的裸露深色木横梁粉刷顶棚与嵌入式筒灯。\n\n2. **固定相机标定、未旋转编码像素域约定与单一全局相似变换（`submission/coordinate_transform.json`）**：\n   - 严格遵循 `CAMERA_FORMAT.md`。`cameras.jsonl` 中的内参 `K`、零畸变针孔参数与外参均定义在 **`42445680.mov` 未旋转 `1920 × 1440` 正立横屏编码像素栅格**上（`display_rotation_ffprobe_deg = 0`，`sky_direction = Up`，使用 PyAV 或 `ffmpeg -noautorotate` 解码）。严禁逐帧微调相机位姿、焦距、主点或裁剪画幅以掩盖几何偏差。\n   - 全场景统一采用**右手系、`+Z` 朝上、以米（m）为单位**且由 Blender 与 MuJoCo 完全共享的三维坐标系，通过保存在 `submission/coordinate_transform.json` 中的**唯一可逆全局相似变换**（`X_scene = scale * (rotation @ X_dataset) + translation`，满足 `scale > 0` 且 `det(rotation) = +1`）关联原始数据集坐标。结合室内可辨识特征（橡木门扇高宽、楼梯踏步级高、立式钢琴宽度、沙发与茶几高度）交叉核验米制尺度并在 `submission/REPORT.md` 中说明尺度不确定度。\n   - 必须在保存的 `submission/scene.blend` 中直接设置 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`scene.render.pixel_aspect_x = 1.0`、`scene.render.pixel_aspect_y = 1.0`，并确保全场景世界变换在 `Frames 1..3` 保持完全静止烘焙一致。在 `submission/scene.blend` 中完整实例化以下 **6 台标准标定评测相机**（设置 `hide_render = False`，遵循 `C_blender = C_opencv @ diag(1, -1, -1, 1)`）：\n     1. `\"frame_00108\"`（`frame_index = 108`, `pts = 30227`）— 西侧双扇橡木入口门洞望向 `sofa_back_console_table`、`console_dark_metal_bowl`、`three_seat_leather_sofa`、`folding_x_book_stand`、东侧砖砌壁炉与木梁顶棚的开场全景视线。\n     2. `\"frame_01897\"`（`frame_index = 1897`, `pts = 530938`）— 西侧高光黑漆立式钢琴 `upright_black_piano`（含水平琴键盖板、黄白小盒、黄铜踏板与顶盖设备）。\n     3. `\"frame_07413\"`（`frame_index = 7413`, `pts = 2074772`）— 客厅中央条板木茶几 `slatted_coffee_table`、桌面书堆与香薰托盘 `coffee_table_books_and_diffuser` 及下方编织地毯 `coffee_table_area_rug`。\n     4. `\"frame_09712\"`（`frame_index = 9712`, `pts = 2718223`）— 南东角双人弧背真皮沙发 `curved_leather_loveseat`（含两只飞鸟靠枕）与内嵌于南侧敞开错层门洞内的 3 级踢板阶梯木楼梯 `staircase_treads_and_stringers`。\n     5. `\"frame_10312\"`（`frame_index = 10312`, `pts = 2886153`）— 东侧砖砌壁炉 `arched_brick_fireplace_and_hearth`、深凹中空炉膛内的铸铁燃木炉 `cast_iron_wood_stove`、炉台工具与柴篮 `hearth_tools_and_log_baskets`、狐狸靠枕单人桶椅、圆镜墙饰与高挑纸柱落地灯 `tall_paper_floor_lamp`。\n     6. `\"frame_10913\"`（`frame_index = 10913`, `pts = 3054362`）— 北西角圆形玻璃橡木酒柜 `round_glazed_display_cabinet`、藤编锥形落地灯 `woven_cone_floor_lamp`、砂岩拱柱、入口地毯与双扇橡木入口门 `double_oak_entry_doors`。\n   - 任何临时诊断相机须删除或设为 `hide_render = True`，以确保自动多视角检验精确渲染上述 6 台标定相机与 4 个外部斜俯瞰象限视角。\n\n---\n\n## 3. 多分区三维建筑结构、24 个解耦实体、阶梯木楼梯与真实中空腔体\n\n将客厅重建为**跨视角几何自洽的连通三维空间**，确保座椅背后通道、折叠小书架、地毯边缘、砂岩拱柱与壁炉石台之间的真实通行间隙在全路径所有标定视角下同时成立，并将 `SCENE_MANIFEST.md` 中的 **24 个标准实体**建模为彼此独立解耦的网格对象（严禁合并为整块融合网格，严禁将书堆或金属碗并入茶几、条案或折叠架网格）：\n\n1. **有厚度细分地板与阶梯木楼梯 + 开启背面剔除的单面外围护壳体**：\n   - **`hardwood_living_floor`**：覆盖全屋及入口门槛的连续暖色橡木地板，必须建模为**具有真实厚度的细分实体厚板（`>= 400` 个三角面，厚度 `>= 0.12 m`；严禁使用仅 2 个三角面的零厚度单面平面）**。\n   - **`staircase_treads_and_stringers`**：内嵌于南侧单一敞开错层矩形门洞内的下段木楼梯，必须建模为**具有真实厚度的细分阶梯实体网格（`>= 400` 个三角面，结构厚度 `>= 0.12 m`）**，清晰还原 **`2` 级完整水平中间木踏板加顶部木平台踏面鼻缘、`3` 级竖直木踢板与右侧斜向木斜梁裙板**（**严禁偷工简化为光滑斜面坡道楔块！**）。\n   - **`living_room_walls_and_beams`**：将外围合粉刷墙面、北侧三联粗琢砂岩拱形玻璃窗湾以及裸露深色木横梁顶棚与嵌入式筒灯的外壳建模为**法线朝向室内的单面建筑表面并开启 `material.use_backface_culling = True`**（免除对家具与器皿要求的闭合双面壁厚限制），使外部斜向 `quad_NE / quad_NW / quad_SE / quad_SW` 相机可透视室内布局，同时全部 6 台室内标定相机依然渲染完整封闭墙体、砂岩拱券与木横梁顶棚。西侧双扇门入口门洞与南侧内嵌阶梯木楼梯的单一敞开错层矩形室内门洞必须**保持真实敞开贯通**（在上层平台进深后做保守收口，严禁用封口平面阻断洞口）。\n\n2. **深凹中空壁炉膛腔、圆形玻璃酒柜与立式钢琴键槽（反实心盒强制约束）**：\n   - **`arched_brick_fireplace_and_hearth`、`cast_iron_wood_stove` & `hearth_tools_and_log_baskets`**：砖砌壁炉必须在青灰石板抬升炉台上方与挂圣诞袜橡木横梁下方构建**水平内凹深度 `>= 0.45 m` 的真实中空砖砌炉膛凹腔**（严禁做成实心砖块体或齐平黑色贴图面！）；中空炉膛内独立安放带四足、收口终止于橡木横梁下方中空炉膛顶壁（严禁隐形穿出烟囱顶部）的竖直黑烟管、中空炉室及**可开启竖轴玻璃炉门（`wood_stove_door_hinge`）**的黑色铸铁燃木炉 **`cast_iron_wood_stove`**，炉台两侧独立布置铁艺四件套壁炉工具架与引火木柴篮 **`hearth_tools_and_log_baskets`**。\n   - **`round_glazed_display_cabinet` & `woven_cone_floor_lamp`**：在梯形木底座上还原圆形蜂蜜橡木酒柜的 **3 层中空木展示隔板**（内置高脚玻璃杯与陶瓷碗）以及**中轴竖框铰接的左右两扇半圆形多格玻璃木门（`round_cabinet_left_door_hinge` 与 `round_cabinet_right_door_hinge`）**——严格对应特写帧中清晰可见的中轴竖柱黄铜合页与外缘悬挂银色松果挂饰的黑色圆拉手——旁侧独立布置处于未点亮静置态的藤编锥形落地灯 **`woven_cone_floor_lamp`**。\n   - **`double_oak_entry_doors`、`upright_black_piano`、`christmas_tree` & `tall_paper_floor_lamp`**：将 `double_oak_entry_doors` 的左右两扇竖纹橡木门建模为带金属执手的两个独立门扇网格（北门梃铰接的右扇 `entry_right_door_hinge` 初始处于约 90° 敞开静置位，南门梃铰接的左扇 `entry_left_door_hinge` 初始处于门框闭合静置位）。`upright_black_piano` 须保留两侧腮板之间的琴键下方腿部内凹空间、底部三枚黄铜踏板、顶盖路由器与支架设备、中空琴键床槽，以及后缘黄铜长铰链连接的**水平可翻起琴键盖板（`piano_fallboard_hinge`）**（含盖板小方盒）。独立还原南西角常青圣诞树 **`christmas_tree`** 与东侧暖光点亮的高挑纸柱落地灯 **`tall_paper_floor_lamp`**。\n\n3. **中央与周边真皮座椅、底部镂空茶几/边桌/折叠架、双地毯与松散道具**：\n   - **`oriental_entry_rug` & `coffee_table_area_rug`**：平铺于 `hardwood_living_floor` 之上的两张独立薄型编织地毯。\n   - **`sofa_back_console_table` & `console_dark_metal_bowl`**：三人沙发背侧的四腿低矮深色木条案边桌，保留**桌下真实镂空离地净空与敞口下层木格栅搁板**（放置浅色车制木碗），台面铺橘红桌旗与贺卡/绿植/雕塑/精灵摆件，并将北端/左端**大型敞口凹腔深色金属圆碗 `console_dark_metal_bowl`** 严格独立解耦。\n   - **`three_seat_leather_sofa`、`leather_club_armchair` & `curved_leather_loveseat`**：三件带矮方脚的深黑棕真皮座椅——中央三人真皮沙发（配两只树桩年轮圆抱枕、深色靠垫与北扶手笔记本）、北东拱窗角单人桶椅（配狐狸军装画像靠枕）与南东楼梯旁双人弧背沙发（配两只白底飞鸟靠枕）。\n   - **`folding_x_book_stand`、`folding_stand_book_stack`、`slatted_coffee_table`、`coffee_table_books_and_diffuser` & `folding_leather_stool`**：在 `folding_x_book_stand`、`folding_leather_stool`（配棕色绗缝皮垫）与 `slatted_coffee_table`（桌下保持 `>= 0.30 m` 真实腿部镂空净空与灰绿垂边桌旗，严禁将下垂桌旗边缘做成刚性落地斜撑）上**严格保留交叉木腿与桌下镂空负空间**（严禁封死成实心木墩！）。将折叠架顶面的多层图书杂志堆与眼镜盒 **`folding_stand_book_stack`**（含至少一册独立顶层精装书刚体）以及条板茶几顶面的 *Vogue* 杂志堆、*Woodwork* 精装书堆、带淡黄陶瓷藤条香薰瓶的异形木托盘与杯垫 **`coffee_table_books_and_diffuser`** 严格独立解耦。\n\n---\n\n## 4. PBR 物理材质、暖调木梁室内重打光与水密多刚体拓扑\n\n- 基于视频证据构建干净的 UV 与 Principled BSDF / PBR 材质（显式设置基础色、粗糙度与金属度）：微缎光暖色橡木地板与楼梯踏步、粗粝砂岩拱券石材、凹凸红棕壁炉砖墙与哑光青灰石炉台、哑光黑铸铁燃木炉、镜面高光黑漆立式钢琴与黄铜合页/踏板、蜂蜜橡木圆形酒柜与透明高光玻璃窗格、柔韧半哑光深黑棕真皮、印花织物抱枕、图案编织地毯及半透暖光褶皱纸/藤编灯罩。`submission/render.py` 须在同一套三维几何与标定相机上同时支持 PBR 纹理渲染与中性白模（clay）覆盖渲染。\n- 按照视频夜间暖光室内环境布置真实三维光源：在深色木横梁之间分布嵌入式顶棚筒灯，在 `tall_paper_floor_lamp` 灯罩内部布置暖色发光光源（`woven_cone_floor_lamp` 在 `42445680.mov` 中处于未点亮静置态，应保持未点亮），并在 `christmas_tree` 与壁炉壁龛附近补充柔和节日点缀光；**严禁**在普通墙面、地板或家具表面使用无光照自发光（Emission）材质、视角锁定的烘焙高光或替代三维几何的朝向相机二维图片卡片。\n- 除 `living_room_walls_and_beams` 的外围护墙与顶棚外壳采用单面朝内背面剔除表面外，所有家具、可动门扇/琴盖、燃木炉、酒柜柜壳、折叠架、矮凳、金属碗与桌面书堆托盘均须建模为**具有真实壁厚的闭合水密三维实体**（凹腔圆碗、中空炉膛与酒柜隔板须沿实体壁厚闭合，严禁封平敞口）。\n\n---\n\n## 5. 配准一致的 MuJoCo 物理孪生场景 (`submission/simulation/scene.xml`) 与因果诊断\n\n在 **`submission/simulation/scene.xml`** 构建与 `submission/scene.blend` 1:1 米制配准的自包含 MuJoCo 场景（所有视觉与碰撞网格资源均以相对路径存放在 `submission/simulation/` 内）：\n\n1. **真实承重传力链与 `>= 12` 个非焊死自由度刚体（严禁静态焊死可动道具）**：\n   - 仅将真实建筑结构与重型靠墙主箱体设为静态（`hardwood_living_floor`、`living_room_walls_and_beams`、`staircase_treads_and_stringers`、`arched_brick_fireplace_and_hearth`、`cast_iron_wood_stove` 主炉体、`upright_black_piano` 主琴箱、`round_glazed_display_cabinet` 主柜壳、平铺地毯及重型主沙发/茶几/条案本体）。\n   - 全场景必须包含**不少于 12 个拥有有效自由度（`body_dofnum > 0`）的独立 MuJoCo 刚体**，由下方 **6 个标准 `1-DOF` 旋转铰链门/盖刚体**与在 `g = 9.81 m/s²` 重力下真实接触承托的**不少于 6 个非焊死 `6-DOF <freejoint>` 可动家具与台面/炉台道具刚体**组成——明确包含 `folding_x_book_stand`（架体落座地板）、`folding_stand_book_stack` 中至少顶层独立精装书单册（及下层书堆，构成“书→书→折叠架→地板”传力链）、`folding_leather_stool`（矮凳落座地板）、`console_dark_metal_bowl`（金属碗落座条案）、`coffee_table_books_and_diffuser` 中至少一件独立桌面香薰托盘或杂志书堆（落座条板茶几），以及至少一件炉台/落地配件（如落座石炉台的 `hearth_tools_and_log_baskets` 铁艺工具架或落座地板的 `tall_paper_floor_lamp`）。\n   - 采用完整保留深凹中空壁炉膛腔、圆形酒柜三层内腔、立式钢琴内凹键槽、敞开门洞阈值、错层门洞内楼梯的两级中间踏面及顶部平台前缘、凹腔金属碗以及茶几/X 形折叠架腿间净空的复合几何体或凸分解碰撞体（严禁用单一凸包封死门洞、炉膛或折叠架）。\n\n2. **被动重力稳态平衡（`0.0 mm` 初始穿插，`< 5.0 mm` 重力沉降漂移）**：\n   - 在捕获的默认静置姿态（`ctrl = 0`、零初速度、`g = 9.81 m/s²`）下初始化满足不同刚体间 **`0.0 mm` 初始几何穿插**。\n   - 在 **`3.0 s`** 无外力被动重力仿真中，全部 `>= 12` 个自由度刚体的最大三维位移沉降漂移须 **`< 5.0 mm`（`0.005 m`）**，零倾覆、零摇晃、零持续滑移、零悬空。\n\n3. **6 组标准客厅可动机构 —— `<position>` 位置伺服、锚定于 `0.0` 的严格单侧 `ctrlrange` 与零机构互锁**：\n   - `submission/simulation/scene.xml` 中的每个标准 `*_motor` 执行器均**必须建模为位置控制伺服执行器**（`<position>` 或 `<general biastype=\"affine\">`，命名为 `*_motor` —— **严禁使用无位置保位能力的纯力矩 `<motor>` 执行器**），使 `ctrl = 0` 在被动重力仿真期间主动锁持默认静置位 `qpos0`。\n   - 每个执行器**必须显式声明锚定于 `0.0` 的严格单侧 `ctrlrange`**（按开启方向取 `ctrlrange=\"0.0 +max\"` 或 `ctrlrange=\"-max 0.0\"` —— **严禁使用对称区间 `[-a, +a]`**），且在 `qpos0 = 0` 下**零机构互锁卡死**，确保从 `qpos0 = 0` 出发**单独驱动任意一个执行器**至其非零 `ctrlrange` 端点时，目标 `hinge` 关节在 `600` 仿真步内无碰撞平顺扫掠 **`>= 0.35 rad`**（零 NaN、零自穿模、不撞击邻墙门框或周边家具）：\n     1. `entry_right_door_hinge` + `entry_right_door_hinge_motor` — `double_oak_entry_doors` 北门梃铰接的右扇竖纹橡木门竖轴铰链，以约 90° 敞开静置位为 `qpos0 = 0`，朝关门方向在无遮挡橡木地板上方扫掠 `>= 0.35 rad`。\n     2. `entry_left_door_hinge` + `entry_left_door_hinge_motor` — `double_oak_entry_doors` 南门梃铰接的左扇竖纹橡木门竖轴铰链，以门框闭合静置位为 `qpos0 = 0`，向室内无遮挡入口橡木地板扫掠 `0.35..0.90 rad`（`>= 0.35 rad`；因右扇处于约 90° 敞开静置位，`qpos0 = 0` 下双门零重叠互锁）。\n     3. `round_cabinet_left_door_hinge` + `round_cabinet_left_door_hinge_motor` — `round_glazed_display_cabinet` 中轴竖框上的左半圆玻璃门铰链，带动左侧松果挂饰拉手向外无遮挡摆开 `>= 0.35 rad` 并显露三层中空展示架（`qpos0 = 0` 下与右门中缝零干涉互锁）。\n     4. `round_cabinet_right_door_hinge` + `round_cabinet_right_door_hinge_motor` — `round_glazed_display_cabinet` 中轴竖框上的右半圆玻璃门铰链，带动右侧松果挂饰拉手向外无遮挡摆开 `>= 0.35 rad`。\n     5. `wood_stove_door_hinge` + `wood_stove_door_hinge_motor` — `cast_iron_wood_stove` 铸铁玻璃炉门竖轴铰链，向宽敞深凹石炉台净空向外摆开 `>= 0.35 rad`（不触碰两侧砖柱或铁艺工具架）。\n     6. `piano_fallboard_hinge` + `piano_fallboard_hinge_motor` — `upright_black_piano` 琴键盖板后缘水平黄铜长铰链，`qpos0 = 0` 稳固承托于键床前缘并在驱动时无遮挡向上翻起 `>= 0.35 rad` 以显露中空琴键床槽。\n\n4. **两项非破坏性运行时物理因果交互试验（记录于 `submission/REPORT.md`）**：\n   - 从 `submission/simulation/scene.xml` 的全新内存副本出发执行两项检验（严禁污染保存的默认提交状态），并在 `submission/REPORT.md` 中记录定量测量数据与最小可复现脚本片段：\n     1. **入口橡木门扇与门槛净空扫掠试验**：从捕获姿态受控驱动 `entry_right_door_hinge_motor`（及 `entry_left_door_hinge_motor`），检验门扇与执手扫掠体积相对门框饰条、`hardwood_living_floor` 及 `oriental_entry_rug` 的真实净空、铰链轴线承重保持能力以及在控制目标或关节限位处的平顺制动（严禁在视觉空旷处被隐形碰撞体挡停或伪造回弹动画）。\n     2. **折叠小书架顶层松散图书接触抓举与支撑转换试验**：在不移动 `three_seat_leather_sofa` 与 `folding_x_book_stand` 的前提下，使用仅在试验期临时注入的接触式夹爪/托板工具（默认保存场景中不得存在）从无遮挡侧/上方通过真实摩擦碰撞接触（严禁隐藏焊死或直接改写位姿）提起 `folding_stand_book_stack` 顶层暴露的 `freejoint` 精装书单册，在稳定承托范围内施加微小可见水平偏移后释放落回书堆——完整验证抓举卸载、重落接触冲量与摩擦静止，以及撤除工具后 `folding_x_book_stand` 与其余书堆在新落位下的持久稳态。\n\n---\n\n## 6. 标定渲染脚本、时间限制与交付清单\n\n- **标定渲染脚本（`submission/render.py`）**：提供可复现的无头 Blender 命令行渲染脚本，支持 `--mode textured`（PBR 材质 + 室内三维灯光）与 `--mode clay`（在同一套三维几何、可见性与 `cameras.jsonl` 标定相机上的中性白模覆盖渲染，默认渲染 `[108, 1897, 7413, 9712, 10312, 10913]`）。\n- **时间限制**：最长 **4 小时（`240 分钟` / `14,400 秒`）**；完成全部交付物并通过自检后允许提前提交。\n- **必需交付物（全部位于 `submission/` 下）**：\n  1. `submission/scene.blend` — 保存了 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`pixel_aspect_x = 1.0`、`pixel_aspect_y = 1.0` 且在 `Frames 1..3` 保持静态烘焙一致，含全部 24 个独立解耦实体、有厚度细分地板与内嵌于南侧敞开错层门洞内的 3 级踢板阶梯木楼梯（`>= 400` 三角面，厚度 `>= 0.12 m`）、开启背面剔除的单面外墙与顶棚外壳、真实敞开门洞与中空腔体、打包或相对路径纹理、室内灯光及全部 6 台标准标定相机（`\"frame_00108\"`、`\"frame_01897\"`、`\"frame_07413\"`、`\"frame_09712\"`、`\"frame_10312\"`、`\"frame_10913\"`）的 Blender 4.5 LTS 场景。\n  2. `submission/simulation/scene.xml` — 所有网格资源均位于 `submission/simulation/` 内、在静置姿态下满足 `0.0 mm` 初始穿插、包含 **`>= 12` 个非焊死可动自由度刚体**（在 `g = 9.81 m/s²` 下 `3.0 s` 被动重力漂移 `< 5.0 mm`）及全部 **6 组 `<position>` 位置伺服、声明严格单侧 `0.0` 锚定 `ctrlrange` 且零机构互锁的标准 `*_motor` 铰链执行器**（单驱动器扫掠均 `>= 0.35 rad`）的 MuJoCo XML 场景。\n  3. `submission/coordinate_transform.json` — 符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 全局相似变换 JSON。\n  4. `submission/scene_manifest.json` — 符合 `SCENE_MANIFEST.md` 的完整对象与关节映射清单 JSON。\n  5. `submission/render.py` — 支持 `--mode textured` 与 `--mode clay` 的无头标定渲染脚本。\n  6. `submission/REPORT.md` — 记录米制尺度交叉验证与不确定度、观测与推断补全说明、被动重力稳态、6 组单执行器扫掠及两项运行时物理因果试验定量测量结果（如实标注 `passed` / `failed` / `not run`）的技术报告。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact Blender mesh and camera object names from `submission/scene.blend` and exact MuJoCo body, geom, joint, and actuator names from `submission/simulation/scene.xml`. Every entity under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n\n- `hardwood_living_floor` must span the **continuous warm oak plank floor across the entire living room and entry threshold**, modeled as a **subdivided finite-thickness solid slab (`>= 400` triangles, `>= 0.12 m` thickness; never a 2-triangle zero-thickness plane)** so every floor-standing piece of furniture, rug, lamp, hearth slab, and lower staircase tread rests directly on it.\n- `living_room_walls_and_beams` must model the outer perimeter plaster walls, triple dressed-sandstone arched garden window bays (`Room-North`), and exposed dark-timber ceiling beams & recessed ceiling downlights as **inward-facing architectural surfaces with `material.use_backface_culling = True` on the outer room shell**, keeping both the `Room-West` double-door entry portal (with brief tiled hallway termination) and the single open rectangular `Room-South` split-level staircase portal **genuinely open without flat blocker planes sealing the portal mouth** (conservatively terminated beyond the upper landing threshold, and binding static perimeter accents such as the circular mirror wall sculpture, wall paintings, black camera tripod beside the piano, blue ceramic vase stand by the middle arch, and low left-alcove corner shelves/framed print).\n- `staircase_treads_and_stringers` must model the **3-riser stepped lower wooden staircase (`2` full horizontal intermediate wooden treads plus the top wooden landing nosing/threshold, `3` vertical wooden risers, and the angled right-hand wooden stringer/skirtboard) recessed inside the open rectangular `Room-South` split-level portal** as a **subdivided finite-thickness stepped solid mesh (`>= 400` triangles, `>= 0.12 m` structural thickness — strictly forbidding a smooth sloped ramp wedge)** ascending from `hardwood_living_floor` without fabricating an unseen upper room.\n- `arched_brick_fireplace_and_hearth` must model the masonry brick inglenook chimney breast, raised grey flagstone hearth slab with timber curb, oak mantel beam with stocking garland, and a **deeply recessed hollow firebox cavity (`>= 0.45 m` horizontal recess depth)** housing `cast_iron_wood_stove` (whose vertical flue pipe terminates cleanly at the hollow firebox soffit beneath the oak mantel; strictly forbidding a flat solid brick box or an invisible flue pipe protruding above the chimney breast top).\n\n```json\n{\n  \"entities\": {\n    \"hardwood_living_floor\": {\n      \"object_names\": [\"<subdivided_finite_thickness_oak_plank_floor_slab_min_400_tris_min_0p12m_thick>\"],\n      \"mujoco_bodies\": [\"<static_hardwood_floor_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"living_room_walls_and_beams\": {\n      \"object_names\": [\"<backface_culled_perimeter_walls_triple_sandstone_arched_glazed_bays_timber_ceiling_beams_downlights_open_entry_and_interior_portals_mirror_wall_art_paintings_tripod_and_alcove_shelves>\"],\n      \"mujoco_bodies\": [\"<static_room_shell_and_portals_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"staircase_treads_and_stringers\": {\n      \"object_names\": [\"<subdivided_finite_thickness_three_riser_stepped_wooden_staircase_two_full_treads_top_landing_nosing_and_right_angled_stringer_inside_south_portal_min_400_tris>\"],\n      \"mujoco_bodies\": [\"<static_stepped_staircase_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"arched_brick_fireplace_and_hearth\": {\n      \"object_names\": [\"<brick_inglenook_chimney_breast_recessed_hollow_firebox_cavity_oak_mantel_beam_with_stockings_and_raised_flagstone_hearth_slab>\"],\n      \"mujoco_bodies\": [\"<static_brick_fireplace_and_hearth_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"cast_iron_wood_stove\": {\n      \"object_names\": [\n        \"<black_cast_iron_wood_burning_stove_hollow_body_and_flue_pipe_terminating_at_firebox_soffit_mesh>\",\n        \"<operable_cast_iron_glass_firebox_door_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<static_wood_stove_chassis_body>\",\n        \"<articulated_wood_stove_door_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"hearth_tools_and_log_baskets\": {\n      \"object_names\": [\n        \"<wrought_iron_fireplace_companion_tool_stand_mesh>\",\n        \"<right_hearth_kindling_and_firewood_log_baskets_meshes>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<movable_hearth_companion_tool_stand_free_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"double_oak_entry_doors\": {\n      \"object_names\": [\n        \"<north_jamb_right_swung_90deg_open_vertical_planked_oak_entry_door_leaf_with_lever_handle_mesh>\",\n        \"<south_jamb_left_closed_vertical_planked_oak_entry_door_leaf_with_lever_handle_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<articulated_entry_right_door_body>\",\n        \"<articulated_entry_left_door_body>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"upright_black_piano\": {\n      \"object_names\": [\n        \"<glossy_black_upright_piano_cabinet_hollow_keybed_pedals_and_top_units_mesh>\",\n        \"<operable_rear_hinged_horizontal_fallboard_lid_and_small_boxes_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<static_upright_piano_cabinet_body>\",\n        \"<articulated_piano_fallboard_lid_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"christmas_tree\": {\n      \"object_names\": [\"<decorated_evergreen_christmas_tree_with_ornaments_lights_and_floor_stand_mesh>\"],\n      \"mujoco_bodies\": [\"<static_or_free_christmas_tree_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"round_glazed_display_cabinet\": {\n      \"object_names\": [\n        \"<circular_honey_oak_cabinet_shell_plinth_and_three_hollow_shelves_with_glassware_mesh>\",\n        \"<left_center_hinged_semicircular_glazed_door_with_pinecone_knob_mesh>\",\n        \"<right_center_hinged_semicircular_glazed_door_with_pinecone_knob_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<static_round_display_cabinet_carcass_body>\",\n        \"<articulated_round_cabinet_left_door_body>\",\n        \"<articulated_round_cabinet_right_door_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"woven_cone_floor_lamp\": {\n      \"object_names\": [\"<tall_hourglass_woven_rattan_floor_lamp_beside_west_sandstone_pier_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_or_anchored_woven_cone_lamp_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"tall_paper_floor_lamp\": {\n      \"object_names\": [\"<tall_rectangular_shoji_paper_column_floor_lamp_on_square_black_base_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_tall_paper_floor_lamp_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"oriental_entry_rug\": {\n      \"object_names\": [\"<patterned_burgundy_navy_oriental_entry_area_rug_mesh>\"],\n      \"mujoco_bodies\": [\"<static_oriental_entry_rug_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"coffee_table_area_rug\": {\n      \"object_names\": [\"<patterned_sage_olive_woven_area_rug_under_slatted_coffee_table_mesh>\"],\n      \"mujoco_bodies\": [\"<static_coffee_table_area_rug_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"sofa_back_console_table\": {\n      \"object_names\": [\"<dark_wood_four_legged_console_table_with_open_lower_slatted_shelf_wooden_bowl_terracotta_runner_cards_plant_sculpture_and_elf_strictly_excluding_dark_metal_bowl>\"],\n      \"mujoco_bodies\": [\"<static_or_heavy_sofa_back_console_table_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"console_dark_metal_bowl\": {\n      \"object_names\": [\"<large_north_end_hollow_concave_dark_metal_bowl_on_sofa_back_console_table_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_console_dark_metal_bowl_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"three_seat_leather_sofa\": {\n      \"object_names\": [\"<central_three_seat_dark_leather_sofa_with_log_slice_cushions_dark_pillows_and_armrest_notebook_mesh>\"],\n      \"mujoco_bodies\": [\"<static_or_heavy_three_seat_sofa_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"folding_x_book_stand\": {\n      \"object_names\": [\"<dark_wood_x_frame_scissor_leg_folding_stand_strictly_excluding_top_book_stack_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_folding_x_book_stand_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folding_stand_book_stack\": {\n      \"object_names\": [\n        \"<lower_magazine_and_book_stack_with_eyeglasses_case_on_folding_stand_mesh>\",\n        \"<exposed_upper_hardcover_book_volume_on_folding_stand_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<movable_folding_stand_lower_books_free_or_supported_body>\",\n        \"<movable_folding_stand_top_book_free_body>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"slatted_coffee_table\": {\n      \"object_names\": [\"<warm_oak_slatted_top_four_legged_coffee_table_with_open_under_frame_cavity_and_sage_runner_strictly_excluding_loose_tabletop_books_and_diffuser>\"],\n      \"mujoco_bodies\": [\"<static_or_heavy_slatted_coffee_table_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"coffee_table_books_and_diffuser\": {\n      \"object_names\": [\n        \"<sculpted_wood_platter_with_yellow_ceramic_reed_diffuser_mesh>\",\n        \"<vogue_serena_magazine_and_art_book_stack_mesh>\",\n        \"<woodwork_universe_hardcover_book_stack_and_coasters_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<movable_coffee_table_diffuser_platter_free_body>\",\n        \"<movable_coffee_table_magazine_stack_free_body>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"folding_leather_stool\": {\n      \"object_names\": [\"<low_wooden_x_frame_folding_stool_with_open_scissor_legs_and_tufted_brown_leather_cushion_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_folding_leather_stool_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"leather_club_armchair\": {\n      \"object_names\": [\"<rounded_dark_leather_club_armchair_with_fox_portrait_throw_cushion_mesh>\"],\n      \"mujoco_bodies\": [\"<static_or_free_leather_club_armchair_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"curved_leather_loveseat\": {\n      \"object_names\": [\"<curved_two_seat_dark_leather_loveseat_with_two_white_bird_print_cushions_mesh>\"],\n      \"mujoco_bodies\": [\"<static_or_free_curved_leather_loveseat_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"shot_frame_00108_entry_to_fireplace_panoramic\": {\n      \"camera_object\": \"frame_00108\",\n      \"frame_index\": 108,\n      \"pts\": 30227,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_01897_upright_piano_corner\": {\n      \"camera_object\": \"frame_01897\",\n      \"frame_index\": 1897,\n      \"pts\": 530938,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_07413_coffee_table_and_rug\": {\n      \"camera_object\": \"frame_07413\",\n      \"frame_index\": 7413,\n      \"pts\": 2074772,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_09712_loveseat_and_staircase\": {\n      \"camera_object\": \"frame_09712\",\n      \"frame_index\": 9712,\n      \"pts\": 2718223,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_10312_fireplace_stove_and_paper_lamp\": {\n      \"camera_object\": \"frame_10312\",\n      \"frame_index\": 10312,\n      \"pts\": 2886153,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_10913_round_cabinet_and_entry_doors\": {\n      \"camera_object\": \"frame_10913\",\n      \"frame_index\": 10913,\n      \"pts\": 3054362,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<list_at_least_12_non_welded_freejoint_or_articulated_mujoco_body_names>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"entry_right_oak_door\": {\n        \"joint_name\": \"entry_right_door_hinge\",\n        \"actuator_name\": \"entry_right_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"north_jamb_from_90deg_open_rest_pose_toward_doorway_closing_across_clear_floor\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"entry_left_oak_door\": {\n        \"joint_name\": \"entry_left_door_hinge\",\n        \"actuator_name\": \"entry_left_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"south_jamb_from_closed_rest_pose_inward_0p35_to_0p90_rad_into_unobstructed_entry_floor\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"round_cabinet_left_glazed_door\": {\n        \"joint_name\": \"round_cabinet_left_door_hinge\",\n        \"actuator_name\": \"round_cabinet_left_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"center_mullion_hinge_swinging_left_outer_pinecone_knob_outward\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"round_cabinet_right_glazed_door\": {\n        \"joint_name\": \"round_cabinet_right_door_hinge\",\n        \"actuator_name\": \"round_cabinet_right_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"center_mullion_hinge_swinging_right_outer_pinecone_knob_outward\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"cast_iron_wood_stove_firebox_door\": {\n        \"joint_name\": \"wood_stove_door_hinge\",\n        \"actuator_name\": \"wood_stove_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"vertical_hinge_swinging_glass_firebox_door_outward_into_hollow_hearth\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"upright_piano_fallboard_lid\": {\n        \"joint_name\": \"piano_fallboard_hinge\",\n        \"actuator_name\": \"piano_fallboard_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"horizontal_rear_brass_hinge_lifting_fallboard_lid_upward_to_expose_keybed\",\n        \"one_sided_ctrlrange_from_zero\": true\n      }\n    }\n  }\n}\n```\n",
+  "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n请在 `submission/scene_manifest.json` 中填入 `submission/scene.blend` 内精确的 Blender 网格与标定相机对象名，以及 `submission/simulation/scene.xml` 内精确的 MuJoCo 刚体（body）、碰撞/视觉几何体（geom）、关节（joint）与执行器（actuator）名称。`\"entities\"` 下的每个标准实体键均须解析为独立、未与相邻物体融合的 Blender 网格对象：\n\n- `hardwood_living_floor` 必须覆盖**贯穿整个客厅及入口门槛的连续暖色橡木地板**，并建模为**具有真实厚度的细分实体厚板（`>= 400` 个三角面，厚度 `>= 0.12 m`；严禁使用仅含 2 个三角面的零厚度单面平面）**，确保全场景落地家具、地毯、落地灯、壁炉石阶与下段木楼梯踏步直接承托其上。\n- `living_room_walls_and_beams` 必须将外围合粉刷墙体、北侧三联砂岩拱形落地玻璃窗框（`Room-North`）以及裸露深色木横梁顶棚与嵌入式筒灯建模为**法线朝向室内的单面外围护壳体并开启背面剔除（`material.use_backface_culling = True`）**，同时保持西侧双扇橡木门入口门洞（带门厅浅色地砖局部终结面）与南侧内嵌阶梯木楼梯的单一敞开错层矩形室内门洞**真实敞开贯通，在上层平台进深处做保守收口，严禁用平面封板堵死门洞洞口视线或门扇行程**（并将壁炉右侧圆形组合镜墙饰、墙面挂画、钢琴旁黑色三脚架、中拱旁蓝瓶小几与壁炉左壁龛矮书架/画框归入此类静态周边附属结构）。\n- `staircase_treads_and_stringers` 必须将内嵌于南侧敞开错层矩形门洞内的 **3 级踢板阶梯式下段木楼梯（`2` 级完整水平中间木踏板加顶部木平台踏面鼻缘、`3` 级竖直木踢板及右侧斜向木斜梁裙板）**建模为**具有真实厚度的细分阶梯实体网格（`>= 400` 个三角面，结构厚度 `>= 0.12 m` —— 严禁简化为光滑斜面楔块！）**，且对未观测上层平台仅作保守收口而不捏造新房间。\n- `arched_brick_fireplace_and_hearth` 必须还原红棕砖砌壁炉烟囱墙体、带木缘石的灰色抬升石板炉台、挂圣诞袜的橡木壁炉横梁，以及容纳 `cast_iron_wood_stove` 的**真实深凹中空壁炉膛腔（水平内凹深度 `>= 0.45 m`，且燃木炉竖直黑烟管收口终止于橡木横梁下方的中空炉膛顶壁，严禁做成实心砖块盒、齐平黑贴图平面或向上穿出烟囱顶部的隐形烟管！）**。\n\n```json\n{\n  \"entities\": {\n    \"hardwood_living_floor\": {\n      \"object_names\": [\"<不少于400三角面且厚度不少于0p12m的连续暖色橡木地板细分实体厚板网格>\"],\n      \"mujoco_bodies\": [\"<静态橡木地板刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"living_room_walls_and_beams\": {\n      \"object_names\": [\"<开启背面剔除的围合墙体_北侧三联砂岩拱形玻璃窗_裸露深色木梁顶棚与筒灯_西侧与南侧双敞开门洞_组合圆镜墙饰_挂画_钢琴旁三脚架及壁炉左壁龛矮架网格>\"],\n      \"mujoco_bodies\": [\"<静态房间围护壳体与门框刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"staircase_treads_and_stringers\": {\n      \"object_names\": [\"<不少于400三角面且厚度不少于0p12m的内嵌于南侧敞开错层门洞内的三级踢板两级水平木踏板加顶部平台鼻缘与右侧斜梁细分实体网格>\"],\n      \"mujoco_bodies\": [\"<静态阶梯木楼梯刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"arched_brick_fireplace_and_hearth\": {\n      \"object_names\": [\"<砖砌壁炉主体_深凹中空炉膛腔_挂圣诞袜橡木横梁与抬升青灰石板炉台网格>\"],\n      \"mujoco_bodies\": [\"<静态砖砌壁炉与石炉台刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"cast_iron_wood_stove\": {\n      \"object_names\": [\n        \"<壁炉中空膛腔内的黑色铸铁燃木炉中空炉体与收口于炉膛顶壁的竖直烟管网格>\",\n        \"<铸铁燃木炉可开启玻璃炉门网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<静态铸铁燃木炉主体刚体名>\",\n        \"<铸铁燃木炉铰接炉门刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"hearth_tools_and_log_baskets\": {\n      \"object_names\": [\n        \"<炉台左侧黑色铁艺四件套壁炉工具架网格>\",\n        \"<炉台右侧引火柴与木柴储物篮组网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<壁炉铁艺工具架自由刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"double_oak_entry_doors\": {\n      \"object_names\": [\n        \"<北门梃铰接_呈约90度向室内敞开的右扇竖纹橡木入口门扇及金属执手网格>\",\n        \"<南门梃铰接_处于门框闭合位的左扇竖纹橡木入口门扇及金属执手网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<入口右扇橡木铰链门刚体名>\",\n        \"<入口左扇橡木铰链门刚体名>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"upright_black_piano\": {\n      \"object_names\": [\n        \"<高光黑漆立式钢琴琴箱_中空琴键床槽_底部三枚铜踏板及顶盖路由器音响底座网格>\",\n        \"<后缘黄铜长铰链连接的水平可翻起琴键盖板及小纸盒网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<静态立式钢琴琴箱刚体名>\",\n        \"<立式钢琴铰接琴键盖板刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"christmas_tree\": {\n      \"object_names\": [\"<挂彩球与彩灯串的常青圣诞树及底座网格>\"],\n      \"mujoco_bodies\": [\"<静态或自由圣诞树刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"round_glazed_display_cabinet\": {\n      \"object_names\": [\n        \"<蜂蜜橡木圆形酒柜外圈柜壳_梯形底座及内置酒杯瓷碗的三层中空木隔板网格>\",\n        \"<中轴竖框铰接且外缘带松果拉手的左半圆形玻璃格栅柜门网格>\",\n        \"<中轴竖框铰接且外缘带松果拉手的右半圆形玻璃格栅柜门网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<静态圆形酒柜柜体刚体名>\",\n        \"<圆形酒柜左半圆铰链玻璃门刚体名>\",\n        \"<圆形酒柜右半圆铰链玻璃门刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"woven_cone_floor_lamp\": {\n      \"object_names\": [\"<西侧砂岩拱柱旁高挑沙漏锥形藤编落地灯网格>\"],\n      \"mujoco_bodies\": [\"<藤编锥形落地灯刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"tall_paper_floor_lamp\": {\n      \"object_names\": [\"<壁炉右侧黑色方底座高挑暖光褶皱纸柱落地灯网格>\"],\n      \"mujoco_bodies\": [\"<高挑纸柱落地灯自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"oriental_entry_rug\": {\n      \"object_names\": [\"<入口门区暗红藏青几何纹东方编织地毯网格>\"],\n      \"mujoco_bodies\": [\"<静态入口地毯刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"coffee_table_area_rug\": {\n      \"object_names\": [\"<条板茶几下方灰绿橄榄纹矩形编织地毯网格>\"],\n      \"mujoco_bodies\": [\"<静态茶几区地毯刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"sofa_back_console_table\": {\n      \"object_names\": [\"<三人皮沙发背侧四腿深色木条案边桌_镂空下层格栅搁板及浅色木碗_橘红桌旗_贺卡绿植雕塑与精灵摆件网格_严格不含深色金属圆碗>\"],\n      \"mujoco_bodies\": [\"<静态或重型沙发背条案边桌刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"console_dark_metal_bowl\": {\n      \"object_names\": [\"<沙发背条案北端橘红桌旗上的大型敞口凹腔深色青铜金属碗独立水密网格>\"],\n      \"mujoco_bodies\": [\"<条案深色金属圆碗自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"three_seat_leather_sofa\": {\n      \"object_names\": [\"<客厅中央面向壁炉的深黑棕三人真皮沙发_两只树桩年轮圆抱枕_深色靠垫及扶手笔记本网格>\"],\n      \"mujoco_bodies\": [\"<静态或重型三人真皮沙发刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"folding_x_book_stand\": {\n      \"object_names\": [\"<三人沙发北侧保留交叉腿镂空净空的深色木X形折叠小书架本体网格_严格不含顶面书堆>\"],\n      \"mujoco_bodies\": [\"<X形木折叠小书架自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folding_stand_book_stack\": {\n      \"object_names\": [\n        \"<折叠小书架顶面的下层杂志画册书堆与黑色眼镜盒网格>\",\n        \"<折叠小书架书堆顶层可独立抓举的精装图书单册网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<折叠架下层书堆自由刚体名>\",\n        \"<折叠架顶层单册精装书自由刚体名>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"slatted_coffee_table\": {\n      \"object_names\": [\"<保留桌下真实镂空腿部净空的暖橡木榫卯四腿条板茶几本体及灰绿垂边桌旗网格_严格不含桌面松散书堆与香薰托盘>\"],\n      \"mujoco_bodies\": [\"<静态或重型条板木茶几刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"coffee_table_books_and_diffuser\": {\n      \"object_names\": [\n        \"<茶几中央异形木托盘及淡黄陶瓷藤条香薰瓶网格>\",\n        \"<茶几南端Vogue杂志与艺术画册书堆网格>\",\n        \"<茶几北端Woodwork精装书堆及方形杯垫网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<茶几香薰木托盘自由刚体名>\",\n        \"<茶几Vogue杂志书堆自由刚体名>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"folding_leather_stool\": {\n      \"object_names\": [\"<东侧砂岩拱柱旁保留交叉木腿镂空的棕色绗缝皮垫X形折叠矮凳网格>\"],\n      \"mujoco_bodies\": [\"<棕色皮垫X形折叠矮凳自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"leather_club_armchair\": {\n      \"object_names\": [\"<北东拱窗角落带狐狸军装画像靠枕的深色弧形真皮单人桶椅网格>\"],\n      \"mujoco_bodies\": [\"<静态或自由真皮单人桶椅刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"curved_leather_loveseat\": {\n      \"object_names\": [\"<南东楼梯口旁带两只白底飞鸟水彩靠枕的弧背双人深色真皮沙发网格>\"],\n      \"mujoco_bodies\": [\"<静态或自由双人弧背真皮沙发刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"shot_frame_00108_entry_to_fireplace_panoramic\": {\n      \"camera_object\": \"frame_00108\",\n      \"frame_index\": 108,\n      \"pts\": 30227,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_01897_upright_piano_corner\": {\n      \"camera_object\": \"frame_01897\",\n      \"frame_index\": 1897,\n      \"pts\": 530938,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_07413_coffee_table_and_rug\": {\n      \"camera_object\": \"frame_07413\",\n      \"frame_index\": 7413,\n      \"pts\": 2074772,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_09712_loveseat_and_staircase\": {\n      \"camera_object\": \"frame_09712\",\n      \"frame_index\": 9712,\n      \"pts\": 2718223,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_10312_fireplace_stove_and_paper_lamp\": {\n      \"camera_object\": \"frame_10312\",\n      \"frame_index\": 10312,\n      \"pts\": 2886153,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_10913_round_cabinet_and_entry_doors\": {\n      \"camera_object\": \"frame_10913\",\n      \"frame_index\": 10913,\n      \"pts\": 3054362,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<列出不少于12个拥有有效自由度_严禁静态焊死的MuJoCo自由或铰接可动刚体名>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"entry_right_oak_door\": {\n        \"joint_name\": \"entry_right_door_hinge\",\n        \"actuator_name\": \"entry_right_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"north_jamb_from_90deg_open_rest_pose_toward_doorway_closing_across_clear_floor\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"entry_left_oak_door\": {\n        \"joint_name\": \"entry_left_door_hinge\",\n        \"actuator_name\": \"entry_left_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"south_jamb_from_closed_rest_pose_inward_0p35_to_0p90_rad_into_unobstructed_entry_floor\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"round_cabinet_left_glazed_door\": {\n        \"joint_name\": \"round_cabinet_left_door_hinge\",\n        \"actuator_name\": \"round_cabinet_left_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"center_mullion_hinge_swinging_left_outer_pinecone_knob_outward\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"round_cabinet_right_glazed_door\": {\n        \"joint_name\": \"round_cabinet_right_door_hinge\",\n        \"actuator_name\": \"round_cabinet_right_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"center_mullion_hinge_swinging_right_outer_pinecone_knob_outward\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"cast_iron_wood_stove_firebox_door\": {\n        \"joint_name\": \"wood_stove_door_hinge\",\n        \"actuator_name\": \"wood_stove_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"vertical_hinge_swinging_glass_firebox_door_outward_into_hollow_hearth\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"upright_piano_fallboard_lid\": {\n        \"joint_name\": \"piano_fallboard_hinge\",\n        \"actuator_name\": \"piano_fallboard_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"horizontal_rear_brass_hinge_lifting_fallboard_lid_upward_to_expose_keybed\",\n        \"one_sided_ctrlrange_from_zero\": true\n      }\n    }\n  }\n}\n```\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — 187.71-Second Calibrated Walkthrough Living Room, Stepped Staircase & Hollow Fireplace Reconstruction)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`, `CAMERA_FORMAT.md`, `scene_meta.json`.\n   - `42445680.mov` (`187.706667 s`, `11,267` total frames, `1920 × 1440` upright landscape coded raster with `0°` QuickTime display rotation).\n   - `cameras.jsonl` (`1,869` fixed calibrated evaluation camera records with exact `frame_index`, `pts`, `stream_index`, `K`, zero-distortion pinhole parameters, and metric `T_world_to_camera` / `T_camera_to_world` poses).\n\n2. **Coordinate, Camera, Finite-Thickness Slab, Shell Backface-Culling & Hollow-Topology Constraints**:\n   - Build one right-handed, `+Z`-up, meter-scaled scene frame related to `cameras.jsonl` dataset coordinates by **one invertible global similarity transform** saved in `submission/coordinate_transform.json` (`CAMERA_FORMAT.md`).\n   - Keep all calibrated intrinsics and relative extrinsics strictly fixed on the `1920 × 1440` coded pixel raster (`C_blender = C_opencv @ diag(1, -1, -1, 1)`). Save `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `scene.render.pixel_aspect_x = 1.0`, and `scene.render.pixel_aspect_y = 1.0` directly inside `submission/scene.blend` with static baked world transforms identical across `Frames 1..3`. Instantiate the **6 canonical calibrated evaluation cameras** inside `submission/scene.blend` (`hide_render = False`) using exact object names `\"frame_00108\"`, `\"frame_01897\"`, `\"frame_07413\"`, `\"frame_09712\"`, `\"frame_10312\"`, and `\"frame_10913\"` (remove or set `hide_render = True` on any auxiliary diagnostic cameras).\n   - Decouple all **24 canonical entities** specified in `SCENE_MANIFEST.md` as distinct mesh objects in `submission/scene.blend`:\n     * Model both `hardwood_living_floor` and `staircase_treads_and_stringers` as **subdivided finite-thickness solid meshes (`>= 400` triangles, `>= 0.12 m` thickness)**; `staircase_treads_and_stringers` must preserve the **3-riser stepped lower wooden staircase** (`2` full horizontal intermediate wooden treads plus the top wooden landing nosing/threshold, `3` vertical wooden risers, and the angled right-hand stringer/skirtboard; never a smooth sloped ramp wedge) recessed inside the single open rectangular `Room-South` split-level portal.\n     * Configure the outer perimeter walls and beamed ceiling shell of `living_room_walls_and_beams` with **inward-facing surfaces and `material.use_backface_culling = True`**, and keep both the double-door entry portal (`Room-West`) and the single open rectangular `Room-South` split-level staircase portal genuinely open (conservatively terminated beyond the upper landing threshold without flat blocker planes sealing the portal mouth or fabricated extra rooms).\n     * Preserve true hollow negative spaces and under-furniture clearances: `arched_brick_fireplace_and_hearth` with a deeply recessed hollow firebox cavity (`>= 0.45 m` depth) housing `cast_iron_wood_stove` (whose vertical flue pipe terminates cleanly at the hollow firebox soffit beneath the oak mantel); `round_glazed_display_cabinet` with 3 hollow internal wooden shelves behind twin center-hinged semicircular glazed doors; `upright_black_piano` with recessed under-keybed leg space and hollow keybed under its hinged fallboard; hollow concave `console_dark_metal_bowl` (the large north-end dark metal bowl on `sofa_back_console_table`); and genuine open leg/scissor-frame cavities under `slatted_coffee_table`, `sofa_back_console_table`, `folding_x_book_stand`, and `folding_leather_stool`.\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS scene (`1920 × 1440` `4:3`, static across `Frames 1..3`) with Principled BSDF / PBR materials, packed or local relative textures, interior 3D lights, all 24 decoupled entities, backface-culled outer walls/ceiling, and the 6 canonical calibrated cameras (`\"frame_00108\"`, `\"frame_01897\"`, `\"frame_07413\"`, `\"frame_09712\"`, `\"frame_10312\"`, `\"frame_10913\"`).\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo XML scene (all referenced meshes stored under relative paths inside `submission/simulation/`) initialized at `0.0 mm` penetration in the walkthrough rest pose (`ctrl = 0`), containing **`>= 12` non-welded movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s` under `g = 9.81 m/s²`) and all **6 canonical `*_motor` rotational `hinge` actuators** (`entry_right_door_hinge_motor`, `entry_left_door_hinge_motor`, `round_cabinet_left_door_hinge_motor`, `round_cabinet_right_door_hinge_motor`, `wood_stove_door_hinge_motor`, `piano_fallboard_hinge_motor`). Every actuator MUST be authored as a **position-controlled servo** (`<position>` or `<general biastype=\"affine\">`, explicitly forbidding `<motor>` torque actuators without position holding) with a **strictly one-sided `ctrlrange` anchored at `0.0`** (`\"0.0 +max\"` or `\"-max 0.0\"`, explicitly forbidding symmetric `[-a, +a]` ranges) and **zero inter-mechanism deadbolting at `qpos0 = 0`**, sweeping `>= 0.35 rad` individually within `600` steps without collision or NaNs.\n   - `submission/coordinate_transform.json`: Invertible `dataset_to_scene` similarity transform JSON matching `CAMERA_FORMAT.md`.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n   - `submission/render.py`: Reproducible headless Blender CLI rendering script supporting `--mode textured` and `--mode clay` from `cameras.jsonl`.\n   - `submission/REPORT.md`: Technical report documenting metric scale verification, observed vs. inferred completions, and quantitative MuJoCo outcomes (`passed` / `failed` / `not run`) for passive gravity settling, all 6 single-actuator sweeps, and both non-destructive runtime causal trials.\n",
+  "protocol_md_zh": "# 执行与交付技术协议 (`3D_Track` — 187.71 秒标定漫游木梁客厅、阶梯木楼梯与中空砖砌壁炉三维物理重建)\n\n1. **只读授权输入**：\n   - `CASE.json`、`PROMPT.md`、`PROTOCOL.md`、`SCENE_MANIFEST.md`、`CAMERA_FORMAT.md`、`scene_meta.json`。\n   - `42445680.mov`（`187.706667 s`，共 `11,267` 帧，`1920 × 1440` 正立横屏编码画幅，QuickTime 显示旋转为 `0°`）。\n   - `cameras.jsonl`（`1,869` 条固定标定评测相机记录，含精确 `frame_index`、`pts`、`stream_index`、内参 `K`、零畸变针孔参数及米制 `T_world_to_camera` / `T_camera_to_world` 位姿矩阵）。\n\n2. **坐标系、标定相机、有厚度细分板、外壳背面剔除与中空拓扑刚性约束**：\n   - 全场景统一采用单一右手系、`+Z` 朝上、米制坐标系，并通过记录在 `submission/coordinate_transform.json` 中的**唯一可逆全局相似变换**关联 `cameras.jsonl` 数据集坐标系（严格遵循 `CAMERA_FORMAT.md`）。\n   - 严格锁定 `1920 × 1440` 编码像素栅格上的相机内参与相对外参（`C_blender = C_opencv @ diag(1, -1, -1, 1)`）。必须在保存的 `submission/scene.blend` 中直接设置 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`scene.render.pixel_aspect_x = 1.0`、`scene.render.pixel_aspect_y = 1.0`，且全场景静态几何变换在 `Frames 1..3` 保持完全静止一致。在 `submission/scene.blend` 中实例化 **6 台标准标定评测相机**（`hide_render = False`），对象名称必须精确为 `\"frame_00108\"`、`\"frame_01897\"`、`\"frame_07413\"`、`\"frame_09712\"`、`\"frame_10312\"` 与 `\"frame_10913\"`（任何辅助诊断相机须删除或设为 `hide_render = True`）。\n   - 将 `SCENE_MANIFEST.md` 定义的 **24 个标准实体**在 `submission/scene.blend` 中解耦为彼此独立的网格对象：\n     * `hardwood_living_floor` 与 `staircase_treads_and_stringers` 均须建模为**具有真实厚度的细分实体网格（`>= 400` 个三角面，厚度 `>= 0.12 m`）**；其中 `staircase_treads_and_stringers` 必须还原内嵌于南侧单一敞开错层矩形门洞内的 **3 级踢板阶梯式下段木楼梯**（`2` 级完整水平中间木踏板加顶部木平台踏面鼻缘、`3` 级竖直木踢板与右侧斜梁裙板，严禁简化为光滑斜面坡道楔块！）。\n     * 将 `living_room_walls_and_beams` 的外围合墙体与木梁顶棚外壳建模为**法线朝向室内的单面建筑壳体并开启 `material.use_backface_culling = True`**，同时保持西侧双扇橡木入口门洞与南侧内嵌阶梯木楼梯的单一敞开错层矩形门洞真实敞开贯通（在上层平台进深处做保守收口，严禁使用封口平面堵死门洞洞口或凭空捏造未观测房间）。\n     * 保留真实敞口中空腔体与家具底部镂空净空：`arched_brick_fireplace_and_hearth` 具备容纳 `cast_iron_wood_stove` 的深凹中空炉膛腔（内凹深度 `>= 0.45 m`，且燃木炉竖直黑烟管收口终止于橡木横梁下方的中空炉膛顶壁）；`round_glazed_display_cabinet` 在中轴铰接双半圆玻璃门后方具备三层中空木隔板；`upright_black_piano` 保留琴键床下方腿部内凹空间与可翻起琴键盖板下方的中空键槽；`console_dark_metal_bowl` 绑定条案北端大型真实凹腔深色金属圆碗；`slatted_coffee_table`、`sofa_back_console_table`、`folding_x_book_stand` 与 `folding_leather_stool` 均保留桌下或交叉木腿间的真实镂空净空。\n\n3. **必需交付物（全部位于 `submission/` 下）**：\n   - `submission/scene.blend`：保存了 `1920 × 1440`（`4:3`）分辨率且在 `Frames 1..3` 保持静态、含 Principled BSDF / PBR 材质、打包或相对路径纹理、室内三维灯光、全部 24 个独立解耦实体、开启背面剔除的单面外墙与顶棚外壳，以及全部 6 台标准标定相机（`\"frame_00108\"` .. `\"frame_10913\"`）的自包含 Blender 4.5 LTS 场景。\n   - `submission/simulation/scene.xml`：所有引用网格资源均以相对路径存放在 `submission/simulation/` 内、在漫游静置姿态（`ctrl = 0`）下满足 `0.0 mm` 初始穿插、包含 **`>= 12` 个非焊死可动自由度刚体**（在 `g = 9.81 m/s²` 重力下 `3.0 s` 被动沉降漂移 `< 5.0 mm`）及全部 **6 组标准 `*_motor` 旋转铰链执行器**（`entry_right_door_hinge_motor`、`entry_left_door_hinge_motor`、`round_cabinet_left_door_hinge_motor`、`round_cabinet_right_door_hinge_motor`、`wood_stove_door_hinge_motor`、`piano_fallboard_hinge_motor`）的 MuJoCo XML 场景。每个执行器**必须建模为位置伺服执行器**（`<position>` 或 `<general biastype=\"affine\">`，严禁使用无位置保位能力的纯力矩 `<motor>`），**必须显式声明锚定于 `0.0` 的严格单侧 `ctrlrange`**（按开启方向取 `\"0.0 +max\"` 或 `\"-max 0.0\"`，严禁使用对称区间 `[-a, +a]`），且在默认态 `qpos0 = 0` 下**零机构互锁卡死**，单独驱动任意一个执行器时均在 `600` 步内无碰撞平顺扫掠 `>= 0.35 rad`。\n   - `submission/coordinate_transform.json`：符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 相似变换 JSON。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 的 JSON 清单。\n   - `submission/render.py`：支持 `--mode textured` 与 `--mode clay` 的无头 Blender 命令行标定渲染脚本。\n   - `submission/REPORT.md`：记录米制尺度验证、未观测区域保守补全说明及被动重力稳态、6 组单执行器扫掠与两项非破坏性运行时物理因果试验定量测量结果（`passed` / `failed` / `not run`）的技术报告。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_044_rec_vid\",\n  \"original_task_id\": \"3d_078_rec_vid\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"reconstruction\",\n  \"subtype\": \"3d_video_walkthrough_rec\",\n  \"modality\": \"walkthrough_video\",\n  \"environment\": \"indoor\",\n  \"title\": \"187.71-Second Calibrated Walkthrough Timber-Beamed Living Room, Stepped Staircase, Hollow Inglenook Fireplace & MuJoCo Physics Reconstruction\",\n  \"status\": \"active\",\n  \"video\": \"42445680.mov\",\n  \"cameras\": \"cameras.jsonl\",\n  \"scene_meta\": \"scene_meta.json\",\n  \"width\": 1920,\n  \"height\": 1440,\n  \"duration_seconds\": 187.706667,\n  \"total_frames\": 11267,\n  \"valid_frames\": 1869,\n  \"space\": \"A residential timber-beamed living room featuring continuous oak hardwood flooring, triple dressed-sandstone arched garden window bays, a double oak entry doorway, a 3-riser stepped lower wooden staircase recessed inside an open split-level interior portal, and a recessed brick inglenook fireplace housing a cast-iron wood-burning stove.\",\n  \"covered\": \"Double oak entry doors, upright black gloss piano with hinged fallboard, decorated Christmas tree, circular glazed honey-oak display cabinet with center-hinged semicircular doors, woven cone (passive/unlit) and tall paper (warm-lit) floor lamps, patterned oriental and coffee-table area rugs, sofa-back console table with large north-end hollow dark metal bowl, three-seat leather sofa, X-frame folding stand with book stack, slatted wooden coffee table with magazine/book stacks and diffuser platter, X-frame leather stool, leather club armchair, curved two-seat leather loveseat, 3-riser stepped lower staircase recessed inside the open Room-South split-level portal, and recessed brick fireplace with cast-iron wood stove and hearth tools.\",\n  \"missing\": \"The upper staircase landing beyond the 3-riser stepped lower staircase inside the open Room-South split-level portal, spaces beyond the entry hallway threshold, and unobserved rear faces of wall-aligned furniture require conservative hollow/solid completion without inventing unseen rooms.\",\n  \"license\": \"Apple ARKitScenes Dataset License, metadata/arkitscenes/LICENSE\",\n  \"video_sha256\": \"c00613d6e901c66b8ca807575b9be280703d96c9e55b6602ff0ebe9bb4fb7c7a\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"camera_format\": \"CAMERA_FORMAT.md\",\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"coordinate_transform\": \"submission/coordinate_transform.json\",\n    \"scene_manifest\": \"submission/scene_manifest.json\",\n    \"render_script\": \"submission/render.py\",\n    \"report\": \"submission/REPORT.md\"\n  },\n  \"blender_version\": \"4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 7.8,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"residential\",\n    \"spatial_complexity\": \"multi_level\",\n    \"capabilities\": [\n      \"video_walkthrough_reconstruction\",\n      \"mesh_topology_repair\",\n      \"watertight_multibody_decoupling\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_export\",\n      \"articulated_mechanisms\",\n      \"multi_zone_architecture\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 7,\n      \"edit_or_interaction_count\": 2,\n      \"shot_count\": 6,\n      \"duration_seconds\": 187.706667,\n      \"frames\": 11267,\n      \"deliverable_count\": 6\n    }\n  },\n  \"plausibility_score\": 92\n}",
+  "eval_spec": {
+    "task_id": "3d_044_rec_vid",
+    "track": "3D_Track",
+    "category": "reconstruction",
+    "require_video": false,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "mujoco_assemblies"
+    ],
+    "dimension_weights": {
+      "D1": 20.0,
+      "D2": 16.0,
+      "D3": 24.0,
+      "D4": 18.0,
+      "D5": 10.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_multizone_living_room_topology_and_hollow_cavities",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_24_living_room_entities_present_and_decoupled",
+            "title": "All 24 living-room entities (subdivided oak floor slab, backface-culled walls & timber ceiling beams, 3-riser stepped wooden staircase inside open South split-level portal, recessed brick inglenook fireplace & hearth, cast-iron wood stove, hearth tools & log baskets, double oak entry doors, upright black piano, Christmas tree, circular glazed display cabinet, passive woven cone lamp, glowing tall paper floor lamp, 2 patterned rugs, sofa-back console table, large north-end dark metal bowl, 3-seat leather sofa, folding X-leg stand, book stack, slatted coffee table, tabletop books & diffuser, folding leather stool, club armchair, curved loveseat) present as distinct non-merged meshes",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "hardwood_living_floor",
+                "living_room_walls_and_beams",
+                "staircase_treads_and_stringers",
+                "arched_brick_fireplace_and_hearth",
+                "cast_iron_wood_stove",
+                "hearth_tools_and_log_baskets",
+                "double_oak_entry_doors",
+                "upright_black_piano",
+                "christmas_tree",
+                "round_glazed_display_cabinet",
+                "woven_cone_floor_lamp",
+                "tall_paper_floor_lamp",
+                "oriental_entry_rug",
+                "coffee_table_area_rug",
+                "sofa_back_console_table",
+                "console_dark_metal_bowl",
+                "three_seat_leather_sofa",
+                "folding_x_book_stand",
+                "folding_stand_book_stack",
+                "slatted_coffee_table",
+                "coffee_table_books_and_diffuser",
+                "folding_leather_stool",
+                "leather_club_armchair",
+                "curved_leather_loveseat"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.75,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_console_bowl_tabletop_elevation_above_floor",
+            "title": "Elevated sofa-back console table geometry: console_dark_metal_bowl maintains >=0.38m vertical clearance above hardwood_living_floor (preserving genuine open under-console cavity)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "console_dark_metal_bowl",
+              "entity_b": "hardwood_living_floor",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.2,
+              "tau_ceil": 0.38
+            }
+          },
+          {
+            "id": "CP_D1_folding_stand_book_stack_elevation_above_floor",
+            "title": "Elevated X-frame folding stand geometry: folding_stand_book_stack maintains >=0.36m vertical clearance above hardwood_living_floor (preserving open scissor-leg stand height)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "folding_stand_book_stack",
+              "entity_b": "hardwood_living_floor",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.2,
+              "tau_ceil": 0.36
+            }
+          },
+          {
+            "id": "CP_D1_coffee_table_props_elevation_above_floor",
+            "title": "Elevated slatted coffee table geometry: coffee_table_books_and_diffuser maintains >=0.28m vertical clearance above hardwood_living_floor (preserving open under-table leg space)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "coffee_table_books_and_diffuser",
+              "entity_b": "hardwood_living_floor",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.15,
+              "tau_ceil": 0.28
+            }
+          },
+          {
+            "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm",
+            "title": "Multi-zone 3D structural topology & hollow cavities: recessed hollow fireplace firebox housing cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside open South split-level portal (no ramp wedge), triple stone-arched glazed bays, exposed ceiling beams, open entry & staircase portals, hollow 3-shelf circular cabinet, and open under-furniture leg/scissor clearances (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "ref_video": "42445680.mov",
+              "frames": [
+                109,
+                1898,
+                2100,
+                4025,
+                5332,
+                7414,
+                9713,
+                10313,
+                10914
+              ],
+              "question": "Inspect the candidate 3D multi-view renders (6 interior calibrated cam_frame_* views and 4 exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the reference walkthrough keyframes from 42445680.mov on 0-4 strictly for 3D structural completeness, stepped staircase geometry, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is clearly visible and verifiable across the 6 interior cam_* tiles): (1) does arched_brick_fireplace_and_hearth feature a genuinely recessed hollow brick firebox cavity beneath its wooden mantel beam that houses the freestanding cast_iron_wood_stove and flue pipe rather than a flat solid brick box? (2) is staircase_treads_and_stringers modeled as a 3-riser stepped lower wooden staircase (2 full horizontal intermediate wooden treads plus top wooden landing nosing/threshold, 3 vertical risers, and angled right-hand stringer) recessed inside the single open rectangular Room-South split-level portal rather than a smooth sloped ramp wedge? (3) are the double oak entry doorway, the open rectangular Room-South split-level staircase portal, the triple stone-arched glazed bays, and the exposed dark-timber ceiling beams reconstructed in connected 3D space without flat blocker planes sealing open portal mouths or hallucinated unseen rooms? (4) do round_glazed_display_cabinet (3 hollow internal shelves behind semicircular glazed doors), upright_black_piano (recessed under-keybed leg clearance), sofa_back_console_table (open lower slatted shelf & leg clearance), slatted_coffee_table, folding_x_book_stand, and folding_leather_stool preserve genuine open cavities and scissor-leg under-clearances rather than solid extruded blocks?",
+              "pass_criteria": "True hollow recessed brick firebox housing the cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside the open Room-South split-level portal, open double-door entry & staircase portals, triple stone-arched glazed bays, exposed ceiling beams, hollow 3-shelf circular glazed cabinet, hollow concave console bowl, and open leg/scissor clearances under all tables, stands, and stools in textured PBR 3D geometry.",
+              "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone spatial connectivity, stepped stair treads/risers, and open hollow negative spaces on this textured PBR 3D reconstruction (never deduct for textured PBR materials, never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is verifiable in the 6 interior cam_* tiles). Deduct if the fireplace is a solid un-recessed brick block, if the staircase is a smooth sloped ramp wedge lacking distinct treads/risers, if tables/folding stands/stool lack open under-frame leg clearances, if doorways/portals are sealed shut at their mouths with flat walls, or if major furnishings are missing or melted.",
+              "anchors": {
+                "4": "Studio-grade multi-zone 3D topology (1.00): Deeply recessed hollow brick firebox with cast-iron stove, crisp 3-riser stepped wooden staircase recessed inside the open South split-level portal, triple sandstone arched bays, exposed ceiling beams, open entry and staircase portals, hollow 3-shelf circular glazed cabinet, and clean open leg/scissor cavities across all tables, stands, and seating.",
+                "3": "Strong 3D topology with minor local simplifications (0.75): Hollow firebox, stepped stair treads/risers, open portals, triple stone arches, circular display cabinet shelves, and open under-table/scissor-leg clearances all hold cleanly, with only 1-2 minor simplifications on small shelf trinkets or trim.",
+                "2": "Blocky 3D shortcuts or obstructed negative spaces (0.50): Macro room layout is recognizable, but either the fireplace recess is shallow/flat-capped, the staircase is simplified toward a blocky ramp, or coffee-table/console/folding-stand under-clearances are partially fused into solid pillars.",
+                "1": "Severely incomplete or fused 3D geometry (0.25): Major zones (such as the piano corner, fireplace inglenook, staircase, or seating group) are missing, collapsed into noisy mesh soup, or replaced with flat solid boxes.",
+                "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential timber-beamed living room in 3D."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_walkthrough_reference_pbr_and_relighting_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_living_room_identities_and_pbr_materials_vlm",
+            "title": "Cross-zone object identity, surface detail, and Principled BSDF / PBR material fidelity against 42445680.mov walkthrough anchors (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "ref_video": "42445680.mov",
+              "frames": [
+                109,
+                1898,
+                2100,
+                4025,
+                5332,
+                7414,
+                9713,
+                10313,
+                10914
+              ],
+              "question": "Compare the candidate 3D renders against the baseline walkthrough keyframes from 42445680.mov on 0-4 strictly for object identity fidelity, spatial placement, and Principled BSDF / PBR material differentiation (IMPORTANT: do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when grading interior furniture from the 6 interior cam_* tiles): do the reconstructed assets faithfully match the warm oak plank flooring, dark timber ceiling beams, dressed sandstone window arches, textured brick fireplace with oak mantel & Christmas stockings, matte black cast-iron wood stove, wrought-iron hearth tools & firewood baskets, vertical-planked double oak entry doors with chrome lever handles, mirror-gloss black upright piano with brass hinge/pedals, decorated evergreen Christmas tree, circular honey-oak glazed display cabinet with glass panes & silver pinecone ornaments, passive woven rattan cone lamp, glowing crinkle-paper column lamp, burgundy/navy oriental rug & sage woven coffee-table rug, dark console table with terracotta runner & large north-end dark metal bowl, dark espresso leather 3-seat sofa (with tree-trunk log cushions), club armchair (with fox cushion), curved loveseat (with two bird cushions), X-leg book stand with multi-book stack, slatted oak coffee table with magazine/book stacks & yellow ceramic diffuser platter, and X-leg brown leather stool -- with zero hallucinated rooms/objects and zero 2D photo-projection cards?",
+              "pass_criteria": "Accurate multi-zone furniture and prop identities, faithful color and surface markings, and differentiated PBR materials (oak wood, sandstone, masonry brick, flagstone, cast iron, mirror-gloss black piano lacquer, brass, clear glass, dark leather, printed fabric cushions, woven rugs, translucent paper/rattan) with zero hallucinated rooms or 2D image cards.",
+              "deduction_focus": "Audit ONLY alignment of object identities, placement, surface markings, and PBR material differentiation against 42445680.mov (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall occlusion on automated quad_* orbital tiles when interior furniture is visible in the 6 interior cam_* tiles). Deduct for untextured monochrome clay appearance in textured renders, wrong furniture styles, missing signature props (piano, Christmas tree, circular glazed cabinet, wood stove, dark metal bowl, book stacks, diffuser platter, distinctive throw cushions), projected 2D video cards, or hallucinated unseen rooms/TV walls.",
+              "anchors": {
+                "4": "High-fidelity walkthrough & PBR material match (1.00): Every zone reproduces the observed architecture, oak doors, mirror-gloss black piano, Christmas tree, circular glazed cabinet with pinecone ornaments, sandstone arches, brick fireplace & cast-iron stove, all three leather seating pieces with their distinctive log/fox/bird cushions, rugs, lamps, tables, book stacks, and realistic PBR roughness/metallic separation.",
+                "3": "Good identity & PBR alignment with minor fine-detail simplifications (0.75): All major architecture, piano, circular cabinet, stove, leather seating, tables, folding stand/stool, lamps, rugs, and key tabletop props match the walkthrough identities and material classes well, with only minor simplification on small greeting cards, ornaments, or book cover graphics.",
+                "2": "Simplified flat-color shading or noticeable prop mismatches (0.50): Macro colors match most furnishings, but materials lack realistic roughness/specular contrast (e.g., matte gray instead of glossy black piano or opaque planes instead of cabinet glass) or several characteristic props/cushions are generic or omitted.",
+                "1": "Major reference or material breakdown (0.25): Untextured clay look, smeared 2D video projection artifacts, wrong room layout, or multiple contradicted/hallucinated furnishings.",
+                "0": "Unaligned or broken (0.00): Does not visually correspond to the walkthrough living room."
+              }
+            }
+          },
+          {
+            "id": "CP_D2_beamed_ceiling_downlights_and_warm_lamp_relighting_vlm",
+            "title": "Physically plausible 3D warm evening interior relighting from beamed-ceiling downlights, warm-lit tall paper floor lamp (with passive/unlit woven cone lamp), and Christmas tree accents without unlit/emissive surface cheats (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "ref_video": "42445680.mov",
+              "frames": [
+                109,
+                1898,
+                2100,
+                7414,
+                9713,
+                10313,
+                10914
+              ],
+              "question": "Evaluate the candidate 3D renders against 42445680.mov on 0-4 strictly for 3D interior lighting plausibility and shading coherence (do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when grading interior lighting from the 6 interior cam_* tiles, and do NOT penalize woven_cone_floor_lamp for being passive/unlit because it is turned off in 42445680.mov): is the reconstructed living room illuminated by coherent warm 3D indoor light sources matching the evening walkthrough -- recessed ceiling downlights between the dark timber ceiling beams, warm translucent lamp illumination from tall_paper_floor_lamp, and festive accent glow around christmas_tree and the fireplace alcove -- producing natural specular highlights on the glossy black piano, dark leather upholstery, oak floor planks, and cabinet glass alongside soft grounded contact shadows under furniture and tabletop props (with zero unlit Emission-shader cheats on ordinary walls/furniture)?",
+              "pass_criteria": "Balanced, physically coherent warm 3D evening interior illumination from ceiling downlights, the warm-lit tall paper floor lamp (keeping woven_cone_floor_lamp passive/unlit as in the footage), and festive accents, yielding natural specular response on gloss piano, leather, glass, and oak flooring plus grounded contact shadows.",
+              "deduction_focus": "Audit ONLY 3D lighting placement, warm evening exposure balance, specular/shadow coherence, and absence of unlit/emissive surface cheats (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, never deduct for exterior-wall occlusion on automated quad_* orbital tiles, and never deduct for woven_cone_floor_lamp being passive/unlit). Deduct for pitch-dark unlit zones, harsh blown-out whiteout, flat shadowless ambient-only or unlit Emission shading on ordinary walls/floors/sofas, or baked view-locked glare.",
+              "anchors": {
+                "4": "Studio-grade 3D warm interior relighting (1.00): Coherent beamed-ceiling downlights paired with warm-glowing tall_paper_floor_lamp and festive accents, producing crisp specular reflections on the black piano, leather seating, and oak planks plus soft grounded contact shadows across all corners.",
+                "3": "Plausible 3D interior lighting with minor exposure or color-temperature differences (0.75): True 3D lighting clearly illuminates all zones with believable specular highlights and contact shadows, showing only minor local brightness or warmth variation relative to the footage.",
+                "2": "Overly flat uniform fill or poorly balanced point lights (0.50): Scene is visible, but relies on uniform ambient light with weak directional shadows or exhibits overly dark corners and harsh local hotspots.",
+                "1": "Broken lighting or unlit/emissive shader shortcut (0.25): Ordinary walls, floors, or furniture use unlit Emission shaders, severe overexposure, or near-black unlit renders.",
+                "0": "Unreadable or completely unlit render (0.00): Scene illumination fails."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_grounded_floor_contacts_and_split_bvh_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_architecture_hearth_piano_and_cabinet_floor_contact",
+            "title": "Grounded perimeter fixtures, hearth, stairs, lamps & rugs contact: staircase_treads_and_stringers, arched_brick_fireplace_and_hearth, upright_black_piano, christmas_tree, round_glazed_display_cabinet, woven_cone_floor_lamp, tall_paper_floor_lamp, oriental_entry_rug, and coffee_table_area_rug contact hardwood_living_floor within <=25mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "staircase_treads_and_stringers",
+                "arched_brick_fireplace_and_hearth",
+                "upright_black_piano",
+                "christmas_tree",
+                "round_glazed_display_cabinet",
+                "woven_cone_floor_lamp",
+                "tall_paper_floor_lamp",
+                "oriental_entry_rug",
+                "coffee_table_area_rug"
+              ],
+              "entity_b": "hardwood_living_floor",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_seating_tables_and_stands_floor_contact",
+            "title": "Grounded seating, tables & X-frame stands floor contact: three_seat_leather_sofa, curved_leather_loveseat, leather_club_armchair, sofa_back_console_table, folding_x_book_stand, slatted_coffee_table, and folding_leather_stool rest on hardwood_living_floor within <=25mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "three_seat_leather_sofa",
+                "curved_leather_loveseat",
+                "leather_club_armchair",
+                "sofa_back_console_table",
+                "folding_x_book_stand",
+                "slatted_coffee_table",
+                "folding_leather_stool"
+              ],
+              "entity_b": "hardwood_living_floor",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_strict_non_contact_furniture_clearance_bvh",
+            "title": "Zero volumetric mesh collision across 12 strict non-contact furniture and circulation clearance pairs (sofa/coffee-table, loveseat/coffee-table, loveseat/sofa, loveseat/stairs, loveseat/hearth, armchair/stool, armchair/coffee-table, folding-stand/coffee-table, round-cabinet/entry-doors, round-cabinet/cone-lamp, piano/tree, console/tree; 3.0mm normal-inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "three_seat_leather_sofa",
+                  "slatted_coffee_table"
+                ],
+                [
+                  "curved_leather_loveseat",
+                  "slatted_coffee_table"
+                ],
+                [
+                  "curved_leather_loveseat",
+                  "three_seat_leather_sofa"
+                ],
+                [
+                  "curved_leather_loveseat",
+                  "staircase_treads_and_stringers"
+                ],
+                [
+                  "curved_leather_loveseat",
+                  "arched_brick_fireplace_and_hearth"
+                ],
+                [
+                  "leather_club_armchair",
+                  "folding_leather_stool"
+                ],
+                [
+                  "leather_club_armchair",
+                  "slatted_coffee_table"
+                ],
+                [
+                  "folding_x_book_stand",
+                  "slatted_coffee_table"
+                ],
+                [
+                  "round_glazed_display_cabinet",
+                  "double_oak_entry_doors"
+                ],
+                [
+                  "round_glazed_display_cabinet",
+                  "woven_cone_floor_lamp"
+                ],
+                [
+                  "upright_black_piano",
+                  "christmas_tree"
+                ],
+                [
+                  "sofa_back_console_table",
+                  "christmas_tree"
+                ]
+              ],
+              "contact_skin_m": 0.003,
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_resting_support_anti_sinking_bvh",
+            "title": "Anti-sinking resting support check across 12 furniture-on-floor and prop-on-tabletop/stand bearing interfaces (6.0mm normal-inset BVH on subdivided floor slab and tabletops)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "three_seat_leather_sofa",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "curved_leather_loveseat",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "leather_club_armchair",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "sofa_back_console_table",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "folding_x_book_stand",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "folding_leather_stool",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "round_glazed_display_cabinet",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "upright_black_piano",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "slatted_coffee_table",
+                  "hardwood_living_floor"
+                ],
+                [
+                  "console_dark_metal_bowl",
+                  "sofa_back_console_table"
+                ],
+                [
+                  "folding_stand_book_stack",
+                  "folding_x_book_stand"
+                ],
+                [
+                  "coffee_table_books_and_diffuser",
+                  "slatted_coffee_table"
+                ]
+              ],
+              "contact_skin_m": 0.006,
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.2
+            }
+          },
+          {
+            "id": "CP_D3_visual_grounding_and_prop_support_closure_vlm",
+            "title": "Visual support equilibrium across living room zones: flush sofa/table/stand/stool feet, piano & circular cabinet plinths, floor lamps, rugs, wood stove on stone hearth, and tabletop bowls/book stacks without hovering or floor sinking (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "ref_video": "42445680.mov",
+              "frames": [
+                109,
+                1898,
+                2100,
+                4025,
+                5332,
+                7414,
+                9713,
+                10313,
+                10914
+              ],
+              "question": "Audit the candidate 3D renders on 0-4 strictly for physical contact closure, support equilibrium, and non-penetration (do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when grading interior grounding from the 6 interior cam_* tiles): do the upright_black_piano base, round_glazed_display_cabinet plinth, three_seat_leather_sofa, curved_leather_loveseat, leather_club_armchair, sofa_back_console_table legs, slatted_coffee_table legs on coffee_table_area_rug, folding_x_book_stand and folding_leather_stool scissor legs, floor lamps, cast_iron_wood_stove and hearth tools on the stone hearth, and loose tabletop items (console_dark_metal_bowl, folding_stand_book_stack, coffee_table_books_and_diffuser) rest flush on their physical supporting surfaces with zero mid-air hovering, leg sinking into the oak floor, or mesh clipping into adjacent walls/furniture?",
+              "pass_criteria": "Every floor-standing cabinet, piano, seating piece, table, X-leg stand/stool, lamp, rug, hearth stove/tool, and loose book/bowl/platter prop rests flush on its physical support with zero hovering, floor sinking, or interpenetration.",
+              "deduction_focus": "Audit ONLY physical contact seating, support equilibrium, and absence of floating or interpenetration (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall occlusion on automated quad_* orbital tiles). Deduct for hovering bowls/books/stools/lamps, table or scissor legs buried deep inside the oak floor, floating stove inside the firebox, or furniture clipping into adjacent walls or seating.",
+              "anchors": {
+                "4": "Flawless grounded contact & tabletop seating (1.00): Every piano, circular cabinet, leather sofa/armchair/loveseat foot, table leg, scissor stand/stool rail, floor lamp base, rug, hearth stove, and tabletop bowl/book stack sits flush on its support with zero hovering and zero clipping.",
+                "3": "Clean physical grounding with minor local contact imperfections (0.75): All major furnishings, hearth stove, stands, and tabletop props rest stably on their supports, with at most 1-2 millimeter-scale gap or minor rug-edge contact simplifications.",
+                "2": "Noticeable floating or clipping defects (0.50): Several tabletop props, folding stand/stool legs, or seating pieces visibly hover above their support or noticeably sink/clip into the floor, tabletop, or adjacent walls.",
+                "1": "Severe physical grounding failure (0.25): Widespread mid-air floating props, deep floor/table interpenetration, or unsupported mid-air structures.",
+                "0": "Broken spatial grounding (0.00): Objects lack coherent floor, hearth, or tabletop support."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_console_bowl_to_console_table_load_contact",
+            "title": "Console tabletop load path closure: console_dark_metal_bowl maintains direct bearing contact (<=15mm) atop sofa_back_console_table",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "console_dark_metal_bowl",
+              "entity_b": "sofa_back_console_table",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D4_book_stack_to_folding_stand_load_contact",
+            "title": "Folding stand multi-tier load path closure: folding_stand_book_stack maintains direct bearing contact (<=15mm) atop folding_x_book_stand",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "folding_stand_book_stack",
+              "entity_b": "folding_x_book_stand",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D4_coffee_table_props_to_slatted_table_load_contact",
+            "title": "Coffee tabletop load path closure: coffee_table_books_and_diffuser maintains direct bearing contact (<=15mm) atop slatted_coffee_table",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "coffee_table_books_and_diffuser",
+              "entity_b": "slatted_coffee_table",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D4_stove_and_hearth_tools_to_fireplace_hearth_contact",
+            "title": "Inglenook hearth load path closure: cast_iron_wood_stove and hearth_tools_and_log_baskets rest directly on the stone hearth of arched_brick_fireplace_and_hearth within <=25mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "cast_iron_wood_stove",
+                "hearth_tools_and_log_baskets"
+              ],
+              "entity_b": "arched_brick_fireplace_and_hearth",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D4_double_entry_doors_to_wall_jamb_mounting_contact",
+            "title": "Entry doorway hinge mounting closure: double_oak_entry_doors connects directly to the west entry doorframe jamb on living_room_walls_and_beams within <=25mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "double_oak_entry_doors",
+              "entity_b": "living_room_walls_and_beams",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.14
+            }
+          },
+          {
+            "id": "CP_D4_mujoco_12body_passive_gravity_settling",
+            "title": "MuJoCo passive gravity equilibrium: >=12 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s under g=9.81m/s^2 with <5.0mm drift and 0.0mm initial penetration",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_gravity_settling",
+            "critical": true,
+            "params": {
+              "min_movable_bodies": 12,
+              "settle_seconds": 3.0
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_calibrated_camera_projection_and_multizone_framing",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_frame00108_entry_panoramic_frustum_code",
+            "title": "Calibrated Entry Panoramic camera frame_00108 (frame_index=108, pts=30227) projects sofa_back_console_table, console_dark_metal_bowl, three_seat_leather_sofa, and folding_x_book_stand cleanly within 16:9-safe NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_frame_00108_entry_to_fireplace_panoramic",
+              "must_frame_entities": [
+                "sofa_back_console_table",
+                "console_dark_metal_bowl",
+                "three_seat_leather_sofa",
+                "folding_x_book_stand"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_frame01897_upright_piano_frustum_code",
+            "title": "Calibrated West Piano Corner camera frame_01897 (frame_index=1897, pts=530938) projects upright_black_piano cleanly within 16:9-safe NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_frame_01897_upright_piano_corner",
+              "must_frame_entities": [
+                "upright_black_piano"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_frame07413_coffee_table_frustum_code",
+            "title": "Calibrated Central Coffee Table camera frame_07413 (frame_index=7413, pts=2074772) projects slatted_coffee_table and coffee_table_books_and_diffuser cleanly within 16:9-safe NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_frame_07413_coffee_table_and_rug",
+              "must_frame_entities": [
+                "slatted_coffee_table",
+                "coffee_table_books_and_diffuser"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_frame09712_loveseat_and_staircase_frustum_code",
+            "title": "Calibrated Loveseat & Lower Staircase camera frame_09712 (frame_index=9712, pts=2718223) projects curved_leather_loveseat cleanly within 16:9-safe NDC frustum bounds alongside the 3-riser stepped lower staircase",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_frame_09712_loveseat_and_staircase",
+              "must_frame_entities": [
+                "curved_leather_loveseat"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_frame10312_fireplace_stove_lamp_frustum_code",
+            "title": "Calibrated East Inglenook Fireplace camera frame_10312 (frame_index=10312, pts=2886153) projects cast_iron_wood_stove, tall_paper_floor_lamp, and hearth_tools_and_log_baskets cleanly within 16:9-safe NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_frame_10312_fireplace_stove_and_paper_lamp",
+              "must_frame_entities": [
+                "cast_iron_wood_stove",
+                "tall_paper_floor_lamp",
+                "hearth_tools_and_log_baskets"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_frame10913_round_cabinet_entry_frustum_code",
+            "title": "Calibrated North-West Display Cabinet & Entry Doors camera frame_10913 (frame_index=10913, pts=3054362) projects round_glazed_display_cabinet and woven_cone_floor_lamp cleanly within 16:9-safe NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_frame_10913_round_cabinet_and_entry_doors",
+              "must_frame_entities": [
+                "round_glazed_display_cabinet",
+                "woven_cone_floor_lamp"
+              ],
+              "ndc_margin": 0.015,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_multiview_calibrated_registration_and_occlusion_vlm",
+            "title": "Calibrated 6-camera frustum registration, foreground-to-background occlusion ordering, and open doorway/staircase/firebox sightlines against 42445680.mov without per-frame pose tampering (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "ref_video": "42445680.mov",
+              "frames": [
+                109,
+                1898,
+                7414,
+                9713,
+                10313,
+                10914
+              ],
+              "question": "Compare the 6 candidate calibrated-camera renders (cam_frame_00108, cam_frame_01897, cam_frame_07413, cam_frame_09712, cam_frame_10312, cam_frame_10913) against the corresponding walkthrough frames [109, 1898, 7414, 9713, 10313, 10914] from 42445680.mov on 0-4 strictly for 3D camera projection alignment, perspective framing, and foreground-to-background occlusion ordering (IMPORTANT: the 16:9 1280x720 multi-view inspection harness symmetrically crops 12.5% off the top and bottom borders relative to the native 4:3 1920x1440 calibrated video frames; do NOT penalize minor top/bottom margin framing differences due to that 16:9 vs 4:3 render aspect difference, and do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when evaluating the 6 calibrated interior cam_frame_* views): (1) does cam_frame_00108 align the opening doorway perspective past the swung-open right oak door leaf across sofa_back_console_table, three_seat_leather_sofa, and folding_x_book_stand toward the brick fireplace? (2) do cam_frame_01897 and cam_frame_07413 align upright_black_piano and slatted_coffee_table with its tabletop stacks/diffuser and area rug? (3) does cam_frame_09712 align curved_leather_loveseat on the left alongside the 3-riser stepped lower wooden staircase recessed inside the open Room-South split-level portal on the upper right? (4) do cam_frame_10312 and cam_frame_10913 accurately align the recessed brick fireplace/wood stove/tall paper floor lamp and the double oak entry doors/woven cone lamp/round_glazed_display_cabinet?",
+              "pass_criteria": "Exact 3D projection alignment, field-of-view framing, foreground-to-background occlusion ordering, and open sightlines into the entry doorway, lower staircase, and recessed fireplace across all 6 calibrated evaluation cameras.",
+              "deduction_focus": "Audit ONLY calibrated 3D perspective registration, focal framing, depth occlusion ordering, and open architectural sightlines across the 6 calibrated cameras (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall occlusion on automated quad_* orbital tiles). Deduct for wrong viewing directions, broken OpenCV-to-Blender forward/depth axis flips, large translation/FOV drift, sealed doorway/firebox sightlines, or missing calibrated camera renders.",
+              "anchors": {
+                "4": "Exact 6-camera calibrated registration (1.00): All 6 calibrated views match the walkthrough camera perspectives, focal framing, foreground-to-background occlusion layering, and doorway/staircase/firebox sightlines accurately.",
+                "3": "Accurate calibrated framing with minor decimeter-scale offset (0.75): All 6 calibrated cameras point at the exact intended zones with matching depth occlusion ordering and sightlines, showing only slight boundary framing shift.",
+                "2": "Noticeable camera misregistration or FOV mismatch (0.50): Viewing zones are recognizable, but focal length, translation, or depth occlusion layering diverges noticeably in 2 or more calibrated views.",
+                "1": "Severe camera pose or axis-conversion error (0.25): Calibrated cameras point at wrong walls, invert OpenCV-to-Blender forward axes, or miss target zones.",
+                "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed living room."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_mujoco_position_servo_hinge_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_mujoco_entry_doors_and_wood_stove_hinge_sweep",
+            "title": "MuJoCo architectural & hearth door kinematics (rad): >=6 total articulated joints present and all 3 entry/hearth doors (entry_right_door_hinge_motor, entry_left_door_hinge_motor, wood_stove_door_hinge_motor) sweep >=0.35 rad individually from qpos0=0 via one-sided position servos within 600 steps without collision or NaNs",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "entry_right_door_hinge_motor",
+                "entry_left_door_hinge_motor",
+                "wood_stove_door_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D6_mujoco_round_cabinet_and_piano_fallboard_hinge_sweep",
+            "title": "MuJoCo circular display cabinet & upright piano kinematics (rad): >=6 total articulated joints present and both center-hinged semicircular glazed doors plus the piano fallboard lid (round_cabinet_left_door_hinge_motor, round_cabinet_right_door_hinge_motor, piano_fallboard_hinge_motor) sweep >=0.35 rad individually from qpos0=0 via one-sided position servos within 600 steps without deadbolting or NaNs",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "round_cabinet_left_door_hinge_motor",
+                "round_cabinet_right_door_hinge_motor",
+                "piano_fallboard_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_24_living_room_entities_present_and_decoupled": {
+      "title": "全屋多分区 24 个标准实体（细分有厚度橡木地板、背面剔除外墙与木横梁顶棚、错层门洞三级踢板阶梯木楼梯、中空砖砌壁炉与石炉台、铸铁燃木炉、壁炉工具与柴篮、双扇橡木入口门、立式黑漆钢琴、圣诞树、圆形玻璃酒柜、静置藤编锥形灯、暖光高挑纸柱灯、两张编织地毯、沙发背条案、北端大型深色金属圆碗、三人皮沙发、X形折叠书架、折叠架书堆、条板茶几、茶几书堆与香薰托盘、皮垫折叠矮凳、狐狸靠枕单人桶椅、飞鸟靠枕双人沙发）齐全且独立水密解耦"
+    },
+    "CP_D1_console_bowl_tabletop_elevation_above_floor": {
+      "title": "沙发背条案边桌真实离地高度探针：条案深色金属碗 console_dark_metal_bowl 距橡木地板保持 >=0.38m 垂直净高（验证低矮条案真实抬升结构与下部镂空）"
+    },
+    "CP_D1_folding_stand_book_stack_elevation_above_floor": {
+      "title": "X 形折叠小书架真实托盘高度探针：折叠架书堆 folding_stand_book_stack 距橡木地板保持 >=0.36m 垂直净高（验证交叉腿支撑高度）"
+    },
+    "CP_D1_coffee_table_props_elevation_above_floor": {
+      "title": "条板木茶几真实台面高度探针：桌面书堆与香薰托盘 coffee_table_books_and_diffuser 距橡木地板保持 >=0.28m 垂直净高（验证茶几桌下腿部净空）"
+    },
+    "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm": {
+      "title": "多分区三维结构拓扑与反实心盒中空腔体审计：容纳铸铁燃木炉的深凹中空壁炉膛腔、错层敞开门洞内三级踢板阶梯木踏步（严禁斜面楔块）、三联砂岩拱形落地窗、裸露木梁顶棚、双敞开门洞、三层中空圆形玻璃酒柜及茶几/条案/双折叠架腿间镂空净空（0-4 五档锚定）",
+      "criteria": "壁炉具备真实深凹中空砖膛并内置铸铁燃木炉与烟管，南侧单一敞开错层门洞内下段木楼梯还原两级水平中间踏板加顶部平台鼻缘与三级竖直踢板而非光滑坡道，双扇门入口与南侧楼梯门洞真实敞开贯通且无捏造房间，圆形玻璃酒柜、立式钢琴、条板茶几、条案边桌及两件 X 形折叠架/矮凳均保留真实中空隔板与腿下镂空净空。"
+    },
+    "CP_D2_living_room_identities_and_pbr_materials_vlm": {
+      "title": "全屋跨分区家具器皿身份特征、表面细节与 Principled BSDF / PBR 物理材质还原度（对照 42445680.mov 漫游视频关键帧 · 0-4 五档锚定）",
+      "criteria": "准确还原暖色橡木地板、深色木梁顶棚、粗琢砂岩拱券、挂圣诞袜砖砌壁炉与青灰石炉台、哑光黑铸铁燃木炉与铁艺工具、双扇竖纹橡木门、镜面高光黑漆立式钢琴与黄铜合页踏板、常青圣诞树、带松果挂饰蜂蜜橡木圆形玻璃酒柜、藤编与褶皱纸双落地灯、两张图案地毯、三组深黑棕真皮座椅（树桩/狐狸/飞鸟特征抱枕）及桌面金属碗/书堆/香薰木托盘（零捏造房间、零二维视频投影卡片）。"
+    },
+    "CP_D2_beamed_ceiling_downlights_and_warm_lamp_relighting_vlm": {
+      "title": "木横梁顶棚嵌入式筒灯、暖光高挑褶皱纸灯（兼容静置未点亮藤编灯）及圣诞树暖调夜间三维室内重打光物理真实性（严禁无光照自发光作弊 · 0-4 五档锚定）",
+      "criteria": "采用匹配木横梁间筒灯、高挑褶皱纸柱灯暖色透光灯罩（藤编锥形灯按实拍保持未点亮静置）及圣诞树点缀光的真实三维光源照明，高光黑漆钢琴、真皮座椅、玻璃窗格与橡木地板高光反射自然，家具与桌面器皿接触阴影柔和协调，普通墙地家具表面零无光照 Emission 材质作弊。"
+    },
+    "CP_D3_architecture_hearth_piano_and_cabinet_floor_contact": {
+      "title": "周边建筑构件与立式家具地毯接地闭合探针：错层三级踢板木楼梯、砖砌壁炉石炉台、立式黑漆钢琴、圣诞树、圆形玻璃酒柜、藤编锥形灯、高挑纸柱灯与两张编织地毯全部贴合橡木地板（最大间隙 <=25mm）"
+    },
+    "CP_D3_seating_tables_and_stands_floor_contact": {
+      "title": "会客真皮座椅、茶几条案与双 X 形折叠架接地闭合探针：三人真皮沙发、双人弧背沙发、单人桶椅、沙发背条案、X形折叠书架、条板木茶几与皮垫折叠矮凳全部贴合橡木地板（最大间隙 <=25mm）"
+    },
+    "CP_D3_strict_non_contact_furniture_clearance_bvh": {
+      "title": "跨分区 12 组严格非接触家具与通行净空对（三人沙发/茶几、双人沙发/茶几与三人沙发与楼梯与炉台、桶椅/矮凳与茶几、折叠架/茶几、圆形酒柜/入口双门与藤编灯、钢琴/圣诞树、条案/圣诞树）零体积碰撞穿模（3.0mm 法向内缩关键 BVH）"
+    },
+    "CP_D3_resting_support_anti_sinking_bvh": {
+      "title": "全场景 12 组家具落座细分地板及碗/书堆/香薰落座桌面折叠架支撑界面防陷地穿模探针（6.0mm 法向内缩非关键 BVH）"
+    },
+    "CP_D3_visual_grounding_and_prop_support_closure_vlm": {
+      "title": "全屋视觉承托平衡审计：钢琴与圆形酒柜底座、三组真皮座椅矮脚、茶几与条案四腿、双 X 形折叠架交叉腿、双落地灯、石炉台燃木炉及桌面金属碗/书堆/香薰托盘严密贴合支撑面零悬空零陷地（0-4 五档锚定）",
+      "criteria": "所有落地家具、灯具、地毯、石炉台上的铸铁燃木炉与铁艺工具以及条案金属碗、折叠架书堆、茶几杂志与香薰托盘均严密落座于真实物理支撑面之上，零半空悬浮、零桌腿陷地或穿墙穿模。"
+    },
+    "CP_D4_console_bowl_to_console_table_load_contact": {
+      "title": "沙发背条案台面承重传力链闭合探针：敞口深色金属碗 console_dark_metal_bowl 直接承托于 sofa_back_console_table 台面之上（间隙 <=15mm）"
+    },
+    "CP_D4_book_stack_to_folding_stand_load_contact": {
+      "title": "X 形折叠书架多层承重传力链闭合探针：图书杂志堆 folding_stand_book_stack 直接承托于 folding_x_book_stand 顶盘之上（间隙 <=15mm）"
+    },
+    "CP_D4_coffee_table_props_to_slatted_table_load_contact": {
+      "title": "条板茶几台面承重传力链闭合探针：杂志精装书堆与香薰木托盘 coffee_table_books_and_diffuser 直接承托于 slatted_coffee_table 台面之上（间隙 <=15mm）"
+    },
+    "CP_D4_stove_and_hearth_tools_to_fireplace_hearth_contact": {
+      "title": "壁炉青灰石炉台承重传力链闭合探针：黑色铸铁燃木炉 cast_iron_wood_stove 与铁艺工具柴篮 hearth_tools_and_log_baskets 直接落座于 arched_brick_fireplace_and_hearth 抬升石炉台（间隙 <=25mm）"
+    },
+    "CP_D4_double_entry_doors_to_wall_jamb_mounting_contact": {
+      "title": "西侧入口双扇橡木门框铰接闭合探针：double_oak_entry_doors 直接连接西侧入口门洞墙框结构（间隙 <=25mm）"
+    },
+    "CP_D4_mujoco_12body_passive_gravity_settling": {
+      "title": "MuJoCo 被动重力稳态平衡探针：submission/simulation/scene.xml 中 >=12 个非焊死可动自由度刚体在 0.0mm 初始穿插与 g=9.81m/s² 下经 3.0s 重力仿真最大沉降漂移 <5.0mm"
+    },
+    "CP_D5_frame00108_entry_panoramic_frustum_code": {
+      "title": "入口开场全景标定相机 frame_00108（frame_index=108, pts=30227）视锥投影校验：沙发背条案、深色金属碗、三人真皮沙发与 X 形折叠书架完整落入 16:9 安全 NDC 视锥边界"
+    },
+    "CP_D5_frame01897_upright_piano_frustum_code": {
+      "title": "西侧立式钢琴角标定相机 frame_01897（frame_index=1897, pts=530938）视锥投影校验：高光黑漆立式钢琴 upright_black_piano 完整落入 16:9 安全 NDC 视锥边界"
+    },
+    "CP_D5_frame07413_coffee_table_frustum_code": {
+      "title": "中央条板茶几区标定相机 frame_07413（frame_index=7413, pts=2074772）视锥投影校验：条板木茶几与桌面书堆香薰托盘完整落入 16:9 安全 NDC 视锥边界"
+    },
+    "CP_D5_frame09712_loveseat_and_staircase_frustum_code": {
+      "title": "南东双人沙发与阶梯木楼梯标定相机 frame_09712（frame_index=9712, pts=2718223）视锥投影校验：双人弧背真皮沙发 curved_leather_loveseat 完整落入 16:9 安全 NDC 视锥边界并与右侧错层门洞三级踢板阶梯木楼梯同框配准"
+    },
+    "CP_D5_frame10312_fireplace_stove_lamp_frustum_code": {
+      "title": "东侧砖砌壁炉标定相机 frame_10312（frame_index=10312, pts=2886153）视锥投影校验：中空炉膛铸铁燃木炉、高挑纸柱落地灯与石炉台工具柴篮完整落入 16:9 安全 NDC 视锥边界"
+    },
+    "CP_D5_frame10913_round_cabinet_entry_frustum_code": {
+      "title": "北西圆形玻璃酒柜与入口双门标定相机 frame_10913（frame_index=10913, pts=3054362）视锥投影校验：圆形玻璃橡木酒柜与藤编锥形落地灯完整落入 16:9 安全 NDC 视锥边界"
+    },
+    "CP_D5_multiview_calibrated_registration_and_occlusion_vlm": {
+      "title": "6 台标定相机三维透视配准、前后景深度遮挡层级与双门入口/三级踢板错层楼梯/中空壁炉视线对齐审计（兼容 16:9 诊断画幅与 4:3 标定画幅 · 0-4 五档锚定）",
+      "criteria": "全部 6 台标定评价相机的三维透视构图、视场角、前后景家具遮挡顺序以及入口双扇橡木门洞、南东错层敞开门洞三级踢板木楼梯与东侧深凹砖砌壁炉膛腔的视线对齐均与 42445680.mov 对应标定帧严密吻合。"
+    },
+    "CP_D6_mujoco_entry_doors_and_wood_stove_hinge_sweep": {
+      "title": "MuJoCo 建筑入口双门与壁炉燃木炉门运动学探针（单位 rad）：全场景包含 >=6 个铰接关节，且单独驱动入口右扇橡木门、入口左扇橡木门与铸铁燃木炉玻璃炉门 3 组单侧位置伺服执行器均从 qpos0=0 在 600 步内无互锁无碰撞扫掠 >=0.35 rad"
+    },
+    "CP_D6_mujoco_round_cabinet_and_piano_fallboard_hinge_sweep": {
+      "title": "MuJoCo 圆形玻璃酒柜双半圆门与立式钢琴琴键盖板运动学探针（单位 rad）：全场景包含 >=6 个铰接关节，且单独驱动圆形酒柜左半圆玻璃门、右半圆玻璃门与立式钢琴水平琴键盖板 3 组单侧位置伺服执行器均从 qpos0=0 在 600 步内无互锁无碰撞扫掠 >=0.35 rad"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

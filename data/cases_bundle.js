@@ -162,23 +162,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "rec_vid",
         "fine_subtype": "3d_walkthrough_rec",
         "cell": "Detailed 3D Geometry & Materials",
-        "cell_label": "精细三维几何与材质",
+        "cell_label": "精细三维几何与 PBR 材质 · MuJoCo 物理",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "跨层楼梯客厅与拱形壁炉凹龛、长程漫游几何闭环零漂移与独立家具解耦",
         "category": "reconstruction",
         "category_zh": "重建",
         "category_en": "Reconstruction",
         "track_short": "3D",
         "subtype_zh": "漫游视频三维重建",
-        "summary": "跨层楼梯客厅与拱形壁炉凹龛、长程漫游几何闭环零漂移与独立家具解耦",
+        "summary": "187.71 秒（11,267 帧 / 1,869 标定帧）漫游视频木梁客厅全尺度三维与物理重建：24 个建筑与家具器皿实体水密解耦、>=0.12m 细分橡木地板与错层门洞三级踢板阶梯木楼梯（严禁斜面楔块）、深凹中空砖砌壁炉与铸铁燃木炉、中轴双铰接半圆玻璃橡木酒柜、高光立式钢琴与真皮沙发群暖光 PBR 重打光，以及 >=12 自由度刚体 MuJoCo <5mm 重力稳态与 6 组单侧位置伺服铰链（>=0.35 rad）无互锁扫掠。",
         "subtype_en": "Walkthrough Video 3D Reconstruction",
-        "cell_label_zh": "精细三维几何与材质",
-        "cell_label_en": "Detailed 3D Geometry & Materials",
-        "summary_zh": "跨层楼梯客厅与拱形壁炉凹龛、长程漫游几何闭环零漂移与独立家具解耦",
-        "summary_en": "Multi-level living room with stairs and arched fireplace recess, drift-free walkthrough closure, and furniture decoupling.",
+        "cell_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+        "cell_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+        "summary_zh": "187.71 秒（11,267 帧 / 1,869 标定帧）漫游视频木梁客厅全尺度三维与物理重建：24 个建筑与家具器皿实体水密解耦、>=0.12m 细分橡木地板与错层门洞三级踢板阶梯木楼梯（严禁斜面楔块）、深凹中空砖砌壁炉与铸铁燃木炉、中轴双铰接半圆玻璃橡木酒柜、高光立式钢琴与真皮沙发群暖光 PBR 重打光，以及 >=12 自由度刚体 MuJoCo <5mm 重力稳态与 6 组单侧位置伺服铰链（>=0.35 rad）无互锁扫掠。",
+        "summary_en": "187.71s (11,267-frame / 1,869-calibrated-pose) walkthrough reconstruction of a timber-beamed living room: 24 decoupled watertight entities, >=0.12m subdivided oak floor & 3-riser stepped wooden staircase inside the open South split-level portal, hollow brick inglenook firebox with cast-iron wood stove, center-hinged circular glazed display cabinet, upright black gloss piano, warm PBR relighting, and >=12-DOF MuJoCo <5mm gravity settling plus 6 one-sided position-servo hinge sweeps (>=0.35 rad).",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "187.71-Second Calibrated Walkthrough Timber-Beamed Living Room, 3-Riser Stepped Staircase, Hollow Inglenook Fireplace & MuJoCo Physics Reconstruction",
+        "title_zh": "187.71 秒标定漫游木梁客厅、错层门洞三级踢板阶梯木楼梯、深凹中空砖砌壁炉、PBR 重打光与 MuJoCo 多刚体物理重建",
+        "thumb": "media/3d_044_rec_vid/kf_01.jpg"
       },
       {
         "index": 6,
@@ -645,23 +648,25 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "edit",
         "fine_subtype": "4d_mave_prebuilt_edit",
         "cell": "Match Baseline White-Model",
-        "cell_label": "延续原白模粒度",
+        "cell_label": "关节体块白模 · 分件纯色",
         "mave_prebuilt": true,
-        "status": "planned",
+        "status": "published",
         "focus": "基于预制 关节体块分件纯色白模 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
         "category": "editing",
         "category_zh": "编辑",
         "category_en": "Editing",
         "track_short": "4D",
         "subtype_zh": "预制白模底座组合编辑",
-        "summary": "基于预制 关节体块分件纯色白模 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
+        "summary": "基于预建无贴图分件纯色关节体块白模基线（scene.blend + 6秒 baseline.mp4）的 20 秒四分镜双层脚手架六角色协同施工扩编：首帧无缝承接基线三跨双层钢管木板脚手架、360° 工业厂房及 R01/工具包/P01 起始状态 + 阶段一地面双木工 P02/P03 提前横铺实木跳板并退让、人形机器人 R01 双手携包高抬膝无穿模跨过跳板、前景 P04 推行自转前轮砂浆手推车（>=4.0m）与西侧 P05 逐级攀爬钢梯（垂直爬升 >=1.6m） + 阶段二 R01 在上层接料口外侧旁锁死双足屈膝下摆蓄力，双手过顶抛投工具包（~6.6–7.0s 脱手）沿 g=9.81m/s² 真实抛物线（~0.85–1.05s 飞行）落入上层红侧板被动翻转接料摇篮中空槽内（~7.5–8.0s 撞击），驱动摇篮向内翻转 ~35°–45° 落座硬限位垫木且稳固留存不弹出 + 阶段三 P01 上前手动推合安全止动插销机械锁死摇篮并扶栏俯身验袋、P05 远景登顶踏上西侧上层平台、P02/P03 回收跳板 + 阶段四侧方木料架码板、手推车落腿驻车与三层标高六角色建筑全景收束",
         "subtype_en": "Prebuilt Proxy Scene Editing",
-        "cell_label_zh": "延续原白模粒度",
-        "cell_label_en": "Match Baseline White-Model",
-        "summary_zh": "基于预制 关节体块分件纯色白模 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
-        "summary_en": "Prebuilt 关节体块分件纯色白模 two-tier scaffold edit: stepping over lower plank obstacle, overhead toss into tipping cradle, upper latch lock, and crane rise.",
+        "cell_label_zh": "关节体块白模 · 分件纯色",
+        "cell_label_en": "Articulated Block-Figure · Multi-Part Flat Solid Color",
+        "summary_zh": "基于预建无贴图分件纯色关节体块白模基线（scene.blend + 6秒 baseline.mp4）的 20 秒四分镜双层脚手架六角色协同施工扩编：首帧无缝承接基线三跨双层钢管木板脚手架、360° 工业厂房及 R01/工具包/P01 起始状态 + 阶段一地面双木工 P02/P03 提前横铺实木跳板并退让、人形机器人 R01 双手携包高抬膝无穿模跨过跳板、前景 P04 推行自转前轮砂浆手推车（>=4.0m）与西侧 P05 逐级攀爬钢梯（垂直爬升 >=1.6m） + 阶段二 R01 在上层接料口外侧旁锁死双足屈膝下摆蓄力，双手过顶抛投工具包（~6.6–7.0s 脱手）沿 g=9.81m/s² 真实抛物线（~0.85–1.05s 飞行）落入上层红侧板被动翻转接料摇篮中空槽内（~7.5–8.0s 撞击），驱动摇篮向内翻转 ~35°–45° 落座硬限位垫木且稳固留存不弹出 + 阶段三 P01 上前手动推合安全止动插销机械锁死摇篮并扶栏俯身验袋、P05 远景登顶踏上西侧上层平台、P02/P03 回收跳板 + 阶段四侧方木料架码板、手推车落腿驻车与三层标高六角色建筑全景收束",
+        "summary_en": "20s 4-shot living-world 6-actor multi-level construction workflow edited directly from the pre-built Articulated Block-Figure Multi-Part Flat Solid Color white-model baseline (inputs/baseline_scene/scene.blend & 6.0s inputs/baseline.mp4): seamless Frame-1 continuity of the 360-degree industrial hall, two-tier steel-and-plank scaffold, R01_atlas_carrier, heavy_tool_bag, and P01_upper_receiver -> Phase-1 dual-carpenter (P02/P03) crosswise plank laydown and R01 high-knee plank step-over alongside P04's >=4.0m foreground wheelbarrow push and P05's >=1.6m rung-by-rung west ladder climb -> Phase-2 planted coiled two-hand heave (~6.6-7.0s release) launching heavy_tool_bag along an exact g=9.81 m/s^2 parabolic flight arc (~0.85-1.05s free flight) into the passive red-sided tipping_receiving_cradle (~7.5-8.0s impact), driving an impact-triggered ~35-45 deg inward tip onto the upper-deck bolster stop without bounce-out -> Phase-3 hands-on cradle_stop_latch mechanical lock and guardrail-braced inspection by P01 as P05 tops out onto the west upper platform -> Phase-4 lumber-rack plank stacking, wheelbarrow leg-down parking, and 6-actor two-tier crane pullback.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Pre-Built Articulated Multi-Part Flat-Color White-Model Two-Tier Construction Scaffold 6-Actor Material Relay Edit: Plank Step-Over, Overhead Parabolic Bag Toss into Counterweighted Tipping Cradle, Safety Latch Lock, and Crane Rise",
+        "title_zh": "预建关节体块分件纯色白模双层施工脚手架六角色物料接力扩编：双人铺板与机器人高抬腿跨越、过顶抛物线投袋入配重翻转接料摇篮、安全止动插销闭锁与攀升摇臂跟拍（四分镜 · 20秒）"
       },
       {
         "index": 23,
@@ -725,23 +730,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_txt",
         "fine_subtype": "4d_text_script",
         "cell": "Articulated Figure · Multi-Part Flat",
-        "cell_label": "关节体块素模 · 部件多色",
+        "cell_label": "关节体块 · 分件纯色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "后台窄廊 4 角色道具接力传递、负重低头钻越下降吊杆+一镜到底高速穿梭跟拍与顺接上台",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "4D",
         "subtype_zh": "文本剧本生四维动画",
-        "summary": "后台窄廊 4 角色道具接力传递、负重低头钻越下降吊杆+一镜到底高速穿梭跟拍与顺接上台",
+        "summary": "24秒五分镜三分区连通剧场八人三机构开演倒计时生成（关节体块 · 分件纯色）：后台 L 形走廊取下礼仪灯笼长杖以 ~2.0 m/s 敏捷绕避逆向移动服装挂架 + 左翼侧幕过道双人闭合交接（间距 <=0.45m）与传递员退守提示桌 + 插销轨技师退步 ~0.65–0.80m 拉绳驱动灯光吊杆灯具最低下缘下降（~3.45m -> ~1.65m）且墙面配重滑车严格垂直反相攀升、接力场务屈膝低姿（下潜 >=0.30m）正净空钻杆连续步行入台 + 双场务穿过宽敞右后侧幕口 >=4.0m 弧线推转双踏步景物车台对准中央定位贴并于第 360 帧前踩下地锁 + 踏步前 ~0.4–0.6m 净空送达长杖、主演拾级登顶（+0.40m 高差）、七名后台人员全员退隐侧幕遮蔽线后 + 观众厅主镜头下吊杆灯具下缘反相修平升至 ~2.95–3.10m、左右主大幕各 >=2.5m 对称拉开揭晓独角举杖亮相。",
         "subtype_en": "Text Script to 4D Animation",
-        "cell_label_zh": "关节体块素模 · 部件多色",
-        "cell_label_en": "Articulated Figure · Multi-Part Flat",
-        "summary_zh": "后台窄廊 4 角色道具接力传递、负重低头钻越下降吊杆+一镜到底高速穿梭跟拍与顺接上台",
-        "summary_en": "Backstage 4-actor narrow-corridor prop relay ducking under a lowering boom bar, tracked by a high-speed push-through and stage reveal cut.",
+        "cell_label_zh": "关节体块 · 分件纯色",
+        "cell_label_en": "Articulated Volumetric Blockout · Multi-Part Semantic Solid Color",
+        "summary_zh": "24秒五分镜三分区连通剧场八人三机构开演倒计时生成（关节体块 · 分件纯色）：后台 L 形走廊取下礼仪灯笼长杖以 ~2.0 m/s 敏捷绕避逆向移动服装挂架 + 左翼侧幕过道双人闭合交接（间距 <=0.45m）与传递员退守提示桌 + 插销轨技师退步 ~0.65–0.80m 拉绳驱动灯光吊杆灯具最低下缘下降（~3.45m -> ~1.65m）且墙面配重滑车严格垂直反相攀升、接力场务屈膝低姿（下潜 >=0.30m）正净空钻杆连续步行入台 + 双场务穿过宽敞右后侧幕口 >=4.0m 弧线推转双踏步景物车台对准中央定位贴并于第 360 帧前踩下地锁 + 踏步前 ~0.4–0.6m 净空送达长杖、主演拾级登顶（+0.40m 高差）、七名后台人员全员退隐侧幕遮蔽线后 + 观众厅主镜头下吊杆灯具下缘反相修平升至 ~2.95–3.10m、左右主大幕各 >=2.5m 对称拉开揭晓独角举杖亮相。",
+        "summary_en": "24.0s 5-shot three-zone connected theater countdown generation in Articulated Volumetric Blockout Multi-Part Semantic Solid Color white-model tier: L-bend backstage corridor prop pickup & ~2.0 m/s jog dodging an oncoming rolling wardrobe rack -> Stage-Left wing crossover two-person relay handoff (min_dist <= 0.45 m) & runner peel-back -> flyman stepping backward ~0.65-0.80 m while hauling the pin-rail purchase line to drive strict opposite-phase vertical coupling between descending_fly_bar_batten (~3.45 -> ~1.65 m lowest lantern-can underside height) and rising_counterweight_arbor as wing stagehand crouch-ducks (>= 0.30 m drop) cleanly underneath in an unbroken walk -> dual-crew >= 4.0 m curved scenic riser wagon rollout through a wide >= 2.6-2.8 m Stage-Right #2 wing bay onto center-stage spike marks & pre-Frame-360 floor lock -> clear-front (~0.4-0.6 m) center-stage delivery to lead performer, full 7-crew wing clear-out behind masking legs, +0.40 m two-step riser climb, fly-bar trim up to ~2.95-3.10 m clear underside height, and symmetric >= 2.5 m proscenium curtain opening.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Countdown to Curtain Rise: Three-Zone Backstage-to-Proscenium Prop Relay, Opposite-Phase Counterweight Fly-Bar Ducking, Dual-Crew Curved Scenic Wagon Docking & Five-Shot Curtain Reveal",
+        "title_zh": "开演倒计时：三分区剧场后台至镜框舞台双人道具接力、反相配重吊杆低姿钻越、双场务弧线推车入位锁死与五分镜大幕揭幕（五分镜 · 24秒）",
+        "thumb": "media/4d_112_gen_txt/granularity_reference.png"
       },
       {
         "index": 26,
@@ -1013,8 +1021,8 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-11 09:52 UTC",
-    "published_count": 27
+    "updated_at": "2026-12-11 09:57 UTC",
+    "published_count": 30
   },
   "cases": {
     "3d_001_rec_img": {
@@ -5392,6 +5400,1026 @@ window.SCENECOMPASS_BUNDLE = {
           "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 82.72 / 100."
         }
       ]
+    },
+    "3d_044_rec_vid": {
+      "task_id": "3d_044_rec_vid",
+      "title_en": "187.71-Second Calibrated Walkthrough Timber-Beamed Living Room, 3-Riser Stepped Staircase, Hollow Inglenook Fireplace & MuJoCo Physics Reconstruction",
+      "title_zh": "187.71 秒标定漫游木梁客厅、错层门洞三级踢板阶梯木楼梯、深凹中空砖砌壁炉、PBR 重打光与 MuJoCo 多刚体物理重建",
+      "track": "3D_Track",
+      "track_short": "3D",
+      "category": "reconstruction",
+      "category_zh": "重建",
+      "category_en": "Reconstruction",
+      "subtype_zh": "漫游视频三维重建",
+      "subtype_en": "Walkthrough Video 3D Reconstruction",
+      "granularity_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+      "granularity_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+      "specs": {
+        "resolution": "Multi-View 3D + MuJoCo XML",
+        "fps": "Static 3D + Physics Sim",
+        "frames": "Frame 1 + MuJoCo Steps",
+        "duration": "3D + Physics",
+        "engine": "4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/simulation/scene.xml",
+          "submission/coordinate_transform.json",
+          "submission/scene_manifest.json",
+          "submission/render.py",
+          "submission/REPORT.md"
+        ]
+      },
+      "highlights_zh": [
+        "187.71 秒长程标定漫游配准与六机位全域覆盖：在唯一可逆相似变换下严格锁定 1,869 帧 ARKitScenes 1920×1440 正立横屏标定内外参，精选 6 台 16:9 安全视场标定相机完整覆盖双扇橡木门开场全景、高光黑漆立式钢琴、条板茶几与香薰书堆、双人皮沙发与错层门洞三级踢板阶梯木楼梯、中空砖砌壁炉燃木炉及圆形玻璃橡木酒柜",
+        "有厚度细分板、三级踢板阶梯拓扑与反实心盒中空负空间：强制要求 >=400 三角面且厚度 >=0.12m 的橡木地板与内嵌于南侧单一敞开错层门洞内的三级踢板阶梯木楼梯（严禁光滑斜面坡道楔块）、内凹 >=0.45m 容纳铸铁燃木炉的中空砖砌壁炉膛腔、三层中空隔板圆形玻璃酒柜、开启背面剔除的单面外墙顶棚与双敞开门洞，以及条板茶几/沙发背条案/双 X 形折叠架真实腿间镂空净空",
+        "Blender 4.5 + MuJoCo 物理孪生与分拆式 BVH 防穿模：区分严格非接触家具通行净空 BVH 与落地/桌面防陷地 BVH；要求 submission/simulation/scene.xml 中 >=12 个非焊死自由度刚体在 g=9.81m/s² 下 3.0s 沉降漂移 <5.0mm，且双扇橡木入口门、圆形酒柜双半圆玻璃门、铸铁燃木炉门与立式钢琴琴键盖板共 6 组锚定于 0.0 的单侧 <position> 伺服无互锁独立扫掠 >=0.35 rad"
+      ],
+      "highlights_en": [
+        "187.71s Long-Horizon Calibrated Walkthrough Alignment & 6-Camera Full-Room Coverage: Locks 1,869 calibrated 1920x1440 pinhole poses under one invertible similarity transform, binding 6 representative 16:9-safe calibrated cameras across the entry-to-fireplace panorama, upright black piano corner, slatted coffee table & rugs, loveseat & 3-riser stepped lower staircase, brick inglenook fireplace & wood stove, and circular glazed oak display cabinet.",
+        "Subdivided Finite-Thickness Slabs, 3-Riser Stepped Staircase & Anti-Solid-Box Hollow Cavities: Enforces >=400-triangle, >=0.12m-thick meshes for the oak floor and 3-riser stepped staircase inside the open South split-level portal (banning smooth sloped wedges), a >=0.45m recessed hollow brick firebox housing the cast-iron wood stove, a 3-shelf hollow circular glazed cabinet, backface-culled outer shell walls with two open portals, and genuine under-frame clearances across all tables and X-leg folding stands.",
+        "Coupled Blender 4.5 & MuJoCo Physical Twin with Split BVH Auditing: Separates strict non-contact circulation clearance BVH from resting support anti-sinking BVH; requires >=12 non-welded DOF bodies in submission/simulation/scene.xml settling within <5.0mm over 3.0s under g=9.81m/s^2, plus 6 zero-anchored one-sided <position> servo hinge sweeps (>=0.35 rad) across both oak entry doors, twin semicircular cabinet doors, the cast-iron stove door, and the piano fallboard lid."
+      ],
+      "media": [
+        {
+          "label_zh": "42445680.mov（187.71 秒完整标定漫游原视频 Web 预览 · 11,267 帧 / 1,869 标定帧）",
+          "label_en": "42445680.mov (187.71s Full Calibrated Walkthrough Video Web Preview · 11,267 Frames / 1,869 Calibrated Poses)",
+          "path": "media/3d_044_rec_vid/42445680_web.mp4",
+          "kind": "video",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "漫游关键帧 kf_01（裸露深色木横梁粉刷顶棚与嵌入式暖光筒灯阵列）",
+          "label_en": "Walkthrough Keyframe kf_01 (Exposed Dark-Timber Ceiling Beams & Recessed Warm Downlights)",
+          "path": "media/3d_044_rec_vid/kf_01.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "漫游关键帧 kf_04（南西角常青圣诞树、彩球彩灯串、橡木地板与入口编织地毯边角）",
+          "label_en": "Walkthrough Keyframe kf_04 (Decorated Evergreen Christmas Tree, Hardwood Planks & Oriental Entry Rug Edge)",
+          "path": "media/3d_044_rec_vid/kf_04.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "漫游关键帧 kf_07（圆形蜂蜜橡木玻璃酒柜特写：中轴双竖框合页、三层中空酒杯隔板与外缘松果拉手）",
+          "label_en": "Walkthrough Keyframe kf_07 (Circular Honey-Oak Glazed Display Cabinet Close-Up: Center Hinges, 3 Hollow Shelves & Outer Pinecone Knobs)",
+          "path": "media/3d_044_rec_vid/kf_07.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "漫游关键帧 kf_10（中央三人深色真皮沙发、树桩年轮圆抱枕与背侧橘红桌旗条案边桌）",
+          "label_en": "Walkthrough Keyframe kf_10 (Central Three-Seat Dark Leather Sofa, Tree-Trunk Log Cushions & Sofa-Back Console Edge)",
+          "path": "media/3d_044_rec_vid/kf_10.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "漫游关键帧 kf_13（砂岩拱柱旁棕色绗缝皮垫 X 形交叉木腿折叠矮凳）",
+          "label_en": "Walkthrough Keyframe kf_13 (Tufted Brown Leather X-Frame Wooden Folding Stool Beside Sandstone Pier)",
+          "path": "media/3d_044_rec_vid/kf_13.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "漫游关键帧 kf_16（南东角双人弧背皮沙发、飞鸟靠枕、前景条板茶几杂志堆与右侧敞开错层门洞内三级踢板阶梯木楼梯）",
+          "label_en": "Walkthrough Keyframe kf_16 (Curved Two-Seat Leather Loveseat with Bird Cushions, Foreground Coffee Table & 3-Riser Stepped Wooden Staircase Inside Open Portal)",
+          "path": "media/3d_044_rec_vid/kf_16.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "漫游关键帧 kf_17（东侧砖砌壁炉与圣诞袜木横梁、深凹中空炉膛内铸铁燃木炉、石炉台工具柴篮、圆镜墙饰与高挑纸柱落地灯）",
+          "label_en": "Walkthrough Keyframe kf_17 (Brick Inglenook Fireplace, Hollow Firebox with Cast-Iron Wood Stove, Stone Hearth Tools, Mirror Art & Tall Paper Lamp)",
+          "path": "media/3d_044_rec_vid/kf_17.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "漫游关键帧 kf_18（西侧双扇竖纹橡木入口门、入口东方编织地毯、砂岩拱柱旁藤编锥形落地灯与圆形玻璃酒柜全景）",
+          "label_en": "Walkthrough Keyframe kf_18 (Double Oak Entry Doors, Oriental Entry Rug, Woven Cone Floor Lamp & Circular Glazed Display Cabinet)",
+          "path": "media/3d_044_rec_vid/kf_18.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        }
+      ],
+      "prompt_md_en": "# 187.71-Second Calibrated Walkthrough Timber-Beamed Living Room, Stepped Staircase, Hollow Inglenook Fireplace & MuJoCo Physics Reconstruction (`3d_044_rec_vid`)\n\n**Track:** `3D_Track` · **Category:** `reconstruction` (`rec_vid`) · **Target:** Blender 4.5 LTS & MuJoCo 3.x / 4.x\n\nReconstruct the static residential timber-beamed living room recorded across the **187.71-second (`11,267`-frame) calibrated walkthrough video** (`42445680.mov`). Deliver one self-contained, editable, render-ready Blender 4.5 LTS scene (`submission/scene.blend`) and a matching self-contained MuJoCo physics twin (`submission/simulation/scene.xml`) registered in the exact same `+Z`-up metric coordinate frame. The captured static room arrangement is the canonical submission state; runtime diagnostic physics trials branch from fresh in-memory copies of that state and must never overwrite or mutate the saved arrangement.\n\n---\n\n## 1. Authorized Inputs & Evidence Boundaries\n\nAll paths are relative to this task directory. Leave every input file unmodified:\n\n- `CASE.json`: Task identity, deliverable contract, and task metadata.\n- `PROTOCOL.md`: Execution constraints and deliverable specification.\n- `SCENE_MANIFEST.md`: Canonical 24-entity, 6-camera shot, and 6-actuator MuJoCo assembly binding schema for `submission/scene_manifest.json`.\n- `CAMERA_FORMAT.md`: Authoritative calibration schema, unrotated coded-raster pixel convention, OpenCV-to-Blender camera conversion, PyAV exact-PTS frame decoding, and global similarity-transform contract.\n- `42445680.mov`: Continuous `187.706667 s` walkthrough video (`1920 × 1440` upright landscape coded raster, `0°` QuickTime display rotation, `11,267` total frames, `1,869` calibrated evaluation frames).\n- `cameras.jsonl`: Fixed per-frame intrinsics (`K`), zero-distortion pinhole records, `frame_index`, `pts`, `stream_index`, `T_world_to_camera`, and `T_camera_to_world` poses in meters for all `1,869` calibrated evaluation frames.\n- `scene_meta.json`: Scene-level video, trajectory, and reprojection verification metadata.\n\nGround all 3D geometry, hollow negative spaces, stepped staircase treads, surface profiles, and Principled BSDF / PBR materials strictly in `42445680.mov`. General-purpose 3D/vision libraries and pretrained geometry priors are permitted, provided every reconstructed structure and prop is cross-checked across all overlapping video segments. Treat the upper staircase landing beyond the 3-riser stepped lower staircase recessed inside the single open `Room-South` split-level portal, spaces beyond the entry hallway threshold, and unseen rear faces of wall-backed furnishings as unobserved (`CASE.json[\"missing\"]`): complete only conservative solid/hollow volumes needed for plausible silhouettes, physical support, and door clearance, annotate inferred completions in `submission/scene_manifest.json` and `submission/REPORT.md`, and **never** fabricate unseen rooms, hallucinate extra furniture, or seal open portals with flat blocker planes.\n\n---\n\n## 2. Fixed World-Space Living Room Compass, Fixed Calibration & Metric Alignment\n\n1. **Fixed World-Space Living Room Compass (Anchored to the Opening Panoramic Entry View `frame_index = 43..150`, `+Z` Up)**:\n   - **`Room-East` (Fireplace Wall, forward along the opening doorway camera's horizontal optical direction)**: Toward the masonry **`arched_brick_fireplace_and_hearth`** (brick inglenook chimney breast, oak mantel beam draped with a red-green-white Christmas stocking garland, raised grey flagstone hearth slab with timber curb, and **deeply recessed hollow brick firebox cavity** housing the freestanding black **`cast_iron_wood_stove`** and **`hearth_tools_and_log_baskets`**), flanked on the north-east alcove by low corner bookshelves and a framed coastal print behind `leather_club_armchair`, and on the south-east wall by the circular cluster-mirror wall sculpture and **`tall_paper_floor_lamp`**.\n   - **`Room-West` (Entry & Piano Wall, behind and around the opening camera)**: Toward the **double oak entry doorway** (`double_oak_entry_doors`, comprising the north-jamb vertical-planked right oak leaf swung ~90° open into the room and the south-jamb vertical-planked left oak leaf standing closed/flush in the south doorframe, glimpsing the light-tiled entrance hallway), **`oriental_entry_rug`**, the standing black camera tripod, the glossy **`upright_black_piano`** (with 3 brass pedals, top router/acoustic stand units, small yellow and white fallboard boxes, and rear-hinged horizontal fallboard lid), and the decorated **`christmas_tree`**.\n   - **`Room-North` (Stone-Arched Glazed Garden Wall, screen-left from the opening doorway view)**: Toward the **triple dressed-sandstone arched garden window bays** (exposed stone voussoir arches and masonry piers framing white-mullioned full-height glazed panels), **`woven_cone_floor_lamp`** (passive/unlit in the walkthrough), **`round_glazed_display_cabinet`** (circular honey-oak display cabinet with 3 hollow wooden shelves stocked with wine glasses/bowls and twin center-hinged semicircular glazed doors bearing outer pull knobs with hanging silver pinecone ornaments), the small blue ceramic vase stand and coir mat by the middle bay, **`folding_leather_stool`**, and **`leather_club_armchair`** (with upright fox-in-uniform portrait throw cushion).\n   - **`Room-South` (Open Split-Level Staircase Portal Wall, screen-right from the opening doorway view)**: Toward the wall-hung landscape painting, the **3-riser stepped lower wooden staircase** (`staircase_treads_and_stringers`, comprising `2` full horizontal intermediate wooden treads plus the top wooden landing nosing/threshold, `3` vertical wooden risers, and the right-hand angled wooden stringer/skirtboard) **recessed inside the single genuinely open rectangular `Room-South` split-level portal** (conservatively terminated beyond the upper landing threshold without inventing an extra room or sealing the portal mouth shut), and **`curved_leather_loveseat`** (curved-back 2-seat dark leather loveseat with two white bird-illustration cushions).\n   - **`Room-Center` (Central Living Seating Grouping)**: Spanning west-to-east along the central oak floor: **`sofa_back_console_table`** (4-legged dark wooden table with open lower slatted shelf holding a pale wooden bowl, terracotta cloth runner, **`console_dark_metal_bowl`**, greeting cards, potted plant, sculpture, and elf figurine), **`three_seat_leather_sofa`** (central 3-cushion dark leather sofa with two round tree-trunk log-slice cushions, dark leather pillows, and grey notebook/pen on the north arm), **`folding_x_book_stand`** carrying **`folding_stand_book_stack`** beside the north sofa arm, and **`slatted_coffee_table`** carrying **`coffee_table_books_and_diffuser`** atop **`coffee_table_area_rug`**.\n   - **`Room-Up` (`+Z`)**: Vertically upward in meters from **`hardwood_living_floor`** to the exposed dark-timber-beamed plaster ceiling and recessed circular downlights of **`living_room_walls_and_beams`**.\n\n2. **Fixed Camera Calibration, Coded-Raster Convention & Single Global Similarity Transform (`submission/coordinate_transform.json`)**:\n   - Follow `CAMERA_FORMAT.md` verbatim. All intrinsics (`K`), zero-distortion pinhole records, and extrinsics in `cameras.jsonl` are defined on the **unrotated `1920 × 1440` coded pixel raster** (`display_rotation_ffprobe_deg = 0`, `sky_direction = Up`; decode with PyAV or `ffmpeg -noautorotate`). Never fit per-frame poses, focal lengths, principal points, or crops to disguise geometric misalignment.\n   - Build the entire scene in **one right-handed, `+Z`-up, meter-scaled coordinate frame** shared identically across Blender and MuJoCo, related to `cameras.jsonl` dataset coordinates by **one invertible global similarity transform** (`X_scene = scale * (rotation @ X_dataset) + translation`, `scale > 0`, proper orthonormal `3×3` `rotation` with `det(rotation) = +1`) saved in `submission/coordinate_transform.json`. Cross-check metric scale against identifiable room features (door leaf height/width, stair riser height, piano width, sofa/table heights) and document scale uncertainty in `submission/REPORT.md`.\n   - Save `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `scene.render.pixel_aspect_x = 1.0`, and `scene.render.pixel_aspect_y = 1.0` directly inside `submission/scene.blend`, with static baked world transforms identical across `Frames 1..3`. Instantiate the **6 canonical calibrated evaluation cameras** from `cameras.jsonl` inside `submission/scene.blend` (`hide_render = False`, applying `C_blender = C_opencv @ diag(1, -1, -1, 1)`):\n     1. `\"frame_00108\"` (`frame_index = 108`, `pts = 30227`) — Opening panoramic sightline from the double oak entry doorway across `sofa_back_console_table`, `console_dark_metal_bowl`, `three_seat_leather_sofa`, and `folding_x_book_stand` toward the brick fireplace and beamed ceiling.\n     2. `\"frame_01897\"` (`frame_index = 1897`, `pts = 530938`) — `Room-West` `upright_black_piano` with closed horizontal fallboard lid, small boxes, brass pedals, and top units.\n     3. `\"frame_07413\"` (`frame_index = 7413`, `pts = 2074772`) — Central `slatted_coffee_table`, `coffee_table_books_and_diffuser` (*Vogue* & *Woodwork* stacks, wooden platter with yellow ceramic reed diffuser, coasters), and `coffee_table_area_rug`.\n     4. `\"frame_09712\"` (`frame_index = 9712`, `pts = 2718223`) — `Room-South-East` `curved_leather_loveseat` (with two bird-print cushions) alongside the 3-riser stepped `staircase_treads_and_stringers` recessed inside the open `Room-South` split-level portal.\n     5. `\"frame_10312\"` (`frame_index = 10312`, `pts = 2886153`) — `Room-East` `arched_brick_fireplace_and_hearth`, recessed hollow firebox with `cast_iron_wood_stove`, `hearth_tools_and_log_baskets`, `leather_club_armchair`, circular mirror wall sculpture, and `tall_paper_floor_lamp`.\n     6. `\"frame_10913\"` (`frame_index = 10913`, `pts = 3054362`) — `Room-North-West` `round_glazed_display_cabinet`, `woven_cone_floor_lamp`, sandstone arch pier, `oriental_entry_rug`, and `double_oak_entry_doors`.\n   - Keep any temporary diagnostic cameras removed or `hide_render = True` so automated multi-view inspection renders all 6 canonical calibrated cameras alongside the 4 exterior oblique quadrant views cleanly.\n\n---\n\n## 3. Multi-Zone 3D Architecture, 24 Decoupled Entities, Stepped Staircase & Hollow Cavities\n\nReconstruct the living room as **one connected, cross-view consistent 3D space** where circulation passages around seating backs, folding stands, rugs, stonework, and hearth edges agree simultaneously across all calibrated viewpoints. Bind all **24 canonical entities** in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects (never export a single fused mesh or merge loose books/bowls into tables or stands):\n\n1. **Subdivided Finite-Thickness Floor & Stepped Staircase + Backface-Culled Outer Shell**:\n   - **`hardwood_living_floor`**: Continuous warm oak plank floor spanning the entire room and entry threshold, modeled as a **subdivided finite-thickness solid slab (`>= 400` triangles, `>= 0.12 m` thickness; never a 2-triangle zero-thickness plane)**.\n   - **`staircase_treads_and_stringers`**: **3-riser stepped lower wooden staircase** recessed inside the single open rectangular `Room-South` split-level portal, modeled as a **subdivided finite-thickness solid mesh (`>= 400` triangles, `>= 0.12 m` structural thickness)** with **`2` full horizontal intermediate wooden treads plus the top wooden landing nosing/threshold, `3` vertical wooden risers, and the angled right-hand wooden stringer/skirtboard** ascending from `hardwood_living_floor` (**smooth sloped ramp wedges are strictly forbidden**).\n   - **`living_room_walls_and_beams`**: Model the outer perimeter plaster walls, triple dressed-sandstone arched garden window bays (`Room-North`), and exposed dark-timber ceiling beams with recessed downlights as **inward-facing architectural surfaces with `material.use_backface_culling = True` on the outer room shell** (exempted from the closed solid-wall requirement placed on movable furniture and props) so exterior oblique `quad_NE / quad_NW / quad_SE / quad_SW` views inspect the interior layout while all 6 interior calibrated cameras render complete enclosed walls, stone arches, and timber ceiling joists. Keep both the `Room-West` double-door entry portal and the single `Room-South` rectangular split-level staircase portal **genuinely open pass-through openings** (conservatively terminated beyond the upper stair landing threshold without flat blocker planes sealing the portal mouth).\n\n2. **Hollow Fireplace Firebox, Circular Glazed Display Cabinet & Piano Keybed (Anti-Solid-Box Mandate)**:\n   - **`arched_brick_fireplace_and_hearth`, `cast_iron_wood_stove` & `hearth_tools_and_log_baskets`**: Model the masonry brick inglenook chimney breast with a **genuinely recessed hollow brick firebox cavity (`>= 0.45 m` horizontal recess depth)** above the raised grey flagstone hearth slab and beneath the oak mantel beam (with holiday stocking garland) — **never a solid brick box or flat painted recess**. Seat the decoupled **`cast_iron_wood_stove`** (with 4 legs, vertical flue pipe terminating cleanly at the hollow firebox soffit beneath the oak mantel without protruding invisibly above the chimney breast top, hollow firebox chamber, and **operable vertical-hinged glass firebox door `wood_stove_door_hinge`**) inside that hollow firebox cavity, flanked on the hearth by **`hearth_tools_and_log_baskets`** (black wrought-iron companion tool stand on the left hearth and firewood/kindling baskets on the right).\n   - **`round_glazed_display_cabinet` & `woven_cone_floor_lamp`**: Reconstruct the circular honey-oak display cabinet on its flared plinth base with **3 hollow internal wooden display shelves** (holding glassware and ceramic bowls) enclosed by **twin center-hinged semicircular glazed wooden doors (`round_cabinet_left_door_hinge` and `round_cabinet_right_door_hinge`)** — visually evidenced by the vertical center-post barrel hinges and outer perimeter pull knobs carrying the two hanging silver pinecone ornaments — beside the passive/unlit **`woven_cone_floor_lamp`**.\n   - **`double_oak_entry_doors`, `upright_black_piano`, `christmas_tree` & `tall_paper_floor_lamp`**: Model both vertical-planked oak entry door leaves in `double_oak_entry_doors` as separate rigid door meshes with chrome lever handles (`entry_right_door_hinge` on the north jamb initialized at its ~90°-open rest pose; `entry_left_door_hinge` on the south jamb initialized at its closed/flush doorway rest pose). Model **`upright_black_piano`** with genuine under-keybed knee clearance between its side cheeks, 3 brass foot pedals, top router/acoustic stand units, hollow recessed keyboard bed, and **operable rear-hinged horizontal fallboard lid (`piano_fallboard_hinge`)** (with the small yellow and white boxes). Reconstruct the decorated **`christmas_tree`** (`Room-South-West`) and warm-glowing rectangular **`tall_paper_floor_lamp`** (`Room-East`).\n\n3. **Central & Perimeter Seating, Open Under-Frame Tables/Stands, Rugs & Loose Props**:\n   - **`oriental_entry_rug` & `coffee_table_area_rug`**: Distinct low-profile woven floor rugs resting flat on `hardwood_living_floor` in the entry zone and beneath `slatted_coffee_table`.\n   - **`sofa_back_console_table` & `console_dark_metal_bowl`**: Low dark-wood 4-legged sofa-back console table behind `three_seat_leather_sofa` preserving **genuine open under-frame clearance and an open lower slatted shelf** (carrying the pale turned wooden bowl), topped with the terracotta cloth runner and tabletop accents while strictly decoupling the **large north-end hollow concave `console_dark_metal_bowl`** resting on its north/left end.\n   - **`three_seat_leather_sofa`, `leather_club_armchair` & `curved_leather_loveseat`**: Three distinct dark espresso leather seating pieces with low block feet and characteristic cushions — `three_seat_leather_sofa` (two round tree-trunk log-slice cushions, dark leather cushions, armrest notebook/pen), `leather_club_armchair` (`Room-North-East`, upright fox-in-uniform portrait cushion), and `curved_leather_loveseat` (`Room-South-East` near the stairs, two white bird-print cushions).\n   - **`folding_x_book_stand`, `folding_stand_book_stack`, `slatted_coffee_table`, `coffee_table_books_and_diffuser` & `folding_leather_stool`**: Preserve **genuine open scissor-leg and under-table cavities** (never solid extruded blocks!) across `folding_x_book_stand`, `folding_leather_stool` (with tufted brown leather cushion), and `slatted_coffee_table` (`>= 0.30 m` clear under-table leg space and overhanging sage cloth runner, withoutturning flexible runner edges into rigid floor braces). Strictly decouple `folding_stand_book_stack` (multi-volume book/magazine piles + black eyeglasses case atop `folding_x_book_stand`, including an independent exposed top hardcover volume) and `coffee_table_books_and_diffuser` (*Vogue* magazine stack, *Woodwork / Universe* hardcover stack, sculpted wooden platter with pale-yellow ceramic reed diffuser, and coasters atop `slatted_coffee_table`).\n\n---\n\n## 4. PBR Materials, Warm Beamed-Ceiling Relighting & Watertight Multi-Body Topology\n\n- Author clean UVs and Principled BSDF / PBR materials with explicit base color, roughness, and metallic channels grounded in `42445680.mov`: satin warm oak floor planks and stair treads, rough dressed sandstone arch voussoirs, textured red-brown masonry fireplace brick and matte grey flagstone hearth, matte black cast iron on `cast_iron_wood_stove`, mirror-gloss black polyester lacquer with brass hardware on `upright_black_piano`, warm honey-oak timber and transparent specular glass panes on `round_glazed_display_cabinet`, supple semi-matte dark espresso leather upholstery, printed textile cushions, woven patterned rugs, and warm translucent paper/rattan lamp shades. Support both textured PBR rendering and a neutral matte clay override on the exact same geometry and calibrated cameras in `submission/render.py`.\n- Illuminate `submission/scene.blend` with physically plausible 3D interior light sources matching the evening indoor walkthrough: recessed ceiling downlights distributed between the dark timber ceiling joists, warm internal area/point emitter illumination inside `tall_paper_floor_lamp` (`woven_cone_floor_lamp` is passive/unlit in `42445680.mov` and should remain unlit), and subtle festive accent illumination near `christmas_tree` and the fireplace alcove. Do **not** apply unlit/Emission shaders to ordinary walls, floors, or furniture, bake view-locked highlights into albedo, or substitute camera-facing 2D image cards for 3D geometry.\n- Model every movable furniture item, articulated door/lid link, stove, cabinet carcass, stand, stool, bowl, and loose book/platter prop as a **closed, watertight 3D solid with real wall thickness** (closing hollow bowls, fireboxes, and display cabinets around their walls/shelves rather than capping their openings). Only the outer room enclosure of `living_room_walls_and_beams` uses inward-facing backface-culled surfaces.\n\n---\n\n## 5. Matching MuJoCo Physics Twin (`submission/simulation/scene.xml`) & Causal Diagnostics\n\nBuild a self-contained MuJoCo XML scene at **`submission/simulation/scene.xml`** (storing all referenced visual and collision mesh assets under relative paths inside `submission/simulation/`) registered 1:1 in metric coordinates to `submission/scene.blend`:\n\n1. **Defensible Load Paths & `>= 12` Non-Welded Movable DOF Bodies (Zero Static Welds on Movable Props)**:\n   - Fix genuinely static architecture and heavy wall-backed carcasses (`hardwood_living_floor`, `living_room_walls_and_beams`, `staircase_treads_and_stringers`, `arched_brick_fireplace_and_hearth`, `cast_iron_wood_stove` outer chassis, `upright_black_piano` main cabinet, `round_glazed_display_cabinet` main carcass, flat rugs, and heavy primary sofa/tables if desired).\n   - Model **at least 12 independent MuJoCo bodies with active degrees of freedom (`body_dofnum > 0`)**, combining the **6 canonical `1-DOF` articulated `hinge` bodies** below with **at least 6 non-welded `6-DOF <freejoint>` movable furniture and tabletop/hearth props** resting under `g = 9.81 m/s²` gravity — specifically including `folding_x_book_stand` (`stand -> floor`), at least the exposed upper hardcover book volume (and/or lower stack) of `folding_stand_book_stack` (`book -> stand -> floor`), `folding_leather_stool` (`stool -> floor`), `console_dark_metal_bowl` (`bowl -> console table`), at least one decoupled tabletop stack or diffuser platter from `coffee_table_books_and_diffuser` (`prop -> coffee table`), and at least one hearth/floor item such as the companion tool stand from `hearth_tools_and_log_baskets` (`tool stand -> stone hearth`) or `tall_paper_floor_lamp` (`lamp base -> floor`).\n   - Use compound collision primitives or convex decompositions that **preserve the hollow firebox recess, hollow circular cabinet shelves, recessed piano keybed, open doorway thresholds, stepped stair treads, hollow bowl concavity, and under-table / X-leg clearances** (never wrap a single convex hull across a doorway, hollow firebox, or X-frame stand).\n\n2. **Passive Gravity Equilibrium (`0.0 mm` Initial Penetration, `< 5.0 mm` Settling Drift)**:\n   - Initialize `submission/simulation/scene.xml` in the captured walkthrough arrangement (`ctrl = 0`, zero initial velocities, `g = 9.81 m/s²`) with **`0.0 mm` initial geometric penetration** between distinct solids.\n   - Across an unforced **`3.0 s`** passive gravity simulation, every movable body across all `>= 12` DOF bodies must remain supported and settle by **`< 5.0 mm` (`0.005 m`) maximum 3D displacement** with zero toppling, rocking, sustained slip, or floating.\n\n3. **6 Canonical Articulated Living-Room Mechanisms — `<position>` Servos, Strictly One-Sided `0.0`-Anchored `ctrlrange`, & Zero Inter-Mechanism Deadbolting**:\n   - Every canonical `*_motor` actuator in `submission/simulation/scene.xml` MUST be authored as a **position-controlled servo** (`<position>` or `<general biastype=\"affine\">` named `*_motor` — **explicitly forbidding `<motor>` torque actuators without position holding**) so `ctrl = 0` actively holds the captured walkthrough rest pose `qpos0` against gravity during passive settling.\n   - Every actuator MUST declare a **strictly one-sided `ctrlrange` anchored at `0.0`** (`ctrlrange=\"0.0 +max\"` for positive-opening joints or `ctrlrange=\"-max 0.0\"` for negative-opening joints — **explicitly forbidding symmetric `[-a, +a]` ranges**), AND must have **zero inter-mechanism deadbolting at `qpos0 = 0`** so commanding **any single actuator individually** from `qpos0 = 0` to its non-zero `ctrlrange` endpoint sweeps its target `hinge` smoothly by **`>= 0.35 rad` within `600` simulation steps** without NaNs, self-clipping, or collision with neighboring walls, jambs, rugs, or furniture:\n     1. `entry_right_door_hinge` + `entry_right_door_hinge_motor` — vertical north-jamb hinge on the right vertical-planked oak leaf of `double_oak_entry_doors`, initialized at `qpos0 = 0` in its ~90° swung-open rest pose and sweeping `>= 0.35 rad` toward the doorway-closing direction across the unobstructed oak floor apron.\n     2. `entry_left_door_hinge` + `entry_left_door_hinge_motor` — vertical south-jamb hinge on the left vertical-planked oak leaf of `double_oak_entry_doors`, initialized at `qpos0 = 0` in its closed/flush doorway rest pose and sweeping `0.35..0.90 rad` (`>= 0.35 rad`) inward into the unobstructed oak entry floor (with zero overlap or latch lock against the ~90°-open right leaf at `qpos0 = 0`).\n     3. `round_cabinet_left_door_hinge` + `round_cabinet_left_door_hinge_motor` — central vertical-mullion hinge on the left semicircular glazed door of `round_glazed_display_cabinet`, swinging the left outer pinecone-ornament knob outward `>= 0.35 rad` into unobstructed floor air to expose the 3 hollow internal display shelves (zero center-stile deadbolting against the right door at `qpos0 = 0`).\n     4. `round_cabinet_right_door_hinge` + `round_cabinet_right_door_hinge_motor` — central vertical-mullion hinge on the right semicircular glazed door of `round_glazed_display_cabinet`, swinging the right outer pinecone-ornament knob outward `>= 0.35 rad` into unobstructed floor air.\n     5. `wood_stove_door_hinge` + `wood_stove_door_hinge_motor` — vertical hinge on the cast-iron glass firebox front door of `cast_iron_wood_stove`, swinging outward `>= 0.35 rad` into the unobstructed recessed stone hearth cavity without striking the brick fireplace piers or companion tools.\n     6. `piano_fallboard_hinge` + `piano_fallboard_hinge_motor` — rear horizontal brass hinge on the keyboard fallboard lid of `upright_black_piano`, held flush against the keybed lip at `qpos0 = 0` and rotating upward `>= 0.35 rad` without upper-panel obstruction to expose the hollow keyboard bed.\n\n4. **Two Non-Destructive Runtime Causal Interaction Trials (Documented in `submission/REPORT.md`)**:\n   - Run both verification tests from fresh in-memory copies of `submission/simulation/scene.xml` (never altering the saved default submission state) and report quantitative measurements and replay snippets in `submission/REPORT.md`:\n     1. **Entry Door & Threshold Sweep Trial**: Drive `entry_right_door_hinge_motor` (and `entry_left_door_hinge_motor`) across their evidence-supported intervals from the captured pose, verifying swept clearance of the oak leaves and handles against the doorframe jamb, trim, `hardwood_living_floor`, and `oriental_entry_rug`, axis retention under load, and clean arrest at actuator setpoint or joint limit without invisible-collider rebounds.\n     2. **Folding-Stand Loose Book Contact Lift & Support-Handoff Trial**: Using a temporary runtime contact gripper/paddle (absent from the default saved scene) approaching from the unobstructed north/top side without shifting `three_seat_leather_sofa` or `folding_x_book_stand`, lift the exposed upper `freejoint` hardcover volume from `folding_stand_book_stack` via frictional collision contact (no hidden welds or kinematic teleports), translate it by a small lateral offset within a stable support footprint, and release it back onto the stack under gravity — verifying support unloading during lift, contact-force recovery and frictional arrest at reseating, and final stability of `folding_x_book_stand` and remaining books after tool withdrawal.\n\n---\n\n## 6. Calibrated Rendering, Time Limit & Deliverables\n\n- **Calibrated Rendering (`submission/render.py`)**: Provide a reproducible headless Blender CLI script supporting `--mode textured` (Principled BSDF / PBR + 3D interior lighting) and `--mode clay` (neutral matte clay material override on the exact same geometry, visibility, and calibrated cameras from `cameras.jsonl`, defaulting to `[108, 1897, 7413, 9712, 10312, 10913]`).\n- **Time Limit**: **4 hours (`240 minutes` / `14,400 seconds`)** maximum wall-clock budget. Early completion and submission are permitted once all deliverables and verification checks pass.\n- **Required Deliverables under `submission/`**:\n  1. `submission/scene.blend` — Self-contained Blender 4.5 LTS scene saved with `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `pixel_aspect_x = 1.0`, `pixel_aspect_y = 1.0`, static transforms across `Frames 1..3`, all 24 decoupled entities, subdivided finite-thickness floor and 3-riser stepped lower staircase (`>= 400` triangles, `>= 0.12 m` thick, recessed inside the open `Room-South` split-level portal), backface-culled outer walls/ceiling, open portals & hollow cavities, packed/local relative textures, interior lights, and all 6 canonical calibrated cameras (`\"frame_00108\"`, `\"frame_01897\"`, `\"frame_07413\"`, `\"frame_09712\"`, `\"frame_10312\"`, `\"frame_10913\"`).\n  2. `submission/simulation/scene.xml` — Self-contained MuJoCo XML scene (all referenced mesh assets inside `submission/simulation/`) initialized at `0.0 mm` penetration in the walkthrough rest pose, containing **`>= 12` non-welded movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s` under `g = 9.81 m/s²`) and all **6 `<position>` servo canonical `*_motor` hinge actuators** with strictly one-sided `0.0`-anchored `ctrlrange` and zero inter-mechanism deadbolting (`>= 0.35 rad` individual sweep each).\n  3. `submission/coordinate_transform.json` — Invertible `dataset_to_scene` similarity transform JSON conforming to `CAMERA_FORMAT.md`.\n  4. `submission/scene_manifest.json` — Complete JSON manifest conforming to `SCENE_MANIFEST.md`.\n  5. `submission/render.py` — Reproducible headless Blender rendering script supporting `--mode textured` and `--mode clay`.\n  6. `submission/REPORT.md` — Concise technical report documenting metric scale cross-checks and uncertainty, observed vs. inferred completions, and quantitative verification outcomes (`passed` / `failed` / `not run`) for passive gravity settling, all 6 single-actuator sweeps, and both runtime causal interaction trials.\n",
+      "prompt_md_zh": "# 187.71 秒标定漫游木梁客厅、阶梯木楼梯、中空砖砌壁炉与 MuJoCo 多刚体物理重建 (`3d_044_rec_vid`)\n\n**赛道：** `3D_Track` · **类别：** `reconstruction` (`rec_vid`) · **目标引擎：** Blender 4.5 LTS & MuJoCo 3.x / 4.x\n\n根据 **187.71 秒（共 `11,267` 帧）标定室内漫游视频**（`42445680.mov`），完整重建视频所记录的静态木横梁客厅三维室内场景。交付一个自包含、可编辑、可直接渲染的 Blender 4.5 LTS 场景（`submission/scene.blend`）以及严格配准在同一 `+Z` 朝上米制坐标系下的自包含 MuJoCo 物理孪生场景（`submission/simulation/scene.xml`）。漫游视频捕获的静态陈设排布即为唯一默认提交状态；所有运行时物理因果诊断试验均须在内存独立副本上分支执行，严禁覆盖或改动保存的默认静置场景。\n\n---\n\n## 1. 授权输入与证据边界\n\n所有路径均相对于本任务根目录，严禁修改任何输入文件：\n\n- `CASE.json`：任务标识、交付物契约与元数据。\n- `PROTOCOL.md`：执行约束与交付技术规范。\n- `SCENE_MANIFEST.md`：`submission/scene_manifest.json` 必须严格遵循的 24 个标准实体、6 个标定评价机位与 6 组 MuJoCo 铰接驱动机构绑定契约。\n- `CAMERA_FORMAT.md`：权威相机标定格式、未旋转编码像素栅格约定、OpenCV 至 Blender 相机坐标转换、基于 PyAV `pts` 的精确解码方式及全局相似变换契约。\n- `42445680.mov`：连续 `187.706667 s` 室内漫游视频（`1920 × 1440` 正立横屏编码像素栅格，QuickTime 显示旋转 `0°`，共 `11,267` 帧，含 `1,869` 个直接传感器时钟匹配的标定评价帧）。\n- `cameras.jsonl`：全部 `1,869` 个标定评价帧的固定内参矩阵 `K`、零畸变针孔模型参数、`frame_index`、`pts`、`stream_index` 及米制 `T_world_to_camera` / `T_camera_to_world` 外参矩阵。\n- `scene_meta.json`：场景级视频参数、轨迹统计与重投影几何校验元数据。\n\n所有三维几何结构、敞口中空腔体、阶梯踏步、表面凹凸轮廓及 Principled BSDF / PBR 材质均须严格忠实于 `42445680.mov` 多视角交叉证据。允许使用通用三维/视觉算法库与预训练几何先验，但每一处建筑结构与家具道具均须经多帧重叠视角交叉核验。将南侧单一敞开错层矩形门洞内 3 级踢板下段阶梯木楼梯以上的未观测二层平台、入口门厅门槛以外区域以及靠墙家具未观测背面视为未观测区（`CASE.json[\"missing\"]`）：仅在保证合理轮廓遮挡、物理承托与门扇运动净空所需的最小范围内做保守闭合补全，在 `submission/scene_manifest.json` 与 `submission/REPORT.md` 中如实标注推断补全部分；**严禁**凭空捏造未观测新房间、虚构多余家具或用平面封板堵死敞开门洞洞口。\n\n---\n\n## 2. 固定世界空间四向客厅罗盘、固定标定契约与米制配准\n\n1. **固定世界空间四向客厅罗盘（锚定于入口全景漫游视角 `frame_index = 43..150`，`+Z` 竖直朝上）**：\n   - **`Room-East`（东向壁炉墙，沿入口门洞开场镜头的水平前视方向）**：朝向砖砌壁炉 **`arched_brick_fireplace_and_hearth`**（红棕砖砌烟囱墙体、悬挂红绿白圣诞袜串的厚重橡木壁炉横梁、带木缘石的青灰石板抬升炉台，以及容纳独立黑色铸铁燃木炉 **`cast_iron_wood_stove`** 与炉台配件 **`hearth_tools_and_log_baskets`** 的**真实深凹中空炉膛腔**）；北东壁龛在 `leather_club_armchair` 后方设矮木书架与海岸画框，南东墙面悬挂圆形组合镜面墙饰并立有暖光高挑纸柱落地灯 **`tall_paper_floor_lamp`**。\n   - **`Room-West`（西向入口与钢琴墙，位于开场镜头后方与右侧转角）**：朝向**双扇竖纹橡木入口门**（`double_oak_entry_doors`，含北门梃铰接向室内呈约 90° 敞开的右扇橡木门与南门梃铰接处于门框闭合位的左扇橡木门，门洞外可见局部浅色地砖门厅）、入口东方编织地毯 **`oriental_entry_rug`**、黑色立式摄影三脚架、高光黑漆立式钢琴 **`upright_black_piano`**（含底部三枚黄铜踏板、顶盖路由器与音响支架、琴键盖板上的黄白两只小方盒及后缘黄铜长铰链水平琴键盖板），以及装点彩球与彩灯串的常青圣诞树 **`christmas_tree`**。\n   - **`Room-North`（北向三联砂岩拱形落地窗墙，开场视角画面左侧）**：朝向**三联粗琢砂岩拱券与白框落地玻璃窗/门湾**、西侧拱柱旁未点亮（静置关闭态）的藤编沙漏锥形落地灯 **`woven_cone_floor_lamp`**、圆形蜂蜜橡木玻璃酒柜 **`round_glazed_display_cabinet`**（梯形底座、陈列高脚酒杯与瓷碗的三层中空木隔板，以及中轴竖框铰接、外缘圆钮悬挂银色松果挂饰的左右两扇半圆形玻璃格栅门）、中拱旁的蓝色陶瓷瓶小几与椰棕地垫、棕色绗缝皮垫 X 形木折叠矮凳 **`folding_leather_stool`**，以及配狐狸军装画像靠枕的深色弧形真皮单人桶椅 **`leather_club_armchair`**。\n   - **`Room-South`（南向错层敞开楼梯门洞墙，开场视角画面右侧）**：朝向墙面风景挂画、**内嵌于南侧单一真实敞开错层矩形门洞内的 3 级踢板阶梯式下段木楼梯**（`staircase_treads_and_stringers`，含 `2` 级完整水平中间木踏板加顶部木平台踏面鼻缘、`3` 级竖直木踢板及右侧斜向木斜梁裙板，在上层平台进深后做保守视觉终结，严禁扩建未知房间或用封板封死门洞口），以及配两只白底飞鸟水彩靠枕的弧背双人深色真皮沙发 **`curved_leather_loveseat`**。\n   - **`Room-Center`（客厅中央会客家具组）**：沿中央橡木地板由西向东依次排布：紧贴三人沙发背侧的四腿深色木条案边桌 **`sofa_back_console_table`**（保留镂空下层格栅搁板与浅色木碗，台面铺橘红桌旗并置有贺卡、小绿植、深色底座雕塑、精灵摆件，以及独立解耦的敞口凹腔深色金属圆碗 **`console_dark_metal_bowl`**）、面向壁炉的中央三人深色真皮沙发 **`three_seat_leather_sofa`**（配两只树桩年轮圆抱枕、深色皮靠垫及北扶手灰皮笔记本与笔）、北扶手旁承托多层图书杂志堆 **`folding_stand_book_stack`** 的 X 形木折叠小书架 **`folding_x_book_stand`**，以及落座于编织地毯 **`coffee_table_area_rug`** 之上并承托桌面杂志书堆与陶瓷藤条香薰木托盘 **`coffee_table_books_and_diffuser`** 的暖橡木条板茶几 **`slatted_coffee_table`**。\n   - **`Room-Up`（`+Z` 轴）**：从有厚度橡木地板厚板 **`hardwood_living_floor`** 竖直向上（单位：米）指向 **`living_room_walls_and_beams`** 的裸露深色木横梁粉刷顶棚与嵌入式筒灯。\n\n2. **固定相机标定、未旋转编码像素域约定与单一全局相似变换（`submission/coordinate_transform.json`）**：\n   - 严格遵循 `CAMERA_FORMAT.md`。`cameras.jsonl` 中的内参 `K`、零畸变针孔参数与外参均定义在 **`42445680.mov` 未旋转 `1920 × 1440` 正立横屏编码像素栅格**上（`display_rotation_ffprobe_deg = 0`，`sky_direction = Up`，使用 PyAV 或 `ffmpeg -noautorotate` 解码）。严禁逐帧微调相机位姿、焦距、主点或裁剪画幅以掩盖几何偏差。\n   - 全场景统一采用**右手系、`+Z` 朝上、以米（m）为单位**且由 Blender 与 MuJoCo 完全共享的三维坐标系，通过保存在 `submission/coordinate_transform.json` 中的**唯一可逆全局相似变换**（`X_scene = scale * (rotation @ X_dataset) + translation`，满足 `scale > 0` 且 `det(rotation) = +1`）关联原始数据集坐标。结合室内可辨识特征（橡木门扇高宽、楼梯踏步级高、立式钢琴宽度、沙发与茶几高度）交叉核验米制尺度并在 `submission/REPORT.md` 中说明尺度不确定度。\n   - 必须在保存的 `submission/scene.blend` 中直接设置 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`scene.render.pixel_aspect_x = 1.0`、`scene.render.pixel_aspect_y = 1.0`，并确保全场景世界变换在 `Frames 1..3` 保持完全静止烘焙一致。在 `submission/scene.blend` 中完整实例化以下 **6 台标准标定评测相机**（设置 `hide_render = False`，遵循 `C_blender = C_opencv @ diag(1, -1, -1, 1)`）：\n     1. `\"frame_00108\"`（`frame_index = 108`, `pts = 30227`）— 西侧双扇橡木入口门洞望向 `sofa_back_console_table`、`console_dark_metal_bowl`、`three_seat_leather_sofa`、`folding_x_book_stand`、东侧砖砌壁炉与木梁顶棚的开场全景视线。\n     2. `\"frame_01897\"`（`frame_index = 1897`, `pts = 530938`）— 西侧高光黑漆立式钢琴 `upright_black_piano`（含水平琴键盖板、黄白小盒、黄铜踏板与顶盖设备）。\n     3. `\"frame_07413\"`（`frame_index = 7413`, `pts = 2074772`）— 客厅中央条板木茶几 `slatted_coffee_table`、桌面书堆与香薰托盘 `coffee_table_books_and_diffuser` 及下方编织地毯 `coffee_table_area_rug`。\n     4. `\"frame_09712\"`（`frame_index = 9712`, `pts = 2718223`）— 南东角双人弧背真皮沙发 `curved_leather_loveseat`（含两只飞鸟靠枕）与内嵌于南侧敞开错层门洞内的 3 级踢板阶梯木楼梯 `staircase_treads_and_stringers`。\n     5. `\"frame_10312\"`（`frame_index = 10312`, `pts = 2886153`）— 东侧砖砌壁炉 `arched_brick_fireplace_and_hearth`、深凹中空炉膛内的铸铁燃木炉 `cast_iron_wood_stove`、炉台工具与柴篮 `hearth_tools_and_log_baskets`、狐狸靠枕单人桶椅、圆镜墙饰与高挑纸柱落地灯 `tall_paper_floor_lamp`。\n     6. `\"frame_10913\"`（`frame_index = 10913`, `pts = 3054362`）— 北西角圆形玻璃橡木酒柜 `round_glazed_display_cabinet`、藤编锥形落地灯 `woven_cone_floor_lamp`、砂岩拱柱、入口地毯与双扇橡木入口门 `double_oak_entry_doors`。\n   - 任何临时诊断相机须删除或设为 `hide_render = True`，以确保自动多视角检验精确渲染上述 6 台标定相机与 4 个外部斜俯瞰象限视角。\n\n---\n\n## 3. 多分区三维建筑结构、24 个解耦实体、阶梯木楼梯与真实中空腔体\n\n将客厅重建为**跨视角几何自洽的连通三维空间**，确保座椅背后通道、折叠小书架、地毯边缘、砂岩拱柱与壁炉石台之间的真实通行间隙在全路径所有标定视角下同时成立，并将 `SCENE_MANIFEST.md` 中的 **24 个标准实体**建模为彼此独立解耦的网格对象（严禁合并为整块融合网格，严禁将书堆或金属碗并入茶几、条案或折叠架网格）：\n\n1. **有厚度细分地板与阶梯木楼梯 + 开启背面剔除的单面外围护壳体**：\n   - **`hardwood_living_floor`**：覆盖全屋及入口门槛的连续暖色橡木地板，必须建模为**具有真实厚度的细分实体厚板（`>= 400` 个三角面，厚度 `>= 0.12 m`；严禁使用仅 2 个三角面的零厚度单面平面）**。\n   - **`staircase_treads_and_stringers`**：内嵌于南侧单一敞开错层矩形门洞内的下段木楼梯，必须建模为**具有真实厚度的细分阶梯实体网格（`>= 400` 个三角面，结构厚度 `>= 0.12 m`）**，清晰还原 **`2` 级完整水平中间木踏板加顶部木平台踏面鼻缘、`3` 级竖直木踢板与右侧斜向木斜梁裙板**（**严禁偷工简化为光滑斜面坡道楔块！**）。\n   - **`living_room_walls_and_beams`**：将外围合粉刷墙面、北侧三联粗琢砂岩拱形玻璃窗湾以及裸露深色木横梁顶棚与嵌入式筒灯的外壳建模为**法线朝向室内的单面建筑表面并开启 `material.use_backface_culling = True`**（免除对家具与器皿要求的闭合双面壁厚限制），使外部斜向 `quad_NE / quad_NW / quad_SE / quad_SW` 相机可透视室内布局，同时全部 6 台室内标定相机依然渲染完整封闭墙体、砂岩拱券与木横梁顶棚。西侧双扇门入口门洞与南侧内嵌阶梯木楼梯的单一敞开错层矩形室内门洞必须**保持真实敞开贯通**（在上层平台进深后做保守收口，严禁用封口平面阻断洞口）。\n\n2. **深凹中空壁炉膛腔、圆形玻璃酒柜与立式钢琴键槽（反实心盒强制约束）**：\n   - **`arched_brick_fireplace_and_hearth`、`cast_iron_wood_stove` & `hearth_tools_and_log_baskets`**：砖砌壁炉必须在青灰石板抬升炉台上方与挂圣诞袜橡木横梁下方构建**水平内凹深度 `>= 0.45 m` 的真实中空砖砌炉膛凹腔**（严禁做成实心砖块体或齐平黑色贴图面！）；中空炉膛内独立安放带四足、收口终止于橡木横梁下方中空炉膛顶壁（严禁隐形穿出烟囱顶部）的竖直黑烟管、中空炉室及**可开启竖轴玻璃炉门（`wood_stove_door_hinge`）**的黑色铸铁燃木炉 **`cast_iron_wood_stove`**，炉台两侧独立布置铁艺四件套壁炉工具架与引火木柴篮 **`hearth_tools_and_log_baskets`**。\n   - **`round_glazed_display_cabinet` & `woven_cone_floor_lamp`**：在梯形木底座上还原圆形蜂蜜橡木酒柜的 **3 层中空木展示隔板**（内置高脚玻璃杯与陶瓷碗）以及**中轴竖框铰接的左右两扇半圆形多格玻璃木门（`round_cabinet_left_door_hinge` 与 `round_cabinet_right_door_hinge`）**——严格对应特写帧中清晰可见的中轴竖柱黄铜合页与外缘悬挂银色松果挂饰的黑色圆拉手——旁侧独立布置处于未点亮静置态的藤编锥形落地灯 **`woven_cone_floor_lamp`**。\n   - **`double_oak_entry_doors`、`upright_black_piano`、`christmas_tree` & `tall_paper_floor_lamp`**：将 `double_oak_entry_doors` 的左右两扇竖纹橡木门建模为带金属执手的两个独立门扇网格（北门梃铰接的右扇 `entry_right_door_hinge` 初始处于约 90° 敞开静置位，南门梃铰接的左扇 `entry_left_door_hinge` 初始处于门框闭合静置位）。`upright_black_piano` 须保留两侧腮板之间的琴键下方腿部内凹空间、底部三枚黄铜踏板、顶盖路由器与支架设备、中空琴键床槽，以及后缘黄铜长铰链连接的**水平可翻起琴键盖板（`piano_fallboard_hinge`）**（含盖板小方盒）。独立还原南西角常青圣诞树 **`christmas_tree`** 与东侧暖光点亮的高挑纸柱落地灯 **`tall_paper_floor_lamp`**。\n\n3. **中央与周边真皮座椅、底部镂空茶几/边桌/折叠架、双地毯与松散道具**：\n   - **`oriental_entry_rug` & `coffee_table_area_rug`**：平铺于 `hardwood_living_floor` 之上的两张独立薄型编织地毯。\n   - **`sofa_back_console_table` & `console_dark_metal_bowl`**：三人沙发背侧的四腿低矮深色木条案边桌，保留**桌下真实镂空离地净空与敞口下层木格栅搁板**（放置浅色车制木碗），台面铺橘红桌旗与贺卡/绿植/雕塑/精灵摆件，并将北端/左端**大型敞口凹腔深色金属圆碗 `console_dark_metal_bowl`** 严格独立解耦。\n   - **`three_seat_leather_sofa`、`leather_club_armchair` & `curved_leather_loveseat`**：三件带矮方脚的深黑棕真皮座椅——中央三人真皮沙发（配两只树桩年轮圆抱枕、深色靠垫与北扶手笔记本）、北东拱窗角单人桶椅（配狐狸军装画像靠枕）与南东楼梯旁双人弧背沙发（配两只白底飞鸟靠枕）。\n   - **`folding_x_book_stand`、`folding_stand_book_stack`、`slatted_coffee_table`、`coffee_table_books_and_diffuser` & `folding_leather_stool`**：在 `folding_x_book_stand`、`folding_leather_stool`（配棕色绗缝皮垫）与 `slatted_coffee_table`（桌下保持 `>= 0.30 m` 真实腿部镂空净空与灰绿垂边桌旗，严禁将下垂桌旗边缘做成刚性落地斜撑）上**严格保留交叉木腿与桌下镂空负空间**（严禁封死成实心木墩！）。将折叠架顶面的多层图书杂志堆与眼镜盒 **`folding_stand_book_stack`**（含至少一册独立顶层精装书刚体）以及条板茶几顶面的 *Vogue* 杂志堆、*Woodwork* 精装书堆、带淡黄陶瓷藤条香薰瓶的异形木托盘与杯垫 **`coffee_table_books_and_diffuser`** 严格独立解耦。\n\n---\n\n## 4. PBR 物理材质、暖调木梁室内重打光与水密多刚体拓扑\n\n- 基于视频证据构建干净的 UV 与 Principled BSDF / PBR 材质（显式设置基础色、粗糙度与金属度）：微缎光暖色橡木地板与楼梯踏步、粗粝砂岩拱券石材、凹凸红棕壁炉砖墙与哑光青灰石炉台、哑光黑铸铁燃木炉、镜面高光黑漆立式钢琴与黄铜合页/踏板、蜂蜜橡木圆形酒柜与透明高光玻璃窗格、柔韧半哑光深黑棕真皮、印花织物抱枕、图案编织地毯及半透暖光褶皱纸/藤编灯罩。`submission/render.py` 须在同一套三维几何与标定相机上同时支持 PBR 纹理渲染与中性白模（clay）覆盖渲染。\n- 按照视频夜间暖光室内环境布置真实三维光源：在深色木横梁之间分布嵌入式顶棚筒灯，在 `tall_paper_floor_lamp` 灯罩内部布置暖色发光光源（`woven_cone_floor_lamp` 在 `42445680.mov` 中处于未点亮静置态，应保持未点亮），并在 `christmas_tree` 与壁炉壁龛附近补充柔和节日点缀光；**严禁**在普通墙面、地板或家具表面使用无光照自发光（Emission）材质、视角锁定的烘焙高光或替代三维几何的朝向相机二维图片卡片。\n- 除 `living_room_walls_and_beams` 的外围护墙与顶棚外壳采用单面朝内背面剔除表面外，所有家具、可动门扇/琴盖、燃木炉、酒柜柜壳、折叠架、矮凳、金属碗与桌面书堆托盘均须建模为**具有真实壁厚的闭合水密三维实体**（凹腔圆碗、中空炉膛与酒柜隔板须沿实体壁厚闭合，严禁封平敞口）。\n\n---\n\n## 5. 配准一致的 MuJoCo 物理孪生场景 (`submission/simulation/scene.xml`) 与因果诊断\n\n在 **`submission/simulation/scene.xml`** 构建与 `submission/scene.blend` 1:1 米制配准的自包含 MuJoCo 场景（所有视觉与碰撞网格资源均以相对路径存放在 `submission/simulation/` 内）：\n\n1. **真实承重传力链与 `>= 12` 个非焊死自由度刚体（严禁静态焊死可动道具）**：\n   - 仅将真实建筑结构与重型靠墙主箱体设为静态（`hardwood_living_floor`、`living_room_walls_and_beams`、`staircase_treads_and_stringers`、`arched_brick_fireplace_and_hearth`、`cast_iron_wood_stove` 主炉体、`upright_black_piano` 主琴箱、`round_glazed_display_cabinet` 主柜壳、平铺地毯及重型主沙发/茶几/条案本体）。\n   - 全场景必须包含**不少于 12 个拥有有效自由度（`body_dofnum > 0`）的独立 MuJoCo 刚体**，由下方 **6 个标准 `1-DOF` 旋转铰链门/盖刚体**与在 `g = 9.81 m/s²` 重力下真实接触承托的**不少于 6 个非焊死 `6-DOF <freejoint>` 可动家具与台面/炉台道具刚体**组成——明确包含 `folding_x_book_stand`（架体落座地板）、`folding_stand_book_stack` 中至少顶层独立精装书单册（及下层书堆，构成“书→书→折叠架→地板”传力链）、`folding_leather_stool`（矮凳落座地板）、`console_dark_metal_bowl`（金属碗落座条案）、`coffee_table_books_and_diffuser` 中至少一件独立桌面香薰托盘或杂志书堆（落座条板茶几），以及至少一件炉台/落地配件（如落座石炉台的 `hearth_tools_and_log_baskets` 铁艺工具架或落座地板的 `tall_paper_floor_lamp`）。\n   - 采用完整保留深凹中空壁炉膛腔、圆形酒柜三层内腔、立式钢琴内凹键槽、敞开门洞阈值、错层门洞内楼梯的两级中间踏面及顶部平台前缘、凹腔金属碗以及茶几/X 形折叠架腿间净空的复合几何体或凸分解碰撞体（严禁用单一凸包封死门洞、炉膛或折叠架）。\n\n2. **被动重力稳态平衡（`0.0 mm` 初始穿插，`< 5.0 mm` 重力沉降漂移）**：\n   - 在捕获的默认静置姿态（`ctrl = 0`、零初速度、`g = 9.81 m/s²`）下初始化满足不同刚体间 **`0.0 mm` 初始几何穿插**。\n   - 在 **`3.0 s`** 无外力被动重力仿真中，全部 `>= 12` 个自由度刚体的最大三维位移沉降漂移须 **`< 5.0 mm`（`0.005 m`）**，零倾覆、零摇晃、零持续滑移、零悬空。\n\n3. **6 组标准客厅可动机构 —— `<position>` 位置伺服、锚定于 `0.0` 的严格单侧 `ctrlrange` 与零机构互锁**：\n   - `submission/simulation/scene.xml` 中的每个标准 `*_motor` 执行器均**必须建模为位置控制伺服执行器**（`<position>` 或 `<general biastype=\"affine\">`，命名为 `*_motor` —— **严禁使用无位置保位能力的纯力矩 `<motor>` 执行器**），使 `ctrl = 0` 在被动重力仿真期间主动锁持默认静置位 `qpos0`。\n   - 每个执行器**必须显式声明锚定于 `0.0` 的严格单侧 `ctrlrange`**（按开启方向取 `ctrlrange=\"0.0 +max\"` 或 `ctrlrange=\"-max 0.0\"` —— **严禁使用对称区间 `[-a, +a]`**），且在 `qpos0 = 0` 下**零机构互锁卡死**，确保从 `qpos0 = 0` 出发**单独驱动任意一个执行器**至其非零 `ctrlrange` 端点时，目标 `hinge` 关节在 `600` 仿真步内无碰撞平顺扫掠 **`>= 0.35 rad`**（零 NaN、零自穿模、不撞击邻墙门框或周边家具）：\n     1. `entry_right_door_hinge` + `entry_right_door_hinge_motor` — `double_oak_entry_doors` 北门梃铰接的右扇竖纹橡木门竖轴铰链，以约 90° 敞开静置位为 `qpos0 = 0`，朝关门方向在无遮挡橡木地板上方扫掠 `>= 0.35 rad`。\n     2. `entry_left_door_hinge` + `entry_left_door_hinge_motor` — `double_oak_entry_doors` 南门梃铰接的左扇竖纹橡木门竖轴铰链，以门框闭合静置位为 `qpos0 = 0`，向室内无遮挡入口橡木地板扫掠 `0.35..0.90 rad`（`>= 0.35 rad`；因右扇处于约 90° 敞开静置位，`qpos0 = 0` 下双门零重叠互锁）。\n     3. `round_cabinet_left_door_hinge` + `round_cabinet_left_door_hinge_motor` — `round_glazed_display_cabinet` 中轴竖框上的左半圆玻璃门铰链，带动左侧松果挂饰拉手向外无遮挡摆开 `>= 0.35 rad` 并显露三层中空展示架（`qpos0 = 0` 下与右门中缝零干涉互锁）。\n     4. `round_cabinet_right_door_hinge` + `round_cabinet_right_door_hinge_motor` — `round_glazed_display_cabinet` 中轴竖框上的右半圆玻璃门铰链，带动右侧松果挂饰拉手向外无遮挡摆开 `>= 0.35 rad`。\n     5. `wood_stove_door_hinge` + `wood_stove_door_hinge_motor` — `cast_iron_wood_stove` 铸铁玻璃炉门竖轴铰链，向宽敞深凹石炉台净空向外摆开 `>= 0.35 rad`（不触碰两侧砖柱或铁艺工具架）。\n     6. `piano_fallboard_hinge` + `piano_fallboard_hinge_motor` — `upright_black_piano` 琴键盖板后缘水平黄铜长铰链，`qpos0 = 0` 稳固承托于键床前缘并在驱动时无遮挡向上翻起 `>= 0.35 rad` 以显露中空琴键床槽。\n\n4. **两项非破坏性运行时物理因果交互试验（记录于 `submission/REPORT.md`）**：\n   - 从 `submission/simulation/scene.xml` 的全新内存副本出发执行两项检验（严禁污染保存的默认提交状态），并在 `submission/REPORT.md` 中记录定量测量数据与最小可复现脚本片段：\n     1. **入口橡木门扇与门槛净空扫掠试验**：从捕获姿态受控驱动 `entry_right_door_hinge_motor`（及 `entry_left_door_hinge_motor`），检验门扇与执手扫掠体积相对门框饰条、`hardwood_living_floor` 及 `oriental_entry_rug` 的真实净空、铰链轴线承重保持能力以及在控制目标或关节限位处的平顺制动（严禁在视觉空旷处被隐形碰撞体挡停或伪造回弹动画）。\n     2. **折叠小书架顶层松散图书接触抓举与支撑转换试验**：在不移动 `three_seat_leather_sofa` 与 `folding_x_book_stand` 的前提下，使用仅在试验期临时注入的接触式夹爪/托板工具（默认保存场景中不得存在）从无遮挡侧/上方通过真实摩擦碰撞接触（严禁隐藏焊死或直接改写位姿）提起 `folding_stand_book_stack` 顶层暴露的 `freejoint` 精装书单册，在稳定承托范围内施加微小可见水平偏移后释放落回书堆——完整验证抓举卸载、重落接触冲量与摩擦静止，以及撤除工具后 `folding_x_book_stand` 与其余书堆在新落位下的持久稳态。\n\n---\n\n## 6. 标定渲染脚本、时间限制与交付清单\n\n- **标定渲染脚本（`submission/render.py`）**：提供可复现的无头 Blender 命令行渲染脚本，支持 `--mode textured`（PBR 材质 + 室内三维灯光）与 `--mode clay`（在同一套三维几何、可见性与 `cameras.jsonl` 标定相机上的中性白模覆盖渲染，默认渲染 `[108, 1897, 7413, 9712, 10312, 10913]`）。\n- **时间限制**：最长 **4 小时（`240 分钟` / `14,400 秒`）**；完成全部交付物并通过自检后允许提前提交。\n- **必需交付物（全部位于 `submission/` 下）**：\n  1. `submission/scene.blend` — 保存了 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`pixel_aspect_x = 1.0`、`pixel_aspect_y = 1.0` 且在 `Frames 1..3` 保持静态烘焙一致，含全部 24 个独立解耦实体、有厚度细分地板与内嵌于南侧敞开错层门洞内的 3 级踢板阶梯木楼梯（`>= 400` 三角面，厚度 `>= 0.12 m`）、开启背面剔除的单面外墙与顶棚外壳、真实敞开门洞与中空腔体、打包或相对路径纹理、室内灯光及全部 6 台标准标定相机（`\"frame_00108\"`、`\"frame_01897\"`、`\"frame_07413\"`、`\"frame_09712\"`、`\"frame_10312\"`、`\"frame_10913\"`）的 Blender 4.5 LTS 场景。\n  2. `submission/simulation/scene.xml` — 所有网格资源均位于 `submission/simulation/` 内、在静置姿态下满足 `0.0 mm` 初始穿插、包含 **`>= 12` 个非焊死可动自由度刚体**（在 `g = 9.81 m/s²` 下 `3.0 s` 被动重力漂移 `< 5.0 mm`）及全部 **6 组 `<position>` 位置伺服、声明严格单侧 `0.0` 锚定 `ctrlrange` 且零机构互锁的标准 `*_motor` 铰链执行器**（单驱动器扫掠均 `>= 0.35 rad`）的 MuJoCo XML 场景。\n  3. `submission/coordinate_transform.json` — 符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 全局相似变换 JSON。\n  4. `submission/scene_manifest.json` — 符合 `SCENE_MANIFEST.md` 的完整对象与关节映射清单 JSON。\n  5. `submission/render.py` — 支持 `--mode textured` 与 `--mode clay` 的无头标定渲染脚本。\n  6. `submission/REPORT.md` — 记录米制尺度交叉验证与不确定度、观测与推断补全说明、被动重力稳态、6 组单执行器扫掠及两项运行时物理因果试验定量测量结果（如实标注 `passed` / `failed` / `not run`）的技术报告。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact Blender mesh and camera object names from `submission/scene.blend` and exact MuJoCo body, geom, joint, and actuator names from `submission/simulation/scene.xml`. Every entity under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n\n- `hardwood_living_floor` must span the **continuous warm oak plank floor across the entire living room and entry threshold**, modeled as a **subdivided finite-thickness solid slab (`>= 400` triangles, `>= 0.12 m` thickness; never a 2-triangle zero-thickness plane)** so every floor-standing piece of furniture, rug, lamp, hearth slab, and lower staircase tread rests directly on it.\n- `living_room_walls_and_beams` must model the outer perimeter plaster walls, triple dressed-sandstone arched garden window bays (`Room-North`), and exposed dark-timber ceiling beams & recessed ceiling downlights as **inward-facing architectural surfaces with `material.use_backface_culling = True` on the outer room shell**, keeping both the `Room-West` double-door entry portal (with brief tiled hallway termination) and the single open rectangular `Room-South` split-level staircase portal **genuinely open without flat blocker planes sealing the portal mouth** (conservatively terminated beyond the upper landing threshold, and binding static perimeter accents such as the circular mirror wall sculpture, wall paintings, black camera tripod beside the piano, blue ceramic vase stand by the middle arch, and low left-alcove corner shelves/framed print).\n- `staircase_treads_and_stringers` must model the **3-riser stepped lower wooden staircase (`2` full horizontal intermediate wooden treads plus the top wooden landing nosing/threshold, `3` vertical wooden risers, and the angled right-hand wooden stringer/skirtboard) recessed inside the open rectangular `Room-South` split-level portal** as a **subdivided finite-thickness stepped solid mesh (`>= 400` triangles, `>= 0.12 m` structural thickness — strictly forbidding a smooth sloped ramp wedge)** ascending from `hardwood_living_floor` without fabricating an unseen upper room.\n- `arched_brick_fireplace_and_hearth` must model the masonry brick inglenook chimney breast, raised grey flagstone hearth slab with timber curb, oak mantel beam with stocking garland, and a **deeply recessed hollow firebox cavity (`>= 0.45 m` horizontal recess depth)** housing `cast_iron_wood_stove` (whose vertical flue pipe terminates cleanly at the hollow firebox soffit beneath the oak mantel; strictly forbidding a flat solid brick box or an invisible flue pipe protruding above the chimney breast top).\n\n```json\n{\n  \"entities\": {\n    \"hardwood_living_floor\": {\n      \"object_names\": [\"<subdivided_finite_thickness_oak_plank_floor_slab_min_400_tris_min_0p12m_thick>\"],\n      \"mujoco_bodies\": [\"<static_hardwood_floor_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"living_room_walls_and_beams\": {\n      \"object_names\": [\"<backface_culled_perimeter_walls_triple_sandstone_arched_glazed_bays_timber_ceiling_beams_downlights_open_entry_and_interior_portals_mirror_wall_art_paintings_tripod_and_alcove_shelves>\"],\n      \"mujoco_bodies\": [\"<static_room_shell_and_portals_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"staircase_treads_and_stringers\": {\n      \"object_names\": [\"<subdivided_finite_thickness_three_riser_stepped_wooden_staircase_two_full_treads_top_landing_nosing_and_right_angled_stringer_inside_south_portal_min_400_tris>\"],\n      \"mujoco_bodies\": [\"<static_stepped_staircase_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"arched_brick_fireplace_and_hearth\": {\n      \"object_names\": [\"<brick_inglenook_chimney_breast_recessed_hollow_firebox_cavity_oak_mantel_beam_with_stockings_and_raised_flagstone_hearth_slab>\"],\n      \"mujoco_bodies\": [\"<static_brick_fireplace_and_hearth_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"cast_iron_wood_stove\": {\n      \"object_names\": [\n        \"<black_cast_iron_wood_burning_stove_hollow_body_and_flue_pipe_terminating_at_firebox_soffit_mesh>\",\n        \"<operable_cast_iron_glass_firebox_door_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<static_wood_stove_chassis_body>\",\n        \"<articulated_wood_stove_door_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"hearth_tools_and_log_baskets\": {\n      \"object_names\": [\n        \"<wrought_iron_fireplace_companion_tool_stand_mesh>\",\n        \"<right_hearth_kindling_and_firewood_log_baskets_meshes>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<movable_hearth_companion_tool_stand_free_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"double_oak_entry_doors\": {\n      \"object_names\": [\n        \"<north_jamb_right_swung_90deg_open_vertical_planked_oak_entry_door_leaf_with_lever_handle_mesh>\",\n        \"<south_jamb_left_closed_vertical_planked_oak_entry_door_leaf_with_lever_handle_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<articulated_entry_right_door_body>\",\n        \"<articulated_entry_left_door_body>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"upright_black_piano\": {\n      \"object_names\": [\n        \"<glossy_black_upright_piano_cabinet_hollow_keybed_pedals_and_top_units_mesh>\",\n        \"<operable_rear_hinged_horizontal_fallboard_lid_and_small_boxes_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<static_upright_piano_cabinet_body>\",\n        \"<articulated_piano_fallboard_lid_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"christmas_tree\": {\n      \"object_names\": [\"<decorated_evergreen_christmas_tree_with_ornaments_lights_and_floor_stand_mesh>\"],\n      \"mujoco_bodies\": [\"<static_or_free_christmas_tree_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"round_glazed_display_cabinet\": {\n      \"object_names\": [\n        \"<circular_honey_oak_cabinet_shell_plinth_and_three_hollow_shelves_with_glassware_mesh>\",\n        \"<left_center_hinged_semicircular_glazed_door_with_pinecone_knob_mesh>\",\n        \"<right_center_hinged_semicircular_glazed_door_with_pinecone_knob_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<static_round_display_cabinet_carcass_body>\",\n        \"<articulated_round_cabinet_left_door_body>\",\n        \"<articulated_round_cabinet_right_door_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"woven_cone_floor_lamp\": {\n      \"object_names\": [\"<tall_hourglass_woven_rattan_floor_lamp_beside_west_sandstone_pier_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_or_anchored_woven_cone_lamp_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"tall_paper_floor_lamp\": {\n      \"object_names\": [\"<tall_rectangular_shoji_paper_column_floor_lamp_on_square_black_base_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_tall_paper_floor_lamp_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"oriental_entry_rug\": {\n      \"object_names\": [\"<patterned_burgundy_navy_oriental_entry_area_rug_mesh>\"],\n      \"mujoco_bodies\": [\"<static_oriental_entry_rug_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"coffee_table_area_rug\": {\n      \"object_names\": [\"<patterned_sage_olive_woven_area_rug_under_slatted_coffee_table_mesh>\"],\n      \"mujoco_bodies\": [\"<static_coffee_table_area_rug_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"sofa_back_console_table\": {\n      \"object_names\": [\"<dark_wood_four_legged_console_table_with_open_lower_slatted_shelf_wooden_bowl_terracotta_runner_cards_plant_sculpture_and_elf_strictly_excluding_dark_metal_bowl>\"],\n      \"mujoco_bodies\": [\"<static_or_heavy_sofa_back_console_table_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"console_dark_metal_bowl\": {\n      \"object_names\": [\"<large_north_end_hollow_concave_dark_metal_bowl_on_sofa_back_console_table_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_console_dark_metal_bowl_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"three_seat_leather_sofa\": {\n      \"object_names\": [\"<central_three_seat_dark_leather_sofa_with_log_slice_cushions_dark_pillows_and_armrest_notebook_mesh>\"],\n      \"mujoco_bodies\": [\"<static_or_heavy_three_seat_sofa_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"folding_x_book_stand\": {\n      \"object_names\": [\"<dark_wood_x_frame_scissor_leg_folding_stand_strictly_excluding_top_book_stack_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_folding_x_book_stand_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folding_stand_book_stack\": {\n      \"object_names\": [\n        \"<lower_magazine_and_book_stack_with_eyeglasses_case_on_folding_stand_mesh>\",\n        \"<exposed_upper_hardcover_book_volume_on_folding_stand_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<movable_folding_stand_lower_books_free_or_supported_body>\",\n        \"<movable_folding_stand_top_book_free_body>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"slatted_coffee_table\": {\n      \"object_names\": [\"<warm_oak_slatted_top_four_legged_coffee_table_with_open_under_frame_cavity_and_sage_runner_strictly_excluding_loose_tabletop_books_and_diffuser>\"],\n      \"mujoco_bodies\": [\"<static_or_heavy_slatted_coffee_table_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"coffee_table_books_and_diffuser\": {\n      \"object_names\": [\n        \"<sculpted_wood_platter_with_yellow_ceramic_reed_diffuser_mesh>\",\n        \"<vogue_serena_magazine_and_art_book_stack_mesh>\",\n        \"<woodwork_universe_hardcover_book_stack_and_coasters_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<movable_coffee_table_diffuser_platter_free_body>\",\n        \"<movable_coffee_table_magazine_stack_free_body>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"folding_leather_stool\": {\n      \"object_names\": [\"<low_wooden_x_frame_folding_stool_with_open_scissor_legs_and_tufted_brown_leather_cushion_mesh>\"],\n      \"mujoco_bodies\": [\"<movable_folding_leather_stool_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"leather_club_armchair\": {\n      \"object_names\": [\"<rounded_dark_leather_club_armchair_with_fox_portrait_throw_cushion_mesh>\"],\n      \"mujoco_bodies\": [\"<static_or_free_leather_club_armchair_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"curved_leather_loveseat\": {\n      \"object_names\": [\"<curved_two_seat_dark_leather_loveseat_with_two_white_bird_print_cushions_mesh>\"],\n      \"mujoco_bodies\": [\"<static_or_free_curved_leather_loveseat_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"shot_frame_00108_entry_to_fireplace_panoramic\": {\n      \"camera_object\": \"frame_00108\",\n      \"frame_index\": 108,\n      \"pts\": 30227,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_01897_upright_piano_corner\": {\n      \"camera_object\": \"frame_01897\",\n      \"frame_index\": 1897,\n      \"pts\": 530938,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_07413_coffee_table_and_rug\": {\n      \"camera_object\": \"frame_07413\",\n      \"frame_index\": 7413,\n      \"pts\": 2074772,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_09712_loveseat_and_staircase\": {\n      \"camera_object\": \"frame_09712\",\n      \"frame_index\": 9712,\n      \"pts\": 2718223,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_10312_fireplace_stove_and_paper_lamp\": {\n      \"camera_object\": \"frame_10312\",\n      \"frame_index\": 10312,\n      \"pts\": 2886153,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_10913_round_cabinet_and_entry_doors\": {\n      \"camera_object\": \"frame_10913\",\n      \"frame_index\": 10913,\n      \"pts\": 3054362,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<list_at_least_12_non_welded_freejoint_or_articulated_mujoco_body_names>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"entry_right_oak_door\": {\n        \"joint_name\": \"entry_right_door_hinge\",\n        \"actuator_name\": \"entry_right_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"north_jamb_from_90deg_open_rest_pose_toward_doorway_closing_across_clear_floor\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"entry_left_oak_door\": {\n        \"joint_name\": \"entry_left_door_hinge\",\n        \"actuator_name\": \"entry_left_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"south_jamb_from_closed_rest_pose_inward_0p35_to_0p90_rad_into_unobstructed_entry_floor\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"round_cabinet_left_glazed_door\": {\n        \"joint_name\": \"round_cabinet_left_door_hinge\",\n        \"actuator_name\": \"round_cabinet_left_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"center_mullion_hinge_swinging_left_outer_pinecone_knob_outward\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"round_cabinet_right_glazed_door\": {\n        \"joint_name\": \"round_cabinet_right_door_hinge\",\n        \"actuator_name\": \"round_cabinet_right_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"center_mullion_hinge_swinging_right_outer_pinecone_knob_outward\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"cast_iron_wood_stove_firebox_door\": {\n        \"joint_name\": \"wood_stove_door_hinge\",\n        \"actuator_name\": \"wood_stove_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"vertical_hinge_swinging_glass_firebox_door_outward_into_hollow_hearth\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"upright_piano_fallboard_lid\": {\n        \"joint_name\": \"piano_fallboard_hinge\",\n        \"actuator_name\": \"piano_fallboard_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"horizontal_rear_brass_hinge_lifting_fallboard_lid_upward_to_expose_keybed\",\n        \"one_sided_ctrlrange_from_zero\": true\n      }\n    }\n  }\n}\n```\n",
+      "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n请在 `submission/scene_manifest.json` 中填入 `submission/scene.blend` 内精确的 Blender 网格与标定相机对象名，以及 `submission/simulation/scene.xml` 内精确的 MuJoCo 刚体（body）、碰撞/视觉几何体（geom）、关节（joint）与执行器（actuator）名称。`\"entities\"` 下的每个标准实体键均须解析为独立、未与相邻物体融合的 Blender 网格对象：\n\n- `hardwood_living_floor` 必须覆盖**贯穿整个客厅及入口门槛的连续暖色橡木地板**，并建模为**具有真实厚度的细分实体厚板（`>= 400` 个三角面，厚度 `>= 0.12 m`；严禁使用仅含 2 个三角面的零厚度单面平面）**，确保全场景落地家具、地毯、落地灯、壁炉石阶与下段木楼梯踏步直接承托其上。\n- `living_room_walls_and_beams` 必须将外围合粉刷墙体、北侧三联砂岩拱形落地玻璃窗框（`Room-North`）以及裸露深色木横梁顶棚与嵌入式筒灯建模为**法线朝向室内的单面外围护壳体并开启背面剔除（`material.use_backface_culling = True`）**，同时保持西侧双扇橡木门入口门洞（带门厅浅色地砖局部终结面）与南侧内嵌阶梯木楼梯的单一敞开错层矩形室内门洞**真实敞开贯通，在上层平台进深处做保守收口，严禁用平面封板堵死门洞洞口视线或门扇行程**（并将壁炉右侧圆形组合镜墙饰、墙面挂画、钢琴旁黑色三脚架、中拱旁蓝瓶小几与壁炉左壁龛矮书架/画框归入此类静态周边附属结构）。\n- `staircase_treads_and_stringers` 必须将内嵌于南侧敞开错层矩形门洞内的 **3 级踢板阶梯式下段木楼梯（`2` 级完整水平中间木踏板加顶部木平台踏面鼻缘、`3` 级竖直木踢板及右侧斜向木斜梁裙板）**建模为**具有真实厚度的细分阶梯实体网格（`>= 400` 个三角面，结构厚度 `>= 0.12 m` —— 严禁简化为光滑斜面楔块！）**，且对未观测上层平台仅作保守收口而不捏造新房间。\n- `arched_brick_fireplace_and_hearth` 必须还原红棕砖砌壁炉烟囱墙体、带木缘石的灰色抬升石板炉台、挂圣诞袜的橡木壁炉横梁，以及容纳 `cast_iron_wood_stove` 的**真实深凹中空壁炉膛腔（水平内凹深度 `>= 0.45 m`，且燃木炉竖直黑烟管收口终止于橡木横梁下方的中空炉膛顶壁，严禁做成实心砖块盒、齐平黑贴图平面或向上穿出烟囱顶部的隐形烟管！）**。\n\n```json\n{\n  \"entities\": {\n    \"hardwood_living_floor\": {\n      \"object_names\": [\"<不少于400三角面且厚度不少于0p12m的连续暖色橡木地板细分实体厚板网格>\"],\n      \"mujoco_bodies\": [\"<静态橡木地板刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"living_room_walls_and_beams\": {\n      \"object_names\": [\"<开启背面剔除的围合墙体_北侧三联砂岩拱形玻璃窗_裸露深色木梁顶棚与筒灯_西侧与南侧双敞开门洞_组合圆镜墙饰_挂画_钢琴旁三脚架及壁炉左壁龛矮架网格>\"],\n      \"mujoco_bodies\": [\"<静态房间围护壳体与门框刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"staircase_treads_and_stringers\": {\n      \"object_names\": [\"<不少于400三角面且厚度不少于0p12m的内嵌于南侧敞开错层门洞内的三级踢板两级水平木踏板加顶部平台鼻缘与右侧斜梁细分实体网格>\"],\n      \"mujoco_bodies\": [\"<静态阶梯木楼梯刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"arched_brick_fireplace_and_hearth\": {\n      \"object_names\": [\"<砖砌壁炉主体_深凹中空炉膛腔_挂圣诞袜橡木横梁与抬升青灰石板炉台网格>\"],\n      \"mujoco_bodies\": [\"<静态砖砌壁炉与石炉台刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"cast_iron_wood_stove\": {\n      \"object_names\": [\n        \"<壁炉中空膛腔内的黑色铸铁燃木炉中空炉体与收口于炉膛顶壁的竖直烟管网格>\",\n        \"<铸铁燃木炉可开启玻璃炉门网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<静态铸铁燃木炉主体刚体名>\",\n        \"<铸铁燃木炉铰接炉门刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"hearth_tools_and_log_baskets\": {\n      \"object_names\": [\n        \"<炉台左侧黑色铁艺四件套壁炉工具架网格>\",\n        \"<炉台右侧引火柴与木柴储物篮组网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<壁炉铁艺工具架自由刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"double_oak_entry_doors\": {\n      \"object_names\": [\n        \"<北门梃铰接_呈约90度向室内敞开的右扇竖纹橡木入口门扇及金属执手网格>\",\n        \"<南门梃铰接_处于门框闭合位的左扇竖纹橡木入口门扇及金属执手网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<入口右扇橡木铰链门刚体名>\",\n        \"<入口左扇橡木铰链门刚体名>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"upright_black_piano\": {\n      \"object_names\": [\n        \"<高光黑漆立式钢琴琴箱_中空琴键床槽_底部三枚铜踏板及顶盖路由器音响底座网格>\",\n        \"<后缘黄铜长铰链连接的水平可翻起琴键盖板及小纸盒网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<静态立式钢琴琴箱刚体名>\",\n        \"<立式钢琴铰接琴键盖板刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"christmas_tree\": {\n      \"object_names\": [\"<挂彩球与彩灯串的常青圣诞树及底座网格>\"],\n      \"mujoco_bodies\": [\"<静态或自由圣诞树刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"round_glazed_display_cabinet\": {\n      \"object_names\": [\n        \"<蜂蜜橡木圆形酒柜外圈柜壳_梯形底座及内置酒杯瓷碗的三层中空木隔板网格>\",\n        \"<中轴竖框铰接且外缘带松果拉手的左半圆形玻璃格栅柜门网格>\",\n        \"<中轴竖框铰接且外缘带松果拉手的右半圆形玻璃格栅柜门网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<静态圆形酒柜柜体刚体名>\",\n        \"<圆形酒柜左半圆铰链玻璃门刚体名>\",\n        \"<圆形酒柜右半圆铰链玻璃门刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"woven_cone_floor_lamp\": {\n      \"object_names\": [\"<西侧砂岩拱柱旁高挑沙漏锥形藤编落地灯网格>\"],\n      \"mujoco_bodies\": [\"<藤编锥形落地灯刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"tall_paper_floor_lamp\": {\n      \"object_names\": [\"<壁炉右侧黑色方底座高挑暖光褶皱纸柱落地灯网格>\"],\n      \"mujoco_bodies\": [\"<高挑纸柱落地灯自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"oriental_entry_rug\": {\n      \"object_names\": [\"<入口门区暗红藏青几何纹东方编织地毯网格>\"],\n      \"mujoco_bodies\": [\"<静态入口地毯刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"coffee_table_area_rug\": {\n      \"object_names\": [\"<条板茶几下方灰绿橄榄纹矩形编织地毯网格>\"],\n      \"mujoco_bodies\": [\"<静态茶几区地毯刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"sofa_back_console_table\": {\n      \"object_names\": [\"<三人皮沙发背侧四腿深色木条案边桌_镂空下层格栅搁板及浅色木碗_橘红桌旗_贺卡绿植雕塑与精灵摆件网格_严格不含深色金属圆碗>\"],\n      \"mujoco_bodies\": [\"<静态或重型沙发背条案边桌刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"console_dark_metal_bowl\": {\n      \"object_names\": [\"<沙发背条案北端橘红桌旗上的大型敞口凹腔深色青铜金属碗独立水密网格>\"],\n      \"mujoco_bodies\": [\"<条案深色金属圆碗自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"three_seat_leather_sofa\": {\n      \"object_names\": [\"<客厅中央面向壁炉的深黑棕三人真皮沙发_两只树桩年轮圆抱枕_深色靠垫及扶手笔记本网格>\"],\n      \"mujoco_bodies\": [\"<静态或重型三人真皮沙发刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"folding_x_book_stand\": {\n      \"object_names\": [\"<三人沙发北侧保留交叉腿镂空净空的深色木X形折叠小书架本体网格_严格不含顶面书堆>\"],\n      \"mujoco_bodies\": [\"<X形木折叠小书架自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folding_stand_book_stack\": {\n      \"object_names\": [\n        \"<折叠小书架顶面的下层杂志画册书堆与黑色眼镜盒网格>\",\n        \"<折叠小书架书堆顶层可独立抓举的精装图书单册网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<折叠架下层书堆自由刚体名>\",\n        \"<折叠架顶层单册精装书自由刚体名>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"slatted_coffee_table\": {\n      \"object_names\": [\"<保留桌下真实镂空腿部净空的暖橡木榫卯四腿条板茶几本体及灰绿垂边桌旗网格_严格不含桌面松散书堆与香薰托盘>\"],\n      \"mujoco_bodies\": [\"<静态或重型条板木茶几刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"coffee_table_books_and_diffuser\": {\n      \"object_names\": [\n        \"<茶几中央异形木托盘及淡黄陶瓷藤条香薰瓶网格>\",\n        \"<茶几南端Vogue杂志与艺术画册书堆网格>\",\n        \"<茶几北端Woodwork精装书堆及方形杯垫网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<茶几香薰木托盘自由刚体名>\",\n        \"<茶几Vogue杂志书堆自由刚体名>\"\n      ],\n      \"completion_status\": \"observed\"\n    },\n    \"folding_leather_stool\": {\n      \"object_names\": [\"<东侧砂岩拱柱旁保留交叉木腿镂空的棕色绗缝皮垫X形折叠矮凳网格>\"],\n      \"mujoco_bodies\": [\"<棕色皮垫X形折叠矮凳自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"leather_club_armchair\": {\n      \"object_names\": [\"<北东拱窗角落带狐狸军装画像靠枕的深色弧形真皮单人桶椅网格>\"],\n      \"mujoco_bodies\": [\"<静态或自由真皮单人桶椅刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"curved_leather_loveseat\": {\n      \"object_names\": [\"<南东楼梯口旁带两只白底飞鸟水彩靠枕的弧背双人深色真皮沙发网格>\"],\n      \"mujoco_bodies\": [\"<静态或自由双人弧背真皮沙发刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"shot_frame_00108_entry_to_fireplace_panoramic\": {\n      \"camera_object\": \"frame_00108\",\n      \"frame_index\": 108,\n      \"pts\": 30227,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_01897_upright_piano_corner\": {\n      \"camera_object\": \"frame_01897\",\n      \"frame_index\": 1897,\n      \"pts\": 530938,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_07413_coffee_table_and_rug\": {\n      \"camera_object\": \"frame_07413\",\n      \"frame_index\": 7413,\n      \"pts\": 2074772,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_09712_loveseat_and_staircase\": {\n      \"camera_object\": \"frame_09712\",\n      \"frame_index\": 9712,\n      \"pts\": 2718223,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_10312_fireplace_stove_and_paper_lamp\": {\n      \"camera_object\": \"frame_10312\",\n      \"frame_index\": 10312,\n      \"pts\": 2886153,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_10913_round_cabinet_and_entry_doors\": {\n      \"camera_object\": \"frame_10913\",\n      \"frame_index\": 10913,\n      \"pts\": 3054362,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<列出不少于12个拥有有效自由度_严禁静态焊死的MuJoCo自由或铰接可动刚体名>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"entry_right_oak_door\": {\n        \"joint_name\": \"entry_right_door_hinge\",\n        \"actuator_name\": \"entry_right_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"north_jamb_from_90deg_open_rest_pose_toward_doorway_closing_across_clear_floor\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"entry_left_oak_door\": {\n        \"joint_name\": \"entry_left_door_hinge\",\n        \"actuator_name\": \"entry_left_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"south_jamb_from_closed_rest_pose_inward_0p35_to_0p90_rad_into_unobstructed_entry_floor\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"round_cabinet_left_glazed_door\": {\n        \"joint_name\": \"round_cabinet_left_door_hinge\",\n        \"actuator_name\": \"round_cabinet_left_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"center_mullion_hinge_swinging_left_outer_pinecone_knob_outward\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"round_cabinet_right_glazed_door\": {\n        \"joint_name\": \"round_cabinet_right_door_hinge\",\n        \"actuator_name\": \"round_cabinet_right_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"center_mullion_hinge_swinging_right_outer_pinecone_knob_outward\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"cast_iron_wood_stove_firebox_door\": {\n        \"joint_name\": \"wood_stove_door_hinge\",\n        \"actuator_name\": \"wood_stove_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"vertical_hinge_swinging_glass_firebox_door_outward_into_hollow_hearth\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"upright_piano_fallboard_lid\": {\n        \"joint_name\": \"piano_fallboard_hinge\",\n        \"actuator_name\": \"piano_fallboard_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"horizontal_rear_brass_hinge_lifting_fallboard_lid_upward_to_expose_keybed\",\n        \"one_sided_ctrlrange_from_zero\": true\n      }\n    }\n  }\n}\n```\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — 187.71-Second Calibrated Walkthrough Living Room, Stepped Staircase & Hollow Fireplace Reconstruction)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`, `CAMERA_FORMAT.md`, `scene_meta.json`.\n   - `42445680.mov` (`187.706667 s`, `11,267` total frames, `1920 × 1440` upright landscape coded raster with `0°` QuickTime display rotation).\n   - `cameras.jsonl` (`1,869` fixed calibrated evaluation camera records with exact `frame_index`, `pts`, `stream_index`, `K`, zero-distortion pinhole parameters, and metric `T_world_to_camera` / `T_camera_to_world` poses).\n\n2. **Coordinate, Camera, Finite-Thickness Slab, Shell Backface-Culling & Hollow-Topology Constraints**:\n   - Build one right-handed, `+Z`-up, meter-scaled scene frame related to `cameras.jsonl` dataset coordinates by **one invertible global similarity transform** saved in `submission/coordinate_transform.json` (`CAMERA_FORMAT.md`).\n   - Keep all calibrated intrinsics and relative extrinsics strictly fixed on the `1920 × 1440` coded pixel raster (`C_blender = C_opencv @ diag(1, -1, -1, 1)`). Save `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `scene.render.pixel_aspect_x = 1.0`, and `scene.render.pixel_aspect_y = 1.0` directly inside `submission/scene.blend` with static baked world transforms identical across `Frames 1..3`. Instantiate the **6 canonical calibrated evaluation cameras** inside `submission/scene.blend` (`hide_render = False`) using exact object names `\"frame_00108\"`, `\"frame_01897\"`, `\"frame_07413\"`, `\"frame_09712\"`, `\"frame_10312\"`, and `\"frame_10913\"` (remove or set `hide_render = True` on any auxiliary diagnostic cameras).\n   - Decouple all **24 canonical entities** specified in `SCENE_MANIFEST.md` as distinct mesh objects in `submission/scene.blend`:\n     * Model both `hardwood_living_floor` and `staircase_treads_and_stringers` as **subdivided finite-thickness solid meshes (`>= 400` triangles, `>= 0.12 m` thickness)**; `staircase_treads_and_stringers` must preserve the **3-riser stepped lower wooden staircase** (`2` full horizontal intermediate wooden treads plus the top wooden landing nosing/threshold, `3` vertical wooden risers, and the angled right-hand stringer/skirtboard; never a smooth sloped ramp wedge) recessed inside the single open rectangular `Room-South` split-level portal.\n     * Configure the outer perimeter walls and beamed ceiling shell of `living_room_walls_and_beams` with **inward-facing surfaces and `material.use_backface_culling = True`**, and keep both the double-door entry portal (`Room-West`) and the single open rectangular `Room-South` split-level staircase portal genuinely open (conservatively terminated beyond the upper landing threshold without flat blocker planes sealing the portal mouth or fabricated extra rooms).\n     * Preserve true hollow negative spaces and under-furniture clearances: `arched_brick_fireplace_and_hearth` with a deeply recessed hollow firebox cavity (`>= 0.45 m` depth) housing `cast_iron_wood_stove` (whose vertical flue pipe terminates cleanly at the hollow firebox soffit beneath the oak mantel); `round_glazed_display_cabinet` with 3 hollow internal wooden shelves behind twin center-hinged semicircular glazed doors; `upright_black_piano` with recessed under-keybed leg space and hollow keybed under its hinged fallboard; hollow concave `console_dark_metal_bowl` (the large north-end dark metal bowl on `sofa_back_console_table`); and genuine open leg/scissor-frame cavities under `slatted_coffee_table`, `sofa_back_console_table`, `folding_x_book_stand`, and `folding_leather_stool`.\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS scene (`1920 × 1440` `4:3`, static across `Frames 1..3`) with Principled BSDF / PBR materials, packed or local relative textures, interior 3D lights, all 24 decoupled entities, backface-culled outer walls/ceiling, and the 6 canonical calibrated cameras (`\"frame_00108\"`, `\"frame_01897\"`, `\"frame_07413\"`, `\"frame_09712\"`, `\"frame_10312\"`, `\"frame_10913\"`).\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo XML scene (all referenced meshes stored under relative paths inside `submission/simulation/`) initialized at `0.0 mm` penetration in the walkthrough rest pose (`ctrl = 0`), containing **`>= 12` non-welded movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s` under `g = 9.81 m/s²`) and all **6 canonical `*_motor` rotational `hinge` actuators** (`entry_right_door_hinge_motor`, `entry_left_door_hinge_motor`, `round_cabinet_left_door_hinge_motor`, `round_cabinet_right_door_hinge_motor`, `wood_stove_door_hinge_motor`, `piano_fallboard_hinge_motor`). Every actuator MUST be authored as a **position-controlled servo** (`<position>` or `<general biastype=\"affine\">`, explicitly forbidding `<motor>` torque actuators without position holding) with a **strictly one-sided `ctrlrange` anchored at `0.0`** (`\"0.0 +max\"` or `\"-max 0.0\"`, explicitly forbidding symmetric `[-a, +a]` ranges) and **zero inter-mechanism deadbolting at `qpos0 = 0`**, sweeping `>= 0.35 rad` individually within `600` steps without collision or NaNs.\n   - `submission/coordinate_transform.json`: Invertible `dataset_to_scene` similarity transform JSON matching `CAMERA_FORMAT.md`.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n   - `submission/render.py`: Reproducible headless Blender CLI rendering script supporting `--mode textured` and `--mode clay` from `cameras.jsonl`.\n   - `submission/REPORT.md`: Technical report documenting metric scale verification, observed vs. inferred completions, and quantitative MuJoCo outcomes (`passed` / `failed` / `not run`) for passive gravity settling, all 6 single-actuator sweeps, and both non-destructive runtime causal trials.\n",
+      "protocol_md_zh": "# 执行与交付技术协议 (`3D_Track` — 187.71 秒标定漫游木梁客厅、阶梯木楼梯与中空砖砌壁炉三维物理重建)\n\n1. **只读授权输入**：\n   - `CASE.json`、`PROMPT.md`、`PROTOCOL.md`、`SCENE_MANIFEST.md`、`CAMERA_FORMAT.md`、`scene_meta.json`。\n   - `42445680.mov`（`187.706667 s`，共 `11,267` 帧，`1920 × 1440` 正立横屏编码画幅，QuickTime 显示旋转为 `0°`）。\n   - `cameras.jsonl`（`1,869` 条固定标定评测相机记录，含精确 `frame_index`、`pts`、`stream_index`、内参 `K`、零畸变针孔参数及米制 `T_world_to_camera` / `T_camera_to_world` 位姿矩阵）。\n\n2. **坐标系、标定相机、有厚度细分板、外壳背面剔除与中空拓扑刚性约束**：\n   - 全场景统一采用单一右手系、`+Z` 朝上、米制坐标系，并通过记录在 `submission/coordinate_transform.json` 中的**唯一可逆全局相似变换**关联 `cameras.jsonl` 数据集坐标系（严格遵循 `CAMERA_FORMAT.md`）。\n   - 严格锁定 `1920 × 1440` 编码像素栅格上的相机内参与相对外参（`C_blender = C_opencv @ diag(1, -1, -1, 1)`）。必须在保存的 `submission/scene.blend` 中直接设置 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`scene.render.pixel_aspect_x = 1.0`、`scene.render.pixel_aspect_y = 1.0`，且全场景静态几何变换在 `Frames 1..3` 保持完全静止一致。在 `submission/scene.blend` 中实例化 **6 台标准标定评测相机**（`hide_render = False`），对象名称必须精确为 `\"frame_00108\"`、`\"frame_01897\"`、`\"frame_07413\"`、`\"frame_09712\"`、`\"frame_10312\"` 与 `\"frame_10913\"`（任何辅助诊断相机须删除或设为 `hide_render = True`）。\n   - 将 `SCENE_MANIFEST.md` 定义的 **24 个标准实体**在 `submission/scene.blend` 中解耦为彼此独立的网格对象：\n     * `hardwood_living_floor` 与 `staircase_treads_and_stringers` 均须建模为**具有真实厚度的细分实体网格（`>= 400` 个三角面，厚度 `>= 0.12 m`）**；其中 `staircase_treads_and_stringers` 必须还原内嵌于南侧单一敞开错层矩形门洞内的 **3 级踢板阶梯式下段木楼梯**（`2` 级完整水平中间木踏板加顶部木平台踏面鼻缘、`3` 级竖直木踢板与右侧斜梁裙板，严禁简化为光滑斜面坡道楔块！）。\n     * 将 `living_room_walls_and_beams` 的外围合墙体与木梁顶棚外壳建模为**法线朝向室内的单面建筑壳体并开启 `material.use_backface_culling = True`**，同时保持西侧双扇橡木入口门洞与南侧内嵌阶梯木楼梯的单一敞开错层矩形门洞真实敞开贯通（在上层平台进深处做保守收口，严禁使用封口平面堵死门洞洞口或凭空捏造未观测房间）。\n     * 保留真实敞口中空腔体与家具底部镂空净空：`arched_brick_fireplace_and_hearth` 具备容纳 `cast_iron_wood_stove` 的深凹中空炉膛腔（内凹深度 `>= 0.45 m`，且燃木炉竖直黑烟管收口终止于橡木横梁下方的中空炉膛顶壁）；`round_glazed_display_cabinet` 在中轴铰接双半圆玻璃门后方具备三层中空木隔板；`upright_black_piano` 保留琴键床下方腿部内凹空间与可翻起琴键盖板下方的中空键槽；`console_dark_metal_bowl` 绑定条案北端大型真实凹腔深色金属圆碗；`slatted_coffee_table`、`sofa_back_console_table`、`folding_x_book_stand` 与 `folding_leather_stool` 均保留桌下或交叉木腿间的真实镂空净空。\n\n3. **必需交付物（全部位于 `submission/` 下）**：\n   - `submission/scene.blend`：保存了 `1920 × 1440`（`4:3`）分辨率且在 `Frames 1..3` 保持静态、含 Principled BSDF / PBR 材质、打包或相对路径纹理、室内三维灯光、全部 24 个独立解耦实体、开启背面剔除的单面外墙与顶棚外壳，以及全部 6 台标准标定相机（`\"frame_00108\"` .. `\"frame_10913\"`）的自包含 Blender 4.5 LTS 场景。\n   - `submission/simulation/scene.xml`：所有引用网格资源均以相对路径存放在 `submission/simulation/` 内、在漫游静置姿态（`ctrl = 0`）下满足 `0.0 mm` 初始穿插、包含 **`>= 12` 个非焊死可动自由度刚体**（在 `g = 9.81 m/s²` 重力下 `3.0 s` 被动沉降漂移 `< 5.0 mm`）及全部 **6 组标准 `*_motor` 旋转铰链执行器**（`entry_right_door_hinge_motor`、`entry_left_door_hinge_motor`、`round_cabinet_left_door_hinge_motor`、`round_cabinet_right_door_hinge_motor`、`wood_stove_door_hinge_motor`、`piano_fallboard_hinge_motor`）的 MuJoCo XML 场景。每个执行器**必须建模为位置伺服执行器**（`<position>` 或 `<general biastype=\"affine\">`，严禁使用无位置保位能力的纯力矩 `<motor>`），**必须显式声明锚定于 `0.0` 的严格单侧 `ctrlrange`**（按开启方向取 `\"0.0 +max\"` 或 `\"-max 0.0\"`，严禁使用对称区间 `[-a, +a]`），且在默认态 `qpos0 = 0` 下**零机构互锁卡死**，单独驱动任意一个执行器时均在 `600` 步内无碰撞平顺扫掠 `>= 0.35 rad`。\n   - `submission/coordinate_transform.json`：符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 相似变换 JSON。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 的 JSON 清单。\n   - `submission/render.py`：支持 `--mode textured` 与 `--mode clay` 的无头 Blender 命令行标定渲染脚本。\n   - `submission/REPORT.md`：记录米制尺度验证、未观测区域保守补全说明及被动重力稳态、6 组单执行器扫掠与两项非破坏性运行时物理因果试验定量测量结果（`passed` / `failed` / `not run`）的技术报告。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_044_rec_vid\",\n  \"original_task_id\": \"3d_078_rec_vid\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"reconstruction\",\n  \"subtype\": \"3d_video_walkthrough_rec\",\n  \"modality\": \"walkthrough_video\",\n  \"environment\": \"indoor\",\n  \"title\": \"187.71-Second Calibrated Walkthrough Timber-Beamed Living Room, Stepped Staircase, Hollow Inglenook Fireplace & MuJoCo Physics Reconstruction\",\n  \"status\": \"active\",\n  \"video\": \"42445680.mov\",\n  \"cameras\": \"cameras.jsonl\",\n  \"scene_meta\": \"scene_meta.json\",\n  \"width\": 1920,\n  \"height\": 1440,\n  \"duration_seconds\": 187.706667,\n  \"total_frames\": 11267,\n  \"valid_frames\": 1869,\n  \"space\": \"A residential timber-beamed living room featuring continuous oak hardwood flooring, triple dressed-sandstone arched garden window bays, a double oak entry doorway, a 3-riser stepped lower wooden staircase recessed inside an open split-level interior portal, and a recessed brick inglenook fireplace housing a cast-iron wood-burning stove.\",\n  \"covered\": \"Double oak entry doors, upright black gloss piano with hinged fallboard, decorated Christmas tree, circular glazed honey-oak display cabinet with center-hinged semicircular doors, woven cone (passive/unlit) and tall paper (warm-lit) floor lamps, patterned oriental and coffee-table area rugs, sofa-back console table with large north-end hollow dark metal bowl, three-seat leather sofa, X-frame folding stand with book stack, slatted wooden coffee table with magazine/book stacks and diffuser platter, X-frame leather stool, leather club armchair, curved two-seat leather loveseat, 3-riser stepped lower staircase recessed inside the open Room-South split-level portal, and recessed brick fireplace with cast-iron wood stove and hearth tools.\",\n  \"missing\": \"The upper staircase landing beyond the 3-riser stepped lower staircase inside the open Room-South split-level portal, spaces beyond the entry hallway threshold, and unobserved rear faces of wall-aligned furniture require conservative hollow/solid completion without inventing unseen rooms.\",\n  \"license\": \"Apple ARKitScenes Dataset License, metadata/arkitscenes/LICENSE\",\n  \"video_sha256\": \"c00613d6e901c66b8ca807575b9be280703d96c9e55b6602ff0ebe9bb4fb7c7a\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"camera_format\": \"CAMERA_FORMAT.md\",\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"coordinate_transform\": \"submission/coordinate_transform.json\",\n    \"scene_manifest\": \"submission/scene_manifest.json\",\n    \"render_script\": \"submission/render.py\",\n    \"report\": \"submission/REPORT.md\"\n  },\n  \"blender_version\": \"4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 7.8,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"residential\",\n    \"spatial_complexity\": \"multi_level\",\n    \"capabilities\": [\n      \"video_walkthrough_reconstruction\",\n      \"mesh_topology_repair\",\n      \"watertight_multibody_decoupling\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_export\",\n      \"articulated_mechanisms\",\n      \"multi_zone_architecture\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 7,\n      \"edit_or_interaction_count\": 2,\n      \"shot_count\": 6,\n      \"duration_seconds\": 187.706667,\n      \"frames\": 11267,\n      \"deliverable_count\": 6\n    }\n  },\n  \"plausibility_score\": 92\n}",
+      "eval_spec": {
+        "task_id": "3d_044_rec_vid",
+        "track": "3D_Track",
+        "category": "reconstruction",
+        "require_video": false,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "mujoco_assemblies"
+        ],
+        "dimension_weights": {
+          "D1": 20.0,
+          "D2": 16.0,
+          "D3": 24.0,
+          "D4": 18.0,
+          "D5": 10.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_multizone_living_room_topology_and_hollow_cavities",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_24_living_room_entities_present_and_decoupled",
+                "title": "All 24 living-room entities (subdivided oak floor slab, backface-culled walls & timber ceiling beams, 3-riser stepped wooden staircase inside open South split-level portal, recessed brick inglenook fireplace & hearth, cast-iron wood stove, hearth tools & log baskets, double oak entry doors, upright black piano, Christmas tree, circular glazed display cabinet, passive woven cone lamp, glowing tall paper floor lamp, 2 patterned rugs, sofa-back console table, large north-end dark metal bowl, 3-seat leather sofa, folding X-leg stand, book stack, slatted coffee table, tabletop books & diffuser, folding leather stool, club armchair, curved loveseat) present as distinct non-merged meshes",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "hardwood_living_floor",
+                    "living_room_walls_and_beams",
+                    "staircase_treads_and_stringers",
+                    "arched_brick_fireplace_and_hearth",
+                    "cast_iron_wood_stove",
+                    "hearth_tools_and_log_baskets",
+                    "double_oak_entry_doors",
+                    "upright_black_piano",
+                    "christmas_tree",
+                    "round_glazed_display_cabinet",
+                    "woven_cone_floor_lamp",
+                    "tall_paper_floor_lamp",
+                    "oriental_entry_rug",
+                    "coffee_table_area_rug",
+                    "sofa_back_console_table",
+                    "console_dark_metal_bowl",
+                    "three_seat_leather_sofa",
+                    "folding_x_book_stand",
+                    "folding_stand_book_stack",
+                    "slatted_coffee_table",
+                    "coffee_table_books_and_diffuser",
+                    "folding_leather_stool",
+                    "leather_club_armchair",
+                    "curved_leather_loveseat"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.75,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_console_bowl_tabletop_elevation_above_floor",
+                "title": "Elevated sofa-back console table geometry: console_dark_metal_bowl maintains >=0.38m vertical clearance above hardwood_living_floor (preserving genuine open under-console cavity)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "console_dark_metal_bowl",
+                  "entity_b": "hardwood_living_floor",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.2,
+                  "tau_ceil": 0.38
+                }
+              },
+              {
+                "id": "CP_D1_folding_stand_book_stack_elevation_above_floor",
+                "title": "Elevated X-frame folding stand geometry: folding_stand_book_stack maintains >=0.36m vertical clearance above hardwood_living_floor (preserving open scissor-leg stand height)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "folding_stand_book_stack",
+                  "entity_b": "hardwood_living_floor",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.2,
+                  "tau_ceil": 0.36
+                }
+              },
+              {
+                "id": "CP_D1_coffee_table_props_elevation_above_floor",
+                "title": "Elevated slatted coffee table geometry: coffee_table_books_and_diffuser maintains >=0.28m vertical clearance above hardwood_living_floor (preserving open under-table leg space)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "coffee_table_books_and_diffuser",
+                  "entity_b": "hardwood_living_floor",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.15,
+                  "tau_ceil": 0.28
+                }
+              },
+              {
+                "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm",
+                "title": "Multi-zone 3D structural topology & hollow cavities: recessed hollow fireplace firebox housing cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside open South split-level portal (no ramp wedge), triple stone-arched glazed bays, exposed ceiling beams, open entry & staircase portals, hollow 3-shelf circular cabinet, and open under-furniture leg/scissor clearances (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "42445680.mov",
+                  "frames": [
+                    109,
+                    1898,
+                    2100,
+                    4025,
+                    5332,
+                    7414,
+                    9713,
+                    10313,
+                    10914
+                  ],
+                  "question": "Inspect the candidate 3D multi-view renders (6 interior calibrated cam_frame_* views and 4 exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the reference walkthrough keyframes from 42445680.mov on 0-4 strictly for 3D structural completeness, stepped staircase geometry, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is clearly visible and verifiable across the 6 interior cam_* tiles): (1) does arched_brick_fireplace_and_hearth feature a genuinely recessed hollow brick firebox cavity beneath its wooden mantel beam that houses the freestanding cast_iron_wood_stove and flue pipe rather than a flat solid brick box? (2) is staircase_treads_and_stringers modeled as a 3-riser stepped lower wooden staircase (2 full horizontal intermediate wooden treads plus top wooden landing nosing/threshold, 3 vertical risers, and angled right-hand stringer) recessed inside the single open rectangular Room-South split-level portal rather than a smooth sloped ramp wedge? (3) are the double oak entry doorway, the open rectangular Room-South split-level staircase portal, the triple stone-arched glazed bays, and the exposed dark-timber ceiling beams reconstructed in connected 3D space without flat blocker planes sealing open portal mouths or hallucinated unseen rooms? (4) do round_glazed_display_cabinet (3 hollow internal shelves behind semicircular glazed doors), upright_black_piano (recessed under-keybed leg clearance), sofa_back_console_table (open lower slatted shelf & leg clearance), slatted_coffee_table, folding_x_book_stand, and folding_leather_stool preserve genuine open cavities and scissor-leg under-clearances rather than solid extruded blocks?",
+                  "pass_criteria": "True hollow recessed brick firebox housing the cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside the open Room-South split-level portal, open double-door entry & staircase portals, triple stone-arched glazed bays, exposed ceiling beams, hollow 3-shelf circular glazed cabinet, hollow concave console bowl, and open leg/scissor clearances under all tables, stands, and stools in textured PBR 3D geometry.",
+                  "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone spatial connectivity, stepped stair treads/risers, and open hollow negative spaces on this textured PBR 3D reconstruction (never deduct for textured PBR materials, never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is verifiable in the 6 interior cam_* tiles). Deduct if the fireplace is a solid un-recessed brick block, if the staircase is a smooth sloped ramp wedge lacking distinct treads/risers, if tables/folding stands/stool lack open under-frame leg clearances, if doorways/portals are sealed shut at their mouths with flat walls, or if major furnishings are missing or melted.",
+                  "anchors": {
+                    "4": "Studio-grade multi-zone 3D topology (1.00): Deeply recessed hollow brick firebox with cast-iron stove, crisp 3-riser stepped wooden staircase recessed inside the open South split-level portal, triple sandstone arched bays, exposed ceiling beams, open entry and staircase portals, hollow 3-shelf circular glazed cabinet, and clean open leg/scissor cavities across all tables, stands, and seating.",
+                    "3": "Strong 3D topology with minor local simplifications (0.75): Hollow firebox, stepped stair treads/risers, open portals, triple stone arches, circular display cabinet shelves, and open under-table/scissor-leg clearances all hold cleanly, with only 1-2 minor simplifications on small shelf trinkets or trim.",
+                    "2": "Blocky 3D shortcuts or obstructed negative spaces (0.50): Macro room layout is recognizable, but either the fireplace recess is shallow/flat-capped, the staircase is simplified toward a blocky ramp, or coffee-table/console/folding-stand under-clearances are partially fused into solid pillars.",
+                    "1": "Severely incomplete or fused 3D geometry (0.25): Major zones (such as the piano corner, fireplace inglenook, staircase, or seating group) are missing, collapsed into noisy mesh soup, or replaced with flat solid boxes.",
+                    "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential timber-beamed living room in 3D."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_walkthrough_reference_pbr_and_relighting_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_living_room_identities_and_pbr_materials_vlm",
+                "title": "Cross-zone object identity, surface detail, and Principled BSDF / PBR material fidelity against 42445680.mov walkthrough anchors (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "42445680.mov",
+                  "frames": [
+                    109,
+                    1898,
+                    2100,
+                    4025,
+                    5332,
+                    7414,
+                    9713,
+                    10313,
+                    10914
+                  ],
+                  "question": "Compare the candidate 3D renders against the baseline walkthrough keyframes from 42445680.mov on 0-4 strictly for object identity fidelity, spatial placement, and Principled BSDF / PBR material differentiation (IMPORTANT: do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when grading interior furniture from the 6 interior cam_* tiles): do the reconstructed assets faithfully match the warm oak plank flooring, dark timber ceiling beams, dressed sandstone window arches, textured brick fireplace with oak mantel & Christmas stockings, matte black cast-iron wood stove, wrought-iron hearth tools & firewood baskets, vertical-planked double oak entry doors with chrome lever handles, mirror-gloss black upright piano with brass hinge/pedals, decorated evergreen Christmas tree, circular honey-oak glazed display cabinet with glass panes & silver pinecone ornaments, passive woven rattan cone lamp, glowing crinkle-paper column lamp, burgundy/navy oriental rug & sage woven coffee-table rug, dark console table with terracotta runner & large north-end dark metal bowl, dark espresso leather 3-seat sofa (with tree-trunk log cushions), club armchair (with fox cushion), curved loveseat (with two bird cushions), X-leg book stand with multi-book stack, slatted oak coffee table with magazine/book stacks & yellow ceramic diffuser platter, and X-leg brown leather stool -- with zero hallucinated rooms/objects and zero 2D photo-projection cards?",
+                  "pass_criteria": "Accurate multi-zone furniture and prop identities, faithful color and surface markings, and differentiated PBR materials (oak wood, sandstone, masonry brick, flagstone, cast iron, mirror-gloss black piano lacquer, brass, clear glass, dark leather, printed fabric cushions, woven rugs, translucent paper/rattan) with zero hallucinated rooms or 2D image cards.",
+                  "deduction_focus": "Audit ONLY alignment of object identities, placement, surface markings, and PBR material differentiation against 42445680.mov (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall occlusion on automated quad_* orbital tiles when interior furniture is visible in the 6 interior cam_* tiles). Deduct for untextured monochrome clay appearance in textured renders, wrong furniture styles, missing signature props (piano, Christmas tree, circular glazed cabinet, wood stove, dark metal bowl, book stacks, diffuser platter, distinctive throw cushions), projected 2D video cards, or hallucinated unseen rooms/TV walls.",
+                  "anchors": {
+                    "4": "High-fidelity walkthrough & PBR material match (1.00): Every zone reproduces the observed architecture, oak doors, mirror-gloss black piano, Christmas tree, circular glazed cabinet with pinecone ornaments, sandstone arches, brick fireplace & cast-iron stove, all three leather seating pieces with their distinctive log/fox/bird cushions, rugs, lamps, tables, book stacks, and realistic PBR roughness/metallic separation.",
+                    "3": "Good identity & PBR alignment with minor fine-detail simplifications (0.75): All major architecture, piano, circular cabinet, stove, leather seating, tables, folding stand/stool, lamps, rugs, and key tabletop props match the walkthrough identities and material classes well, with only minor simplification on small greeting cards, ornaments, or book cover graphics.",
+                    "2": "Simplified flat-color shading or noticeable prop mismatches (0.50): Macro colors match most furnishings, but materials lack realistic roughness/specular contrast (e.g., matte gray instead of glossy black piano or opaque planes instead of cabinet glass) or several characteristic props/cushions are generic or omitted.",
+                    "1": "Major reference or material breakdown (0.25): Untextured clay look, smeared 2D video projection artifacts, wrong room layout, or multiple contradicted/hallucinated furnishings.",
+                    "0": "Unaligned or broken (0.00): Does not visually correspond to the walkthrough living room."
+                  }
+                }
+              },
+              {
+                "id": "CP_D2_beamed_ceiling_downlights_and_warm_lamp_relighting_vlm",
+                "title": "Physically plausible 3D warm evening interior relighting from beamed-ceiling downlights, warm-lit tall paper floor lamp (with passive/unlit woven cone lamp), and Christmas tree accents without unlit/emissive surface cheats (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "42445680.mov",
+                  "frames": [
+                    109,
+                    1898,
+                    2100,
+                    7414,
+                    9713,
+                    10313,
+                    10914
+                  ],
+                  "question": "Evaluate the candidate 3D renders against 42445680.mov on 0-4 strictly for 3D interior lighting plausibility and shading coherence (do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when grading interior lighting from the 6 interior cam_* tiles, and do NOT penalize woven_cone_floor_lamp for being passive/unlit because it is turned off in 42445680.mov): is the reconstructed living room illuminated by coherent warm 3D indoor light sources matching the evening walkthrough -- recessed ceiling downlights between the dark timber ceiling beams, warm translucent lamp illumination from tall_paper_floor_lamp, and festive accent glow around christmas_tree and the fireplace alcove -- producing natural specular highlights on the glossy black piano, dark leather upholstery, oak floor planks, and cabinet glass alongside soft grounded contact shadows under furniture and tabletop props (with zero unlit Emission-shader cheats on ordinary walls/furniture)?",
+                  "pass_criteria": "Balanced, physically coherent warm 3D evening interior illumination from ceiling downlights, the warm-lit tall paper floor lamp (keeping woven_cone_floor_lamp passive/unlit as in the footage), and festive accents, yielding natural specular response on gloss piano, leather, glass, and oak flooring plus grounded contact shadows.",
+                  "deduction_focus": "Audit ONLY 3D lighting placement, warm evening exposure balance, specular/shadow coherence, and absence of unlit/emissive surface cheats (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, never deduct for exterior-wall occlusion on automated quad_* orbital tiles, and never deduct for woven_cone_floor_lamp being passive/unlit). Deduct for pitch-dark unlit zones, harsh blown-out whiteout, flat shadowless ambient-only or unlit Emission shading on ordinary walls/floors/sofas, or baked view-locked glare.",
+                  "anchors": {
+                    "4": "Studio-grade 3D warm interior relighting (1.00): Coherent beamed-ceiling downlights paired with warm-glowing tall_paper_floor_lamp and festive accents, producing crisp specular reflections on the black piano, leather seating, and oak planks plus soft grounded contact shadows across all corners.",
+                    "3": "Plausible 3D interior lighting with minor exposure or color-temperature differences (0.75): True 3D lighting clearly illuminates all zones with believable specular highlights and contact shadows, showing only minor local brightness or warmth variation relative to the footage.",
+                    "2": "Overly flat uniform fill or poorly balanced point lights (0.50): Scene is visible, but relies on uniform ambient light with weak directional shadows or exhibits overly dark corners and harsh local hotspots.",
+                    "1": "Broken lighting or unlit/emissive shader shortcut (0.25): Ordinary walls, floors, or furniture use unlit Emission shaders, severe overexposure, or near-black unlit renders.",
+                    "0": "Unreadable or completely unlit render (0.00): Scene illumination fails."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_grounded_floor_contacts_and_split_bvh_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_architecture_hearth_piano_and_cabinet_floor_contact",
+                "title": "Grounded perimeter fixtures, hearth, stairs, lamps & rugs contact: staircase_treads_and_stringers, arched_brick_fireplace_and_hearth, upright_black_piano, christmas_tree, round_glazed_display_cabinet, woven_cone_floor_lamp, tall_paper_floor_lamp, oriental_entry_rug, and coffee_table_area_rug contact hardwood_living_floor within <=25mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "staircase_treads_and_stringers",
+                    "arched_brick_fireplace_and_hearth",
+                    "upright_black_piano",
+                    "christmas_tree",
+                    "round_glazed_display_cabinet",
+                    "woven_cone_floor_lamp",
+                    "tall_paper_floor_lamp",
+                    "oriental_entry_rug",
+                    "coffee_table_area_rug"
+                  ],
+                  "entity_b": "hardwood_living_floor",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_seating_tables_and_stands_floor_contact",
+                "title": "Grounded seating, tables & X-frame stands floor contact: three_seat_leather_sofa, curved_leather_loveseat, leather_club_armchair, sofa_back_console_table, folding_x_book_stand, slatted_coffee_table, and folding_leather_stool rest on hardwood_living_floor within <=25mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "three_seat_leather_sofa",
+                    "curved_leather_loveseat",
+                    "leather_club_armchair",
+                    "sofa_back_console_table",
+                    "folding_x_book_stand",
+                    "slatted_coffee_table",
+                    "folding_leather_stool"
+                  ],
+                  "entity_b": "hardwood_living_floor",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_strict_non_contact_furniture_clearance_bvh",
+                "title": "Zero volumetric mesh collision across 12 strict non-contact furniture and circulation clearance pairs (sofa/coffee-table, loveseat/coffee-table, loveseat/sofa, loveseat/stairs, loveseat/hearth, armchair/stool, armchair/coffee-table, folding-stand/coffee-table, round-cabinet/entry-doors, round-cabinet/cone-lamp, piano/tree, console/tree; 3.0mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "three_seat_leather_sofa",
+                      "slatted_coffee_table"
+                    ],
+                    [
+                      "curved_leather_loveseat",
+                      "slatted_coffee_table"
+                    ],
+                    [
+                      "curved_leather_loveseat",
+                      "three_seat_leather_sofa"
+                    ],
+                    [
+                      "curved_leather_loveseat",
+                      "staircase_treads_and_stringers"
+                    ],
+                    [
+                      "curved_leather_loveseat",
+                      "arched_brick_fireplace_and_hearth"
+                    ],
+                    [
+                      "leather_club_armchair",
+                      "folding_leather_stool"
+                    ],
+                    [
+                      "leather_club_armchair",
+                      "slatted_coffee_table"
+                    ],
+                    [
+                      "folding_x_book_stand",
+                      "slatted_coffee_table"
+                    ],
+                    [
+                      "round_glazed_display_cabinet",
+                      "double_oak_entry_doors"
+                    ],
+                    [
+                      "round_glazed_display_cabinet",
+                      "woven_cone_floor_lamp"
+                    ],
+                    [
+                      "upright_black_piano",
+                      "christmas_tree"
+                    ],
+                    [
+                      "sofa_back_console_table",
+                      "christmas_tree"
+                    ]
+                  ],
+                  "contact_skin_m": 0.003,
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.065
+                }
+              },
+              {
+                "id": "CP_D3_resting_support_anti_sinking_bvh",
+                "title": "Anti-sinking resting support check across 12 furniture-on-floor and prop-on-tabletop/stand bearing interfaces (6.0mm normal-inset BVH on subdivided floor slab and tabletops)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "three_seat_leather_sofa",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "curved_leather_loveseat",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "leather_club_armchair",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "sofa_back_console_table",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "folding_x_book_stand",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "folding_leather_stool",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "round_glazed_display_cabinet",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "upright_black_piano",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "slatted_coffee_table",
+                      "hardwood_living_floor"
+                    ],
+                    [
+                      "console_dark_metal_bowl",
+                      "sofa_back_console_table"
+                    ],
+                    [
+                      "folding_stand_book_stack",
+                      "folding_x_book_stand"
+                    ],
+                    [
+                      "coffee_table_books_and_diffuser",
+                      "slatted_coffee_table"
+                    ]
+                  ],
+                  "contact_skin_m": 0.006,
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.2
+                }
+              },
+              {
+                "id": "CP_D3_visual_grounding_and_prop_support_closure_vlm",
+                "title": "Visual support equilibrium across living room zones: flush sofa/table/stand/stool feet, piano & circular cabinet plinths, floor lamps, rugs, wood stove on stone hearth, and tabletop bowls/book stacks without hovering or floor sinking (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "42445680.mov",
+                  "frames": [
+                    109,
+                    1898,
+                    2100,
+                    4025,
+                    5332,
+                    7414,
+                    9713,
+                    10313,
+                    10914
+                  ],
+                  "question": "Audit the candidate 3D renders on 0-4 strictly for physical contact closure, support equilibrium, and non-penetration (do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when grading interior grounding from the 6 interior cam_* tiles): do the upright_black_piano base, round_glazed_display_cabinet plinth, three_seat_leather_sofa, curved_leather_loveseat, leather_club_armchair, sofa_back_console_table legs, slatted_coffee_table legs on coffee_table_area_rug, folding_x_book_stand and folding_leather_stool scissor legs, floor lamps, cast_iron_wood_stove and hearth tools on the stone hearth, and loose tabletop items (console_dark_metal_bowl, folding_stand_book_stack, coffee_table_books_and_diffuser) rest flush on their physical supporting surfaces with zero mid-air hovering, leg sinking into the oak floor, or mesh clipping into adjacent walls/furniture?",
+                  "pass_criteria": "Every floor-standing cabinet, piano, seating piece, table, X-leg stand/stool, lamp, rug, hearth stove/tool, and loose book/bowl/platter prop rests flush on its physical support with zero hovering, floor sinking, or interpenetration.",
+                  "deduction_focus": "Audit ONLY physical contact seating, support equilibrium, and absence of floating or interpenetration (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall occlusion on automated quad_* orbital tiles). Deduct for hovering bowls/books/stools/lamps, table or scissor legs buried deep inside the oak floor, floating stove inside the firebox, or furniture clipping into adjacent walls or seating.",
+                  "anchors": {
+                    "4": "Flawless grounded contact & tabletop seating (1.00): Every piano, circular cabinet, leather sofa/armchair/loveseat foot, table leg, scissor stand/stool rail, floor lamp base, rug, hearth stove, and tabletop bowl/book stack sits flush on its support with zero hovering and zero clipping.",
+                    "3": "Clean physical grounding with minor local contact imperfections (0.75): All major furnishings, hearth stove, stands, and tabletop props rest stably on their supports, with at most 1-2 millimeter-scale gap or minor rug-edge contact simplifications.",
+                    "2": "Noticeable floating or clipping defects (0.50): Several tabletop props, folding stand/stool legs, or seating pieces visibly hover above their support or noticeably sink/clip into the floor, tabletop, or adjacent walls.",
+                    "1": "Severe physical grounding failure (0.25): Widespread mid-air floating props, deep floor/table interpenetration, or unsupported mid-air structures.",
+                    "0": "Broken spatial grounding (0.00): Objects lack coherent floor, hearth, or tabletop support."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_console_bowl_to_console_table_load_contact",
+                "title": "Console tabletop load path closure: console_dark_metal_bowl maintains direct bearing contact (<=15mm) atop sofa_back_console_table",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "console_dark_metal_bowl",
+                  "entity_b": "sofa_back_console_table",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_book_stack_to_folding_stand_load_contact",
+                "title": "Folding stand multi-tier load path closure: folding_stand_book_stack maintains direct bearing contact (<=15mm) atop folding_x_book_stand",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "folding_stand_book_stack",
+                  "entity_b": "folding_x_book_stand",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_coffee_table_props_to_slatted_table_load_contact",
+                "title": "Coffee tabletop load path closure: coffee_table_books_and_diffuser maintains direct bearing contact (<=15mm) atop slatted_coffee_table",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "coffee_table_books_and_diffuser",
+                  "entity_b": "slatted_coffee_table",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_stove_and_hearth_tools_to_fireplace_hearth_contact",
+                "title": "Inglenook hearth load path closure: cast_iron_wood_stove and hearth_tools_and_log_baskets rest directly on the stone hearth of arched_brick_fireplace_and_hearth within <=25mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "cast_iron_wood_stove",
+                    "hearth_tools_and_log_baskets"
+                  ],
+                  "entity_b": "arched_brick_fireplace_and_hearth",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D4_double_entry_doors_to_wall_jamb_mounting_contact",
+                "title": "Entry doorway hinge mounting closure: double_oak_entry_doors connects directly to the west entry doorframe jamb on living_room_walls_and_beams within <=25mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "double_oak_entry_doors",
+                  "entity_b": "living_room_walls_and_beams",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D4_mujoco_12body_passive_gravity_settling",
+                "title": "MuJoCo passive gravity equilibrium: >=12 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s under g=9.81m/s^2 with <5.0mm drift and 0.0mm initial penetration",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_gravity_settling",
+                "critical": true,
+                "params": {
+                  "min_movable_bodies": 12,
+                  "settle_seconds": 3.0
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.05
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_calibrated_camera_projection_and_multizone_framing",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_frame00108_entry_panoramic_frustum_code",
+                "title": "Calibrated Entry Panoramic camera frame_00108 (frame_index=108, pts=30227) projects sofa_back_console_table, console_dark_metal_bowl, three_seat_leather_sofa, and folding_x_book_stand cleanly within 16:9-safe NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_00108_entry_to_fireplace_panoramic",
+                  "must_frame_entities": [
+                    "sofa_back_console_table",
+                    "console_dark_metal_bowl",
+                    "three_seat_leather_sofa",
+                    "folding_x_book_stand"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame01897_upright_piano_frustum_code",
+                "title": "Calibrated West Piano Corner camera frame_01897 (frame_index=1897, pts=530938) projects upright_black_piano cleanly within 16:9-safe NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_01897_upright_piano_corner",
+                  "must_frame_entities": [
+                    "upright_black_piano"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame07413_coffee_table_frustum_code",
+                "title": "Calibrated Central Coffee Table camera frame_07413 (frame_index=7413, pts=2074772) projects slatted_coffee_table and coffee_table_books_and_diffuser cleanly within 16:9-safe NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_07413_coffee_table_and_rug",
+                  "must_frame_entities": [
+                    "slatted_coffee_table",
+                    "coffee_table_books_and_diffuser"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame09712_loveseat_and_staircase_frustum_code",
+                "title": "Calibrated Loveseat & Lower Staircase camera frame_09712 (frame_index=9712, pts=2718223) projects curved_leather_loveseat cleanly within 16:9-safe NDC frustum bounds alongside the 3-riser stepped lower staircase",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_09712_loveseat_and_staircase",
+                  "must_frame_entities": [
+                    "curved_leather_loveseat"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame10312_fireplace_stove_lamp_frustum_code",
+                "title": "Calibrated East Inglenook Fireplace camera frame_10312 (frame_index=10312, pts=2886153) projects cast_iron_wood_stove, tall_paper_floor_lamp, and hearth_tools_and_log_baskets cleanly within 16:9-safe NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_10312_fireplace_stove_and_paper_lamp",
+                  "must_frame_entities": [
+                    "cast_iron_wood_stove",
+                    "tall_paper_floor_lamp",
+                    "hearth_tools_and_log_baskets"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame10913_round_cabinet_entry_frustum_code",
+                "title": "Calibrated North-West Display Cabinet & Entry Doors camera frame_10913 (frame_index=10913, pts=3054362) projects round_glazed_display_cabinet and woven_cone_floor_lamp cleanly within 16:9-safe NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_10913_round_cabinet_and_entry_doors",
+                  "must_frame_entities": [
+                    "round_glazed_display_cabinet",
+                    "woven_cone_floor_lamp"
+                  ],
+                  "ndc_margin": 0.015,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_multiview_calibrated_registration_and_occlusion_vlm",
+                "title": "Calibrated 6-camera frustum registration, foreground-to-background occlusion ordering, and open doorway/staircase/firebox sightlines against 42445680.mov without per-frame pose tampering (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "42445680.mov",
+                  "frames": [
+                    109,
+                    1898,
+                    7414,
+                    9713,
+                    10313,
+                    10914
+                  ],
+                  "question": "Compare the 6 candidate calibrated-camera renders (cam_frame_00108, cam_frame_01897, cam_frame_07413, cam_frame_09712, cam_frame_10312, cam_frame_10913) against the corresponding walkthrough frames [109, 1898, 7414, 9713, 10313, 10914] from 42445680.mov on 0-4 strictly for 3D camera projection alignment, perspective framing, and foreground-to-background occlusion ordering (IMPORTANT: the 16:9 1280x720 multi-view inspection harness symmetrically crops 12.5% off the top and bottom borders relative to the native 4:3 1920x1440 calibrated video frames; do NOT penalize minor top/bottom margin framing differences due to that 16:9 vs 4:3 render aspect difference, and do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when evaluating the 6 calibrated interior cam_frame_* views): (1) does cam_frame_00108 align the opening doorway perspective past the swung-open right oak door leaf across sofa_back_console_table, three_seat_leather_sofa, and folding_x_book_stand toward the brick fireplace? (2) do cam_frame_01897 and cam_frame_07413 align upright_black_piano and slatted_coffee_table with its tabletop stacks/diffuser and area rug? (3) does cam_frame_09712 align curved_leather_loveseat on the left alongside the 3-riser stepped lower wooden staircase recessed inside the open Room-South split-level portal on the upper right? (4) do cam_frame_10312 and cam_frame_10913 accurately align the recessed brick fireplace/wood stove/tall paper floor lamp and the double oak entry doors/woven cone lamp/round_glazed_display_cabinet?",
+                  "pass_criteria": "Exact 3D projection alignment, field-of-view framing, foreground-to-background occlusion ordering, and open sightlines into the entry doorway, lower staircase, and recessed fireplace across all 6 calibrated evaluation cameras.",
+                  "deduction_focus": "Audit ONLY calibrated 3D perspective registration, focal framing, depth occlusion ordering, and open architectural sightlines across the 6 calibrated cameras (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall occlusion on automated quad_* orbital tiles). Deduct for wrong viewing directions, broken OpenCV-to-Blender forward/depth axis flips, large translation/FOV drift, sealed doorway/firebox sightlines, or missing calibrated camera renders.",
+                  "anchors": {
+                    "4": "Exact 6-camera calibrated registration (1.00): All 6 calibrated views match the walkthrough camera perspectives, focal framing, foreground-to-background occlusion layering, and doorway/staircase/firebox sightlines accurately.",
+                    "3": "Accurate calibrated framing with minor decimeter-scale offset (0.75): All 6 calibrated cameras point at the exact intended zones with matching depth occlusion ordering and sightlines, showing only slight boundary framing shift.",
+                    "2": "Noticeable camera misregistration or FOV mismatch (0.50): Viewing zones are recognizable, but focal length, translation, or depth occlusion layering diverges noticeably in 2 or more calibrated views.",
+                    "1": "Severe camera pose or axis-conversion error (0.25): Calibrated cameras point at wrong walls, invert OpenCV-to-Blender forward axes, or miss target zones.",
+                    "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed living room."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_mujoco_position_servo_hinge_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_mujoco_entry_doors_and_wood_stove_hinge_sweep",
+                "title": "MuJoCo architectural & hearth door kinematics (rad): >=6 total articulated joints present and all 3 entry/hearth doors (entry_right_door_hinge_motor, entry_left_door_hinge_motor, wood_stove_door_hinge_motor) sweep >=0.35 rad individually from qpos0=0 via one-sided position servos within 600 steps without collision or NaNs",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 6,
+                  "actuator_names": [
+                    "entry_right_door_hinge_motor",
+                    "entry_left_door_hinge_motor",
+                    "wood_stove_door_hinge_motor"
+                  ],
+                  "min_travel_rad_or_m": 0.35
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D6_mujoco_round_cabinet_and_piano_fallboard_hinge_sweep",
+                "title": "MuJoCo circular display cabinet & upright piano kinematics (rad): >=6 total articulated joints present and both center-hinged semicircular glazed doors plus the piano fallboard lid (round_cabinet_left_door_hinge_motor, round_cabinet_right_door_hinge_motor, piano_fallboard_hinge_motor) sweep >=0.35 rad individually from qpos0=0 via one-sided position servos within 600 steps without deadbolting or NaNs",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 6,
+                  "actuator_names": [
+                    "round_cabinet_left_door_hinge_motor",
+                    "round_cabinet_right_door_hinge_motor",
+                    "piano_fallboard_hinge_motor"
+                  ],
+                  "min_travel_rad_or_m": 0.35
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_24_living_room_entities_present_and_decoupled": {
+          "title": "全屋多分区 24 个标准实体（细分有厚度橡木地板、背面剔除外墙与木横梁顶棚、错层门洞三级踢板阶梯木楼梯、中空砖砌壁炉与石炉台、铸铁燃木炉、壁炉工具与柴篮、双扇橡木入口门、立式黑漆钢琴、圣诞树、圆形玻璃酒柜、静置藤编锥形灯、暖光高挑纸柱灯、两张编织地毯、沙发背条案、北端大型深色金属圆碗、三人皮沙发、X形折叠书架、折叠架书堆、条板茶几、茶几书堆与香薰托盘、皮垫折叠矮凳、狐狸靠枕单人桶椅、飞鸟靠枕双人沙发）齐全且独立水密解耦"
+        },
+        "CP_D1_console_bowl_tabletop_elevation_above_floor": {
+          "title": "沙发背条案边桌真实离地高度探针：条案深色金属碗 console_dark_metal_bowl 距橡木地板保持 >=0.38m 垂直净高（验证低矮条案真实抬升结构与下部镂空）"
+        },
+        "CP_D1_folding_stand_book_stack_elevation_above_floor": {
+          "title": "X 形折叠小书架真实托盘高度探针：折叠架书堆 folding_stand_book_stack 距橡木地板保持 >=0.36m 垂直净高（验证交叉腿支撑高度）"
+        },
+        "CP_D1_coffee_table_props_elevation_above_floor": {
+          "title": "条板木茶几真实台面高度探针：桌面书堆与香薰托盘 coffee_table_books_and_diffuser 距橡木地板保持 >=0.28m 垂直净高（验证茶几桌下腿部净空）"
+        },
+        "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm": {
+          "title": "多分区三维结构拓扑与反实心盒中空腔体审计：容纳铸铁燃木炉的深凹中空壁炉膛腔、错层敞开门洞内三级踢板阶梯木踏步（严禁斜面楔块）、三联砂岩拱形落地窗、裸露木梁顶棚、双敞开门洞、三层中空圆形玻璃酒柜及茶几/条案/双折叠架腿间镂空净空（0-4 五档锚定）",
+          "criteria": "壁炉具备真实深凹中空砖膛并内置铸铁燃木炉与烟管，南侧单一敞开错层门洞内下段木楼梯还原两级水平中间踏板加顶部平台鼻缘与三级竖直踢板而非光滑坡道，双扇门入口与南侧楼梯门洞真实敞开贯通且无捏造房间，圆形玻璃酒柜、立式钢琴、条板茶几、条案边桌及两件 X 形折叠架/矮凳均保留真实中空隔板与腿下镂空净空。"
+        },
+        "CP_D2_living_room_identities_and_pbr_materials_vlm": {
+          "title": "全屋跨分区家具器皿身份特征、表面细节与 Principled BSDF / PBR 物理材质还原度（对照 42445680.mov 漫游视频关键帧 · 0-4 五档锚定）",
+          "criteria": "准确还原暖色橡木地板、深色木梁顶棚、粗琢砂岩拱券、挂圣诞袜砖砌壁炉与青灰石炉台、哑光黑铸铁燃木炉与铁艺工具、双扇竖纹橡木门、镜面高光黑漆立式钢琴与黄铜合页踏板、常青圣诞树、带松果挂饰蜂蜜橡木圆形玻璃酒柜、藤编与褶皱纸双落地灯、两张图案地毯、三组深黑棕真皮座椅（树桩/狐狸/飞鸟特征抱枕）及桌面金属碗/书堆/香薰木托盘（零捏造房间、零二维视频投影卡片）。"
+        },
+        "CP_D2_beamed_ceiling_downlights_and_warm_lamp_relighting_vlm": {
+          "title": "木横梁顶棚嵌入式筒灯、暖光高挑褶皱纸灯（兼容静置未点亮藤编灯）及圣诞树暖调夜间三维室内重打光物理真实性（严禁无光照自发光作弊 · 0-4 五档锚定）",
+          "criteria": "采用匹配木横梁间筒灯、高挑褶皱纸柱灯暖色透光灯罩（藤编锥形灯按实拍保持未点亮静置）及圣诞树点缀光的真实三维光源照明，高光黑漆钢琴、真皮座椅、玻璃窗格与橡木地板高光反射自然，家具与桌面器皿接触阴影柔和协调，普通墙地家具表面零无光照 Emission 材质作弊。"
+        },
+        "CP_D3_architecture_hearth_piano_and_cabinet_floor_contact": {
+          "title": "周边建筑构件与立式家具地毯接地闭合探针：错层三级踢板木楼梯、砖砌壁炉石炉台、立式黑漆钢琴、圣诞树、圆形玻璃酒柜、藤编锥形灯、高挑纸柱灯与两张编织地毯全部贴合橡木地板（最大间隙 <=25mm）"
+        },
+        "CP_D3_seating_tables_and_stands_floor_contact": {
+          "title": "会客真皮座椅、茶几条案与双 X 形折叠架接地闭合探针：三人真皮沙发、双人弧背沙发、单人桶椅、沙发背条案、X形折叠书架、条板木茶几与皮垫折叠矮凳全部贴合橡木地板（最大间隙 <=25mm）"
+        },
+        "CP_D3_strict_non_contact_furniture_clearance_bvh": {
+          "title": "跨分区 12 组严格非接触家具与通行净空对（三人沙发/茶几、双人沙发/茶几与三人沙发与楼梯与炉台、桶椅/矮凳与茶几、折叠架/茶几、圆形酒柜/入口双门与藤编灯、钢琴/圣诞树、条案/圣诞树）零体积碰撞穿模（3.0mm 法向内缩关键 BVH）"
+        },
+        "CP_D3_resting_support_anti_sinking_bvh": {
+          "title": "全场景 12 组家具落座细分地板及碗/书堆/香薰落座桌面折叠架支撑界面防陷地穿模探针（6.0mm 法向内缩非关键 BVH）"
+        },
+        "CP_D3_visual_grounding_and_prop_support_closure_vlm": {
+          "title": "全屋视觉承托平衡审计：钢琴与圆形酒柜底座、三组真皮座椅矮脚、茶几与条案四腿、双 X 形折叠架交叉腿、双落地灯、石炉台燃木炉及桌面金属碗/书堆/香薰托盘严密贴合支撑面零悬空零陷地（0-4 五档锚定）",
+          "criteria": "所有落地家具、灯具、地毯、石炉台上的铸铁燃木炉与铁艺工具以及条案金属碗、折叠架书堆、茶几杂志与香薰托盘均严密落座于真实物理支撑面之上，零半空悬浮、零桌腿陷地或穿墙穿模。"
+        },
+        "CP_D4_console_bowl_to_console_table_load_contact": {
+          "title": "沙发背条案台面承重传力链闭合探针：敞口深色金属碗 console_dark_metal_bowl 直接承托于 sofa_back_console_table 台面之上（间隙 <=15mm）"
+        },
+        "CP_D4_book_stack_to_folding_stand_load_contact": {
+          "title": "X 形折叠书架多层承重传力链闭合探针：图书杂志堆 folding_stand_book_stack 直接承托于 folding_x_book_stand 顶盘之上（间隙 <=15mm）"
+        },
+        "CP_D4_coffee_table_props_to_slatted_table_load_contact": {
+          "title": "条板茶几台面承重传力链闭合探针：杂志精装书堆与香薰木托盘 coffee_table_books_and_diffuser 直接承托于 slatted_coffee_table 台面之上（间隙 <=15mm）"
+        },
+        "CP_D4_stove_and_hearth_tools_to_fireplace_hearth_contact": {
+          "title": "壁炉青灰石炉台承重传力链闭合探针：黑色铸铁燃木炉 cast_iron_wood_stove 与铁艺工具柴篮 hearth_tools_and_log_baskets 直接落座于 arched_brick_fireplace_and_hearth 抬升石炉台（间隙 <=25mm）"
+        },
+        "CP_D4_double_entry_doors_to_wall_jamb_mounting_contact": {
+          "title": "西侧入口双扇橡木门框铰接闭合探针：double_oak_entry_doors 直接连接西侧入口门洞墙框结构（间隙 <=25mm）"
+        },
+        "CP_D4_mujoco_12body_passive_gravity_settling": {
+          "title": "MuJoCo 被动重力稳态平衡探针：submission/simulation/scene.xml 中 >=12 个非焊死可动自由度刚体在 0.0mm 初始穿插与 g=9.81m/s² 下经 3.0s 重力仿真最大沉降漂移 <5.0mm"
+        },
+        "CP_D5_frame00108_entry_panoramic_frustum_code": {
+          "title": "入口开场全景标定相机 frame_00108（frame_index=108, pts=30227）视锥投影校验：沙发背条案、深色金属碗、三人真皮沙发与 X 形折叠书架完整落入 16:9 安全 NDC 视锥边界"
+        },
+        "CP_D5_frame01897_upright_piano_frustum_code": {
+          "title": "西侧立式钢琴角标定相机 frame_01897（frame_index=1897, pts=530938）视锥投影校验：高光黑漆立式钢琴 upright_black_piano 完整落入 16:9 安全 NDC 视锥边界"
+        },
+        "CP_D5_frame07413_coffee_table_frustum_code": {
+          "title": "中央条板茶几区标定相机 frame_07413（frame_index=7413, pts=2074772）视锥投影校验：条板木茶几与桌面书堆香薰托盘完整落入 16:9 安全 NDC 视锥边界"
+        },
+        "CP_D5_frame09712_loveseat_and_staircase_frustum_code": {
+          "title": "南东双人沙发与阶梯木楼梯标定相机 frame_09712（frame_index=9712, pts=2718223）视锥投影校验：双人弧背真皮沙发 curved_leather_loveseat 完整落入 16:9 安全 NDC 视锥边界并与右侧错层门洞三级踢板阶梯木楼梯同框配准"
+        },
+        "CP_D5_frame10312_fireplace_stove_lamp_frustum_code": {
+          "title": "东侧砖砌壁炉标定相机 frame_10312（frame_index=10312, pts=2886153）视锥投影校验：中空炉膛铸铁燃木炉、高挑纸柱落地灯与石炉台工具柴篮完整落入 16:9 安全 NDC 视锥边界"
+        },
+        "CP_D5_frame10913_round_cabinet_entry_frustum_code": {
+          "title": "北西圆形玻璃酒柜与入口双门标定相机 frame_10913（frame_index=10913, pts=3054362）视锥投影校验：圆形玻璃橡木酒柜与藤编锥形落地灯完整落入 16:9 安全 NDC 视锥边界"
+        },
+        "CP_D5_multiview_calibrated_registration_and_occlusion_vlm": {
+          "title": "6 台标定相机三维透视配准、前后景深度遮挡层级与双门入口/三级踢板错层楼梯/中空壁炉视线对齐审计（兼容 16:9 诊断画幅与 4:3 标定画幅 · 0-4 五档锚定）",
+          "criteria": "全部 6 台标定评价相机的三维透视构图、视场角、前后景家具遮挡顺序以及入口双扇橡木门洞、南东错层敞开门洞三级踢板木楼梯与东侧深凹砖砌壁炉膛腔的视线对齐均与 42445680.mov 对应标定帧严密吻合。"
+        },
+        "CP_D6_mujoco_entry_doors_and_wood_stove_hinge_sweep": {
+          "title": "MuJoCo 建筑入口双门与壁炉燃木炉门运动学探针（单位 rad）：全场景包含 >=6 个铰接关节，且单独驱动入口右扇橡木门、入口左扇橡木门与铸铁燃木炉玻璃炉门 3 组单侧位置伺服执行器均从 qpos0=0 在 600 步内无互锁无碰撞扫掠 >=0.35 rad"
+        },
+        "CP_D6_mujoco_round_cabinet_and_piano_fallboard_hinge_sweep": {
+          "title": "MuJoCo 圆形玻璃酒柜双半圆门与立式钢琴琴键盖板运动学探针（单位 rad）：全场景包含 >=6 个铰接关节，且单独驱动圆形酒柜左半圆玻璃门、右半圆玻璃门与立式钢琴水平琴键盖板 3 组单侧位置伺服执行器均从 qpos0=0 在 600 步内无互锁无碰撞扫掠 >=0.35 rad"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
     },
     "4d_028_rec_vid": {
       "task_id": "4d_028_rec_vid",
@@ -24512,6 +25540,1115 @@ window.SCENECOMPASS_BUNDLE = {
       "generation_results": [],
       "evaluation_results": []
     },
+    "4d_096_edit": {
+      "task_id": "4d_096_edit",
+      "title_en": "Pre-Built Articulated Multi-Part Flat-Color White-Model Two-Tier Construction Scaffold 6-Actor Material Relay Edit: Plank Step-Over, Overhead Parabolic Bag Toss into Counterweighted Tipping Cradle, Safety Latch Lock, and Crane Rise",
+      "title_zh": "预建关节体块分件纯色白模双层施工脚手架六角色物料接力扩编：双人铺板与机器人高抬腿跨越、过顶抛物线投袋入配重翻转接料摇篮、安全止动插销闭锁与攀升摇臂跟拍（四分镜 · 20秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "editing",
+      "category_zh": "编辑",
+      "category_en": "Editing",
+      "subtype_zh": "预制白模底座组合编辑",
+      "subtype_en": "Prebuilt Proxy Scene Editing",
+      "granularity_label_zh": "关节体块白模 · 分件纯色",
+      "granularity_label_en": "Articulated Block-Figure · Multi-Part Flat Solid Color",
+      "specs": {
+        "resolution": "1920 × 1080",
+        "fps": "24 fps",
+        "frames": 480,
+        "duration": "20.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "预建关节体块分件纯色白模无缝扩编：不引入额外粒度参考图，直接继承 inputs/baseline_scene/scene.blend 与 inputs/baseline.mp4 的无贴图哑光分件纯色关节体块规范（独立安全帽、上衣与反光背带、工装裤、工装靴及机器人分色护甲块），扩编 P02–P05 四名施工工人及翻转接料摇篮、止动插销、跳板与单轮手推车",
+        "牛顿抛体力学与被动翻转接料机构闭环：R01 高抬膝零穿模跨越横放跳板 → 接料口外侧锁足屈膝蓄力双手上抛（~6.6–7.0s 脱手）→ 工具包沿 g=9.81 m/s² 自由抛物线（~0.85–1.05s 飞行）越口落入中空红侧板摇篮（~7.5–8.0s 撞击）→ 撞击前严禁预转、撞击后触发 ~35°–45° 被动内翻落座硬限位垫木不弹出 → P01 手推止动插销机械闭锁并单手扶栏验袋",
+        "三层标高六角色工地鲜活因果联动：双木工 P02/P03 阶段一提前铺板让路并在阶段三至四回收码上侧方木料架 + 前景通道 P04 推行砂浆手推车向东行进 >=4.0m（前轮真实自转）并落腿驻车 + 西梯 P05 手脚交替逐级攀爬垂直上升 >=1.6m 登顶西侧上层平台",
+        "严守南侧 180° 半球的四分镜立体工业运镜：分镜 1 低机位横向跟移（>=2.2m）展现前景推车视差与高抬膝跨板 → @121 斜向垂直攀升摇臂（总位移 >=2.4m、垂直抬升 >=1.6m）一镜追踪起抛、抛物线越口与摇篮内翻 → @253 上层斜向中景推轨（>=1.4m）同框近景插销闭锁与远景西梯登顶 → @361 双层全景后拉（>=2.5m）收束全员六角色"
+      ],
+      "highlights_en": [
+        "Direct Pre-Built Multi-Part Flat-Color White-Model Expansion: Edits inputs/baseline_scene/scene.blend directly (zero external granularity reference image), preserving 100% of the 360-degree industrial hall, subdivided decks, and untextured multi-part flat solid-color articulated block-figure style across 4 newly added workers and 4 coupled mechanical/site props",
+        "Newtonian Parabolic Heave & Passive Tipping-Hopper Causality: R01 high-knee plank step-over -> planted coiled two-hand heave (~6.6-7.0s release) -> unguided g=9.81 m/s^2 parabolic flight (~0.85-1.05s flight) clearing scaffold lips into the hollow red-sided tipping_receiving_cradle (~7.5-8.0s impact) -> zero pre-impact motion followed by impact-driven ~35-45 deg inward tip onto fixed bolster hard stop with zero bounce-out -> P01 hands-on cradle_stop_latch lock and guardrail-braced inspection",
+        "Stratified Three-Elevation Six-Actor Living Construction Site: Carpenters P02/P03 early plank laydown ahead of R01 & Phase 3-4 retrieval onto lumber_storage_rack + Foreground worker P04 pushing mortar_wheelbarrow >=4.0m eastward with rotating wheel & leg-down park + Rigger P05 rung-by-rung >=1.6m vertical climb up scaffold_access_ladder onto the west upper platform",
+        "Multi-Scale 4-Shot Industrial Cinematography in Strict Bay-South 180-Deg Hemisphere: Shot 1 low lateral tracking dolly (>=2.2m) -> @121 rising vertical-diagonal crane (>=2.4m travel, >=1.6m vertical climb) following parabolic arc into tipping cradle -> @253 upper-deck oblique medium dolly (>=1.4m) pairing P01 latch lock with P05 west top-out in depth -> @361 wide 6-actor two-tier pullback (>=2.5m)"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/baseline.mp4",
+          "label_en": "inputs/baseline.mp4",
+          "path": "media/4d_096_edit/baseline.mp4",
+          "kind": "video",
+          "is_granularity_ref": false
+        }
+      ],
+      "prompt_md_en": "# Two-Tier Construction Scaffold Six-Actor Material Relay Edit: Plank Step-Over, Overhead Parabolic Bag Toss into Counterweighted Tipping Cradle, Safety Latch Lock, and Crane Rise\n\n**Task ID:** `4d_096_edit` · **Track:** `4D_Track` · **Task Type:** `editing` (`mave_prebuilt_edit`)\n\n## 1. Editing Objective & Pre-Built Multi-Part Flat-Color White-Model Mandate\n\nOpen the pre-built **Blender 4.5 LTS** baseline scene [`inputs/baseline_scene/scene.blend`](inputs/baseline_scene/scene.blend) (previewed in [`inputs/baseline.mp4`](inputs/baseline.mp4), `6.0 s`, `144 frames @ 24 fps`, `1920 × 1080`) and transform its unfinished `6.0 s` two-actor hand-catch setup into a **`20.0 s` (`480 frames @ 24 fps`, `1920 × 1080`) multi-level 6-actor mechanical and human construction workflow** captured across **four dynamic multi-scale camera shots**.\n\n- **Maintain Baseline Articulated Block-Figure & Multi-Part Flat Solid-Color Style**: Inspect `inputs/baseline_scene/scene.blend` and `inputs/baseline.mp4` carefully before modeling or animating. Every newly constructed site worker (`P02_plank_carpenter`, `P03_deck_mate`, `P04_barrow_pusher`, `P05_ladder_climber`) and mechanical or construction prop (`tipping_receiving_cradle`, `cradle_stop_latch`, `timber_plank_obstacle`, `mortar_wheelbarrow`) must strictly maintain the **articulated block-figure proxy geometry** (rounded visor-band head block with distinct solid-color safety hard-hat cap, segmented torso with distinct shirt and high-visibility vest/harness blocks, separate trouser pelvis and two-segment upper/lower leg blocks, two-segment upper/lower arm blocks, rectangular block hands, and flat work-boot blocks) and **untextured multi-part flat solid-color white-model shading** (`Roughness ~ 0.8`) established in `inputs/baseline_scene/scene.blend`. Do **not** project photographic/bitmap UV textures, procedural grunge maps, unsegmented stick/capsule primitives, or high-poly five-finger sculpted characters.\n- **Seamless Frame-1 Continuity & Architectural Preservation**: Keep 100% of the pre-built industrial hall and two-tier scaffold landmarks (`workshop_floor_slab`, `lower_scaffold_deck`, `upper_receiving_deck`, `two_tier_scaffold_frame`, `scaffold_access_ladder`, `lumber_storage_rack`, and `industrial_hall_enclosure`) rigidly locked in world space across `Frames 1–480`, and start `R01_atlas_carrier`, `heavy_tool_bag`, and `P01_upper_receiver` seamlessly from their exact Frame-1 starting positions, proportions, and multi-part flat colors in `inputs/baseline_scene/scene.blend`. Keep every actor, explicit contact hand block (`r01_left_hand`, `r01_right_hand`, `p01_left_hand`, `p01_right_hand`), mechanism component, prop, and architectural landmark separately editable.\n\n---\n\n## 2. Fixed World-Space Industrial Hall Compass & Baseline vs. Added Cast\n\n### 2.1 Fixed 4-Way World-Space Directional Compass (`+Z` Up, `g = 9.81 m/s²`)\n\n- **`+Z` Up / Three Stratified Horizontal Working Elevations**:\n  - **`Z = 0.000 m` Ground Floor**: `workshop_floor_slab` (subdivided finite-thickness industrial safety-mat and concrete surround slab supporting the scaffold base plates, `lumber_storage_rack`, ground carpenters `P02`/`P03`, and foreground wheelbarrow lane `P04`).\n  - **`Z = 0.450 m` Lower Scaffold Deck**: `lower_scaffold_deck` (subdivided central timber plank walkway with unobstructed overhead throwing airspace).\n  - **`Z = 2.650 m` Upper Scaffold Platforms**: `upper_receiving_deck` on the east receiving tower (featuring a `~1.0 m`-wide open west-facing receiving notch in its guardrail) and the matching `Z = 2.650 m` west ladder landing platform atop the west access tower.\n- **`Bay-West` (`-X`, Screen-Left from `Bay-South`)**: West scaffold access tower, `scaffold_access_ladder` (ten yellow rungs rising from ground level to the `Z = 2.650 m` west upper platform gate), `lumber_storage_rack` in the southwest floor margin, and `R01_atlas_carrier`'s Frame-1 starting approach end of `lower_scaffold_deck`.\n- **`Bay-East` (`+X`, Screen-Right from `Bay-South`)**: East two-tier receiving tower supporting `upper_receiving_deck` (`Z = 2.650 m`), the open west-facing receiving rail notch, `P01_upper_receiver`, and the newly mounted `tipping_receiving_cradle` + `cradle_stop_latch`.\n- **`Bay-North` (`+Y`)**: Rear industrial masonry and multi-bay daylight window wall with diagonal white structural wind-braces, steel columns, and overhead roof trusses of `industrial_hall_enclosure`.\n- **`Bay-South` (`-Y`)**: Open workshop foreground floor aisle (where `P04_barrow_pusher` wheels `mortar_wheelbarrow` eastward in front of the scaffold) and the camera hemisphere.\n- **Strict `Bay-South` `180°` Camera Hemisphere**: Keep all four camera shots on the `Bay-South` side looking generally northward (`+Y`) so `Bay-West` remains on screen-left and `Bay-East` remains on screen-right across every shot cut.\n\n### 2.2 Baseline Entities vs. Newly Constructed Living Crew & Coupled Mechanisms (All Active `Frames 1–480`)\n\n- **Pre-Built Baseline Entities (Present at Frame 1 in `inputs/baseline_scene/scene.blend`)**:\n  1. **`R01_atlas_carrier`** (`r01_atlas_carrier`, `r01_left_hand`, `r01_right_hand`; `~1.58 m` tall articulated humanoid robot in multi-part flat off-white structural armor, dark-slate mechanical pelvis/core/roll-cage/hands/feet, cyan visor strip, and safety-yellow shoulder collars) carrying **`heavy_tool_bag`** (yellow lower body, dark charcoal upper hood, raised black top handle strap) chest-high along `lower_scaffold_deck` (`Z = 0.450 m`) from `Bay-West` toward `Bay-East`. *(In the unedited `6.0 s` baseline, `R01` merely walks along an empty lower deck and pauses below `P01` without stepping over any obstacle or tossing the bag.)*\n  2. **`P01_upper_receiver`** (`p01_upper_receiver`, `p01_hands`; `~1.76 m` tall articulated worker in white hard-hat, charcoal shirt with high-visibility lime safety harness straps, olive-slate trousers, and brown boots) standing at `Z = 2.650 m` on `upper_receiving_deck` facing `Bay-West` behind the open rail notch. *(In the unedited baseline, `P01` waits empty-handed with no receiving cradle installed.)*\n  3. **Industrial Hall & Two-Tier Scaffold Landmarks**: `workshop_floor_slab`, `lower_scaffold_deck`, `upper_receiving_deck`, `two_tier_scaffold_frame`, `scaffold_access_ladder`, `lumber_storage_rack`, and `industrial_hall_enclosure`.\n- **Newly Constructed Mechanisms, Props & Crew (Present from Frame 1 in Matching Multi-Part Flat-Color Blockout Style)**:\n  1. **`tipping_receiving_cradle`** + **`cradle_stop_latch`**: Replace manual hand-catching with a passive, red-sided hollow pivoting hopper/cradle (`tipping_receiving_cradle`) mounted on a fixed deck support with a visible crosswise (`Y`-axis) horizontal hinge axle and fixed upper-deck bolster hard stop right inside the `Z = 2.650 m` west-edge receiving notch of `upper_receiving_deck`.\n     - Before catch, a legible passive counterweight/ready-stop arrangement holds the empty hollow trough tilted **outward and upward toward `Bay-West`** with full swing clearance above `upper_receiving_deck`.\n     - Position the open trough mouth and hinge axis so `heavy_tool_bag` lands inside the hollow trough on the **inward (`Bay-East`) side of the hinge axle**, driving the trough cleanly inward **`~35°–45°`** onto its fixed upper-deck bolster hard stop (arrested by the bolster stop rather than clipping into `upper_receiving_deck`) while its sloped floor, red sidewalls, and inward end wall retain `heavy_tool_bag` securely inside without bouncing out.\n     - Mount a distinct solid-color mechanical **`cradle_stop_latch`** (sliding bar or pivoting locking dog with clear visual witness alignment marks) beside the inward bolster so `P01_upper_receiver` can slide/engage it onto the lowered cradle to lock it mechanically.\n  2. **`P02_plank_carpenter`** (`p02_plank_carpenter`) & **`P03_deck_mate`** (`p03_deck_mate`, `~1.72–1.76 m` tall articulated workers in contrasting solid-color safety hard-hats, work vests/shirts, trousers, and boots) + **`timber_plank_obstacle`** (`~1.45–1.65 m × 0.24 m × 0.055 m` solid-color construction timber plank): Stationed in the ground-level deck-service lane just south of `lower_scaffold_deck` (`Z = 0.000 m`), carrying `timber_plank_obstacle` onto the west-central section of `lower_scaffold_deck` (`Z = 0.450 m`) early in Phase 1 before `R01_atlas_carrier` steps over it, and retrieving it in Phases 3–4 to stack neatly onto `lumber_storage_rack`.\n  3. **`P04_barrow_pusher`** (`p04_barrow_pusher`, `~1.75 m` tall articulated worker in distinct hard-hat and high-contrast work attire) + **`mortar_wheelbarrow`** (multi-part flat-color single-wheel construction wheelbarrow with sloped mortar tub, twin push handles, two rear support legs, and a **decoupled rotating front wheel block**): Wheeling `mortar_wheelbarrow` **`>= 4.0 m` eastward** (`Bay-West` -> `Bay-East`) along the ground-level `Bay-South` foreground aisle on `workshop_floor_slab` (`Z = 0.000 m`, clear of `P02`/`P03` and `lumber_storage_rack`) across Phases 1–3 with continuous wheel rotation, then lowering its rear legs to park cleanly in Phase 4.\n  4. **`P05_ladder_climber`** (`p05_ladder_climber`, `~1.73 m` tall articulated worker in distinct hard-hat and work attire): Starting at ground level (`Z = 0.000 m`) at the foot of the west `scaffold_access_ladder` and executing an authentic **rung-by-rung hand-over-hand and foot-on-rung vertical ascent (`>= 1.6 m` vertical climb, rising full height up to `Z = 2.650 m`)** across Phases 1–3 to step through the west ladder gate onto the `Bay-West` upper scaffold platform.\n\n---\n\n## 3. Four-Phase Choreography & Newtonian Causality (`Frames 1–480`, `20.0 s @ 24 fps`)\n\n### Phase 1 (`Frames 1–120`, `0.0–5.0 s`) — Dual-Worker Plank Laydown, `R01` High-Knee Plank Step-Over, Foreground Wheelbarrow Launch & West Ladder Start\n- **Plank Placement Ahead of `R01` (`carpenters_plank_laydown`)**: Starting from Frame 1, while `R01_atlas_carrier` walks eastward from the `Bay-West` end of `lower_scaffold_deck` (`Z = 0.450 m`) gripping `heavy_tool_bag`'s black handle strap with both `r01_left_hand` and `r01_right_hand`, ground workers `P02_plank_carpenter` and `P03_deck_mate` jointly carry `timber_plank_obstacle` to the front-west margin of `lower_scaffold_deck`, set it crosswise (`Y`-aligned) flush onto `lower_scaffold_deck` (`Z = 0.450 m`) well ahead of `R01`'s approaching feet (`~1.0–1.8 s`), release their hands cleanly, and step back slightly south so `R01`'s path and camera sightline stay 100% clear.\n- **Deliberate High-Knee Plank Step-Over (`r01_two_hand_bag_carry_and_stepover`)**: Reaching `timber_plank_obstacle` (`~2.4–4.3 s`), `R01_atlas_carrier` executes a balanced alternating **high-knee step-over**, lifting lead foot and trailing foot with clear vertical margin above the `~5.5 cm`-thick `timber_plank_obstacle` (zero sole/toe clipping against the plank, zero skating on the supporting stance foot!) while `heavy_tool_bag` responds with subtle carried inertia in `R01`'s closed two-hand grip.\n- **Concurrent Multi-Level Site Activity**: In the `Bay-South` foreground aisle (`Z = 0.000 m`), `P04_barrow_pusher` lifts the rear legs of `mortar_wheelbarrow` and begins pushing it steadily eastward (`p04_wheelbarrow_aisle_transit`) with a spinning front wheel; on `Bay-West`, `P05_ladder_climber` begins climbing `scaffold_access_ladder` rung-by-rung (`p05_west_ladder_ascent`); and up on `upper_receiving_deck` (`Z = 2.650 m`), `P01_upper_receiver` checks the outward-tilted `tipping_receiving_cradle` and steps safely back out of the flight corridor and cradle swing envelope.\n\n### Phase 2 (`Frames 121–252`, `5.0–10.5 s`) — Planted Coiled Heave, `g = 9.81 m/s²` Parabolic Bag Flight & Passive `~35°–45°` Cradle Tip-In\n- **Planted Coiled Wind-Up Beside the Receiving Edge**: Advancing past `timber_plank_obstacle` onto the east half of `lower_scaffold_deck` (`Z = 0.450 m`), `R01_atlas_carrier` plants both flat feet firmly **beside — not directly underneath — the west receiving edge of `upper_receiving_deck`** (planted soles locked at `Z = 0.450 m` without sliding), flexes knees, hips, and torso downward to swing `heavy_tool_bag` into a deep coiled underhand preload, and drives powerfully upward through legs, hips, and shoulders into an **underhand-to-overhead two-hand heave** (`parabolic_bag_heave_and_cradle_tip_catch`).\n- **True `g = 9.81 m/s²` Free-Flight Projectile Arc**: Both `r01_left_hand` and `r01_right_hand` separate cleanly from `heavy_tool_bag`'s handle (`~6.6–7.0 s`) while `R01_atlas_carrier` completes an overhead throw follow-through on planted feet. Throughout airborne free flight (`~0.85–1.05 s` / `~20–25 frames` free-flight duration from `Z_0 ≈ 1.80 m` through `Z_apex ≈ 3.3–3.6 m` down into `Z_catch ≈ 2.85 m`), `heavy_tool_bag` follows an exact gravity-consistent parabolic arc (`Z(t) = Z_0 + v_{z0} t - \\frac{1}{2}(9.81)t^2`, constant horizontal velocity, natural pitch rotation imparted at release, zero mid-air course corrections, and full swept-volume clearance outside all scaffold standards, rails, braces, and deck lips) rising above the `Z = 2.650 m` receiving notch and descending straight into the open hollow trough of `tipping_receiving_cradle`.\n- **Impact-Driven `~35°–45°` Inward Hopper Tip & Retention**: First load-bearing contact after release is strictly between `heavy_tool_bag` and the hollow interior trough of `tipping_receiving_cradle` (`~7.5–8.0 s` — never the deck, rail, or `P01`, and the cradle may **not** start tipping in anticipation prior to impact!). Loading the inward (`Bay-East`) side of the hinge axle, the bag's impact momentum and weight drive `tipping_receiving_cradle` smoothly inward **`~35°–45°`** until the hopper decelerates against its fixed upper-deck bolster hard stop (`~8.4–9.2 s`), guiding `heavy_tool_bag` down the tilted trough against the inward end wall so the bag settles securely inside without bouncing out. Meanwhile, `P01_upper_receiver` witnesses the catch hands-off from a safe stance on `upper_receiving_deck`, `P04_barrow_pusher` continues wheeling `mortar_wheelbarrow` eastward across mid-bay, and `P05_ladder_climber` ascends past mid-height on `scaffold_access_ladder`.\n\n### Phase 3 (`Frames 253–360`, `10.5–15.0 s`) — Mechanical Stop-Latch Lock, Guardrail-Braced Inspection, West Ladder Top-Out & Plank Retrieval\n- **Hands-On Mechanical Stop-Latch Engagement (`p01_cradle_stop_latch_lock`)**: Once `tipping_receiving_cradle` and `heavy_tool_bag` have settled against the bolster stop, `P01_upper_receiver` steps forward on `upper_receiving_deck` (`Z = 2.650 m`), reaches with `p01_hands` to physically **slide/engage `cradle_stop_latch`** (`~11.0–12.6 s`, closing `p01_hands <-> cradle_stop_latch` and locking `cradle_stop_latch <-> tipping_receiving_cradle` against outward rotation), and then shifts weight onto planted boots while **bracing one hand on the fixed `two_tier_scaffold_frame` upper guardrail/post** and leaning in to inspect `heavy_tool_bag` resting inside the locked red cradle (`~12.8–15.0 s`).\n- **West Upper Platform Top-Out & Lower-Deck Cleanup**: In background depth on `Bay-West`, `P05_ladder_climber` reaches the top rungs and grab hoops of `scaffold_access_ladder` (`>= 1.6 m` vertical climb achieved) and steps cleanly through the west gate onto the `Z = 2.650 m` `Bay-West` upper landing deck; down on `lower_scaffold_deck`, `R01_atlas_carrier` recovers from the throw stance with grounded foot steps/pivots clear of the east edge while `P02_plank_carpenter` and `P03_deck_mate` step back to `lower_scaffold_deck`, lift `timber_plank_obstacle` together, and carry it westward toward `lumber_storage_rack`; and in the foreground aisle, `P04_barrow_pusher` completes **`>= 4.0 m` total eastward travel** with `mortar_wheelbarrow` onto the `Bay-South-East` floor margin.\n\n### Phase 4 (`Frames 361–480`, `15.0–20.0 s`) — Side Rack Plank Stacking, Wheelbarrow Park & Six-Actor Two-Tier Completion\n- **Coordinated Multi-Tier Site Completion**:\n  - `P02_plank_carpenter` and `P03_deck_mate` lower `timber_plank_obstacle` neatly onto the upper bunk arms of `lumber_storage_rack` in the `Bay-South-West` floor margin (`~15.5–17.5 s`) and stand clear beside the rack through `Frame 480`.\n  - `P04_barrow_pusher` sets the rear support legs of `mortar_wheelbarrow` flush onto `workshop_floor_slab` (`Z = 0.000 m`, `~15.5–17.5 s`), releases the handles into a stable upright rest stance, and looks up toward the upper receiving bay.\n  - `P05_ladder_climber` stands grounded at `Z = 2.650 m` behind the `Bay-West` upper platform guardrail facing eastward across the scaffold.\n  - `R01_atlas_carrier` holds a balanced two-foot stance on `lower_scaffold_deck` (`Z = 0.450 m`), and `P01_upper_receiver` maintains the guardrail-braced inspection pose on `upper_receiving_deck` (`Z = 2.650 m`) beside the latch-locked `tipping_receiving_cradle` and retained `heavy_tool_bag` through `Frame 480`.\n\n---\n\n## 4. Four-Shot Multi-Scale Camera Choreography (`Bay-South` `180°` Hemisphere)\n\nPartition `Frames 1–480` contiguously across four moving camera shots bound 1-to-1 to `shots` in `submission/scene_manifest.json`:\n\n1. **Shot 1 (`Frames 1–120`, `0.0–5.0 s`, `shot_1_low_plank_stepover_dolly`) — Low Lateral Tracking Dolly (`>= 2.2 m` Travel)**:\n   - Track smoothly eastward (`>= 2.2 m` 3D camera travel) at low deck/aisle height (`~0.85–1.35 m`) in the `Bay-South-West` to `Bay-South` corridor looking north-northeast, clearly framing `P02`/`P03` laying down `timber_plank_obstacle`, `R01_atlas_carrier`'s high-knee step-over across `timber_plank_obstacle` with `heavy_tool_bag`, `P04_barrow_pusher` wheeling `mortar_wheelbarrow` in foreground parallax, and `P05_ladder_climber` starting up `scaffold_access_ladder` on screen-left.\n2. **Shot 2 (`Frames 121–252`, `5.0–10.5 s`, `shot_2_rising_parabolic_toss_crane`) — Rising Vertical-Diagonal Crane (`>= 2.4 m` Travel, `>= 1.6 m` Vertical Climb)**:\n   - Cut at `Frame 121` to a rising vertical-diagonal crane (`>= 2.4 m` total 3D camera travel including `>= 1.6 m` upward `+Z` elevation gain) in the `Bay-South` corridor: start low enough to frame `R01_atlas_carrier`'s planted stance, coiled underhand preload, and explosive two-hand release on `lower_scaffold_deck`, then crane smoothly upward and eastward in sync with `heavy_tool_bag`'s `g = 9.81 m/s²` parabolic flight to reveal clean lip clearance, first impact inside `tipping_receiving_cradle`, and the full `~35°–45°` inward tip onto the upper bolster stop with `P01_upper_receiver` standing safely clear (zero foreground scaffold post hiding release, impact, or stop seating).\n3. **Shot 3 (`Frames 253–360`, `10.5–15.0 s`, `shot_3_upper_latch_lock_dolly`) — Upper-Deck Oblique Medium Dolly (`>= 1.4 m` Travel)**:\n   - Cut at `Frame 253` to an elevated `Bay-South-East` oblique medium dolly (`>= 1.4 m` 3D camera travel at `~3.0–3.6 m` elevation) looking north-northwest across `upper_receiving_deck`, clearly framing `P01_upper_receiver` stepping forward to slide/engage `cradle_stop_latch` (`p01_hands <-> cradle_stop_latch`) and bracing one hand on the upper guardrail to inspect `heavy_tool_bag` inside the locked red cradle on screen-right, while revealing `P05_ladder_climber` topping out from `scaffold_access_ladder` onto the `Bay-West` upper platform in background depth on screen-left.\n4. **Shot 4 (`Frames 361–480`, `15.0–20.0 s`, `shot_4_wide_two_tier_pullback_crane`) — Wide Receding Two-Tier Architectural Crane Pullback (`>= 2.5 m` Travel)**:\n   - Cut at `Frame 361` to a wide centered `Bay-South` architectural crane pullback (`>= 2.5 m` 3D camera travel receding southward/upward), framing **all 6 actors** (`R01_atlas_carrier` on `lower_scaffold_deck`, `P01_upper_receiver` + locked `tipping_receiving_cradle` + `heavy_tool_bag` on `upper_receiving_deck`, `P02_plank_carpenter` & `P03_deck_mate` stacking `timber_plank_obstacle` onto `lumber_storage_rack`, `P04_barrow_pusher` parking `mortar_wheelbarrow` in the foreground aisle, and `P05_ladder_climber` atop the `Bay-West` upper platform) across all three vertical elevations through `Frame 480`.\n\n---\n\n## 5. Deliverables, Verification Checklist & Time Limit\n\n- Save the editable animated **Blender 4.5 LTS** scene to `submission/scene.blend`.\n- Render the full `16:9` H.264 video (`1920 × 1080`, `24 fps`, `Frames 1–480` inclusive, `20.0 s`, no audio) to `submission/output.mp4`.\n- Write the complete 21-entity, 4-shot, 6-event binding manifest to `submission/scene_manifest.json` following [SCENE_MANIFEST.md](SCENE_MANIFEST.md) and [PROTOCOL.md](PROTOCOL.md).\n- Before submitting (within the **4-hour / `14,400 s` time limit**), verify planted-foot grounding on `Z = 0.000 m`, `Z = 0.450 m`, and `Z = 2.650 m` with zero skating, clean vertical foot clearance over `timber_plank_obstacle`, exact `9.81 m/s²` free-flight bag trajectory, impact-triggered `~35°–45°` cradle tip-in without anticipation or bounce-out, closed `p01_hands <-> cradle_stop_latch` engagement, zero mesh interpenetration from multiple viewport angles, unobstructed sightlines across all four moving shots, and strict adherence to the untextured articulated multi-part flat-color white-model aesthetic of `inputs/baseline_scene/scene.blend`.\n",
+      "prompt_md_zh": "# 双层施工脚手架六角色物料接力扩编：横放跳板高抬腿跨越、过顶抛物线投袋入配重翻转接料摇篮、安全止动插销闭锁与攀升摇臂跟拍\n\n**任务 ID：** `4d_096_edit` · **赛道：** `4D_Track` · **任务类型：** `editing`（`mave_prebuilt_edit`）\n\n## 1. 扩编目标与预建关节体块分件纯色白模规范\n\n请使用 **Blender 4.5 LTS** 打开预建白模基线场景 [`inputs/baseline_scene/scene.blend`](inputs/baseline_scene/scene.blend)（对应预览视频 [`inputs/baseline.mp4`](inputs/baseline.mp4)，`6.0 秒`，`24 fps` 共 `144 帧`，`1920 × 1080`），将基线中尚未完成的 `6.0 秒` 双角色徒手接包准备片段，扩编重构为一段 **`20.0 秒`（`24 fps` 共 `480 帧`，`1920 × 1080`）的双层立体施工脚手架六角色机械与人工协同作业场景**，并通过**四个动态多景别相机分镜**完整呈现。\n\n- **严格延续基线关节体块代理几何与无贴图分件纯色风格**：建模与制作动画前请仔细检查 `inputs/baseline_scene/scene.blend` 与 `inputs/baseline.mp4`。所有新增施工人员（`P02_plank_carpenter`、`P03_deck_mate`、`P04_barrow_pusher`、`P05_ladder_climber`）以及机械与施工道具（`tipping_receiving_cradle`、`cradle_stop_latch`、`timber_plank_obstacle`、`mortar_wheelbarrow`）必须严格保持与基线一致的**关节体块代理几何**（圆润眼罩头块配独立纯色安全帽、上衣与高可视度反光背带/马甲分件纯色躯干块、独立纯色工装裤骨盆与两段式大小腿块、两段式上下臂块、矩形手掌块与平底工装靴块）以及**无贴图哑光分件纯色白模着色**（`Roughness ~ 0.8`）。**严禁**引入照片/位图 UV 贴图、程序化脏迹纹理、无关节胶囊/火柴人占位体或高精度五指写实雕刻人物。\n- **首帧无缝承接与厂房/脚手架结构锁定**：在 `Frames 1–480` 全程将预建工业厂房与双层脚手架建筑地标（`workshop_floor_slab`、`lower_scaffold_deck`、`upper_receiving_deck`、`two_tier_scaffold_frame`、`scaffold_access_ladder`、`lumber_storage_rack` 与 `industrial_hall_enclosure`）100% 刚性锁定在世界空间中，并让 `R01_atlas_carrier`、`heavy_tool_bag` 与 `P01_upper_receiver` 从 `inputs/baseline_scene/scene.blend` 的首帧位置、比例与分件纯色材质无缝起动。保持所有角色、显式手掌接触块（`r01_left_hand`、`r01_right_hand`、`p01_left_hand`、`p01_right_hand`）、机构部件、施工道具与建筑地标独立可编辑。\n\n---\n\n## 2. 固定世界空间厂房方向罗盘及基线与新增阵容\n\n### 2.1 固定四向世界空间方向罗盘（`+Z` 向上，`g = 9.81 m/s²`）\n\n- **`+Z` 竖直向上 / 三层水平作业标高**：\n  - **`Z = 0.000 m` 厂房地面层**：`workshop_floor_slab`（高密度细分的带厚度蓝色工业防滑垫与混凝土包边地坪板，承载脚手架底板、`lumber_storage_rack`、地面木工组 `P02`/`P03` 及前景手推车通道 `P04`）。\n  - **`Z = 0.450 m` 下层脚手架走道层**：`lower_scaffold_deck`（高密度细分的中央木跳板平台，正上方拥有完全敞开的无遮挡抛投净空）。\n  - **`Z = 2.650 m` 上层脚手架平台层**：东侧接料塔架顶部的 `upper_receiving_deck`（西侧护栏留有宽约 `1.0 m` 的敞开接料豁口）以及西侧攀爬塔架顶部同为 `Z = 2.650 m` 的上层登顶平台。\n- **`Bay-West`（`-X`，从 `Bay-South` 观察位于画面左侧）**：西侧脚手架通道塔架、`scaffold_access_ladder`（带 10 根醒目黄色横档与顶部扶手、自地面通往 `Z = 2.650 m` 西侧上层平台入口的钢梯）、西南地面边缘的 `lumber_storage_rack`（木料存放架），以及 `R01_atlas_carrier` 首帧所在的 `lower_scaffold_deck` 西侧起步行进端。\n- **`Bay-East`（`+X`，从 `Bay-South` 观察位于画面右侧）**：承载 `upper_receiving_deck`（`Z = 2.650 m`）的东侧双层接料塔架、朝西敞开的护栏接料豁口、`P01_upper_receiver`，以及新加装的 `tipping_receiving_cradle` 与 `cradle_stop_latch`。\n- **`Bay-North`（`+Y`）**：`industrial_hall_enclosure` 的北侧工业砖混墙面、带白色斜向抗风钢撑的多跨采光高窗、工字钢立柱及屋顶钢桁架。\n- **`Bay-South`（`-Y`）**：脚手架前方的敞开厂房地面通道（`P04_barrow_pusher` 在此沿前景通道向东推行 `mortar_wheelbarrow`）及相机拍摄半球。\n- **严格遵守 `Bay-South` `180°` 相机半球规则**：全部四个分镜相机均须位于作业轴线的 `Bay-South`（`-Y`）侧并总体朝北（`+Y`）取景，确保所有切镜前后始终保持 `Bay-West` 在画面左侧、`Bay-East` 在画面右侧。\n\n### 2.2 预建基线实体与新增鲜活施工班组及联动机构（`Frames 1–480` 全程协同）\n\n- **预建基线已有实体（`inputs/baseline_scene/scene.blend` 首帧已在场）**：\n  1. **`R01_atlas_carrier`**（`r01_atlas_carrier`、`r01_left_hand`、`r01_right_hand`；身高约 `1.58 m` 的关节体块人形机器人，采用灰白装甲胸背壳、深石板灰机械骨盆/内芯/头部防滚架/手掌/平底足、青色传感器眼罩带与安全黄肩环分件纯色）双手在胸前握持 **`heavy_tool_bag`**（黄色下包体、深炭灰上罩与黑色拱形提手），沿 `lower_scaffold_deck`（`Z = 0.450 m`）由 `Bay-West` 向 `Bay-East` 行进。*（在未编辑的 `6.0 秒` 基线中，`R01` 仅走过空旷下层甲板并停在 `P01` 下方，无跨板障碍、无抛投动作。）*\n  2. **`P01_upper_receiver`**（`p01_upper_receiver`、`p01_hands`；身高约 `1.76 m` 的关节体块工人，配白色安全帽、深炭灰短袖与荧光黄绿安全背带、灰绿工装裤与棕色工装靴）站在 `Z = 2.650 m` 的 `upper_receiving_deck` 上，面朝 `Bay-West` 守候在敞开护栏豁口后方。*（在未编辑基线中，`P01` 仅空手等待，未安装接料摇篮机构。）*\n  3. **工业厂房与双层脚手架地标**：`workshop_floor_slab`、`lower_scaffold_deck`、`upper_receiving_deck`、`two_tier_scaffold_frame`、`scaffold_access_ladder`、`lumber_storage_rack` 与 `industrial_hall_enclosure`。\n- **新增联动机械机构、施工道具与作业班组（首帧起以同粒度分件纯色白模在场）**：\n  1. **`tipping_receiving_cradle`** + **`cradle_stop_latch`**：用被动式红侧板中空翻转接料摇篮（`tipping_receiving_cradle`）替代人工徒手接包，将其安装在 `upper_receiving_deck`（`Z = 2.650 m`）西缘敞开接料豁口处的固定甲板支座上，具备清晰可见的横向（`Y` 轴向）水平转轴与固定硬限位垫木。\n     - 接包前，空载槽体依靠清晰可读的被动配重/待命限位结构稳定停留在**朝 `Bay-West` 向外上方倾斜张口**的待命姿态，槽底与侧壁相对于 `upper_receiving_deck` 留有真实旋转净空。\n     - 合理布置槽口与铰轴位置，使飞入的 `heavy_tool_bag` 落在横向铰轴**内侧（`Bay-East` 侧）**的中空槽底上，依靠包袋冲击动量与自重驱动摇篮槽体顺畅向内翻转 **`~35°–45°`**，直至落在固定支座的硬限位垫木上制动（不得靠穿入甲板制动），并通过倾斜槽底、红色侧挡板与内端挡墙将 `heavy_tool_bag` 稳妥留存于槽内不弹出。\n     - 在内侧限位支座旁加装分件纯色的机械止动插销 **`cradle_stop_latch`**（带清晰对齐标识色块的滑动插销杆或旋转锁舌），供 `P01_upper_receiver` 在摇篮翻转到位后手动推合闭锁。\n  2. **`P02_plank_carpenter`**（`p02_plank_carpenter`）与 **`P03_deck_mate`**（`p03_deck_mate`，身高约 `1.72–1.76 m` 的对比色安全帽与工装马甲关节体块工人）+ **`timber_plank_obstacle`**（约 `1.45–1.65 m × 0.24 m × 0.055 m` 的纯色实木施工跳板）：位于 `lower_scaffold_deck` 南侧紧邻的地面服务道（`Z = 0.000 m`），在阶段一早期协力将 `timber_plank_obstacle` 横向平铺到 `lower_scaffold_deck`（`Z = 0.450 m`）中西部供 `R01_atlas_carrier` 高抬腿跨过，并在阶段三至四将其取回码放至 `lumber_storage_rack` 上层托臂。\n  3. **`P04_barrow_pusher`**（`p04_barrow_pusher`，身高约 `1.75 m` 的异色安全帽与工装关节体块工人）+ **`mortar_wheelbarrow`**（分件纯色单轮施工砂浆手推车，含斜口料斗、双推把、双后支腿及**独立可自转的前轮体块**）：在阶段一至三沿 `workshop_floor_slab`（`Z = 0.000 m`）最前方的 `Bay-South` 地面通道（与 `P02`/`P03` 及 `lumber_storage_rack` 保持充足前后间距）向东平稳推行 **`>= 4.0 m`**（前轮随前进真实滚动），并在阶段四放下后支腿平稳驻车。\n  4. **`P05_ladder_climber`**（`p05_ladder_climber`，身高约 `1.73 m` 的异色安全帽与工装关节体块工人）：首帧自西侧 `scaffold_access_ladder` 底部地面（`Z = 0.000 m`）起步，在阶段一至三执行真实的**逐级手握横档、脚踏横档垂直向上攀爬（垂直爬升高度 `>= 1.6 m`，全程爬升至 `Z = 2.650 m`）**，最终穿过西侧顶部护栏门踏上 `Bay-West` 上层平台。\n\n---\n\n## 3. 四阶段动作编排与牛顿物理因果链（`Frames 1–480`，`24 fps` 共 `20.0 秒`）\n\n### 阶段一（`Frames 1–120`，`0.0–5.0 秒`）— 双木工横放跳板、`R01` 双手携包高抬膝跨板、前景推车起动与西梯起爬\n- **在 `R01` 前方横铺跳板（`carpenters_plank_laydown`）**：自首帧起，`R01_atlas_carrier` 双手（`r01_left_hand`、`r01_right_hand`）在胸前紧握 `heavy_tool_bag` 黑色提手，从 `lower_scaffold_deck`（`Z = 0.450 m`）西端向东迈步行进；与此同时，地面木工 `P02_plank_carpenter` 与 `P03_deck_mate` 协力抬持 `timber_plank_obstacle` 来到下层甲板前西侧边缘，在 `R01` 抵达前（约 `1.0–1.8 秒`）将跳板沿 `Y` 向横跨平贴放置在 `lower_scaffold_deck`（`Z = 0.450 m`）上，干净松手并向南退开半步，确保 `R01` 路线与相机视线 100% 无遮挡。\n- **高抬膝跨越跳板障碍（`r01_two_hand_bag_carry_and_stepover`）**：行至 `timber_plank_obstacle` 处（约 `2.4–4.3 秒`），`R01_atlas_carrier` 执行稳健的**前脚与后脚交替高抬膝跨越动作**——双足抬离高度显著高于厚约 `5.5 cm` 的 `timber_plank_obstacle` 顶面（足底/脚尖与跳板零穿模擦碰，支撑足严密锁死零滑步），同时双手紧握的 `heavy_tool_bag` 随跨步产生自然的惯性微摆。\n- **多层工地同步鲜活作业**：在 `Bay-South` 前景地面通道（`Z = 0.000 m`），`P04_barrow_pusher` 提起 `mortar_wheelbarrow` 双把开始向东匀速推行（`p04_wheelbarrow_aisle_transit`），前轮持续滚动；在 `Bay-West` 侧，`P05_ladder_climber` 手脚配合沿 `scaffold_access_ladder` 黄色横档逐级向上攀爬（`p05_west_ladder_ascent`）；在 `Z = 2.650 m` 的 `upper_receiving_deck` 上，`P01_upper_receiver` 确认向外张口待命的 `tipping_receiving_cradle` 后向东后退半步，安全避让飞行通道与摇篮翻转包络区。\n\n### 阶段二（`Frames 121–252`，`5.0–10.5 秒`）— 站定屈膝蓄力上抛、`g = 9.81 m/s²` 抛物线飞行与被动摇篮 `~35°–45°` 内翻接袋\n- **接料口旁双足锁死蓄力起抛**：跨过跳板走至 `lower_scaffold_deck`（`Z = 0.450 m`）东段后，`R01_atlas_carrier` 在 `upper_receiving_deck` 西侧接料口**外侧旁（而非正下方）**双足平贴站定（抛投全程双脚锁定 `Z = 0.450 m` 严禁滑移代偿），随后屈膝沉髋压肩将 `heavy_tool_bag` 下摆蓄势，再由腿、髋、肩协同发力向上爆发执行**双手下摆转过顶上抛**（`parabolic_bag_heave_and_cradle_tip_catch`）。\n- **符合 `g = 9.81 m/s²` 的自由抛物线轨迹**：`r01_left_hand` 与 `r01_right_hand` 在约 `6.6–7.0 秒` 干净脱离黑色提手，`R01_atlas_carrier` 在站定双足上完成双臂上扬随挥；脱手后的 `heavy_tool_bag` 在约 `0.85–1.05 秒`（约 `20–25 帧`，自 `Z_0 ≈ 1.80 m` 升至顶点 `Z_apex ≈ 3.3–3.6 m` 再落入 `Z_catch ≈ 2.85 m`）的自由飞行期内严格遵循无外力干预的牛顿自由抛体弧线（`Z(t) = Z_0 + v_{z0} t - \\frac{1}{2}(9.81)t^2`，水平速度恒定，保持脱手赋予的自然纵摇旋转，严禁空中变向拐弯，且包体与提手完整扫掠包络面完全避开所有脚手架立杆、横杆、斜撑与甲板边缘），越过 `Z = 2.650 m` 接料豁口上缘后精准落入 `tipping_receiving_cradle` 敞开的中空槽体内。\n- **撞击触发的 `~35°–45°` 被动内翻与稳固留存**：工具包脱手后的首次承重接触必须发生在 `tipping_receiving_cradle` 中空槽体内壁（约 `7.5–8.0 秒`——严禁先撞甲板、护栏或 `P01`，且摇篮在撞击发生前**绝不可提前预转**！）。包袋落在横向铰轴内侧（`Bay-East` 侧）驱动红色槽体顺畅向内翻转 **`~35°–45°`**，直至撞击固定支座上的硬限位垫木减速落座（约 `8.4–9.2 秒`），包袋沿倾斜槽底滑靠内端挡墙稳妥停留在槽内不弹出。此期间 `P01_upper_receiver` 在上层安全区全程旁观不触碰飞包或运动中的摇篮，`P04_barrow_pusher` 继续推车向东横穿中景前方，而 `P05_ladder_climber` 沿西梯攀升越过中段。\n\n### 阶段三（`Frames 253–360`，`10.5–15.0 秒`）— 手推安全止动插销闭锁、扶栏俯身验袋、西梯登顶与跳板回收\n- **手动推入机械止动插销闭锁（`p01_cradle_stop_latch_lock`）**：待 `tipping_receiving_cradle` 与槽内 `heavy_tool_bag` 在限位垫木上彻底停稳后，`P01_upper_receiver` 在 `upper_receiving_deck`（`Z = 2.650 m`）上迈步上前，伸出 `p01_hands` 真实接触并**推合/扣入 `cradle_stop_latch`**（约 `11.0–12.6 秒`，闭合 `p01_hands <-> cradle_stop_latch` 并使 `cradle_stop_latch <-> tipping_receiving_cradle` 机械卡死防止外翻），随后在站定工装靴上转移重心，**单手扶靠 `two_tier_scaffold_frame` 上层固定护栏/立柱**俯身检查锁紧红摇篮内的 `heavy_tool_bag`（约 `12.8–15.0 秒`）。\n- **西侧上层平台登顶与下层跳板回收**：在画面左侧远景纵深处，`P05_ladder_climber` 爬完 `scaffold_access_ladder` 顶部横档并握持顶部扶手（累计垂直爬升 `>= 1.6 m`），穿过西侧护栏门稳步踏上 `Z = 2.650 m` 的 `Bay-West` 上层平台；下层 `lower_scaffold_deck` 上，`R01_atlas_carrier` 收回随挥双臂并通过贴地迈步/转身退离东侧起抛点，`P02_plank_carpenter` 与 `P03_deck_mate` 重新上前协力从 `lower_scaffold_deck` 抬起 `timber_plank_obstacle` 向西搬往 `lumber_storage_rack`；前景地面通道中，`P04_barrow_pusher` 推着 `mortar_wheelbarrow` 完成累计 **`>= 4.0 m` 的向东行程**并减速停靠在 `Bay-South-East` 地面边缘。\n\n### 阶段四（`Frames 361–480`，`15.0–20.0 秒`）— 侧架码放跳板、手推车落腿驻车与双层六角色协同收束\n- **三层标高六角色有序收官**：\n  - `P02_plank_carpenter` 与 `P03_deck_mate` 在约 `15.5–17.5 秒` 将 `timber_plank_obstacle` 平整码放到西南地面 `lumber_storage_rack` 的上层托臂上，随后松手退立架旁保持至 `Frame 480`。\n  - `P04_barrow_pusher` 在约 `15.5–17.5 秒` 将 `mortar_wheelbarrow` 后支腿平贴落座在 `workshop_floor_slab`（`Z = 0.000 m`）上，松握把直立驻足并抬头望向上层接料口。\n  - `P05_ladder_climber` 双靴稳踏 `Z = 2.650 m` 西侧上层平台护栏内侧朝东瞭望。\n  - `R01_atlas_carrier` 在 `lower_scaffold_deck`（`Z = 0.450 m`）保持双足贴地平衡待命姿态，`P01_upper_receiver` 在 `upper_receiving_deck`（`Z = 2.650 m`）保持扶栏俯身验视姿态，插销锁死的 `tipping_receiving_cradle` 与槽内静止留存的 `heavy_tool_bag` 稳定保持至 `Frame 480`。\n\n---\n\n## 4. 四分镜多景别动态相机调度（严守 `Bay-South` `180°` 半球）\n\n请将 `Frames 1–480` 无缝划分为与 `submission/scene_manifest.json` 中 `shots` 一一对应的四个运动分镜：\n\n1. **分镜 1（`Frames 1–120`，`0.0–5.0 秒`，`shot_1_low_plank_stepover_dolly`）— 低机位横向跟移推轨（相机三维位移 `>= 2.2 m`）**：\n   - 在 `Bay-South-West` 至 `Bay-South` 走廊以低甲板/通道高度（约 `0.85–1.35 m`）平滑向东横移跟拍（三维位移 `>= 2.2 m`），朝北偏东清晰捕捉 `P02`/`P03` 横铺 `timber_plank_obstacle`、`R01_atlas_carrier` 携包高抬膝跨越跳板的腿足净空、前景 `P04_barrow_pusher` 推行 `mortar_wheelbarrow` 的视差层次，以及画面左缘 `P05_ladder_climber` 开始攀爬 `scaffold_access_ladder`。\n2. **分镜 2（`Frames 121–252`，`5.0–10.5 秒`，`shot_2_rising_parabolic_toss_crane`）— 斜向垂直攀升摇臂（总三维位移 `>= 2.4 m`，其中 `+Z` 垂直爬升 `>= 1.6 m`）**：\n   - 于 `Frame 121` 切入 `Bay-South` 走廊内的斜向攀升摇臂（总三维位移 `>= 2.4 m`，且 `+Z` 垂直抬升 `>= 1.6 m`）：起镜低机位完整纳入 `R01_atlas_carrier` 在下层甲板的双足站定、屈膝下摆蓄力与双手爆发脱手，随后随 `heavy_tool_bag` 的 `g = 9.81 m/s²` 抛物线同步向上向东平稳摇升，无遮挡呈现越口净空、落入 `tipping_receiving_cradle` 中空槽体的首次撞击、向内翻转 `~35°–45°` 落座硬限位垫木的全过程及退避在侧的 `P01_upper_receiver`（严禁前景立杆遮挡脱手、撞击或限位落座瞬间）。\n3. **分镜 3（`Frames 253–360`，`10.5–15.0 秒`，`shot_3_upper_latch_lock_dolly`）— 上层甲板斜向中景推轨（相机三维位移 `>= 1.4 m`）**：\n   - 于 `Frame 253` 切至 `Bay-South-East` 高位斜向中景推轨（高度约 `3.0–3.6 m`，三维位移 `>= 1.4 m`）朝北偏西取景：画面中右侧清晰呈现 `P01_upper_receiver` 上前用 `p01_hands` 推合 `cradle_stop_latch` 锁死摇篮并单手扶上层护栏俯身查看槽内 `heavy_tool_bag` 的关键接触细节，同时在画面左侧背景纵深处纳入 `P05_ladder_climber` 从 `scaffold_access_ladder` 登顶踏上 `Bay-West` 上层平台的身影。\n4. **分镜 4（`Frames 361–480`，`15.0–20.0 秒`，`shot_4_wide_two_tier_pullback_crane`）— 双层建筑全景后拉摇臂（相机三维位移 `>= 2.5 m`）**：\n   - 于 `Frame 361` 切至居中宽画幅 `Bay-South` 建筑全景后拉摇臂（向南上方平稳后拉抬升，三维位移 `>= 2.5 m`），将分布在三层标高上的**全部 6 名角色**（下层甲板 `R01_atlas_carrier`、东侧上层甲板 `P01_upper_receiver` 与锁紧的红摇篮及工具包、西南地面将 `timber_plank_obstacle` 码上 `lumber_storage_rack` 的 `P02`/`P03`、前景通道落腿驻车 `mortar_wheelbarrow` 的 `P04_barrow_pusher`，以及西侧上层平台护栏后的 `P05_ladder_climber`）完整同框保持至 `Frame 480`。\n\n---\n\n## 5. 交付物、自检清单与时间限制\n\n- 将可编辑的 **Blender 4.5 LTS** 动画场景保存至 `submission/scene.blend`。\n- 将完整 `16:9` H.264 视频（`1920 × 1080`、`24 fps`、含首尾 `Frames 1–480` 共 `20.0 秒`、无音频）渲染输出至 `submission/output.mp4`。\n- 严格遵循 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)（及 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)）与 [PROTOCOL.zh.md](PROTOCOL.zh.md) 写出包含全部 21 个实体、4 个分镜与 6 个事件窗口的 `submission/scene_manifest.json`。\n- 提交前（在 **4 小时 / `14,400 秒` 时间上限**内），请从多视口角度逐项核验：`Z = 0.000 m` / `0.450 m` / `2.650 m` 三层支撑足贴地零滑步、跨越 `timber_plank_obstacle` 的垂直足底净空、真实 `9.81 m/s²` 抛物线飞行、撞击后才触发且无弹出的 `~35°–45°` 摇篮内翻落座、闭合的 `p01_hands <-> cradle_stop_latch` 推锁接触、全角色与道具零体积穿模、四分镜全程无立杆遮挡，以及对 `inputs/baseline_scene/scene.blend` 无贴图分件纯色关节体块白模风格的严格一致性。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric/BVH contact probes, 11-entity living construction trajectory verification, static scaffold/hall world-lock checks, and 4-shot camera frustum auditing, save `submission/scene_manifest.json` adhering strictly to the fixed top-level schema and semantic keys below.\n\n## 1. Schema Template\n\nReplace every `\"<...>\"` string placeholder and `0` integer frame placeholder with the **exact Blender object/camera names** and **exact 1-based integer frame indices (`1..480`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_096_edit\",\n  \"entities\": {\n    \"r01_atlas_carrier\": {\n      \"object_names\": [\"<body_head_rollcage_limb_and_foot_meshes_of_R01_atlas_carrier_excluding_hands>\"]\n    },\n    \"r01_left_hand\": {\n      \"object_names\": [\"r01_left_hand\"]\n    },\n    \"r01_right_hand\": {\n      \"object_names\": [\"r01_right_hand\"]\n    },\n    \"heavy_tool_bag\": {\n      \"object_names\": [\"heavy_tool_bag\"]\n    },\n    \"p01_upper_receiver\": {\n      \"object_names\": [\"<body_hardhat_head_harness_limb_and_shoe_meshes_of_P01_upper_receiver_excluding_hands>\"]\n    },\n    \"p01_hands\": {\n      \"object_names\": [\"p01_left_hand\", \"p01_right_hand\"]\n    },\n    \"tipping_receiving_cradle\": {\n      \"object_names\": [\"<pivoting_red_sided_hollow_hopper_cradle_trough_meshes_excluding_fixed_deck_bolster>\"]\n    },\n    \"cradle_stop_latch\": {\n      \"object_names\": [\"<sliding_or_pivoting_mechanical_stop_latch_bar_mesh_locking_the_tipped_cradle>\"]\n    },\n    \"p02_plank_carpenter\": {\n      \"object_names\": [\"<articulated_body_hardhat_limb_hand_and_shoe_meshes_of_P02_plank_carpenter>\"]\n    },\n    \"p03_deck_mate\": {\n      \"object_names\": [\"<articulated_body_hardhat_limb_hand_and_shoe_meshes_of_P03_deck_mate>\"]\n    },\n    \"timber_plank_obstacle\": {\n      \"object_names\": [\"<solid_color_construction_timber_plank_mesh_laid_on_lower_deck_and_later_racked>\"]\n    },\n    \"p04_barrow_pusher\": {\n      \"object_names\": [\"<articulated_body_hardhat_limb_hand_and_shoe_meshes_of_P04_barrow_pusher>\"]\n    },\n    \"mortar_wheelbarrow\": {\n      \"object_names\": [\"<single_wheel_mortar_wheelbarrow_tub_frame_handles_legs_and_spinning_wheel_meshes>\"]\n    },\n    \"p05_ladder_climber\": {\n      \"object_names\": [\"<articulated_body_hardhat_limb_hand_and_shoe_meshes_of_P05_ladder_climber>\"]\n    },\n    \"workshop_floor_slab\": {\n      \"object_names\": [\"workshop_floor_slab\"]\n    },\n    \"lower_scaffold_deck\": {\n      \"object_names\": [\"lower_scaffold_deck\"]\n    },\n    \"upper_receiving_deck\": {\n      \"object_names\": [\"upper_receiving_deck\"]\n    },\n    \"two_tier_scaffold_frame\": {\n      \"object_names\": [\"two_tier_scaffold_frame\"]\n    },\n    \"scaffold_access_ladder\": {\n      \"object_names\": [\"scaffold_access_ladder\"]\n    },\n    \"lumber_storage_rack\": {\n      \"object_names\": [\"lumber_storage_rack\"]\n    },\n    \"industrial_hall_enclosure\": {\n      \"object_names\": [\"industrial_hall_enclosure\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_low_plank_stepover_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_1_low_lateral_tracking_dolly>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_rising_parabolic_toss_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_2_rising_vertical_diagonal_crane>\",\n      \"start_frame\": 121,\n      \"end_frame\": 252\n    },\n    \"shot_3_upper_latch_lock_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_3_upper_deck_oblique_medium_dolly>\",\n      \"start_frame\": 253,\n      \"end_frame\": 360\n    },\n    \"shot_4_wide_two_tier_pullback_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_4_wide_receding_two_tier_crane>\",\n      \"start_frame\": 361,\n      \"end_frame\": 480\n    }\n  },\n  \"events\": {\n    \"carpenters_plank_laydown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"r01_two_hand_bag_carry_and_stepover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"parabolic_bag_heave_and_cradle_tip_catch\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_cradle_stop_latch_lock\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p04_wheelbarrow_aisle_transit\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p05_west_ladder_ascent\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Field Rules\n\n1. **`entities`**:\n   - Every semantic key must resolve to one or more existing `MESH` objects (or a parent `ARMATURE` / `EMPTY` owning `MESH` children) inside `bpy.data.objects` of `submission/scene.blend`.\n   - Keep all 6 articulated actors (`r01_atlas_carrier`, `p01_upper_receiver`, `p02_plank_carpenter`, `p03_deck_mate`, `p04_barrow_pusher`, `p05_ladder_climber`), the explicit contact hand blocks (`r01_left_hand`, `r01_right_hand`, `p01_hands`), all 5 dynamic mechanical/construction props (`heavy_tool_bag`, `tipping_receiving_cradle`, `cradle_stop_latch`, `timber_plank_obstacle`, `mortar_wheelbarrow`), and all 7 pre-built industrial landmarks (`workshop_floor_slab`, `lower_scaffold_deck`, `upper_receiving_deck`, `two_tier_scaffold_frame`, `scaffold_access_ladder`, `lumber_storage_rack`, `industrial_hall_enclosure`) strictly decoupled (never bind two entity keys to the same merged mesh set).\n   - **Hand-Block Exclusion Rule**: Bind `r01_atlas_carrier` to `R01`'s chassis, head, roll-cage, limb, and foot meshes **excluding** `r01_left_hand` and `r01_right_hand` (which bind exclusively to `\"r01_left_hand\"` and `\"r01_right_hand\"`). Likewise bind `p01_upper_receiver` **excluding** `p01_left_hand` and `p01_right_hand` (which bind exclusively to `\"p01_hands\"`). This ensures hand-to-bag, hand-to-latch, and hand-to-guardrail contacts are audited cleanly without triggering body-to-prop interpenetration false positives.\n   - **Pivoting Hopper Binding Rule**: Bind `tipping_receiving_cradle` specifically to the **moving red-sided hollow hopper trough mesh assembly** that rotates `~35°–45°` around its crosswise `Y`-axis hinge axle (keep any stationary deck-mounted hinge brackets or hard-stop bolster blocks separate from `tipping_receiving_cradle` and `upper_receiving_deck` so the tipping hopper's 3D centroid displacement and non-penetration against `upper_receiving_deck` evaluate cleanly).\n   - **Flat Slab Preservation**: Keep `\"workshop_floor_slab\"` (`Z = 0.000 m`), `\"lower_scaffold_deck\"` (`Z = 0.450 m`), and `\"upper_receiving_deck\"` (`Z = 2.650 m`) bound strictly to their flat subdivided horizontal slabs from `inputs/baseline_scene/scene.blend`.\n2. **`shots`**:\n   - The four shot intervals (`1..120`, `121..252`, `253..360`, `361..480`) align 1-to-1 with Narrative Phases 1–4, partition `1..480` contiguously with zero skipped frames, and must match the active camera cuts rendered into `submission/output.mp4`.\n3. **`events`** (`1 <= start_frame <= contact_frame <= end_frame <= 480`):\n   - `carpenters_plank_laydown`: Early Phase-1 window where `P02_plank_carpenter` and `P03_deck_mate` carry `timber_plank_obstacle` with hands-on contact and set it flush onto `lower_scaffold_deck` (`Z = 0.450 m`) ahead of `R01_atlas_carrier` before stepping clear (`contact_frame` when `timber_plank_obstacle` seats flush onto `lower_scaffold_deck`).\n   - `r01_two_hand_bag_carry_and_stepover`: Phase-1-to-early-Phase-2 carry and plank-clearance window during which `R01_atlas_carrier` maintains closed two-hand grip (`r01_left_hand` and `r01_right_hand`) on `heavy_tool_bag`, steps cleanly over `timber_plank_obstacle` (`contact_frame` at peak mid-stride foot lift directly over `timber_plank_obstacle`), and coils beside the `Bay-East` upper receiving edge right up to release (`end_frame` just prior to hand release).\n   - `parabolic_bag_heave_and_cradle_tip_catch`: Phase-2 toss, free-flight, and passive cradle tip-in window (`start_frame` at clean two-hand release launching `heavy_tool_bag` onto its `g = 9.81 m/s²` parabolic arc, `contact_frame` at first load-bearing impact of `heavy_tool_bag` inside the open hollow trough of `tipping_receiving_cradle`, and `end_frame` when `tipping_receiving_cradle` seats inward `~35°–45°` against its upper-deck bolster hard stop with `heavy_tool_bag` retained inside).\n   - `p01_cradle_stop_latch_lock`: Phase-3 locking window after `tipping_receiving_cradle` settles on its bolster stop, during which `P01_upper_receiver` steps forward on `upper_receiving_deck` and engages `cradle_stop_latch` with `p01_hands` (`p01_hands <-> cradle_stop_latch` and `cradle_stop_latch <-> tipping_receiving_cradle`, `contact_frame` at full mechanical latch lock) before leaning in to inspect `heavy_tool_bag`.\n   - `p04_wheelbarrow_aisle_transit`: Phases 1–3 foreground transit window during which `P04_barrow_pusher` maintains two-hand grip on `mortar_wheelbarrow`'s handles while wheeling it `>= 4.0 m` eastward across `workshop_floor_slab` and lowering its rear legs (`contact_frame` near midpoint of active pushing).\n   - `p05_west_ladder_ascent`: Phases 1–3 vertical climb window during which `P05_ladder_climber` maintains hand-over-hand and foot-on-rung contact with `scaffold_access_ladder` while climbing `>= 1.6 m` vertically from `workshop_floor_slab` onto the `Z = 2.650 m` `Bay-West` upper platform (`contact_frame` near mid-ladder ascent).\n",
+      "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n为支持确定性三维几何/BVH 接触探针、11 个运动实体的鲜活施工轨迹核验、静态脚手架与厂房世界坐标锁定检测及四分镜相机视锥审计，请严格按照以下顶层结构与固定语义键保存 `submission/scene_manifest.json`。\n\n## 1. 结构模板\n\n请将下方所有 `\"<...>\"` 字符串占位符与 `0` 整数帧占位符替换为你保存在 `submission/scene.blend` 中的**真实 Blender 对象/相机名称**以及 **`1..480` 范围内的 1 起始整数帧号**：\n\n```json\n{\n  \"task_id\": \"4d_096_edit\",\n  \"entities\": {\n    \"r01_atlas_carrier\": {\n      \"object_names\": [\"<R01_atlas_carrier除左右手掌块以外的躯干_头部_防滚架_四肢与足部网格名称>\"]\n    },\n    \"r01_left_hand\": {\n      \"object_names\": [\"r01_left_hand\"]\n    },\n    \"r01_right_hand\": {\n      \"object_names\": [\"r01_right_hand\"]\n    },\n    \"heavy_tool_bag\": {\n      \"object_names\": [\"heavy_tool_bag\"]\n    },\n    \"p01_upper_receiver\": {\n      \"object_names\": [\"<P01_upper_receiver除左右手掌块以外的躯干_安全帽_头部_安全背带_四肢与工装靴网格名称>\"]\n    },\n    \"p01_hands\": {\n      \"object_names\": [\"p01_left_hand\", \"p01_right_hand\"]\n    },\n    \"tipping_receiving_cradle\": {\n      \"object_names\": [\"<绕横向铰轴翻转的红侧板中空接料摇篮槽体网格_不含甲板固定底座挡块>\"]\n    },\n    \"cradle_stop_latch\": {\n      \"object_names\": [\"<用于锁死翻转到位摇篮的滑动或旋转机械安全止动插销网格>\"]\n    },\n    \"p02_plank_carpenter\": {\n      \"object_names\": [\"<P02_plank_carpenter完整关节体块躯干_安全帽_四肢_手块与工装靴网格名称>\"]\n    },\n    \"p03_deck_mate\": {\n      \"object_names\": [\"<P03_deck_mate完整关节体块躯干_安全帽_四肢_手块与工装靴网格名称>\"]\n    },\n    \"timber_plank_obstacle\": {\n      \"object_names\": [\"<前期横放于下层甲板供R01跨过_后期搬上侧方木料架的实木跳板网格名称>\"]\n    },\n    \"p04_barrow_pusher\": {\n      \"object_names\": [\"<P04_barrow_pusher完整关节体块躯干_安全帽_四肢_手块与工装靴网格名称>\"]\n    },\n    \"mortar_wheelbarrow\": {\n      \"object_names\": [\"<单轮砂浆手推车料斗_车架_握把_支腿与自转前轮网格名称>\"]\n    },\n    \"p05_ladder_climber\": {\n      \"object_names\": [\"<P05_ladder_climber完整关节体块躯干_安全帽_四肢_手块与工装靴网格名称>\"]\n    },\n    \"workshop_floor_slab\": {\n      \"object_names\": [\"workshop_floor_slab\"]\n    },\n    \"lower_scaffold_deck\": {\n      \"object_names\": [\"lower_scaffold_deck\"]\n    },\n    \"upper_receiving_deck\": {\n      \"object_names\": [\"upper_receiving_deck\"]\n    },\n    \"two_tier_scaffold_frame\": {\n      \"object_names\": [\"two_tier_scaffold_frame\"]\n    },\n    \"scaffold_access_ladder\": {\n      \"object_names\": [\"scaffold_access_ladder\"]\n    },\n    \"lumber_storage_rack\": {\n      \"object_names\": [\"lumber_storage_rack\"]\n    },\n    \"industrial_hall_enclosure\": {\n      \"object_names\": [\"industrial_hall_enclosure\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_low_plank_stepover_dolly\": {\n      \"camera_object\": \"<分镜1_低机位横向跟移推轨相机名称>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_rising_parabolic_toss_crane\": {\n      \"camera_object\": \"<分镜2_斜向攀升摇臂跟踪抛物线与摇篮翻转相机名称>\",\n      \"start_frame\": 121,\n      \"end_frame\": 252\n    },\n    \"shot_3_upper_latch_lock_dolly\": {\n      \"camera_object\": \"<分镜3_上层甲板斜向中景推轨拍插销锁死与西梯登顶相机名称>\",\n      \"start_frame\": 253,\n      \"end_frame\": 360\n    },\n    \"shot_4_wide_two_tier_pullback_crane\": {\n      \"camera_object\": \"<分镜4_双层脚手架六角色全景后拉收束摇臂相机名称>\",\n      \"start_frame\": 361,\n      \"end_frame\": 480\n    }\n  },\n  \"events\": {\n    \"carpenters_plank_laydown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"r01_two_hand_bag_carry_and_stepover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"parabolic_bag_heave_and_cradle_tip_catch\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_cradle_stop_latch_lock\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p04_wheelbarrow_aisle_transit\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p05_west_ladder_ascent\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 字段绑定规则\n\n1. **`entities`（实体绑定）**：\n   - 每个语义键必须解析为 `submission/scene.blend` 的 `bpy.data.objects` 中真实存在的一个或多个 `MESH` 对象（或拥有 `MESH` 子级的父级 `ARMATURE` / `EMPTY`）。\n   - 全部 6 名关节体块角色（`r01_atlas_carrier`、`p01_upper_receiver`、`p02_plank_carpenter`、`p03_deck_mate`、`p04_barrow_pusher`、`p05_ladder_climber`）、显式手掌接触块（`r01_left_hand`、`r01_right_hand`、`p01_hands`）、5 件动态机械与施工道具（`heavy_tool_bag`、`tipping_receiving_cradle`、`cradle_stop_latch`、`timber_plank_obstacle`、`mortar_wheelbarrow`）以及 7 项预建工业地标（`workshop_floor_slab`、`lower_scaffold_deck`、`upper_receiving_deck`、`two_tier_scaffold_frame`、`scaffold_access_ladder`、`lumber_storage_rack`、`industrial_hall_enclosure`）必须严格独立解耦（禁止将两个实体键指向同一合并网格）。\n   - **手掌接触块排除规则**：`r01_atlas_carrier` 仅绑定 `R01` 的躯干、头部、防滚架、四肢与足部网格，**必须排除** `r01_left_hand` 与 `r01_right_hand`（二者分别独立绑定至 `\"r01_left_hand\"` 与 `\"r01_right_hand\"`）；同理，`p01_upper_receiver` **必须排除** `p01_left_hand` 与 `p01_right_hand`（二者统一绑定至 `\"p01_hands\"`），以确保手握工具包、手推止动插销及手扶护栏的接触探针精确无误，不会触发躯干与道具穿模误报。\n   - **翻转摇篮槽体绑定规则**：`tipping_receiving_cradle` 专门绑定**绕横向 `Y` 轴铰链旋转 `~35°–45°` 的红侧板中空接料槽体运动组件**（固定在甲板上的铰接支架或硬限位垫木应与其分离，以便准确测量摇篮翻转的三维质心位移及其与 `upper_receiving_deck` 的非穿模间隙）。\n   - **水平细分板面保持不变**：`\"workshop_floor_slab\"`（`Z = 0.000 m`）、`\"lower_scaffold_deck\"`（`Z = 0.450 m`）与 `\"upper_receiving_deck\"`（`Z = 2.650 m`）必须严格保留 `inputs/baseline_scene/scene.blend` 中的水平细分实体板面。\n2. **`shots`（四分镜绑定）**：\n   - 四个分镜区间（`1..120`、`121..252`、`253..360`、`361..480`）与叙事阶段一至四一一对应，无缝覆盖 `1..480` 帧且与 `submission/output.mp4` 渲染所用的相机切换严格一致。\n3. **`events`（关键因果事件帧窗口，`1 <= start_frame <= contact_frame <= end_frame <= 480`）**：\n   - `carpenters_plank_laydown`：阶段一早期 `P02_plank_carpenter` 与 `P03_deck_mate` 双手抬持 `timber_plank_obstacle` 并将其平铺放置到 `R01_atlas_carrier` 前方 `lower_scaffold_deck`（`Z = 0.450 m`）随后退开让路的窗口（`contact_frame` 为跳板平贴落座下层甲板时刻）。\n   - `r01_two_hand_bag_carry_and_stepover`：阶段一至阶段二起抛前 `R01_atlas_carrier` 双手紧握 `heavy_tool_bag`、高抬膝跨过 `timber_plank_obstacle` 并行至东侧接料口旁蓄势的窗口（`contact_frame` 为跨板步幅中足底越过 `timber_plank_obstacle` 正上方的最高净空帧，`end_frame` 为脱手前一刻）。\n   - `parabolic_bag_heave_and_cradle_tip_catch`：阶段二双臂上抛脱手、自由抛物线飞行及被动接料摇篮内翻落锁窗口（`start_frame` 为双手干净脱手使 `heavy_tool_bag` 进入 `g = 9.81 m/s²` 自由抛体飞行的起始帧，`contact_frame` 为工具包首次在 `tipping_receiving_cradle` 中空槽体内发生承重碰撞帧，`end_frame` 为摇篮向内翻转 `~35°–45°` 贴靠上层硬限位垫木停稳且工具包留存于槽内的完成帧）。\n   - `p01_cradle_stop_latch_lock`：阶段三摇篮停稳后 `P01_upper_receiver` 在 `upper_receiving_deck` 上前步、用 `p01_hands` 推合/扣入 `cradle_stop_latch`（实现 `p01_hands <-> cradle_stop_latch` 与 `cradle_stop_latch <-> tipping_receiving_cradle` 闭合机械锁定，`contact_frame` 为插销完全锁紧帧）并随后单手扶护栏俯身检查包袋的窗口。\n   - `p04_wheelbarrow_aisle_transit`：阶段一至三前景地面通道中 `P04_barrow_pusher` 双手握持 `mortar_wheelbarrow` 把手沿 `workshop_floor_slab` 向东推行 `>= 4.0 m` 并放下后支腿驻车的窗口（`contact_frame` 取活跃推行中段）。\n   - `p05_west_ladder_ascent`：阶段一至三 `P05_ladder_climber` 在西侧 `scaffold_access_ladder` 上手脚交替握踏横档、自地面向上攀爬 `>= 1.6 m` 登上 `Z = 2.650 m` 西侧上层平台的窗口（`contact_frame` 取攀爬中段）。\n",
+      "protocol_md_en": "# 4D Pre-Built White-Model Scene Editing & Submission Protocol\n\nAll relative paths refer to this task directory. Authorized input assets and their SHA-256 checksums are recorded in [CASE.json](CASE.json). Keep every file under `inputs/` strictly unmodified.\n\n## 1. Blender Environment & Reproducibility\n\nOpen, edit, animate, and save the pre-built baseline scene (`inputs/baseline_scene/scene.blend`) using **Blender 4.5 LTS**. The submitted `submission/scene.blend` project must reopen cleanly offline and render without missing external files, linked library paths, or network dependencies.\n\n## 2. Required Deliverables\n\nWrite all three required deliverables into `submission/`:\n\n- `submission/scene.blend`: Editable **Blender 4.5 LTS** scene expanded directly from `inputs/baseline_scene/scene.blend`, containing the full 6-actor two-tier construction scaffold workflow (`R01_atlas_carrier` + `P01`–`P05`), coupled mechanical tipping cradle and stop latch, construction props, 4-shot camera setup, and complete `480`-frame timeline (`Frames 1–480` at `24 fps`).\n- `submission/output.mp4`: Complete landscape `16:9` H.264 video rendered directly from `submission/scene.blend` at **`1920 × 1080`**, constant **`24 fps`**, **`480 frames` (`20.0 seconds`)**, without audio.\n- `submission/scene_manifest.json`: Machine-readable object, camera-shot, and event-window binding manifest adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Baseline Continuity, Granularity & Multi-Part Flat-Color Style Preservation\n\n- **Seamless Frame-1 Continuity & Architectural Preservation**: Start directly from `inputs/baseline_scene/scene.blend`. Keep 100% of the pre-built industrial hall and scaffold architecture (`workshop_floor_slab`, `lower_scaffold_deck`, `upper_receiving_deck`, `two_tier_scaffold_frame`, `scaffold_access_ladder`, `lumber_storage_rack`, and `industrial_hall_enclosure`) rigidly locked in world space across `Frames 1–480`, and preserve the Frame-1 identities, proportions, multi-part flat solid colors, and starting stances of `R01_atlas_carrier`, `heavy_tool_bag`, and `P01_upper_receiver`.\n- **Strict Articulated Block-Figure & Multi-Part Flat Solid-Color Matching**: Every newly constructed worker (`P02_plank_carpenter`, `P03_deck_mate`, `P04_barrow_pusher`, `P05_ladder_climber`) and mechanical/construction prop (`tipping_receiving_cradle`, `cradle_stop_latch`, `timber_plank_obstacle`, `mortar_wheelbarrow`) must strictly maintain the existing **articulated block-figure proxy geometry** (rounded visor-band head block with distinct solid-color safety hard-hat cap, segmented torso with distinct shirt/vest/harness blocks, distinct trouser pelvis and two-segment leg blocks, two-segment upper/lower arms, rectangular block hands, and flat work-boot blocks) and **untextured multi-part flat solid-color white-model shading** (`Roughness ~ 0.8`) established in `inputs/baseline_scene/scene.blend` and `inputs/baseline.mp4`. Do not introduce photographic/bitmap UV textures, procedural grunge maps, unsegmented stick/capsule placeholders, or high-poly five-finger sculpted characters.\n- **Editable Decoupled Hierarchy**: Keep every robot/worker assembly, required contact hand block (`r01_left_hand`, `r01_right_hand`, `p01_left_hand`, `p01_right_hand`), pivoting hopper cradle, mechanical stop latch, construction prop, and architectural landmark separately editable in `bpy.data.objects`; never bake the scene into a merged static mesh.\n\n## 4. Physical Plausibility, Newtonian Projectile & Tipping Mechanics, and Multi-Shot Continuity\n\n- **Grounded Footwork & Zero Interpenetration**: Planted robot feet and worker boots must rest flush on `workshop_floor_slab` (`Z = 0.000 m`), `lower_scaffold_deck` (`Z = 0.450 m`), and `upper_receiving_deck` (`Z = 2.650 m`) without sinking or hovering. Loaded stance feet must lock cleanly without horizontal skating during walking, stepping over `timber_plank_obstacle`, coiling/throwing, pushing `mortar_wheelbarrow`, and engaging `cradle_stop_latch`. All actors, props, cradle walls, and scaffold tubes must remain free of volumetric mesh interpenetration.\n- **True Newtonian Parabolic Arc & Passive Mechanical Tipping**: `R01_atlas_carrier` must release `heavy_tool_bag` cleanly from a planted stance beside (not under) the `Bay-East` upper receiving edge so `heavy_tool_bag` follows an authentic `g = 9.81 m/s²` free-flight parabolic trajectory clear of all scaffold pipes and lips, landing directly inside the open hollow trough of `tipping_receiving_cradle`. Only upon bag impact may the passive counterbalanced cradle tip inward `~35°–45°` onto its fixed upper-deck bolster hard stop while retaining `heavy_tool_bag` inside without bouncing out, followed by `P01_upper_receiver` stepping forward to slide/lock `cradle_stop_latch` (`p01_hands <-> cradle_stop_latch`).\n- **One Continuous World-Space Construction Workflow**: All four moving camera shots (`Frames 1–120`, `121–252`, `253–360`, `361–480`) must observe one unbroken 4D world-space workflow from the `Bay-South` `180°` hemisphere without pose teleports, left/right axis flips, or scaffold-post wipe occlusions over key contacts.\n- **Time Limit**: Complete editing, animation, rendering, and verification within a maximum of **4 hours (`240 minutes`; `14,400 seconds`)**. Early submission is permitted once all deliverables and checks are complete.\n",
+      "protocol_md_zh": "# 4D 预建白模场景扩编与提交协议\n\n所有相对路径均以本任务目录为基准。授权输入资产及其 SHA-256 校验值记录于 [CASE.json](CASE.json) 中，请保持 `inputs/` 目录下所有文件严格原样不变。\n\n## 1. Blender 环境与离线可复现性\n\n请使用 **Blender 4.5 LTS** 打开、编辑、制作动画并保存预建白模基线场景（`inputs/baseline_scene/scene.blend`）。提交的 `submission/scene.blend` 工程必须在离线环境下无报错重新打开并直接渲染，不得包含缺失外部贴图、外部链接库路径或网络依赖。\n\n## 2. 必需提交物\n\n请将以下三项交付物完整写入 `submission/` 目录：\n\n- `submission/scene.blend`：直接基于 `inputs/baseline_scene/scene.blend` 扩编的可编辑 **Blender 4.5 LTS** 场景，完整包含双层施工脚手架六角色协同作业（`R01_atlas_carrier` + `P01`–`P05`）、被动翻转接料摇篮与机械止动插销、施工道具、四分镜动态相机及完整 `480` 帧时间轴（`24 fps` 下 `Frames 1–480`）。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 渲染生成的横屏 `16:9` H.264 视频，分辨率 **`1920 × 1080`**、恒定帧率 **`24 fps`**、共 **`480 帧`（`20.0 秒`）**，无音频轨。\n- `submission/scene_manifest.json`：严格遵循 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)（及英文规范 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)）的机器可读实体、分镜与事件帧窗口绑定清单。\n\n## 3. 基线连续性、关节体块粒度与分件纯色白模风格保持\n\n- **首帧无缝承接与厂房/脚手架结构保持**：直接从 `inputs/baseline_scene/scene.blend` 开始编辑。在 `Frames 1–480` 全程将预建工业厂房与双层脚手架建筑结构（`workshop_floor_slab`、`lower_scaffold_deck`、`upper_receiving_deck`、`two_tier_scaffold_frame`、`scaffold_access_ladder`、`lumber_storage_rack` 与 `industrial_hall_enclosure`）刚性锁定在世界坐标系中，并无缝保留 `R01_atlas_carrier`、`heavy_tool_bag` 与 `P01_upper_receiver` 在首帧的身份、体块比例、分件纯色材质与起始站位。\n- **严格匹配关节体块白模与无贴图分件纯色规范**：所有新增施工工人（`P02_plank_carpenter`、`P03_deck_mate`、`P04_barrow_pusher`、`P05_ladder_climber`）以及机械/施工道具（`tipping_receiving_cradle`、`cradle_stop_latch`、`timber_plank_obstacle`、`mortar_wheelbarrow`）必须严格延续 `inputs/baseline_scene/scene.blend` 与 `inputs/baseline.mp4` 所确立的**关节体块代理几何**（圆润眼罩头块配独立纯色安全帽、上衣与反光背带分件纯色躯干块、独立纯色工装裤骨盆与两段式大小腿块、两段式上下臂块、矩形手掌块与平底工装靴块）以及**无贴图哑光分件纯色白模着色**（`Roughness ~ 0.8`）。严禁引入照片/位图 UV 贴图、程序化脏迹纹理、无关节胶囊/火柴人占位体或高精度五指雕刻写实人物。\n- **独立可编辑层级结构**：每个机器人/工人组件、必需的手掌接触块（`r01_left_hand`、`r01_right_hand`、`p01_left_hand`、`p01_right_hand`）、翻转接料槽体、止动插销、施工道具与建筑地标必须在 `bpy.data.objects` 中保持独立可编辑，禁止合并烘焙为单一静态网格。\n\n## 4. 物理合理性、牛顿抛体与翻转机构因果律及多镜连续性\n\n- **足底贴地防滑与零体积穿模**：支撑状态下的机器人足底与工人工装靴必须严密贴合在 `workshop_floor_slab`（`Z = 0.000 m`）、`lower_scaffold_deck`（`Z = 0.450 m`）和 `upper_receiving_deck`（`Z = 2.650 m`）板面上，无下陷或悬空；行走、高抬腿跨过 `timber_plank_obstacle`、屈膝蓄力上抛、推行 `mortar_wheelbarrow` 及推锁 `cradle_stop_latch` 时支撑脚必须锁定无水平滑步；所有角色、道具、摇篮侧壁与脚手架钢管之间全程零体积穿模。\n- **真实牛顿抛物线飞行与被动重力翻转机构**：`R01_atlas_carrier` 必须站在东侧上层接料口外侧旁（而非正下方）稳固发力并干净脱手，使 `heavy_tool_bag` 沿符合 `g = 9.81 m/s²` 重力加速度的真实自由抛物线越过开口边缘（不蹭管、不穿板），直接落入 `tipping_receiving_cradle` 的中空槽体内；摇篮在被工具包撞击承重前严禁提前预转，仅在受包袋冲击与重力矩驱动后向内翻转 `~35°–45°` 落座于上层硬限位垫木，且将 `heavy_tool_bag` 稳妥留存于槽内不弹出；随后 `P01_upper_receiver` 上前用手推入 `cradle_stop_latch`（`p01_hands <-> cradle_stop_latch`）完成机械闭锁。\n- **同一世界时空连续施工演化**：全部四个动态相机分镜（`Frames 1–120`、`121–252`、`253–360`、`361–480`）必须始终位于 `Bay-South`（南侧）`180°` 半球内连续记录同一四维世界空间作业，严禁切镜瞬移、左右翻轴或前景立柱遮挡关键接触动作。\n- **时间限制**：请在最长 **4 小时（`240 分钟`；`14,400 秒`）** 内完成扩编建模、动画、渲染与自检；所有交付物与校验项完成后可提前提交。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_096_edit\",\n  \"original_task_id\": \"4d_206_edit\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"editing\",\n  \"subtype\": \"mave_prebuilt_edit\",\n  \"modality\": \"blender_scene\",\n  \"title\": \"Pre-Built Articulated Multi-Part Flat-Color White-Model Two-Tier Construction Scaffold 6-Actor Material Relay Edit: Plank Step-Over, Overhead Parabolic Bag Toss into Counterweighted Tipping Cradle, Safety Latch Lock, and Crane Rise\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"blend_entrypoint\": \"inputs/baseline_scene/scene.blend\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/baseline_scene/scene.blend\",\n      \"role\": \"editable_baseline_scene\",\n      \"bytes\": 594495,\n      \"sha256\": \"924cbe0dbfdae0ed0110ee4e6061631c7ecba1f32ea4be39e8dec442c6ce6691\"\n    },\n    {\n      \"path\": \"inputs/baseline.mp4\",\n      \"role\": \"baseline_preview\",\n      \"bytes\": 3512621,\n      \"sha256\": \"cf8039ddbfd77035838d571ed9c3561a05c67cd2261bdd00b37376b966753a12\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1920,\n      1080\n    ],\n    \"fps\": 24,\n    \"frames\": 480,\n    \"duration_seconds\": 20.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.4,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"industrial_construction_scaffold_hall\",\n    \"spatial_complexity\": \"three_tier_360_industrial_hall\",\n    \"capabilities\": [\n      \"prebuilt_white_model_4d_editing\",\n      \"six_actor_multi_tier_construction_relay\",\n      \"high_knee_plank_obstacle_step_over\",\n      \"newtonian_parabolic_projectile_heave\",\n      \"counterweighted_passive_tipping_hopper_and_latch_lock\",\n      \"foreground_wheelbarrow_and_vertical_ladder_climb\",\n      \"rising_crane_4shot_cinematography\",\n      \"persistent_world_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 2,\n      \"edit_or_interaction_count\": 9,\n      \"shot_count\": 4,\n      \"duration_seconds\": 20.0,\n      \"frames\": 480,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 98\n}",
+      "eval_spec": {
+        "task_id": "4d_096_edit",
+        "track": "4D_Track",
+        "category": "editing",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 12.0,
+          "D2": 14.0,
+          "D3": 24.0,
+          "D4": 24.0,
+          "D5": 14.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_articulated_multipart_flat_color_blockout_and_21_entity_completeness",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_21_entities_decoupled",
+                "title": "All 21 required entities (R01 + P01-P05 six articulated figures, explicit contact hand blocks, pivoting tipping_receiving_cradle, cradle_stop_latch, heavy_tool_bag, timber_plank_obstacle, mortar_wheelbarrow, and seven industrial hall/scaffold landmarks) present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "r01_atlas_carrier",
+                    "r01_left_hand",
+                    "r01_right_hand",
+                    "heavy_tool_bag",
+                    "p01_upper_receiver",
+                    "p01_hands",
+                    "tipping_receiving_cradle",
+                    "cradle_stop_latch",
+                    "p02_plank_carpenter",
+                    "p03_deck_mate",
+                    "timber_plank_obstacle",
+                    "p04_barrow_pusher",
+                    "mortar_wheelbarrow",
+                    "p05_ladder_climber",
+                    "workshop_floor_slab",
+                    "lower_scaffold_deck",
+                    "upper_receiving_deck",
+                    "two_tier_scaffold_frame",
+                    "scaffold_access_ladder",
+                    "lumber_storage_rack",
+                    "industrial_hall_enclosure"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.72,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_baseline_multipart_flat_color_granularity_vlm",
+                "title": "Opening Frames 1-144 baseline style match: all four newly added workers (P02-P05), hollow red-sided tipping_receiving_cradle, cradle_stop_latch, timber_plank_obstacle, and mortar_wheelbarrow match the articulated block-figure proxy geometry and untextured multi-part flat solid-color white-model style of inputs/baseline.mp4 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    144
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 8,
+                  "ref_video": "inputs/baseline.mp4",
+                  "question": "Evaluate on 0-4 ONLY 3D geometric completeness and visual style consistency with the pre-built baseline video inputs/baseline.mp4 across Frames 1-144: (1) do R01_atlas_carrier (off-white armor, dark-slate mechanical core/roll-cage/hands/feet, cyan visor, yellow shoulder collars), heavy_tool_bag (yellow lower body, dark charcoal hood, black handle strap), and P01_upper_receiver (white hard-hat, charcoal shirt with lime safety harness straps, olive-slate trousers, brown boots) preserve their exact baseline articulated block-figure proportions and untextured multi-part flat solid colors; (2) do all 4 newly added site workers (P02_plank_carpenter, P03_deck_mate, P04_barrow_pusher, P05_ladder_climber) match the exact articulated block-figure anatomy (rounded visor-band head with distinct solid-color safety hard-hat cap, multi-part shirt/vest torso blocks, separate trouser pelvis and two-segment leg prisms, two-segment arms, rectangular block hands, flat boot blocks) and untextured matte multi-part flat colors; (3) are tipping_receiving_cradle (hollow red-sided pivoting trough on a horizontal axle support), cradle_stop_latch, timber_plank_obstacle, and single-wheel mortar_wheelbarrow (tub, twin handles, rear legs, front wheel) cleanly constructed in matching untextured multi-part flat colors; and (4) is 100% of the two-tier scaffold and 360-degree industrial hall enclosure intact with zero empty void?",
+                  "pass_criteria": "100% of figures (R01 + P01-P05), mechanisms, and construction props match the untextured matte multi-part flat solid-color articulated block-figure aesthetic of inputs/baseline.mp4 (zero projected photographic/bitmap UV textures, zero five-finger sculpted humans, zero unsegmented capsule/stick placeholders); R01, heavy_tool_bag, and P01 preserve their baseline proportions and multi-part colors; tipping_receiving_cradle has a true hollow open trough with red sidewalls and crosswise hinge mount; cradle_stop_latch, timber_plank_obstacle, and single-wheel mortar_wheelbarrow are recognizable 3D multi-part blockout props; and the 360-degree industrial hall and scaffold remain intact with zero void.",
+                  "deduction_focus": "Audit D1 3D geometry and baseline white-model style consistency ONLY (do NOT penalize rectangular block hands for lacking 5 fingers, and do NOT deduct for animation timing or camera cuts): deduct if newly added workers are unsegmented capsules/sticks or photorealistic textured humans inconsistent with inputs/baseline.mp4; if bitmap/woodgrain/grunge image textures are applied; if tipping_receiving_cradle is a solid flat slab lacking a hollow trough and sidewalls; if any of P02-P05, cradle_stop_latch, timber_plank_obstacle, or mortar_wheelbarrow are missing; or if baseline hall/scaffold architecture is deleted exposing empty void.",
+                  "anchors": {
+                    "4": "Studio-grade baseline style match & 6-actor completeness (1.00): R01, P01-P05, hollow red-sided tipping_receiving_cradle + cradle_stop_latch, timber_plank_obstacle, and single-wheel mortar_wheelbarrow seamlessly match the untextured multi-part flat solid-color articulated block-figure tier of inputs/baseline.mp4 inside the complete 360-degree industrial hall.",
+                    "3": "Strong baseline consistency with 1-2 minor prop simplifications (0.75): All 6 figures and all mechanical/construction props match the articulated multi-part flat-color blockout tier of inputs/baseline.mp4 cleanly, with minor simplification on latch witness marks or barrow leg braces.",
+                    "2": "Noticeable style drift or geometric omission (0.50): Added workers use coarser unsegmented limbs or mismatched textured/monochrome materials compared to P01 in inputs/baseline.mp4, or 1-2 props/mechanisms lack clear 3D functional structure.",
+                    "1": "Severe style violation or missing cast (0.25): Multiple workers or core props (tipping cradle, plank, wheelbarrow) missing, photorealistic textured assets mixed into the untextured blockout, or broken hall enclosure.",
+                    "0": "Failed or unedited (0.00): Submission fails to add the multi-worker cast and receiving cradle mechanism or corrupts the baseline scene."
+                  }
+                }
+              },
+              {
+                "id": "CP_D1_shots2_4_upper_cradle_latch_and_six_actor_style_vlm",
+                "title": "Frames 145-480 close-up & wide 3D structural integrity: hollow open trough, red sidewalls, crosswise hinge & bolster stop of tipping_receiving_cradle, cradle_stop_latch, all six articulated block-figures (R01, P01-P05), mortar_wheelbarrow, racked timber_plank_obstacle, and 360-deg industrial_hall_enclosure maintain clean untextured multi-part flat solid-color geometry (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    145,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 8,
+                  "question": "Evaluate on 0-4 ONLY 3D structural geometry and untextured multi-part flat solid-color white-model fidelity across Frames 145-480 (covering Shot 2 upper crane rise, Shot 3 upper-deck close/medium view, and Shot 4 wide two-tier pullback): (1) when viewed closely on upper_receiving_deck, does tipping_receiving_cradle exhibit a genuine 3D hollow open trough with distinct red sidewalls, inward retaining end wall, crosswise horizontal hinge axle, and fixed upper-deck bolster hard stop (rather than a flat solid plate); (2) is cradle_stop_latch a readable, decoupled 3D mechanical locking bar/dog with distinct flat solid color; (3) do all 6 articulated block-figures (R01_atlas_carrier and workers P01-P05 with distinct hard-hat caps, shirt/vest torso blocks, trouser legs, rectangular hands, and boots), single-wheel mortar_wheelbarrow, and timber_plank_obstacle on lumber_storage_rack maintain clean untextured matte multi-part flat solid colors without shader pop-in or UV texture artifacts; and (4) do the wide crane and oblique views remain 100% enclosed by industrial_hall_enclosure with zero empty background void?",
+                  "pass_criteria": "Across Frames 145-480, close/medium upper-deck and wide views confirm a true 3D hollow open-mouthed tipping_receiving_cradle (red sidewalls, inward retaining wall, visible horizontal axle mount, fixed bolster stop), a distinct 3D cradle_stop_latch, all 6 articulated multi-part flat-color figures (R01 + P01-P05), heavy_tool_bag, mortar_wheelbarrow, timber_plank_obstacle, lumber_storage_rack, and 100% intact 360-degree industrial_hall_enclosure with zero textures and zero void.",
+                  "deduction_focus": "Audit D1 3D geometry and untextured multi-part flat-color style across Frames 145-480 ONLY (do NOT deduct for motion timing or camera pacing): deduct strictly if Shot 2/3 upper-deck views reveal tipping_receiving_cradle is a flat non-hollow slab lacking sidewalls/hinge/bolster stop; if cradle_stop_latch is missing or invisible; if any actor or prop swaps to textured/high-poly meshes or disappears during Shots 2-4; or if elevated/wide crane views expose empty background sky/void outside industrial_hall_enclosure.",
+                  "anchors": {
+                    "4": "Complete multi-tier 3D mechanism & 6-actor flat-color geometry (1.00): Upper-deck close views confirm a crisp hollow red-sided tipping_receiving_cradle with crosswise axle, bolster stop, and 3D cradle_stop_latch, while wide views show all 6 articulated multi-part flat-color actors, props, and 360-degree hall enclosure intact with zero void.",
+                    "3": "Clean 3D mechanism and cast geometry with 1 minor detail simplification (0.75): Hollow red-sided hopper, bolster stop, cradle_stop_latch, all 6 multi-part flat-color figures, and 360-degree hall hold cleanly across Shots 2-4, with minor geometric simplification on counterweight brackets or barrow leg struts.",
+                    "2": "Partial mechanism simplification or style inconsistency (0.50): Cradle trough is overly shallow/crude, cradle_stop_latch lacks clear 3D form, or 1-2 characters/props drift in material shading across later shots.",
+                    "1": "Major geometric defect or exposed void (0.25): Cradle is a flat non-hollow block, latch or crew members disappear in Shots 2-4, textured imports appear, or elevated crane angles expose empty void.",
+                    "0": "Corrupted or missing upper bay / cast (0.00): Upper cradle mechanism, latch, or multi-actor scene breaks down across Frames 145-480."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_baseline_continuity_world_lock_and_compass_staging",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_industrial_scaffold_architecture_world_lock_code",
+                "title": "All seven pre-built industrial hall and scaffold landmarks (workshop_floor_slab, lower_scaffold_deck, upper_receiving_deck, two_tier_scaffold_frame, scaffold_access_ladder, lumber_storage_rack, industrial_hall_enclosure) remain rigidly locked in world space across Frames 1-480",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "workshop_floor_slab",
+                    "lower_scaffold_deck",
+                    "upper_receiving_deck",
+                    "two_tier_scaffold_frame",
+                    "scaffold_access_ladder",
+                    "lumber_storage_rack",
+                    "industrial_hall_enclosure"
+                  ],
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 12
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D2_frame1_baseline_continuity_and_compass_staging_vlm",
+                "title": "Frames 1-144 baseline alignment: seamless Frame-1 continuity with inputs/baseline.mp4 for R01/bag/P01 and accurate fixed world-compass staging of tipping_receiving_cradle, P02/P03 + plank, P04 + wheelbarrow, and P05 on west ladder (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    144
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 8,
+                  "ref_video": "inputs/baseline.mp4",
+                  "question": "Evaluate on 0-4 ONLY baseline spatial continuity against inputs/baseline.mp4 and fixed world-compass staging across Frames 1-144: (1) do R01_atlas_carrier carrying heavy_tool_bag on the Bay-West side of lower_scaffold_deck (Z=0.45 m, screen-left) and P01_upper_receiver on the Bay-East upper_receiving_deck (Z=2.65 m, screen-right) preserve their exact Frame-1 starting identities, deck levels, and spatial relationship from inputs/baseline.mp4; (2) is the passive red-sided tipping_receiving_cradle (with cradle_stop_latch) mounted right in the open west-facing receiving notch of Bay-East upper_receiving_deck in its outward-tilted open ready pose; and (3) are P02_plank_carpenter & P03_deck_mate with timber_plank_obstacle (at the front-west margin of lower_scaffold_deck placing the plank crosswise ahead of R01), P04_barrow_pusher with mortar_wheelbarrow (in the ground-level Bay-South foreground aisle pushing eastward from Bay-West toward Bay-East), and P05_ladder_climber (on the Bay-West scaffold_access_ladder climbing upward) staged in their assigned world-compass zones?",
+                  "pass_criteria": "R01 + heavy_tool_bag start on Bay-West of lower_scaffold_deck heading eastward and P01 starts on Bay-East upper_receiving_deck seamlessly continuing Frame 1 of inputs/baseline.mp4; tipping_receiving_cradle + cradle_stop_latch are mounted at the Z=2.65 m Bay-East west-edge receiving notch tilted outward ready to receive; P02 and P03 lay timber_plank_obstacle crosswise onto lower_scaffold_deck ahead of R01; P04 wheels mortar_wheelbarrow eastward along the foreground Bay-South floor aisle; and P05 climbs the Bay-West scaffold_access_ladder.",
+                  "deduction_focus": "Audit D2 spatial layout, baseline Frame-1 fidelity, and fixed world-compass assignment ONLY: deduct strictly if R01 or P01 swap sides, deck levels, or colors relative to inputs/baseline.mp4; if tipping_receiving_cradle is mounted in the wrong bay or starts already tipped closed before bag impact; if P04 pushes mortar_wheelbarrow in the wrong direction or collides with the scaffold/lumber rack instead of the Bay-South foreground aisle; or if P05 climbs in thin air away from Bay-West scaffold_access_ladder.",
+                  "anchors": {
+                    "4": "Exact baseline continuity & 5-lane world-compass staging (1.00): Frame-1 states of R01, heavy_tool_bag, P01, and scaffold/hall match inputs/baseline.mp4 seamlessly, tipping_receiving_cradle + latch sit poised in the Bay-East upper receiving notch, and P02/P03 + plank, P04 + wheelbarrow, and P05 on west ladder occupy their exact assigned compass zones.",
+                    "3": "Accurate staging with 1 minor peripheral spacing offset (0.75): Baseline continuity and all 6 actor / prop compass stations match cleanly, with minor initial offset on P04's foreground lane start or P02/P03's step-back margin.",
+                    "2": "Partial compass or zone error (0.50): Multi-worker cast exists, but 1-2 stations (e.g., wheelbarrow direction/lane or plank laydown position) deviate from the assigned world-compass zones.",
+                    "1": "Major spatial breakdown (0.25): R01/P01 contradict baseline starting positions, cradle misplaced away from the upper receiving notch, or multiple workers positioned in colliding/wrong bays.",
+                    "0": "Unedited baseline or wrong scene (0.00): Leaves the unedited 6-second two-actor walk unchanged or discards the baseline scaffold scene."
+                  }
+                }
+              },
+              {
+                "id": "CP_D2_shots2_4_persistent_world_state_and_compass_stations_vlm",
+                "title": "Frames 145-480 persistent world-state & multi-tier compass destinations: preserved industrial hall/scaffold geography and accurate destination alignment of all 6 actors and 5 dynamic props across Bay-East upper deck (P01, tipping_receiving_cradle, cradle_stop_latch, heavy_tool_bag), lower deck (R01), Bay-West upper platform (P05), Bay-South-West lumber_storage_rack (P02/P03 + timber_plank_obstacle), and Bay-South-East aisle (P04 + parked mortar_wheelbarrow) (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    145,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 8,
+                  "question": "Evaluate on 0-4 ONLY persistent world-space geography and multi-tier compass station alignment across Frames 145-480 (Shots 2-4): (1) do the two-tier scaffold bays, blue-mat workshop_floor_slab, Bay-West scaffold_access_ladder, Bay-South-West lumber_storage_rack, and Bay-North multi-window masonry wall remain spatially consistent across all shot cuts without teleporting props or flipped left/right geography; (2) does R01_atlas_carrier throw from the east half of lower_scaffold_deck (Z=0.45 m) beside -- rather than directly underneath -- the Bay-East upper_receiving_deck receiving edge, and remain grounded on lower_scaffold_deck afterward; and (3) by Shots 3-4, do all 6 actors and 5 dynamic props occupy their required world-compass completion stations: P01_upper_receiver + tipping_receiving_cradle + engaged cradle_stop_latch + retained heavy_tool_bag on Bay-East upper_receiving_deck (Z=2.65 m, screen-right), P05_ladder_climber topped out atop the Bay-West upper scaffold platform (Z=2.65 m, screen-left), P02_plank_carpenter & P03_deck_mate beside lumber_storage_rack with timber_plank_obstacle stacked on the Bay-South-West floor margin, and P04_barrow_pusher with parked mortar_wheelbarrow on the Bay-South-East foreground floor aisle?",
+                  "pass_criteria": "Persistent world-space architecture and prop states hold seamlessly across Shots 2-4 without teleports or axis inversions; R01 throws from lower_scaffold_deck beside (not beneath) the Bay-East upper receiving lip; P01, tipping_receiving_cradle, engaged cradle_stop_latch, and heavy_tool_bag occupy Bay-East upper_receiving_deck; P05 finishes atop the Bay-West Z=2.65 m upper platform; P02 and P03 stack timber_plank_obstacle onto Bay-South-West lumber_storage_rack; and P04 parks mortar_wheelbarrow on the Bay-South-East foreground floor margin.",
+                  "deduction_focus": "Audit D2 persistent spatial layout and destination compass stations across Frames 145-480 ONLY: deduct strictly if R01 throws from directly underneath the solid upper deck overhang instead of beside the receiving edge; if props or actors teleport or vanish across shot cuts (@253 or @361); if P05 remains on the ground/mid-ladder instead of reaching the Bay-West upper platform; if timber_plank_obstacle is abandoned on lower_scaffold_deck instead of stacked at Bay-South-West lumber_storage_rack; or if mortar_wheelbarrow ends up in the wrong compass zone.",
+                  "anchors": {
+                    "4": "Seamless persistent world state & exact 6-actor compass completion (1.00): Zero spatial drift or prop teleports across Shots 2-4, R01 positioned beside the upper receiving edge on lower_scaffold_deck, and all 6 actors + 5 props accurately aligned at their Bay-East upper, Bay-West upper, lower deck, Bay-South-West lumber rack, and Bay-South-East foreground stations.",
+                    "3": "Consistent world geography with 1 minor terminal offset (0.75): All 3 vertical tiers and 6 actor compass stations hold consistently across Shots 2-4, with minor spacing offset on P04's final barrow park or P02/P03's stance beside lumber_storage_rack.",
+                    "2": "Partial spatial drift or wrong terminal station (0.50): Core upper-deck catch station holds, but 1-2 secondary stations (e.g., plank left on lower deck instead of moved to lumber_storage_rack, or P05 not on Bay-West upper platform) miss their assigned compass zones.",
+                    "1": "Severe world-state discontinuity (0.25): Actors or props teleport across cuts, R01 throws from directly beneath the upper deck slab, or multiple compass stations are inverted.",
+                    "0": "Broken world state (0.00): Scene loses spatial coherence across Frames 145-480."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_multi_level_contacts_plank_clearance_cradle_catch_latch_lock_and_bvh",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_p02_carpenter_plank_carry_contact_code",
+                "title": "Early Phase-1 dual-carpenter plank handling: both p02_plank_carpenter and p03_deck_mate maintain simultaneous hands-on contact (<= 42 mm for >= 14 frames) with timber_plank_obstacle during carpenters_plank_laydown",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "p02_plank_carpenter",
+                    "p03_deck_mate"
+                  ],
+                  "entity_b": "timber_plank_obstacle",
+                  "event_id": "carpenters_plank_laydown",
+                  "contact_thresh_m": 0.042,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 4.0,
+                  "tau_ceil": 14.0
+                }
+              },
+              {
+                "id": "CP_D3_p03_mate_plank_carry_and_deck_seat_code",
+                "title": "Sustained plank flush deck seating across R01 step-over: timber_plank_obstacle rests flush on Z=0.45 m lower_scaffold_deck across Frames 60-240 (p90 gap <= 18 mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "timber_plank_obstacle",
+                  "entity_b": "lower_scaffold_deck",
+                  "frame_range": [
+                    60,
+                    240
+                  ],
+                  "stride": 6,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.018,
+                  "eps_max": 0.085
+                }
+              },
+              {
+                "id": "CP_D3_plank_stacked_on_lumber_rack_finale_code",
+                "title": "Phase-4 lumber-rack plank stacking contact: timber_plank_obstacle rests seated on lumber_storage_rack across Frames 430-480 (mean gap <= 25 mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "timber_plank_obstacle",
+                  "entity_b": "lumber_storage_rack",
+                  "frame_range": [
+                    430,
+                    480
+                  ],
+                  "stride": 5,
+                  "agg": "mean"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_r01_left_hand_bag_carry_grip_code",
+                "title": "Closed left-hand bag handle grip: r01_left_hand maintains flush grip contact (<= 32 mm for >= 48 frames) with heavy_tool_bag across r01_two_hand_bag_carry_and_stepover",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "r01_left_hand",
+                  "entity_b": "heavy_tool_bag",
+                  "event_id": "r01_two_hand_bag_carry_and_stepover",
+                  "contact_thresh_m": 0.032,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 48.0
+                }
+              },
+              {
+                "id": "CP_D3_r01_right_hand_bag_carry_grip_code",
+                "title": "Closed right-hand bag handle grip: r01_right_hand maintains flush grip contact (<= 32 mm for >= 48 frames) with heavy_tool_bag across r01_two_hand_bag_carry_and_stepover",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "r01_right_hand",
+                  "entity_b": "heavy_tool_bag",
+                  "event_id": "r01_two_hand_bag_carry_and_stepover",
+                  "contact_thresh_m": 0.032,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 48.0
+                }
+              },
+              {
+                "id": "CP_D3_bag_cradle_first_impact_contact_code",
+                "title": "Parabolic flight catch impact: heavy_tool_bag lands in flush contact inside tipping_receiving_cradle (min gap <= 28 mm) around parabolic_bag_heave_and_cradle_tip_catch contact_frame",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "heavy_tool_bag",
+                  "entity_b": "tipping_receiving_cradle",
+                  "event_id": "parabolic_bag_heave_and_cradle_tip_catch",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 8,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.028,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_bag_cradle_impact_and_retention_code",
+                "title": "Hollow cradle catch & post-tip retention: heavy_tool_bag remains seated in flush interior contact with tipping_receiving_cradle across Frames 252-480 (p90 gap <= 25 mm, zero bounce-out)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "heavy_tool_bag",
+                  "entity_b": "tipping_receiving_cradle",
+                  "frame_range": [
+                    252,
+                    480
+                  ],
+                  "stride": 6,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_p01_hands_stop_latch_engagement_code",
+                "title": "Phase-3 mechanical stop-latch lock: p01_hands maintain physical contact (<= 35 mm for >= 12 frames) with cradle_stop_latch during p01_cradle_stop_latch_lock",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_hands",
+                  "entity_b": "cradle_stop_latch",
+                  "event_id": "p01_cradle_stop_latch_lock",
+                  "contact_thresh_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 4.0,
+                  "tau_ceil": 12.0
+                }
+              },
+              {
+                "id": "CP_D3_stop_latch_locks_cradle_finale_code",
+                "title": "Engaged latch mechanical retention: cradle_stop_latch stays locked in flush contact with tipping_receiving_cradle across Frames 335-480 (mean gap <= 28 mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "cradle_stop_latch",
+                  "entity_b": "tipping_receiving_cradle",
+                  "frame_range": [
+                    335,
+                    480
+                  ],
+                  "stride": 8,
+                  "agg": "mean"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.028,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_p04_wheelbarrow_handle_push_contact_code",
+                "title": "Foreground wheelbarrow push grip: p04_barrow_pusher maintains sustained handle grip contact (<= 38 mm for >= 120 frames) with mortar_wheelbarrow during p04_wheelbarrow_aisle_transit",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p04_barrow_pusher",
+                  "entity_b": "mortar_wheelbarrow",
+                  "event_id": "p04_wheelbarrow_aisle_transit",
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 36.0,
+                  "tau_ceil": 120.0
+                }
+              },
+              {
+                "id": "CP_D3_p05_ladder_rung_climb_contact_code",
+                "title": "West ladder rung-by-rung climb contact: p05_ladder_climber maintains continuous hand/foot rung contact (<= 38 mm for >= 120 frames) with scaffold_access_ladder during p05_west_ladder_ascent",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p05_ladder_climber",
+                  "entity_b": "scaffold_access_ladder",
+                  "event_id": "p05_west_ladder_ascent",
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 36.0,
+                  "tau_ceil": 120.0
+                }
+              },
+              {
+                "id": "CP_D3_non_contact_obstacle_and_lane_clearance_bvh_code",
+                "title": "Full-timeline 12-pair critical non-contact obstacle & lane clearance BVH check: R01 plank step-over, airborne bag vs scaffold pipes & upper deck, P01 hands-off clearance from moving bag & cradle, and multi-lane actor/barrow separation (3.0 mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "contact_skin_m": 0.003,
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "pairs": [
+                    [
+                      "r01_atlas_carrier",
+                      "timber_plank_obstacle"
+                    ],
+                    [
+                      "r01_atlas_carrier",
+                      "two_tier_scaffold_frame"
+                    ],
+                    [
+                      "r01_atlas_carrier",
+                      "upper_receiving_deck"
+                    ],
+                    [
+                      "heavy_tool_bag",
+                      "two_tier_scaffold_frame"
+                    ],
+                    [
+                      "heavy_tool_bag",
+                      "upper_receiving_deck"
+                    ],
+                    [
+                      "heavy_tool_bag",
+                      "timber_plank_obstacle"
+                    ],
+                    [
+                      "p01_upper_receiver",
+                      "tipping_receiving_cradle"
+                    ],
+                    [
+                      "p01_upper_receiver",
+                      "heavy_tool_bag"
+                    ],
+                    [
+                      "p02_plank_carpenter",
+                      "r01_atlas_carrier"
+                    ],
+                    [
+                      "p03_deck_mate",
+                      "r01_atlas_carrier"
+                    ],
+                    [
+                      "mortar_wheelbarrow",
+                      "two_tier_scaffold_frame"
+                    ],
+                    [
+                      "mortar_wheelbarrow",
+                      "lumber_storage_rack"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.004,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D3_floor_deck_and_bolster_anti_sinking_bvh_code",
+                "title": "Full-timeline 7-pair load-bearing deck, floor, and bolster anti-sinking BVH check across R01 on lower_scaffold_deck, P01 & tipping_receiving_cradle on upper_receiving_deck, and P02/P03/P04/mortar_wheelbarrow on workshop_floor_slab (9.0 mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "contact_skin_m": 0.009,
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "pairs": [
+                    [
+                      "r01_atlas_carrier",
+                      "lower_scaffold_deck"
+                    ],
+                    [
+                      "p01_upper_receiver",
+                      "upper_receiving_deck"
+                    ],
+                    [
+                      "tipping_receiving_cradle",
+                      "upper_receiving_deck"
+                    ],
+                    [
+                      "p02_plank_carpenter",
+                      "workshop_floor_slab"
+                    ],
+                    [
+                      "p03_deck_mate",
+                      "workshop_floor_slab"
+                    ],
+                    [
+                      "p04_barrow_pusher",
+                      "workshop_floor_slab"
+                    ],
+                    [
+                      "mortar_wheelbarrow",
+                      "workshop_floor_slab"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.006,
+                  "eps_max": 0.08
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_living_construction_trajectories_parabolic_toss_and_tipping_cradle_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_pre_impact_cradle_and_latch_stasis_code",
+                "title": "Zero premature pre-impact tipping or latch motion: passive tipping_receiving_cradle and cradle_stop_latch remain stationary in their ready state across Frames 1-150 prior to airborne bag arrival",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "tipping_receiving_cradle",
+                    "cradle_stop_latch"
+                  ],
+                  "frame_range": [
+                    1,
+                    150
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.045
+                }
+              },
+              {
+                "id": "CP_D4_eleven_entity_living_construction_trajectories_code",
+                "title": "Active 3D world displacement verified across all 6 actors (R01, P01-P05), parabolic heavy_tool_bag (>= 5.0 m), tipping_receiving_cradle, cradle_stop_latch, timber_plank_obstacle, and mortar_wheelbarrow (>= 3.95 m)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 3,
+                  "targets": [
+                    {
+                      "entity_id": "r01_atlas_carrier",
+                      "min_travel_m": 2.1,
+                      "min_net_displacement_m": 1.45
+                    },
+                    {
+                      "entity_id": "heavy_tool_bag",
+                      "min_travel_m": 5.0,
+                      "min_net_displacement_m": 3.35
+                    },
+                    {
+                      "entity_id": "tipping_receiving_cradle",
+                      "min_travel_m": 0.06,
+                      "min_net_displacement_m": 0.05
+                    },
+                    {
+                      "entity_id": "cradle_stop_latch",
+                      "min_travel_m": 0.045,
+                      "min_net_displacement_m": 0.035
+                    },
+                    {
+                      "entity_id": "p01_upper_receiver",
+                      "min_travel_m": 0.55,
+                      "min_net_displacement_m": 0.04
+                    },
+                    {
+                      "entity_id": "p02_plank_carpenter",
+                      "min_travel_m": 2.2,
+                      "min_net_displacement_m": 0.15
+                    },
+                    {
+                      "entity_id": "p03_deck_mate",
+                      "min_travel_m": 2.2,
+                      "min_net_displacement_m": 0.15
+                    },
+                    {
+                      "entity_id": "timber_plank_obstacle",
+                      "min_travel_m": 2.4,
+                      "min_net_displacement_m": 0.15
+                    },
+                    {
+                      "entity_id": "p04_barrow_pusher",
+                      "min_travel_m": 3.9,
+                      "min_net_displacement_m": 3.6
+                    },
+                    {
+                      "entity_id": "mortar_wheelbarrow",
+                      "min_travel_m": 3.95,
+                      "min_net_displacement_m": 3.7
+                    },
+                    {
+                      "entity_id": "p05_ladder_climber",
+                      "min_travel_m": 2.25,
+                      "min_net_displacement_m": 1.95
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_plank_retrieval_to_lumber_rack_displacement_code",
+                "title": "One-way Phases 2-4 plank retrieval & lumber-rack transfer across Frames 120-480: P02, P03, and timber_plank_obstacle translate from lower_scaffold_deck to Bay-South-West lumber_storage_rack",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": false,
+                "params": {
+                  "frame_range": [
+                    120,
+                    480
+                  ],
+                  "stride": 3,
+                  "targets": [
+                    {
+                      "entity_id": "timber_plank_obstacle",
+                      "min_travel_m": 1.25,
+                      "min_net_displacement_m": 1.05
+                    },
+                    {
+                      "entity_id": "p02_plank_carpenter",
+                      "min_travel_m": 1.2,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "p03_deck_mate",
+                      "min_travel_m": 1.2,
+                      "min_net_displacement_m": 0.8
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_parabolic_bag_heave_passive_cradle_tip_and_latch_lock_vlm",
+                "title": "Four-phase core relay & mechanical causality: R01 high-knee step-over across timber_plank_obstacle -> planted coiled two-hand heave & true 9.81 m/s^2 parabolic bag flight (~0.85-1.05 s flight) -> impact-triggered ~35-45 deg inward cradle tip onto bolster hard stop without bounce-out -> P01 stop-latch lock & guardrail-braced inspection (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY the core four-phase material relay and passive tipping-cradle physical causality across Frames 1-480: (1) Phase 1 (0.0-5.0 s): does R01_atlas_carrier walk eastward along lower_scaffold_deck carrying heavy_tool_bag in both hands and step cleanly over timber_plank_obstacle with high knee/foot lift and zero clipping; (2) Phase 2 (5.0-10.5 s): does R01 plant both feet beside (not under) the Bay-East upper receiving edge, coil downward, and heave heavy_tool_bag upward (~6.6-7.0 s release) onto a gravity-consistent 9.81 m/s^2 parabolic arc (~0.85-1.05 s free flight) that clears the entry lip and lands directly inside the hollow open trough of tipping_receiving_cradle (~7.5-8.0 s impact); (3) upon bag impact (with ZERO premature anticipation before impact and zero P01 hand intervention), does the bag's momentum and weight drive tipping_receiving_cradle inward ~35-45 degrees onto its fixed upper-deck bolster hard stop (~8.4-9.2 s) while retaining heavy_tool_bag inside without bouncing out; and (4) Phases 3-4 (10.5-20.0 s): after the cradle settles, does P01_upper_receiver step forward to slide/engage cradle_stop_latch locking the cradle, and brace one hand on the upper guardrail while leaning in to inspect the captured bag?",
+                  "pass_criteria": "All 4 causal beats execute cleanly in order: high-knee step-over clearing timber_plank_obstacle -> planted coiled two-hand heave releasing heavy_tool_bag onto an unguided 9.81 m/s^2 parabolic flight arc clear of scaffold tubes/lips -> first load-bearing contact inside hollow tipping_receiving_cradle driving a ~35-45 deg inward tip onto the fixed bolster stop (no pre-tipping, no P01 hand catching, no bag bounce-out) -> P01 sliding/locking cradle_stop_latch and bracing one hand on the upper guardrail to inspect the retained bag through Frame 480.",
+                  "deduction_focus": "Audit D4 event ordering and Newtonian/mechanical causality ONLY: deduct strictly if R01 clips feet through timber_plank_obstacle instead of stepping over it; if heavy_tool_bag follows a non-parabolic floaty/zig-zag path or clips scaffold rails/deck lips; if tipping_receiving_cradle starts rotating BEFORE heavy_tool_bag impacts it, snaps instantaneously, or fails to tip ~35-45 deg inward; if P01 catches or steadies the moving bag/cradle by hand; or if P01 omits engaging cradle_stop_latch before the final inspection.",
+                  "anchors": {
+                    "4": "Flawless Newtonian projectile & passive tipping-cradle causality (1.00): Clean high-knee plank step-over, planted coiled heave into an authentic 9.81 m/s^2 parabolic arc, impact-triggered ~35-45 deg inward hopper tip onto the bolster hard stop retaining the bag cleanly, and crisp hands-on cradle_stop_latch engagement + guardrail-braced inspection by P01.",
+                    "3": "Complete 4-phase causal chain with 1 minor local softness (0.75): Plank step-over, parabolic heave, impact-driven cradle tip-in, latch lock, and guardrail inspection all occur in exact causal order, with minor settle damping or follow-through softness.",
+                    "2": "Partial mechanical causality (0.50): Bag reaches the upper cradle and tips it, but exhibits slightly floaty non-parabolic flight, minor pre-contact cradle motion, or abbreviated latch engagement.",
+                    "1": "Broken physical causality (0.25): Bag clips through deck/rails, teleports or snaps into the cradle, cradle tips without causal impact, or plank step-over is skipped.",
+                    "0": "Unedited or failed relay (0.00): R01 never tosses heavy_tool_bag into a tipping upper-deck cradle."
+                  }
+                }
+              },
+              {
+                "id": "CP_D4_multi_worker_plank_wheelbarrow_and_ladder_coupling_vlm",
+                "title": "Living 4-worker site workflow coupling across Phases 1-4: P02/P03 early plank laydown & Phase 3-4 retrieval onto lumber_storage_rack, P04 >=4.0 m wheelbarrow push with spinning wheel & leg park, and P05 rung-by-rung west ladder climb & upper platform top-out (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 10,
+                  "question": "Evaluate on 0-4 ONLY the active causal coordination and living-world workflow of the 4 surrounding construction workers (P02, P03, P04, P05) across Frames 1-480: (1) do P02_plank_carpenter and P03_deck_mate carry timber_plank_obstacle onto lower_scaffold_deck early in Phase 1 before R01 reaches it, step safely clear while R01 steps over it and throws the bag, and then retrieve timber_plank_obstacle in Phases 3-4 to stack it neatly onto lumber_storage_rack; (2) does P04_barrow_pusher push single-wheel mortar_wheelbarrow >=4.0 m eastward across the foreground workshop_floor_slab aisle with a visibly rotating front wheel across Phases 1-3 and lower its rear support legs to park cleanly in Phase 4; and (3) does P05_ladder_climber climb upward rung-by-rung (hand-over-hand and foot-on-rung) up the west scaffold_access_ladder across Phases 1-3 and step cleanly through the west gate onto the Z=2.65 m Bay-West upper platform?",
+                  "pass_criteria": "P02 and P03 lay timber_plank_obstacle ahead of R01 in Phase 1, step clear, and retrieve/stack it onto lumber_storage_rack in Phases 3-4; P04 pushes mortar_wheelbarrow >=4.0 m eastward along the foreground aisle with continuous front-wheel rotation and lowers its rear legs to park in Phase 4; P05 climbs scaffold_access_ladder rung-by-rung from ground level onto the Bay-West upper platform.",
+                  "deduction_focus": "Audit D4 surrounding crew workflow causality ONLY: deduct if timber_plank_obstacle appears/moves by itself without P02/P03 carrying it or is never retrieved to lumber_storage_rack; if mortar_wheelbarrow slides with a frozen non-rotating wheel or without P04 gripping its handles; if P05 floats upward like an elevator without rung-by-rung hand/foot climbing or fails to top out onto the west upper platform; or if crew members freeze motionless after Phase 1.",
+                  "anchors": {
+                    "4": "Richly coordinated 6-actor living construction site (1.00): Synchronized P02/P03 plank laydown, clearance, and lumber-rack stacking, smooth >=4.0 m P04 wheelbarrow transit with spinning wheel and leg-down park, and authentic rung-by-rung P05 west ladder climb and upper-deck top-out.",
+                    "3": "Active living site crew with 1 minor detail looseness (0.75): All 4 workers (P02-P05) execute their complete multi-phase workflows coherently, with minor looseness on wheel spin speed or final plank alignment on the rack.",
+                    "2": "Partially active or loosely coupled crew (0.50): Workers move initially, but 1-2 secondary tasks (such as Phase 3-4 plank retrieval to the rack or wheelbarrow leg-down parking) are omitted or detached.",
+                    "1": "Mostly static or broken background crew (0.25): Props move without hands-on worker drive, P05 glides vertically without climbing rungs, or most workers stand frozen.",
+                    "0": "Absent site crew (0.00): P02-P05 and their construction tasks are missing."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_four_shot_multi_scale_cinematography_and_bay_south_hemisphere",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_low_plank_stepover_dolly_code",
+                "title": "Shot 1 (Frames 1-120) low lateral tracking dolly executes >= 2.15 m 3D camera travel while keeping R01_atlas_carrier, heavy_tool_bag, and timber_plank_obstacle cleanly framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_1_low_plank_stepover_dolly",
+                  "must_frame_entities": [
+                    "r01_atlas_carrier",
+                    "heavy_tool_bag",
+                    "timber_plank_obstacle"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.15,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot2_rising_parabolic_toss_crane_code",
+                "title": "Shot 2 (Frames 121-252) rising vertical-diagonal crane executes >= 2.35 m 3D camera travel while continuously tracking heavy_tool_bag from lower-deck coiled release up into the upper receiving cradle",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_rising_parabolic_toss_crane",
+                  "must_frame_entities": [
+                    "heavy_tool_bag"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.35,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot3_upper_latch_lock_dolly_code",
+                "title": "Shot 3 (Frames 253-360) upper-deck oblique medium dolly executes >= 1.35 m 3D camera travel while framing P01_upper_receiver, tipping_receiving_cradle, cradle_stop_latch, and heavy_tool_bag",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_upper_latch_lock_dolly",
+                  "must_frame_entities": [
+                    "p01_upper_receiver",
+                    "tipping_receiving_cradle",
+                    "cradle_stop_latch",
+                    "heavy_tool_bag"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 1.35,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot4_wide_two_tier_pullback_crane_code",
+                "title": "Shot 4 (Frames 361-480) wide receding two-tier architectural crane pullback executes >= 2.45 m 3D camera travel while framing all six actors (R01, P01, P02, P03, P04, P05) across all scaffold tiers",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_4_wide_two_tier_pullback_crane",
+                  "must_frame_entities": [
+                    "r01_atlas_carrier",
+                    "p01_upper_receiver",
+                    "p02_plank_carpenter",
+                    "p03_deck_mate",
+                    "p04_barrow_pusher",
+                    "p05_ladder_climber"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.45,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_four_shot_cinematography_sightlines_and_south_hemisphere_vlm",
+                "title": "Four-shot camera grammar (Shot 1 low tracking dolly -> @121 rising >=1.6m vertical-diagonal crane following parabolic arc -> @253 upper-deck oblique medium dolly with P05 west top-out in depth -> @361 wide 6-actor two-tier crane pullback) maintains unobstructed sightlines and Bay-South 180-deg hemisphere continuity (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY multi-scale camera cinematography, cut timing (@121, @253, @361), unobstructed scaffold sightlines, and Bay-South 180-degree hemisphere continuity across Frames 1-480: (1) Shot 1 (Frames 1-120): low lateral tracking dolly following R01 stepping over timber_plank_obstacle while framing P04's foreground mortar_wheelbarrow parallax and P05 starting up the west ladder; (2) Shot 2 (Frames 121-252): rising vertical-diagonal crane climbing >=1.6 m vertically from R01's coiled heave on the lower deck up with heavy_tool_bag's parabolic arc into tipping_receiving_cradle as it tips inward onto the upper bolster (with zero foreground scaffold post masking release, lip clearance, or impact); (3) Shot 3 (Frames 253-360): upper-deck Bay-South-East oblique medium dolly clearly framing P01 engaging cradle_stop_latch and inspecting heavy_tool_bag on screen-right while revealing P05_ladder_climber topping out onto the Bay-West upper platform in background depth on screen-left; and (4) Shot 4 (Frames 361-480): wide receding two-tier crane pullback framing all 6 actors across floor, lower deck, west upper platform, and east upper deck while keeping Bay-West on screen-left and Bay-East on screen-right across all 4 shots.",
+                  "pass_criteria": "Four distinct moving camera shots cutting cleanly near Frames 121, 253, and 361; Shot 1 tracks low laterally showing plank step-over and foreground wheelbarrow parallax; Shot 2 cranes markedly upward (>=1.6 m vertical rise) tracking the full parabolic throw and cradle tip-in without post occlusion; Shot 3 frames P01's latch lock and inspection in medium view with P05 topping out onto the west upper deck in background depth; Shot 4 pulls back wide to frame all 6 actors across both tiers and floor; all 4 shots strictly preserve the Bay-South 180-deg hemisphere (Bay-West left, Bay-East right).",
+                  "deduction_focus": "Audit D5 camera choreography, vertical crane rise, sightlines, and 180-deg hemisphere ONLY (do NOT deduct for limb articulation stiffness): deduct strictly if any shot is a static locked camera; if Shot 2 fails to climb vertically with the airborne bag or crops the bag's apex/release; if Shot 3 omits P05 topping out in background depth or hides cradle_stop_latch behind the cradle wall/worker; if any shot crosses to Bay-North flipping left/right geography; or if Shot 4 crops peripheral workers so fewer than 6 actors are visible.",
+                  "anchors": {
+                    "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+                    "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+                    "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+                    "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+                    "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_grounded_footwork_anti_skating_and_six_actor_biomechanics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_p04_wheelbarrow_active_walk_foot_skating_code",
+                "title": "High-duty-cycle wheelbarrow push anti-skating probe: P04_barrow_pusher over active push stride Frames 12-250 on flat Z=0 workshop_floor_slab (stride=1, p75 planted-foot horizontal slip <= 0.075 m/s without stationary-hold dilution)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p04_barrow_pusher"
+                  ],
+                  "floor_entity": "workshop_floor_slab",
+                  "stance_margin_m": 0.028,
+                  "frame_range": [
+                    12,
+                    250
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.075,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_carpenters_laydown_active_walk_foot_skating_code",
+                "title": "High-duty-cycle plank-laydown carry anti-skating probe: P02_plank_carpenter and P03_deck_mate over active carry Frames 4-56 on flat Z=0 workshop_floor_slab (stride=1, p75 planted-foot horizontal slip <= 0.085 m/s without idle-wait dilution)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p02_plank_carpenter",
+                    "p03_deck_mate"
+                  ],
+                  "floor_entity": "workshop_floor_slab",
+                  "stance_margin_m": 0.028,
+                  "frame_range": [
+                    4,
+                    56
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.085,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm",
+                "title": "Full-body biomechanical naturalness across R01 weighted bag carry, high-knee plank step-over, planted coiled triple-extension heave & follow-through, P01 latch-lock & braced lean, P02/P03 dual plank lift, P04 wheelbarrow stride, and P05 cyclic rung climb (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
+                  "pass_criteria": "Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+                  "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframing lacking coil anticipation or throw follow-through on R01; foot sliding on R01 during the plank step-over or two-hand heave; stiff chess-piece gliding without alternating leg strides on P02, P03, or P04; elevator-like floating without cyclic hand/foot rung stepping on P05; or abrupt pose pops across shot cuts.",
+                  "anchors": {
+                    "4": "Studio-grade humanoid robot & construction crew biomechanics (1.00): Weighted bag inertia, balanced high-knee plank clearance, powerful coiled heave with locked feet and full follow-through on R01, plus natural articulated stooping, lifting, barrow-pushing stride, latch locking, and rung-by-rung ladder climbing across P01-P05.",
+                    "3": "Natural overall biomechanics with 1-2 minor easing stiffnesses (0.75): R01's step-over, coiled heave, follow-through, and P01-P05's walking, pushing, lifting, and climbing read convincingly, with slight uniform interpolation on 1 peripheral worker transition.",
+                    "2": "Noticeably stiff / programmatic keyframing (0.50): Macro actions occur, but R01's heave lacks deep lower-body coil/follow-through, or background workers exhibit partial foot sliding or stiff torso posture.",
+                    "1": "Severely robotic or broken kinematics (0.25): Characters glide like rigid chess pieces without alternating footsteps, P05 rises without climbing rungs, or limbs twist unnaturally.",
+                    "0": "Static or corrupted animation (0.00): Figures remain mostly frozen or rig hierarchies break apart."
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_21_entities_decoupled": {
+          "title": "全部 21 个核心实体（R01 与 P01–P05 六名关节体块角色、显式手掌接触块、翻转接料摇篮、安全止动插销、重型工具包、实木跳板障碍、单轮砂浆手推车及 7 项预建厂房脚手架地标）完整存在且独立解耦"
+        },
+        "CP_D1_baseline_multipart_flat_color_granularity_vlm": {
+          "title": "开场 Frames 1–144 基线风格匹配：新增四名施工工人（P02–P05）、红侧板中空翻转接料摇篮、止动插销、实木跳板与单轮手推车严格延续 inputs/baseline.mp4 的关节体块代理几何与无贴图分件纯色白模风格（0–4 五档锚定）",
+          "criteria": "4分要求全员6名角色与全部机构道具均采用与基线完全一致的无贴图哑光分件纯色关节体块白模（安全帽、上衣/背带、工装裤、靴块及机器人护甲分件纯色），翻转摇篮具备真实中空槽体与红侧板，360°工业厂房与双层脚手架完整无虚空。"
+        },
+        "CP_D1_shots2_4_upper_cradle_latch_and_six_actor_style_vlm": {
+          "title": "中后段 Frames 145–480 近景机构与全景几何完整性：上层近景确认翻转接料摇篮具备真实 3D 中空槽体、红侧板、横向铰轴与硬限位垫木及独立止动插销，且全员六角色、手推车、码架跳板与 360° 厂房保持无贴图分件纯色一致性（0–4 五档锚定）",
+          "criteria": "4分要求分镜2–4近景与全景中翻转摇篮展现清晰的中空槽体、红侧壁、内挡墙、横向转轴与硬限位支座，cradle_stop_latch为独立可读3D锁销，全员6名角色与道具全程保持无贴图哑光分件纯色白模且360°厂房零虚空。"
+        },
+        "CP_D2_industrial_scaffold_architecture_world_lock_code": {
+          "title": "预建工业厂房与双层脚手架世界坐标刚性锁定探针：workshop_floor_slab、上下层跳板平台、双层钢管架、西爬梯、木料架与厂房围护在 480 帧内零漂移"
+        },
+        "CP_D2_frame1_baseline_continuity_and_compass_staging_vlm": {
+          "title": "开场 Frames 1–144 基线承接与罗盘初态：首帧无缝承接 inputs/baseline.mp4 的 R01/工具包/P01 起始状态，且翻转接料摇篮、P02/P03 铺板组、前景 P04 推车组与西梯 P05 攀爬组准确落位固定世界罗盘分区（0–4 五档锚定）",
+          "criteria": "4分要求R01携包自下层甲板西端起行、P01立于东侧上层甲板无缝衔接基线首帧，红侧板接料摇篮与止动插销安装于东侧上层西缘豁口向外张口待命，P02/P03在下层前西侧铺板，P04沿南侧前景通道向东推车，P05沿西侧爬梯向上攀爬。"
+        },
+        "CP_D2_shots2_4_persistent_world_state_and_compass_stations_vlm": {
+          "title": "中后段 Frames 145–480 世界状态持久性与三层罗盘落位：切镜间建筑与道具零瞬移翻轴，R01 于上层开口外侧旁起抛，且终局六角色与五动态道具准确归位东上层（P01/翻转摇篮/止动插销/工具包）、西上层（P05）、下层（R01）、西南木料架（P02/P03/跳板）与东南前景通道（P04/驻车手推车）（0–4 五档锚定）",
+          "criteria": "4分要求分镜2–4跨镜空间零瞬移，R01站在上层接料口外侧旁（非正下方）起抛并留守下层甲板，终局P01与翻转摇篮/止动插销/工具包在东上层、P05登顶西上层平台、P02/P03将跳板码上西南木料架、P04将手推车停驻东南前景通道。"
+        },
+        "CP_D3_p02_carpenter_plank_carry_contact_code": {
+          "title": "阶段一双木工协同抬板接触探针：carpenters_plank_laydown 期间 p02_plank_carpenter 与 p03_deck_mate 同时与 timber_plank_obstacle 保持双手握持接触（<= 42 mm 持续 >= 14 帧）"
+        },
+        "CP_D3_p03_mate_plank_carry_and_deck_seat_code": {
+          "title": "跨越窗口实木跳板平贴甲板保持探针：Frames 60–240（含 R01 高抬腿跨越全程）timber_plank_obstacle 持续平贴落座 Z=0.45m lower_scaffold_deck（p90 间隙 <= 18 mm）"
+        },
+        "CP_D3_plank_stacked_on_lumber_rack_finale_code": {
+          "title": "阶段四侧架码放跳板落座探针：Frames 430–480 收尾期间 timber_plank_obstacle 平稳落座于西南侧 lumber_storage_rack 托臂上（平均间隙 <= 25 mm）"
+        },
+        "CP_D3_r01_left_hand_bag_carry_grip_code": {
+          "title": "机器人左手握持工具包提手探针：r01_two_hand_bag_carry_and_stepover 携包与跨板期间 r01_left_hand 与 heavy_tool_bag 保持闭合握持接触（<= 32 mm 持续 >= 48 帧）"
+        },
+        "CP_D3_r01_right_hand_bag_carry_grip_code": {
+          "title": "机器人右手握持工具包提手探针：r01_two_hand_bag_carry_and_stepover 携包与跨板期间 r01_right_hand 与 heavy_tool_bag 保持闭合握持接触（<= 32 mm 持续 >= 48 帧）"
+        },
+        "CP_D3_bag_cradle_first_impact_contact_code": {
+          "title": "抛物线入槽首次撞击接触探针：parabolic_bag_heave_and_cradle_tip_catch 接触帧窗口内 heavy_tool_bag 落入 tipping_receiving_cradle 中空槽内发生真实撞击接触（最小间隙 <= 28 mm）"
+        },
+        "CP_D3_bag_cradle_impact_and_retention_code": {
+          "title": "翻转摇篮接袋与槽内稳固留存探针：Frames 252–480 全程 heavy_tool_bag 稳固贴合留存于 tipping_receiving_cradle 中空槽内（p90 间隙 <= 25 mm，零弹出掉落）"
+        },
+        "CP_D3_p01_hands_stop_latch_engagement_code": {
+          "title": "阶段三手推安全止动插销接触探针：p01_cradle_stop_latch_lock 期间 p01_hands 与 cradle_stop_latch 保持真实推锁接触（<= 35 mm 持续 >= 12 帧）"
+        },
+        "CP_D3_stop_latch_locks_cradle_finale_code": {
+          "title": "止动插销机械闭锁保持探针：Frames 335–480 收尾全程 cradle_stop_latch 与 tipping_receiving_cradle 保持贴合卡锁状态（平均间隙 <= 28 mm）"
+        },
+        "CP_D3_p04_wheelbarrow_handle_push_contact_code": {
+          "title": "前景砂浆手推车全程握把推行探针：p04_wheelbarrow_aisle_transit 期间 p04_barrow_pusher 与 mortar_wheelbarrow 保持持续双手握把接触（<= 38 mm 累计 >= 120 帧）"
+        },
+        "CP_D3_p05_ladder_rung_climb_contact_code": {
+          "title": "西侧钢梯全程逐级攀爬接触探针：p05_west_ladder_ascent 期间 p05_ladder_climber 与 scaffold_access_ladder 保持持续手脚横档接触（<= 38 mm 累计 >= 120 帧）"
+        },
+        "CP_D3_non_contact_obstacle_and_lane_clearance_bvh_code": {
+          "title": "全片 480 帧十二组关键非接触避障零穿模探针（critical）：R01 跨跳板与钢管净空、飞行工具包避开钢管/上层甲板/跳板、P01 不碰飞包与翻转摇篮、以及多通道角色与手推车避障（3.0 mm 法向内缩 BVH）"
+        },
+        "CP_D3_floor_deck_and_bolster_anti_sinking_bvh_code": {
+          "title": "全片 480 帧七组承重支撑面防下陷探针：R01 与下层甲板、P01 及翻转摇篮与上层甲板、P02/P03/P04 及手推车与细分厂房地坪防穿板检测（9.0 mm 法向内缩 BVH）"
+        },
+        "CP_D4_pre_impact_cradle_and_latch_stasis_code": {
+          "title": "撞击前被动摇篮与插销零提前预转探针：Frames 1–150 工具包飞抵前 tipping_receiving_cradle 与 cradle_stop_latch 严格保持待命静止零抢跑"
+        },
+        "CP_D4_eleven_entity_living_construction_trajectories_code": {
+          "title": "全场 6 名角色（R01、P01–P05）、抛物线工具包（>= 5.0 m）、翻转接料摇篮、止动插销、实木跳板与砂浆手推车（>= 3.95 m）共 11 个运动体真实三维位移轨迹探针"
+        },
+        "CP_D4_plank_retrieval_to_lumber_rack_displacement_code": {
+          "title": "中后段 Frames 120–480 跳板单向回收码架位移探针：P02、P03 与 timber_plank_obstacle 自下层甲板向西南侧 lumber_storage_rack 完成真实搬运净位移"
+        },
+        "CP_D4_parabolic_bag_heave_passive_cradle_tip_and_latch_lock_vlm": {
+          "title": "四阶段核心接力与被动机械翻转因果链：R01 高抬膝跨过跳板 → 接料口外侧站定蓄力双手上抛（~6.6–7.0s）与 g=9.81 m/s² 抛物线飞行（~0.85–1.05s） → 撞击（~7.5–8.0s）触发 ~35°–45° 被动摇篮内翻落座硬限位且不弹出 → P01 手推止动插销闭锁并扶栏俯身验袋（0–4 五档锚定）",
+          "criteria": "4分要求完整呈现R01高抬膝无擦碰跨过跳板、站定屈膝蓄力双手脱手、工具包沿真实9.81m/s²抛物线无遮挡落入中空红摇篮、摇篮绝不提前预转而仅在撞击后内翻~35°–45°落座硬限位垫木留存工具包，以及P01上前推锁插销并扶栏验视。"
+        },
+        "CP_D4_multi_worker_plank_wheelbarrow_and_ladder_coupling_vlm": {
+          "title": "四名外围施工人员（P02–P05）全程鲜活工地联动：P02/P03 提前铺板让路并在后期回收码上木料架、P04 推单轮手推车（前轮自转）向东行进 >=4.0m 并落腿驻车、P05 手脚交替逐级爬上西侧上层平台（0–4 五档锚定）",
+          "criteria": "4分要求P02/P03在R01抵达前铺妥跳板退让并在阶段三至四搬上lumber_storage_rack，P04握把推车向东平稳行进>=4.0m且前轮真实滚动、收尾落腿驻车，P05逐级手握脚踏横档爬完西梯踏上西侧上层平台。"
+        },
+        "CP_D5_shot1_low_plank_stepover_dolly_code": {
+          "title": "分镜 1（Frames 1–120）低机位横向跟移推轨探针：相机三维位移 >= 2.15 m，稳定框入 R01、重型工具包与实木跳板障碍"
+        },
+        "CP_D5_shot2_rising_parabolic_toss_crane_code": {
+          "title": "分镜 2（Frames 121–252）斜向垂直攀升摇臂探针：相机三维位移 >= 2.35 m，从下层低位起抛至上层入槽全程连续框入 heavy_tool_bag"
+        },
+        "CP_D5_shot3_upper_latch_lock_dolly_code": {
+          "title": "分镜 3（Frames 253–360）上层甲板斜向中景推轨探针：相机三维位移 >= 1.35 m，清晰同框 P01、翻转接料摇篮、止动插销与槽内工具包"
+        },
+        "CP_D5_shot4_wide_two_tier_pullback_crane_code": {
+          "title": "分镜 4（Frames 361–480）双层脚手架建筑全景后拉摇臂探针：相机三维位移 >= 2.45 m，同时框入分布在三层标高上的全部六名角色（R01、P01、P02、P03、P04、P05）"
+        },
+        "CP_D5_four_shot_cinematography_sightlines_and_south_hemisphere_vlm": {
+          "title": "四分镜多景别工业运镜（低机位跟移视差 → @121 垂直爬升 >=1.6m 摇臂追踪抛物线与摇篮翻转无遮挡 → @253 上层斜向中景同框近景插销锁死与远景 P05 登顶 → @361 双层六角色全景后拉）及南侧 180° 轴线一致性（0–4 五档锚定）",
+          "criteria": "4分要求@121/@253/@361准时切镜，分镜1展现跨板与前景推车视差，分镜2真实大幅向上攀升（>=1.6m）无立杆遮挡追踪完整抛物线与内翻落座，分镜3中景清晰拍出推插销细节且左后方可见P05登顶西平台，分镜4全景同框6名角色，全程严守西左东右不翻轴。"
+        },
+        "CP_D6_p04_wheelbarrow_active_walk_foot_skating_code": {
+          "title": "高占空比推车行进步态防滑步探针：P04_barrow_pusher 在活跃推行窗口（Frames 12–250，stride=1）于平坦 Z=0 workshop_floor_slab 上的支撑靴水平滑移速度（p75 <= 0.075 m/s，零站立帧稀释）"
+        },
+        "CP_D6_carpenters_laydown_active_walk_foot_skating_code": {
+          "title": "高占空比双木工抬板步态防滑步探针：P02 与 P03 在阶段一活跃抬板走位窗口（Frames 4–56，stride=1）于平坦 Z=0 workshop_floor_slab 上的支撑靴水平滑移速度（p75 <= 0.085 m/s，零等待帧稀释）"
+        },
+        "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm": {
+          "title": "全员六角色生物力学自然度：R01 携包惯性、单腿支撑高抬膝跨板、锁足深蹲蓄力过顶抛投与随挥恢复，以及 P01–P05 推锁扶栏、双人弯腰抬板码架、前倾推车步态与循环手脚爬梯（0–4 五档锚定）",
+          "criteria": "4分要求R01跨板重心平衡自然、起抛前有扎实的屈膝沉髋下摆蓄力且双足锁死零滑移、脱手后有完整双臂随挥与重心恢复，P01–P05交替迈步、弯腰抬放、前倾推车及逐级手脚攀爬协调自然零棋子滑移。"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
     "3d_097_gen_txt": {
       "task_id": "3d_097_gen_txt",
       "title_en": "Teaching Kitchen & Pass-Through Island Studio: Coupled Brass Sliding-Bolt & Drop-Leaf Bridge, Rail-Guided Service Cart Carrying Nested Hollow Soup Tureen, Five-Wall Cutlery Drawer & Overhead Sliding Utensil Track",
@@ -26467,6 +28604,1299 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_mujoco_registration_frame_rotational_hinge_sweep": {
           "title": "MuJoCo 舆图红格对位框角位移铰链运动学核验（弧度）：具备 >=6 个铰接关节且 registration_frame_hinge_motor 从 qpos0=0 平滑下翻 >=1.20 rad 无碰撞死锁"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
+    "4d_112_gen_txt": {
+      "task_id": "4d_112_gen_txt",
+      "title_en": "Countdown to Curtain Rise: Three-Zone Backstage-to-Proscenium Prop Relay, Opposite-Phase Counterweight Fly-Bar Ducking, Dual-Crew Curved Scenic Wagon Docking & Five-Shot Curtain Reveal",
+      "title_zh": "开演倒计时：三分区剧场后台至镜框舞台双人道具接力、反相配重吊杆低姿钻越、双场务弧线推车入位锁死与五分镜大幕揭幕（五分镜 · 24秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "文本剧本生四维动画",
+      "subtype_en": "Text Script to 4D Animation",
+      "granularity_label_zh": "关节体块 · 分件纯色",
+      "granularity_label_en": "Articulated Volumetric Blockout · Multi-Part Semantic Solid Color",
+      "specs": {
+        "resolution": "1280 × 720",
+        "fps": "24 fps",
+        "frames": 576,
+        "duration": "24.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "三分区连通剧场与 8 角色 + 3 耦合舞台机械高并发协同：串联 A 区 L 形后台道具走廊、B 区左翼插销轨配重廊与提示桌、C 区带定位贴与宽敞侧幕口的主镜框舞台及观众厅，严格匹配 granularity_reference.png 圆润眼罩头块与无贴图分件纯色关节体块规范",
+        "双次手递手道具接力与反相配重吊杆低姿钻越：P01 走廊逆向避让移动衣架后在左翼过道（<=0.45m）交接 P02 并退回提示桌；P03 沿插销轨退步 ~0.65–0.80m 拉绳系销使吊杆灯具最低下缘与墙面配重滑车严格反相升降，P02 深屈膝髋（下潜 >=0.30m）从 ~1.65m 灯具下缘正下方零穿模连续步行钻越",
+        "双场务宽侧幕口 >=4.0m 弧线推转车台踩锁与主演 +0.40m 拾级登顶：P04 与 P07 穿过 >=2.6–2.8m 右后侧幕口旋转重型双踏步车台精准落位中央定位贴并在第 360 帧前锁死地锁，P02 在踏步前 ~0.4–0.6m 净空送达长杖后与 P04/P07/P08 分向退隐侧幕条后，P05 迈上踏步登顶 +0.40m 平台",
+        "严守南方 180° 半球与闭合大幕视线逻辑的五分镜调度：走廊前导斯坦尼康 -> 左翼横向轨道 -> 台口内侧高位对角摇臂 -> 车台前动态环绕弧线 -> @469 切出至观众厅正中轴见证吊杆反相大幅修平至 ~2.95–3.10m 与主大幕左右各 >=2.5m 对称拉开"
+      ],
+      "highlights_en": [
+        "Three Connected Theater Zones & 8-Actor + 3-Mechanism Orchestration: Links Zone A L-bend prop corridor, Zone B Stage-Left pin-rail counterweight gallery & prompt desk, and Zone C ~8.0-8.5 m deep proscenium stage & house in untextured visor-head Articulated Volumetric Blockout Multi-Part Semantic Solid Color style",
+        "Two-Stage Prop Relay & Opposite-Phase Fly-Bar Crouch-Duck: P01 weaves past P06's oncoming rolling wardrobe rack and hands hero_lantern_staff to P02 at the wing threshold (<=0.45 m) before peeling back; P03 steps backward ~0.65-0.80 m hauling the pin-rail to drive strict opposite-phase batten lowering (~1.65 m lowest lamp-can underside) vs wall arbor climb as P02 crouch-ducks (>=0.30 m drop) cleanly underneath",
+        "Dual-Crew >=4.0 m Curved Wagon Docking, Pre-360 Floor Lock & +0.40 m Riser Climb: P04 and P07 sweep ~1.80 m-wide rolling_scenic_riser_wagon through a >=2.6-2.8 m Stage-Right #2 wing bay onto center-stage spike marks and lock it before Frame 360; after ~0.4-0.6 m clear-front P02->P05 delivery, all 7 crew clear behind wing_masking_legs as P05 climbs +0.40 m onto the top deck",
+        "Strict 180-Deg South-Hemisphere 5-Shot Theater Cinematography: Corridor Steadicam lead -> lateral wing-gallery dolly -> onstage diagonal crane -> riser orbital arc (staged cleanly north of the closed curtains) -> @469 auditorium house pullback master as fly-bar trims up to ~2.95-3.10 m and curtains part >=2.5 m each"
+      ],
+      "media": [
+        {
+          "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png（关节体块 · 分件纯色）",
+          "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png (Articulated Volumetric Blockout · Multi-Part Semantic Solid Color)",
+          "path": "media/4d_112_gen_txt/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Task: Countdown to Curtain Rise — Three-Zone Backstage-to-Proscenium Prop Relay, Opposite-Phase Counterweight Fly-Bar Ducking, Dual-Crew Curved Scenic Wagon Docking & Five-Shot Curtain Reveal\n\nBuild an animated 3D theater backstage-to-live-stage scene from scratch in **Blender 4.5 LTS** following the **untextured matte articulated volumetric blockout geometry and multi-part semantic solid-color shading style** shown in `inputs/granularity_reference.png`. Render a **24.0-second** (`576 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **5-shot multi-camera sequence** spanning three architecturally distinct connected theater zones (`Zone A` L-Bend Backstage Prop Corridor & Rack Alcove -> `Zone B` Stage-Left Wing Crossover, Prompt Desk & Pin-Rail Counterweight Gallery -> `Zone C` Live Level Proscenium Stage Deck with Center-Stage Spike Marks, Wing Masking Legs & Orchestra-Edge Apron), choreographing **eight concurrently active crew & cast members (`p01`–`p08`)** and **three coupled theatrical mechanisms**.\n\n---\n\n## 1. Fixed World-Space Theater Compass, Three-Zone Connected Architecture & Multi-Part Solid-Color Granularity\n\n1. **Fixed World-Space Theater Compass & Strict `180°` `South` Camera Hemisphere Rule**:\n   Orient the entire connected theater complex to a single fixed world-space compass (`+Z` Up above one shared coplanar level walking floor datum across the backstage corridor, wing gallery, and main stage deck):\n   - **`North` (`+Y` — Upstage)**: Toward the upstage architectural backdrop wall and the north lane of the backstage corridor.\n   - **`South` (`-Y` — Proscenium Audience / House)**: Toward the proscenium arch, main proscenium curtains, orchestra-edge stage apron, and recessed auditorium seating house.\n   - **`West` (`-X` — Stage-Left Wing & Backstage Corridor / Screen-Left)**: Backstage L-bend prop corridor (`Zone A`) and Stage-Left wing gallery (`Zone B`); remains consistently on **screen-left** across all five shots.\n   - **`East` (`+X` — Stage-Right Wing / Screen-Right)**: Stage-Right scenic wagon wing bay behind the east wing masking legs; remains consistently on **screen-right** across all five shots.\n   - **Strict `180°` `South` Camera Hemisphere & Closed-Curtain Sightline Rule**: Keep every camera across Shots 1–5 strictly on the `South` side of its action axis looking generally `North` (or slightly `North-West` / `North-East`), so `West` never flips from screen-left and `East` never flips from screen-right. Because `main_proscenium_curtain_left` and `main_proscenium_curtain_right` remain closed flush across the proscenium arch until `Shot 5`, stage `Shots 2, 3, and 4` inside the downstage playing margin **just north (upstage) of the closed curtain line** so the closed curtains sit behind the camera lens without obstructing onstage sightlines, then cut in `Shot 5` (`Frame 469`) south into the Auditorium House centerline right as the proscenium curtains sweep open.\n\n2. **Three Connected Architectural Theater Zones & Dedicated Coplanar Flat-Top Floor Slabs (Strictly Static Across All Cuts)**:\n   Construct one continuous, fully enclosed 3D theater complex (`~23 m` East-West span × `~18 m` North-South depth × `~6.8 m` fly-loft height; never shift walls, racks, masking legs, or floor marks between cuts):\n   - **`Zone A` — L-Bend Backstage Prop Corridor & Rack Alcove (Far `West` Wing)**:\n     * **Southwest Prop Storage Alcove**: Recessed pocket at the southwest end of the corridor housing the static open **`backstage_prop_rack`** against its west wall, physically supporting **`hero_lantern_staff`** at `Frame 1`.\n     * **Main East-West Backstage Corridor (`~7.0–7.5 m` corridor run, `~4.4 m` clear interior width, `~3.8 m` ceiling soffit height with overhead work-light housings)**: Wide enough to carry eastbound prop-runner traffic along its south-center lane past oncoming westbound rolling wardrobe traffic along its north lane (which turns into a northwest wardrobe storage bay), while reserving a clear south interior Steadicam tracking lane inside the enclosed corridor walls. Its east end opens directly into `Zone B` through the **`Wing Crossover Portal`** (`~2.4 m` clear width × `~2.9 m` clear height).\n   - **`Zone B` — Stage-Left Wing Crossover, Prompt Desk & Pin-Rail Counterweight Gallery (`West` of the Proscenium Opening)**:\n     * **Downstage-Left Prompt Desk**: Compact stage-manager cue desk with an angled script/cue console stationed in the downstage-left wing pocket well south of the crossover lane, leaving the central wing crossover threshold completely unobstructed.\n     * **Upstage-Left Pin-Rail & Counterweight Arbor Guide Wall**: Waist-high horizontal belaying pin-rail along the upstage-left wing gallery with an unobstructed **`~1.5 m` belaying walkway** in front of it, vertical purchase hemp lines rising to high fly-loft pulley sheaves, and vertical wall guide tracks carrying **`rising_counterweight_arbor`** mechanically coupled to **`descending_fly_bar_batten`**.\n     * **Dedicated Backstage & Wing Floor Slab (`corridor_and_wing_floor_slab`)**: Single continuous, level, flat-top 3D floor slab spanning `Zone A` and `Zone B` at the shared ground floor datum (`>= 0.20 m` slab thickness extending downward below the walking surface, uniformly subdivided to `>= 400` triangles), strictly free of any raised baseboards, curbs, doorway thresholds, desks, or guide rails.\n   - **`Zone C` — Live Level Proscenium Stage Deck, Generous Wing Bays, Spike Marks & Orchestra-Edge Apron (`Center` & `East`)**:\n     * **Dedicated Stage Deck Floor Slab (`main_stage_deck_slab`)**: Single continuous, level, flat-top 3D floor slab spanning the main proscenium playing deck (`~7.4 m` clear stage width between left and right wing masking legs × **`~8.0–8.5 m` clear stage depth** from the closed main curtain line north to the upstage architectural backdrop wall) and the Stage-Right scenic wagon wing bay, seamlessly coplanar with `corridor_and_wing_floor_slab` (`>= 0.25 m` slab thickness below the walking surface, uniformly subdivided to `>= 400` triangles, zero raised curbs, steps, wagons, or auditorium seats merged). Mark the center-stage docking target (well upstage of the fly-bar plane) with high-contrast coplanar L-corner **Center-Stage Spike Marks**, and extend a shallow orchestra-edge apron south of the proscenium line overlooking a stepped-down (`~0.90 m` lower) auditorium house with simplified seating rows.\n     * **Symmetric Wing Masking Legs & Proscenium Arch (`wing_masking_legs`)**: Tall vertical matte dark theater masking legs framing both the Stage-Left (`West`) and Stage-Right (`East`) sidelines into two generously sized side entry bays per wing:\n       - **`#1` Downstage Wing Entry Bays (`~2.1–2.3 m` clear pass-through width)** aligned with the wing crossover relay lane and overhung by the outer ends of `descending_fly_bar_batten`;\n       - **`#2` Upstage Scenic-Wagon Wing Bays (`>= 2.6–2.8 m` clear pass-through width)** wide enough for the `~1.80 m`-wide `rolling_scenic_riser_wagon` and its two pushing crew members to sweep out of the Stage-Right wing bay onto Center Stage while maintaining **`>= 0.35 m` lateral clearance** from every masking leg edge!\n       Pair the masking legs with solid proscenium arch side piers and an upper proscenium header valance (`~7.2–7.4 m` clear proscenium width × `~4.6–4.8 m` clear arch height) plus a full-width upstage scenic backdrop wall closing off any background void.\n     * **Parting Proscenium Curtains (`main_proscenium_curtain_left`, `main_proscenium_curtain_right`)**: Pleated multi-fold solid-color main curtain halves spanning the proscenium arch, meeting flush at centerline (seam gap `<= 35 mm`) from `Frame 1` through `Frame 474` before parting symmetrically outward (`>= 2.5 m` travel each into the left and right proscenium stacks) in `Shot 5`.\n\n3. **Articulated Volumetric Blockout & Multi-Part Semantic Solid-Color Specification (`inputs/granularity_reference.png`)**:\n   - Strictly match the **untextured matte articulated volumetric blockout geometry and multi-part semantic solid-color palette** of `inputs/granularity_reference.png`: **zero bitmap/photographic UV textures, zero procedural woodgrain or noise shaders, and zero glossy/metallic mirror reflections**.\n   - **Eight Decoupled Articulated Block-Figure Actors (`p01`–`p08`)**: Construct every character (`~1.72–1.76 m` standing height) using the exact articulated anatomy of `inputs/granularity_reference.png`:\n     * Smooth rounded/ellipsoidal head on a short cylindrical neck with **zero sculpted facial features** (no eyes, nose, mouth, or ears) and a crisp **horizontal rectangular front eye-visor orientation strip** making gaze yaw and pitch unmistakable;\n     * Separate articulated upper torso block (with short upper-arm sleeve blocks and a **contrasting horizontal front chest-orientation strip/badge**) decoupled from the lower pelvis/hip block for genuine waist and hip flexion during crouching, ducking, rope hauling, floor-lock bending, and wagon pushing;\n     * Two-segment articulated upper/lower arms hinged at shoulder and elbow, terminating in **solid rectangular block/mitten hand contact proxies (zero individual five-finger phalanges)**;\n     * Two-segment articulated thigh/shin legs hinged at hip, knee, and ankle, terminating in **flat-soled rectangular shoe-base blocks**.\n     * Assign each of the 8 characters a distinct multi-part semantic solid-color outfit (separate matte solid colors for visor strip, shirt/technical vest, chest badge, trousers, and shoes; e.g., dark backstage crew shirts with distinctly colored technical vests for crew `p01`–`p04` and `p06`–`p08` vs. standout theatrical tunic colors for `p05_lead_performer`):\n       1. **`p01_prop_runner`**: Backstage prop runner starting beside `backstage_prop_rack` in `Zone A`'s southwest alcove.\n       2. **`p02_wing_stagehand`**: Stage-Left wing relay stagehand starting in `Zone B`'s crossover threshold facing `West`.\n       3. **`p03_flyman_rigger`**: Flyman rigger stationed at `Zone B`'s upstage-left pin-rail walkway gripping the counterweight purchase line.\n       4. **`p04_wagon_lead`**: Front/steering wagon stagehand starting inside `Zone C`'s Stage-Right upstage wing bay gripping the leading push/guide handle of `rolling_scenic_riser_wagon`.\n       5. **`p05_lead_performer`**: Lead stage performer starting in the upstage-center/left warm-up area of `main_stage_deck_slab`.\n       6. **`p06_costume_pusher`**: Wardrobe crew member starting near the east end of `Zone A`'s corridor north lane pushing `rolling_wardrobe_rack` westward.\n       7. **`p07_wagon_tail`**: Rear wagon stagehand starting behind `rolling_scenic_riser_wagon` in the Stage-Right upstage wing bay gripping its rear push bar.\n       8. **`p08_stage_manager`**: Stage Manager starting beside `Zone B`'s downstage-left Prompt Desk holding a multi-part cue clipboard block.\n   - **Multi-Part Props & Three Coupled Stage Mechanisms**:\n     * **`hero_lantern_staff` (`~1.55 m` total length)**: Multi-part ceremonial staff combining a matte timber-tone shaft (`~0.045 m` diameter), contrasting collar bands, an open geometric lantern cage head (`~0.24 m` wide), a warm amber/ivory inner core block, and a top finial cap.\n     * **`rolling_wardrobe_rack` (`~1.35 m` long × `0.60 m` wide × `1.70 m` tall)**: Four-caster rolling garment rack hung with 4–5 distinct matte solid-color blockout costume tunics.\n     * **`descending_fly_bar_batten` (`~8.6 m` wide horizontal pipe batten + 6 suspended multi-part stage lantern cans) + `rising_counterweight_arbor` (Stage-Left wall arbor carriage + stacked ochre/orange counterweight bricks)**: Spanning `East-West` across the mid-downstage overhead plane (well south/downstage of the center-stage wagon spike marks) so its Stage-Left end overhangs the `#1` Downstage Wing Entry Bay. **All specified fly-bar heights refer strictly to the lowest underside of the entire `descending_fly_bar_batten` assembly including its suspended lantern cans above the floor datum.** Couple `descending_fly_bar_batten` and `rising_counterweight_arbor` via overhead loft lines so **`ΔZ_batten` and `ΔZ_arbor` always move in strict opposite vertical phase**.\n     * **`rolling_scenic_riser_wagon` (`~1.80 m` wide × `~1.25 m` deep × `0.40 m` top-deck elevation)**: Wheeled scenic platform featuring a flat `+0.40 m` upper performance deck, an integrated front (south-facing) `+0.20 m` intermediate step tread, 4 bottom caster wheel blocks, side/rear push-bar handles, and a contrasting pivoting **floor-lock brake lever** on its lower side chassis.\n\n---\n\n## 2. Five-Shot Multi-Camera Choreography & Coupled Causal Timeline (`24.0 s` / `576 Frames` @ `24 fps`)\n\nAnimate one continuous 576-frame world timeline with four hard camera cuts (`Frames 121, 241, 361, 469`) preserving exact world positions, velocities, foot plants, hand grasps, and mechanism states across every cut:\n\n1. **`Shot 1` (`Frames 1 – 120`, `0.00 s – 5.00 s`) — Backstage Corridor Steadicam Lead/Back-Tracking Shot (`>= 2.8 m` Travel): Rack Pickup & Opposite-Traffic Wardrobe Dodge**:\n   - **Camera (`shot_1_corridor_steadicam_lead`)**: Eye-level (`~1.45 m` above the floor) wide Steadicam (`~24–28 mm` focal length) gliding eastward (`>= 2.8 m` smooth back-tracking/leading travel) along the unobstructed south interior lane of `Zone A` while looking `North-West` panning smoothly toward `North`, moving ahead of `p01_prop_runner` and keeping both `p01_prop_runner` and `hero_lantern_staff` cleanly framed from rack lift to the `Wing Crossover Portal`.\n   - **Action**: Over `Frames 1–16`, `p01_prop_runner` lifts `hero_lantern_staff` cleanly off `backstage_prop_rack`, rounds the southwest L-bend corner into the main corridor, and jogs briskly eastward (`~1.85–2.15 m/s`, `>= 7.5 m` total run) along the south-center lane toward the `Wing Crossover Portal`. Concurrently, `p06_costume_pusher` pushes `rolling_wardrobe_rack` westward (`~0.80 m/s`, `>= 4.2 m` travel) along the corridor's north lane toward the northwest wardrobe bay; `p01_prop_runner` weaves cleanly past the oncoming rack mid-corridor (`~Frames 54–76`) with `>= 0.45 m` lateral clearance and zero contact. Beginning at **`Frame 96`**, `p03_flyman_rigger` in `Zone B` initiates the counterweight purchase-line haul so `descending_fly_bar_batten` starts lowering smoothly from its upper loft rest position (`~3.45 m` clear underside height above the floor).\n\n2. **`Shot 2` (`Frames 121 – 240`, `5.00 s – 10.00 s`) — Stage-Left Wing-Gallery Lateral Tracking Shot (`>= 1.8 m` Travel): Relay Handoff, Stepping Pin-Rail Haul & `>= 0.30 m` Fly-Bar Crouch-Duck**:\n   - **Camera (`shot_2_wing_handoff_and_flybar_duck_track`)**: Hard cut at `Frame 121` to an eye-level (`~1.45 m` height) wide (`~24 mm`) lateral tracking camera positioned inside the downstage-left wing pocket just north of the closed proscenium curtain line, tracking **`>= 1.8 m` eastward** while looking `North` into `Zone B` and the Stage-Left `#1` wing entry. Keep `p02_wing_stagehand` and `hero_lantern_staff` continuously framed in the foreground/midground while clearly showing `p03_flyman_rigger`, `rising_counterweight_arbor` climbing the upstage-left guide wall, and the Stage-Left end of `descending_fly_bar_batten`.\n   - **Action**:\n     * **Wing Crossover Handoff (`Frames 126–156`, `wing_prop_handoff`)**: Emerging eastward through the `Wing Crossover Portal`, `p01_prop_runner` converges on `p02_wing_stagehand` at the crossover threshold (`min surface distance <= 0.45 m`). Both crew members grip `hero_lantern_staff` simultaneously (`<= 35 mm` dual hand contact over `Frames 136–150`) before `p01_prop_runner` releases and peels back southwest behind the Stage-Left Prompt Desk while `p02_wing_stagehand` begins pacing continuously eastward at `Frame 156`.\n     * **Stepping Opposite-Phase Rigging Haul & `>= 0.30 m` Fly-Bar Crouch-Duck (`Frames 96–236`, `fly_bar_lowering_and_duck`)**: Across **`Frames 96–192`** (visibly completing across the first three seconds of `Shot 2`), **`p03_flyman_rigger` hauls hand-over-hand down the purchase line while stepping backward `~0.65–0.80 m` along the pin-rail walkway into a knee-bent belaying tie-off stance**, driving `descending_fly_bar_batten` down by `~1.80 m` until **its lowest lantern-can underside settles at `~1.65 m` clear height above the floor**, while `rising_counterweight_arbor` climbs **`~1.80 m` upward in strict opposite vertical phase** along the wing guide wall! Continuing his unbroken eastward walk through the `#1` Downstage Wing Entry Bay (`Frames 172–222`), **`p02_wing_stagehand` flexes knees, hips, and waist into a deep athletic crouch (`dropping head and upper-torso height by >= 0.32 m`, lowering head top from `~1.74 m` down to `~1.36 m`) and tilts `hero_lantern_staff` low (`<= 1.40 m` top height), ducking cleanly underneath the `~1.65 m` underside of `descending_fly_bar_batten` with `>= 0.22 m` positive overhead clearance and zero mesh overlap**, then rises smoothly upright onto `main_stage_deck_slab` while keeping an active continuous walking cadence onward toward Center Stage! Meanwhile, `p08_stage_manager` walks (`>= 1.3 m`) from the Prompt Desk to the downstage-left `#1` wing leg corner to monitor and cue the stage convergence.\n\n3. **`Shot 3` (`Frames 241 – 360`, `10.00 s – 15.00 s`) — Elevated Stage-Diagonal Crane/Dolly (`>= 2.4 m` Travel): Dual-Crew `>= 4.0 m` Curved Scenic Wagon Docking, Pre-360 Floor Lock & Stage Convergence**:\n   - **Camera (`shot_3_stage_diagonal_wagon_crane`)**: Hard cut at `Frame 241` to an elevated (`~2.8 m -> 2.1 m` height) wide (`~24 mm`) diagonal crane/dolly moving **`>= 2.4 m` eastward and slightly descending** inside the downstage margin just north of the closed proscenium curtains while looking `North-East` -> `North`, keeping `rolling_scenic_riser_wagon`, `p04_wagon_lead`, `p02_wing_stagehand`, and `p05_lead_performer` framed together across the stage deck.\n   - **Action (`scenic_wagon_curved_docking`)**: Having launched their rollout at `Frame 178` from the Stage-Right upstage wing bay, **`p04_wagon_lead` and `p07_wagon_tail` push and steer `rolling_scenic_riser_wagon` (`~0.70–0.85 m/s` steady pushing gait across `Frames 180–340`, total curved path `>= 4.4 m`) out through the `>= 2.6–2.8 m`-wide Stage-Right `#2` Upstage Wing Bay (`>= 0.35 m` clearance from `wing_masking_legs`), rotating the wagon smoothly onto the Center-Stage Spike Marks** well upstage of `descending_fly_bar_batten` with its front `+0.20 m` step tread squared toward `South` by `Frame 340`. Over **`Frames 342–358` (strictly before `Frame 360`)**, `p04_wagon_lead` bends at the side chassis and **pivots the wagon's floor-lock brake lever downward into locked contact, immobilizing `rolling_scenic_riser_wagon` rigidly in place (`<= 5 mm` drift from `Frame 362` through `Frame 576`)**. Simultaneously, **`p02_wing_stagehand` maintains a continuous, unpaused onstage walking stride all the way from his post-duck recovery through `Frame 340`** (`>= 4.0 m` total travel from wing threshold to center-stage approach) as `p05_lead_performer` walks downstage (`>= 1.8 m`) from upstage warm-up blocking to meet `p02` clear in front of the docking riser.\n\n4. **`Shot 4` (`Frames 361 – 468`, `15.00 s – 19.50 s`) — Medium-Close Riser Orbital Arc (`>= 2.6 m` Arc): Clear-Front Prop Delivery, Bidirectional Wing Clear-Out & `+0.40 m` Two-Step Riser Ascension**:\n   - **Camera (`shot_4_riser_handoff_and_climb_arc`)**: Hard cut at `Frame 361` to a medium-close (`~1.35 m` lens height, `~28–32 mm`) dynamic orbital arc sweeping **`>= 2.6 m` from Stage-Left-Center toward Stage-Right-Center** inside the downstage playing margin north of the closed curtains while staying aimed `North` at the locked riser, keeping `rolling_scenic_riser_wagon`, `p05_lead_performer`, and `hero_lantern_staff` continuously framed.\n   - **Action**:\n     * **Clear-Front Center-Stage Prop Delivery (`Frames 364–396`, `center_stage_prop_delivery`)**: Standing **`~0.4–0.6 m` clear in front (`South` / downstage) of the locked `rolling_scenic_riser_wagon`'s front step** so `p02_wing_stagehand`'s shoes and shins maintain generous positive clearance from the riser chassis, `p02_wing_stagehand` hands `hero_lantern_staff` directly into `p05_lead_performer`'s block hands (`simultaneous two-person contact <= 35 mm` over `Frames 374–390`).\n     * **Synchronized 7-Crew Wing Clear-Out & `+0.40 m` Riser Climb (`Frames 398–468`, `riser_ascension_and_wing_clearout`)**: Immediately after releasing the staff, **`p02_wing_stagehand` turns and retreats briskly `West`ward (`~1.4–1.6 m/s`, `>= 3.0 m` travel) completely behind the Stage-Left `wing_masking_legs`**, **`p04_wagon_lead` and `p07_wagon_tail` retreat briskly `East`ward (`~1.1–1.3 m/s`, `>= 2.4–2.6 m` travel) completely behind the Stage-Right `wing_masking_legs`**, and **`p08_stage_manager` walks `West`ward (`>= 1.2 m`) back to the Stage-Left Prompt Desk** to call the opening cue — clearing **100% of backstage crew into the masked wings before `Frame 468`**. Simultaneously (`Frames 404–456`), **`p05_lead_performer` steps forward onto the `+0.20 m` intermediate tread and climbs cleanly onto `rolling_scenic_riser_wagon`'s `+0.40 m` top deck (achieving a true `+0.40 m` foot-sole elevation above `main_stage_deck_slab`)**, pivoting to face `South` toward the proscenium arch.\n\n5. **`Shot 5` (`Frames 469 – 576`, `19.50 s – 24.00 s`) — Auditorium House-Center Proscenium Pullback Master (`>= 3.0 m` Pullback): Opposite-Phase Live-Show Fly-Bar Trim (`~2.95–3.10 m`), Symmetric `>= 2.5 m` Curtain Opening & Solo Tableau**:\n   - **Camera (`shot_5_proscenium_curtain_reveal_master`)**: Hard cut at `Frame 469` outside into the Auditorium House centerline looking straight `North` at the Proscenium Arch, pulling smoothly backward (`South`ward) and rising gently (`~1.75 m -> 2.35 m` above the stage floor datum, **`>= 3.0 m` 3D pullback travel**, `~24–28 mm` master lens) to frame the entire proscenium portal while keeping `p05_lead_performer`, `hero_lantern_staff`, and `rolling_scenic_riser_wagon` centered inside the arch.\n   - **Action (`fly_trim_and_proscenium_curtain_reveal`)**:\n     * Across **`Frames 469–532`**, on `p08_stage_manager`'s cue, `p03_flyman_rigger` pays out and locks the pin-rail line so **`descending_fly_bar_batten` trims smoothly upward by `~1.30–1.45 m` until its lowest lantern-can underside reaches live-show trim height `~2.95–3.10 m` above `main_stage_deck_slab`** (well above `p05_lead_performer`'s head and raised `hero_lantern_staff` atop the `+0.40 m` riser!) while `rising_counterweight_arbor` descends **`~1.30–1.45 m` downward in strict opposite vertical phase** and locks.\n     * Across **`Frames 475–548`**, **`main_proscenium_curtain_left` sweeps smoothly `>= 2.6 m` `West`ward and `main_proscenium_curtain_right` sweeps smoothly `>= 2.6 m` `East`ward** into the proscenium wing stacks, unveiling **`p05_lead_performer` standing poised atop the locked `+0.40 m` `rolling_scenic_riser_wagon` deck and raising `hero_lantern_staff` into a commanding solo opening tableau** (with the staff top remaining cleanly below the `~2.95–3.10 m` trimmed fly-bar underside) — while all seven backstage crew members (`p01`, `p02`, `p03`, `p04`, `p06`, `p07`, `p08`) remain completely hidden offstage behind `wing_masking_legs` and the proscenium arch piers!\n\n---\n\n## 3. Physical Contact, Anti-Skating & Deliverable Constraints\n\n- **Zero Interpenetration, Frame-by-Frame Planted-Foot Gait & Contact Closure**: Enforce zero volumetric mesh interpenetration across oncoming corridor traffic (`p01` vs `p06` and `rolling_wardrobe_rack`), `p02` and `hero_lantern_staff` beneath the lowest lantern-can underside of `descending_fly_bar_batten`, `p02` in front of `rolling_scenic_riser_wagon`, `rolling_scenic_riser_wagon` and its pushers through `wing_masking_legs`, and `p05` + raised `hero_lantern_staff` beneath the trimmed fly-bar. Plant stance feet cleanly on `corridor_and_wing_floor_slab` and `main_stage_deck_slab` on every walking, jogging, and wagon-pushing stride without horizontal foot skating; maintain simultaneous two-person hand contact (`<= 35 mm`) during both `p01 -> p02` and `p02 -> p05` prop transfers; and keep `rolling_scenic_riser_wagon` rigidly locked on its center-stage spike marks from `Frame 360` through `Frame 576`.\n- **Required Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`), and `submission/scene_manifest.json` conforming strictly to `SCENE_MANIFEST.md`.\n",
+      "prompt_md_zh": "# 任务：开演倒计时 —— 三分区后台至镜框舞台双人道具接力、反相配重吊杆低姿钻越、双场务弧线推车入位锁死与五分镜大幕揭幕\n\n请严格遵循 `inputs/granularity_reference.png` 所示的**无贴图哑光关节体块白模几何粒度与分件语义纯色着色规范**，在 **Blender 4.5 LTS** 中从零构建完整三维剧场后台至主舞台动态场景，渲染输出一段 **24.0 秒**（`24 fps` 共 `576 帧`，分辨率 `1280 × 720`，H.264 编码 `.mp4`，无音频）的 **五分镜多机位序列**：横跨建筑特征鲜明且彼此连通的三大剧场分区（`A 区` L 形后台道具走廊与道具架壁龛 -> `B 区` 舞台左翼侧幕过道、提示桌与插销轨配重廊 -> `C 区` 带中央定位地标贴、宽敞侧幕条幕口与乐池台唇的水平镜框式主舞台及观众厅），精密调度 **8 名并发运动演职人员（`p01`–`p08`）** 与 **3 组耦合舞台机械机构**。\n\n---\n\n## 1. 固定世界空间剧场罗盘、三分区连通建筑结构与分件语义纯色白模规范\n\n1. **全片统一剧场世界罗盘与严格 `180°` `南方` 机位半球规则**：\n   全场景统一锚定于单一固定世界空间罗盘（`+Z` 垂直向上，后台走廊、左翼侧幕廊与主舞台共享同一水平共面步行地面基准面）：\n   - **`北方（North / +Y —— 舞台深处 Upstage）`**：朝向主舞台后天幕建筑背景墙与后台走廊北侧车道。\n   - **`南方（South / -Y —— 台口与观众厅 Proscenium Audience）`**：朝向镜框台口、对开主大幕、乐池前沿台唇及下沉观众席区。\n   - **`西方（West / -X —— 舞台左翼与后台走廊 / 屏幕左侧）`**：后台 L 形道具走廊（`A 区`）与舞台左翼侧幕配重廊（`B 区`）；在全部 5 个分镜中始终位于**屏幕左侧**。\n   - **`东方（East / +X —— 舞台右翼 / 屏幕右侧）`**：右侧幕条后方的景物平台车台候场区；在全部 5 个分镜中始终位于**屏幕右侧**。\n   - **严格 `180°` `南方` 机位半球与闭合主大幕视线避让规则**：全部 5 个分镜的相机均须处于动作轴线的 `南方` 半球并朝 `北方`（或微偏 `西北` / `东北`）拍摄，确保 `西方` 始终在屏幕左、`东方` 始终在屏幕右，严禁越轴翻转。由于对开主大幕（`main_proscenium_curtain_left` 与 `main_proscenium_curtain_right`）在第 `1` 至 `474` 帧横跨镜框台口严密闭合遮挡观众厅视线，**分镜 2、分镜 3 与分镜 4 的相机必须布置在闭合主大幕紧北侧（舞台内侧台口前缘余量区）向北拍摄**，使闭合主大幕位于镜头背后绝不遮挡舞台调度；直至第 `469` 帧 **分镜 5** 硬切至观众厅正中轴线，正面捕捉闭合主大幕向左右对称拉开揭晓舞台亮相的完整仪式感。\n\n2. **三分区连通剧场三维建筑与两块共面平顶专用三维地面板（全片世界坐标严禁漂移）**：\n   构建封闭完整的三分区连通剧场综合体（东西总跨度约 `23 m` × 南北总纵深约 `18 m` × 吊杆栅顶净高约 `6.8 m`，严禁在切镜间挪动墙体、侧幕或地面定位贴）：\n   - **`A 区` —— L 形后台道具走廊与道具架壁龛（最 `西方` 后台翼）**：\n     * **西南道具取用壁龛**：位于后台走廊西南端折角处的内凹壁龛，西墙旁立有开放式静态后台道具架 **`backstage_prop_rack`**，第 1 帧稳固承托主道具 **`hero_lantern_staff`**。\n     * **东西向后台主走廊（走廊长约 `7.0–7.5 m`，室内净宽约 `4.4 m`，顶棚管线与工作灯顶高约 `3.8 m`）**：北侧车道与中南侧车道足够容纳东行取道具奔跑路线与西行服装挂架逆向推行路线（西端折入西北服装收纳湾）双向安全错车，同时沿走廊最南侧预留无遮挡室内斯坦尼康跟拍走道，确保相机全程位于封闭走廊墙体之内绝不穿墙；走廊东端经敞开的**侧幕过道门洞（`Wing Crossover Portal`，净宽约 `2.4 m` × 净高约 `2.9 m`）**直通 `B 区`。\n   - **`B 区` —— 舞台左翼侧幕过道、舞台监督提示桌与插销轨配重廊（镜框台口 `西方` 外侧）**：\n     * **左前侧幕舞台监督提示桌**：带倾斜台本控台面的紧凑工作桌，布置于左翼偏南侧口袋区，完全让出中段侧幕接力过道。\n     * **左后侧幕插销轨与墙面配重滑车导轨系统**：沿左翼北侧廊道布置齐腰高系绳插销横轨（Pin-Rail），插销轨正前方预留 **`~1.5 m` 无遮挡拉绳退步作业走道**；竖向牵引麻绳升向高空栅顶滑轮组，与沿墙竖轨滑动的**配重滑车 `rising_counterweight_arbor`** 及舞台上空的**升降吊杆 `descending_fly_bar_batten`** 构成机械反相耦合。\n     * **后台走廊与左翼专用三维地面板（`corridor_and_wing_floor_slab`）**：覆盖 `A 区` 与 `B 区`、顶面严格水平齐平于全场共享步行地面基准面、向下具真实板厚（厚度 `>= 0.20 m`）且均匀网格细分（`>= 400` 个三角面）的独立三维地面板，严禁混入任何凸起踢脚线、门槛、栏杆或提示桌。\n   - **`C 区` —— 水平镜框式主舞台台面、宽裕侧幕出入口、中央定位地标贴与乐池前沿台唇（`中区` 与 `东方` 右翼）**：\n     * **主舞台专用三维地面板（`main_stage_deck_slab`）**：覆盖主镜框表演台面（左右侧幕条之间舞台净宽约 `7.4 m` × **自闭合主大幕线向北至后天幕建筑背景墙的舞台净纵深约 `8.0–8.5 m`**）及右翼景物车台候场湾、顶面与 `corridor_and_wing_floor_slab` 严格水平共面、向下板厚 `>= 0.25 m` 且均匀细分（`>= 400` 个三角面）的独立三维台面板（严禁混入凸起路缘、台阶、车台或观众席）。在升降吊杆平面以北的舞台中后主表演区嵌设严格与台面共面的高对比 L 形**舞台中央定位地标贴（Center-Stage Spike Marks）**；镜框线以南延伸出乐池前沿台唇，俯临下沉约 `0.90 m` 的观众厅地面与简化排椅体块。\n     * **对称侧幕遮蔽条幕与镜框台口框（`wing_masking_legs`）**：沿舞台左翼（`西方`）与舞台右翼（`东方`）边界对称竖立高大哑光深色侧幕条幕，在每侧均划分出两处净宽充裕的侧幕出入口：\n       - **`#1` 前侧幕人员接力入口（通行净宽约 `2.1–2.3 m`）**：正对左翼侧幕接力过道，且恰好处于 `descending_fly_bar_batten` 外端悬挑段正下方；\n       - **`#2` 后侧幕大型车台出入口（通行净宽 `>= 2.6–2.8 m`）**：确保宽约 `1.80 m` 的 `rolling_scenic_riser_wagon` 与随车推行的两名场务自右翼后侧候场湾沿弧线旋出上台时，车体及人员与每一道 `wing_masking_legs` 侧幕边缘均保持 **`>= 0.35 m` 安全侧向净距**，彻底杜绝磕碰穿模！\n       侧幕条配合厚重的镜框台口左右侧柱与上檐口（台口净开度宽约 `7.2–7.4 m` × 高约 `4.6–4.8 m`）以及北端全宽后景建筑背景墙，构成严密无虚空的剧场围合。\n     * **左右对开镜框主大幕（`main_proscenium_curtain_left`、`main_proscenium_curtain_right`）**：垂挂于镜框台口线的多褶分件纯色主大幕左右两幅，在第 `1` 至 `474` 帧于台口中线严密闭合贴合（中缝间距 `<= 35 mm`），并在分镜 5 中向东西两侧幕袋对称拉开（每侧位移 `>= 2.5 m`）。\n\n3. **关节体块白模与分件语义纯色材质规范（严格对齐 `inputs/granularity_reference.png`）**：\n   - 严格复现 `inputs/granularity_reference.png` 的**无贴图哑光关节体块几何构造与分件语义纯色材质体系**：**全程零位图/照片 UV 贴图、零程序化木纹或噪波肌理、零镜面高光金属反射**。\n   - **8 名独立解耦关节体块角色（`p01`–`p08`）**：每名角色（直立身高约 `1.72–1.76 m`）均须严格采用 `inputs/granularity_reference.png` 的关节体块解剖结构：\n     * 短圆柱颈部上方承托圆润椭球头块，**严禁雕刻任何五官细节（无眼耳口鼻）**，仅在面部正前方嵌设一条高辨识度的**横向矩形朝向眼罩条（Eye-Visor Strip）**以清晰指示头部偏航与俯仰朝向；\n     * 独立铰接的上躯干方盒体块（带短袖肩块与**正面横向胸牌朝向色条**）与下方独立骨盆髋部块分离，确保屈膝钻杆、退步拉绳、俯身拨锁与推车时具备真实的腰髋屈伸；\n     * 肩、肘双段铰接的矩形上下臂体块，末端为**实心矩形方盒/连指接触手块（严禁建出五指指节！）**；\n     * 髋、膝、踝双段铰接的矩形大腿与小腿体块，末端为**平底矩形方盒鞋块**。\n     * 为 8 名角色配置语义分明、一眼可辨的分件哑光纯色服装（头块肤色、正面眼罩条、上衣/工装马甲、胸前标识条、裤装、鞋块各自使用独立哑光纯色；后台组 `p01`–`p04`、`p06`–`p08` 着深色场务底衫配不同纯色工装马甲，主演 `p05_lead_performer` 着醒目的舞台撞色礼服体块）：\n       1. **`p01_prop_runner`（后台取道具接力员）**：第 1 帧位于 `A 区` 西南道具壁龛 `backstage_prop_rack` 旁。\n       2. **`p02_wing_stagehand`（左翼接力钻杆场务）**：第 1 帧位于 `B 区` 侧幕过道接力口面朝 `西方` 待命。\n       3. **`p03_flyman_rigger`（左翼插销轨吊杆技师）**：驻守 `B 区` 左后侧插销轨作业走道，双手握持配重牵引绳。\n       4. **`p04_wagon_lead`（车台前导转向兼踩锁场务）**：第 1 帧位于 `C 区` 右翼后侧候场湾握持 `rolling_scenic_riser_wagon` 前导推把。\n       5. **`p05_lead_performer`（主舞台领衔主演）**：第 1 帧位于 `main_stage_deck_slab` 后场偏左区域走位热身。\n       6. **`p06_costume_pusher`（后台逆向推衣架场务）**：第 1 帧位于 `A 区` 走廊东段北侧车道扶推 `rolling_wardrobe_rack` 向西行进。\n       7. **`p07_wagon_tail`（车台后方助推场务）**：第 1 帧位于右翼后侧候场湾 `rolling_scenic_riser_wagon` 后方握持后推杆。\n       8. **`p08_stage_manager`（舞台监督）**：第 1 帧立于 `B 区` 左前提示桌旁手持分色提示夹板。\n   - **多部件分色道具与三组耦合舞台机械机构**：\n     * **`hero_lantern_staff`（礼仪灯笼长杖，总长约 `1.55 m`）**：由哑光深木色杖杆（直径约 `0.045 m`）、分色环箍、几何镂空灯笼框（宽约 `0.24 m`）、暖琥珀/象牙纯色灯芯块与杖顶冠饰分件拼合。\n     * **`rolling_wardrobe_rack`（四轮移动服装挂架，长约 `1.35 m` × 宽 `0.60 m` × 高 `1.70 m`）**：带 4 只底轮与龙门横杆，悬挂 4–5 件色彩各异的哑光纯色戏服体块。\n     * **`descending_fly_bar_batten`（东西向横跨舞台前中区的升降灯光/景杆吊杆，宽约 `8.6 m` 横管 + 下挂 6 只分件纯色舞台灯具壳体）+ `rising_counterweight_arbor`（左翼墙面配重滑车框 + 叠层赭橙色配重砖块）**：吊杆位于中央车台定位贴南侧前中场区上空，其西端悬挑覆盖左翼 `#1` 前侧幕入口通道。**全片所有吊杆高度指标均严格指代包含下挂灯具壳体在内的整根 `descending_fly_bar_batten` 组件最低下缘距地面基准面的垂直净高！** 吊杆经栅顶钢索与墙面配重滑车相连，确保 **`ΔZ_batten` 与 `ΔZ_arbor` 全程严格保持垂直反相运动（一降必一升、一升必一降）**。\n     * **`rolling_scenic_riser_wagon`（带轮双踏步舞台景物平台车台，宽约 `1.80 m` × 深约 `1.25 m` × 顶台面净高 `+0.40 m`）**：具备水平 `+0.40 m` 顶层表演甲板、朝南正前方 `+0.20 m` 中间级踏步、4 只底部脚轮块、侧后推拉扶手，以及车架侧面带鲜明对比色的可旋转**地锁刹停扳手（Floor-Lock Lever）**。\n\n---\n\n## 2. 五分镜多机位运镜语法与耦合叙事时间轴（`24.0 s` / `576 帧` @ `24 fps`）\n\n在**同一条连续演进的 576 帧三维世界时间轴**上通过 4 次硬切（第 `121, 241, 361, 469` 帧）串联全部 5 个分镜，严禁跨切镜瞬移角色、重置握持或跳变机构高度：\n\n1. **`分镜 1`（`Frames 1 – 120`，`0.00 s – 5.00 s`）—— 后台走廊斯坦尼康前导后退跟拍（相机位移 `>= 2.8 m`）：架上取杖与逆向移动衣架错车避让**：\n   - **机位与运镜（`shot_1_corridor_steadicam_lead`）**：置于 `A 区` 封闭走廊内南侧无遮挡走道（距地平视高约 `1.45 m`，约 `24–28 mm` 广角）的斯坦尼康相机，在 `p01_prop_runner` 前方平滑**向东前导后退跟移 `>= 2.8 m`**（镜头朝向由 `西北` 平滑摇至 `正北`），全程稳定框住 `p01_prop_runner` 与 `hero_lantern_staff`。\n   - **物理交互**：第 `1–16` 帧，`p01_prop_runner` 从 `backstage_prop_rack` 取下 `hero_lantern_staff`，敏捷绕过西南 L 形拐角转入主走廊中南道，以 **`~1.85–2.15 m/s`** 快步小跑向东（总行程 `>= 7.5 m`）冲向侧幕过道门洞；与此同时，`p06_costume_pusher` 在走廊北道以 `~0.80 m/s` 向西逆向推行 `rolling_wardrobe_rack`（行程 `>= 4.2 m`）驶向西北服装收纳湾，两人在走廊中段（约第 `54–76` 帧）保持 `>= 0.45 m` 横向安全净距无接触敏捷错车！自第 **`96` 帧**起，`B 区` 插销轨旁的 `p03_flyman_rigger` 启动配重绳拉放，使 `descending_fly_bar_batten` 开始从高空停驻位（下缘净高约 `3.45 m`）平稳下放。\n\n2. **`分镜 2`（`Frames 121 – 240`，`5.00 s – 10.00 s`）—— 左翼侧幕廊横向跟移镜头（相机位移 `>= 1.8 m`）：双人过道接力、退步拉绳系销与 `>= 0.30 m` 屈膝低姿钻越吊杆**：\n   - **机位与运镜（`shot_2_wing_handoff_and_flybar_duck_track`）**：第 `121` 帧硬切至闭合主大幕紧北侧、左翼前侧口袋内的平视（高约 `1.45 m`）广角（约 `24 mm`）横向轨道跟移相机，**向东横移 `>= 1.8 m`** 并朝 `正北` 拍摄，全程将 `p02_wing_stagehand` 与 `hero_lantern_staff` 稳定框入画面，同时清晰展现后景插销轨旁的 `p03_flyman_rigger`、沿墙攀升的 `rising_counterweight_arbor` 以及 `descending_fly_bar_batten` 的左翼悬挑端。\n   - **物理交互**：\n     * **侧幕过道双人接力（`Frames 126–156`，`wing_prop_handoff`）**：`p01_prop_runner` 向东穿出侧幕过道门洞与 `p02_wing_stagehand` 近身汇合（两人最近表面间距 **`<= 0.45 m`**），双方手块在第 `136–150` 帧同时闭合握持 `hero_lantern_staff`（间距 `<= 35 mm`）完成稳健交接；随后 `p01` 松手向西南退回提示桌后方待命，`p02` 自第 `156` 帧起持杖连续迈步向东推进！\n     * **退步拉绳反相升降与 `>= 0.30 m` 低姿钻杆（`Frames 96–236`，`fly_bar_lowering_and_duck`）**：在第 **`96–192` 帧**（其后半程完整呈现在分镜 2 前三秒画面中），后景插销轨旁的 **`p03_flyman_rigger` 双手交替拉拽牵引绳并沿插销轨作业走道向后迈退 `~0.65–0.80 m` 沉入屈膝系销制动姿态**，驱动 `descending_fly_bar_batten` 下放约 `1.80 m` 直至**其下挂灯具壳体最低下缘停稳于距地约 `1.65 m` 检修净高**，同时墙面 `rising_counterweight_arbor` **严格反相垂直向上攀升约 `1.80 m`**！`p02_wing_stagehand` 在保持不间断向东步行的同时穿越 `#1` 前侧幕入口（第 `172–222` 帧），**主动深屈双膝、髋部与腰背低姿下潜（头部与上躯干高度下降 `>= 0.32 m`，头顶由约 `1.74 m` 降至约 `1.36 m`）并将 `hero_lantern_staff` 压低斜持（杖顶高 `<= 1.40 m`），在保持 `>= 0.22 m` 正向头顶净空且零网格穿模的前提下从吊杆灯具最低下缘（`~1.65 m`）正下方干净钻过**，踏上 `main_stage_deck_slab` 后顺畅起立并继续连贯迈步走向舞台中央！同侧 `p08_stage_manager` 从提示桌迈步（`>= 1.3 m`）走向左前 `#1` 侧幕角观察台面并打手势调度。\n\n3. **`分镜 3`（`Frames 241 – 360`，`10.00 s – 15.00 s`）—— 舞台高位对角摇臂推进（相机位移 `>= 2.4 m`）：双场务 `>= 4.0 m` 弧线推转车台入位踩锁与连贯步态汇合**：\n   - **机位与运镜（`shot_3_stage_diagonal_wagon_crane`）**：第 `241` 帧硬切至闭合主大幕紧北侧、台口内侧高位（距地约 `2.8 m -> 2.1 m`）的广角（约 `24 mm`）对角升降摇臂相机，**向东兼微降三维摇移 `>= 2.4 m`**（视线由 `东北` 转 `正北`），全程同框框入 `rolling_scenic_riser_wagon`、`p04_wagon_lead`、`p02_wing_stagehand` 与 `p05_lead_performer`。\n   - **物理交互（`scenic_wagon_curved_docking`）**：自第 `178` 帧从右翼后侧候场湾启动的 **`p04_wagon_lead` 与 `p07_wagon_tail` 双人协同扶把推行并转向宽约 `1.80 m` 的重型车台 `rolling_scenic_riser_wagon`（第 `180–340` 帧保持 `~0.70–0.85 m/s` 连续扎实推车步态，弧线总行程 `>= 4.4 m`），穿过净宽 `>= 2.6–2.8 m` 的右翼 `#2` 后侧幕口（与 `wing_masking_legs` 全程保持 `>= 0.35 m` 安全净距），于第 `340` 帧前平滑旋正落位至舞台中央定位地标贴**，使正面 `+0.20 m` 踏步朝向正南。在第 **`342–358` 帧（严格早于第 `360` 帧）**，`p04_wagon_lead` 俯身拨下车台底盘侧面的**地锁刹停扳手**，将 `rolling_scenic_riser_wagon` 自第 `362` 至 `576` 帧彻底锁死在定位贴上（漂移 `<= 5 mm`）；与此同时，**`p02_wing_stagehand` 在第 `156–340` 帧全程保持不间断的连续步行节奏**（总行程 `>= 4.0 m`）稳步走至车台前方的交接点，`p05_lead_performer` 由后场热身区向南迎上前（行程 `>= 1.8 m`）在车台正面踏步前方汇合。\n\n4. **`分镜 4`（`Frames 361 – 468`，`15.00 s – 19.50 s`）—— 车台前中近景动态环绕弧线（相机位移 `>= 2.6 m`）：踏步前净空送达主道具、场务全员分向退隐侧幕与主演 `+0.40 m` 逐级登台**：\n   - **机位与运镜（`shot_4_riser_handoff_and_climb_arc`）**：第 `361` 帧硬切至闭合主大幕紧北侧台口中近景（距地约 `1.35 m`，约 `28–32 mm`）动态环绕弧线相机，**自中偏左向中偏右平滑环绕推进 `>= 2.6 m`** 并始终朝 `正北` 聚焦锁稳的车台，全程框住 `rolling_scenic_riser_wagon`、`p05_lead_performer` 与 `hero_lantern_staff`。\n   - **物理交互**：\n     * **踏步前净空交接主道具（`Frames 364–396`，`center_stage_prop_delivery`）**：在**锁死车台正面首级踏步以南（台口方向）保持 `~0.4–0.6 m` 充裕水平净空处**（确保 `p02_wing_stagehand` 的鞋块与小腿绝不擦碰或穿入 `rolling_scenic_riser_wagon`），`p02_wing_stagehand` 将 `hero_lantern_staff` 双手稳稳递入 `p05_lead_performer` 手块中（第 `374–390` 帧两人同时保持 `<= 35 mm` 真实物理接触）。\n     * **七名后台人员清场入翼与主演拾级登顶（`Frames 398–468`，`riser_ascension_and_wing_clearout`）**：交接完成瞬间，**`p02_wing_stagehand` 立即转身以 `~1.4–1.6 m/s` 快速向 `西方` 退入左侧 `wing_masking_legs` 遮蔽线后方（行程 `>= 3.0 m`）**，**`p04_wagon_lead` 与 `p07_wagon_tail` 以 `~1.1–1.3 m/s` 快速向 `东方` 退入右侧 `wing_masking_legs` 遮蔽线后方（行程各 `>= 2.4–2.6 m`）**，左翼 `p08_stage_manager` 也向西走回提示桌（行程 `>= 1.2 m`）下达开幕口令——确保在第 `468` 帧切镜前全部后台人员 100% 退隐至侧幕遮蔽线之后！同一窗口内（第 `404–456` 帧），**`p05_lead_performer` 持杖迈上 `+0.20 m` 首级踏步并稳步登顶锁死的 `rolling_scenic_riser_wagon` 顶层 `+0.40 m` 甲板（鞋底较 `main_stage_deck_slab` 获得真实的 `+0.40 m` 垂直高差增益）**，转身面向正南台口立定。\n\n5. **`分镜 5`（`Frames 469 – 576`，`19.50 s – 24.00 s`）—— 观众厅中轴镜框全景后拉主镜头（相机后拉 `>= 3.0 m`）：吊杆反相大幅修平升至 `~2.95–3.10 m`、主大幕左右各 `>= 2.5 m` 对称拉开与独角举杖亮相**：\n   - **机位与运镜（`shot_5_proscenium_curtain_reveal_master`）**：第 `469` 帧硬切至观众厅正中轴线朝 `正北` 望向镜框台口的全景后拉升镜主相机（距舞台地面基准高由约 `1.75 m` 微升至 `2.35 m`，**向南平滑后拉兼微升三维位移 `>= 3.0 m`**，约 `24–28 mm` 主镜头），完整收拢镜框台口并全程将舞台中央的 `p05_lead_performer`、`hero_lantern_staff` 与 `rolling_scenic_riser_wagon` 居中框入安全视锥。\n   - **物理交互（`fly_trim_and_proscenium_curtain_reveal`）**：\n     * 在第 **`469–532` 帧**，随 `p08_stage_manager` 开幕口令，`p03_flyman_rigger` 控绳锁销，将 **`descending_fly_bar_batten` 向上平滑提升约 `1.30–1.45 m`，使其下挂灯具壳体最低下缘升至距舞台面 `~2.95–3.10 m` 的正式演出修平高度**（充裕高于 `+0.40 m` 车台之上 `p05_lead_performer` 的头顶与高举的 `hero_lantern_staff` 杖顶，绝不遮挡或碰撞！），左翼墙面 `rising_counterweight_arbor` 则**严格反相垂直回落约 `1.30–1.45 m`** 并锁止；\n     * 在第 **`475–548` 帧**，原本在台口中线严密闭合的 **`main_proscenium_curtain_left` 向西（屏幕左）平滑拉开 `>= 2.6 m`、`main_proscenium_curtain_right` 向东（屏幕右）平滑拉开 `>= 2.6 m`**，恢弘揭晓镜框舞台中央：**`p05_lead_performer` 稳立于锁死的 `+0.40 m` `rolling_scenic_riser_wagon` 顶层甲板之上，高举 `hero_lantern_staff`（杖顶清晰低于 `~2.95–3.10 m` 吊杆下缘）定格庄严的开场独角亮相**，而全部 7 名后台工作人员（`p01, p02, p03, p04, p06, p07, p08`）均严密隐蔽于左右 `wing_masking_legs` 与台口侧柱之后，台面干净无穿帮！\n\n---\n\n## 3. 物理接触、逐帧防滑步与交付物硬性约束\n\n- **零穿模、逐帧扎实落脚防滑步与接触闭环**：走廊逆向错车（`p01` 与 `p06` 及 `rolling_wardrobe_rack`）、`p02` 与 `hero_lantern_staff` 从 `descending_fly_bar_batten` 灯具最低下缘下方低姿钻越、`p02` 在 `rolling_scenic_riser_wagon` 踏步前净空交接、车台及双推车员进出宽敞 `wing_masking_legs` 侧幕口，以及 `p05` 登台举杖与修平后吊杆之间全程严禁发生三维网格体积穿模；所有步行、小跑与推车步态的支撑脚在每一帧均须扎实贴合 `corridor_and_wing_floor_slab` 与 `main_stage_deck_slab`（零水平溜冰滑步）；`p01 -> p02` 与 `p02 -> p05` 两次道具交接期均须保持双人手块同时物理接触（间距 `<= 35 mm`）；第 `360` 至 `576` 帧期间 `rolling_scenic_riser_wagon` 必须严格锁死在中央定位贴上零滑移。\n- **交付物要求**：输出 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`24 fps`，`576 帧`，`24.0 s`）以及严格遵循 `SCENE_MANIFEST.md` 的 `submission/scene_manifest.json`。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric, 8-actor trajectory, coupled opposite-phase rigging, prop-relay contact, split BVH non-penetration, frame-by-frame planted-foot anti-skating, and 5-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based integer frame numbers (`1` to `576`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"p01_prop_runner\": { \"object_names\": [\"<articulated_blockout_meshes_of_backstage_prop_runner_P01>\"] },\n    \"p02_wing_stagehand\": { \"object_names\": [\"<articulated_blockout_meshes_of_stage_left_wing_relay_stagehand_P02>\"] },\n    \"p03_flyman_rigger\": { \"object_names\": [\"<articulated_blockout_meshes_of_pin_rail_flyman_rigger_P03>\"] },\n    \"p04_wagon_lead\": { \"object_names\": [\"<articulated_blockout_meshes_of_front_wagon_guide_stagehand_P04>\"] },\n    \"p05_lead_performer\": { \"object_names\": [\"<articulated_blockout_meshes_of_center_stage_lead_performer_P05>\"] },\n    \"p06_costume_pusher\": { \"object_names\": [\"<articulated_blockout_meshes_of_corridor_wardrobe_pusher_P06>\"] },\n    \"p07_wagon_tail\": { \"object_names\": [\"<articulated_blockout_meshes_of_rear_wagon_pusher_stagehand_P07>\"] },\n    \"p08_stage_manager\": { \"object_names\": [\"<articulated_blockout_meshes_of_wing_prompt_desk_stage_manager_P08>\"] },\n    \"hero_lantern_staff\": { \"object_names\": [\"<multi_part_ceremonial_lantern_staff_prop_meshes>\"] },\n    \"rolling_wardrobe_rack\": { \"object_names\": [\"<four_caster_rolling_wardrobe_rack_frame_wheels_and_hung_garment_meshes>\"] },\n    \"descending_fly_bar_batten\": { \"object_names\": [\"<overhead_horizontal_stage_fly_bar_batten_pipe_and_suspended_lamp_can_meshes>\"] },\n    \"rising_counterweight_arbor\": { \"object_names\": [\"<stage_left_wall_counterweight_arbor_carriage_and_weight_stack_meshes>\"] },\n    \"rolling_scenic_riser_wagon\": { \"object_names\": [\"<wheeled_two_step_scenic_riser_wagon_deck_steps_wheels_handles_and_floor_lock_meshes>\"] },\n    \"main_proscenium_curtain_left\": { \"object_names\": [\"<stage_left_west_half_of_parting_main_proscenium_curtain_meshes>\"] },\n    \"main_proscenium_curtain_right\": { \"object_names\": [\"<stage_right_east_half_of_parting_main_proscenium_curtain_meshes>\"] },\n    \"backstage_prop_rack\": { \"object_names\": [\"<static_zone_a_alcove_prop_storage_rack_meshes>\"] },\n    \"wing_masking_legs\": { \"object_names\": [\"<static_stage_left_and_stage_right_vertical_wing_masking_legs_and_proscenium_piers>\"] },\n    \"corridor_and_wing_floor_slab\": { \"object_names\": [\"<dedicated_coplanar_flat_top_subdivided_floor_slab_for_zone_a_corridor_and_zone_b_wing>\"] },\n    \"main_stage_deck_slab\": { \"object_names\": [\"<dedicated_coplanar_flat_top_subdivided_floor_slab_for_zone_c_proscenium_stage_and_right_wing>\"] }\n  },\n  \"shots\": {\n    \"shot_1_corridor_steadicam_lead\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_wing_handoff_and_flybar_duck_track\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_stage_diagonal_wagon_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 241,\n      \"end_frame\": 360\n    },\n    \"shot_4_riser_handoff_and_climb_arc\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 361,\n      \"end_frame\": 468\n    },\n    \"shot_5_proscenium_curtain_reveal_master\": {\n      \"camera_object\": \"<camera_name_for_shot_5>\",\n      \"start_frame\": 469,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"wing_prop_handoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"fly_bar_lowering_and_duck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"scenic_wagon_curved_docking\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"center_stage_prop_delivery\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"riser_ascension_and_wing_clearout\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"fly_trim_and_proscenium_curtain_reveal\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact mesh object names existing in `bpy.data.objects` inside `submission/scene.blend` (ensure every entity resolves to its evaluated `MESH` objects; if a character is driven by an armature or empty hierarchy, list all of that character's visible articulated body, head, visor, limb, hand, and shoe `MESH` objects under `\"object_names\"`).\n- **Strict 19-Entity Decoupling & Dedicated Coplanar Flat-Top Floor Slabs**:\n  - Never group multiple actors under one entity, never merge carried or pushed props (`hero_lantern_staff`, `rolling_wardrobe_rack`, `rolling_scenic_riser_wagon`) into actor mesh lists, and keep `descending_fly_bar_batten` (moving batten pipe and suspended lamp cans only, excluding static ceiling gridiron sheaves) strictly decoupled from `rising_counterweight_arbor` (moving wall arbor carriage and weight stack only, excluding static vertical wall guide tracks).\n  - Build `corridor_and_wing_floor_slab` (`Zone A` + `Zone B`) and `main_stage_deck_slab` (`Zone C` stage deck + Stage-Right wagon wing bay) as dedicated, coplanar, strictly level flat-top 3D floor slabs at the shared walking floor datum with finite downward slab thickness (`>= 0.20 m`) and uniform mesh subdivision (`>= 400` triangles each). **Never** include raised baseboards, curbs, doorway jambs, pin-rails, guide rails, prompt desks, `rolling_scenic_riser_wagon`, or stepped-down auditorium seating inside `corridor_and_wing_floor_slab` or `main_stage_deck_slab`.\n- Replace every `0` placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `576`, satisfying `start_frame <= contact_frame <= end_frame`):\n  - `wing_prop_handoff`: `p01_prop_runner` crossing the `Wing Crossover Portal` into `Zone B` (`start_frame`), simultaneous two-person grasp by `p01_prop_runner` and `p02_wing_stagehand` on `hero_lantern_staff` within `<= 0.45 m` interpersonal surface distance (`contact_frame`), through `p02_wing_stagehand` pacing continuously eastward while `p01_prop_runner` peels back behind the prompt desk (`end_frame`).\n  - `fly_bar_lowering_and_duck`: `p03_flyman_rigger` stepping backward `~0.65–0.80 m` along the pin-rail walkway across `Frames 96–192` while hauling the purchase line so the lowest lantern-can underside of `descending_fly_bar_batten` lowers from `~3.45 m` to `~1.65 m` above the floor and `rising_counterweight_arbor` climbs in strict opposite vertical phase (`start_frame`), `p02_wing_stagehand` at peak crouch-duck (`>= 0.30 m` vertical head/torso drop) directly beneath the batten underside with positive clearance (`contact_frame`), through `p02_wing_stagehand` clearing onto `main_stage_deck_slab` and recovering upright while walking continuously onward (`end_frame`).\n  - `scenic_wagon_curved_docking`: `p04_wagon_lead` and `p07_wagon_tail` initiating the `>= 4.0 m` curved sweep of `rolling_scenic_riser_wagon` out through the `>= 2.6–2.8 m`-wide Stage-Right `#2` upstage wing bay (`start_frame`), `rolling_scenic_riser_wagon` squaring onto the Center-Stage spike marks (`contact_frame`), through `p04_wagon_lead` engaging the floor-lock brake lever to immobilize `rolling_scenic_riser_wagon` prior to `Frame 360` (`end_frame`).\n  - `center_stage_prop_delivery`: `p02_wing_stagehand` meeting `p05_lead_performer` `~0.4–0.6 m` clear in front (south) of the locked riser's front step (`start_frame`), simultaneous two-person handoff grasp by `p02_wing_stagehand` and `p05_lead_performer` on `hero_lantern_staff` (`contact_frame`), through `p05_lead_performer` taking control of `hero_lantern_staff` as `p02_wing_stagehand` turns away (`end_frame`).\n  - `riser_ascension_and_wing_clearout`: crew `p02`, `p04`, `p07`, and `p08` retreating toward the masked wings as `p05_lead_performer` steps onto the `+0.20 m` intermediate riser tread (`start_frame`), `p05_lead_performer` planting both feet atop `rolling_scenic_riser_wagon`'s `+0.40 m` top deck (`contact_frame`), through all 7 backstage crew clearing completely behind `wing_masking_legs` before `Frame 469` (`end_frame`).\n  - `fly_trim_and_proscenium_curtain_reveal`: `p03_flyman_rigger` trimming `descending_fly_bar_batten` upward across `Frames 469–532` to `~2.95–3.10 m` clear underside height above the stage deck as `rising_counterweight_arbor` descends in opposite phase (`start_frame`), `main_proscenium_curtain_left` and `main_proscenium_curtain_right` parting symmetrically outward (`>= 2.5 m` each) (`contact_frame`), through the full open-curtain solo tableau at `Frame 576` (`end_frame`).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何完整性、8 角色运动轨迹、反相配重吊杆联动、双次道具接力接触、分层 BVH 零穿模、逐帧支撑脚防滑步以及 5 分镜视锥评测，请严格按以下 JSON 键名结构保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实存在的 Blender 网格对象名与 1 起始整数帧号（`1` 至 `576`）：\n\n```json\n{\n  \"entities\": {\n    \"p01_prop_runner\": { \"object_names\": [\"<后台取道具奔跑传递员P01全部可见关节体块网格对象名列表>\"] },\n    \"p02_wing_stagehand\": { \"object_names\": [\"<左翼侧幕接力钻杆送达场务P02全部可见关节体块网格对象名列表>\"] },\n    \"p03_flyman_rigger\": { \"object_names\": [\"<左翼插销轨退步拉绳吊杆技师P03全部可见关节体块网格对象名列表>\"] },\n    \"p04_wagon_lead\": { \"object_names\": [\"<景物平台车台前导转向兼踩锁场务P04全部可见关节体块网格对象名列表>\"] },\n    \"p05_lead_performer\": { \"object_names\": [\"<舞台中央接杖登台主演P05全部可见关节体块网格对象名列表>\"] },\n    \"p06_costume_pusher\": { \"object_names\": [\"<后台走廊逆向推行服装挂架场务P06全部可见关节体块网格对象名列表>\"] },\n    \"p07_wagon_tail\": { \"object_names\": [\"<景物平台车台后方助推场务P07全部可见关节体块网格对象名列表>\"] },\n    \"p08_stage_manager\": { \"object_names\": [\"<左翼提示桌与台口侧幕调度舞台监督P08全部可见关节体块网格对象名列表>\"] },\n    \"hero_lantern_staff\": { \"object_names\": [\"<多部件分色礼仪灯笼长杖主道具网格对象名列表>\"] },\n    \"rolling_wardrobe_rack\": { \"object_names\": [\"<四轮移动服装挂架车架脚轮及悬挂纯色戏服体块网格对象名列表>\"] },\n    \"descending_fly_bar_batten\": { \"object_names\": [\"<舞台上方水平升降灯光景杆吊杆横管及下挂灯具壳体网格名（不含固定顶棚滑轮）>\"] },\n    \"rising_counterweight_arbor\": { \"object_names\": [\"<左翼墙面反相升降配重滑车框及配重块叠层网格名（不含固定竖向导轨）>\"] },\n    \"rolling_scenic_riser_wagon\": { \"object_names\": [\"<带轮双踏步舞台景物平台车台台面踏步脚轮推把与地锁扳手网格对象名列表>\"] },\n    \"main_proscenium_curtain_left\": { \"object_names\": [\"<台口西侧（舞台左翼）对开主大幕门幅网格对象名列表>\"] },\n    \"main_proscenium_curtain_right\": { \"object_names\": [\"<台口东侧（舞台右翼）对开主大幕门幅网格对象名列表>\"] },\n    \"backstage_prop_rack\": { \"object_names\": [\"<A区西南壁龛静态开放式后台道具架网格对象名列表>\"] },\n    \"wing_masking_legs\": { \"object_names\": [\"<静态舞台左右两翼竖向遮蔽侧幕条与镜框台口侧柱网格对象名列表>\"] },\n    \"corridor_and_wing_floor_slab\": { \"object_names\": [\"<专用于A区后台走廊与B区左翼侧幕廊的共面水平平顶细分三维地面板网格名>\"] },\n    \"main_stage_deck_slab\": { \"object_names\": [\"<专用于C区主镜框舞台台面与右翼候场湾的共面水平平顶细分三维地面板网格名>\"] }\n  },\n  \"shots\": {\n    \"shot_1_corridor_steadicam_lead\": {\n      \"camera_object\": \"<分镜1后台走廊前导后退跟拍斯坦尼康相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_wing_handoff_and_flybar_duck_track\": {\n      \"camera_object\": \"<分镜2左翼侧幕交接配重升降与低姿钻杆横移相机对象名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_stage_diagonal_wagon_crane\": {\n      \"camera_object\": \"<分镜3舞台高位对角车台弧线入位摇臂相机对象名>\",\n      \"start_frame\": 241,\n      \"end_frame\": 360\n    },\n    \"shot_4_riser_handoff_and_climb_arc\": {\n      \"camera_object\": \"<分镜4车台前交接清场与主演登阶环绕弧线相机对象名>\",\n      \"start_frame\": 361,\n      \"end_frame\": 468\n    },\n    \"shot_5_proscenium_curtain_reveal_master\": {\n      \"camera_object\": \"<分镜5观众厅中轴主大幕对称拉开全景后拉相机对象名>\",\n      \"start_frame\": 469,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"wing_prop_handoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"fly_bar_lowering_and_duck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"scenic_wagon_curved_docking\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"center_stage_prop_delivery\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"riser_ascension_and_wing_clearout\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"fly_trim_and_proscenium_curtain_reveal\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段与解耦规范\n- 将所有 `\"<...>\"` 替换为 `submission/scene.blend` 内 `bpy.data.objects` 中真实存在的 `MESH` 网格对象名（若角色由骨骼 Armature 或空物体层级驱动，请在 `\"object_names\"` 中完整列出该角色的头、眼罩条、躯干、骨盆、上下肢、手块、鞋块等全部可见 `MESH` 对象名）。\n- **19 项实体严格解耦与共面平顶专用三维地面板约束**：\n  - 严禁将多名角色归并至同一实体，严禁将手持或推行道具（`hero_lantern_staff`、`rolling_wardrobe_rack`、`rolling_scenic_riser_wagon`）合并进角色网格；`descending_fly_bar_batten`（仅含运动吊杆横管与下挂灯具壳体，不含固定天棚滑轮架）与 `rising_counterweight_arbor`（仅含运动配重滑车与配重块，不含固定墙面导轨）必须彼此独立解耦。\n  - `corridor_and_wing_floor_slab`（覆盖 `A 区` 与 `B 区`）与 `main_stage_deck_slab`（覆盖 `C 区` 主舞台与右翼车台候场湾）必须分别建为顶面严格水平齐平于共享步行地面基准面、向下具真实厚度（厚度 `>= 0.20 m`）且均匀网格细分（每块 `>= 400` 个三角面）的独立三维地面板。**严禁**将踢脚线、门槛、插销栏杆、导轨、提示桌、`rolling_scenic_riser_wagon` 车台或下沉观众席合并进这两块地面板实体中。\n- 将 `\"events\"` 下所有 `0` 替换为与动画时间轴一致的 1 起始整数帧号（`1` 至 `576`，满足 `start_frame <= contact_frame <= end_frame`）：\n  - `wing_prop_handoff`：`p01_prop_runner` 穿过侧幕过道门洞进入 `B 区` 逼近 `p02_wing_stagehand`（`start_frame`）、`p01` 与 `p02` 双手同时握持 `hero_lantern_staff` 且两人最近表面间距 `<= 0.45 m`（`contact_frame`）、直至 `p02` 独立接稳连续向东迈步推进且 `p01` 撤回提示桌后方（`end_frame`）。\n  - `fly_bar_lowering_and_duck`：`p03_flyman_rigger` 在第 `96–192` 帧沿插销轨作业走道后退 `~0.65–0.80 m` 拉绳系销，使 `descending_fly_bar_batten` 灯具最低下缘由距地约 `3.45 m` 降至约 `1.65 m` 且 `rising_counterweight_arbor` 严格反相上升（`start_frame`）、`p02_wing_stagehand` 屈膝低姿（头/躯干垂直下降 `>= 0.30 m`）保持正净空从吊杆灯具下缘正下方钻过（`contact_frame`）、直至 `p02` 穿出吊杆踏上主舞台起立并继续连贯迈步前进（`end_frame`）。\n  - `scenic_wagon_curved_docking`：`p04_wagon_lead` 与 `p07_wagon_tail` 自右翼后侧候场湾穿过净宽 `>= 2.6–2.8 m` 的 `#2` 后侧幕口启动 `>= 4.0 m` 弧线推转 `rolling_scenic_riser_wagon`（`start_frame`）、车台旋正落位舞台中央定位贴（`contact_frame`）、直至第 `360` 帧前 `p04` 踩下地锁使车台完全锁死静止（`end_frame`）。\n  - `center_stage_prop_delivery`：`p02_wing_stagehand` 在锁死车台正面首级踏步以南 `~0.4–0.6 m` 净空处与 `p05_lead_performer` 汇合（`start_frame`）、`p02` 与 `p05` 双人手块同时握持交接 `hero_lantern_staff`（`contact_frame`）、直至 `p05` 独立接稳且 `p02` 转身撤离（`end_frame`）。\n  - `riser_ascension_and_wing_clearout`：`p02`、`p04`、`p07`、`p08` 向左右侧幕撤退同时 `p05` 迈上车台 `+0.20 m` 首级踏步（`start_frame`）、`p05` 双脚稳稳踏上 `rolling_scenic_riser_wagon` 顶层 `+0.40 m` 平台面（`contact_frame`）、直至第 `469` 帧前全部 7 名后台人员彻底退入 `wing_masking_legs` 遮蔽线后方（`end_frame`）。\n  - `fly_trim_and_proscenium_curtain_reveal`：`p03_flyman_rigger` 在第 `469–532` 帧将 `descending_fly_bar_batten` 灯具最低下缘上调修平至距台面 `~2.95–3.10 m` 演出净高且 `rising_counterweight_arbor` 反相回落（`start_frame`）、`main_proscenium_curtain_left` 与 `main_proscenium_curtain_right` 向左右对称拉开（各 `>= 2.5 m`）（`contact_frame`）、直至第 `576` 帧大幕敞开主演独角高举长杖定格亮相（`end_frame`）。\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — Text-Script to 4D Dynamic World Generation)\n\n1. **Workspace & Allowed Inputs**:\n   - Inspect `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, and `inputs/granularity_reference.png` in the current workspace. Keep `inputs/granularity_reference.png` unmodified.\n   - Offline sandbox execution only; construct all three-zone theater architecture, untextured matte multi-part semantic solid-color materials, eight articulated blockout human rigs, coupled stage rigging/wagon/curtain mechanisms, and five-shot camera animations procedurally or natively in **Blender 4.5 LTS** without external asset downloads or bitmap image textures.\n\n2. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..576` at `24 fps`) containing the connected three-zone theater (`Zone A` L-Bend Backstage Prop Corridor & Rack Alcove, `Zone B` Stage-Left Wing Crossover, Prompt Desk & Pin-Rail Counterweight Gallery, and `Zone C` Live Level Proscenium Stage Deck, Generous Wing Masking Bays, Spike Marks & Auditorium Apron), both dedicated coplanar flat-top floor slabs (`corridor_and_wing_floor_slab` and `main_stage_deck_slab`), all 8 decoupled articulated blockout actors (`p01_prop_runner` through `p08_stage_manager`), `hero_lantern_staff`, `rolling_wardrobe_rack`, `descending_fly_bar_batten`, opposite-phase `rising_counterweight_arbor`, `rolling_scenic_riser_wagon`, `main_proscenium_curtain_left`, `main_proscenium_curtain_right`, `backstage_prop_rack`, `wing_masking_legs`, and the 5-shot camera timeline saved cleanly.\n   - `submission/output.mp4`: Rendered `1280 × 720`, `24 fps`, `576 frames` (`24.0 s`), H.264 (`yuv420p`, no audio) proxy video exported directly from `submission/scene.blend`.\n   - `submission/scene_manifest.json`: Valid JSON conforming strictly to `SCENE_MANIFEST.md` mapping all 19 required entity keys, 5 shot keys, and 6 event frame windows.\n\n3. **Self-Verification Before Completion**:\n   - Render and inspect multi-frame contact sheets across all 5 shots (`Frames 1..120`, `121..240`, `241..360`, `361..468`, `469..576`) to confirm: (a) untextured matte articulated volumetric blockout anatomy (rounded visor-strip head, chest-badge torso, separate pelvis, two-segment limbs, solid block/mitten hands without finger phalanges, flat shoe blocks) and multi-part semantic solid-color palette matching `inputs/granularity_reference.png`; (b) strict `180°` `South` camera hemisphere consistency with unobstructed sightlines (Shots 2–4 staged inside the stagehouse just north of the closed proscenium curtains, Shot 5 pulling back in the auditorium house centerline as the curtains part); (c) contact-closed `p01 -> p02 -> p05` prop relay (`min_dist <= 0.45 m` at the wing handoff and `~0.4–0.6 m` clear south of the riser step during center-stage delivery); (d) `p03_flyman_rigger` stepping backward `~0.65–0.80 m` along the pin-rail walkway across `Frames 96–192` to drive strict opposite-phase vertical motion between `descending_fly_bar_batten` (`~1.65 m` lowest lantern-can underside height) and `rising_counterweight_arbor` while `p02_wing_stagehand` crouch-ducks (`>= 0.30 m` vertical head/torso drop) cleanly underneath with continuous walking strides through `Frame 340`; (e) `>= 4.0 m` curved docking through the `>= 2.6–2.8 m`-wide Stage-Right `#2` wing bay and pre-Frame-360 floor lock of `rolling_scenic_riser_wagon` followed by `p05_lead_performer`'s `+0.40 m` two-step climb onto its top deck; and (f) full offstage wing clearance of all 7 backstage crew members before the `~2.95–3.10 m` live-show fly-bar trim and symmetric `>= 2.5 m` proscenium curtain opening in Shot 5.\n",
+      "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 文本剧本生 4D 动态世界生成）\n\n1. **工作区与允许输入**：\n   - 请读取当前工作区中的 `CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md` 与 `inputs/granularity_reference.png`，并保持 `inputs/granularity_reference.png` 原文件不变。\n   - 全程在离线沙盒环境中使用 **Blender 4.5 LTS** 原生或程序化构建三分区连通剧场建筑、无贴图哑光分件语义纯色材质、8 名关节体块白模人物骨骼/层级绑定、三组耦合舞台机械机构以及五分镜相机时间轴，严禁联网下载外部资产，严禁使用任何位图图像贴图。\n\n2. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：完整包含三分区连通剧场空间（`A 区` L 形后台道具走廊与道具架壁龛、`B 区` 舞台左翼侧幕过道/舞台监督提示桌与插销轨配重廊、`C 区` 带定位地标贴的主镜框式舞台台面/宽敞侧幕条幕口/乐池前沿台唇与观众厅）、两块顶面严格水平共面的独立平顶三维地面板（`corridor_and_wing_floor_slab` 与 `main_stage_deck_slab`）、全部 8 名独立解耦关节体块角色（`p01_prop_runner` 至 `p08_stage_manager`）、主道具 `hero_lantern_staff`、移动服装挂架 `rolling_wardrobe_rack`、升降灯光/景杆吊杆 `descending_fly_bar_batten`、反相联动配重滑车 `rising_counterweight_arbor`、带轮弧线入位平台车台 `rolling_scenic_riser_wagon`、左右对开主大幕（`main_proscenium_curtain_left`、`main_proscenium_curtain_right`）、后台道具架 `backstage_prop_rack`、侧幕遮蔽条幕组 `wing_masking_legs` 以及 5 分镜切换时间轴的 Blender 4.5 LTS 动态场景（`24 fps`，`1..576` 帧）。\n   - `submission/output.mp4`：由 `submission/scene.blend` 直接渲染导出的 `1280 × 720`、`24 fps`、`576 帧`（`24.0 s`）H.264（`yuv420p`，无音频）视频。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名规范的 19 项解耦实体、5 分镜与 6 阶段事件帧区间清单。\n\n3. **交付前自检要求**：\n   - 请对全部 5 个分镜区间（`1..120`、`121..240`、`241..360`、`361..468`、`469..576`）逐段抽帧渲染自检，核实：（a）与 `inputs/granularity_reference.png` 严格一致的关节体块几何（圆润椭球无五官头块配正面横向朝向眼罩条、带胸前标识条的上躯干块、独立骨盆块、双段铰接四肢、无五指分节的实心方盒/连指接触手块、平底方盒鞋块）及无贴图哑光分件语义纯色体系；（b）全片严守 `南方` `180°` 机位半球（分镜 2–4 布置于闭合主大幕紧北侧的台口内侧以避开大幕遮挡，分镜 5 切至观众厅正中轴随主大幕对称拉开向南后拉）；（c）`p01 -> p02 -> p05` 两次手递手道具接力闭合接触（侧幕交接期 `p01` 与 `p02` 间距 `<= 0.45 m`，舞台中央交接处于车台踏步前南侧 `~0.4–0.6 m` 净空处）；（d）`p03_flyman_rigger` 在第 `96–192` 帧沿插销轨后退 `~0.65–0.80 m` 拉绳系销，驱动 `descending_fly_bar_batten`（含下挂灯具最低下缘降至距地约 `1.65 m`）与 `rising_counterweight_arbor` 严格垂直反相联动，且 `p02_wing_stagehand` 屈膝低姿钻杆（头部/躯干垂直下潜 `>= 0.30 m`）保持正净空零穿模并连续迈步至第 `340` 帧；（e）宽约 `1.80 m` 的 `rolling_scenic_riser_wagon` 穿过净宽 `>= 2.6–2.8 m` 的右翼 `#2` 后侧幕口完成 `>= 4.0 m` 弧线入位并在第 `360` 帧前踩下地锁完全静止，随后 `p05_lead_performer` 拾级登顶（`+0.40 m` 真实高差增益）；（f）分镜 5 中吊杆灯具最低下缘在第 `469–532` 帧反相修平升至 `~2.95–3.10 m`，主大幕向左右各对称拉开 `>= 2.5 m`，全部 7 名后台人员均已退隐至 `wing_masking_legs` 侧幕遮蔽线后方。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_112_gen_txt\",\n  \"original_task_id\": \"4d_068_gen_txt\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_to_video\",\n  \"subtype\": \"text_script\",\n  \"modality\": \"text\",\n  \"title\": \"Countdown to Curtain Rise: Three-Zone Backstage-to-Proscenium Prop Relay, Opposite-Phase Counterweight Fly-Bar Ducking, Dual-Crew Curved Scenic Wagon Docking & Five-Shot Curtain Reveal\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 576,\n    \"duration_seconds\": 24.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"rendered_video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 8.8,\n  \"difficulty_tier\": \"expert\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"theater_backstage_proscenium_stage\",\n    \"spatial_complexity\": \"three_zone_connected\",\n    \"capabilities\": [\n      \"storyboard_adherence\",\n      \"multi_zone_architecture\",\n      \"eight_actor_choreography\",\n      \"coupled_counterweight_rigging\",\n      \"dynamic_prop_relay_handoff\",\n      \"five_shot_cinematography\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 1,\n      \"edit_or_interaction_count\": 8,\n      \"shot_count\": 5,\n      \"duration_seconds\": 24.0,\n      \"frames\": 576,\n      \"deliverable_count\": 3\n    }\n  }\n}",
+      "eval_spec": {
+        "task_id": "4d_112_gen_txt",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 14.0,
+          "D2": 10.0,
+          "D3": 24.0,
+          "D4": 26.0,
+          "D5": 14.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_three_zone_theater_architecture_and_articulated_multipart_blockout",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_19_theater_entities_decoupled",
+                "title": "All 19 required entities (8 crew & cast p01-p08, hero_lantern_staff, rolling_wardrobe_rack, descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, main_proscenium_curtain_left/right, backstage_prop_rack, wing_masking_legs, and two dedicated coplanar flat-top floor slabs) present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_prop_runner",
+                    "p02_wing_stagehand",
+                    "p03_flyman_rigger",
+                    "p04_wagon_lead",
+                    "p05_lead_performer",
+                    "p06_costume_pusher",
+                    "p07_wagon_tail",
+                    "p08_stage_manager",
+                    "hero_lantern_staff",
+                    "rolling_wardrobe_rack",
+                    "descending_fly_bar_batten",
+                    "rising_counterweight_arbor",
+                    "rolling_scenic_riser_wagon",
+                    "main_proscenium_curtain_left",
+                    "main_proscenium_curtain_right",
+                    "backstage_prop_rack",
+                    "wing_masking_legs",
+                    "corridor_and_wing_floor_slab",
+                    "main_stage_deck_slab"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.72,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_static_three_zone_theater_world_lock",
+                "title": "Static theater architecture and floor slabs (backstage_prop_rack, wing_masking_legs, corridor_and_wing_floor_slab, main_stage_deck_slab) remain rigidly world-locked across all 5 camera cuts (<=3 mm drift over frames 1-576)",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "backstage_prop_rack",
+                    "wing_masking_legs",
+                    "corridor_and_wing_floor_slab",
+                    "main_stage_deck_slab"
+                  ],
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 12
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.003,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D1_three_zone_theater_and_articulated_multipart_blockout_vlm",
+                "title": "Three connected theater zones (L-bend backstage prop corridor, Stage-Left pin-rail & prompt-desk wing gallery, proscenium stage deck with spike marks, generous wing masking bays, curtains & auditorium apron), coupled mechanisms, and all 8 untextured articulated multi-part solid-color block-figure actors match inputs/granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 ONLY 3D geometric completeness, architectural enclosure across the three connected theater zones, and fidelity to the untextured matte Articulated Volumetric Blockout with Multi-Part Semantic Solid Color style shown in inputs/granularity_reference.png: (1) Are all three connected architectural zones fully modeled without empty void backgrounds—Zone A L-bend backstage prop corridor with backstage_prop_rack and work-light soffit, Zone B Stage-Left wing crossover portal, prompt desk, and vertical pin-rail counterweight wall track with belaying walkway, and Zone C flat proscenium stage deck (~8.0-8.5 m deep) with center-stage L-corner spike marks, tall wing_masking_legs forming generous #1 and #2 wing bays, proscenium arch with pleated main_proscenium_curtain_left/right, and orchestra-edge apron/house? (2) Do all 8 crew and cast figures (p01-p08) match inputs/granularity_reference.png's articulated volumetric blockout anatomy—smooth rounded head on a short neck with zero sculpted facial features and a front horizontal rectangular eye-visor strip, separate chest-badged upper torso and pelvis blocks, two-segment arms with solid rectangular block/mitten hands (zero individual finger phalanges), two-segment legs with flat rectangular shoe blocks, and distinct multi-part matte solid garment/vest colors? (3) Are hero_lantern_staff, rolling_wardrobe_rack with hung garments, descending_fly_bar_batten with suspended lamp cans, rising_counterweight_arbor with stacked weight blocks, and two-step rolling_scenic_riser_wagon (~1.80 m wide x ~1.25 m deep x 0.40 m high) with casters and floor-lock lever cleanly constructed with multi-part solid colors and zero bitmap textures?",
+                  "pass_criteria": "Complete enclosed three-zone theater architecture (corridor, pin-rail wing gallery, proscenium stage with spike marks, generous wing bays, parting curtains, and house apron) with zero empty void; all 8 actors built as untextured matte articulated visor-head blockout figures with chest orientation strips, separate pelvises, solid block/mitten hands (no five-finger phalanges), flat shoe blocks, and distinct multi-part solid garment colors matching inputs/granularity_reference.png; all props and three stage mechanisms feature readable multi-part semantic solid-color components.",
+                  "deduction_focus": "Audit D1 3D geometry, architectural enclosure, and multi-part solid-color white-model granularity ONLY (do NOT deduct here for animation timing or camera cuts, and do NOT penalize solid block hands for lacking five fingers): deduct strictly if any theater zone lacks enclosing walls/arch/backdrop exposing empty void; if characters have sculpted facial features, five-finger hands, unsegmented rigid capsules, or bitmap/photographic textures instead of the untextured matte multi-part solid-color aesthetic of inputs/granularity_reference.png; or if key mechanism geometry (counterweight arbor, fly-bar lamp cans, riser steps/wheels/lock, wardrobe garments, or lantern staff cage) is omitted.",
+                  "anchors": {
+                    "4": "Studio-grade three-zone theater architecture & exact multi-part solid-color articulated blockout (1.00): Fully enclosed Zone A corridor, Zone B pin-rail/prompt-desk wing, and Zone C proscenium stage + house; all 8 visor-head articulated block-figure actors and multi-part mechanisms/props match inputs/granularity_reference.png with crisp untextured matte semantic colors.",
+                    "3": "Strong three-zone completeness & style fidelity with 1-2 minor geometric simplifications (0.75): All 3 zones, 8 visor-head multi-part actors, and all mechanisms/props match inputs/granularity_reference.png cleanly, with minor simplification on loft pulley details or auditorium seating.",
+                    "2": "Noticeable architectural gaps or granularity drift (0.50): Partial wall/backdrop omission, simplified unsegmented limb blocks or missing visor/chest orientation strips on actors, or overly crude prop/mechanism silhouettes.",
+                    "1": "Major geometric omissions or granularity violation (0.25): Missing one of the three theater zones or key mechanisms (arbor, fly-bar, curtains, riser wagon), bitmap textures used, or empty background void.",
+                    "0": "Failed 3D construction (0.00): Required three-zone theater world and articulated multi-part blockout cast are missing or corrupted."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_theater_compass_and_three_zone_staging_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_theater_compass_and_three_zone_initial_staging_vlm",
+                "title": "Fixed World-Space Theater Compass & multi-zone staging alignment across Shots 1-3: West-to-East corridor relay toward Stage-Left wing, Stage-Left pin-rail & prompt desk on screen-left, Stage-Right wagon bay on screen-right, Upstage North & Proscenium Audience South (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    300
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 10,
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 ONLY spatial staging and alignment with the instructed Fixed World-Space Theater Compass across Shots 1-3 (Frames 1-300): (1) In Zone A (Shot 1), does p01_prop_runner start at backstage_prop_rack in the southwest alcove, round the L-bend, and jog Eastward (screen-left to screen-right) toward the Wing Crossover Portal while p06_costume_pusher pushes rolling_wardrobe_rack Westward (screen-right to screen-left) in opposite traffic? (2) In Zone B (Shot 2, Stage-Left / West on screen-left), is p02_wing_stagehand stationed at the crossover threshold with p08_stage_manager near the downstage-left prompt desk and p03_flyman_rigger + rising_counterweight_arbor positioned at the upstage-left pin-rail wall? (3) In Zone C (Shot 3), does rolling_scenic_riser_wagon guided by p04_wagon_lead and p07_wagon_tail enter through the wide Stage-Right (East, screen-right) #2 upstage wing bay toward Center-Stage spike marks while p02 converges from Stage-Left (West, screen-left) and p05_lead_performer approaches from upstage (North)?",
+                  "pass_criteria": "Unambiguous Fixed World-Space Theater Compass layout across all three connected zones: West (Backstage Corridor & Stage-Left Wing) consistently on screen-left, East (Stage-Right Wagon Wing) consistently on screen-right, North Upstage in background, South Proscenium/House in foreground, with all 8 actors and 3 mechanisms originating in their exact assigned zones.",
+                  "deduction_focus": "Audit D2 spatial compass layout and initial zone assignment ONLY: deduct strictly if East/West wing sides are inverted (e.g., pin-rail/relay entering from screen-right instead of Stage-Left screen-left, or wagon entering from Stage-Left instead of Stage-Right); if rolling_wardrobe_rack moves in the same direction as p01 instead of opposite traffic; or if secondary crew (p03, p06, p07, p08) are omitted from their assigned zones.",
+                  "anchors": {
+                    "4": "Exact three-zone compass & 8-actor initial staging (1.00): West-to-East corridor run vs East-to-West wardrobe push in Zone A, Stage-Left (screen-left) pin-rail/arbor + prompt desk + relay threshold in Zone B, and Stage-Right (screen-right) wagon entry converging with Stage-Left p02 and Upstage p05 in Zone C.",
+                    "3": "Accurate three-zone compass layout with 1 minor starting-offset deviation (0.75): All 3 zones and 8 actors obey the West-left / East-right / North-upstage compass with minor offset in prompt desk or warm-up position.",
+                    "2": "Partial spatial alignment (0.50): Core corridor-to-stage left-to-right flow holds, but 1-2 actors/mechanisms start in the wrong wing bay or corridor traffic lacks opposite-direction separation.",
+                    "1": "Inverted compass or collapsed zones (0.25): Stage-Left and Stage-Right wings are swapped or backstage corridor is merged directly onto the open stage.",
+                    "0": "Incoherent staging (0.00): Spatial layout bears no correspondence to the three-zone theater compass."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_prop_relay_handoffs_crew_grasps_riser_support_and_split_bvh",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_initial_staff_rack_support_code",
+                "title": "Opening prop support: hero_lantern_staff starts physically supported on backstage_prop_rack before pickup (min surface gap <=35 mm across frames 1-10)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "hero_lantern_staff",
+                  "entity_b": "backstage_prop_rack",
+                  "frame_range": [
+                    1,
+                    10
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.18
+                }
+              },
+              {
+                "id": "CP_D3_p01_corridor_staff_carry_grasp_code",
+                "title": "Relay Leg 1 closed-hand carry: p01_prop_runner maintains physical grasp contact (<=38 mm for >=90 frames) on hero_lantern_staff across frames 18-145",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_prop_runner",
+                  "entity_b": "hero_lantern_staff",
+                  "frame_range": [
+                    18,
+                    145
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 30.0,
+                  "tau_ceil": 90.0
+                }
+              },
+              {
+                "id": "CP_D3_wing_crossover_two_person_staff_handoff_code",
+                "title": "Wing Crossover simultaneous two-person handoff grasp: p01_prop_runner and p02_wing_stagehand both contact hero_lantern_staff (<=38 mm) simultaneously during wing_prop_handoff",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p01_prop_runner",
+                    "p02_wing_stagehand"
+                  ],
+                  "entity_b": "hero_lantern_staff",
+                  "event_id": "wing_prop_handoff",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.038,
+                  "eps_max": 0.16
+                }
+              },
+              {
+                "id": "CP_D3_wing_handoff_actor_proximity_code",
+                "title": "Close interpersonal relay proximity at Wing Crossover threshold: p01_prop_runner and p02_wing_stagehand converge within <=0.45 m surface distance during wing_prop_handoff",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_prop_runner",
+                  "entity_b": "p02_wing_stagehand",
+                  "event_id": "wing_prop_handoff",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.45,
+                  "eps_max": 1.2
+                }
+              },
+              {
+                "id": "CP_D3_p02_relay_staff_carry_grasp_code",
+                "title": "Relay Leg 2 closed-hand carry through fly-bar duck to center stage: p02_wing_stagehand maintains continuous grasp (<=38 mm for >=175 frames) on hero_lantern_staff across frames 148-378",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p02_wing_stagehand",
+                  "entity_b": "hero_lantern_staff",
+                  "frame_range": [
+                    148,
+                    378
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 55.0,
+                  "tau_ceil": 175.0
+                }
+              },
+              {
+                "id": "CP_D3_center_stage_two_person_staff_delivery_code",
+                "title": "Center-stage simultaneous two-person delivery grasp (~0.4-0.6 m clear south of the riser step): p02_wing_stagehand and p05_lead_performer both contact hero_lantern_staff (<=38 mm) simultaneously during center_stage_prop_delivery",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p02_wing_stagehand",
+                    "p05_lead_performer"
+                  ],
+                  "entity_b": "hero_lantern_staff",
+                  "event_id": "center_stage_prop_delivery",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.038,
+                  "eps_max": 0.16
+                }
+              },
+              {
+                "id": "CP_D3_dual_crew_scenic_wagon_push_grasp_code",
+                "title": "Dual-crew scenic wagon handling (frames 178-358): both p04_wagon_lead and p07_wagon_tail maintain simultaneous hands-on contact (<=42 mm for >=110 frames) on rolling_scenic_riser_wagon across curved rollout and docking",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p04_wagon_lead",
+                    "p07_wagon_tail"
+                  ],
+                  "entity_b": "rolling_scenic_riser_wagon",
+                  "frame_range": [
+                    178,
+                    358
+                  ],
+                  "contact_thresh_m": 0.042,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 36.0,
+                  "tau_ceil": 110.0
+                }
+              },
+              {
+                "id": "CP_D3_p06_wardrobe_rack_push_grasp_code",
+                "title": "Corridor wardrobe-rack push contact: p06_costume_pusher maintains hands-on push contact (<=42 mm for >=120 frames) with rolling_wardrobe_rack across frames 1-175",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p06_costume_pusher",
+                  "entity_b": "rolling_wardrobe_rack",
+                  "frame_range": [
+                    1,
+                    175
+                  ],
+                  "contact_thresh_m": 0.042,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 40.0,
+                  "tau_ceil": 120.0
+                }
+              },
+              {
+                "id": "CP_D3_p05_standing_on_locked_riser_wagon_code",
+                "title": "Lead performer supported atop locked riser deck: p05_lead_performer maintains planted foot contact (<=28 mm for >=96 frames) on rolling_scenic_riser_wagon across frames 458-576",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p05_lead_performer",
+                  "entity_b": "rolling_scenic_riser_wagon",
+                  "frame_range": [
+                    458,
+                    576
+                  ],
+                  "contact_thresh_m": 0.028,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 32.0,
+                  "tau_ceil": 96.0
+                }
+              },
+              {
+                "id": "CP_D3_p05_riser_elevation_above_stage_deck_code",
+                "title": "True +0.40 m riser deck elevation gain: p05_lead_performer's lowest shoe sole remains elevated >=0.35 m above main_stage_deck_slab across frames 464-576",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "p05_lead_performer",
+                  "entity_b": "main_stage_deck_slab",
+                  "frame_range": [
+                    464,
+                    576
+                  ],
+                  "stride": 4,
+                  "agg": "mean"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.18,
+                  "tau_ceil": 0.35
+                }
+              },
+              {
+                "id": "CP_D3_pre_cue_proscenium_curtains_closed_flush_code",
+                "title": "Main proscenium curtains (main_proscenium_curtain_left and main_proscenium_curtain_right) remain closed flush at center (mean seam gap <=45 mm) throughout backstage preparation frames 1-468",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "main_proscenium_curtain_left",
+                  "entity_b": "main_proscenium_curtain_right",
+                  "frame_range": [
+                    1,
+                    468
+                  ],
+                  "stride": 6,
+                  "agg": "mean"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.045,
+                  "eps_max": 0.3
+                }
+              },
+              {
+                "id": "CP_D3_non_contact_actor_batten_wagon_bvh_code",
+                "title": "Strict non-contact 14-pair BVH audit (2.5 mm normal-inset, stride 2): zero volumetric mesh interpenetration across corridor dodge, fly-bar underside duck-under, wagon #2 wing-bay clearance, clear-front delivery, and crew separation over frames 1-576",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 2,
+                  "pairs": [
+                    [
+                      "p01_prop_runner",
+                      "p06_costume_pusher"
+                    ],
+                    [
+                      "p01_prop_runner",
+                      "rolling_wardrobe_rack"
+                    ],
+                    [
+                      "hero_lantern_staff",
+                      "rolling_wardrobe_rack"
+                    ],
+                    [
+                      "p02_wing_stagehand",
+                      "descending_fly_bar_batten"
+                    ],
+                    [
+                      "hero_lantern_staff",
+                      "descending_fly_bar_batten"
+                    ],
+                    [
+                      "p02_wing_stagehand",
+                      "rolling_scenic_riser_wagon"
+                    ],
+                    [
+                      "p04_wagon_lead",
+                      "p07_wagon_tail"
+                    ],
+                    [
+                      "p02_wing_stagehand",
+                      "p08_stage_manager"
+                    ],
+                    [
+                      "rolling_scenic_riser_wagon",
+                      "wing_masking_legs"
+                    ],
+                    [
+                      "rolling_scenic_riser_wagon",
+                      "descending_fly_bar_batten"
+                    ],
+                    [
+                      "p05_lead_performer",
+                      "descending_fly_bar_batten"
+                    ],
+                    [
+                      "p02_wing_stagehand",
+                      "wing_masking_legs"
+                    ],
+                    [
+                      "p04_wagon_lead",
+                      "wing_masking_legs"
+                    ],
+                    [
+                      "p07_wagon_tail",
+                      "wing_masking_legs"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.003,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D3_floor_and_riser_support_anti_sinking_bvh_code",
+                "title": "Floor and riser resting/rolling anti-sinking BVH audit (8.0 mm normal-inset) across wardrobe rack, scenic riser wagon, lantern staff, and crew shoes against coplanar floor slabs and riser deck over frames 1-576",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "contact_skin_m": 0.008,
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 3,
+                  "pairs": [
+                    [
+                      "rolling_wardrobe_rack",
+                      "corridor_and_wing_floor_slab"
+                    ],
+                    [
+                      "rolling_scenic_riser_wagon",
+                      "main_stage_deck_slab"
+                    ],
+                    [
+                      "hero_lantern_staff",
+                      "corridor_and_wing_floor_slab"
+                    ],
+                    [
+                      "hero_lantern_staff",
+                      "main_stage_deck_slab"
+                    ],
+                    [
+                      "p05_lead_performer",
+                      "rolling_scenic_riser_wagon"
+                    ],
+                    [
+                      "p01_prop_runner",
+                      "corridor_and_wing_floor_slab"
+                    ],
+                    [
+                      "p02_wing_stagehand",
+                      "main_stage_deck_slab"
+                    ],
+                    [
+                      "p04_wagon_lead",
+                      "main_stage_deck_slab"
+                    ],
+                    [
+                      "p07_wagon_tail",
+                      "main_stage_deck_slab"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_eight_actor_prop_relay_opposite_phase_rigging_wagon_lock_and_curtain_reveal",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_corridor_relay_and_wardrobe_counterflow_displacements_code",
+                "title": "Zone A corridor counter-flow trajectories (frames 1-180): p01_prop_runner (>=7.5 m) & hero_lantern_staff (>=7.8 m) jog Eastward around L-bend while p06_costume_pusher & rolling_wardrobe_rack (>=4.2 m each) roll Westward",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    180
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p01_prop_runner",
+                      "min_travel_m": 7.5,
+                      "min_net_displacement_m": 5.8
+                    },
+                    {
+                      "entity_id": "hero_lantern_staff",
+                      "min_travel_m": 7.8,
+                      "min_net_displacement_m": 6.0
+                    },
+                    {
+                      "entity_id": "p06_costume_pusher",
+                      "min_travel_m": 4.2,
+                      "min_net_displacement_m": 3.4
+                    },
+                    {
+                      "entity_id": "rolling_wardrobe_rack",
+                      "min_travel_m": 4.2,
+                      "min_net_displacement_m": 3.4
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_coupled_fly_bar_lowering_and_arbor_rise_displacements_code",
+                "title": "Coupled rigging actuation & stepping rigger haul (frames 85-236): descending_fly_bar_batten lowers (>=1.45 m), rising_counterweight_arbor climbs (>=1.45 m), and p03_flyman_rigger steps backward along the pin-rail walkway while hauling (>=0.45 m travel, >=0.25 m net)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    85,
+                    236
+                  ],
+                  "stride": 3,
+                  "targets": [
+                    {
+                      "entity_id": "descending_fly_bar_batten",
+                      "min_travel_m": 1.45,
+                      "min_net_displacement_m": 1.3
+                    },
+                    {
+                      "entity_id": "rising_counterweight_arbor",
+                      "min_travel_m": 1.45,
+                      "min_net_displacement_m": 1.3
+                    },
+                    {
+                      "entity_id": "p03_flyman_rigger",
+                      "min_travel_m": 0.45,
+                      "min_net_displacement_m": 0.25
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_wagon_curved_docking_and_stage_convergence_displacements_code",
+                "title": "Stage convergence & >=4.0 m curved wagon rollout (frames 175-360): rolling_scenic_riser_wagon, p04_wagon_lead, p07_wagon_tail, and continuously pacing p02_wing_stagehand travel >=4.0 m each while p05_lead_performer (>=1.8 m) and p08_stage_manager (>=1.3 m) advance to cue marks",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    175,
+                    360
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "rolling_scenic_riser_wagon",
+                      "min_travel_m": 4.0,
+                      "min_net_displacement_m": 3.5
+                    },
+                    {
+                      "entity_id": "p04_wagon_lead",
+                      "min_travel_m": 4.0,
+                      "min_net_displacement_m": 3.4
+                    },
+                    {
+                      "entity_id": "p07_wagon_tail",
+                      "min_travel_m": 4.0,
+                      "min_net_displacement_m": 3.4
+                    },
+                    {
+                      "entity_id": "p02_wing_stagehand",
+                      "min_travel_m": 4.0,
+                      "min_net_displacement_m": 3.4
+                    },
+                    {
+                      "entity_id": "p05_lead_performer",
+                      "min_travel_m": 1.8,
+                      "min_net_displacement_m": 1.4
+                    },
+                    {
+                      "entity_id": "p08_stage_manager",
+                      "min_travel_m": 1.3,
+                      "min_net_displacement_m": 1.0
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_stagehand_wing_clearance_and_performer_riser_climb_displacements_code",
+                "title": "Event-bound pre-curtain wing clear-out & riser climb during riser_ascension_and_wing_clearout: p02 (>=3.0 m West), p04 (>=2.6 m East), p07 (>=2.4 m East), and p08 (>=1.2 m to prompt desk) retreat offstage while p05 & hero_lantern_staff ascend rolling_scenic_riser_wagon",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "event_id": "riser_ascension_and_wing_clearout",
+                  "stride": 3,
+                  "targets": [
+                    {
+                      "entity_id": "p02_wing_stagehand",
+                      "min_travel_m": 3.0,
+                      "min_net_displacement_m": 2.7
+                    },
+                    {
+                      "entity_id": "p04_wagon_lead",
+                      "min_travel_m": 2.6,
+                      "min_net_displacement_m": 2.3
+                    },
+                    {
+                      "entity_id": "p07_wagon_tail",
+                      "min_travel_m": 2.4,
+                      "min_net_displacement_m": 2.1
+                    },
+                    {
+                      "entity_id": "p08_stage_manager",
+                      "min_travel_m": 1.2,
+                      "min_net_displacement_m": 1.0
+                    },
+                    {
+                      "entity_id": "p05_lead_performer",
+                      "min_travel_m": 0.85,
+                      "min_net_displacement_m": 0.65
+                    },
+                    {
+                      "entity_id": "hero_lantern_staff",
+                      "min_travel_m": 1.0,
+                      "min_net_displacement_m": 0.75
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_locked_wagon_stability_on_spike_marks_code",
+                "title": "Engaged floor-lock stability: once docked and locked before Frame 360, rolling_scenic_riser_wagon remains completely stationary on Center-Stage spike marks across frames 362-576 (<=5 mm drift)",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "rolling_scenic_riser_wagon"
+                  ],
+                  "frame_range": [
+                    362,
+                    576
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D4_shot5_fly_bar_trim_and_symmetric_curtain_part_displacements_code",
+                "title": "Opening-cue fly-bar upward trim to ~2.95-3.10 m & symmetric proscenium curtain part (frames 456-576): main_proscenium_curtain_left and main_proscenium_curtain_right part outward (>=2.5 m each) as descending_fly_bar_batten trims upward and rising_counterweight_arbor descends (>=0.85 m each)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    456,
+                    576
+                  ],
+                  "stride": 3,
+                  "targets": [
+                    {
+                      "entity_id": "main_proscenium_curtain_left",
+                      "min_travel_m": 2.5,
+                      "min_net_displacement_m": 2.4
+                    },
+                    {
+                      "entity_id": "main_proscenium_curtain_right",
+                      "min_travel_m": 2.5,
+                      "min_net_displacement_m": 2.4
+                    },
+                    {
+                      "entity_id": "descending_fly_bar_batten",
+                      "min_travel_m": 0.85,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "rising_counterweight_arbor",
+                      "min_travel_m": 0.85,
+                      "min_net_displacement_m": 0.8
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_prop_relay_opposite_phase_flybar_duck_and_wagon_lock_vlm",
+                "title": "Shots 1-3 causal chain (frames 1-360): rack lift & corridor dodge past rolling_wardrobe_rack -> clean p01->p02 wing handoff & p01 peel-back -> p03 stepping pin-rail haul with strict opposite-phase batten lowering vs arbor rising & p02 crouch-duck -> curved dual-crew wagon dock & pre-360 floor lock (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    360
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY the multi-entity physical causality across Shots 1-3 (Frames 1-360): (1) Shot 1: Does p01_prop_runner lift hero_lantern_staff off backstage_prop_rack, round the L-bend, and jog briskly past p06_costume_pusher's oncoming rolling_wardrobe_rack without collision? (2) Shot 2: At the Stage-Left Wing Crossover threshold, does p01 hand hero_lantern_staff directly into p02_wing_stagehand's hands and peel back toward the prompt desk while p02 paces continuously eastward; simultaneously across Frames 96-192, as p03_flyman_rigger steps backward along the pin-rail walkway hauling the purchase line into a belaying stance, does rising_counterweight_arbor climb upward along the wing wall in strict opposite vertical phase to descending_fly_bar_batten lowering until its lowest lantern-can underside reaches ~1.65 m, and does p02 execute a clear crouch-duck (dropping head/torso >=0.30 m and tilting the staff low) cleanly underneath the batten underside with positive clearance? (3) Shot 3: Do p04_wagon_lead and p07_wagon_tail push and rotate rolling_scenic_riser_wagon along a curved sweep out through the wide Stage-Right #2 wing bay onto the Center-Stage spike marks and engage the floor-lock lever to halt it before Frame 360 while p02 and p05_lead_performer converge and p08_stage_manager cues from the wing?",
+                  "pass_criteria": "Every causal link across Shots 1-3 succeeds: rack pickup and collision-free opposite-traffic wardrobe dodge; contact-closed p01->p02 handoff with p01 peeling back; visible opposite-phase vertical coupling (descending_fly_bar_batten going down to ~1.65 m lowest lantern-can underside while rising_counterweight_arbor climbs up as p03 steps back and hauls); readable crouch-duck by p02 beneath the lowered batten underside with positive head/staff clearance; and dual-crew curved rollout + pre-Frame-360 floor-lock engagement of rolling_scenic_riser_wagon onto center-stage spike marks.",
+                  "deduction_focus": "Audit D4 multi-actor & mechanism causality ONLY: deduct strictly if hero_lantern_staff teleports/snaps between actors without handoff contact or p01 keeps following p02 onto the stage; if descending_fly_bar_batten and rising_counterweight_arbor move in the same vertical direction (in-phase) or stay static; if p02 walks upright through the batten/lamp cans or bypasses it without crouching underneath; or if rolling_scenic_riser_wagon translates without both pushers or fails to dock and lock on spike marks by Frame 360.",
+                  "anchors": {
+                    "4": "Complete, tightly coupled Shots 1-3 backstage-to-stage causal chain (1.00): Rack pickup + oncoming wardrobe dodge, crisp p01->p02 handoff & p01 peel-back, unmistakable opposite-phase batten-down / arbor-up rigging driven by stepping p03, clean >=0.30 m crouch-duck by p02 under the lamp-can underside, and smooth curved dual-crew wagon docking + floor-lock engagement before Frame 360.",
+                    "3": "Coherent causal chain with 1 minor local softness (0.75): All 4 coupled interactions succeed in proper causal order, with slight visual subtlety on the floor-lock lever flip or p08's wing cue.",
+                    "2": "Partial causal coupling (0.50): Prop relay and wagon move reach center stage, but opposite-phase arbor motion is missing/in-phase, p02's crouch-duck is minimal, or handoff contact has a brief gap.",
+                    "1": "Broken physical causality (0.25): Prop teleports, actor clips straight through descending_fly_bar_batten upright, or wagon moves autonomously without pushers.",
+                    "0": "Absent narrative execution (0.00): Required prop relay, fly-bar duck, and curved wagon docking fail to occur."
+                  }
+                }
+              },
+              {
+                "id": "CP_D4_stage_delivery_riser_climb_wing_clearout_and_curtain_reveal_vlm",
+                "title": "Shots 4-5 causal finale (frames 361-576): clear-front p02->p05 prop delivery -> p02/p04/p07/p08 full offstage wing clearance behind wing_masking_legs -> p05 +0.40 m two-step climb onto locked riser -> fly-bar trim up to ~2.95-3.10 m & symmetric >=2.5 m curtain reveal (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    361,
+                    576
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY the pre-curtain clear-out and curtain-rise reveal causality across Shots 4 and 5 (Frames 361-576): (1) In Shot 4 (Frames 361-468), does p02_wing_stagehand hand hero_lantern_staff directly into p05_lead_performer's hands ~0.4-0.6 m clear in front (south) of the locked rolling_scenic_riser_wagon's front step, do p02 (retreating Stage-Left) and p04_wagon_lead + p07_wagon_tail (retreating Stage-Right) briskly clear offstage behind wing_masking_legs while p08_stage_manager retreats to the prompt desk, and does p05 climb the +0.20 m step tread onto the +0.40 m top deck of rolling_scenic_riser_wagon without the locked wagon drifting? (2) In Shot 5 (Frames 469-576), from the Auditorium House perspective, does descending_fly_bar_batten trim smoothly upward across Frames 469-532 to ~2.95-3.10 m clear underside height above the stage deck (well clear above p05's raised staff) as main_proscenium_curtain_left and main_proscenium_curtain_right part symmetrically outward (>=2.5 m each) to reveal ONLY p05_lead_performer posed atop rolling_scenic_riser_wagon raising hero_lantern_staff—with zero stagehands left visible inside the live proscenium opening?",
+                  "pass_criteria": "Clean p02->p05 handoff contact clear in front of the riser step; p05 climbs step-by-step onto the locked +0.40 m riser top deck and raises hero_lantern_staff facing South; p02, p04, p07, and all backstage crew retreat completely behind wing_masking_legs/proscenium piers before the curtain opens; in Shot 5, descending_fly_bar_batten trims upward to ~2.95-3.10 m clear underside height well above p05's head and raised staff while main_proscenium_curtain_left and main_proscenium_curtain_right start closed and sweep symmetrically open to unveil a clean solo opening tableau.",
+                  "deduction_focus": "Audit D4 Shots 4-5 causal closure ONLY: deduct strictly if any stagehand (p01, p02, p03, p04, p06, p07, or p08) remains visible inside the open proscenium stage frame after the curtains part in Shot 5; if p05 remains on the flat stage floor instead of climbing +0.40 m onto rolling_scenic_riser_wagon or the wagon slides while p05 climbs; if main_proscenium_curtain_left/right were already open prior to Shot 5 or fail to part symmetrically; or if descending_fly_bar_batten stays low blocking or clipping p05's head or raised staff in Shot 5.",
+                  "anchors": {
+                    "4": "Flawless theatrical cue closure & solo curtain-rise reveal (1.00): Clear-front p02->p05 delivery, brisk bidirectional stagehand clear-out behind wing_masking_legs, grounded two-step +0.40 m riser climb onto rock-steady locked wagon, upward fly-bar trim to ~2.95-3.10 m clear underside height, and dramatic symmetric curtain opening revealing ONLY p05 raising hero_lantern_staff.",
+                    "3": "Complete delivery, climb, wing clear-out & curtain reveal with 1 minor timing blemish (0.75): Curtains part cleanly on solo elevated p05 with trimmed fly-bar and locked wagon, with at most a brief final-heel glimpse of a retreating stagehand during the first frames of curtain motion.",
+                    "2": "Partial finale execution (0.50): Curtains part and p05 holds the staff on the riser, but one or more stagehands remain partially exposed inside the proscenium opening, or fly-bar trim / step-by-step climb is omitted.",
+                    "1": "Broken curtain cue or stage clearance (0.25): Curtains start already open, p05 never climbs onto the riser deck, or stagehands stand idle onstage during the live reveal.",
+                    "0": "Failed finale (0.00): Handoff, riser ascension, and proscenium curtain opening are absent."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_five_shot_theater_cinematography_and_south_180_hemisphere",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_corridor_steadicam_lead_code",
+                "title": "Shot 1 (frames 1-120) backstage corridor Steadicam lead/back-tracking camera executes >=2.8 m 3D travel while keeping p01_prop_runner and hero_lantern_staff framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_corridor_steadicam_lead",
+                  "must_frame_entities": [
+                    "p01_prop_runner",
+                    "hero_lantern_staff"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.8,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.48,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot2_wing_handoff_and_flybar_duck_track_code",
+                "title": "Shot 2 (frames 121-240) Stage-Left wing-gallery lateral tracking camera executes >=1.8 m 3D travel while keeping p02_wing_stagehand and hero_lantern_staff framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_wing_handoff_and_flybar_duck_track",
+                  "must_frame_entities": [
+                    "p02_wing_stagehand",
+                    "hero_lantern_staff"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 1.8,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.48,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot3_stage_diagonal_wagon_crane_code",
+                "title": "Shot 3 (frames 241-360) elevated stage-diagonal crane/dolly executes >=2.4 m 3D travel while keeping rolling_scenic_riser_wagon, p04_wagon_lead, p02_wing_stagehand, and p05_lead_performer framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_stage_diagonal_wagon_crane",
+                  "must_frame_entities": [
+                    "rolling_scenic_riser_wagon",
+                    "p04_wagon_lead",
+                    "p02_wing_stagehand",
+                    "p05_lead_performer"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.4,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.48,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot4_riser_handoff_and_climb_arc_code",
+                "title": "Shot 4 (frames 361-468) medium-close riser orbital arc executes >=2.6 m 3D arc travel while keeping rolling_scenic_riser_wagon, p05_lead_performer, and hero_lantern_staff framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_riser_handoff_and_climb_arc",
+                  "must_frame_entities": [
+                    "rolling_scenic_riser_wagon",
+                    "p05_lead_performer",
+                    "hero_lantern_staff"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.6,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.48,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot5_proscenium_curtain_reveal_master_code",
+                "title": "Shot 5 (frames 469-576) auditorium house-center proscenium pullback master crane executes >=3.0 m 3D pullback travel while framing p05_lead_performer, hero_lantern_staff, and rolling_scenic_riser_wagon",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_5_proscenium_curtain_reveal_master",
+                  "must_frame_entities": [
+                    "p05_lead_performer",
+                    "hero_lantern_staff",
+                    "rolling_scenic_riser_wagon"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 3.0,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.48,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_five_shot_theater_cinematography_and_180_axis_vlm",
+                "title": "Five-shot directorial grammar (@1-120 corridor Steadicam -> @121-240 lateral wing-gallery track -> @241-360 elevated stage-diagonal crane -> @361-468 riser orbital arc -> @469-576 auditorium proscenium pullback), unobstructed sightlines north of closed curtains in Shots 2-4, and strict 180-deg South hemisphere continuity (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY 5-shot camera cinematography, cut timing (@121, @241, @361, @469), sightline management relative to the closed proscenium curtains, and 180-degree South hemisphere screen-direction continuity across Frames 1-576: (1) Do four crisp hard cuts separate five distinct moving camera shots—Shot 1 corridor Steadicam leading ahead of p01 past p06's rolling wardrobe rack, Shot 2 lateral Stage-Left wing tracking framing foreground p01->p02 handoff + background stepping p03/rising_counterweight_arbor + p02's fly-bar duck, Shot 3 elevated stage-diagonal crane capturing curved dual-crew wagon docking & convergence, Shot 4 medium-close dynamic orbital arc around the locked riser for p02->p05 delivery, wing clear-out & step-up, and Shot 5 centered auditorium pullback master revealing the upward fly-bar trim and parting proscenium curtains? (2) Are Shots 2, 3, and 4 cleanly staged north of the closed proscenium curtains (zero curtain/wall mesh blocking the camera) before Shot 5 cuts south into the auditorium house, and do all 5 shots strictly preserve the 180-degree South hemisphere so West/Stage-Left stays screen-left and East/Stage-Right stays screen-right across every cut?",
+                  "pass_criteria": "Exact 5-shot edit structure at Frames 121, 241, 361, and 469; distinct 3D camera trajectories and heights tailored to each zone; zero wall, masking-leg, or closed-curtain camera occlusion during Shots 1-4; crisp outer auditorium proscenium pullback in Shot 5; and unbroken 180-degree South hemisphere consistency (Stage-Left always screen-left, Stage-Right always screen-right) with match-on-action continuity across all cuts.",
+                  "deduction_focus": "Audit D5 camera choreography, framing sightlines, and 180-degree axis rules ONLY: deduct strictly if camera cuts are missing or mistimed; if closed proscenium curtains, corridor walls, or wing masking legs block/clip the camera in Shots 1-4; if any cut crosses the 180-degree axis flipping Stage-Left and Stage-Right screen sides; or if decisive interactions (wing handoff, arbor climb + fly-bar duck, wagon floor lock, riser climb, or curtain part) are cropped out of frame.",
+                  "anchors": {
+                    "4": "Masterful 5-shot multi-zone theater cinematography (1.00): Exact @121/@241/@361/@469 cuts, smooth purposeful 3D camera motion in all 5 shots, unobstructed onstage sightlines north of the closed curtains in Shots 2-4 transitioning to a grand auditorium pullback in Shot 5, and rock-solid 180-deg South hemisphere continuity.",
+                    "3": "Strong 5-shot grammar & axis consistency with 1 minor framing tightness (0.75): All 5 distinct moving camera setups, cut timings, and 180-deg screen directions hold cleanly, with minor edge tightness during one transition.",
+                    "2": "Partial cinematography execution (0.50): 5 shots exist, but 1-2 cameras are nearly static, partial wall/leg occlusion briefly obscures an interaction, or cut timing drifts.",
+                    "1": "Broken sightlines or 180-degree axis flip (0.25): Closed proscenium curtain or wall blocks Shots 2-4, camera clips inside geometry, or Stage-Left/Stage-Right flips across cuts.",
+                    "0": "Failed camera setup (0.00): Single static camera or completely misframed empty views."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_active_walker_anti_skating_crouch_duck_and_speed_contrast_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_p01_corridor_jog_foot_skating_code",
+                "title": "Active corridor jog anti-skating (frames 16-136, stride 1): p01_prop_runner exhibits grounded planted-foot stance on coplanar corridor_and_wing_floor_slab (p75 horizontal slip speed <=0.11 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p01_prop_runner"
+                  ],
+                  "floor_entity": "corridor_and_wing_floor_slab",
+                  "stance_margin_m": 0.03,
+                  "frame_range": [
+                    16,
+                    136
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.11,
+                  "eps_max": 0.45
+                }
+              },
+              {
+                "id": "CP_D6_p06_wardrobe_push_foot_skating_code",
+                "title": "Active wardrobe-push walk anti-skating (frames 1-176, stride 1): p06_costume_pusher exhibits grounded footsteps on coplanar corridor_and_wing_floor_slab (p75 horizontal slip speed <=0.10 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p06_costume_pusher"
+                  ],
+                  "floor_entity": "corridor_and_wing_floor_slab",
+                  "stance_margin_m": 0.03,
+                  "frame_range": [
+                    1,
+                    176
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.1,
+                  "eps_max": 0.4
+                }
+              },
+              {
+                "id": "CP_D6_p02_wing_to_stage_relay_foot_skating_code",
+                "title": "Active continuous wing-to-stage relay & duck walk anti-skating (frames 156-336, stride 1): p02_wing_stagehand exhibits grounded footsteps against coplanar main_stage_deck_slab (p75 horizontal slip speed <=0.10 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p02_wing_stagehand"
+                  ],
+                  "floor_entity": "main_stage_deck_slab",
+                  "stance_margin_m": 0.03,
+                  "frame_range": [
+                    156,
+                    336
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.1,
+                  "eps_max": 0.42
+                }
+              },
+              {
+                "id": "CP_D6_p04_wagon_lead_push_foot_skating_code",
+                "title": "Active wagon-lead steering walk anti-skating (frames 180-340, stride 1): p04_wagon_lead exhibits grounded pushing strides on coplanar main_stage_deck_slab (p75 horizontal slip speed <=0.10 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p04_wagon_lead"
+                  ],
+                  "floor_entity": "main_stage_deck_slab",
+                  "stance_margin_m": 0.03,
+                  "frame_range": [
+                    180,
+                    340
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.1,
+                  "eps_max": 0.42
+                }
+              },
+              {
+                "id": "CP_D6_p07_wagon_tail_push_foot_skating_code",
+                "title": "Active wagon-tail pushing walk anti-skating (frames 180-340, stride 1): p07_wagon_tail exhibits grounded pushing strides on coplanar main_stage_deck_slab (p75 horizontal slip speed <=0.10 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p07_wagon_tail"
+                  ],
+                  "floor_entity": "main_stage_deck_slab",
+                  "stance_margin_m": 0.03,
+                  "frame_range": [
+                    180,
+                    340
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.1,
+                  "eps_max": 0.42
+                }
+              },
+              {
+                "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm",
+                "title": "Biomechanical & mechanical motion quality: speed hierarchy (~2.0 m/s runner jog vs ~1.4 m/s wing clear-out vs ~0.75 m/s heavy wagon push), knee/hip flexion during >=0.30 m fly-bar crouch-duck, p03 backward-stepping rope haul, p05 step-by-step +0.40 m riser climb, and smooth mechanism easing (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
+                  "pass_criteria": "Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
+                  "deduction_focus": "Audit D6 biomechanical gait, articulated posture transitions, and mechanism motion curves ONLY: deduct strictly if characters glide/ice-skate across the floor with unbent stiff legs; if p02 translates downward rigidly without bending knees/hips during the fly-bar duck; if p05 pops/floats vertically onto the +0.40 m riser without stepping onto the intermediate tread; or if mechanisms (batten, arbor, wagon, curtains) snap instantaneously with un-eased linear stops.",
+                  "anchors": {
+                    "4": "Natural articulated full-body biomechanics & damped theatrical mechanics (1.00): Distinct jog vs walk vs heavy-push gaits with planted feet, deep knee/hip-flexed crouch-duck by p02, active stepping rope haul by p03, grounded two-step +0.40 m riser climb & staff raise by p05, and smooth second-order easing on all three mechanisms.",
+                    "3": "Solid articulated motion & speed contrast with 1-2 minor stiffness artifacts (0.75): Grounded strides, clear crouch-duck and step-up articulation, and smooth mechanism easing with minor stiffness on secondary arm swings.",
+                    "2": "Noticeable motion stiffness or mild foot slip (0.50): Walk cycles or crouch-duck/riser-climb postures look mechanical/shallow, or wagon/curtains stop abruptly without deceleration easing.",
+                    "1": "Severe stiff-leg skating or rigid translation (0.25): Actors slide across the floor without leg articulation, or crouch/climb is faked via rigid vertical translation.",
+                    "0": "Broken kinematics (0.00): Frozen poses, chaotic limb explosions, or teleporting actors."
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_19_theater_entities_decoupled": {
+          "title": "全部 19 项剧场场景实体（8 名演职角色 p01–p08、礼仪灯笼长杖、移动服装挂架、升降吊杆、反相配重滑车、双踏步车台、左右对开主大幕、道具架、侧幕条幕组及两块专用共面平顶地面板）齐全且独立解耦"
+        },
+        "CP_D1_static_three_zone_theater_world_lock": {
+          "title": "三分区静态剧场建筑与两块专用地面板（道具架、侧幕条与镜框台口、走廊侧幕地面板、主舞台地面板）跨五次切镜全片世界坐标零漂移锁定（<=3mm）"
+        },
+        "CP_D1_three_zone_theater_and_articulated_multipart_blockout_vlm": {
+          "title": "三分区连通剧场建筑围合（L形走廊、插销轨配重左翼廊、宽侧幕口定位贴镜框主舞台与大幕）、三组多部件舞台机构及 8 名无五官眼罩头块关节体块分件纯色人物严格匹配 granularity_reference.png（0–4 五档锚定）"
+        },
+        "CP_D2_theater_compass_and_three_zone_initial_staging_vlm": {
+          "title": "固定剧场世界罗盘与三分区初始站位校核：走廊西向东奔跑错车逆向衣架、屏幕左侧（西）左翼插销轨/提示桌/接力口、屏幕右侧（东）宽侧幕口车台入场与北后场主演汇合（0–4 五档锚定）"
+        },
+        "CP_D3_initial_staff_rack_support_code": {
+          "title": "开场主道具架上承托探针：取杖前（1–10 帧）hero_lantern_staff 稳固承托于 backstage_prop_rack（最小表面间距 <=35mm）"
+        },
+        "CP_D3_p01_corridor_staff_carry_grasp_code": {
+          "title": "第一棒走廊持杖奔跑握持探针：18–145 帧期间 p01_prop_runner 与 hero_lantern_staff 保持持续闭合手部接触（<=38mm 持续 >=90 帧）"
+        },
+        "CP_D3_wing_crossover_two_person_staff_handoff_code": {
+          "title": "左翼侧幕过道双人同步接触交接探针：wing_prop_handoff 期间 p01_prop_runner 与 p02_wing_stagehand 同时与 hero_lantern_staff 保持 <=38mm 物理握持（零隔空瞬移）"
+        },
+        "CP_D3_wing_handoff_actor_proximity_code": {
+          "title": "左翼交接双人近身汇合探针：wing_prop_handoff 交接窗口内 p01_prop_runner 与 p02_wing_stagehand 最近表面间距 <=0.45m"
+        },
+        "CP_D3_p02_relay_staff_carry_grasp_code": {
+          "title": "第二棒钻杆入台持杖握持探针：148–378 帧期间 p02_wing_stagehand 与 hero_lantern_staff 保持连续闭合握持（<=38mm 持续 >=175 帧）"
+        },
+        "CP_D3_center_stage_two_person_staff_delivery_code": {
+          "title": "舞台中央踏步前净空双人同步交接探针：center_stage_prop_delivery 期间 p02_wing_stagehand 与 p05_lead_performer 在车台踏步以南 ~0.4–0.6m 处同时握持 hero_lantern_staff（<=38mm）"
+        },
+        "CP_D3_dual_crew_scenic_wagon_push_grasp_code": {
+          "title": "双场务协同推车握把接触探针（178–358 帧）：p04_wagon_lead 与 p07_wagon_tail 在弧线推行及入位全程同时紧握 rolling_scenic_riser_wagon（<=42mm 持续 >=110 帧）"
+        },
+        "CP_D3_p06_wardrobe_rack_push_grasp_code": {
+          "title": "后台移动服装挂架推行接触探针：1–175 帧期间 p06_costume_pusher 与 rolling_wardrobe_rack 保持持续双手扶推接触（<=42mm 持续 >=120 帧）"
+        },
+        "CP_D3_p05_standing_on_locked_riser_wagon_code": {
+          "title": "主演登顶车台稳固站立探针：458–576 帧期间 p05_lead_performer 双脚持续贴合承托于锁死的 rolling_scenic_riser_wagon 台面（<=28mm 持续 >=96 帧）"
+        },
+        "CP_D3_p05_riser_elevation_above_stage_deck_code": {
+          "title": "主演真实 +0.40m 登阶高差增益探针：464–576 帧期间 p05_lead_performer 鞋底距共面 main_stage_deck_slab 平均净高 >=0.35m（杜绝站平地假靠车台）"
+        },
+        "CP_D3_pre_cue_proscenium_curtains_closed_flush_code": {
+          "title": "开幕口令前主大幕严密闭合探针：1–468 帧后台准备全程 main_proscenium_curtain_left 与 main_proscenium_curtain_right 中缝保持严密贴合（平均间距 <=45mm）"
+        },
+        "CP_D3_non_contact_actor_batten_wagon_bvh_code": {
+          "title": "严格非接触对 14 组关键碰撞对零穿模探针（2.5mm 法向内缩 BVH，步长 2）：覆盖走廊错车、吊杆灯具下缘钻越、车台进出宽侧幕口、踏步前净空交接及人员分离全片 576 帧零重叠"
+        },
+        "CP_D3_floor_and_riser_support_anti_sinking_bvh_code": {
+          "title": "地面与车台承托防下陷 BVH 探针（8.0mm 法向内缩）：检验服装架、景物车台、长杖及演职人员鞋底相对共面地面板与车台甲板无深陷穿模"
+        },
+        "CP_D4_corridor_relay_and_wardrobe_counterflow_displacements_code": {
+          "title": "A 区走廊双向对流三维轨迹核验（1–180 帧）：p01（>=7.5m）携长杖（>=7.8m）绕 L 弯东行小跑，p06 推服装挂架（各 >=4.2m）逆向西行"
+        },
+        "CP_D4_coupled_fly_bar_lowering_and_arbor_rise_displacements_code": {
+          "title": "左翼配重吊杆联动与技师退步拉绳行程核验（85–236 帧）：吊杆下放（>=1.45m）、配重滑车攀升（>=1.45m），且 p03 沿插销轨退步拉绳系销（行程 >=0.45m、净位移 >=0.25m）"
+        },
+        "CP_D4_wagon_curved_docking_and_stage_convergence_displacements_code": {
+          "title": "舞台多路汇合与车台 >=4.0m 弧线入位核验（175–360 帧）：车台、p04、p07 及连贯步行的 p02 均行进 >=4.0m，主演 p05（>=1.8m）与舞监 p08（>=1.3m）同步到位"
+        },
+        "CP_D4_stagehand_wing_clearance_and_performer_riser_climb_displacements_code": {
+          "title": "开幕前分向清场入翼与主演登台事件位移核验（riser_ascension_and_wing_clearout）：p02（西退 >=3.0m）、p04/p07（东退 >=2.4–2.6m）、p08（返桌 >=1.2m）退隐侧幕，p05 携杖登上车台"
+        },
+        "CP_D4_locked_wagon_stability_on_spike_marks_code": {
+          "title": "第 360 帧前地锁锁死稳定性探针：362–576 帧主演登阶及大幕揭幕全程 rolling_scenic_riser_wagon 稳锁中央定位贴零滑移（最大漂移 <=5mm）"
+        },
+        "CP_D4_shot5_fly_bar_trim_and_symmetric_curtain_part_displacements_code": {
+          "title": "分镜 5 吊杆大幅修平升至 ~2.95–3.10m 与主大幕对称拉开行程核验（456–576 帧）：左右主大幕各向外拉开 >=2.5m，同时吊杆上调修平且配重滑车反相回落（各 >=0.85m）"
+        },
+        "CP_D4_prop_relay_opposite_phase_flybar_duck_and_wagon_lock_vlm": {
+          "title": "分镜 1–3 物理因果链（1–360 帧）：架上取杖与逆向衣架错车 -> 左翼手递手交接且 p01 退回提示桌 -> p03 退步拉绳驱动吊杆灯具下缘降至 ~1.65m 与配重滑车严格反相攀升、p02 屈膝 >=0.30m 钻杆 -> 双人弧线推车入位踩锁（0–4 五档锚定）"
+        },
+        "CP_D4_stage_delivery_riser_climb_wing_clearout_and_curtain_reveal_vlm": {
+          "title": "分镜 4–5 终章因果链（361–576 帧）：踏步前净空 p02->p05 交接 -> 全部 7 名后台人员彻底退隐侧幕条遮蔽线后 -> p05 拾级登顶 +0.40m 锁死车台 -> 吊杆修平升至 ~2.95–3.10m 且主大幕对称拉开独角举杖亮相（0–4 五档锚定）"
+        },
+        "CP_D5_shot1_corridor_steadicam_lead_code": {
+          "title": "分镜 1（1–120 帧）后台走廊斯坦尼康前导后退相机三维位移 >=2.8m 且全程稳定框住 p01_prop_runner 与 hero_lantern_staff"
+        },
+        "CP_D5_shot2_wing_handoff_and_flybar_duck_track_code": {
+          "title": "分镜 2（121–240 帧）左翼侧幕廊横向跟移相机三维位移 >=1.8m 且全程稳定框住 p02_wing_stagehand 与 hero_lantern_staff"
+        },
+        "CP_D5_shot3_stage_diagonal_wagon_crane_code": {
+          "title": "分镜 3（241–360 帧）舞台高位对角摇臂相机三维位移 >=2.4m 且全程稳定框住车台、前导 p04、左翼汇合 p02 与主演 p05"
+        },
+        "CP_D5_shot4_riser_handoff_and_climb_arc_code": {
+          "title": "分镜 4（361–468 帧）车台前中近景动态环绕弧线相机三维位移 >=2.6m 且全程稳定框住锁死车台、主演 p05 与礼仪灯笼长杖"
+        },
+        "CP_D5_shot5_proscenium_curtain_reveal_master_code": {
+          "title": "分镜 5（469–576 帧）观众厅中轴全景后拉主相机三维位移 >=3.0m 且全程居中框住主演 p05、礼仪灯笼长杖与锁死景物车台"
+        },
+        "CP_D5_five_shot_theater_cinematography_and_180_axis_vlm": {
+          "title": "五分镜剧场导演视听语法（@121/@241/@361/@469 准时硬切、分镜 2–4 置于闭合大幕北侧零遮挡过渡至分镜 5 观众厅大幕拉开）与严格 180° 南方半球轴线连续性（0–4 五档锚定）"
+        },
+        "CP_D6_p01_corridor_jog_foot_skating_code": {
+          "title": "活跃奔跑窗口（16–136 帧，逐帧步长 1）后台接力员防滑步探针：p01_prop_runner 在共面平顶 corridor_and_wing_floor_slab 上支撑脚滑移速度 p75 <=0.11 m/s"
+        },
+        "CP_D6_p06_wardrobe_push_foot_skating_code": {
+          "title": "活跃推架窗口（1–176 帧，逐帧步长 1）服装场务防滑步探针：p06_costume_pusher 在共面平顶 corridor_and_wing_floor_slab 上支撑脚滑移速度 p75 <=0.10 m/s"
+        },
+        "CP_D6_p02_wing_to_stage_relay_foot_skating_code": {
+          "title": "连续钻杆入台窗口（156–336 帧，逐帧步长 1）左翼场务防滑步探针：p02_wing_stagehand 在共面平顶 main_stage_deck_slab 上支撑脚滑移速度 p75 <=0.10 m/s"
+        },
+        "CP_D6_p04_wagon_lead_push_foot_skating_code": {
+          "title": "活跃推车前导窗口（180–340 帧，逐帧步长 1）车台前导场务防滑步探针：p04_wagon_lead 在共面平顶 main_stage_deck_slab 上支撑脚滑移速度 p75 <=0.10 m/s"
+        },
+        "CP_D6_p07_wagon_tail_push_foot_skating_code": {
+          "title": "活跃推车助推窗口（180–340 帧，逐帧步长 1）车台后推场务防滑步探针：p07_wagon_tail 在共面平顶 main_stage_deck_slab 上支撑脚滑移速度 p75 <=0.10 m/s"
+        },
+        "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm": {
+          "title": "多工种速度层级对比（~2.0 m/s 急跑 vs ~1.4 m/s 清场 vs ~0.75 m/s 重车推行）、>=0.30m 屈膝髋低姿钻杆、p03 退步拉绳系销、p05 逐级 +0.40m 登阶及三机构平滑加减速自然度（0–4 五档锚定）"
         }
       },
       "generation_results": [],
