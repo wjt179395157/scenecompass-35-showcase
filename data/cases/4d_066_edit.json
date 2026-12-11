@@ -878,7 +878,7 @@
               "eps_tol": 0.08,
               "eps_max": 0.35
             },
-            "max_points": 4.0
+            "max_points": 1.0
           },
           {
             "id": "CP_D6_p04_spotter_active_walk_foot_skating_code",
@@ -903,11 +903,11 @@
               "eps_tol": 0.08,
               "eps_max": 0.35
             },
-            "max_points": 4.0
+            "max_points": 1.0
           },
           {
-            "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm",
-            "title": "Full-body & bicycle biomechanical naturalness across all 5 actors and 3 BMX bikes: distance-proportional wheel spin & airborne wheel inertia, synchronized crank-leg pedaling, deep knee/hip/elbow pre-load and landing absorption, S-curve lean, and slip-free walking gaits on P03, P04, and bike-pushing P05 (0-4 anchored)",
+            "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part1",
+            "title": "Wheel spin, fork steering and crank-leg coupling",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -918,27 +918,85 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
-              "pass_criteria": "All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
-              "deduction_focus": "Audit D6 biomechanical and bicycle kinematics ONLY: deduct strictly if BMX wheels fail to spin or spin backwards/erratically relative to ground travel; if riders sit/stand frozen like rigid statues on the bike without knee/elbow pump, crank-leg coupling, or landing shock absorption; if bikes snap upright or pause unnaturally at landing; or if P03, P04, or P05 glide with stiff knees or ice-skating feet.",
+              "question": "Assess only Wheel spin, fork steering and crank-leg coupling. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
+              "pass_criteria": "For Wheel spin, fork steering and crank-leg coupling, meet the applicable requirements in this task description: All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
+              "deduction_focus": "Score only Wheel spin, fork steering and crank-leg coupling. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Lifelike BMX & 5-person ensemble kinematics (1.00): Crisp distance-matched wheel spin and crank-leg pedaling, athletic takeoff pump and rear-to-front landing shock absorption on P01 & P02, natural banking through S-curves, and fluid grounded walking/prop articulation across P03, P04, and P05.",
-                "3": "Natural kinematics with 1-2 minor interpolation stiffnesses (0.75): Wheel spin, crank coupling, jump compression/absorption, and deck walks read convincingly, with slight uniform easing on peripheral arm swing or steering micro-input.",
-                "2": "Noticeably stiff / programmatic animation (0.50): Riders show limited knee/elbow flex during takeoff/landing, crank-pedal-leg coupling is approximate, or deck walkers exhibit mechanical gait.",
-                "1": "Severely robotic or broken mechanics (0.25): Non-spinning sliding bike wheels, welded statue riders without joint flexion, or severe limb-frame twisting/skating.",
-                "0": "Broken animation (0.00): Static rigs or corrupted deformations."
+                "4": "All applicable requirements for Wheel spin, fork steering and crank-leg coupling are visibly fulfilled at the specified granularity.",
+                "3": "The required Wheel spin, fork steering and crank-leg coupling is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
             },
             "max_points": 4.0
+          },
+          {
+            "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part2",
+            "title": "Launch compression and touchdown absorption",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Launch compression and touchdown absorption. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
+              "pass_criteria": "For Launch compression and touchdown absorption, meet the applicable requirements in this task description: All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
+              "deduction_focus": "Score only Launch compression and touchdown absorption. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Launch compression and touchdown absorption are visibly fulfilled at the specified granularity.",
+                "3": "The required Launch compression and touchdown absorption is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 4.0
+          },
+          {
+            "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part3",
+            "title": "Cornering lean and crew prop handling",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Cornering lean and crew prop handling. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
+              "pass_criteria": "For Cornering lean and crew prop handling, meet the applicable requirements in this task description: All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
+              "deduction_focus": "Score only Cornering lean and crew prop handling. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Cornering lean and crew prop handling are visibly fulfilled at the specified granularity.",
+                "3": "The required Cornering lean and crew prop handling is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 2.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Read BMX riders, bicycle frames and course through neutral-clay geometry.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1032,6 +1090,15 @@
     "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm": {
       "title": "全场景五人三车生物力学与单车机械运动自然度：三车按里程自转与腾空惯性转轮、曲柄腿部同步踩踏、起跳压伸与后轮先着地屈膝缓冲、S 弯倾身转向及 P03/P04/P05 交替迈步推车姿态（0–4 五档锚定）",
       "criteria": "4分要求3辆BMX车轮按行进距离精确自转且腾空延续惯性旋转、前叉随弯道转向、曲柄与双腿踩踏同步零穿模；P01/P02起跳蓄力与后轮先着地屈膝屈肘缓冲富有弹性重量感；P03持机跟拍、P04挥臂转步行与P05推车入架步态自然零滑步。"
+    },
+    "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part1": {
+      "title": "Wheel spin, fork steering and crank-leg coupling"
+    },
+    "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part2": {
+      "title": "Launch compression and touchdown absorption"
+    },
+    "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part3": {
+      "title": "Cornering lean and crew prop handling"
     }
   },
   "generation_results": [

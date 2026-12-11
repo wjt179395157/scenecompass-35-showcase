@@ -1301,8 +1301,8 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 5.0
               },
               {
-                "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm",
-                "title": "Multi-zone 3D structural topology & hollow negative spaces: open under-chassis clearances, hollow green skips & SBB wood crates, open pallet-rack bays, see-through wire-mesh cages, and raised north dock step (0-4 anchored)",
+                "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm_part1",
+                "title": "connected bays, dock and vehicles",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -1314,18 +1314,45 @@ window.SCENECOMPASS_BUNDLE = {
                     "images/0009_view_09.jpg",
                     "images/0012_view_12.jpg"
                   ],
-                  "question": "Inspect the candidate 3D multi-view renders (calibrated cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do dark_hatchback_car, white_commercial_van, white_box_trailer, and low_flatbed_trailer have clean 3D bodies with separated wheels and open under-chassis ground clearance rather than solid floor-fused skirts? (2) do both green_trapezoid_skips and all three wood_sided_crates preserve open hollow interior cavities with real wall thickness rather than flat capped blocks? (3) do blue_orange_pallet_rack, wire_mesh_cages, and red_white_chain_barrier preserve open pass-through bays, see-through mesh framing, and suspended chain clearance rather than solid walls? (4) are rear_loading_dock, blue_timber_cart + strapped_timber_bundle, and the long west truck passage with passage_waste_compactor all present in connected 3D proportion?",
-                  "pass_criteria": "Complete 4-zone connected 3D architecture with decoupled watertight vehicles/trailers, open under-chassis gaps, hollow skip and crate interiors, open rack bays, see-through wire cages, suspended chain span, and raised north loading dock step.",
-                  "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone connectivity, object proportions, and preservation of hollow cavities and open clearances. Deduct for missing bay zones, capped solid skips/crates, solid-box racks or opaque wire cages, solid-wall chain barriers, vehicle bodies fused to the floor slab, or floaters/melted mesh spikes.",
+                  "question": "Assess only connected bays, dock and vehicles. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do dark_hatchback_car, white_commercial_van, white_box_trailer, and low_flatbed_trailer have clean 3D bodies with separated wheels and open under-chassis ground clearance rather than solid floor-fused skirts? (2) do both green_trapezoid_skips and all three wood_sided_crates preserve open hollow interior cavities with real wall thickness rather than flat capped blocks? (3) do blue_orange_pallet_rack, wire_mesh_cages, and red_white_chain_barrier preserve open pass-through bays, see-through mesh framing, and suspended chain clearance rather than solid walls? (4) are rear_loading_dock, blue_timber_cart + strapped_timber_bundle, and the long west truck passage with passage_waste_compactor all present in connected 3D proportion?",
+                  "pass_criteria": "For connected bays, dock and vehicles, meet the applicable requirements in this task description: Complete 4-zone connected 3D architecture with decoupled watertight vehicles/trailers, open under-chassis gaps, hollow skip and crate interiors, open rack bays, see-through wire cages, suspended chain span, and raised north loading dock step.",
+                  "deduction_focus": "Score only connected bays, dock and vehicles. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade 3D multi-zone geometry (1.00): All four bay zones and 19 entities are cleanly reconstructed with crisp architectural edges, separated tires and open under-chassis clearances, genuinely hollow green skips and SBB wood crates, open pass-through pallet rack bays, see-through wire-mesh cages, and a distinct raised loading-dock step.",
-                    "3": "Strong 3D reconstruction with minor geometric simplifications (0.75): All four zones and major hollow clearances (under-chassis gaps, rack bays, raised dock, hollow skips/crates) are clearly present, with 1-2 minor local simplifications on small fittings (such as simplified trailer hitch hardware or minor wire-cage interior detail).",
-                    "2": "Partial / blocky 3D reconstruction with lost negative spaces (0.50): Macro bay layout is recognizable, but several hollow structures are capped or fused (e.g., skips/crates capped as solid blocks, wire cages rendered as opaque walls, coarse blobby vehicles with weak under-chassis separation, or missing passage/south-wall props).",
-                    "1": "Severely incomplete or melted 3D geometry (0.25): Major bay zones or vehicles/trailers are missing, severely distorted, fused into a noisy single shell, or flattened across the dock and storage bay.",
-                    "0": "Absent or unrecognizable (0.00): Fails to reconstruct the multi-zone industrial loading bay in 3D."
+                    "4": "All applicable requirements for connected bays, dock and vehicles are visibly fulfilled at the specified granularity.",
+                    "3": "The required connected bays, dock and vehicles is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 5.0
+                "max_points": 2.5
+              },
+              {
+                "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm_part2",
+                "title": "open containers, rack and cage topology",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "images/0003_view_03.jpg",
+                    "images/0004_view_04.jpg",
+                    "images/0005_view_05.jpg",
+                    "images/0009_view_09.jpg",
+                    "images/0012_view_12.jpg"
+                  ],
+                  "question": "Assess only open containers, rack and cage topology. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do dark_hatchback_car, white_commercial_van, white_box_trailer, and low_flatbed_trailer have clean 3D bodies with separated wheels and open under-chassis ground clearance rather than solid floor-fused skirts? (2) do both green_trapezoid_skips and all three wood_sided_crates preserve open hollow interior cavities with real wall thickness rather than flat capped blocks? (3) do blue_orange_pallet_rack, wire_mesh_cages, and red_white_chain_barrier preserve open pass-through bays, see-through mesh framing, and suspended chain clearance rather than solid walls? (4) are rear_loading_dock, blue_timber_cart + strapped_timber_bundle, and the long west truck passage with passage_waste_compactor all present in connected 3D proportion?",
+                  "pass_criteria": "For open containers, rack and cage topology, meet the applicable requirements in this task description: Complete 4-zone connected 3D architecture with decoupled watertight vehicles/trailers, open under-chassis gaps, hollow skip and crate interiors, open rack bays, see-through wire cages, suspended chain span, and raised north loading dock step.",
+                  "deduction_focus": "Score only open containers, rack and cage topology. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for open containers, rack and cage topology are visibly fulfilled at the specified granularity.",
+                    "3": "The required open containers, rack and cage topology is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.5
               }
             ]
           },
@@ -1843,7 +1870,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -1937,6 +1964,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_compactor_lid_hinge_motor": {
           "title": "compactor_lid_hinge_motor 独立行程检查（阈值 0.3，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_hollow_cavities_and_multizone_geometry_vlm_part1": {
+          "title": "connected bays, dock and vehicles"
+        },
+        "CP_D1_hollow_cavities_and_multizone_geometry_vlm_part2": {
+          "title": "open containers, rack and cage topology"
         }
       },
       "generation_results": [
@@ -2649,8 +2682,8 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 4.0
               },
               {
-                "id": "CP_D1_multizone_vaulted_topology_and_open_portals_vlm",
-                "title": "Multi-zone 3D vaulted structural topology & hollow negative spaces: groin-vaulted nave & open pier aisles, 3 unsealed walk-through portals into connected corridors, 4 recessed orange niches with cantilevered vitrines, asymmetric stone staircases with discrete treads, and faceted yellow supercomputer exhibit (0-4 anchored)",
+                "id": "CP_D1_multizone_vaulted_topology_and_open_portals_vlm_part1",
+                "title": "vaults, pier aisles and corridor portals",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -2663,18 +2696,46 @@ window.SCENECOMPASS_BUNDLE = {
                     "images/0007_view_07.jpg",
                     "images/0010_view_10.jpg"
                   ],
-                  "question": "Inspect the candidate 3D multi-view renders (calibrated interior cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do the cream groin vaults, interior masonry piers, and backface-culled outer walls form a clean connected vaulted hall with unobstructed under-arch circulation aisles and visible interior geometry in the exterior oblique views? (2) are all three corridor portals (East clock portal into the checkered corridor with its open white side door, North extinguisher portal, and South asymmetric portal with one open leaf and one closed leaf) genuinely open walk-through passages with transparent glazed door frames rather than sealed opaque walls? (3) do the four recessed orange arched niches house cantilevered wall-mounted glass display vitrines with open floor clearance beneath them? (4) are the central 12-sided yellow supercomputer tower + curved C-bench + front transparent electronics case, the two asymmetric flanking stone staircases (with discrete treads/risers rather than ramps), and the South-West monster standee all reconstructed in coherent 3D proportion?",
-                  "pass_criteria": "Textured Principled BSDF / PBR multi-zone groin-vaulted 3D reconstruction with backface-culled exterior inspection visibility, open pier aisles, three unsealed glazed portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete-tread asymmetric staircases, and complete multi-tier yellow supercomputer geometry.",
-                  "deduction_focus": "This is a textured Principled BSDF / PBR 3D reconstruction task (never penalize textured PBR surfaces for not being untextured white/clay models). Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY 3D geometric completeness, multi-zone connectivity, object proportions, backface-culled exterior visibility, and hollow negative spaces. Deduct for opaque exterior boxes blocking the quad_NE/NW oblique renders, sealed solid portal openings or opaque door slabs, floor-to-ceiling blocked orange niches, staircases simplified into ramps, missing corridors or secondary portals, or noisy/melted mesh floaters.",
+                  "question": "Assess only vaults, pier aisles and corridor portals. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated interior cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do the cream groin vaults, interior masonry piers, and backface-culled outer walls form a clean connected vaulted hall with unobstructed under-arch circulation aisles and visible interior geometry in the exterior oblique views? (2) are all three corridor portals (East clock portal into the checkered corridor with its open white side door, North extinguisher portal, and South asymmetric portal with one open leaf and one closed leaf) genuinely open walk-through passages with transparent glazed door frames rather than sealed opaque walls? (3) do the four recessed orange arched niches house cantilevered wall-mounted glass display vitrines with open floor clearance beneath them? (4) are the central 12-sided yellow supercomputer tower + curved C-bench + front transparent electronics case, the two asymmetric flanking stone staircases (with discrete treads/risers rather than ramps), and the South-West monster standee all reconstructed in coherent 3D proportion?",
+                  "pass_criteria": "For vaults, pier aisles and corridor portals, meet the applicable requirements in this task description: Textured Principled BSDF / PBR multi-zone groin-vaulted 3D reconstruction with backface-culled exterior inspection visibility, open pier aisles, three unsealed glazed portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete-tread asymmetric staircases, and complete multi-tier yellow supercomputer geometry.",
+                  "deduction_focus": "Score only vaults, pier aisles and corridor portals. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade 3D multi-zone vaulted architecture (1.00): Complete groin-vaulted nave, crisp piers, open walk-through East/North/South portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete treads on both asymmetric staircases, faceted yellow supercomputer tower + C-bench + front showcase, monster standee, and unobstructed backface-culled exterior overviews.",
-                    "3": "Strong 3D reconstruction with minor local simplifications (0.75): All four hall walls, three open corridor portals, cantilevered vitrines, discrete-tread stairs, and supercomputer tiers are cleanly reconstructed and visible in exterior overviews, with at most 1-2 minor simplifications on secondary fittings (such as far-corridor locker trim or small handle/plaque bevels).",
-                    "2": "Partial or blocky 3D geometry with lost negative spaces (0.50): Macro hall layout is recognizable, but portals or corridors are truncated/partially sealed, vitrines lack hollow cantilever relief, stair treads are overly coarse/ramped, or exterior walls block oblique overview inspection.",
-                    "1": "Severely incomplete or melted 3D geometry (0.25): Multiple hall zones, portals, or staircases are missing, collapsed into a noisy single shell, or sealed shut across the doorways.",
-                    "0": "Absent or unrecognizable (0.00): Fails to reconstruct the multi-zone vaulted exhibition hall in 3D."
+                    "4": "All applicable requirements for vaults, pier aisles and corridor portals are visibly fulfilled at the specified granularity.",
+                    "3": "The required vaults, pier aisles and corridor portals is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 4.0
+                "max_points": 2.0
+              },
+              {
+                "id": "CP_D1_multizone_vaulted_topology_and_open_portals_vlm_part2",
+                "title": "recessed niches and exhibit structures",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "images/0001_view_01.jpg",
+                    "images/0003_view_03.jpg",
+                    "images/0005_view_05.jpg",
+                    "images/0006_view_06.jpg",
+                    "images/0007_view_07.jpg",
+                    "images/0010_view_10.jpg"
+                  ],
+                  "question": "Assess only recessed niches and exhibit structures. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated interior cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do the cream groin vaults, interior masonry piers, and backface-culled outer walls form a clean connected vaulted hall with unobstructed under-arch circulation aisles and visible interior geometry in the exterior oblique views? (2) are all three corridor portals (East clock portal into the checkered corridor with its open white side door, North extinguisher portal, and South asymmetric portal with one open leaf and one closed leaf) genuinely open walk-through passages with transparent glazed door frames rather than sealed opaque walls? (3) do the four recessed orange arched niches house cantilevered wall-mounted glass display vitrines with open floor clearance beneath them? (4) are the central 12-sided yellow supercomputer tower + curved C-bench + front transparent electronics case, the two asymmetric flanking stone staircases (with discrete treads/risers rather than ramps), and the South-West monster standee all reconstructed in coherent 3D proportion?",
+                  "pass_criteria": "For recessed niches and exhibit structures, meet the applicable requirements in this task description: Textured Principled BSDF / PBR multi-zone groin-vaulted 3D reconstruction with backface-culled exterior inspection visibility, open pier aisles, three unsealed glazed portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete-tread asymmetric staircases, and complete multi-tier yellow supercomputer geometry.",
+                  "deduction_focus": "Score only recessed niches and exhibit structures. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for recessed niches and exhibit structures are visibly fulfilled at the specified granularity.",
+                    "3": "The required recessed niches and exhibit structures is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.0
               }
             ]
           },
@@ -3306,7 +3367,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect vaults, opening depth and the distinct finishes and glazing of the four hall zones.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -3418,6 +3479,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_corridor_white_door_hinge_motor": {
           "title": "corridor_white_door_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_multizone_vaulted_topology_and_open_portals_vlm_part1": {
+          "title": "vaults, pier aisles and corridor portals"
+        },
+        "CP_D1_multizone_vaulted_topology_and_open_portals_vlm_part2": {
+          "title": "recessed niches and exhibit structures"
         }
       },
       "generation_results": [
@@ -4214,8 +4281,8 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 4.0
               },
               {
-                "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm",
-                "title": "360-degree garden courtyard 3D structural topology & hollow negative spaces: radial-slatted table with open 4-leg X-stretcher cavity (zero hallucinated dining chairs), flush slate turntable disc, hollow wooden vase with open top mouth & two opposing circular side cutouts (larger North-East and smaller South-West), under-table soccer ball in North X-quadrant, outward-open French doors, shed door & side gate, East steps/handrails/raised beds, and West grated pond (0-4 anchored)",
+                "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm_part1",
+                "title": "courtyard perimeter and buildings",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -4228,18 +4295,46 @@ window.SCENECOMPASS_BUNDLE = {
                     "images/0011_view_0011.jpg",
                     "images/0016_view_0016.jpg"
                   ],
-                  "question": "Inspect the candidate 3D multi-view renders (calibrated courtyard cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) is radial_slatted_garden_table reconstructed with radial tabletop planks, a distinct central circular inset_slate_turntable_disc, 4 separate vertical square timber legs, and crossed lower X-base stretcher rails preserving full open under-table negative space across all four quadrants around under_table_soccer_ball (with ZERO solid cylinder/drum shortcut and ZERO hallucinated dining chairs)? (2) does hollow_cutout_wooden_vase exhibit an open top mouth seating dried_palm_and_sphere_bouquet AND two uncapped opposing circular side cutout apertures on its lower broad faces (a larger North-East circular cutout visible in Views 0006/0008 and a smaller opposite South-West circular cutout visible in Views 0001/0003/0016, opening into a genuine pass-through hollow interior)? (3) are all four surrounding courtyard zones present in coherent 3D proportion: South brick house facade with outward-open glazed French doors, kids slide, folded umbrella, folded wooden chairs, storage chest & hutch; North/West brick shed with black door, timber side gate, fence & grated pond spheres/pots; and East raised beds, concrete steps with black iron handrails, twin terracotta planters, tree trunk & galvanized watering can?",
-                  "pass_criteria": "Complete 360-degree textured PBR 3D courtyard reconstruction with open under-table 4-leg X-stretcher geometry (zero hallucinated chairs), distinct inset slate turntable disc, genuinely hollow wooden vase with open top mouth and two opposing circular side cutouts (larger North-East and smaller South-West) seating the dried palm/sphere bouquet, decoupled under-table soccer ball, outward-open house French doors, brick shed door & side gate, raised East terrace steps/handrails, and full perimeter garden furnishings.",
-                  "deduction_focus": "This is a textured Principled BSDF / PBR 3D reconstruction task (never penalize textured PBR surfaces for not being untextured white/clay models). Note two rendering harness conventions that are NOT defects and must NEVER be penalized: (a) cam_* inspection previews are rendered at 16:9 (1280x720) whereas native reference photographs are 2594x1681 (~1.54:1), naturally trimming ~6.6% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical; (b) quad_NE/quad_NW/quad_SE/quad_SW tiles are external diagnostic overview cameras placed outside the courtyard walls where outer perimeter backfaces use backface culling for unobstructed interior visibility -- never deduct for exterior wall backfaces or single-sided outer boundary shells in quad_* tiles. Deduct ONLY for genuine 3D geometric defects: solid drum/box under-table blockage, hallucinated dining chairs around the table, sealed/missing opposing circular side cutouts or top mouth on the wooden vase, fused/missing soccer ball, sealed French doors, missing courtyard zones/props, or severe mesh floaters.",
+                  "question": "Assess only courtyard perimeter and buildings. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated courtyard cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) is radial_slatted_garden_table reconstructed with radial tabletop planks, a distinct central circular inset_slate_turntable_disc, 4 separate vertical square timber legs, and crossed lower X-base stretcher rails preserving full open under-table negative space across all four quadrants around under_table_soccer_ball (with ZERO solid cylinder/drum shortcut and ZERO hallucinated dining chairs)? (2) does hollow_cutout_wooden_vase exhibit an open top mouth seating dried_palm_and_sphere_bouquet AND two uncapped opposing circular side cutout apertures on its lower broad faces (a larger North-East circular cutout visible in Views 0006/0008 and a smaller opposite South-West circular cutout visible in Views 0001/0003/0016, opening into a genuine pass-through hollow interior)? (3) are all four surrounding courtyard zones present in coherent 3D proportion: South brick house facade with outward-open glazed French doors, kids slide, folded umbrella, folded wooden chairs, storage chest & hutch; North/West brick shed with black door, timber side gate, fence & grated pond spheres/pots; and East raised beds, concrete steps with black iron handrails, twin terracotta planters, tree trunk & galvanized watering can?",
+                  "pass_criteria": "For courtyard perimeter and buildings, meet the applicable requirements in this task description: Complete 360-degree textured PBR 3D courtyard reconstruction with open under-table 4-leg X-stretcher geometry (zero hallucinated chairs), distinct inset slate turntable disc, genuinely hollow wooden vase with open top mouth and two opposing circular side cutouts (larger North-East and smaller South-West) seating the dried palm/sphere bouquet, decoupled under-table soccer ball, outward-open house French doors, brick shed door & side gate, raised East terrace steps/handrails, and full perimeter garden furnishings.",
+                  "deduction_focus": "Score only courtyard perimeter and buildings. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade 360-degree courtyard & hollow-topology 3D reconstruction (1.00): Crisp radial-plank table with open 4-leg X-stretcher cavity, flush slate turntable, hollow vase with open top & opposing North-East/South-West side circular cutouts, dried palm/sphere bouquet, decoupled under-table ball, outward-open glazed French doors, shed door, side gate, East steps/handrails/beds/tree/watering can, South slide/umbrella/chairs/chest/hutch, and West pond grates/spheres/pots all cleanly reconstructed.",
-                    "3": "Strong 3D reconstruction with minor local geometric simplifications (0.75): Open under-table X-base topology, inset turntable, hollow dual-side-cutout vase, bouquet, under-table ball, outward-open French doors, and all four perimeter courtyard zones are cleanly reconstructed, with at most 1-2 minor geometric simplifications on distant background trim (such as fine shrub twigs or small fence hardware).",
-                    "2": "Partial or blocky 3D geometry with lost negative spaces (0.50): Central table and main walls are recognizable, but one or both vase side cutouts or top mouth are capped solid, under-table X-base clearances are partially webbed/blocky, or multiple perimeter garden props/zones are missing or simplified into crude boxes.",
-                    "1": "Severely incomplete or shrink-wrapped 3D geometry (0.25): Table understructure is filled solid or fused with the ball/pavers, hallucinated chairs contradict the photos, or most perimeter courtyard architecture and props are missing/melted.",
-                    "0": "Absent or unrecognizable (0.00): Fails to reconstruct the photographed brick-walled garden courtyard and central radial table assembly in 3D."
+                    "4": "All applicable requirements for courtyard perimeter and buildings are visibly fulfilled at the specified granularity.",
+                    "3": "The required courtyard perimeter and buildings is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 4.0
+                "max_points": 2.0
+              },
+              {
+                "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm_part2",
+                "title": "table, vase and furniture cavities",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "images/0001_view_0001.jpg",
+                    "images/0003_view_0003.jpg",
+                    "images/0006_view_0006.jpg",
+                    "images/0008_view_0008.jpg",
+                    "images/0011_view_0011.jpg",
+                    "images/0016_view_0016.jpg"
+                  ],
+                  "question": "Assess only table, vase and furniture cavities. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated courtyard cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) is radial_slatted_garden_table reconstructed with radial tabletop planks, a distinct central circular inset_slate_turntable_disc, 4 separate vertical square timber legs, and crossed lower X-base stretcher rails preserving full open under-table negative space across all four quadrants around under_table_soccer_ball (with ZERO solid cylinder/drum shortcut and ZERO hallucinated dining chairs)? (2) does hollow_cutout_wooden_vase exhibit an open top mouth seating dried_palm_and_sphere_bouquet AND two uncapped opposing circular side cutout apertures on its lower broad faces (a larger North-East circular cutout visible in Views 0006/0008 and a smaller opposite South-West circular cutout visible in Views 0001/0003/0016, opening into a genuine pass-through hollow interior)? (3) are all four surrounding courtyard zones present in coherent 3D proportion: South brick house facade with outward-open glazed French doors, kids slide, folded umbrella, folded wooden chairs, storage chest & hutch; North/West brick shed with black door, timber side gate, fence & grated pond spheres/pots; and East raised beds, concrete steps with black iron handrails, twin terracotta planters, tree trunk & galvanized watering can?",
+                  "pass_criteria": "For table, vase and furniture cavities, meet the applicable requirements in this task description: Complete 360-degree textured PBR 3D courtyard reconstruction with open under-table 4-leg X-stretcher geometry (zero hallucinated chairs), distinct inset slate turntable disc, genuinely hollow wooden vase with open top mouth and two opposing circular side cutouts (larger North-East and smaller South-West) seating the dried palm/sphere bouquet, decoupled under-table soccer ball, outward-open house French doors, brick shed door & side gate, raised East terrace steps/handrails, and full perimeter garden furnishings.",
+                  "deduction_focus": "Score only table, vase and furniture cavities. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for table, vase and furniture cavities are visibly fulfilled at the specified granularity.",
+                    "3": "The required table, vase and furniture cavities is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.0
               }
             ]
           },
@@ -4988,7 +5083,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect table slats and supports, brick walls, foliage and the calibrated courtyard layout.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -5115,6 +5210,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_storage_chest_lid_hinge_motor": {
           "title": "storage_chest_lid_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm_part1": {
+          "title": "courtyard perimeter and buildings"
+        },
+        "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm_part2": {
+          "title": "table, vase and furniture cavities"
         }
       },
       "generation_results": [
@@ -5885,8 +5986,8 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 5.0
               },
               {
-                "id": "CP_D1_open_cavities_doorways_and_backface_shell_vlm",
-                "title": "Multi-zone 3D structural topology, backface-culled room shell & true open hollow cavities: unobstructed exterior quad_NE/NW/SE/SW inspection, open north hallway & southwest office doorways, depressed corner sink basin, open hutch & pantry bookcase shelves, and open under-furniture leg clearances (0-4 anchored)",
+                "id": "CP_D1_open_cavities_doorways_and_backface_shell_vlm_part1",
+                "title": "doorways, pass-through and shell visibility",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -5902,18 +6003,49 @@ window.SCENECOMPASS_BUNDLE = {
                     3621,
                     3873
                   ],
-                  "question": "Inspect the candidate 3D multi-view renders (calibrated cameras and exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the baseline walkthrough frames from 40777060.mov on 0-4 strictly for 3D structural completeness, backface-culled room shell visibility, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; also do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): (1) do the exterior oblique quad_NE/NW/SE/SW renders see cleanly into the entire kitchen and window-dining layout through backface-culled outer walls and ceiling while interior calibrated views still show complete enclosed walls and ceiling? (2) are BOTH wood-trimmed doorways (north_hallway_doorway with upper pull-up bar, and southwest_office_doorway with its white 6-panel leaf swung ~90 deg open) plus the east living-room pass-through cased opening genuinely open portals rather than sealed flat walls? (3) is recessed_sink_basin_and_faucet a genuinely depressed hollow basin below the countertop plane, and do the 4-tier open display hutch and 6-tier wooden_pantry_bookcase have true recessed open shelving bays? (4) do dining_pedestal_table, all four wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, and rolling_laundry_sorter preserve open under-table/leg/frame clearances and distinct 3D tabletop vessels rather than solid extruded blocks?",
-                  "pass_criteria": "Unobstructed exterior quadrant visibility via inward-facing backface-culled outer shell, two genuinely open doorways plus open pass-through bar, true depressed corner sink basin, open multi-tier hutch and pantry bookcase bays, hollow ceramic bowls, and open under-furniture leg clearances across all zones in textured PBR 3D geometry.",
-                  "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone layout connectivity, backface-culled exterior visibility, and open hollow cavities on this textured PBR 3D reconstruction (never deduct for textured PBR materials, the prescribed 90-deg coded-raster cam_frame_* orientation, or the 16:9 1280x720 harness edge crop). Deduct if opaque outer walls/ceiling block quad_NE/NW/SE/SW from seeing inside, if doorways are sealed shut with flat blocker planes, if the sink is flat-capped flush with the counter, if hutch/bookcase shelves or dining table/chairs are solid blocks lacking hollow bays or leg clearance, or if major zones/appliances are missing or melted.",
+                  "question": "Assess only doorways, pass-through and shell visibility. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated cameras and exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the baseline walkthrough frames from 40777060.mov on 0-4 strictly for 3D structural completeness, backface-culled room shell visibility, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; also do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): (1) do the exterior oblique quad_NE/NW/SE/SW renders see cleanly into the entire kitchen and window-dining layout through backface-culled outer walls and ceiling while interior calibrated views still show complete enclosed walls and ceiling? (2) are BOTH wood-trimmed doorways (north_hallway_doorway with upper pull-up bar, and southwest_office_doorway with its white 6-panel leaf swung ~90 deg open) plus the east living-room pass-through cased opening genuinely open portals rather than sealed flat walls? (3) is recessed_sink_basin_and_faucet a genuinely depressed hollow basin below the countertop plane, and do the 4-tier open display hutch and 6-tier wooden_pantry_bookcase have true recessed open shelving bays? (4) do dining_pedestal_table, all four wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, and rolling_laundry_sorter preserve open under-table/leg/frame clearances and distinct 3D tabletop vessels rather than solid extruded blocks?",
+                  "pass_criteria": "For doorways, pass-through and shell visibility, meet the applicable requirements in this task description: Unobstructed exterior quadrant visibility via inward-facing backface-culled outer shell, two genuinely open doorways plus open pass-through bar, true depressed corner sink basin, open multi-tier hutch and pantry bookcase bays, hollow ceramic bowls, and open under-furniture leg clearances across all zones in textured PBR 3D geometry.",
+                  "deduction_focus": "Score only doorways, pass-through and shell visibility. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade multi-zone 3D topology (1.00): Exterior quad views see unobstructed across the entire kitchen and window-dining interior; both doorways and the pass-through bar are genuinely open; corner sink is deeply recessed; 4-tier hutch and 6-tier pantry bookcase have crisp open bays; all 4 chairs, pedestal table, stools, cart, appliances, and hollow tabletop vessels have clean decoupled 3D geometry.",
-                    "3": "Strong 3D topology with minor local simplifications (0.75): Backface-culled shell, both open doorways, depressed sink basin, open hutch/bookcase bays, and open chair/table leg clearances all hold cleanly, with only 1-2 minor simplifications on small shelf items or trim moldings.",
-                    "2": "Partial / blocky 3D reconstruction or obstructed negative spaces (0.50): Macro kitchen and dining layout is recognizable, but either exterior quad views are partially blocked by non-culled shell walls, doorways/shelves/sink are capped as shallow or solid boxes, or furniture under-clearances are fused into blocky pillars.",
-                    "1": "Severely incomplete or fused 3D geometry (0.25): Entire zones (such as the south window dining area or L-turn sink/range run) are missing, collapsed, melted into a single noisy mesh, or completely occluded by an unculled outer box.",
-                    "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential kitchen and window-dining interior in 3D."
+                    "4": "All applicable requirements for doorways, pass-through and shell visibility are visibly fulfilled at the specified granularity.",
+                    "3": "The required doorways, pass-through and shell visibility is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 5.0
+                "max_points": 2.5
+              },
+              {
+                "id": "CP_D1_open_cavities_doorways_and_backface_shell_vlm_part2",
+                "title": "sink, hutch, bookcase and furnishing recesses",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "40777060.mov",
+                  "frames": [
+                    67,
+                    608,
+                    902,
+                    1400,
+                    1838,
+                    1934,
+                    3621,
+                    3873
+                  ],
+                  "question": "Assess only sink, hutch, bookcase and furnishing recesses. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (calibrated cameras and exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the baseline walkthrough frames from 40777060.mov on 0-4 strictly for 3D structural completeness, backface-culled room shell visibility, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; also do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): (1) do the exterior oblique quad_NE/NW/SE/SW renders see cleanly into the entire kitchen and window-dining layout through backface-culled outer walls and ceiling while interior calibrated views still show complete enclosed walls and ceiling? (2) are BOTH wood-trimmed doorways (north_hallway_doorway with upper pull-up bar, and southwest_office_doorway with its white 6-panel leaf swung ~90 deg open) plus the east living-room pass-through cased opening genuinely open portals rather than sealed flat walls? (3) is recessed_sink_basin_and_faucet a genuinely depressed hollow basin below the countertop plane, and do the 4-tier open display hutch and 6-tier wooden_pantry_bookcase have true recessed open shelving bays? (4) do dining_pedestal_table, all four wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, and rolling_laundry_sorter preserve open under-table/leg/frame clearances and distinct 3D tabletop vessels rather than solid extruded blocks?",
+                  "pass_criteria": "For sink, hutch, bookcase and furnishing recesses, meet the applicable requirements in this task description: Unobstructed exterior quadrant visibility via inward-facing backface-culled outer shell, two genuinely open doorways plus open pass-through bar, true depressed corner sink basin, open multi-tier hutch and pantry bookcase bays, hollow ceramic bowls, and open under-furniture leg clearances across all zones in textured PBR 3D geometry.",
+                  "deduction_focus": "Score only sink, hutch, bookcase and furnishing recesses. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for sink, hutch, bookcase and furnishing recesses are visibly fulfilled at the specified granularity.",
+                    "3": "The required sink, hutch, bookcase and furnishing recesses is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.5
               }
             ]
           },
@@ -6593,7 +6725,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect open doorways, kitchen apertures and the specified finishes across calibrated views.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -6709,6 +6841,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_range_side_top_drawer_slide_motor": {
           "title": "range_side_top_drawer_slide_motor 独立行程检查（阈值 0.14，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_open_cavities_doorways_and_backface_shell_vlm_part1": {
+          "title": "doorways, pass-through and shell visibility"
+        },
+        "CP_D1_open_cavities_doorways_and_backface_shell_vlm_part2": {
+          "title": "sink, hutch, bookcase and furnishing recesses"
         }
       },
       "generation_results": [
@@ -7474,8 +7612,8 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 4.0
               },
               {
-                "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm",
-                "title": "Multi-zone 3D structural topology & hollow cavities: recessed hollow fireplace firebox housing cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside open South split-level portal (no ramp wedge), triple stone-arched glazed bays, exposed ceiling beams, open entry & staircase portals, hollow 3-shelf circular cabinet, and open under-furniture leg/scissor clearances (0-4 anchored)",
+                "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part1",
+                "title": "firebox, openings and three-riser stair",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -7492,18 +7630,50 @@ window.SCENECOMPASS_BUNDLE = {
                     10313,
                     10914
                   ],
-                  "question": "Inspect the candidate 3D multi-view renders (6 interior calibrated cam_frame_* views and 4 exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the reference walkthrough keyframes from 42445680.mov on 0-4 strictly for 3D structural completeness, stepped staircase geometry, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is clearly visible and verifiable across the 6 interior cam_* tiles): (1) does arched_brick_fireplace_and_hearth feature a genuinely recessed hollow brick firebox cavity beneath its wooden mantel beam that houses the freestanding cast_iron_wood_stove and flue pipe rather than a flat solid brick box? (2) is staircase_treads_and_stringers modeled as a 3-riser stepped lower wooden staircase (2 full horizontal intermediate wooden treads plus top wooden landing nosing/threshold, 3 vertical risers, and angled right-hand stringer) recessed inside the single open rectangular Room-South split-level portal rather than a smooth sloped ramp wedge? (3) are the double oak entry doorway, the open rectangular Room-South split-level staircase portal, the triple stone-arched glazed bays, and the exposed dark-timber ceiling beams reconstructed in connected 3D space without flat blocker planes sealing open portal mouths or hallucinated unseen rooms? (4) do round_glazed_display_cabinet (3 hollow internal shelves behind semicircular glazed doors), upright_black_piano (recessed under-keybed leg clearance), sofa_back_console_table (open lower slatted shelf & leg clearance), slatted_coffee_table, folding_x_book_stand, and folding_leather_stool preserve genuine open cavities and scissor-leg under-clearances rather than solid extruded blocks?",
-                  "pass_criteria": "True hollow recessed brick firebox housing the cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside the open Room-South split-level portal, open double-door entry & staircase portals, triple stone-arched glazed bays, exposed ceiling beams, hollow 3-shelf circular glazed cabinet, hollow concave console bowl, and open leg/scissor clearances under all tables, stands, and stools in textured PBR 3D geometry.",
-                  "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone spatial connectivity, stepped stair treads/risers, and open hollow negative spaces on this textured PBR 3D reconstruction (never deduct for textured PBR materials, never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is verifiable in the 6 interior cam_* tiles). Deduct if the fireplace is a solid un-recessed brick block, if the staircase is a smooth sloped ramp wedge lacking distinct treads/risers, if tables/folding stands/stool lack open under-frame leg clearances, if doorways/portals are sealed shut at their mouths with flat walls, or if major furnishings are missing or melted.",
+                  "question": "Assess only firebox, openings and three-riser stair. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (6 interior calibrated cam_frame_* views and 4 exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the reference walkthrough keyframes from 42445680.mov on 0-4 strictly for 3D structural completeness, stepped staircase geometry, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is clearly visible and verifiable across the 6 interior cam_* tiles): (1) does arched_brick_fireplace_and_hearth feature a genuinely recessed hollow brick firebox cavity beneath its wooden mantel beam that houses the freestanding cast_iron_wood_stove and flue pipe rather than a flat solid brick box? (2) is staircase_treads_and_stringers modeled as a 3-riser stepped lower wooden staircase (2 full horizontal intermediate wooden treads plus top wooden landing nosing/threshold, 3 vertical risers, and angled right-hand stringer) recessed inside the single open rectangular Room-South split-level portal rather than a smooth sloped ramp wedge? (3) are the double oak entry doorway, the open rectangular Room-South split-level staircase portal, the triple stone-arched glazed bays, and the exposed dark-timber ceiling beams reconstructed in connected 3D space without flat blocker planes sealing open portal mouths or hallucinated unseen rooms? (4) do round_glazed_display_cabinet (3 hollow internal shelves behind semicircular glazed doors), upright_black_piano (recessed under-keybed leg clearance), sofa_back_console_table (open lower slatted shelf & leg clearance), slatted_coffee_table, folding_x_book_stand, and folding_leather_stool preserve genuine open cavities and scissor-leg under-clearances rather than solid extruded blocks?",
+                  "pass_criteria": "For firebox, openings and three-riser stair, meet the applicable requirements in this task description: True hollow recessed brick firebox housing the cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside the open Room-South split-level portal, open double-door entry & staircase portals, triple stone-arched glazed bays, exposed ceiling beams, hollow 3-shelf circular glazed cabinet, hollow concave console bowl, and open leg/scissor clearances under all tables, stands, and stools in textured PBR 3D geometry.",
+                  "deduction_focus": "Score only firebox, openings and three-riser stair. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade multi-zone 3D topology (1.00): Deeply recessed hollow brick firebox with cast-iron stove, crisp 3-riser stepped wooden staircase recessed inside the open South split-level portal, triple sandstone arched bays, exposed ceiling beams, open entry and staircase portals, hollow 3-shelf circular glazed cabinet, and clean open leg/scissor cavities across all tables, stands, and seating.",
-                    "3": "Strong 3D topology with minor local simplifications (0.75): Hollow firebox, stepped stair treads/risers, open portals, triple stone arches, circular display cabinet shelves, and open under-table/scissor-leg clearances all hold cleanly, with only 1-2 minor simplifications on small shelf trinkets or trim.",
-                    "2": "Blocky 3D shortcuts or obstructed negative spaces (0.50): Macro room layout is recognizable, but either the fireplace recess is shallow/flat-capped, the staircase is simplified toward a blocky ramp, or coffee-table/console/folding-stand under-clearances are partially fused into solid pillars.",
-                    "1": "Severely incomplete or fused 3D geometry (0.25): Major zones (such as the piano corner, fireplace inglenook, staircase, or seating group) are missing, collapsed into noisy mesh soup, or replaced with flat solid boxes.",
-                    "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential timber-beamed living room in 3D."
+                    "4": "All applicable requirements for firebox, openings and three-riser stair are visibly fulfilled at the specified granularity.",
+                    "3": "The required firebox, openings and three-riser stair is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 4.0
+                "max_points": 2.0
+              },
+              {
+                "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part2",
+                "title": "furniture cavities and architectural detailing",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "42445680.mov",
+                  "frames": [
+                    109,
+                    1898,
+                    2100,
+                    4025,
+                    5332,
+                    7414,
+                    9713,
+                    10313,
+                    10914
+                  ],
+                  "question": "Assess only furniture cavities and architectural detailing. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (6 interior calibrated cam_frame_* views and 4 exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the reference walkthrough keyframes from 42445680.mov on 0-4 strictly for 3D structural completeness, stepped staircase geometry, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is clearly visible and verifiable across the 6 interior cam_* tiles): (1) does arched_brick_fireplace_and_hearth feature a genuinely recessed hollow brick firebox cavity beneath its wooden mantel beam that houses the freestanding cast_iron_wood_stove and flue pipe rather than a flat solid brick box? (2) is staircase_treads_and_stringers modeled as a 3-riser stepped lower wooden staircase (2 full horizontal intermediate wooden treads plus top wooden landing nosing/threshold, 3 vertical risers, and angled right-hand stringer) recessed inside the single open rectangular Room-South split-level portal rather than a smooth sloped ramp wedge? (3) are the double oak entry doorway, the open rectangular Room-South split-level staircase portal, the triple stone-arched glazed bays, and the exposed dark-timber ceiling beams reconstructed in connected 3D space without flat blocker planes sealing open portal mouths or hallucinated unseen rooms? (4) do round_glazed_display_cabinet (3 hollow internal shelves behind semicircular glazed doors), upright_black_piano (recessed under-keybed leg clearance), sofa_back_console_table (open lower slatted shelf & leg clearance), slatted_coffee_table, folding_x_book_stand, and folding_leather_stool preserve genuine open cavities and scissor-leg under-clearances rather than solid extruded blocks?",
+                  "pass_criteria": "For furniture cavities and architectural detailing, meet the applicable requirements in this task description: True hollow recessed brick firebox housing the cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside the open Room-South split-level portal, open double-door entry & staircase portals, triple stone-arched glazed bays, exposed ceiling beams, hollow 3-shelf circular glazed cabinet, hollow concave console bowl, and open leg/scissor clearances under all tables, stands, and stools in textured PBR 3D geometry.",
+                  "deduction_focus": "Score only furniture cavities and architectural detailing. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for furniture cavities and architectural detailing are visibly fulfilled at the specified granularity.",
+                    "3": "The required furniture cavities and architectural detailing is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.0
               }
             ]
           },
@@ -8262,7 +8432,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect the recessed fireplace, three risers inside the split-level doorway and passive woven floor lamp.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -8387,6 +8557,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_piano_fallboard_hinge_motor": {
           "title": "piano_fallboard_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part1": {
+          "title": "firebox, openings and three-riser stair"
+        },
+        "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part2": {
+          "title": "furniture cavities and architectural detailing"
         }
       },
       "generation_results": [
@@ -9450,11 +9626,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.16,
                   "eps_max": 0.7
                 },
-                "max_points": 6.0
+                "max_points": 2.0
               },
               {
-                "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm",
-                "title": "Ensemble contemporary dance & acrobatic biomechanics: leg-drive during hoist, inverted spine/hip articulation, floor rolls, and fluid rise-and-pitch dynamics (0-4 anchored)",
+                "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part1",
+                "title": "Lift preparation and shared load",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -9466,19 +9642,87 @@ window.SCENECOMPASS_BUNDLE = {
                   "clip_pad_frames": 0,
                   "num_frames": 12,
                   "ref_video": "inputs/reference.mp4",
-                  "question": "Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
-                  "pass_criteria": "Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration.",
+                  "question": "Assess only Lift preparation and shared load. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
+                  "pass_criteria": "For Lift preparation and shared load, meet the applicable requirements in this task description: Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "deduction_focus": "Score only Lift preparation and shared load. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Lift preparation and shared load are visibly fulfilled at the specified granularity.",
+                    "3": "The required Lift preparation and shared load is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 6.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part2",
+                "title": "Inversion and pitch control",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    40,
+                    950
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Assess only Inversion and pitch control. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
+                  "pass_criteria": "For Inversion and pitch control, meet the applicable requirements in this task description: Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Inversion and pitch control. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Inversion and pitch control are visibly fulfilled at the specified granularity.",
+                    "3": "The required Inversion and pitch control is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part3",
+                "title": "Floor roll and supported recovery",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    40,
+                    950
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Assess only Floor roll and supported recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
+                  "pass_criteria": "For Floor roll and supported recovery, meet the applicable requirements in this task description: Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Floor roll and supported recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Floor roll and supported recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Floor roll and supported recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read the seven dancers through articulated body segments and part colors during the supported lift.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -9526,6 +9770,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm": {
           "title": "七人现代舞与杂技生物力学自然度：蹬腿托举发力、180° 倒置脊柱关节屈伸、地面翻滚与双次水平前扑缓冲（0–4 五档锚定）"
+        },
+        "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part1": {
+          "title": "Lift preparation and shared load"
+        },
+        "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part2": {
+          "title": "Inversion and pitch control"
+        },
+        "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part3": {
+          "title": "Floor roll and supported recovery"
         }
       },
       "generation_results": [
@@ -10246,22 +10499,25 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 1.1428571428571428
               },
               {
-                "id": "CP_D3_mid_green_deck_hop_landing_contact",
-                "title": "Support deck transfer: bike_rear_wheel establishes load-bearing contact (<=30mm) with pencil_route_support_blocks during pencil_beams_and_pivot_traverse",
+                "id": "CP_D3_green_deck_landing_support",
+                "title": "Rear tire sustains support on the route support blocks during the green-deck landing window",
                 "source": "code_blender",
-                "probe_type": "surface_contact_distance",
+                "probe_type": "sustained_contact_frames",
                 "critical": false,
                 "params": {
                   "entity_a": "bike_rear_wheel",
                   "entity_b": "pencil_route_support_blocks",
-                  "event_id": "pencil_beams_and_pivot_traverse",
-                  "stride": 2,
-                  "agg": "min"
+                  "frame_range": [
+                    310,
+                    365
+                  ],
+                  "stride": 1,
+                  "contact_thresh_m": 0.038
                 },
                 "norm": {
-                  "kind": "lower_better",
-                  "eps_tol": 0.03,
-                  "eps_max": 0.14
+                  "kind": "higher_better",
+                  "tau_floor": 1,
+                  "tau_ceil": 15
                 },
                 "max_points": 1.1428571428571428
               },
@@ -11170,45 +11426,153 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.45
                 },
-                "max_points": 6.0
+                "max_points": 1
               },
               {
-                "id": "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm",
-                "title": "Trials bike & rider biomechanical naturalness: arc-length-matched rolling wheel spin vs brake-locked hops, handlebar steering, preload/landing joint flexion, hippie-jump tuck, and smooth 360-deg flip dynamics (0-4 anchored)",
+                "id": "CP_D6_riding_quality",
+                "title": "Rolling, braking and hop mechanics",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
                   "scoring_mode": "anchored_0_4",
                   "frames": [
-                    230,
+                    200,
+                    250,
+                    300,
                     310,
+                    365,
                     485,
-                    630,
-                    712,
-                    730,
-                    810,
-                    925,
-                    1034,
-                    1125,
-                    1200,
-                    1305
+                    595,
+                    665
                   ],
                   "clip_pad_frames": 5,
                   "ref_video": "inputs/reference.mp4",
-                  "question": "Evaluate on 0-4 the mechanical and biomechanical motion quality of the rider and trials bike across the 43.88s run: (1) do front and rear wheels spin proportionally to travel distance while rolling on pencil beams/floor and lock crisply during planted hops and trackstands, with zero lateral tire skating? (2) does the rider exhibit natural knee, hip, ankle, and elbow preload compression before every hop/flip and cushioned absorption upon every landing? (3) during the Shot 5 hippie jump and both 360-degree inverted flips (Shot 8 red ball & Shots 9-10 kicker backflip), do the body tuck, angular velocity, and gravity arcs look fluid and physically weighted rather than stiff linear keyframe interpolation?",
-                  "pass_criteria": "Realistic distance-matched wheel rotation, brake-locked trials hop pivots, active handlebar micro-steering, expressive full-body rider preload and landing flexion, athletic hippie-jump tuck and remount, and smooth ballistic 360-degree aerial rotations.",
-                  "deduction_focus": "Deduct strictly within D6 scope if: wheels fail to spin while rolling or slide sideways like an ice skate; the rider remains a rigid statue with frozen knees/elbows during hops and landings; jumps follow piecewise-linear triangle trajectories instead of smooth gravity parabolas; or aerial 360-degree flips snap mechanically without continuous rotational momentum.",
+                  "question": "Assess Rolling, braking and hop mechanics in the specified shot(s).",
+                  "pass_criteria": "Wheels track travel, brake through pivots and the rider visibly loads and absorbs hops.",
+                  "deduction_focus": "Cite the affected frame range and observable motion defect for this event.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "Wheels track travel, brake through pivots and the rider visibly loads and absorbs hops.",
+                    "3": "One brief wheel slip or stiff hop; the other transitions show weight transfer.",
+                    "2": "Repeated wheel sliding or rigid hops obscure the loading cycle.",
+                    "1": "Mostly sliding wheels and rigidly translated rider.",
+                    "0": "No readable riding or hopping sequence."
+                  }
                 },
-                "max_points": 6.0
+                "max_points": 2
+              },
+              {
+                "id": "CP_D6_vault_quality",
+                "title": "Crossbar vault and remount mechanics",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    684,
+                    704,
+                    712,
+                    718,
+                    726,
+                    736,
+                    750,
+                    770
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Assess Crossbar vault and remount mechanics in the specified shot(s).",
+                  "pass_criteria": "Preload, tuck, clearance and remount form a continuous arc with visible weight absorption.",
+                  "deduction_focus": "Cite the affected frame range and observable motion defect for this event.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "Preload, tuck, clearance and remount form a continuous arc with visible weight absorption.",
+                    "3": "A brief stiff transition during an otherwise fluid vault.",
+                    "2": "Vault is readable but the lift is linear or the remount abrupt.",
+                    "1": "Rider snaps between poses with little continuous vault motion.",
+                    "0": "No readable vault."
+                  }
+                },
+                "max_points": 3
+              },
+              {
+                "id": "CP_D6_frontflip_quality",
+                "title": "Red-ball rebound and forward rotation",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    997,
+                    1016,
+                    1024,
+                    1032,
+                    1045,
+                    1065,
+                    1082,
+                    1093
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Assess Red-ball rebound and forward rotation in the specified shot(s).",
+                  "pass_criteria": "Compression leads into rebound, forward rotation and a cushioned landing with continuous momentum.",
+                  "deduction_focus": "Cite the affected frame range and observable motion defect for this event.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "Compression leads into rebound, forward rotation and a cushioned landing with continuous momentum.",
+                    "3": "One briefly stiff transition with the full sequence legible.",
+                    "2": "Rotation is recognizable but rebound or landing lacks weight transfer.",
+                    "1": "Most of the turn jumps between rigid poses.",
+                    "0": "No readable forward flip."
+                  }
+                },
+                "max_points": 3
+              },
+              {
+                "id": "CP_D6_backflip_quality",
+                "title": "Kicker backflip and landing",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    1094,
+                    1125,
+                    1159,
+                    1164,
+                    1184,
+                    1197,
+                    1210,
+                    1244
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Assess Kicker backflip and landing in the specified shot(s).",
+                  "pass_criteria": "Preload, backward rotation and landing flexion are continuous within each camera angle. Use replay as evidence of the same trick.",
+                  "deduction_focus": "Cite the affected frame range and observable motion defect for this event.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "Preload, backward rotation and landing flexion are continuous within each camera angle. Use replay as evidence of the same trick.",
+                    "3": "One brief stiffness in an otherwise continuous trick.",
+                    "2": "Recognizable backward rotation but a mechanical apex or rigid landing.",
+                    "1": "Discontinuous pose changes dominate the trick.",
+                    "0": "No readable backward flip."
+                  }
+                },
+                "max_points": 3
               }
             ]
           }
         ],
         "visual_target": "Detailed Proxy · Object-Level Solid Color. Read the rider, seatless bike and volumetric toy obstacles by geometry and object colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -11352,6 +11716,21 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm": {
           "title": "攀爬车滚动运动学与骑手生物力学自然度：弧长匹配车轮自转 vs 点跳锁轮、车把微转向、起跳蓄力与落地屈膝屈肘缓冲、跃横杆收腿及双 360° 空翻角动量流畅度（0–4 五档锚定）"
+        },
+        "CP_D6_riding_quality": {
+          "title": "Rolling, braking and hop mechanics"
+        },
+        "CP_D6_vault_quality": {
+          "title": "Crossbar vault and remount mechanics"
+        },
+        "CP_D6_frontflip_quality": {
+          "title": "Red-ball rebound and forward rotation"
+        },
+        "CP_D6_backflip_quality": {
+          "title": "Kicker backflip and landing"
+        },
+        "CP_D3_green_deck_landing_support": {
+          "title": "第310–365帧绿台落地支撑"
         }
       },
       "generation_results": [
@@ -13332,11 +13711,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.22,
                   "eps_max": 0.85
                 },
-                "max_points": 4.666666666666667
+                "max_points": 2.0
               },
               {
-                "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm",
-                "title": "Skateboarding & full-body biomechanics: rear-foot pavement pushes, distance-matched wheel rotation & truck lean, high-tuck nose grabs, deep knee/hip landing shock absorption, hands-and-knees tumble, recovery walk, and upright cruise balance (0-4 anchored)",
+                "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part1",
+                "title": "Push foot and wheel travel",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -13348,20 +13727,117 @@ window.SCENECOMPASS_BUNDLE = {
                   "clip_pad_frames": 0,
                   "num_frames": 12,
                   "ref_video": "inputs/reference.mp4",
-                  "question": "Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
-                  "pass_criteria": "Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
-                  "deduction_focus": "Deduct strictly for D6 motion/kinematic artifacts: (1) locked non-rotating wheels sliding across pavement or pushing/walking feet skating horizontally while planted; (2) stiff mannequin torsos/knees landing drops without shock-absorbing flexion; (3) robotic piecewise-linear translation or abrupt velocity stops without gravity/friction curves; (4) stiff sliding pedestrians or non-pedaling cyclist.",
+                  "question": "Assess only Push foot and wheel travel. Apply the relevant details from the original task question: Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
+                  "pass_criteria": "For Push foot and wheel travel, meet the applicable requirements in this task description: Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
+                  "deduction_focus": "Score only Push foot and wheel travel. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Push foot and wheel travel are visibly fulfilled at the specified granularity.",
+                    "3": "The required Push foot and wheel travel is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 4.666666666666667
+                "max_points": 1.8333333332500001
+              },
+              {
+                "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part2",
+                "title": "Airborne tuck and grab",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    18,
+                    832
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Assess only Airborne tuck and grab. Apply the relevant details from the original task question: Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
+                  "pass_criteria": "For Airborne tuck and grab, meet the applicable requirements in this task description: Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
+                  "deduction_focus": "Score only Airborne tuck and grab. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Airborne tuck and grab are visibly fulfilled at the specified granularity.",
+                    "3": "The required Airborne tuck and grab is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.8333333332500001
+              },
+              {
+                "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part3",
+                "title": "Landing crouch and tumble recovery",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    18,
+                    832
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Assess only Landing crouch and tumble recovery. Apply the relevant details from the original task question: Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
+                  "pass_criteria": "For Landing crouch and tumble recovery, meet the applicable requirements in this task description: Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
+                  "deduction_focus": "Score only Landing crouch and tumble recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Landing crouch and tumble recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Landing crouch and tumble recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.8333333332500001
+              },
+              {
+                "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part4",
+                "title": "Cruise balance and steering",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    18,
+                    832
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Assess only Cruise balance and steering. Apply the relevant details from the original task question: Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
+                  "pass_criteria": "For Cruise balance and steering, meet the applicable requirements in this task description: Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
+                  "deduction_focus": "Score only Cruise balance and steering. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Cruise balance and steering are visibly fulfilled at the specified granularity.",
+                    "3": "The required Cruise balance and steering is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.8333333332500001
               }
             ]
           }
         ],
         "visual_target": "Detailed Proxy · Neutral Clay. Read the skaters and clothing by sculpted silhouette in neutral clay.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -13499,6 +13975,18 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_finale_kiosk_cruise_coupled_travel": {
           "title": "分镜 11 餐饮亭旁站立踏板滑行耦合巡航探针：Frames 804–832 期间滑手 1 与 board_1_black_jacket 同步向东协同滑行（行程 >= 1.8 m，净位移 >= 1.3 m）"
+        },
+        "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part1": {
+          "title": "Push foot and wheel travel"
+        },
+        "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part2": {
+          "title": "Airborne tuck and grab"
+        },
+        "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part3": {
+          "title": "Landing crouch and tumble recovery"
+        },
+        "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part4": {
+          "title": "Cruise balance and steering"
         }
       },
       "generation_results": [
@@ -14627,8 +15115,8 @@ window.SCENECOMPASS_BUNDLE = {
             "dimension": "D6",
             "checkpoints": [
               {
-                "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm",
-                "title": "Athletic sweeping cadence, knee-slide inertia on ice, explosive skip straddle-hop reflex, and smooth asymptotic stone deceleration without abrupt freezes (0-4 anchored)",
+                "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part1",
+                "title": "Sweeper slip and recovery",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -14639,19 +15127,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
-                  "pass_criteria": "Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+                  "question": "Assess only Sweeper slip and recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
+                  "pass_criteria": "For Sweeper slip and recovery, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "deduction_focus": "Score only Sweeper slip and recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Sweeper slip and recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Sweeper slip and recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 13.0
+                "max_points": 4.333333333333333
+              },
+              {
+                "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part2",
+                "title": "Player strokes and weight transfer",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    360
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Player strokes and weight transfer. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
+                  "pass_criteria": "For Player strokes and weight transfer, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Player strokes and weight transfer. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Player strokes and weight transfer are visibly fulfilled at the specified granularity.",
+                    "3": "The required Player strokes and weight transfer is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 4.333333333333333
+              },
+              {
+                "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part3",
+                "title": "Stone collision and frictional deceleration",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    360
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Stone collision and frictional deceleration. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
+                  "pass_criteria": "For Stone collision and frictional deceleration, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Stone collision and frictional deceleration. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Stone collision and frictional deceleration are visibly fulfilled at the specified granularity.",
+                    "3": "The required Stone collision and frictional deceleration is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 4.333333333333333
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Preserve curling cast, segmented limbs and object colors at the continuation seam.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -14699,6 +15253,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_curling_biomechanics_and_ice_friction_vlm": {
           "title": "冰上运动生物力学与渐进摩擦减速：俯身高频刷冰节奏、冰面滑跪惯性、队长应激跃起闪避及石壶平滑摩擦停稳（0–4 五档锚定）"
+        },
+        "CP_D6_curling_biomechanics_and_ice_friction_vlm_part1": {
+          "title": "Sweeper slip and recovery"
+        },
+        "CP_D6_curling_biomechanics_and_ice_friction_vlm_part2": {
+          "title": "Player strokes and weight transfer"
+        },
+        "CP_D6_curling_biomechanics_and_ice_friction_vlm_part3": {
+          "title": "Stone collision and frictional deceleration"
         }
       },
       "generation_results": [
@@ -16085,11 +16648,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.12,
                   "eps_max": 0.4
                 },
-                "max_points": 6.0
+                "max_points": 2.0
               },
               {
-                "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm",
-                "title": "Coupled wrist/elbow/torso foosball biomechanics for P01 & P02, natural score-slide & applause by P03, grounded walk & set-down by P04, and realistic rolling ball spin/friction deceleration (0-4 anchored)",
+                "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part1",
+                "title": "Rod wrist snap and torso follow-through",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -16100,19 +16663,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 4,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
-                  "pass_criteria": "Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
+                  "question": "Assess only Rod wrist snap and torso follow-through. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
+                  "pass_criteria": "For Rod wrist snap and torso follow-through, meet the applicable requirements in this task description: Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "deduction_focus": "Score only Rod wrist snap and torso follow-through. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Rod wrist snap and torso follow-through are visibly fulfilled at the specified granularity.",
+                    "3": "The required Rod wrist snap and torso follow-through is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 6.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part2",
+                "title": "Bead slide, clapping and cup placement",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    380
+                  ],
+                  "clip_pad_frames": 4,
+                  "num_frames": 12,
+                  "question": "Assess only Bead slide, clapping and cup placement. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
+                  "pass_criteria": "For Bead slide, clapping and cup placement, meet the applicable requirements in this task description: Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Bead slide, clapping and cup placement. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Bead slide, clapping and cup placement are visibly fulfilled at the specified granularity.",
+                    "3": "The required Bead slide, clapping and cup placement is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part3",
+                "title": "Ball rolling and damping",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    380
+                  ],
+                  "clip_pad_frames": 4,
+                  "num_frames": 12,
+                  "question": "Assess only Ball rolling and damping. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
+                  "pass_criteria": "For Ball rolling and damping, meet the applicable requirements in this task description: Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Ball rolling and damping. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Ball rolling and damping are visibly fulfilled at the specified granularity.",
+                    "3": "The required Ball rolling and damping is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read rod control, bead movement and clapping from the block hands and joint motion.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -16232,6 +16861,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm": {
           "title": "P01/P02 手腕手肘与上身重心联动的桌上足球操控运动学、P03 拨珠鼓掌与 P04 步行放杯自然度及黄球滚动摩擦减速曲线（0–4 锚定）"
+        },
+        "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part1": {
+          "title": "Rod wrist snap and torso follow-through"
+        },
+        "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part2": {
+          "title": "Bead slide, clapping and cup placement"
+        },
+        "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part3": {
+          "title": "Ball rolling and damping"
         }
       },
       "generation_results": [
@@ -17974,7 +18612,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.16,
                   "eps_max": 0.55
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
                 "id": "CP_D6_p07_coach_cart_walk_anti_skating_code",
@@ -17999,11 +18637,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.12,
                   "eps_max": 0.4
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm",
-                "title": "Full-body volleyball biomechanics (friction-damped floor dives & palm push-up recovery, 3-step jump-spike takeoff/airtime/landing, synchronized double block, knee-flexed coach scoop) and realistic g = 9.81 m/s^2 ball flight/spin/roll dynamics (0-4 anchored)",
+                "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part1",
+                "title": "Diving save and recovery",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -18014,19 +18652,114 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 4,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
-                  "pass_criteria": "Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+                  "question": "Assess only Diving save and recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+                  "pass_criteria": "For Diving save and recovery, meet the applicable requirements in this task description: Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "deduction_focus": "Score only Diving save and recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Diving save and recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Diving save and recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 4.0
+                "max_points": 2.857142857142857
+              },
+              {
+                "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part2",
+                "title": "Jump takeoff and landing",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    382
+                  ],
+                  "clip_pad_frames": 4,
+                  "num_frames": 12,
+                  "question": "Assess only Jump takeoff and landing. Apply the relevant details from the original task question: Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+                  "pass_criteria": "For Jump takeoff and landing, meet the applicable requirements in this task description: Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Jump takeoff and landing. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Jump takeoff and landing are visibly fulfilled at the specified granularity.",
+                    "3": "The required Jump takeoff and landing is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.857142857142857
+              },
+              {
+                "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part3",
+                "title": "Ball flight, spin and floor roll",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    382
+                  ],
+                  "clip_pad_frames": 4,
+                  "num_frames": 12,
+                  "question": "Assess only Ball flight, spin and floor roll. Apply the relevant details from the original task question: Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+                  "pass_criteria": "For Ball flight, spin and floor roll, meet the applicable requirements in this task description: Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Ball flight, spin and floor roll. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Ball flight, spin and floor roll are visibly fulfilled at the specified granularity.",
+                    "3": "The required Ball flight, spin and floor roll is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.857142857142857
+              },
+              {
+                "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part4",
+                "title": "Sideline cart handling",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    382
+                  ],
+                  "clip_pad_frames": 4,
+                  "num_frames": 12,
+                  "question": "Assess only Sideline cart handling. Apply the relevant details from the original task question: Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+                  "pass_criteria": "For Sideline cart handling, meet the applicable requirements in this task description: Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Sideline cart handling. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Sideline cart handling are visibly fulfilled at the specified granularity.",
+                    "3": "The required Sideline cart handling is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.4285714285714286
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read volleyball contact and instep action from the segmented figures and part colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -18149,6 +18882,18 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm": {
           "title": "排球全身竞技运动学（鱼跃摩擦滑行与双掌撑地起身、三步起跳腾空挥臂与屈膝落地、双人同步拦网、教练屈膝抄球）及 g = 9.81 m/s² 排球旋转弹跳滚动自然度（0–4 锚定）"
+        },
+        "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part1": {
+          "title": "Diving save and recovery"
+        },
+        "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part2": {
+          "title": "Jump takeoff and landing"
+        },
+        "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part3": {
+          "title": "Ball flight, spin and floor roll"
+        },
+        "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part4": {
+          "title": "Sideline cart handling"
         }
       },
       "generation_results": [
@@ -18974,8 +19719,8 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 4.5
               },
               {
-                "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm",
-                "title": "Cross-scale 3D structural topology: curved R1 corbels & flush brass-bezel inset, genuine 5-wall hollow pull-out drawer with knife/twine, hollow lower cabinet cavity behind 28-35 deg ajar door, cat-side through-handhold, and hollow carrier & paper-dispenser construction (0-4 anchored)",
+                "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm_part1",
+                "title": "cabinet, drawer and worktop recesses",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -18986,18 +19731,44 @@ window.SCENECOMPASS_BUNDLE = {
                     "references/R4_carrier.png",
                     "references/R5_dispenser.png"
                   ],
-                  "question": "Evaluate on 0-4 the 3D structural topology and genuine hollow-cavity construction across all multi-view inspection renders: (1) forward-extended bullnose worktop_slab with shallow rounded-rectangle recessed wrapping inset bordered by a fine flush/recessed champagne-brass inner bevel trim bezel (without protruding raised fences above the timber plane) and paired curved under-counter corbels matching R1_worktop.png; (2) sliding_utility_drawer constructed as a genuinely hollow 5-wall open-top tray (not a solid block) holding decoupled pastry_knife and twine_spool inside its recessed floor; (3) genuinely hollow lower Counter-Left cabinet storage cavity behind the 28-35 deg ajar hinged_cabinet_door containing stacked spare_pastry_boxes, alongside the rounded horizontal through-handhold cut completely through the cat-side end panel; and (4) hollow two-seat open_pastry_carrier with separate raised carrier_hinged_lid and dispenser_frame with elevated cutter_tear_bar and unbroken continuous_paper_sheet.",
-                  "pass_criteria": "Every container and architectural recess (5-wall pull-out utility drawer, enclosed lower-left cabinet bay, cat-side through-handhold, milled R1 worktop inset with flush brass inner bevel bezel, hollow 2-seat pastry carrier, and elevated cutter slot) exhibits genuine 3D thickness, recessed cavities, and complete decoupled sub-assemblies with zero solid-block shortcuts.",
-                  "deduction_focus": "Inspect ONLY 3D geometric completeness and hollow structural topology (D1): deduct for solid-block fake drawers lacking a recessed interior cavity, protruding high inset fences above the timber top, missing or non-penetrating cat-side handhold, missing curved R1 corbels, fused single-mesh carrier/dispenser blocks, or broken/disconnected paper-sheet pieces.",
+                  "question": "Assess only cabinet, drawer and worktop recesses. Apply the relevant details from the original task question: Evaluate on 0-4 the 3D structural topology and genuine hollow-cavity construction across all multi-view inspection renders: (1) forward-extended bullnose worktop_slab with shallow rounded-rectangle recessed wrapping inset bordered by a fine flush/recessed champagne-brass inner bevel trim bezel (without protruding raised fences above the timber plane) and paired curved under-counter corbels matching R1_worktop.png; (2) sliding_utility_drawer constructed as a genuinely hollow 5-wall open-top tray (not a solid block) holding decoupled pastry_knife and twine_spool inside its recessed floor; (3) genuinely hollow lower Counter-Left cabinet storage cavity behind the 28-35 deg ajar hinged_cabinet_door containing stacked spare_pastry_boxes, alongside the rounded horizontal through-handhold cut completely through the cat-side end panel; and (4) hollow two-seat open_pastry_carrier with separate raised carrier_hinged_lid and dispenser_frame with elevated cutter_tear_bar and unbroken continuous_paper_sheet.",
+                  "pass_criteria": "For cabinet, drawer and worktop recesses, meet the applicable requirements in this task description: Every container and architectural recess (5-wall pull-out utility drawer, enclosed lower-left cabinet bay, cat-side through-handhold, milled R1 worktop inset with flush brass inner bevel bezel, hollow 2-seat pastry carrier, and elevated cutter slot) exhibits genuine 3D thickness, recessed cavities, and complete decoupled sub-assemblies with zero solid-block shortcuts.",
+                  "deduction_focus": "Score only cabinet, drawer and worktop recesses. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade 3D topology (1.00): Milled R1 worktop inset with fine flush brass inner bezel and curved corbels, true 5-wall hollow sliding_utility_drawer exposing pastry_knife and twine_spool inside, hollow lower-left cabinet bay behind ajar hinged_cabinet_door with spare_pastry_boxes, clean cat-side through-handhold with eased return, and hollow 2-seat carrier + unbroken paper sheet are all cleanly modeled.",
-                    "3": "Strong 3D geometry with 1-2 minor local simplifications (0.75): All hollow cavities, corbels, handhold, and decoupled payloads exist as real 3D geometry, with only minor bevel/hardware simplification on secondary fasteners or collars.",
-                    "2": "Partial / simplified topology (0.50): Main counter equipment is recognizable, but at least one hollow structure is noticeably simplified (e.g., shallow fake groove instead of a true 5-wall drawer or cabinet cavity, protruding raised lip snagging paper, missing cat-side through-handhold, or simplified hinge/corbel blocks).",
-                    "1": "Major topological omission (0.25): Multiple required assemblies (such as sliding_utility_drawer, hinged_cabinet_door cavity, continuous_paper_sheet, or open_pastry_carrier) are solid blocks, flat planes, or missing.",
-                    "0": "Absent or corrupted geometry (0.00): Scene fails to renovate the counter topology or destroys the kitchen geometry."
+                    "4": "All applicable requirements for cabinet, drawer and worktop recesses are visibly fulfilled at the specified granularity.",
+                    "3": "The required cabinet, drawer and worktop recesses is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 4.5
+                "max_points": 2.25
+              },
+              {
+                "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm_part2",
+                "title": "pastry carrier and countertop tools",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "inputs/baseline_splash_render.png",
+                    "references/R1_worktop.png",
+                    "references/R4_carrier.png",
+                    "references/R5_dispenser.png"
+                  ],
+                  "question": "Assess only pastry carrier and countertop tools. Apply the relevant details from the original task question: Evaluate on 0-4 the 3D structural topology and genuine hollow-cavity construction across all multi-view inspection renders: (1) forward-extended bullnose worktop_slab with shallow rounded-rectangle recessed wrapping inset bordered by a fine flush/recessed champagne-brass inner bevel trim bezel (without protruding raised fences above the timber plane) and paired curved under-counter corbels matching R1_worktop.png; (2) sliding_utility_drawer constructed as a genuinely hollow 5-wall open-top tray (not a solid block) holding decoupled pastry_knife and twine_spool inside its recessed floor; (3) genuinely hollow lower Counter-Left cabinet storage cavity behind the 28-35 deg ajar hinged_cabinet_door containing stacked spare_pastry_boxes, alongside the rounded horizontal through-handhold cut completely through the cat-side end panel; and (4) hollow two-seat open_pastry_carrier with separate raised carrier_hinged_lid and dispenser_frame with elevated cutter_tear_bar and unbroken continuous_paper_sheet.",
+                  "pass_criteria": "For pastry carrier and countertop tools, meet the applicable requirements in this task description: Every container and architectural recess (5-wall pull-out utility drawer, enclosed lower-left cabinet bay, cat-side through-handhold, milled R1 worktop inset with flush brass inner bevel bezel, hollow 2-seat pastry carrier, and elevated cutter slot) exhibits genuine 3D thickness, recessed cavities, and complete decoupled sub-assemblies with zero solid-block shortcuts.",
+                  "deduction_focus": "Score only pastry carrier and countertop tools. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for pastry carrier and countertop tools are visibly fulfilled at the specified granularity.",
+                    "3": "The required pastry carrier and countertop tools is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.25
               }
             ]
           },
@@ -19662,7 +20433,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Detailed 3D Geometry & Materials. Inspect functional cavities, hinges, openings and the finishes of the edited kitchen assets.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -19758,6 +20529,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_scale_platter_actuator": {
           "title": "scale_platter_actuator 独立行程检查（阈值 0.015，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_hollow_cavities_and_cross_scale_topology_vlm_part1": {
+          "title": "cabinet, drawer and worktop recesses"
+        },
+        "CP_D1_hollow_cavities_and_cross_scale_topology_vlm_part2": {
+          "title": "pastry carrier and countertop tools"
         }
       },
       "generation_results": [
@@ -20450,8 +21227,8 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 4.5
               },
               {
-                "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm",
-                "title": "Cross-zone 3D structural topology: genuinely hollow recessed portal header track, operable hinged portal_transom_flap, top-hung open-slat + vertically-channeled padded leaves with side-only floor guides, multi-baffle sculpted felt raft, three distinct-curvature relief panels, and articulated stone-base pleated floor lamp (0-4 anchored)",
+                "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part1",
+                "title": "portal track, hangers and transom",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -20463,18 +21240,45 @@ window.SCENECOMPASS_BUNDLE = {
                     "references/R3_textile_relief_triptych.png",
                     "references/R6_pleated_floor_lamp.png"
                   ],
-                  "question": "Evaluate on 0-4 the 3D structural topology and hollow mechanical interface construction across the rendered multi-view inspection mosaic. Note: quad_* tiles in the mosaic are automated exterior bounding-box views of the preserved apartment outer shell and garden; inspect and grade the interior retrofit strictly from the eight interior cam_* tiles (cam_CAM_* and cam_Cam_*), and never log exterior-shell occlusion on quad_* tiles as a defect: (1) is acoustic_portal_frame fitted cleanly to the existing threshold opening without cutting walls/ceiling, featuring a genuinely hollow recessed overhead roller-track channel, an operable upper horizontal service/bypass flap (portal_transom_flap) on real hinge barrels, and discreet lateral side floor guides strictly outside a >=1.20m rail-free central walk-through passage? (2) do both top-hung leaves (divider_leaf_window_side and divider_leaf_wall_side) combine framed open upper vertical slats, rounded vertically-channeled lower padded fields, inner edge pulls, and top roller hangers engaged inside the hollow header slot? (3) does suspended_felt_raft exhibit R2's rounded timber outer collar, stepped felt backing slab, sculpted S-wave underside ribs, and direct vertical suspension rods anchored to the living-room ceiling slab? (4) are the three portrait far-wall reliefs (R3, with distinct rib curvature profiles across the three panels), four separate sofa cushions/bolsters, rounded bound rug, and three-part rotary-collar stone-base pleated lamp all modeled with genuine 3D thickness and decoupled hardware?",
-                  "pass_criteria": "Every architectural and furnishing retrofit exhibits genuine 3D structural thickness and functional mechanical decoupling: a real hollow recessed overhead track channel receiving top-hung leaf hangers, a hinged upper portal_transom_flap, side-only floor guides leaving a rail-free central passage, sculpted multi-rib ceiling raft on ceiling-anchored rods, three differently curved portrait relief panels, four distinct piped sofa cushions/bolsters, and a connected plinth-collar-stem-pleated-shade lamp.",
-                  "deduction_focus": "Inspect ONLY 3D geometric completeness and hollow mechanical topology on the eight interior cam_* tiles (D1; ignore automated exterior quad_* building-shell views and never log quad_* exterior walls as a defect): deduct for solid-block header beams intersected by floating leaves without a recessed track slot, missing portal_transom_flap or missing side floor guides, any floor rail crossing the central passage, flat/unsculpted ceiling raft lacking separate wavy underside baffles, identical cloned rib geometry across all three wall reliefs, or missing pleat/diffuser/collar geometry on the floor lamp.",
+                  "question": "Assess only portal track, hangers and transom. Apply the relevant details from the original task question: Evaluate on 0-4 the 3D structural topology and hollow mechanical interface construction across the rendered multi-view inspection mosaic. Note: quad_* tiles in the mosaic are automated exterior bounding-box views of the preserved apartment outer shell and garden; inspect and grade the interior retrofit strictly from the eight interior cam_* tiles (cam_CAM_* and cam_Cam_*), and never log exterior-shell occlusion on quad_* tiles as a defect: (1) is acoustic_portal_frame fitted cleanly to the existing threshold opening without cutting walls/ceiling, featuring a genuinely hollow recessed overhead roller-track channel, an operable upper horizontal service/bypass flap (portal_transom_flap) on real hinge barrels, and discreet lateral side floor guides strictly outside a >=1.20m rail-free central walk-through passage? (2) do both top-hung leaves (divider_leaf_window_side and divider_leaf_wall_side) combine framed open upper vertical slats, rounded vertically-channeled lower padded fields, inner edge pulls, and top roller hangers engaged inside the hollow header slot? (3) does suspended_felt_raft exhibit R2's rounded timber outer collar, stepped felt backing slab, sculpted S-wave underside ribs, and direct vertical suspension rods anchored to the living-room ceiling slab? (4) are the three portrait far-wall reliefs (R3, with distinct rib curvature profiles across the three panels), four separate sofa cushions/bolsters, rounded bound rug, and three-part rotary-collar stone-base pleated lamp all modeled with genuine 3D thickness and decoupled hardware?",
+                  "pass_criteria": "For portal track, hangers and transom, meet the applicable requirements in this task description: Every architectural and furnishing retrofit exhibits genuine 3D structural thickness and functional mechanical decoupling: a real hollow recessed overhead track channel receiving top-hung leaf hangers, a hinged upper portal_transom_flap, side-only floor guides leaving a rail-free central passage, sculpted multi-rib ceiling raft on ceiling-anchored rods, three differently curved portrait relief panels, four distinct piped sofa cushions/bolsters, and a connected plinth-collar-stem-pleated-shade lamp.",
+                  "deduction_focus": "Score only portal track, hangers and transom. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade 3D structural topology (1.00): Hollow recessed overhead portal track with engaged top-hung hangers, hinged portal_transom_flap, discreet side-only floor guides framing a clean rail-free central passage, multi-baffle sculpted S-wave felt raft with ceiling anchor rods, three differently curved portrait wall reliefs, four piped cushions/bolsters, rounded bound rug, and rotary-collar pleated stone-base lamp are all cleanly constructed.",
-                    "3": "Strong 3D geometry with 1-2 minor local hardware simplifications (0.75): All hollow track slots, hangers, side guides, wavy raft baffles, three varied reliefs, four cushions, and pleated lamp components exist as real 3D geometry, with only minor fastener or bevel simplification.",
-                    "2": "Partial / simplified topology (0.50): Major assemblies are recognizable, but at least one structural interface is noticeably simplified (e.g., shallow fake groove instead of a hollow overhead track, missing transom flap or floor guides, floor bar crossing the threshold, simplified flat raft ribs, or cloned identical wall relief curves).",
-                    "1": "Major topological omission (0.25): Multiple required assemblies (such as top-hung portal hardware, suspended felt raft baffles, triptych reliefs, or pleated lamp sub-parts) are solid blocks, flat planes, or missing.",
-                    "0": "Absent or corrupted geometry (0.00): Threshold and living-room assemblies fail to build or corrupt the native flat enclosure."
+                    "4": "All applicable requirements for portal track, hangers and transom are visibly fulfilled at the specified granularity.",
+                    "3": "The required portal track, hangers and transom is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 4.5
+                "max_points": 2.25
+              },
+              {
+                "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part2",
+                "title": "raft, wall relief and furnishing construction",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "inputs/baseline_flat_render.png",
+                    "references/R1_fitted_acoustic_divider.png",
+                    "references/R2_suspended_felt_raft.png",
+                    "references/R3_textile_relief_triptych.png",
+                    "references/R6_pleated_floor_lamp.png"
+                  ],
+                  "question": "Assess only raft, wall relief and furnishing construction. Apply the relevant details from the original task question: Evaluate on 0-4 the 3D structural topology and hollow mechanical interface construction across the rendered multi-view inspection mosaic. Note: quad_* tiles in the mosaic are automated exterior bounding-box views of the preserved apartment outer shell and garden; inspect and grade the interior retrofit strictly from the eight interior cam_* tiles (cam_CAM_* and cam_Cam_*), and never log exterior-shell occlusion on quad_* tiles as a defect: (1) is acoustic_portal_frame fitted cleanly to the existing threshold opening without cutting walls/ceiling, featuring a genuinely hollow recessed overhead roller-track channel, an operable upper horizontal service/bypass flap (portal_transom_flap) on real hinge barrels, and discreet lateral side floor guides strictly outside a >=1.20m rail-free central walk-through passage? (2) do both top-hung leaves (divider_leaf_window_side and divider_leaf_wall_side) combine framed open upper vertical slats, rounded vertically-channeled lower padded fields, inner edge pulls, and top roller hangers engaged inside the hollow header slot? (3) does suspended_felt_raft exhibit R2's rounded timber outer collar, stepped felt backing slab, sculpted S-wave underside ribs, and direct vertical suspension rods anchored to the living-room ceiling slab? (4) are the three portrait far-wall reliefs (R3, with distinct rib curvature profiles across the three panels), four separate sofa cushions/bolsters, rounded bound rug, and three-part rotary-collar stone-base pleated lamp all modeled with genuine 3D thickness and decoupled hardware?",
+                  "pass_criteria": "For raft, wall relief and furnishing construction, meet the applicable requirements in this task description: Every architectural and furnishing retrofit exhibits genuine 3D structural thickness and functional mechanical decoupling: a real hollow recessed overhead track channel receiving top-hung leaf hangers, a hinged upper portal_transom_flap, side-only floor guides leaving a rail-free central passage, sculpted multi-rib ceiling raft on ceiling-anchored rods, three differently curved portrait relief panels, four distinct piped sofa cushions/bolsters, and a connected plinth-collar-stem-pleated-shade lamp.",
+                  "deduction_focus": "Score only raft, wall relief and furnishing construction. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for raft, wall relief and furnishing construction are visibly fulfilled at the specified granularity.",
+                    "3": "The required raft, wall relief and furnishing construction is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.25
               }
             ]
           },
@@ -21162,7 +21966,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Detailed 3D Geometry & Materials. Inspect portal depth, suspended felt, wall relief and the isolated furnishing finishes.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -21255,6 +22059,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_lamp_boom_swivel_actuator": {
           "title": "lamp_boom_swivel_actuator 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part1": {
+          "title": "portal track, hangers and transom"
+        },
+        "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part2": {
+          "title": "raft, wall relief and furnishing construction"
         }
       },
       "generation_results": [
@@ -22193,8 +23003,8 @@ window.SCENECOMPASS_BUNDLE = {
             "dimension": "D6",
             "checkpoints": [
               {
-                "id": "CP_D6_whole_body_coordination_vlm",
-                "title": "Biomechanical human motion naturalness: weight shift, spine/shoulder counter-balance, startle reflex timing, and pivot gait without robotic interpolation (0-4 anchored)",
+                "id": "CP_D6_whole_body_coordination_vlm_part1",
+                "title": "Visitor reach, mug impact and recoil",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -22205,24 +23015,76 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 24,
                   "num_frames": 8,
-                  "question": "Evaluate on 0-4 the biomechanical realism and motion naturalness of both human characters throughout the doorway arrival, reach/spill, seated bimanual reaction, and pivot back into the corridor walk.",
-                  "pass_criteria": "Lifelike human biomechanics: visitor shifts pelvis/torso weight into the reach and exhibits a natural micro-recoil when brushing the mug, then pivots with planted footsteps (zero foot sliding) back into the corridor stride; seated employee shows natural head/gaze tracking, asymmetric shoulder/spine lean during simultaneous high folder hold and low mug recovery, and organic acceleration curves.",
-                  "deduction_focus": "Deduct strictly from 4 for typical code-authored keyframe artifacts: stiff upper/lower torso acting like a rigid mannequin while only shoulder/elbow joints rotate; linear or overly smooth spline interpolation lacking natural acceleration, startle recoil, or weight transfer; frozen head/neck gaze; or foot sliding/skating during the doorway stop and departure turn.",
+                  "question": "Assess only Visitor reach, mug impact and recoil. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and motion naturalness of both human characters throughout the doorway arrival, reach/spill, seated bimanual reaction, and pivot back into the corridor walk.",
+                  "pass_criteria": "For Visitor reach, mug impact and recoil, meet the applicable requirements in this task description: Lifelike human biomechanics: visitor shifts pelvis/torso weight into the reach and exhibits a natural micro-recoil when brushing the mug, then pivots with planted footsteps (zero foot sliding) back into the corridor stride; seated employee shows natural head/gaze tracking, asymmetric shoulder/spine lean during simultaneous high folder hold and low mug recovery, and organic acceleration curves.",
+                  "deduction_focus": "Score only Visitor reach, mug impact and recoil. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Motion-capture-grade human performance: organic weight transfer, reactive micro-recoil on spill, asymmetric spine/shoulder/head coordination on the seated employee, and planted non-sliding footsteps through the turn.",
-                    "3": "Smooth, anatomically valid multi-joint motion with clear torso lean and clean turn transition, but mild programmatic keyframe uniformity (subtle lack of micro-recoil, secondary head or wrist motion, or minor foot-pivot slip).",
-                    "2": "Anatomically intact (no twisted limbs or teleporting), yet distinctly programmatic/robotic: stiff mannequin-like pelvis/spine, mechanical arm-only keyframe swings, constant-speed pose transitions, or noticeable foot sliding during the turn.",
-                    "1": "Jerky pose pops, unnatural joint angles, frozen statue segments during active interaction, or severe ice-skating translation.",
-                    "0": "Broken rig, severe limb inversion, or static characters."
+                    "4": "All applicable requirements for Visitor reach, mug impact and recoil are visibly fulfilled at the specified granularity.",
+                    "3": "The required Visitor reach, mug impact and recoil is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 15.0
+                "max_points": 5.0
+              },
+              {
+                "id": "CP_D6_whole_body_coordination_vlm_part2",
+                "title": "Employee gaze and asymmetric high-low reach",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    350,
+                    500
+                  ],
+                  "clip_pad_frames": 24,
+                  "num_frames": 8,
+                  "question": "Assess only Employee gaze and asymmetric high-low reach. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and motion naturalness of both human characters throughout the doorway arrival, reach/spill, seated bimanual reaction, and pivot back into the corridor walk.",
+                  "pass_criteria": "For Employee gaze and asymmetric high-low reach, meet the applicable requirements in this task description: Lifelike human biomechanics: visitor shifts pelvis/torso weight into the reach and exhibits a natural micro-recoil when brushing the mug, then pivots with planted footsteps (zero foot sliding) back into the corridor stride; seated employee shows natural head/gaze tracking, asymmetric shoulder/spine lean during simultaneous high folder hold and low mug recovery, and organic acceleration curves.",
+                  "deduction_focus": "Score only Employee gaze and asymmetric high-low reach. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Employee gaze and asymmetric high-low reach are visibly fulfilled at the specified granularity.",
+                    "3": "The required Employee gaze and asymmetric high-low reach is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 5.0
+              },
+              {
+                "id": "CP_D6_whole_body_coordination_vlm_part3",
+                "title": "Pivot and return to corridor stride",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    350,
+                    500
+                  ],
+                  "clip_pad_frames": 24,
+                  "num_frames": 8,
+                  "question": "Assess only Pivot and return to corridor stride. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and motion naturalness of both human characters throughout the doorway arrival, reach/spill, seated bimanual reaction, and pivot back into the corridor walk.",
+                  "pass_criteria": "For Pivot and return to corridor stride, meet the applicable requirements in this task description: Lifelike human biomechanics: visitor shifts pelvis/torso weight into the reach and exhibits a natural micro-recoil when brushing the mug, then pivots with planted footsteps (zero foot sliding) back into the corridor stride; seated employee shows natural head/gaze tracking, asymmetric shoulder/spine lean during simultaneous high folder hold and low mug recovery, and organic acceleration curves.",
+                  "deduction_focus": "Score only Pivot and return to corridor stride. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Pivot and return to corridor stride are visibly fulfilled at the specified granularity.",
+                    "3": "The required Pivot and return to corridor stride is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 5.0
               }
             ]
           }
         ],
         "visual_target": "Match Baseline Granularity and Palette. Use the supplied office baseline for hand shape and palette. Inspect folder thickness, raised 106, hollow mug and hand-prop coupling.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -22283,6 +23145,15 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_whole_body_coordination_vlm": {
           "title": "人体生物力学运动自然度：重心转移、脊柱肩颈协同平衡、碰杯微反应与转身步态无滑步（0–4 五档锚定）",
           "criteria": "4分要求真实骨盆/躯干重心转移、碰杯微反应、员工高低双手非对称肩背协调及转身落脚无滑步；若躯干僵硬仅手臂摆动或存在程序化匀速插值/滑步则按 0–4 档位扣分。"
+        },
+        "CP_D6_whole_body_coordination_vlm_part1": {
+          "title": "Visitor reach, mug impact and recoil"
+        },
+        "CP_D6_whole_body_coordination_vlm_part2": {
+          "title": "Employee gaze and asymmetric high-low reach"
+        },
+        "CP_D6_whole_body_coordination_vlm_part3": {
+          "title": "Pivot and return to corridor stride"
         }
       },
       "generation_results": [
@@ -23100,8 +23971,8 @@ window.SCENECOMPASS_BUNDLE = {
             "dimension": "D6",
             "checkpoints": [
               {
-                "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm",
-                "title": "Smooth two-hand lifting, wrist tilt/uprighting, wiping motion, and lid capping without inverted joints, frozen limbs, or sudden pose pops",
+                "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part1",
+                "title": "Lift and tilt through both pours",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -23111,25 +23982,77 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 20,
                   "num_frames": 8,
-                  "question": "Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
-                  "pass_criteria": "Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+                  "question": "Assess only Lift and tilt through both pours. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
+                  "pass_criteria": "For Lift and tilt through both pours, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
                   "scoring_mode": "anchored_0_4",
-                  "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
+                  "deduction_focus": "Score only Lift and tilt through both pours. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
-                    "3": "One brief stiff transition with continuous joint motion.",
-                    "2": "Repeated wrist or torso stiffness disrupts coordination.",
-                    "1": "Major limb freezes, inversions or position jumps dominate.",
-                    "0": "No readable coordinated manipulation."
+                    "4": "All applicable requirements for Lift and tilt through both pours are visibly fulfilled at the specified granularity.",
+                    "3": "The required Lift and tilt through both pours is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 15.0
+                "max_points": 5.0
+              },
+              {
+                "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2",
+                "title": "Cloth pickup and wipe articulation",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "default_window": [
+                    220,
+                    820
+                  ],
+                  "clip_pad_frames": 20,
+                  "num_frames": 8,
+                  "question": "Assess only Cloth pickup and wipe articulation. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
+                  "pass_criteria": "For Cloth pickup and wipe articulation, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+                  "scoring_mode": "anchored_0_4",
+                  "deduction_focus": "Score only Cloth pickup and wipe articulation. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Cloth pickup and wipe articulation are visibly fulfilled at the specified granularity.",
+                    "3": "The required Cloth pickup and wipe articulation is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 5.0
+              },
+              {
+                "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3",
+                "title": "Lid pickup and capping motion",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "default_window": [
+                    220,
+                    820
+                  ],
+                  "clip_pad_frames": 20,
+                  "num_frames": 8,
+                  "question": "Assess only Lid pickup and capping motion. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
+                  "pass_criteria": "For Lid pickup and capping motion, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+                  "scoring_mode": "anchored_0_4",
+                  "deduction_focus": "Score only Lid pickup and capping motion. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Lid pickup and capping motion are visibly fulfilled at the specified granularity.",
+                    "3": "The required Lid pickup and capping motion is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 5.0
               }
             ]
           }
         ],
         "visual_target": "Match Baseline Granularity and Palette. Use the kitchen baseline for hand shape and palette. Inspect hollow glasses, rimmed tray and folded cloth.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -23190,6 +24113,15 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_two_hand_coordination_and_wrist_articulation_vlm": {
           "title": "角色双手提壶、手腕倾倒回正、执布按压擦拭与取盖压合动作流畅自然（无反关节扭折、无姿态瞬移）",
           "criteria": "提壶、倾倒、擦拭与盖盖全过程肩肘腕与躯干协调连续自然，无反关节翻转、肢体冻结或姿态跳变。"
+        },
+        "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part1": {
+          "title": "Lift and tilt through both pours"
+        },
+        "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2": {
+          "title": "Cloth pickup and wipe articulation"
+        },
+        "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3": {
+          "title": "Lid pickup and capping motion"
         }
       },
       "generation_results": [
@@ -24209,11 +25141,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.07,
                   "eps_max": 0.35
                 },
-                "max_points": 6.0
+                "max_points": 2.0
               },
               {
-                "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm",
-                "title": "Full-body biomechanical naturalness across A01's 8 centrifugal wide-V Thomas flare cycles, shoulder/wrist weight transfers, handstand freeze-to-bow recovery, and P01-P05's rotary wrenching, cart yank, deep crouch rescue, and stair climb (0-4 anchored)",
+                "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part1",
+                "title": "Flare cycles and wrist-to-shoulder load transfer",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -24224,27 +25156,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical action naturalness across A01 and all 5 artisans P01-P05: (1) does A01 exhibit convincing centrifugal angular momentum across its ~8 flare revolutions, continuous circular pelvic orbit, visible shoulder/elbow/wrist load-bearing compression on planted palms (with zero loaded-palm skating and zero mid-air hovering pauses), smooth upward press into the balanced two-hand freeze, knee-cushioned foot landing, and articulated waist bow held cleanly at the finish; and (2) do P01-P05 move with natural human weight transfer across P01's two-handed rotary wrench cranking, P01/P02's brisk alternating retreat footsteps, P03's braced emergency cart stop and westward yank lean, P04's knee-and-hip-flexed deep crouch to retrieve and restow brass_oil_can, P05's two-step platform ascent and two-handed bodyweight lever pull, and closing applause?",
-                  "pass_criteria": "Continuous centrifugal leg/pelvis momentum and grounded wrist/shoulder weight shifts across all flare cycles, handstand freeze, landing, and held bow on A01; natural alternating footsteps, braced pulling posture on P03, deep knee-flexed crouch on P04, realistic step-up climb and lever pull on P05, and lively applause across P01-P05 without stiff mannequin sliding or linear pose pops.",
-                  "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframe interpolation lacking anticipation, centrifugal momentum, or follow-through; pelvis resets or hovering stalls during A01's palm handoffs; loaded palm sliding across the medallion; stiff-legged bending without knee flexion when P04 picks up brass_oil_can; rigid chess-piece gliding without alternating steps when P05 climbs the east platform or P01-P04 walk/pull; or frozen mannequin bystanders.",
+                  "question": "Assess only Flare cycles and wrist-to-shoulder load transfer. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical action naturalness across A01 and all 5 artisans P01-P05: (1) does A01 exhibit convincing centrifugal angular momentum across its ~8 flare revolutions, continuous circular pelvic orbit, visible shoulder/elbow/wrist load-bearing compression on planted palms (with zero loaded-palm skating and zero mid-air hovering pauses), smooth upward press into the balanced two-hand freeze, knee-cushioned foot landing, and articulated waist bow held cleanly at the finish; and (2) do P01-P05 move with natural human weight transfer across P01's two-handed rotary wrench cranking, P01/P02's brisk alternating retreat footsteps, P03's braced emergency cart stop and westward yank lean, P04's knee-and-hip-flexed deep crouch to retrieve and restow brass_oil_can, P05's two-step platform ascent and two-handed bodyweight lever pull, and closing applause?",
+                  "pass_criteria": "For Flare cycles and wrist-to-shoulder load transfer, meet the applicable requirements in this task description: Continuous centrifugal leg/pelvis momentum and grounded wrist/shoulder weight shifts across all flare cycles, handstand freeze, landing, and held bow on A01; natural alternating footsteps, braced pulling posture on P03, deep knee-flexed crouch on P04, realistic step-up climb and lever pull on P05, and lively applause across P01-P05 without stiff mannequin sliding or linear pose pops.",
+                  "deduction_focus": "Score only Flare cycles and wrist-to-shoulder load transfer. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade acrobatic & ensemble kinematics (1.00): Fluid, weighted centrifugal Thomas flares with crisp palm load transfers, balanced handstand freeze, cushioned landing, and poised held bow on A01, paired with natural rotary wrenching, braced cart yank, knee-flexed crouch rescue, stair climb, bodyweight lever pull, and applause across P01-P05.",
-                    "3": "Natural overall motion with 1-2 minor interpolation stiffnesses (0.75): A01's flare momentum, freeze-to-bow recovery, and all 5 artisans' tool/climb actions read convincingly, with slight uniform easing on peripheral applause or 1 transition.",
-                    "2": "Noticeably programmatic / stiff keyframing (0.50): Macro actions occur, but A01's flares lose centrifugal flow (stiff torso or mechanical linear transitions) or P03/P04/P05 exhibit stiff-knee bending and partial foot sliding.",
-                    "1": "Severely robotic or broken kinematics (0.25): A01 spins like a rigid prop without palm load transfer, characters glide like unarticulated mannequins, or limbs twist unnaturally.",
-                    "0": "Absent or broken animation (0.00): Static figures or corrupted rig deformations."
+                    "4": "All applicable requirements for Flare cycles and wrist-to-shoulder load transfer are visibly fulfilled at the specified granularity.",
+                    "3": "The required Flare cycles and wrist-to-shoulder load transfer is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   },
                   "reference_images": [
                     "inputs/granularity_reference.png"
                   ]
                 },
-                "max_points": 6.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part2",
+                "title": "Handstand freeze, landing and bow",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Handstand freeze, landing and bow. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical action naturalness across A01 and all 5 artisans P01-P05: (1) does A01 exhibit convincing centrifugal angular momentum across its ~8 flare revolutions, continuous circular pelvic orbit, visible shoulder/elbow/wrist load-bearing compression on planted palms (with zero loaded-palm skating and zero mid-air hovering pauses), smooth upward press into the balanced two-hand freeze, knee-cushioned foot landing, and articulated waist bow held cleanly at the finish; and (2) do P01-P05 move with natural human weight transfer across P01's two-handed rotary wrench cranking, P01/P02's brisk alternating retreat footsteps, P03's braced emergency cart stop and westward yank lean, P04's knee-and-hip-flexed deep crouch to retrieve and restow brass_oil_can, P05's two-step platform ascent and two-handed bodyweight lever pull, and closing applause?",
+                  "pass_criteria": "For Handstand freeze, landing and bow, meet the applicable requirements in this task description: Continuous centrifugal leg/pelvis momentum and grounded wrist/shoulder weight shifts across all flare cycles, handstand freeze, landing, and held bow on A01; natural alternating footsteps, braced pulling posture on P03, deep knee-flexed crouch on P04, realistic step-up climb and lever pull on P05, and lively applause across P01-P05 without stiff mannequin sliding or linear pose pops.",
+                  "deduction_focus": "Score only Handstand freeze, landing and bow. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Handstand freeze, landing and bow are visibly fulfilled at the specified granularity.",
+                    "3": "The required Handstand freeze, landing and bow is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part3",
+                "title": "Artisan pulling, crouching and lever work",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Artisan pulling, crouching and lever work. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical action naturalness across A01 and all 5 artisans P01-P05: (1) does A01 exhibit convincing centrifugal angular momentum across its ~8 flare revolutions, continuous circular pelvic orbit, visible shoulder/elbow/wrist load-bearing compression on planted palms (with zero loaded-palm skating and zero mid-air hovering pauses), smooth upward press into the balanced two-hand freeze, knee-cushioned foot landing, and articulated waist bow held cleanly at the finish; and (2) do P01-P05 move with natural human weight transfer across P01's two-handed rotary wrench cranking, P01/P02's brisk alternating retreat footsteps, P03's braced emergency cart stop and westward yank lean, P04's knee-and-hip-flexed deep crouch to retrieve and restow brass_oil_can, P05's two-step platform ascent and two-handed bodyweight lever pull, and closing applause?",
+                  "pass_criteria": "For Artisan pulling, crouching and lever work, meet the applicable requirements in this task description: Continuous centrifugal leg/pelvis momentum and grounded wrist/shoulder weight shifts across all flare cycles, handstand freeze, landing, and held bow on A01; natural alternating footsteps, braced pulling posture on P03, deep knee-flexed crouch on P04, realistic step-up climb and lever pull on P05, and lively applause across P01-P05 without stiff mannequin sliding or linear pose pops.",
+                  "deduction_focus": "Score only Artisan pulling, crouching and lever work. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Artisan pulling, crouching and lever work are visibly fulfilled at the specified granularity.",
+                    "3": "The required Artisan pulling, crouching and lever work is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read the retargeted automaton and gears by jointed solid geometry and object colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -24316,6 +25306,15 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_flare_momentum_and_artisan_kinematics_vlm": {
           "title": "全场景六角色生物力学自然度：A01 连续 8 圈托马斯全旋离心动量与手腕肩部承重转换、倒立定格缓冲落脚保持鞠躬，以及 P01–P05 旋拧扳手、蹬地急拽推车、屈膝深蹲拾壶与登阶拉杆发力（0–4 五档锚定）",
           "criteria": "4分要求A01大V字旋腿充满离心角动量且支撑掌压实无滑移无悬停、倒立定格与屈膝落脚保持鞠躬自然流畅，P01–P05双手旋扳手、后仰猛拽推车、折髋屈膝深蹲拾壶及登阶拉杆鼓掌鲜活自然零棋子滑移。"
+        },
+        "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part1": {
+          "title": "Flare cycles and wrist-to-shoulder load transfer"
+        },
+        "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part2": {
+          "title": "Handstand freeze, landing and bow"
+        },
+        "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part3": {
+          "title": "Artisan pulling, crouching and lever work"
         }
       },
       "generation_results": [
@@ -25672,11 +26671,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.085,
                   "eps_max": 0.45
                 },
-                "max_points": 6.0
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm",
-                "title": "Aerodynamic & biomechanical motion naturalness across all 3 gliders (control-flap lead, coordinated inward bank, dive/climb energy coupling, wake roll recovery, nose-high flare & friction-damped belly-skid rollout) and articulated walking/waving marshals P01 & P02 (0-4 anchored)",
+                "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part1",
+                "title": "Control deflection, bank and turn",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -25687,27 +26686,114 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
-                  "pass_criteria": "Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
-                  "deduction_focus": "Audit D6 flight dynamics and character biomechanical naturalness ONLY: deduct strictly if gliders slide laterally around turns without banking, fly at constant robotic speed through dives and climbs, lack visible control-flap movement, or stop dead on linear keyframes upon touching the landing deck without flare or friction rollout; or if P01/P02 translate across cliffside_landing_deck like rigid statues with frozen knees/arms or severe foot skating.",
+                  "question": "Assess only Control deflection, bank and turn. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+                  "pass_criteria": "For Control deflection, bank and turn, meet the applicable requirements in this task description: Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+                  "deduction_focus": "Score only Control deflection, bank and turn. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Fluid aerodynamic flight physics & grounded marshal kinematics (1.00): Control-flap input leads crisp coordinated banks and wake recoveries, energy-consistent dive/climb speeds, graceful nose-high flare into damped belly-skid rollout on orange & cyan, steady turbine/tab mechanics, and lively alternating stride + flag-waving/cart-pushing biomechanics on P01 & P02.",
-                    "3": "Natural aerodynamics and marshal motion with 1-2 minor interpolation stiffnesses (0.75): Coordinated banking, control flaps, landing flare/rollout, and walking/waving marshals read naturally, with slight keyframe linearity on 1 flap beat or marshal step.",
-                    "2": "Noticeably mechanical flight or stiff crew motion (0.50): Gliders bank generically with minimal flap lead or abrupt landing deceleration, or marshals walk with stiff robotic limb cycles.",
-                    "1": "Severe kinematic artifacts (0.25): Unbanked sideways crabbing around canyon turns, instant zero-rollout deck stops, or sliding statue marshals.",
-                    "0": "Broken motion (0.00): Jittering, teleporting, or static actors throughout."
+                    "4": "All applicable requirements for Control deflection, bank and turn are visibly fulfilled at the specified granularity.",
+                    "3": "The required Control deflection, bank and turn is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   },
                   "reference_images": [
                     "inputs/granularity_reference.png"
                   ]
                 },
-                "max_points": 6.0
+                "max_points": 3.142857142857143
+              },
+              {
+                "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part2",
+                "title": "Dive, climb and wake recovery",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Dive, climb and wake recovery. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+                  "pass_criteria": "For Dive, climb and wake recovery, meet the applicable requirements in this task description: Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+                  "deduction_focus": "Score only Dive, climb and wake recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Dive, climb and wake recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Dive, climb and wake recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 3.142857142857143
+              },
+              {
+                "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part3",
+                "title": "Landing flare and skid deceleration",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Landing flare and skid deceleration. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+                  "pass_criteria": "For Landing flare and skid deceleration, meet the applicable requirements in this task description: Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+                  "deduction_focus": "Score only Landing flare and skid deceleration. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Landing flare and skid deceleration are visibly fulfilled at the specified granularity.",
+                    "3": "The required Landing flare and skid deceleration is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 3.142857142857143
+              },
+              {
+                "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part4",
+                "title": "Tab stops, turbines and marshal gestures",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Tab stops, turbines and marshal gestures. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+                  "pass_criteria": "For Tab stops, turbines and marshal gestures, meet the applicable requirements in this task description: Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+                  "deduction_focus": "Score only Tab stops, turbines and marshal gestures. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Tab stops, turbines and marshal gestures are visibly fulfilled at the specified granularity.",
+                    "3": "The required Tab stops, turbines and marshal gestures is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 1.5714285714285714
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read craft, gates, canyon and marshals by separate volumetric parts and flat part colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -25797,6 +26883,18 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm": {
           "title": "全场景气动飞行动力学与地勤生物力学自然度：三机控制舵面先导偏转、坡度与弯率耦合、俯冲加速与爬升耗能、尾流横滚修正、抬头拉平与阻尼腹橇滑跑减速，以及 P01/P02 交替迈步挥旗与推车姿态（0–4 五档锚定）",
           "criteria": "4分要求三机后缘舵面偏转先于横滚俯仰、压坡与弯道曲率协调、俯冲加速而爬升减速、violet尾流修正灵动、冠亚军抬头拉平与摩擦减速滑跑平顺自然（零瞬停），门环翻板与风机运动干净稳定，P01/P02迈步挥旗推车自然无滑步。"
+        },
+        "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part1": {
+          "title": "Control deflection, bank and turn"
+        },
+        "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part2": {
+          "title": "Dive, climb and wake recovery"
+        },
+        "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part3": {
+          "title": "Landing flare and skid deceleration"
+        },
+        "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part4": {
+          "title": "Tab stops, turbines and marshal gestures"
         }
       },
       "generation_results": [
@@ -27014,11 +28112,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.38
                 },
-                "max_points": 6.0
+                "max_points": 2.0
               },
               {
-                "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm",
-                "title": "Full-body biomechanical naturalness across coupled spinning kicks, inverted cartwheels, cushioned hip-to-shoulder floor roll, dual pull-up weight transfer, instrument playing, and rear-walkway crate gait (0-4 anchored)",
+                "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part1",
+                "title": "Hand-supported kicks and inverted cartwheels",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -27029,27 +28127,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 8 articulated block-figure characters: (1) smooth momentum transfer, torso counter-rotation, hip/knee flexion, and loaded palm/foot pivots during P01, P02, and P03's spinning kicks, four-point crouches, inverted cartwheels, and low rasteira sweep; (2) P02's cushioned curved hip-to-shoulder floor slide-roll deceleration and realistic upward weight transfer when pulled up by P03 and P06 (rather than tipping like a rigid board or popping linearly upright); and (3) continuous rhythmic ginga swaying, clapping, instrument striking (P04 bow strikes, P05 tambourine playing + nimble backward leap), and natural alternating footsteps on P06's ~1.4-1.5 m/s clockwise ring rotation and P08's crate-carrying walkway stride.",
-                  "pass_criteria": "Fluid acrobatic weight transfer on hand-planted kicks and inverted cartwheels; organic curved deceleration during P02's floor roll and knee-flexed dual pull-up recovery; lively continuous ginga/clapping/instrument motion across P04-P07 and planted alternating walking stride on P06 and P08 without stiff mannequin sliding or linear pose pops.",
-                  "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframe interpolation lacking anticipation or follow-through; rigid plank-like tipping instead of articulated hip/shoulder rolling when P02 falls; ice-skating foot slip during P06's walk, P08's walkway traversal, or *ginga* steps; or stiff T-pose/frozen background characters.",
+                  "question": "Assess only Hand-supported kicks and inverted cartwheels. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 8 articulated block-figure characters: (1) smooth momentum transfer, torso counter-rotation, hip/knee flexion, and loaded palm/foot pivots during P01, P02, and P03's spinning kicks, four-point crouches, inverted cartwheels, and low rasteira sweep; (2) P02's cushioned curved hip-to-shoulder floor slide-roll deceleration and realistic upward weight transfer when pulled up by P03 and P06 (rather than tipping like a rigid board or popping linearly upright); and (3) continuous rhythmic ginga swaying, clapping, instrument striking (P04 bow strikes, P05 tambourine playing + nimble backward leap), and natural alternating footsteps on P06's ~1.4-1.5 m/s clockwise ring rotation and P08's crate-carrying walkway stride.",
+                  "pass_criteria": "For Hand-supported kicks and inverted cartwheels, meet the applicable requirements in this task description: Fluid acrobatic weight transfer on hand-planted kicks and inverted cartwheels; organic curved deceleration during P02's floor roll and knee-flexed dual pull-up recovery; lively continuous ginga/clapping/instrument motion across P04-P07 and planted alternating walking stride on P06 and P08 without stiff mannequin sliding or linear pose pops.",
+                  "deduction_focus": "Score only Hand-supported kicks and inverted cartwheels. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Lifelike acrobatic & ensemble kinematics (1.00): Explosive yet weighted kicks and inverted cartwheels, organic cushioned floor roll and dual pull-up weight transfer, lively continuous ginga/instrument articulation across all ring members, and natural alternating footsteps on P06 and P08 with zero robotic stiffness.",
-                    "3": "Natural overall motion with 1-2 minor interpolation stiffnesses (0.75): Acrobatic inversions, floor roll, pull-up, and background crowd motion all read convincingly, with slight uniform easing on peripheral clapping or walkway arm swing.",
-                    "2": "Noticeably programmatic / stiff keyframing (0.50): Macro poses occur, but acrobatic transitions, P02's fall/roll, or crowd walks look mechanical, linear, or stiff-torsoed with partial foot sliding.",
-                    "1": "Severely robotic or broken kinematics (0.25): Characters slide like rigid mannequins, P02 tips over like an unarticulated plank, joints twist unnaturally, or outer crowd freezes.",
-                    "0": "Absent or broken animation (0.00): Static characters or corrupted rig deformations."
+                    "4": "All applicable requirements for Hand-supported kicks and inverted cartwheels are visibly fulfilled at the specified granularity.",
+                    "3": "The required Hand-supported kicks and inverted cartwheels is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   },
                   "reference_images": [
                     "inputs/granularity_reference.png"
                   ]
                 },
-                "max_points": 6.0
+                "max_points": 4.0
+              },
+              {
+                "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part2",
+                "title": "Floor roll and assisted recovery",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Floor roll and assisted recovery. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 8 articulated block-figure characters: (1) smooth momentum transfer, torso counter-rotation, hip/knee flexion, and loaded palm/foot pivots during P01, P02, and P03's spinning kicks, four-point crouches, inverted cartwheels, and low rasteira sweep; (2) P02's cushioned curved hip-to-shoulder floor slide-roll deceleration and realistic upward weight transfer when pulled up by P03 and P06 (rather than tipping like a rigid board or popping linearly upright); and (3) continuous rhythmic ginga swaying, clapping, instrument striking (P04 bow strikes, P05 tambourine playing + nimble backward leap), and natural alternating footsteps on P06's ~1.4-1.5 m/s clockwise ring rotation and P08's crate-carrying walkway stride.",
+                  "pass_criteria": "For Floor roll and assisted recovery, meet the applicable requirements in this task description: Fluid acrobatic weight transfer on hand-planted kicks and inverted cartwheels; organic curved deceleration during P02's floor roll and knee-flexed dual pull-up recovery; lively continuous ginga/clapping/instrument motion across P04-P07 and planted alternating walking stride on P06 and P08 without stiff mannequin sliding or linear pose pops.",
+                  "deduction_focus": "Score only Floor roll and assisted recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Floor roll and assisted recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Floor roll and assisted recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 4.0
+              },
+              {
+                "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part3",
+                "title": "Ginga, instrument playing and ensemble timing",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Ginga, instrument playing and ensemble timing. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 8 articulated block-figure characters: (1) smooth momentum transfer, torso counter-rotation, hip/knee flexion, and loaded palm/foot pivots during P01, P02, and P03's spinning kicks, four-point crouches, inverted cartwheels, and low rasteira sweep; (2) P02's cushioned curved hip-to-shoulder floor slide-roll deceleration and realistic upward weight transfer when pulled up by P03 and P06 (rather than tipping like a rigid board or popping linearly upright); and (3) continuous rhythmic ginga swaying, clapping, instrument striking (P04 bow strikes, P05 tambourine playing + nimble backward leap), and natural alternating footsteps on P06's ~1.4-1.5 m/s clockwise ring rotation and P08's crate-carrying walkway stride.",
+                  "pass_criteria": "For Ginga, instrument playing and ensemble timing, meet the applicable requirements in this task description: Fluid acrobatic weight transfer on hand-planted kicks and inverted cartwheels; organic curved deceleration during P02's floor roll and knee-flexed dual pull-up recovery; lively continuous ginga/clapping/instrument motion across P04-P07 and planted alternating walking stride on P06 and P08 without stiff mannequin sliding or linear pose pops.",
+                  "deduction_focus": "Score only Ginga, instrument playing and ensemble timing. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Ginga, instrument playing and ensemble timing are visibly fulfilled at the specified granularity.",
+                    "3": "The required Ginga, instrument playing and ensemble timing is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 2.0
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use clay figures with segmented limbs for the roda and solid instrument silhouettes.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -27130,6 +28286,15 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm": {
           "title": "全场景八人生物力学自然度：旋踢/倒立侧手翻重心转换、P02 侧臀肩背圆润翻滚减速、双人拉扶发力、乐器敲奏律动与扛箱步行步态（0–4 五档锚定）",
           "criteria": "4分要求手脚撑地旋转与倒立充满惯性与关节协调、P02 摔倒呈圆弧缓冲滑滚而非直板拍地、拉扶具备屈膝重心上移，且外圈拍手奏乐、P06 顺时针轮转步伐与 P08 扛箱迈步鲜活自然零滑步。"
+        },
+        "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part1": {
+          "title": "Hand-supported kicks and inverted cartwheels"
+        },
+        "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part2": {
+          "title": "Floor roll and assisted recovery"
+        },
+        "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part3": {
+          "title": "Ginga, instrument playing and ensemble timing"
         }
       },
       "generation_results": [
@@ -28427,7 +29592,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
                 "id": "CP_D6_p04_spotter_active_walk_foot_skating_code",
@@ -28452,11 +29617,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm",
-                "title": "Full-body & bicycle biomechanical naturalness across all 5 actors and 3 BMX bikes: distance-proportional wheel spin & airborne wheel inertia, synchronized crank-leg pedaling, deep knee/hip/elbow pre-load and landing absorption, S-curve lean, and slip-free walking gaits on P03, P04, and bike-pushing P05 (0-4 anchored)",
+                "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part1",
+                "title": "Wheel spin, fork steering and crank-leg coupling",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -28467,27 +29632,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
-                  "pass_criteria": "All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
-                  "deduction_focus": "Audit D6 biomechanical and bicycle kinematics ONLY: deduct strictly if BMX wheels fail to spin or spin backwards/erratically relative to ground travel; if riders sit/stand frozen like rigid statues on the bike without knee/elbow pump, crank-leg coupling, or landing shock absorption; if bikes snap upright or pause unnaturally at landing; or if P03, P04, or P05 glide with stiff knees or ice-skating feet.",
+                  "question": "Assess only Wheel spin, fork steering and crank-leg coupling. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
+                  "pass_criteria": "For Wheel spin, fork steering and crank-leg coupling, meet the applicable requirements in this task description: All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
+                  "deduction_focus": "Score only Wheel spin, fork steering and crank-leg coupling. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Lifelike BMX & 5-person ensemble kinematics (1.00): Crisp distance-matched wheel spin and crank-leg pedaling, athletic takeoff pump and rear-to-front landing shock absorption on P01 & P02, natural banking through S-curves, and fluid grounded walking/prop articulation across P03, P04, and P05.",
-                    "3": "Natural kinematics with 1-2 minor interpolation stiffnesses (0.75): Wheel spin, crank coupling, jump compression/absorption, and deck walks read convincingly, with slight uniform easing on peripheral arm swing or steering micro-input.",
-                    "2": "Noticeably stiff / programmatic animation (0.50): Riders show limited knee/elbow flex during takeoff/landing, crank-pedal-leg coupling is approximate, or deck walkers exhibit mechanical gait.",
-                    "1": "Severely robotic or broken mechanics (0.25): Non-spinning sliding bike wheels, welded statue riders without joint flexion, or severe limb-frame twisting/skating.",
-                    "0": "Broken animation (0.00): Static rigs or corrupted deformations."
+                    "4": "All applicable requirements for Wheel spin, fork steering and crank-leg coupling are visibly fulfilled at the specified granularity.",
+                    "3": "The required Wheel spin, fork steering and crank-leg coupling is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   },
                   "reference_images": [
                     "inputs/granularity_reference.png"
                   ]
                 },
                 "max_points": 4.0
+              },
+              {
+                "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part2",
+                "title": "Launch compression and touchdown absorption",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Launch compression and touchdown absorption. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
+                  "pass_criteria": "For Launch compression and touchdown absorption, meet the applicable requirements in this task description: All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
+                  "deduction_focus": "Score only Launch compression and touchdown absorption. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Launch compression and touchdown absorption are visibly fulfilled at the specified granularity.",
+                    "3": "The required Launch compression and touchdown absorption is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 4.0
+              },
+              {
+                "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part3",
+                "title": "Cornering lean and crew prop handling",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Cornering lean and crew prop handling. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
+                  "pass_criteria": "For Cornering lean and crew prop handling, meet the applicable requirements in this task description: All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
+                  "deduction_focus": "Score only Cornering lean and crew prop handling. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Cornering lean and crew prop handling are visibly fulfilled at the specified granularity.",
+                    "3": "The required Cornering lean and crew prop handling is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 2.0
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Read BMX riders, bicycle frames and course through neutral-clay geometry.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -28581,6 +29804,15 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm": {
           "title": "全场景五人三车生物力学与单车机械运动自然度：三车按里程自转与腾空惯性转轮、曲柄腿部同步踩踏、起跳压伸与后轮先着地屈膝缓冲、S 弯倾身转向及 P03/P04/P05 交替迈步推车姿态（0–4 五档锚定）",
           "criteria": "4分要求3辆BMX车轮按行进距离精确自转且腾空延续惯性旋转、前叉随弯道转向、曲柄与双腿踩踏同步零穿模；P01/P02起跳蓄力与后轮先着地屈膝屈肘缓冲富有弹性重量感；P03持机跟拍、P04挥臂转步行与P05推车入架步态自然零滑步。"
+        },
+        "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part1": {
+          "title": "Wheel spin, fork steering and crank-leg coupling"
+        },
+        "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part2": {
+          "title": "Launch compression and touchdown absorption"
+        },
+        "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm_part3": {
+          "title": "Cornering lean and crew prop handling"
         }
       },
       "generation_results": [
@@ -29866,7 +31098,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.075,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
                 "id": "CP_D6_flagger_shot3_planted_foot_skating_code",
@@ -29891,11 +31123,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.075,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm",
-                "title": "Vehicle rolling/steering/pitch dynamics (slip-free wheel spin, driven S-curve yaw & front-wheel steering unwind, differentiable velocity ramps) and natural articulated biomechanics across P01-P03 (0-4 anchored)",
+                "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part1",
+                "title": "Wheel travel and steered lane change",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -29905,24 +31137,74 @@ window.SCENECOMPASS_BUNDLE = {
                     480
                   ],
                   "num_frames": 10,
-                  "question": "Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
-                  "pass_criteria": "Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
-                  "deduction_focus": "Audit D6 motion dynamics and biomechanical naturalness ONLY: deduct for frozen or backward-spinning vehicle wheels; lateral crab-sliding during V02's lane change or V01's intra-lane shift without corresponding steering/yaw arc; abrupt linear piecewise velocity kinks or exaggerated cartoon chassis pitching; robotic stiff-legged worker translation, foot skating on the turnout apron, or rigid unbent-knee bending during crate set-down.",
+                  "question": "Assess only Wheel travel and steered lane change. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
+                  "pass_criteria": "For Wheel travel and steered lane change, meet the applicable requirements in this task description: Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
+                  "deduction_focus": "Score only Wheel travel and steered lane change. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade vehicle & crew kinematics (1.00): Pure proportional wheel rolling, smooth differentiable braking/acceleration ramps with restrained pitch transfer, driven front-steered S-curve yaw alignment, and natural weight-bearing gait, paddle-waving, and knee-flexed two-person crate carry across P01-P03.",
-                    "3": "Good kinematics with 1-2 minor interpolation stiffnesses (0.75): Wheel rolling, driven steering yaw, smooth speed transitions, and articulated worker steps/crouches all read naturally, with slight uniform keyframe pacing on one worker arm or transition.",
-                    "2": "Noticeably mechanical or simplified motion (0.50): Visible piecewise-linear speed changes, minimal body yaw/front-wheel steer during lane change, or stiff mannequin-like worker walking/lifting with limited hip/knee weight transfer.",
-                    "1": "Severe motion artifacts (0.25): Frozen non-rotating wheels, pure sideways crab-sliding across lanes, or gliding T-pose/stiff-legged workers.",
-                    "0": "Broken or static animation (0.00): Vehicles or workers fail to animate coherently."
+                    "4": "All applicable requirements for Wheel travel and steered lane change are visibly fulfilled at the specified granularity.",
+                    "3": "The required Wheel travel and steered lane change is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 4.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part2",
+                "title": "Braking, acceleration and suspension settling",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "num_frames": 10,
+                  "question": "Assess only Braking, acceleration and suspension settling. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
+                  "pass_criteria": "For Braking, acceleration and suspension settling, meet the applicable requirements in this task description: Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
+                  "deduction_focus": "Score only Braking, acceleration and suspension settling. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Braking, acceleration and suspension settling are visibly fulfilled at the specified granularity.",
+                    "3": "The required Braking, acceleration and suspension settling is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part3",
+                "title": "Flagging and coordinated crate handling",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "num_frames": 10,
+                  "question": "Assess only Flagging and coordinated crate handling. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
+                  "pass_criteria": "For Flagging and coordinated crate handling, meet the applicable requirements in this task description: Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
+                  "deduction_focus": "Score only Flagging and coordinated crate handling. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Flagging and coordinated crate handling are visibly fulfilled at the specified granularity.",
+                    "3": "The required Flagging and coordinated crate handling is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Coarse Blockout Proxy · Object-Level Solid Color. Match baseline coarse vehicles. Workers use two-part limbs, joint pivots, box hands and feet.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -30010,6 +31292,15 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm": {
           "title": "车辆滚动/转向/悬架动力学（车轮纯滚动、前轮转向引领 S 形偏航变道与回正、连续可微平滑加减速俯仰）与三名养护工人自然关节生物力学（0–4 五档锚定）",
           "criteria": "4分要求全部运动车轮按行驶距离纯滚动无锁死无倒转、加减速曲线平滑且俯仰克制、变道具备真实前轮转向与车身偏航弧线（零无偏航螃蟹横移），且 P01–P03 迈步交替、挥牌及负重折髋屈膝抬放设备箱自然鲜活零滑步。"
+        },
+        "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part1": {
+          "title": "Wheel travel and steered lane change"
+        },
+        "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part2": {
+          "title": "Braking, acceleration and suspension settling"
+        },
+        "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part3": {
+          "title": "Flagging and coordinated crate handling"
         }
       },
       "generation_results": [
@@ -31255,11 +32546,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.07,
                   "eps_max": 0.35
                 },
-                "max_points": 6.0
+                "max_points": 2.0
               },
               {
-                "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm",
-                "title": "Full-body biomechanical naturalness across P01/P02 deep lunges, elbow/shoulder compression on floor & mid-grid palm contacts, fluid 360-deg duck-spin, ~25-deg counterbalance tension, and P03-P07 ensemble motion (0-4 anchored)",
+                "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part1",
+                "title": "Partner load transfer and counterbalance",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -31270,24 +32561,76 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
-                  "pass_criteria": "Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
-                  "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframe interpolation lacking anticipation, compression, or follow-through; rigid chess-piece gliding without alternating footsteps on P01, P02, P03, P05, or P06; stiff upright rotation instead of a lowered 360-deg duck-spin on P02; zero elbow/shoulder yield during palm contacts; pose snaps at shot cuts; or stiff unarticulated torso/arm motion on P04 or P07.",
+                  "question": "Assess only Partner load transfer and counterbalance. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
+                  "pass_criteria": "For Partner load transfer and counterbalance, meet the applicable requirements in this task description: Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
+                  "deduction_focus": "Score only Partner load transfer and counterbalance. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade contemporary dance & ensemble kinematics (1.00): Weighted deep lunges, authentic elbow/shoulder load yield on floor and mid-grid palm contacts, fluid low 360-deg duck-spin under high arm arc, locked pivots, taut ~25-deg counterbalance tension, and natural articulated motion across all 7 participants.",
-                    "3": "Natural overall biomechanics with 1-2 minor easing stiffnesses (0.75): Duet weight transfers, palm compressions, duck-spin, pivots, counterbalance lean, and P03-P07 actions read convincingly, with slight uniform interpolation on 1 peripheral motion.",
-                    "2": "Noticeably stiff / programmatic keyframing (0.50): Macro choreography occurs, but lunges, duck-spin, or counterbalance lean look mechanically linear with limited joint yield or minor foot sliding on stagehands.",
-                    "1": "Severely robotic or broken kinematics (0.25): Characters glide like rigid chess pieces without alternating steps, spin stiffly without pelvis lowering, or suffer unnatural limb twists.",
-                    "0": "Static or corrupted animation (0.00): Figures remain mostly frozen or rig hierarchies break apart."
+                    "4": "All applicable requirements for Partner load transfer and counterbalance are visibly fulfilled at the specified granularity.",
+                    "3": "The required Partner load transfer and counterbalance is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 6.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part2",
+                "title": "Low duck-spin and pivot momentum",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Low duck-spin and pivot momentum. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
+                  "pass_criteria": "For Low duck-spin and pivot momentum, meet the applicable requirements in this task description: Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
+                  "deduction_focus": "Score only Low duck-spin and pivot momentum. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Low duck-spin and pivot momentum are visibly fulfilled at the specified granularity.",
+                    "3": "The required Low duck-spin and pivot momentum is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part3",
+                "title": "Ensemble gait, bow and balance",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Ensemble gait, bow and balance. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
+                  "pass_criteria": "For Ensemble gait, bow and balance, meet the applicable requirements in this task description: Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
+                  "deduction_focus": "Score only Ensemble gait, bow and balance. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Ensemble gait, bow and balance are visibly fulfilled at the specified granularity.",
+                    "3": "The required Ensemble gait, bow and balance is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Match the gallery baseline cast proportions and object-level flat colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -31376,6 +32719,15 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm": {
           "title": "全员七角色生物力学自然度：P01/P02 深弓步重心沉降、撑地与中段对推肘肩弹性承重、低位 360° 下潜旋身角动量、锁地转身与 ~25° 张力对抗，以及 P03–P07 踱步拍板、运弓律动、推镜步态与扫腿提身（0–4 五档锚定）",
           "criteria": "4分要求双舞者具备扎实的重心起伏、肘肩承重压缩反馈、流畅的低姿360°旋身动量、无拖曳转身及可信的~25°拉手张力对抗，P03–P07交替迈步、手腕运弓与平衡提身鲜活自然零棋子滑移。"
+        },
+        "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part1": {
+          "title": "Partner load transfer and counterbalance"
+        },
+        "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part2": {
+          "title": "Low duck-spin and pivot momentum"
+        },
+        "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part3": {
+          "title": "Ensemble gait, bow and balance"
         }
       },
       "generation_results": [
@@ -32799,7 +34151,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.075,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
                 "id": "CP_D6_carpenters_laydown_active_walk_foot_skating_code",
@@ -32825,11 +34177,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.085,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm",
-                "title": "Full-body biomechanical naturalness across R01 weighted bag carry, high-knee plank step-over, planted coiled triple-extension heave & follow-through, P01 latch-lock & braced lean, P02/P03 dual plank lift, P04 wheelbarrow stride, and P05 cyclic rung climb (0-4 anchored)",
+                "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part1",
+                "title": "Robot plank step-over and single-foot balance",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -32840,24 +34192,76 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
-                  "pass_criteria": "Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
-                  "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframing lacking coil anticipation or throw follow-through on R01; foot sliding on R01 during the plank step-over or two-hand heave; stiff chess-piece gliding without alternating leg strides on P02, P03, or P04; elevator-like floating without cyclic hand/foot rung stepping on P05; or abrupt pose pops across shot cuts.",
+                  "question": "Assess only Robot plank step-over and single-foot balance. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
+                  "pass_criteria": "For Robot plank step-over and single-foot balance, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+                  "deduction_focus": "Score only Robot plank step-over and single-foot balance. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade humanoid robot & construction crew biomechanics (1.00): Weighted bag inertia, balanced high-knee plank clearance, powerful coiled heave with locked feet and full follow-through on R01, plus natural articulated stooping, lifting, barrow-pushing stride, latch locking, and rung-by-rung ladder climbing across P01-P05.",
-                    "3": "Natural overall biomechanics with 1-2 minor easing stiffnesses (0.75): R01's step-over, coiled heave, follow-through, and P01-P05's walking, pushing, lifting, and climbing read convincingly, with slight uniform interpolation on 1 peripheral worker transition.",
-                    "2": "Noticeably stiff / programmatic keyframing (0.50): Macro actions occur, but R01's heave lacks deep lower-body coil/follow-through, or background workers exhibit partial foot sliding or stiff torso posture.",
-                    "1": "Severely robotic or broken kinematics (0.25): Characters glide like rigid chess pieces without alternating footsteps, P05 rises without climbing rungs, or limbs twist unnaturally.",
-                    "0": "Static or corrupted animation (0.00): Figures remain mostly frozen or rig hierarchies break apart."
+                    "4": "All applicable requirements for Robot plank step-over and single-foot balance are visibly fulfilled at the specified granularity.",
+                    "3": "The required Robot plank step-over and single-foot balance is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 4.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part2",
+                "title": "Overhead heave and extension",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Overhead heave and extension. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
+                  "pass_criteria": "For Overhead heave and extension, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+                  "deduction_focus": "Score only Overhead heave and extension. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Overhead heave and extension are visibly fulfilled at the specified granularity.",
+                    "3": "The required Overhead heave and extension is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part3",
+                "title": "Crew lifting, wheelbarrow and ladder coordination",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    480
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Crew lifting, wheelbarrow and ladder coordination. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
+                  "pass_criteria": "For Crew lifting, wheelbarrow and ladder coordination, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+                  "deduction_focus": "Score only Crew lifting, wheelbarrow and ladder coordination. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Crew lifting, wheelbarrow and ladder coordination are visibly fulfilled at the specified granularity.",
+                    "3": "The required Crew lifting, wheelbarrow and ladder coordination is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Preserve baseline scaffold and worker hierarchy, separate joints and flat part colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -32964,6 +34368,15 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm": {
           "title": "全员六角色生物力学自然度：R01 携包惯性、单腿支撑高抬膝跨板、锁足深蹲蓄力过顶抛投与随挥恢复，以及 P01–P05 推锁扶栏、双人弯腰抬板码架、前倾推车步态与循环手脚爬梯（0–4 五档锚定）",
           "criteria": "4分要求R01跨板重心平衡自然、起抛前有扎实的屈膝沉髋下摆蓄力且双足锁死零滑移、脱手后有完整双臂随挥与重心恢复，P01–P05交替迈步、弯腰抬放、前倾推车及逐级手脚攀爬协调自然零棋子滑移。"
+        },
+        "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part1": {
+          "title": "Robot plank step-over and single-foot balance"
+        },
+        "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part2": {
+          "title": "Overhead heave and extension"
+        },
+        "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part3": {
+          "title": "Crew lifting, wheelbarrow and ladder coordination"
         }
       },
       "generation_results": [
@@ -33620,24 +35033,44 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 7.333333333333333
               },
               {
-                "id": "CP_D1_hollow_cavities_and_passthrough_topology_vlm",
-                "title": "3D architectural negative-space topology, backface-culled interior visibility & genuine hollow cavities: open pass-through window, recessed 5-wall stainless sink + hollow under-sink plumbing bay, 5-wall hollow cutlery drawer, open-mouth hollow ceramic tureen, and 4-tier open pantry rack (0-4 anchored)",
+                "id": "CP_D1_hollow_cavities_and_passthrough_topology_vlm_part1",
+                "title": "room shell, zones and pass-through",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
                   "scoring_mode": "anchored_0_4",
-                  "question": "Inspect the candidate 3D multi-view inspection renders (diagnostic cameras cam_01..cam_06 and exterior oblique quadrant views quad_NE/NW/SE/SW) on 0-4 strictly for 3D structural completeness, single-sided backface-culled shell visibility, and genuine hollow negative-space topology: (1) do the exterior quadrant views see cleanly into the studio interior (single-sided inward-facing walls/ceiling with backface culling rather than an opaque outer roof/wall box blocking the quadrant views), while pass_through_counter_frame features a genuinely open serving window portal and south_plating_island preserves open under-island leg/shelf clearance? (2) is stainless_sink_basin recessed into a real rectangular countertop cutout (never capped over by a flat counter plane) above a hollow under-sink plumbing cavity visible behind clear-glass under_sink_hinged_door? (3) is hollow_cutlery_drawer a true 5-wall hollow open drawer box containing decoupled chef_cleaver and whisk_tool? (4) is ceramic_soup_tureen an open-mouth hollow bowl with real wall thickness sitting inside the 4-wall recessed gallery rim of service_rail_cart with serving_ladle nested inside its cavity and tureen_lid beside it? (5) is east_pantry_rack a 4-tier open-frame shelving unit holding decoupled stacked_stockpots?",
-                  "pass_criteria": "Complete 5-zone teaching kitchen geometry with backface-culled single-sided outer walls/ceiling allowing unobstructed quadrant inspection, open central pass-through serving window, open under-island frame, genuinely recessed 5-wall sink cutout + hollow under-sink P-trap cavity, genuinely hollow 5-wall pull-out cutlery drawer with loose utensils, open-mouth hollow ceramic soup tureen inside a 4-wall recessed cart tray with nested ladle, and 4-tier open east pantry rack.",
-                  "deduction_focus": "Audit ONLY 3D geometric completeness, single-sided backface-culled shell transparency from exterior quadrant views, structural proportions, and preservation of open hollow cavities and negative spaces. Deduct if opaque exterior roof/wall boxes block quad_NE/NW/SE/SW from seeing the room interior, or for capped/flat-sealed sink countertops, solid-block drawers or capped soup tureens lacking interior depth, solid-box islands or racks without open clearances, blocked pass-through windows, or missing cross-scale mechanisms/utensils.",
+                  "question": "Assess only room shell, zones and pass-through. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view inspection renders (diagnostic cameras cam_01..cam_06 and exterior oblique quadrant views quad_NE/NW/SE/SW) on 0-4 strictly for 3D structural completeness, single-sided backface-culled shell visibility, and genuine hollow negative-space topology: (1) do the exterior quadrant views see cleanly into the studio interior (single-sided inward-facing walls/ceiling with backface culling rather than an opaque outer roof/wall box blocking the quadrant views), while pass_through_counter_frame features a genuinely open serving window portal and south_plating_island preserves open under-island leg/shelf clearance? (2) is stainless_sink_basin recessed into a real rectangular countertop cutout (never capped over by a flat counter plane) above a hollow under-sink plumbing cavity visible behind clear-glass under_sink_hinged_door? (3) is hollow_cutlery_drawer a true 5-wall hollow open drawer box containing decoupled chef_cleaver and whisk_tool? (4) is ceramic_soup_tureen an open-mouth hollow bowl with real wall thickness sitting inside the 4-wall recessed gallery rim of service_rail_cart with serving_ladle nested inside its cavity and tureen_lid beside it? (5) is east_pantry_rack a 4-tier open-frame shelving unit holding decoupled stacked_stockpots?",
+                  "pass_criteria": "For room shell, zones and pass-through, meet the applicable requirements in this task description: Complete 5-zone teaching kitchen geometry with backface-culled single-sided outer walls/ceiling allowing unobstructed quadrant inspection, open central pass-through serving window, open under-island frame, genuinely recessed 5-wall sink cutout + hollow under-sink P-trap cavity, genuinely hollow 5-wall pull-out cutlery drawer with loose utensils, open-mouth hollow ceramic soup tureen inside a 4-wall recessed cart tray with nested ladle, and 4-tier open east pantry rack.",
+                  "deduction_focus": "Score only room shell, zones and pass-through. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade 3D structural & hollow-cavity topology (1.00): Backface-culled single-sided walls/ceiling reveal the entire studio cleanly in exterior quadrant views while rendering solid walls indoors, and every opening and hollow vessel/enclosure (pass-through window, open island base, recessed 5-wall sink cutout, hollow under-sink P-trap bay, 5-wall hollow cutlery drawer with cleaver and whisk, 4-wall recessed rail-cart tray, open-mouth hollow soup tureen with nested ladle, and 4-tier open pantry rack) is crisply modeled with authentic wall thicknesses and zero solid-cap shortcuts.",
-                    "3": "Strong 3D topology with minor detail simplifications (0.75): All 5 zones and all required hollow cavities (sink cutout, hollow drawer, hollow tureen, recessed cart rim, pass-through portal, open rack) are genuinely open and properly proportioned, with at most 1-2 minor geometric simplifications on small fittings (or minor outer-wall occlusion in 1 quadrant tile while interior diagnostic cameras clearly verify all geometry).",
-                    "2": "Partial / blocky geometry or lost hollow cavities (0.50): Macro 5-zone kitchen layout is recognizable, but exterior quadrant views are blocked by an unculled outer roof/wall box OR 1-2 required concave vessels/enclosures are capped flat (e.g., sink countertop lacks cutout opening, soup tureen or cutlery drawer is shallow/capped, or under-sink cavity is solid).",
-                    "1": "Severely incomplete or fused 3D geometry (0.25): Multiple zones, coupled mechanisms, or hollow enclosures are missing, merged into flat blocks, or structurally broken.",
-                    "0": "Absent or unrecognizable (0.00): Fails to build the multi-zone teaching kitchen and hollow interactive assemblies in 3D."
+                    "4": "All applicable requirements for room shell, zones and pass-through are visibly fulfilled at the specified granularity.",
+                    "3": "The required room shell, zones and pass-through is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 7.333333333333333
+                "max_points": 3.6666666666666665
+              },
+              {
+                "id": "CP_D1_hollow_cavities_and_passthrough_topology_vlm_part2",
+                "title": "island frame, recessed fittings and mechanisms",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "question": "Assess only island frame, recessed fittings and mechanisms. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view inspection renders (diagnostic cameras cam_01..cam_06 and exterior oblique quadrant views quad_NE/NW/SE/SW) on 0-4 strictly for 3D structural completeness, single-sided backface-culled shell visibility, and genuine hollow negative-space topology: (1) do the exterior quadrant views see cleanly into the studio interior (single-sided inward-facing walls/ceiling with backface culling rather than an opaque outer roof/wall box blocking the quadrant views), while pass_through_counter_frame features a genuinely open serving window portal and south_plating_island preserves open under-island leg/shelf clearance? (2) is stainless_sink_basin recessed into a real rectangular countertop cutout (never capped over by a flat counter plane) above a hollow under-sink plumbing cavity visible behind clear-glass under_sink_hinged_door? (3) is hollow_cutlery_drawer a true 5-wall hollow open drawer box containing decoupled chef_cleaver and whisk_tool? (4) is ceramic_soup_tureen an open-mouth hollow bowl with real wall thickness sitting inside the 4-wall recessed gallery rim of service_rail_cart with serving_ladle nested inside its cavity and tureen_lid beside it? (5) is east_pantry_rack a 4-tier open-frame shelving unit holding decoupled stacked_stockpots?",
+                  "pass_criteria": "For island frame, recessed fittings and mechanisms, meet the applicable requirements in this task description: Complete 5-zone teaching kitchen geometry with backface-culled single-sided outer walls/ceiling allowing unobstructed quadrant inspection, open central pass-through serving window, open under-island frame, genuinely recessed 5-wall sink cutout + hollow under-sink P-trap cavity, genuinely hollow 5-wall pull-out cutlery drawer with loose utensils, open-mouth hollow ceramic soup tureen inside a 4-wall recessed cart tray with nested ladle, and 4-tier open east pantry rack.",
+                  "deduction_focus": "Score only island frame, recessed fittings and mechanisms. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for island frame, recessed fittings and mechanisms are visibly fulfilled at the specified granularity.",
+                    "3": "The required island frame, recessed fittings and mechanisms is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.6666666666666665
               }
             ]
           },
@@ -34287,7 +35720,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin. Inspect teaching-kitchen zones, bolt and folding bridge geometry, named views and specified PBR finish.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -34383,6 +35816,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_overhead_hook_carriage_motor": {
           "title": "overhead_hook_carriage_motor 独立行程检查（阈值 0.32，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_hollow_cavities_and_passthrough_topology_vlm_part1": {
+          "title": "room shell, zones and pass-through"
+        },
+        "CP_D1_hollow_cavities_and_passthrough_topology_vlm_part2": {
+          "title": "island frame, recessed fittings and mechanisms"
         }
       },
       "generation_results": [
@@ -35020,24 +36459,44 @@ window.SCENECOMPASS_BUNDLE = {
                 "max_points": 7.333333333333333
               },
               {
-                "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm",
-                "title": "Two-level archive architectural topology & genuine open sightlines/cavities: >=2.10m standing headroom under glazed reading bridge over 2.40m-sunken delivery court & unloading niche, open stacks partition portal, open-leg reading table, 3-bay open shelving with hooked rung ladder, and 5-wall hollow flat-file top drawer beneath clear glass vitrine top (0-4 anchored)",
+                "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm_part1",
+                "title": "level changes, circulation and bridge clearances",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
                   "scoring_mode": "anchored_0_4",
-                  "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Inspect the renders on 0-4 strictly for 3D structural completeness, two-level architectural section fidelity, and hollow negative-space topology: (1) does a sunken delivery court and unloading niche sit 2.40m below the upper public floor, crossed by an enclosed single-span reading bridge with low sills, clear transparent reading_bridge_glazing, and full adult standing headroom (>=2.10m) beneath its center soffit, paired with a separate descending staff stair? (2) do reading_table (open under-table leg space) and the wide unglazed west partition portal into Map Stacks preserve true open sightlines? (3) are shelving_bays_abc three open-front high archival shelving bays beneath continuous ladder_guide_rail with open-rung rolling_stack_ladder, and does flat_file_cabinet feature a clear tempered-glass top vitrine panel exposing a genuinely hollow 5-wall flat_file_top_drawer housing decoupled survey_map_sheet?",
-                  "pass_criteria": "Complete 5-zone, two-level cartographic archive verified across cam_01..cam_06 and quad_NE/NW/SE/SW with sunken 2.40m delivery court & unloading niche, transparent glazed reading bridge with >=2.10m under-bridge headroom, descending staff stair, open stacks partition portal, open-leg reading table with hinged clear registration frame, 3 open shelving bays + open-rung rolling track ladder, and clear-glass-topped flat-file cabinet revealing a true 5-wall hollow top drawer containing survey_map_sheet.",
-                  "deduction_focus": "Audit ONLY 3D geometric completeness, two-level section proportions, transparent bridge/vitrine glazing sightlines, and preservation of hollow cavities and open clearances. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct ONLY if the sunken court/under-bridge lane is missing or lacks standing headroom, if reading_bridge_glazing is opaque or solid-walled blocking views from the bridge into the unloading niche, if the stacks portal is sealed, or if flat_file_top_drawer is a solid block / hidden beneath an opaque uninspectable cap.",
+                  "question": "Assess only level changes, circulation and bridge clearances. Apply the relevant details from the original task question: Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Inspect the renders on 0-4 strictly for 3D structural completeness, two-level architectural section fidelity, and hollow negative-space topology: (1) does a sunken delivery court and unloading niche sit 2.40m below the upper public floor, crossed by an enclosed single-span reading bridge with low sills, clear transparent reading_bridge_glazing, and full adult standing headroom (>=2.10m) beneath its center soffit, paired with a separate descending staff stair? (2) do reading_table (open under-table leg space) and the wide unglazed west partition portal into Map Stacks preserve true open sightlines? (3) are shelving_bays_abc three open-front high archival shelving bays beneath continuous ladder_guide_rail with open-rung rolling_stack_ladder, and does flat_file_cabinet feature a clear tempered-glass top vitrine panel exposing a genuinely hollow 5-wall flat_file_top_drawer housing decoupled survey_map_sheet?",
+                  "pass_criteria": "For level changes, circulation and bridge clearances, meet the applicable requirements in this task description: Complete 5-zone, two-level cartographic archive verified across cam_01..cam_06 and quad_NE/NW/SE/SW with sunken 2.40m delivery court & unloading niche, transparent glazed reading bridge with >=2.10m under-bridge headroom, descending staff stair, open stacks partition portal, open-leg reading table with hinged clear registration frame, 3 open shelving bays + open-rung rolling track ladder, and clear-glass-topped flat-file cabinet revealing a true 5-wall hollow top drawer containing survey_map_sheet.",
+                  "deduction_focus": "Score only level changes, circulation and bridge clearances. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Studio-grade two-level 3D architectural & hollow-cavity topology (1.00): Across cam_01..cam_06 (with quad_* evaluated jointly without penalizing exterior shell/partition occlusion), the 2.40m-sunken court, unloading niche, staff stair, >=2.10m-headroom transparent glazed bridge, open stacks portal, open-leg table, 3-bay shelving, hooked rolling ladder, and glass-topped 5-wall hollow flat-file top drawer with survey_map_sheet are crisply modeled with true thicknesses and zero solid-block shortcuts.",
-                    "3": "Strong two-level 3D topology with minor detail simplifications (0.75): All 5 zones, both levels, transparent bridge glazing, open stacks portal, open-rung ladder, and hollow 5-wall top drawer are genuinely open and properly proportioned across cam_01..cam_06, with at most 1-2 minor trim or hardware simplifications.",
-                    "2": "Partial / blocky geometry or lost section sightlines / hollow cavities (0.50): Macro archive layout is recognizable, but 1-2 critical multi-level/hollow features fail in cam_01..cam_06 (e.g., bridge lacks transparent glazing or standing under-clearance, unloading niche/stair section is flattened, or top drawer cavity is solid/opaque).",
-                    "1": "Severely incomplete or flattened 3D geometry (0.25): Fails to resolve the two-level court/bridge section or omits multiple zones, mechanisms, or hollow enclosures.",
-                    "0": "Absent or unrecognizable (0.00): Does not construct the two-level cartographic map archive and interactive assemblies in 3D."
+                    "4": "All applicable requirements for level changes, circulation and bridge clearances are visibly fulfilled at the specified granularity.",
+                    "3": "The required level changes, circulation and bridge clearances is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 7.333333333333333
+                "max_points": 3.6666666666666665
+              },
+              {
+                "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm_part2",
+                "title": "archive furniture, drawers and recesses",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "question": "Assess only archive furniture, drawers and recesses. Apply the relevant details from the original task question: Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Inspect the renders on 0-4 strictly for 3D structural completeness, two-level architectural section fidelity, and hollow negative-space topology: (1) does a sunken delivery court and unloading niche sit 2.40m below the upper public floor, crossed by an enclosed single-span reading bridge with low sills, clear transparent reading_bridge_glazing, and full adult standing headroom (>=2.10m) beneath its center soffit, paired with a separate descending staff stair? (2) do reading_table (open under-table leg space) and the wide unglazed west partition portal into Map Stacks preserve true open sightlines? (3) are shelving_bays_abc three open-front high archival shelving bays beneath continuous ladder_guide_rail with open-rung rolling_stack_ladder, and does flat_file_cabinet feature a clear tempered-glass top vitrine panel exposing a genuinely hollow 5-wall flat_file_top_drawer housing decoupled survey_map_sheet?",
+                  "pass_criteria": "For archive furniture, drawers and recesses, meet the applicable requirements in this task description: Complete 5-zone, two-level cartographic archive verified across cam_01..cam_06 and quad_NE/NW/SE/SW with sunken 2.40m delivery court & unloading niche, transparent glazed reading bridge with >=2.10m under-bridge headroom, descending staff stair, open stacks partition portal, open-leg reading table with hinged clear registration frame, 3 open shelving bays + open-rung rolling track ladder, and clear-glass-topped flat-file cabinet revealing a true 5-wall hollow top drawer containing survey_map_sheet.",
+                  "deduction_focus": "Score only archive furniture, drawers and recesses. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for archive furniture, drawers and recesses are visibly fulfilled at the specified granularity.",
+                    "3": "The required archive furniture, drawers and recesses is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.6666666666666665
               }
             ]
           },
@@ -35646,7 +37105,7 @@ window.SCENECOMPASS_BUNDLE = {
           }
         ],
         "visual_target": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin. Inspect the bridge, court clearances, archive circulation and visible glazing from the named cameras.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -35739,6 +37198,12 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D4_sweep_registration_frame_hinge_motor": {
           "title": "registration_frame_hinge_motor 独立行程检查（阈值 1.2，铰链用弧度，滑轨用米）"
+        },
+        "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm_part1": {
+          "title": "level changes, circulation and bridge clearances"
+        },
+        "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm_part2": {
+          "title": "archive furniture, drawers and recesses"
         }
       },
       "generation_results": [
@@ -37302,7 +38767,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.11,
                   "eps_max": 0.45
                 },
-                "max_points": 2.0
+                "max_points": 0.4
               },
               {
                 "id": "CP_D6_p06_wardrobe_push_foot_skating_code",
@@ -37327,7 +38792,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.1,
                   "eps_max": 0.4
                 },
-                "max_points": 2.0
+                "max_points": 0.4
               },
               {
                 "id": "CP_D6_p02_wing_to_stage_relay_foot_skating_code",
@@ -37352,7 +38817,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.1,
                   "eps_max": 0.42
                 },
-                "max_points": 2.0
+                "max_points": 0.4
               },
               {
                 "id": "CP_D6_p04_wagon_lead_push_foot_skating_code",
@@ -37377,7 +38842,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.1,
                   "eps_max": 0.42
                 },
-                "max_points": 2.0
+                "max_points": 0.4
               },
               {
                 "id": "CP_D6_p07_wagon_tail_push_foot_skating_code",
@@ -37402,11 +38867,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.1,
                   "eps_max": 0.42
                 },
-                "max_points": 2.0
+                "max_points": 0.4
               },
               {
-                "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm",
-                "title": "Biomechanical & mechanical motion quality: speed hierarchy (~2.0 m/s runner jog vs ~1.4 m/s wing clear-out vs ~0.75 m/s heavy wagon push), knee/hip flexion during >=0.30 m fly-bar crouch-duck, p03 backward-stepping rope haul, p05 step-by-step +0.40 m riser climb, and smooth mechanism easing (0-4 anchored)",
+                "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part1",
+                "title": "Crouch-duck, floor lock and riser ascent",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -37417,27 +38882,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
-                  "pass_criteria": "Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
-                  "deduction_focus": "Audit D6 biomechanical gait, articulated posture transitions, and mechanism motion curves ONLY: deduct strictly if characters glide/ice-skate across the floor with unbent stiff legs; if p02 translates downward rigidly without bending knees/hips during the fly-bar duck; if p05 pops/floats vertically onto the +0.40 m riser without stepping onto the intermediate tread; or if mechanisms (batten, arbor, wagon, curtains) snap instantaneously with un-eased linear stops.",
+                  "question": "Assess only Crouch-duck, floor lock and riser ascent. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
+                  "pass_criteria": "For Crouch-duck, floor lock and riser ascent, meet the applicable requirements in this task description: Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
+                  "deduction_focus": "Score only Crouch-duck, floor lock and riser ascent. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Natural articulated full-body biomechanics & damped theatrical mechanics (1.00): Distinct jog vs walk vs heavy-push gaits with planted feet, deep knee/hip-flexed crouch-duck by p02, active stepping rope haul by p03, grounded two-step +0.40 m riser climb & staff raise by p05, and smooth second-order easing on all three mechanisms.",
-                    "3": "Solid articulated motion & speed contrast with 1-2 minor stiffness artifacts (0.75): Grounded strides, clear crouch-duck and step-up articulation, and smooth mechanism easing with minor stiffness on secondary arm swings.",
-                    "2": "Noticeable motion stiffness or mild foot slip (0.50): Walk cycles or crouch-duck/riser-climb postures look mechanical/shallow, or wagon/curtains stop abruptly without deceleration easing.",
-                    "1": "Severe stiff-leg skating or rigid translation (0.25): Actors slide across the floor without leg articulation, or crouch/climb is faked via rigid vertical translation.",
-                    "0": "Broken kinematics (0.00): Frozen poses, chaotic limb explosions, or teleporting actors."
+                    "4": "All applicable requirements for Crouch-duck, floor lock and riser ascent are visibly fulfilled at the specified granularity.",
+                    "3": "The required Crouch-duck, floor lock and riser ascent is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   },
                   "reference_images": [
                     "inputs/granularity_reference.png"
                   ]
                 },
-                "max_points": 2.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part2",
+                "title": "Rope haul and ensemble speed contrast",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Rope haul and ensemble speed contrast. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
+                  "pass_criteria": "For Rope haul and ensemble speed contrast, meet the applicable requirements in this task description: Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
+                  "deduction_focus": "Score only Rope haul and ensemble speed contrast. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Rope haul and ensemble speed contrast are visibly fulfilled at the specified granularity.",
+                    "3": "The required Rope haul and ensemble speed contrast is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part3",
+                "title": "Rigging, wagon and curtain easing",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Rigging, wagon and curtain easing. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
+                  "pass_criteria": "For Rigging, wagon and curtain easing, meet the applicable requirements in this task description: Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
+                  "deduction_focus": "Score only Rigging, wagon and curtain easing. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Rigging, wagon and curtain easing are visibly fulfilled at the specified granularity.",
+                    "3": "The required Rigging, wagon and curtain easing is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  },
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ]
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read backstage characters through segmented limbs, block grasping hands and separate flat-color parts.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -37551,6 +39074,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm": {
           "title": "多工种速度层级对比（~2.0 m/s 急跑 vs ~1.4 m/s 清场 vs ~0.75 m/s 重车推行）、>=0.30m 屈膝髋低姿钻杆、p03 退步拉绳系销、p05 逐级 +0.40m 登阶及三机构平滑加减速自然度（0–4 五档锚定）"
+        },
+        "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part1": {
+          "title": "Crouch-duck, floor lock and riser ascent"
+        },
+        "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part2": {
+          "title": "Rope haul and ensemble speed contrast"
+        },
+        "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part3": {
+          "title": "Rigging, wagon and curtain easing"
         }
       },
       "generation_results": [
@@ -39193,7 +40725,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
                 "id": "CP_D6_mezzanine_crate_carriers_foot_skating_code",
@@ -39219,11 +40751,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm",
-                "title": "Full-crew biomechanical & mechanical motion naturalness: forward-leaning uphill cart haul with smooth ~1.2->0.75 m/s grade deceleration and rotating wheels, knee-flexed 4-worker overhead crate relay, damped pendulum-controlled jib hoist/swing, and natural bipedal gait across all 7 crew (0-4 anchored)",
+                "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part1",
+                "title": "Grade deceleration, wheel rotation and uphill effort",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -39233,20 +40765,83 @@ window.SCENECOMPASS_BUNDLE = {
                     576
                   ],
                   "num_frames": 10,
-                  "question": "Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
-                  "pass_criteria": "Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
-                  "deduction_focus": "Deduct strictly from 4 if: characters glide like rigid chess pieces without alternating knee/ankle flexion; cart climbs the steep ramp at constant or accelerating linear speed without uphill effort or rotating wheels; dual crate lift looks weightless or stiffly keyframed without torso/knee bracing; or jib-crane swing/hoist exhibits abrupt un-damped linear velocity snaps.",
+                  "question": "Assess only Grade deceleration, wheel rotation and uphill effort. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
+                  "pass_criteria": "For Grade deceleration, wheel rotation and uphill effort, meet the applicable requirements in this task description: Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
+                  "deduction_focus": "Score only Grade deceleration, wheel rotation and uphill effort. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Grade deceleration, wheel rotation and uphill effort are visibly fulfilled at the specified granularity.",
+                    "3": "The required Grade deceleration, wheel rotation and uphill effort is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 4.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part2",
+                "title": "Chock placement, crate lift and receiver load absorption",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "num_frames": 10,
+                  "question": "Assess only Chock placement, crate lift and receiver load absorption. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
+                  "pass_criteria": "For Chock placement, crate lift and receiver load absorption, meet the applicable requirements in this task description: Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
+                  "deduction_focus": "Score only Chock placement, crate lift and receiver load absorption. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Chock placement, crate lift and receiver load absorption are visibly fulfilled at the specified granularity.",
+                    "3": "The required Chock placement, crate lift and receiver load absorption is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part3",
+                "title": "Crane hoist and swing damping",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "num_frames": 10,
+                  "question": "Assess only Crane hoist and swing damping. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
+                  "pass_criteria": "For Crane hoist and swing damping, meet the applicable requirements in this task description: Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
+                  "deduction_focus": "Score only Crane hoist and swing damping. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Crane hoist and swing damping are visibly fulfilled at the specified granularity.",
+                    "3": "The required Crane hoist and swing damping is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read the workshop crew, cart and chock through articulated blocks and separate flat colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -39351,6 +40946,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm": {
           "title": "全员七角色生物力学与机械运动自然度：前倾上坡蹬地与 ~1.2->0.75 m/s 平顺减速及车轮真实自转、屈膝楔止轮块与四人重物上举承重转移、悬臂吊阻尼升降回转及全员双足自然步态（0–4 五档锚定）"
+        },
+        "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part1": {
+          "title": "Grade deceleration, wheel rotation and uphill effort"
+        },
+        "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part2": {
+          "title": "Chock placement, crate lift and receiver load absorption"
+        },
+        "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part3": {
+          "title": "Crane hoist and swing damping"
         }
       },
       "generation_results": [
@@ -40860,11 +42464,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.12,
                   "eps_max": 0.45
                 },
-                "max_points": 6.0
+                "max_points": 2.0
               },
               {
-                "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm",
-                "title": "Motion & action naturalness: smooth train service braking (~7.5->0 m/s) & re-acceleration vs. attendant jog (~2.4 m/s) and commuter walk cycles, natural weight transfer during P03 one-knee stumble, P01 crouch pickup, and dual-person suitcase lifts (0-4 anchored)",
+                "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part1",
+                "title": "Train braking, departure and door easing",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -40875,20 +42479,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
-                  "pass_criteria": "Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
-                  "deduction_focus": "Deduct strictly from 4 within D6 motion scope if: characters glide/ice-skate across station_floor with stiff unbent legs; train or doors snap to abrupt linear keyframe stops without deceleration easing; crouch, stumble, or dual-person lifts appear weightless/robotic without knee flexion or torso lean; or spilled travel_thermos translates linearly without rolling deceleration.",
+                  "question": "Assess only Train braking, departure and door easing. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
+                  "pass_criteria": "For Train braking, departure and door easing, meet the applicable requirements in this task description: Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
+                  "deduction_focus": "Score only Train braking, departure and door easing. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Train braking, departure and door easing are visibly fulfilled at the specified granularity.",
+                    "3": "The required Train braking, departure and door easing is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 6.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part2",
+                "title": "Pedestrian speed hierarchy and stumble recovery",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    600
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Pedestrian speed hierarchy and stumble recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
+                  "pass_criteria": "For Pedestrian speed hierarchy and stumble recovery, meet the applicable requirements in this task description: Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
+                  "deduction_focus": "Score only Pedestrian speed hierarchy and stumble recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Pedestrian speed hierarchy and stumble recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Pedestrian speed hierarchy and stumble recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part3",
+                "title": "Crouch pickup and shared suitcase boarding lift",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    600
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Crouch pickup and shared suitcase boarding lift. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
+                  "pass_criteria": "For Crouch pickup and shared suitcase boarding lift, meet the applicable requirements in this task description: Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
+                  "deduction_focus": "Score only Crouch pickup and shared suitcase boarding lift. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Crouch pickup and shared suitcase boarding lift are visibly fulfilled at the specified granularity.",
+                    "3": "The required Crouch pickup and shared suitcase boarding lift is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Coarse Blockout Proxy · Multi-Part Flat Color. Use coarse rectangular limbs, solid mitten ends and box shoes for the metro ensemble.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -40969,6 +42638,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm": {
           "title": "列车高速平滑制动与牵引加速曲线、站务员小跑与旅客快慢步态速度对比、单膝跪扶/蹲捡/双人抬箱重心转移与滚动减速自然度（0–4 锚定）"
+        },
+        "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part1": {
+          "title": "Train braking, departure and door easing"
+        },
+        "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part2": {
+          "title": "Pedestrian speed hierarchy and stumble recovery"
+        },
+        "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part3": {
+          "title": "Crouch pickup and shared suitcase boarding lift"
         }
       },
       "generation_results": [
@@ -42278,11 +43956,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.06,
                   "eps_max": 0.35
                 },
-                "max_points": 6.5
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm",
-                "title": "Distance-matched wheel rotation, wheelbase-coupled steering & banking kinematics, pedal/attack-stance biomechanics, and grounded hauling/uphill-walking gaits across all 6 actors and 3 bikes (0-4 anchored)",
+                "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part1",
+                "title": "Wheel rolling and curved tracking",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -42293,20 +43971,114 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 8,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
-                  "pass_criteria": "True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
-                  "deduction_focus": "Deduct strictly from 4 for frozen/non-spinning bike wheels, sideways crab-sliding bikes, rigid mannequin riders whose knees/elbows fail to flex across crank strokes or jump landing, ice-skating footsteps on P03/P04/P06, or abrupt linear velocity kinks.",
+                  "question": "Assess only Wheel rolling and curved tracking. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+                  "pass_criteria": "For Wheel rolling and curved tracking, meet the applicable requirements in this task description: True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+                  "deduction_focus": "Score only Wheel rolling and curved tracking. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Wheel rolling and curved tracking are visibly fulfilled at the specified granularity.",
+                    "3": "The required Wheel rolling and curved tracking is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 6.5
+                "max_points": 3.4285714285714284
+              },
+              {
+                "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part2",
+                "title": "Seated pedaling, attack crouch and berm pumping",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    20,
+                    468
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Seated pedaling, attack crouch and berm pumping. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+                  "pass_criteria": "For Seated pedaling, attack crouch and berm pumping, meet the applicable requirements in this task description: True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+                  "deduction_focus": "Score only Seated pedaling, attack crouch and berm pumping. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Seated pedaling, attack crouch and berm pumping are visibly fulfilled at the specified granularity.",
+                    "3": "The required Seated pedaling, attack crouch and berm pumping is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.4285714285714284
+              },
+              {
+                "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part3",
+                "title": "Whip and landing absorption",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    20,
+                    468
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Whip and landing absorption. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+                  "pass_criteria": "For Whip and landing absorption, meet the applicable requirements in this task description: True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+                  "deduction_focus": "Score only Whip and landing absorption. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Whip and landing absorption are visibly fulfilled at the specified granularity.",
+                    "3": "The required Whip and landing absorption is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.4285714285714284
+              },
+              {
+                "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part4",
+                "title": "Support crew torso and prop motion",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    20,
+                    468
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Support crew torso and prop motion. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+                  "pass_criteria": "For Support crew torso and prop motion, meet the applicable requirements in this task description: True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+                  "deduction_focus": "Score only Support crew torso and prop motion. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Support crew torso and prop motion are visibly fulfilled at the specified granularity.",
+                    "3": "The required Support crew torso and prop motion is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.7142857142857142
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read riders and bicycles through articulated blocks and separate flat-color parts at both anchor frames.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -42396,6 +44168,18 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm": {
           "title": "三车六轮真实路程匹配滚动、轴距转向跟随与向心压弯、踩踏/攻击骑姿/落地缓冲生物力学及清障拖枝与上山推车步态自然度（0–4 锚定）"
+        },
+        "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part1": {
+          "title": "Wheel rolling and curved tracking"
+        },
+        "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part2": {
+          "title": "Seated pedaling, attack crouch and berm pumping"
+        },
+        "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part3": {
+          "title": "Whip and landing absorption"
+        },
+        "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part4": {
+          "title": "Support crew torso and prop motion"
         }
       },
       "generation_results": [
@@ -43759,11 +45543,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.45
                 },
-                "max_points": 6.5
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm",
-                "title": "Full-body acrobatic & contemporary dance naturalness: wrist/shoulder load compression in handstands, parabolic flight & landing flexion, fluid floor-slide & spiral phrases, weighted block carry, and rolling cart walk (0-4 anchored)",
+                "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part1",
+                "title": "Palm support and loaded handstand transitions",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -43774,20 +45558,114 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 0,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
-                  "pass_criteria": "Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
-                  "deduction_focus": "Deduct strictly from 4 for rigid mannequin-like torso spinning without limb articulation, sliding planted hands during handstands, ice-skating footsteps on walking/running actors, abrupt linear velocity kinks or mid-air pauses, or frozen non-rotating cart wheels.",
+                  "question": "Assess only Palm support and loaded handstand transitions. Apply the relevant details from the original task question: Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+                  "pass_criteria": "For Palm support and loaded handstand transitions, meet the applicable requirements in this task description: Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+                  "deduction_focus": "Score only Palm support and loaded handstand transitions. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Palm support and loaded handstand transitions are visibly fulfilled at the specified granularity.",
+                    "3": "The required Palm support and loaded handstand transitions is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 6.5
+                "max_points": 3.4285714285714284
+              },
+              {
+                "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part2",
+                "title": "Aerial vault and arc",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    384
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Aerial vault and arc. Apply the relevant details from the original task question: Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+                  "pass_criteria": "For Aerial vault and arc, meet the applicable requirements in this task description: Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+                  "deduction_focus": "Score only Aerial vault and arc. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Aerial vault and arc are visibly fulfilled at the specified granularity.",
+                    "3": "The required Aerial vault and arc is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.4285714285714284
+              },
+              {
+                "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part3",
+                "title": "Single-leg landing and ensemble follow-through",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    384
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Single-leg landing and ensemble follow-through. Apply the relevant details from the original task question: Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+                  "pass_criteria": "For Single-leg landing and ensemble follow-through, meet the applicable requirements in this task description: Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+                  "deduction_focus": "Score only Single-leg landing and ensemble follow-through. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Single-leg landing and ensemble follow-through are visibly fulfilled at the specified granularity.",
+                    "3": "The required Single-leg landing and ensemble follow-through is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.4285714285714284
+              },
+              {
+                "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part4",
+                "title": "Director and sound cart motion",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    384
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Assess only Director and sound cart motion. Apply the relevant details from the original task question: Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+                  "pass_criteria": "For Director and sound cart motion, meet the applicable requirements in this task description: Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+                  "deduction_focus": "Score only Director and sound cart motion. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Director and sound cart motion are visibly fulfilled at the specified granularity.",
+                    "3": "The required Director and sound cart motion is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.7142857142857142
               }
             ]
           }
         ],
         "visual_target": "Detailed Proxy · Neutral Clay. Read five fine articulated dancers by hair/clothing silhouette, wrist support and landing posture in neutral clay.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -43889,6 +45767,18 @@ window.SCENECOMPASS_BUNDLE = {
         "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm": {
           "title": "全员五角色与推车生物力学自然度：双手倒立腕肘肩真实承重、抛物线腾空与单腿深屈缓冲平衡、低位滑铲旋身起立、负重搬箱抵扶、弧线现代舞流动及交替踏步万向轮滚动（0–4 五档锚定）",
           "criteria": "4分要求P01两次倒立手掌锁死地面且腕肩有真实承重感、空中跨越与撑箱弧线顺畅、单腿落地有深沉踝膝髋屈曲卸力与双臂卷发随动平衡（零僵硬T姿旋转或突兀死冻结），P02滑铲起立连贯，P03搬箱扶箱具真实负重倾角，P04舞姿流畅，P05交替踏步零溜冰且推车四轮真实滚动。"
+        },
+        "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part1": {
+          "title": "Palm support and loaded handstand transitions"
+        },
+        "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part2": {
+          "title": "Aerial vault and arc"
+        },
+        "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part3": {
+          "title": "Single-leg landing and ensemble follow-through"
+        },
+        "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part4": {
+          "title": "Director and sound cart motion"
         }
       },
       "generation_results": [],
@@ -44451,11 +46341,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.06,
                   "eps_max": 0.4
                 },
-                "max_points": 6.5
+                "max_points": 2.0
               },
               {
-                "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm",
-                "title": "Biomechanical stumble/assist dynamics, 3-person jogging cadence under load, and Ackermann vehicle steering + rolling-wheel kinematics (0-4 anchored)",
+                "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part1",
+                "title": "Stumble and assisted recovery",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -44466,19 +46356,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 8,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the full-scene kinematic realism across all 4 humans and 3 vehicles: (1) P02's off-balance trip, forward knee/hand impact absorption, and weight-transfer pull-up recovery; (2) synchronized 3-person fast jogging gait with knee drive and planted footsteps (no ice-skating); (3) all 3 pickup trucks following realistic curved Ackermann steering trajectories with wheels rotating proportionally to ground travel rather than crab-sliding sideways with frozen wheels.",
-                  "pass_criteria": "Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks.",
+                  "question": "Assess only Stumble and assisted recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene kinematic realism across all 4 humans and 3 vehicles: (1) P02's off-balance trip, forward knee/hand impact absorption, and weight-transfer pull-up recovery; (2) synchronized 3-person fast jogging gait with knee drive and planted footsteps (no ice-skating); (3) all 3 pickup trucks following realistic curved Ackermann steering trajectories with wheels rotating proportionally to ground travel rather than crab-sliding sideways with frozen wheels.",
+                  "pass_criteria": "For Stumble and assisted recovery, meet the applicable requirements in this task description: Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "deduction_focus": "Score only Stumble and assisted recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Stumble and assisted recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Stumble and assisted recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 6.5
+                "max_points": 3.6666666666666665
+              },
+              {
+                "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part2",
+                "title": "Ladder carrier coordination and guiding gestures",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    40,
+                    560
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Ladder carrier coordination and guiding gestures. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene kinematic realism across all 4 humans and 3 vehicles: (1) P02's off-balance trip, forward knee/hand impact absorption, and weight-transfer pull-up recovery; (2) synchronized 3-person fast jogging gait with knee drive and planted footsteps (no ice-skating); (3) all 3 pickup trucks following realistic curved Ackermann steering trajectories with wheels rotating proportionally to ground travel rather than crab-sliding sideways with frozen wheels.",
+                  "pass_criteria": "For Ladder carrier coordination and guiding gestures, meet the applicable requirements in this task description: Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Ladder carrier coordination and guiding gestures. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Ladder carrier coordination and guiding gestures are visibly fulfilled at the specified granularity.",
+                    "3": "The required Ladder carrier coordination and guiding gestures is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.6666666666666665
+              },
+              {
+                "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part3",
+                "title": "Pickup steering and wheel travel",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    40,
+                    560
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Pickup steering and wheel travel. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene kinematic realism across all 4 humans and 3 vehicles: (1) P02's off-balance trip, forward knee/hand impact absorption, and weight-transfer pull-up recovery; (2) synchronized 3-person fast jogging gait with knee drive and planted footsteps (no ice-skating); (3) all 3 pickup trucks following realistic curved Ackermann steering trajectories with wheels rotating proportionally to ground travel rather than crab-sliding sideways with frozen wheels.",
+                  "pass_criteria": "For Pickup steering and wheel travel, meet the applicable requirements in this task description: Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "deduction_focus": "Score only Pickup steering and wheel travel. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Pickup steering and wheel travel are visibly fulfilled at the specified granularity.",
+                    "3": "The required Pickup steering and wheel travel is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.6666666666666665
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read firefighters by helmet/visor, SCBA and segmented object-color geometry.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -44547,6 +46503,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D2_p04_off_camera_frame1_code": {
           "title": "首帧人数严格守恒探针：第 1 帧 P04 必须完全位于分镜 1 相机视锥画外（确保第 1 帧严格只有 start.png 中的 3 名消防员）"
+        },
+        "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part1": {
+          "title": "Stumble and assisted recovery"
+        },
+        "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part2": {
+          "title": "Ladder carrier coordination and guiding gestures"
+        },
+        "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part3": {
+          "title": "Pickup steering and wheel travel"
         }
       },
       "generation_results": [
@@ -45910,7 +47875,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.4
                 },
-                "max_points": 3.0
+                "max_points": 0.6666666666666666
               },
               {
                 "id": "CP_D6_p02_getaway_sprint_anti_skating_code",
@@ -45935,7 +47900,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.09,
                   "eps_max": 0.45
                 },
-                "max_points": 3.0
+                "max_points": 0.6666666666666666
               },
               {
                 "id": "CP_D6_p04_tap_approach_jog_anti_skating_code",
@@ -45960,11 +47925,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.09,
                   "eps_max": 0.42
                 },
-                "max_points": 3.0
+                "max_points": 0.6666666666666666
               },
               {
-                "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm",
-                "title": "Full-cast biomechanical & mechanical motion naturalness: p01 startle recoil, stumble-dodge, face-wipe & knee-flexed hat stoop; p02 crouched sneak, kink stomp, arm-pumping sprint & tree peek; p03 distance-matched rolling wheelbarrow push; p04 jogging decel & rotary valve turn; p05 shear clipping & dodge; and elastic hose deformation (0-4 anchored)",
+                "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part1",
+                "title": "Stomp and recoil, stumble and dodge",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -45975,20 +47940,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 8,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
-                  "pass_criteria": "Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
-                  "deduction_focus": "Deduct strictly from 4 for robotic linear keyframe sliding without alternating planted footsteps, stiff upright translation during p01's recoil or hat pickup, frozen non-rotating wheelbarrow wheel, rigid-stick hose popping, or frozen statue postures on secondary actors.",
+                  "question": "Assess only Stomp and recoil, stumble and dodge. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
+                  "pass_criteria": "For Stomp and recoil, stumble and dodge, meet the applicable requirements in this task description: Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
+                  "deduction_focus": "Score only Stomp and recoil, stumble and dodge. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Stomp and recoil, stumble and dodge are visibly fulfilled at the specified granularity.",
+                    "3": "The required Stomp and recoil, stumble and dodge is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 3.0
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part2",
+                "title": "Valve shutoff, clipping and hat pickup",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    24,
+                    552
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Valve shutoff, clipping and hat pickup. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
+                  "pass_criteria": "For Valve shutoff, clipping and hat pickup, meet the applicable requirements in this task description: Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
+                  "deduction_focus": "Score only Valve shutoff, clipping and hat pickup. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Valve shutoff, clipping and hat pickup are visibly fulfilled at the specified granularity.",
+                    "3": "The required Valve shutoff, clipping and hat pickup is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
+              },
+              {
+                "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part3",
+                "title": "Hose deformation and wheelbarrow travel",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    24,
+                    552
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Hose deformation and wheelbarrow travel. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
+                  "pass_criteria": "For Hose deformation and wheelbarrow travel, meet the applicable requirements in this task description: Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
+                  "deduction_focus": "Score only Hose deformation and wheelbarrow travel. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Hose deformation and wheelbarrow travel are visibly fulfilled at the specified granularity.",
+                    "3": "The required Hose deformation and wheelbarrow travel is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 3.3333333333333335
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Use articulated visor-head figures and solid grasping hands for the hose and nozzle contacts.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -46090,6 +48120,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm": {
           "title": "全员五角色与机构生物力学自然度：P01 受惊急仰踉跄闪避、抹脸与屈膝拾帽，P02 猫腰潜行、踩管、摆臂冲刺与树后探头，P03 前轮等距滚动推车，P04 减速站定旋阀，P05 剪枝侧闪及软管连续弹性形变（0–4 五档锚定）"
+        },
+        "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part1": {
+          "title": "Stomp and recoil, stumble and dodge"
+        },
+        "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part2": {
+          "title": "Valve shutoff, clipping and hat pickup"
+        },
+        "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part3": {
+          "title": "Hose deformation and wheelbarrow travel"
         }
       },
       "generation_results": [
@@ -47730,11 +49769,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.35
                 },
-                "max_points": 6.5
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm",
-                "title": "Alternating freestyle stroke & body-roll biomechanics, athletic block-mount & explosive pike-to-streamline dive kinematics across 8 swimmers, and natural grounded walking/leaning kinematics across 2 poolside officials (0-4 anchored)",
+                "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part1",
+                "title": "Freestyle arm, torso and kick cycles",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -47745,20 +49784,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 8,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
-                  "pass_criteria": "Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
-                  "deduction_focus": "Deduct strictly from 4 for rigid mannequin swimmers sliding through water without continuous alternating arm/leg strokes; floating or linear-interpolated block dives lacking leg push-off acceleration or parabolic gravity curvature; ice-skating or stiff-legged root translation on j01_relay_takeoff_judge or j02_lane3_timer_official; or abrupt velocity kinks.",
+                  "question": "Assess only Freestyle arm, torso and kick cycles. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
+                  "pass_criteria": "For Freestyle arm, torso and kick cycles, meet the applicable requirements in this task description: Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
+                  "deduction_focus": "Score only Freestyle arm, torso and kick cycles. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Freestyle arm, torso and kick cycles are visibly fulfilled at the specified granularity.",
+                    "3": "The required Freestyle arm, torso and kick cycles is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 6.5
+                "max_points": 4.8
+              },
+              {
+                "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part2",
+                "title": "Block mount, dive arc and streamline",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    12,
+                    372
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Block mount, dive arc and streamline. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
+                  "pass_criteria": "For Block mount, dive arc and streamline, meet the applicable requirements in this task description: Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
+                  "deduction_focus": "Score only Block mount, dive arc and streamline. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Block mount, dive arc and streamline are visibly fulfilled at the specified granularity.",
+                    "3": "The required Block mount, dive arc and streamline is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 4.8
+              },
+              {
+                "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part3",
+                "title": "Officials’ timing gestures and hip hinge",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    12,
+                    372
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Officials’ timing gestures and hip hinge. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
+                  "pass_criteria": "For Officials’ timing gestures and hip hinge, meet the applicable requirements in this task description: Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
+                  "deduction_focus": "Score only Officials’ timing gestures and hip hinge. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Officials’ timing gestures and hip hinge are visibly fulfilled at the specified granularity.",
+                    "3": "The required Officials’ timing gestures and hip hinge is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.4
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use neutral-clay segmented swimmers and paddle palms. Read exchanges by arm reach and contact.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -47863,6 +49967,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm": {
           "title": "8 名泳者交替自由泳移臂划水滚身打腿、登台重心转移与折叠下探转水平流线抛物线跳水生物力学，以及 2 名池畔裁判实地交替步态与屈髋俯身执裁动作自然度（0–4 锚定）"
+        },
+        "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part1": {
+          "title": "Freestyle arm, torso and kick cycles"
+        },
+        "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part2": {
+          "title": "Block mount, dive arc and streamline"
+        },
+        "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part3": {
+          "title": "Officials’ timing gestures and hip hinge"
         }
       },
       "generation_results": [
@@ -49670,8 +51783,8 @@ window.SCENECOMPASS_BUNDLE = {
             "dimension": "D6",
             "checkpoints": [
               {
-                "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm",
-                "title": "Full-cast ice-hockey biomechanics: P01 inward crossover banking, Mohawk hip turnout, two-blade braking counter-lean, fresh push & upright single-blade 360-deg spin, P02 rotational slapshot, P03 butterfly glove dive, and P04 lunging stride (0-4 anchored)",
+                "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part1",
+                "title": "Crossover skating and slalom banking",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -49690,24 +51803,126 @@ window.SCENECOMPASS_BUNDLE = {
                     "inputs/R2_shot_state_board.jpg",
                     "inputs/granularity_reference.png"
                   ],
-                  "question": "Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
-                  "pass_criteria": "Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
-                  "deduction_focus": "Deduct strictly from 4 if: skaters translate across the ice like rigid upright statues without knee bend, crossover leg motion, or inward turn banking; P01 slides through the Mohawk turn without hip opening or stops instantaneously with linear keyframes lacking braking body lean; P03 translates sideways without dropping into a butterfly pad split/glove reach; or P01 spins on two planted feet or tilts/wobbles unnaturally off its support axis.",
+                  "question": "Assess only Crossover skating and slalom banking. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
+                  "pass_criteria": "For Crossover skating and slalom banking, meet the applicable requirements in this task description: Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+                  "deduction_focus": "Score only Crossover skating and slalom banking. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "anchors": {
-                    "4": "Fluid, athletic ice-hockey biomechanics across all 5 skaters: crisp banked crossovers, open-hip Mohawk turn, coiled rotational slapshot, lunging backcheck, explosive butterfly glove dive, loaded two-blade stop counter-lean, and balanced upright single-blade 360-deg spin into clean stick tap.",
-                    "3": "Convincing athletic skating, banking, slapshot, butterfly dive, braking lean, and single-blade spin across the cast, with 1-2 minor local keyframe stiffness artifacts during transitions.",
-                    "2": "Macro skating actions recognizable, but noticeably stiff/robotic torso translation, minimal crossover/banking articulation, or simplified goalie/backchecker limb motion.",
-                    "1": "Severe rigid mannequin sliding across the ice without skating stride, banking, butterfly drop, or single-blade spin lift.",
-                    "0": "Broken, twitching, or completely static character kinematics."
+                    "4": "All applicable requirements for Crossover skating and slalom banking are visibly fulfilled at the specified granularity.",
+                    "3": "The required Crossover skating and slalom banking is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
                   }
                 },
-                "max_points": 7.0
+                "max_points": 1.75
+              },
+              {
+                "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part2",
+                "title": "Mohawk pass, stop and renewed push",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    32,
+                    88,
+                    120,
+                    188,
+                    258,
+                    290,
+                    336,
+                    432
+                  ],
+                  "reference_images": [
+                    "inputs/R2_shot_state_board.jpg",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Assess only Mohawk pass, stop and renewed push. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
+                  "pass_criteria": "For Mohawk pass, stop and renewed push, meet the applicable requirements in this task description: Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+                  "deduction_focus": "Score only Mohawk pass, stop and renewed push. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Mohawk pass, stop and renewed push are visibly fulfilled at the specified granularity.",
+                    "3": "The required Mohawk pass, stop and renewed push is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.75
+              },
+              {
+                "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part3",
+                "title": "Single-skate upright spin",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    32,
+                    88,
+                    120,
+                    188,
+                    258,
+                    290,
+                    336,
+                    432
+                  ],
+                  "reference_images": [
+                    "inputs/R2_shot_state_board.jpg",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Assess only Single-skate upright spin. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
+                  "pass_criteria": "For Single-skate upright spin, meet the applicable requirements in this task description: Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+                  "deduction_focus": "Score only Single-skate upright spin. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Single-skate upright spin are visibly fulfilled at the specified granularity.",
+                    "3": "The required Single-skate upright spin is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.75
+              },
+              {
+                "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part4",
+                "title": "Goalie butterfly, dive and recovery",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    32,
+                    88,
+                    120,
+                    188,
+                    258,
+                    290,
+                    336,
+                    432
+                  ],
+                  "reference_images": [
+                    "inputs/R2_shot_state_board.jpg",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Assess only Goalie butterfly, dive and recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
+                  "pass_criteria": "For Goalie butterfly, dive and recovery, meet the applicable requirements in this task description: Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+                  "deduction_focus": "Score only Goalie butterfly, dive and recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "anchors": {
+                    "4": "All applicable requirements for Goalie butterfly, dive and recovery are visibly fulfilled at the specified granularity.",
+                    "3": "The required Goalie butterfly, dive and recovery is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.75
               }
             ]
           }
         ],
         "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read skaters by helmet/visor blocks, articulated limbs and semantic object colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -49836,6 +52051,18 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D3_spray_plume_blade_origin_coupling_code": {
           "title": "刮冰冰雾刀刃源点耦合探针：evt_crease_hockey_stop_and_spray 期间三维 ice_spray_plume 真实源自 P01 刮冰冰刀位置（最小表面间隙 <=0.12 m）"
+        },
+        "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part1": {
+          "title": "Crossover skating and slalom banking"
+        },
+        "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part2": {
+          "title": "Mohawk pass, stop and renewed push"
+        },
+        "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part3": {
+          "title": "Single-skate upright spin"
+        },
+        "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part4": {
+          "title": "Goalie butterfly, dive and recovery"
         }
       },
       "generation_results": [
@@ -51455,7 +53682,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.4
                 },
-                "max_points": 4.333333333333333
+                "max_points": 1.0
               },
               {
                 "id": "CP_D6_alley_walker_sidewalk_anti_skating",
@@ -51480,11 +53707,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.08,
                   "eps_max": 0.4
                 },
-                "max_points": 4.333333333333333
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm",
-                "title": "Full-body parkour acrobatics (Kong vault, pendulum zipline swing & arrest, banked wall-run steps, g=9.81 m/s^2 tucked side-flip, diagonal shoulder-roll & breathing kneel), P02 pursuit agility, P03/P04 gaits, and van rolling-wheel kinematics (0-4 anchored)",
+                "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part1",
+                "title": "Sprint, Kong vault and zipline transfer",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -51495,20 +53722,85 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 6,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
-                  "pass_criteria": "Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
-                  "deduction_focus": "Deduct strictly from 4 if: P01 moves like a stiff upright mannequin during vault, wall-run, flip, or shoulder-roll; planted soles slide noticeably along curved_billboard_wall or roof decks; airborne leaps have linear triangle-wave trajectories instead of smooth g=9.81 m/s^2 gravity arcs; P01 freezes completely dead after Frame 450 without subtle breathing; P02/P03/P04 exhibit robotic leg-scissoring or ice-skating; or alley_delivery_van translates with frozen non-rotating wheels.",
+                  "question": "Assess only Sprint, Kong vault and zipline transfer. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
+                  "pass_criteria": "For Sprint, Kong vault and zipline transfer, meet the applicable requirements in this task description: Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
+                  "deduction_focus": "Score only Sprint, Kong vault and zipline transfer. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Sprint, Kong vault and zipline transfer are visibly fulfilled at the specified granularity.",
+                    "3": "The required Sprint, Kong vault and zipline transfer is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 4.333333333333333
+                "max_points": 4.4
+              },
+              {
+                "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part2",
+                "title": "Wall-run, side-flip and landing roll",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    20,
+                    496
+                  ],
+                  "clip_pad_frames": 6,
+                  "num_frames": 12,
+                  "question": "Assess only Wall-run, side-flip and landing roll. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
+                  "pass_criteria": "For Wall-run, side-flip and landing roll, meet the applicable requirements in this task description: Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
+                  "deduction_focus": "Score only Wall-run, side-flip and landing roll. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Wall-run, side-flip and landing roll are visibly fulfilled at the specified granularity.",
+                    "3": "The required Wall-run, side-flip and landing roll is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 4.4
+              },
+              {
+                "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part3",
+                "title": "Pursuit, supporting cast and van kinematics",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    20,
+                    496
+                  ],
+                  "clip_pad_frames": 6,
+                  "num_frames": 12,
+                  "question": "Assess only Pursuit, supporting cast and van kinematics. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
+                  "pass_criteria": "For Pursuit, supporting cast and van kinematics, meet the applicable requirements in this task description: Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
+                  "deduction_focus": "Score only Pursuit, supporting cast and van kinematics. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Pursuit, supporting cast and van kinematics are visibly fulfilled at the specified granularity.",
+                    "3": "The required Pursuit, supporting cast and van kinematics is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.2
               }
             ]
           }
         ],
         "visual_target": "Detailed Proxy · Object-Level Solid Color. Read parkour performers by sculpted head/hood silhouettes, jointed limbs and object colors.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -51619,6 +53911,15 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm": {
           "title": "五连高难跑酷全身生物力学（爆发冲刺、双掌猩猩跳、滑索钟摆悬吊与制动下落、弧形倾斜蹬墙跑、地球重力 360° 团身侧空翻、斜向肩滚翻与微呼吸单膝跪姿）、P02 追击敏捷度、P03/P04 步态与货车四轮滚动自然度（0–4 五档锚定）"
+        },
+        "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part1": {
+          "title": "Sprint, Kong vault and zipline transfer"
+        },
+        "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part2": {
+          "title": "Wall-run, side-flip and landing roll"
+        },
+        "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part3": {
+          "title": "Pursuit, supporting cast and van kinematics"
         }
       },
       "generation_results": [
@@ -53368,7 +55669,7 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.075,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
                 "id": "CP_D6_p03_worker_cross_room_walk_anti_skating_code",
@@ -53393,11 +55694,11 @@ window.SCENECOMPASS_BUNDLE = {
                   "eps_tol": 0.075,
                   "eps_max": 0.35
                 },
-                "max_points": 4.0
+                "max_points": 1.0
               },
               {
-                "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm",
-                "title": "Full-body renovation biomechanics across all 4 workers: load-sharing sofa carry, hip/knee bend during brush dip, single-leg pelvis weight transfer onto/off +0.44m chair seat, articulated shoulder-elbow-wrist 5-stroke brushwork, and rolling cart gait (0-4 anchored)",
+                "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part1",
+                "title": "Sofa squat, carry and load sharing",
                 "source": "vlm_api",
                 "critical": false,
                 "params": {
@@ -53408,20 +55709,114 @@ window.SCENECOMPASS_BUNDLE = {
                   ],
                   "clip_pad_frames": 8,
                   "num_frames": 12,
-                  "question": "Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
-                  "pass_criteria": "Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
-                  "deduction_focus": "Deduct strictly from 4 for rigid vertical 'elevator' translation onto or off wooden_painting_chair without leg/pelvis weight shift, stiff wristless robot-arm wall strokes, ice-skating footsteps during sofa carry or cross-room walking, frozen non-rotating cart wheels, or abrupt linear keyframe stops.",
+                  "question": "Assess only Sofa squat, carry and load sharing. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
+                  "pass_criteria": "For Sofa squat, carry and load sharing, meet the applicable requirements in this task description: Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+                  "deduction_focus": "Score only Sofa squat, carry and load sharing. Cite the observable deviation and frame or camera. Other components are scored independently.",
                   "reference_images": [
                     "inputs/granularity_reference.png"
-                  ]
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Sofa squat, carry and load sharing are visibly fulfilled at the specified granularity.",
+                    "3": "The required Sofa squat, carry and load sharing is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
                 },
-                "max_points": 4.0
+                "max_points": 2.857142857142857
+              },
+              {
+                "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part2",
+                "title": "Chair ascent, descent and balance",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    16,
+                    520
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Chair ascent, descent and balance. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
+                  "pass_criteria": "For Chair ascent, descent and balance, meet the applicable requirements in this task description: Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+                  "deduction_focus": "Score only Chair ascent, descent and balance. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Chair ascent, descent and balance are visibly fulfilled at the specified granularity.",
+                    "3": "The required Chair ascent, descent and balance is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.857142857142857
+              },
+              {
+                "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part3",
+                "title": "Five brush strokes and wrist articulation",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    16,
+                    520
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Five brush strokes and wrist articulation. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
+                  "pass_criteria": "For Five brush strokes and wrist articulation, meet the applicable requirements in this task description: Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+                  "deduction_focus": "Score only Five brush strokes and wrist articulation. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Five brush strokes and wrist articulation are visibly fulfilled at the specified granularity.",
+                    "3": "The required Five brush strokes and wrist articulation is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 2.857142857142857
+              },
+              {
+                "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part4",
+                "title": "Supply cart wheel rotation",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    16,
+                    520
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Assess only Supply cart wheel rotation. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
+                  "pass_criteria": "For Supply cart wheel rotation, meet the applicable requirements in this task description: Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+                  "deduction_focus": "Score only Supply cart wheel rotation. Cite the observable deviation and frame or camera. Other components are scored independently.",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "anchors": {
+                    "4": "All applicable requirements for Supply cart wheel rotation are visibly fulfilled at the specified granularity.",
+                    "3": "The required Supply cart wheel rotation is clear with a minor localized deviation.",
+                    "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                    "1": "Only isolated elements are recognizable; the main requirement fails.",
+                    "0": "The required feature or action is absent or contradicted."
+                  }
+                },
+                "max_points": 1.4285714285714286
               }
             ]
           }
         ],
         "visual_target": "Detailed Proxy · Multi-Part Flat Color. Read renovation work through articulated workers, distinct part colors and sculpted thumb/mitten or grouped-finger hands.",
-        "judge_revision": "granularity-v2",
+        "judge_revision": "task-components-v1",
         "aggregation_revision": "independent-v1"
       },
       "eval_ui_zh": {
@@ -53547,6 +55942,18 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm": {
           "title": "四人班组全身生物力学与机械运动自然度：屈膝合力抬沙发、俯身蘸漆、单腿承重骨盆转移上下 +0.44m 木椅（零僵直升降）、肩肘腕联动五道刷墙及交替迈步与推车滚轮自转（0–4 锚定）"
+        },
+        "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part1": {
+          "title": "Sofa squat, carry and load sharing"
+        },
+        "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part2": {
+          "title": "Chair ascent, descent and balance"
+        },
+        "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part3": {
+          "title": "Five brush strokes and wrist articulation"
+        },
+        "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part4": {
+          "title": "Supply cart wheel rotation"
         }
       },
       "generation_results": [

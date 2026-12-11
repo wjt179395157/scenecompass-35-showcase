@@ -800,11 +800,11 @@
               "eps_tol": 0.07,
               "eps_max": 0.35
             },
-            "max_points": 6.0
+            "max_points": 2.0
           },
           {
-            "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm",
-            "title": "Full-body biomechanical naturalness across P01/P02 deep lunges, elbow/shoulder compression on floor & mid-grid palm contacts, fluid 360-deg duck-spin, ~25-deg counterbalance tension, and P03-P07 ensemble motion (0-4 anchored)",
+            "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part1",
+            "title": "Partner load transfer and counterbalance",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -815,24 +815,76 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
-              "pass_criteria": "Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
-              "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframe interpolation lacking anticipation, compression, or follow-through; rigid chess-piece gliding without alternating footsteps on P01, P02, P03, P05, or P06; stiff upright rotation instead of a lowered 360-deg duck-spin on P02; zero elbow/shoulder yield during palm contacts; pose snaps at shot cuts; or stiff unarticulated torso/arm motion on P04 or P07.",
+              "question": "Assess only Partner load transfer and counterbalance. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
+              "pass_criteria": "For Partner load transfer and counterbalance, meet the applicable requirements in this task description: Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
+              "deduction_focus": "Score only Partner load transfer and counterbalance. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Studio-grade contemporary dance & ensemble kinematics (1.00): Weighted deep lunges, authentic elbow/shoulder load yield on floor and mid-grid palm contacts, fluid low 360-deg duck-spin under high arm arc, locked pivots, taut ~25-deg counterbalance tension, and natural articulated motion across all 7 participants.",
-                "3": "Natural overall biomechanics with 1-2 minor easing stiffnesses (0.75): Duet weight transfers, palm compressions, duck-spin, pivots, counterbalance lean, and P03-P07 actions read convincingly, with slight uniform interpolation on 1 peripheral motion.",
-                "2": "Noticeably stiff / programmatic keyframing (0.50): Macro choreography occurs, but lunges, duck-spin, or counterbalance lean look mechanically linear with limited joint yield or minor foot sliding on stagehands.",
-                "1": "Severely robotic or broken kinematics (0.25): Characters glide like rigid chess pieces without alternating steps, spin stiffly without pelvis lowering, or suffer unnatural limb twists.",
-                "0": "Static or corrupted animation (0.00): Figures remain mostly frozen or rig hierarchies break apart."
+                "4": "All applicable requirements for Partner load transfer and counterbalance are visibly fulfilled at the specified granularity.",
+                "3": "The required Partner load transfer and counterbalance is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               }
             },
-            "max_points": 6.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part2",
+            "title": "Low duck-spin and pivot momentum",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Low duck-spin and pivot momentum. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
+              "pass_criteria": "For Low duck-spin and pivot momentum, meet the applicable requirements in this task description: Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
+              "deduction_focus": "Score only Low duck-spin and pivot momentum. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Low duck-spin and pivot momentum are visibly fulfilled at the specified granularity.",
+                "3": "The required Low duck-spin and pivot momentum is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part3",
+            "title": "Ensemble gait, bow and balance",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Ensemble gait, bow and balance. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
+              "pass_criteria": "For Ensemble gait, bow and balance, meet the applicable requirements in this task description: Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
+              "deduction_focus": "Score only Ensemble gait, bow and balance. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Ensemble gait, bow and balance are visibly fulfilled at the specified granularity.",
+                "3": "The required Ensemble gait, bow and balance is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Match the gallery baseline cast proportions and object-level flat colors.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -921,6 +973,15 @@
     "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm": {
       "title": "全员七角色生物力学自然度：P01/P02 深弓步重心沉降、撑地与中段对推肘肩弹性承重、低位 360° 下潜旋身角动量、锁地转身与 ~25° 张力对抗，以及 P03–P07 踱步拍板、运弓律动、推镜步态与扫腿提身（0–4 五档锚定）",
       "criteria": "4分要求双舞者具备扎实的重心起伏、肘肩承重压缩反馈、流畅的低姿360°旋身动量、无拖曳转身及可信的~25°拉手张力对抗，P03–P07交替迈步、手腕运弓与平衡提身鲜活自然零棋子滑移。"
+    },
+    "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part1": {
+      "title": "Partner load transfer and counterbalance"
+    },
+    "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part2": {
+      "title": "Low duck-spin and pivot momentum"
+    },
+    "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part3": {
+      "title": "Ensemble gait, bow and balance"
     }
   },
   "generation_results": [

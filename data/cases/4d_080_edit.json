@@ -979,11 +979,11 @@
               "eps_tol": 0.085,
               "eps_max": 0.45
             },
-            "max_points": 6.0
+            "max_points": 1.0
           },
           {
-            "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm",
-            "title": "Aerodynamic & biomechanical motion naturalness across all 3 gliders (control-flap lead, coordinated inward bank, dive/climb energy coupling, wake roll recovery, nose-high flare & friction-damped belly-skid rollout) and articulated walking/waving marshals P01 & P02 (0-4 anchored)",
+            "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part1",
+            "title": "Control deflection, bank and turn",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -994,27 +994,114 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
-              "pass_criteria": "Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
-              "deduction_focus": "Audit D6 flight dynamics and character biomechanical naturalness ONLY: deduct strictly if gliders slide laterally around turns without banking, fly at constant robotic speed through dives and climbs, lack visible control-flap movement, or stop dead on linear keyframes upon touching the landing deck without flare or friction rollout; or if P01/P02 translate across cliffside_landing_deck like rigid statues with frozen knees/arms or severe foot skating.",
+              "question": "Assess only Control deflection, bank and turn. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+              "pass_criteria": "For Control deflection, bank and turn, meet the applicable requirements in this task description: Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+              "deduction_focus": "Score only Control deflection, bank and turn. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Fluid aerodynamic flight physics & grounded marshal kinematics (1.00): Control-flap input leads crisp coordinated banks and wake recoveries, energy-consistent dive/climb speeds, graceful nose-high flare into damped belly-skid rollout on orange & cyan, steady turbine/tab mechanics, and lively alternating stride + flag-waving/cart-pushing biomechanics on P01 & P02.",
-                "3": "Natural aerodynamics and marshal motion with 1-2 minor interpolation stiffnesses (0.75): Coordinated banking, control flaps, landing flare/rollout, and walking/waving marshals read naturally, with slight keyframe linearity on 1 flap beat or marshal step.",
-                "2": "Noticeably mechanical flight or stiff crew motion (0.50): Gliders bank generically with minimal flap lead or abrupt landing deceleration, or marshals walk with stiff robotic limb cycles.",
-                "1": "Severe kinematic artifacts (0.25): Unbanked sideways crabbing around canyon turns, instant zero-rollout deck stops, or sliding statue marshals.",
-                "0": "Broken motion (0.00): Jittering, teleporting, or static actors throughout."
+                "4": "All applicable requirements for Control deflection, bank and turn are visibly fulfilled at the specified granularity.",
+                "3": "The required Control deflection, bank and turn is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
             },
-            "max_points": 6.0
+            "max_points": 3.142857142857143
+          },
+          {
+            "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part2",
+            "title": "Dive, climb and wake recovery",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Dive, climb and wake recovery. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+              "pass_criteria": "For Dive, climb and wake recovery, meet the applicable requirements in this task description: Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+              "deduction_focus": "Score only Dive, climb and wake recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Dive, climb and wake recovery are visibly fulfilled at the specified granularity.",
+                "3": "The required Dive, climb and wake recovery is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 3.142857142857143
+          },
+          {
+            "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part3",
+            "title": "Landing flare and skid deceleration",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Landing flare and skid deceleration. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+              "pass_criteria": "For Landing flare and skid deceleration, meet the applicable requirements in this task description: Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+              "deduction_focus": "Score only Landing flare and skid deceleration. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Landing flare and skid deceleration are visibly fulfilled at the specified granularity.",
+                "3": "The required Landing flare and skid deceleration is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 3.142857142857143
+          },
+          {
+            "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part4",
+            "title": "Tab stops, turbines and marshal gestures",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                432
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Tab stops, turbines and marshal gestures. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY flight aerodynamics, mechanical actuation smoothness, and human marshal biomechanical naturalness across Frames 1-432: (1) across glider_cyan, glider_orange, and glider_violet, do trailing-edge control-flap deflections visibly precede roll/pitch attitude changes, does inward bank angle agree naturally with turn curvature (with glider_violet exhibiting steeper wake-turbulence corrective rolls and all craft accelerating in descent while spending speed during climbs rather than skidding sideways like rigid rails), and do glider_orange and glider_cyan execute smooth nose-high aerodynamic flares and friction-damped belly-skid deceleration curves onto cliffside_landing_deck rather than abrupt linear stops; (2) do the 18 confirmation tabs hinge briskly against their stops without oscillation/clipping while both 3-blade wind turbines spin at steady angular velocity; and (3) do P01_finish_flagger and P02_deck_catcher exhibit natural alternating leg strides, pelvis weight transfer, shoulder/elbow flag-waving arcs, and steady two-hand cart-pushing posture on cliffside_landing_deck without stiff chess-piece sliding?",
+              "pass_criteria": "For Tab stops, turbines and marshal gestures, meet the applicable requirements in this task description: Readable control-flap deflections leading roll/pitch changes, coordinated bank-to-curvature alignment, realistic dive acceleration and climb deceleration, responsive wake/crosswind roll recovery on glider_violet and glider_cyan, smooth nose-high landing flare and progressive friction-damped belly-skid deceleration on cliffside_landing_deck, crisp stop-limited tab hinges and steady turbine rotation, and natural alternating footsteps and arm articulation on P01 and P02.",
+              "deduction_focus": "Score only Tab stops, turbines and marshal gestures. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Tab stops, turbines and marshal gestures are visibly fulfilled at the specified granularity.",
+                "3": "The required Tab stops, turbines and marshal gestures is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 1.5714285714285714
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read craft, gates, canyon and marshals by separate volumetric parts and flat part colors.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1104,6 +1191,18 @@
     "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm": {
       "title": "全场景气动飞行动力学与地勤生物力学自然度：三机控制舵面先导偏转、坡度与弯率耦合、俯冲加速与爬升耗能、尾流横滚修正、抬头拉平与阻尼腹橇滑跑减速，以及 P01/P02 交替迈步挥旗与推车姿态（0–4 五档锚定）",
       "criteria": "4分要求三机后缘舵面偏转先于横滚俯仰、压坡与弯道曲率协调、俯冲加速而爬升减速、violet尾流修正灵动、冠亚军抬头拉平与摩擦减速滑跑平顺自然（零瞬停），门环翻板与风机运动干净稳定，P01/P02迈步挥旗推车自然无滑步。"
+    },
+    "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part1": {
+      "title": "Control deflection, bank and turn"
+    },
+    "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part2": {
+      "title": "Dive, climb and wake recovery"
+    },
+    "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part3": {
+      "title": "Landing flare and skid deceleration"
+    },
+    "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm_part4": {
+      "title": "Tab stops, turbines and marshal gestures"
     }
   },
   "generation_results": [

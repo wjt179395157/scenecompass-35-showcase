@@ -1069,7 +1069,7 @@
             "eps_tol": 0.16,
             "eps_max": 0.55
           },
-          "max_points": 4.0
+          "max_points": 1.0
         },
         {
           "id": "CP_D6_p07_coach_cart_walk_anti_skating_code",
@@ -1094,11 +1094,11 @@
             "eps_tol": 0.12,
             "eps_max": 0.4
           },
-          "max_points": 4.0
+          "max_points": 1.0
         },
         {
-          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm",
-          "title": "Full-body volleyball biomechanics (friction-damped floor dives & palm push-up recovery, 3-step jump-spike takeoff/airtime/landing, synchronized double block, knee-flexed coach scoop) and realistic g = 9.81 m/s^2 ball flight/spin/roll dynamics (0-4 anchored)",
+          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part1",
+          "title": "Diving save and recovery",
           "source": "vlm_api",
           "critical": false,
           "params": {
@@ -1109,18 +1109,113 @@
             ],
             "clip_pad_frames": 4,
             "num_frames": 12,
-            "question": "Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
-            "pass_criteria": "Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+            "question": "Assess only Diving save and recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+            "pass_criteria": "For Diving save and recovery, meet the applicable requirements in this task description: Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
             "reference_images": [
               "inputs/granularity_reference.png"
-            ]
+            ],
+            "deduction_focus": "Score only Diving save and recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "All applicable requirements for Diving save and recovery are visibly fulfilled at the specified granularity.",
+              "3": "The required Diving save and recovery is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
           },
-          "max_points": 4.0
+          "max_points": 2.857142857142857
+        },
+        {
+          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part2",
+          "title": "Jump takeoff and landing",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              382
+            ],
+            "clip_pad_frames": 4,
+            "num_frames": 12,
+            "question": "Assess only Jump takeoff and landing. Apply the relevant details from the original task question: Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+            "pass_criteria": "For Jump takeoff and landing, meet the applicable requirements in this task description: Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "deduction_focus": "Score only Jump takeoff and landing. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "All applicable requirements for Jump takeoff and landing are visibly fulfilled at the specified granularity.",
+              "3": "The required Jump takeoff and landing is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 2.857142857142857
+        },
+        {
+          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part3",
+          "title": "Ball flight, spin and floor roll",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              382
+            ],
+            "clip_pad_frames": 4,
+            "num_frames": 12,
+            "question": "Assess only Ball flight, spin and floor roll. Apply the relevant details from the original task question: Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+            "pass_criteria": "For Ball flight, spin and floor roll, meet the applicable requirements in this task description: Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "deduction_focus": "Score only Ball flight, spin and floor roll. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "All applicable requirements for Ball flight, spin and floor roll are visibly fulfilled at the specified granularity.",
+              "3": "The required Ball flight, spin and floor roll is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 2.857142857142857
+        },
+        {
+          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part4",
+          "title": "Sideline cart handling",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              382
+            ],
+            "clip_pad_frames": 4,
+            "num_frames": 12,
+            "question": "Assess only Sideline cart handling. Apply the relevant details from the original task question: Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+            "pass_criteria": "For Sideline cart handling, meet the applicable requirements in this task description: Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "deduction_focus": "Score only Sideline cart handling. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "All applicable requirements for Sideline cart handling are visibly fulfilled at the specified granularity.",
+              "3": "The required Sideline cart handling is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 1.4285714285714286
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read volleyball contact and instep action from the segmented figures and part colors.",
-  "judge_revision": "granularity-v2",
+  "judge_revision": "task-components-v1",
   "aggregation_revision": "independent-v1"
 }

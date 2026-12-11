@@ -502,11 +502,11 @@
               "eps_tol": 0.16,
               "eps_max": 0.7
             },
-            "max_points": 6.0
+            "max_points": 2.0
           },
           {
-            "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm",
-            "title": "Ensemble contemporary dance & acrobatic biomechanics: leg-drive during hoist, inverted spine/hip articulation, floor rolls, and fluid rise-and-pitch dynamics (0-4 anchored)",
+            "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part1",
+            "title": "Lift preparation and shared load",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -518,19 +518,87 @@
               "clip_pad_frames": 0,
               "num_frames": 12,
               "ref_video": "inputs/reference.mp4",
-              "question": "Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
-              "pass_criteria": "Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration.",
+              "question": "Assess only Lift preparation and shared load. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
+              "pass_criteria": "For Lift preparation and shared load, meet the applicable requirements in this task description: Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration.",
               "reference_images": [
                 "inputs/granularity_reference.png"
-              ]
+              ],
+              "deduction_focus": "Score only Lift preparation and shared load. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Lift preparation and shared load are visibly fulfilled at the specified granularity.",
+                "3": "The required Lift preparation and shared load is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
             },
-            "max_points": 6.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part2",
+            "title": "Inversion and pitch control",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                40,
+                950
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Assess only Inversion and pitch control. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
+              "pass_criteria": "For Inversion and pitch control, meet the applicable requirements in this task description: Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "deduction_focus": "Score only Inversion and pitch control. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Inversion and pitch control are visibly fulfilled at the specified granularity.",
+                "3": "The required Inversion and pitch control is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part3",
+            "title": "Floor roll and supported recovery",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                40,
+                950
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Assess only Floor roll and supported recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
+              "pass_criteria": "For Floor roll and supported recovery, meet the applicable requirements in this task description: Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "deduction_focus": "Score only Floor roll and supported recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Floor roll and supported recovery are visibly fulfilled at the specified granularity.",
+                "3": "The required Floor roll and supported recovery is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read the seven dancers through articulated body segments and part colors during the supported lift.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -578,6 +646,15 @@
     },
     "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm": {
       "title": "七人现代舞与杂技生物力学自然度：蹬腿托举发力、180° 倒置脊柱关节屈伸、地面翻滚与双次水平前扑缓冲（0–4 五档锚定）"
+    },
+    "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part1": {
+      "title": "Lift preparation and shared load"
+    },
+    "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part2": {
+      "title": "Inversion and pitch control"
+    },
+    "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part3": {
+      "title": "Floor roll and supported recovery"
     }
   },
   "generation_results": [

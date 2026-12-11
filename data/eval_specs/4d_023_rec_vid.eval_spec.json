@@ -1201,11 +1201,11 @@
             "eps_tol": 0.22,
             "eps_max": 0.85
           },
-          "max_points": 4.666666666666667
+          "max_points": 2.0
         },
         {
-          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm",
-          "title": "Skateboarding & full-body biomechanics: rear-foot pavement pushes, distance-matched wheel rotation & truck lean, high-tuck nose grabs, deep knee/hip landing shock absorption, hands-and-knees tumble, recovery walk, and upright cruise balance (0-4 anchored)",
+          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part1",
+          "title": "Push foot and wheel travel",
           "source": "vlm_api",
           "critical": false,
           "params": {
@@ -1217,19 +1217,116 @@
             "clip_pad_frames": 0,
             "num_frames": 12,
             "ref_video": "inputs/reference.mp4",
-            "question": "Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
-            "pass_criteria": "Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
-            "deduction_focus": "Deduct strictly for D6 motion/kinematic artifacts: (1) locked non-rotating wheels sliding across pavement or pushing/walking feet skating horizontally while planted; (2) stiff mannequin torsos/knees landing drops without shock-absorbing flexion; (3) robotic piecewise-linear translation or abrupt velocity stops without gravity/friction curves; (4) stiff sliding pedestrians or non-pedaling cyclist.",
+            "question": "Assess only Push foot and wheel travel. Apply the relevant details from the original task question: Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
+            "pass_criteria": "For Push foot and wheel travel, meet the applicable requirements in this task description: Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
+            "deduction_focus": "Score only Push foot and wheel travel. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "reference_images": [
               "inputs/granularity_reference.png"
-            ]
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Push foot and wheel travel are visibly fulfilled at the specified granularity.",
+              "3": "The required Push foot and wheel travel is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
           },
-          "max_points": 4.666666666666667
+          "max_points": 1.8333333332500001
+        },
+        {
+          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part2",
+          "title": "Airborne tuck and grab",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              18,
+              832
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Assess only Airborne tuck and grab. Apply the relevant details from the original task question: Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
+            "pass_criteria": "For Airborne tuck and grab, meet the applicable requirements in this task description: Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
+            "deduction_focus": "Score only Airborne tuck and grab. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Airborne tuck and grab are visibly fulfilled at the specified granularity.",
+              "3": "The required Airborne tuck and grab is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 1.8333333332500001
+        },
+        {
+          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part3",
+          "title": "Landing crouch and tumble recovery",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              18,
+              832
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Assess only Landing crouch and tumble recovery. Apply the relevant details from the original task question: Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
+            "pass_criteria": "For Landing crouch and tumble recovery, meet the applicable requirements in this task description: Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
+            "deduction_focus": "Score only Landing crouch and tumble recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Landing crouch and tumble recovery are visibly fulfilled at the specified granularity.",
+              "3": "The required Landing crouch and tumble recovery is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 1.8333333332500001
+        },
+        {
+          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part4",
+          "title": "Cruise balance and steering",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              18,
+              832
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Assess only Cruise balance and steering. Apply the relevant details from the original task question: Evaluate on 0-4 strictly within D6 (motion trajectories and biomechanical action naturalness): (1) during rolling, pushing, and cruising (including Shot 5's close deck detail and Shot 11's upright kiosk cruise), do skateboard wheels spin proportionally to travel speed, trucks lean subtly into carves, and the pushing shoe plant firmly on pavement without ice-skating? (2) during airborne drops and the 9-stair leap (Shots 2, 5, 6, 8, 9, 10), do riders show natural crouch anticipation, mid-air knee tuck and arm counterbalance, and deep knee/hip/torso flexion absorbing touchdown impact (or realistic forward hands-and-knees tumble in Shot 3)? (3) do on-foot walkers (Shot 4 Skater 1, kiosk pedestrians) and the Shot 1 cyclist move with fluid joint articulation rather than stiff linear keyframe sliding?",
+            "pass_criteria": "For Cruise balance and steering, meet the applicable requirements in this task description: Weighted, athletic skateboarding kinematics across all 4 riders: slip-free push-foot planting, rotating wheels and steering trucks, high-tuck mid-air grabs, deep shock-absorbing landing crouches with natural arm counterbalance, relaxed upright cruise balance in Shot 11, convincing forward tumble recovery in Shot 3, and fluid walking/pedaling cycles.",
+            "deduction_focus": "Score only Cruise balance and steering. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Cruise balance and steering are visibly fulfilled at the specified granularity.",
+              "3": "The required Cruise balance and steering is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 1.8333333332500001
         }
       ]
     }
   ],
   "visual_target": "Detailed Proxy · Neutral Clay. Read the skaters and clothing by sculpted silhouette in neutral clay.",
-  "judge_revision": "granularity-v2",
+  "judge_revision": "task-components-v1",
   "aggregation_revision": "independent-v1"
 }

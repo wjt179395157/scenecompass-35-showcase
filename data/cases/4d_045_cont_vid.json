@@ -448,8 +448,8 @@
         "dimension": "D6",
         "checkpoints": [
           {
-            "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm",
-            "title": "Athletic sweeping cadence, knee-slide inertia on ice, explosive skip straddle-hop reflex, and smooth asymptotic stone deceleration without abrupt freezes (0-4 anchored)",
+            "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part1",
+            "title": "Sweeper slip and recovery",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -460,19 +460,85 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
-              "pass_criteria": "Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+              "question": "Assess only Sweeper slip and recovery. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
+              "pass_criteria": "For Sweeper slip and recovery, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
               "reference_images": [
                 "inputs/granularity_reference.png"
-              ]
+              ],
+              "deduction_focus": "Score only Sweeper slip and recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Sweeper slip and recovery are visibly fulfilled at the specified granularity.",
+                "3": "The required Sweeper slip and recovery is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
             },
-            "max_points": 13.0
+            "max_points": 4.333333333333333
+          },
+          {
+            "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part2",
+            "title": "Player strokes and weight transfer",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                360
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Player strokes and weight transfer. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
+              "pass_criteria": "For Player strokes and weight transfer, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "deduction_focus": "Score only Player strokes and weight transfer. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Player strokes and weight transfer are visibly fulfilled at the specified granularity.",
+                "3": "The required Player strokes and weight transfer is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 4.333333333333333
+          },
+          {
+            "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part3",
+            "title": "Stone collision and frictional deceleration",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                360
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Stone collision and frictional deceleration. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
+              "pass_criteria": "For Stone collision and frictional deceleration, meet the applicable requirements in this task description: Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "deduction_focus": "Score only Stone collision and frictional deceleration. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Stone collision and frictional deceleration are visibly fulfilled at the specified granularity.",
+                "3": "The required Stone collision and frictional deceleration is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 4.333333333333333
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Preserve curling cast, segmented limbs and object colors at the continuation seam.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -520,6 +586,15 @@
     },
     "CP_D6_curling_biomechanics_and_ice_friction_vlm": {
       "title": "冰上运动生物力学与渐进摩擦减速：俯身高频刷冰节奏、冰面滑跪惯性、队长应激跃起闪避及石壶平滑摩擦停稳（0–4 五档锚定）"
+    },
+    "CP_D6_curling_biomechanics_and_ice_friction_vlm_part1": {
+      "title": "Sweeper slip and recovery"
+    },
+    "CP_D6_curling_biomechanics_and_ice_friction_vlm_part2": {
+      "title": "Player strokes and weight transfer"
+    },
+    "CP_D6_curling_biomechanics_and_ice_friction_vlm_part3": {
+      "title": "Stone collision and frictional deceleration"
     }
   },
   "generation_results": [

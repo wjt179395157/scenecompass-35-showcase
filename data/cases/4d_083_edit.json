@@ -810,7 +810,7 @@
               "eps_tol": 0.075,
               "eps_max": 0.35
             },
-            "max_points": 4.0
+            "max_points": 1.0
           },
           {
             "id": "CP_D6_flagger_shot3_planted_foot_skating_code",
@@ -835,11 +835,11 @@
               "eps_tol": 0.075,
               "eps_max": 0.35
             },
-            "max_points": 4.0
+            "max_points": 1.0
           },
           {
-            "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm",
-            "title": "Vehicle rolling/steering/pitch dynamics (slip-free wheel spin, driven S-curve yaw & front-wheel steering unwind, differentiable velocity ramps) and natural articulated biomechanics across P01-P03 (0-4 anchored)",
+            "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part1",
+            "title": "Wheel travel and steered lane change",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -849,24 +849,74 @@
                 480
               ],
               "num_frames": 10,
-              "question": "Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
-              "pass_criteria": "Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
-              "deduction_focus": "Audit D6 motion dynamics and biomechanical naturalness ONLY: deduct for frozen or backward-spinning vehicle wheels; lateral crab-sliding during V02's lane change or V01's intra-lane shift without corresponding steering/yaw arc; abrupt linear piecewise velocity kinks or exaggerated cartoon chassis pitching; robotic stiff-legged worker translation, foot skating on the turnout apron, or rigid unbent-knee bending during crate set-down.",
+              "question": "Assess only Wheel travel and steered lane change. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
+              "pass_criteria": "For Wheel travel and steered lane change, meet the applicable requirements in this task description: Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
+              "deduction_focus": "Score only Wheel travel and steered lane change. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Studio-grade vehicle & crew kinematics (1.00): Pure proportional wheel rolling, smooth differentiable braking/acceleration ramps with restrained pitch transfer, driven front-steered S-curve yaw alignment, and natural weight-bearing gait, paddle-waving, and knee-flexed two-person crate carry across P01-P03.",
-                "3": "Good kinematics with 1-2 minor interpolation stiffnesses (0.75): Wheel rolling, driven steering yaw, smooth speed transitions, and articulated worker steps/crouches all read naturally, with slight uniform keyframe pacing on one worker arm or transition.",
-                "2": "Noticeably mechanical or simplified motion (0.50): Visible piecewise-linear speed changes, minimal body yaw/front-wheel steer during lane change, or stiff mannequin-like worker walking/lifting with limited hip/knee weight transfer.",
-                "1": "Severe motion artifacts (0.25): Frozen non-rotating wheels, pure sideways crab-sliding across lanes, or gliding T-pose/stiff-legged workers.",
-                "0": "Broken or static animation (0.00): Vehicles or workers fail to animate coherently."
+                "4": "All applicable requirements for Wheel travel and steered lane change are visibly fulfilled at the specified granularity.",
+                "3": "The required Wheel travel and steered lane change is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               }
             },
-            "max_points": 4.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part2",
+            "title": "Braking, acceleration and suspension settling",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "num_frames": 10,
+              "question": "Assess only Braking, acceleration and suspension settling. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
+              "pass_criteria": "For Braking, acceleration and suspension settling, meet the applicable requirements in this task description: Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
+              "deduction_focus": "Score only Braking, acceleration and suspension settling. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Braking, acceleration and suspension settling are visibly fulfilled at the specified granularity.",
+                "3": "The required Braking, acceleration and suspension settling is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part3",
+            "title": "Flagging and coordinated crate handling",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "num_frames": 10,
+              "question": "Assess only Flagging and coordinated crate handling. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
+              "pass_criteria": "For Flagging and coordinated crate handling, meet the applicable requirements in this task description: Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
+              "deduction_focus": "Score only Flagging and coordinated crate handling. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Flagging and coordinated crate handling are visibly fulfilled at the specified granularity.",
+                "3": "The required Flagging and coordinated crate handling is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Coarse Blockout Proxy · Object-Level Solid Color. Match baseline coarse vehicles. Workers use two-part limbs, joint pivots, box hands and feet.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -954,6 +1004,15 @@
     "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm": {
       "title": "车辆滚动/转向/悬架动力学（车轮纯滚动、前轮转向引领 S 形偏航变道与回正、连续可微平滑加减速俯仰）与三名养护工人自然关节生物力学（0–4 五档锚定）",
       "criteria": "4分要求全部运动车轮按行驶距离纯滚动无锁死无倒转、加减速曲线平滑且俯仰克制、变道具备真实前轮转向与车身偏航弧线（零无偏航螃蟹横移），且 P01–P03 迈步交替、挥牌及负重折髋屈膝抬放设备箱自然鲜活零滑步。"
+    },
+    "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part1": {
+      "title": "Wheel travel and steered lane change"
+    },
+    "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part2": {
+      "title": "Braking, acceleration and suspension settling"
+    },
+    "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part3": {
+      "title": "Flagging and coordinated crate handling"
     }
   },
   "generation_results": [

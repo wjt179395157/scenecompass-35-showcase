@@ -493,8 +493,8 @@
         "dimension": "D6",
         "checkpoints": [
           {
-            "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm",
-            "title": "Smooth two-hand lifting, wrist tilt/uprighting, wiping motion, and lid capping without inverted joints, frozen limbs, or sudden pose pops",
+            "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part1",
+            "title": "Lift and tilt through both pours",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -504,25 +504,77 @@
               ],
               "clip_pad_frames": 20,
               "num_frames": 8,
-              "question": "Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
-              "pass_criteria": "Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+              "question": "Assess only Lift and tilt through both pours. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
+              "pass_criteria": "For Lift and tilt through both pours, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
               "scoring_mode": "anchored_0_4",
-              "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
+              "deduction_focus": "Score only Lift and tilt through both pours. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
-                "3": "One brief stiff transition with continuous joint motion.",
-                "2": "Repeated wrist or torso stiffness disrupts coordination.",
-                "1": "Major limb freezes, inversions or position jumps dominate.",
-                "0": "No readable coordinated manipulation."
+                "4": "All applicable requirements for Lift and tilt through both pours are visibly fulfilled at the specified granularity.",
+                "3": "The required Lift and tilt through both pours is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               }
             },
-            "max_points": 15.0
+            "max_points": 5.0
+          },
+          {
+            "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2",
+            "title": "Cloth pickup and wipe articulation",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "default_window": [
+                220,
+                820
+              ],
+              "clip_pad_frames": 20,
+              "num_frames": 8,
+              "question": "Assess only Cloth pickup and wipe articulation. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
+              "pass_criteria": "For Cloth pickup and wipe articulation, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+              "scoring_mode": "anchored_0_4",
+              "deduction_focus": "Score only Cloth pickup and wipe articulation. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Cloth pickup and wipe articulation are visibly fulfilled at the specified granularity.",
+                "3": "The required Cloth pickup and wipe articulation is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 5.0
+          },
+          {
+            "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3",
+            "title": "Lid pickup and capping motion",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "default_window": [
+                220,
+                820
+              ],
+              "clip_pad_frames": 20,
+              "num_frames": 8,
+              "question": "Assess only Lid pickup and capping motion. Apply the relevant details from the original task question: Watch the character's upper-body and arm/wrist motion throughout the pours, cloth wipe, and lid re-capping: are the shoulder, elbow, and wrist articulations smooth, well-timed, and anatomically natural without twisted/inverted joints, sudden pose snapping, or detached floating props?",
+              "pass_criteria": "For Lid pickup and capping motion, meet the applicable requirements in this task description: Continuous, natural human arm/wrist/torso coordination across lifting, tilting, wiping, and capping; zero joint inversion or sudden teleportation.",
+              "scoring_mode": "anchored_0_4",
+              "deduction_focus": "Score only Lid pickup and capping motion. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Lid pickup and capping motion are visibly fulfilled at the specified granularity.",
+                "3": "The required Lid pickup and capping motion is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 5.0
           }
         ]
       }
     ],
     "visual_target": "Match Baseline Granularity and Palette. Use the kitchen baseline for hand shape and palette. Inspect hollow glasses, rimmed tray and folded cloth.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -583,6 +635,15 @@
     "CP_D6_two_hand_coordination_and_wrist_articulation_vlm": {
       "title": "角色双手提壶、手腕倾倒回正、执布按压擦拭与取盖压合动作流畅自然（无反关节扭折、无姿态瞬移）",
       "criteria": "提壶、倾倒、擦拭与盖盖全过程肩肘腕与躯干协调连续自然，无反关节翻转、肢体冻结或姿态跳变。"
+    },
+    "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part1": {
+      "title": "Lift and tilt through both pours"
+    },
+    "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2": {
+      "title": "Cloth pickup and wipe articulation"
+    },
+    "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3": {
+      "title": "Lid pickup and capping motion"
     }
   },
   "generation_results": [

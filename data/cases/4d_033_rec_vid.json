@@ -423,22 +423,25 @@
             "max_points": 1.1428571428571428
           },
           {
-            "id": "CP_D3_mid_green_deck_hop_landing_contact",
-            "title": "Support deck transfer: bike_rear_wheel establishes load-bearing contact (<=30mm) with pencil_route_support_blocks during pencil_beams_and_pivot_traverse",
+            "id": "CP_D3_green_deck_landing_support",
+            "title": "Rear tire sustains support on the route support blocks during the green-deck landing window",
             "source": "code_blender",
-            "probe_type": "surface_contact_distance",
+            "probe_type": "sustained_contact_frames",
             "critical": false,
             "params": {
               "entity_a": "bike_rear_wheel",
               "entity_b": "pencil_route_support_blocks",
-              "event_id": "pencil_beams_and_pivot_traverse",
-              "stride": 2,
-              "agg": "min"
+              "frame_range": [
+                310,
+                365
+              ],
+              "stride": 1,
+              "contact_thresh_m": 0.038
             },
             "norm": {
-              "kind": "lower_better",
-              "eps_tol": 0.03,
-              "eps_max": 0.14
+              "kind": "higher_better",
+              "tau_floor": 1,
+              "tau_ceil": 15
             },
             "max_points": 1.1428571428571428
           },
@@ -1347,45 +1350,153 @@
               "eps_tol": 0.08,
               "eps_max": 0.45
             },
-            "max_points": 6.0
+            "max_points": 1
           },
           {
-            "id": "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm",
-            "title": "Trials bike & rider biomechanical naturalness: arc-length-matched rolling wheel spin vs brake-locked hops, handlebar steering, preload/landing joint flexion, hippie-jump tuck, and smooth 360-deg flip dynamics (0-4 anchored)",
+            "id": "CP_D6_riding_quality",
+            "title": "Rolling, braking and hop mechanics",
             "source": "vlm_api",
             "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "frames": [
-                230,
+                200,
+                250,
+                300,
                 310,
+                365,
                 485,
-                630,
-                712,
-                730,
-                810,
-                925,
-                1034,
-                1125,
-                1200,
-                1305
+                595,
+                665
               ],
               "clip_pad_frames": 5,
               "ref_video": "inputs/reference.mp4",
-              "question": "Evaluate on 0-4 the mechanical and biomechanical motion quality of the rider and trials bike across the 43.88s run: (1) do front and rear wheels spin proportionally to travel distance while rolling on pencil beams/floor and lock crisply during planted hops and trackstands, with zero lateral tire skating? (2) does the rider exhibit natural knee, hip, ankle, and elbow preload compression before every hop/flip and cushioned absorption upon every landing? (3) during the Shot 5 hippie jump and both 360-degree inverted flips (Shot 8 red ball & Shots 9-10 kicker backflip), do the body tuck, angular velocity, and gravity arcs look fluid and physically weighted rather than stiff linear keyframe interpolation?",
-              "pass_criteria": "Realistic distance-matched wheel rotation, brake-locked trials hop pivots, active handlebar micro-steering, expressive full-body rider preload and landing flexion, athletic hippie-jump tuck and remount, and smooth ballistic 360-degree aerial rotations.",
-              "deduction_focus": "Deduct strictly within D6 scope if: wheels fail to spin while rolling or slide sideways like an ice skate; the rider remains a rigid statue with frozen knees/elbows during hops and landings; jumps follow piecewise-linear triangle trajectories instead of smooth gravity parabolas; or aerial 360-degree flips snap mechanically without continuous rotational momentum.",
+              "question": "Assess Rolling, braking and hop mechanics in the specified shot(s).",
+              "pass_criteria": "Wheels track travel, brake through pivots and the rider visibly loads and absorbs hops.",
+              "deduction_focus": "Cite the affected frame range and observable motion defect for this event.",
               "reference_images": [
                 "inputs/granularity_reference.png"
-              ]
+              ],
+              "anchors": {
+                "4": "Wheels track travel, brake through pivots and the rider visibly loads and absorbs hops.",
+                "3": "One brief wheel slip or stiff hop; the other transitions show weight transfer.",
+                "2": "Repeated wheel sliding or rigid hops obscure the loading cycle.",
+                "1": "Mostly sliding wheels and rigidly translated rider.",
+                "0": "No readable riding or hopping sequence."
+              }
             },
-            "max_points": 6.0
+            "max_points": 2
+          },
+          {
+            "id": "CP_D6_vault_quality",
+            "title": "Crossbar vault and remount mechanics",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                684,
+                704,
+                712,
+                718,
+                726,
+                736,
+                750,
+                770
+              ],
+              "clip_pad_frames": 5,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Assess Crossbar vault and remount mechanics in the specified shot(s).",
+              "pass_criteria": "Preload, tuck, clearance and remount form a continuous arc with visible weight absorption.",
+              "deduction_focus": "Cite the affected frame range and observable motion defect for this event.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "Preload, tuck, clearance and remount form a continuous arc with visible weight absorption.",
+                "3": "A brief stiff transition during an otherwise fluid vault.",
+                "2": "Vault is readable but the lift is linear or the remount abrupt.",
+                "1": "Rider snaps between poses with little continuous vault motion.",
+                "0": "No readable vault."
+              }
+            },
+            "max_points": 3
+          },
+          {
+            "id": "CP_D6_frontflip_quality",
+            "title": "Red-ball rebound and forward rotation",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                997,
+                1016,
+                1024,
+                1032,
+                1045,
+                1065,
+                1082,
+                1093
+              ],
+              "clip_pad_frames": 5,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Assess Red-ball rebound and forward rotation in the specified shot(s).",
+              "pass_criteria": "Compression leads into rebound, forward rotation and a cushioned landing with continuous momentum.",
+              "deduction_focus": "Cite the affected frame range and observable motion defect for this event.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "Compression leads into rebound, forward rotation and a cushioned landing with continuous momentum.",
+                "3": "One briefly stiff transition with the full sequence legible.",
+                "2": "Rotation is recognizable but rebound or landing lacks weight transfer.",
+                "1": "Most of the turn jumps between rigid poses.",
+                "0": "No readable forward flip."
+              }
+            },
+            "max_points": 3
+          },
+          {
+            "id": "CP_D6_backflip_quality",
+            "title": "Kicker backflip and landing",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1094,
+                1125,
+                1159,
+                1164,
+                1184,
+                1197,
+                1210,
+                1244
+              ],
+              "clip_pad_frames": 5,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Assess Kicker backflip and landing in the specified shot(s).",
+              "pass_criteria": "Preload, backward rotation and landing flexion are continuous within each camera angle. Use replay as evidence of the same trick.",
+              "deduction_focus": "Cite the affected frame range and observable motion defect for this event.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "Preload, backward rotation and landing flexion are continuous within each camera angle. Use replay as evidence of the same trick.",
+                "3": "One brief stiffness in an otherwise continuous trick.",
+                "2": "Recognizable backward rotation but a mechanical apex or rigid landing.",
+                "1": "Discontinuous pose changes dominate the trick.",
+                "0": "No readable backward flip."
+              }
+            },
+            "max_points": 3
           }
         ]
       }
     ],
     "visual_target": "Detailed Proxy · Object-Level Solid Color. Read the rider, seatless bike and volumetric toy obstacles by geometry and object colors.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1529,6 +1640,21 @@
     },
     "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm": {
       "title": "攀爬车滚动运动学与骑手生物力学自然度：弧长匹配车轮自转 vs 点跳锁轮、车把微转向、起跳蓄力与落地屈膝屈肘缓冲、跃横杆收腿及双 360° 空翻角动量流畅度（0–4 五档锚定）"
+    },
+    "CP_D6_riding_quality": {
+      "title": "Rolling, braking and hop mechanics"
+    },
+    "CP_D6_vault_quality": {
+      "title": "Crossbar vault and remount mechanics"
+    },
+    "CP_D6_frontflip_quality": {
+      "title": "Red-ball rebound and forward rotation"
+    },
+    "CP_D6_backflip_quality": {
+      "title": "Kicker backflip and landing"
+    },
+    "CP_D3_green_deck_landing_support": {
+      "title": "第310–365帧绿台落地支撑"
     }
   },
   "generation_results": [

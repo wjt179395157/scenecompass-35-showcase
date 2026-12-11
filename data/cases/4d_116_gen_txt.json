@@ -1056,7 +1056,7 @@
               "eps_tol": 0.08,
               "eps_max": 0.35
             },
-            "max_points": 4.0
+            "max_points": 1.0
           },
           {
             "id": "CP_D6_mezzanine_crate_carriers_foot_skating_code",
@@ -1082,11 +1082,11 @@
               "eps_tol": 0.08,
               "eps_max": 0.35
             },
-            "max_points": 4.0
+            "max_points": 1.0
           },
           {
-            "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm",
-            "title": "Full-crew biomechanical & mechanical motion naturalness: forward-leaning uphill cart haul with smooth ~1.2->0.75 m/s grade deceleration and rotating wheels, knee-flexed 4-worker overhead crate relay, damped pendulum-controlled jib hoist/swing, and natural bipedal gait across all 7 crew (0-4 anchored)",
+            "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part1",
+            "title": "Grade deceleration, wheel rotation and uphill effort",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -1096,20 +1096,83 @@
                 576
               ],
               "num_frames": 10,
-              "question": "Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
-              "pass_criteria": "Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
-              "deduction_focus": "Deduct strictly from 4 if: characters glide like rigid chess pieces without alternating knee/ankle flexion; cart climbs the steep ramp at constant or accelerating linear speed without uphill effort or rotating wheels; dual crate lift looks weightless or stiffly keyframed without torso/knee bracing; or jib-crane swing/hoist exhibits abrupt un-damped linear velocity snaps.",
+              "question": "Assess only Grade deceleration, wheel rotation and uphill effort. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
+              "pass_criteria": "For Grade deceleration, wheel rotation and uphill effort, meet the applicable requirements in this task description: Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
+              "deduction_focus": "Score only Grade deceleration, wheel rotation and uphill effort. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "reference_images": [
                 "inputs/granularity_reference.png"
-              ]
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Grade deceleration, wheel rotation and uphill effort are visibly fulfilled at the specified granularity.",
+                "3": "The required Grade deceleration, wheel rotation and uphill effort is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
             },
-            "max_points": 4.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part2",
+            "title": "Chock placement, crate lift and receiver load absorption",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "num_frames": 10,
+              "question": "Assess only Chock placement, crate lift and receiver load absorption. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
+              "pass_criteria": "For Chock placement, crate lift and receiver load absorption, meet the applicable requirements in this task description: Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
+              "deduction_focus": "Score only Chock placement, crate lift and receiver load absorption. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Chock placement, crate lift and receiver load absorption are visibly fulfilled at the specified granularity.",
+                "3": "The required Chock placement, crate lift and receiver load absorption is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part3",
+            "title": "Crane hoist and swing damping",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "num_frames": 10,
+              "question": "Assess only Crane hoist and swing damping. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
+              "pass_criteria": "For Crane hoist and swing damping, meet the applicable requirements in this task description: Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
+              "deduction_focus": "Score only Crane hoist and swing damping. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Crane hoist and swing damping are visibly fulfilled at the specified granularity.",
+                "3": "The required Crane hoist and swing damping is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read the workshop crew, cart and chock through articulated blocks and separate flat colors.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1214,6 +1277,15 @@
     },
     "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm": {
       "title": "全员七角色生物力学与机械运动自然度：前倾上坡蹬地与 ~1.2->0.75 m/s 平顺减速及车轮真实自转、屈膝楔止轮块与四人重物上举承重转移、悬臂吊阻尼升降回转及全员双足自然步态（0–4 五档锚定）"
+    },
+    "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part1": {
+      "title": "Grade deceleration, wheel rotation and uphill effort"
+    },
+    "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part2": {
+      "title": "Chock placement, crate lift and receiver load absorption"
+    },
+    "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part3": {
+      "title": "Crane hoist and swing damping"
     }
   },
   "generation_results": [

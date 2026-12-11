@@ -990,7 +990,7 @@
               "eps_tol": 0.08,
               "eps_max": 0.4
             },
-            "max_points": 3.0
+            "max_points": 0.6666666666666666
           },
           {
             "id": "CP_D6_p02_getaway_sprint_anti_skating_code",
@@ -1015,7 +1015,7 @@
               "eps_tol": 0.09,
               "eps_max": 0.45
             },
-            "max_points": 3.0
+            "max_points": 0.6666666666666666
           },
           {
             "id": "CP_D6_p04_tap_approach_jog_anti_skating_code",
@@ -1040,11 +1040,11 @@
               "eps_tol": 0.09,
               "eps_max": 0.42
             },
-            "max_points": 3.0
+            "max_points": 0.6666666666666666
           },
           {
-            "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm",
-            "title": "Full-cast biomechanical & mechanical motion naturalness: p01 startle recoil, stumble-dodge, face-wipe & knee-flexed hat stoop; p02 crouched sneak, kink stomp, arm-pumping sprint & tree peek; p03 distance-matched rolling wheelbarrow push; p04 jogging decel & rotary valve turn; p05 shear clipping & dodge; and elastic hose deformation (0-4 anchored)",
+            "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part1",
+            "title": "Stomp and recoil, stumble and dodge",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -1055,20 +1055,85 @@
               ],
               "clip_pad_frames": 8,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
-              "pass_criteria": "Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
-              "deduction_focus": "Deduct strictly from 4 for robotic linear keyframe sliding without alternating planted footsteps, stiff upright translation during p01's recoil or hat pickup, frozen non-rotating wheelbarrow wheel, rigid-stick hose popping, or frozen statue postures on secondary actors.",
+              "question": "Assess only Stomp and recoil, stumble and dodge. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
+              "pass_criteria": "For Stomp and recoil, stumble and dodge, meet the applicable requirements in this task description: Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
+              "deduction_focus": "Score only Stomp and recoil, stumble and dodge. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "reference_images": [
                 "inputs/granularity_reference.png"
-              ]
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Stomp and recoil, stumble and dodge are visibly fulfilled at the specified granularity.",
+                "3": "The required Stomp and recoil, stumble and dodge is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
             },
-            "max_points": 3.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part2",
+            "title": "Valve shutoff, clipping and hat pickup",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                24,
+                552
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "question": "Assess only Valve shutoff, clipping and hat pickup. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
+              "pass_criteria": "For Valve shutoff, clipping and hat pickup, meet the applicable requirements in this task description: Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
+              "deduction_focus": "Score only Valve shutoff, clipping and hat pickup. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Valve shutoff, clipping and hat pickup are visibly fulfilled at the specified granularity.",
+                "3": "The required Valve shutoff, clipping and hat pickup is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part3",
+            "title": "Hose deformation and wheelbarrow travel",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                24,
+                552
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "question": "Assess only Hose deformation and wheelbarrow travel. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 5 actors and moving mechanisms: (1) Does p01_gardener exhibit smooth watering wrist sweeps, a natural forward lean to peer into the dry nozzle, an immediate startled head/spine snap into an off-balance multi-step >= 1.1m backward stumble-dodge with realistic weight recovery, free-hand face wiping, and knee/hip flexion when picking up gardener_sun_hat? (2) Does p02_prankster_boy move with a crouched tiptoe sneak, full-weight knee bend to fold and stomp garden_hose_line, springy hop-off release, energetic arm-and-leg-pumping curved getaway sprint around shade_tree_trunk, and natural upper-body peek-out lean? (3) Does p03_yard_assistant walk with a forward-leaning barrow push while garden_wheelbarrow's front wheel spins proportionally to ground distance traveled (zero frozen-wheel sliding) before smoothly setting its rear legs down? (4) Do p04_tap_helper decelerate naturally from a brisk jog into a planted rotary wrist/arm turn of tap_cross_handle, p05_hedge_gardener articulate hedge_shears_tool and sidestep naturally, and garden_hose_line deform smoothly along the ground without stiff rigid-rod popping?",
+              "pass_criteria": "For Hose deformation and wheelbarrow travel, meet the applicable requirements in this task description: Organic weight transfer, joint flexion, anticipation, and follow-through across all 5 actors (sneak, stomp, startle stumble-dodge, sprint, jog, rotary valve shutoff, shear clipping, and stooping hat pickup), true distance-matched wheelbarrow wheel rotation, and smooth continuous hose deformation.",
+              "deduction_focus": "Score only Hose deformation and wheelbarrow travel. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Hose deformation and wheelbarrow travel are visibly fulfilled at the specified granularity.",
+                "3": "The required Hose deformation and wheelbarrow travel is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Use articulated visor-head figures and solid grasping hands for the hose and nozzle contacts.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1170,6 +1235,15 @@
     },
     "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm": {
       "title": "全员五角色与机构生物力学自然度：P01 受惊急仰踉跄闪避、抹脸与屈膝拾帽，P02 猫腰潜行、踩管、摆臂冲刺与树后探头，P03 前轮等距滚动推车，P04 减速站定旋阀，P05 剪枝侧闪及软管连续弹性形变（0–4 五档锚定）"
+    },
+    "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part1": {
+      "title": "Stomp and recoil, stumble and dodge"
+    },
+    "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part2": {
+      "title": "Valve shutoff, clipping and hat pickup"
+    },
+    "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part3": {
+      "title": "Hose deformation and wheelbarrow travel"
     }
   },
   "generation_results": [

@@ -1089,11 +1089,11 @@
               "eps_tol": 0.12,
               "eps_max": 0.4
             },
-            "max_points": 6.0
+            "max_points": 2.0
           },
           {
-            "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm",
-            "title": "Coupled wrist/elbow/torso foosball biomechanics for P01 & P02, natural score-slide & applause by P03, grounded walk & set-down by P04, and realistic rolling ball spin/friction deceleration (0-4 anchored)",
+            "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part1",
+            "title": "Rod wrist snap and torso follow-through",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -1104,19 +1104,85 @@
               ],
               "clip_pad_frames": 4,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
-              "pass_criteria": "Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
+              "question": "Assess only Rod wrist snap and torso follow-through. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
+              "pass_criteria": "For Rod wrist snap and torso follow-through, meet the applicable requirements in this task description: Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
               "reference_images": [
                 "inputs/granularity_reference.png"
-              ]
+              ],
+              "deduction_focus": "Score only Rod wrist snap and torso follow-through. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Rod wrist snap and torso follow-through are visibly fulfilled at the specified granularity.",
+                "3": "The required Rod wrist snap and torso follow-through is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
             },
-            "max_points": 6.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part2",
+            "title": "Bead slide, clapping and cup placement",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                380
+              ],
+              "clip_pad_frames": 4,
+              "num_frames": 12,
+              "question": "Assess only Bead slide, clapping and cup placement. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
+              "pass_criteria": "For Bead slide, clapping and cup placement, meet the applicable requirements in this task description: Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "deduction_focus": "Score only Bead slide, clapping and cup placement. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Bead slide, clapping and cup placement are visibly fulfilled at the specified granularity.",
+                "3": "The required Bead slide, clapping and cup placement is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part3",
+            "title": "Ball rolling and damping",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                380
+              ],
+              "clip_pad_frames": 4,
+              "num_frames": 12,
+              "question": "Assess only Ball rolling and damping. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
+              "pass_criteria": "For Ball rolling and damping, meet the applicable requirements in this task description: Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "deduction_focus": "Score only Ball rolling and damping. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Ball rolling and damping are visibly fulfilled at the specified granularity.",
+                "3": "The required Ball rolling and damping is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read rod control, bead movement and clapping from the block hands and joint motion.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1236,6 +1302,15 @@
     },
     "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm": {
       "title": "P01/P02 手腕手肘与上身重心联动的桌上足球操控运动学、P03 拨珠鼓掌与 P04 步行放杯自然度及黄球滚动摩擦减速曲线（0–4 锚定）"
+    },
+    "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part1": {
+      "title": "Rod wrist snap and torso follow-through"
+    },
+    "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part2": {
+      "title": "Bead slide, clapping and cup placement"
+    },
+    "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part3": {
+      "title": "Ball rolling and damping"
     }
   },
   "generation_results": [

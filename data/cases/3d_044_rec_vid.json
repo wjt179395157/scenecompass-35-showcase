@@ -242,8 +242,8 @@
             "max_points": 4.0
           },
           {
-            "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm",
-            "title": "Multi-zone 3D structural topology & hollow cavities: recessed hollow fireplace firebox housing cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside open South split-level portal (no ramp wedge), triple stone-arched glazed bays, exposed ceiling beams, open entry & staircase portals, hollow 3-shelf circular cabinet, and open under-furniture leg/scissor clearances (0-4 anchored)",
+            "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part1",
+            "title": "firebox, openings and three-riser stair",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -260,18 +260,50 @@
                 10313,
                 10914
               ],
-              "question": "Inspect the candidate 3D multi-view renders (6 interior calibrated cam_frame_* views and 4 exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the reference walkthrough keyframes from 42445680.mov on 0-4 strictly for 3D structural completeness, stepped staircase geometry, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is clearly visible and verifiable across the 6 interior cam_* tiles): (1) does arched_brick_fireplace_and_hearth feature a genuinely recessed hollow brick firebox cavity beneath its wooden mantel beam that houses the freestanding cast_iron_wood_stove and flue pipe rather than a flat solid brick box? (2) is staircase_treads_and_stringers modeled as a 3-riser stepped lower wooden staircase (2 full horizontal intermediate wooden treads plus top wooden landing nosing/threshold, 3 vertical risers, and angled right-hand stringer) recessed inside the single open rectangular Room-South split-level portal rather than a smooth sloped ramp wedge? (3) are the double oak entry doorway, the open rectangular Room-South split-level staircase portal, the triple stone-arched glazed bays, and the exposed dark-timber ceiling beams reconstructed in connected 3D space without flat blocker planes sealing open portal mouths or hallucinated unseen rooms? (4) do round_glazed_display_cabinet (3 hollow internal shelves behind semicircular glazed doors), upright_black_piano (recessed under-keybed leg clearance), sofa_back_console_table (open lower slatted shelf & leg clearance), slatted_coffee_table, folding_x_book_stand, and folding_leather_stool preserve genuine open cavities and scissor-leg under-clearances rather than solid extruded blocks?",
-              "pass_criteria": "True hollow recessed brick firebox housing the cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside the open Room-South split-level portal, open double-door entry & staircase portals, triple stone-arched glazed bays, exposed ceiling beams, hollow 3-shelf circular glazed cabinet, hollow concave console bowl, and open leg/scissor clearances under all tables, stands, and stools in textured PBR 3D geometry.",
-              "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone spatial connectivity, stepped stair treads/risers, and open hollow negative spaces on this textured PBR 3D reconstruction (never deduct for textured PBR materials, never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is verifiable in the 6 interior cam_* tiles). Deduct if the fireplace is a solid un-recessed brick block, if the staircase is a smooth sloped ramp wedge lacking distinct treads/risers, if tables/folding stands/stool lack open under-frame leg clearances, if doorways/portals are sealed shut at their mouths with flat walls, or if major furnishings are missing or melted.",
+              "question": "Assess only firebox, openings and three-riser stair. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (6 interior calibrated cam_frame_* views and 4 exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the reference walkthrough keyframes from 42445680.mov on 0-4 strictly for 3D structural completeness, stepped staircase geometry, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is clearly visible and verifiable across the 6 interior cam_* tiles): (1) does arched_brick_fireplace_and_hearth feature a genuinely recessed hollow brick firebox cavity beneath its wooden mantel beam that houses the freestanding cast_iron_wood_stove and flue pipe rather than a flat solid brick box? (2) is staircase_treads_and_stringers modeled as a 3-riser stepped lower wooden staircase (2 full horizontal intermediate wooden treads plus top wooden landing nosing/threshold, 3 vertical risers, and angled right-hand stringer) recessed inside the single open rectangular Room-South split-level portal rather than a smooth sloped ramp wedge? (3) are the double oak entry doorway, the open rectangular Room-South split-level staircase portal, the triple stone-arched glazed bays, and the exposed dark-timber ceiling beams reconstructed in connected 3D space without flat blocker planes sealing open portal mouths or hallucinated unseen rooms? (4) do round_glazed_display_cabinet (3 hollow internal shelves behind semicircular glazed doors), upright_black_piano (recessed under-keybed leg clearance), sofa_back_console_table (open lower slatted shelf & leg clearance), slatted_coffee_table, folding_x_book_stand, and folding_leather_stool preserve genuine open cavities and scissor-leg under-clearances rather than solid extruded blocks?",
+              "pass_criteria": "For firebox, openings and three-riser stair, meet the applicable requirements in this task description: True hollow recessed brick firebox housing the cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside the open Room-South split-level portal, open double-door entry & staircase portals, triple stone-arched glazed bays, exposed ceiling beams, hollow 3-shelf circular glazed cabinet, hollow concave console bowl, and open leg/scissor clearances under all tables, stands, and stools in textured PBR 3D geometry.",
+              "deduction_focus": "Score only firebox, openings and three-riser stair. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Studio-grade multi-zone 3D topology (1.00): Deeply recessed hollow brick firebox with cast-iron stove, crisp 3-riser stepped wooden staircase recessed inside the open South split-level portal, triple sandstone arched bays, exposed ceiling beams, open entry and staircase portals, hollow 3-shelf circular glazed cabinet, and clean open leg/scissor cavities across all tables, stands, and seating.",
-                "3": "Strong 3D topology with minor local simplifications (0.75): Hollow firebox, stepped stair treads/risers, open portals, triple stone arches, circular display cabinet shelves, and open under-table/scissor-leg clearances all hold cleanly, with only 1-2 minor simplifications on small shelf trinkets or trim.",
-                "2": "Blocky 3D shortcuts or obstructed negative spaces (0.50): Macro room layout is recognizable, but either the fireplace recess is shallow/flat-capped, the staircase is simplified toward a blocky ramp, or coffee-table/console/folding-stand under-clearances are partially fused into solid pillars.",
-                "1": "Severely incomplete or fused 3D geometry (0.25): Major zones (such as the piano corner, fireplace inglenook, staircase, or seating group) are missing, collapsed into noisy mesh soup, or replaced with flat solid boxes.",
-                "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential timber-beamed living room in 3D."
+                "4": "All applicable requirements for firebox, openings and three-riser stair are visibly fulfilled at the specified granularity.",
+                "3": "The required firebox, openings and three-riser stair is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               }
             },
-            "max_points": 4.0
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part2",
+            "title": "furniture cavities and architectural detailing",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "ref_video": "42445680.mov",
+              "frames": [
+                109,
+                1898,
+                2100,
+                4025,
+                5332,
+                7414,
+                9713,
+                10313,
+                10914
+              ],
+              "question": "Assess only furniture cavities and architectural detailing. Apply the relevant details from the original task question: Inspect the candidate 3D multi-view renders (6 interior calibrated cam_frame_* views and 4 exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the reference walkthrough keyframes from 42445680.mov on 0-4 strictly for 3D structural completeness, stepped staircase geometry, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; do NOT penalize minor top/bottom margin framing differences due to the 16:9 1280x720 diagnostic render crop relative to 4:3 1920x1440 calibrated keyframes, and do NOT penalize exterior-wall or ceiling-beam occlusion on automated quad_* orbital tiles when interior furniture is clearly visible and verifiable across the 6 interior cam_* tiles): (1) does arched_brick_fireplace_and_hearth feature a genuinely recessed hollow brick firebox cavity beneath its wooden mantel beam that houses the freestanding cast_iron_wood_stove and flue pipe rather than a flat solid brick box? (2) is staircase_treads_and_stringers modeled as a 3-riser stepped lower wooden staircase (2 full horizontal intermediate wooden treads plus top wooden landing nosing/threshold, 3 vertical risers, and angled right-hand stringer) recessed inside the single open rectangular Room-South split-level portal rather than a smooth sloped ramp wedge? (3) are the double oak entry doorway, the open rectangular Room-South split-level staircase portal, the triple stone-arched glazed bays, and the exposed dark-timber ceiling beams reconstructed in connected 3D space without flat blocker planes sealing open portal mouths or hallucinated unseen rooms? (4) do round_glazed_display_cabinet (3 hollow internal shelves behind semicircular glazed doors), upright_black_piano (recessed under-keybed leg clearance), sofa_back_console_table (open lower slatted shelf & leg clearance), slatted_coffee_table, folding_x_book_stand, and folding_leather_stool preserve genuine open cavities and scissor-leg under-clearances rather than solid extruded blocks?",
+              "pass_criteria": "For furniture cavities and architectural detailing, meet the applicable requirements in this task description: True hollow recessed brick firebox housing the cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside the open Room-South split-level portal, open double-door entry & staircase portals, triple stone-arched glazed bays, exposed ceiling beams, hollow 3-shelf circular glazed cabinet, hollow concave console bowl, and open leg/scissor clearances under all tables, stands, and stools in textured PBR 3D geometry.",
+              "deduction_focus": "Score only furniture cavities and architectural detailing. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for furniture cavities and architectural detailing are visibly fulfilled at the specified granularity.",
+                "3": "The required furniture cavities and architectural detailing is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 2.0
           }
         ]
       },
@@ -1030,7 +1062,7 @@
       }
     ],
     "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect the recessed fireplace, three risers inside the split-level doorway and passive woven floor lamp.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1155,6 +1187,12 @@
     },
     "CP_D4_sweep_piano_fallboard_hinge_motor": {
       "title": "piano_fallboard_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part1": {
+      "title": "firebox, openings and three-riser stair"
+    },
+    "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part2": {
+      "title": "furniture cavities and architectural detailing"
     }
   },
   "generation_results": [

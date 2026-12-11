@@ -1080,7 +1080,7 @@
               "eps_tol": 0.11,
               "eps_max": 0.45
             },
-            "max_points": 2.0
+            "max_points": 0.4
           },
           {
             "id": "CP_D6_p06_wardrobe_push_foot_skating_code",
@@ -1105,7 +1105,7 @@
               "eps_tol": 0.1,
               "eps_max": 0.4
             },
-            "max_points": 2.0
+            "max_points": 0.4
           },
           {
             "id": "CP_D6_p02_wing_to_stage_relay_foot_skating_code",
@@ -1130,7 +1130,7 @@
               "eps_tol": 0.1,
               "eps_max": 0.42
             },
-            "max_points": 2.0
+            "max_points": 0.4
           },
           {
             "id": "CP_D6_p04_wagon_lead_push_foot_skating_code",
@@ -1155,7 +1155,7 @@
               "eps_tol": 0.1,
               "eps_max": 0.42
             },
-            "max_points": 2.0
+            "max_points": 0.4
           },
           {
             "id": "CP_D6_p07_wagon_tail_push_foot_skating_code",
@@ -1180,11 +1180,11 @@
               "eps_tol": 0.1,
               "eps_max": 0.42
             },
-            "max_points": 2.0
+            "max_points": 0.4
           },
           {
-            "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm",
-            "title": "Biomechanical & mechanical motion quality: speed hierarchy (~2.0 m/s runner jog vs ~1.4 m/s wing clear-out vs ~0.75 m/s heavy wagon push), knee/hip flexion during >=0.30 m fly-bar crouch-duck, p03 backward-stepping rope haul, p05 step-by-step +0.40 m riser climb, and smooth mechanism easing (0-4 anchored)",
+            "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part1",
+            "title": "Crouch-duck, floor lock and riser ascent",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -1195,27 +1195,85 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
-              "pass_criteria": "Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
-              "deduction_focus": "Audit D6 biomechanical gait, articulated posture transitions, and mechanism motion curves ONLY: deduct strictly if characters glide/ice-skate across the floor with unbent stiff legs; if p02 translates downward rigidly without bending knees/hips during the fly-bar duck; if p05 pops/floats vertically onto the +0.40 m riser without stepping onto the intermediate tread; or if mechanisms (batten, arbor, wagon, curtains) snap instantaneously with un-eased linear stops.",
+              "question": "Assess only Crouch-duck, floor lock and riser ascent. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
+              "pass_criteria": "For Crouch-duck, floor lock and riser ascent, meet the applicable requirements in this task description: Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
+              "deduction_focus": "Score only Crouch-duck, floor lock and riser ascent. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Natural articulated full-body biomechanics & damped theatrical mechanics (1.00): Distinct jog vs walk vs heavy-push gaits with planted feet, deep knee/hip-flexed crouch-duck by p02, active stepping rope haul by p03, grounded two-step +0.40 m riser climb & staff raise by p05, and smooth second-order easing on all three mechanisms.",
-                "3": "Solid articulated motion & speed contrast with 1-2 minor stiffness artifacts (0.75): Grounded strides, clear crouch-duck and step-up articulation, and smooth mechanism easing with minor stiffness on secondary arm swings.",
-                "2": "Noticeable motion stiffness or mild foot slip (0.50): Walk cycles or crouch-duck/riser-climb postures look mechanical/shallow, or wagon/curtains stop abruptly without deceleration easing.",
-                "1": "Severe stiff-leg skating or rigid translation (0.25): Actors slide across the floor without leg articulation, or crouch/climb is faked via rigid vertical translation.",
-                "0": "Broken kinematics (0.00): Frozen poses, chaotic limb explosions, or teleporting actors."
+                "4": "All applicable requirements for Crouch-duck, floor lock and riser ascent are visibly fulfilled at the specified granularity.",
+                "3": "The required Crouch-duck, floor lock and riser ascent is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
             },
-            "max_points": 2.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part2",
+            "title": "Rope haul and ensemble speed contrast",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Rope haul and ensemble speed contrast. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
+              "pass_criteria": "For Rope haul and ensemble speed contrast, meet the applicable requirements in this task description: Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
+              "deduction_focus": "Score only Rope haul and ensemble speed contrast. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Rope haul and ensemble speed contrast are visibly fulfilled at the specified granularity.",
+                "3": "The required Rope haul and ensemble speed contrast is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part3",
+            "title": "Rigging, wagon and curtain easing",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Rigging, wagon and curtain easing. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY biomechanical articulation and mechanical motion naturalness across Frames 1-576: (1) Is there clear, realistic speed contrast across p01_prop_runner's urgent ~1.9-2.1 m/s backstage jog, p02/p04/p07's brisk ~1.2-1.5 m/s wing clear-out, and the slower load-leaning ~0.7-0.85 m/s pushing gaits of p06 (rolling_wardrobe_rack) and p04+p07 (heavy rolling_scenic_riser_wagon) with alternating leg swings and planted footsteps? (2) Does p02_wing_stagehand exhibit genuine knee, hip, and waist flexion during the >=0.30 m crouch-duck beneath the lowest lantern-can underside of descending_fly_bar_batten (tilting hero_lantern_staff down and recovering smoothly into an unbroken onstage walk), does p03_flyman_rigger step backward ~0.65-0.80 m into a knee-bent belaying stance while hauling hand-over-hand, and does p05_lead_performer step cleanly onto the intermediate +0.20 m tread before rising onto the +0.40 m wagon top deck and raising hero_lantern_staff smoothly? (3) Do descending_fly_bar_batten, rising_counterweight_arbor, rolling_scenic_riser_wagon, and main_proscenium_curtain_left/right accelerate and decelerate smoothly without robotic linear keyframe snaps?",
+              "pass_criteria": "For Rigging, wagon and curtain easing, meet the applicable requirements in this task description: Readable multi-actor speed hierarchy; grounded alternating bipedal strides without stiff-leg ice-skating; convincing knee/hip/torso flexion during p02's >=0.30 m crouch-duck, p04's floor-lock bend, p03's backward-stepping rope haul, and p05's two-step +0.40 m riser ascension; and smooth damped easing on the fly-bar/arbor rigging, curved wagon stop, and parting proscenium curtains.",
+              "deduction_focus": "Score only Rigging, wagon and curtain easing. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Rigging, wagon and curtain easing are visibly fulfilled at the specified granularity.",
+                "3": "The required Rigging, wagon and curtain easing is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read backstage characters through segmented limbs, block grasping hands and separate flat-color parts.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1329,6 +1387,15 @@
     },
     "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm": {
       "title": "多工种速度层级对比（~2.0 m/s 急跑 vs ~1.4 m/s 清场 vs ~0.75 m/s 重车推行）、>=0.30m 屈膝髋低姿钻杆、p03 退步拉绳系销、p05 逐级 +0.40m 登阶及三机构平滑加减速自然度（0–4 五档锚定）"
+    },
+    "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part1": {
+      "title": "Crouch-duck, floor lock and riser ascent"
+    },
+    "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part2": {
+      "title": "Rope haul and ensemble speed contrast"
+    },
+    "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part3": {
+      "title": "Rigging, wagon and curtain easing"
     }
   },
   "generation_results": [

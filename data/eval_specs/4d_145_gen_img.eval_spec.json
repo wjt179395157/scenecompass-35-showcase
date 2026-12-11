@@ -1020,11 +1020,11 @@
             "eps_tol": 0.08,
             "eps_max": 0.35
           },
-          "max_points": 6.5
+          "max_points": 1.0
         },
         {
-          "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm",
-          "title": "Alternating freestyle stroke & body-roll biomechanics, athletic block-mount & explosive pike-to-streamline dive kinematics across 8 swimmers, and natural grounded walking/leaning kinematics across 2 poolside officials (0-4 anchored)",
+          "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part1",
+          "title": "Freestyle arm, torso and kick cycles",
           "source": "vlm_api",
           "critical": false,
           "params": {
@@ -1035,19 +1035,84 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
-            "pass_criteria": "Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
-            "deduction_focus": "Deduct strictly from 4 for rigid mannequin swimmers sliding through water without continuous alternating arm/leg strokes; floating or linear-interpolated block dives lacking leg push-off acceleration or parabolic gravity curvature; ice-skating or stiff-legged root translation on j01_relay_takeoff_judge or j02_lane3_timer_official; or abrupt velocity kinks.",
+            "question": "Assess only Freestyle arm, torso and kick cycles. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
+            "pass_criteria": "For Freestyle arm, torso and kick cycles, meet the applicable requirements in this task description: Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
+            "deduction_focus": "Score only Freestyle arm, torso and kick cycles. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "reference_images": [
               "inputs/granularity_reference.png"
-            ]
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Freestyle arm, torso and kick cycles are visibly fulfilled at the specified granularity.",
+              "3": "The required Freestyle arm, torso and kick cycles is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
           },
-          "max_points": 6.5
+          "max_points": 4.8
+        },
+        {
+          "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part2",
+          "title": "Block mount, dive arc and streamline",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              12,
+              372
+            ],
+            "clip_pad_frames": 8,
+            "num_frames": 12,
+            "question": "Assess only Block mount, dive arc and streamline. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
+            "pass_criteria": "For Block mount, dive arc and streamline, meet the applicable requirements in this task description: Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
+            "deduction_focus": "Score only Block mount, dive arc and streamline. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Block mount, dive arc and streamline are visibly fulfilled at the specified granularity.",
+              "3": "The required Block mount, dive arc and streamline is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 4.8
+        },
+        {
+          "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm_part3",
+          "title": "Officials’ timing gestures and hip hinge",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              12,
+              372
+            ],
+            "clip_pad_frames": 8,
+            "num_frames": 12,
+            "question": "Assess only Officials’ timing gestures and hip hinge. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
+            "pass_criteria": "For Officials’ timing gestures and hip hinge, meet the applicable requirements in this task description: Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
+            "deduction_focus": "Score only Officials’ timing gestures and hip hinge. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Officials’ timing gestures and hip hinge are visibly fulfilled at the specified granularity.",
+              "3": "The required Officials’ timing gestures and hip hinge is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 2.4
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use neutral-clay segmented swimmers and paddle palms. Read exchanges by arm reach and contact.",
-  "judge_revision": "granularity-v2",
+  "judge_revision": "task-components-v1",
   "aggregation_revision": "independent-v1"
 }

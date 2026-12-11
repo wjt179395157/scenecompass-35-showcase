@@ -972,7 +972,7 @@
               "eps_tol": 0.075,
               "eps_max": 0.35
             },
-            "max_points": 4.0
+            "max_points": 1.0
           },
           {
             "id": "CP_D6_carpenters_laydown_active_walk_foot_skating_code",
@@ -998,11 +998,11 @@
               "eps_tol": 0.085,
               "eps_max": 0.35
             },
-            "max_points": 4.0
+            "max_points": 1.0
           },
           {
-            "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm",
-            "title": "Full-body biomechanical naturalness across R01 weighted bag carry, high-knee plank step-over, planted coiled triple-extension heave & follow-through, P01 latch-lock & braced lean, P02/P03 dual plank lift, P04 wheelbarrow stride, and P05 cyclic rung climb (0-4 anchored)",
+            "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part1",
+            "title": "Robot plank step-over and single-foot balance",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -1013,24 +1013,76 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
-              "pass_criteria": "Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
-              "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframing lacking coil anticipation or throw follow-through on R01; foot sliding on R01 during the plank step-over or two-hand heave; stiff chess-piece gliding without alternating leg strides on P02, P03, or P04; elevator-like floating without cyclic hand/foot rung stepping on P05; or abrupt pose pops across shot cuts.",
+              "question": "Assess only Robot plank step-over and single-foot balance. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
+              "pass_criteria": "For Robot plank step-over and single-foot balance, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+              "deduction_focus": "Score only Robot plank step-over and single-foot balance. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Studio-grade humanoid robot & construction crew biomechanics (1.00): Weighted bag inertia, balanced high-knee plank clearance, powerful coiled heave with locked feet and full follow-through on R01, plus natural articulated stooping, lifting, barrow-pushing stride, latch locking, and rung-by-rung ladder climbing across P01-P05.",
-                "3": "Natural overall biomechanics with 1-2 minor easing stiffnesses (0.75): R01's step-over, coiled heave, follow-through, and P01-P05's walking, pushing, lifting, and climbing read convincingly, with slight uniform interpolation on 1 peripheral worker transition.",
-                "2": "Noticeably stiff / programmatic keyframing (0.50): Macro actions occur, but R01's heave lacks deep lower-body coil/follow-through, or background workers exhibit partial foot sliding or stiff torso posture.",
-                "1": "Severely robotic or broken kinematics (0.25): Characters glide like rigid chess pieces without alternating footsteps, P05 rises without climbing rungs, or limbs twist unnaturally.",
-                "0": "Static or corrupted animation (0.00): Figures remain mostly frozen or rig hierarchies break apart."
+                "4": "All applicable requirements for Robot plank step-over and single-foot balance are visibly fulfilled at the specified granularity.",
+                "3": "The required Robot plank step-over and single-foot balance is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               }
             },
-            "max_points": 4.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part2",
+            "title": "Overhead heave and extension",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Overhead heave and extension. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
+              "pass_criteria": "For Overhead heave and extension, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+              "deduction_focus": "Score only Overhead heave and extension. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Overhead heave and extension are visibly fulfilled at the specified granularity.",
+                "3": "The required Overhead heave and extension is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part3",
+            "title": "Crew lifting, wheelbarrow and ladder coordination",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Crew lifting, wheelbarrow and ladder coordination. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 6 articulated actors (R01 + P01-P05): (1) does R01_atlas_carrier move with convincing humanoid weight transfer across its chest-high bag carry, balanced single-leg support during the high-knee step-over across timber_plank_obstacle, locked non-sliding planted feet during the deep knee/hip/shoulder coil, explosive upward two-hand heave, overhead arm follow-through, and grounded recovery steps; and (2) do P01-P05 exhibit authentic articulated human kinematics across P01's cautious step-back, forward reach to slide cradle_stop_latch, and one-hand guardrail-braced inspection lean, P02/P03's coordinated two-worker stooping, lifting, carrying, and racking of timber_plank_obstacle, P04's forward-leaning walking stride while pushing mortar_wheelbarrow and lowering its legs, and P05's cyclic hand-over-hand and foot-on-rung climbing ascent and step-through onto the west upper platform?",
+              "pass_criteria": "For Crew lifting, wheelbarrow and ladder coordination, meet the applicable requirements in this task description: Convincing pelvis weight shifts, stable single-foot balance and high-knee flexion on R01's plank step-over, locked planted feet with deep knee/hip coil and full triple-extension follow-through on R01's overhead bag heave, and natural alternating footsteps, stooping/lifting coordination, leaning wheelbarrow push gait, and rung-by-rung ladder climbing articulation across P01-P05 without chess-piece gliding or sudden pose snaps.",
+              "deduction_focus": "Score only Crew lifting, wheelbarrow and ladder coordination. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Crew lifting, wheelbarrow and ladder coordination are visibly fulfilled at the specified granularity.",
+                "3": "The required Crew lifting, wheelbarrow and ladder coordination is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Preserve baseline scaffold and worker hierarchy, separate joints and flat part colors.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1137,6 +1189,15 @@
     "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm": {
       "title": "全员六角色生物力学自然度：R01 携包惯性、单腿支撑高抬膝跨板、锁足深蹲蓄力过顶抛投与随挥恢复，以及 P01–P05 推锁扶栏、双人弯腰抬板码架、前倾推车步态与循环手脚爬梯（0–4 五档锚定）",
       "criteria": "4分要求R01跨板重心平衡自然、起抛前有扎实的屈膝沉髋下摆蓄力且双足锁死零滑移、脱手后有完整双臂随挥与重心恢复，P01–P05交替迈步、弯腰抬放、前倾推车及逐级手脚攀爬协调自然零棋子滑移。"
+    },
+    "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part1": {
+      "title": "Robot plank step-over and single-foot balance"
+    },
+    "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part2": {
+      "title": "Overhead heave and extension"
+    },
+    "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part3": {
+      "title": "Crew lifting, wheelbarrow and ladder coordination"
     }
   },
   "generation_results": [

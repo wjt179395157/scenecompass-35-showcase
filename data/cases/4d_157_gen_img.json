@@ -880,11 +880,11 @@
               "eps_tol": 0.08,
               "eps_max": 0.45
             },
-            "max_points": 6.5
+            "max_points": 1.0
           },
           {
-            "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm",
-            "title": "Full-body acrobatic & contemporary dance naturalness: wrist/shoulder load compression in handstands, parabolic flight & landing flexion, fluid floor-slide & spiral phrases, weighted block carry, and rolling cart walk (0-4 anchored)",
+            "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part1",
+            "title": "Palm support and loaded handstand transitions",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -895,20 +895,114 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
-              "pass_criteria": "Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
-              "deduction_focus": "Deduct strictly from 4 for rigid mannequin-like torso spinning without limb articulation, sliding planted hands during handstands, ice-skating footsteps on walking/running actors, abrupt linear velocity kinks or mid-air pauses, or frozen non-rotating cart wheels.",
+              "question": "Assess only Palm support and loaded handstand transitions. Apply the relevant details from the original task question: Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+              "pass_criteria": "For Palm support and loaded handstand transitions, meet the applicable requirements in this task description: Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+              "deduction_focus": "Score only Palm support and loaded handstand transitions. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "reference_images": [
                 "inputs/granularity_reference.png"
-              ]
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Palm support and loaded handstand transitions are visibly fulfilled at the specified granularity.",
+                "3": "The required Palm support and loaded handstand transitions is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
             },
-            "max_points": 6.5
+            "max_points": 3.4285714285714284
+          },
+          {
+            "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part2",
+            "title": "Aerial vault and arc",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Aerial vault and arc. Apply the relevant details from the original task question: Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+              "pass_criteria": "For Aerial vault and arc, meet the applicable requirements in this task description: Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+              "deduction_focus": "Score only Aerial vault and arc. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Aerial vault and arc are visibly fulfilled at the specified granularity.",
+                "3": "The required Aerial vault and arc is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.4285714285714284
+          },
+          {
+            "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part3",
+            "title": "Single-leg landing and ensemble follow-through",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Single-leg landing and ensemble follow-through. Apply the relevant details from the original task question: Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+              "pass_criteria": "For Single-leg landing and ensemble follow-through, meet the applicable requirements in this task description: Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+              "deduction_focus": "Score only Single-leg landing and ensemble follow-through. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Single-leg landing and ensemble follow-through are visibly fulfilled at the specified granularity.",
+                "3": "The required Single-leg landing and ensemble follow-through is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 3.4285714285714284
+          },
+          {
+            "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part4",
+            "title": "Director and sound cart motion",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Director and sound cart motion. Apply the relevant details from the original task question: Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+              "pass_criteria": "For Director and sound cart motion, meet the applicable requirements in this task description: Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+              "deduction_focus": "Score only Director and sound cart motion. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "anchors": {
+                "4": "All applicable requirements for Director and sound cart motion are visibly fulfilled at the specified granularity.",
+                "3": "The required Director and sound cart motion is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 1.7142857142857142
           }
         ]
       }
     ],
     "visual_target": "Detailed Proxy · Neutral Clay. Read five fine articulated dancers by hair/clothing silhouette, wrist support and landing posture in neutral clay.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1010,6 +1104,18 @@
     "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm": {
       "title": "全员五角色与推车生物力学自然度：双手倒立腕肘肩真实承重、抛物线腾空与单腿深屈缓冲平衡、低位滑铲旋身起立、负重搬箱抵扶、弧线现代舞流动及交替踏步万向轮滚动（0–4 五档锚定）",
       "criteria": "4分要求P01两次倒立手掌锁死地面且腕肩有真实承重感、空中跨越与撑箱弧线顺畅、单腿落地有深沉踝膝髋屈曲卸力与双臂卷发随动平衡（零僵硬T姿旋转或突兀死冻结），P02滑铲起立连贯，P03搬箱扶箱具真实负重倾角，P04舞姿流畅，P05交替踏步零溜冰且推车四轮真实滚动。"
+    },
+    "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part1": {
+      "title": "Palm support and loaded handstand transitions"
+    },
+    "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part2": {
+      "title": "Aerial vault and arc"
+    },
+    "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part3": {
+      "title": "Single-leg landing and ensemble follow-through"
+    },
+    "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm_part4": {
+      "title": "Director and sound cart motion"
     }
   },
   "generation_results": [],

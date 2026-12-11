@@ -200,8 +200,8 @@
             "max_points": 4.5
           },
           {
-            "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm",
-            "title": "Cross-zone 3D structural topology: genuinely hollow recessed portal header track, operable hinged portal_transom_flap, top-hung open-slat + vertically-channeled padded leaves with side-only floor guides, multi-baffle sculpted felt raft, three distinct-curvature relief panels, and articulated stone-base pleated floor lamp (0-4 anchored)",
+            "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part1",
+            "title": "portal track, hangers and transom",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -213,18 +213,45 @@
                 "references/R3_textile_relief_triptych.png",
                 "references/R6_pleated_floor_lamp.png"
               ],
-              "question": "Evaluate on 0-4 the 3D structural topology and hollow mechanical interface construction across the rendered multi-view inspection mosaic. Note: quad_* tiles in the mosaic are automated exterior bounding-box views of the preserved apartment outer shell and garden; inspect and grade the interior retrofit strictly from the eight interior cam_* tiles (cam_CAM_* and cam_Cam_*), and never log exterior-shell occlusion on quad_* tiles as a defect: (1) is acoustic_portal_frame fitted cleanly to the existing threshold opening without cutting walls/ceiling, featuring a genuinely hollow recessed overhead roller-track channel, an operable upper horizontal service/bypass flap (portal_transom_flap) on real hinge barrels, and discreet lateral side floor guides strictly outside a >=1.20m rail-free central walk-through passage? (2) do both top-hung leaves (divider_leaf_window_side and divider_leaf_wall_side) combine framed open upper vertical slats, rounded vertically-channeled lower padded fields, inner edge pulls, and top roller hangers engaged inside the hollow header slot? (3) does suspended_felt_raft exhibit R2's rounded timber outer collar, stepped felt backing slab, sculpted S-wave underside ribs, and direct vertical suspension rods anchored to the living-room ceiling slab? (4) are the three portrait far-wall reliefs (R3, with distinct rib curvature profiles across the three panels), four separate sofa cushions/bolsters, rounded bound rug, and three-part rotary-collar stone-base pleated lamp all modeled with genuine 3D thickness and decoupled hardware?",
-              "pass_criteria": "Every architectural and furnishing retrofit exhibits genuine 3D structural thickness and functional mechanical decoupling: a real hollow recessed overhead track channel receiving top-hung leaf hangers, a hinged upper portal_transom_flap, side-only floor guides leaving a rail-free central passage, sculpted multi-rib ceiling raft on ceiling-anchored rods, three differently curved portrait relief panels, four distinct piped sofa cushions/bolsters, and a connected plinth-collar-stem-pleated-shade lamp.",
-              "deduction_focus": "Inspect ONLY 3D geometric completeness and hollow mechanical topology on the eight interior cam_* tiles (D1; ignore automated exterior quad_* building-shell views and never log quad_* exterior walls as a defect): deduct for solid-block header beams intersected by floating leaves without a recessed track slot, missing portal_transom_flap or missing side floor guides, any floor rail crossing the central passage, flat/unsculpted ceiling raft lacking separate wavy underside baffles, identical cloned rib geometry across all three wall reliefs, or missing pleat/diffuser/collar geometry on the floor lamp.",
+              "question": "Assess only portal track, hangers and transom. Apply the relevant details from the original task question: Evaluate on 0-4 the 3D structural topology and hollow mechanical interface construction across the rendered multi-view inspection mosaic. Note: quad_* tiles in the mosaic are automated exterior bounding-box views of the preserved apartment outer shell and garden; inspect and grade the interior retrofit strictly from the eight interior cam_* tiles (cam_CAM_* and cam_Cam_*), and never log exterior-shell occlusion on quad_* tiles as a defect: (1) is acoustic_portal_frame fitted cleanly to the existing threshold opening without cutting walls/ceiling, featuring a genuinely hollow recessed overhead roller-track channel, an operable upper horizontal service/bypass flap (portal_transom_flap) on real hinge barrels, and discreet lateral side floor guides strictly outside a >=1.20m rail-free central walk-through passage? (2) do both top-hung leaves (divider_leaf_window_side and divider_leaf_wall_side) combine framed open upper vertical slats, rounded vertically-channeled lower padded fields, inner edge pulls, and top roller hangers engaged inside the hollow header slot? (3) does suspended_felt_raft exhibit R2's rounded timber outer collar, stepped felt backing slab, sculpted S-wave underside ribs, and direct vertical suspension rods anchored to the living-room ceiling slab? (4) are the three portrait far-wall reliefs (R3, with distinct rib curvature profiles across the three panels), four separate sofa cushions/bolsters, rounded bound rug, and three-part rotary-collar stone-base pleated lamp all modeled with genuine 3D thickness and decoupled hardware?",
+              "pass_criteria": "For portal track, hangers and transom, meet the applicable requirements in this task description: Every architectural and furnishing retrofit exhibits genuine 3D structural thickness and functional mechanical decoupling: a real hollow recessed overhead track channel receiving top-hung leaf hangers, a hinged upper portal_transom_flap, side-only floor guides leaving a rail-free central passage, sculpted multi-rib ceiling raft on ceiling-anchored rods, three differently curved portrait relief panels, four distinct piped sofa cushions/bolsters, and a connected plinth-collar-stem-pleated-shade lamp.",
+              "deduction_focus": "Score only portal track, hangers and transom. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Studio-grade 3D structural topology (1.00): Hollow recessed overhead portal track with engaged top-hung hangers, hinged portal_transom_flap, discreet side-only floor guides framing a clean rail-free central passage, multi-baffle sculpted S-wave felt raft with ceiling anchor rods, three differently curved portrait wall reliefs, four piped cushions/bolsters, rounded bound rug, and rotary-collar pleated stone-base lamp are all cleanly constructed.",
-                "3": "Strong 3D geometry with 1-2 minor local hardware simplifications (0.75): All hollow track slots, hangers, side guides, wavy raft baffles, three varied reliefs, four cushions, and pleated lamp components exist as real 3D geometry, with only minor fastener or bevel simplification.",
-                "2": "Partial / simplified topology (0.50): Major assemblies are recognizable, but at least one structural interface is noticeably simplified (e.g., shallow fake groove instead of a hollow overhead track, missing transom flap or floor guides, floor bar crossing the threshold, simplified flat raft ribs, or cloned identical wall relief curves).",
-                "1": "Major topological omission (0.25): Multiple required assemblies (such as top-hung portal hardware, suspended felt raft baffles, triptych reliefs, or pleated lamp sub-parts) are solid blocks, flat planes, or missing.",
-                "0": "Absent or corrupted geometry (0.00): Threshold and living-room assemblies fail to build or corrupt the native flat enclosure."
+                "4": "All applicable requirements for portal track, hangers and transom are visibly fulfilled at the specified granularity.",
+                "3": "The required portal track, hangers and transom is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               }
             },
-            "max_points": 4.5
+            "max_points": 2.25
+          },
+          {
+            "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part2",
+            "title": "raft, wall relief and furnishing construction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "inputs/baseline_flat_render.png",
+                "references/R1_fitted_acoustic_divider.png",
+                "references/R2_suspended_felt_raft.png",
+                "references/R3_textile_relief_triptych.png",
+                "references/R6_pleated_floor_lamp.png"
+              ],
+              "question": "Assess only raft, wall relief and furnishing construction. Apply the relevant details from the original task question: Evaluate on 0-4 the 3D structural topology and hollow mechanical interface construction across the rendered multi-view inspection mosaic. Note: quad_* tiles in the mosaic are automated exterior bounding-box views of the preserved apartment outer shell and garden; inspect and grade the interior retrofit strictly from the eight interior cam_* tiles (cam_CAM_* and cam_Cam_*), and never log exterior-shell occlusion on quad_* tiles as a defect: (1) is acoustic_portal_frame fitted cleanly to the existing threshold opening without cutting walls/ceiling, featuring a genuinely hollow recessed overhead roller-track channel, an operable upper horizontal service/bypass flap (portal_transom_flap) on real hinge barrels, and discreet lateral side floor guides strictly outside a >=1.20m rail-free central walk-through passage? (2) do both top-hung leaves (divider_leaf_window_side and divider_leaf_wall_side) combine framed open upper vertical slats, rounded vertically-channeled lower padded fields, inner edge pulls, and top roller hangers engaged inside the hollow header slot? (3) does suspended_felt_raft exhibit R2's rounded timber outer collar, stepped felt backing slab, sculpted S-wave underside ribs, and direct vertical suspension rods anchored to the living-room ceiling slab? (4) are the three portrait far-wall reliefs (R3, with distinct rib curvature profiles across the three panels), four separate sofa cushions/bolsters, rounded bound rug, and three-part rotary-collar stone-base pleated lamp all modeled with genuine 3D thickness and decoupled hardware?",
+              "pass_criteria": "For raft, wall relief and furnishing construction, meet the applicable requirements in this task description: Every architectural and furnishing retrofit exhibits genuine 3D structural thickness and functional mechanical decoupling: a real hollow recessed overhead track channel receiving top-hung leaf hangers, a hinged upper portal_transom_flap, side-only floor guides leaving a rail-free central passage, sculpted multi-rib ceiling raft on ceiling-anchored rods, three differently curved portrait relief panels, four distinct piped sofa cushions/bolsters, and a connected plinth-collar-stem-pleated-shade lamp.",
+              "deduction_focus": "Score only raft, wall relief and furnishing construction. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for raft, wall relief and furnishing construction are visibly fulfilled at the specified granularity.",
+                "3": "The required raft, wall relief and furnishing construction is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              }
+            },
+            "max_points": 2.25
           }
         ]
       },
@@ -912,7 +939,7 @@
       }
     ],
     "visual_target": "Detailed 3D Geometry & Materials. Inspect portal depth, suspended felt, wall relief and the isolated furnishing finishes.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1005,6 +1032,12 @@
     },
     "CP_D4_sweep_lamp_boom_swivel_actuator": {
       "title": "lamp_boom_swivel_actuator 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part1": {
+      "title": "portal track, hangers and transom"
+    },
+    "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part2": {
+      "title": "raft, wall relief and furnishing construction"
     }
   },
   "generation_results": [

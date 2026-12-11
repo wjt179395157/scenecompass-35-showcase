@@ -692,11 +692,11 @@
               "eps_tol": 0.07,
               "eps_max": 0.35
             },
-            "max_points": 6.0
+            "max_points": 2.0
           },
           {
-            "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm",
-            "title": "Full-body biomechanical naturalness across A01's 8 centrifugal wide-V Thomas flare cycles, shoulder/wrist weight transfers, handstand freeze-to-bow recovery, and P01-P05's rotary wrenching, cart yank, deep crouch rescue, and stair climb (0-4 anchored)",
+            "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part1",
+            "title": "Flare cycles and wrist-to-shoulder load transfer",
             "source": "vlm_api",
             "critical": false,
             "params": {
@@ -707,27 +707,85 @@
               ],
               "clip_pad_frames": 0,
               "num_frames": 12,
-              "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical action naturalness across A01 and all 5 artisans P01-P05: (1) does A01 exhibit convincing centrifugal angular momentum across its ~8 flare revolutions, continuous circular pelvic orbit, visible shoulder/elbow/wrist load-bearing compression on planted palms (with zero loaded-palm skating and zero mid-air hovering pauses), smooth upward press into the balanced two-hand freeze, knee-cushioned foot landing, and articulated waist bow held cleanly at the finish; and (2) do P01-P05 move with natural human weight transfer across P01's two-handed rotary wrench cranking, P01/P02's brisk alternating retreat footsteps, P03's braced emergency cart stop and westward yank lean, P04's knee-and-hip-flexed deep crouch to retrieve and restow brass_oil_can, P05's two-step platform ascent and two-handed bodyweight lever pull, and closing applause?",
-              "pass_criteria": "Continuous centrifugal leg/pelvis momentum and grounded wrist/shoulder weight shifts across all flare cycles, handstand freeze, landing, and held bow on A01; natural alternating footsteps, braced pulling posture on P03, deep knee-flexed crouch on P04, realistic step-up climb and lever pull on P05, and lively applause across P01-P05 without stiff mannequin sliding or linear pose pops.",
-              "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframe interpolation lacking anticipation, centrifugal momentum, or follow-through; pelvis resets or hovering stalls during A01's palm handoffs; loaded palm sliding across the medallion; stiff-legged bending without knee flexion when P04 picks up brass_oil_can; rigid chess-piece gliding without alternating steps when P05 climbs the east platform or P01-P04 walk/pull; or frozen mannequin bystanders.",
+              "question": "Assess only Flare cycles and wrist-to-shoulder load transfer. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical action naturalness across A01 and all 5 artisans P01-P05: (1) does A01 exhibit convincing centrifugal angular momentum across its ~8 flare revolutions, continuous circular pelvic orbit, visible shoulder/elbow/wrist load-bearing compression on planted palms (with zero loaded-palm skating and zero mid-air hovering pauses), smooth upward press into the balanced two-hand freeze, knee-cushioned foot landing, and articulated waist bow held cleanly at the finish; and (2) do P01-P05 move with natural human weight transfer across P01's two-handed rotary wrench cranking, P01/P02's brisk alternating retreat footsteps, P03's braced emergency cart stop and westward yank lean, P04's knee-and-hip-flexed deep crouch to retrieve and restow brass_oil_can, P05's two-step platform ascent and two-handed bodyweight lever pull, and closing applause?",
+              "pass_criteria": "For Flare cycles and wrist-to-shoulder load transfer, meet the applicable requirements in this task description: Continuous centrifugal leg/pelvis momentum and grounded wrist/shoulder weight shifts across all flare cycles, handstand freeze, landing, and held bow on A01; natural alternating footsteps, braced pulling posture on P03, deep knee-flexed crouch on P04, realistic step-up climb and lever pull on P05, and lively applause across P01-P05 without stiff mannequin sliding or linear pose pops.",
+              "deduction_focus": "Score only Flare cycles and wrist-to-shoulder load transfer. Cite the observable deviation and frame or camera. Other components are scored independently.",
               "anchors": {
-                "4": "Studio-grade acrobatic & ensemble kinematics (1.00): Fluid, weighted centrifugal Thomas flares with crisp palm load transfers, balanced handstand freeze, cushioned landing, and poised held bow on A01, paired with natural rotary wrenching, braced cart yank, knee-flexed crouch rescue, stair climb, bodyweight lever pull, and applause across P01-P05.",
-                "3": "Natural overall motion with 1-2 minor interpolation stiffnesses (0.75): A01's flare momentum, freeze-to-bow recovery, and all 5 artisans' tool/climb actions read convincingly, with slight uniform easing on peripheral applause or 1 transition.",
-                "2": "Noticeably programmatic / stiff keyframing (0.50): Macro actions occur, but A01's flares lose centrifugal flow (stiff torso or mechanical linear transitions) or P03/P04/P05 exhibit stiff-knee bending and partial foot sliding.",
-                "1": "Severely robotic or broken kinematics (0.25): A01 spins like a rigid prop without palm load transfer, characters glide like unarticulated mannequins, or limbs twist unnaturally.",
-                "0": "Absent or broken animation (0.00): Static figures or corrupted rig deformations."
+                "4": "All applicable requirements for Flare cycles and wrist-to-shoulder load transfer are visibly fulfilled at the specified granularity.",
+                "3": "The required Flare cycles and wrist-to-shoulder load transfer is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
             },
-            "max_points": 6.0
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part2",
+            "title": "Handstand freeze, landing and bow",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Handstand freeze, landing and bow. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical action naturalness across A01 and all 5 artisans P01-P05: (1) does A01 exhibit convincing centrifugal angular momentum across its ~8 flare revolutions, continuous circular pelvic orbit, visible shoulder/elbow/wrist load-bearing compression on planted palms (with zero loaded-palm skating and zero mid-air hovering pauses), smooth upward press into the balanced two-hand freeze, knee-cushioned foot landing, and articulated waist bow held cleanly at the finish; and (2) do P01-P05 move with natural human weight transfer across P01's two-handed rotary wrench cranking, P01/P02's brisk alternating retreat footsteps, P03's braced emergency cart stop and westward yank lean, P04's knee-and-hip-flexed deep crouch to retrieve and restow brass_oil_can, P05's two-step platform ascent and two-handed bodyweight lever pull, and closing applause?",
+              "pass_criteria": "For Handstand freeze, landing and bow, meet the applicable requirements in this task description: Continuous centrifugal leg/pelvis momentum and grounded wrist/shoulder weight shifts across all flare cycles, handstand freeze, landing, and held bow on A01; natural alternating footsteps, braced pulling posture on P03, deep knee-flexed crouch on P04, realistic step-up climb and lever pull on P05, and lively applause across P01-P05 without stiff mannequin sliding or linear pose pops.",
+              "deduction_focus": "Score only Handstand freeze, landing and bow. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Handstand freeze, landing and bow are visibly fulfilled at the specified granularity.",
+                "3": "The required Handstand freeze, landing and bow is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 3.3333333333333335
+          },
+          {
+            "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part3",
+            "title": "Artisan pulling, crouching and lever work",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Assess only Artisan pulling, crouching and lever work. Apply the relevant details from the original task question: Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical action naturalness across A01 and all 5 artisans P01-P05: (1) does A01 exhibit convincing centrifugal angular momentum across its ~8 flare revolutions, continuous circular pelvic orbit, visible shoulder/elbow/wrist load-bearing compression on planted palms (with zero loaded-palm skating and zero mid-air hovering pauses), smooth upward press into the balanced two-hand freeze, knee-cushioned foot landing, and articulated waist bow held cleanly at the finish; and (2) do P01-P05 move with natural human weight transfer across P01's two-handed rotary wrench cranking, P01/P02's brisk alternating retreat footsteps, P03's braced emergency cart stop and westward yank lean, P04's knee-and-hip-flexed deep crouch to retrieve and restow brass_oil_can, P05's two-step platform ascent and two-handed bodyweight lever pull, and closing applause?",
+              "pass_criteria": "For Artisan pulling, crouching and lever work, meet the applicable requirements in this task description: Continuous centrifugal leg/pelvis momentum and grounded wrist/shoulder weight shifts across all flare cycles, handstand freeze, landing, and held bow on A01; natural alternating footsteps, braced pulling posture on P03, deep knee-flexed crouch on P04, realistic step-up climb and lever pull on P05, and lively applause across P01-P05 without stiff mannequin sliding or linear pose pops.",
+              "deduction_focus": "Score only Artisan pulling, crouching and lever work. Cite the observable deviation and frame or camera. Other components are scored independently.",
+              "anchors": {
+                "4": "All applicable requirements for Artisan pulling, crouching and lever work are visibly fulfilled at the specified granularity.",
+                "3": "The required Artisan pulling, crouching and lever work is clear with a minor localized deviation.",
+                "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+                "1": "Only isolated elements are recognizable; the main requirement fails.",
+                "0": "The required feature or action is absent or contradicted."
+              },
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read the retargeted automaton and gears by jointed solid geometry and object colors.",
-    "judge_revision": "granularity-v2",
+    "judge_revision": "task-components-v1",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -799,6 +857,15 @@
     "CP_D6_flare_momentum_and_artisan_kinematics_vlm": {
       "title": "全场景六角色生物力学自然度：A01 连续 8 圈托马斯全旋离心动量与手腕肩部承重转换、倒立定格缓冲落脚保持鞠躬，以及 P01–P05 旋拧扳手、蹬地急拽推车、屈膝深蹲拾壶与登阶拉杆发力（0–4 五档锚定）",
       "criteria": "4分要求A01大V字旋腿充满离心角动量且支撑掌压实无滑移无悬停、倒立定格与屈膝落脚保持鞠躬自然流畅，P01–P05双手旋扳手、后仰猛拽推车、折髋屈膝深蹲拾壶及登阶拉杆鼓掌鲜活自然零棋子滑移。"
+    },
+    "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part1": {
+      "title": "Flare cycles and wrist-to-shoulder load transfer"
+    },
+    "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part2": {
+      "title": "Handstand freeze, landing and bow"
+    },
+    "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part3": {
+      "title": "Artisan pulling, crouching and lever work"
     }
   },
   "generation_results": [

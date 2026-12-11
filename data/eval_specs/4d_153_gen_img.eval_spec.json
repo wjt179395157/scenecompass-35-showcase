@@ -803,11 +803,11 @@
             "eps_tol": 0.06,
             "eps_max": 0.35
           },
-          "max_points": 6.5
+          "max_points": 1.0
         },
         {
-          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm",
-          "title": "Distance-matched wheel rotation, wheelbase-coupled steering & banking kinematics, pedal/attack-stance biomechanics, and grounded hauling/uphill-walking gaits across all 6 actors and 3 bikes (0-4 anchored)",
+          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part1",
+          "title": "Wheel rolling and curved tracking",
           "source": "vlm_api",
           "critical": false,
           "params": {
@@ -818,19 +818,113 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 12,
-            "question": "Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
-            "pass_criteria": "True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
-            "deduction_focus": "Deduct strictly from 4 for frozen/non-spinning bike wheels, sideways crab-sliding bikes, rigid mannequin riders whose knees/elbows fail to flex across crank strokes or jump landing, ice-skating footsteps on P03/P04/P06, or abrupt linear velocity kinks.",
+            "question": "Assess only Wheel rolling and curved tracking. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+            "pass_criteria": "For Wheel rolling and curved tracking, meet the applicable requirements in this task description: True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+            "deduction_focus": "Score only Wheel rolling and curved tracking. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "reference_images": [
               "inputs/granularity_reference.png"
-            ]
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Wheel rolling and curved tracking are visibly fulfilled at the specified granularity.",
+              "3": "The required Wheel rolling and curved tracking is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
           },
-          "max_points": 6.5
+          "max_points": 3.4285714285714284
+        },
+        {
+          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part2",
+          "title": "Seated pedaling, attack crouch and berm pumping",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              20,
+              468
+            ],
+            "clip_pad_frames": 8,
+            "num_frames": 12,
+            "question": "Assess only Seated pedaling, attack crouch and berm pumping. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+            "pass_criteria": "For Seated pedaling, attack crouch and berm pumping, meet the applicable requirements in this task description: True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+            "deduction_focus": "Score only Seated pedaling, attack crouch and berm pumping. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Seated pedaling, attack crouch and berm pumping are visibly fulfilled at the specified granularity.",
+              "3": "The required Seated pedaling, attack crouch and berm pumping is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 3.4285714285714284
+        },
+        {
+          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part3",
+          "title": "Whip and landing absorption",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              20,
+              468
+            ],
+            "clip_pad_frames": 8,
+            "num_frames": 12,
+            "question": "Assess only Whip and landing absorption. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+            "pass_criteria": "For Whip and landing absorption, meet the applicable requirements in this task description: True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+            "deduction_focus": "Score only Whip and landing absorption. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Whip and landing absorption are visibly fulfilled at the specified granularity.",
+              "3": "The required Whip and landing absorption is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 3.4285714285714284
+        },
+        {
+          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part4",
+          "title": "Support crew torso and prop motion",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              20,
+              468
+            ],
+            "clip_pad_frames": 8,
+            "num_frames": 12,
+            "question": "Assess only Support crew torso and prop motion. Apply the relevant details from the original task question: Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+            "pass_criteria": "For Support crew torso and prop motion, meet the applicable requirements in this task description: True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+            "deduction_focus": "Score only Support crew torso and prop motion. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Support crew torso and prop motion are visibly fulfilled at the specified granularity.",
+              "3": "The required Support crew torso and prop motion is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 1.7142857142857142
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read riders and bicycles through articulated blocks and separate flat-color parts at both anchor frames.",
-  "judge_revision": "granularity-v2",
+  "judge_revision": "task-components-v1",
   "aggregation_revision": "independent-v1"
 }

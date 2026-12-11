@@ -952,7 +952,7 @@
             "eps_tol": 0.08,
             "eps_max": 0.4
           },
-          "max_points": 4.333333333333333
+          "max_points": 1.0
         },
         {
           "id": "CP_D6_alley_walker_sidewalk_anti_skating",
@@ -977,11 +977,11 @@
             "eps_tol": 0.08,
             "eps_max": 0.4
           },
-          "max_points": 4.333333333333333
+          "max_points": 1.0
         },
         {
-          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm",
-          "title": "Full-body parkour acrobatics (Kong vault, pendulum zipline swing & arrest, banked wall-run steps, g=9.81 m/s^2 tucked side-flip, diagonal shoulder-roll & breathing kneel), P02 pursuit agility, P03/P04 gaits, and van rolling-wheel kinematics (0-4 anchored)",
+          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part1",
+          "title": "Sprint, Kong vault and zipline transfer",
           "source": "vlm_api",
           "critical": false,
           "params": {
@@ -992,19 +992,84 @@
             ],
             "clip_pad_frames": 6,
             "num_frames": 12,
-            "question": "Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
-            "pass_criteria": "Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
-            "deduction_focus": "Deduct strictly from 4 if: P01 moves like a stiff upright mannequin during vault, wall-run, flip, or shoulder-roll; planted soles slide noticeably along curved_billboard_wall or roof decks; airborne leaps have linear triangle-wave trajectories instead of smooth g=9.81 m/s^2 gravity arcs; P01 freezes completely dead after Frame 450 without subtle breathing; P02/P03/P04 exhibit robotic leg-scissoring or ice-skating; or alley_delivery_van translates with frozen non-rotating wheels.",
+            "question": "Assess only Sprint, Kong vault and zipline transfer. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
+            "pass_criteria": "For Sprint, Kong vault and zipline transfer, meet the applicable requirements in this task description: Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
+            "deduction_focus": "Score only Sprint, Kong vault and zipline transfer. Cite the observable deviation and frame or camera. Other components are scored independently.",
             "reference_images": [
               "inputs/granularity_reference.png"
-            ]
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Sprint, Kong vault and zipline transfer are visibly fulfilled at the specified granularity.",
+              "3": "The required Sprint, Kong vault and zipline transfer is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
           },
-          "max_points": 4.333333333333333
+          "max_points": 4.4
+        },
+        {
+          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part2",
+          "title": "Wall-run, side-flip and landing roll",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              20,
+              496
+            ],
+            "clip_pad_frames": 6,
+            "num_frames": 12,
+            "question": "Assess only Wall-run, side-flip and landing roll. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
+            "pass_criteria": "For Wall-run, side-flip and landing roll, meet the applicable requirements in this task description: Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
+            "deduction_focus": "Score only Wall-run, side-flip and landing roll. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Wall-run, side-flip and landing roll are visibly fulfilled at the specified granularity.",
+              "3": "The required Wall-run, side-flip and landing roll is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 4.4
+        },
+        {
+          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part3",
+          "title": "Pursuit, supporting cast and van kinematics",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              20,
+              496
+            ],
+            "clip_pad_frames": 6,
+            "num_frames": 12,
+            "question": "Assess only Pursuit, supporting cast and van kinematics. Apply the relevant details from the original task question: Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
+            "pass_criteria": "For Pursuit, supporting cast and van kinematics, meet the applicable requirements in this task description: Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
+            "deduction_focus": "Score only Pursuit, supporting cast and van kinematics. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "anchors": {
+              "4": "All applicable requirements for Pursuit, supporting cast and van kinematics are visibly fulfilled at the specified granularity.",
+              "3": "The required Pursuit, supporting cast and van kinematics is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            }
+          },
+          "max_points": 2.2
         }
       ]
     }
   ],
   "visual_target": "Detailed Proxy · Object-Level Solid Color. Read parkour performers by sculpted head/hood silhouettes, jointed limbs and object colors.",
-  "judge_revision": "granularity-v2",
+  "judge_revision": "task-components-v1",
   "aggregation_revision": "independent-v1"
 }
