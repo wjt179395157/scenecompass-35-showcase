@@ -859,12 +859,17 @@
               "num_frames": 12,
               "question": "Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
               "pass_criteria": "True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
-              "deduction_focus": "Deduct strictly from 4 for frozen/non-spinning bike wheels, sideways crab-sliding bikes, rigid mannequin riders whose knees/elbows fail to flex across crank strokes or jump landing, ice-skating footsteps on P03/P04/P06, or abrupt linear velocity kinks."
+              "deduction_focus": "Deduct strictly from 4 for frozen/non-spinning bike wheels, sideways crab-sliding bikes, rigid mannequin riders whose knees/elbows fail to flex across crank strokes or jump landing, ice-skating footsteps on P03/P04/P06, or abrupt linear velocity kinks.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
             }
           }
         ]
       }
-    ]
+    ],
+    "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read riders and bicycles through articulated blocks and separate flat-color parts at both anchor frames.",
+    "judge_revision": "granularity-v2"
   },
   "eval_ui_zh": {
     "CP_D1_all_15_park_entities_decoupled": {

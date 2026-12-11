@@ -1065,12 +1065,17 @@
               "num_frames": 10,
               "question": "Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
               "pass_criteria": "Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
-              "deduction_focus": "Deduct strictly from 4 if: characters glide like rigid chess pieces without alternating knee/ankle flexion; cart climbs the steep ramp at constant or accelerating linear speed without uphill effort or rotating wheels; dual crate lift looks weightless or stiffly keyframed without torso/knee bracing; or jib-crane swing/hoist exhibits abrupt un-damped linear velocity snaps."
+              "deduction_focus": "Deduct strictly from 4 if: characters glide like rigid chess pieces without alternating knee/ankle flexion; cart climbs the steep ramp at constant or accelerating linear speed without uphill effort or rotating wheels; dual crate lift looks weightless or stiffly keyframed without torso/knee bracing; or jib-crane swing/hoist exhibits abrupt un-damped linear velocity snaps.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
             }
           }
         ]
       }
-    ]
+    ],
+    "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read the workshop crew, cart and chock through articulated blocks and separate flat colors.",
+    "judge_revision": "granularity-v2"
   },
   "eval_ui_zh": {
     "CP_D1_all_22_workshop_entities_decoupled": {

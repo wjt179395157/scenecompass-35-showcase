@@ -749,7 +749,10 @@
               "clip_pad_frames": 4,
               "num_frames": 12,
               "question": "Evaluate physical contact closure, grounded support, and net-tape clearance on 0-4 across all 384 frames: (1) does P01's extended white shoe slide flat onto court_floor_slab so game_ball visibly strikes the upward-facing instep with zero air-gap rebound and zero premature floor touch; (2) do every subsequent bump-set (P02), overhead spike (P03), double-block hand deflection (P04/P05), far-court diving dig (P06, zero floor bounce), standing overhead set (P01), and deceptive dink tip (P03) achieve exact surface contact while clearing the white top tape of tensioned_court_net without clipping through the net; (3) do P07's hands stay closed on spare_ball_cart during wheeling and wrap cleanly around the rolling ball during the Phase 4 scoop, while P01 and P03 make clean palm-to-palm high-five contact?",
-              "pass_criteria": "Unmistakable zero-gap contact closure on every volleyball touch, cart grasp, ball scoop, and celebratory high-five; strictly zero floor touch by the ball before the Phase 4 drop-shot point; and zero body/ball clipping into the floor, net, or cart."
+              "pass_criteria": "Unmistakable zero-gap contact closure on every volleyball touch, cart grasp, ball scoop, and celebratory high-five; strictly zero floor touch by the ball before the Phase 4 drop-shot point; and zero body/ball clipping into the floor, net, or cart.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
             }
           }
         ]
@@ -1128,12 +1131,17 @@
               "clip_pad_frames": 4,
               "num_frames": 12,
               "question": "Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
-              "pass_criteria": "Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration."
+              "pass_criteria": "Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
             }
           }
         ]
       }
-    ]
+    ],
+    "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read volleyball contact and instep action from the segmented figures and part colors.",
+    "judge_revision": "granularity-v2"
   },
   "eval_ui_zh": {
     "CP_D1_all_22_volleyball_gym_entities_decoupled": {

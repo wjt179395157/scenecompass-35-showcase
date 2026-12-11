@@ -664,7 +664,10 @@
             "clip_pad_frames": 4,
             "num_frames": 12,
             "question": "Evaluate physical contact closure and mechanical rod coupling on 0-4 across all 384 frames: (1) do all figures on each foosball rod (especially the 3 Blue forwards on o02_near_blue_forward_rod) translate laterally through fixed wall bearings and rotate strictly together as one rigid bar without lifting or shifting independently, and with zero telekinetic rotation of ungripped rods; (2) do P01 and P02 hands stay closed around active handles during strokes and visibly release/regrip when switching rods; (3) does o01_yellow_ball stay flush on the pitch/chute/tray/hand without hovering or clipping through walls/figures, while blue_score_bead stays seated on abacus_score_rail and drink_tumbler rests flush on lounge_counter?",
-            "pass_criteria": "Indivisible rigid-assembly motion on every foosball rod, closed hand-to-handle and hand-to-prop seating without hovering or clipping, and flush grounded support on pitch, rail, tray, score bar, counter, and floor."
+            "pass_criteria": "Indivisible rigid-assembly motion on every foosball rod, closed hand-to-handle and hand-to-prop seating without hovering or clipping, and flush grounded support on pitch, rail, tray, score bar, counter, and floor.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ]
           }
         }
       ]
@@ -1003,11 +1006,16 @@
             ],
             "clip_pad_frames": 4,
             "num_frames": 12,
-            "question": "Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, finger slide on blue_score_bead, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
-            "pass_criteria": "Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball."
+            "question": "Evaluate on 0-4 the biomechanical and physical motion naturalness across all four characters and the ball: (1) P01 and P02 operating handles with coupled wrist rotation, elbow flexion, torso weight shifts, and natural reach during P02's return-tray pickup and serve-cup drop (avoiding frozen mannequin torsos with floating hands); (2) P03's grounded step-up, hand contact driving the blue_score_bead along its rail, and lively two-hand applause; (3) P04's grounded alternating-step walk and smooth deceleration before setting drink_tumbler down; (4) realistic ball rolling spin, rebound speed contrast, and smooth friction deceleration into traps and pins without abrupt linear keyframe stops.",
+            "pass_criteria": "Fluid, grounded full-body articulation across P01-P04 with natural wrist-snap anticipation/follow-through and realistic rolling resistance/momentum damping on o01_yellow_ball.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ]
           }
         }
       ]
     }
-  ]
+  ],
+  "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read rod control, bead movement and clapping from the block hands and joint motion.",
+  "judge_revision": "granularity-v2"
 }

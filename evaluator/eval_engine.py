@@ -1183,6 +1183,16 @@ def run_vlm_checkpoint(
         ),
     }
 
+    if cp_spec.get("_static"):
+        DIMENSION_VLM_SCOPE = {
+            "D1": "Inspect the specified structural geometry, proportions, cavities and material requirements in the named views.",
+            "D2": "Inspect the specified spatial and appearance correspondence, including prescribed material and lighting cues.",
+            "D3": "Inspect visible contact, support and clearances for the named objects.",
+            "D4": "Inspect the specified mechanism, coupling and visible evidence of its functional state.",
+            "D5": "Inspect camera registration, projection, occlusion and sightlines in the named views.",
+            "D6": "Inspect only the task-specific functional evidence requested by this checkpoint.",
+        }
+
     if scoring_mode == "binary":
         sys_prompt = (
             "You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. "
@@ -1208,9 +1218,9 @@ def run_vlm_checkpoint(
             "You are an unforgiving, dimension-orthogonal studio technical auditor for SceneCompass. "
             "You MUST execute a strict TWO-STAGE protocol strictly confined to the assigned Dimension Scope:\n"
             f"  Assigned Scope: {dim_scope}\n"
-            "  Stage 1 (`observed_defects`): Before scoring, inspect the video clip, timestamped frame anchors, and reference assets to list EVERY visible defect THAT BELONGS TO THIS ASSIGNED DIMENSION SCOPE with exact frame citations (`Frame X..Y: ...`). Never log defects belonging to other dimensions, and never penalize block-figure hands for lacking 5 fingers when `granularity_reference.png` specifies block hands.\n"
+            "  Stage 1 (`observed_defects`): Before scoring, inspect the video clip, timestamped frame anchors, and reference assets to list EVERY visible defect THAT BELONGS TO THIS ASSIGNED DIMENSION SCOPE with the visible frame range or static camera/view name. Accept all simplifications permitted by the task visual target.\n"
             "  Stage 2 (`level` in {0, 1, 2, 3, 4}): Assign an integer level from 0 to 4 strictly matching the anchors below.\n"
-            "CALIBRATION RULE: Level 4 (1.00) is reserved EXCLUSIVELY for studio-grade execution on THIS dimension with ZERO in-scope defects in `observed_defects`. "
+            "CALIBRATION RULE: Level 4 (1.00) is reserved EXCLUSIVELY for execution meeting the specified task target on THIS checkpoint with ZERO in-scope defects in `observed_defects`. "
             "If ANY in-scope defect is observed, `level` MUST NOT exceed 3 (and MUST be 2 or lower whenever in-scope flaws are clearly noticeable).\n"
             "Return strict JSON: {\"checked_frames\": \"Frame X..Y\", \"observed_defects\": [\"Frame ...: ...\"], \"level\": 0|1|2|3|4, \"justification\": \"...\"}."
         )
@@ -1221,6 +1231,15 @@ def run_vlm_checkpoint(
             f"Full-Credit Target Requirement: {p['pass_criteria']}\n"
             f"In-Scope Defect Audit Checklist: {deduction_focus}\n"
             f"Anchored 0-4 Grading Scale:\n{anchor_lines}"
+        )
+
+    target = cp_spec.get("_visual_target")
+    if target:
+        sys_prompt += (
+            "\nTask visual target: " + target
+            + "\nUse this target to interpret the checkpoint. Award full credit for a permitted "
+            "simplification when the requested observable outcome is met. Deduct only for "
+            "a visible failure of this checkpoint and identify its frame or camera view."
         )
 
     try:
@@ -1384,7 +1403,7 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
     blender_probes, mujoco_probes, vlm_probes, image_probes = [], [], [], []
     for rub in eval_spec["rubrics"]:
         for cp in rub["checkpoints"]:
-            cp_tagged = dict(cp, _dimension=rub.get("dimension", ""))
+            cp_tagged = dict(cp, _dimension=rub.get("dimension", ""), _visual_target=eval_spec.get("visual_target"), _static=not eval_spec.get("require_video", True))
             if cp["source"] == "code_blender":
                 blender_probes.append(cp_tagged)
             elif cp["source"] == "code_mujoco":
@@ -1535,6 +1554,8 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
             cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "skipped", "evidence": "Skipped due to G0 gate failure"}
 
     agg = aggregate_unified_scores(eval_spec, cp_outcomes, g0_passed=g0_passed)
+    if "judge_revision" in eval_spec:
+        agg["judge_revision"] = eval_spec["judge_revision"]
     agg["model_name"] = model_label
     agg["g0_reasons"] = g0_reasons
     agg["takeaway"] = (

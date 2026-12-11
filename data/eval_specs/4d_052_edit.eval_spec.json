@@ -57,7 +57,7 @@
             "event_id": "mug_brush_and_tip",
             "num_frames": 6,
             "ref_video": "inputs/baseline.mp4",
-            "question": "Evaluate on 0-4 how faithfully the newly added/modified desk mug, spilled water puddle, and brick-red '106' folder match the geometric modeling granularity, bevel/thickness quality, and untextured matte flat-color style of the baseline office scene. (Note: Shot 2 intentionally cuts to a new desk-side close-up camera requested by the prompt; do NOT penalize the camera angle difference against baseline.mp4\u2014evaluate ONLY 3D prop geometry and matte white-model shading craft.)",
+            "question": "Evaluate on 0-4 how faithfully the newly added/modified desk mug, spilled water puddle, and brick-red '106' folder match the geometric modeling granularity, bevel/thickness quality, and untextured matte flat-color style of the baseline office scene. (Note: Shot 2 intentionally cuts to a new desk-side close-up camera requested by the prompt; do NOT penalize the camera angle difference against baseline.mp4—evaluate ONLY 3D prop geometry and matte white-model shading craft.)",
             "pass_criteria": "Folder is dimensional 3D geometry in brick-red with a crisp cream spine stripe and cleanly modeled/legible white '106' on its front cover; mug has realistic wall thickness, hollow interior, curved handle, and internal water surface; puddle has organic non-circular contour rather than a crude primitive disc; all shading is clean untextured matte flat color consistent with baseline.",
             "deduction_focus": "Deduct from 4 if: the spilled puddle is just a simple flat circular/elliptical primitive disc or thin cylinder; the mug lacks wall thickness, handle detail, or visible internal water change; the '106' label is blurry, misaligned, floating slightly off the cover, or crudely extruded; or materials appear overly glossy/plastic compared with the matte baseline.",
             "anchors": {
@@ -320,7 +320,7 @@
         },
         {
           "id": "CP_D4_dual_hand_recovery_and_dry_folder",
-          "title": "Bimanual grasp precision & coupled recovery: articulated finger/palm wrap on elevated '106' folder while second hand grasps and uprights mug to dry spot (0-4 anchored)",
+          "title": "Coupled two-person folder handoff and dry-zone mug recovery",
           "source": "vlm_api",
           "critical": true,
           "params": {
@@ -328,15 +328,15 @@
             "event_id": "mug_upright_recovery",
             "clip_pad_frames": 30,
             "num_frames": 8,
-            "question": "Evaluate on 0-4 the bimanual coordination, hand-prop grasp articulation, and spatial dry-zone clearance during the folder handoff and mug recovery.",
-            "pass_criteria": "Authentic two-person grip overlap where both visitor's and employee's fingers/thumbs visibly wrap around distinct edges of the '106' folder well above the wet puddle before visitor cleanly releases; employee's other hand accurately wraps around the tipped mug body/handle, lifts/pivots it upright onto a visibly dry desk area without sliding through the puddle.",
-            "deduction_focus": "Deduct strictly from 4 if: hands act like rigid flat paddles/mittens without finger/thumb curl around the folder edge or mug wall; folder appears parented/glued with slight gap or rigid jump at ownership switch; mug uprights via stiff keyframe rotation while employee's hand merely hovers beside or clips into the mug; or the uprighted mug lands partly inside the wet puddle.",
+            "question": "Does the recipient establish contact before release, keep the folder dry and upright the mug with the free hand?",
+            "pass_criteria": "Both hands contact the elevated folder during transfer. The recipient takes its weight before release without a jump. The free hand stays coupled to the mug as it pivots upright onto dry desk space.",
+            "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
             "anchors": {
-              "4": "Crisp articulated bimanual manipulation: convincing finger/thumb pinch on folder edges during two-person overlap, seamless weight transfer as visitor releases, keep-dry elevation, and snug hand wrap around mug placing it cleanly onto dry wood.",
-              "3": "Clear two-person folder overlap, elevated dry clearance, and coordinated second-hand mug uprighting onto a dry area, but finger/wrist articulation is somewhat simplified (mitten-like palm contact or slight rigid parent-switch feel).",
-              "2": "Macro bimanual sequence succeeds (one hand holds folder high, other hand uprights mug), but hands visibly hover/slide as rigid blocks without true grasp wrapping, or mug rotation looks mechanically keyframed ahead of hand grip.",
-              "1": "One of the two coupled actions fails (no two-person grip overlap, folder dips into puddle, or mug is uprighted telekinetically / left tipped).",
-              "0": "Handoff and mug recovery both fail."
+              "4": "Both hands contact the elevated folder during transfer. The recipient takes its weight before release without a jump. The free hand stays coupled to the mug as it pivots upright onto dry desk space.",
+              "3": "Brief contact offset with continuous transfer and dry placement.",
+              "2": "Both actions occur but grip overlap or mug-hand coupling is unclear.",
+              "1": "Only one action completes or the folder touches the puddle.",
+              "0": "Neither the handoff nor the mug recovery completes."
             }
           }
         },
@@ -436,7 +436,7 @@
             "deduction_focus": "Deduct strictly from 4 for typical code-authored keyframe artifacts: stiff upper/lower torso acting like a rigid mannequin while only shoulder/elbow joints rotate; linear or overly smooth spline interpolation lacking natural acceleration, startle recoil, or weight transfer; frozen head/neck gaze; or foot sliding/skating during the doorway stop and departure turn.",
             "anchors": {
               "4": "Motion-capture-grade human performance: organic weight transfer, reactive micro-recoil on spill, asymmetric spine/shoulder/head coordination on the seated employee, and planted non-sliding footsteps through the turn.",
-              "3": "Smooth, anatomically valid multi-joint motion with clear torso lean and clean turn transition, but mild programmatic keyframe uniformity (subtle lack of micro-recoil, secondary head/finger motion, or minor foot-pivot slip).",
+              "3": "Smooth, anatomically valid multi-joint motion with clear torso lean and clean turn transition, but mild programmatic keyframe uniformity (subtle lack of micro-recoil, secondary head or wrist motion, or minor foot-pivot slip).",
               "2": "Anatomically intact (no twisted limbs or teleporting), yet distinctly programmatic/robotic: stiff mannequin-like pelvis/spine, mechanical arm-only keyframe swings, constant-speed pose transitions, or noticeable foot sliding during the turn.",
               "1": "Jerky pose pops, unnatural joint angles, frozen statue segments during active interaction, or severe ice-skating translation.",
               "0": "Broken rig, severe limb inversion, or static characters."
@@ -445,5 +445,7 @@
         }
       ]
     }
-  ]
+  ],
+  "visual_target": "Match Baseline Granularity and Palette. Use the supplied office baseline for hand shape and palette. Inspect folder thickness, raised 106, hollow mug and hand-prop coupling.",
+  "judge_revision": "granularity-v2"
 }

@@ -836,7 +836,10 @@
               "ref_video": "inputs/reference.mp4",
               "question": "Audit physical contact closure and non-penetration on 0-4 across the sampled frames: (1) do the rider's gloves seat flush against the putty mount and handlebar grips (and shoes on pedals) without hovering or piercing? (2) do both tires sit squarely on the narrow ridges of the four giant pencils and flat block tops without floating above or sinking into the geometry? (3) during Shot 5 (~Frame 718), do the bike handlebars clear beneath green_pencil_crossbar while the rider vaults cleanly above without clipping? (4) at Frames 1295-1315, is the final balance genuinely supported on finish_high_green_block rather than floating in mid-air?",
               "pass_criteria": "Zero mid-air floating at load-bearing contacts, zero tire or limb interpenetration through pencils/blocks/cards/floor, crisp handlebar clearance beneath green_pencil_crossbar during the vault, and solid wheel-on-block seating through the final balance.",
-              "deduction_focus": "Deduct strictly within D3 scope if: tires hover above or sink deeply into pencil beams, blocks, playing cards, or stage_floor; hands hover detached from handlebar grips while riding; rider or handlebars clip through green_pencil_crossbar in Shot 5; or the bike clips through red_prism_block during the backflip."
+              "deduction_focus": "Deduct strictly within D3 scope if: tires hover above or sink deeply into pencil beams, blocks, playing cards, or stage_floor; hands hover detached from handlebar grips while riding; rider or handlebars clip through green_pencil_crossbar in Shot 5; or the bike clips through red_prism_block during the backflip.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
             }
           }
         ]
@@ -1325,12 +1328,17 @@
               "ref_video": "inputs/reference.mp4",
               "question": "Evaluate on 0-4 the mechanical and biomechanical motion quality of the rider and trials bike across the 43.88s run: (1) do front and rear wheels spin proportionally to travel distance while rolling on pencil beams/floor and lock crisply during planted hops and trackstands, with zero lateral tire skating? (2) does the rider exhibit natural knee, hip, ankle, and elbow preload compression before every hop/flip and cushioned absorption upon every landing? (3) during the Shot 5 hippie jump and both 360-degree inverted flips (Shot 8 red ball & Shots 9-10 kicker backflip), do the body tuck, angular velocity, and gravity arcs look fluid and physically weighted rather than stiff linear keyframe interpolation?",
               "pass_criteria": "Realistic distance-matched wheel rotation, brake-locked trials hop pivots, active handlebar micro-steering, expressive full-body rider preload and landing flexion, athletic hippie-jump tuck and remount, and smooth ballistic 360-degree aerial rotations.",
-              "deduction_focus": "Deduct strictly within D6 scope if: wheels fail to spin while rolling or slide sideways like an ice skate; the rider remains a rigid statue with frozen knees/elbows during hops and landings; jumps follow piecewise-linear triangle trajectories instead of smooth gravity parabolas; or aerial 360-degree flips snap mechanically without continuous rotational momentum."
+              "deduction_focus": "Deduct strictly within D6 scope if: wheels fail to spin while rolling or slide sideways like an ice skate; the rider remains a rigid statue with frozen knees/elbows during hops and landings; jumps follow piecewise-linear triangle trajectories instead of smooth gravity parabolas; or aerial 360-degree flips snap mechanically without continuous rotational momentum.",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ]
             }
           }
         ]
       }
-    ]
+    ],
+    "visual_target": "Detailed Proxy · Object-Level Solid Color. Read the rider, seatless bike and volumetric toy obstacles by geometry and object colors.",
+    "judge_revision": "granularity-v2"
   },
   "eval_ui_zh": {
     "CP_D1_all_25_course_entities_decoupled": {

@@ -361,7 +361,7 @@
           },
           {
             "id": "CP_D4_dual_hand_recovery_and_dry_folder",
-            "title": "Bimanual grasp precision & coupled recovery: articulated finger/palm wrap on elevated '106' folder while second hand grasps and uprights mug to dry spot (0-4 anchored)",
+            "title": "Coupled two-person folder handoff and dry-zone mug recovery",
             "source": "vlm_api",
             "critical": true,
             "params": {
@@ -369,15 +369,15 @@
               "event_id": "mug_upright_recovery",
               "clip_pad_frames": 30,
               "num_frames": 8,
-              "question": "Evaluate on 0-4 the bimanual coordination, hand-prop grasp articulation, and spatial dry-zone clearance during the folder handoff and mug recovery.",
-              "pass_criteria": "Authentic two-person grip overlap where both visitor's and employee's fingers/thumbs visibly wrap around distinct edges of the '106' folder well above the wet puddle before visitor cleanly releases; employee's other hand accurately wraps around the tipped mug body/handle, lifts/pivots it upright onto a visibly dry desk area without sliding through the puddle.",
-              "deduction_focus": "Deduct strictly from 4 if: hands act like rigid flat paddles/mittens without finger/thumb curl around the folder edge or mug wall; folder appears parented/glued with slight gap or rigid jump at ownership switch; mug uprights via stiff keyframe rotation while employee's hand merely hovers beside or clips into the mug; or the uprighted mug lands partly inside the wet puddle.",
+              "question": "Does the recipient establish contact before release, keep the folder dry and upright the mug with the free hand?",
+              "pass_criteria": "Both hands contact the elevated folder during transfer. The recipient takes its weight before release without a jump. The free hand stays coupled to the mug as it pivots upright onto dry desk space.",
+              "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
               "anchors": {
-                "4": "Crisp articulated bimanual manipulation: convincing finger/thumb pinch on folder edges during two-person overlap, seamless weight transfer as visitor releases, keep-dry elevation, and snug hand wrap around mug placing it cleanly onto dry wood.",
-                "3": "Clear two-person folder overlap, elevated dry clearance, and coordinated second-hand mug uprighting onto a dry area, but finger/wrist articulation is somewhat simplified (mitten-like palm contact or slight rigid parent-switch feel).",
-                "2": "Macro bimanual sequence succeeds (one hand holds folder high, other hand uprights mug), but hands visibly hover/slide as rigid blocks without true grasp wrapping, or mug rotation looks mechanically keyframed ahead of hand grip.",
-                "1": "One of the two coupled actions fails (no two-person grip overlap, folder dips into puddle, or mug is uprighted telekinetically / left tipped).",
-                "0": "Handoff and mug recovery both fail."
+                "4": "Both hands contact the elevated folder during transfer. The recipient takes its weight before release without a jump. The free hand stays coupled to the mug as it pivots upright onto dry desk space.",
+                "3": "Brief contact offset with continuous transfer and dry placement.",
+                "2": "Both actions occur but grip overlap or mug-hand coupling is unclear.",
+                "1": "Only one action completes or the folder touches the puddle.",
+                "0": "Neither the handoff nor the mug recovery completes."
               }
             }
           },
@@ -477,7 +477,7 @@
               "deduction_focus": "Deduct strictly from 4 for typical code-authored keyframe artifacts: stiff upper/lower torso acting like a rigid mannequin while only shoulder/elbow joints rotate; linear or overly smooth spline interpolation lacking natural acceleration, startle recoil, or weight transfer; frozen head/neck gaze; or foot sliding/skating during the doorway stop and departure turn.",
               "anchors": {
                 "4": "Motion-capture-grade human performance: organic weight transfer, reactive micro-recoil on spill, asymmetric spine/shoulder/head coordination on the seated employee, and planted non-sliding footsteps through the turn.",
-                "3": "Smooth, anatomically valid multi-joint motion with clear torso lean and clean turn transition, but mild programmatic keyframe uniformity (subtle lack of micro-recoil, secondary head/finger motion, or minor foot-pivot slip).",
+                "3": "Smooth, anatomically valid multi-joint motion with clear torso lean and clean turn transition, but mild programmatic keyframe uniformity (subtle lack of micro-recoil, secondary head or wrist motion, or minor foot-pivot slip).",
                 "2": "Anatomically intact (no twisted limbs or teleporting), yet distinctly programmatic/robotic: stiff mannequin-like pelvis/spine, mechanical arm-only keyframe swings, constant-speed pose transitions, or noticeable foot sliding during the turn.",
                 "1": "Jerky pose pops, unnatural joint angles, frozen statue segments during active interaction, or severe ice-skating translation.",
                 "0": "Broken rig, severe limb inversion, or static characters."
@@ -486,7 +486,9 @@
           }
         ]
       }
-    ]
+    ],
+    "visual_target": "Match Baseline Granularity and Palette. Use the supplied office baseline for hand shape and palette. Inspect folder thickness, raised 106, hollow mug and hand-prop coupling.",
+    "judge_revision": "granularity-v2"
   },
   "eval_ui_zh": {
     "CP_D1_entities_decoupled": {
@@ -529,8 +531,8 @@
       "criteria": "4分要求真实底边支点重力加速倾倒与轻微滚动稳定、杯内水位下降及杯口定向非对称流出；若为匀速关键帧旋转或简单扁平圆盘缩放则按 0–4 档位扣分。"
     },
     "CP_D4_dual_hand_recovery_and_dry_folder": {
-      "title": "双手协同抓握精细度与防湿抢救：手指贴合包裹悬空“106”文件夹，另一手抓握扶正水杯至干燥区（0–4 五档锚定）",
-      "criteria": "4分要求双人交接时手指/手掌真实贴合包裹文件夹边缘、平滑转移受力且扶杯手贴合杯壁移至干燥桌面；僵硬连指掌块贴靠或父子绑定跳变按 0–4 档位扣分。"
+      "title": "双人交接文件夹与扶杯防湿",
+      "criteria": "接收方接稳后交出方松手，文件夹持续高于水滩且运动连续。另一只手贴合杯体并将其扶正到干燥区。"
     },
     "CP_D4_departure_state_persistence": {
       "title": "状态持久性：访客转身离开走廊全程双手空手，文件夹、水滩与扶正水杯状态保持（原子事实二分）",

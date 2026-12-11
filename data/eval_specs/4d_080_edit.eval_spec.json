@@ -533,7 +533,7 @@
           "probe_type": "bvh_interpenetration",
           "critical": false,
           "params": {
-            "contact_skin_m": 0.010,
+            "contact_skin_m": 0.01,
             "frame_range": [
               337,
               432
@@ -652,7 +652,7 @@
             "targets": [
               {
                 "entity_id": "gate_scoring_tabs",
-                "min_travel_m": 0.10,
+                "min_travel_m": 0.1,
                 "min_net_displacement_m": 0.08
               }
             ]
@@ -660,7 +660,7 @@
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.25,
-            "tau_ceil": 0.90
+            "tau_ceil": 0.9
           }
         },
         {
@@ -760,7 +760,7 @@
           },
           "norm": {
             "kind": "higher_better",
-            "tau_floor": 0.50,
+            "tau_floor": 0.5,
             "tau_ceil": 0.92
           }
         },
@@ -783,7 +783,7 @@
           },
           "norm": {
             "kind": "higher_better",
-            "tau_floor": 0.50,
+            "tau_floor": 0.5,
             "tau_ceil": 0.92
           }
         },
@@ -889,10 +889,15 @@
               "2": "Noticeably mechanical flight or stiff crew motion (0.50): Gliders bank generically with minimal flap lead or abrupt landing deceleration, or marshals walk with stiff robotic limb cycles.",
               "1": "Severe kinematic artifacts (0.25): Unbanked sideways crabbing around canyon turns, instant zero-rollout deck stops, or sliding statue marshals.",
               "0": "Broken motion (0.00): Jittering, teleporting, or static actors throughout."
-            }
+            },
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ]
           }
         }
       ]
     }
-  ]
+  ],
+  "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read craft, gates, canyon and marshals by separate volumetric parts and flat part colors.",
+  "judge_revision": "granularity-v2"
 }

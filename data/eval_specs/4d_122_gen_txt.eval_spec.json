@@ -903,10 +903,15 @@
             "num_frames": 12,
             "question": "Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
             "pass_criteria": "Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
-            "deduction_focus": "Deduct strictly from 4 within D6 motion scope if: characters glide/ice-skate across station_floor with stiff unbent legs; train or doors snap to abrupt linear keyframe stops without deceleration easing; crouch, stumble, or dual-person lifts appear weightless/robotic without knee flexion or torso lean; or spilled travel_thermos translates linearly without rolling deceleration."
+            "deduction_focus": "Deduct strictly from 4 within D6 motion scope if: characters glide/ice-skate across station_floor with stiff unbent legs; train or doors snap to abrupt linear keyframe stops without deceleration easing; crouch, stumble, or dual-person lifts appear weightless/robotic without knee flexion or torso lean; or spilled travel_thermos translates linearly without rolling deceleration.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ]
           }
         }
       ]
     }
-  ]
+  ],
+  "visual_target": "Coarse Blockout Proxy · Multi-Part Flat Color. Use coarse rectangular limbs, solid mitten ends and box shoes for the metro ensemble.",
+  "judge_revision": "granularity-v2"
 }

@@ -133,7 +133,7 @@
             "reference_images": [
               "inputs/start.png"
             ],
-            "question": "Compare Frames 1-12 against inputs/start.png on 0-4: Does Frame 1 match inputs/start.png in camera perspective, horizon, ONLY 3 visible firefighters (P01 holding left end of ladder, P02 in left foreground with chainsaw ahead-right of boots, P03 behind mid-span \u2014 with ZERO extra P04 person visible on Frame 1!), flat-plane tilted ladder casting rung shadows, and the silver, charcoal, and open-tailgate red pickup trucks along the rear fence?",
+            "question": "Compare Frames 1-12 against inputs/start.png on 0-4: Does Frame 1 match inputs/start.png in camera perspective, horizon, ONLY 3 visible firefighters (P01 holding left end of ladder, P02 in left foreground with chainsaw ahead-right of boots, P03 behind mid-span — with ZERO extra P04 person visible on Frame 1!), flat-plane tilted ladder casting rung shadows, and the silver, charcoal, and open-tailgate red pickup trucks along the rear fence?",
             "pass_criteria": "Exact 3-person Frame-1 cast fidelity (zero extra visible character on Frame 1), accurate P01/P02/P03 postures, flat-plane tilted ladder, foreground chainsaw, and faithful 3-pickup background layout."
           }
         }
@@ -504,10 +504,15 @@
             "clip_pad_frames": 8,
             "num_frames": 12,
             "question": "Evaluate on 0-4 the full-scene kinematic realism across all 4 humans and 3 vehicles: (1) P02's off-balance trip, forward knee/hand impact absorption, and weight-transfer pull-up recovery; (2) synchronized 3-person fast jogging gait with knee drive and planted footsteps (no ice-skating); (3) all 3 pickup trucks following realistic curved Ackermann steering trajectories with wheels rotating proportionally to ground travel rather than crab-sliding sideways with frozen wheels.",
-            "pass_criteria": "Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks."
+            "pass_criteria": "Lifelike weight, inertia, and multi-joint coordination across P02's stumble and pull-up, crisp alternating running steps across all 3 ladder carriers, natural guiding gestures by P04, and physically realistic curved backing/driving arcs with rolling wheels on all 3 pickup trucks.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ]
           }
         }
       ]
     }
-  ]
+  ],
+  "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read firefighters by helmet/visor, SCBA and segmented object-color geometry.",
+  "judge_revision": "granularity-v2"
 }

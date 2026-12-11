@@ -296,7 +296,7 @@
           "norm": {
             "kind": "lower_better",
             "eps_tol": 0.022,
-            "eps_max": 0.10
+            "eps_max": 0.1
           }
         },
         {
@@ -312,7 +312,7 @@
             ],
             "entity_b": "rolling_mirror_frame",
             "event_id": "stagehands_rolling_mirror_transit",
-            "contact_thresh_m": 0.040,
+            "contact_thresh_m": 0.04,
             "stride": 2
           },
           "norm": {
@@ -339,8 +339,8 @@
           },
           "norm": {
             "kind": "lower_better",
-            "eps_tol": 0.020,
-            "eps_max": 0.090
+            "eps_tol": 0.02,
+            "eps_max": 0.09
           }
         },
         {
@@ -353,7 +353,7 @@
             "entity_a": "p01_right_hand",
             "entity_b": "p02_left_hand",
             "event_id": "finale_two_hand_counterbalance_clasp",
-            "contact_thresh_m": 0.030,
+            "contact_thresh_m": 0.03,
             "stride": 1
           },
           "norm": {
@@ -372,7 +372,7 @@
             "entity_a": "p01_left_hand",
             "entity_b": "p02_right_hand",
             "event_id": "finale_two_hand_counterbalance_clasp",
-            "contact_thresh_m": 0.030,
+            "contact_thresh_m": 0.03,
             "stride": 1
           },
           "norm": {
@@ -494,18 +494,18 @@
               },
               {
                 "entity_id": "p05_stagehand_west",
-                "min_travel_m": 3.10,
-                "min_net_displacement_m": 2.50
+                "min_travel_m": 3.1,
+                "min_net_displacement_m": 2.5
               },
               {
                 "entity_id": "p06_stagehand_east",
-                "min_travel_m": 3.10,
-                "min_net_displacement_m": 2.50
+                "min_travel_m": 3.1,
+                "min_net_displacement_m": 2.5
               },
               {
                 "entity_id": "rolling_mirror_frame",
-                "min_travel_m": 3.10,
-                "min_net_displacement_m": 2.50
+                "min_travel_m": 3.1,
+                "min_net_displacement_m": 2.5
               },
               {
                 "entity_id": "p07_warmup_dancer",
@@ -616,7 +616,7 @@
           },
           "norm": {
             "kind": "higher_better",
-            "tau_floor": 0.50,
+            "tau_floor": 0.5,
             "tau_ceil": 0.92
           }
         },
@@ -633,12 +633,12 @@
               "p02_dark_hair_dancer"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 3.40,
+            "min_camera_travel_m": 3.4,
             "stride": 3
           },
           "norm": {
             "kind": "higher_better",
-            "tau_floor": 0.50,
+            "tau_floor": 0.5,
             "tau_ceil": 0.92
           }
         },
@@ -751,5 +751,7 @@
         }
       ]
     }
-  ]
+  ],
+  "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Match the gallery baseline cast proportions and object-level flat colors.",
+  "judge_revision": "granularity-v2"
 }
