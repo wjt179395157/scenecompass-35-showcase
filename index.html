@@ -574,10 +574,10 @@
 
       const I18N = {
         zh: {
-          tagline: "三维与四维空间世界重建 · 生成 · 编辑评测集",
+          tagline: "三维与四维空间智能评测集",
           eyebrow: "Benchmark Exemplar Library · 代表案例库",
           heroTitle: "SceneCompass：三维与四维空间智能评测集展示",
-          heroDesc: "围绕 <strong>3D 静态/可交互精细场景</strong> 与 <strong>4D 动态时空白模场景</strong> 两大模态赛道，系统覆盖 <strong>重建（Reconstruction）</strong>、<strong>生成（Generation）</strong> 与 <strong>编辑（Editing）</strong> 三大核心任务体系。点击任一案例即可查看完整题目规格、模型生成产物及细粒度评测报告。",
+          heroDesc: "按输入素材和作答要求浏览 3D 与 4D 任务，查看题面、生成作品与评测报告。",
           statPublished: "已上线案例",
           stat3D: "3D 赛道",
           stat4D: "4D 赛道",
@@ -585,8 +585,8 @@
           trackAll: "全部",
           track3D: "3D 场景",
           track4D: "4D 动态时空",
-          catLabel: "三大任务:",
-          catAll: "全部三大类",
+          catLabel: "任务类型",
+          catAll: "全部类型",
           catRec: "重建",
           catGen: "生成",
           catEdit: "编辑",
@@ -631,7 +631,7 @@
           tagline: "3D & 4D Spatial World Reconstruction, Generation & Editing",
           eyebrow: "Benchmark Exemplar Library",
           heroTitle: "SceneCompass: 3D & 4D Spatial World Benchmark Showcase",
-          heroDesc: "Spanning <strong>3D Detailed Interactive Scenes</strong> and <strong>4D Dynamic Spatio-Temporal Proxy Worlds</strong> across three core task pillars: <strong>Reconstruction</strong>, <strong>Generation</strong>, and <strong>Editing</strong>. Select any exemplar case to inspect its task specification, model generation outputs, and fine-grained evaluation report.",
+          heroDesc: "Explore 3D and 4D tasks by input and objective, with task specifications, outputs and evaluation reports.",
           statPublished: "Published Cases",
           stat3D: "3D Track",
           stat4D: "4D Track",
@@ -682,45 +682,6 @@
           thEvidence: "Audit Evidence & Frame Timestamps"
         }
       };
-
-      const TAXONOMY_CARDS = [
-        {
-          track: "3D", cat: "reconstruction",
-          title_zh: "3D · 重建", title_en: "3D · Reconstruction",
-          desc_zh: "多视图图像与室内外漫游视频的三维水密结构及可交互关节重建",
-          desc_en: "Watertight 3D geometry, interior cavities, and articulated mechanisms reconstructed from multi-view images or walkthrough videos."
-        },
-        {
-          track: "3D", cat: "generation",
-          title_zh: "3D · 生成", title_en: "3D · Generation",
-          desc_zh: "文本驱动的多级耦合机械结构与可交互三维物理场景生成",
-          desc_en: "Text-driven synthesis of multi-stage mechanically coupled assemblies and interactive 3D physical environments."
-        },
-        {
-          track: "3D", cat: "editing",
-          title_zh: "3D · 编辑", title_en: "3D · Editing",
-          desc_zh: "现有精细三维场景的功能部件改造、公差配合与净空避障",
-          desc_en: "Functional retrofits, flush surface mating, and collision-free kinematic clearances in detailed 3D Blender scenes."
-        },
-        {
-          track: "4D", cat: "reconstruction",
-          title_zh: "4D · 重建", title_en: "4D · Reconstruction",
-          desc_zh: "动态实拍视频的四维空间布局、角色道具交互与相机轨迹逆向重建",
-          desc_en: "4D spatial layout, actor-prop physical interactions, and camera trajectories reconstructed from dynamic reference videos."
-        },
-        {
-          track: "4D", cat: "generation",
-          title_zh: "4D · 生成", title_en: "4D · Generation",
-          desc_zh: "文本剧本、多参考图、首尾帧、故事板、空间蓝图及视频物理因果续写",
-          desc_en: "4D dynamic world creation from text scripts, reference images, boundary frames, storyboards, spatial blueprints, and opening clips."
-        },
-        {
-          track: "4D", cat: "editing",
-          title_zh: "4D · 编辑", title_en: "4D · Editing",
-          desc_zh: "动态 4D 场景与预制白模底座的结构、复杂动作迁移及高速重运镜组合编辑",
-          desc_en: "Compositional structural edits, cross-subject motion transfers, and obstacle-aware camera reshoots on 4D scenes and prebuilt proxies."
-        }
-      ];
 
       function escapeHtml(s) {
         return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -852,9 +813,9 @@
         document.getElementById("cat-filters").innerHTML = `
           <span class="filter-label">${t.catLabel}</span>
           <button class="pill-btn ${catFilter === "all" ? "active" : ""}" data-cat="all" type="button">${t.catAll}</button>
-          <button class="pill-btn ${catFilter === "reconstruction" ? "active" : ""}" data-cat="reconstruction" type="button">${t.catRec}</button>
-          <button class="pill-btn ${catFilter === "generation" ? "active" : ""}" data-cat="generation" type="button">${t.catGen}</button>
-          <button class="pill-btn ${catFilter === "editing" ? "active" : ""}" data-cat="editing" type="button">${t.catEdit}</button>
+          ${Array.from(new Map(bundle.index.cases.map(c => [c.category, c])).values()).map(c =>
+            `<button class="pill-btn ${catFilter === c.category ? "active" : ""}" data-cat="${c.category}" type="button">${escapeHtml(lang === "zh" ? c.category_zh : c.category_en)}</button>`
+          ).join("") }
         `;
 
         document.querySelectorAll("#track-filters .pill-btn").forEach(btn => {
@@ -869,14 +830,15 @@
         const t = I18N[lang];
         const idx = bundle.index;
         const grid = document.getElementById("taxonomy-grid");
-        grid.innerHTML = TAXONOMY_CARDS.map(tc => {
+        grid.innerHTML = Array.from(new Map(idx.cases.map(c => [c.track_short + c.category, c])).values()).map(c => {
+          const tc = {track: c.track_short, cat: c.category};
           const allInCell = idx.cases.filter(c => c.track_short === tc.track && c.category === tc.cat);
           const pubInCell = allInCell.filter(c => c.status === "published");
           const isSelected = trackFilter === tc.track && catFilter === tc.cat;
           const activeCls = isSelected ? (tc.track === "3D" ? "active-3d" : "active-4d") : "";
           const countText = showPlanned ? t.countWithPlan(pubInCell.length, allInCell.length) : t.countPublished(pubInCell.length);
-          const title = lang === "zh" ? tc.title_zh : tc.title_en;
-          const desc = lang === "zh" ? tc.desc_zh : tc.desc_en;
+          const title = tc.track + " · " + (lang === "zh" ? c.category_zh : c.category_en);
+          const desc = Array.from(new Set(allInCell.map(item => lang === "zh" ? item.subtype_zh : item.subtype_en))).join(" · ");
           return `<div class="tax-card ${activeCls}" data-track="${tc.track}" data-cat="${tc.cat}">
             <div class="tax-top">
               <span class="track-pill ${tc.track === "3D" ? "t3d" : "t4d"}">${tc.track} Track</span>

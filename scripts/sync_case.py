@@ -23,11 +23,30 @@ VIDEO_EXTS = {".mp4", ".webm"}
 MAJOR_TO_CAT = {
     "rec_img": ("reconstruction", "重建", "Reconstruction"),
     "rec_vid": ("reconstruction", "重建", "Reconstruction"),
-    "gen_txt": ("generation", "生成", "Generation"),
-    "gen_img": ("generation", "生成", "Generation"),
-    "cont_vid": ("generation", "生成", "Generation"),
-    "edit": ("editing", "编辑", "Editing"),
+    "gen_txt": ("text_generation", "文本生成", "Text generation"),
+    "gen_img": ("reference_generation", "参考生成", "Reference-guided generation"),
+    "cont_vid": ("continuation", "视频续写", "Video continuation"),
+    "edit": ("editing", "场景编辑", "Scene editing"),
 }
+
+VIDEO_REFERENCE_TASKS = {
+    "4d_064_edit", "4d_066_edit", "4d_070_edit", "4d_080_edit",
+}
+
+SUBTYPES = {
+    "4d_064_edit": ("实拍参考重编与重运镜", "Video-guided choreography and reframing"),
+    "4d_066_edit": ("实拍参考重编与重运镜", "Video-guided choreography and reframing"),
+    "4d_070_edit": ("跨主体动作迁移", "Cross-subject motion transfer"),
+    "4d_080_edit": ("跨场景运镜迁移", "Cross-scene camera transfer"),
+    "4d_083_edit": ("预建场景行为改写与时间延展", "Baseline behavior editing and timeline extension"),
+    "4d_096_edit": ("预建场景编辑与动作续写", "Baseline scene editing and action continuation"),
+}
+
+
+def category_for(entry):
+    if entry["task_id"] in VIDEO_REFERENCE_TASKS:
+        return MAJOR_TO_CAT["gen_img"]
+    return MAJOR_TO_CAT[entry["major"]]
 
 
 def rebuild_bundle() -> dict:
@@ -37,7 +56,7 @@ def rebuild_bundle() -> dict:
 
     for entry in index_data.get("cases", []):
         tid = entry["task_id"]
-        cat_key, cat_zh, cat_en = MAJOR_TO_CAT[entry["major"]]
+        cat_key, cat_zh, cat_en = category_for(entry)
         entry["category"] = cat_key
         entry["category_zh"] = cat_zh
         entry["category_en"] = cat_en
@@ -46,6 +65,12 @@ def rebuild_bundle() -> dict:
         cpath = CASES_DIR / f"{tid}.json"
         if cpath.exists():
             cdata = json.loads(cpath.read_text(encoding="utf-8"))
+            if tid in SUBTYPES:
+                entry["subtype_zh"], entry["subtype_en"] = SUBTYPES[tid]
+            labels = {key: entry[key] for key in ("category", "category_zh", "category_en", "subtype_zh", "subtype_en")}
+            if any(cdata.get(key) != value for key, value in labels.items()):
+                cdata.update(labels)
+                cpath.write_text(json.dumps(cdata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             case_payloads[tid] = cdata
             entry["status"] = "published"
             entry["title_en"] = cdata.get("title_en") or cdata.get("title") or tid
@@ -88,7 +113,7 @@ def stage_final_case(task_id: str, task_dir: Path, meta: dict):
     if not entry:
         raise ValueError(f"Task {task_id} not found in {INDEX_JSON}")
 
-    cat_key, cat_zh, cat_en = MAJOR_TO_CAT[entry["major"]]
+    cat_key, cat_zh, cat_en = category_for(entry)
     case_json_obj = json.loads((task_dir / "CASE.json").read_text(encoding="utf-8"))
     out_spec = case_json_obj.get("output_specification") or {}
     res = out_spec.get("resolution")
