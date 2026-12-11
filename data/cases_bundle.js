@@ -63,11 +63,12 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
         "summary_zh": "13 视角固定标定室内工业装卸湾四分区连通重建：19 个载具/挂车/废料斗/木箱/货架托盘货/木料车/网笼/压缩箱水密解耦、车底与料斗真实中空净空、抬升月台台阶及 >=10 自由度刚体 MuJoCo <5mm 重力稳态与关节扫掠",
         "summary_en": "13-view calibrated 4-zone industrial loading bay reconstruction with 19 decoupled watertight bodies, open under-chassis/skip/crate/rack/cage negative spaces, raised dock step, and >=10-DOF MuJoCo <5mm gravity settling & articulated sweeps.",
-        "has_generation": false,
-        "has_evaluation": false,
+        "has_generation": true,
+        "has_evaluation": true,
         "title_en": "13-View Calibrated Multi-Zone Industrial Loading-Bay 3D Geometry, Hollow Negative-Space Topology & MuJoCo Physics Reconstruction",
         "title_zh": "13 视角标定工业装卸湾多分区三维几何、真实中空负空间拓扑与 MuJoCo 多刚体物理场景重建",
-        "thumb": "media/3d_001_rec_img/images__0001_view_01.jpg"
+        "thumb": "media/3d_001_rec_img/images__0001_view_01.jpg",
+        "top_score": 58.71
       },
       {
         "index": 2,
@@ -994,7 +995,7 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-11 06:49 UTC",
+    "updated_at": "2026-12-11 06:51 UTC",
     "published_count": 24
   },
   "cases": {
@@ -1794,8 +1795,393 @@ window.SCENECOMPASS_BUNDLE = {
           "title": "MuJoCo 铰链门盖单驱动器运动学：单独驱动西侧铁丝网笼门与通道压缩箱顶盖驱动器在 600 步内平顺扫掠 >=0.30 rad（零自碰撞锁死）"
         }
       },
-      "generation_results": [],
-      "evaluation_results": []
+      "generation_results": [
+        {
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "duration": "121.3 min (8 CPUs)",
+          "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 Blender 4.5 三维场景（submission/scene.blend）、MuJoCo 物理仿真场景与 submission/scene_manifest.json。",
+          "summary_en": "Zero-hint pass@1 sandboxed run delivering Blender 4.5 3D scene (submission/scene.blend), MuJoCo physics XML, and submission/scene_manifest.json.",
+          "media": [
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · cam_0001_view_01.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_0001_view_01.png",
+              "path": "media/3d_001_rec_img/gen_cam_0001_view_01.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · cam_0003_view_03.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_0003_view_03.png",
+              "path": "media/3d_001_rec_img/gen_cam_0003_view_03.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · cam_0004_view_04.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_0004_view_04.png",
+              "path": "media/3d_001_rec_img/gen_cam_0004_view_04.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · cam_0005_view_05.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_0005_view_05.png",
+              "path": "media/3d_001_rec_img/gen_cam_0005_view_05.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · cam_0006_view_06.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_0006_view_06.png",
+              "path": "media/3d_001_rec_img/gen_cam_0006_view_06.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · cam_0008_view_08.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_0008_view_08.png",
+              "path": "media/3d_001_rec_img/gen_cam_0008_view_08.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · cam_0010_view_10.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_0010_view_10.png",
+              "path": "media/3d_001_rec_img/gen_cam_0010_view_10.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · cam_0011_view_11.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_0011_view_11.png",
+              "path": "media/3d_001_rec_img/gen_cam_0011_view_11.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · quad_NE.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_NE.png",
+              "path": "media/3d_001_rec_img/gen_quad_NE.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · quad_NW.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_NW.png",
+              "path": "media/3d_001_rec_img/gen_quad_NW.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · quad_SE.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_SE.png",
+              "path": "media/3d_001_rec_img/gen_quad_SE.png",
+              "kind": "image"
+            },
+            {
+              "label_zh": "submission/scene.blend 实测多视角渲染 · quad_SW.png",
+              "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_SW.png",
+              "path": "media/3d_001_rec_img/gen_quad_SW.png",
+              "kind": "image"
+            }
+          ]
+        }
+      ],
+      "evaluation_results": [
+        {
+          "g0_passed": true,
+          "total_score": 58.71,
+          "dimensions": [
+            {
+              "id": "D1",
+              "name": "D1 - Spatial Layout & Geometry",
+              "normalized": 0.9375,
+              "score": 18.75,
+              "max_score": 20.0
+            },
+            {
+              "id": "D2",
+              "name": "D2 - Instruction & Reference Alignment",
+              "normalized": 0.375,
+              "score": 6.75,
+              "max_score": 18.0
+            },
+            {
+              "id": "D3",
+              "name": "D3 - Physical Plausibility & Contact",
+              "normalized": 0.2377,
+              "score": 5.71,
+              "max_score": 24.0
+            },
+            {
+              "id": "D4",
+              "name": "D4 - Causal Interaction",
+              "normalized": 1.0,
+              "score": 18.0,
+              "max_score": 18.0
+            },
+            {
+              "id": "D5",
+              "name": "D5 - Camera & Shot Framing",
+              "normalized": 0.95,
+              "score": 9.5,
+              "max_score": 10.0
+            },
+            {
+              "id": "D6",
+              "name": "D6 - Motion & Action Naturalness",
+              "normalized": 0.0,
+              "score": 0.0,
+              "max_score": 10.0
+            }
+          ],
+          "checkpoints": [
+            {
+              "id": "CP_D1_all_19_multizone_bay_entities_present_and_decoupled",
+              "dimension": "D1",
+              "rubric_id": "R1_multizone_bay_topology_and_hollow_clearances",
+              "item": "[D1] All 19 multi-zone industrial bay entities (architecture, raised dock, 2 vehicles, 2 trailers, skips, crates, pallet rack & stock, chain barrier, gray closure, timber cart & bundle, wire cages, passage compactor) present as distinct non-merged meshes",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_raised_dock_elevation_above_main_slab",
+              "dimension": "D1",
+              "rubric_id": "R1_multizone_bay_topology_and_hollow_clearances",
+              "item": "[D1] True raised loading-dock step geometry: dock_wooden_crate atop rear_loading_dock maintains >=0.55m vertical elevation gap above bay_floor_slab (zero flattened dock)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(dock_wooden_crate <-> bay_floor_slab) over frames [1,1] = 848.8 mm (min=848.8mm, max=848.8mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_suspended_chain_open_under_span_clearance",
+              "dimension": "D1",
+              "rubric_id": "R1_multizone_bay_topology_and_hollow_clearances",
+              "item": "[D1] Open negative space beneath red_white_chain_barrier: suspended horizontal link-chain span maintains >=0.35m open floor clearance above bay_floor_slab (never a solid wall or curtain)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(red_white_chain_barrier <-> bay_floor_slab) over frames [1,1] = 705.5 mm (min=705.5mm, max=705.5mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm",
+              "dimension": "D1",
+              "rubric_id": "R1_multizone_bay_topology_and_hollow_clearances",
+              "item": "[D1] Multi-zone 3D structural topology & hollow negative spaces: open under-chassis clearances, hollow green skips & SBB wood crates, open pallet-rack bays, see-through wire-mesh cages, and raised north dock step (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | cam_0001_view_01..cam_0011_view_11, quad_NE, quad_NW] The multi-zone layout and all required vehicles, hollow skips, open crates, wire cages, and architectural zones are present with proper spatial proportions and negative spaces, showing only minor local simplifications. | Observed Defects: cam_0004_view_04: Minor geometric simplification on small fittings and trailer hitch hardware.; cam_0008_view_08: Slight mesh coarseness along the deep tunnel boundary transition.",
+              "raw_level": 3,
+              "observed_defects": [
+                "cam_0004_view_04: Minor geometric simplification on small fittings and trailer hitch hardware.",
+                "cam_0008_view_08: Slight mesh coarseness along the deep tunnel boundary transition."
+              ]
+            },
+            {
+              "id": "CP_D2_view05_loading_zone_structural_edge_ssim",
+              "dimension": "D2",
+              "rubric_id": "R2_calibrated_reference_and_pbr_material_alignment",
+              "item": "[D2] Calibrated View 05 structural boundary alignment against images/0005_view_05.jpg (Edge-SSIM)",
+              "probe_source": "code_image",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "EDGE_SSIM=0.1851 (floor=0.2, ceil=0.48 -> norm=0.00)"
+            },
+            {
+              "id": "CP_D2_multiview_spatial_and_pbr_fidelity_vlm",
+              "dimension": "D2",
+              "rubric_id": "R2_calibrated_reference_and_pbr_material_alignment",
+              "item": "[D2] Cross-view object identity, PBR material response, and interior luminaire lighting alignment against calibrated photographs Views 01, 03, 05, 06, 09, and 12 (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | cam_0001_view_01, cam_0003_view_03, cam_0005_view_05, cam_0006_view_06, cam_0008_view_08, cam_0010_view_10] The reconstruction accurately aligns key props, vehicles, hazard stripes, and layout with reference images. Minor simplifications exist in surface decals and fine textures, which maps to a centered score of 3. | Observed Defects: cam_0001_view_01: Minor loss of fine micro-surface specular breakup on the sliding gate panels compared to reference.; cam_0005_view_05: Wood texture definition and fine stamp markings on the SBB crates are slightly simplified.",
+              "raw_level": 3,
+              "observed_defects": [
+                "cam_0001_view_01: Minor loss of fine micro-surface specular breakup on the sliding gate panels compared to reference.",
+                "cam_0005_view_05: Wood texture definition and fine stamp markings on the SBB crates are slightly simplified."
+              ]
+            },
+            {
+              "id": "CP_D3_vehicles_and_trailers_wheel_to_slab_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+              "item": "[D3] Grounded tire contact closure: all 5 wheeled assemblies (dark_hatchback_car, white_commercial_van, white_box_trailer, low_flatbed_trailer, blue_timber_cart) contact bay_floor_slab within <=20mm",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "max surface gap(dark_hatchback_car+white_commercial_van+white_box_trailer+low_flatbed_trailer+blue_timber_cart <-> bay_floor_slab) over frames [1,1] = 6.9 mm (min=6.9mm, max=6.9mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_skips_crates_and_rack_uprights_slab_contact",
+              "dimension": "D3",
+              "rubric_id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+              "item": "[D3] Grounded container & rack base contact: green_trapezoid_skips, wood_sided_crates, blue_orange_pallet_rack, and passage_waste_compactor rest on bay_floor_slab within <=20mm",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "max surface gap(green_trapezoid_skips+wood_sided_crates+blue_orange_pallet_rack+passage_waste_compactor <-> bay_floor_slab) over frames [1,1] = 0.1 mm (min=0.1mm, max=0.1mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D3_multizone_10pair_bvh_non_penetration",
+              "dimension": "D3",
+              "rubric_id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+              "item": "[D3] Zero volumetric mesh interpenetration across 10 tight vehicle/slab, van/column, trailer/rack, pallet/beam, skip/crate, crate/dock, and timber/cart pairs (2.5mm normal-inset BVH)",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.163,
+              "passed": false,
+              "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 10 pair(s) over [1,1] = 0.0552 (worst: strapped_timber_bundle<->blue_timber_cart @ frame 1) -> norm=0.16"
+            },
+            {
+              "id": "CP_D3_grounded_seating_and_support_closure_vlm",
+              "dimension": "D3",
+              "rubric_id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+              "item": "[D3] Visual support equilibrium across bay zones: flush tire contact patches, trailer front jockey stands, pallet-on-beam seating, dock crate support, and timber-on-cart balance without floating or sinking (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | cam_0001_view_01 to cam_0011_view_11] Most vehicles, containers, racks, and palettes demonstrate solid grounding and contact support across views, with only minor local contact imperfections. | Observed Defects: cam_0003_view_03: Minor contact shadow ambiguity and slight gap under the front jockey wheel stand of the small trailer.; cam_0010_view_10: Slight clearance issue where timber bundle ends align without full contact shading on the cart frame.",
+              "raw_level": 3,
+              "observed_defects": [
+                "cam_0003_view_03: Minor contact shadow ambiguity and slight gap under the front jockey wheel stand of the small trailer.",
+                "cam_0010_view_10: Slight clearance issue where timber bundle ends align without full contact shading on the cart frame."
+              ]
+            },
+            {
+              "id": "CP_D4_rack_pallet_stock_to_beam_load_contact",
+              "dimension": "D4",
+              "rubric_id": "R4_multitier_load_chains_and_mujoco_equilibrium",
+              "item": "[D4] Multi-tier storage load path closure: wrapped_pallet_stock maintains closed bearing contact (<=20mm) with blue_orange_pallet_rack beams",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(wrapped_pallet_stock <-> blue_orange_pallet_rack) over frames [1,1] = 6.8 mm (min=6.8mm, max=6.8mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_dock_wooden_crate_to_raised_dock_contact",
+              "dimension": "D4",
+              "rubric_id": "R4_multitier_load_chains_and_mujoco_equilibrium",
+              "item": "[D4] Raised loading-dock load path closure: dock_wooden_crate rests flush on rear_loading_dock within <=20mm",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(dock_wooden_crate <-> rear_loading_dock) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_strapped_timber_bundle_to_cart_contact",
+              "dimension": "D4",
+              "rubric_id": "R4_multitier_load_chains_and_mujoco_equilibrium",
+              "item": "[D4] Wheeled cart load path closure: strapped_timber_bundle rests directly on blue_timber_cart within <=20mm",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "min surface gap(strapped_timber_bundle <-> blue_timber_cart) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+            },
+            {
+              "id": "CP_D4_mujoco_10body_passive_gravity_settling",
+              "dimension": "D4",
+              "rubric_id": "R4_multitier_load_chains_and_mujoco_equilibrium",
+              "item": "[D4] MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+              "probe_source": "code_mujoco",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "MuJoCo gravity settle (3.0s across 59 DOF bodies): max_drift=0.25mm, max_init_pen=0.00mm -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_view03_storage_bay_frustum_registration_code",
+              "dimension": "D5",
+              "rubric_id": "R5_calibrated_camera_projection_and_occlusion",
+              "item": "[D5] Calibrated East Storage Bay camera 0003_view_03 projects blue_orange_pallet_rack, wrapped_pallet_stock, white_box_trailer, and low_flatbed_trailer within valid NDC frustum bounds",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot view_03_storage_bay [1,1] cam=0003_view_03: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_view05_loading_zone_frustum_registration_code",
+              "dimension": "D5",
+              "rubric_id": "R5_calibrated_camera_projection_and_occlusion",
+              "item": "[D5] Calibrated North Loading Zone camera 0005_view_05 projects dark_hatchback_car, dock_wooden_crate, and green_trapezoid_skips within valid NDC frustum bounds",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot view_05_loading_zone [1,1] cam=0005_view_05: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_view09_west_passage_frustum_registration_code",
+              "dimension": "D5",
+              "rubric_id": "R5_calibrated_camera_projection_and_occlusion",
+              "item": "[D5] Calibrated West Truck Passage camera 0009_view_09 projects passage_waste_compactor cleanly within valid NDC frustum bounds",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot view_09_west_passage [1,1] cam=0009_view_09: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_view12_south_timber_frustum_registration_code",
+              "dimension": "D5",
+              "rubric_id": "R5_calibrated_camera_projection_and_occlusion",
+              "item": "[D5] Calibrated South Timber & Cage camera 0012_view_12 projects blue_timber_cart and strapped_timber_bundle cleanly within valid NDC frustum bounds",
+              "probe_source": "code_blender",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "Shot view_12_south_timber_cages [1,1] cam=0012_view_12: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+            },
+            {
+              "id": "CP_D5_multiview_projection_and_occlusion_order_vlm",
+              "dimension": "D5",
+              "rubric_id": "R5_calibrated_camera_projection_and_occlusion",
+              "item": "[D5] Calibrated multi-camera frustum registration, foreground column-to-van occlusion order (View 05), and trailer-to-rack depth ordering (View 03) without per-view camera tampering (0-4 anchored)",
+              "probe_source": "vlm_api",
+              "scoring_mode": "anchored_0_4",
+              "score": 0.75,
+              "passed": true,
+              "evidence": "[Level 3/4 (0.75) | Frame 1..10] Calibrated camera poses and depth occlusions align well with reference views, exhibiting only minor perspective and boundary framing offsets. | Observed Defects: Frame 1..10: Minor framing shift and slight perspective offset noticeable across calibrated views compared to reference images.",
+              "raw_level": 3,
+              "observed_defects": [
+                "Frame 1..10: Minor framing shift and slight perspective offset noticeable across calibrated views compared to reference images."
+              ]
+            },
+            {
+              "id": "CP_D6_mujoco_trailer_and_cart_wheel_hinge_sweep",
+              "dimension": "D6",
+              "rubric_id": "R6_mujoco_articulated_wheel_and_hinge_kinematics",
+              "item": "[D6] MuJoCo wheeled mechanism kinematics: >=6 articulated hinge/slide joints present and low_flatbed_trailer left/right wheel actuators sweep >=0.35 rad individually within 600 steps without NaNs or jamming",
+              "probe_source": "code_mujoco",
+              "scoring_mode": "continuous_ramp",
+              "score": 0.0,
+              "passed": false,
+              "evidence": "MuJoCo sweep: flatbed_wheel_l_hinge_motor:travel=0.320(short), flatbed_wheel_r_hinge_motor:travel=0.320(short) -> norm=0.00"
+            },
+            {
+              "id": "CP_D6_mujoco_wire_cage_gate_and_compactor_lid_sweep",
+              "dimension": "D6",
+              "rubric_id": "R6_mujoco_articulated_wheel_and_hinge_kinematics",
+              "item": "[D6] MuJoCo hinged gate & hopper-lid kinematics: wire_cage_gate_hinge_motor and compactor_lid_hinge_motor sweep >=0.30 rad individually within 600 steps without self-collision lockup or instability",
+              "probe_source": "code_mujoco",
+              "scoring_mode": "continuous_ramp",
+              "score": 1.0,
+              "passed": true,
+              "evidence": "MuJoCo sweep: wire_cage_gate_hinge_motor:travel=0.731(ok), compactor_lid_hinge_motor:travel=0.625(ok) -> norm=1.00"
+            }
+          ],
+          "model_name": "Codex · gpt-6.2-sol (max)",
+          "g0_reasons": [],
+          "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 58.71 / 100."
+        }
+      ]
     },
     "3d_002_rec_img": {
       "task_id": "3d_002_rec_img",
