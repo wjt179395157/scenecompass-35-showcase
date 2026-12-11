@@ -136,6 +136,9 @@
               "ref_video": "inputs/opening.mp4",
               "frames": [
                 18
+              ],
+              "cand_frames": [
+                1
               ]
             },
             "norm": {
@@ -517,7 +520,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 77.25,
+      "total_score": 78.26,
       "dimensions": [
         {
           "id": "D1",
@@ -529,8 +532,8 @@
         {
           "id": "D2",
           "name": "D2 - Instruction & Reference Alignment",
-          "normalized": 0.4168,
-          "score": 5.42,
+          "normalized": 0.3788,
+          "score": 4.92,
           "max_score": 13.0
         },
         {
@@ -550,8 +553,8 @@
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.75,
-          "score": 9.0,
+          "normalized": 0.875,
+          "score": 10.5,
           "max_score": 12.0
         },
         {
@@ -583,11 +586,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..260] The untextured block-figure aesthetic, curling stones, scoreboard, and rink elements match the reference well, with moderate keyframing stiffness and foot sliding. | Observed Defects: Frame 75..149: Mechanical linear sliding and foot skating during player transitions.; Frame 186..260: Rigid broom attachment to hands without articulation or dynamic grip wrapping.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..260] The block-figure proxies, curling equipment, and environment faithfully match the target reference style with only minor geometric simplifications. | Observed Defects: Frame 1..260: Minor geometric simplifications in proxy joints and stone strike bands relative to the reference standard.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 75..149: Mechanical linear sliding and foot skating during player transitions.",
-            "Frame 186..260: Rigid broom attachment to hands without articulation or dynamic grip wrapping."
+            "Frame 1..260: Minor geometric simplifications in proxy joints and stone strike bands relative to the reference standard."
           ]
         },
         {
@@ -597,9 +599,9 @@
           "item": "[D2] Frame 1 structural silhouette & camera projection seam continuity from inputs/opening.mp4 terminal frame (Edge-SSIM)",
           "probe_source": "code_image",
           "scoring_mode": "continuous_ramp",
-          "score": 0.334,
+          "score": 0.008,
           "passed": false,
-          "evidence": "EDGE_SSIM=0.3401 (floor=0.24, ceil=0.54 -> norm=0.33)"
+          "evidence": "EDGE_SSIM=0.2423 (floor=0.24, ceil=0.54 -> norm=0.01)"
         },
         {
           "id": "CP_D2_seam_pose_and_velocity_continuity_vlm",
@@ -608,13 +610,12 @@
           "item": "[D2] Seamless Frame 1 continuation of inputs/opening.mp4 Frame 18 across camera framing, P01-P04 postures, broom contacts, and incoming stone trajectory (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..48] The continuation replicates the general layout and roles from the source reference, but the character motion shows noticeable keyframe stiffness and lacks realistic biomechanical weight transfer. | Observed Defects: Frame 1..10: Noticeable jump in character positions and stylization change from video reference to low-poly stylized models.; Frame 1..48: Stiff, robotic sweeping motions with mechanical arm cycling and unnatural foot gliding without organic weight transfer.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..48] The camera perspective, background elements, and player poses match the reference video seam cleanly, with only slight continuity variance at the transition point. | Observed Defects: Frame 1..10: Slight mismatch in the exact forward slide speed and subtle position offset of the active stone relative to the baseline seam transition point.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 1..10: Noticeable jump in character positions and stylization change from video reference to low-poly stylized models.",
-            "Frame 1..48: Stiff, robotic sweeping motions with mechanical arm cycling and unnatural foot gliding without organic weight transfer."
+            "Frame 1..10: Slight mismatch in the exact forward slide speed and subtle position offset of the active stone relative to the baseline seam transition point."
           ]
         },
         {
@@ -703,12 +704,12 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 52..358] The required causal sequence plays out comprehensively, but the character motions rely heavily on stiff keyframed interpolation, blocky non-wrapping hands, and noticeable foot sliding. | Observed Defects: Frame 86..120: P02 slip transition exhibits mechanical interpolation with rigid sliding kinematics lacking realistic torso weight shift.; Frame 139..192: Stone collision and evasion hop show linear velocity curves with minimal dynamic physics damping.; Frame 218..271: Blocky hand meshes hold brooms without articulated digit wrapping, accompanied by minor foot sliding during player repositions.",
+          "evidence": "[Level 2/4 (0.50) | Frame 52..358] The core causal sequence is present, but physical momentum transfer and agent interactions display noticeably simplified and mechanical execution. | Observed Defects: Frame 86..139: Sweeper slip and recovery exhibits stiff weight transfer and rigid mechanical limb transitions.; Frame 113..192: Stone collision impulse transfer and friction deceleration appear slightly uniform without convincing angular deflection.; Frame 218..271: Agent evasion and post-event interactions show slight keyframe stiffness during the hop and recovery.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 86..120: P02 slip transition exhibits mechanical interpolation with rigid sliding kinematics lacking realistic torso weight shift.",
-            "Frame 139..192: Stone collision and evasion hop show linear velocity curves with minimal dynamic physics damping.",
-            "Frame 218..271: Blocky hand meshes hold brooms without articulated digit wrapping, accompanied by minor foot sliding during player repositions."
+            "Frame 86..139: Sweeper slip and recovery exhibits stiff weight transfer and rigid mechanical limb transitions.",
+            "Frame 113..192: Stone collision impulse transfer and friction deceleration appear slightly uniform without convincing angular deflection.",
+            "Frame 218..271: Agent evasion and post-event interactions show slight keyframe stiffness during the hop and recovery."
           ]
         },
         {
@@ -729,14 +730,13 @@
           "item": "[D5] Three-shot editorial pacing (down-sheet push @1-120 -> diagonal crane @121-252 -> elevated tactical wide @253-384), 180-deg axis, and unobstructed impact sightlines (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 77..348] Camera cuts are present and roughly maintain front-hemisphere orientation, but sightlines are partially obstructed and transitions exhibit minor continuity jumps. | Observed Defects: Frame 120..122: Noticeable jump in character positions and slight axis shift across the first camera cut.; Frame 170..227: Character bodies partially obstruct stone paths and view angles during critical movement.; Frame 252..254: Match-on-action transition at the second cut exhibits slight spatial discontinuity in player postures.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 77..348] Shot cuts and spatial continuity mostly follow the 180-degree axis, though minor occlusions and framing jumps are present across cut transitions. | Observed Defects: Frame 121..142: Cut boundary exhibits minor framing jump and partial occlusion of the central stone area by players.; Frame 227..255: Player positioning creates slight sightline obstruction toward the stones during the transition.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 120..122: Noticeable jump in character positions and slight axis shift across the first camera cut.",
-            "Frame 170..227: Character bodies partially obstruct stone paths and view angles during critical movement.",
-            "Frame 252..254: Match-on-action transition at the second cut exhibits slight spatial discontinuity in player postures."
+            "Frame 121..142: Cut boundary exhibits minor framing jump and partial occlusion of the central stone area by players.",
+            "Frame 227..255: Player positioning creates slight sightline obstruction toward the stones during the transition."
           ]
         },
         {
@@ -748,18 +748,18 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..360] While the curling sequence and core actions are completed coherently, the character animation displays noticeable keyframe stiffness, robotic weight shifts, and simplified prop grips. | Observed Defects: Frame 1..99: Sweeping motions exhibit mechanical, stiff keyframing with limited dynamic weight transfer between legs.; Frame 100..164: Knee-slide and stand-up motion lacks fluid organic follow-through, appearing somewhat robotic.; Frame 200..260: Hands maintain rigid, mitten-like attachments to brooms without natural grip articulation.",
+          "evidence": "[Level 2/4 (0.50) | Frame 1..360] Biomechanics and friction curves capture the curling actions at a basic level, but exhibit noticeable keyframe stiffness, linear interpolation, and minor sliding artifacts. | Observed Defects: Frame 1..99: Linear keyframe cycling during sweeping with limited torso weight shift.; Frame 132..197: Mechanical knee-slide and abrupt stand-up lacking natural momentum damping.; Frame 229..295: Stiff limb movement and minor foot skating during player repositioning.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 1..99: Sweeping motions exhibit mechanical, stiff keyframing with limited dynamic weight transfer between legs.",
-            "Frame 100..164: Knee-slide and stand-up motion lacks fluid organic follow-through, appearing somewhat robotic.",
-            "Frame 200..260: Hands maintain rigid, mitten-like attachments to brooms without natural grip articulation."
+            "Frame 1..99: Linear keyframe cycling during sweeping with limited torso weight shift.",
+            "Frame 132..197: Mechanical knee-slide and abrupt stand-up lacking natural momentum damping.",
+            "Frame 229..295: Stiff limb movement and minor foot skating during player repositioning."
           ]
         }
       ],
       "model_name": "Codex · gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 77.25 / 100."
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 78.26 / 100."
     }
   ]
 }

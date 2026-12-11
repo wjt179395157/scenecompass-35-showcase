@@ -650,11 +650,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 430..532] The added tumbler, tray, and liquid elements match the baseline geometric granularity and untextured solid shading well, exhibiting only standard minor programmatic keyframe and liquid scaling simplifications. | Observed Defects: Frame 430..532: Liquid stream and internal container levels use simplified linear scaling rather than fluid dynamics.; Frame 512..532: Character hands maintain rigid posing on the blender handle without dynamic finger readjustment or natural weight compensation.",
+          "evidence": "[Level 3/4 (0.75) | Frame 430..532] The added tumbler glasses, serving tray, and cloth match the scene's solid-color white-model aesthetic with correct topological form. | Observed Defects: Frame 430..532: Minor geometric simplification where the cloth and tray have relatively low-detail bevels, though matching overall baseline shading.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 430..532: Liquid stream and internal container levels use simplified linear scaling rather than fluid dynamics.",
-            "Frame 512..532: Character hands maintain rigid posing on the blender handle without dynamic finger readjustment or natural weight compensation."
+            "Frame 430..532: Minor geometric simplification where the cloth and tray have relatively low-detail bevels, though matching overall baseline shading."
           ]
         },
         {
@@ -677,7 +676,7 @@
           "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "[Binary | Frame 1..120] Hob, carrots, and right apple are gone; a wooden tray with two empty glasses and an adjacent folded cloth is present; left platter and fridge remain intact."
+          "evidence": "[Binary | Frame 1..120] The hob, carrots, and right apple were replaced by a wooden tray holding two empty glasses and a folded cloth beside it, leaving the left platter intact."
         },
         {
           "id": "CP_D2_left_kitchen_preservation_ssim",
@@ -765,11 +764,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 280..682] The sequential pouring sequence completes correctly, but motions and fluid behaviors exhibit noticeably mechanical and simplified keyframing shortcuts. | Observed Defects: Frame 300..500: Liquid level inside glasses and pitcher relies on simplified cylindrical mesh scaling rather than dynamic fluid simulation.; Frame 430..510: Hand grip on the pitcher handle is rigid with minimal finger wrapping dynamics.",
+          "evidence": "[Level 2/4 (0.50) | Frame 430..532] The sequential pouring sequence and volume reduction occur as required, but the fluid dynamics and stream mechanics rely on simplified cylinder scaling and rigid motion shortcuts. | Observed Defects: Frame 430..503: Liquid stream and filling levels rely on simplified, rigid scaling cylinders rather than dynamic fluid simulation.; Frame 517..532: A drop/puddle abruptly appears on the tray without a continuous falling droplet trajectory, and the pitcher's fluid surface tilts rigidly with the mesh.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 300..500: Liquid level inside glasses and pitcher relies on simplified cylindrical mesh scaling rather than dynamic fluid simulation.",
-            "Frame 430..510: Hand grip on the pitcher handle is rigid with minimal finger wrapping dynamics."
+            "Frame 430..503: Liquid stream and filling levels rely on simplified, rigid scaling cylinders rather than dynamic fluid simulation.",
+            "Frame 517..532: A drop/puddle abruptly appears on the tray without a continuous falling droplet trajectory, and the pitcher's fluid surface tilts rigidly with the mesh."
           ]
         },
         {
@@ -781,13 +780,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 541..797] The core sequence of pouring, drip generation, and wiping occurs, but execution exhibits pronounced mechanical keyframing, rigid non-deforming cloth interaction, and simplified fluid shortcuts. | Observed Defects: Frame 541..616: Pitcher liquid surface tilts rigidly with the container geometry.; Frame 631..692: The cloth acts as an entirely rigid box without fabric deformation during pickup and wipe.; Frame 661..677: Flat orange puddle disappears instantly beneath the rigid wiping cloth rather than dynamic fluid absorption.; Frame 616..722: Character hand exhibits rigid paddle/mitten contact without individual finger articulation.",
+          "evidence": "[Level 2/4 (0.50) | Frame 541..797] The event chain occurs, but relies heavily on programmatic shortcuts including rigid-body cloth manipulation and abrupt puddle removal without realistic deformation or fluid transfer. | Observed Defects: Frame 646..677: The cloth remains a completely rigid rectangular block without deformation during the wipe action.; Frame 661..692: The spill disappears abruptly beneath the block without continuous fluid transfer or staining onto the cloth.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 541..616: Pitcher liquid surface tilts rigidly with the container geometry.",
-            "Frame 631..692: The cloth acts as an entirely rigid box without fabric deformation during pickup and wipe.",
-            "Frame 661..677: Flat orange puddle disappears instantly beneath the rigid wiping cloth rather than dynamic fluid absorption.",
-            "Frame 616..722: Character hand exhibits rigid paddle/mitten contact without individual finger articulation."
+            "Frame 646..677: The cloth remains a completely rigid rectangular block without deformation during the wipe action.",
+            "Frame 661..692: The spill disappears abruptly beneath the block without continuous fluid transfer or staining onto the cloth."
           ]
         },
         {
@@ -799,12 +796,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 696..840] The required state persistence goals are met, but motion displays evident programmatic stiffness and simplified hand-object contact. | Observed Defects: Frame 744..768: Rigid non-wrapping mitten hand attaches to the lid.; Frame 768..800: Robotic arm motion placing the lid onto the pitcher.; Frame 800..840: Character shifts mechanically with limited spine or weight articulation.",
+          "evidence": "[Level 2/4 (0.50) | Frame 696..840] The required persistent end state is maintained, but interactions exhibit noticeably mechanical keyframe interpolation and simplified hand contacts. | Observed Defects: Frame 744..768: Telekinetic pickup and placement of the blender lid with rigid limb interpolation and paddle-hand contact lacking natural grip wrapping.; Frame 792..816: Stiff mechanical torso and arm motion during capping without realistic weight shift or momentum transfer.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 744..768: Rigid non-wrapping mitten hand attaches to the lid.",
-            "Frame 768..800: Robotic arm motion placing the lid onto the pitcher.",
-            "Frame 800..840: Character shifts mechanically with limited spine or weight articulation."
+            "Frame 744..768: Telekinetic pickup and placement of the blender lid with rigid limb interpolation and paddle-hand contact lacking natural grip wrapping.",
+            "Frame 792..816: Stiff mechanical torso and arm motion during capping without realistic weight shift or momentum transfer."
           ]
         },
         {
@@ -827,12 +823,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 200..820] The camera transitions maintain clean 180-degree axis continuity across the wide and tracking shots, capturing the pouring and wiping actions clearly despite minor mechanical animation and simplified liquid physics. | Observed Defects: Frame 303..469: Liquid stream and filling levels exhibit simplified, uniform geometric scaling rather than dynamic fluid simulation.; Frame 634..717: Arm reaches for the cleaning block and wipes the spill with mechanical linear keyframe motion lacking realistic weight shift and torso deformation.; Frame 634..800: The wiping block remains a rigid geometric shape with minimal organic surface contact or deformation during the wipe action.",
+          "evidence": "[Level 3/4 (0.75) | Frame 200..820] The sequence correctly delivers the three-shot structure, preserves the 180-degree axis across cuts, and maintains clear sightlines on the actions, showing only minor mechanical stiffness in camera tracking. | Observed Defects: Frame 230..680: The camera trajectory during the oblique over-counter insert displays rigid, constant-velocity tracking motion with minimal dynamic ease.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 303..469: Liquid stream and filling levels exhibit simplified, uniform geometric scaling rather than dynamic fluid simulation.",
-            "Frame 634..717: Arm reaches for the cleaning block and wipes the spill with mechanical linear keyframe motion lacking realistic weight shift and torso deformation.",
-            "Frame 634..800: The wiping block remains a rigid geometric shape with minimal organic surface contact or deformation during the wipe action."
+            "Frame 230..680: The camera trajectory during the oblique over-counter insert displays rigid, constant-velocity tracking motion with minimal dynamic ease."
           ]
         },
         {
@@ -844,13 +838,12 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 200..840] The animation sequence achieves all macro actions but exhibits noticeable mechanical keyframe stiffness, simplified fluid scaling, and rigid prop handling. | Observed Defects: Frame 220..563: Upper body, arms, and wrists exhibit noticeable programmatic linear interpolation and stiff coordination during pouring.; Frame 477..563: Spilled droplet appears instantaneously and static fluid discs scale linearly in glasses.; Frame 649..670: The cloth wipe uses a rigid non-deforming block sliding across the tray surface.; Frame 734..820: Lid placement lacks subtle finger contact articulation, appearing rigid and mechanical.",
+          "evidence": "[Level 2/4 (0.50) | Frame 200..840] The animation completes the required actions but exhibits mechanical keyframe interpolation, stiff joint articulations, and limited weight transfer. | Observed Defects: Frame 306..477: Robotic arm interpolation and stiff wrist rotation during pouring without natural weight shifts or organic joint adjustments.; Frame 649..670: Torso and arm movement during wiping lacks spine deformation and natural shoulder follow-through, appearing rigid and linear.; Frame 734..820: Mechanical linear motion and abrupt transitions when placing the lid onto the blender.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 220..563: Upper body, arms, and wrists exhibit noticeable programmatic linear interpolation and stiff coordination during pouring.",
-            "Frame 477..563: Spilled droplet appears instantaneously and static fluid discs scale linearly in glasses.",
-            "Frame 649..670: The cloth wipe uses a rigid non-deforming block sliding across the tray surface.",
-            "Frame 734..820: Lid placement lacks subtle finger contact articulation, appearing rigid and mechanical."
+            "Frame 306..477: Robotic arm interpolation and stiff wrist rotation during pouring without natural weight shifts or organic joint adjustments.",
+            "Frame 649..670: Torso and arm movement during wiping lacks spine deformation and natural shoulder follow-through, appearing rigid and linear.",
+            "Frame 734..820: Mechanical linear motion and abrupt transitions when placing the lid onto the blender."
           ]
         }
       ],

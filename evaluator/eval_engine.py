@@ -1111,6 +1111,42 @@ def run_vlm_checkpoint(
             {"type": "image_url", "image_url": {"url": mosaic_url}},
         ]
 
+    DIMENSION_VLM_SCOPE = {
+        "D1": (
+            "DIMENSION D1 SCOPE LOCK (Spatial Layout & 3D White-Model Geometry ONLY): "
+            "Audit ONLY 3D object completeness, spatial proportions, structural topology (e.g., hollow cavities, open rungs, handles, strike bands, architectural enclosure), "
+            "and fidelity to the target white-model granularity & flat/solid shading style (`granularity_reference.png` or `baseline.mp4`). "
+            "STRICT EXCLUSION: Do NOT log or deduct points in D1 for animation stiffness, foot skating, motion trajectories (those belong exclusively to D6), or camera cuts (D5). "
+            "If the target white-model granularity uses block/mitten hand proxies, do NOT penalize hands for lacking five-finger curl."
+        ),
+        "D2": (
+            "DIMENSION D2 SCOPE LOCK (Reference & Instruction Alignment ONLY): "
+            "Audit ONLY spatial/pose/camera seam fidelity to the reference image/video anchor on the specified anchor frames, "
+            "requested object additions/removals, and preservation of unedited background regions. "
+            "STRICT EXCLUSION: Do NOT deduct points in D2 for later-phase motion stiffness (D6) or for block-figure proxy styling required by `granularity_reference.png`."
+        ),
+        "D3": (
+            "DIMENSION D3 SCOPE LOCK (Physical Contact, Support & Non-Penetration ONLY): "
+            "Audit ONLY physical contact closure (zero mid-air floating, zero mesh interpenetration, grounded support equilibrium, "
+            "and hand-to-prop contact seating appropriate to the proxy's hand geometry—never require five-finger wrapping on block-hand proxies)."
+        ),
+        "D4": (
+            "DIMENSION D4 SCOPE LOCK (Physical Causality & Multi-Entity Event Logic ONLY): "
+            "Audit ONLY physical cause-and-effect chains: zero-gap collision impulse directions, momentum/spin transfer, fluid/volume conservation, "
+            "fake-physics shortcuts (such as uniform flat-disc scaling instead of directional liquid spread, or non-contact rebounds), and multi-agent event ordering."
+        ),
+        "D5": (
+            "DIMENSION D5 SCOPE LOCK (Camera Cinematography & Shot Framing ONLY): "
+            "Audit ONLY shot cut boundaries, 3D camera trajectory smoothness, 180-degree spatial axis preservation across cuts, "
+            "subject framing inside the frustum, and unobstructed sightlines onto key interactions. Do NOT deduct for character limb stiffness (D6)."
+        ),
+        "D6": (
+            "DIMENSION D6 SCOPE LOCK (Motion Trajectories & Biomechanical Action Naturalness ONLY): "
+            "Audit rigorously for programmatic 3D animation artifacts: robotic/linear limb or torso keyframe interpolation lacking weight transfer, anticipation, or follow-through; "
+            "foot skating/sliding on planted steps; unnatural wrist/joint stiffness during tool use; and abrupt linear keyframe stops instead of smooth friction/gravity curves."
+        ),
+    }
+
     if scoring_mode == "binary":
         sys_prompt = (
             "You are a strict, evidence-grounded multimodal benchmark judge for SceneCompass. "
@@ -1124,29 +1160,30 @@ def run_vlm_checkpoint(
             f"Fail Triggers: {p.get('fail_triggers', 'Missing requirement, residual artifact, or contradiction.')}"
         )
     else:
+        dim_id = str(cp_spec.get("_dimension", "")).upper()
+        dim_scope = DIMENSION_VLM_SCOPE.get(
+            dim_id,
+            "Audit strictly within the scope of the Evaluation Question below without cross-penalizing unrelated dimensions.",
+        )
         anchors = p.get("anchors") or DEFAULT_ANCHORS_0_4
         anchor_lines = "\n".join(f"  Level {lvl} ({int(lvl)/4.0:.2f}): {anchors[str(lvl)]}" for lvl in (4, 3, 2, 1, 0))
-        deduction_focus = p.get(
-            "deduction_focus",
-            "Audit rigorously for programmatic 3D keyframe artifacts: (1) linear/robotic limb or torso interpolation lacking natural weight transfer, anticipation, or follow-through; "
-            "(2) fake physics shortcuts such as a flat circular disc uniformly scaling instead of directional liquid flow from the vessel rim, rigid instant tipping without rotational inertia, or non-deforming cloth/props; "
-            "(3) mitten/paddle hand contact that hovers or touches without finger/palm wrapping around the prop, or wrist/prop clipping; "
-            "(4) foot skating during turns/steps or awkward framing/partial occlusion across shot cuts."
-        )
+        deduction_focus = p.get("deduction_focus", dim_scope)
         sys_prompt = (
-            "You are an unforgiving, studio-grade technical animation, physics, and cinematography auditor for SceneCompass. "
-            "You MUST execute a strict TWO-STAGE protocol:\n"
-            "  Stage 1 (`observed_defects`): Before scoring, exhaustively inspect the continuous video clip and timestamped frame anchors to list EVERY visible mechanical, physical, anatomical, contact-wrapping, geometric, or framing defect with exact frame citations (`Frame X..Y: ...`). Do NOT gloss over programmatic keyframe stiffness or simplified geometric/physics shortcuts.\n"
+            "You are an unforgiving, dimension-orthogonal studio technical auditor for SceneCompass. "
+            "You MUST execute a strict TWO-STAGE protocol strictly confined to the assigned Dimension Scope:\n"
+            f"  Assigned Scope: {dim_scope}\n"
+            "  Stage 1 (`observed_defects`): Before scoring, inspect the video clip, timestamped frame anchors, and reference assets to list EVERY visible defect THAT BELONGS TO THIS ASSIGNED DIMENSION SCOPE with exact frame citations (`Frame X..Y: ...`). Never log defects belonging to other dimensions, and never penalize block-figure hands for lacking 5 fingers when `granularity_reference.png` specifies block hands.\n"
             "  Stage 2 (`level` in {0, 1, 2, 3, 4}): Assign an integer level from 0 to 4 strictly matching the anchors below.\n"
-            "CALIBRATION RULE: Level 4 (1.00) is reserved EXCLUSIVELY for studio-natural execution with ZERO defects in `observed_defects`. "
-            "If ANY programmatic keyframe stiffness, uniform flat-disc fluid scaling, non-wrapping rigid hand grip, or minor clipping/framing flaw is observed, `level` MUST NOT exceed 3 (and MUST be 2 or lower whenever robotic motion or fake-physics shortcuts are clearly noticeable).\n"
+            "CALIBRATION RULE: Level 4 (1.00) is reserved EXCLUSIVELY for studio-grade execution on THIS dimension with ZERO in-scope defects in `observed_defects`. "
+            "If ANY in-scope defect is observed, `level` MUST NOT exceed 3 (and MUST be 2 or lower whenever in-scope flaws are clearly noticeable).\n"
             "Return strict JSON: {\"checked_frames\": \"Frame X..Y\", \"observed_defects\": [\"Frame ...: ...\"], \"level\": 0|1|2|3|4, \"justification\": \"...\"}."
         )
         user_q = (
-            f"Checkpoint ID: {cp_spec['id']} (Mode: anchored_0_4 -> normalized 0.00 / 0.25 / 0.50 / 0.75 / 1.00)\n"
+            f"Checkpoint ID: {cp_spec['id']} (Dimension: {dim_id} | Mode: anchored_0_4 -> normalized 0.00 / 0.25 / 0.50 / 0.75 / 1.00)\n"
+            f"Dimension Scope Lock: {dim_scope}\n"
             f"Evaluation Question: {p['question']}\n"
             f"Full-Credit Target Requirement: {p['pass_criteria']}\n"
-            f"Targeted Defect Audit Checklist: {deduction_focus}\n"
+            f"In-Scope Defect Audit Checklist: {deduction_focus}\n"
             f"Anchored 0-4 Grading Scale:\n{anchor_lines}"
         )
 
@@ -1311,14 +1348,15 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
     blender_probes, mujoco_probes, vlm_probes, image_probes = [], [], [], []
     for rub in eval_spec["rubrics"]:
         for cp in rub["checkpoints"]:
+            cp_tagged = dict(cp, _dimension=rub.get("dimension", ""))
             if cp["source"] == "code_blender":
-                blender_probes.append(cp)
+                blender_probes.append(cp_tagged)
             elif cp["source"] == "code_mujoco":
-                mujoco_probes.append(cp)
+                mujoco_probes.append(cp_tagged)
             elif cp["source"] == "code_image":
-                image_probes.append(cp)
+                image_probes.append(cp_tagged)
             elif cp["source"] == "vlm_api":
-                vlm_probes.append(cp)
+                vlm_probes.append(cp_tagged)
 
     static_renders: list[Path] = []
     if not eval_spec.get("require_video", True) and blend_path.is_file():
