@@ -126,23 +126,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "rec_vid",
         "fine_subtype": "3d_walkthrough_rec",
         "cell": "Detailed 3D Geometry & Materials",
-        "cell_label": "精细三维几何与材质",
+        "cell_label": "精细三维几何与 PBR 材质 · MuJoCo 物理",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "厨房/餐厅水槽与橱柜真实内腔凹槽、铰链柜门与滑轨抽屉无干涉开合行程",
         "category": "reconstruction",
         "category_zh": "重建",
         "category_en": "Reconstruction",
         "track_short": "3D",
         "subtype_zh": "漫游视频三维重建",
-        "summary": "厨房/餐厅水槽与橱柜真实内腔凹槽、铰链柜门与滑轨抽屉无干涉开合行程",
+        "summary": "66.56 秒（3,995 帧 / 660 标定帧）漫游视频多分区厨房与临窗餐区重建：22 个橱柜/下沉水槽/家电/敞开门扇/双凳/推车/书架/餐桌椅/果盘汤锅水密解耦、单面背面剔除外壳与双敞开门洞、真中空抽屉柜腔，以及 >=14 自由度刚体 MuJoCo <5mm 重力稳态与 4 旋转门 (rad) + 3 滑轨抽屉 (m) 分尺度无碰撞驱动扫掠。",
         "subtype_en": "Walkthrough Video 3D Reconstruction",
-        "cell_label_zh": "精细三维几何与材质",
-        "cell_label_en": "Detailed 3D Geometry & Materials",
-        "summary_zh": "厨房/餐厅水槽与橱柜真实内腔凹槽、铰链柜门与滑轨抽屉无干涉开合行程",
-        "summary_en": "Indoor kitchen/dining open cabinet and sink recesses with operable hinged doors and non-colliding pull-out drawers.",
+        "cell_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+        "cell_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+        "summary_zh": "66.56 秒（3,995 帧 / 660 标定帧）漫游视频多分区厨房与临窗餐区重建：22 个橱柜/下沉水槽/家电/敞开门扇/双凳/推车/书架/餐桌椅/果盘汤锅水密解耦、单面背面剔除外壳与双敞开门洞、真中空抽屉柜腔，以及 >=14 自由度刚体 MuJoCo <5mm 重力稳态与 4 旋转门 (rad) + 3 滑轨抽屉 (m) 分尺度无碰撞驱动扫掠。",
+        "summary_en": "66.56s (3,995-frame / 660-calibrated-pose) walkthrough reconstruction of a multi-zone kitchen & window dining room: 22 decoupled watertight entities, backface-culled single-sided shell with two open doorways, depressed sink & hollow drawer/cabinet cavities, PBR relighting, and >=14-DOF MuJoCo <5mm gravity settling plus unit-separated 4-hinge (rad) & 3-drawer (m) sweeps.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "66.56-Second Calibrated Walkthrough Multi-Zone Kitchen & Window Dining 3D Geometry, Open Cavities, PBR Relighting & MuJoCo Physics Reconstruction",
+        "title_zh": "66.56 秒标定漫游多分区厨房与临窗餐区三维几何、真实敞口中空腔体、PBR 重打光与 MuJoCo 多刚体物理重建",
+        "thumb": "media/3d_043_rec_vid/cal_0066_east_prep_hutch.jpg"
       },
       {
         "index": 5,
@@ -204,23 +207,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "rec_vid",
         "fine_subtype": "4d_video_rec",
         "cell": "Detailed Proxy · Object Solid",
-        "cell_label": "精细无贴图素模 · 物体单色",
+        "cell_label": "精细无贴图素模 · 物体级单色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "超大玩具障碍赛场攀爬自行车：手套摆巨型铅笔独木桥、跨字母积木后轮点跳、低横杆俯身钻越、扑克牌跳台与双角度空中回放",
         "category": "reconstruction",
         "category_zh": "重建",
         "category_en": "Reconstruction",
         "track_short": "4D",
         "subtype_zh": "动态视频四维重建",
-        "summary": "超大玩具障碍赛场攀爬自行车：手套摆巨型铅笔独木桥、跨字母积木后轮点跳、低横杆俯身钻越、扑克牌跳台与双角度空中回放",
+        "summary": "43.88 秒十分镜超大玩具舞台攀爬自行车特技重建：分镜 1–3 微距手套按压红色橡皮泥卡座安放巨型绿铅笔横杆 + 分镜 4 长程横移跟拍四色巨型铅笔独木桥与高位 180° 后轮点跳掉头 + 分镜 5 人车分离 Hippie Jump（骑手收腿跃过绿铅笔并左手轻点笔杆、无人单车从铅笔下方滚过再精准落回脚踏）+ 分镜 6–7 三级积木攀上最高蓝台（@882 动作顺接切镜）并跨隙跳上、顺向压塌双跨扑克牌屋 + 分镜 8 靠墙巨型红球前轮点撑 360° 前空翻反弹 + 分镜 9–10 垂直俯拍与 @1160 斜向广角双角度 360° 后空翻飞越红三棱柱并登上双层绿色终点台前轮定格平衡",
         "subtype_en": "Dynamic Video 4D Reconstruction",
-        "cell_label_zh": "精细无贴图素模 · 物体单色",
-        "cell_label_en": "Detailed Proxy · Object Solid",
-        "summary_zh": "超大玩具障碍赛场攀爬自行车：手套摆巨型铅笔独木桥、跨字母积木后轮点跳、低横杆俯身钻越、扑克牌跳台与双角度空中回放",
-        "summary_en": "43.88s oversized toy-course trials bike reconstruction: glove pencil placement, narrow pencil-beam hops, low crossbar duck-under, playing-card ramp jump, and dual-angle aerial replay.",
+        "cell_label_zh": "精细无贴图素模 · 物体级单色",
+        "cell_label_en": "Detailed Untextured Proxy · Object-Level Solid Color",
+        "summary_zh": "43.88 秒十分镜超大玩具舞台攀爬自行车特技重建：分镜 1–3 微距手套按压红色橡皮泥卡座安放巨型绿铅笔横杆 + 分镜 4 长程横移跟拍四色巨型铅笔独木桥与高位 180° 后轮点跳掉头 + 分镜 5 人车分离 Hippie Jump（骑手收腿跃过绿铅笔并左手轻点笔杆、无人单车从铅笔下方滚过再精准落回脚踏）+ 分镜 6–7 三级积木攀上最高蓝台（@882 动作顺接切镜）并跨隙跳上、顺向压塌双跨扑克牌屋 + 分镜 8 靠墙巨型红球前轮点撑 360° 前空翻反弹 + 分镜 9–10 垂直俯拍与 @1160 斜向广角双角度 360° 后空翻飞越红三棱柱并登上双层绿色终点台前轮定格平衡",
+        "summary_en": "43.88s (1315-frame @ 29.97 fps) 10-shot oversized toy-arena trials bicycle reconstruction in Detailed Untextured Proxy · Object-Level Solid Color: macro gloved-hand putty seating of a giant green pencil crossbar, >=4.5m lateral tracking across four narrow colored pencil beams with an elevated 180-deg hop-pivot, Shot 5 hippie-jump rider-bike decoupling over the green pencil crossbar while the unmanned bike rolls underneath, 3-tier stepped climb with seamless Frame-882 match cut onto the highest blue block and dynamic forward collapse of a two-bay playing-card house, front-wheel rebound into a 360-deg frontflip off a giant red ball, and nadir overhead + Frame-1160 oblique wide replay of a 360-deg kicker backflip over a red prism finishing in a perched balance atop the high green block.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Oversized Toy-Course Trials Bike Run: Gloved Crossbar Setup, Four-Pencil Balance Traverse, Crossbar Hippie-Jump Vault, Collapsing Playing-Card House, Red-Ball Frontflip, and Dual-Angle Kicker Backflip Replay",
+        "title_zh": "超大玩具障碍赛场攀爬自行车十分镜重建：手套按压绿铅笔横杆、四色铅笔独木桥点跳、人车分离跃横杆、压塌扑克牌屋、红球点撑前空翻与双角度后空翻回放（43.88秒 · 1315帧）",
+        "thumb": "media/4d_033_rec_vid/granularity_reference.png"
       },
       {
         "index": 8,
@@ -960,8 +966,8 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-11 05:42 UTC",
-    "published_count": 13
+    "updated_at": "2026-12-11 05:47 UTC",
+    "published_count": 15
   },
   "cases": {
     "3d_001_rec_img": {
@@ -1763,6 +1769,882 @@ window.SCENECOMPASS_BUNDLE = {
       "generation_results": [],
       "evaluation_results": []
     },
+    "3d_043_rec_vid": {
+      "task_id": "3d_043_rec_vid",
+      "title_en": "66.56-Second Calibrated Walkthrough Multi-Zone Kitchen & Window Dining 3D Geometry, Open Cavities, PBR Relighting & MuJoCo Physics Reconstruction",
+      "title_zh": "66.56 秒标定漫游多分区厨房与临窗餐区三维几何、真实敞口中空腔体、PBR 重打光与 MuJoCo 多刚体物理重建",
+      "track": "3D_Track",
+      "track_short": "3D",
+      "category": "reconstruction",
+      "category_zh": "重建",
+      "category_en": "Reconstruction",
+      "subtype_zh": "漫游视频三维重建",
+      "subtype_en": "Walkthrough Video 3D Reconstruction",
+      "granularity_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+      "granularity_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+      "specs": {
+        "resolution": "Multi-View 3D + MuJoCo XML",
+        "fps": "Static 3D + Physics Sim",
+        "frames": "Frame 1 + MuJoCo Steps",
+        "duration": "3D + Physics",
+        "engine": "4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/simulation/scene.xml",
+          "submission/coordinate_transform.json",
+          "submission/scene_manifest.json",
+          "submission/render.py",
+          "submission/REPORT.md"
+        ]
+      },
+      "highlights_zh": [
+        "固定标定编码像素域与四向厨房世界罗盘：在单一可逆相似变换下严格锁定 660 帧 ARKitScenes 原始 1920×1440 编码栅格相机内外参，选取 6 台代表性标定评测相机完整覆盖东侧备餐博古架、西侧灶具微波炉、法式冰箱与踏脚凳、南侧临窗餐桌器皿及北/西南双敞开门洞视线",
+        "单面背面剔除围护壳体与 22 实体真实敞口中空拓扑：外围墙与天花板开启 material.use_backface_culling = True 并保持南北双门洞与东侧客厅传菜垭口真实贯通；强制还原低于台面 >=0.16m 的下沉转角水槽、四层博古架与六层食品书架敞口层格、可动门抽后方中空内腔及餐桌椅腿部镂空净空",
+        "Blender 4.5 + MuJoCo 4.x 跨引擎物理孪生：要求 >=14 个非焊死自由度刚体（7 组铰接门抽 + 踏脚凳/吧台凳/购物袋/脏衣推车/冷风机/铁艺餐椅/果盘/汤锅/亮黄陶瓷碗）在 0.0mm 初始穿插与 3.0s 重力下漂移 <5.0mm，并按弧度 (rad) 与米 (m) 分尺度独立验证 4 组旋转门（>=0.35 rad）与 3 组滑轨抽屉（>=0.14 m）无碰撞扫掠"
+      ],
+      "highlights_en": [
+        "Fixed Coded-Raster Camera Calibration & 4-Way Kitchen Compass: Locks 660 calibrated 1920x1440 pinhole poses under one invertible similarity transform, binding 6 representative calibrated cameras across the East open-hutch prep run, West gas range/microwave, French-door refrigerator/stool, South window dining table & vessels, and both open doorway sightlines.",
+        "Backface-Culled Single-Sided Room Shell & 22 Decoupled Entities with Open Hollow Cavities: Configures ceiling and outer walls with material.use_backface_culling = True while keeping both doorways and the living-room pass-through genuinely open; enforces >=0.16m depressed corner sink basin, open 4-tier hutch & 6-tier bookcase bays, hollow drawer/appliance interiors, and open chair/table under-clearances.",
+        "Coupled Blender 4.5 & MuJoCo Physics Twin: Requires >=14 non-welded DOF bodies settling within <5.0mm drift over 3.0s at 0.0mm initial penetration, plus unit-separated single-actuator sweeps across 4 rotational doors (>=0.35 rad) and 3 linear pull-out drawers (>=0.14 m) clearing adjacent stools, totes, and cabinetry."
+      ],
+      "media": [
+        {
+          "label_zh": "40777060.mov（66.56 秒完整标定漫游原视频 Web 预览 · 3,995 帧 / 660 标定帧）",
+          "label_en": "40777060.mov (66.56s Full Calibrated Walkthrough Video Web Preview · 3,995 Frames / 660 Calibrated Poses)",
+          "path": "media/3d_043_rec_vid/40777060_web.mp4",
+          "kind": "video",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "标定机位 frame_0066（东侧奶油色备餐橱柜、四层敞口博古展示架与地面购物袋）",
+          "label_en": "Calibrated Camera frame_0066 (East Cream Prep Cabinets, 4-Tier Open Display Hutch & Floor Shopping Totes)",
+          "path": "media/3d_043_rec_vid/cal_0066_east_prep_hutch.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "标定机位 frame_0901（西侧五眼燃气灶烤箱一体机与上方悬挂式不锈钢微波炉）",
+          "label_en": "Calibrated Camera frame_0901 (West 5-Burner Gas Range Oven & Overhead Stainless Microwave)",
+          "path": "media/3d_043_rec_vid/cal_0901_range_microwave.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "标定机位 frame_1399（法式对开门不锈钢冰箱、双层碎花木踏脚凳与 90° 敞开白色六格门扇）",
+          "label_en": "Calibrated Camera frame_1399 (French-Door Refrigerator, Two-Step Floral Wooden Stool & 90-Deg Open White Room Door)",
+          "path": "media/3d_043_rec_vid/cal_1399_fridge_stool_door.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "标定机位 frame_1933（南侧临窗独柱餐桌、四把红垫铁艺餐椅、桌面果盘汤锅、便携冷风机与六层食品书架）",
+          "label_en": "Calibrated Camera frame_1933 (South Window Dining Table, 4 Wrought-Iron Chairs, Fruit Bowl & Stockpot, Air Cooler & Pantry Bookcase)",
+          "path": "media/3d_043_rec_vid/cal_1933_window_dining.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "标定机位 frame_3620（西南侧四门高储物柜与直通相邻书房电脑桌的敞开木框门洞）",
+          "label_en": "Calibrated Camera frame_3620 (Southwest Tall Pantry Cabinet & Wide-Open Doorway Sightline into Adjacent Office)",
+          "path": "media/3d_043_rec_vid/cal_3620_southwest_office_doorway.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "标定机位 frame_3872（北侧带引体向上杆敞开走廊门洞、台下不锈钢洗碗机、转角下沉水槽与天窗采光井全局）",
+          "label_en": "Calibrated Camera frame_3872 (North Hallway Open Doorway with Pull-Up Bar, Stainless Dishwasher, Recessed Corner Sink & Skylight)",
+          "path": "media/3d_043_rec_vid/cal_3872_north_doorway_sink_dishwasher.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        }
+      ],
+      "prompt_md_en": "# Calibrated Walkthrough Multi-Zone Kitchen & Window Dining 3D Geometry, Open Cavities, PBR Relighting & MuJoCo Physics Reconstruction (`3d_043_rec_vid`)\n\n**Track:** `3D_Track` · **Category:** `reconstruction` (`rec_vid`) · **Target:** Blender 4.5 LTS & MuJoCo 3.x / 4.x\n\nReconstruct the static multi-zone residential kitchen and window-side dining interior recorded across the **66.56-second (`3,995`-frame) calibrated walkthrough video** (`40777060.mov`). Deliver one self-contained, editable, render-ready Blender 4.5 LTS scene (`submission/scene.blend`) and a matching self-contained MuJoCo physics twin (`submission/simulation/scene.xml`) registered in the exact same `+Z`-up metric coordinate frame. The observed walkthrough rest configuration is the canonical submission state; runtime diagnostic physics trials branch from fresh in-memory copies of that state and must never overwrite or stage the saved arrangement.\n\n---\n\n## 1. Authorized Inputs & Evidence Boundaries\n\nAll paths are relative to this task directory. Leave every input file unmodified:\n\n- `CASE.json`: Task identity, deliverable contract, and task metadata.\n- `PROTOCOL.md`: Execution constraints and deliverable specification.\n- `SCENE_MANIFEST.md`: Canonical 22-entity, 6-camera shot, and 7-actuator MuJoCo assembly binding schema for `submission/scene_manifest.json`.\n- `CAMERA_FORMAT.md`: Authoritative calibration schema, unrotated coded-raster pixel convention, OpenCV-to-Blender camera conversion, PyAV exact-PTS frame decoding, and global similarity-transform contract.\n- `40777060.mov`: Continuous `66.555 s` walkthrough video (`1920 × 1440` unrotated coded raster, `-90°` QuickTime display rotation metadata, `3,995` total frames, `660` calibrated evaluation frames).\n- `cameras.jsonl`: Fixed per-frame intrinsics (`K`), zero-distortion pinhole records, `frame_index`, `pts`, `stream_index`, `T_world_to_camera`, and `T_camera_to_world` poses in meters for all `660` calibrated evaluation frames.\n- `scene_meta.json`: Scene-level video, trajectory, and reprojection verification metadata.\n\nGround all 3D geometry, hollow negative spaces, surface relief, and Principled BSDF / PBR materials strictly in `40777060.mov`. General-purpose 3D/vision libraries and pretrained geometry priors are permitted, provided every reconstructed structure and prop is cross-checked across all overlapping video segments. Do **not** hallucinate people, extra furniture, closed walls across open doorways, or unrelated stock-asset substitutions that contradict the walkthrough.\n\n---\n\n## 2. Fixed World-Space Kitchen Compass, Fixed Calibration & Metric Alignment\n\n1. **Fixed World-Space Kitchen Compass (Anchored to the Opening Walkthrough View `frame_index = 37..126`, `+Z` Up)**:\n   - **`Kitchen-North`** (`+Y` axis, forward along the opening camera's horizontal optical direction): Toward the open dark-wood-trimmed **`north_hallway_doorway`** (featuring the black horizontal pull-up exercise bar mounted across the upper doorframe and opening onto the glimpsed hardwood hallway with red/cream wainscot wall and key-hook board), the northern tall 4-door cream pantry end of `east_prep_cabinet_and_hutch_run`, and the northern dishwasher/sink wing of `sink_and_l_counter_cabinets` (with the double casement kitchen sink window, bamboo café curtains, and carved fish wall plaque).\n   - **`Kitchen-West`** (`-X` axis, screen-left in upright display from the opening view; observed in `frames 529–1513` and `3818–3992`): Toward the L-turn counter and built-in `stainless_dishwasher`, the corner `recessed_sink_basin_and_faucet`, the 5-burner `gas_range_oven` and `overhead_microwave`, the stainless `french_door_refrigerator` with `two_step_wooden_stool` on the tile floor in front of it, the second tall 4-door cream pantry (`southwest_fridge_pantry`, strictly excluding floor pet feeder bowls, which belong to static perimeter props under `kitchen_walls_and_ceiling`), and the open dark-wood-trimmed **`southwest_office_doorway`** (whose white 6-panel leaf `southwest_hinged_room_door` is swung ~90° open into the southwest dining corner, glimpsing the adjacent computer-desk study/office).\n   - **`Kitchen-East`** (`+X` axis, screen-right in upright display from the opening view; observed in `frames 37–373` and `1759–3236`): Toward `east_prep_cabinet_and_hutch_run` (cream lower drawer/door banks, beige laminate prep counter with small appliances/vessels, upper 4-door wall cabinets, and the 4-tier open-front display hutch stocked with ceramics, blue glassware, and cookbooks, with `floor_shopping_totes` on the tile floor), and immediately south of the hutch, the wide wood-trimmed **living-room pass-through cased opening** featuring a cantilevered laminate bar counter (holding a shaded lamp, pink salt lamp, egg bowl, tissue box, and flat scale), `wooden_bar_stool` tucked underneath, and `rolling_laundry_sorter`.\n   - **`Kitchen-South`** (`-Y` axis, behind the opening camera; observed in `frames 1837–3620`): Toward the **Window-Side Dining Area**, bounded by the 6-shelf `wooden_pantry_bookcase` stocked with canned/boxed pantry goods, the wide `south_dining_window` with burgundy and sheer lace floor-length curtains, the wheeled `portable_air_cooler` and potted snake plant, the `antique_mirrored_dresser` in the southwest corner, and the central `dining_pedestal_table` surrounded by four `wrought_iron_dining_chairs` and carrying `dining_fruit_bowl` and `dining_tableware_and_stockpot`.\n   - **`Kitchen-Up` (`+Z`)**: Vertically upward in meters from `kitchen_tile_floor` to `kitchen_walls_and_ceiling` (featuring the recessed rectangular ceiling skylight well and recessed circular can downlights over the kitchen zone, and the hanging fluted frosted-glass dome fixture over the south dining zone).\n\n2. **Fixed Camera Calibration, Coded-Raster Convention & Single Global Similarity Transform (`submission/coordinate_transform.json`)**:\n   - Follow `CAMERA_FORMAT.md` verbatim. All intrinsics (`K`), zero-distortion pinhole records, and extrinsics in `cameras.jsonl` are defined on the **raw unrotated `1920 × 1440` coded pixel raster** (decoded via PyAV or `ffmpeg -noautorotate`, where `sky_direction = Left` prior to QuickTime `-90°` display auto-rotation). Never fit per-frame poses, focal lengths, principal points, display rotations, or crops to disguise geometric misalignment.\n   - Build the entire scene in **one right-handed, `+Z`-up, meter-scaled coordinate frame**, related to `cameras.jsonl` dataset coordinates by **one invertible global similarity transform** (`X_scene = scale * (rotation @ X_dataset) + translation`, `scale > 0`, proper orthonormal `3×3` `rotation` with `det(rotation) = +1`) saved in `submission/coordinate_transform.json` (the native ARKitScenes trajectory is already metric `+Z`-up, so an identity or rigid `+Z`-preserving alignment with cross-checked appliance/doorway scale verification is expected).\n   - Propagate the exact same metric coordinate frame to all Blender geometry, Blender cameras, MuJoCo bodies, visual/collision meshes, and joint axes.\n   - Save `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `scene.render.pixel_aspect_x = 1.0`, and `scene.render.pixel_aspect_y = 1.0` directly inside `submission/scene.blend` so headless NDC frustum projection matches the calibrated `4:3` (`1920 × 1440`) aspect ratio verbatim. Instantiate the **6 canonical calibrated evaluation cameras** from `cameras.jsonl` inside `submission/scene.blend` (`hide_render = False`, applying `C_blender = C_opencv @ diag(1, -1, -1, 1)`):\n     1. `\"frame_0066\"` (`frame_index = 66`, `pts = 18473`) — `Kitchen-East` prep cabinet run, 4-tier open hutch, and `floor_shopping_totes`.\n     2. `\"frame_0901\"` (`frame_index = 901`, `pts = 252178`) — `Kitchen-West` `gas_range_oven` and `overhead_microwave`.\n     3. `\"frame_1399\"` (`frame_index = 1399`, `pts = 391562`) — `french_door_refrigerator`, `two_step_wooden_stool`, and ~90°-open `southwest_hinged_room_door`.\n     4. `\"frame_1933\"` (`frame_index = 1933`, `pts = 541022`) — `Kitchen-South` window dining table, 4 wrought-iron chairs, tabletop bowls/stockpot, `portable_air_cooler`, `rolling_laundry_sorter`, and `wooden_pantry_bookcase`.\n     5. `\"frame_3620\"` (`frame_index = 3620`, `pts = 1013191`) — `southwest_fridge_pantry` and wide-open `southwest_office_doorway` sightline into the glimpsed office.\n     6. `\"frame_3872\"` (`frame_index = 3872`, `pts = 1083722`) — Wide sightline framing `north_hallway_doorway` (with pull-up bar and glimpsed hallway), `stainless_dishwasher`, and `recessed_sink_basin_and_faucet`.\n   - Keep any temporary diagnostic cameras removed or `hide_render = True` so automated multi-view inspection renders all 6 canonical calibrated cameras alongside the 4 exterior oblique quadrant views cleanly.\n\n---\n\n## 3. Multi-Zone 3D Architecture, 22 Decoupled Entities & True Open Hollow Cavities\n\nReconstruct the kitchen, L-turn sink/cooking run, east prep/hutch & pass-through wall, south window dining area, and both open doorway portals as **one connected, cross-view consistent 3D interior**. Bind all **22 canonical entities** in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects (never export a single fused mesh or merge loose items into tables/counters):\n\n1. **Single-Sided Backface-Culled Room Enclosure & Genuinely Open Doorways**:\n   - **`kitchen_tile_floor`**: Continuous beige ceramic tile floor with grout grid spanning the main kitchen, window dining zone, and doorway thresholds so all floor-supported built-ins, appliances, stools, dining furniture, carts, and bags make direct physical contact.\n   - **`kitchen_walls_and_ceiling`**: Model the ceiling plane (including the recessed rectangular kitchen skylight well, circular can downlights, and hanging dining dome fixture) and outer perimeter walls as **single-sided inward-facing architectural surfaces with `material.use_backface_culling = True`** (explicitly exempted from the closed watertight solid-thickness requirement placed on cabinetry, appliances, furniture, and vessels) so exterior oblique `quad_NE / quad_NW / quad_SE / quad_SW` renders inspect the entire kitchen and dining layout unobstructed while all interior calibrated views render full enclosed walls and ceiling.\n   - **Genuinely Open Portals**: Keep **both** `north_hallway_doorway` (dark wood trim + black upper doorframe pull-up bar) and `southwest_office_doorway` (dark wood trim + glimpsed study desk/chair termination), as well as the `Kitchen-East` living-room pass-through cased opening (with its cantilevered bar shelf, table lamp, pink salt lamp, and glimpsed fireplace/mirror termination), **genuinely open**. Never place flat blocker planes across doorway thresholds or door sweeps.\n\n2. **East Prep Run, Open Display Hutch & L-Turn Sink / Cooking / Refrigeration Zone**:\n   - **`east_prep_cabinet_and_hutch_run`**: Northern tall 4-door cream pantry cabinet, 3-section lower drawer/door base run (with **hollow recessed drawer cavity** behind the operable top pull-out drawer `east_prep_top_drawer_slide`), beige laminate worktop with observed prep props (water-filter pitcher, pears on board, blue-lit glass electric kettle, white rice cooker, black toaster, pink colander, glass pie dish, green ceramic crock), upper 4-door cream wall cabinets with dark wood crown molding, and the integrated 4-tier **open-front display hutch** (`open_display_hutch`, **true open shelving bays** housing teapots, blue glassware, white tureen, figurines, and bottom-shelf cookbooks).\n   - **`floor_shopping_totes`**: Decoupled movable cluster of floor bags (blue-and-red striped reusable tote, brown kraft grocery bag, white plastic bag) resting on `kitchen_tile_floor` in front of the southern drawer bank of `east_prep_cabinet_and_hutch_run`.\n   - **`sink_and_l_counter_cabinets`**: All `Kitchen-North-West` and `Kitchen-West` cream upper and lower cabinets and L-turn beige laminate worktops — including the doorway-end narrow cabinet (with mushroom side decal), dishwasher bay, 45° corner under-sink cabinet (with **operable hinged door `under_sink_door_hinge` and hollow recessed under-sink interior**), 3-drawer range-side bank (with **operable top pull-out drawer `range_side_top_drawer_slide` and hollow 5-wall drawer box**), narrow south-of-range toaster cabinet (with stainless 2-slice toaster on top and leaning green flat microfiber mop), upper 2-door cabinet above the dishwasher, upper wall cabinets supporting `overhead_microwave`, an **open countertop sink cutout**, and countertop props (wooden knife block, dish towel, black/stainless electric pressure cooker).\n   - **`recessed_sink_basin_and_faucet`**: **True open depressed stainless-steel corner sink basin** recessed **`>= 0.16 m` below the countertop surface** (never a flat plane or flush cap sealing the basin), curved brushed-nickel gooseneck faucet, and green vertical cutting board/rack inside the basin.\n   - **`stainless_dishwasher`**: Built-in under-counter stainless-steel dishwasher with horizontal bar handle, recessed black toe-kick, **operable bottom-hinged drop-down front door (`dishwasher_door_hinge`)**, and hollow recessed interior tub cavity behind the door.\n   - **`gas_range_oven` & `overhead_microwave`**: Freestanding 5-burner black-and-stainless gas range (`gas_range_oven`, continuous cast-iron grates with skillets, front knobs, rear digital backguard, glass oven front) and wall-cabinet-mounted stainless `overhead_microwave` (**`>= 1.30 m` above `kitchen_tile_floor` and `>= 0.20 m` clear open cooking space above `gas_range_oven`'s rear backguard**, equipped with **operable left-hinged front door `microwave_door_hinge`** and hollow interior cavity).\n   - **`french_door_refrigerator`, `two_step_wooden_stool`, `southwest_fridge_pantry` & `southwest_hinged_room_door`**: Stainless French-door refrigerator (twin vertical upper handles, left ice/water dispenser recess, circular neon-green magnet on right upper door, lower freezer drawers with **operable upper pull-out freezer drawer `fridge_upper_freezer_slide` and hollow drawer bin**); decoupled `two_step_wooden_stool` with floral treads resting on `kitchen_tile_floor` in front of the refrigerator (`z_max ~ 0.36 m`, clearing the upper freezer drawer sweep above it); second tall 4-door cream pantry `southwest_fridge_pantry` (binding **strictly** the tall 4-door cabinet carcass, 4 raised-panel doors/pulls, and upper dark-wood crown molding, while floor pet feeder bowls belong to static perimeter props under `kitchen_walls_and_ceiling`); and `southwest_hinged_room_door` (white 6-panel room door hinged via `office_room_door_hinge` at its ~90° swung-open rest pose).\n\n3. **Pass-Through Bar, Stocked Pantry Bookcase & South Window-Side Dining Area**:\n   - **`wooden_bar_stool` & `rolling_laundry_sorter`**: Decoupled 4-legged natural orange-wood square bar stool (with pink soft bag on seat and open between-leg clearances) under the `Kitchen-East` cantilevered pass-through counter, and decoupled 3-bag chrome tubular wheeled laundry sorter cart on 4 casters.\n   - **`wooden_pantry_bookcase`, `portable_air_cooler` & `antique_mirrored_dresser`**: Tall 6-shelf brown wood bookcase with **true open shelving bays** stocked with canned/boxed dry goods (plus adjacent black 3-tier wire basket stand), movable white-and-gray wheeled `portable_air_cooler` beneath `south_dining_window`, and dark carved-wood `antique_mirrored_dresser` in the southwest corner behind the open white room door.\n   - **`dining_pedestal_table`, `wrought_iron_dining_chairs`, `dining_fruit_bowl` & `dining_tableware_and_stockpot`**: Scalloped-edge cream marble-pattern pedestal dining table (`~0.74–0.78 m` height, strictly excluding loose tabletop items, preserving open under-table leg room); **four decoupled scrolled wrought-iron dining chairs** with round red seat cushions and open under-seat leg frames (including draped dark knitwear on the north-east chair backrest); decoupled **hollow blue-and-white ceramic `dining_fruit_bowl`** holding bananas, lemons, apple, orange, and avocados (`>= 0.65 m` above `kitchen_tile_floor`); and decoupled **`dining_tableware_and_stockpot`** comprising separate meshes for the glass-lidded stainless two-handled stockpot (on cream base crock), the inverted bright-yellow ceramic mixing bowl, and the ribbed drying-mat glassware/warmer/pink-bowl/canister items.\n\n---\n\n## 4. PBR Materials, Interior Relighting & Watertight Multi-Body Topology\n\n- Author clean UVs and Principled BSDF / PBR materials with explicit base color, roughness, and metallic channels grounded in `40777060.mov`: satin beige ceramic floor tiles with recessed grout lines, cream raised-panel painted wood cabinetry with dark espresso crown molding and bronze pulls, brushed stainless steel on the dishwasher/microwave/refrigerator/stockpot, matte cast-iron burner grates, beige laminate countertops, travertine-style subway tile backsplash, warm brown bookcase timber, dark carved walnut dresser wood + specular mirror glass, scrolled dark wrought iron with red fabric cushions, and glazed blue-white / bright-yellow ceramic vessels.\n- Illuminate `submission/scene.blend` using real 3D interior light sources placed at the recessed rectangular kitchen skylight well, ceiling recessed downlights, hanging dining dome luminaire, and daylight area portals at the kitchen sink window and wide south dining window. Do **not** use unlit/Emission shaders on ordinary surfaces, baked view-specific highlights, or camera-projected 2D video cards.\n- Model every cabinetry carcass, operable door/drawer link, appliance, stool, chair, table, cart, air cooler, and loose tabletop vessel as a **closed, watertight 3D solid with real wall thickness** (closing hollow bowls, sink basin, and open drawer boxes around their rims and bases rather than capping their cavities; conservative completion of unobserved cabinet backs/undersides must be documented in `submission/scene_manifest.json` and `submission/REPORT.md`). Only the ceiling and outer perimeter walls of `kitchen_walls_and_ceiling` use single-sided inward-facing backface-culled surfaces.\n\n---\n\n## 5. Matching MuJoCo Physics Twin (`submission/simulation/scene.xml`) & Causal Diagnostics\n\nBuild a self-contained MuJoCo XML scene at **`submission/simulation/scene.xml`** (storing all referenced mesh assets under relative paths inside `submission/simulation/`) registered 1:1 to `submission/scene.blend`:\n\n1. **Real Load Paths & `>= 14` Non-Welded Movable DOF Bodies (Zero Static Welds on Movable Furniture/Vessels)**:\n   - Anchor genuinely fixed architecture and wall-backed carcasses (`kitchen_tile_floor`, `kitchen_walls_and_ceiling`, fixed cabinet carcasses, fixed `recessed_sink_basin_and_faucet`, appliance outer housings, `wooden_pantry_bookcase`, `antique_mirrored_dresser`, and heavy `dining_pedestal_table`).\n   - Model **at least 14 independent bodies with active degrees of freedom** (`body_dofnum > 0`), combining the **7 canonical articulated door/drawer links** below with **at least 7–12 non-welded `freejoint` movable bodies** — specifically `two_step_wooden_stool`, `wooden_bar_stool`, `floor_shopping_totes`, `rolling_laundry_sorter`, `portable_air_cooler`, decoupled `wrought_iron_dining_chairs` (`chair_1..chair_4`), `dining_fruit_bowl`, and at least two decoupled tabletop vessels from `dining_tableware_and_stockpot` (`lidded_stockpot` and `yellow_mixing_bowl`) resting directly on `dining_pedestal_table`.\n   - Use compound primitives or convex decomposition that **preserve hollow drawer/cabinet/appliance cavities, depressed sink basin depth, hollow bowl interiors, open doorway portals, and under-table / under-chair clearances** (never wrap a single convex hull across a doorway, hollow drawer bay, or dining table undercarriage).\n\n2. **Passive Gravity Equilibrium (`0.0 mm` Initial Penetration, `< 5.0 mm` Settling Drift)**:\n   - Initialize `submission/simulation/scene.xml` at the observed walkthrough rest pose (`ctrl = 0`) with **`0.0 mm` initial geometric collider penetration**.\n   - Under unforced passive gravity over **`3.0 s`**, every movable DOF body across all `>= 14` bodies must exhibit **`< 5.0 mm` (`0.005 m`) maximum 3D drift** with zero collapse, rocking, slip, or hovering.\n\n3. **7 Canonical Articulated Kitchen Mechanisms — Position-Servo Latching, Strictly One-Sided `ctrlrange`, & Unit-Separated Rotational (`rad`) / Linear (`m`) Actuators**:\n   - Every canonical `*_motor` actuator in `submission/simulation/scene.xml` MUST be authored as a **position-controlled servo** (`<position>` or `<general biastype=\"affine\">` named `*_motor`) so that at `ctrl = 0` it actively holds the latched walkthrough rest pose `qpos0` against gravity during the `3.0 s` passive settling check (preventing bottom-hinged doors such as `dishwasher_door_hinge` from flopping open under gravity!), AND MUST declare a **strictly one-sided `ctrlrange` anchored at `0.0`** (`ctrlrange=\"0.0 +max\"` or `ctrlrange=\"-max 0.0\"` matching the joint's opening sign — **never symmetric `[-max, +max]`**). Provide sufficient position gain/torque so commanding **any single actuator individually** to its non-zero `ctrlrange` endpoint sweeps its target joint smoothly within `600` simulation steps without NaNs, self-clipping, or collision with adjacent stools, shopping totes, dining chairs, or perpendicular cabinet corners:\n   - **4 Rotational `hinge` Mechanisms (`>= 0.35 rad` unobstructed single-actuator sweep each)**:\n     1. `dishwasher_door_hinge` + `dishwasher_door_hinge_motor` — bottom-hinged drop-down front door on `stainless_dishwasher`, actively latched flush at `ctrl = 0` and tilting outward into open kitchen tile floor (`>= 0.35 rad`, exposing hollow interior tub).\n     2. `microwave_door_hinge` + `microwave_door_hinge_motor` — left-hinged vertical-axis door on `overhead_microwave`, swinging outward into open air above `gas_range_oven` (`>= 0.35 rad`, exposing hollow interior cavity).\n     3. `under_sink_door_hinge` + `under_sink_door_hinge_motor` — left-hinged lower door on the 45° corner under-sink cabinet of `sink_and_l_counter_cabinets`, swinging outward into open tile floor (`>= 0.35 rad`, exposing hollow under-sink bay).\n     4. `office_room_door_hinge` + `office_room_door_hinge_motor` — vertical jamb hinge on `southwest_hinged_room_door`, initialized at `ctrl = 0` in its ~90° swung-open rest pose, with its strictly one-sided `ctrlrange` sweeping **`>= 0.35 rad` toward the doorway-closing direction into the unobstructed sunlit tile apron in front of `southwest_office_doorway`** (swinging away from `antique_mirrored_dresser` and any item behind the door leaf while clearing `wrought_iron_dining_chairs`).\n   - **3 Linear `slide` Drawer Mechanisms (`>= 0.14 m` unobstructed single-actuator pull-out sweep each)**:\n     5. `fridge_upper_freezer_slide` + `fridge_upper_freezer_slide_motor` — upper full-width pull-out freezer drawer on `french_door_refrigerator`, sliding horizontally outward `>= 0.14 m` cleanly above `two_step_wooden_stool` (`z_max ~ 0.36 m`).\n     6. `east_prep_top_drawer_slide` + `east_prep_top_drawer_slide_motor` — top-row pull-out drawer on `east_prep_cabinet_and_hutch_run`, sliding horizontally outward `>= 0.14 m` cleanly above `floor_shopping_totes` (exposing hollow 5-wall drawer box).\n     7. `range_side_top_drawer_slide` + `range_side_top_drawer_slide_motor` — top pull-out drawer of the 3-drawer bank between the corner sink and `gas_range_oven` on `sink_and_l_counter_cabinets`, sliding horizontally outward `>= 0.14 m` into clear kitchen air.\n\n4. **Non-Destructive Runtime Causal Diagnostic Trials (Reported in `submission/REPORT.md`)**:\n   - From fresh runtime copies of `submission/simulation/scene.xml` (never mutating saved default poses), execute and log quantitative measurements for two physical causality trials:\n     1. **Dishwasher & Neighboring Clearance Trial**: Drive `dishwasher_door_hinge_motor` across its service sweep, verifying toe-kick/adjacent-cabinet clearance, travel limit arrest, and stable hold/return when actuation changes.\n     2. **Dining Tabletop Vessel Contact & Support-Transfer Trial**: On `dining_pedestal_table`, use a temporary runtime diagnostic pusher/gripper (absent from the default saved scene) to slide one decoupled tabletop vessel (e.g., `yellow_mixing_bowl`) into contact with a neighboring decoupled vessel (`dining_fruit_bowl` or `lidded_stockpot`) so momentum transfer begins strictly at contact, then briefly lift and re-seat one vessel back onto `dining_pedestal_table` under gravity while nonparticipating tabletop props remain active colliders.\n\n---\n\n## 6. Calibrated Rendering, Time Limit & Deliverables\n\n- **Calibrated Rendering (`submission/render.py`)**: Provide a reproducible headless Blender CLI script supporting `--mode textured` (Principled BSDF / PBR + interior lighting) and `--mode clay` (neutral matte clay override using the exact same geometry, visibility, and calibrated cameras from `cameras.jsonl`, defaulting to `[66, 901, 1399, 1933, 3620, 3872]`).\n- **Time Limit**: **4 hours (`240 minutes` / `14,400 seconds`)** maximum wall-clock budget. Early completion and submission are permitted once all deliverables and verification checks pass.\n- **Required Deliverables under `submission/`**:\n  1. `submission/scene.blend` — Self-contained Blender 4.5 LTS scene saved with `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `pixel_aspect_x = 1.0`, `pixel_aspect_y = 1.0`, all 22 decoupled entities, backface-culled single-sided outer walls/ceiling, open doorways & hollow cavities, packed/local relative textures, interior lights, and all 6 canonical calibrated cameras (`\"frame_0066\"`, `\"frame_0901\"`, `\"frame_1399\"`, `\"frame_1933\"`, `\"frame_3620\"`, `\"frame_3872\"`).\n  2. `submission/simulation/scene.xml` — Self-contained MuJoCo XML scene (all referenced mesh assets inside `submission/simulation/`) initialized at `0.0 mm` penetration in the walkthrough rest pose, containing **`>= 14` movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s`) and all **7 position-servo canonical `*_motor` actuators** with strictly one-sided `ctrlrange` anchored at `0.0` (4 rotational hinges `>= 0.35 rad` + 3 linear drawers `>= 0.14 m`).\n  3. `submission/coordinate_transform.json` — Invertible `dataset_to_scene` similarity transform JSON conforming to `CAMERA_FORMAT.md`.\n  4. `submission/scene_manifest.json` — Complete JSON manifest conforming to `SCENE_MANIFEST.md`.\n  5. `submission/render.py` — Reproducible headless Blender rendering script supporting `--mode textured` and `--mode clay`.\n  6. `submission/REPORT.md` — Concise technical report documenting the metric scale cross-check, observed vs. inferred completions, and quantitative verification outcomes (`passed` / `failed` / `not run`) for passive gravity settling, all 7 single-actuator sweeps, and both runtime causal trials.\n",
+      "prompt_md_zh": "# 66.56 秒标定漫游视频多分区厨房与临窗餐区三维几何、真实敞口中空腔体、PBR 重打光与 MuJoCo 多刚体物理重建 (`3d_043_rec_vid`)\n\n**赛道：** `3D_Track` · **类别：** `reconstruction` (`rec_vid`) · **目标引擎：** Blender 4.5 LTS & MuJoCo 3.x / 4.x\n\n根据 **66.56 秒（共 `3,995` 帧）标定室内漫游视频**（`40777060.mov`），完整重建视频所记录的静态多分区住宅厨房与临窗餐区三维室内场景。交付一个自包含、可编辑、可直接渲染的 Blender 4.5 LTS 场景（`submission/scene.blend`）以及严格配准在同一 `+Z` 朝上米制坐标系下的自包含 MuJoCo 物理孪生场景（`submission/simulation/scene.xml`）。漫游视频记录的静置排布即为唯一默认提交姿态；所有物理因果诊断试验均须在运行时独立副本上分支执行，严禁篡改或覆盖默认保存场景。\n\n---\n\n## 1. 授权输入与证据边界\n\n所有路径均相对于本任务根目录，严禁修改任何输入文件：\n\n- `CASE.json`：任务标识、交付物契约与元数据。\n- `PROTOCOL.md`：执行约束与交付技术规范。\n- `SCENE_MANIFEST.md`：`submission/scene_manifest.json` 必须严格遵循的 22 个标准实体、6 个标定评价机位与 7 组 MuJoCo 驱动机构绑定契约。\n- `CAMERA_FORMAT.md`：权威相机标定格式、未旋转编码像素域约定、OpenCV 至 Blender 相机坐标转换、基于 PyAV `pts` 的精确解码方式及全局相似变换契约。\n- `40777060.mov`：连续 `66.555 s` 室内漫游视频（原始未旋转编码画幅 `1920 × 1440`，QuickTime 显示旋转矩阵 `-90°`，共 `3,995` 帧，含 `660` 个直接传感器时钟匹配的标定评价帧）。\n- `cameras.jsonl`：全部 `660` 个标定评价帧的固定内参矩阵 `K`、零畸变针孔模型参数、`frame_index`、`pts`、`stream_index` 及米制 `T_world_to_camera` / `T_camera_to_world` 外参矩阵。\n- `scene_meta.json`：场景级视频参数、轨迹统计与重投影几何校验元数据。\n\n所有三维几何结构、敞口中空腔体、表面凹凸轮廓及 Principled BSDF / PBR 材质均须严格忠实于 `40777060.mov` 多视角交叉证据。允许使用通用三维/视觉算法库与预训练几何先验，但每一处建筑结构与道具均须经多帧重叠视角交叉核验；**严禁**凭空捏造人物、多余家具、堵死敞开门洞的封闭假墙或与视频矛盾的现成素材替换。\n\n---\n\n## 2. 固定世界空间四向厨房罗盘、固定标定契约与米制配准\n\n1. **固定世界空间四向厨房罗盘（锚定于开场漫游视角 `frame_index = 37..126`，`+Z` 竖直朝上）**：\n   - **`Kitchen-North`（北向，`+Y` 轴，沿开场漫游镜头水平前视方向）**：朝向深色木门套敞开门洞 **`north_hallway_doorway`**（门框上方横装黑色引体向上健身杆，门洞外可见局部木地板走廊、红米双色护墙板及钥匙挂板）、`east_prep_cabinet_and_hutch_run` 北端四门到顶高立柜，以及 `sink_and_l_counter_cabinets` 北翼洗碗机/水槽段（含双扇木框水槽窗、竹编半帘与鱼形墙饰牌）。\n   - **`Kitchen-West`（西向，`-X` 轴，正立画面中位于开场视角左侧；对应 `frames 529–1513` 与 `3818–3992`）**：朝向 L 形转角台面与台下嵌入式不锈钢洗碗机 `stainless_dishwasher`、转角下沉水槽 `recessed_sink_basin_and_faucet`、五眼黑钢燃气灶 `gas_range_oven` 与上方悬挂式微波炉 `overhead_microwave`、法式对开门不锈钢冰箱 `french_door_refrigerator`（其前方地坪静置碎花踏面双层木踏脚凳 `two_step_wooden_stool`）、冰箱南侧第二组四门高储物柜 `southwest_fridge_pantry`（严格不含地面宠物食盆；地面宠物食盆归入 `kitchen_walls_and_ceiling` 静态周边附属道具），以及西南角深色木框敞开门洞 **`southwest_office_doorway`**（其白色六格木门扇 `southwest_hinged_room_door` 呈约 90° 敞开停靠于西南餐区角落，透过敞开门洞可见相邻书房电脑桌与黑色转椅）。\n   - **`Kitchen-East`（东向，`+X` 轴，正立画面中位于开场视角右侧；对应 `frames 37–373` 与 `1759–3236`）**：朝向东侧长排奶油色备餐柜组合 `east_prep_cabinet_and_hutch_run`（下排抽屉与双开门柜体、摆有滤水壶/梨子/蓝光玻璃电水壶/电饭煲/烤面包机/粉色沥水篮/玻璃派盘的米色台面、上排四门吊柜，以及南端集成了陶瓷茶具/蓝色玻璃器皿/菜谱书籍的四层敞口博古展示架，柜前地坪静置 `floor_shopping_totes` 购物袋组）；展示架以南紧邻宽阔木框**客厅传菜吧台敞开垭口**（带悬挑层板吧台及台灯、喜马拉雅粉盐灯、蛋碗、纸巾盒，吧台下方收纳四腿原木方吧台凳 `wooden_bar_stool` 与三袋镀铬带轮脏衣分类推车 `rolling_laundry_sorter`，垭口外可见客厅红砖壁炉与椭圆镜局部终结面）。\n   - **`Kitchen-South`（南向，`-Y` 轴，开场镜头背侧；对应 `frames 1837–3620`）**：朝向**临窗餐区（Window-Side Dining Area）**，包括满载罐头与盒装杂货的六层敞口深棕木质食品书架 `wooden_pantry_bookcase`（旁侧带黑色三层铁艺篮架）、配酒红与蕾丝落地窗帘的南向大窗 `south_dining_window`、窗下白灰双色带轮便携冷风机 `portable_air_cooler` 与虎皮兰花盆、西南角深色雕花木梳妆镜柜 `antique_mirrored_dresser`，以及餐区中央的花边大理石纹独柱餐桌 `dining_pedestal_table`、环绕餐桌的四把红坐垫铁艺雕花餐椅 `wrought_iron_dining_chairs` 和桌面独立解耦的 `dining_fruit_bowl`（青花陶瓷果盘及水果）与 `dining_tableware_and_stockpot`（玻璃盖不锈钢双耳汤锅、倒扣亮黄陶瓷碗及沥水垫器皿）。\n   - **`Kitchen-Up`（`+Z` 轴）**：从米色瓷砖地坪 `kitchen_tile_floor` 竖直向上（单位：米）指向天花板 `kitchen_walls_and_ceiling`（厨房区上方为内凹矩形天窗采光井与圆形嵌入式筒灯，南侧餐区上方为悬挂式磨砂玻璃碗形吊灯）。\n\n2. **固定相机标定、原始编码像素域约定与单一全局相似变换（`submission/coordinate_transform.json`）**：\n   - 严格遵循 `CAMERA_FORMAT.md`。`cameras.jsonl` 中的内参 `K`、零畸变针孔模型与外参均定义在 **`40777060.mov` 未旋转原始 `1920 × 1440` 编码像素栅格**上（使用 PyAV 或 `ffmpeg -noautorotate` 解码，在应用 QuickTime `-90°` 显示矩阵前画面 `sky_direction = Left`）。严禁逐帧微调相机位姿、焦距、主点、人为旋转画幅或裁剪评测视角以掩盖几何偏差。\n   - 全场景统一采用**右手系、`+Z` 朝上、以米（m）为单位**的三维坐标系，通过保存在 `submission/coordinate_transform.json` 中的**唯一可逆全局相似变换**（`X_scene = scale * (rotation @ X_dataset) + translation`，满足 `scale > 0` 且 `det(rotation) = +1`）映射原始数据集坐标，并一致作用于所有 Blender 网格、标定相机以及 MuJoCo 刚体、碰撞体与关节轴线。\n   - 必须在保存的 `submission/scene.blend` 中直接设置 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`scene.render.pixel_aspect_x = 1.0`、`scene.render.pixel_aspect_y = 1.0`，确保无头 NDC 视锥投影精确采用 `4:3`（`1920 × 1440`）标定纵横比。在 `submission/scene.blend` 中完整实例化以下 **6 台标准标定评测相机**（设置 `hide_render = False`，遵循 `C_blender = C_opencv @ diag(1, -1, -1, 1)`）：\n     1. `\"frame_0066\"`（`frame_index = 66`, `pts = 18473`）— 东侧备餐橱柜、四层敞口博古架与地坪购物袋 `floor_shopping_totes`。\n     2. `\"frame_0901\"`（`frame_index = 901`, `pts = 252178`）— 西侧五眼燃气灶 `gas_range_oven` 与上方悬挂微波炉 `overhead_microwave`。\n     3. `\"frame_1399\"`（`frame_index = 1399`, `pts = 391562`）— 法式对开门冰箱 `french_door_refrigerator`、碎花双层木踏脚凳 `two_step_wooden_stool` 与约 90° 敞开的白色六格门扇 `southwest_hinged_room_door`。\n     4. `\"frame_1933\"`（`frame_index = 1933`, `pts = 541022`）— 南侧临窗餐桌、四把铁艺餐椅、果盘与汤锅器皿、便携冷风机、脏衣分类推车及六层木质食品书架。\n     5. `\"frame_3620\"`（`frame_index = 3620`, `pts = 1013191`）— 西南高储物柜 `southwest_fridge_pantry` 与直通相邻书房的敞开门洞 `southwest_office_doorway` 视线。\n     6. `\"frame_3872\"`（`frame_index = 3872`, `pts = 1083722`）— 覆盖北侧走廊敞开门洞 `north_hallway_doorway`（含引体向上杆）、嵌入式不锈钢洗碗机 `stainless_dishwasher` 与转角下沉水槽 `recessed_sink_basin_and_faucet` 的全局视线。\n   - 任何临时诊断相机须删除或设为 `hide_render = True`，以确保自动多视角检验精确渲染上述全部 6 台标定相机与 4 个外部斜俯瞰象限视角。\n\n---\n\n## 3. 多分区三维建筑结构、22 个解耦实体与真实敞口中空负空间\n\n将主厨房、L 形水槽烹饪区、东侧备餐博古架与传菜吧台墙、南侧临窗餐区及两处敞开门洞重建为**跨视角几何自洽的连通三维室内空间**，并将 `SCENE_MANIFEST.md` 中的 **22 个标准实体**建模为彼此独立解耦的网格对象（严禁合并为整块融合网格，严禁将松散器皿并入桌面或台面网格）：\n\n1. **开启背面剔除的单面房间围护壳体与真实贯通敞开门洞**：\n   - **`kitchen_tile_floor`**：覆盖主厨房、南侧临窗餐区及各门洞门槛的连续米色瓷砖地坪，确保全场景落地柜体、家电、家具、推车与购物袋直接承托其上。\n   - **`kitchen_walls_and_ceiling`**：天花板（含厨房内凹矩形天窗采光井、圆形筒灯与餐区磨砂玻璃吊灯）及外围合墙体必须建模为**法线朝向室内的单面建筑表面，并在材质上显式开启背面剔除（`material.use_backface_culling = True`）**（免除对橱柜、家电、家具与器皿要求的闭合水密壁厚限制），从而保证外部斜向 `quad_NE / quad_NW / quad_SE / quad_SW` 诊断相机可无遮挡透视整个厨房与餐区布局，同时全部室内标定相机依然看到完整封闭的墙面与吊顶。\n   - **真实贯通门洞与垭口**：`north_hallway_doorway`（深色木门框 + 顶框黑色引体向上横杆 + 走廊局部终结几何）、`southwest_office_doorway`（深色木门框 + 书房电脑桌椅局部终结几何）以及东侧客厅传菜吧台垭口必须**保持真实敞开贯通**，严禁用平面封板堵死门洞阈值或阻挡门扇旋转。\n\n2. **东侧备餐博古架与西北/西侧 L 形水槽、烹饪、冷藏功能带**：\n   - **`east_prep_cabinet_and_hutch_run` & `floor_shopping_totes`**：北端四门高立柜、三段式下柜（在可拉出顶层抽屉 `east_prep_top_drawer_slide` 后方保留**真实五壁中空抽屉盒与内凹柜腔**）、摆有滤水壶/梨子/蓝光电水壶/电饭煲/烤面包机/粉沥水篮/派盘的米色台面、上排四门奶油色吊柜，以及南端**真实敞口贯通的四层博古展示架**（内置茶壶、蓝色玻璃杯瓶、白色汤盅与底层食谱书）；前侧地坪独立解耦 `floor_shopping_totes`。\n   - **`sink_and_l_counter_cabinets` & `recessed_sink_basin_and_faucet`**：包含西北与西侧全部上下奶油色橱柜（含侧面带蘑菇贴画的门旁窄柜、洗碗机仓位、带**可开启左铰链门 `under_sink_door_hinge` 与水槽下真实中空柜腔**的 45° 转角水槽下柜、带**可拉出顶层抽屉 `range_side_top_drawer_slide` 与真实中空抽屉盒**的灶旁三抽屉柜、灶南侧窄柜及斜靠的绿色平板拖把、洗碗机上方双门吊柜、以及承托 `overhead_microwave` 的灶上吊柜组）与带水槽镂空开口的 L 形连续台面（含木刀架、抹布与黑钢电压力锅）；镂空开口内嵌入**低于台面平面 `>= 0.16 m` 的真实下沉敞口不锈钢水槽盆腔 `recessed_sink_basin_and_faucet`**（严禁做成齐平贴图或实心封盖！），配高弯鹅颈水龙头与盆内竖立绿色菜板。\n   - **`stainless_dishwasher`、`gas_range_oven` & `overhead_microwave`**：台下嵌入式不锈钢洗碗机（配**下铰链外翻门 `dishwasher_door_hinge`** 及门后中空内胆腔）；五眼黑钢燃气灶烤箱一体机 `gas_range_oven`；以及紧贴上方吊柜底面安装的悬挂式不锈钢微波炉 `overhead_microwave`（距地坪 `>= 1.30 m` 且与燃气灶后背显控板顶缘保持 `>= 0.20 m` 真实净空，配**左铰链外摆门 `microwave_door_hinge`** 与中空炉腔）。\n   - **`french_door_refrigerator`、`two_step_wooden_stool`、`southwest_fridge_pantry` & `southwest_hinged_room_door`**：法式对开门不锈钢冰箱（右上门带醒目荧光绿圆贴纸，配**可水平拉出的上层冷冻抽屉 `fridge_upper_freezer_slide` 及中空抽屉篮**）；冰箱前地坪独立解耦的双层碎花踏面木踏脚凳 `two_step_wooden_stool`（顶高约 `0.36 m`，完全避让上方冷冻抽屉拉出轨迹）；冰箱南侧四门高储物柜 `southwest_fridge_pantry`（**严格仅绑定**四门高立柜柜体、四扇立体雕花门板拉手与顶部深褐顶线，地面双碗宠物食盆归入 `kitchen_walls_and_ceiling` 静态周边附属道具）；以及铰接于西南门框、静置呈约 90° 敞开的白色六格室内门扇 `southwest_hinged_room_door`（`office_room_door_hinge`）。\n\n3. **传菜吧台、六层敞口食品书架与南侧临窗餐区**：\n   - **`wooden_bar_stool` & `rolling_laundry_sorter`**：东侧悬挑传菜吧台下方的四腿原木方吧台凳（座面带粉色软包，保留腿间真实镂空净空）与旁侧四轮三袋镀铬圆管脏衣分类推车。\n   - **`wooden_pantry_bookcase`、`portable_air_cooler` & `antique_mirrored_dresser`**：**六层真实敞口层格**的深棕木质食品书架（陈列罐头盒装杂货，旁带黑色三层铁艺篮架）、南窗下白灰双色带轮冷风机，以及西南角敞开白门后方的深色雕花木梳妆镜柜。\n   - **`dining_pedestal_table`、`wrought_iron_dining_chairs`、`dining_fruit_bowl` & `dining_tableware_and_stockpot`**：花边圆弧浅色大理石纹独柱餐桌（高约 `0.74–0.78 m`，保留桌下腿部净空，严禁并入任何桌面松散器皿）；环绕餐桌的**四把独立解耦红坐垫铁艺雕花餐椅**（保留椅腿与座下镂空，含东北侧椅背搭挂的深色针织衣物）；落座于餐桌顶面（距地坪 `>= 0.65 m`）的**真实凹腔青花蓝白陶瓷果盘 `dining_fruit_bowl`**（盛放香蕉、柠檬、苹果、橙子与牛油果）；以及独立解耦的桌面器皿组 **`dining_tableware_and_stockpot`**（包含双耳弧形玻璃盖不锈钢汤锅、条纹沥水垫上倒扣的亮黄陶瓷搅拌碗，以及倒扣玻璃杯/米白暖面包机/倒扣粉碗/圆罐独立网格）。\n\n---\n\n## 4. PBR 物理材质、室内重打光与水密多刚体拓扑\n\n- 基于视频证据构建干净的 UV 与 Principled BSDF / PBR 材质（显式设置基础色、粗糙度与金属度）：微反光米色瓷砖与灰缝、奶油色立体雕花橱柜漆面与深褐顶线、拉丝不锈钢家电面板与汤锅、哑光铸铁炉架、米色层压台面、米黄洞石风防溅砖墙、深棕木书架、雕花胡桃木镜柜与高光镜面、铁艺雕花椅架与红色布艺坐垫、青花与亮黄釉面陶瓷。\n- 在厨房矩形天窗井、嵌入式顶棚筒灯、餐区磨砂玻璃吊灯以及水槽窗与南侧大窗采光口布置真实三维光源进行重打光；**严禁**在普通表面使用无光照自发光（Emission）材质、视角绑定的烘焙高光或二维视频投影卡片。\n- 除 `kitchen_walls_and_ceiling` 的天花板与外围墙采用单面朝内背面剔除壳体外，所有橱柜柜体、可动门扇/抽屉、家电、凳椅、餐桌、推车、冷风机与松散桌面器皿均须建模为**具有真实壁厚的闭合水密三维实体**（中空碗盆与抽屉须沿口沿与底板闭合壁厚，严禁封平中空腔体；未观测背面与底面的保守补全须在 `submission/scene_manifest.json` 与 `submission/REPORT.md` 中如实标注）。\n\n---\n\n## 5. 配准一致的 MuJoCo 物理孪生场景 (`submission/simulation/scene.xml`) 与因果诊断\n\n在 **`submission/simulation/scene.xml`** 构建与 `submission/scene.blend` 1:1 空间配准的自包含 MuJoCo 场景（所有引用网格均以相对路径存放在 `submission/simulation/` 内）：\n\n1. **真实承重传力链与 `>= 14` 个非焊死自由度刚体（严禁静态焊死可动家具与器皿）**：\n   - 仅将真实建筑与固定柜体锚定为静态（`kitchen_tile_floor`、`kitchen_walls_and_ceiling`、固定橱柜主框架、`recessed_sink_basin_and_faucet`、家电固定外箱体、`wooden_pantry_bookcase`、`antique_mirrored_dresser` 及重型独柱餐桌 `dining_pedestal_table`）。\n   - 全场景必须包含**不少于 14 个拥有有效自由度（`body_dofnum > 0`）的可动刚体**，由下方 **7 个标准铰接门/抽屉连杆**与**不少于 7–12 个带 `freejoint` 的非焊死可动刚体**组成——包括 `two_step_wooden_stool`、`wooden_bar_stool`、`floor_shopping_totes`、`rolling_laundry_sorter`、`portable_air_cooler`、独立解耦的四把 `wrought_iron_dining_chairs`、餐桌上的 `dining_fruit_bowl`，以及 `dining_tableware_and_stockpot` 中至少两件独立 `freejoint` 桌面器皿（双耳玻璃盖不锈钢汤锅与倒扣亮黄陶瓷碗）。\n   - 使用保留真实中空抽屉腔、下沉水槽腔、中空果盘、贯通门洞及桌椅底部净空的复合几何体或凸分解碰撞体（严禁用单一外包凸包封死门洞、抽屉槽或餐桌底盘）。\n\n2. **被动重力稳态平衡（`0.0 mm` 初始穿插，`< 5.0 mm` 重力沉降漂移）**：\n   - 在默认静置姿态（`ctrl = 0`）下初始化满足 **`0.0 mm` 初始几何穿插**；在 **`3.0 s`** 无外力被动重力仿真中，全部 `>= 14` 个可动自由度刚体的最大三维位移漂移须 **`< 5.0 mm`（`0.005 m`）**，零倾覆、零滑移、零悬空。\n\n3. **7 组标准厨房可动机构 —— 位置伺服锁止、严格单侧 `ctrlrange` 与旋转铰链（`rad`）/ 直线抽屉（`m`）分尺度独立驱动**：\n   - `submission/simulation/scene.xml` 中的每个标准 `*_motor` 执行器均须建模为**位置控制伺服执行器**（`<position>` 或 `<general biastype=\"affine\">`，命名为 `*_motor`），使 `ctrl = 0` 在 `3.0 s` 被动重力仿真期间主动锁持默认静置位 `qpos0` 以抵抗重力（防止下铰链洗碗机门受重力自行翻落！），且必须显式声明**锚定于 `0.0` 的严格单侧 `ctrlrange`**（按关节开启符号设为 `ctrlrange=\"0.0 +max\"` 或 `ctrlrange=\"-max 0.0\"`，**严禁使用对称区间 `[-max, +max]`**）。配置充足伺服增益与力矩，确保**单独驱动任意一个执行器**至其非零 `ctrlrange` 端点时，目标关节在 `600` 步内平顺完成无碰撞行程（零 NaN、零自穿模，且扫掠全程不撞击踏脚凳、购物袋、餐椅或相邻垂直柜角）：\n   - **4 组旋转铰链 `hinge` 机构（单驱动器无遮挡扫掠均 `>= 0.35 rad`）**：\n     1. `dishwasher_door_hinge` + `dishwasher_door_hinge_motor` — `stainless_dishwasher` 下铰链外翻前门，`ctrl = 0` 锁持闭合，驱动时向敞开厨房地坪外翻 `>= 0.35 rad` 并显露中空内胆腔。\n     2. `microwave_door_hinge` + `microwave_door_hinge_motor` — `overhead_microwave` 左铰链竖轴前门，在燃气灶上方净空中外摆 `>= 0.35 rad` 并显露中空炉腔。\n     3. `under_sink_door_hinge` + `under_sink_door_hinge_motor` — `sink_and_l_counter_cabinets` 转角水槽下方左铰链柜门，向厨房中央空旷地坪外摆 `>= 0.35 rad` 并显露水槽下中空柜腔。\n     4. `office_room_door_hinge` + `office_room_door_hinge_motor` — `southwest_hinged_room_door` 门框竖轴铰链，以 `ctrl = 0` 对应约 90° 敞开静置位，其单侧 `ctrlrange` 须**朝关门方向扫入 `southwest_office_doorway` 前方无遮挡采光地坪净空 `>= 0.35 rad`**（远离门扇后方 `antique_mirrored_dresser` 与杂物并避开 `wrought_iron_dining_chairs`）。\n   - **3 组直线滑轨 `slide` 抽屉机构（单驱动器无遮挡拉出行程均 `>= 0.14 m`）**：\n     5. `fridge_upper_freezer_slide` + `fridge_upper_freezer_slide_motor` — `french_door_refrigerator` **上层**全宽冷冻抽屉，从 `two_step_wooden_stool`（高约 `0.36 m`）上方无碰撞水平拉出 `>= 0.14 m`。\n     6. `east_prep_top_drawer_slide` + `east_prep_top_drawer_slide_motor` — `east_prep_cabinet_and_hutch_run` 顶排抽屉，从 `floor_shopping_totes` 上方无碰撞水平拉出 `>= 0.14 m`（显露五壁中空抽屉盒）。\n     7. `range_side_top_drawer_slide` + `range_side_top_drawer_slide_motor` — `sink_and_l_counter_cabinets` 水槽与燃气灶之间三抽屉柜的顶层抽屉，向厨房中央净空水平拉出 `>= 0.14 m`。\n\n4. **非破坏性运行时物理因果诊断试验（记录于 `submission/REPORT.md`）**：\n   - 从 `submission/simulation/scene.xml` 的独立运行时副本出发（严禁改变默认保存姿态），执行并量化记录两项因果试验：\n     1. **洗碗机翻门与周边净空试验**：驱动 `dishwasher_door_hinge_motor` 检验踢脚线与邻柜净空、限位停止与撤力/保位响应。\n     2. **临窗餐桌双器皿碰撞传力与抓举换位试验**：在 `dining_pedestal_table` 台面上，使用临时诊断推杆/夹爪（默认保存场景中不得残留）推动一件解耦桌面器皿（如倒扣亮黄陶瓷碗）沿可行路径撞击另一件解耦器皿（如青花果盘或双耳不锈钢汤锅），验证碰撞时刻触发动量传递与台面摩擦停止，并对其中一件器皿完成短暂抓举离台与重力回落复位的支撑转换（其余桌面器皿全程保留真实碰撞体）。\n\n---\n\n## 6. 标定渲染脚本、时间限制与交付清单\n\n- **标定渲染脚本（`submission/render.py`）**：提供可复现的无头 Blender 命令行渲染脚本，支持 `--mode textured`（PBR 材质 + 室内真实灯光）与 `--mode clay`（使用完全一致的三维几何、可见性与 `cameras.jsonl` 标定相机转换的白模素模覆盖渲染，默认渲染 `[66, 901, 1399, 1933, 3620, 3872]`）。\n- **时间限制**：最长 **4 小时（`240 分钟` / `14,400 秒`）**；完成全部交付物并通过自检后允许提前提交。\n- **必需交付物（全部位于 `submission/` 下）**：\n  1. `submission/scene.blend` — 保存了 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`pixel_aspect_x = 1.0`、`pixel_aspect_y = 1.0`，含全部 22 个独立解耦实体、单面背面剔除外墙与顶棚、真实敞开门洞与中空腔体、打包或相对路径纹理、室内灯光及全部 6 台标准标定相机（`\"frame_0066\"`、`\"frame_0901\"`、`\"frame_1399\"`、`\"frame_1933\"`、`\"frame_3620\"`、`\"frame_3872\"`）的 Blender 4.5 LTS 场景。\n  2. `submission/simulation/scene.xml` — 所有网格资源均位于 `submission/simulation/` 内、在静置姿态下满足 `0.0 mm` 初始穿插、包含 **`>= 14` 个可动自由度刚体**（`3.0 s` 被动重力漂移 `< 5.0 mm`）及全部 **7 组位置伺服且声明严格单侧 `ctrlrange`（锚定于 `0.0`）的标准 `*_motor` 执行器**（4 组旋转铰链 `>= 0.35 rad` + 3 组直线滑轨抽屉 `>= 0.14 m`）的 MuJoCo XML 场景。\n  3. `submission/coordinate_transform.json` — 符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 全局相似变换 JSON。\n  4. `submission/scene_manifest.json` — 符合 `SCENE_MANIFEST.md` 的完整对象与关节映射清单 JSON。\n  5. `submission/render.py` — 支持 `--mode textured` 与 `--mode clay` 的无头标定渲染脚本。\n  6. `submission/REPORT.md` — 记录米制尺度交叉验证、观测与保守补全区域、被动重力稳态、7 组单执行器扫掠及两项运行时物理因果试验定量测量结果（如实标注 `passed` / `failed` / `not run`）的技术报告。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact Blender mesh and camera object names from `submission/scene.blend` and exact MuJoCo body, geom, joint, and actuator names from `submission/simulation/scene.xml`. Every entity under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n\n- `kitchen_tile_floor` must span the **continuous beige ceramic tile floor across both the main kitchen aisle and the south window-side dining zone** (including doorway threshold extensions so every floor-standing cabinet, appliance, table, chair, stool, cart, cooler, bookcase, dresser, and shopping tote rests on `kitchen_tile_floor`).\n- `kitchen_walls_and_ceiling` must model the ceiling and outer perimeter walls as **single-sided inward-facing architectural surfaces with `material.use_backface_culling = True`**, keeping both open doorways (`north_hallway_doorway` with upper doorframe pull-up bar and `southwest_office_doorway`) plus the east living-room pass-through cased opening genuinely open without flat blocker planes (and binding static perimeter props such as floor pet feeder bowls near the southwest pantry/passthrough base).\n- `southwest_fridge_pantry` must bind **strictly the tall 4-door cream southwest pantry cabinet carcass, 4 raised-panel doors/pulls, and upper dark-wood crown molding** (strictly excluding floor pet feeder bowls).\n- `sink_and_l_counter_cabinets` binds all `Kitchen-North-West` and `Kitchen-West` upper and lower cream cabinets and L-turn countertops (including the upper wall cabinets supporting `overhead_microwave`, the open countertop cutout for `recessed_sink_basin_and_faucet`, the hollow under-sink bay behind `under_sink_door_hinge`, and the hollow drawer bay behind `range_side_top_drawer_slide`).\n\n```json\n{\n  \"entities\": {\n    \"kitchen_tile_floor\": {\n      \"object_names\": [\"<continuous_beige_ceramic_tile_floor_slab_across_kitchen_dining_and_doorway_thresholds>\"],\n      \"mujoco_bodies\": [\"<static_tile_floor_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"kitchen_walls_and_ceiling\": {\n      \"object_names\": [\"<backface_culled_perimeter_walls_and_ceiling_skylight_can_lights_dining_dome_fixture_windows_curtains_open_north_and_southwest_doorway_frames_east_passthrough_shelf_and_static_floor_pet_bowls>\"],\n      \"mujoco_bodies\": [\"<static_room_shell_and_passthrough_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"east_prep_cabinet_and_hutch_run\": {\n      \"object_names\": [\"<east_cream_tall_north_pantry_lower_drawer_and_door_cabinets_with_hollow_drawer_bay_worktop_prep_props_upper_wall_cabinets_and_4tier_open_display_hutch_meshes>\"],\n      \"mujoco_bodies\": [\"<static_east_prep_cabinet_carcass_body>\", \"<articulated_east_prep_top_drawer_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"sink_and_l_counter_cabinets\": {\n      \"object_names\": [\"<northwest_and_west_l_turn_base_and_upper_cream_cabinets_open_sink_cutout_countertop_hollow_under_sink_and_drawer_bays_operable_door_and_drawer_fronts_and_counter_props>\"],\n      \"mujoco_bodies\": [\"<static_l_counter_carcass_body>\", \"<articulated_under_sink_door_body>\", \"<articulated_range_side_top_drawer_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"recessed_sink_basin_and_faucet\": {\n      \"object_names\": [\"<open_depressed_corner_stainless_sink_basin_curved_gooseneck_faucet_and_green_vertical_cutting_board_meshes>\"],\n      \"mujoco_bodies\": [\"<static_recessed_sink_and_faucet_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"stainless_dishwasher\": {\n      \"object_names\": [\"<under_counter_stainless_dishwasher_hollow_tub_housing_and_bottom_hinged_front_door_with_bar_handle_meshes>\"],\n      \"mujoco_bodies\": [\"<static_dishwasher_housing_body>\", \"<articulated_dishwasher_door_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"gas_range_oven\": {\n      \"object_names\": [\"<five_burner_black_and_stainless_gas_range_grates_skillets_control_knobs_rear_backguard_and_oven_door_meshes>\"],\n      \"mujoco_bodies\": [\"<gas_range_chassis_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"overhead_microwave\": {\n      \"object_names\": [\"<over_the_range_stainless_microwave_hollow_housing_keypad_and_left_hinged_door_meshes>\"],\n      \"mujoco_bodies\": [\"<static_microwave_housing_body>\", \"<articulated_microwave_door_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"french_door_refrigerator\": {\n      \"object_names\": [\"<stainless_french_door_refrigerator_carcass_upper_doors_green_circle_magnet_and_pullout_freezer_drawer_meshes>\"],\n      \"mujoco_bodies\": [\"<static_refrigerator_carcass_body>\", \"<articulated_fridge_upper_freezer_drawer_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"southwest_fridge_pantry\": {\n      \"object_names\": [\"<tall_four_door_cream_southwest_pantry_cabinet_carcass_doors_pulls_and_crown_molding_strictly_excluding_floor_pet_bowls>\"],\n      \"mujoco_bodies\": [\"<static_southwest_pantry_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"southwest_hinged_room_door\": {\n      \"object_names\": [\"<white_six_panel_southwest_office_door_leaf_and_knob_hardware_swung_open_90deg>\"],\n      \"mujoco_bodies\": [\"<articulated_office_room_door_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"two_step_wooden_stool\": {\n      \"object_names\": [\"<movable_two_step_wooden_stool_with_floral_treads_in_front_of_refrigerator>\"],\n      \"mujoco_bodies\": [\"<movable_two_step_stool_free_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"floor_shopping_totes\": {\n      \"object_names\": [\"<movable_striped_blue_red_shopping_tote_brown_kraft_bag_and_white_bag_on_east_prep_floor>\"],\n      \"mujoco_bodies\": [\"<movable_floor_shopping_totes_free_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wooden_bar_stool\": {\n      \"object_names\": [\"<movable_four_legged_natural_wood_square_bar_stool_and_pink_seat_bag_under_passthrough_bar>\"],\n      \"mujoco_bodies\": [\"<movable_wooden_bar_stool_free_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"rolling_laundry_sorter\": {\n      \"object_names\": [\"<movable_three_bag_chrome_tubular_wheeled_laundry_sorter_cart_meshes>\"],\n      \"mujoco_bodies\": [\"<movable_rolling_laundry_sorter_free_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wooden_pantry_bookcase\": {\n      \"object_names\": [\"<open_six_shelf_brown_wood_pantry_bookcase_stocked_cans_boxes_and_adjacent_wire_basket_rack_meshes>\"],\n      \"mujoco_bodies\": [\"<static_or_anchored_pantry_bookcase_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"portable_air_cooler\": {\n      \"object_names\": [\"<movable_white_and_gray_wheeled_evaporative_air_cooler_beneath_south_window>\"],\n      \"mujoco_bodies\": [\"<movable_portable_air_cooler_free_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"antique_mirrored_dresser\": {\n      \"object_names\": [\"<dark_carved_wood_chest_of_drawers_with_attached_mirror_in_southwest_dining_corner>\"],\n      \"mujoco_bodies\": [\"<static_or_anchored_mirrored_dresser_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"dining_pedestal_table\": {\n      \"object_names\": [\"<scalloped_edge_cream_marble_top_pedestal_dining_table_mesh_strictly_excluding_loose_tabletop_vessels>\"],\n      \"mujoco_bodies\": [\"<static_or_heavy_dining_pedestal_table_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wrought_iron_dining_chairs\": {\n      \"object_names\": [\n        \"<wrought_iron_red_cushion_chair_1_mesh>\",\n        \"<wrought_iron_red_cushion_chair_2_mesh>\",\n        \"<wrought_iron_red_cushion_chair_3_mesh>\",\n        \"<wrought_iron_red_cushion_chair_4_with_draped_knitwear_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<movable_dining_chair_1_free_body>\",\n        \"<movable_dining_chair_2_free_body>\",\n        \"<movable_dining_chair_3_free_body>\",\n        \"<movable_dining_chair_4_free_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"dining_fruit_bowl\": {\n      \"object_names\": [\"<hollow_blue_and_white_ceramic_fruit_bowl_with_bananas_lemons_apple_orange_and_avocados_on_dining_table>\"],\n      \"mujoco_bodies\": [\"<movable_dining_fruit_bowl_free_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dining_tableware_and_stockpot\": {\n      \"object_names\": [\n        \"<stainless_glass_lidded_stockpot_on_base_crock_mesh>\",\n        \"<inverted_yellow_ceramic_mixing_bowl_mesh>\",\n        \"<ribbed_drying_mat_glasses_cream_warmer_pink_bowl_and_canister_meshes>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<movable_lidded_stockpot_free_body>\",\n        \"<movable_yellow_mixing_bowl_free_body>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"shot_frame_0066_east_prep_and_hutch\": {\n      \"camera_object\": \"frame_0066\",\n      \"frame_index\": 66,\n      \"pts\": 18473,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_0901_range_and_microwave\": {\n      \"camera_object\": \"frame_0901\",\n      \"frame_index\": 901,\n      \"pts\": 252178,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_1399_refrigerator_stool_and_door\": {\n      \"camera_object\": \"frame_1399\",\n      \"frame_index\": 1399,\n      \"pts\": 391562,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_1933_window_dining_and_bookcase\": {\n      \"camera_object\": \"frame_1933\",\n      \"frame_index\": 1933,\n      \"pts\": 541022,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_3620_southwest_pantry_and_office_doorway\": {\n      \"camera_object\": \"frame_3620\",\n      \"frame_index\": 3620,\n      \"pts\": 1013191,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_3872_north_doorway_sink_and_dishwasher\": {\n      \"camera_object\": \"frame_3872\",\n      \"frame_index\": 3872,\n      \"pts\": 1083722,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<list_at_least_14_non_welded_free_or_articulated_mujoco_body_names>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"dishwasher_drop_door\": {\n        \"joint_name\": \"dishwasher_door_hinge\",\n        \"actuator_name\": \"dishwasher_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"overhead_microwave_door\": {\n        \"joint_name\": \"microwave_door_hinge\",\n        \"actuator_name\": \"microwave_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"under_sink_cabinet_door\": {\n        \"joint_name\": \"under_sink_door_hinge\",\n        \"actuator_name\": \"under_sink_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"southwest_office_room_door\": {\n        \"joint_name\": \"office_room_door_hinge\",\n        \"actuator_name\": \"office_room_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"toward_doorway_closing_into_sunlit_tile_apron\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"fridge_upper_freezer_drawer\": {\n        \"joint_name\": \"fridge_upper_freezer_slide\",\n        \"actuator_name\": \"fridge_upper_freezer_slide_motor\",\n        \"joint_type\": \"slide\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"m\",\n        \"min_sweep\": 0.14,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"east_prep_top_drawer\": {\n        \"joint_name\": \"east_prep_top_drawer_slide\",\n        \"actuator_name\": \"east_prep_top_drawer_slide_motor\",\n        \"joint_type\": \"slide\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"m\",\n        \"min_sweep\": 0.14,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"range_side_top_drawer\": {\n        \"joint_name\": \"range_side_top_drawer_slide\",\n        \"actuator_name\": \"range_side_top_drawer_slide_motor\",\n        \"joint_type\": \"slide\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"m\",\n        \"min_sweep\": 0.14,\n        \"one_sided_ctrlrange_from_zero\": true\n      }\n    }\n  }\n}\n```\n",
+      "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n请在 `submission/scene_manifest.json` 中填入 `submission/scene.blend` 内精确的 Blender 网格与标定相机对象名，以及 `submission/simulation/scene.xml` 内精确的 MuJoCo 刚体（body）、碰撞/视觉几何体（geom）、关节（joint）与执行器（actuator）名称。`\"entities\"` 下的每个标准实体键均须解析为独立、未与相邻物体融合的 Blender 网格对象：\n\n- `kitchen_tile_floor` 必须覆盖**贯穿主厨房走道与南侧临窗餐区的连续米色瓷砖地坪**（含两处敞开门洞与东侧过道门槛延伸面，确保所有落地橱柜、家电、餐桌、餐椅、吧台凳、踏脚凳、脏衣推车、冷风机、书架、梳妆柜与地面购物袋均直接落座于 `kitchen_tile_floor` 之上）。\n- `kitchen_walls_and_ceiling` 必须将天花板与外围合墙体建模为**法线朝向室内的单面建筑壳体并开启背面剔除（`material.use_backface_culling = True`）**，同时保持两处木框敞开门洞（顶框带黑色引体向上杆的北侧走廊门洞 `north_hallway_doorway`、以及西南侧书房敞开门洞 `southwest_office_doorway`）与东侧客厅传菜吧台开口真实贯通，严禁使用封口平面堵死门洞视线或门扇扫掠路径（并将西南高柜/吧台底部地坪上的宠物食盆纳入此类静态周边附属道具）。\n- `southwest_fridge_pantry` 必须**严格仅绑定西南侧四门到顶奶油色高储物柜柜体、四扇立体雕花门板拉手及顶部深褐顶线**（严禁将地面宠物食盆并入 `southwest_fridge_pantry`）。\n- `sink_and_l_counter_cabinets` 绑定西北转角与西侧全部上下奶油色橱柜及 L 形转角台面（含承托 `overhead_microwave` 的上方吊柜、供 `recessed_sink_basin_and_faucet` 下沉嵌入的台面镂空开口、对应 `under_sink_door_hinge` 的水槽下中空柜腔，以及对应 `range_side_top_drawer_slide` 的灶旁顶层中空抽屉腔）。\n\n```json\n{\n  \"entities\": {\n    \"kitchen_tile_floor\": {\n      \"object_names\": [\"<贯穿主厨房与南侧临窗餐区及门洞门槛的连续米色瓷砖地坪网格>\"],\n      \"mujoco_bodies\": [\"<静态地坪刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"kitchen_walls_and_ceiling\": {\n      \"object_names\": [\"<开启背面剔除的围合墙体与天花板_矩形天窗井_筒灯_餐区吊灯_双窗与窗帘_南北两处敞开木门框_东侧悬挑传菜吧台及静态地面宠物食盆网格>\"],\n      \"mujoco_bodies\": [\"<静态房间围护与传菜吧台刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"east_prep_cabinet_and_hutch_run\": {\n      \"object_names\": [\"<东侧北端四门高立柜_含中空抽屉腔的下柜抽屉门板组_备餐台面及小家电道具_四门吊柜与四层敞口博古展示架网格>\"],\n      \"mujoco_bodies\": [\"<东侧橱柜静态柜体名>\", \"<东侧顶层可拉出抽屉刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"sink_and_l_counter_cabinets\": {\n      \"object_names\": [\"<西北与西侧L形转角上下奶油色橱柜_带水槽镂空的连续台面_水槽下与灶旁中空柜腔及可动门抽面板与台面刀架电压力锅道具网格>\"],\n      \"mujoco_bodies\": [\"<西侧L形橱柜静态柜体名>\", \"<水槽下铰链柜门刚体名>\", \"<灶旁顶层滑轨抽屉刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"recessed_sink_basin_and_faucet\": {\n      \"object_names\": [\"<台面以下真实下沉敞口转角不锈钢水槽盆腔_高弯鹅颈水龙头与盆内绿色竖立菜板网格>\"],\n      \"mujoco_bodies\": [\"<静态下沉水槽与龙头刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"stainless_dishwasher\": {\n      \"object_names\": [\"<台下嵌入式不锈钢洗碗机中空内胆壳体与带横把手下铰链翻门网格>\"],\n      \"mujoco_bodies\": [\"<洗碗机静态壳体刚体名>\", \"<洗碗机下翻铰链门刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"gas_range_oven\": {\n      \"object_names\": [\"<西侧五眼黑钢燃气灶烤箱一体机_铸铁炉架与平底锅_前旋钮_后背显控板与烤箱门网格>\"],\n      \"mujoco_bodies\": [\"<燃气灶主体刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"overhead_microwave\": {\n      \"object_names\": [\"<燃气灶上方悬挂式不锈钢微波炉中空壳体_右侧按键面板与左铰链前门网格>\"],\n      \"mujoco_bodies\": [\"<微波炉静态壳体刚体名>\", \"<微波炉左铰链门刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"french_door_refrigerator\": {\n      \"object_names\": [\"<不锈钢法式对开门冰箱箱体_带荧光绿圆贴纸的上门_冰水分配器凹槽与双层下抽冷冻室抽屉网格>\"],\n      \"mujoco_bodies\": [\"<冰箱静态箱体名>\", \"<冰箱上层冷冻滑轨抽屉刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"southwest_fridge_pantry\": {\n      \"object_names\": [\"<冰箱南侧第二组四门到顶奶油色高储物柜柜体_四扇门板拉手与深褐顶线网格_严禁包含地面宠物食盆>\"],\n      \"mujoco_bodies\": [\"<西南高储物柜静态刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"southwest_hinged_room_door\": {\n      \"object_names\": [\"<呈约90度敞开停靠于西南餐区转角的白色六格室内木门扇及锁具把手网格>\"],\n      \"mujoco_bodies\": [\"<西南书房铰链门扇刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"two_step_wooden_stool\": {\n      \"object_names\": [\"<冰箱前地坪上的碎花踏面双层木质踏脚凳独立水密网格>\"],\n      \"mujoco_bodies\": [\"<双层木踏脚凳自由刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"floor_shopping_totes\": {\n      \"object_names\": [\"<东侧下柜前地坪上的蓝红条纹购物袋_牛皮纸袋与白色塑料袋组合网格>\"],\n      \"mujoco_bodies\": [\"<地面购物袋组合自由刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wooden_bar_stool\": {\n      \"object_names\": [\"<东侧悬挑传菜吧台下方的四腿原木方吧台凳及座面粉色软包独立网格>\"],\n      \"mujoco_bodies\": [\"<原木吧台高脚凳自由刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"rolling_laundry_sorter\": {\n      \"object_names\": [\"<东侧吧台与南侧书架旁的镀铬圆管三袋带轮脏衣分类推车独立网格>\"],\n      \"mujoco_bodies\": [\"<三袋带轮脏衣推车自由刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wooden_pantry_bookcase\": {\n      \"object_names\": [\"<南侧六层敞口深棕木质食品储物书架_罐头盒装杂货及旁侧黑色铁艺篮架网格>\"],\n      \"mujoco_bodies\": [\"<木质食品书架静态锚定刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"portable_air_cooler\": {\n      \"object_names\": [\"<南侧大窗下方的白灰双色带轮便携式冷风机独立水密网格>\"],\n      \"mujoco_bodies\": [\"<便携冷风机自由刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"antique_mirrored_dresser\": {\n      \"object_names\": [\"<西南餐区角落敞开白门后方的深色雕花木五斗梳妆镜柜网格>\"],\n      \"mujoco_bodies\": [\"<雕花梳妆镜柜静态锚定刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"dining_pedestal_table\": {\n      \"object_names\": [\"<南侧临窗餐区花边圆弧浅色大理石纹独柱餐桌本体网格_严禁并入桌面松散器皿>\"],\n      \"mujoco_bodies\": [\"<独柱餐桌刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wrought_iron_dining_chairs\": {\n      \"object_names\": [\n        \"<红坐垫铁艺雕花餐椅1网格>\",\n        \"<红坐垫铁艺雕花餐椅2网格>\",\n        \"<红坐垫铁艺雕花餐椅3网格>\",\n        \"<椅背搭深色针织衣物的红坐垫铁艺雕花餐椅4网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<铁艺餐椅1自由刚体名>\",\n        \"<铁艺餐椅2自由刚体名>\",\n        \"<铁艺餐椅3自由刚体名>\",\n        \"<铁艺餐椅4自由刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"dining_fruit_bowl\": {\n      \"object_names\": [\"<餐桌上的青花蓝白陶瓷敞口中空果盘及盘内香蕉柠檬苹果橙子牛油果网格>\"],\n      \"mujoco_bodies\": [\"<青花陶瓷果盘自由刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dining_tableware_and_stockpot\": {\n      \"object_names\": [\n        \"<带弧形玻璃盖双耳不锈钢汤锅及浅色底托网格>\",\n        \"<沥水垫上倒扣的亮黄色陶瓷搅拌碗网格>\",\n        \"<条纹沥水垫_两只倒扣玻璃杯_米白烤面包机_倒扣粉碗及圆罐网格>\"\n      ],\n      \"mujoco_bodies\": [\n        \"<双耳玻璃盖不锈钢汤锅自由刚体名>\",\n        \"<倒扣亮黄陶瓷碗自由刚体名>\"\n      ],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"shot_frame_0066_east_prep_and_hutch\": {\n      \"camera_object\": \"frame_0066\",\n      \"frame_index\": 66,\n      \"pts\": 18473,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_0901_range_and_microwave\": {\n      \"camera_object\": \"frame_0901\",\n      \"frame_index\": 901,\n      \"pts\": 252178,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_1399_refrigerator_stool_and_door\": {\n      \"camera_object\": \"frame_1399\",\n      \"frame_index\": 1399,\n      \"pts\": 391562,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_1933_window_dining_and_bookcase\": {\n      \"camera_object\": \"frame_1933\",\n      \"frame_index\": 1933,\n      \"pts\": 541022,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_3620_southwest_pantry_and_office_doorway\": {\n      \"camera_object\": \"frame_3620\",\n      \"frame_index\": 3620,\n      \"pts\": 1013191,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_frame_3872_north_doorway_sink_and_dishwasher\": {\n      \"camera_object\": \"frame_3872\",\n      \"frame_index\": 3872,\n      \"pts\": 1083722,\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<列出不少于14个拥有有效自由度_严禁静态焊死的MuJoCo可动或铰接刚体名>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"dishwasher_drop_door\": {\n        \"joint_name\": \"dishwasher_door_hinge\",\n        \"actuator_name\": \"dishwasher_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"overhead_microwave_door\": {\n        \"joint_name\": \"microwave_door_hinge\",\n        \"actuator_name\": \"microwave_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"under_sink_cabinet_door\": {\n        \"joint_name\": \"under_sink_door_hinge\",\n        \"actuator_name\": \"under_sink_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"southwest_office_room_door\": {\n        \"joint_name\": \"office_room_door_hinge\",\n        \"actuator_name\": \"office_room_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"rad\",\n        \"min_sweep\": 0.35,\n        \"sweep_direction\": \"toward_doorway_closing_into_sunlit_tile_apron\",\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"fridge_upper_freezer_drawer\": {\n        \"joint_name\": \"fridge_upper_freezer_slide\",\n        \"actuator_name\": \"fridge_upper_freezer_slide_motor\",\n        \"joint_type\": \"slide\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"m\",\n        \"min_sweep\": 0.14,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"east_prep_top_drawer\": {\n        \"joint_name\": \"east_prep_top_drawer_slide\",\n        \"actuator_name\": \"east_prep_top_drawer_slide_motor\",\n        \"joint_type\": \"slide\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"m\",\n        \"min_sweep\": 0.14,\n        \"one_sided_ctrlrange_from_zero\": true\n      },\n      \"range_side_top_drawer\": {\n        \"joint_name\": \"range_side_top_drawer_slide\",\n        \"actuator_name\": \"range_side_top_drawer_slide_motor\",\n        \"joint_type\": \"slide\",\n        \"actuator_type\": \"position_servo\",\n        \"unit\": \"m\",\n        \"min_sweep\": 0.14,\n        \"one_sided_ctrlrange_from_zero\": true\n      }\n    }\n  }\n}\n```\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — 66.56-Second Calibrated Walkthrough Kitchen & Window Dining Reconstruction)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`, `CAMERA_FORMAT.md`, `scene_meta.json`.\n   - `40777060.mov` (`66.555 s`, `3,995` total frames, `1920 × 1440` raw unrotated coded raster with `-90°` QuickTime display rotation metadata).\n   - `cameras.jsonl` (`660` fixed calibrated evaluation camera records with exact `frame_index`, `pts`, `stream_index`, `K`, zero-distortion pinhole parameters, and metric poses).\n\n2. **Coordinate, Camera, Shell Backface-Culling & Hollow-Topology Constraints**:\n   - Use one right-handed, `+Z`-up, meter-scaled scene frame related to `cameras.jsonl` dataset coordinates by **one invertible global similarity transform** recorded in `submission/coordinate_transform.json` (`CAMERA_FORMAT.md`).\n   - Keep all calibrated intrinsics and relative extrinsics strictly fixed on the `1920 × 1440` unrotated coded raster (`C_blender = C_opencv @ diag(1, -1, -1, 1)`). Save `scene.render.resolution_x = 1920`, `scene.render.resolution_y = 1440`, `scene.render.pixel_aspect_x = 1.0`, and `scene.render.pixel_aspect_y = 1.0` directly inside `submission/scene.blend` so headless NDC frustum projection matches the calibrated `4:3` (`1920 × 1440`) aspect ratio verbatim. Instantiate the **6 canonical calibrated evaluation cameras** inside `submission/scene.blend` (`hide_render = False`) using exact object names `\"frame_0066\"`, `\"frame_0901\"`, `\"frame_1399\"`, `\"frame_1933\"`, `\"frame_3620\"`, and `\"frame_3872\"` (remove or set `hide_render = True` on any auxiliary diagnostic cameras).\n   - Decouple all **22 canonical entities** specified in `SCENE_MANIFEST.md` as distinct mesh objects in `submission/scene.blend` (binding `southwest_fridge_pantry` strictly to the tall 4-door cream cabinet carcass, doors/pulls, and crown molding while excluding floor pet bowls):\n     * `kitchen_tile_floor` spans the continuous beige ceramic tile floor across the main kitchen, south window dining area, and doorway thresholds.\n     * Model the ceiling and outer perimeter walls of `kitchen_walls_and_ceiling` as **single-sided inward-facing architectural surfaces with `material.use_backface_culling = True`**, and keep both `north_hallway_doorway` and `southwest_office_doorway` plus the east living-room pass-through cased opening genuinely open without flat blocker planes.\n     * Preserve true open hollow negative spaces: depressed `recessed_sink_basin_and_faucet` (`>= 0.16 m` below worktop plane), 4-tier open display hutch shelving, 6-tier open `wooden_pantry_bookcase` shelving, hollow recessed cabinet/drawer/appliance interiors behind all 7 operable doors and drawers, hollow `dining_fruit_bowl` and decoupled `dining_tableware_and_stockpot` vessels, and open leg/under-frame clearances beneath `dining_pedestal_table`, all four `wrought_iron_dining_chairs`, `wooden_bar_stool`, `two_step_wooden_stool`, and `rolling_laundry_sorter`.\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS scene with Principled BSDF / PBR materials, packed or local relative textures, interior 3D lights, all 22 decoupled entities, backface-culled outer walls/ceiling, and the 6 canonical calibrated cameras (`\"frame_0066\"` .. `\"frame_3872\"`).\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo XML scene (all referenced meshes stored under relative paths inside `submission/simulation/`) initialized at `0.0 mm` penetration in the walkthrough rest pose (`ctrl = 0`), containing **`>= 14` non-welded movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s`) and all **7 canonical `*_motor` actuators** authored as **position-controlled servos** (`<position>` or `<general biastype=\"affine\">` named `*_motor`) so `ctrl = 0` actively latches each mechanism at its walkthrough rest pose `qpos0` against gravity during passive settling, each declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** (`ctrlrange=\"0.0 +max\"` or `ctrlrange=\"-max 0.0\"` matching the joint's opening sign — **never symmetric `[-max, +max]`**):\n     * 4 rotational `hinge` actuators (`dishwasher_door_hinge_motor`, `microwave_door_hinge_motor`, `under_sink_door_hinge_motor`, `office_room_door_hinge_motor`), each sweeping `>= 0.35 rad` individually within `600` steps without collision (with `office_room_door_hinge_motor` sweeping `>= 0.35 rad` from its ~90°-open rest pose toward the doorway-closing direction into the unobstructed sunlit tile apron in front of `southwest_office_doorway`, away from `antique_mirrored_dresser` and clearing `wrought_iron_dining_chairs`).\n     * 3 linear `slide` drawer actuators (`fridge_upper_freezer_slide_motor`, `east_prep_top_drawer_slide_motor`, `range_side_top_drawer_slide_motor`), each sweeping `>= 0.14 m` individually within `600` steps without collision.\n   - `submission/coordinate_transform.json`: Invertible `dataset_to_scene` similarity transform JSON matching `CAMERA_FORMAT.md`.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n   - `submission/render.py`: Reproducible headless Blender CLI rendering script supporting `--mode textured` and `--mode clay` from `cameras.jsonl`.\n   - `submission/REPORT.md`: Technical report documenting scale verification, observed vs. inferred completions, and quantitative MuJoCo outcomes (`passed` / `failed` / `not run`) for passive gravity settling, all 7 single-actuator sweeps, and both non-destructive runtime causal trials.\n",
+      "protocol_md_zh": "# 执行与交付技术协议 (`3D_Track` — 66.56 秒标定漫游多分区厨房与临窗餐区三维物理重建)\n\n1. **只读授权输入**：\n   - `CASE.json`、`PROMPT.md`、`PROTOCOL.md`、`SCENE_MANIFEST.md`、`CAMERA_FORMAT.md`、`scene_meta.json`。\n   - `40777060.mov`（`66.555 s`，共 `3,995` 帧，原始未旋转编码画幅 `1920 × 1440`，含 `-90°` QuickTime 显示旋转元数据）。\n   - `cameras.jsonl`（`660` 条固定标定评测相机记录，含精确 `frame_index`、`pts`、`stream_index`、内参 `K`、零畸变针孔参数及米制位姿矩阵）。\n\n2. **坐标系、标定相机、外壳背面剔除与中空拓扑刚性约束**：\n   - 全场景统一采用单一右手系、`+Z` 朝上、米制坐标系，并通过记录在 `submission/coordinate_transform.json` 中的**唯一可逆全局相似变换**关联 `cameras.jsonl` 数据集坐标系（严格遵循 `CAMERA_FORMAT.md`）。\n   - 严格锁定 `1920 × 1440` 未旋转编码像素域上的相机内参与相对外参（`C_blender = C_opencv @ diag(1, -1, -1, 1)`）。必须在保存的 `submission/scene.blend` 中直接将 `scene.render.resolution_x = 1920`、`scene.render.resolution_y = 1440`、`scene.render.pixel_aspect_x = 1.0`、`scene.render.pixel_aspect_y = 1.0` 写入场景属性，确保无头 NDC 视锥投影精确采用 `4:3`（`1920 × 1440`）标定纵横比。在 `submission/scene.blend` 中实例化 **6 台标准标定评测相机**（`hide_render = False`），对象名称必须精确为 `\"frame_0066\"`、`\"frame_0901\"`、`\"frame_1399\"`、`\"frame_1933\"`、`\"frame_3620\"` 与 `\"frame_3872\"`（任何辅助诊断相机须删除或设为 `hide_render = True`）。\n   - 将 `SCENE_MANIFEST.md` 定义的 **22 个标准实体**在 `submission/scene.blend` 中解耦为彼此独立的网格对象（其中 `southwest_fridge_pantry` 严格仅绑定四门高立柜柜体、门板拉手与顶部顶线，严禁包含地面宠物食盆）：\n     * `kitchen_tile_floor` 覆盖贯穿主厨房、南侧临窗餐区与各门洞门槛的连续米色瓷砖地坪。\n     * 将 `kitchen_walls_and_ceiling` 的天花板与外围合墙体建模为**法线朝向室内的单面建筑表面并开启 `material.use_backface_culling = True`**，同时保持 `north_hallway_doorway`、`southwest_office_doorway` 及东侧客厅传菜吧台垭口真实贯通敞开，严禁用封口平面堵死视线或门扇行程。\n     * 保留真实敞口中空负空间：低于台面 `>= 0.16 m` 的下沉水槽盆腔 `recessed_sink_basin_and_faucet`、四层敞口博古架、六层敞口 `wooden_pantry_bookcase`、全部 7 组可动门扇与抽屉后方的中空内凹柜腔/抽屉盒/家电内腔、凹腔陶瓷果盘 `dining_fruit_bowl` 与独立解耦的 `dining_tableware_and_stockpot` 器皿，以及 `dining_pedestal_table`、四把 `wrought_iron_dining_chairs`、`wooden_bar_stool`、`two_step_wooden_stool` 与 `rolling_laundry_sorter` 底部的真实镂空净空。\n\n3. **必需交付物（全部位于 `submission/` 下）**：\n   - `submission/scene.blend`：含 Principled BSDF / PBR 材质、打包或相对路径纹理、室内三维灯光、全部 22 个独立解耦实体、开启背面剔除的单面外墙与天花板，以及全部 6 台标准标定相机（`\"frame_0066\"` .. `\"frame_3872\"`）的自包含 Blender 4.5 LTS 场景。\n   - `submission/simulation/scene.xml`：所有引用网格资源均以相对路径存放在 `submission/simulation/` 内、在漫游静置姿态（`ctrl = 0`）下满足 `0.0 mm` 初始穿插、包含 **`>= 14` 个非焊死可动自由度刚体**（`3.0 s` 被动重力沉降漂移 `< 5.0 mm`）及全部 **7 组位置伺服型（`<position>` 或 `<general biastype=\"affine\">`，命名为 `*_motor`）标准执行器**的 MuJoCo XML 场景；每组执行器在 `ctrl = 0` 下须主动锁持默认静置位 `qpos0` 以抵抗被动重力（防止下铰链洗碗机门受重力自行翻落），且必须显式声明**锚定于 `0.0` 的严格单侧 `ctrlrange`**（按关节开启符号设为 `ctrlrange=\"0.0 +max\"` 或 `ctrlrange=\"-max 0.0\"`，**严禁使用对称区间 `[-max, +max]`**）：\n     * 4 组旋转铰链 `hinge` 执行器（`dishwasher_door_hinge_motor`、`microwave_door_hinge_motor`、`under_sink_door_hinge_motor`、`office_room_door_hinge_motor`），单独驱动时在 `600` 步内平顺无碰撞扫掠 `>= 0.35 rad`（其中 `office_room_door_hinge_motor` 须从约 90° 敞开静置位朝关门方向扫入 `southwest_office_doorway` 前方无遮挡采光地坪净空 `>= 0.35 rad`，远离门后 `antique_mirrored_dresser` 并避开 `wrought_iron_dining_chairs`）。\n     * 3 组直线滑轨 `slide` 抽屉执行器（`fridge_upper_freezer_slide_motor`、`east_prep_top_drawer_slide_motor`、`range_side_top_drawer_slide_motor`），单独驱动时在 `600` 步内平顺无碰撞水平拉出 `>= 0.14 m`。\n   - `submission/coordinate_transform.json`：符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 相似变换 JSON。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 的 JSON 清单。\n   - `submission/render.py`：支持 `--mode textured` 与 `--mode clay` 的无头 Blender 命令行标定渲染脚本。\n   - `submission/REPORT.md`：记录米制尺度验证、未观测面保守补全说明及被动重力稳态、7 组单执行器扫掠与两项运行时物理因果试验定量测量结果（`passed` / `failed` / `not run`）的技术报告。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_043_rec_vid\",\n  \"original_task_id\": \"3d_077_rec_vid\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"reconstruction\",\n  \"subtype\": \"3d_video_walkthrough_rec\",\n  \"modality\": \"walkthrough_video\",\n  \"environment\": \"indoor\",\n  \"title\": \"66.56-Second Calibrated Walkthrough Multi-Zone Kitchen & Window Dining 3D Geometry, Open Cavities, PBR Relighting & MuJoCo Physics Reconstruction\",\n  \"status\": \"active\",\n  \"video\": \"40777060.mov\",\n  \"cameras\": \"cameras.jsonl\",\n  \"scene_meta\": \"scene_meta.json\",\n  \"width\": 1920,\n  \"height\": 1440,\n  \"duration_seconds\": 66.555,\n  \"total_frames\": 3995,\n  \"valid_frames\": 660,\n  \"space\": \"A residential multi-zone kitchen with L-turn cooking and sink counters, an east open-hutch prep run, a living-room pass-through bar, a south window-side dining area, and two open doorways leading to glimpsed hallway and office spaces.\",\n  \"covered\": \"Cream prep and L-turn cabinetry, recessed corner sink and faucet, stainless dishwasher, 5-burner gas range and overhead microwave, French-door refrigerator, stocked open hutch and pantry bookcase, pass-through counter with bar stool and rolling laundry sorter, window-side dining table with four wrought-iron chairs and tabletop vessels, and two open doorways.\",\n  \"missing\": \"Rooms beyond the two doorway thresholds and living-room pass-through are only glimpsed; interior cabinet bays behind closed fronts and unseen rear faces of wall-backed tall cabinets require conservative hollow/solid completion.\",\n  \"license\": \"Apple ARKitScenes Dataset License, metadata/arkitscenes/LICENSE\",\n  \"video_sha256\": \"2bcf699825fa53af4069dcdd77487c5ead2cb8fd11ef0d48d70e3ca7486412a4\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"camera_format\": \"CAMERA_FORMAT.md\",\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"coordinate_transform\": \"submission/coordinate_transform.json\",\n    \"scene_manifest\": \"submission/scene_manifest.json\",\n    \"render_script\": \"submission/render.py\",\n    \"report\": \"submission/REPORT.md\"\n  },\n  \"blender_version\": \"4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 7.6,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"kitchen_food\",\n    \"spatial_complexity\": \"multi_zone\",\n    \"capabilities\": [\n      \"video_walkthrough_reconstruction\",\n      \"mesh_topology_repair\",\n      \"watertight_multibody_decoupling\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_export\",\n      \"articulated_mechanisms\",\n      \"multi_zone_architecture\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 7,\n      \"edit_or_interaction_count\": 2,\n      \"shot_count\": 6,\n      \"duration_seconds\": 66.555,\n      \"frames\": 3995,\n      \"deliverable_count\": 6\n    }\n  },\n  \"plausibility_score\": 91\n}",
+      "eval_spec": {
+        "task_id": "3d_043_rec_vid",
+        "track": "3D_Track",
+        "category": "reconstruction",
+        "require_video": false,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "mujoco_assemblies"
+        ],
+        "dimension_weights": {
+          "D1": 20.0,
+          "D2": 16.0,
+          "D3": 24.0,
+          "D4": 18.0,
+          "D5": 10.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_multizone_kitchen_topology_and_hollow_cavities",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_22_kitchen_and_dining_entities_present_and_decoupled",
+                "title": "All 22 multi-zone kitchen and window-dining entities (tile floor, backface-culled walls/ceiling, east prep & hutch run, L-turn cabinets, recessed sink & faucet, dishwasher, gas range, overhead microwave, French-door refrigerator, southwest pantry, hinged room door, 2 stools, totes, laundry sorter, pantry bookcase, air cooler, mirrored dresser, dining table, 4 chairs, fruit bowl, stockpot & tableware) present as distinct non-merged meshes",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "kitchen_tile_floor",
+                    "kitchen_walls_and_ceiling",
+                    "east_prep_cabinet_and_hutch_run",
+                    "sink_and_l_counter_cabinets",
+                    "recessed_sink_basin_and_faucet",
+                    "stainless_dishwasher",
+                    "gas_range_oven",
+                    "overhead_microwave",
+                    "french_door_refrigerator",
+                    "southwest_fridge_pantry",
+                    "southwest_hinged_room_door",
+                    "two_step_wooden_stool",
+                    "floor_shopping_totes",
+                    "wooden_bar_stool",
+                    "rolling_laundry_sorter",
+                    "wooden_pantry_bookcase",
+                    "portable_air_cooler",
+                    "antique_mirrored_dresser",
+                    "dining_pedestal_table",
+                    "wrought_iron_dining_chairs",
+                    "dining_fruit_bowl",
+                    "dining_tableware_and_stockpot"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.75,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_overhead_microwave_elevation_and_cooktop_clearance",
+                "title": "Open over-range cooking clearance: overhead_microwave maintains >=0.20m vertical separation above gas_range_oven backguard (never fused into a monolithic block)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "overhead_microwave",
+                  "entity_b": "gas_range_oven",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.08,
+                  "tau_ceil": 0.2
+                }
+              },
+              {
+                "id": "CP_D1_dining_fruit_bowl_tabletop_elevation_above_floor",
+                "title": "Elevated pedestal dining tabletop geometry: dining_fruit_bowl maintains >=0.65m vertical height clearance above kitchen_tile_floor",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "dining_fruit_bowl",
+                  "entity_b": "kitchen_tile_floor",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.65
+                }
+              },
+              {
+                "id": "CP_D1_open_cavities_doorways_and_backface_shell_vlm",
+                "title": "Multi-zone 3D structural topology, backface-culled room shell & true open hollow cavities: unobstructed exterior quad_NE/NW/SE/SW inspection, open north hallway & southwest office doorways, depressed corner sink basin, open hutch & pantry bookcase shelves, and open under-furniture leg clearances (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "40777060.mov",
+                  "frames": [
+                    67,
+                    608,
+                    902,
+                    1400,
+                    1838,
+                    1934,
+                    3621,
+                    3873
+                  ],
+                  "question": "Inspect the candidate 3D multi-view renders (calibrated cameras and exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the baseline walkthrough frames from 40777060.mov on 0-4 strictly for 3D structural completeness, backface-culled room shell visibility, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; also do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): (1) do the exterior oblique quad_NE/NW/SE/SW renders see cleanly into the entire kitchen and window-dining layout through backface-culled outer walls and ceiling while interior calibrated views still show complete enclosed walls and ceiling? (2) are BOTH wood-trimmed doorways (north_hallway_doorway with upper pull-up bar, and southwest_office_doorway with its white 6-panel leaf swung ~90 deg open) plus the east living-room pass-through cased opening genuinely open portals rather than sealed flat walls? (3) is recessed_sink_basin_and_faucet a genuinely depressed hollow basin below the countertop plane, and do the 4-tier open display hutch and 6-tier wooden_pantry_bookcase have true recessed open shelving bays? (4) do dining_pedestal_table, all four wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, and rolling_laundry_sorter preserve open under-table/leg/frame clearances and distinct 3D tabletop vessels rather than solid extruded blocks?",
+                  "pass_criteria": "Unobstructed exterior quadrant visibility via inward-facing backface-culled outer shell, two genuinely open doorways plus open pass-through bar, true depressed corner sink basin, open multi-tier hutch and pantry bookcase bays, hollow ceramic bowls, and open under-furniture leg clearances across all zones in textured PBR 3D geometry.",
+                  "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone layout connectivity, backface-culled exterior visibility, and open hollow cavities on this textured PBR 3D reconstruction (never deduct for textured PBR materials, the prescribed 90-deg coded-raster cam_frame_* orientation, or the 16:9 1280x720 harness edge crop). Deduct if opaque outer walls/ceiling block quad_NE/NW/SE/SW from seeing inside, if doorways are sealed shut with flat blocker planes, if the sink is flat-capped flush with the counter, if hutch/bookcase shelves or dining table/chairs are solid blocks lacking hollow bays or leg clearance, or if major zones/appliances are missing or melted.",
+                  "anchors": {
+                    "4": "Studio-grade multi-zone 3D topology (1.00): Exterior quad views see unobstructed across the entire kitchen and window-dining interior; both doorways and the pass-through bar are genuinely open; corner sink is deeply recessed; 4-tier hutch and 6-tier pantry bookcase have crisp open bays; all 4 chairs, pedestal table, stools, cart, appliances, and hollow tabletop vessels have clean decoupled 3D geometry.",
+                    "3": "Strong 3D topology with minor local simplifications (0.75): Backface-culled shell, both open doorways, depressed sink basin, open hutch/bookcase bays, and open chair/table leg clearances all hold cleanly, with only 1-2 minor simplifications on small shelf items or trim moldings.",
+                    "2": "Partial / blocky 3D reconstruction or obstructed negative spaces (0.50): Macro kitchen and dining layout is recognizable, but either exterior quad views are partially blocked by non-culled shell walls, doorways/shelves/sink are capped as shallow or solid boxes, or furniture under-clearances are fused into blocky pillars.",
+                    "1": "Severely incomplete or fused 3D geometry (0.25): Entire zones (such as the south window dining area or L-turn sink/range run) are missing, collapsed, melted into a single noisy mesh, or completely occluded by an unculled outer box.",
+                    "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential kitchen and window-dining interior in 3D."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_walkthrough_reference_pbr_and_relighting_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_multizone_prop_identities_and_pbr_materials_vlm",
+                "title": "Cross-zone object identity, color coding, and Principled BSDF / PBR material fidelity against 40777060.mov walkthrough anchors (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "40777060.mov",
+                  "frames": [
+                    67,
+                    608,
+                    902,
+                    1400,
+                    1838,
+                    1934,
+                    3621,
+                    3873
+                  ],
+                  "question": "Compare the candidate 3D renders against the baseline walkthrough reference frames from 40777060.mov on 0-4 strictly for object identity fidelity, spatial placement, and PBR material differentiation (IMPORTANT: do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): do the reconstructed assets faithfully match the cream raised-panel cabinetry with dark espresso crown molding, beige ceramic floor tiles, travertine subway tile backsplash, brushed stainless dishwasher, 5-burner black/stainless gas range with cast-iron grates, stainless overhead microwave, stainless French-door refrigerator with neon-green circular door magnet, floral two-step wooden stool, blue-red floor shopping totes, natural wood bar stool with pink seat bag, 3-bag chrome laundry sorter, stocked 6-tier brown wood pantry bookcase, white portable air cooler, burgundy/sheer window curtains, dark carved mirrored dresser, scalloped marble-top pedestal dining table, 4 red-cushioned wrought-iron chairs, blue-white fruit bowl with fruit, stainless glass-lidded stockpot, and inverted bright-yellow ceramic mixing bowl (with zero hallucinated objects or 2D projected video cards)?",
+                  "pass_criteria": "Accurate multi-zone prop identities, faithful color and surface markings, and differentiated PBR materials (ceramic tile, painted wood, dark crown trim, brushed stainless steel, cast iron, glass, fabric cushions, glazed ceramics, carved dark timber) with zero hallucinated props or flat photo-projection cards.",
+                  "deduction_focus": "Audit ONLY alignment of object identities, placement, surface markings, and PBR material differentiation against 40777060.mov (never deduct for the prescribed 90-deg coded-raster cam_frame_* orientation or the 16:9 1280x720 harness edge crop). Deduct for untextured monochrome clay appearance in textured renders, wrong appliance/furniture styles, missing key tabletop or floor props (fruit bowl, yellow bowl, stockpot, floral step stool, totes, laundry sorter, air cooler), projected 2D video cards, or hallucinated furniture.",
+                  "anchors": {
+                    "4": "High-fidelity walkthrough & PBR material match (1.00): Every kitchen and dining zone reproduces the observed cabinetry profiles, stainless/cast-iron appliances, refrigerator green magnet, stocked shelves, wrought-iron red-cushioned chairs, scalloped marble table, fruit bowl, stockpot, yellow mixing bowl, stools, totes, and realistic PBR roughness/metallic separation.",
+                    "3": "Good identity & PBR alignment with minor fine-detail simplifications (0.75): All major cabinetry, appliances, furniture, stools, cart, cooler, and key tabletop vessels match the walkthrough identities and material classes well, with only minor simplification on small shelf trinkets or fine surface graphics.",
+                    "2": "Simplified flat-color shading or noticeable prop mismatches (0.50): Macro colors match most built-ins and furniture, but materials lack realistic metallic/roughness contrast (e.g., matte gray plastic instead of brushed stainless steel) or several characteristic props (tabletop bowls, totes, step stool, air cooler, dresser) are generic or omitted.",
+                    "1": "Major reference or material breakdown (0.25): Untextured clay look, smeared 2D video projection artifacts, wrong room layout, or multiple contradicted appliances and furniture pieces.",
+                    "0": "Unaligned or broken (0.00): Does not visually correspond to the walkthrough kitchen and dining area."
+                  }
+                }
+              },
+              {
+                "id": "CP_D2_interior_skylight_luminaire_and_window_relighting_vlm",
+                "title": "Physically plausible 3D interior relighting from recessed kitchen skylight well, ceiling downlights, dining dome fixture, and daylight windows without unlit/emissive cheats (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "40777060.mov",
+                  "frames": [
+                    127,
+                    902,
+                    1400,
+                    1934,
+                    2991,
+                    3873
+                  ],
+                  "question": "Evaluate the candidate 3D renders against 40777060.mov on 0-4 strictly for 3D interior lighting plausibility and shading coherence (do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): is the reconstructed scene illuminated by coherent 3D light sources matching the bright overhead kitchen skylight well, recessed ceiling downlights, south dining ceiling fixture, and daylight entering the sink window and wide south dining window, producing consistent specular highlights on stainless steel/ceramic surfaces and soft contact shadows under cabinets, stools, chairs, and tabletop bowls (with zero unlit Emission-shader surfaces or baked view-dependent glare)?",
+                  "pass_criteria": "Balanced, physically coherent 3D interior illumination matching the bright overhead kitchen skylight, warm dining luminaire, and window daylight portals, with natural specular response and grounded contact shadows.",
+                  "deduction_focus": "Audit ONLY 3D lighting placement, exposure balance, specular/shadow coherence, and absence of unlit/emissive surface cheats (never deduct for the prescribed 90-deg coded-raster cam_frame_* orientation or the 16:9 1280x720 harness edge crop). Deduct for pitch-dark unlit corners, blown-out overexposure, flat shadowless ambient-only or unlit Emission shading on walls/cabinets, or baked view-locked highlights.",
+                  "anchors": {
+                    "4": "Studio-grade 3D interior relighting (1.00): Natural overhead skylight and downlight illumination in the kitchen paired with window daylight and warm ceiling lighting in the south dining area, yielding crisp stainless/ceramic highlights and soft grounded contact shadows.",
+                    "3": "Plausible 3D interior lighting with minor exposure or shadow softness differences (0.75): True 3D lighting clearly illuminates all zones with believable highlights and shadows, with minor local brightness or color-temperature difference relative to the video.",
+                    "2": "Overly flat uniform lighting or harsh poorly balanced point lights (0.50): Scene is visible, but relies on uniform ambient fill with weak directional shadows or exhibits dark under-lit zones and unnatural hotspots.",
+                    "1": "Broken lighting or unlit/emissive shader shortcut (0.25): Ordinary surfaces use unlit Emission shaders, severe blown-out whiteout, or near-black unlit renders.",
+                    "0": "Unreadable or completely unlit render (0.00): Scene illumination fails."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_built_in_cabinets_and_major_appliances_floor_contact",
+                "title": "Grounded cabinetry & major appliance floor contact: east_prep_cabinet_and_hutch_run, sink_and_l_counter_cabinets, stainless_dishwasher, gas_range_oven, french_door_refrigerator, and southwest_fridge_pantry contact kitchen_tile_floor within <=20mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "east_prep_cabinet_and_hutch_run",
+                    "sink_and_l_counter_cabinets",
+                    "stainless_dishwasher",
+                    "gas_range_oven",
+                    "french_door_refrigerator",
+                    "southwest_fridge_pantry"
+                  ],
+                  "entity_b": "kitchen_tile_floor",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_dining_and_movable_furniture_floor_contact",
+                "title": "Grounded furniture, stools, cart & floor clutter contact: dining_pedestal_table, wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, rolling_laundry_sorter, wooden_pantry_bookcase, portable_air_cooler, antique_mirrored_dresser, and floor_shopping_totes rest on kitchen_tile_floor within <=20mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "dining_pedestal_table",
+                    "wrought_iron_dining_chairs",
+                    "wooden_bar_stool",
+                    "two_step_wooden_stool",
+                    "rolling_laundry_sorter",
+                    "wooden_pantry_bookcase",
+                    "portable_air_cooler",
+                    "antique_mirrored_dresser",
+                    "floor_shopping_totes"
+                  ],
+                  "entity_b": "kitchen_tile_floor",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_multizone_12pair_bvh_non_penetration",
+                "title": "Zero volumetric mesh interpenetration across 12 tight stool/floor, stool/refrigerator, bar-stool/floor, sorter/bookcase, totes/cabinet, dining-table/floor, chairs/table, and vessel/tabletop pairs (2.5mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "two_step_wooden_stool",
+                      "kitchen_tile_floor"
+                    ],
+                    [
+                      "two_step_wooden_stool",
+                      "french_door_refrigerator"
+                    ],
+                    [
+                      "wooden_bar_stool",
+                      "kitchen_tile_floor"
+                    ],
+                    [
+                      "rolling_laundry_sorter",
+                      "kitchen_tile_floor"
+                    ],
+                    [
+                      "rolling_laundry_sorter",
+                      "wooden_pantry_bookcase"
+                    ],
+                    [
+                      "floor_shopping_totes",
+                      "east_prep_cabinet_and_hutch_run"
+                    ],
+                    [
+                      "dining_pedestal_table",
+                      "kitchen_tile_floor"
+                    ],
+                    [
+                      "wrought_iron_dining_chairs",
+                      "dining_pedestal_table"
+                    ],
+                    [
+                      "dining_fruit_bowl",
+                      "dining_pedestal_table"
+                    ],
+                    [
+                      "dining_tableware_and_stockpot",
+                      "dining_pedestal_table"
+                    ],
+                    [
+                      "dining_fruit_bowl",
+                      "dining_tableware_and_stockpot"
+                    ],
+                    [
+                      "portable_air_cooler",
+                      "kitchen_tile_floor"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.065
+                }
+              },
+              {
+                "id": "CP_D3_visual_grounding_and_tabletop_contact_closure_vlm",
+                "title": "Visual support equilibrium across kitchen & dining zones: flush chair/stool legs, caster wheels, pedestal base, shopping totes, and tabletop vessels without hovering or sinking (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "40777060.mov",
+                  "frames": [
+                    67,
+                    1376,
+                    1838,
+                    1934,
+                    3459,
+                    3873
+                  ],
+                  "question": "Audit the candidate 3D renders on 0-4 strictly for physical contact closure, support equilibrium, and non-penetration (do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): do all cabinet toe-kicks, appliances, two_step_wooden_stool, wooden_bar_stool, rolling_laundry_sorter casters, portable_air_cooler, dining_pedestal_table base, all four wrought_iron_dining_chairs, floor_shopping_totes, and the tabletop vessels (dining_fruit_bowl, stainless stockpot, inverted yellow bowl) sit flush on their physical supporting surfaces with zero mid-air hovering, leg sinking into the tile floor, or mesh clipping into adjacent cabinetry/walls?",
+                  "pass_criteria": "Every floor-standing cabinet, appliance, table, chair, stool, wheeled cart/cooler, tote bag, and tabletop vessel rests flush on its supporting surface with zero hovering, floor sinking, or interpenetration.",
+                  "deduction_focus": "Audit ONLY physical contact seating, support equilibrium, and absence of floating or interpenetration (never deduct for the prescribed 90-deg coded-raster cam_frame_* orientation or the 16:9 1280x720 harness edge crop). Deduct for hovering stools/chairs/bowls, chair legs or casters buried inside the tile floor, floating overhead microwave or wall cabinets lacking wall/cabinet contact, or props clipping through cabinet doors or tabletops.",
+                  "anchors": {
+                    "4": "Flawless grounded contact & tabletop seating (1.00): Every cabinet base, appliance, step stool, bar stool, caster wheel, pedestal base, wrought-iron chair leg, tote bag, and dining-table vessel sits flush on its support with zero hovering and zero clipping.",
+                    "3": "Clean physical grounding with minor local contact imperfections (0.75): All major appliances, furniture, stools, chairs, and tabletop vessels rest stably on their supports, with at most 1-2 millimeter-scale gap or minor clutter contact simplifications.",
+                    "2": "Noticeable floating or clipping defects (0.50): Several tabletop vessels, chair legs, or stools visibly hover above their support or noticeably sink/clip into the floor, table, or adjacent cabinets.",
+                    "1": "Severe physical grounding failure (0.25): Widespread mid-air floating props, deep floor/table interpenetration, or unsupported mid-air structures.",
+                    "0": "Broken spatial grounding (0.00): Objects lack coherent floor, counter, or table support."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_dining_vessels_to_pedestal_table_load_contact",
+                "title": "Dining tabletop load path closure: dining_fruit_bowl and dining_tableware_and_stockpot maintain direct bearing contact (<=15mm) atop dining_pedestal_table",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "dining_fruit_bowl",
+                    "dining_tableware_and_stockpot"
+                  ],
+                  "entity_b": "dining_pedestal_table",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_recessed_sink_to_l_counter_mounting_contact",
+                "title": "Countertop sink mounting closure: recessed_sink_basin_and_faucet mounts flush into sink_and_l_counter_cabinets within <=15mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "recessed_sink_basin_and_faucet",
+                  "entity_b": "sink_and_l_counter_cabinets",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_overhead_microwave_to_upper_cabinet_mounting_contact",
+                "title": "Suspended appliance load path closure: overhead_microwave mounts directly to upper wall cabinetry of sink_and_l_counter_cabinets within <=20mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "overhead_microwave",
+                  "entity_b": "sink_and_l_counter_cabinets",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D4_hinged_room_door_to_wall_jamb_mounting_contact",
+                "title": "Doorway hinge mounting closure: southwest_hinged_room_door connects directly to southwest_office_doorway jamb on kitchen_walls_and_ceiling within <=25mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "southwest_hinged_room_door",
+                  "entity_b": "kitchen_walls_and_ceiling",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D4_mujoco_14body_passive_gravity_settling",
+                "title": "MuJoCo passive gravity equilibrium: >=14 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_gravity_settling",
+                "critical": true,
+                "params": {
+                  "min_movable_bodies": 14,
+                  "settle_seconds": 3.0
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.05
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_calibrated_camera_projection_and_multizone_framing",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_frame0066_east_prep_frustum_registration_code",
+                "title": "Calibrated East Prep & Hutch camera frame_0066 (frame_index=66, pts=18473) projects floor_shopping_totes cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_0066_east_prep_and_hutch",
+                  "must_frame_entities": [
+                    "floor_shopping_totes"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame0901_range_and_microwave_frustum_registration_code",
+                "title": "Calibrated West Cooking camera frame_0901 (frame_index=901, pts=252178) projects overhead_microwave and gas_range_oven cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_0901_range_and_microwave",
+                  "must_frame_entities": [
+                    "overhead_microwave",
+                    "gas_range_oven"
+                  ],
+                  "ndc_margin": 0.01,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame1399_fridge_stool_door_frustum_registration_code",
+                "title": "Calibrated West Refrigeration camera frame_1399 (frame_index=1399, pts=391562) projects french_door_refrigerator and southwest_hinged_room_door cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_1399_refrigerator_stool_and_door",
+                  "must_frame_entities": [
+                    "french_door_refrigerator",
+                    "southwest_hinged_room_door"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame1933_window_dining_frustum_registration_code",
+                "title": "Calibrated South Window Dining camera frame_1933 (frame_index=1933, pts=541022) projects wooden_pantry_bookcase, dining_pedestal_table, wrought_iron_dining_chairs, dining_fruit_bowl, dining_tableware_and_stockpot, and portable_air_cooler within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_1933_window_dining_and_bookcase",
+                  "must_frame_entities": [
+                    "wooden_pantry_bookcase",
+                    "dining_pedestal_table",
+                    "wrought_iron_dining_chairs",
+                    "dining_fruit_bowl",
+                    "dining_tableware_and_stockpot",
+                    "portable_air_cooler"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame3620_southwest_pantry_doorway_frustum_registration_code",
+                "title": "Calibrated Southwest Office Doorway camera frame_3620 (frame_index=3620, pts=1013191) projects southwest_fridge_pantry cleanly alongside the open office doorway sightline",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_3620_southwest_pantry_and_office_doorway",
+                  "must_frame_entities": [
+                    "southwest_fridge_pantry"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_frame3872_north_doorway_sink_dishwasher_frustum_code",
+                "title": "Calibrated North Hallway Doorway & L-Turn Sink camera frame_3872 (frame_index=3872, pts=1083722) projects stainless_dishwasher and recessed_sink_basin_and_faucet cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_frame_3872_north_doorway_sink_and_dishwasher",
+                  "must_frame_entities": [
+                    "stainless_dishwasher",
+                    "recessed_sink_basin_and_faucet"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_multiview_projection_and_doorway_sightlines_vlm",
+                "title": "Calibrated 6-camera frustum registration, foreground-to-background occlusion order, and open north/southwest doorway sightlines against 40777060.mov without per-frame pose tampering (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "ref_video": "40777060.mov",
+                  "frames": [
+                    67,
+                    902,
+                    1400,
+                    1934,
+                    3621,
+                    3873
+                  ],
+                  "question": "Compare the 6 candidate calibrated-camera renders (cam_frame_0066, cam_frame_0901, cam_frame_1399, cam_frame_1933, cam_frame_3620, cam_frame_3872) against the corresponding walkthrough frames [67, 902, 1400, 1934, 3621, 3873] from 40777060.mov on 0-4 strictly for 3D camera projection alignment, perspective framing, and depth occlusion ordering (IMPORTANT: per CAMERA_FORMAT.md, cam_frame_* cameras are defined on the raw unrotated 1920x1440 coded raster where sky_direction is Left, whereas the reference video mosaic is auto-rotated 90 deg clockwise to upright portrait, and the 16:9 1280x720 multi-view inspection harness symmetrically crops 12.5% off the coded top/bottom borders relative to 4:3 1920x1440 video frames; mentally rotate cam_frame_* 90 deg clockwise when comparing, and NEVER deduct points for either that raw-sensor 90-deg orientation or the 16:9 1280x720 harness edge crop): (1) does cam_frame_0066 align the east cream prep run, 4-tier open hutch, and foreground floor_shopping_totes? (2) do cam_frame_0901 and cam_frame_1399 align the gas range/overhead microwave and the French-door refrigerator/two-step stool/swung-open white door? (3) does cam_frame_1933 align the window dining table, 4 wrought-iron chairs, tabletop bowls/stockpot, air cooler, and pantry bookcase? (4) do cam_frame_3620 and cam_frame_3872 preserve unobstructed sightlines through BOTH open doorways (southwest_office_doorway and north_hallway_doorway alongside stainless_dishwasher and corner sink)?",
+                  "pass_criteria": "Exact 3D projection alignment, field-of-view framing, foreground-to-background occlusion ordering, and open sightlines into both doorways across all 6 calibrated evaluation cameras.",
+                  "deduction_focus": "Audit ONLY calibrated 3D perspective registration, focal framing, depth occlusion order, and open doorway sightlines across the 6 calibrated cameras (never deduct for either the prescribed raw coded-raster 90-deg orientation or the 16:9 1280x720 harness edge crop relative to 4:3 video frames). Deduct for wrong viewing directions, broken OpenCV-to-Blender forward/depth flips, large translation/FOV drift, occluded doorway thresholds, or missing calibrated camera renders.",
+                  "anchors": {
+                    "4": "Exact 6-camera calibrated registration (1.00): All 6 calibrated views match the walkthrough camera perspectives, focal framing, foreground-to-background occlusion layering, and both open doorway sightlines accurately.",
+                    "3": "Accurate calibrated framing with minor decimeter-scale offset (0.75): All 6 calibrated cameras point at the exact intended zones with matching occlusion order and open doorway sightlines, showing only slight boundary framing shift.",
+                    "2": "Noticeable camera misregistration or FOV mismatch (0.50): Viewing zones are recognizable, but focal length, translation, or depth occlusion layering diverges noticeably in 2 or more calibrated views.",
+                    "1": "Severe camera pose or axis-conversion error (0.25): Calibrated cameras point at wrong walls, invert OpenCV-to-Blender forward axes, or miss target zones.",
+                    "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed kitchen and dining room."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_mujoco_unit_separated_hinge_and_drawer_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_mujoco_rotational_doors_hinge_sweep",
+                "title": "MuJoCo rotational door kinematics (rad): >=7 total articulated joints present and all 4 hinged doors (dishwasher_door_hinge_motor, microwave_door_hinge_motor, under_sink_door_hinge_motor, office_room_door_hinge_motor) sweep >=0.35 rad individually within 600 steps without collision or NaNs",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 7,
+                  "actuator_names": [
+                    "dishwasher_door_hinge_motor",
+                    "microwave_door_hinge_motor",
+                    "under_sink_door_hinge_motor",
+                    "office_room_door_hinge_motor"
+                  ],
+                  "min_travel_rad_or_m": 0.35
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D6_mujoco_linear_drawers_slide_sweep",
+                "title": "MuJoCo linear drawer kinematics (m): >=7 total articulated joints present and all 3 pull-out drawers (fridge_upper_freezer_slide_motor, east_prep_top_drawer_slide_motor, range_side_top_drawer_slide_motor) slide >=0.14 m individually within 600 steps without colliding with stools, totes, or adjacent cabinets",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 7,
+                  "actuator_names": [
+                    "fridge_upper_freezer_slide_motor",
+                    "east_prep_top_drawer_slide_motor",
+                    "range_side_top_drawer_slide_motor"
+                  ],
+                  "min_travel_rad_or_m": 0.14
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_22_kitchen_and_dining_entities_present_and_decoupled": {
+          "title": "全场景多分区 22 个标准实体（瓷砖地坪、单面背面剔除外墙顶棚、东侧备餐博古架、西侧L形橱柜、下沉水槽龙头、洗碗机、燃气灶、悬挂微波炉、法式冰箱、西南高柜、敞开六格门、双木凳、购物袋、脏衣推车、食品书架、冷风机、雕花镜柜、独柱餐桌、四把铁艺餐椅、青花果盘、汤锅与桌面器皿）齐全且独立水密解耦"
+        },
+        "CP_D1_overhead_microwave_elevation_and_cooktop_clearance": {
+          "title": "灶上烹饪净空拓扑探针：悬挂式微波炉 overhead_microwave 与燃气灶 gas_range_oven 后背显控板之间保持 >=0.20m 真实空气净空（严禁融合成一体实心立柱）"
+        },
+        "CP_D1_dining_fruit_bowl_tabletop_elevation_above_floor": {
+          "title": "独柱餐桌真实台面高度探针：桌面青花果盘 dining_fruit_bowl 距瓷砖地坪 kitchen_tile_floor 保持 >=0.65m 垂直净高"
+        },
+        "CP_D1_open_cavities_doorways_and_backface_shell_vlm": {
+          "title": "多分区三维结构拓扑、背面剔除围护壳体与真实敞口中空腔体：外部四象限斜俯瞰无遮挡通视、南北双敞开门洞与东侧传菜垭口、下沉转角水槽盆腔、四层博古架与六层书架敞口层格及桌椅腿部镂空净空（0-4 五档锚定）",
+          "criteria": "外部 quad_NE/NW/SE/SW 斜俯瞰相机透过背面剔除外墙顶棚清晰通视厨房与餐区全貌，两处木框门洞与客厅传菜垭口真实贯通无封板，转角水槽真实下沉，博古架与食品书架层格敞口，餐桌椅与双木凳保留真实底部镂空净空。"
+        },
+        "CP_D2_multizone_prop_identities_and_pbr_materials_vlm": {
+          "title": "跨分区物体身份特征、色彩标识与 Principled BSDF / PBR 物理材质还原度（对照 40777060.mov 漫游视频关键帧 · 0-4 五档锚定）",
+          "criteria": "准确还原奶油色雕花橱柜与深褐顶线、米色瓷砖、防溅砖墙、拉丝不锈钢洗碗机/微波炉/带荧光绿圆贴纸的法式冰箱、五眼铸铁炉架燃气灶、双层碎花踏脚凳、原木吧台凳与粉包、三袋镀铬脏衣车、六层食品书架、白灰冷风机、雕花镜柜、花边大理石餐桌、四把红垫铁艺椅及青花果盘/不锈钢汤锅/亮黄倒扣碗（零捏造道具、零二维视频投影卡片）。"
+        },
+        "CP_D2_interior_skylight_luminaire_and_window_relighting_vlm": {
+          "title": "厨房矩形天窗采光井、嵌入式顶棚筒灯、餐区磨砂玻璃吊灯与双窗日光三维室内重打光物理真实性（严禁无光照自发光作弊 · 0-4 五档锚定）",
+          "criteria": "采用匹配天窗井、筒灯、餐区吊灯及水槽窗/南向大窗的真实三维光源照明，不锈钢与釉面陶瓷高光自然，柜底、桌椅与器皿落地接触阴影柔和协调，零无光照 Emission 材质作弊。"
+        },
+        "CP_D3_built_in_cabinets_and_major_appliances_floor_contact": {
+          "title": "固定橱柜与大型家电接地闭合探针：东侧备餐博古柜、西侧L形橱柜、不锈钢洗碗机、五眼燃气灶、法式冰箱与西南高储物柜全部贴合瓷砖地坪（最大间隙 <=20mm）"
+        },
+        "CP_D3_dining_and_movable_furniture_floor_contact": {
+          "title": "临窗餐桌椅与可动家具杂物接地闭合探针：独柱餐桌、四把铁艺餐椅、吧台凳、双层踏脚凳、脏衣推车、食品书架、便携冷风机、雕花镜柜与地面购物袋全部贴合瓷砖地坪（最大间隙 <=20mm）"
+        },
+        "CP_D3_multizone_12pair_bvh_non_penetration": {
+          "title": "全场景跨分区 12 组紧密接触对（双木凳/地坪、踏脚凳/冰箱、脏衣车/书架、购物袋/东柜、餐桌/地坪、餐椅/餐桌、果盘与汤锅器皿/餐桌及彼此之间、冷风机/地坪）零体积穿模（2.5mm 法向内缩 BVH）"
+        },
+        "CP_D3_visual_grounding_and_tabletop_contact_closure_vlm": {
+          "title": "厨房与餐区视觉承托平衡审计：橱柜踢脚线、家电、双木凳、万向轮推车、铁艺餐椅四足、购物袋及餐桌果盘汤锅严密贴合支撑面零悬空零陷地（0-4 五档锚定）",
+          "criteria": "所有落地柜体、家电、双凳、带轮脏衣车与冷风机、独柱餐桌底座、四把铁艺餐椅细腿及桌面果盘/汤锅/倒扣黄碗均严密贴合真实物理支撑面，零半空悬浮、零椅腿陷地或穿墙穿柜。"
+        },
+        "CP_D4_dining_vessels_to_pedestal_table_load_contact": {
+          "title": "临窗餐桌台面承重传力链闭合探针：青花果盘 dining_fruit_bowl 与汤锅器皿组 dining_tableware_and_stockpot 直接承托于独柱餐桌台面之上（间隙 <=15mm）"
+        },
+        "CP_D4_recessed_sink_to_l_counter_mounting_contact": {
+          "title": "转角水槽嵌入安装闭合探针：下沉水槽与鹅颈龙头 recessed_sink_basin_and_faucet 严密嵌合于 L 形橱柜台面镂空口（间隙 <=15mm）"
+        },
+        "CP_D4_overhead_microwave_to_upper_cabinet_mounting_contact": {
+          "title": "悬挂式家电承重安装闭合探针：悬挂微波炉 overhead_microwave 直接贴合挂载于西侧上方吊柜结构（间隙 <=20mm）"
+        },
+        "CP_D4_hinged_room_door_to_wall_jamb_mounting_contact": {
+          "title": "西南书房门扇门框铰接闭合探针：敞开白色六格门扇 southwest_hinged_room_door 直接连接西南门框墙体结构（间隙 <=25mm）"
+        },
+        "CP_D4_mujoco_14body_passive_gravity_settling": {
+          "title": "MuJoCo 被动重力稳态平衡探针：submission/simulation/scene.xml 中 >=14 个非焊死可动自由度刚体在 0.0mm 初始穿插与 3.0s 重力仿真下最大沉降漂移 <5.0mm"
+        },
+        "CP_D5_frame0066_east_prep_frustum_registration_code": {
+          "title": "东侧备餐区标定相机 frame_0066（frame_index=66, pts=18473）视锥投影校验：地面购物袋组 floor_shopping_totes 完整落入有效 NDC 视锥边界"
+        },
+        "CP_D5_frame0901_range_and_microwave_frustum_registration_code": {
+          "title": "西侧烹饪区标定相机 frame_0901（frame_index=901, pts=252178）视锥投影校验：悬挂微波炉与五眼燃气灶完整落入有效 NDC 视锥边界"
+        },
+        "CP_D5_frame1399_fridge_stool_door_frustum_registration_code": {
+          "title": "西侧冷藏区标定相机 frame_1399（frame_index=1399, pts=391562）视锥投影校验：法式对开门冰箱与敞开白色六格门扇完整落入有效 NDC 视锥边界"
+        },
+        "CP_D5_frame1933_window_dining_frustum_registration_code": {
+          "title": "南侧临窗餐区标定相机 frame_1933（frame_index=1933, pts=541022）视锥投影校验：木质食品书架、独柱餐桌、四把铁艺餐椅、果盘、汤锅器皿与便携冷风机全部落入有效 NDC 视锥边界"
+        },
+        "CP_D5_frame3620_southwest_pantry_doorway_frustum_registration_code": {
+          "title": "西南书房敞开门洞标定相机 frame_3620（frame_index=3620, pts=1013191）视锥投影校验：西南四门高储物柜完整落入有效 NDC 视锥边界并保持书房门洞通视"
+        },
+        "CP_D5_frame3872_north_doorway_sink_dishwasher_frustum_code": {
+          "title": "北侧走廊门洞与洗碗机水槽标定相机 frame_3872（frame_index=3872, pts=1083722）视锥投影校验：不锈钢洗碗机与转角下沉水槽龙头完整落入有效 NDC 视锥边界"
+        },
+        "CP_D5_multiview_projection_and_doorway_sightlines_vlm": {
+          "title": "6 台标定相机三维透视配准、前后景深度遮挡层级与南北双敞开门洞视线对齐审计（兼容 CAMERA_FORMAT.md 原始编码栅格朝向 · 0-4 五档锚定）",
+          "criteria": "全部 6 台标定评价相机在原始编码像素域下的三维透视构图、视场角、前后景物体遮挡顺序以及北侧走廊门洞与西南书房门洞的通透视线均与 40777060.mov 对应标定帧严密吻合。"
+        },
+        "CP_D6_mujoco_rotational_doors_hinge_sweep": {
+          "title": "MuJoCo 旋转铰链门扇分尺度运动学探针（单位 rad）：全场景包含 >=7 个铰接关节，且单独驱动洗碗机下翻门、微波炉门、水槽下柜门与西南白色六格室内门 4 组执行器均在 600 步内无碰撞扫掠 >=0.35 rad"
+        },
+        "CP_D6_mujoco_linear_drawers_slide_sweep": {
+          "title": "MuJoCo 直线滑轨抽屉分尺度运动学探针（单位 m）：全场景包含 >=7 个铰接关节，且单独驱动冰箱上层冷冻抽屉、东侧备餐顶排抽屉与灶旁顶层抽屉 3 组执行器均在 600 步内避开木凳与购物袋无碰撞水平拉出 >=0.14 m"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
     "4d_028_rec_vid": {
       "task_id": "4d_028_rec_vid",
       "title_en": "Industrial-Hall Seven-Dancer Ensemble Overhead Lift, Inverted Descent, Floor Dispersal, and Six-Supporter Horizontal Arm-Bridge Reconstruction",
@@ -2322,6 +3204,1486 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm": {
           "title": "七人现代舞与杂技生物力学自然度：蹬腿托举发力、180° 倒置脊柱关节屈伸、地面翻滚与双次水平前扑缓冲（0–4 五档锚定）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
+    "4d_033_rec_vid": {
+      "task_id": "4d_033_rec_vid",
+      "title_en": "Oversized Toy-Course Trials Bike Run: Gloved Crossbar Setup, Four-Pencil Balance Traverse, Crossbar Hippie-Jump Vault, Collapsing Playing-Card House, Red-Ball Frontflip, and Dual-Angle Kicker Backflip Replay",
+      "title_zh": "超大玩具障碍赛场攀爬自行车十分镜重建：手套按压绿铅笔横杆、四色铅笔独木桥点跳、人车分离跃横杆、压塌扑克牌屋、红球点撑前空翻与双角度后空翻回放（43.88秒 · 1315帧）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "reconstruction",
+      "category_zh": "重建",
+      "category_en": "Reconstruction",
+      "subtype_zh": "动态视频四维重建",
+      "subtype_en": "Dynamic Video 4D Reconstruction",
+      "granularity_label_zh": "精细无贴图素模 · 物体级单色",
+      "granularity_label_en": "Detailed Untextured Proxy · Object-Level Solid Color",
+      "specs": {
+        "resolution": "1920 × 1080",
+        "fps": "29.97 fps",
+        "frames": 1315,
+        "duration": "43.88 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "单一自洽三维 U 形往返超大玩具赛场与 25 实体精细素模解耦：无座管关节化攀爬车（车架/可转向车把前叉/曲柄脚踏与前后独立滚轮）+ 独立解耦手套双手、关节骑手与小型红橡皮泥卡座 + 5 根巨型削尖彩铅、字母与平台积木组、可坍塌扑克牌屋、红蓝大球、双曲黄色起跳坡、红三棱柱、双层终点绿台与三阶魔方地标全部锁定在同一双色背景墙与连续细分有厚度舞台地面板",
+        "分镜 5 人车动态解耦与重耦合（Hippie Jump 跃横杆）：骑手在 ~Frame 705 松把蹬离脚踏从绿铅笔横杆正上方收腿腾跃（左手轻点笔杆顶面稳姿），同时无人攀爬车直立从横杆下方净空穿过，随后骑手精准落回滚动脚踏并重新闭合握把",
+        "分镜 7 受载触发扑克牌屋动态坍塌与持久化状态：扑克牌屋在起跳前保持直立（Frames 1–912），双轮落上顶层水平方块 A 牌面后触发下方四张斜撑扑克牌顺向屈曲折叠平铺于舞台地面，并在后续全程持久保持坍塌终态",
+        "双重 360° 空中翻转与十大机位双锚点精准剪辑：包含分镜 8 红球点撑反冲 360° 前空翻、分镜 6->7（@882）最高蓝台顶面无缝顺接切镜，以及分镜 9 垂直俯拍 -> 分镜 10（@1160）斜向广角同事件多角度 360° 后空翻回放并无缝衔接终点高绿台点跳定格"
+      ],
+      "highlights_en": [
+        "Unified 3D U-Loop Oversized Toy Arena & 25-Entity Detailed Proxy Decoupling: Seatless articulated trials bicycle (frame/steerable fork-handlebars/cranks-pedals + independent front & rear wheels), decoupled rider body, gloved hands & yellow_block_putty_cradle, 5 sharpened giant pencils, letter/deck blocks, collapsible playing-card house, red & blue spheres, yellow double-curved kicker, red prism, two-tier finish blocks, and 3x3 cube landmark sharing one continuous subdivided stage floor slab and color-banded rear wall",
+        "Dynamic Rider-Vehicle Decoupling & Remount (Shot 5 Hippie-Jump Vault): Rider releases handlebars and pushes off pedals (~Frame 705) to tuck over green_pencil_crossbar with a brief left-glove stabilizer tap while the unmanned bike rolls upright underneath, re-coupling feet-to-pedals and gloves-to-grips on landing (~Frame 730)",
+        "Load-Triggered Playing-Card House Structural Collapse & Persistent State: Two-bay card house stands rigidly upright through Frame 912, bears initial wheel touchdown on the top Ace of Diamonds card (~Frame 927), buckles forward flat onto stage_floor under the rolling bike, and persists collapsed thereafter",
+        "Dual 360-Deg Inverted Aerial Rotations & 10-Shot Multi-Scale Cinematography: Contact-driven 360-deg frontflip rebound off red_exercise_ball (Shot 8), exact Frame-882 match-on-action support conservation atop high_blue_block, and nadir top-down (Shot 9) + Frame-1160 oblique wide editorial replay (Shot 10) of the 360-deg kicker backflip over red_prism_block flowing into the final high-green-block balance"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/reference.mp4",
+          "label_en": "inputs/reference.mp4",
+          "path": "media/4d_033_rec_vid/reference.mp4",
+          "kind": "video",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png",
+          "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png",
+          "path": "media/4d_033_rec_vid/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Task: Four-Dimensional Multi-Camera Video Reconstruction — Oversized Toy-Course Trials Bike Run, Narrow Pencil-Beam Hops, Crossbar Hippie-Jump Vault, Collapsing Playing-Card House, Red-Ball Frontflip & Dual-Angle Kicker Backflip Replay\n\nReconstruct the complete **43.88-second** (`1315 frames` at `30000/1001 ≈ 29.97 fps`, `1920 × 1080`) multi-camera oversized toy-arena trials bicycle performance from `inputs/reference.mp4` as **one coherent, metric-consistent 3D stage and causally coupled 4D animation** in **Blender 4.5 LTS**. Model the rider, articulated seatless trials bicycle, interactive oversized toy obstacles, and studio arena strictly following the **Detailed Untextured Proxy · Object-Level Solid Color** style defined by `inputs/granularity_reference.png` (zero photorealistic UV textures, brand logos, printed text maps, or video-frame projection), and render `submission/output.mp4` directly from `submission/scene.blend` across all 10 synchronized camera cuts (`Frames 1..1315`).\n\n---\n\n## 1. Fixed World-Space Stage Compass, Out-and-Back U-Loop Layout & Proxy Granularity\n\n1. **Fixed Four-Way World-Space Stage Compass (Anchored to the Continuous Backdrop Wall)**:\n   - **`Stage-Rear` (`North`)**: Toward the continuous set-back arena backdrop wall (`stage_backdrop_wall`), characterized by its broad matte steel-blue lower wall band (with horizontal trim rail) and warm ochre-yellow upper band.\n   - **`Stage-Front` (`South`)**: Away from `stage_backdrop_wall` toward the open down-stage floor and primary frontal/side-tracking camera hemisphere.\n   - **`Stage-Left` (`West`)** and **`Stage-Right / Course-Finish` (`East`)**: Screen-left and screen-right when facing `Stage-Rear` (`North`). All horizontal/oblique stage cameras (`Shots 1, 3, 4, 5, 6, 10`) view from the `Stage-Front` (`South`) hemisphere looking `North`ward—and the spotlit overhead cameras (`Shots 7, 9`) align `West` on screen-left and `East` on screen-right—so the course forms **one continuous 3D out-and-back U-loop** on `stage_floor`:\n     * **Pre-Run Setup (`Shots 1–3`, `Frames 1–190`)**: On foot at the `West`-end `green_pencil_crossbar` gate.\n     * **Outbound Narrow-Beam Leg (`Shot 4`, `Frames 191–683`)**: Riding generally **`Stage-Right (East)` -> `Stage-Left (West)`** across the four giant colored pencil beams and letter/platform blocks.\n     * **West-End Turnaround Gate (`Shot 5`, `Frames 684–770`)**: Riding **`Stage-Rear (North)` -> `Stage-Front (South)`** through the `green_pencil_crossbar` gate (note the purple pencil ramp and green platform from Shot 4 remaining visible behind the yellow `'a'` block on screen-right, locking both legs into one unified 3D set).\n     * **Return Stunt & Finish Leg (`Shots 6–10`, `Frames 771–1315`)**: Turning **`Stage-Left (West)` -> `Stage-Right / Course-Finish (East)`** up the three-tier block staircase onto `high_blue_block`, jumping onto and collapsing `playing_card_house` (with `red_prism_block` and `blue_exercise_ball` visible ahead in the background), looping along the rear-wall lane for the `red_exercise_ball` frontflip rebound (`Shot 8`), and launching `West -> East` off `yellow_kicker_ramp` in a `360°` backflip over `red_prism_block` (`Shot 9` overhead + `Shot 10` oblique replay) onto `finish_low_green_step` and `finish_high_green_block` beside `rubik_cube_landmark`.\n   - **`Vertical Up`**: Perpendicular to the flat, continuous `stage_floor`. Express and solve all obstacle heights, beam widths, air gaps, and wheel clearances proportionally against the trials wheel diameter, bike wheelbase, and rider stature observed in `inputs/reference.mp4`—never rescale or slide obstacles between cuts to fake a camera composition.\n\n2. **Detailed Untextured Proxy · Object-Level Solid Color Granularity (`inputs/granularity_reference.png`)**:\n   - Match the clean, sculpted/procedural **detailed untextured 3D proxy geometry and uniform object-level matte solid colors** shown in `inputs/granularity_reference.png`:\n     * **Rider (`rider_body` + `rider_gloves`)**: Articulated human proxy with a recognizable rounded helmeted head silhouette, sculpted torso, upper/lower arms, thighs, shins, and shoes (`rider_body`, uniform matte red/dark semantic object solids without logos or printed graphics), paired with decoupled left and right articulated gloved hands (`rider_gloves`, uniform matte blue solid) capable of pressing putty mounts, gripping handlebars, and releasing for mid-air vaults.\n     * **Articulated Seatless Trials Bicycle (`bike_frame_and_fork`, `bike_front_wheel`, `bike_rear_wheel`)**: Detailed untextured seatless trials geometry decoupled into three disjoint functional sub-assemblies: (a) `bike_frame_and_fork` (tubular royal-blue main frame, steerable front fork, stem, handlebars/grips, and rotatable crankset with left/right pedals), (b) `bike_front_wheel` (independently spinning front tire, rim, hub, brake rotor, and spokes/disc silhouette in uniform matte dark-charcoal/gray solid), and (c) `bike_rear_wheel` (independently spinning rear wheel assembly).\n     * **Oversized Toy Obstacles & Stage Enclosure**: Model every interactive obstacle and landmark with sharp, recognizable 3D silhouettes (hexagonal/cylindrical sharpened giant pencils with conical tips, crisp rectangular blocks with clean 3D relief letter/pip geometry where identifying silhouettes require it, the independently decoupled compact red putty cradle `yellow_block_putty_cradle` atop the yellow `'a'` block of `crossbar_letter_blocks`, multi-card pitched `playing_card_house`, smooth `red_exercise_ball` and `blue_exercise_ball` spheres, double-curved `yellow_kicker_ramp`, `red_prism_block` triangular wedge, two-tier green finish blocks, and the 3×3 `rubik_cube_landmark`). Reconstruct `stage_floor` as **one continuous subdivided finite-thickness flat floor slab** (never a 2-triangle zero-thickness quad) extending smoothly through and beyond all spotlight pools (darkness in overhead views is studio spotlight falloff, never missing floor geometry), backed by `stage_backdrop_wall`.\n\n---\n\n## 2. Synchronized 10-Shot Cut Timeline & Causal Stunt Mechanics (`1315 Frames` @ `30000/1001 ≈ 29.97 fps`)\n\nAnimate one continuous, physically causal 3D world (`Frames 1..1315`, with the single explicit multi-angle action replay at `Frame 1160` documented below):\n\n1. **Phase 1 — Gloved Crossbar Setup (`Frames 1 – 190`, `0.000 – 6.306 s`)**:\n   - **`shot_01_front_pencil_setup` (`Frames 1 – 89`)**: Medium frontal close-up of the rider behind `green_pencil_crossbar`; both `rider_gloves` hold and release the green pencil shaft (`Frames 1–40`) before the rider steps rightward toward the yellow `'a'` block end (`Frames 65–89`).\n   - **`shot_02_macro_glove_putty_press` (`Frames 90 – 132`)**: Hard cut at `Frame 90` to a tight macro insert of `rider_gloves` pressing and molding the compact red putty cradle (`yellow_block_putty_cradle`, seated atop the yellow `'a'` block of `crossbar_letter_blocks`) firmly against `green_pencil_crossbar` with closed contact (zero hover gap, zero mesh penetration).\n   - **`shot_03_side_crossbar_seating` (`Frames 133 – 190`)**: Hard cut at `Frame 133` to a medium side profile facing `Stage-Rear` (`stage_backdrop_wall` lower blue band); standing planted on `stage_floor`, the rider extends both arms rightward to seat `green_pencil_crossbar` securely into `yellow_block_putty_cradle` atop the yellow `'a'` block (`crossbar_letter_blocks`). Once seated at `Frame 190`, both `green_pencil_crossbar` and `yellow_block_putty_cradle` remain locked in their mounted world positions for the remainder of the timeline.\n\n2. **Phase 2 — Outbound Four-Pencil & Letter-Block Traverse (`Frames 191 – 683`, `6.340 – 22.756 s`)**:\n   - **`shot_04_side_tracking_pencil_course` (`Frames 191 – 683`)**: Hard cut at `Frame 191` to a sustained lateral dolly shot from `Stage-Front` (`South`) tracking `Stage-Right (East) -> Stage-Left (West)` (`>= 4.5 m` smooth camera translation) parallel to `stage_backdrop_wall`.\n   - **Action & Support Transfers**:\n     * Approaching on `stage_floor` (`Frames 191–204`), the rider hops both wheels up onto **`blue_pencil_beam`** (spanning between the start red die block and small blue block of `pencil_route_support_blocks`) and balances leftward along its narrow top ridge (`Frames 205–298`).\n     * At `Frames 295–315`, the rider lifts the front wheel and hops cleanly up onto the large rectangular green deck platform (`pencil_route_support_blocks`, `Frames 310–365`), turns `North-West` onto the ascending **`red_pencil_beam`**, and climbs `red_pencil_beam` up to the yellow cube on its blue plinth near `stage_backdrop_wall` (`Frames 365–475`).\n     * Atop the upper end of `red_pencil_beam` / yellow cube (`Frames 475–512`), the rider executes an **elevated `180°` trials hop-pivot** to face `Stage-Front-Left` (`South-West`) and hops laterally across the air gap onto **`yellow_pencil_beam`** (spanning between the green `'n'` block and light-blue `'D/r'` block, `Frames 515–590`).\n     * At `Frames 590–678`, the rider transfers onto the top of **`purple_pencil_ramp`** (sloping from the `'D/r'` block down to `stage_floor`) and rolls smoothly down onto `stage_floor`.\n\n3. **Phase 3 — Crossbar Hippie-Jump Decoupling Vault (`Frames 684 – 770`, `22.789 – 25.659 s`)**:\n   - **`shot_05_frontal_crossbar_hippie_jump` (`Frames 684 – 770`)**: Hard cut at `Frame 684` to a frontal medium-wide camera looking `North`ward at `green_pencil_crossbar` spanning `crossbar_letter_blocks` (red `'A'` block with giant yellow paperclip on screen-left, yellow `'a'` block on screen-right).\n   - **Rider-Bike Decoupling & Re-Coupling**: Rolling straight toward camera (`Frames 684–704`), the rider **releases both handlebars and pushes upward off both pedals (`~Frame 705`)** into a **hippie-jump vault**:\n     * Over `Frames 706–727`, **`rider_body` and `rider_gloves` tuck and soar cleanly *over* `green_pencil_crossbar`** (with the left glove briefly tapping the top surface of `green_pencil_crossbar` around `Frames 716–720` for balance without dislodging the pencil from its putty mounts), while **the unmanned trials bike (`bike_frame_and_fork`, `bike_front_wheel`, `bike_rear_wheel`) rolls upright *underneath* `green_pencil_crossbar`** with positive handlebar-to-pencil clearance!\n     * Around `Frames 728–735`, the rider drops cleanly back down onto the moving pedals and re-couples `rider_gloves` onto the handlebar grips, riding forward through `Frame 770`.\n\n4. **Phase 4 — Three-Tier Block Ascent, Anchor Cut `@882` & Collapsing Playing-Card House (`Frames 771 – 996`, `25.692 – 33.200 s`)**:\n   - **`shot_06_side_stepped_block_climb` (`Frames 771 – 881`)**: Hard cut at `Frame 771` to a side-wide view from `Stage-Front` (`South`). Sweeping past the foreground flat `6 of Clubs` card, the rider turns `West -> East` and hops progressively up **`lower_climb_steps`** (Tier 1 red-and-blue block `~Frames 788–820` -> Tier 2 medium green block `~Frames 825–855`) onto the tallest Tier 3 **`high_blue_block`** (`~Frames 860–881`), while `playing_card_house` stands fully upright across the gap to the `East`.\n   - **Anchor Cut #1 (`Frame 881 -> Frame 882`, `00:29.396`) into `shot_07_overhead_card_house_collapse` (`Frames 882 – 996`)**:\n     * Match-on-action cut to an elevated high-oblique spotlit overhead camera: at `Frame 882`, the rider and both wheels **must still be poised on top of `high_blue_block`** (never use the cut to advance the bike across the gap).\n     * After small balance hops toward the eastern lip of `high_blue_block` (`Frames 882–913`), the rider launches across the unsupported air gap (`Frames 914–924`) and lands both tires atop the horizontal `Ace of Diamonds` top card of **`playing_card_house`** (`~Frames 925–932`).\n     * **Causal Structural Collapse & Persistent State**: Under the landing load and forward wheel roll (`Frames 932–968`), the four pitched A-frame support cards of `playing_card_house` **buckle and fold forward (`East`ward) flat onto `stage_floor`**, carrying the `Ace of Diamonds` top card down as an overlapping flat card ramp along which the bike rolls smoothly onto `stage_floor` (`Frames 968–996`). Once collapsed, `playing_card_house` remains flat on `stage_floor` for the rest of the timeline.\n\n5. **Phase 5 — Rear-Wall Red-Ball Frontflip, Dual-Angle Kicker Backflip Replay `@1160` & Green-Block Finish (`Frames 997 – 1315`, `33.233 – 43.877 s`)**:\n   - **`shot_08_high_oblique_red_ball_frontflip` (`Frames 997 – 1093`)**: Hard cut at `Frame 997` to a high-oblique camera along `stage_backdrop_wall` framing `red_exercise_ball` and `blue_exercise_ball`. Charging into `red_exercise_ball` (`Frames 1016–1026`), the rider plants the front wheel and upper shoulder/torso against `red_exercise_ball` and rebounds into an **inverted `360°` frontflip** (`Frames 1027–1048`, wheels inverted overhead around `Frame 1034`), landing both tires back on `stage_floor` (`~Frame 1050`) and pedaling out while `blue_exercise_ball` stays completely untouched and stationary.\n   - **`shot_09_topdown_kicker_backflip` (`Frames 1094 – 1159`)**: Hard cut at `Frame 1094` to a spotlit nadir top-down camera directly above `yellow_kicker_ramp` and `red_prism_block`. Entering from `West` (screen-left), the rider compresses up `yellow_kicker_ramp` (`Frames 1104–1113`), launches into a **full `360°` airborne backflip** completely clearing `red_prism_block` without touching its ridge (`Frames 1114–1135`), and lands on `stage_floor` to the `East` (`~Frame 1136–1159`).\n   - **Anchor Cut #2 (`Frame 1159 -> Frame 1160`, `00:38.672`) into `shot_10_oblique_replay_and_green_finish` (`Frames 1160 – 1315`)**:\n     * Hard cut at `Frame 1160` to a low-oblique wide camera from `Stage-Front` (`South`) looking `North-East` across `yellow_kicker_ramp` and `red_prism_block` toward `stage_backdrop_wall`, `rubik_cube_landmark`, `finish_low_green_step`, and `finish_high_green_block`.\n     * **Editorial Multi-Angle Replay + Seamless Finish**: Exactly matching `inputs/reference.mp4`, `Frames 1160–1215` present **alternate-angle replay coverage of the same `yellow_kicker_ramp` -> `red_prism_block` `360°` backflip** (rider re-approaching `yellow_kicker_ramp` at `Frames 1160–1175`, launching off `yellow_kicker_ramp` at `Frames 1176–1183`, rotating inverted high above `red_prism_block` around `Frames 1190–1202` with full clearance over both the red prism and the background diagonal yellow pencil, and landing on `stage_floor` around `Frame 1212`).\n     * From that landing (`Frames 1213–1315`), the camera tracks/pans smoothly **`North-East`ward closer toward `finish_high_green_block` and `rubik_cube_landmark` (`>= 1.4 m` travel)** as the rider rolls onto **`finish_low_green_step`** (`Frames 1248–1268`), hops up onto **`finish_high_green_block`** (`Frames 1275–1285`), and executes controlled hopping clockwise pivots (`Frames 1286–1315`) to hold a poised **front-wheel-supported trackstand balance** atop `finish_high_green_block` beside `rubik_cube_landmark` through `Frame 1315`.\n\n---\n\n## 3. Physical, Kinematic & Deliverable Requirements\n\n- **True Rolling Wheel Spin & Coupled Articulation**: Rotate `bike_front_wheel` and `bike_rear_wheel` proportionally to local arc-length travel ($\\omega = v / r$) with zero lateral tire skating, brake-lock them cleanly during planted block hops/pivots, steer `bike_frame_and_fork` consistently with travel curvature, and absorb every landing impulse through coordinated knee, hip, ankle, and elbow flexion.\n- **Swept Non-Penetration & Zero Phantom Supports**: Maintain zero volumetric mesh interpenetration across tires, frame, handlebars, rider body/gloves, pencils, blocks, cards, spheres, ramps, and `stage_floor`. Every airborne hop and flip must follow ballistic gravity arcs between genuine support takeoffs and load-bearing landings.\n- **Required Deliverables (`submission/`)**:\n  1. `submission/scene.blend`: Editable animated Blender 4.5 LTS scene (`Frames 1..1315` at `30000/1001 ≈ 29.97 fps`).\n  2. `submission/output.mp4`: Direct render from `submission/scene.blend` at **`1920 × 1080`**, **`30000/1001 fps` (`≈ 29.97 fps`)**, **`1315 frames` (`43.88 s`)**, H.264 (`yuv420p`), no audio.\n  3. `submission/scene_manifest.json`: Complete object, shot, and event manifest conforming strictly to `SCENE_MANIFEST.md`.\n",
+      "prompt_md_zh": "# 任务：四维多机位动态视频重建 —— 超大玩具障碍赛场攀爬自行车窄铅笔独木桥、人车分离跃横杆、压塌扑克牌屋、红球点撑前空翻与双角度后空翻回放\n\n将参考视频 `inputs/reference.mp4`（`1920 × 1080`，`30000/1001 ≈ 29.97 fps`，共 `1315 帧`，总时长 `43.88 秒`）中的超大玩具舞台攀爬自行车特技全程重建为 **Blender 4.5 LTS** 中**单一连续、全局空间度量自洽的三维舞台与物理因果耦合的四维动态动画**。人物、无座管关节化攀爬自行车、所有巨型玩具障碍物及舞台围合结构须严格遵循 `inputs/granularity_reference.png` 所示的**精细无贴图素模 · 物体级单色（Detailed Untextured Proxy · Object-Level Solid Color）**几何粒度与纯哑光着色规范（严禁使用照片级 UV 纹理、品牌商标贴图、文字贴图或将原视频帧投射到模型表面），并通过与原片 10 个分镜切点、景别和运镜完全同步的摄像机直接从 `submission/scene.blend` 渲染输出 `submission/output.mp4`（`Frames 1..1315`）。\n\n---\n\n## 1. 固定世界空间舞台四向基准、U 形往返赛道拓扑与白模几何粒度\n\n1. **全片统一世界空间舞台四向罗盘（以连续双色背景墙为绝对基准）**：\n   - **`舞台远端（Stage-Rear / 北）`**：朝向连续后退布置的舞台背景大墙 `stage_backdrop_wall`（下半部为带水平腰线的宽幅钢蓝色墙带，上半部为暖黄赭色墙带）。\n   - **`舞台近端（Stage-Front / 南）`**：背离 `stage_backdrop_wall` 朝向开阔前景舞台地面及主正面/侧面横向跟拍机位半球。\n   - **`舞台左侧（Stage-Left / 西）` 与 `舞台右侧 / 终点侧（Stage-Right / Course-Finish 东）`**：面向 `舞台远端（北）` 时的画面左侧与画面右侧。全片所有平视/斜视舞台机位（`分镜 1、3、4、5、6、10`）均位于 `舞台近端（南）` 半球朝北向拍摄，且高空聚光俯拍机位（`分镜 7、9`）同样保持**西在画面左、东在画面右**，使整条赛道在连续地面 `stage_floor` 上构成**唯一自洽的三维 U 形折返闭合环线**：\n     * **赛前安放准备（`分镜 1–3`，`Frames 1–190`）**：骑手在西端 `green_pencil_crossbar` 字母积木门架旁徒步安放并按压固定巨型绿铅笔横杆。\n     * **去程四色铅笔窄梁路线（`分镜 4`，`Frames 191–683`）**：总体由 **`舞台右侧（东）` 向 `舞台左侧（西）`** 依次骑越四根巨型彩色铅笔独木桥与字母/平台积木组。\n     * **西端折返横杆门架（`分镜 5`，`Frames 684–770`）**：在西端由 **`舞台远端（北）` 向 `舞台近端（南）`** 穿过 `green_pencil_crossbar` 门架（注意画面右侧黄色 `'a'` 积木后方仍可清晰看到分镜 4 的紫色铅笔斜坡与大型绿色平台，证明去程与折返门架共享同一真实三维布景）。\n     * **返程特技与终点收官路线（`分镜 6–10`，`Frames 771–1315`）**：转向 **`舞台左侧（西）` -> `舞台右侧 / 终点（东）`**，依次攀上三级积木台阶至 `high_blue_block`，跨越间隙跳上并顺向压塌 `playing_card_house`（背景远处已可见 `red_prism_block` 与 `blue_exercise_ball`），绕经后墙球区借 `red_exercise_ball` 完成前轮点撑 `360°` 前空翻（`分镜 8`），最后由西向东驶上 `yellow_kicker_ramp` 完成腾空飞越 `red_prism_block` 的 `360°` 后空翻（`分镜 9` 垂直俯拍 + `分镜 10` 斜向广角多角度回放），顺势登上 `finish_low_green_step` 与 `finish_high_green_block`，在 `rubik_cube_landmark` 旁点跳转向定格平衡。\n   - **`垂直向上（Vertical Up）`**：垂直于连续平坦的舞台地面 `stage_floor`。所有积木高度、铅笔梁宽、起跳跨距与净空均须依据攀爬车轮径、轴距与骑手身高按原片视觉比例与运动学关系一致求解——严禁在切镜前后偷偷平移或缩放障碍物来凑构图。\n\n2. **精细无贴图素模 · 物体级单色规范（参照 `inputs/granularity_reference.png`）**：\n   - 严格对齐 `inputs/granularity_reference.png` 所示的**高辨识度精细无贴图三维几何轮廓与物体级均匀哑光纯色着色**：\n     * **关节化骑手（`rider_body` + `rider_gloves`）**：建立轮廓饱满清晰的无贴图关节化人物素模，包含圆润头盔头部轮廓、立体躯干、上下臂、大腿、小腿与骑行鞋（`rider_body`，采用无商标无图案的均匀哑光红/深色语义单色），并将左右手套手部独立解耦为 `rider_gloves`（均匀哑光蓝单色），以支持按压橡皮泥卡座、紧握车把及空中松把腾跃。\n     * **关节化无座管攀爬自行车（`bike_frame_and_fork`、`bike_front_wheel`、`bike_rear_wheel`）**：拆分为三个互不重叠的可动机械子部件：（a）`bike_frame_and_fork`（蓝色管状主车架、可绕头管转向的前叉与把立车把、可旋转曲柄与左右脚踏），（b）`bike_front_wheel`（独立旋转的前轮轮胎、轮圈、花鼓、碟刹盘与辐条/轮盘精细素模，均匀哑光深灰/炭黑单色），（c）`bike_rear_wheel`（独立旋转的后轮总成）。\n     * **超大玩具障碍群与舞台围合**：所有交互玩具与背景地标均须具备清晰可辨的三维几何造型（带削尖锥头的巨型圆柱/六棱铅笔、带简洁三维立体凸起/嵌块字母与点数轮廓的积木与骰子、黄色 `'a'` 积木（`crossbar_letter_blocks`）顶面独立解耦的小型红色橡皮泥卡座 `yellow_block_putty_cradle`、由顶牌与四张人字斜撑牌组成的立体扑克牌屋、光滑红蓝大球、双曲弧面黄色起跳坡、红色三棱柱、双层绿色终点台以及 `3×3` 多色 `rubik_cube_landmark`）。`stage_floor` 必须建模为**贯穿所有聚光灯光斑内外的连续网格细分且具有真实有限厚度的平坦地面板**（严禁使用仅有 2 个三角形的零厚度平面单面片；俯拍镜头四周的暗区为舞台聚光衰减而非地面缺失），北侧远端设置双色宽带背景墙 `stage_backdrop_wall`。\n\n---\n\n## 2. 十分镜精确切镜时间轴与物理特技因果链（`1315 帧` @ `30000/1001 ≈ 29.97 fps`）\n\n在单一连续的三维世界时间轴（`Frames 1..1315`，仅在 `Frame 1160` 处按原片剪辑执行一次同动作多角度回放衔接）上完整复现以下动作与承重转换：\n\n1. **阶段一 —— 手套安放与按压固定绿铅笔横杆（`Frames 1 – 190`，`0.000 – 6.306 s`）**：\n   - **`shot_01_front_pencil_setup`（`Frames 1 – 89`）**：正面中近景，骑手站在 `green_pencil_crossbar` 后方，双手 `rider_gloves` 扶握后松开绿色铅笔杆（`Frames 1–40`），随后向画面右侧黄色 `'a'` 积木一端横移迈步（`Frames 65–89`）。\n   - **`shot_02_macro_glove_putty_press`（`Frames 90 – 132`）**：`Frame 90` 硬切至微距特写，`rider_gloves` 紧贴黄色 `'a'` 积木（`crossbar_letter_blocks`）顶面独立解耦的小型红色橡皮泥卡座 `yellow_block_putty_cradle` 将其压紧贴合在 `green_pencil_crossbar` 侧壁（接触闭合、零悬空、零穿模）。\n   - **`shot_03_side_crossbar_seating`（`Frames 133 – 190`）**：`Frame 133` 硬切至朝北平视侧面中景（背景为 `stage_backdrop_wall` 蓝色下墙带）；骑手双脚稳踏 `stage_floor`，向画面右侧伸展双臂将 `green_pencil_crossbar` 稳固安放按入黄色 `'a'` 积木顶面的 `yellow_block_putty_cradle`。自 `Frame 190` 安放完成后，`green_pencil_crossbar` 与 `yellow_block_putty_cradle` 在后续全程均保持该固定架设空间位置。\n\n2. **阶段二 —— 去程四色铅笔独木桥与字母积木攀爬转向（`Frames 191 – 683`，`6.340 – 22.756 s`）**：\n   - **`shot_04_side_tracking_pencil_course`（`Frames 191 – 683`）**：`Frame 191` 硬切至 `舞台近端（南）` 长程横向移动跟拍机位，平行于 `stage_backdrop_wall` 由 **`东` 向 `西` 平滑横移跟拍（相机累计三维位移 `>= 4.5 m`）**。\n   - **窄梁平衡与承重转移**：\n     * 骑手在 `stage_floor` 助跑（`Frames 191–204`），提车跳上横跨在起点红骰子块与小蓝块（`pencil_route_support_blocks`）之间的 **`blue_pencil_beam`**，沿狭窄笔杆顶脊向左平衡骑行（`Frames 205–298`）。\n     * `Frames 295–315`，拉起前轮点跳登上中段大型绿色平台积木（`pencil_route_support_blocks`，`Frames 310–365`），转向西北侧驶上斜向上升的 **`red_pencil_beam`**，一路攀爬至靠近后墙的蓝底座黄方块顶面（`Frames 365–475`）。\n     * 在 `red_pencil_beam` 顶端与黄方块上（`Frames 475–512`），完成**高位 `180°` 后轮点跳掉头**转为面朝西南前景，并横向跨隙跳上架设在绿色 `'n'` 积木与浅蓝 `'D/r'` 积木之间的 **`yellow_pencil_beam`**（`Frames 515–590`）。\n     * `Frames 590–678`，前轮顺接驶上由 `'D/r'` 积木顶角斜伸至地面的 **`purple_pencil_ramp`**，沿紫色铅笔斜坡平稳滑落回 `stage_floor`。\n\n3. **阶段三 —— 绿铅笔门架人车分离腾跃（Hippie Jump，`Frames 684 – 770`，`22.789 – 25.659 s`）**：\n   - **`shot_05_frontal_crossbar_hippie_jump`（`Frames 684 – 770`）**：`Frame 684` 硬切至正面中全景，朝北正对架在 `crossbar_letter_blocks`（画面左为斜靠巨型黄回形针的红色 `'A'` 积木，画面右为黄色 `'a'` 积木）上的水平 `green_pencil_crossbar`。\n   - **人车解耦腾跃与重耦合落把**：骑手迎面直驶向横杆（`Frames 684–704`），在 `~Frame 705` **双手松开车把并双脚向上蹬离脚踏**完成 **Hippie Jump 人车分离跨越**：\n     * `Frames 706–727` 期间，**骑手身体 `rider_body` 与 `rider_gloves` 屈膝收腿从 `green_pencil_crossbar` 正上方腾空跃过**（约 `Frames 716–720` 左手手套轻点绿铅笔顶面借力稳姿，铅笔保持稳固不脱落），与此同时**无人驾驶的攀爬车（`bike_frame_and_fork`、`bike_front_wheel`、`bike_rear_wheel`）保持直立沿地面从 `green_pencil_crossbar` 正下方顺畅滚过**（车把与铅笔底面保持真实正净空、零穿模）！\n     * 约 `Frames 728–735`，骑手精准落回滚动中的双侧脚踏，`rider_gloves` 重新闭合握稳车把，继续向前骑出至 `Frame 770`。\n\n4. **阶段四 —— 三级积木台阶攀爬、`@882` 动作顺接切镜与压塌扑克牌屋（`Frames 771 – 996`，`25.692 – 33.200 s`）**：\n   - **`shot_06_side_stepped_block_climb`（`Frames 771 – 881`）**：`Frame 771` 硬切至 `舞台近端（南）` 侧面全景。骑手掠过前景平铺的 `梅花 6` 大扑克牌，由西向东逐级点跳攀上 **`lower_climb_steps`**（第一级红蓝叠块 `~Frames 788–820` -> 第二级中绿积木 `~Frames 825–855`），最终跃上第三级最高蓝台 **`high_blue_block`**（`~Frames 860–881`）；此时东侧间隙前方的双跨人字形 `playing_card_house` 保持完整直立。\n   - **关键切镜锚点 #1（`Frame 881 -> Frame 882`，`00:29.396`）切入 `shot_07_overhead_card_house_collapse`（`Frames 882 – 996`）**：\n     * 切入高角度聚光俯拍机位：**`Frame 882` 首帧骑手与双轮必须依然稳立于 `high_blue_block` 顶面**（严禁利用切镜将单车瞬移到扑克牌屋上）。\n     * 在 `high_blue_block` 顶面微调点跳至东侧台沿后（`Frames 882–913`），骑手腾空跃过无支撑间隙（`Frames 914–924`），双轮落在 **`playing_card_house`** 顶层水平 `方块 A` 扑克牌面上（`~Frames 925–932`）。\n     * **受载动态坍塌与持久化世界状态**：在落地冲击与车轮前滚载荷下（`Frames 932–968`），`playing_card_house` 下方四张人字斜撑扑克牌**顺着骑行方向（向东）屈曲折叠并平铺坍塌在 `stage_floor` 上**，顶层 `方块 A` 随之化作贴地斜坡承托车轮平滑驶入地面（`Frames 968–996`）。坍塌后的扁平扑克牌组在剩余时间轴内持久保持贴地状态。\n\n5. **阶段五 —— 后墙红球点撑前空翻、`@1160` 双角度起跳坡后空翻回放与终点绿台平衡（`Frames 997 – 1315`，`33.233 – 43.877 s`）**：\n   - **`shot_08_high_oblique_red_ball_frontflip`（`Frames 997 – 1093`）**：`Frame 997` 硬切至沿 `stage_backdrop_wall` 俯瞰的高斜角机位，框入 `red_exercise_ball` 与靠墙侧静止的 `blue_exercise_ball`。骑手加速冲向 `red_exercise_ball`（`Frames 1016–1026`），以前轮与肩背点撑挤压红球表面并借反冲力完成**空中倒置 `360°` 前空翻**（`Frames 1027–1048`，约 `Frame 1034` 双轮朝天倒立），于 `~Frame 1050` 双轮稳落 `stage_floor` 驶出画面，全程不触碰、不移位 `blue_exercise_ball`。\n   - **`shot_09_topdown_kicker_backflip`（`Frames 1094 – 1159`）**：`Frame 1094` 硬切至正对 `yellow_kicker_ramp` 与 `red_prism_block` 的聚光垂直俯视（Nadir Top-Down）机位。骑手自西侧（画面左）驶入，压上 `yellow_kicker_ramp` 双曲弧面（`Frames 1104–1113`）起跳，完成**腾空 `360°` 后空翻**完整飞越整座 `red_prism_block`（`Frames 1114–1135`，空中零擦碰红三棱柱顶脊），于东侧 `stage_floor` 落地滑行（`~Frames 1136–1159`）。\n   - **关键切镜锚点 #2（`Frame 1159 -> Frame 1160`，`00:38.672`）切入 `shot_10_oblique_replay_and_green_finish`（`Frames 1160 – 1315`）**：\n     * `Frame 1160` 硬切至 `舞台近端（南）` 低斜向广角机位，朝东北同时框入前景 `yellow_kicker_ramp`、`red_prism_block` 及后方 `stage_backdrop_wall`、`rubik_cube_landmark`、`finish_low_green_step` 与 `finish_high_green_block`。\n     * **多角度同事件动作回放与无缝收官**：严格对齐 `inputs/reference.mp4` 剪辑逻辑，`Frames 1160–1215` 为**同一记 `yellow_kicker_ramp` -> `red_prism_block` `360°` 后空翻的斜向广角回放镜头**（`Frames 1160–1175` 重新进入起跳坡助跑状态，`Frames 1176–1183` 压上 `yellow_kicker_ramp` 腾空起跳，`Frames 1190–1202` 在 `red_prism_block` 及后方斜置黄铅笔上方高空倒置翻转，约 `Frame 1212` 稳落 `stage_floor`）。\n     * 落地后（`Frames 1213–1315`）机位平滑**向东北方推进横移摇摄、拉近框入 `finish_high_green_block` 与 `rubik_cube_landmark`（相机位移 `>= 1.4 m`）**，骑手顺势驶上 **`finish_low_green_step`**（`Frames 1248–1268`），点跳跃上终点高台 **`finish_high_green_block`**（`Frames 1275–1285`），并在顶面完成顺时针小幅点跳转向（`Frames 1286–1315`），以前轮承重为主的攀爬车定格平衡姿态在 `rubik_cube_landmark` 旁稳立至 `Frame 1315`。\n\n---\n\n## 3. 物理运动学硬性约束与标准交付物\n\n- **真实车轮滚动角速度与人车关节协同**：`bike_front_wheel` 与 `bike_rear_wheel` 滚动期间自转角速度须与局部弧长位移严格匹配（$\\omega = v / r$，严禁侧向溜冰滑移），积木点跳停驻期间模拟刹死锁轮；前叉车把转向与轨迹曲率一致，每次起跳与落地均须通过膝、髋、踝、肘关节屈伸体现真实发力与缓冲吸能。\n- **全扫掠体积零穿模与零隐形托举**：轮胎、车架、车把、骑手躯干与手套、各色铅笔、积木、扑克牌屋、红蓝大球、起跳坡与 `stage_floor` 全程零体积穿模；一切腾空飞跃与空翻必须遵循真实支撑起跳与重力抛物线轨迹。\n- **必需交付物（全部写入 `submission/`）**：\n  1. `submission/scene.blend`：完整可编辑的 Blender 4.5 LTS 动态场景（`Frames 1..1315`，`30000/1001 ≈ 29.97 fps`）。\n  2. `submission/output.mp4`：由 `submission/scene.blend` 直接渲染导出的 **`1920 × 1080`**、**`30000/1001 fps`（`≈ 29.97 fps`）**、**`1315 帧`（`43.88 s`）** H.264（`yuv420p`）无音频视频。\n  3. `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名与规范的场景对象、分镜与事件清单。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nSave `submission/scene_manifest.json` as valid UTF-8 JSON binding every required key below to the actual Blender object names in `submission/scene.blend` and exact 1-based integer frame numbers (`1` to `1315` at `30000/1001 ≈ 29.97 fps`).\n\n## Binding Rules\n\n1. **Strict Disjoint Object Sets (`entities`)**:\n   - Every entity key under `\"entities\"` must resolve to at least one renderable `MESH` object in `submission/scene.blend` (either listed directly in `\"object_names\"` or as a child mesh of a bound rig/empty).\n   - **Never bind the same mesh object name to two different entity keys**: keep `rider_body`, `rider_gloves`, `bike_frame_and_fork`, `bike_front_wheel`, `bike_rear_wheel`, `yellow_block_putty_cradle`, each giant pencil beam, support block group, `playing_card_house`, spheres, ramp, prism, finish steps, landmark props, wall, and subdivided finite-thickness `stage_floor` slab cleanly decoupled (`25` disjoint entities total).\n   - **Keep Decorative Props Out of the Four Riding-Beam & Cube-Landmark Keys**: Never merge secondary decorative arena props (oversized wire paperclips, the flat foreground `6 of Clubs` card resting on floor pencils, or the decorative east-end yellow/purple pencils and small red die near `rubik_cube_landmark`) into the four Shot-4 narrow balance-beam entities (`blue_pencil_beam`, `red_pencil_beam`, `yellow_pencil_beam`, `purple_pencil_ramp`) or into `rubik_cube_landmark`.\n2. **Continuous 10-Shot Camera Timeline (`shots`)**:\n   - Bind `\"camera_object\"` for each of the 10 shots (`Frames 1..1315`) to the active Blender `CAMERA` object used for that cut interval (if a single animated/switched camera rig is used across multiple cuts, bind that camera object name).\n3. **1-Based Event Frame Windows (`events`)**:\n   - Replace every `0` placeholder in `\"events\"` with the actual 1-based integer `start_frame`, `contact_frame`, and `end_frame` (`1 <= start_frame <= contact_frame <= end_frame <= 1315`) matching your reconstructed animation and `inputs/reference.mp4`.\n\n## Required JSON Template\n\n```json\n{\n  \"entities\": {\n    \"rider_body\": {\n      \"object_names\": [\"<helmeted_rider_head_torso_arms_legs_and_shoes_meshes_excluding_gloves>\"]\n    },\n    \"rider_gloves\": {\n      \"object_names\": [\"<left_gloved_hand_mesh>\", \"<right_gloved_hand_mesh>\"]\n    },\n    \"bike_frame_and_fork\": {\n      \"object_names\": [\"<trials_bike_frame_mesh>\", \"<steerable_fork_and_handlebars_mesh>\", \"<cranks_and_pedals_mesh>\"]\n    },\n    \"bike_front_wheel\": {\n      \"object_names\": [\"<front_wheel_tire_rim_hub_rotor_mesh>\"]\n    },\n    \"bike_rear_wheel\": {\n      \"object_names\": [\"<rear_wheel_tire_rim_hub_rotor_mesh>\"]\n    },\n    \"green_pencil_crossbar\": {\n      \"object_names\": [\"<giant_green_pencil_crossbar_mesh>\"]\n    },\n    \"crossbar_letter_blocks\": {\n      \"object_names\": [\"<red_A_letter_block_mesh>\", \"<yellow_a_letter_block_mesh>\", \"<static_left_putty_cradle_mesh>\"]\n    },\n    \"yellow_block_putty_cradle\": {\n      \"object_names\": [\"<compact_red_putty_cradle_mesh_atop_yellow_a_block>\"]\n    },\n    \"blue_pencil_beam\": {\n      \"object_names\": [\"<giant_blue_pencil_beam_1_mesh>\"]\n    },\n    \"red_pencil_beam\": {\n      \"object_names\": [\"<giant_red_pencil_ascending_beam_2_mesh>\"]\n    },\n    \"yellow_pencil_beam\": {\n      \"object_names\": [\"<giant_yellow_pencil_beam_3_mesh>\"]\n    },\n    \"purple_pencil_ramp\": {\n      \"object_names\": [\"<giant_purple_pencil_descending_ramp_4_mesh>\"]\n    },\n    \"pencil_route_support_blocks\": {\n      \"object_names\": [\n        \"<start_red_die_support_block_mesh>\",\n        \"<small_blue_support_block_mesh>\",\n        \"<large_mid_green_deck_platform_mesh>\",\n        \"<yellow_cube_and_blue_plinth_meshes>\",\n        \"<green_n_letter_block_mesh>\",\n        \"<blue_Dr_letter_block_mesh>\"\n      ]\n    },\n    \"lower_climb_steps\": {\n      \"object_names\": [\"<tier1_red_and_blue_step_block_meshes>\", \"<tier2_medium_green_step_block_mesh>\"]\n    },\n    \"high_blue_block\": {\n      \"object_names\": [\"<tier3_tallest_blue_block_mesh>\"]\n    },\n    \"playing_card_house\": {\n      \"object_names\": [\"<top_ace_of_diamonds_card_mesh>\", \"<four_pitched_support_playing_card_meshes>\"]\n    },\n    \"red_exercise_ball\": {\n      \"object_names\": [\"<giant_red_rebound_ball_mesh>\"]\n    },\n    \"blue_exercise_ball\": {\n      \"object_names\": [\"<stationary_blue_ball_mesh>\"]\n    },\n    \"yellow_kicker_ramp\": {\n      \"object_names\": [\"<yellow_double_curved_kicker_ramp_mesh>\"]\n    },\n    \"red_prism_block\": {\n      \"object_names\": [\"<red_triangular_prism_obstacle_mesh>\"]\n    },\n    \"finish_low_green_step\": {\n      \"object_names\": [\"<finish_low_green_approach_step_mesh>\"]\n    },\n    \"finish_high_green_block\": {\n      \"object_names\": [\"<finish_high_green_balance_block_mesh>\"]\n    },\n    \"rubik_cube_landmark\": {\n      \"object_names\": [\"<oversized_3x3_multicolored_cube_landmark_meshes>\"]\n    },\n    \"stage_backdrop_wall\": {\n      \"object_names\": [\"<rear_blue_and_ochre_yellow_banded_backdrop_wall_meshes>\"]\n    },\n    \"stage_floor\": {\n      \"object_names\": [\"<continuous_subdivided_finite_thickness_stage_floor_slab_mesh>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_01_front_pencil_setup\": {\n      \"camera_object\": \"<camera_frames_1_to_89>\",\n      \"start_frame\": 1,\n      \"end_frame\": 89\n    },\n    \"shot_02_macro_glove_putty_press\": {\n      \"camera_object\": \"<camera_frames_90_to_132>\",\n      \"start_frame\": 90,\n      \"end_frame\": 132\n    },\n    \"shot_03_side_crossbar_seating\": {\n      \"camera_object\": \"<camera_frames_133_to_190>\",\n      \"start_frame\": 133,\n      \"end_frame\": 190\n    },\n    \"shot_04_side_tracking_pencil_course\": {\n      \"camera_object\": \"<camera_frames_191_to_683>\",\n      \"start_frame\": 191,\n      \"end_frame\": 683\n    },\n    \"shot_05_frontal_crossbar_hippie_jump\": {\n      \"camera_object\": \"<camera_frames_684_to_770>\",\n      \"start_frame\": 684,\n      \"end_frame\": 770\n    },\n    \"shot_06_side_stepped_block_climb\": {\n      \"camera_object\": \"<camera_frames_771_to_881>\",\n      \"start_frame\": 771,\n      \"end_frame\": 881\n    },\n    \"shot_07_overhead_card_house_collapse\": {\n      \"camera_object\": \"<camera_frames_882_to_996>\",\n      \"start_frame\": 882,\n      \"end_frame\": 996\n    },\n    \"shot_08_high_oblique_red_ball_frontflip\": {\n      \"camera_object\": \"<camera_frames_997_to_1093>\",\n      \"start_frame\": 997,\n      \"end_frame\": 1093\n    },\n    \"shot_09_topdown_kicker_backflip\": {\n      \"camera_object\": \"<camera_frames_1094_to_1159>\",\n      \"start_frame\": 1094,\n      \"end_frame\": 1159\n    },\n    \"shot_10_oblique_replay_and_green_finish\": {\n      \"camera_object\": \"<camera_frames_1160_to_1315>\",\n      \"start_frame\": 1160,\n      \"end_frame\": 1315\n    }\n  },\n  \"events\": {\n    \"glove_press_green_pencil_mount\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pencil_beams_and_pivot_traverse\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"hippie_jump_over_green_pencil\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"stepped_climb_to_high_blue_block\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"card_house_landing_and_collapse\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"red_ball_plant_and_frontflip\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"kicker_backflip_replay_and_green_finish\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## Event Anchor Semantics (`1`-Based Frame Indices)\n\n- **`glove_press_green_pencil_mount`**: Opening gloved-hand seating of `green_pencil_crossbar` and molding of the compact `yellow_block_putty_cradle` atop the yellow `'a'` block of `crossbar_letter_blocks` across Shots 1–3 (`start_frame`: initial hand contact/press in Shots 1–2; `contact_frame`: firm putty-seating press against `yellow_block_putty_cradle` in Shot 2/3; `end_frame`: completion of Shot 3 placement by `Frame 190`).\n- **`pencil_beams_and_pivot_traverse`**: Outbound narrow-beam balance run across `blue_pencil_beam`, the large green deck (`pencil_route_support_blocks`), `red_pencil_beam`, `yellow_pencil_beam`, and `purple_pencil_ramp` in Shot 4 (`start_frame`: hop onto `blue_pencil_beam`; `contact_frame`: elevated `180°` pivot and lateral hop from `red_pencil_beam` onto `yellow_pencil_beam`; `end_frame`: front/rear wheel exit from `purple_pencil_ramp` onto `stage_floor`).\n- **`hippie_jump_over_green_pencil`**: Rider-from-bike decoupling vault at `green_pencil_crossbar` in Shot 5 (`start_frame`: rider push-off releasing pedals and handlebars; `contact_frame`: peak rider vault clearance directly above `green_pencil_crossbar` with brief left-glove top stabilizer tap while the unmanned bike passes cleanly underneath; `end_frame`: rider landing back onto pedals and re-grasping handlebars).\n- **`stepped_climb_to_high_blue_block`**: Three-tier block ascent across `lower_climb_steps` onto `high_blue_block` spanning Shot 6 across the `Frame 882` match cut (`start_frame`: hop onto Tier 1 of `lower_climb_steps`; `contact_frame`: poised two-wheel balance atop `high_blue_block` at the `Frame 881 -> 882` cut boundary; `end_frame`: gap-jump takeoff from `high_blue_block`).\n- **`card_house_landing_and_collapse`**: Gap jump from `high_blue_block` onto the standing `playing_card_house` and forward collapse of the card house in Shot 7 (`start_frame`: takeoff from `high_blue_block`; `contact_frame`: initial wheel touchdown onto the upright horizontal `Ace of Diamonds` top card; `end_frame`: `playing_card_house` flattened onto `stage_floor` as the bike rolls off).\n- **`red_ball_plant_and_frontflip`**: Front-wheel/upper-body plant against `red_exercise_ball` and `360°` inverted frontflip rebound in Shot 8 (`start_frame`: initial tire/body contact against `red_exercise_ball`; `contact_frame`: peak rebound impulse off `red_exercise_ball`; `end_frame`: two-wheel landing and rollout on `stage_floor`).\n- **`kicker_backflip_replay_and_green_finish`**: Dual-angle `yellow_kicker_ramp` launch and `360°` airborne backflip over `red_prism_block` (Shot 9 nadir overhead + Shot 10 oblique replay) continuing onto `finish_low_green_step` and `finish_high_green_block` (`start_frame`: Shot 9 kicker ramp takeoff; `contact_frame`: Shot 10 replay inverted airborne apex directly above `red_prism_block`; `end_frame`: final poised balance atop `finish_high_green_block` at `Frame 1315`).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n请将下述模板中的所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称与 1 起始整数帧号（`1` 至 `1315`，帧率 `30000/1001 ≈ 29.97 fps`），并以合法 UTF-8 JSON 保存至 `submission/scene_manifest.json`。\n\n## 绑定准则\n\n1. **实体网格严格互不重叠（`entities`）**：\n   - `\"entities\"` 下的每个键必须至少解析到 `submission/scene.blend` 中的一个可渲染 `MESH` 对象（可直接填写网格对象名，或填写挂载对应子网格的骨骼/空物体名）。\n   - **严禁将同一个网格对象同时绑定到两个不同的实体键**：骑手身体（`rider_body`）、骑手手套双手（`rider_gloves`）、攀爬自行车车架/前叉车把/曲柄脚踏（`bike_frame_and_fork`）、独立转动前轮（`bike_front_wheel`）、独立转动后轮（`bike_rear_wheel`）、黄色积木顶面独立红色橡皮泥卡座（`yellow_block_putty_cradle`）、每一根巨型铅笔独木桥、支撑积木组、可坍塌扑克牌屋（`playing_card_house`）、红蓝大球、黄色起跳坡、红色三棱柱、终点双层绿阶、三阶魔方地标、双色背景墙与连续细分有厚度舞台地面板（`stage_floor`）必须完全独立解耦（共计 `25` 个互不重叠实体）。\n   - **禁止将纯装饰道具混入四根骑行铅笔梁或三阶魔方地标键**：严禁将场地次要静态装饰物（巨型金属回形针、前景平铺在地面铅笔上的 `梅花 6` 扑克牌、以及终点魔方附近的斜置装饰黄/紫铅笔与小红骰子）合并绑定到分镜 4 的四根骑行铅笔独木桥实体（`blue_pencil_beam`、`red_pencil_beam`、`yellow_pencil_beam`、`purple_pencil_ramp`）或 `rubik_cube_landmark` 中。\n2. **十分镜无缝时间轴（`shots`）**：\n   - 为全片 10 个分镜（`Frames 1..1315`）分别绑定该帧区间实际激活渲染的 Blender `CAMERA` 对象名称。\n3. **1 起始关键物理事件窗口（`events`）**：\n   - 将 `\"events\"` 中所有的 `0` 占位符替换为重建动画与 `inputs/reference.mp4` 对应的真实 1 起始整数帧号（满足 `1 <= start_frame <= contact_frame <= end_frame <= 1315`）。\n\n## 标准 JSON 模板\n\n```json\n{\n  \"entities\": {\n    \"rider_body\": {\n      \"object_names\": [\"<戴头盔红衣骑手头部、躯干、四肢与鞋部网格（不含手套双手）>\"]\n    },\n    \"rider_gloves\": {\n      \"object_names\": [\"<左手手套网格>\", \"<右手手套网格>\"]\n    },\n    \"bike_frame_and_fork\": {\n      \"object_names\": [\"<攀爬车主管车架网格>\", \"<可转向立管前叉与车把网格>\", \"<曲柄与左右脚踏网格>\"]\n    },\n    \"bike_front_wheel\": {\n      \"object_names\": [\"<独立旋转前轮轮胎/轮圈/花鼓/碟片网格>\"]\n    },\n    \"bike_rear_wheel\": {\n      \"object_names\": [\"<独立旋转后轮轮胎/轮圈/花鼓/碟片网格>\"]\n    },\n    \"green_pencil_crossbar\": {\n      \"object_names\": [\"<巨型绿色铅笔横杆网格>\"]\n    },\n    \"crossbar_letter_blocks\": {\n      \"object_names\": [\"<红色A字母积木网格>\", \"<黄色a字母积木网格>\", \"<左侧红A积木顶面静态卡座网格>\"]\n    },\n    \"yellow_block_putty_cradle\": {\n      \"object_names\": [\"<黄色a字母积木顶面独立小型红色橡皮泥卡座网格>\"]\n    },\n    \"blue_pencil_beam\": {\n      \"object_names\": [\"<第一段巨型蓝色铅笔独木桥网格>\"]\n    },\n    \"red_pencil_beam\": {\n      \"object_names\": [\"<第二段上坡巨型红色铅笔独木桥网格>\"]\n    },\n    \"yellow_pencil_beam\": {\n      \"object_names\": [\"<第三段巨型黄色铅笔独木桥网格>\"]\n    },\n    \"purple_pencil_ramp\": {\n      \"object_names\": [\"<第四段下坡巨型紫色铅笔斜坡网格>\"]\n    },\n    \"pencil_route_support_blocks\": {\n      \"object_names\": [\n        \"<起点红色骰子支撑块网格>\",\n        \"<小型深蓝支撑块网格>\",\n        \"<中段大型绿色平台积木网格>\",\n        \"<蓝底座上方黄色方块积木网格>\",\n        \"<绿色n字母积木网格>\",\n        \"<浅蓝Dr字母积木网格>\"\n      ]\n    },\n    \"lower_climb_steps\": {\n      \"object_names\": [\"<第一级红蓝叠块台阶网格>\", \"<第二级中高度绿色台阶积木网格>\"]\n    },\n    \"high_blue_block\": {\n      \"object_names\": [\"<第三级最高蓝色高台积木网格>\"]\n    },\n    \"playing_card_house\": {\n      \"object_names\": [\"<顶层水平方块A扑克牌网格>\", \"<下方四张人字斜撑扑克牌网格>\"]\n    },\n    \"red_exercise_ball\": {\n      \"object_names\": [\"<用于前轮点撑前空翻反弹的巨型红球网格>\"]\n    },\n    \"blue_exercise_ball\": {\n      \"object_names\": [\"<靠墙静止蓝色圆球网格>\"]\n    },\n    \"yellow_kicker_ramp\": {\n      \"object_names\": [\"<黄色双曲弧面起跳斜坡网格>\"]\n    },\n    \"red_prism_block\": {\n      \"object_names\": [\"<后空翻腾空飞越的红色三棱柱积木网格>\"]\n    },\n    \"finish_low_green_step\": {\n      \"object_names\": [\"<终点前低矮绿色过渡台阶网格>\"]\n    },\n    \"finish_high_green_block\": {\n      \"object_names\": [\"<终点高绿色平衡高台积木网格>\"]\n    },\n    \"rubik_cube_landmark\": {\n      \"object_names\": [\"<终点旁巨型三阶多色魔方地标网格>\"]\n    },\n    \"stage_backdrop_wall\": {\n      \"object_names\": [\"<舞台北侧远端下蓝上黄双色宽带背景墙网格>\"]\n    },\n    \"stage_floor\": {\n      \"object_names\": [\"<连续网格细分且具真实有限厚度的平坦舞台地面板网格>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_01_front_pencil_setup\": {\n      \"camera_object\": \"<第1至89帧正面绿铅笔整理机位>\",\n      \"start_frame\": 1,\n      \"end_frame\": 89\n    },\n    \"shot_02_macro_glove_putty_press\": {\n      \"camera_object\": \"<第90至132帧微距手套按压红色橡皮泥卡座特写机位>\",\n      \"start_frame\": 90,\n      \"end_frame\": 132\n    },\n    \"shot_03_side_crossbar_seating\": {\n      \"camera_object\": \"<第133至190帧侧面双臂安放固定绿铅笔横杆中景机位>\",\n      \"start_frame\": 133,\n      \"end_frame\": 190\n    },\n    \"shot_04_side_tracking_pencil_course\": {\n      \"camera_object\": \"<第191至683帧长程横向跟拍四色铅笔独木桥机位>\",\n      \"start_frame\": 191,\n      \"end_frame\": 683\n    },\n    \"shot_05_frontal_crossbar_hippie_jump\": {\n      \"camera_object\": \"<第684至770帧正面人车分离跃过绿铅笔横杆机位>\",\n      \"start_frame\": 684,\n      \"end_frame\": 770\n    },\n    \"shot_06_side_stepped_block_climb\": {\n      \"camera_object\": \"<第771至881帧侧面三级积木攀爬至最高蓝块全景机位>\",\n      \"start_frame\": 771,\n      \"end_frame\": 881\n    },\n    \"shot_07_overhead_card_house_collapse\": {\n      \"camera_object\": \"<第882至996帧聚光高俯角跃上并压塌扑克牌屋机位>\",\n      \"start_frame\": 882,\n      \"end_frame\": 996\n    },\n    \"shot_08_high_oblique_red_ball_frontflip\": {\n      \"camera_object\": \"<第997至1093帧靠墙高斜俯角红球点撑前空翻机位>\",\n      \"start_frame\": 997,\n      \"end_frame\": 1093\n    },\n    \"shot_09_topdown_kicker_backflip\": {\n      \"camera_object\": \"<第1094至1159帧垂直俯视黄坡起跳飞越红三棱柱后空翻机位>\",\n      \"start_frame\": 1094,\n      \"end_frame\": 1159\n    },\n    \"shot_10_oblique_replay_and_green_finish\": {\n      \"camera_object\": \"<第1160至1315帧斜向广角后空翻多角度回放与绿色高台定格跟拍机位>\",\n      \"start_frame\": 1160,\n      \"end_frame\": 1315\n    }\n  },\n  \"events\": {\n    \"glove_press_green_pencil_mount\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"pencil_beams_and_pivot_traverse\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"hippie_jump_over_green_pencil\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"stepped_climb_to_high_blue_block\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"card_house_landing_and_collapse\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"red_ball_plant_and_frontflip\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"kicker_backflip_replay_and_green_finish\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 关键物理事件帧锚点定义（1 起始帧号）\n\n- **`glove_press_green_pencil_mount`**：分镜 1–3 中骑手戴手套双手握持 `green_pencil_crossbar` 并按压塑形黄色 `'a'` 积木（`crossbar_letter_blocks`）顶面独立小型红色橡皮泥卡座 `yellow_block_putty_cradle` 的过程（`start_frame`：首次手部接触/按压帧；`contact_frame`：分镜 2/3 微距与侧面紧压 `yellow_block_putty_cradle` 峰值帧；`end_frame`：分镜 3 安放结束帧 `190`）。\n- **`pencil_beams_and_pivot_traverse`**：分镜 4 中沿 `blue_pencil_beam`、大型绿色平台（`pencil_route_support_blocks`）、`red_pencil_beam`、`yellow_pencil_beam` 与 `purple_pencil_ramp` 的窄梁平衡、攀爬、`180°` 高位掉头点跳与斜坡滑下（`start_frame`：跳上蓝色铅笔帧；`contact_frame`：在红色铅笔顶端/黄块上完成 `180°` 转向并横向点跳至黄色铅笔的过渡帧；`end_frame`：驶离紫色铅笔斜坡落回 `stage_floor` 帧）。\n- **`hippie_jump_over_green_pencil`**：分镜 5 中通过 `green_pencil_crossbar` 门架时的人车分离腾跃（Hippie Jump）（`start_frame`：骑手松开车把并蹬离脚踏起跳帧；`contact_frame`：骑手身体收腿越过 `green_pencil_crossbar` 正上方且左手轻触铅笔顶面、同时无人驾驶自行车从铅笔正下方顺畅穿过的最高分离帧；`end_frame`：骑手落回滚动自行车脚踏并重新握稳车把的闭合帧）。\n- **`stepped_climb_to_high_blue_block`**：分镜 6 至分镜 7（跨越 `Frame 882` 切镜锚点）沿 `lower_climb_steps` 逐级点跳攀上 `high_blue_block`（`start_frame`：跳上第一级红蓝叠块帧；`contact_frame`：`Frame 881 -> 882` 切镜时刻稳立于 `high_blue_block` 顶面的支撑帧；`end_frame`：从 `high_blue_block` 顶面起跳飞向扑克牌屋的离台帧）。\n- **`card_house_landing_and_collapse`**：分镜 7 中跨越间隙跳上直立的 `playing_card_house` 并将其顺向压塌贴地的完整动态过程（`start_frame`：脱离 `high_blue_block` 起跳帧；`contact_frame`：车轮首次落上直立扑克牌屋顶层水平 `方块 A` 牌面触发坍塌的受载触牌帧；`end_frame`：四张斜撑扑克牌完全向前折叠平铺于 `stage_floor` 且自行车驶离牌面的完成帧）。\n- **`red_ball_plant_and_frontflip`**：分镜 8 中冲向 `red_exercise_ball` 点撑并借弹性反冲完成 `360°` 空中前空翻落回地面（`start_frame`：前轮/上身接触挤压 `red_exercise_ball` 起始帧；`contact_frame`：借红球反冲离球腾空的发力峰值帧；`end_frame`：双轮重新落稳 `stage_floor` 恢复骑行帧）。\n- **`kicker_backflip_replay_and_green_finish`**：分镜 9 垂直俯拍与分镜 10 斜向广角多角度回放的 `yellow_kicker_ramp` 起跳、`360°` 后空翻腾空飞越 `red_prism_block` 及终点攀上 `finish_low_green_step` 与 `finish_high_green_block` 定格平衡（`start_frame`：分镜 9 驶上黄色起跳坡发力帧；`contact_frame`：分镜 10 斜向回放中骑手与单车倒置悬空飞越 `red_prism_block` 正上方的腾空最高点帧；`end_frame`：`Frame 1315` 在 `finish_high_green_block` 顶面完成顺时针点跳转向后的终态平衡帧）。\n",
+      "protocol_md_en": "# Execution & Submission Protocol (`4D_Track` — Dynamic Multi-Camera Video Reconstruction)\n\nAll paths are relative to this task directory. Every authorized input file is listed with its exact byte count and SHA-256 checksum in `CASE.json`. Do not modify any file under `inputs/`.\n\n## 1. Authorized Inputs\n\n- `CASE.json`: Task metadata, input checksums, output video specifications, and deliverable paths.\n- `PROMPT.md`: Authoritative task specification, fixed four-way world-space stage compass, 10-shot camera cut timeline (`Frames 1..1315`), and physical causality constraints.\n- `SCENE_MANIFEST.md`: Required JSON schema and binding rules for `submission/scene_manifest.json`.\n- `inputs/reference.mp4`: Reference multi-camera trials bicycle performance (`1920 × 1080`, `30000/1001 ≈ 29.97 fps`, `1315 frames`, `43.877167 s`).\n- `inputs/granularity_reference.png`: Authoritative **Detailed Untextured Proxy · Object-Level Solid Color** geometry and matte shading ruler.\n\n## 2. Blender Version & Offline Reproducibility\n\nBuild, rig, animate, and save your scene for **Blender 4.5 LTS** (`frame_start = 1`, `frame_end = 1315`, `render.fps = 30000` and `render.fps_base = 1001`, or equivalent `29.97` NTSC drop-frame rate). `submission/scene.blend` must open, evaluate its dependency graph across `Frames 1..1315`, and render cleanly offline without external texture files, network access, or missing linked assets.\n\n## 3. Required Deliverables (`submission/`)\n\n1. **`submission/scene.blend`**: Complete animated 3D Blender 4.5 LTS scene containing the decoupled articulated rider (`rider_body`, `rider_gloves`), articulated trials bicycle (`bike_frame_and_fork`, `bike_front_wheel`, `bike_rear_wheel`), all oversized toy obstacles (including the dynamically collapsing `playing_card_house`), continuous stage floor and color-banded rear wall, and synchronized 10-shot camera setup across `Frames 1..1315`.\n2. **`submission/output.mp4`**: Full proxy video rendered directly from `submission/scene.blend` at **`1920 × 1080`**, **`30000/1001 ≈ 29.97 fps`**, **`1315 frames` (`43.88 s`)**, H.264 (`yuv420p`), without audio.\n3. **`submission/scene_manifest.json`**: Valid UTF-8 JSON conforming strictly to `SCENE_MANIFEST.md`, binding all 25 disjoint entity keys (including decoupled `yellow_block_putty_cradle` and subdivided finite-thickness `stage_floor` slab), all 10 shot camera objects and frame intervals, and all 7 causal event windows (`1 <= start_frame <= contact_frame <= end_frame <= 1315`).\n\n## 4. Visual Granularity, Decoupling & Physical Discipline\n\n- **Detailed Untextured Proxy · Object-Level Solid Color**: Follow `inputs/granularity_reference.png` strictly—model clean, recognizable untextured 3D geometry and articulated components shaded in uniform matte solid colors per semantic object/sub-assembly. Do not apply photorealistic textures, brand logos, printed image decals, or camera-projected video frames.\n- **Strict Hierarchical Decoupling**: Never merge dynamic actors, bike wheels, handlebar/fork steering, handled props, or collapsing playing cards into a single static mesh or non-editable geometry blob.\n- **Single Coherent 3D Stage & Causal Continuity**: Solve all 10 camera angles against one shared 3D toy arena without sliding or rescaling obstacles across cuts. Enforce closed load-bearing contacts, rolling wheel spin ($\\omega = v / r$), genuine rider-bike decoupling over `green_pencil_crossbar` in Shot 5, persistent forward collapse of `playing_card_house` in Shot 7, zero volumetric mesh interpenetration, and exact match-cut / editorial-replay continuity at `Frame 882` and `Frame 1160`.\n",
+      "protocol_md_zh": "# 执行与交付协议（`4D_Track` —— 多机位动态视频四维重建）\n\n所有路径均相对于本任务根目录。所有授权输入文件及其精确字节数与 SHA-256 校验和均列于 `CASE.json`，严禁修改 `inputs/` 下的任何输入文件。\n\n## 1. 授权读取输入\n\n- `CASE.json`：任务元数据、输入文件校验和、输出视频规格及交付物路径。\n- `PROMPT.md`：权威任务说明书、固定世界空间舞台四向罗盘、10 分镜切镜时间轴（`Frames 1..1315`）及物理因果约束。\n- `SCENE_MANIFEST.md`：`submission/scene_manifest.json` 的标准 JSON 结构与对象绑定规范。\n- `inputs/reference.mp4`：待重建多机位攀爬自行车表演参考视频（`1920 × 1080`，`30000/1001 ≈ 29.97 fps`，`1315 帧`，`43.877167 秒`）。\n- `inputs/granularity_reference.png`：**精细无贴图素模 · 物体级单色（Detailed Untextured Proxy · Object-Level Solid Color）**几何粒度与哑光纯色着色标尺参考图。\n\n## 2. Blender 版本与离线可复现性\n\n使用 **Blender 4.5 LTS** 完成建模、骨骼绑定、动画与保存（`frame_start = 1`，`frame_end = 1315`，`render.fps = 30000` 且 `render.fps_base = 1001`，或等价 `29.97` 帧率设置）。`submission/scene.blend` 必须在无网络、无外部贴图依赖的离线环境下干净打开、完成全帧依赖图求值并直接渲染。\n\n## 3. 必需交付物（`submission/`）\n\n1. **`submission/scene.blend`**：包含独立解耦关节化骑手（`rider_body`、`rider_gloves`）、关节化无座管攀爬自行车（`bike_frame_and_fork`、`bike_front_wheel`、`bike_rear_wheel`）、全部超大玩具障碍（含受载动态坍塌的 `playing_card_house`）、连续舞台地面与双色背景墙以及同步 10 分镜摄像机系统的 Blender 4.5 LTS 动态场景（`Frames 1..1315`）。\n2. **`submission/output.mp4`**：由 `submission/scene.blend` 直接渲染导出的 **`1920 × 1080`**、**`30000/1001 ≈ 29.97 fps`**、**`1315 帧`（`43.88 s`）** H.264（`yuv420p`）无音频视频。\n3. **`submission/scene_manifest.json`**：严格符合 `SCENE_MANIFEST.md` 规范的合法 UTF-8 JSON，完整绑定全部 25 个互不重叠的实体键（含独立解耦的 `yellow_block_putty_cradle` 与连续细分有厚度 `stage_floor` 地面板）、10 个分镜摄像机与帧区间、以及 7 个关键物理事件帧窗口（`1 <= start_frame <= contact_frame <= end_frame <= 1315`）。\n\n## 4. 白模粒度、组件解耦与物理纪律\n\n- **精细无贴图素模 · 物体级单色**：严格遵循 `inputs/granularity_reference.png`，采用轮廓清晰可辨的无贴图精细三维几何与可动关节部件，按独立语义物体/功能子总成赋予均匀哑光纯色；严禁使用照片纹理、品牌商标贴图、印刷图案贴花或把原视频帧投射为模型 UV 贴图。\n- **严格层级解耦**：严禁将骑手、前后车轮、可转向车把前叉、手持铅笔或坍塌扑克牌合并为不可编辑的单一静态网格。\n- **单一自洽三维舞台与跨镜头因果连续性**：全部 10 个机位必须共享同一固定三维玩具赛场，严禁切镜偷移或缩放障碍物；严格保证闭合承重接触、车轮弧长匹配滚动（$\\omega = v / r$）、分镜 5 人车分离跃过绿铅笔横杆、分镜 7 扑克牌屋受载顺向坍塌并持久保持贴地、全程零体积穿模，以及 `Frame 882` 与 `Frame 1160` 两处锚点切镜的物理状态准确衔接。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_033_rec_vid\",\n  \"original_task_id\": \"4d_176_rec_vid\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"video_guided_generation\",\n  \"subtype\": \"reconstruction\",\n  \"modality\": \"reference_video\",\n  \"title\": \"Oversized Toy-Course Trials Bike Run: Gloved Crossbar Setup, Four-Pencil Balance Traverse, Crossbar Hippie-Jump Vault, Collapsing Playing-Card House, Red-Ball Frontflip, and Dual-Angle Kicker Backflip Replay\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/reference.mp4\",\n      \"role\": \"reference_video\",\n      \"bytes\": 16413403,\n      \"sha256\": \"7e31ab9f07fc75b92887c0bfb67a1f319765189cd4b9e11ef3a4ac690097aa1d\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 1018094,\n      \"sha256\": \"6dbc048a30f3c104286f1b6241561c43a50d2c080fb1a8f9c26b0ff2cf526498\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1920,\n      1080\n    ],\n    \"fps\": 29.97,\n    \"fps_rational\": \"30000/1001\",\n    \"frames\": 1315,\n    \"duration_seconds\": 43.88,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"indoor_studio_arena\",\n    \"scene_domain\": \"oversized_toy_trials_course\",\n    \"spatial_complexity\": \"multi_level_u_loop\",\n    \"capabilities\": [\n      \"multi_camera_4d_video_reconstruction\",\n      \"narrow_beam_wheel_balance_and_rolling_kinematics\",\n      \"rider_vehicle_decoupling_hippie_jump\",\n      \"collapsible_card_house_persistent_state\",\n      \"inverted_360_aerial_flips_and_multi_angle_replay\",\n      \"ten_shot_match_on_action_continuity\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 2,\n      \"edit_or_interaction_count\": 7,\n      \"shot_count\": 10,\n      \"duration_seconds\": 43.88,\n      \"frames\": 1315,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+      "eval_spec": {
+        "task_id": "4d_033_rec_vid",
+        "track": "4D_Track",
+        "category": "reconstruction",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 15.0,
+          "D2": 15.0,
+          "D3": 24.0,
+          "D4": 20.0,
+          "D5": 14.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_detailed_proxy_decoupling_and_u_loop_arena",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_25_course_entities_decoupled",
+                "title": "All 25 required entities (articulated rider body & gloves, 3-part trials bike, decoupled yellow_block_putty_cradle, 5 giant pencils, support & climb blocks, collapsing card house, red & blue balls, kicker ramp, red prism, finish green blocks, 3x3 cube, backdrop wall, and subdivided stage floor slab) present and mutually decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "rider_body",
+                    "rider_gloves",
+                    "bike_frame_and_fork",
+                    "bike_front_wheel",
+                    "bike_rear_wheel",
+                    "green_pencil_crossbar",
+                    "crossbar_letter_blocks",
+                    "yellow_block_putty_cradle",
+                    "blue_pencil_beam",
+                    "red_pencil_beam",
+                    "yellow_pencil_beam",
+                    "purple_pencil_ramp",
+                    "pencil_route_support_blocks",
+                    "lower_climb_steps",
+                    "high_blue_block",
+                    "playing_card_house",
+                    "red_exercise_ball",
+                    "blue_exercise_ball",
+                    "yellow_kicker_ramp",
+                    "red_prism_block",
+                    "finish_low_green_step",
+                    "finish_high_green_block",
+                    "rubik_cube_landmark",
+                    "stage_backdrop_wall",
+                    "stage_floor"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.75,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_static_stage_and_rigid_obstacles_world_lock",
+                "title": "World-space invariance across all 10 shots: continuous stage_floor, stage_backdrop_wall, and all 14 rigid obstacle structures remain fixed over Frames 1-1315 (zero per-shot shifting or rescaling)",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "stage_floor",
+                    "stage_backdrop_wall",
+                    "crossbar_letter_blocks",
+                    "blue_pencil_beam",
+                    "red_pencil_beam",
+                    "yellow_pencil_beam",
+                    "purple_pencil_ramp",
+                    "pencil_route_support_blocks",
+                    "lower_climb_steps",
+                    "high_blue_block",
+                    "blue_exercise_ball",
+                    "yellow_kicker_ramp",
+                    "red_prism_block",
+                    "finish_low_green_step",
+                    "finish_high_green_block",
+                    "rubik_cube_landmark"
+                  ],
+                  "frame_range": [
+                    1,
+                    1315
+                  ],
+                  "stride": 15
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.008,
+                  "eps_max": 0.15
+                }
+              },
+              {
+                "id": "CP_D1_crossbar_locked_after_opening_placement",
+                "title": "Post-placement world lock: green_pencil_crossbar and yellow_block_putty_cradle remain seated at their mounted positions across Frames 195-1315 without sliding out of the way during Shot 5",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": false,
+                "params": {
+                  "entity_ids": [
+                    "green_pencil_crossbar",
+                    "yellow_block_putty_cradle"
+                  ],
+                  "frame_range": [
+                    195,
+                    1315
+                  ],
+                  "stride": 10
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D1_detailed_untextured_proxy_and_toy_arena_vlm",
+                "title": "Detailed untextured proxy geometry, object-level matte solid colors, articulated seatless trials bike, oversized toy obstacles, continuous floor, and blue/yellow banded backdrop wall match granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    160,
+                    260,
+                    440,
+                    560,
+                    716,
+                    882,
+                    955,
+                    1025,
+                    1110,
+                    1200,
+                    1295
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 whether the candidate 3D scene models the helmeted rider, seatless articulated trials bicycle (distinct tubular frame, steerable fork/handlebars, cranks/pedals, round spoked/disc front and rear wheels), all oversized toy obstacles (five sharpened colored pencils, letter/die support blocks, stepped climb blocks, multi-card pitched playing-card house, red and blue spheres, double-curved yellow kicker ramp, red triangular prism, two-tier green finish blocks, 3x3 multicolored cube), continuous stage floor across spotlight pools, and set-back blue-and-yellow banded backdrop wall at the Detailed Untextured Proxy Object-Level Solid Color granularity of inputs/granularity_reference.png.",
+                  "pass_criteria": "Clean, recognizable detailed untextured 3D proxy geometry for rider, articulated seatless trials bike, and all oversized toy obstacles shaded in uniform matte object-level solid colors matching inputs/granularity_reference.png, backed by a continuous non-void stage floor and blue/ochre-yellow banded rear wall in one coherent 3D U-loop layout.",
+                  "deduction_focus": "Deduct strictly within D1 scope if: photorealistic UV textures, brand logos, or projected video frames are used; the bike lacks distinct wheels, fork/handlebars, or cranks; major obstacles (pencils, letter blocks, card house, balls, yellow kicker, red prism, 3x3 cube, or rear banded wall) are missing or reduced to unrecognizable boxes; or the floor outside overhead spotlight pools is left as an empty void."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_multishot_reference_registration_and_anchor_cuts",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_multishot_10frame_macro_edge_ssim",
+                "title": "Frame-aligned multi-shot structural silhouette registration against inputs/reference.mp4 across 10 anchor frames spanning Shots 1-10 (Edge-SSIM)",
+                "source": "code_image",
+                "critical": false,
+                "params": {
+                  "metric": "edge_ssim",
+                  "ref_video": "inputs/reference.mp4",
+                  "frames": [
+                    45,
+                    160,
+                    250,
+                    440,
+                    560,
+                    700,
+                    845,
+                    895,
+                    1110,
+                    1295
+                  ]
+                },
+                "norm": {
+                  "tau_floor": 0.24,
+                  "tau_ceil": 0.56
+                }
+              },
+              {
+                "id": "CP_D2_card_house_upright_before_jump_world_lock",
+                "title": "Reference state fidelity before gap jump: playing_card_house stands stationary and upright across Frames 191-912 prior to wheel touchdown (zero pre-collapsed ramp shortcut)",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": false,
+                "params": {
+                  "entity_ids": [
+                    "playing_card_house"
+                  ],
+                  "frame_range": [
+                    191,
+                    912
+                  ],
+                  "stride": 12
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.15
+                }
+              },
+              {
+                "id": "CP_D2_spatiotemporal_blocking_and_anchor_cuts_vlm",
+                "title": "Spatiotemporal route registration, 10-shot cut timing (@90/@133/@191/@684/@771/@882/@997/@1094/@1160), Frame-882 blue-block match cut, and Frame-1160 backflip replay alignment against inputs/reference.mp4 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    110,
+                    165,
+                    250,
+                    485,
+                    620,
+                    718,
+                    881,
+                    883,
+                    950,
+                    1034,
+                    1125,
+                    1196
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Compare the candidate reconstruction against inputs/reference.mp4 across all sampled frames on 0-4: (1) do all 9 hard cuts occur at the reference frame boundaries (@90, @133, @191, @684, @771, @882, @997, @1094, @1160)? (2) does the outbound run traverse blue -> green deck -> red -> 180-deg pivot -> yellow -> purple pencils in the exact spatial order and travel direction? (3) at Frame 881->882, does the rider remain poised atop high_blue_block across the cut with the upright card house ahead across the gap? (4) at Frame 1160, does Shot 10 restore the pre-kicker approach to replay the exact same 360-deg backflip over red_prism_block from the oblique angle before continuing onto the two green finish blocks?",
+                  "pass_criteria": "Faithful 1-to-1 spatial route alignment, travel directions, obstacle depth ordering, synchronized 10-shot edit boundaries, exact Frame-882 poised match-on-action support, and exact Frame-1160 multi-angle replay synchronization.",
+                  "deduction_focus": "Deduct strictly within D2 scope if: camera cuts are missing or mistimed; travel direction flips left-to-right relative to inputs/reference.mp4; the rider skips any pencil beam, the crossbar hippie jump, the card-house collapse, the red-ball frontflip, or the Frame-1160 backflip replay; or Frame 882 prematurely teleports the bike onto the card house."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_closed_contacts_clearances_and_swept_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_opening_glove_to_putty_and_pencil_contact",
+                "title": "Shots 1-3 setup contact: rider_gloves maintain closed pressing contact (<=40mm) with yellow_block_putty_cradle for >=45 frames during glove_press_green_pencil_mount",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "rider_gloves",
+                  "entity_b": "yellow_block_putty_cradle",
+                  "event_id": "glove_press_green_pencil_mount",
+                  "contact_thresh_m": 0.04,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 12.0,
+                  "tau_ceil": 45.0
+                }
+              },
+              {
+                "id": "CP_D3_crossbar_seated_on_letter_blocks_contact",
+                "title": "Mounted crossbar support: green_pencil_crossbar rests in closed contact with crossbar_letter_blocks across Frames 195-770 (p75 gap <=25mm, zero floating bar)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "green_pencil_crossbar",
+                  "entity_b": "crossbar_letter_blocks",
+                  "frame_range": [
+                    195,
+                    770
+                  ],
+                  "stride": 8,
+                  "agg": "p75"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_rider_to_bike_coupled_grips_and_pedals",
+                "title": "Coupled riding interfaces: both rider_gloves (on handlebars) and rider_body (feet on pedals) simultaneously maintain closed contact (<=48mm) with bike_frame_and_fork across Shot 4 riding",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "rider_gloves",
+                    "rider_body"
+                  ],
+                  "entity_b": "bike_frame_and_fork",
+                  "frame_range": [
+                    205,
+                    670
+                  ],
+                  "contact_thresh_m": 0.048,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 160.0,
+                  "tau_ceil": 400.0
+                }
+              },
+              {
+                "id": "CP_D3_blue_pencil_beam_sustained_tire_contact",
+                "title": "Pencil Beam 1 balance: bike_rear_wheel maintains seated narrow-beam contact (<=38mm) atop blue_pencil_beam across Frames 200-305",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "blue_pencil_beam",
+                  "frame_range": [
+                    200,
+                    305
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 15.0,
+                  "tau_ceil": 55.0
+                }
+              },
+              {
+                "id": "CP_D3_mid_deck_and_red_pencil_climb_contact",
+                "title": "Pencil Beam 2 climb: bike_rear_wheel lands on pencil_route_support_blocks green deck and maintains ascending narrow-beam contact (<=38mm) up red_pencil_beam across Frames 360-510",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "red_pencil_beam",
+                  "frame_range": [
+                    360,
+                    510
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 18.0,
+                  "tau_ceil": 60.0
+                }
+              },
+              {
+                "id": "CP_D3_mid_green_deck_hop_landing_contact",
+                "title": "Support deck transfer: bike_rear_wheel establishes load-bearing contact (<=30mm) with pencil_route_support_blocks during pencil_beams_and_pivot_traverse",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "pencil_route_support_blocks",
+                  "event_id": "pencil_beams_and_pivot_traverse",
+                  "stride": 2,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.03,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D3_yellow_pencil_beam_sustained_tire_contact",
+                "title": "Pencil Beam 3 lateral hop & traverse: bike_rear_wheel maintains seated contact (<=38mm) atop yellow_pencil_beam across Frames 512-595",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "yellow_pencil_beam",
+                  "frame_range": [
+                    512,
+                    595
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 12.0,
+                  "tau_ceil": 42.0
+                }
+              },
+              {
+                "id": "CP_D3_purple_pencil_ramp_descent_contact",
+                "title": "Pencil Beam 4 descent: bike_front_wheel maintains rolling ramp contact (<=38mm) down purple_pencil_ramp across Frames 592-678",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_front_wheel",
+                  "entity_b": "purple_pencil_ramp",
+                  "frame_range": [
+                    592,
+                    678
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 12.0,
+                  "tau_ceil": 42.0
+                }
+              },
+              {
+                "id": "CP_D3_hippie_jump_swept_crossbar_non_penetration",
+                "title": "Frame-by-frame (stride=1) swept clearance at green_pencil_crossbar in Shot 5: zero volumetric clipping of vaulting rider_body/gloves above or unmanned bike_frame_and_fork/wheels below",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "rider_body",
+                      "green_pencil_crossbar"
+                    ],
+                    [
+                      "rider_gloves",
+                      "green_pencil_crossbar"
+                    ],
+                    [
+                      "bike_frame_and_fork",
+                      "green_pencil_crossbar"
+                    ],
+                    [
+                      "bike_front_wheel",
+                      "green_pencil_crossbar"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "green_pencil_crossbar"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    684,
+                    770
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.01,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_lower_climb_steps_tire_contact",
+                "title": "Stepped block climb: bike_rear_wheel establishes load-bearing contact (<=35mm) across lower_climb_steps during stepped_climb_to_high_blue_block",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "lower_climb_steps",
+                  "event_id": "stepped_climb_to_high_blue_block",
+                  "stride": 2,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.16
+                }
+              },
+              {
+                "id": "CP_D3_high_blue_block_cut882_support_contact",
+                "title": "Anchor Cut #1 (@882) seated support: bike_rear_wheel remains seated on top of high_blue_block (p75 gap <=40mm) across fixed cut window Frames 881-885 without premature jump across the cut",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "high_blue_block",
+                  "frame_range": [
+                    881,
+                    885
+                  ],
+                  "stride": 1,
+                  "agg": "p75"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.04,
+                  "eps_max": 0.16
+                }
+              },
+              {
+                "id": "CP_D3_card_house_touchdown_and_ride_contact",
+                "title": "Playing-card house touchdown: bike_front_wheel makes physical landing contact (<=45mm) with playing_card_house at card_house_landing_and_collapse contact_frame",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_front_wheel",
+                  "entity_b": "playing_card_house",
+                  "event_id": "card_house_landing_and_collapse",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 4,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.045,
+                  "eps_max": 0.22
+                }
+              },
+              {
+                "id": "CP_D3_red_ball_plant_rebound_contact",
+                "title": "Red-ball frontflip rebound impulse: bike_front_wheel establishes direct contact (<=55mm) against red_exercise_ball at red_ball_plant_and_frontflip contact_frame (zero non-contact mid-air flip)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_front_wheel",
+                  "entity_b": "red_exercise_ball",
+                  "event_id": "red_ball_plant_and_frontflip",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 5,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.055,
+                  "eps_max": 0.28
+                }
+              },
+              {
+                "id": "CP_D3_blue_ball_untouched_clearance",
+                "title": "Neighboring obstacle clearance in Shot 8: bike_frame_and_fork remains physically clear (>=0.25m) of stationary blue_exercise_ball throughout Frames 997-1093",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_frame_and_fork",
+                  "entity_b": "blue_exercise_ball",
+                  "frame_range": [
+                    997,
+                    1093
+                  ],
+                  "stride": 4,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.08,
+                  "tau_ceil": 0.25
+                }
+              },
+              {
+                "id": "CP_D3_kicker_ramp_dual_angle_takeoff_contact",
+                "title": "Shot 10 replay yellow kicker takeoff contact: bike_rear_wheel compresses against yellow_kicker_ramp (<=40mm) over Frames 1164-1192 prior to backflip launch",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "yellow_kicker_ramp",
+                  "frame_range": [
+                    1164,
+                    1192
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.04,
+                  "eps_max": 0.18
+                }
+              },
+              {
+                "id": "CP_D3_backflip_apex_clearance_above_red_prism",
+                "title": "True airborne backflip over red_prism_block: bike_rear_wheel maintains positive airborne clearance (>=0.40m) above red_prism_block at kicker_backflip_replay_and_green_finish apex",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "red_prism_block",
+                  "event_id": "kicker_backflip_replay_and_green_finish",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 3,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.15,
+                  "tau_ceil": 0.4
+                }
+              },
+              {
+                "id": "CP_D3_finish_low_step_and_high_green_block_balance",
+                "title": "Final perched hopping-pivot balance: bike_front_wheel holds sustained seated support (<=48mm) atop finish_high_green_block across Frames 1275-1315 after traversing finish_low_green_step",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_front_wheel",
+                  "entity_b": "finish_high_green_block",
+                  "frame_range": [
+                    1275,
+                    1315
+                  ],
+                  "contact_thresh_m": 0.048,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 6.0,
+                  "tau_ceil": 18.0
+                }
+              },
+              {
+                "id": "CP_D3_finish_low_green_step_transfer_contact",
+                "title": "Approach step contact: bike_rear_wheel rolls across finish_low_green_step (<=40mm) over Frames 1245-1274 before hopping onto finish_high_green_block",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "bike_rear_wheel",
+                  "entity_b": "finish_low_green_step",
+                  "frame_range": [
+                    1245,
+                    1274
+                  ],
+                  "stride": 2,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.04,
+                  "eps_max": 0.18
+                }
+              },
+              {
+                "id": "CP_D3_pencil_traverse_swept_non_penetration",
+                "title": "Zero tire-through-pencil mesh sinking across fixed outbound Shot 4 window Frames 195-680 (3.5mm normal-inset BVH across all 4 pencil beams and support blocks)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "bike_front_wheel",
+                      "blue_pencil_beam"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "blue_pencil_beam"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "red_pencil_beam"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "yellow_pencil_beam"
+                    ],
+                    [
+                      "bike_front_wheel",
+                      "purple_pencil_ramp"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "pencil_route_support_blocks"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0035,
+                  "frame_range": [
+                    195,
+                    680
+                  ],
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.15
+                }
+              },
+              {
+                "id": "CP_D3_full_timeline_stage_and_obstacle_non_penetration",
+                "title": "Full-timeline (Frames 1-1315) volumetric non-penetration across wheels, frame, rider, blocks, red prism, finish blocks, and subdivided stage_floor slab (4.0mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "bike_front_wheel",
+                      "stage_floor"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "stage_floor"
+                    ],
+                    [
+                      "bike_frame_and_fork",
+                      "stage_floor"
+                    ],
+                    [
+                      "rider_body",
+                      "stage_floor"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "high_blue_block"
+                    ],
+                    [
+                      "bike_front_wheel",
+                      "red_prism_block"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "red_prism_block"
+                    ],
+                    [
+                      "bike_rear_wheel",
+                      "finish_low_green_step"
+                    ],
+                    [
+                      "bike_front_wheel",
+                      "finish_high_green_block"
+                    ]
+                  ],
+                  "contact_skin_m": 0.004,
+                  "frame_range": [
+                    1,
+                    1315
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.18
+                }
+              },
+              {
+                "id": "CP_D3_physical_contact_seating_and_non_penetration_vlm",
+                "title": "Visual contact closure & swept clearance audit: glove-putty press, narrow-pencil tire seating, handlebar/pedal coupling, crossbar hippie-jump clearance, zero block/card sinking, and front-wheel finish balance (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    115,
+                    250,
+                    440,
+                    560,
+                    718,
+                    732,
+                    882,
+                    930,
+                    1024,
+                    1110,
+                    1260,
+                    1310
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Audit physical contact closure and non-penetration on 0-4 across the sampled frames: (1) do the rider's gloves seat flush against the putty mount and handlebar grips (and shoes on pedals) without hovering or piercing? (2) do both tires sit squarely on the narrow ridges of the four giant pencils and flat block tops without floating above or sinking into the geometry? (3) during Shot 5 (~Frame 718), do the bike handlebars clear beneath green_pencil_crossbar while the rider vaults cleanly above without clipping? (4) at Frames 1295-1315, is the final balance genuinely supported on finish_high_green_block rather than floating in mid-air?",
+                  "pass_criteria": "Zero mid-air floating at load-bearing contacts, zero tire or limb interpenetration through pencils/blocks/cards/floor, crisp handlebar clearance beneath green_pencil_crossbar during the vault, and solid wheel-on-block seating through the final balance.",
+                  "deduction_focus": "Deduct strictly within D3 scope if: tires hover above or sink deeply into pencil beams, blocks, playing cards, or stage_floor; hands hover detached from handlebar grips while riding; rider or handlebars clip through green_pencil_crossbar in Shot 5; or the bike clips through red_prism_block during the backflip."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_rider_bike_decoupling_card_collapse_and_flip_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_full_course_rider_and_bike_3d_travel",
+                "title": "Full 3D U-loop course travel: rider_body, rider_gloves, bike_frame_and_fork, bike_front_wheel, and bike_rear_wheel each execute >=22.0m 3D path travel across Frames 191-1315",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    191,
+                    1315
+                  ],
+                  "stride": 6,
+                  "targets": [
+                    {
+                      "entity_id": "rider_body",
+                      "min_travel_m": 22.0,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "rider_gloves",
+                      "min_travel_m": 22.0,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "bike_frame_and_fork",
+                      "min_travel_m": 22.0,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "bike_front_wheel",
+                      "min_travel_m": 22.0,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "bike_rear_wheel",
+                      "min_travel_m": 22.0,
+                      "min_net_displacement_m": 0.8
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_hippie_jump_rider_bike_decoupling_clearance",
+                "title": "Shot 5 hippie-jump decoupling: rider_body separates vertically (>=0.18m gap) from bike_frame_and_fork at hippie_jump_over_green_pencil apex as rider vaults over and unmanned bike rolls under",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "rider_body",
+                  "entity_b": "bike_frame_and_fork",
+                  "event_id": "hippie_jump_over_green_pencil",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 2,
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.06,
+                  "tau_ceil": 0.18
+                }
+              },
+              {
+                "id": "CP_D4_hippie_jump_post_vault_recoupling",
+                "title": "Shot 5 post-vault re-coupling: rider_gloves and rider_body re-establish closed handlebar and pedal contact (<=48mm) with bike_frame_and_fork across Frames 732-768",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "rider_gloves",
+                    "rider_body"
+                  ],
+                  "entity_b": "bike_frame_and_fork",
+                  "frame_range": [
+                    732,
+                    768
+                  ],
+                  "contact_thresh_m": 0.048,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 8.0,
+                  "tau_ceil": 24.0
+                }
+              },
+              {
+                "id": "CP_D4_card_house_dynamic_collapse_displacement",
+                "title": "Causal structural collapse in Shot 7: playing_card_house undergoes >=0.28m 3D collapse displacement onto stage_floor under bike landing over Frames 885-985 (banning static rigid table)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": false,
+                "params": {
+                  "frame_range": [
+                    885,
+                    985
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "playing_card_house",
+                      "min_travel_m": 0.28,
+                      "min_net_displacement_m": 0.22
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.25,
+                  "tau_ceil": 0.9
+                }
+              },
+              {
+                "id": "CP_D4_card_house_collapsed_state_persistence",
+                "title": "Persistent collapsed world state: flattened playing_card_house remains stationary on stage_floor across Frames 985-1315 without popping back upright",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": false,
+                "params": {
+                  "entity_ids": [
+                    "playing_card_house"
+                  ],
+                  "frame_range": [
+                    985,
+                    1315
+                  ],
+                  "stride": 12
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D4_multi_stunt_causal_chains_and_replay_vlm",
+                "title": "Multi-stunt physical causality: elevated 180-deg hop-pivot, hippie-jump rider-bike decoupling & remount, load-triggered card-house forward collapse, red-ball 360-deg frontflip rebound, and dual-angle kicker backflip replay (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    165,
+                    505,
+                    712,
+                    720,
+                    732,
+                    926,
+                    955,
+                    975,
+                    1025,
+                    1036,
+                    1122,
+                    1196
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Evaluate physical cause-and-effect fidelity on 0-4 across the five signature causal interactions: (1) elevated 180-degree hop-pivot from red_pencil_beam onto yellow_pencil_beam; (2) Shot 5 hippie jump where the rider pushes off pedals/grips to vault OVER green_pencil_crossbar (with brief left-glove top stabilizer tap) while the unmanned bike rolls UNDERNEATH, landing cleanly back onto pedals and grips; (3) Shot 7 playing_card_house standing upright until tire touchdown (~Frame 926) and folding/collapsing forward flat onto stage_floor under the rolling load; (4) Shot 8 contact-triggered 360-degree frontflip rebound off red_exercise_ball while blue_exercise_ball stays motionless; and (5) consistent ballistic launch and 360-degree backflip clearance over red_prism_block across both Shot 9 overhead and Shot 10 (@1160) oblique replay.",
+                  "pass_criteria": "Every support transfer, decoupling vault, load-triggered card-house collapse, elastic ball-rebound frontflip, and dual-angle kicker backflip obeys strict contact-before-reaction Newtonian causality with persistent collapsed card state.",
+                  "deduction_focus": "Deduct strictly within D4 scope if: the rider stays glued to the bike and ducks or ghosts through green_pencil_crossbar instead of executing the hippie-jump decoupling vault; playing_card_house fails to collapse forward upon landing or collapses before contact; the red-ball frontflip initiates across an air gap without ball contact; blue_exercise_ball moves spuriously; or Shot 9 and Shot 10 replay depict inconsistent jump physics."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_ten_shot_cinematography_and_frustum_continuity",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot01_front_setup_framing",
+                "title": "Shot 1 (Frames 1-89) frontal setup close-up frames rider_gloves manipulation at green_pencil_crossbar before lowered-arm stepping",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_01_front_pencil_setup",
+                  "must_frame_entities": [
+                    "rider_gloves"
+                  ],
+                  "ndc_margin": -0.08,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.15,
+                  "tau_ceil": 0.38
+                }
+              },
+              {
+                "id": "CP_D5_shot02_macro_glove_putty_framing",
+                "title": "Shot 2 (Frames 90-132) macro insert frames yellow_block_putty_cradle during gloved-hand putty molding",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_02_macro_glove_putty_press",
+                  "must_frame_entities": [
+                    "yellow_block_putty_cradle"
+                  ],
+                  "ndc_margin": -0.12,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.85
+                }
+              },
+              {
+                "id": "CP_D5_shot03_side_seating_framing",
+                "title": "Shot 3 (Frames 133-190) side profile frames rider_gloves seating green_pencil_crossbar inside safe frustum",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_03_side_crossbar_seating",
+                  "must_frame_entities": [
+                    "rider_gloves",
+                    "green_pencil_crossbar"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.9
+                }
+              },
+              {
+                "id": "CP_D5_shot04_lateral_tracking_dolly_and_framing",
+                "title": "Shot 4 (Frames 191-683) lateral side-tracking dolly executes >=4.5m smooth camera travel while framing rider_body and bike_frame_and_fork across the 4-pencil traverse",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_04_side_tracking_pencil_course",
+                  "must_frame_entities": [
+                    "rider_body",
+                    "bike_frame_and_fork"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 4.5,
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.85
+                }
+              },
+              {
+                "id": "CP_D5_shot05_frontal_hippie_jump_framing",
+                "title": "Shot 5 (Frames 684-770) frontal gate view frames green_pencil_crossbar, crossbar_letter_blocks, and vaulting rider_body",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_05_frontal_crossbar_hippie_jump",
+                  "must_frame_entities": [
+                    "green_pencil_crossbar",
+                    "crossbar_letter_blocks",
+                    "rider_body"
+                  ],
+                  "ndc_margin": 0.015,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.84
+                }
+              },
+              {
+                "id": "CP_D5_shot06_stepped_climb_wide_framing",
+                "title": "Shot 6 (Frames 771-881) side-wide frames lower_climb_steps, high_blue_block, playing_card_house, and ascending rider_body",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_06_side_stepped_block_climb",
+                  "must_frame_entities": [
+                    "lower_climb_steps",
+                    "high_blue_block",
+                    "playing_card_house",
+                    "rider_body"
+                  ],
+                  "ndc_margin": 0.015,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.9
+                }
+              },
+              {
+                "id": "CP_D5_shot07_overhead_card_collapse_framing",
+                "title": "Shot 7 (Frames 882-996) elevated spotlit overhead frames high_blue_block, collapsing playing_card_house, and rider_body",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_07_overhead_card_house_collapse",
+                  "must_frame_entities": [
+                    "high_blue_block",
+                    "playing_card_house",
+                    "rider_body"
+                  ],
+                  "ndc_margin": 0.015,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.88
+                }
+              },
+              {
+                "id": "CP_D5_shot08_high_oblique_balls_framing",
+                "title": "Shot 8 (Frames 997-1093) high-oblique wall-lane view frames red_exercise_ball, blue_exercise_ball, and frontflipping rider_body",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_08_high_oblique_red_ball_frontflip",
+                  "must_frame_entities": [
+                    "red_exercise_ball",
+                    "blue_exercise_ball",
+                    "rider_body"
+                  ],
+                  "ndc_margin": 0.015,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.8
+                }
+              },
+              {
+                "id": "CP_D5_shot09_topdown_kicker_backflip_framing",
+                "title": "Shot 9 (Frames 1094-1159) nadir top-down view frames red_prism_block and backflipping rider_body across yellow_kicker_ramp",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_09_topdown_kicker_backflip",
+                  "must_frame_entities": [
+                    "red_prism_block",
+                    "rider_body"
+                  ],
+                  "ndc_margin": 0.015,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.84
+                }
+              },
+              {
+                "id": "CP_D5_shot10_oblique_replay_and_finish_tracking",
+                "title": "Shot 10 (Frames 1160-1315) low-oblique replay and finish camera translates >=1.4m north-eastward while framing rubik_cube_landmark and finish_high_green_block",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": false,
+                "params": {
+                  "shot_id": "shot_10_oblique_replay_and_green_finish",
+                  "must_frame_entities": [
+                    "rubik_cube_landmark",
+                    "finish_high_green_block"
+                  ],
+                  "ndc_margin": 0.015,
+                  "min_camera_travel_m": 1.4,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.88
+                }
+              },
+              {
+                "id": "CP_D5_ten_shot_grammar_spotlight_and_cut_continuity_vlm",
+                "title": "Ten-shot multi-scale camera choreography, 180-deg Stage-Front hemisphere consistency, overhead spotlight framing, and smooth tracking parallax against inputs/reference.mp4 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    45,
+                    110,
+                    165,
+                    350,
+                    718,
+                    845,
+                    882,
+                    955,
+                    1025,
+                    1115,
+                    1195,
+                    1300
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Evaluate on 0-4 the 10-shot camera cinematography and framing continuity against inputs/reference.mp4: do the opening close-ups/macro glove insert (Shots 1-3), smooth lateral tracking dolly (Shot 4), centered frontal crossbar view (Shot 5), side stepped-climb wide (Shot 6), spotlit high-oblique overhead (Shot 7), rear-wall high-oblique ball angle (Shot 8), nadir top-down kicker overhead (Shot 9), and low-oblique replay-to-finish tracking shot (Shot 10) match the reference focal framing, viewing elevations, spotlight pool readability, and 180-degree spatial axis without awkward subject clipping?",
+                  "pass_criteria": "Accurate 10-shot camera angles, lens focal lengths, smooth lateral tracking in Shots 4 and 10, crisp overhead spotlight-pool framing in Shots 7 and 9, unbroken 180-degree stage axis, and clean visibility of active contact points and airborne flips.",
+                  "deduction_focus": "Deduct strictly within D5 scope if: camera angles flatten overhead shots into side views or omit the macro glove insert; lateral tracking in Shot 4 or Shot 10 is jerky or static so the rider exits prematurely; camera cuts flip the 180-degree left/right stage axis; or active contact points/wheels are accidentally cropped off-screen during key stunts."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_trials_bike_rolling_kinematics_and_rider_biomechanics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_setup_stance_planted_foot_anti_skating",
+                "title": "Planted-foot anti-skating probe on rider_body standing on stage_floor while seating green_pencil_crossbar in Shot 3 (Frames 135-188)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "rider_body"
+                  ],
+                  "floor_entity": "stage_floor",
+                  "frame_range": [
+                    135,
+                    188
+                  ],
+                  "stance_margin_m": 0.04,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.45
+                }
+              },
+              {
+                "id": "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm",
+                "title": "Trials bike & rider biomechanical naturalness: arc-length-matched rolling wheel spin vs brake-locked hops, handlebar steering, preload/landing joint flexion, hippie-jump tuck, and smooth 360-deg flip dynamics (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    230,
+                    310,
+                    485,
+                    630,
+                    712,
+                    730,
+                    810,
+                    925,
+                    1034,
+                    1125,
+                    1200,
+                    1305
+                  ],
+                  "clip_pad_frames": 5,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Evaluate on 0-4 the mechanical and biomechanical motion quality of the rider and trials bike across the 43.88s run: (1) do front and rear wheels spin proportionally to travel distance while rolling on pencil beams/floor and lock crisply during planted hops and trackstands, with zero lateral tire skating? (2) does the rider exhibit natural knee, hip, ankle, and elbow preload compression before every hop/flip and cushioned absorption upon every landing? (3) during the Shot 5 hippie jump and both 360-degree inverted flips (Shot 8 red ball & Shots 9-10 kicker backflip), do the body tuck, angular velocity, and gravity arcs look fluid and physically weighted rather than stiff linear keyframe interpolation?",
+                  "pass_criteria": "Realistic distance-matched wheel rotation, brake-locked trials hop pivots, active handlebar micro-steering, expressive full-body rider preload and landing flexion, athletic hippie-jump tuck and remount, and smooth ballistic 360-degree aerial rotations.",
+                  "deduction_focus": "Deduct strictly within D6 scope if: wheels fail to spin while rolling or slide sideways like an ice skate; the rider remains a rigid statue with frozen knees/elbows during hops and landings; jumps follow piecewise-linear triangle trajectories instead of smooth gravity parabolas; or aerial 360-degree flips snap mechanically without continuous rotational momentum."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_25_course_entities_decoupled": {
+          "title": "全部 25 项核心场景实体（骑手躯干与独立手套、三部件解耦攀爬车、独立小型红橡皮泥卡座、5 根巨型彩铅、支撑与攀爬积木组、扑克牌屋、红蓝大球、黄色起跳坡、红三棱柱、终点双绿阶、三阶魔方、双色背景墙与连续细分地面板）完整存在且互不合并"
+        },
+        "CP_D1_static_stage_and_rigid_obstacles_world_lock": {
+          "title": "跨 10 次切镜静态舞台与 14 组刚性障碍世界坐标零漂移锁定探针（Frames 1–1315 全程严禁按镜头偷移或缩放障碍物）"
+        },
+        "CP_D1_crossbar_locked_after_opening_placement": {
+          "title": "绿铅笔横杆与红橡皮泥卡座安放后空间锁定探针：自 Frame 190 安放完成后在 Frames 195–1315 保持架设原位（杜绝分镜 5 偷抬横杆躲避穿模）"
+        },
+        "CP_D1_detailed_untextured_proxy_and_toy_arena_vlm": {
+          "title": "无贴图精细素模几何、物体级均匀哑光单色、无座管关节化攀爬车、巨型玩具群与双色背景墙连续舞台严格契合 granularity_reference.png（0–4 五档锚定）"
+        },
+        "CP_D2_multishot_10frame_macro_edge_ssim": {
+          "title": "横跨全片 10 个分镜关键锚点帧相对 inputs/reference.mp4 的宏观几何轮廓结构对齐度（Edge-SSIM）"
+        },
+        "CP_D2_card_house_upright_before_jump_world_lock": {
+          "title": "起跳前扑克牌屋直立状态保真探针：Frames 191–912 期间 playing_card_house 保持静止直立（杜绝预先铺平充当静态斜坡）"
+        },
+        "CP_D2_spatiotemporal_blocking_and_anchor_cuts_vlm": {
+          "title": "U 形赛道行进路线、全部 9 处硬切帧点（@90/@133/@191/@684/@771/@882/@997/@1094/@1160）、@882 最高蓝台顺接及 @1160 后空翻多角度回放对齐度（0–4 五档锚定）"
+        },
+        "CP_D3_opening_glove_to_putty_and_pencil_contact": {
+          "title": "分镜 1–3 手套按压橡皮泥卡座闭合接触：glove_press_green_pencil_mount 期间 rider_gloves 与独立 yellow_block_putty_cradle 持续贴合（<= 40 mm 持续 >= 45 帧）"
+        },
+        "CP_D3_crossbar_seated_on_letter_blocks_contact": {
+          "title": "绿铅笔横杆承重坐落探针：Frames 195–770 期间 green_pencil_crossbar 稳固贴合于 crossbar_letter_blocks 顶面卡座（p75 间隙 <= 25 mm，零悬空横杆）"
+        },
+        "CP_D3_rider_to_bike_coupled_grips_and_pedals": {
+          "title": "骑行阶段手把与脚踏双向耦合：分镜 4 骑行全程 rider_gloves（握把）与 rider_body（踏板）同时与 bike_frame_and_fork 保持闭合接触（<= 48 mm）"
+        },
+        "CP_D3_blue_pencil_beam_sustained_tire_contact": {
+          "title": "第一根巨型蓝铅笔窄梁平衡接触：Frames 200–305 期间 bike_rear_wheel 持续稳踏 blue_pencil_beam 顶脊（<= 38 mm）"
+        },
+        "CP_D3_mid_deck_and_red_pencil_climb_contact": {
+          "title": "第二根巨型红铅笔上坡攀爬接触：Frames 360–510 期间 bike_rear_wheel 沿 red_pencil_beam 持续保持承重接触（<= 38 mm）"
+        },
+        "CP_D3_mid_green_deck_hop_landing_contact": {
+          "title": "中段大型绿平台跳上过渡接触：pencil_beams_and_pivot_traverse 期间 bike_rear_wheel 扎实落上 pencil_route_support_blocks 台面（最小间隙 <= 30 mm）"
+        },
+        "CP_D3_yellow_pencil_beam_sustained_tire_contact": {
+          "title": "第三根巨型黄铅笔横向跨隙骑行接触：Frames 512–595 期间 bike_rear_wheel 持续稳踏 yellow_pencil_beam（<= 38 mm）"
+        },
+        "CP_D3_purple_pencil_ramp_descent_contact": {
+          "title": "第四根巨型紫铅笔下坡滑落接触：Frames 592–678 期间 bike_front_wheel 沿 purple_pencil_ramp 持续贴坡滚行（<= 38 mm）"
+        },
+        "CP_D3_hippie_jump_swept_crossbar_non_penetration": {
+          "title": "分镜 5 跃横杆逐帧（stride=1）全扫掠零穿模探针：上方腾跃的骑手/手套与下方滚过的车架车把/前后轮相对 green_pencil_crossbar 零体积穿模"
+        },
+        "CP_D3_lower_climb_steps_tire_contact": {
+          "title": "前两级积木台阶逐级点跳接触：stepped_climb_to_high_blue_block 期间 bike_rear_wheel 与 lower_climb_steps 形成真实承重接触（<= 35 mm）"
+        },
+        "CP_D3_high_blue_block_cut882_support_contact": {
+          "title": "锚点切镜 #1（@882）固定切镜窗口（Frames 881–885）承重连续性探针：切镜前后 bike_rear_wheel 持续稳踏 high_blue_block 顶面（p75 间隙 <= 40 mm）"
+        },
+        "CP_D3_card_house_touchdown_and_ride_contact": {
+          "title": "扑克牌屋跨隙落点接触探针：card_house_landing_and_collapse 触牌时刻 bike_front_wheel 真实落在 playing_card_house 顶牌表面（<= 45 mm）"
+        },
+        "CP_D3_red_ball_plant_rebound_contact": {
+          "title": "巨型红球点撑反冲真实接触探针：red_ball_plant_and_frontflip 发力时刻 bike_front_wheel 与 red_exercise_ball 形成直接接触（<= 55 mm，杜绝隔空自翻）"
+        },
+        "CP_D3_blue_ball_untouched_clearance": {
+          "title": "分镜 8 邻近蓝球安全避让净空：Frames 997–1093 全程攀爬车与靠墙静止的 blue_exercise_ball 保持真实物理净空（>= 0.25 m）"
+        },
+        "CP_D3_kicker_ramp_dual_angle_takeoff_contact": {
+          "title": "分镜 10 斜向回放黄色双曲起跳坡压坡接触：Frames 1164–1192 后空翻起跳前 bike_rear_wheel 与 yellow_kicker_ramp 坡面形成真实接触（<= 40 mm）"
+        },
+        "CP_D3_backflip_apex_clearance_above_red_prism": {
+          "title": "红三棱柱上方真实高空后空翻净空：kicker_backflip_replay_and_green_finish 腾空最高点帧车轮距 red_prism_block 保持 >= 0.40 m 正净空"
+        },
+        "CP_D3_finish_low_step_and_high_green_block_balance": {
+          "title": "终点高绿台点跳转向与前轮承重定格探针：Frames 1275–1315 期间 bike_front_wheel 在 finish_high_green_block 顶面持续稳固承重（<= 48 mm）"
+        },
+        "CP_D3_finish_low_green_step_transfer_contact": {
+          "title": "终点前低矮绿阶过渡骑行接触：Frames 1245–1274 期间 bike_rear_wheel 滚过 finish_low_green_step 台面（<= 40 mm）"
+        },
+        "CP_D3_pencil_traverse_swept_non_penetration": {
+          "title": "分镜 4 固定窗口（Frames 195–680）四色巨型铅笔窄梁骑行全程零陷轮穿模（6 组轮—笔/积木配对 3.5 mm 法向内缩 BVH 检测）"
+        },
+        "CP_D3_full_timeline_stage_and_obstacle_non_penetration": {
+          "title": "全片 1315 帧核心轮/车架/骑手与细分舞台地面板、高蓝台、红三棱柱及终点双绿台 9 组刚体配对零体积穿模（4.0 mm 法向内缩 BVH 检测）"
+        },
+        "CP_D3_physical_contact_seating_and_non_penetration_vlm": {
+          "title": "全流程视觉接触闭合与净空审计：手套按压卡座、窄铅笔胎面坐落、手把脚踏贴合、横杆上下净空与终点高绿台真实承重平衡（0–4 五档锚定）"
+        },
+        "CP_D4_full_course_rider_and_bike_3d_travel": {
+          "title": "全赛道 U 形环线三维运动覆盖探针：Frames 191–1315 期间骑手身体、手套、车架及前后双轮各自累计三维空间行程 >= 22.0 m"
+        },
+        "CP_D4_hippie_jump_rider_bike_decoupling_clearance": {
+          "title": "分镜 5 Hippie Jump 人车分离定量验证：hippie_jump_over_green_pencil 腾跃最高点 rider_body 与下方滚过的 bike_frame_and_fork 产生真实垂直分离（>= 0.18 m）"
+        },
+        "CP_D4_hippie_jump_post_vault_recoupling": {
+          "title": "分镜 5 跃过横杆后精准落把落踏重耦合：Frames 732–768 期间 rider_gloves 与 rider_body 重新与 bike_frame_and_fork 恢复持续闭合接触（<= 48 mm）"
+        },
+        "CP_D4_card_house_dynamic_collapse_displacement": {
+          "title": "分镜 7 扑克牌屋受载动态坍塌位移探针：Frames 885–985 期间 playing_card_house 在车轮落地载荷下发生 >= 0.28 m 三维坍塌下沉与顺向铺展（严禁做成静态刚性硬桌）"
+        },
+        "CP_D4_card_house_collapsed_state_persistence": {
+          "title": "坍塌扑克牌屋终态持久化锁定：Frames 985–1315 期间已平铺于地面的 playing_card_house 保持静止坍塌终态不回弹"
+        },
+        "CP_D4_multi_stunt_causal_chains_and_replay_vlm": {
+          "title": "五大核心特技物理因果链审计：180° 高位点跳掉头、人车分离跃横杆并重落脚踏、触牌触发扑克牌屋顺向坍塌、红球点撑反冲 360° 前空翻与双角度后空翻回放一致性（0–4 五档锚定）"
+        },
+        "CP_D5_shot01_front_setup_framing": {
+          "title": "分镜 1（Frames 1–89）正面绿铅笔整理近景视锥安全构图探针"
+        },
+        "CP_D5_shot02_macro_glove_putty_framing": {
+          "title": "分镜 2（Frames 90–132）微距特写框入小型红色橡皮泥卡座 yellow_block_putty_cradle 视锥构图探针"
+        },
+        "CP_D5_shot03_side_seating_framing": {
+          "title": "分镜 3（Frames 133–190）侧面安放固定绿铅笔横杆中景视锥构图探针"
+        },
+        "CP_D5_shot04_lateral_tracking_dolly_and_framing": {
+          "title": "分镜 4（Frames 191–683）长程横向移动跟拍探针：相机三维横移 >= 4.5 m 且全程稳固框入骑手与攀爬车"
+        },
+        "CP_D5_shot05_frontal_hippie_jump_framing": {
+          "title": "分镜 5（Frames 684–770）正面字母积木门架与人车分离跃绿铅笔视锥构图探针"
+        },
+        "CP_D5_shot06_stepped_climb_wide_framing": {
+          "title": "分镜 6（Frames 771–881）侧面三级积木攀爬与直立扑克牌屋全景视锥构图探针"
+        },
+        "CP_D5_shot07_overhead_card_collapse_framing": {
+          "title": "分镜 7（Frames 882–996）高角度聚光俯拍跨隙跳上并压塌扑克牌屋视锥构图探针"
+        },
+        "CP_D5_shot08_high_oblique_balls_framing": {
+          "title": "分镜 8（Frames 997–1093）靠墙高斜俯角红蓝双球与前空翻视锥构图探针"
+        },
+        "CP_D5_shot09_topdown_kicker_backflip_framing": {
+          "title": "分镜 9（Frames 1094–1159）垂直俯视黄坡起跳飞越红三棱柱后空翻视锥构图探针"
+        },
+        "CP_D5_shot10_oblique_replay_and_finish_tracking": {
+          "title": "分镜 10（Frames 1160–1315）斜向广角后空翻回放与向东北推进跟拍（>= 1.4 m）框入三阶魔方与终点高绿台探针"
+        },
+        "CP_D5_ten_shot_grammar_spotlight_and_cut_continuity_vlm": {
+          "title": "十分镜多尺度摄影调度（微距特写、长横移跟拍、聚光高俯角/垂直顶视、斜向回放摇移）、180° 舞台轴线一致性与防裁切构图（0–4 五档锚定）"
+        },
+        "CP_D6_setup_stance_planted_foot_anti_skating": {
+          "title": "分镜 3 徒步站立安放绿铅笔横杆期间 rider_body 接地支撑脚防滑步速度探针（Frames 135–188）"
+        },
+        "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm": {
+          "title": "攀爬车滚动运动学与骑手生物力学自然度：弧长匹配车轮自转 vs 点跳锁轮、车把微转向、起跳蓄力与落地屈膝屈肘缓冲、跃横杆收腿及双 360° 空翻角动量流畅度（0–4 五档锚定）"
         }
       },
       "generation_results": [],

@@ -1,0 +1,698 @@
+{
+  "task_id": "3d_043_rec_vid",
+  "track": "3D_Track",
+  "category": "reconstruction",
+  "require_video": false,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "mujoco_assemblies"
+  ],
+  "dimension_weights": {
+    "D1": 20.0,
+    "D2": 16.0,
+    "D3": 24.0,
+    "D4": 18.0,
+    "D5": 10.0,
+    "D6": 12.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_multizone_kitchen_topology_and_hollow_cavities",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_22_kitchen_and_dining_entities_present_and_decoupled",
+          "title": "All 22 multi-zone kitchen and window-dining entities (tile floor, backface-culled walls/ceiling, east prep & hutch run, L-turn cabinets, recessed sink & faucet, dishwasher, gas range, overhead microwave, French-door refrigerator, southwest pantry, hinged room door, 2 stools, totes, laundry sorter, pantry bookcase, air cooler, mirrored dresser, dining table, 4 chairs, fruit bowl, stockpot & tableware) present as distinct non-merged meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": true,
+          "params": {
+            "entity_ids": [
+              "kitchen_tile_floor",
+              "kitchen_walls_and_ceiling",
+              "east_prep_cabinet_and_hutch_run",
+              "sink_and_l_counter_cabinets",
+              "recessed_sink_basin_and_faucet",
+              "stainless_dishwasher",
+              "gas_range_oven",
+              "overhead_microwave",
+              "french_door_refrigerator",
+              "southwest_fridge_pantry",
+              "southwest_hinged_room_door",
+              "two_step_wooden_stool",
+              "floor_shopping_totes",
+              "wooden_bar_stool",
+              "rolling_laundry_sorter",
+              "wooden_pantry_bookcase",
+              "portable_air_cooler",
+              "antique_mirrored_dresser",
+              "dining_pedestal_table",
+              "wrought_iron_dining_chairs",
+              "dining_fruit_bowl",
+              "dining_tableware_and_stockpot"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.75,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D1_overhead_microwave_elevation_and_cooktop_clearance",
+          "title": "Open over-range cooking clearance: overhead_microwave maintains >=0.20m vertical separation above gas_range_oven backguard (never fused into a monolithic block)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "overhead_microwave",
+            "entity_b": "gas_range_oven",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.08,
+            "tau_ceil": 0.2
+          }
+        },
+        {
+          "id": "CP_D1_dining_fruit_bowl_tabletop_elevation_above_floor",
+          "title": "Elevated pedestal dining tabletop geometry: dining_fruit_bowl maintains >=0.65m vertical height clearance above kitchen_tile_floor",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "dining_fruit_bowl",
+            "entity_b": "kitchen_tile_floor",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.35,
+            "tau_ceil": 0.65
+          }
+        },
+        {
+          "id": "CP_D1_open_cavities_doorways_and_backface_shell_vlm",
+          "title": "Multi-zone 3D structural topology, backface-culled room shell & true open hollow cavities: unobstructed exterior quad_NE/NW/SE/SW inspection, open north hallway & southwest office doorways, depressed corner sink basin, open hutch & pantry bookcase shelves, and open under-furniture leg clearances (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "ref_video": "40777060.mov",
+            "frames": [
+              67,
+              608,
+              902,
+              1400,
+              1838,
+              1934,
+              3621,
+              3873
+            ],
+            "question": "Inspect the candidate 3D multi-view renders (calibrated cameras and exterior oblique quad_NE, quad_NW, quad_SE, quad_SW views) against the baseline walkthrough frames from 40777060.mov on 0-4 strictly for 3D structural completeness, backface-culled room shell visibility, and open hollow negative-space topology (IMPORTANT: this is a full textured Principled BSDF / PBR 3D reconstruction task rather than an untextured clay proxy task; also do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): (1) do the exterior oblique quad_NE/NW/SE/SW renders see cleanly into the entire kitchen and window-dining layout through backface-culled outer walls and ceiling while interior calibrated views still show complete enclosed walls and ceiling? (2) are BOTH wood-trimmed doorways (north_hallway_doorway with upper pull-up bar, and southwest_office_doorway with its white 6-panel leaf swung ~90 deg open) plus the east living-room pass-through cased opening genuinely open portals rather than sealed flat walls? (3) is recessed_sink_basin_and_faucet a genuinely depressed hollow basin below the countertop plane, and do the 4-tier open display hutch and 6-tier wooden_pantry_bookcase have true recessed open shelving bays? (4) do dining_pedestal_table, all four wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, and rolling_laundry_sorter preserve open under-table/leg/frame clearances and distinct 3D tabletop vessels rather than solid extruded blocks?",
+            "pass_criteria": "Unobstructed exterior quadrant visibility via inward-facing backface-culled outer shell, two genuinely open doorways plus open pass-through bar, true depressed corner sink basin, open multi-tier hutch and pantry bookcase bays, hollow ceramic bowls, and open under-furniture leg clearances across all zones in textured PBR 3D geometry.",
+            "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone layout connectivity, backface-culled exterior visibility, and open hollow cavities on this textured PBR 3D reconstruction (never deduct for textured PBR materials, the prescribed 90-deg coded-raster cam_frame_* orientation, or the 16:9 1280x720 harness edge crop). Deduct if opaque outer walls/ceiling block quad_NE/NW/SE/SW from seeing inside, if doorways are sealed shut with flat blocker planes, if the sink is flat-capped flush with the counter, if hutch/bookcase shelves or dining table/chairs are solid blocks lacking hollow bays or leg clearance, or if major zones/appliances are missing or melted.",
+            "anchors": {
+              "4": "Studio-grade multi-zone 3D topology (1.00): Exterior quad views see unobstructed across the entire kitchen and window-dining interior; both doorways and the pass-through bar are genuinely open; corner sink is deeply recessed; 4-tier hutch and 6-tier pantry bookcase have crisp open bays; all 4 chairs, pedestal table, stools, cart, appliances, and hollow tabletop vessels have clean decoupled 3D geometry.",
+              "3": "Strong 3D topology with minor local simplifications (0.75): Backface-culled shell, both open doorways, depressed sink basin, open hutch/bookcase bays, and open chair/table leg clearances all hold cleanly, with only 1-2 minor simplifications on small shelf items or trim moldings.",
+              "2": "Partial / blocky 3D reconstruction or obstructed negative spaces (0.50): Macro kitchen and dining layout is recognizable, but either exterior quad views are partially blocked by non-culled shell walls, doorways/shelves/sink are capped as shallow or solid boxes, or furniture under-clearances are fused into blocky pillars.",
+              "1": "Severely incomplete or fused 3D geometry (0.25): Entire zones (such as the south window dining area or L-turn sink/range run) are missing, collapsed, melted into a single noisy mesh, or completely occluded by an unculled outer box.",
+              "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential kitchen and window-dining interior in 3D."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2_walkthrough_reference_pbr_and_relighting_alignment",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_multizone_prop_identities_and_pbr_materials_vlm",
+          "title": "Cross-zone object identity, color coding, and Principled BSDF / PBR material fidelity against 40777060.mov walkthrough anchors (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "ref_video": "40777060.mov",
+            "frames": [
+              67,
+              608,
+              902,
+              1400,
+              1838,
+              1934,
+              3621,
+              3873
+            ],
+            "question": "Compare the candidate 3D renders against the baseline walkthrough reference frames from 40777060.mov on 0-4 strictly for object identity fidelity, spatial placement, and PBR material differentiation (IMPORTANT: do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): do the reconstructed assets faithfully match the cream raised-panel cabinetry with dark espresso crown molding, beige ceramic floor tiles, travertine subway tile backsplash, brushed stainless dishwasher, 5-burner black/stainless gas range with cast-iron grates, stainless overhead microwave, stainless French-door refrigerator with neon-green circular door magnet, floral two-step wooden stool, blue-red floor shopping totes, natural wood bar stool with pink seat bag, 3-bag chrome laundry sorter, stocked 6-tier brown wood pantry bookcase, white portable air cooler, burgundy/sheer window curtains, dark carved mirrored dresser, scalloped marble-top pedestal dining table, 4 red-cushioned wrought-iron chairs, blue-white fruit bowl with fruit, stainless glass-lidded stockpot, and inverted bright-yellow ceramic mixing bowl (with zero hallucinated objects or 2D projected video cards)?",
+            "pass_criteria": "Accurate multi-zone prop identities, faithful color and surface markings, and differentiated PBR materials (ceramic tile, painted wood, dark crown trim, brushed stainless steel, cast iron, glass, fabric cushions, glazed ceramics, carved dark timber) with zero hallucinated props or flat photo-projection cards.",
+            "deduction_focus": "Audit ONLY alignment of object identities, placement, surface markings, and PBR material differentiation against 40777060.mov (never deduct for the prescribed 90-deg coded-raster cam_frame_* orientation or the 16:9 1280x720 harness edge crop). Deduct for untextured monochrome clay appearance in textured renders, wrong appliance/furniture styles, missing key tabletop or floor props (fruit bowl, yellow bowl, stockpot, floral step stool, totes, laundry sorter, air cooler), projected 2D video cards, or hallucinated furniture.",
+            "anchors": {
+              "4": "High-fidelity walkthrough & PBR material match (1.00): Every kitchen and dining zone reproduces the observed cabinetry profiles, stainless/cast-iron appliances, refrigerator green magnet, stocked shelves, wrought-iron red-cushioned chairs, scalloped marble table, fruit bowl, stockpot, yellow mixing bowl, stools, totes, and realistic PBR roughness/metallic separation.",
+              "3": "Good identity & PBR alignment with minor fine-detail simplifications (0.75): All major cabinetry, appliances, furniture, stools, cart, cooler, and key tabletop vessels match the walkthrough identities and material classes well, with only minor simplification on small shelf trinkets or fine surface graphics.",
+              "2": "Simplified flat-color shading or noticeable prop mismatches (0.50): Macro colors match most built-ins and furniture, but materials lack realistic metallic/roughness contrast (e.g., matte gray plastic instead of brushed stainless steel) or several characteristic props (tabletop bowls, totes, step stool, air cooler, dresser) are generic or omitted.",
+              "1": "Major reference or material breakdown (0.25): Untextured clay look, smeared 2D video projection artifacts, wrong room layout, or multiple contradicted appliances and furniture pieces.",
+              "0": "Unaligned or broken (0.00): Does not visually correspond to the walkthrough kitchen and dining area."
+            }
+          }
+        },
+        {
+          "id": "CP_D2_interior_skylight_luminaire_and_window_relighting_vlm",
+          "title": "Physically plausible 3D interior relighting from recessed kitchen skylight well, ceiling downlights, dining dome fixture, and daylight windows without unlit/emissive cheats (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "ref_video": "40777060.mov",
+            "frames": [
+              127,
+              902,
+              1400,
+              1934,
+              2991,
+              3873
+            ],
+            "question": "Evaluate the candidate 3D renders against 40777060.mov on 0-4 strictly for 3D interior lighting plausibility and shading coherence (do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): is the reconstructed scene illuminated by coherent 3D light sources matching the bright overhead kitchen skylight well, recessed ceiling downlights, south dining ceiling fixture, and daylight entering the sink window and wide south dining window, producing consistent specular highlights on stainless steel/ceramic surfaces and soft contact shadows under cabinets, stools, chairs, and tabletop bowls (with zero unlit Emission-shader surfaces or baked view-dependent glare)?",
+            "pass_criteria": "Balanced, physically coherent 3D interior illumination matching the bright overhead kitchen skylight, warm dining luminaire, and window daylight portals, with natural specular response and grounded contact shadows.",
+            "deduction_focus": "Audit ONLY 3D lighting placement, exposure balance, specular/shadow coherence, and absence of unlit/emissive surface cheats (never deduct for the prescribed 90-deg coded-raster cam_frame_* orientation or the 16:9 1280x720 harness edge crop). Deduct for pitch-dark unlit corners, blown-out overexposure, flat shadowless ambient-only or unlit Emission shading on walls/cabinets, or baked view-locked highlights.",
+            "anchors": {
+              "4": "Studio-grade 3D interior relighting (1.00): Natural overhead skylight and downlight illumination in the kitchen paired with window daylight and warm ceiling lighting in the south dining area, yielding crisp stainless/ceramic highlights and soft grounded contact shadows.",
+              "3": "Plausible 3D interior lighting with minor exposure or shadow softness differences (0.75): True 3D lighting clearly illuminates all zones with believable highlights and shadows, with minor local brightness or color-temperature difference relative to the video.",
+              "2": "Overly flat uniform lighting or harsh poorly balanced point lights (0.50): Scene is visible, but relies on uniform ambient fill with weak directional shadows or exhibits dark under-lit zones and unnatural hotspots.",
+              "1": "Broken lighting or unlit/emissive shader shortcut (0.25): Ordinary surfaces use unlit Emission shaders, severe blown-out whiteout, or near-black unlit renders.",
+              "0": "Unreadable or completely unlit render (0.00): Scene illumination fails."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_built_in_cabinets_and_major_appliances_floor_contact",
+          "title": "Grounded cabinetry & major appliance floor contact: east_prep_cabinet_and_hutch_run, sink_and_l_counter_cabinets, stainless_dishwasher, gas_range_oven, french_door_refrigerator, and southwest_fridge_pantry contact kitchen_tile_floor within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "east_prep_cabinet_and_hutch_run",
+              "sink_and_l_counter_cabinets",
+              "stainless_dishwasher",
+              "gas_range_oven",
+              "french_door_refrigerator",
+              "southwest_fridge_pantry"
+            ],
+            "entity_b": "kitchen_tile_floor",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D3_dining_and_movable_furniture_floor_contact",
+          "title": "Grounded furniture, stools, cart & floor clutter contact: dining_pedestal_table, wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, rolling_laundry_sorter, wooden_pantry_bookcase, portable_air_cooler, antique_mirrored_dresser, and floor_shopping_totes rest on kitchen_tile_floor within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "dining_pedestal_table",
+              "wrought_iron_dining_chairs",
+              "wooden_bar_stool",
+              "two_step_wooden_stool",
+              "rolling_laundry_sorter",
+              "wooden_pantry_bookcase",
+              "portable_air_cooler",
+              "antique_mirrored_dresser",
+              "floor_shopping_totes"
+            ],
+            "entity_b": "kitchen_tile_floor",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D3_multizone_12pair_bvh_non_penetration",
+          "title": "Zero volumetric mesh interpenetration across 12 tight stool/floor, stool/refrigerator, bar-stool/floor, sorter/bookcase, totes/cabinet, dining-table/floor, chairs/table, and vessel/tabletop pairs (2.5mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": true,
+          "params": {
+            "pairs": [
+              [
+                "two_step_wooden_stool",
+                "kitchen_tile_floor"
+              ],
+              [
+                "two_step_wooden_stool",
+                "french_door_refrigerator"
+              ],
+              [
+                "wooden_bar_stool",
+                "kitchen_tile_floor"
+              ],
+              [
+                "rolling_laundry_sorter",
+                "kitchen_tile_floor"
+              ],
+              [
+                "rolling_laundry_sorter",
+                "wooden_pantry_bookcase"
+              ],
+              [
+                "floor_shopping_totes",
+                "east_prep_cabinet_and_hutch_run"
+              ],
+              [
+                "dining_pedestal_table",
+                "kitchen_tile_floor"
+              ],
+              [
+                "wrought_iron_dining_chairs",
+                "dining_pedestal_table"
+              ],
+              [
+                "dining_fruit_bowl",
+                "dining_pedestal_table"
+              ],
+              [
+                "dining_tableware_and_stockpot",
+                "dining_pedestal_table"
+              ],
+              [
+                "dining_fruit_bowl",
+                "dining_tableware_and_stockpot"
+              ],
+              [
+                "portable_air_cooler",
+                "kitchen_tile_floor"
+              ]
+            ],
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.065
+          }
+        },
+        {
+          "id": "CP_D3_visual_grounding_and_tabletop_contact_closure_vlm",
+          "title": "Visual support equilibrium across kitchen & dining zones: flush chair/stool legs, caster wheels, pedestal base, shopping totes, and tabletop vessels without hovering or sinking (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "ref_video": "40777060.mov",
+            "frames": [
+              67,
+              1376,
+              1838,
+              1934,
+              3459,
+              3873
+            ],
+            "question": "Audit the candidate 3D renders on 0-4 strictly for physical contact closure, support equilibrium, and non-penetration (do NOT penalize cam_frame_* renders for either the prescribed 90-deg unrotated raw-sensor orientation where sky_direction is Left per CAMERA_FORMAT.md or the 16:9 1280x720 multi-view harness symmetric edge crop of 12.5% off coded top/bottom borders relative to 4:3 1920x1440 video frames): do all cabinet toe-kicks, appliances, two_step_wooden_stool, wooden_bar_stool, rolling_laundry_sorter casters, portable_air_cooler, dining_pedestal_table base, all four wrought_iron_dining_chairs, floor_shopping_totes, and the tabletop vessels (dining_fruit_bowl, stainless stockpot, inverted yellow bowl) sit flush on their physical supporting surfaces with zero mid-air hovering, leg sinking into the tile floor, or mesh clipping into adjacent cabinetry/walls?",
+            "pass_criteria": "Every floor-standing cabinet, appliance, table, chair, stool, wheeled cart/cooler, tote bag, and tabletop vessel rests flush on its supporting surface with zero hovering, floor sinking, or interpenetration.",
+            "deduction_focus": "Audit ONLY physical contact seating, support equilibrium, and absence of floating or interpenetration (never deduct for the prescribed 90-deg coded-raster cam_frame_* orientation or the 16:9 1280x720 harness edge crop). Deduct for hovering stools/chairs/bowls, chair legs or casters buried inside the tile floor, floating overhead microwave or wall cabinets lacking wall/cabinet contact, or props clipping through cabinet doors or tabletops.",
+            "anchors": {
+              "4": "Flawless grounded contact & tabletop seating (1.00): Every cabinet base, appliance, step stool, bar stool, caster wheel, pedestal base, wrought-iron chair leg, tote bag, and dining-table vessel sits flush on its support with zero hovering and zero clipping.",
+              "3": "Clean physical grounding with minor local contact imperfections (0.75): All major appliances, furniture, stools, chairs, and tabletop vessels rest stably on their supports, with at most 1-2 millimeter-scale gap or minor clutter contact simplifications.",
+              "2": "Noticeable floating or clipping defects (0.50): Several tabletop vessels, chair legs, or stools visibly hover above their support or noticeably sink/clip into the floor, table, or adjacent cabinets.",
+              "1": "Severe physical grounding failure (0.25): Widespread mid-air floating props, deep floor/table interpenetration, or unsupported mid-air structures.",
+              "0": "Broken spatial grounding (0.00): Objects lack coherent floor, counter, or table support."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_dining_vessels_to_pedestal_table_load_contact",
+          "title": "Dining tabletop load path closure: dining_fruit_bowl and dining_tableware_and_stockpot maintain direct bearing contact (<=15mm) atop dining_pedestal_table",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "dining_fruit_bowl",
+              "dining_tableware_and_stockpot"
+            ],
+            "entity_b": "dining_pedestal_table",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.1
+          }
+        },
+        {
+          "id": "CP_D4_recessed_sink_to_l_counter_mounting_contact",
+          "title": "Countertop sink mounting closure: recessed_sink_basin_and_faucet mounts flush into sink_and_l_counter_cabinets within <=15mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "recessed_sink_basin_and_faucet",
+            "entity_b": "sink_and_l_counter_cabinets",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.1
+          }
+        },
+        {
+          "id": "CP_D4_overhead_microwave_to_upper_cabinet_mounting_contact",
+          "title": "Suspended appliance load path closure: overhead_microwave mounts directly to upper wall cabinetry of sink_and_l_counter_cabinets within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "overhead_microwave",
+            "entity_b": "sink_and_l_counter_cabinets",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D4_hinged_room_door_to_wall_jamb_mounting_contact",
+          "title": "Doorway hinge mounting closure: southwest_hinged_room_door connects directly to southwest_office_doorway jamb on kitchen_walls_and_ceiling within <=25mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "southwest_hinged_room_door",
+            "entity_b": "kitchen_walls_and_ceiling",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.14
+          }
+        },
+        {
+          "id": "CP_D4_mujoco_14body_passive_gravity_settling",
+          "title": "MuJoCo passive gravity equilibrium: >=14 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_gravity_settling",
+          "critical": true,
+          "params": {
+            "min_movable_bodies": 14,
+            "settle_seconds": 3.0
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5_calibrated_camera_projection_and_multizone_framing",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_frame0066_east_prep_frustum_registration_code",
+          "title": "Calibrated East Prep & Hutch camera frame_0066 (frame_index=66, pts=18473) projects floor_shopping_totes cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_frame_0066_east_prep_and_hutch",
+            "must_frame_entities": [
+              "floor_shopping_totes"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_frame0901_range_and_microwave_frustum_registration_code",
+          "title": "Calibrated West Cooking camera frame_0901 (frame_index=901, pts=252178) projects overhead_microwave and gas_range_oven cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_frame_0901_range_and_microwave",
+            "must_frame_entities": [
+              "overhead_microwave",
+              "gas_range_oven"
+            ],
+            "ndc_margin": 0.01,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_frame1399_fridge_stool_door_frustum_registration_code",
+          "title": "Calibrated West Refrigeration camera frame_1399 (frame_index=1399, pts=391562) projects french_door_refrigerator and southwest_hinged_room_door cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_frame_1399_refrigerator_stool_and_door",
+            "must_frame_entities": [
+              "french_door_refrigerator",
+              "southwest_hinged_room_door"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_frame1933_window_dining_frustum_registration_code",
+          "title": "Calibrated South Window Dining camera frame_1933 (frame_index=1933, pts=541022) projects wooden_pantry_bookcase, dining_pedestal_table, wrought_iron_dining_chairs, dining_fruit_bowl, dining_tableware_and_stockpot, and portable_air_cooler within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_frame_1933_window_dining_and_bookcase",
+            "must_frame_entities": [
+              "wooden_pantry_bookcase",
+              "dining_pedestal_table",
+              "wrought_iron_dining_chairs",
+              "dining_fruit_bowl",
+              "dining_tableware_and_stockpot",
+              "portable_air_cooler"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_frame3620_southwest_pantry_doorway_frustum_registration_code",
+          "title": "Calibrated Southwest Office Doorway camera frame_3620 (frame_index=3620, pts=1013191) projects southwest_fridge_pantry cleanly alongside the open office doorway sightline",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_frame_3620_southwest_pantry_and_office_doorway",
+            "must_frame_entities": [
+              "southwest_fridge_pantry"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_frame3872_north_doorway_sink_dishwasher_frustum_code",
+          "title": "Calibrated North Hallway Doorway & L-Turn Sink camera frame_3872 (frame_index=3872, pts=1083722) projects stainless_dishwasher and recessed_sink_basin_and_faucet cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_frame_3872_north_doorway_sink_and_dishwasher",
+            "must_frame_entities": [
+              "stainless_dishwasher",
+              "recessed_sink_basin_and_faucet"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_multiview_projection_and_doorway_sightlines_vlm",
+          "title": "Calibrated 6-camera frustum registration, foreground-to-background occlusion order, and open north/southwest doorway sightlines against 40777060.mov without per-frame pose tampering (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "ref_video": "40777060.mov",
+            "frames": [
+              67,
+              902,
+              1400,
+              1934,
+              3621,
+              3873
+            ],
+            "question": "Compare the 6 candidate calibrated-camera renders (cam_frame_0066, cam_frame_0901, cam_frame_1399, cam_frame_1933, cam_frame_3620, cam_frame_3872) against the corresponding walkthrough frames [67, 902, 1400, 1934, 3621, 3873] from 40777060.mov on 0-4 strictly for 3D camera projection alignment, perspective framing, and depth occlusion ordering (IMPORTANT: per CAMERA_FORMAT.md, cam_frame_* cameras are defined on the raw unrotated 1920x1440 coded raster where sky_direction is Left, whereas the reference video mosaic is auto-rotated 90 deg clockwise to upright portrait, and the 16:9 1280x720 multi-view inspection harness symmetrically crops 12.5% off the coded top/bottom borders relative to 4:3 1920x1440 video frames; mentally rotate cam_frame_* 90 deg clockwise when comparing, and NEVER deduct points for either that raw-sensor 90-deg orientation or the 16:9 1280x720 harness edge crop): (1) does cam_frame_0066 align the east cream prep run, 4-tier open hutch, and foreground floor_shopping_totes? (2) do cam_frame_0901 and cam_frame_1399 align the gas range/overhead microwave and the French-door refrigerator/two-step stool/swung-open white door? (3) does cam_frame_1933 align the window dining table, 4 wrought-iron chairs, tabletop bowls/stockpot, air cooler, and pantry bookcase? (4) do cam_frame_3620 and cam_frame_3872 preserve unobstructed sightlines through BOTH open doorways (southwest_office_doorway and north_hallway_doorway alongside stainless_dishwasher and corner sink)?",
+            "pass_criteria": "Exact 3D projection alignment, field-of-view framing, foreground-to-background occlusion ordering, and open sightlines into both doorways across all 6 calibrated evaluation cameras.",
+            "deduction_focus": "Audit ONLY calibrated 3D perspective registration, focal framing, depth occlusion order, and open doorway sightlines across the 6 calibrated cameras (never deduct for either the prescribed raw coded-raster 90-deg orientation or the 16:9 1280x720 harness edge crop relative to 4:3 video frames). Deduct for wrong viewing directions, broken OpenCV-to-Blender forward/depth flips, large translation/FOV drift, occluded doorway thresholds, or missing calibrated camera renders.",
+            "anchors": {
+              "4": "Exact 6-camera calibrated registration (1.00): All 6 calibrated views match the walkthrough camera perspectives, focal framing, foreground-to-background occlusion layering, and both open doorway sightlines accurately.",
+              "3": "Accurate calibrated framing with minor decimeter-scale offset (0.75): All 6 calibrated cameras point at the exact intended zones with matching occlusion order and open doorway sightlines, showing only slight boundary framing shift.",
+              "2": "Noticeable camera misregistration or FOV mismatch (0.50): Viewing zones are recognizable, but focal length, translation, or depth occlusion layering diverges noticeably in 2 or more calibrated views.",
+              "1": "Severe camera pose or axis-conversion error (0.25): Calibrated cameras point at wrong walls, invert OpenCV-to-Blender forward axes, or miss target zones.",
+              "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed kitchen and dining room."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_mujoco_unit_separated_hinge_and_drawer_kinematics",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_mujoco_rotational_doors_hinge_sweep",
+          "title": "MuJoCo rotational door kinematics (rad): >=7 total articulated joints present and all 4 hinged doors (dishwasher_door_hinge_motor, microwave_door_hinge_motor, under_sink_door_hinge_motor, office_room_door_hinge_motor) sweep >=0.35 rad individually within 600 steps without collision or NaNs",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 7,
+            "actuator_names": [
+              "dishwasher_door_hinge_motor",
+              "microwave_door_hinge_motor",
+              "under_sink_door_hinge_motor",
+              "office_room_door_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D6_mujoco_linear_drawers_slide_sweep",
+          "title": "MuJoCo linear drawer kinematics (m): >=7 total articulated joints present and all 3 pull-out drawers (fridge_upper_freezer_slide_motor, east_prep_top_drawer_slide_motor, range_side_top_drawer_slide_motor) slide >=0.14 m individually within 600 steps without colliding with stools, totes, or adjacent cabinets",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 7,
+            "actuator_names": [
+              "fridge_upper_freezer_slide_motor",
+              "east_prep_top_drawer_slide_motor",
+              "range_side_top_drawer_slide_motor"
+            ],
+            "min_travel_rad_or_m": 0.14
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}
