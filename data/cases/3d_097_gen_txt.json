@@ -1,0 +1,766 @@
+{
+  "task_id": "3d_097_gen_txt",
+  "title_en": "Teaching Kitchen & Pass-Through Island Studio: Coupled Brass Sliding-Bolt & Drop-Leaf Bridge, Rail-Guided Service Cart Carrying Nested Hollow Soup Tureen, Five-Wall Cutlery Drawer & Overhead Sliding Utensil Track",
+  "title_zh": "教学厨房与传菜岛台工作室：跨尺度黄铜滑动插销耦合 90° 翻折过桥、双导轨餐车运载非焊接中空汤盅、五壁中空刀具抽屉与顶置滑轨吊锅系统（Blender PBR + MuJoCo 物理孪生）",
+  "track": "3D_Track",
+  "track_short": "3D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "文生可交互三维场景",
+  "subtype_en": "Text-to-Interactive 3D Scene",
+  "granularity_label_zh": "完整 PBR 真实材质 · MuJoCo 可交互物理孪生",
+  "granularity_label_en": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin",
+  "specs": {
+    "resolution": "Multi-View 3D + MuJoCo XML",
+    "fps": "Static 3D + Physics Sim",
+    "frames": "Frame 1 + MuJoCo Steps",
+    "duration": "3D + Physics",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/simulation/scene.xml",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "五分区教学厨房固定世界罗盘比例布局、单面背面剔除透视外壳与全部 19 项解耦建筑、机构、中空器皿及跨尺度厨具实体",
+    "跨尺度 ~4.8cm 车削黄铜滑动插销与竖立 90° 翻折枫木过桥板同轴耦合：单执行器既可东滑入扣闭锁，又可在解锁待命态无阻碍翻落齐平搭接双台面",
+    "真实多分块凸包中空腔体：双导轨餐车四壁托盘仅凭重力与摩擦载运敞口中空陶瓷汤盅（内嵌静态平衡汤勺）及五壁抽屉载运松散切片刀与打蛋器",
+    "MuJoCo 4.x 严密物理核验：>=15 个非焊接自由度刚体 3.0s 被动重力静置漂移 <5mm，>=7 个铰接关节与全部 6 组执行器全行程零死锁扫掠"
+  ],
+  "highlights_en": [
+    "5-zone Fixed Kitchen Compass ergonomic architecture with backface-culled single-sided shell and 19 decoupled structures, mechanisms, hollow fixtures, and cross-scale culinary tools",
+    "Cross-scale ~4.8cm coaxial brass sliding deadbolt coupled with an upright 90-deg drop-leaf bridge that both locks cleanly and folds unobstructed from qpos0 onto a recessed elastomer stop bracket",
+    "Multi-piece convex hollow cavities: rail-guided cart transporting a non-welded open-mouth hollow soup tureen (with equilibrium-seated ladle) and 5-wall cutlery drawer carrying loose cleaver & whisk",
+    "MuJoCo 4.x physics twin verification: >=15 non-welded DOF bodies (<5mm 3.0s gravity drift, 0.0mm initial overlap) + >=7 articulated joints across 6 full-stroke actuators"
+  ],
+  "media": [],
+  "prompt_md_en": "# Teaching Kitchen & Pass-Through Island Studio: Coupled Brass Sliding-Bolt & Drop-Leaf Bridge, Rail-Guided Service Cart Carrying Nested Hollow Soup Tureen, Five-Wall Cutlery Drawer & Overhead Sliding Utensil Track\n\n**Task ID:** `3d_097_gen_txt` · **Track:** `3D_Track` · **Category:** Text-to-Interactive-3D Generation (`generation`)\n\nBuild a finished, unoccupied **Teaching Kitchen & Dining Pass-Through Island Studio** from text in **Blender 4.5 LTS** (`submission/scene.blend`) and export a matching, self-contained **MuJoCo 4.x interactive physics twin** (`submission/simulation/scene.xml`) together with a cross-format binding manifest (`submission/scene_manifest.json`).\n\nThe saved Blender scene represents the **static parked rest configuration** (`frame = 1`, zero timeline animation) with full Principled BSDF PBR materials, physically plausible daylight and interior task lighting, **19 decoupled canonical 3D entities**, and **6 named diagnostic cameras**. All mechanism sweeps, sliding-bolt locking/unlocking, drop-leaf bridge deployment, rail-cart transport of non-welded cargo, drawer and cabinet-door clearance sweeps, and passive gravity-settling checks are executed deterministically in MuJoCo.\n\n---\n\n## 1. Fixed World-Space Kitchen Compass & Multi-Zone Studio Architecture\n\nUse one shared right-handed, meter-scaled (`1 unit = 1.0 m`) world coordinate frame across `submission/scene.blend` and `submission/simulation/scene.xml`:\n\n- **`+X` = Kitchen-East** (Tall open-frame stainless-steel pantry shelving & decoupled stockpots)\n- **`-X` = Kitchen-West** (Recessed stainless dishwashing sink, hollow under-sink P-trap plumbing cabinet & five-wall pull-out cutlery drawer bank)\n- **`+Y` = Kitchen-North** (Instructor Prep Zone, glazed subway-tile splashback wall, north prep counter & clerestory daylight windows)\n- **`-Y` = Kitchen-South** (Student Plating Island, drop-leaf bridge stop bracket & south dining/circulation aisle)\n- **`+Z` = Up** (Finished quarry-tile floor top surface at `Z = 0.000 m`, supported by an approximately `0.15 m`-thick structural floor slab below `Z = 0.000 m`)\n\nSize the enclosed studio to an ergonomic footprint of approximately **`8.0 m` East–West by `6.8 m` North–South** with a **`~3.6 m` ceiling height**, and maintain a uniform **`~0.90 m` worktop elevation** across all counters and the student plating island.\n\n> **Architectural Shell Backface-Culling Rule (Mandatory for Multi-View Inspection)**:\n> Model the **outer perimeter walls and ceiling** of `kitchen_room_shell` as **single-sided inward-facing architectural surfaces** whose face normals point strictly into the kitchen interior (do not wrap exterior roof caps or outward-facing outer wall shells around the room), and enable **`material.use_backface_culling = True`** on all perimeter wall and ceiling Principled BSDF materials. This allows elevated exterior oblique diagnostic views to see unobstructedly into the illuminated studio while interior cameras looking across the room render solid finished walls and ceiling. All floor slabs, counters, islands, cabinetry carcasses, racks, mechanisms, vessels, and culinary tools must still be modeled with true 3D thickness as closed, non-flattened solids.\n\nOrganize the studio into **five connected functional zones**:\n\n1. **Prep Zone North (`+Y`)**:\n   - Along the north perimeter wall, build a full-width prep counter (`~0.70 m` deep, `~0.90 m` worktop height) backed by a glazed ceramic subway-tile splashback (`~0.80 m` tall above the worktop) beneath upper horizontal clerestory daylight windows.\n   - Leave a clear **`~1.85–1.95 m` wide east–west instructor prep aisle** between the north prep counter and the central pass-through counter.\n2. **Central Pass-Through Counter & Open Serving Window**:\n   - Spanning east–west across the center-east portion of the room (`~3.8 m` long, `~0.65 m` deep, `~0.90 m` sill/worktop height), framed at its west and east ends by vertical timber-and-steel portal columns supporting an overhead transom header beam (`~2.35–2.55 m` elevation).\n   - Keep the central portal completely open as an **unobstructed pass-through serving window** (`~3.2 m` clear width by `~1.45 m` clear height above the sill), preserving direct north–south sightlines between Prep Zone North and Student Plating Station South.\n   - Dedicate the **west bay** of the pass-through sill (`~0.80 m` clear width) to the hinged drop-leaf bridge, and mount **twin parallel low-profile stainless-steel guide rails** (`~15 mm` proud of the sill, spaced `~0.30 m` apart north–south) along the **central-to-east bay** (`~2.0 m` rail length), keeping at least `0.20 m` of lateral clearance between the bridge leaf's east edge and the rail-cart travel envelope.\n3. **Student Plating Station South (`-Y`)**:\n   - Directly south of the central pass-through counter across a **`~0.65 m` north–south pass-through aisle gap**, place a parallel end-grain maple butcher-block student plating island (`~3.7 m` long east–west, `~0.85 m` deep north–south, `~0.90 m` top surface height).\n   - Support the `~0.06 m`-thick butcher-block slab on six open tubular brushed-steel legs (`~0.06 m` square section) with a single open slatted lower shelf (`~0.22 m` above the floor), keeping genuine open under-island negative space above the floor and below the worktop. Leave a clear `~1.9 m`-deep south student circulation aisle between the island and the south wall.\n4. **West Dishwashing Sink & Hollow Cabinetry Bank (`-X`)**:\n   - Extending continuously westward (`~2.4 m` wide, `~0.70 m` deep, `~0.90 m` worktop height) from the west portal column of the central pass-through counter, positioned **completely west of the south plating island's west end** so it faces over `3.0 m` of completely open south dishwashing floor.\n   - Divide the cabinetry carcass internally with a vertical center partition into two non-overlapping bays separated laterally so their moving elements maintain **`>= 0.20 m` lateral clearance**:\n     - **Outer-West Sink & Under-Sink Plumbing Bay**: Cut a **true rectangular opening through the countertop** (never cap the sink mouth with a flat plane) and inset a **`~0.26 m`-deep five-wall recessed `stainless_sink_basin`** with drain strainer and high-arc chromed gooseneck faucet, directly above a **hollow under-sink cabinet cavity** housing exposed stainless P-trap drain pipework. Enclose the south face of this cavity with a **west-hinged `95°` Shaker cabinet door** (`under_sink_hinged_door`) featuring a **clear tempered-glass center panel** so the hollow plumbing cavity is visible even when the door is shut at rest, while keeping `>= 0.25 m` clearance from the west room wall at full `95°` outward swing.\n     - **Inner-West Cutlery Drawer Bay**: House a **genuinely hollow five-wall dovetailed hardwood-and-steel pull-out cutlery drawer** (`hollow_cutlery_drawer`, `~0.85 m` wide, `~0.13 m` interior wall depth) parked in the saved rest pose at a **`~0.15–0.18 m` partially open culinary staging detent** beneath a **flush clear tempered-glass countertop inspection insert**. This exposes the five-wall hollow drawer interior and both loose utensils (`chef_cleaver` and `whisk_tool`) to overhead/oblique diagnostic cameras at rest while preserving **`>= 0.42 m` of remaining southward pull-out slide travel** completely clear of both `under_sink_hinged_door` and `south_plating_island`.\n5. **East Pantry Shelving Zone (`+X`)**:\n   - Along the east studio zone (`>= 0.35 m` clear aisle east of the central pass-through counter and south plating island), place a four-tier, four-side-open brushed stainless-steel pantry rack (`east_pantry_rack`, `~1.8 m` long north–south, `~0.90 m` deep, `~1.95 m` tall) supporting decoupled, gravity-seated hollow stainless cookware (`stacked_stockpots`) on a middle working shelf.\n\n---\n\n## 2. Complete Decoupled Entity Inventory (19 Canonical Entities)\n\nEvery entity listed below must be modeled as its own **distinct, non-merged mesh object (or dedicated mesh group)** in `submission/scene.blend` and bound 1-to-1 in `submission/scene_manifest.json`. Never fuse loose vessels, lids, ladles, stockpots, utensils, drawers, doors, latch bolts, or rail carts to countertops, shelves, or the floor slab. Leave **`0.5–2.0 mm` clean non-interpenetrating mechanical clearances** around hinge knuckles, door stiles, drawer guide runners, latch housings, and adjacent nested props.\n\n| # | Manifest Entity ID | Role & Required Saved Rest-State Relationship | MuJoCo Body / Joint Representation |\n|---:|---|---|---|\n| 1 | `kitchen_room_shell` | Quarry-tile floor slab (top surface `Z = 0.000 m`, `~0.15 m` slab thickness), single-sided inward-facing backface-culled perimeter walls & ceiling (`use_backface_culling = True`), north prep counter, clerestory glazing & interior luminaires. | Static world/floor/shell collision & visual geoms |\n| 2 | `pass_through_counter_frame` | Central pass-through divider counter (`~0.90 m` sill), open serving-window portal columns & overhead transom header, overhead pot-hook track I-beam, twin stainless cart guide rails, and west sink/drawer cabinet carcass (with sink cutout & glass drawer-bay top insert). | Static multi-part convex counter, rail, carcass & track geoms |\n| 3 | `south_plating_island` | Parallel south end-grain maple butcher-block plating island (`~0.90 m` top surface across the `~0.65 m` pass-through aisle gap) on six open tubular steel legs with lower slatted shelf (`~0.22 m` elevation). | Static island worktop, leg & lower-shelf geoms |\n| 4 | `rubber_stop_bracket` | Heavy-duty steel corbel and black EPDM elastomer landing pad bolted to the north upper fascia of `south_plating_island` directly opposite the drop-leaf bridge, with its top bearing pad recessed **one bridge-leaf thickness (`~0.040 m`) below the `~0.90 m` island worktop** (`~0.86 m` elevation). | Static high-damping rubber pad & steel bracket geoms |\n| 5 | `gravity_latch_pin` | Cross-scale machined solid-brass sliding deadbolt (`~0.11 m` bolt length, `~0.018 m` shaft diameter, knurled thumb pull) housed in a bronze guide on the west portal upright. **Parked in its retracted/unlocked staging detent (`qpos0 = 0.0 m`)** coaxially aligned just west of the upright bridge leaf's brass striker keep with **`~5–8 mm` lateral clearance** outside the bridge leaf's folding sweep. | Movable DOF body (`slide` joint `gravity_latch_pin` along `+X`, actuator `gravity_latch_pin_motor`) |\n| 6 | `hinged_bridge_leaf` | Solid maple-and-steel folding pass-through bridge (`~0.74 m` wide, `~0.65 m` span matching the aisle gap, `~0.040 m` thick, fitted with a slotted/tubular brass striker keep lug on its upper west edge). **Parked upright (`qpos0 = 0.0 rad`)** resting stably against its north portal/sill backstop on an east–west horizontal hinge axle at the south counter sill edge. | Movable DOF body (`hinge` joint `hinged_bridge_leaf`, actuator `hinged_bridge_leaf_motor`) |\n| 7 | `service_rail_cart` | Low-profile walnut-and-stainless shuttle cart (`~0.52 m x 0.44 m`) parked near the west end of the twin stainless guide rails, featuring **4 rolling flanged rail wheels** seated directly on the rails and a **recessed tray deck surrounded by a four-wall `~0.050 m` gallery retaining rim**. | Movable DOF chassis (`slide` joint `service_rail_cart`, actuator `service_rail_cart_motor`) + 4 wheel bodies (`hinge` joints) |\n| 8 | `ceramic_soup_tureen` | Glazed stoneware **open-mouth hollow** two-handled soup tureen (`~0.24 m` outer rim diameter, `~0.15 m` bowl height, `~0.012 m` wall thickness, flat interior floor, and U-shaped ladle rim notch) seated purely by gravity on the west half of `service_rail_cart`'s recessed tray deck. | Non-welded 6-DOF `freejoint` body (`>= 9` convex base + ring-wall geoms preserving open interior cavity) |\n| 9 | `tureen_lid` | Matching glazed stoneware domed tureen lid with finial knob (`~0.22 m` diameter) resting flat beside `ceramic_soup_tureen` (`>= 0.02 m` lateral gap) on the east half of `service_rail_cart`'s recessed tray deck so the tureen's hollow interior stays unobstructedly visible. | Non-welded 6-DOF `freejoint` body |\n| 10 | `serving_ladle` | Cross-scale brushed stainless-steel soup ladle (`~0.27 m` overall length) **nested in static equilibrium inside the open hollow cavity of `ceramic_soup_tureen`**, with its flat-bottomed cup resting squarely on the tureen's interior floor and its upper stem cradled in the U-shaped rim notch (`0.0 mm` initial overlap). | Non-welded 6-DOF `freejoint` body |\n| 11 | `stainless_sink_basin` | Genuinely recessed five-wall brushed stainless dishwashing basin (`~0.26 m` basin depth below the countertop cutout), drain strainer, high-arc chromed gooseneck faucet, and exposed under-sink stainless P-trap drain pipework. | Static multi-wall convex sink & pipework geoms |\n| 12 | `under_sink_hinged_door` | Framed Shaker cabinet door with a **clear tempered-glass center panel** enclosing the south face of the hollow under-sink plumbing bay, parked closed (`0.0 rad`) on a vertical hinge along its outer-west stile. | Movable DOF body (`hinge` joint `under_sink_hinged_door`, actuator `under_sink_hinged_door_motor`) |\n| 13 | `hollow_cutlery_drawer` | Genuinely hollow five-wall dovetailed hardwood-and-steel pull-out cutlery drawer (`~0.13 m` interior wall height) with brushed-steel bar pull, parked at its `~0.15–0.18 m` partially open staging detent beneath the clear glass countertop window. | Movable DOF body (`slide` joint `hollow_cutlery_drawer`, actuator `hollow_cutlery_drawer_motor`; 5 separate convex floor + wall geoms) |\n| 14 | `chef_cleaver` | Cross-scale rectangular stainless-steel chef cleaver (`~0.31 m` length, riveted rosewood handle) resting flat by gravity on the west side of `hollow_cutlery_drawer`'s interior floor. | Non-welded 6-DOF `freejoint` body |\n| 15 | `whisk_tool` | Cross-scale stainless-steel balloon whisk (`~0.27 m` length) resting flat by gravity on the east side of `hollow_cutlery_drawer`'s interior floor with **`>= 0.06 m` lateral clearance** from `chef_cleaver`. | Non-welded 6-DOF `freejoint` body |\n| 16 | `overhead_hook_carriage` | Four-roller bronze-and-steel pot-hook trolley carriage riding along the overhead pass-through track beam beneath the transom header, parked directly above `service_rail_cart` at rest. | Movable DOF body (`slide` joint `overhead_hook_carriage`, actuator `overhead_hook_carriage_motor`) |\n| 17 | `hanging_copper_skillet` | Hammered-copper sauté skillet (`~0.26 m` pan diameter, riveted brass handle) suspended via an S-hook clevis from `overhead_hook_carriage` so its lowest rim maintains **`>= 0.25 m` open vertical air clearance** above both the top of the upright `hinged_bridge_leaf` and `service_rail_cart` / `ceramic_soup_tureen`. | Movable DOF body (passive pendulum `hinge` joint `skillet_pendulum_hinge`) |\n| 18 | `east_pantry_rack` | Four-tier, four-side-open brushed stainless-steel pantry shelving unit resting flush on `kitchen_room_shell` (`Z = 0.000 m`) in Kitchen-East. | Static open-post & shelf-deck convex geoms |\n| 19 | `stacked_stockpots` | At least two decoupled heavy hollow stainless-steel stockpots with loop handles seated purely by gravity on a middle shelf of `east_pantry_rack` without mesh overlap. | `>= 2` non-welded 6-DOF `freejoint` bodies |\n\n---\n\n## 3. Four Mechanically Coupled Multi-DOF Assemblies in MuJoCo (`submission/simulation/scene.xml`)\n\nBuild a faithful physical twin in `submission/simulation/scene.xml` containing **at least `15` movable DOF bodies** (`model.body_dofnum[b] > 0`, banning static welds on loose props and rolling/pendulum links) and **at least `7` articulated `hinge`/`slide` joints**, driven by the **six canonical position actuators** below. Set every actuator's `ctrlrange` so `0.0` corresponds to the saved static rest state (`qpos0 = 0.0`) and its upper bound drives the full functional stroke cleanly without `NaN` states, joint tunneling, or self-collision lockup — both during sequential coupled operation and when each actuator is swept individually from a fresh `qpos0` reset (`ctrl = 0` on all other actuators).\n\n### Assembly 1 — Cross-Scale Brass Sliding Bolt & `90°` Drop-Leaf Pass-Through Bridge\n- **Joints & Actuators**:\n  - `gravity_latch_pin` (`slide` joint along `+X` eastward, `range=\"0 0.048\"`) paired with position actuator `gravity_latch_pin_motor` (`ctrlrange=\"0 0.048\"`).\n  - `hinged_bridge_leaf` (`hinge` joint about the east–west sill axle, `range=\"0 1.58\"`) paired with position actuator `hinged_bridge_leaf_motor` (`ctrlrange=\"0 1.5708\"`).\n- **Rest State, Independent Sweeps & Coupled Lock/Unlock Semantics**:\n  - At saved rest (`qpos0 = 0.0`, `ctrl = 0.0`), `hinged_bridge_leaf` stands upright (`0.0 rad`) supported stably against its north counter/portal backstop (so passive gravity settling produces `< 1 mm` drift), while `gravity_latch_pin` sits retracted (`0.0 m`) in its west portal guide housing coaxially aligned with the leaf's brass striker keep at `~5–8 mm` lateral clearance outside the leaf's folding envelope.\n  - **Lock Sweep (`gravity_latch_pin_motor`: `0.0 -> 0.048 m`)**: Sliding the brass bolt `0.048 m` eastward (`+X`) advances the shaft cleanly into the coaxial brass striker keep (`>= 0.040 m` travel, zero jamming), mechanically locking the upright bridge leaf against southward folding. Retracting `gravity_latch_pin_motor` back to `0.0 m` withdraws the bolt clear of the striker keep to unlock the bridge.\n  - **Bridge Deployment Sweep (`hinged_bridge_leaf_motor`: `0.0 -> 1.5708 rad`)**: With `gravity_latch_pin` at its `0.0 m` unlocked rest detent, `hinged_bridge_leaf` folds **`90°` (`1.5708 rad`) southward (`-Y`)** with zero obstruction until its underside lands squarely on `rubber_stop_bracket`, forming a continuous flush worktop bridge (`±2 mm` level match) between `pass_through_counter_frame` and `south_plating_island` while clearing the portal columns and `service_rail_cart`.\n\n### Assembly 2 — Rail-Guided Wheeled Service Cart Carrying Non-Welded Hollow Tureen, Lid & Ladle\n- **Joints & Actuators**:\n  - `service_rail_cart` (`slide` joint along `+X` eastward, `range=\"0 0.95\"`) paired with position actuator `service_rail_cart_motor` (`ctrlrange=\"0 0.95\"`), plus four passive wheel `hinge` joints (`cart_wheel_fl_hinge`, `cart_wheel_fr_hinge`, `cart_wheel_rl_hinge`, `cart_wheel_rr_hinge`).\n  - `ceramic_soup_tureen`, `tureen_lid`, and `serving_ladle` modeled as **independent 6-DOF `freejoint` bodies** (never parented or welded to the cart!).\n- **Multi-Piece Convex Cavity Rule & Transport Stability**:\n  - Decompose `service_rail_cart`'s recessed tray into separate convex deck-floor and four perimeter gallery-rim wall geoms, and decompose `ceramic_soup_tureen` into a convex flat base plus a ring of `>= 8` convex wall segments (including the U-shaped ladle rim notch) so `serving_ladle` rests in static gravity equilibrium inside the open bowl cavity at `0.0 mm` overlap (`< 5.0 mm` 3.0 s passive settling drift).\n  - Across the full `0.95 m` eastward rail stroke, smooth cart damping and realistic contact friction (`mu >= 0.65`) must carry `ceramic_soup_tureen`, `tureen_lid`, and `serving_ladle` upright inside the recessed tray rim without tipping, spilling, or climbing over the rim.\n\n### Assembly 3 — Five-Wall Hollow Cutlery Drawer & `95°` Hinged Under-Sink Cabinet Door\n- **Joints & Actuators**:\n  - `hollow_cutlery_drawer` (`slide` joint along `-Y` southward, `range=\"0 0.42\"`) paired with position actuator `hollow_cutlery_drawer_motor` (`ctrlrange=\"0 0.42\"`), carrying loose 6-DOF `freejoint` bodies `chef_cleaver` and `whisk_tool` inside its 5-piece convex-decomposed hollow box (`>= 0.42 m` additional pull-out stroke beyond its `~0.15–0.18 m` parked staging notch).\n  - `under_sink_hinged_door` (`hinge` joint about its vertical outer-west stile axis, `range=\"0 1.66\"`) paired with position actuator `under_sink_hinged_door_motor` (`ctrlrange=\"0 1.658\"` = `95°` outward swing into the open west-south dishwashing floor).\n- **Zero-Interference Swept Envelopes**:\n  - Because `under_sink_hinged_door` and `hollow_cutlery_drawer` maintain `>= 0.20 m` lateral separation and both lie completely west of `south_plating_island`, sweeping either or both to `100%` travel must never collide with each other, the west room wall, or the plating island.\n\n### Assembly 4 — Overhead Sliding Pot-Hook Track & Pendulum Copper Skillet\n- **Joints & Actuators**:\n  - `overhead_hook_carriage` (`slide` joint along `+X` eastward, `range=\"0 1.10\"`) paired with position actuator `overhead_hook_carriage_motor` (`ctrlrange=\"0 1.10\"`).\n  - `hanging_copper_skillet` suspended from `overhead_hook_carriage` via passive pendulum `hinge` joint `skillet_pendulum_hinge` (about the `Y` axis, `damping=\"0.35\"`).\n- **Clearance Envelope**:\n  - Throughout the `1.10 m` lateral glide beneath the pass-through header, `hanging_copper_skillet` must maintain **`>= 0.25 m` vertical clearance** above the upright `hinged_bridge_leaf`, `service_rail_cart`, and `ceramic_soup_tureen` without contacting portal columns.\n\n---\n\n## 4. Six Named Diagnostic Cameras, PBR Material Finish & Lighting (`submission/scene.blend`)\n\n### Six Required Diagnostic Cameras (`1280 x 720`, Perspective, `hide_render = False`)\nPlace all six diagnostic cameras inside the room interior (never embedded inside walls, columns, or cabinetry) and bind them 1-to-1 under `\"shots\"` in `submission/scene_manifest.json` so both the centroid and uppermost point of each listed target entity project cleanly inside the camera frame:\n\n1. `cam_01_south_wide_overview` (`~24 mm` wide lens, elevated three-quarter vantage `~1.9 m` high in the South-West student aisle looking North-East): Frames `south_plating_island`, `hinged_bridge_leaf`, `service_rail_cart`, and `hanging_copper_skillet` cleanly in the central composition while showing `pass_through_counter_frame`, `east_pantry_rack`, and Prep Zone North through the open pass-through window.\n2. `cam_02_bridge_latch_closeup` (`~35 mm` lens, eye-to-chest height `~1.35 m` in the south aisle facing the west pass-through bay): Tight medium close-up framing `gravity_latch_pin` (in its retracted west guide aligned with the striker keep), upright `hinged_bridge_leaf`, and `rubber_stop_bracket` on the north fascia of `south_plating_island`.\n3. `cam_03_cart_hollow_tureen` (`~35 mm` lens, elevated oblique vantage `~1.6 m` high just south-east of the rail cart looking downward and north-west into the cart tray): Clearly frames `service_rail_cart` on the twin guide rails, the **open hollow cavity of `ceramic_soup_tureen`**, `serving_ladle` nested inside the bowl, and `tureen_lid` seated beside it on the recessed deck.\n4. `cam_04_west_sink_hollow_drawer` (`~28 mm` lens, elevated oblique vantage `~1.65 m` high over the open south-west dishwashing floor looking north-west across the west cabinetry bank): Simultaneously frames the recessed five-wall `stainless_sink_basin`, the glass-paneled `under_sink_hinged_door` revealing the hollow under-sink P-trap cavity, and the partially staged five-wall `hollow_cutlery_drawer` (plus clear glass countertop insert) containing `chef_cleaver` and `whisk_tool`.\n5. `cam_05_overhead_skillet_pantry` (`~28 mm` lens, standing eye level `~1.65 m` in the south-central aisle looking East-North-East): Frames `overhead_hook_carriage` and `hanging_copper_skillet` (highlighting its `>= 0.25 m` open vertical gap above the counter assemblies) together with `east_pantry_rack` and `stacked_stockpots` in Kitchen-East.\n6. `cam_06_north_prep_sightline` (`~26 mm` lens, standing eye level `~1.6 m` in Prep Zone North looking Kitchen-South `-Y` through the open serving window): Frames `hinged_bridge_leaf`, `service_rail_cart`, and `south_plating_island` through the unobstructed pass-through portal.\n\n### Principled BSDF PBR Materials & Interior Daylighting\n- Build physically differentiated **Principled BSDF** materials (realistic base color, roughness, metallic, normal/bump relief, and glass transmission; `use_backface_culling = True` on single-sided inward-facing perimeter walls and ceiling): quarry floor tiles, glossy ceramic subway splashback tiles, warm end-grain maple butcher block, walnut cart trim, polished machined brass (`gravity_latch_pin` & striker keep), hammered copper (`hanging_copper_skillet`), brushed 304 stainless steel (`stainless_sink_basin`, guide rails, `east_pantry_rack`, `stacked_stockpots`, `chef_cleaver`, `whisk_tool`, `serving_ladle`), matte glazed stoneware (`ceramic_soup_tureen` & `tureen_lid`), matte black EPDM rubber (`rubber_stop_bracket`), and clear tempered glass inspection panels.\n- Illuminate with natural north clerestory sunlight plus warm overhead pendant and under-cabinet task lighting so hollow interior cavities (sink, under-sink plumbing bay, cutlery drawer, and soup tureen) are clearly readable without unlit Emission-shader shortcuts.\n\n---\n\n## 5. Verification Checklist & Deliverables\n\nBefore finishing (time limit: **4 hours / 14,400 seconds**), verify:\n1. **Static Rest Consistency, Backface Culling & Zero Penetration**: `submission/scene.blend` and `submission/simulation/scene.xml` share identical world coordinates and static rest poses (`0.0 mm` initial MuJoCo contact penetration; `< 0.4%` `2.0 mm` normal-inset BVH overlap across all 13 nested/hinged/rail pairs; single-sided inward-facing `kitchen_room_shell` walls and ceiling have `use_backface_culling = True`).\n2. **Passive Gravity Equilibrium**: With `data.ctrl[:] = 0`, stepping `submission/simulation/scene.xml` under gravity for **`3.0 s`** across **`>= 15` movable DOF bodies** yields **`< 5.0 mm` maximum 3D body drift**.\n3. **Six-Actuator Independent & Coupled Sweeps**: From a fresh `qpos0` reset across **`>= 7` articulated `hinge`/`slide` joints**, driving `gravity_latch_pin_motor` (`>= 0.040 m` eastward lock stroke) and each of the five macro actuators (`hinged_bridge_leaf_motor`, `service_rail_cart_motor`, `hollow_cutlery_drawer_motor`, `under_sink_hinged_door_motor`, `overhead_hook_carriage_motor`, each `>= 0.32` rad or m) achieves full functional travel smoothly with zero `NaN` states and keeps all non-welded `freejoint` props seated inside their host cavities.\n4. **Deliverable Package (`submission/`)**:\n   - `submission/scene.blend`\n   - `submission/simulation/scene.xml` (all referenced `.stl`/`.obj` collision and visual meshes stored at relative paths inside `submission/simulation/`)\n   - `submission/scene_manifest.json` (conforming strictly to `SCENE_MANIFEST.md`)\n",
+  "prompt_md_zh": "# 教学厨房与传菜岛台工作室：黄铜滑动插销耦合 90° 翻折过桥、双导轨餐车承载嵌套中空汤盅、五壁中空刀具抽屉与顶置滑轨吊锅系统\n\n**任务编号：** `3d_097_gen_txt` · **赛道：** `3D_Track` · **任务类别：** 文本生成可交互三维场景（`generation`）\n\n请在 **Blender 4.5 LTS** 中根据文本规范从零构建一座完工且无人驻留的**教学厨房与传菜岛台工作室（Teaching Kitchen & Dining Pass-Through Island Studio）**（保存为 `submission/scene.blend`），并同步导出空间几何、支撑接触与耦合运动机构严格一致的自包含 **MuJoCo 4.x 可交互物理孪生场景**（`submission/simulation/scene.xml`）及跨格式绑定清单（`submission/scene_manifest.json`）。\n\n提交的 Blender 场景须保存于**静态初始停驻状态（`frame = 1`，时间轴播放严禁包含任何动画）**，具备完整 Principled BSDF PBR 材质、物理合理的自然采光与室内工作照明、**19 项相互解耦的标准三维实体**以及 **6 台命名诊断相机**。所有机构单执行器扫掠、黄铜插销闭锁/解锁、翻折过桥落座、导轨餐车运载非焊接中空汤盅、抽屉与底柜门无干涉开合以及被动重力静置稳定性检验，均在 MuJoCo 中通过确定性物理仿真完成。\n\n---\n\n## 1. 固定世界空间厨房罗盘与五分区建筑架构\n\n`submission/scene.blend` 与 `submission/simulation/scene.xml` 必须严格共用同一右手系、以米为单位（`1 unit = 1.0 m`）的三维世界坐标系：\n\n- **`+X` = 厨房东侧（Kitchen-East）**：四层四面开放式不锈钢储物货架与分体双耳汤锅组\n- **`-X` = 厨房西侧（Kitchen-West）**：下凹式五壁不锈钢洗涤水槽、中空水槽下管路底柜与五壁抽拉式刀具抽屉组\n- **`+Y` = 厨房北侧（Kitchen-North）**：主厨教学备餐区、釉面地铁砖防溅墙、北侧固定备餐台与高侧自然采光窗\n- **`-Y` = 厨房南侧（Kitchen-South）**：学员端纹枫木摆盘岛台、翻折过桥橡胶止挡托架与南侧通行走廊\n- **`+Z` = 垂直向上（Up）**：室内防滑地砖完成面顶面严格位于 **`Z = 0.000 m`**（其下方为约 `0.15 m` 厚的实体结构楼板）\n\n室内整体空间按人体工学与商业教学厨房比例设计：东西总宽约 **`8.0 m`**、南北总深约 **`6.8 m`**、净层高约 **`3.6 m`**；北侧备餐台、中央传菜吧台窗台、西侧水槽抽屉台面及南侧学员摆盘岛台统一采用约 **`0.90 m` 的标准工作台面高度**。\n\n> **建筑外壳单面法向与背面剔除强制规范（适配多视角全景诊断渲染）**：\n> `kitchen_room_shell` 的**四周外围墙体与天花板**必须建模为**法向严格朝向室内的单面建筑表皮**（严禁在天花板上方或外墙外侧包裹朝外的封闭屋顶盖板或双层外壁壳体），且所有外墙与天花板的 Principled BSDF 材质必须开启 **`material.use_backface_culling = True`（背面剔除）**。这样既能保证室外观测象限的高机位斜视相机无遮挡地透视室内照明布局，又能保证室内各诊断相机朝向对侧墙壁与顶棚时渲染出完整真实的室内界面。地面结构底板（厚约 `0.15 m`）、所有吧台、岛台、柜体外壳、货架、机构构件、中空器皿与厨具则必须保持真实三维壁厚与封闭实体拓扑。\n\n室内划分为**五个相互连通的功能分区**：\n\n1. **北侧主厨备餐区（Prep Zone North，`+Y`）**：\n   - 沿北侧外墙布置进深约 `0.70 m`、台面高约 `0.90 m` 的北侧备餐台；台面上方墙面铺贴高约 `0.80 m` 的高光釉面陶瓷地铁砖防溅板，再上方设水平高侧自然采光窗带。\n   - 在北侧备餐台与中央传菜吧台之间留出宽约 **`1.85–1.95 m` 的东西向主厨操作走道**。\n2. **中央传菜吧台与贯通式敞开传菜窗口（Central Pass-Through Counter）**：\n   - 沿东西向布置于室内中偏东区域（总长约 `3.8 m`、进深约 `0.65 m`、台面/窗台高约 `0.90 m`），东西两端设木钢复合门框立柱并承托上方门楣横梁（梁高约 `2.35–2.55 m`）。\n   - 门柱之间保留完全无遮挡的**敞开式传菜窗口**（净宽约 `3.2 m`，窗台以上净高约 `1.45 m`），贯通南北备餐与摆盘区的视线。\n   - 传菜窗台**西段**（净宽约 `0.80 m`）专供铰链翻折过桥板使用；**中东段**（导轨长约 `2.0 m`）平行铺设**双根低矮不锈钢导轨**（凸出窗台约 `15 mm`，南北轨距约 `0.30 m`），并在翻折过桥板东沿与导轨传菜车运行包络之间保留至少 `0.20 m` 的横向安全净距。\n3. **南侧学员摆盘岛台区（Student Plating Station South，`-Y`）**：\n   - 在中央传菜吧台正南方隔开 **`~0.65 m` 宽的南北过桥通道间隙**，平行布置端纹枫木厚砧板面学员摆盘岛台（东西长约 `3.7 m`、南北深约 `0.85 m`、台面顶高约 `0.90 m`）。\n   - 约 `0.06 m` 厚的枫木台面由六根开放式拉丝钢方管桌腿（截面约 `0.06 m`）支撑，离地约 `0.22 m` 处设单层镂空条板隔架，确保岛台下方拥有真实通透的开放负空间（严禁封成实心墩座）。岛台南侧至南墙之间保留深约 `1.9 m` 的学员通行走廊。\n4. **西侧洗涤水槽与中空抽屉/管路底柜组（West Dishwashing Sink & Hollow Cabinetry Bank，`-X`）**：\n   - 自中央传菜吧台西门柱向西连续延伸（宽约 `2.4 m`、进深约 `0.70 m`、台面高约 `0.90 m`），整体完全位于**南侧摆盘岛台西端面以西**，正南方直接面对纵深超过 `3.0 m` 的全敞开洗涤操作地面。\n   - 柜体内部以竖向隔板分为左右两仓，两仓活动件之间保持 **`>= 0.20 m` 的横向间距**：\n     - **外西仓——下凹五壁水槽与中空管路底柜**：台面必须做出**真实矩形开孔**（严禁用平面封死槽口），嵌入深约 **`0.26 m` 的五壁下凹式拉丝不锈钢洗涤槽 `stainless_sink_basin`**（配滤水口与高弯镀铬鹅颈龙头）；槽底下方为**中空水槽底柜腔体**，内置可见的不锈钢 P 型存水弯排水管路。底柜南立面安装绕外西侧竖轴向外开启 `95°` 的框式柜门 `under_sink_hinged_door`，门芯采用**透明钢化玻璃面板**以便在闭合停驻状态下仍能直观看到内部中空管路腔体，且全开 `95°` 时距西侧外墙保留 `>= 0.25 m` 净距。\n     - **内西仓——五壁中空抽拉式刀具抽屉**：内置**五壁开放中空榫接硬木与钢制滑轨抽屉 `hollow_cutlery_drawer`**（宽约 `0.85 m`，内腔壁高约 `0.13 m`）。初始静态停驻姿态下，抽屉停靠在**向南微拉出约 `0.15–0.18 m` 的备餐展示卡位**，且其正上方台面嵌有**齐平透明钢化玻璃观察窗**，使五壁中空抽屉内腔及平放其中的松散厨具 `chef_cleaver` 与 `whisk_tool` 在静态俯视/斜视相机下一览无余，同时保留继续向南拉出 **`>= 0.42 m` 的剩余滑轨行程**，全程与西侧水槽柜门及东侧摆盘岛台零干涉。\n5. **东侧开放式储物货架区（East Pantry Shelving Zone，`+X`）**：\n   - 在室内东侧（距中央吧台与南岛台东端留出 `>= 0.35 m` 净通道）布置四层四面开放式拉丝不锈钢储物货架 `east_pantry_rack`（南北长约 `1.8 m`、深约 `0.90 m`、高约 `1.95 m`），在中层工作层板上仅靠重力平稳承托分体解耦的不锈钢双耳汤锅组 `stacked_stockpots`。\n\n---\n\n## 2. 全部 19 项解耦标准实体清单（Canonical Entities）\n\n下表所列 **19 项实体**必须在 `submission/scene.blend` 中建模为各自独立、未合并的网格对象（或专属子网格集合），并在 `submission/scene_manifest.json` 中一一绑定。严禁将汤盅、盅盖、汤勺、汤锅、刀具、打蛋器、抽屉、柜门、黄铜插销或导轨餐车与台面、货架或地面合并焊接。所有铰链轴套、门缝、抽屉导轨、插销导套及相邻松散器皿/厨具之间须预留 **`0.5–2.0 mm` 的非穿插机械配合间隙**。\n\n| # | 清单实体键名（Entity ID） | 几何角色与静态初始停驻空间关系 | MuJoCo 刚体与关节表示 |\n|---:|---|---|---|\n| 1 | `kitchen_room_shell` | 防滑地砖底板（顶面 `Z = 0.000 m`，厚约 `0.15 m`）、法向朝内且开启 `use_backface_culling = True` 的单面四周外墙与天花板、北侧备餐台、高侧采光窗与室内灯具。 | 静态世界/地面/建筑碰撞与视觉几何体 |\n| 2 | `pass_through_counter_frame` | 中央传菜吧台（高约 `0.90 m`）、敞开传菜窗门柱与门楣横梁、顶置吊锅工字滑轨梁、窗台双不锈钢导轨，以及带水槽开孔与透明玻璃抽屉顶窗的西侧柜体外壳。 | 静态多分块凸包吧台、导轨、柜壳与顶轨几何体 |\n| 3 | `south_plating_island` | 隔 `~0.65 m` 过桥通道与中央吧台平行的南侧端纹枫木摆盘岛台（顶面高约 `0.90 m`），配六根开放式钢方管腿与离地约 `0.22 m` 的镂空下层隔架。 | 静态岛台台面、桌腿与下层隔架几何体 |\n| 4 | `rubber_stop_bracket` | 螺栓固定于 `south_plating_island` 北侧上沿立面（正对翻折过桥板）的钢制牛腿与黑色 EPDM 橡胶缓冲止挡垫，其**橡胶承托顶面严格低于岛台顶面一个桥板厚度（约 `0.040 m`，即离地约 `0.86 m`）**。 | 静态高阻尼橡胶缓冲垫与钢托架几何体 |\n| 5 | `gravity_latch_pin` | 跨尺度精密车削实心黄铜滑动插销（销长约 `0.11 m`、销轴直径约 `0.018 m`，带滚花拨钮），安装于西门柱青铜导套内。**初始停驻于向西缩回的解锁待命卡位（`qpos0 = 0.0 m`）**，与竖立桥板左上侧的黄铜锁扣孔同轴对准，并位于桥板翻转扫掠面以西 **`~5–8 mm` 安全净空处**。 | 可动自由度刚体（沿 `+X` 东向滑入锁扣的 `slide` 关节 `gravity_latch_pin`，执行器 `gravity_latch_pin_motor`） |\n| 6 | `hinged_bridge_leaf` | 实心枫木与拉丝钢复合翻折过桥板（宽约 `0.74 m`、跨度约 `0.65 m` 匹配过桥间隙、板厚约 `0.040 m`，左上角带同轴黄铜锁扣环/槽耳）。**初始竖直立起（`qpos0 = 0.0 rad`）** 稳靠在窗台北侧止挡背靠上，绕窗台南沿东西向水平铰链轴转动。 | 可动自由度刚体（`hinge` 关节 `hinged_bridge_leaf`，执行器 `hinged_bridge_leaf_motor`） |\n| 7 | `service_rail_cart` | 胡桃木饰边不锈钢低矮导轨传菜车（约 `0.52 m x 0.44 m`），初始停靠于双不锈钢导轨偏西端，底部设 **4 只带轮缘滚轮**直接骑坐于导轨顶面，上部为**下凹式托盘底板及四周边高约 `0.050 m` 的防滑围栏**。 | 可动自由度车架（`slide` 关节 `service_rail_cart`，执行器 `service_rail_cart_motor`）+ 4 个滚轮刚体（被动 `hinge` 关节） |\n| 8 | `ceramic_soup_tureen` | 施釉粗陶**敞口中空**双耳汤盅（外口直径约 `0.24 m`、高约 `0.15 m`、壁厚约 `0.012 m`，内底平坦且盅口带 U 型搁勺缺口），仅靠重力平稳安放于 `service_rail_cart` 下凹托盘西半侧。 | 非焊接 6 自由度 `freejoint` 刚体（由平坦凸包底盘 + `>= 8` 段环形侧壁凸包拼成，保留真实敞口内腔） |\n| 9 | `tureen_lid` | 配套施釉粗陶汤盅圆顶盖（直径约 `0.22 m`，带顶钮），分体平放于 `service_rail_cart` 下凹托盘东半侧（与汤盅保持 `>= 0.02 m` 净距），使汤盅中空内腔完全敞开可见。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 10 | `serving_ladle` | 跨尺度拉丝不锈钢长柄汤勺（全长约 `0.27 m`），**以静态重力平衡姿态斜置嵌套于敞口中空 `ceramic_soup_tureen` 内腔中**：平底勺斗稳贴汤盅平坦内底面，勺柄上部卡入盅口 U 型缺口（`0.0 mm` 初始穿插，零侧滑力矩）。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 11 | `stainless_sink_basin` | 台面开孔下真实下凹约 `0.26 m` 的五壁拉丝不锈钢洗涤槽、滤水口、高弯镀铬鹅颈龙头及槽底下方外露的不锈钢 P 型存水弯排水管路。 | 静态多壁凸包水槽与管路几何体 |\n| 12 | `under_sink_hinged_door` | 嵌**透明钢化玻璃芯板**的框式水槽底柜门，封闭中空管路仓南立面，初始闭合（`0.0 rad`），绕外西侧竖直门梃铰链轴向外开启。 | 可动自由度刚体（`hinge` 关节 `under_sink_hinged_door`，执行器 `under_sink_hinged_door_motor`） |\n| 13 | `hollow_cutlery_drawer` | 真实五壁开放中空抽拉式刀具抽屉（内壁深约 `0.13 m`，带前横拉手），初始停靠于透明玻璃台面观察窗下方微拉出约 `0.15–0.18 m` 的展示卡位。 | 可动自由度刚体（`slide` 关节 `hollow_cutlery_drawer`，执行器 `hollow_cutlery_drawer_motor`；底板 + 四壁共 5 块凸包） |\n| 14 | `chef_cleaver` | 跨尺度不锈钢中式主厨切片刀（全长约 `0.31 m`，铆接红木刀柄），仅靠重力平放于 `hollow_cutlery_drawer` 内底面西侧。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 15 | `whisk_tool` | 跨尺度不锈钢球形打蛋器（全长约 `0.27 m`），仅靠重力平放于 `hollow_cutlery_drawer` 内底面东侧，与切片刀保持 **`>= 0.06 m` 横向净距**。 | 非焊接 6 自由度 `freejoint` 刚体 |\n| 16 | `overhead_hook_carriage` | 挂载于门楣下方顶置滑轨梁上的四滚轮青铜与钢制滑车，初始停驻于 `service_rail_cart` 正上方。 | 可动自由度刚体（`slide` 关节 `overhead_hook_carriage`，执行器 `overhead_hook_carriage_motor`） |\n| 17 | `hanging_copper_skillet` | 锻打紫铜长柄煎锅（锅口直径约 `0.26 m`，铆接黄铜长柄），通过挂钩铰接悬吊于 `overhead_hook_carriage` 下方，锅体最低沿相对于竖立 `hinged_bridge_leaf` 顶沿及下方 `service_rail_cart` / `ceramic_soup_tureen` 均保持 **`>= 0.25 m` 的垂直空气净空**。 | 可动自由度刚体（被动钟摆 `hinge` 关节 `skillet_pendulum_hinge`） |\n| 18 | `east_pantry_rack` | 东侧四层四面开放式拉丝不锈钢储物货架，立柱底脚稳固接地于 `Z = 0.000 m`。 | 静态开放立柱与层板凸包几何体 |\n| 19 | `stacked_stockpots` | 至少两只彼此独立解耦的中空不锈钢双耳汤锅/炖锅，仅靠重力无穿插地安放于 `east_pantry_rack` 中层工作层板上。 | `>= 2` 个非焊接 6 自由度 `freejoint` 刚体 |\n\n---\n\n## 3. MuJoCo 四组机械耦合多自由度机构规范（`submission/simulation/scene.xml`）\n\n在 `submission/simulation/scene.xml` 中构建物理一致的交互孪生模型，须至少包含 **`15` 个带自由度的可动刚体**（`model.body_dofnum[b] > 0`，严禁将松散器皿/厨具或滚轮/钟摆吊锅静态焊死）以及至少 **`7` 个 `hinge`/`slide` 铰接关节**，并由以下 **6 个标准位置执行器**驱动。所有执行器的 `ctrlrange` 须以 `0.0` 对应保存的静态停驻姿态（`qpos0 = 0.0`），上限对应完整功能行程，确保无论在多步耦合操作下，还是在每次从全新 `qpos0` 重置状态（其余执行器 `ctrl = 0`）单独扫掠任一执行器时，均能平滑走完行程而绝无 `NaN`、死锁或碰撞卡滞。\n\n1. **机构一：跨尺度黄铜滑动插销与 `90°` 翻折过桥板**\n   - `gravity_latch_pin`（沿 `+X` 东向滑入的 `slide` 关节，`range=\"0 0.048\"`）配位置执行器 `gravity_latch_pin_motor`（`ctrlrange=\"0 0.048\"`）。\n   - `hinged_bridge_leaf`（绕窗台南沿东西向轴的 `hinge` 关节，`range=\"0 1.58\"`）配位置执行器 `hinged_bridge_leaf_motor`（`ctrlrange=\"0 1.5708\"`）。\n   - **静态停驻、单执行器独立扫掠与耦合闭锁逻辑**：初始停驻（`qpos0 = 0.0`）时，桥板竖直稳靠北侧止挡背靠（被动重力静置漂移 `< 1 mm`），黄铜插销处于向西缩回的解锁待命位（`0.0 m`），与桥板黄铜锁扣孔同轴对准且留有 `~5–8 mm` 横向净距。单独驱动 `gravity_latch_pin_motor` 至 `0.048 m` 时，黄铜销杆向东平顺滑入桥板锁扣孔完成机械闭锁（行程 `>= 0.040 m`，零卡滞）；在插销处于 `0.0 m` 解锁态下驱动 `hinged_bridge_leaf_motor` 至 `1.5708 rad` 时，桥板无阻碍地向南翻转 **`90°`（`1.5708 rad`）** 平稳落座于 `rubber_stop_bracket` 上，形成与南北两侧 `~0.90 m` 台面齐平（误差 `±2 mm`）的连续过桥台面。\n2. **机构二：双导轨滑行传菜车运载非焊接中空汤盅、盅盖与汤勺**\n   - `service_rail_cart`（沿 `+X` 东向的 `slide` 关节，`range=\"0 0.95\"`）配位置执行器 `service_rail_cart_motor`（`ctrlrange=\"0 0.95\"`），并带 4 个滚轮被动 `hinge` 关节（`cart_wheel_fl_hinge`、`cart_wheel_fr_hinge`、`cart_wheel_rl_hinge`、`cart_wheel_rr_hinge`）。\n   - `ceramic_soup_tureen`、`tureen_lid` 与 `serving_ladle` 必须建模为**独立的 6 自由度 `freejoint` 刚体**。餐车下凹托盘分解为底板 + 四壁共 5 块凸包，汤盅分解为平坦底盘 + `>= 8` 段环形侧壁凸包（含 U 型搁勺口），使汤勺在静态重力静置 `3.0 s` 内保持 `< 5.0 mm` 漂移，并在餐车 `0.95 m` 东向滑行全程中依靠摩擦（`mu >= 0.65`）与四壁围栏平稳随车移动而不倾覆滑出。\n3. **机构三：五壁中空刀具抽屉与 `95°` 铰链水槽底柜门**\n   - `hollow_cutlery_drawer`（沿 `-Y` 南向的 `slide` 关节，`range=\"0 0.42\"`）配位置执行器 `hollow_cutlery_drawer_motor`（`ctrlrange=\"0 0.42\"`），在其初始微开展示位基础上继续向南拉出 **`>= 0.42 m`**，5 块凸包拼装的中空抽屉内承载松散 `freejoint` 刚体 `chef_cleaver` 与 `whisk_tool`。\n   - `under_sink_hinged_door`（绕外西侧竖轴的 `hinge` 关节，`range=\"0 1.66\"`）配位置执行器 `under_sink_hinged_door_motor`（`ctrlrange=\"0 1.658\"`，开启 `95°`）。两者横向间隔 `>= 0.20 m` 且均位于南岛台以西，单独或同时全开均无干涉。\n4. **机构四：顶置滑轨吊钩滑车与钟摆悬吊紫铜煎锅**\n   - `overhead_hook_carriage`（沿 `+X` 东向的 `slide` 关节，`range=\"0 1.10\"`）配位置执行器 `overhead_hook_carriage_motor`（`ctrlrange=\"0 1.10\"`），下方通过被动钟摆铰链 `skillet_pendulum_hinge`（绕 `Y` 轴，`damping=\"0.35\"`）悬吊 `hanging_copper_skillet`，在 `1.10 m` 横移全程中与竖立桥板及导轨餐车/汤盅保持 **`>= 0.25 m` 的垂直净空**。\n\n---\n\n## 4. 六台命名诊断相机、PBR 材质与照明规范（`submission/scene.blend`）\n\n在 `submission/scene.blend` 室内空间中布置以下 **6 台透视诊断相机**（分辨率 `1280 x 720`，`hide_render = False`，严禁嵌入墙体、立柱或柜体内部），并在 `submission/scene_manifest.json` 的 `\"shots\"` 下逐一绑定，确保各机位目标实体的三维几何中心与最高顶点均清晰投影于画幅安全边界内：\n\n1. `cam_01_south_wide_overview`（约 `24 mm` 广角镜头，西南侧学员走廊约 `1.9 m` 高机位朝东北俯瞰）：在画面中央清晰框入 `south_plating_island`、`hinged_bridge_leaf`、`service_rail_cart` 与 `hanging_copper_skillet`，同时完整呈现传菜窗口、东侧货架及窗后北侧备餐区。\n2. `cam_02_bridge_latch_closeup`（约 `35 mm` 镜头，南侧通道约 `1.35 m` 视高朝向传菜窗西段）：近景特写处于解锁待命对准位的黄铜 `gravity_latch_pin`、竖立 `hinged_bridge_leaf` 及其锁扣耳，以及南岛台北立面上的 `rubber_stop_bracket`。\n3. `cam_03_cart_hollow_tureen`（约 `35 mm` 镜头，导轨餐车东南侧约 `1.6 m` 高斜俯机位朝西北下视餐车托盘）：清晰框入双导轨上的 `service_rail_cart`、**`ceramic_soup_tureen` 的敞口中空内腔**、静态嵌套于盅内的 `serving_ladle` 以及一旁平放的 `tureen_lid`。\n4. `cam_04_west_sink_hollow_drawer`（约 `28 mm` 镜头，西南洗涤空地约 `1.65 m` 高斜俯机位朝西北俯视西侧柜组）：同时完整框入下凹五壁 `stainless_sink_basin`、带透明玻璃芯板并露出内部 P 型存水弯管路的 `under_sink_hinged_door`，以及微开展示态的五壁中空 `hollow_cutlery_drawer` 及其内平放的 `chef_cleaver` 与 `whisk_tool`。\n5. `cam_05_overhead_skillet_pantry`（约 `28 mm` 镜头，南侧中部通道约 `1.65 m` 人眼高度朝东北偏东望）：完整框入 `overhead_hook_carriage` 与 `hanging_copper_skillet`（直观呈现其下方的 `>= 0.25 m` 垂直净空），以及东侧的 `east_pantry_rack` 与 `stacked_stockpots`。\n6. `cam_06_north_prep_sightline`（约 `26 mm` 镜头，北侧备餐走道约 `1.6 m` 人眼高度朝正南 `-Y` 穿过敞开传菜窗）：透过无遮挡传菜窗口清晰框入 `hinged_bridge_leaf`、`service_rail_cart` 与 `south_plating_island`。\n\n材质与布光要求：全部表面均须采用物理区分明确的 **Principled BSDF** 材质（防滑地砖、高光釉面地铁砖、端纹枫木厚砧板、胡桃木饰条、抛光车削黄铜、锻打紫铜、304 拉丝不锈钢、哑光施釉粗陶、黑色 EPDM 橡胶与透明钢化玻璃；单面朝内的外墙与天花板材质必须开启 `use_backface_culling = True`），配合北向高窗自然日光、暖色吊灯及柜下局部照明，严禁使用无光照 Emission 材质伪造照明或内腔细节。\n\n---\n\n## 5. 提交前自检与交付目录（限时 4 小时 / 14,400 秒）\n\n1. **静态一致性、背面剔除与零穿插**：`submission/scene.blend` 与 `submission/simulation/scene.xml` 世界坐标与初始停驻姿态严格一致，MuJoCo 初始接触穿插为 `0.0 mm`，Blender `2.0 mm` 法向内缩 BVH 在全部 13 组嵌套/铰接/骑轨配对上无体积穿模，且单面朝内的 `kitchen_room_shell` 外墙与天花板已开启 `use_backface_culling = True`。\n2. **被动重力静置平衡**：在 `data.ctrl[:] = 0` 下对 `submission/simulation/scene.xml` 进行 **`3.0 s`** 重力步进，全部 **`>= 15` 个可动自由度刚体**的最大三维位置漂移 **`< 5.0 mm`**。\n3. **六执行器全行程扫掠**：在包含 **`>= 7` 个 `hinge`/`slide` 铰接关节**的模型中，从全新 `qpos0` 重置态分别单独驱动微距黄铜插销 `gravity_latch_pin_motor`（东向闭锁行程 `>= 0.040 m`）及五组宏行程执行器（`hinged_bridge_leaf_motor`、`service_rail_cart_motor`、`hollow_cutlery_drawer_motor`、`under_sink_hinged_door_motor`、`overhead_hook_carriage_motor`，行程均 `>= 0.32` rad 或 m），全程平滑无 `NaN`、无死锁，且所有非焊接 `freejoint` 器皿与厨具均稳固留在各自中空承载腔内。\n4. **交付文件（`submission/`）**：`submission/scene.blend`、`submission/simulation/scene.xml`（所有引用的网格资源均以相对路径置于 `submission/simulation/` 下）、`submission/scene_manifest.json`。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with the exact Blender mesh and camera object names from `submission/scene.blend` and the exact MuJoCo body, joint, and actuator names from `submission/simulation/scene.xml`. Every key under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n\n```json\n{\n  \"entities\": {\n    \"kitchen_room_shell\": {\n      \"object_names\": [\"<quarry_tile_floor_slab_single_sided_backface_culled_walls_ceiling_north_prep_counter_and_light_fixture_meshes>\"],\n      \"mujoco_bodies\": [\"world\"]\n    },\n    \"pass_through_counter_frame\": {\n      \"object_names\": [\"<central_passthrough_counter_portal_columns_header_overhead_track_twin_guide_rails_and_west_cabinet_carcass_meshes>\"],\n      \"mujoco_bodies\": [\"<static_passthrough_counter_and_west_carcass_body>\"]\n    },\n    \"south_plating_island\": {\n      \"object_names\": [\"<south_butcher_block_plating_island_top_open_steel_legs_and_slatted_undershelf_meshes>\"],\n      \"mujoco_bodies\": [\"<static_south_plating_island_body>\"]\n    },\n    \"rubber_stop_bracket\": {\n      \"object_names\": [\"<bridge_landing_steel_corbel_and_epdm_rubber_stop_pad_mesh_on_south_island_north_fascia>\"],\n      \"mujoco_bodies\": [\"<static_rubber_stop_bracket_body>\"]\n    },\n    \"gravity_latch_pin\": {\n      \"object_names\": [\"<cross_scale_machined_brass_sliding_latch_pin_and_thumb_knob_mesh_parked_retracted_at_rest>\"],\n      \"mujoco_bodies\": [\"gravity_latch_pin_body\"]\n    },\n    \"hinged_bridge_leaf\": {\n      \"object_names\": [\"<upright_folding_maple_and_steel_drop_leaf_bridge_and_coaxial_brass_striker_keep_mesh>\"],\n      \"mujoco_bodies\": [\"hinged_bridge_leaf_body\"]\n    },\n    \"service_rail_cart\": {\n      \"object_names\": [\"<rail_guided_shuttle_cart_recessed_four_wall_tray_deck_and_four_flanged_wheel_meshes>\"],\n      \"mujoco_bodies\": [\n        \"service_rail_cart_body\",\n        \"cart_wheel_fl_body\",\n        \"cart_wheel_fr_body\",\n        \"cart_wheel_rl_body\",\n        \"cart_wheel_rr_body\"\n      ]\n    },\n    \"ceramic_soup_tureen\": {\n      \"object_names\": [\"<open_mouth_hollow_glazed_stoneware_soup_tureen_bowl_with_rim_notch_mesh>\"],\n      \"mujoco_bodies\": [\"ceramic_soup_tureen_body\"]\n    },\n    \"tureen_lid\": {\n      \"object_names\": [\"<decoupled_glazed_stoneware_tureen_lid_mesh_seated_on_cart_tray>\"],\n      \"mujoco_bodies\": [\"tureen_lid_body\"]\n    },\n    \"serving_ladle\": {\n      \"object_names\": [\"<decoupled_stainless_steel_serving_ladle_mesh_nested_in_equilibrium_inside_hollow_tureen>\"],\n      \"mujoco_bodies\": [\"serving_ladle_body\"]\n    },\n    \"stainless_sink_basin\": {\n      \"object_names\": [\"<recessed_five_wall_stainless_sink_basin_gooseneck_faucet_strainer_and_ptrap_plumbing_meshes>\"],\n      \"mujoco_bodies\": [\"<static_sink_and_plumbing_body>\"]\n    },\n    \"under_sink_hinged_door\": {\n      \"object_names\": [\"<west_hinged_glass_panel_shaker_undersink_cabinet_door_and_handle_mesh>\"],\n      \"mujoco_bodies\": [\"under_sink_hinged_door_body\"]\n    },\n    \"hollow_cutlery_drawer\": {\n      \"object_names\": [\"<five_wall_open_hollow_pull_out_cutlery_drawer_box_and_front_pull_mesh>\"],\n      \"mujoco_bodies\": [\"hollow_cutlery_drawer_body\"]\n    },\n    \"chef_cleaver\": {\n      \"object_names\": [\"<decoupled_stainless_chef_cleaver_mesh_resting_inside_hollow_cutlery_drawer>\"],\n      \"mujoco_bodies\": [\"chef_cleaver_body\"]\n    },\n    \"whisk_tool\": {\n      \"object_names\": [\"<decoupled_stainless_balloon_whisk_mesh_resting_inside_hollow_cutlery_drawer>\"],\n      \"mujoco_bodies\": [\"whisk_tool_body\"]\n    },\n    \"overhead_hook_carriage\": {\n      \"object_names\": [\"<overhead_sliding_four_roller_pot_hook_carriage_mesh>\"],\n      \"mujoco_bodies\": [\"overhead_hook_carriage_body\"]\n    },\n    \"hanging_copper_skillet\": {\n      \"object_names\": [\"<pendulum_suspended_hammered_copper_skillet_and_hook_mesh>\"],\n      \"mujoco_bodies\": [\"hanging_copper_skillet_body\"]\n    },\n    \"east_pantry_rack\": {\n      \"object_names\": [\"<open_frame_four_tier_stainless_east_pantry_shelving_rack_mesh>\"],\n      \"mujoco_bodies\": [\"<static_east_pantry_rack_body>\"]\n    },\n    \"stacked_stockpots\": {\n      \"object_names\": [\n        \"<decoupled_hollow_stainless_stockpot_large_mesh>\",\n        \"<decoupled_hollow_stainless_stockpot_companion_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"stockpot_large_body\",\n        \"stockpot_medium_body\"\n      ]\n    }\n  },\n  \"shots\": {\n    \"shot_01_south_wide_overview\": {\n      \"camera_object\": \"cam_01_south_wide_overview\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_02_bridge_latch_closeup\": {\n      \"camera_object\": \"cam_02_bridge_latch_closeup\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_03_cart_hollow_tureen\": {\n      \"camera_object\": \"cam_03_cart_hollow_tureen\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_04_west_sink_hollow_drawer\": {\n      \"camera_object\": \"cam_04_west_sink_hollow_drawer\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_05_overhead_skillet_pantry\": {\n      \"camera_object\": \"cam_05_overhead_skillet_pantry\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_06_north_prep_sightline\": {\n      \"camera_object\": \"cam_06_north_prep_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"gravity_latch_pin_body\",\n      \"hinged_bridge_leaf_body\",\n      \"service_rail_cart_body\",\n      \"cart_wheel_fl_body\",\n      \"cart_wheel_fr_body\",\n      \"cart_wheel_rl_body\",\n      \"cart_wheel_rr_body\",\n      \"ceramic_soup_tureen_body\",\n      \"tureen_lid_body\",\n      \"serving_ladle_body\",\n      \"hollow_cutlery_drawer_body\",\n      \"chef_cleaver_body\",\n      \"whisk_tool_body\",\n      \"under_sink_hinged_door_body\",\n      \"overhead_hook_carriage_body\",\n      \"hanging_copper_skillet_body\",\n      \"stockpot_large_body\",\n      \"stockpot_medium_body\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"gravity_latch_pin\": {\n        \"joint_name\": \"gravity_latch_pin\",\n        \"actuator_name\": \"gravity_latch_pin_motor\",\n        \"joint_type\": \"slide\",\n        \"stroke_m\": 0.048\n      },\n      \"hinged_bridge_leaf\": {\n        \"joint_name\": \"hinged_bridge_leaf\",\n        \"actuator_name\": \"hinged_bridge_leaf_motor\",\n        \"joint_type\": \"hinge\",\n        \"stroke_rad\": 1.5708\n      },\n      \"service_rail_cart\": {\n        \"joint_name\": \"service_rail_cart\",\n        \"actuator_name\": \"service_rail_cart_motor\",\n        \"joint_type\": \"slide\",\n        \"stroke_m\": 0.95\n      },\n      \"hollow_cutlery_drawer\": {\n        \"joint_name\": \"hollow_cutlery_drawer\",\n        \"actuator_name\": \"hollow_cutlery_drawer_motor\",\n        \"joint_type\": \"slide\",\n        \"stroke_m\": 0.42\n      },\n      \"under_sink_hinged_door\": {\n        \"joint_name\": \"under_sink_hinged_door\",\n        \"actuator_name\": \"under_sink_hinged_door_motor\",\n        \"joint_type\": \"hinge\",\n        \"stroke_rad\": 1.658\n      },\n      \"overhead_hook_carriage\": {\n        \"joint_name\": \"overhead_hook_carriage\",\n        \"actuator_name\": \"overhead_hook_carriage_motor\",\n        \"joint_type\": \"slide\",\n        \"stroke_m\": 1.1\n      }\n    },\n    \"passive_articulated_joints\": [\n      \"skillet_pendulum_hinge\",\n      \"cart_wheel_fl_hinge\",\n      \"cart_wheel_fr_hinge\",\n      \"cart_wheel_rl_hinge\",\n      \"cart_wheel_rr_hinge\"\n    ]\n  }\n}\n```\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n请使用 `submission/scene.blend` 中准确的 Blender 网格对象名、相机对象名，以及 `submission/simulation/scene.xml` 中准确的 MuJoCo 刚体（`body`）、关节（`joint`）与执行器（`actuator`）名称填充 `submission/scene_manifest.json`。`\"entities\"` 下的每一个键都必须解析为各自独立、未合并的 Blender 网格对象：\n\n```json\n{\n  \"entities\": {\n    \"kitchen_room_shell\": {\n      \"object_names\": [\"<quarry_tile_floor_slab_single_sided_backface_culled_walls_ceiling_north_prep_counter_and_light_fixture_meshes>\"],\n      \"mujoco_bodies\": [\"world\"]\n    },\n    \"pass_through_counter_frame\": {\n      \"object_names\": [\"<central_passthrough_counter_portal_columns_header_overhead_track_twin_guide_rails_and_west_cabinet_carcass_meshes>\"],\n      \"mujoco_bodies\": [\"<static_passthrough_counter_and_west_carcass_body>\"]\n    },\n    \"south_plating_island\": {\n      \"object_names\": [\"<south_butcher_block_plating_island_top_open_steel_legs_and_slatted_undershelf_meshes>\"],\n      \"mujoco_bodies\": [\"<static_south_plating_island_body>\"]\n    },\n    \"rubber_stop_bracket\": {\n      \"object_names\": [\"<bridge_landing_steel_corbel_and_epdm_rubber_stop_pad_mesh_on_south_island_north_fascia>\"],\n      \"mujoco_bodies\": [\"<static_rubber_stop_bracket_body>\"]\n    },\n    \"gravity_latch_pin\": {\n      \"object_names\": [\"<cross_scale_machined_brass_sliding_latch_pin_and_thumb_knob_mesh_parked_retracted_at_rest>\"],\n      \"mujoco_bodies\": [\"gravity_latch_pin_body\"]\n    },\n    \"hinged_bridge_leaf\": {\n      \"object_names\": [\"<upright_folding_maple_and_steel_drop_leaf_bridge_and_coaxial_brass_striker_keep_mesh>\"],\n      \"mujoco_bodies\": [\"hinged_bridge_leaf_body\"]\n    },\n    \"service_rail_cart\": {\n      \"object_names\": [\"<rail_guided_shuttle_cart_recessed_four_wall_tray_deck_and_four_flanged_wheel_meshes>\"],\n      \"mujoco_bodies\": [\n        \"service_rail_cart_body\",\n        \"cart_wheel_fl_body\",\n        \"cart_wheel_fr_body\",\n        \"cart_wheel_rl_body\",\n        \"cart_wheel_rr_body\"\n      ]\n    },\n    \"ceramic_soup_tureen\": {\n      \"object_names\": [\"<open_mouth_hollow_glazed_stoneware_soup_tureen_bowl_with_rim_notch_mesh>\"],\n      \"mujoco_bodies\": [\"ceramic_soup_tureen_body\"]\n    },\n    \"tureen_lid\": {\n      \"object_names\": [\"<decoupled_glazed_stoneware_tureen_lid_mesh_seated_on_cart_tray>\"],\n      \"mujoco_bodies\": [\"tureen_lid_body\"]\n    },\n    \"serving_ladle\": {\n      \"object_names\": [\"<decoupled_stainless_steel_serving_ladle_mesh_nested_in_equilibrium_inside_hollow_tureen>\"],\n      \"mujoco_bodies\": [\"serving_ladle_body\"]\n    },\n    \"stainless_sink_basin\": {\n      \"object_names\": [\"<recessed_five_wall_stainless_sink_basin_gooseneck_faucet_strainer_and_ptrap_plumbing_meshes>\"],\n      \"mujoco_bodies\": [\"<static_sink_and_plumbing_body>\"]\n    },\n    \"under_sink_hinged_door\": {\n      \"object_names\": [\"<west_hinged_glass_panel_shaker_undersink_cabinet_door_and_handle_mesh>\"],\n      \"mujoco_bodies\": [\"under_sink_hinged_door_body\"]\n    },\n    \"hollow_cutlery_drawer\": {\n      \"object_names\": [\"<five_wall_open_hollow_pull_out_cutlery_drawer_box_and_front_pull_mesh>\"],\n      \"mujoco_bodies\": [\"hollow_cutlery_drawer_body\"]\n    },\n    \"chef_cleaver\": {\n      \"object_names\": [\"<decoupled_stainless_chef_cleaver_mesh_resting_inside_hollow_cutlery_drawer>\"],\n      \"mujoco_bodies\": [\"chef_cleaver_body\"]\n    },\n    \"whisk_tool\": {\n      \"object_names\": [\"<decoupled_stainless_balloon_whisk_mesh_resting_inside_hollow_cutlery_drawer>\"],\n      \"mujoco_bodies\": [\"whisk_tool_body\"]\n    },\n    \"overhead_hook_carriage\": {\n      \"object_names\": [\"<overhead_sliding_four_roller_pot_hook_carriage_mesh>\"],\n      \"mujoco_bodies\": [\"overhead_hook_carriage_body\"]\n    },\n    \"hanging_copper_skillet\": {\n      \"object_names\": [\"<pendulum_suspended_hammered_copper_skillet_and_hook_mesh>\"],\n      \"mujoco_bodies\": [\"hanging_copper_skillet_body\"]\n    },\n    \"east_pantry_rack\": {\n      \"object_names\": [\"<open_frame_four_tier_stainless_east_pantry_shelving_rack_mesh>\"],\n      \"mujoco_bodies\": [\"<static_east_pantry_rack_body>\"]\n    },\n    \"stacked_stockpots\": {\n      \"object_names\": [\n        \"<decoupled_hollow_stainless_stockpot_large_mesh>\",\n        \"<decoupled_hollow_stainless_stockpot_companion_mesh>\"\n      ],\n      \"mujoco_bodies\": [\n        \"stockpot_large_body\",\n        \"stockpot_medium_body\"\n      ]\n    }\n  },\n  \"shots\": {\n    \"shot_01_south_wide_overview\": {\n      \"camera_object\": \"cam_01_south_wide_overview\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_02_bridge_latch_closeup\": {\n      \"camera_object\": \"cam_02_bridge_latch_closeup\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_03_cart_hollow_tureen\": {\n      \"camera_object\": \"cam_03_cart_hollow_tureen\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_04_west_sink_hollow_drawer\": {\n      \"camera_object\": \"cam_04_west_sink_hollow_drawer\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_05_overhead_skillet_pantry\": {\n      \"camera_object\": \"cam_05_overhead_skillet_pantry\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"shot_06_north_prep_sightline\": {\n      \"camera_object\": \"cam_06_north_prep_sightline\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"gravity_latch_pin_body\",\n      \"hinged_bridge_leaf_body\",\n      \"service_rail_cart_body\",\n      \"cart_wheel_fl_body\",\n      \"cart_wheel_fr_body\",\n      \"cart_wheel_rl_body\",\n      \"cart_wheel_rr_body\",\n      \"ceramic_soup_tureen_body\",\n      \"tureen_lid_body\",\n      \"serving_ladle_body\",\n      \"hollow_cutlery_drawer_body\",\n      \"chef_cleaver_body\",\n      \"whisk_tool_body\",\n      \"under_sink_hinged_door_body\",\n      \"overhead_hook_carriage_body\",\n      \"hanging_copper_skillet_body\",\n      \"stockpot_large_body\",\n      \"stockpot_medium_body\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"gravity_latch_pin\": {\n        \"joint_name\": \"gravity_latch_pin\",\n        \"actuator_name\": \"gravity_latch_pin_motor\",\n        \"joint_type\": \"slide\",\n        \"stroke_m\": 0.048\n      },\n      \"hinged_bridge_leaf\": {\n        \"joint_name\": \"hinged_bridge_leaf\",\n        \"actuator_name\": \"hinged_bridge_leaf_motor\",\n        \"joint_type\": \"hinge\",\n        \"stroke_rad\": 1.5708\n      },\n      \"service_rail_cart\": {\n        \"joint_name\": \"service_rail_cart\",\n        \"actuator_name\": \"service_rail_cart_motor\",\n        \"joint_type\": \"slide\",\n        \"stroke_m\": 0.95\n      },\n      \"hollow_cutlery_drawer\": {\n        \"joint_name\": \"hollow_cutlery_drawer\",\n        \"actuator_name\": \"hollow_cutlery_drawer_motor\",\n        \"joint_type\": \"slide\",\n        \"stroke_m\": 0.42\n      },\n      \"under_sink_hinged_door\": {\n        \"joint_name\": \"under_sink_hinged_door\",\n        \"actuator_name\": \"under_sink_hinged_door_motor\",\n        \"joint_type\": \"hinge\",\n        \"stroke_rad\": 1.658\n      },\n      \"overhead_hook_carriage\": {\n        \"joint_name\": \"overhead_hook_carriage\",\n        \"actuator_name\": \"overhead_hook_carriage_motor\",\n        \"joint_type\": \"slide\",\n        \"stroke_m\": 1.1\n      }\n    },\n    \"passive_articulated_joints\": [\n      \"skillet_pendulum_hinge\",\n      \"cart_wheel_fl_hinge\",\n      \"cart_wheel_fr_hinge\",\n      \"cart_wheel_rl_hinge\",\n      \"cart_wheel_rr_hinge\"\n    ]\n  }\n}\n```\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — Text-to-Interactive-3D Teaching Kitchen & Coupled MuJoCo Twin)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`.\n   - Zero external reference images or starter scenes are supplied (`inputs: []`); construct all multi-zone architecture, cabinetry, mechanisms, hollow vessels, cross-scale culinary tools, Principled BSDF materials, lighting, and physics representations directly from text specification.\n\n2. **Coordinate Frame, Single-Sided Shell Backface Culling & Decoupled Hollow Topology**:\n   - Use one shared right-handed, `+Z`-up, meter-scaled (`1 unit = 1.0 m`) world coordinate frame across Blender and MuJoCo: **`+X` Kitchen-East**, **`-X` Kitchen-West**, **`+Y` Kitchen-North**, **`-Y` Kitchen-South**, finished floor top at **`Z = 0.000 m`**.\n   - Model the **outer perimeter walls and ceiling** of `kitchen_room_shell` as **single-sided inward-facing architectural surfaces** (normals pointing into the studio interior, zero outward-facing exterior roof/wall shell faces) with **`material.use_backface_culling = True`** enabled so exterior oblique quadrant views see unobstructedly into the room while interior cameras render solid walls and ceiling. Model the floor slab, counters, island, cabinetry, racks, mechanisms, vessels, and culinary props as true-thickness closed 3D solids.\n   - Instantiate all **19 canonical entities** defined in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects in `submission/scene.blend` saved in the static parked rest pose (`frame = 1`, zero timeline animation), leaving `0.5–2.0 mm` non-interpenetrating clearances around hinges, guides, door stiles, and nested props.\n   - Preserve genuine open hollow negative spaces in both Blender geometry and MuJoCo multi-piece convex collision decomposition:\n     - True countertop rectangular cutout and five-wall recessed `stainless_sink_basin` above a hollow under-sink P-trap plumbing bay enclosed by a clear glass-paneled Shaker door (`under_sink_hinged_door`);\n     - Five-wall open hollow `hollow_cutlery_drawer` carrying non-welded `freejoint` props `chef_cleaver` and `whisk_tool`;\n     - Open-mouth hollow `ceramic_soup_tureen` (`>= 9` convex base + ring-wall geoms) carrying nested non-welded `serving_ladle` in static gravity equilibrium alongside `tureen_lid` inside the four-wall recessed gallery rim of `service_rail_cart`;\n     - Unobstructed central pass-through serving window, open under-island clearance below `south_plating_island`, open four-tier `east_pantry_rack`, and `>= 0.25 m` open vertical air gap beneath `hanging_copper_skillet` above upright `hinged_bridge_leaf` and `service_rail_cart`.\n   - Instantiate all **6 named diagnostic cameras** (`cam_01_south_wide_overview` through `cam_06_north_prep_sightline`) inside `submission/scene.blend` (`1280 x 720`, `hide_render = False`).\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS static rest scene with packed or local relative textures under `submission/`, physically differentiated Principled BSDF PBR materials (`use_backface_culling = True` on single-sided walls and ceiling), natural clerestory + interior task lighting, all 19 decoupled entities, and all 6 named diagnostic cameras.\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo 4.x MJCF physics twin (all referenced collision/visual mesh assets stored at relative paths inside `submission/simulation/`) initialized at `0.0 mm` penetration in the rest state (`qpos0 = 0`, `ctrl = 0`), containing **`>= 15` movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s` with `ctrl = 0`) and **`>= 7` articulated `hinge`/`slide` joints** paired with the 6 canonical `*_motor` position actuators (`gravity_latch_pin_motor`, `hinged_bridge_leaf_motor`, `service_rail_cart_motor`, `hollow_cutlery_drawer_motor`, `under_sink_hinged_door_motor`, `overhead_hook_carriage_motor`).\n   - `submission/scene_manifest.json`: Valid JSON cross-format binding manifest matching `SCENE_MANIFEST.md`.\n",
+  "protocol_md_zh": "# 执行与交付规范（`3D_Track` — 文本生成可交互教学厨房岛台工作室与多级耦合 MuJoCo 物理孪生）\n\n1. **授权只读输入**：\n   - `CASE.json`、`PROMPT.md`（及 `PROMPT.zh.md`）、`PROTOCOL.md`（及 `PROTOCOL.zh.md`）、`SCENE_MANIFEST.md`（及 `SCENE_MANIFEST.zh.md`）。\n   - 本任务为纯文本到可交互三维场景生成（`inputs: []`），无外部参考图或初始白模；所有多分区建筑结构、橱柜腔体、四组耦合机构、中空器皿、跨尺度厨具、Principled BSDF PBR 材质、自然采光与室内照明以及物理仿真模型均须严格依据文本规范从零构建。\n\n2. **统一世界坐标系、单面外壳背面剔除与解耦中空拓扑约束**：\n   - Blender 与 MuJoCo 必须严格共用同一右手系、`+Z` 朝上、以米为单位（`1 unit = 1.0 m`）的世界坐标系：**`+X` 为厨房东侧（Kitchen-East）**、**`-X` 为厨房西侧（Kitchen-West）**、**`+Y` 为厨房北侧备餐区（Kitchen-North）**、**`-Y` 为厨房南侧摆盘岛台与通道（Kitchen-South）**，地面地砖完成面顶面严格位于 **`Z = 0.000 m`**。\n   - `kitchen_room_shell` 的**四周外围墙体与天花板**必须建模为**法向朝向室内的单面建筑表皮**（严禁在外侧包裹朝外的屋顶盖板或双层外壁），并在其 Principled BSDF 材质上开启 **`material.use_backface_culling = True`（背面剔除）**，确保室外高机位斜视象限渲染无遮挡地透视室内，同时室内相机看到完整封闭墙面与顶棚；地面底板、吧台、岛台、柜壳、货架、机构构件、器皿与厨具则必须建模为带真实三维厚度的封闭实体。\n   - 在 `submission/scene.blend` 中将 `SCENE_MANIFEST.md` 规定的全部 **19 项标准实体**建模为彼此独立、未合并的网格对象，并以静态初始停驻姿态（`frame = 1`，时间轴播放零动画）保存，在铰链、导轨、门缝及嵌套器皿/厨具间预留 `0.5–2.0 mm` 非穿插配合间隙。\n   - 在 Blender 几何拓扑与 MuJoCo 多分块凸包碰撞体分解中同时保持真实开放的中空负空间：\n     - 西侧台面真实矩形开孔并嵌入五壁下凹式 `stainless_sink_basin`，其下方为带透明玻璃芯板柜门 `under_sink_hinged_door` 的中空 P 型存水弯管路腔体；\n     - 五壁开放中空抽屉 `hollow_cutlery_drawer`，内部承载非焊接 `freejoint` 自由刚体 `chef_cleaver` 与 `whisk_tool`；\n     - 敞口中空陶瓷汤盅 `ceramic_soup_tureen`（至少由平坦凸包底盘 + `>= 8` 段环形侧壁凸包拼装），内部以静态重力平衡姿态斜置非焊接 `serving_ladle`，并与分体 `tureen_lid` 一同仅靠重力与摩擦安放于 `service_rail_cart` 的四壁下凹托盘围栏内；\n     - 贯通南北视线的中央传菜窗口、`south_plating_island` 台面下方的开放腿部净空、四面通透的四层 `east_pantry_rack`，以及悬吊紫铜煎锅 `hanging_copper_skillet` 相对于竖立桥板 `hinged_bridge_leaf` 与导轨餐车 `service_rail_cart` **`>= 0.25 m` 的垂直净空**。\n   - 在 `submission/scene.blend` 中实例化全部 **6 台命名诊断相机**（`cam_01_south_wide_overview` 至 `cam_06_north_prep_sightline`，分辨率 `1280 x 720`，`hide_render = False`）。\n\n3. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：自包含的 Blender 4.5 LTS 静态场景文件（贴图打包或存放于 `submission/` 相对路径下），具备区分明确的 Principled BSDF PBR 材质（单面外墙与天花板开启 `use_backface_culling = True`）、北向高窗日光与室内工作照明、全部 19 项解耦实体及 6 台命名诊断相机。\n   - `submission/simulation/scene.xml`：自包含的 MuJoCo 4.x MJCF 物理孪生文件（引用的所有碰撞/视觉网格均以相对路径存放于 `submission/simulation/` 内），初始停驻状态（`qpos0 = 0`、`ctrl = 0`）几何穿插为 `0.0 mm`，包含 **`>= 15` 个带自由度的可动刚体**（在 `ctrl = 0` 被动重力下静置 `3.0 s` 的最大三维漂移 `< 5.0 mm`）以及 **`>= 7` 个 `hinge`/`slide` 铰接关节**，并完整配置 6 个标准 `*_motor` 位置执行器（`gravity_latch_pin_motor`、`hinged_bridge_leaf_motor`、`service_rail_cart_motor`、`hollow_cutlery_drawer_motor`、`under_sink_hinged_door_motor`、`overhead_hook_carriage_motor`）。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 规范的跨格式对象绑定清单。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_097_gen_txt\",\n  \"original_task_id\": \"3d_143_gen_txt\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"generation\",\n  \"subtype\": \"text_to_3d_interactive\",\n  \"modality\": \"text\",\n  \"title\": \"Teaching Kitchen & Pass-Through Island Studio: Coupled Brass Sliding-Bolt & Drop-Leaf Bridge, Rail-Guided Service Cart Carrying Nested Hollow Soup Tureen, Five-Wall Cutlery Drawer & Overhead Sliding Utensil Track\",\n  \"status\": \"active\",\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [],\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"scene_specification\": {\n    \"category\": \"Food service & culinary studio\",\n    \"approximate_dimensions_m\": {\n      \"east_west\": 8.0,\n      \"north_south\": 6.8,\n      \"vertical_extent\": 3.6\n    },\n    \"axes\": {\n      \"east\": \"+X\",\n      \"west\": \"-X\",\n      \"north\": \"+Y\",\n      \"south\": \"-Y\",\n      \"up\": \"+Z\"\n    },\n    \"people\": 0,\n    \"saved_state\": \"static_rest_pose\",\n    \"zones\": [\n      {\n        \"name\": \"Prep Zone North (+Y)\",\n        \"layout\": \"North subway-tile splashback wall, upper clerestory daylight windows, ~0.90 m high north prep counter run, and ~1.9 m wide east-west instructor prep aisle; single-sided inward-facing perimeter walls and ceiling use backface culling.\"\n      },\n      {\n        \"name\": \"Central Pass-Through Counter & Open Serving Window\",\n        \"layout\": \"Central east-west divider counter (~0.90 m sill height) with an unobstructed ~3.2 m x 1.45 m pass-through serving portal between west and east portal columns, west drop-leaf bridge bay, and twin parallel stainless cart guide rails along the central-east sill.\"\n      },\n      {\n        \"name\": \"Student Plating Station South (-Y)\",\n        \"layout\": \"End-grain maple butcher-block plating island (~0.90 m top height) parallel to the pass-through counter across a ~0.65 m bridge aisle gap, fitted with rubber_stop_bracket recessed one leaf thickness (~0.04 m) below its north worktop edge and supported on open tubular steel legs with an open lower slatted shelf.\"\n      },\n      {\n        \"name\": \"West Dishwashing Sink & Hollow Cabinetry Bank (-X)\",\n        \"layout\": \"Positioned completely west of the south plating island facing open south dishwashing floor: outer-west true countertop cutout with ~0.26 m deep recessed 5-wall stainless_sink_basin above a hollow P-trap plumbing bay enclosed by a west-hinged 95-deg clear-glass Shaker door (under_sink_hinged_door), laterally separated (>= 0.20 m) from an inner-west ~0.15-0.18 m staged 5-wall hollow_cutlery_drawer holding loose chef_cleaver and whisk_tool beneath a clear glass countertop window.\"\n      },\n      {\n        \"name\": \"East Pantry Shelving Zone (+X)\",\n        \"layout\": \"Four-tier, four-side-open brushed stainless-steel east_pantry_rack grounded on the Z = 0.000 m floor slab and supporting decoupled gravity-seated stacked_stockpots.\"\n      }\n    ],\n    \"required_entity_count\": 19,\n    \"interactions\": [\n      {\n        \"target\": \"gravity_latch_pin + hinged_bridge_leaf\",\n        \"operation\": \"At saved rest (qpos0 = 0), hinged_bridge_leaf stands upright against its north portal backstop while cross-scale brass gravity_latch_pin rests retracted in its west portal guide coaxially aligned ~5-8 mm outside the bridge striker keep. Sliding gravity_latch_pin 0.048 m eastward (+X) engages the striker keep to lock the upright bridge; from the unlocked rest detent, hinged_bridge_leaf folds 90 deg (1.5708 rad) southward onto rubber_stop_bracket flush with both ~0.90 m worktops.\",\n        \"mujoco_joints\": [\n          \"gravity_latch_pin\",\n          \"hinged_bridge_leaf\"\n        ],\n        \"mujoco_actuators\": [\n          \"gravity_latch_pin_motor\",\n          \"hinged_bridge_leaf_motor\"\n        ]\n      },\n      {\n        \"target\": \"service_rail_cart + ceramic_soup_tureen + tureen_lid + serving_ladle\",\n        \"operation\": \"Drive service_rail_cart 0.95 m eastward (+X) along twin stainless counter rails while carrying non-welded freejoint ceramic_soup_tureen (with serving_ladle nested in static equilibrium inside its hollow cavity) and tureen_lid purely by gravity, friction, and 4-wall gallery rim contact.\",\n        \"mujoco_joints\": [\n          \"service_rail_cart\"\n        ],\n        \"mujoco_actuators\": [\n          \"service_rail_cart_motor\"\n        ]\n      },\n      {\n        \"target\": \"hollow_cutlery_drawer + under_sink_hinged_door\",\n        \"operation\": \"Pull 5-wall hollow_cutlery_drawer >= 0.42 m further southward (-Y) carrying loose freejoint chef_cleaver and whisk_tool, and swing under_sink_hinged_door 95 deg (1.658 rad) open without mutual, wall, or island collision.\",\n        \"mujoco_joints\": [\n          \"hollow_cutlery_drawer\",\n          \"under_sink_hinged_door\"\n        ],\n        \"mujoco_actuators\": [\n          \"hollow_cutlery_drawer_motor\",\n          \"under_sink_hinged_door_motor\"\n        ]\n      },\n      {\n        \"target\": \"overhead_hook_carriage + hanging_copper_skillet\",\n        \"operation\": \"Glide overhead_hook_carriage 1.10 m eastward (+X) beneath the pass-through header while pendulum-hinged hanging_copper_skillet maintains >= 0.25 m vertical clearance above upright hinged_bridge_leaf and service_rail_cart.\",\n        \"mujoco_joints\": [\n          \"overhead_hook_carriage\",\n          \"skillet_pendulum_hinge\"\n        ],\n        \"mujoco_actuators\": [\n          \"overhead_hook_carriage_motor\"\n        ]\n      }\n    ]\n  },\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.5,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"kitchen_food\",\n    \"spatial_complexity\": \"multi_zone_coupled\",\n    \"capabilities\": [\n      \"multi_zone_architecture\",\n      \"cross_scale_coupled_mechanisms\",\n      \"hollow_negative_space_topology\",\n      \"nested_freejoint_cargo_transport\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_verification\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 0,\n      \"edit_or_interaction_count\": 6,\n      \"shot_count\": 6,\n      \"duration_seconds\": null,\n      \"frames\": 1,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 98,\n  \"physics_engine\": \"MuJoCo\"\n}",
+  "eval_spec": {
+    "task_id": "3d_097_gen_txt",
+    "track": "3D_Track",
+    "category": "generation",
+    "require_video": false,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "mujoco_assemblies"
+    ],
+    "dimension_weights": {
+      "D1": 22.0,
+      "D2": 16.0,
+      "D3": 24.0,
+      "D4": 16.0,
+      "D5": 10.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_multizone_kitchen_topology_and_hollow_clearances",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_19_kitchen_entities_present_and_decoupled",
+            "title": "All 19 multi-zone teaching kitchen structures, 4 coupled mechanisms, hollow vessels/cabinetry, and cross-scale culinary props present as distinct non-merged Blender meshes",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "kitchen_room_shell",
+                "pass_through_counter_frame",
+                "south_plating_island",
+                "rubber_stop_bracket",
+                "gravity_latch_pin",
+                "hinged_bridge_leaf",
+                "service_rail_cart",
+                "ceramic_soup_tureen",
+                "tureen_lid",
+                "serving_ladle",
+                "stainless_sink_basin",
+                "under_sink_hinged_door",
+                "hollow_cutlery_drawer",
+                "chef_cleaver",
+                "whisk_tool",
+                "overhead_hook_carriage",
+                "hanging_copper_skillet",
+                "east_pantry_rack",
+                "stacked_stockpots"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.7,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_overhead_skillet_above_cart_open_clearance",
+            "title": "True open overhead pass-through clearance: hanging_copper_skillet suspended from overhead_hook_carriage maintains >=0.25m open vertical separation above service_rail_cart",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "hanging_copper_skillet",
+              "entity_b": "service_rail_cart",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.12,
+              "tau_ceil": 0.25
+            }
+          },
+          {
+            "id": "CP_D1_hollow_cavities_and_passthrough_topology_vlm",
+            "title": "3D architectural negative-space topology, backface-culled interior visibility & genuine hollow cavities: open pass-through window, recessed 5-wall stainless sink + hollow under-sink plumbing bay, 5-wall hollow cutlery drawer, open-mouth hollow ceramic tureen, and 4-tier open pantry rack (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Inspect the candidate 3D multi-view inspection renders (diagnostic cameras cam_01..cam_06 and exterior oblique quadrant views quad_NE/NW/SE/SW) on 0-4 strictly for 3D structural completeness, single-sided backface-culled shell visibility, and genuine hollow negative-space topology: (1) do the exterior quadrant views see cleanly into the studio interior (single-sided inward-facing walls/ceiling with backface culling rather than an opaque outer roof/wall box blocking the quadrant views), while pass_through_counter_frame features a genuinely open serving window portal and south_plating_island preserves open under-island leg/shelf clearance? (2) is stainless_sink_basin recessed into a real rectangular countertop cutout (never capped over by a flat counter plane) above a hollow under-sink plumbing cavity visible behind clear-glass under_sink_hinged_door? (3) is hollow_cutlery_drawer a true 5-wall hollow open drawer box containing decoupled chef_cleaver and whisk_tool? (4) is ceramic_soup_tureen an open-mouth hollow bowl with real wall thickness sitting inside the 4-wall recessed gallery rim of service_rail_cart with serving_ladle nested inside its cavity and tureen_lid beside it? (5) is east_pantry_rack a 4-tier open-frame shelving unit holding decoupled stacked_stockpots?",
+              "pass_criteria": "Complete 5-zone teaching kitchen geometry with backface-culled single-sided outer walls/ceiling allowing unobstructed quadrant inspection, open central pass-through serving window, open under-island frame, genuinely recessed 5-wall sink cutout + hollow under-sink P-trap cavity, genuinely hollow 5-wall pull-out cutlery drawer with loose utensils, open-mouth hollow ceramic soup tureen inside a 4-wall recessed cart tray with nested ladle, and 4-tier open east pantry rack.",
+              "deduction_focus": "Audit ONLY 3D geometric completeness, single-sided backface-culled shell transparency from exterior quadrant views, structural proportions, and preservation of open hollow cavities and negative spaces. Deduct if opaque exterior roof/wall boxes block quad_NE/NW/SE/SW from seeing the room interior, or for capped/flat-sealed sink countertops, solid-block drawers or capped soup tureens lacking interior depth, solid-box islands or racks without open clearances, blocked pass-through windows, or missing cross-scale mechanisms/utensils.",
+              "anchors": {
+                "4": "Studio-grade 3D structural & hollow-cavity topology (1.00): Backface-culled single-sided walls/ceiling reveal the entire studio cleanly in exterior quadrant views while rendering solid walls indoors, and every opening and hollow vessel/enclosure (pass-through window, open island base, recessed 5-wall sink cutout, hollow under-sink P-trap bay, 5-wall hollow cutlery drawer with cleaver and whisk, 4-wall recessed rail-cart tray, open-mouth hollow soup tureen with nested ladle, and 4-tier open pantry rack) is crisply modeled with authentic wall thicknesses and zero solid-cap shortcuts.",
+                "3": "Strong 3D topology with minor detail simplifications (0.75): All 5 zones and all required hollow cavities (sink cutout, hollow drawer, hollow tureen, recessed cart rim, pass-through portal, open rack) are genuinely open and properly proportioned, with at most 1-2 minor geometric simplifications on small fittings (or minor outer-wall occlusion in 1 quadrant tile while interior diagnostic cameras clearly verify all geometry).",
+                "2": "Partial / blocky geometry or lost hollow cavities (0.50): Macro 5-zone kitchen layout is recognizable, but exterior quadrant views are blocked by an unculled outer roof/wall box OR 1-2 required concave vessels/enclosures are capped flat (e.g., sink countertop lacks cutout opening, soup tureen or cutlery drawer is shallow/capped, or under-sink cavity is solid).",
+                "1": "Severely incomplete or fused 3D geometry (0.25): Multiple zones, coupled mechanisms, or hollow enclosures are missing, merged into flat blocks, or structurally broken.",
+                "0": "Absent or unrecognizable (0.00): Fails to build the multi-zone teaching kitchen and hollow interactive assemblies in 3D."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_kitchen_compass_layout_and_pbr_material_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_kitchen_compass_and_zone_layout_vlm",
+            "title": "Adherence to Fixed World-Space Kitchen Compass (+Y North Prep, Central Pass-Through, -Y South Plating Island, -X West Sink/Drawer Bank, +X East Pantry Rack) and exact parked rest-pose staging of all 4 assemblies (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Evaluate the candidate 3D multi-view renders on 0-4 strictly for spatial instruction alignment against the Fixed World-Space Kitchen Compass and required rest-pose layout: (1) are Prep Zone North (+Y, subway-tile splashback, clerestory windows, north prep counter), Central Pass-Through Counter, Student Plating Station South (-Y, butcher-block island across the ~0.65m bridge gap), West Dishwashing Sink & Drawer Bank (-X, positioned completely west of the south plating island), and East Pantry Rack (+X with stacked_stockpots) arranged in their specified compass relationships? (2) in the saved static rest state, is hinged_bridge_leaf parked upright at the west bay of the pass-through window directly opposite rubber_stop_bracket on south_plating_island, with cross-scale brass gravity_latch_pin parked in its retracted/unlocked west portal guide coaxially aligned just outside the bridge leaf's brass striker keep? (3) is service_rail_cart parked on twin counter guide rails in the central-east pass-through bay (with tureen_lid placed beside open ceramic_soup_tureen), hollow_cutlery_drawer staged at its ~0.15-0.18m partial inspection detent laterally clear of closed under_sink_hinged_door, and overhead_hook_carriage + hanging_copper_skillet suspended beneath the pass-through header?",
+              "pass_criteria": "Exact 5-zone Kitchen Compass arrangement and accurate static rest-pose staging of all 4 interactive assemblies and cross-scale nested props (including upright hinged_bridge_leaf paired with retracted coaxially aligned gravity_latch_pin, rail-mounted cart with open tureen and adjacent lid, partially staged drawer west of the plating island, and overhead skillet carriage) without mirrored axes or misplaced stations.",
+              "deduction_focus": "Audit ONLY spatial adherence to the specified compass directions, relative zone placements, and parked rest-pose configurations required by PROMPT.md. Deduct for swapped East/West or North/South zones, west drawer bank overlapping the south plating island instead of sitting west of it, bridge leaf saved folded down instead of upright at rest, tureen lid covering and hiding the tureen cavity instead of resting beside it, cart placed on the floor instead of counter guide rails, or missing north prep zone.",
+              "anchors": {
+                "4": "Exact compass & rest-pose instruction fidelity (1.00): All 5 functional zones, compass orientations, and all 4 interactive assemblies + nested props match every spatial and rest-state placement requirement cleanly.",
+                "3": "Accurate spatial layout with 1 minor rest-staging deviation (0.75): All 5 compass zones and 4 assemblies are in the right relative positions and rest poses, with at most 1 minor placement offset on a secondary prop or trim element.",
+                "2": "Noticeable layout or rest-pose discrepancies (0.50): Core island and pass-through exist, but 1-2 zones or mechanism rest states deviate from instructions (e.g., swapped East/West stations, lid hiding tureen interior, drawer aligned behind the south island, or mispositioned overhead track).",
+                "1": "Major spatial contradiction (0.25): Multiple zones or mechanisms contradict the specified Kitchen Compass or rest-pose inventory.",
+                "0": "Unaligned layout (0.00): Does not follow the specified teaching kitchen architecture and mechanism layout."
+              }
+            }
+          },
+          {
+            "id": "CP_D2_pbr_materials_and_kitchen_lighting_vlm",
+            "title": "Principled BSDF PBR material differentiation (quarry & subway tile, end-grain butcher block, machined brass, hammered copper, brushed 304 stainless, glazed stoneware, EPDM rubber, tempered glass) and natural clerestory + task lighting (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Audit the candidate 3D renders on 0-4 strictly for Principled BSDF PBR material realism and physically plausible interior + daylight illumination: are quarry floor tiles, glossy ceramic subway splashback tiles, warm end-grain maple butcher block (south_plating_island & hinged_bridge_leaf), walnut cart trim, polished machined brass (gravity_latch_pin & striker keep), hammered copper (hanging_copper_skillet), brushed stainless steel (stainless_sink_basin, guide rails, east_pantry_rack, stacked_stockpots, chef_cleaver, whisk_tool, serving_ladle), matte glazed stoneware (ceramic_soup_tureen & tureen_lid), matte black EPDM elastomer (rubber_stop_bracket), and clear tempered glass cabinet/counter inspection inserts visually distinct with realistic roughness/metallic responses under north clerestory sunlight and warm kitchen task lighting (with zero monochrome clay meshes or unlit Emission-faked surfaces)?",
+              "pass_criteria": "Rich, physically differentiated Principled BSDF materials across wood, tile, brass, copper, stainless steel, stoneware, rubber, and clear glass, paired with balanced clerestory daylight and interior task lighting that illuminates hollow cavities cleanly.",
+              "deduction_focus": "Audit ONLY PBR material differentiation, surface roughness/metallic plausibility, glass transparency, and lighting quality. Deduct for untextured uniform clay/plastic shading, indistinguishable metals (brass vs copper vs stainless), opaque glass panels hiding under-sink/drawer interiors, flat ambient/unlit Emission shading, or severely dark unreadable cavities.",
+              "anchors": {
+                "4": "Studio-grade PBR finish & architectural lighting (1.00): Distinct, physically convincing Principled BSDF responses across tile, end-grain maple, brass, hammered copper, brushed stainless, glazed ceramic, black rubber, and clear glass under natural north clerestory light and warm task luminaires.",
+                "3": "Good PBR materials & lighting with minor texture simplifications (0.75): Clear metallic, wood, ceramic, tile, rubber, and glass material separation with well-lit cavities, showing only minor procedural grain or tile-grout simplification.",
+                "2": "Flat/plastic solid colors or weak lighting (0.50): Basic color coding exists, but surfaces look like uniform matte/plastic shaders lacking realistic metallic/wood roughness variation, or lighting is overly flat/dim inside cavities.",
+                "1": "Untextured clay or broken shading (0.25): Mostly monochrome clay appearance, opaque black glass, or harsh unlit/blown-out lighting.",
+                "0": "Broken rendering (0.00): Completely untextured, black, or corrupted render output."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_gravity_seating_contacts_and_13pair_bvh_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_tureen_and_lid_seated_in_service_rail_cart",
+            "title": "Closed gravity seating on rail cart: ceramic_soup_tureen and tureen_lid rest flush inside service_rail_cart recessed tray deck within <=12mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "ceramic_soup_tureen",
+                "tureen_lid"
+              ],
+              "entity_b": "service_rail_cart",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_ladle_nested_contact_inside_tureen",
+            "title": "Nested utensil contact closure: serving_ladle rests in physical bearing contact (<=12mm) inside open hollow ceramic_soup_tureen",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "serving_ladle",
+              "entity_b": "ceramic_soup_tureen",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_rail_cart_wheels_on_counter_rails_contact",
+            "title": "Rail-guided wheel contact closure: service_rail_cart flanged wheels rest directly on pass_through_counter_frame guide rails within <=12mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "service_rail_cart",
+              "entity_b": "pass_through_counter_frame",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_cleaver_and_whisk_seated_in_hollow_drawer",
+            "title": "Closed gravity seating inside hollow drawer: loose chef_cleaver and whisk_tool rest flush on hollow_cutlery_drawer interior floor within <=12mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "chef_cleaver",
+                "whisk_tool"
+              ],
+              "entity_b": "hollow_cutlery_drawer",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_stacked_stockpots_on_east_pantry_rack_contact",
+            "title": "Pantry cookware gravity seating: stacked_stockpots maintain closed bearing contact (<=15mm) with east_pantry_rack shelving",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "stacked_stockpots",
+              "entity_b": "east_pantry_rack",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D3_island_and_pantry_rack_grounded_on_floor",
+            "title": "Floor-standing fixture grounding: south_plating_island and east_pantry_rack legs rest flush on kitchen_room_shell floor slab within <=15mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "south_plating_island",
+                "east_pantry_rack"
+              ],
+              "entity_b": "kitchen_room_shell",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_thirteen_pair_nested_and_hinged_bvh_non_penetration",
+            "title": "Zero volumetric mesh interpenetration across 13 tight nested, rail-guided, drawer-borne, and hinged assembly pairs (2.0mm normal-inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "gravity_latch_pin",
+                  "hinged_bridge_leaf"
+                ],
+                [
+                  "hinged_bridge_leaf",
+                  "pass_through_counter_frame"
+                ],
+                [
+                  "service_rail_cart",
+                  "pass_through_counter_frame"
+                ],
+                [
+                  "ceramic_soup_tureen",
+                  "service_rail_cart"
+                ],
+                [
+                  "tureen_lid",
+                  "service_rail_cart"
+                ],
+                [
+                  "tureen_lid",
+                  "ceramic_soup_tureen"
+                ],
+                [
+                  "serving_ladle",
+                  "ceramic_soup_tureen"
+                ],
+                [
+                  "hollow_cutlery_drawer",
+                  "pass_through_counter_frame"
+                ],
+                [
+                  "under_sink_hinged_door",
+                  "pass_through_counter_frame"
+                ],
+                [
+                  "chef_cleaver",
+                  "hollow_cutlery_drawer"
+                ],
+                [
+                  "whisk_tool",
+                  "hollow_cutlery_drawer"
+                ],
+                [
+                  "chef_cleaver",
+                  "whisk_tool"
+                ],
+                [
+                  "stacked_stockpots",
+                  "east_pantry_rack"
+                ]
+              ],
+              "contact_skin_m": 0.002,
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.004,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_visual_contact_equilibrium_and_non_clipping_vlm",
+            "title": "Visual support closure & zero clipping across nested props and cabinetry: cart wheels on rails, tureen/lid/ladle seating, cleaver/whisk inside drawer, stockpots on rack, and island/rack legs on tile slab (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Audit the candidate 3D multi-view renders on 0-4 strictly for physical support contact closure and zero mesh interpenetration: (1) do all four flanged wheels of service_rail_cart sit directly on the twin stainless guide rails without hovering or sinking into the sill? (2) do ceramic_soup_tureen and tureen_lid sit flush inside the cart's recessed tray deck while serving_ladle rests stably inside the hollow bowl without piercing through the ceramic wall? (3) do chef_cleaver and whisk_tool rest flat on the floor of hollow_cutlery_drawer without clipping through drawer sides or each other? (4) do stacked_stockpots sit flush on east_pantry_rack shelves, hanging_copper_skillet connect cleanly via hook/clevis to overhead_hook_carriage, and all counter/island/rack bases sit flush on the quarry-tile floor?",
+              "pass_criteria": "Every wheeled cart, nested vessel/lid/ladle, drawer utensil, suspended skillet hook, stockpot, and floor-standing island/rack rests in closed physical contact with zero mid-air hovering and zero mesh clipping.",
+              "deduction_focus": "Audit ONLY physical contact closure, grounded seating equilibrium, and absence of mesh interpenetration. Deduct for floating utensils/pots/tureens, ladle or cleaver blades poking through vessel/drawer walls, cart wheels hovering above or buried inside counter rails, disconnected floating overhead skillet, or furniture sinking into the floor.",
+              "anchors": {
+                "4": "Flawless contact seating & zero clipping (1.00): Every rail wheel, nested ceramic piece, ladle, drawer tool, hook link, stockpot, and floor leg makes crisp, non-penetrating physical contact with realistic contact grounding.",
+                "3": "Clean physical grounding with 1-2 minor contact imperfections (0.75): All major nested props, cart wheels, and furniture supports are properly seated with at most a tiny millimeter-scale gap or minor hardware touch detail.",
+                "2": "Noticeable hovering or mesh clipping (0.50): One or more props visibly float above their trays/drawers/shelves, or blades/wheels noticeably clip into adjacent walls or rails.",
+                "1": "Severe physical contact breakdown (0.25): Multiple floating props, deep wall/floor interpenetrations, or disconnected mid-air mechanism parts.",
+                "0": "Broken physical grounding (0.00): Objects lack coherent physical support across the scene."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_mujoco_multibody_equilibrium_and_coupled_readiness",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_mujoco_15body_passive_gravity_settling",
+            "title": "MuJoCo passive gravity equilibrium: >=15 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_gravity_settling",
+            "critical": true,
+            "params": {
+              "min_movable_bodies": 15,
+              "settle_seconds": 3.0
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.045
+            }
+          },
+          {
+            "id": "CP_D4_mechanical_coupling_and_bridge_alignment_vlm",
+            "title": "Mechanical coupling & swept-clearance readiness across all 4 assemblies: coaxial brass gravity_latch_pin <-> striker keep + hinged_bridge_leaf <-> rubber_stop_bracket flush bridge geometry, unobstructed rail-cart track, separated drawer/door sweeps, and clear overhead skillet track (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Audit the candidate 3D renders on 0-4 strictly for mechanical cause-and-effect geometry and collision-free kinematic alignment across the four assemblies: (1) is cross-scale brass gravity_latch_pin coaxially aligned in its west portal guide just outside the brass striker keep of upright hinged_bridge_leaf so sliding it eastward positively locks the upright leaf while its retracted rest position leaves the leaf free to fold 90 deg southward, and do hinged_bridge_leaf's span, sill hinge axis, and rubber_stop_bracket (recessed one leaf thickness below the north top edge of south_plating_island) match the ~0.65m aisle gap to form a flush level counter bridge without hitting portal columns or service_rail_cart? (2) do the twin stainless guide rails give service_rail_cart a clear eastward travel span across the pass-through window? (3) are hollow_cutlery_drawer and under_sink_hinged_door laterally separated (>=0.20m) and positioned completely west of south_plating_island so their >=0.42m pull-out and 95-deg swing arcs cannot collide? (4) does overhead_hook_carriage run along a continuous overhead track with >=0.25m skillet clearance above the upright bridge leaf and cart?",
+              "pass_criteria": "Credible, interference-free mechanical alignment across all four interactive assemblies: coaxially aligned retracted brass latch pin + striker keep + flush-span 90-deg bridge leaf + recessed rubber landing bracket, unobstructed east-west cart rails, non-overlapping drawer slide and 95-deg cabinet door swing envelopes west of the plating island, and >=0.25m high-clearance overhead skillet track.",
+              "deduction_focus": "Audit ONLY mechanical coupling geometry, coaxial latch-to-keep alignment, hinge/slide placement, bridge span-to-gap matching, and swept-path obstacle clearance. Deduct if gravity_latch_pin is misaligned with hinged_bridge_leaf's striker keep or blocks the rest-state folding sweep, if hinged_bridge_leaf is too short/long to land level on rubber_stop_bracket or collides with portal uprights/cart rails, if drawer pull-out hits south_plating_island or under_sink_hinged_door, or if overhead skillet hangs low enough to strike the upright bridge leaf or tureen.",
+              "anchors": {
+                "4": "Precision mechanical engineering & zero-interference layout (1.00): All four mechanisms exhibit exact geometric coupling -- coaxially aligned retracted brass latch & bridge striker keep, span-matched 90-deg drop leaf & one-thickness-recessed rubber stop bracket, clear twin cart rails, laterally separated non-colliding drawer & 95-deg sink door west of the island, and ample >=0.25m overhead skillet clearance.",
+                "3": "Sound mechanical alignment with minor hardware simplification (0.75): All four mechanism travel paths are unobstructed and geometrically matched (including coaxial latch-to-keep alignment and bridge span to rubber stop bracket), with only minor hinge-knuckle or roller-guide visual simplification.",
+                "2": "Questionable mechanical alignment or tight interference risk (0.50): Most mechanisms are recognizable, but 1 assembly shows clear geometric mismatch (e.g., latch pin misaligned with bridge striker keep, bridge span visibly mismatched with aisle gap/stop bracket, or drawer aligned where full pull-out hits the island).",
+                "1": "Broken mechanical coupling (0.25): Multiple assemblies lack credible bearings/rails or visibly block each other's travel paths.",
+                "0": "Non-functional static props (0.00): Mechanisms lack physical guides, hinges, latches, or operable clearances."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_diagnostic_camera_frustum_and_sightlines",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot01_south_wide_overview_frustum_code",
+            "title": "Diagnostic camera cam_01_south_wide_overview frames hinged_bridge_leaf, service_rail_cart, hanging_copper_skillet, and south_plating_island inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_01_south_wide_overview",
+              "must_frame_entities": [
+                "hinged_bridge_leaf",
+                "service_rail_cart",
+                "hanging_copper_skillet",
+                "south_plating_island"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot02_bridge_latch_closeup_frustum_code",
+            "title": "Diagnostic camera cam_02_bridge_latch_closeup frames gravity_latch_pin, hinged_bridge_leaf, and rubber_stop_bracket inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_02_bridge_latch_closeup",
+              "must_frame_entities": [
+                "gravity_latch_pin",
+                "hinged_bridge_leaf",
+                "rubber_stop_bracket"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot03_cart_hollow_tureen_frustum_code",
+            "title": "Diagnostic camera cam_03_cart_hollow_tureen frames service_rail_cart, ceramic_soup_tureen, tureen_lid, and serving_ladle inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_03_cart_hollow_tureen",
+              "must_frame_entities": [
+                "service_rail_cart",
+                "ceramic_soup_tureen",
+                "tureen_lid",
+                "serving_ladle"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot04_west_sink_hollow_drawer_frustum_code",
+            "title": "Diagnostic camera cam_04_west_sink_hollow_drawer frames stainless_sink_basin, under_sink_hinged_door, hollow_cutlery_drawer, chef_cleaver, and whisk_tool inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_04_west_sink_hollow_drawer",
+              "must_frame_entities": [
+                "stainless_sink_basin",
+                "under_sink_hinged_door",
+                "hollow_cutlery_drawer",
+                "chef_cleaver",
+                "whisk_tool"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot05_overhead_skillet_pantry_frustum_code",
+            "title": "Diagnostic camera cam_05_overhead_skillet_pantry frames overhead_hook_carriage, hanging_copper_skillet, east_pantry_rack, and stacked_stockpots inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_05_overhead_skillet_pantry",
+              "must_frame_entities": [
+                "overhead_hook_carriage",
+                "hanging_copper_skillet",
+                "east_pantry_rack",
+                "stacked_stockpots"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_shot06_north_prep_sightline_frustum_code",
+            "title": "Diagnostic camera cam_06_north_prep_sightline frames hinged_bridge_leaf, service_rail_cart, and south_plating_island through the pass-through window inside valid NDC bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_06_north_prep_sightline",
+              "must_frame_entities": [
+                "hinged_bridge_leaf",
+                "service_rail_cart",
+                "south_plating_island"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_six_diagnostic_views_and_sightlines_vlm",
+            "title": "Six diagnostic camera compositions (cam_01..cam_06) and unobstructed north-south pass-through sightlines without wall-clipping cameras (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Evaluate the rendered diagnostic camera views (cam_01_south_wide_overview through cam_06_north_prep_sightline) on 0-4 strictly for diagnostic camera framing and unobstructed architectural sightlines: (1) does cam_01 provide a clear wide south-west overview across the plating island, pass-through window, overhead skillet, and east pantry rack? (2) does cam_02 frame a clear close-up of retracted coaxial gravity_latch_pin, upright hinged_bridge_leaf, and rubber_stop_bracket? (3) do cam_03 and cam_04 provide elevated oblique sightlines looking directly into the hollow interior of ceramic_soup_tureen (with nested ladle) and into stainless_sink_basin, the glass-paneled under-sink cavity, and hollow_cutlery_drawer (with cleaver and whisk)? (4) do cam_05 and cam_06 cleanly verify the >=0.25m vertical skillet clearance and the reverse north-to-south sightline through the open pass-through window without any camera clipping inside walls or cabinets?",
+              "pass_criteria": "All 6 named diagnostic cameras render unobstructed, well-composed views verifying wide studio layout, close-up latch-bridge coupling, hollow tureen cavity, hollow sink/drawer/under-sink cavities, overhead skillet vertical clearance, and north-to-south pass-through sightlines with zero wall clipping.",
+              "deduction_focus": "Audit ONLY camera placement, subject framing, cavity inspection visibility, pass-through sightlines, and absence of near-plane wall/ceiling clipping. Deduct for cameras embedded inside walls/partitions, severely misaimed close-up views missing their target mechanism/cavity, or obstructed pass-through sightlines.",
+              "anchors": {
+                "4": "Clean 6-camera diagnostic coverage & sightlines (1.00): All 6 diagnostic cameras are present, properly aimed without wall clipping, and clearly expose the wide layout, latch-bridge triad, hollow tureen interior, hollow sink/drawer/plumbing cavities, overhead skillet gap, and north-south pass-through sightline.",
+                "3": "Good diagnostic framing with minor crop/angle imperfection (0.75): All 6 cameras render unobstructed, readable views of their assigned targets, with at most 1 view slightly tight or off-center.",
+                "2": "Partial camera coverage or partial occlusion (0.50): Several cameras work, but 1-2 diagnostic views clip through a wall/beam or fail to look down into the tureen/drawer cavities.",
+                "1": "Severely broken camera setup (0.25): Most diagnostic cameras are missing, blocked by walls, or aimed away from the kitchen.",
+                "0": "No usable diagnostic camera views (0.00): Cameras fail to frame the scene."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_mujoco_coupled_six_actuator_kinematic_sweeps",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_mujoco_precision_gravity_latch_pin_sweep",
+            "title": "MuJoCo cross-scale latch kinematics: >=7 articulated hinge/slide joints present and gravity_latch_pin_motor advances cleanly >=0.040m eastward into the striker keep without NaNs or jamming",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 7,
+              "actuator_names": [
+                "gravity_latch_pin_motor"
+              ],
+              "min_travel_rad_or_m": 0.04
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D6_mujoco_five_macro_kitchen_mechanisms_sweep",
+            "title": "MuJoCo 5-mechanism full-stroke kinematics: >=7 articulated joints present and hinged_bridge_leaf_motor, service_rail_cart_motor, hollow_cutlery_drawer_motor, under_sink_hinged_door_motor, and overhead_hook_carriage_motor each sweep >=0.32 rad/m cleanly from qpos0 without lockup or instability",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 7,
+              "actuator_names": [
+                "hinged_bridge_leaf_motor",
+                "service_rail_cart_motor",
+                "hollow_cutlery_drawer_motor",
+                "under_sink_hinged_door_motor",
+                "overhead_hook_carriage_motor"
+              ],
+              "min_travel_rad_or_m": 0.32
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_19_kitchen_entities_present_and_decoupled": {
+      "title": "全部 19 项多分区教学厨房建筑结构、四组耦合机构、中空腔体与跨尺度厨具网格齐全且独立解耦"
+    },
+    "CP_D1_overhead_skillet_above_cart_open_clearance": {
+      "title": "传菜窗顶置吊锅真实开放净空：悬吊紫铜煎锅与下方导轨传菜车保持 >=0.25m 垂直分离间距"
+    },
+    "CP_D1_hollow_cavities_and_passthrough_topology_vlm": {
+      "title": "多分区三维负空间拓扑、单面外壳背面剔除透视与真实中空腔体：传菜窗、开孔五壁水槽与管路柜、五壁抽屉、敞口汤盅及四层开放货架（0–4 锚定）"
+    },
+    "CP_D2_kitchen_compass_and_zone_layout_vlm": {
+      "title": "固定厨房世界罗盘五分区方位（北备餐、中传菜窗、南摆盘岛台、西水槽抽屉组、东储物货架）及四组机构初始解锁停驻姿态严格对齐（0–4 锚定）"
+    },
+    "CP_D2_pbr_materials_and_kitchen_lighting_vlm": {
+      "title": "Principled BSDF 真实材质区分度（地砖/地铁砖、端纹枫木、黄铜、锻打紫铜、拉丝不锈钢、施釉粗陶、橡胶、透明钢化玻璃）与高窗日光+室内照明（0–4 锚定）"
+    },
+    "CP_D3_tureen_and_lid_seated_in_service_rail_cart": {
+      "title": "导轨餐车托盘重力贴合承托：中空陶瓷汤盅与盅盖平稳贴合于餐车下凹托盘底板（间距 <=12mm）"
+    },
+    "CP_D3_ladle_nested_contact_inside_tureen": {
+      "title": "中空汤盅内厨具嵌套接触闭合：不锈钢长柄汤勺稳固承托于敞口陶瓷汤盅内腔（间距 <=12mm）"
+    },
+    "CP_D3_rail_cart_wheels_on_counter_rails_contact": {
+      "title": "双导轨传菜车滚轮骑轨接触闭合：传菜车带轮缘滚轮直接贴合中央传菜窗台导轨（间距 <=12mm）"
+    },
+    "CP_D3_cleaver_and_whisk_seated_in_hollow_drawer": {
+      "title": "五壁中空抽屉内厨具贴合承托：松散切片刀与球形打蛋器平稳贴合于抽屉内底面（间距 <=12mm）"
+    },
+    "CP_D3_stacked_stockpots_on_east_pantry_rack_contact": {
+      "title": "东侧储物货架锅具贴合承托：分体不锈钢双耳汤锅组稳固贴合于开放式货架层板（间距 <=15mm）"
+    },
+    "CP_D3_island_and_pantry_rack_grounded_on_floor": {
+      "title": "落地岛台与货架立柱接地闭合：南侧摆盘岛台与东侧储物货架底脚稳固贴合厨房铺砖地面（间距 <=15mm）"
+    },
+    "CP_D3_thirteen_pair_nested_and_hinged_bvh_non_penetration": {
+      "title": "插销/桥板、餐车/导轨、汤盅/盅盖/汤勺、抽屉/柜门/柜壳、切片刀/打蛋器及汤锅/货架等 13 组解耦活动配对零体积穿模（2.0mm 法向内缩 BVH）"
+    },
+    "CP_D3_visual_contact_equilibrium_and_non_clipping_vlm": {
+      "title": "多视角视觉接触闭合与零穿模审计：滚轮骑轨、汤盅与汤勺平衡嵌套、抽屉双厨具平放、锅具坐架及岛台立柱接地（0–4 锚定）"
+    },
+    "CP_D4_mujoco_15body_passive_gravity_settling": {
+      "title": "MuJoCo 多体被动重力静置平衡：>=15 个非焊接自由度刚体在 3.0s 重力仿真下最大漂移 <5.0mm 且初始零穿插"
+    },
+    "CP_D4_mechanical_coupling_and_bridge_alignment_vlm": {
+      "title": "四组机构机械耦合与无干涉行程几何审计：同轴黄铜插销—锁扣—90° 翻折过桥—橡胶止挡齐平搭接、双轨餐车、错位抽屉/柜门及顶轨净空（0–4 锚定）"
+    },
+    "CP_D5_shot01_south_wide_overview_frustum_code": {
+      "title": "诊断相机 cam_01_south_wide_overview 视锥准确框入翻折过桥板、导轨传菜车、悬吊紫铜煎锅与南侧摆盘岛台"
+    },
+    "CP_D5_shot02_bridge_latch_closeup_frustum_code": {
+      "title": "诊断相机 cam_02_bridge_latch_closeup 视锥准确框入黄铜滑动插销、竖立翻折桥板与橡胶止挡托架"
+    },
+    "CP_D5_shot03_cart_hollow_tureen_frustum_code": {
+      "title": "诊断相机 cam_03_cart_hollow_tureen 视锥准确框入导轨传菜车、敞口中空汤盅、分体盅盖与嵌套汤勺"
+    },
+    "CP_D5_shot04_west_sink_hollow_drawer_frustum_code": {
+      "title": "诊断相机 cam_04_west_sink_hollow_drawer 视锥准确框入下凹五壁水槽、玻璃水槽柜门、五壁中空抽屉、切片刀与打蛋器"
+    },
+    "CP_D5_shot05_overhead_skillet_pantry_frustum_code": {
+      "title": "诊断相机 cam_05_overhead_skillet_pantry 视锥准确框入顶置滑车、悬吊紫铜煎锅、东侧开放货架与双耳汤锅组"
+    },
+    "CP_D5_shot06_north_prep_sightline_frustum_code": {
+      "title": "诊断相机 cam_06_north_prep_sightline 透过敞开传菜窗视锥准确框入翻折过桥板、导轨传菜车与南侧摆盘岛台"
+    },
+    "CP_D5_six_diagnostic_views_and_sightlines_vlm": {
+      "title": "六台命名诊断相机构图完整性、汤盅/水槽/抽屉中空内腔俯视可见性及南北传菜窗通透视线零穿墙审计（0–4 锚定）"
+    },
+    "CP_D6_mujoco_precision_gravity_latch_pin_sweep": {
+      "title": "MuJoCo 跨尺度黄铜插销闭锁运动学核验：具备 >=7 个铰接关节且 gravity_latch_pin_motor 无卡死向东滑入锁扣 >=0.040m"
+    },
+    "CP_D6_mujoco_five_macro_kitchen_mechanisms_sweep": {
+      "title": "MuJoCo 五组宏行程厨房机构全行程运动学核验：具备 >=7 个铰接关节且翻折桥板、导轨餐车、中空抽屉、95° 水槽柜门与顶置滑车各从 qpos0 平滑扫掠 >=0.32 rad/m"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}
