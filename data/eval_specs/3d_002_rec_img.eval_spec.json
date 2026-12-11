@@ -1,0 +1,667 @@
+{
+  "task_id": "3d_002_rec_img",
+  "track": "3D_Track",
+  "category": "reconstruction",
+  "require_video": false,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "mujoco_assemblies"
+  ],
+  "dimension_weights": {
+    "D1": 20.0,
+    "D2": 18.0,
+    "D3": 22.0,
+    "D4": 18.0,
+    "D5": 10.0,
+    "D6": 12.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_multizone_vaulted_hall_topology_and_hollow_clearances",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_19_vaulted_hall_entities_present_and_decoupled",
+          "title": "All 19 multi-zone vaulted hall entities (continuous floors, backface-culled vaults & corridors, masonry piers, pendant luminaires, 4 cantilevered orange vitrines, 6 portal leaves, corridor white door, arched double doors, wall-mounted fire extinguishers, 2 asymmetric staircases, 2 supercomputer tiers, and monster standee) present as distinct non-merged meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": true,
+          "params": {
+            "entity_ids": [
+              "hall_and_corridor_floors",
+              "hall_walls_vaults_and_corridors",
+              "vault_masonry_piers",
+              "vault_pendant_luminaires",
+              "orange_niche_display_vitrines",
+              "east_portal_door_left",
+              "east_portal_door_right",
+              "tiled_corridor_white_door",
+              "north_portal_door_left",
+              "north_portal_door_right",
+              "wall_mounted_fire_extinguishers",
+              "northwest_arched_double_doors",
+              "south_portal_door_left",
+              "south_portal_door_right",
+              "northwest_exit_staircase",
+              "southwest_recessed_staircase",
+              "yellow_cray_base_and_showcase",
+              "yellow_cray_faceted_tower",
+              "green_monster_standee"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.7,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D1_cantilevered_orange_vitrines_floor_clearance",
+          "title": "Open hollow negative space beneath orange_niche_display_vitrines: all four cantilevered wall-mounted display cases maintain >=0.55m open floor clearance above hall_and_corridor_floors (never floor-standing blocks)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "orange_niche_display_vitrines",
+            "entity_b": "hall_and_corridor_floors",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.25,
+            "tau_ceil": 0.55
+          }
+        },
+        {
+          "id": "CP_D1_bracket_mounted_extinguishers_above_skirting_clearance",
+          "title": "Cross-view wall-bracket suspension of wall_mounted_fire_extinguishers: both red extinguishers hang >=0.12m clear above hall_and_corridor_floors above the dark skirting (never dropped on the floor)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "wall_mounted_fire_extinguishers",
+            "entity_b": "hall_and_corridor_floors",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.04,
+            "tau_ceil": 0.12
+          }
+        },
+        {
+          "id": "CP_D1_suspended_vault_luminaires_headroom_clearance",
+          "title": "Overhead suspension of vault_pendant_luminaires: circular disc pendant luminaires maintain >=2.30m open headroom clearance above hall_and_corridor_floors",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "vault_pendant_luminaires",
+            "entity_b": "hall_and_corridor_floors",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 1.5,
+            "tau_ceil": 2.3
+          }
+        },
+        {
+          "id": "CP_D1_multizone_vaulted_topology_and_open_portals_vlm",
+          "title": "Multi-zone 3D vaulted structural topology & hollow negative spaces: groin-vaulted nave & open pier aisles, 3 unsealed walk-through portals into connected corridors, 4 recessed orange niches with cantilevered vitrines, asymmetric stone staircases with discrete treads, and faceted yellow supercomputer exhibit (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_01.jpg",
+              "images/0003_view_03.jpg",
+              "images/0005_view_05.jpg",
+              "images/0006_view_06.jpg",
+              "images/0007_view_07.jpg",
+              "images/0010_view_10.jpg"
+            ],
+            "question": "Inspect the candidate 3D multi-view renders (calibrated interior cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do the cream groin vaults, interior masonry piers, and backface-culled outer walls form a clean connected vaulted hall with unobstructed under-arch circulation aisles and visible interior geometry in the exterior oblique views? (2) are all three corridor portals (East clock portal into the checkered corridor with its open white side door, North extinguisher portal, and South asymmetric portal with one open leaf and one closed leaf) genuinely open walk-through passages with transparent glazed door frames rather than sealed opaque walls? (3) do the four recessed orange arched niches house cantilevered wall-mounted glass display vitrines with open floor clearance beneath them? (4) are the central 12-sided yellow supercomputer tower + curved C-bench + front transparent electronics case, the two asymmetric flanking stone staircases (with discrete treads/risers rather than ramps), and the South-West monster standee all reconstructed in coherent 3D proportion?",
+            "pass_criteria": "Textured Principled BSDF / PBR multi-zone groin-vaulted 3D reconstruction with backface-culled exterior inspection visibility, open pier aisles, three unsealed glazed portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete-tread asymmetric staircases, and complete multi-tier yellow supercomputer geometry.",
+            "deduction_focus": "This is a textured Principled BSDF / PBR 3D reconstruction task (never penalize textured PBR surfaces for not being untextured white/clay models). Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY 3D geometric completeness, multi-zone connectivity, object proportions, backface-culled exterior visibility, and hollow negative spaces. Deduct for opaque exterior boxes blocking the quad_NE/NW oblique renders, sealed solid portal openings or opaque door slabs, floor-to-ceiling blocked orange niches, staircases simplified into ramps, missing corridors or secondary portals, or noisy/melted mesh floaters.",
+            "anchors": {
+              "4": "Studio-grade 3D multi-zone vaulted architecture (1.00): Complete groin-vaulted nave, crisp piers, open walk-through East/North/South portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete treads on both asymmetric staircases, faceted yellow supercomputer tower + C-bench + front showcase, monster standee, and unobstructed backface-culled exterior overviews.",
+              "3": "Strong 3D reconstruction with minor local simplifications (0.75): All four hall walls, three open corridor portals, cantilevered vitrines, discrete-tread stairs, and supercomputer tiers are cleanly reconstructed and visible in exterior overviews, with at most 1-2 minor simplifications on secondary fittings (such as far-corridor locker trim or small handle/plaque bevels).",
+              "2": "Partial or blocky 3D geometry with lost negative spaces (0.50): Macro hall layout is recognizable, but portals or corridors are truncated/partially sealed, vitrines lack hollow cantilever relief, stair treads are overly coarse/ramped, or exterior walls block oblique overview inspection.",
+              "1": "Severely incomplete or melted 3D geometry (0.25): Multiple hall zones, portals, or staircases are missing, collapsed into a noisy single shell, or sealed shut across the doorways.",
+              "0": "Absent or unrecognizable (0.00): Fails to reconstruct the multi-zone vaulted exhibition hall in 3D."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2_calibrated_reference_and_pbr_material_alignment",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_view01_east_clock_portal_edge_ssim",
+          "title": "Calibrated View 01 East clock portal & checkered corridor structural boundary alignment against images/0001_view_01.jpg (Edge-SSIM)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "edge_ssim",
+            "ref_image": "images/0001_view_01.jpg",
+            "cand_render_substr": "view_01",
+            "roi_xywh_norm": [
+              0.1,
+              0.24,
+              0.8,
+              0.52
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.18,
+            "tau_ceil": 0.42
+          }
+        },
+        {
+          "id": "CP_D2_view06_west_cray_alcove_edge_ssim",
+          "title": "Calibrated View 06 West yellow supercomputer alcove & pier structural boundary alignment against images/0006_view_06.jpg (Edge-SSIM)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "edge_ssim",
+            "ref_image": "images/0006_view_06.jpg",
+            "cand_render_substr": "view_06",
+            "roi_xywh_norm": [
+              0.14,
+              0.26,
+              0.78,
+              0.5
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.18,
+            "tau_ceil": 0.42
+          }
+        },
+        {
+          "id": "CP_D2_multiview_identity_pbr_and_lighting_vlm",
+          "title": "Cross-view fixture identity, transmissive glass, PBR surface finishes, and 3D pendant/vitrine lighting alignment against Views 01, 03, 05, 06, 07, and 10 (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_01.jpg",
+              "images/0003_view_03.jpg",
+              "images/0005_view_05.jpg",
+              "images/0006_view_06.jpg",
+              "images/0007_view_07.jpg",
+              "images/0010_view_10.jpg"
+            ],
+            "question": "Compare the candidate 3D renders against the 6 calibrated reference photographs (Views 01, 03, 05, 06, 07, 10) on 0-4 strictly for reference alignment, fixture identity, PBR material response, glazing transmission, and interior 3D lighting: do the reconstructed surfaces accurately reproduce the satin-sheen olive-gray hall floor, yellow-and-gray checkered East corridor floor tiles, ochre-olive piers with glossy dark tile skirting, cream groin vaults, saturated orange display alcoves with internally lit glass vitrines, square-housed East portal analog clock, transmissive glass panes on all portal door leaves (revealing the two red fire extinguishers behind north_portal_door_right in View 05 and corridor depth in Views 01/05/10), bright yellow faceted supercomputer panels with black vertical trim and transparent front copper/electronics showcase, green Exit sign, green cartoon monster standee, and glowing white circular disc pendant luminaires (with zero hallucinated objects or flat photo-projection cards)?",
+            "pass_criteria": "Faithful cross-view architectural and exhibit identities, differentiated PBR materials (satin floor sheen, checkered corridor tile, matte plaster, transmissive glass, dark metal frames, bright yellow panels, transparent acrylic electronics case, terrazzo stone stairs, red extinguishers), and physically placed 3D interior lighting.",
+            "deduction_focus": "Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY alignment of object identities, door open/closed states, PBR material differentiation, glass transparency, and 3D lighting against the reference photographs. Deduct for untextured clay appearance, opaque white/black glass panes blocking corridor or extinguisher sightlines, missing clock/Milestones/monster-standee/showcase details, unlit flat shading, projected 2D photo cards, or hallucinated props.",
+            "anchors": {
+              "4": "High-fidelity reference, glazing & PBR alignment (1.00): All zones match the photographed colors, door states (including the asymmetric South portal), checkered corridor tiles, square clock, lit orange vitrines, transmissive glass sightlines to the red extinguishers and corridors, yellow supercomputer + transparent copper electronics showcase, monster standee, and realistic 3D pendant/vitrine illumination.",
+              "3": "Good reference & PBR alignment with minor texture simplifications (0.75): All major material contrasts, transmissive door/vitrine glazing, door angles, yellow installation finishes, checkered corridor tiles, and warm interior lighting match well, with only minor simplification of fine print or internal electronics micro-detail.",
+              "2": "Simplified flat shading or partial reference mismatches (0.50): Basic color blocks match the hall, orange niches, and yellow installation, but glazing is overly opaque/frosted, floor lacks realistic sheen/checkered tiling, or 1-2 secondary fixtures (clock, standee, or front electronics internals) are simplified away.",
+              "1": "Major reference or material breakdown (0.25): Untextured monochrome geometry, opaque solid door planes, severe baked projection smearing, or contradicted portal/alcove identities.",
+              "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed vaulted exhibition hall."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_piers_stairs_cray_base_and_standee_floor_contact",
+          "title": "Grounded floor-bearing closure: vault_masonry_piers, northwest_exit_staircase, southwest_recessed_staircase, yellow_cray_base_and_showcase, and green_monster_standee contact hall_and_corridor_floors within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "vault_masonry_piers",
+              "northwest_exit_staircase",
+              "southwest_recessed_staircase",
+              "yellow_cray_base_and_showcase",
+              "green_monster_standee"
+            ],
+            "entity_b": "hall_and_corridor_floors",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D3_all_portal_and_corridor_door_leaves_threshold_proximity",
+          "title": "Door-leaf bottom-rail threshold alignment: all 8 portal, corridor, and arched vestibule door assemblies maintain realistic <=35mm sweep clearance above hall_and_corridor_floors without mid-air hovering",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "east_portal_door_left",
+              "east_portal_door_right",
+              "tiled_corridor_white_door",
+              "north_portal_door_left",
+              "north_portal_door_right",
+              "south_portal_door_left",
+              "south_portal_door_right",
+              "northwest_arched_double_doors"
+            ],
+            "entity_b": "hall_and_corridor_floors",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.035,
+            "eps_max": 0.15
+          }
+        },
+        {
+          "id": "CP_D3_multizone_10pair_bvh_non_penetration",
+          "title": "Zero volumetric mesh interpenetration across 10 tight supercomputer-tier, supercomputer-base/pier, door/extinguisher, opposing-door, standee/floor, standee/pier, and standee/wall pairs (2.5mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": true,
+          "params": {
+            "pairs": [
+              [
+                "yellow_cray_base_and_showcase",
+                "hall_and_corridor_floors"
+              ],
+              [
+                "yellow_cray_faceted_tower",
+                "yellow_cray_base_and_showcase"
+              ],
+              [
+                "yellow_cray_base_and_showcase",
+                "vault_masonry_piers"
+              ],
+              [
+                "green_monster_standee",
+                "hall_and_corridor_floors"
+              ],
+              [
+                "green_monster_standee",
+                "vault_masonry_piers"
+              ],
+              [
+                "green_monster_standee",
+                "hall_walls_vaults_and_corridors"
+              ],
+              [
+                "north_portal_door_right",
+                "wall_mounted_fire_extinguishers"
+              ],
+              [
+                "east_portal_door_left",
+                "east_portal_door_right"
+              ],
+              [
+                "north_portal_door_left",
+                "north_portal_door_right"
+              ],
+              [
+                "south_portal_door_left",
+                "south_portal_door_right"
+              ]
+            ],
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.065
+          }
+        },
+        {
+          "id": "CP_D3_grounded_seating_and_bracket_clearance_vlm",
+          "title": "Visual support & clearance equilibrium: flush pier/stair/plinth/standee floor contact, clean door-threshold sweep gaps, cantilevered vitrine seating, and non-clipping separation between north_portal_door_right and wall_mounted_fire_extinguishers (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_01.jpg",
+              "images/0005_view_05.jpg",
+              "images/0006_view_06.jpg",
+              "images/0007_view_07.jpg"
+            ],
+            "question": "Audit the candidate 3D renders on 0-4 strictly for physical support seating, mounting attachment, and absence of floating or interpenetration: do all masonry piers, both stone staircases (bottom bullnose steps), the yellow supercomputer C-bench plinth and front acrylic showcase, and the green monster standee sit flush on the hall floor without hovering or sinking? Do all open glazed door leaves hang cleanly from their portal jambs with realistic bottom-rail floor clearance, and do both red fire extinguishers hang cleanly on the white return wall above the dark skirting behind north_portal_door_right without intersecting the open glass door leaf?",
+            "pass_criteria": "Flush floor contact on all piers, staircases, supercomputer base components, and monster standee; clean jamb attachment and threshold clearance on all door leaves; clean wall-bracket seating on both fire extinguishers and cantilevered vitrines with zero mesh clipping.",
+            "deduction_focus": "Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY physical contact closure, mounting alignment, and absence of hovering or mesh interpenetration. Deduct for hovering piers/stairs/plinths/standees, door leaves sinking into the floor or detached from jambs, fire extinguishers clipping through the open right glass door leaf or dropped on the floor, or vitrines detached from their orange niche walls.",
+            "anchors": {
+              "4": "Flawless physical grounding & clearance separation (1.00): Every pier, stair base, C-bench plinth, front showcase, and standee sits flush on the floor; every door leaf hangs cleanly from its jamb with crisp threshold clearance; fire extinguishers and vitrines mount cleanly to their walls with zero door-glass clipping.",
+              "3": "Clean physical grounding with minor local contact imperfections (0.75): All major structures, door leaves, and exhibits are properly seated without interpenetration, with at most 1-2 minor contact-shadow or small bracket-detail simplifications.",
+              "2": "Noticeable floating or clipping defects (0.50): Visible floor gaps beneath the supercomputer plinth, standee, or stairs, or noticeable clipping between an open door leaf and nearby extinguishers/jambs.",
+              "1": "Severe physical grounding failure (0.25): Multiple floating architectural parts or props, doors deeply buried in floors/walls, or detached mid-air vitrines/extinguishers.",
+              "0": "Broken spatial grounding (0.00): Scene lacks coherent floor and wall support relationships."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_cray_tower_to_base_plinth_load_contact",
+          "title": "Multi-tier supercomputer load path closure: yellow_cray_faceted_tower bears directly on yellow_cray_base_and_showcase within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "yellow_cray_faceted_tower",
+            "entity_b": "yellow_cray_base_and_showcase",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D4_fire_extinguishers_to_return_wall_mount_contact",
+          "title": "Wall-bracket mounting load path closure: wall_mounted_fire_extinguishers attach directly to hall_walls_vaults_and_corridors within <=30mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "wall_mounted_fire_extinguishers",
+            "entity_b": "hall_walls_vaults_and_corridors",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.03,
+            "eps_max": 0.14
+          }
+        },
+        {
+          "id": "CP_D4_cantilevered_vitrines_to_orange_niche_wall_contact",
+          "title": "Cantilevered showcase wall-mount closure: orange_niche_display_vitrines attach directly to hall_walls_vaults_and_corridors orange niche walls within <=25mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "orange_niche_display_vitrines",
+            "entity_b": "hall_walls_vaults_and_corridors",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D4_mujoco_10body_passive_gravity_settling",
+          "title": "MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies (hinged portal/corridor doors + freejoint freestanding supercomputer tiers & standee) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_gravity_settling",
+          "critical": true,
+          "params": {
+            "min_movable_bodies": 10,
+            "settle_seconds": 3.0
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5_calibrated_camera_projection_and_occlusion",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_view01_east_clock_portal_frustum_code",
+          "title": "Calibrated Hall-East camera 0001_view_01 projects east_portal_door_left, east_portal_door_right, and tiled_corridor_white_door cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_01_east_clock_portal",
+            "must_frame_entities": [
+              "east_portal_door_left",
+              "east_portal_door_right",
+              "tiled_corridor_white_door"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_view04_north_extinguisher_portal_frustum_code",
+          "title": "Calibrated Hall-North camera 0004_view_04 projects north_portal_door_left, north_portal_door_right, and wall_mounted_fire_extinguishers cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_04_north_extinguisher_portal",
+            "must_frame_entities": [
+              "north_portal_door_left",
+              "north_portal_door_right",
+              "wall_mounted_fire_extinguishers"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_view06_west_cray_installation_frustum_code",
+          "title": "Calibrated Hall-West camera 0006_view_06 projects yellow_cray_faceted_tower, yellow_cray_base_and_showcase, and northwest_arched_double_doors cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_06_west_cray_installation",
+            "must_frame_entities": [
+              "yellow_cray_faceted_tower",
+              "yellow_cray_base_and_showcase",
+              "northwest_arched_double_doors"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_view07_southwest_standee_frustum_code",
+          "title": "Calibrated Hall-South-West camera 0007_view_07 projects green_monster_standee and yellow_cray_faceted_tower cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_07_southwest_monster_and_cray",
+            "must_frame_entities": [
+              "green_monster_standee",
+              "yellow_cray_faceted_tower"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_view08_south_asymmetric_portal_frustum_code",
+          "title": "Calibrated Hall-South camera 0008_view_08 projects south_portal_door_left and south_portal_door_right cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_08_south_asymmetric_portal",
+            "must_frame_entities": [
+              "south_portal_door_left",
+              "south_portal_door_right"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_multiview_projection_and_pier_occlusion_vlm",
+          "title": "Calibrated multi-camera perspective registration, pier-to-stair/vitrine/standee depth occlusion order, through-glass extinguisher registration (View 05), and upward groin-vault pendant framing (View 10) without camera tampering (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_01.jpg",
+              "images/0005_view_05.jpg",
+              "images/0006_view_06.jpg",
+              "images/0007_view_07.jpg",
+              "images/0009_view_09.jpg",
+              "images/0010_view_10.jpg"
+            ],
+            "question": "Compare the candidate calibrated-camera renders (cam_0001_view_01, cam_0005_view_05, cam_0006_view_06, cam_0007_view_07, cam_0009_view_09, cam_0010_view_10) against their matching reference photographs on 0-4 strictly for 3D camera projection alignment and depth occlusion ordering: (1) in View 01 and View 09, do the foreground piers, East clock portal leaves, tiled corridor perspective, and South-East orange vitrines align in framing and pier occlusion? (2) in View 05 and View 06, do the North-West stairs, closed arched double doors, yellow supercomputer alcove, and through-glass sighting of the two red fire extinguishers behind north_portal_door_right match the reference perspective? (3) in View 07 and View 10, do the pier partial occlusion of green_monster_standee (View 07) and the upward-pitched view of the two groin-vault disc pendant luminaires above the asymmetric South portal (View 10) align accurately?",
+            "pass_criteria": "Exact 3D perspective registration, horizontal FOV alignment, and multi-layer pier-to-portal/stair/vitrine/standee occlusion ordering across calibrated Views 01, 05, 06, 07, 09, and 10.",
+            "deduction_focus": "Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY calibrated camera perspective alignment, horizontal FOV framing, and 3D depth occlusion ordering against the reference photographs. Deduct for axis flips, wrong pitch/yaw registration, shifted pier occlusion edges (such as the foreground pier in View 09 or monster standee occlusion in View 07), or missing calibrated camera views.",
+            "anchors": {
+              "4": "Exact calibrated projection & multi-layer occlusion registration (1.00): Views 01, 05, 06, 07, 09, and 10 match reference camera perspectives, upward vault pitch, foreground pier occlusions, and through-glass portal depth ordering seamlessly.",
+              "3": "Accurate calibrated framing with minor perspective offset (0.75): All calibrated views match the reference viewing directions, upward pitch in View 10, and primary pier occlusions, with only slight centimeter-to-decimeter projection shift.",
+              "2": "Noticeable camera misregistration or FOV mismatch (0.50): General viewing directions are recognizable, but focal length, horizon/pitch, or foreground pier occlusion alignment is visibly shifted across multiple views.",
+              "1": "Severe camera pose or axis conversion error (0.25): Calibrated cameras look at wrong walls, suffer broken OpenCV-to-Blender axis conversion, or miss key target zones.",
+              "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed hall."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_mujoco_articulated_multiportal_door_kinematics",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_mujoco_east_and_north_portal_double_doors_sweep",
+          "title": "MuJoCo East & North double-door portal kinematics: >=8 articulated hinge/slide joints present and all 4 inward-open leaves (east_portal_left/right, north_portal_left/right) sweep >=0.35 rad individually within 600 steps without colliding with jambs or wall_mounted_fire_extinguishers",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 8,
+            "actuator_names": [
+              "east_portal_left_hinge_motor",
+              "east_portal_right_hinge_motor",
+              "north_portal_left_hinge_motor",
+              "north_portal_right_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D6_mujoco_asymmetric_south_and_corridor_doors_sweep",
+          "title": "MuJoCo asymmetric South portal & inner corridor door kinematics: south_portal_left_hinge_motor (open rest), south_portal_right_hinge_motor (closed rest), and corridor_white_door_hinge_motor sweep >=0.35 rad individually within 600 steps without self-collision lockup or NaNs",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 8,
+            "actuator_names": [
+              "south_portal_left_hinge_motor",
+              "south_portal_right_hinge_motor",
+              "corridor_white_door_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

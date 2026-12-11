@@ -1,0 +1,932 @@
+{
+  "task_id": "4d_083_edit",
+  "title_en": "Pre-Built Coarse Object-Color White-Model Mountain-Highway Multi-Vehicle Oncoming Yield, Roadside Turnout Crew & Overtake Edit",
+  "title_zh": "山地公路预构建粗体块物体纯色白模多车对向让行、路侧港湾抢修班组卸箱警示与并排超车耦合编辑（四分镜 · 20秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "editing",
+  "category_zh": "编辑",
+  "category_en": "Editing",
+  "subtype_zh": "预制白模底座组合编辑",
+  "subtype_en": "Prebuilt Proxy Scene Editing",
+  "granularity_label_zh": "粗体块白模 · 物体级语义纯色",
+  "granularity_label_en": "Coarse Volumetric Blockout · Object-Level Solid Color",
+  "specs": {
+    "resolution": "1920 × 1080",
+    "fps": "24 fps",
+    "frames": 480,
+    "duration": "20.0 s",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "MAVE 预构建粗体块物体纯色白模基线（inputs/baseline_scene/scene.blend + baseline.mp4）：采用粗体块几何与无贴图哑光物体级语义纯色（零照片贴图、零高光清漆），预置 430m 连续细分山地公路走廊（3632 三角面）、齐平中央虚线、细分东侧紧急停车港湾（724 三角面）及四轮纯滚动（误差 <0.02 mrad、接地间隙 <=0.73 mm）的灰蓝轿车 V01 与紫色跑车 V02",
+    "四车跨车道交通博弈与时序门控因果链：高速逼近 → 主动制动前倾俯仰与鲜红刹车灯精准联动（配速完成即熄灭） → 保持 ~5.5–6.5m 净距静待西道南向货车 V03 车尾清空（~8.0s） → 真实前轮转向驱动 S 形拉出并在港湾旁 ~15.5 m/s 并排超越（V01 东道内微左 ~0.35m 安全避让不压中央虚线）",
+    "东侧紧急港湾三工人跨尺度养护作业闭环：工程黄养护皮卡 V04 开启水平尾板停靠于 4 只橙色锥桶缓冲带内，P01 连续巡视步行（>=3.2m，分镜 3 全程动态迈步）并挥动八角警示牌，P02 与 P03 双人双手同步闭合抓握抬离设备箱、水平协同搬运 >=2.2m 并屈膝平稳落座于港湾地面持久保持",
+    "严守东侧/东南侧 180° 半球的四分镜立体运镜：分镜 1 低机位后侧高速追车（>=45m） → @121 中高位斜前侧跟拍对向货车呼啸交汇与打方向拉出（>=40m） → @229 港湾作业区前景视差轨道镜头（>=8m）同框呈现抢修班组与主路并排超车 → @361 高位持续爬升（>=2.5m、总位移 >=18m）山坡摇臂俯拍西道拉大领先"
+  ],
+  "highlights_en": [
+    "MAVE Pre-Built Coarse Object-Color White-Model Baseline (inputs/baseline_scene/scene.blend + baseline.mp4): Clean decoupled coarse volumetric vehicles, 48-sided pure-rolling wheels (<=0.73 mm roadbed contact, zero BVH overlap), unlit brake-lamp rig, 430m world-locked subdivided two-lane highway (3,632 tris), subdivided East emergency turnout apron (724 tris), and 360-deg wooded mountain corridor",
+    "Four-Vehicle Multi-Lane Traffic Causality & Gated Overtake: High-speed closing -> active deceleration pitch-down coupled strictly to red v02_brake_lamps (extinguishing at speed match) -> disciplined ~5.5-6.5m yield until southbound V03_oncoming_van clears at ~8.0s -> front-steered S-curve pull-out & ~15.5 m/s side-by-side pass while V01 eases ~0.35m left within the East lane",
+    "Three-Worker Roadside Turnout Maintenance Loop: Parked yellow pickup V04 with dropped horizontal tailgate behind a 4-cone taper, continuously patrolling flagger P01 (>=3.2m active walk across Shot 3) waving an octagonal orange warning_paddle, and synchronized P02+P03 two-person closed-hand tailgate unload, >=2.2m carry, and knee-flexed grounded set-down of equipment_crate",
+    "Four-Shot Multi-Scale Highway Cinematography (Strict Highway-East/South-East 180-Deg Hemisphere): Shot 1 low rear-quarter pursuit (>=45m) -> @121 elevated lateral-front oncoming/pull-out track (>=40m) -> @229 roadside turnout parallax dolly (>=8m) framing foreground crew against side-by-side pass -> @361 ascending crane follow (>=18m travel, >=2.5m rise)"
+  ],
+  "media": [
+    {
+      "label_zh": "inputs/baseline.mp4（MAVE 预构建粗体块物体纯色白模基线视频 · 1920×1080 · 24 fps · 144 帧 / 6.0 s）",
+      "label_en": "inputs/baseline.mp4 (MAVE Pre-Built Coarse Object-Color White-Model Baseline · 1920×1080 · 24 fps · 144 frames / 6.0 s)",
+      "path": "media/4d_083_edit/baseline.mp4",
+      "kind": "video",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "mave_orbit_verification.png（MAVE 基线四视角外部斜向环绕三维完整性与 2.14m 贴尾间隙核验图）",
+      "label_en": "mave_orbit_verification.png (MAVE 4-View External Oblique Orbit 3D Completeness & 2.14m Tailgate Verification)",
+      "path": "media/4d_083_edit/mave_orbit_verification.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    }
+  ],
+  "prompt_md_en": "# Mountain-Highway Multi-Vehicle Oncoming Yield, Roadside Turnout Crew & Overtake Edit\n\n**SceneCompass Task:** `4d_083_edit` · **Track:** `4D_Track` · **Category:** `editing` (`Pre-Built White-Model 4D Scene Editing`)\n\nOpen and edit the supplied **Blender 4.5 LTS** pre-built white-model highway scene [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) (inspecting [inputs/baseline.mp4](inputs/baseline.mp4) for baseline motion, framing, and visual style). Extend the timeline from `6.0 seconds` (`144 frames`) to **`20.0 seconds` (`frames 1–480` inclusive at `24 fps`, `1920 × 1080`)** and transform the dangerous unbraked tailgating baseline into a causally coupled **four-vehicle, three-worker mountain-highway yield, oncoming-traffic clearance, roadside work-zone caution, and clean passing sequence** covered across **four dynamic multi-scale camera shots**.\n\n---\n\n## 1. Baseline White-Model Granularity & Corridor Continuity Mandate\n\nInspect [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) and [inputs/baseline.mp4](inputs/baseline.mp4) before modeling or animating:\n\n- **Strict Coarse Volumetric Object-Color White-Model Consistency**:\n  * Every newly constructed or edited vehicle, wheel, lamp, articulated roadside worker figure, traffic cone, handheld warning paddle, and equipment crate must strictly maintain the **coarse volumetric blockout geometry and untextured matte object-level solid-color style** established in [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) and [inputs/baseline.mp4](inputs/baseline.mp4).\n  * Build recognizable, decoupled multi-part blockout silhouettes shaded exclusively with uniform flat matte `Principled BSDF` object-level semantic colors (`Roughness ~ 0.75–0.90`).\n  * Construct the three roadside maintenance workers as **articulated coarse block-figure proxies** matching the baseline blockout tier: rectangular/prism head block with a simple contrasting visor or hard-hat block, segmented upper/lower torso blocks, two-segment upper/lower arm and leg prisms with clean joint pivots, and rectangular block hands and feet (no five-finger sculpted hands, no facial sculpting, and zero photographic UV textures, bitmap sign lettering, or glossy automotive clearcoat reflections).\n- **Pre-Built Baseline Inventory (`Frame-1 Starting Scene`)**:\n  * `inputs/baseline_scene/scene.blend` already provides the `+Z`-up metric mountain-highway corridor (`highway_roadbed` at `Z = 0.000 m`, flush `+2 mm` `dashed_center_divider`, `lane_edge_markings`, `west_paved_shoulder`, `east_paved_shoulder`, the down-corridor paved `east_emergency_turnout_apron` flush at `Z = 0.000 m`, `guardrail_west`, `guardrail_east`, `mountain_hillside_terraces`, and `wooded_mountain_corridor`), together with `V01_gray_sedan` (`V01_root`, `V01_gray_sedan`, lamps, and 4 rolling wheels of radius `0.33 m`) and `V02_purple_coupe` (`V02_root`, `V02_chassis_pivot`, `V02_purple_coupe`, front headlamps, decoupled dim `v02_brake_lamps`, front steering pivots `V02_steer_FL` / `V02_steer_FR`, and 4 rolling wheels of radius `0.34 m`).\n  * In the unmodified `144`-frame baseline, both cars travel `Highway-North` (`+Y`) in the East/near lane (`V01_gray_sedan` at `11.0 m/s`, `V02_purple_coupe` closing behind at `14.5 m/s` from an initial `~23.0 m` gap down to an unbraked `~2.14 m` tailgating gap at Frame `144` with `v02_brake_lamps` unlit).\n  * Preserve the pre-built highway corridor geometry, world-locked road markings, surrounding wooded mountain landforms, and the Frame-1 starting identities, proportions, and East-lane starting positions of `V01_gray_sedan` and `V02_purple_coupe`. Never animate the roadbed, dashed divider, or trees sliding backward like a conveyor belt.\n\n---\n\n## 2. Fixed World-Space Compass & 180-Degree Camera Hemisphere\n\nAll spatial layouts, lane assignments, vehicle headings, worker actions, and camera trajectories are defined in the fixed `+Z`-up metric world coordinate system of [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend):\n\n- **`Highway-North` (`+Y`)**: Forward travel direction of `V01_gray_sedan` and `V02_purple_coupe` along the mountain corridor.\n- **`Highway-South` (`-Y`)**: Opposing travel direction of oncoming traffic (`V03_oncoming_van`) down the adjacent lane.\n- **`Highway-East` (`+X`, Near Lane & Turnout Shoulder)**: Right-hand northbound lane (`3.60 m` wide between `dashed_center_divider` and the East edge line), bordered on `+X` by `east_paved_shoulder` and the widened paved `east_emergency_turnout_apron`.\n- **`Highway-West` (`-X`, Opposing / Passing Lane)**: Left-hand lane (`3.60 m` wide between `dashed_center_divider` and the West edge line), carrying southbound oncoming `V03_oncoming_van` in Phases 1–2 before serving as `V02_purple_coupe`'s passing lane in Phases 3–4.\n- **Vertical (`+Z` Up)**: Gravity-aligned vertical axis perpendicular to the level `Z = 0.000 m` pavement plane (`highway_roadbed` and `east_emergency_turnout_apron`).\n- **180-Degree Camera Hemisphere Rule**: Keep all four camera shots strictly on the **`Highway-East / South-East` (`+X` / `+X, -Y`) `180°` flank hemisphere** looking across the near East lane toward the far West lane and `Highway-North` (or obliquely across the lanes from the East flank), preserving consistent screen-direction continuity across every cut.\n\n---\n\n## 3. Concurrently Active Cast (`4 Vehicles + 3 Roadside Workers + Cross-Scale Props`)\n\nStage and animate the complete multi-party cast across `frames 1–480` (`0.0–20.0 s`):\n\n### A. Pre-Built Highway Vehicles (Edited Trajectories & Articulated Cues)\n1. **`V01_gray_sedan`** (`v01_gray_sedan`, length `~4.5 m`, 4 rolling wheels of radius `0.33 m`):\n   - Cruises `Highway-North` (`+Y`) in the `Highway-East` near lane at a steady `~11.0 m/s` across the entire `20.0 s` timeline (`>= 180 m` forward travel).\n   - **Phase-3 Work-Zone Safety Buffer Shift**: As `V01_gray_sedan` passes alongside `safety_cone_taper` and `P01_flagger` at `east_emergency_turnout_apron` during Phase 3, it gently eases **`~0.35 m` leftward (`-X`) within its own East lane** to give the roadside crew extra lateral margin, then smoothly re-centers in the East lane after clearing the turnout—**without ever touching or crossing `dashed_center_divider`** and without braking abruptly.\n2. **`V02_purple_coupe` & `v02_brake_lamps`** (`v02_purple_coupe` + `v02_brake_lamps`, length `~4.65 m`, 4 rolling/front-steerable wheels of radius `0.34 m`):\n   - Starts at its exact Frame-1 baseline state behind `V01_gray_sedan` in the `Highway-East` near lane at `~14.5 m/s`, then executes the four-phase closing, braking yield, oncoming wait, progressive pull-out, side-by-side overtake (`~15.5 m/s`), and West-lane pull-away (`>= 225 m` total forward travel).\n\n### B. Newly Added Oncoming Vehicle & Roadside Emergency Turnout Work Zone\n3. **`V03_oncoming_van`** (`v03_oncoming_van`):\n   - Newly constructed coarse volumetric **white-and-blue delivery van** (`length ~ 5.0–5.4 m`, `width ~ 1.95 m`, `height ~ 2.25 m`, distinct white cargo box + matte blue cab/lower band + dark windshield block + headlamps/taillamps + `4` separately rotatable wheel cylinders contacting `Z = 0.000 m`).\n   - Present from `Frame 1` far up-corridor in the **`Highway-West` opposing lane**, traveling `Highway-South` (`-Y`) at a steady `~13.5 m/s` (`>= 95 m` southbound travel). It physically occupies the West lane across Phases 1–2 and sweeps past `V01_gray_sedan` and `V02_purple_coupe` during `Frames 155–190`, physically blocking any safe overtake until its rear bumper clears `V02_purple_coupe` around **`~7.5–8.0 s` (`Frames 180–192`)**.\n4. **Roadside Emergency Turnout Maintenance Zone (Stationed from `Frame 1` on `east_emergency_turnout_apron`)**:\n   - **`V04_service_pickup`** (`v04_service_pickup`): Parked coarse volumetric **safety-yellow highway maintenance pickup truck** (`length ~ 5.0–5.3 m`, `width ~ 1.95 m`, `height ~ 1.85 m`, `4` grounded tires resting at `Z = 0.000 m`, cab with amber roof-beacon bar block, and an **open rear cargo bed with its tailgate dropped horizontal** at `Z ~ 0.72–0.85 m`), stationary on `east_emergency_turnout_apron` well clear of the East travel lane.\n   - **`safety_cone_taper`** (`safety_cone_taper`): **`4` decoupled orange coarse volumetric traffic cones** (`height ~ 0.70 m`, square base blocks seated flush at `Z = 0.000 m`) arrayed in a longitudinal buffer taper along the `Highway-East` edge of `east_emergency_turnout_apron` separating the work zone from passing traffic.\n   - **`P01_flagger` + `warning_paddle`** (`p01_flagger`, `p01_paddle_hand`, `warning_paddle`): Articulated coarse block-figure roadside flagger (high-visibility safety-orange or lime-yellow vest torso block + contrast hard-hat/visor head block) walking a continuous active patrol (`>= 3.2 m` cumulative grounded travel, keeping `P01_flagger` actively stepping along the buffer throughout Shot 3 `Frames 229–360` rather than standing stationary) along the safe turnout side of `safety_cone_taper` while gripping the pole handle of an **octagonal orange `warning_paddle`** (`~0.65–0.85 m` total length, octagonal paddle head `~0.36–0.42 m` wide with simple flat-color border contrast) in `p01_paddle_hand` and actively raising/waving it toward approaching `V01_gray_sedan` and `V02_purple_coupe`.\n   - **`P02_crew_lead`, `P03_crew_helper` & `equipment_crate`** (`p02_crew_lead`, `p02_hands`, `p03_crew_helper`, `p03_hands`, `equipment_crate`): Two articulated coarse block-figure maintenance workers in distinct solid work-gear colors (e.g., cobalt-blue and olive-teal) stationed at `V04_service_pickup`'s open tailgate. Starting around late Phase 2 / early Phase 3, both workers coordinate a **synchronized two-person unload and carry**: gripping opposite ends of the rigid coarse volumetric **`equipment_crate`** (`~0.75 m × 0.48 m × 0.38 m` industrial crate initially resting flush on `V04_service_pickup`'s open tailgate/bed), they lift it clear of the tailgate without mesh clipping, carry it **`>= 2.2 m`** across `east_emergency_turnout_apron` with closed dual-person hand contact (`p02_hands` and `p03_hands` simultaneously engaged), crouch with knee/hip flexion to **set `equipment_crate` down flush and level onto `east_emergency_turnout_apron` (`Z = 0.000 m`)**, and release cleanly while the crate remains grounded through `Frame 480`.\n\n---\n\n## 4. Four-Phase Causal Choreography (`Frames 1–480`, `0.0–20.0 s`)\n\nAnimate one continuous, world-consistent 4D simulation across `frames 1–480`:\n\n1. **Phase 1 — High-Speed Closing & Active Braking Initiation (`0.0–5.0 s`, `Frames 1–120`)**:\n   - `V02_purple_coupe` initially gains ground at `~14.5 m/s` behind `V01_gray_sedan` (`~11.0 m/s`) in the East lane while `V03_oncoming_van` approaches southbound ahead in the West opposing lane.\n   - Recognizing the slower `V01_gray_sedan` ahead and `V03_oncoming_van` closing in the opposing lane, `V02_purple_coupe` initiates smooth active braking around **`~3.0–3.8 s` (`Frames 72–92`)**, decelerating toward `~11.0 m/s`:\n     * Animate a restrained, physically motivated **forward load-transfer nose pitch-down** (`~1.5°–2.5°` via `V02_chassis_pivot` without sinking tires into the roadbed).\n     * Simultaneously illuminate **`v02_brake_lamps` bright crimson red** strictly when active deceleration begins.\n2. **Phase 2 — Speed-Matched Yield, Oncoming Van Sweep & Progressive Pull-Out (`5.0–9.5 s`, `Frames 121–228`)**:\n   - Around **`~5.2–5.6 s` (`Frames 125–135`)**, `V02_purple_coupe` finishes matching `V01_gray_sedan`'s `~11.0 m/s` speed at a clear, disciplined **`~5.5–6.5 m` bumper-to-bumper following gap**:\n     * Settle `V02_purple_coupe`'s chassis pitch back to level and **extinguish `v02_brake_lamps`** back to their unlit/dim state once deceleration ends (do not leave brake lamps lit during steady matched-speed following!).\n   - Sustain this steady speed-matched following gap in the East lane while **`V03_oncoming_van` whooshes past southbound (`-Y` at `~13.5 m/s`) in the West lane (`Frames 155–190`)**.\n   - **Causal Gate**: Only **after** `V03_oncoming_van`'s rear bumper has completely cleared `V02_purple_coupe` (around **`~7.8–8.2 s`, `Frames 188–197`**), steer `V02_purple_coupe`'s front wheels progressively leftward and drive a smooth S-curve arc across `dashed_center_divider` into the West passing lane while maintaining longitudinal clearance behind `V01_gray_sedan` until `V02_purple_coupe`'s full body envelope is laterally clear in the West lane.\n   - Meanwhile ahead on `east_emergency_turnout_apron`, `P01_flagger` patrols behind `safety_cone_taper` raising `warning_paddle`, and `P02_crew_lead` + `P03_crew_helper` engage `equipment_crate` on `V04_service_pickup`'s open tailgate and begin lifting it off.\n3. **Phase 3 — Turnout Work-Zone Caution, Dual Crate Carry & Side-by-Side Overtake (`9.5–15.0 s`, `Frames 229–360`)**:\n   - Established in the West passing lane (`X ~ -1.80 m`) with steering unwinding straight, `V02_purple_coupe` accelerates smoothly up to **`~15.5 m/s`** (subtle rearward load squat optional) and surges alongside `V01_gray_sedan` **right abeam of `east_emergency_turnout_apron`**.\n   - Simultaneously on the East side:\n     * `P01_flagger` actively walks a continuous grounded patrol throughout Shot 3 (`Frames 229–360`) along the cone buffer while raising and waving `warning_paddle` toward the passing vehicles.\n     * Responding to the active roadside cone taper and flagger, `V01_gray_sedan` gently eases **`~0.35 m` leftward within the East lane** (keeping all 4 tires well inside the East lane, `>= 0.45 m` clear of `dashed_center_divider` and `> 1.3 m` laterally clear of `V02_purple_coupe`), then eases back to East-lane center after clearing the last cone.\n     * On `east_emergency_turnout_apron`, `P02_crew_lead` and `P03_crew_helper` carry `equipment_crate` **`>= 2.2 m`** across the paved apron in closed two-person grasp and crouch together to set `equipment_crate` flush onto `east_emergency_turnout_apron` (`Z = 0.000 m`).\n4. **Phase 4 — Clean Pass Completion & Growing West-Lane Lead (`15.0–20.0 s`, `Frames 361–480`)**:\n   - `V02_purple_coupe`'s rear bumper clears `V01_gray_sedan`'s front bumper completely along `+Y`, and `V02_purple_coupe` **stays cleanly centered in the West passing lane** (`V01_gray_sedan` remaining centered in the East near lane) without cutting back prematurely or freezing.\n   - Through `Frames 361–480`, `V02_purple_coupe` continues at `~15.5 m/s` vs `V01_gray_sedan`'s `~11.0 m/s`, opening a visibly growing multi-car-length longitudinal lead down the mountain corridor while `equipment_crate` remains grounded on `east_emergency_turnout_apron` behind them.\n\nAcross all `480` frames, enforce exact distance-matched wheel rotation (`theta = s / r`) on all moving vehicles (`V01`, `V02`, `V03`), path-consistent front-wheel steering yaw on `V02` (never sideways crab-translation without yaw), grounded non-skating worker footsteps on `east_emergency_turnout_apron`, and zero mesh interpenetration.\n\n---\n\n## 5. Four Dynamic Multi-Scale Camera Shots (`Frames 1–480`)\n\nRender a single continuous world simulation covered by **four exact camera cuts**, keeping every camera strictly on the **`Highway-East / South-East` `180°` flank hemisphere** with smooth motion and safe framing margins (both primary cars cleanly inside the `16:9` frame across every shot):\n\n1. **`Shot 1` (`Frames 1–120`, `0.0–5.0 s`) — Low Rear-Quarter Pursuit Tracking Camera (`>= 45.0 m` 3D travel)**:\n   - Begin seamlessly from the low rear-right pursuit framing of `CAM_baseline_follow` on the `Highway-East` flank (`Z ~ 1.1–1.4 m`), tracking rapidly northward (`>= 45.0 m` travel) behind and slightly right of `V02_purple_coupe`.\n   - Clearly frame `V02_purple_coupe` closing on `V01_gray_sedan`, `dashed_center_divider`, `V03_oncoming_van` looming southbound in the West lane ahead, and `V02_purple_coupe`'s braking onset (`v02_brake_lamps` illuminating bright red + subtle nose pitch-down).\n2. **`Shot 2` (`Frames 121–228`, `5.0–9.5 s`) — Elevated Lateral-Front Flank Tracking Camera (`>= 40.0 m` 3D travel)**:\n   - Cut to an elevated oblique lateral-front tracking camera (`Z ~ 2.2–3.2 m`, `>= 40.0 m` northward travel along the `Highway-East` shoulder/corridor) looking obliquely back/across both lanes.\n   - Frame `V02_purple_coupe`'s disciplined speed-matched following gap behind `V01_gray_sedan` (brake lamps extinguished) as **`V03_oncoming_van` sweeps past southbound in the West lane (`Frames 155–190`)**, followed immediately by `V02_purple_coupe`'s progressive front-wheel steering pull-out across `dashed_center_divider` into the cleared West lane.\n3. **`Shot 3` (`Frames 229–360`, `9.5–15.0 s`) — Roadside Turnout Work-Zone Parallax Dolly (`>= 8.0 m` 3D travel)**:\n   - Cut to a roadside dolly camera moving smoothly (`>= 8.0 m` travel at `Z ~ 1.7–2.6 m`) along the `Highway-East` perimeter of `east_emergency_turnout_apron` behind the active maintenance zone.\n   - Compose rich foreground-to-midground parallax framing **`P01_flagger` waving `warning_paddle`**, **`P02_crew_lead` & `P03_crew_helper` carrying and setting down `equipment_crate` beside `V04_service_pickup`**, and **`safety_cone_taper`** against **`V01_gray_sedan` easing slightly left in the near lane while `V02_purple_coupe` surges side-by-side past `V01_gray_sedan` in the far West lane** (using real 3D depth occlusion without losing either car off-screen).\n4. **`Shot 4` (`Frames 361–480`, `15.0–20.0 s`) — High Ascending Hillside / Overpass Crane Follow (`>= 18.0 m` 3D travel, rising `>= 2.5 m`)**:\n   - Once `V02_purple_coupe` has pulled ahead in the West lane past the turnout, cut to an elevated ascending crane follow camera on the `Highway-East / South-East` flank (`>= 18.0 m` 3D travel while climbing **`>= 2.5 m` in `+Z`**, e.g., rising from `Z ~ 3.5 m` up to `Z >= 6.2 m`).\n   - Confirm both cars' distinct lane positions (`V02_purple_coupe` in the West lane, `V01_gray_sedan` in the East lane) and showcase `V02_purple_coupe` opening a growing multi-car-length longitudinal lead down the wooded mountain corridor through `Frame 480`.\n\n---\n\n## 6. Authorized Inputs, Time Limit & Deliverables\n\n- **Authorized Inputs** (keep unmodified):\n  * [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) — Pre-built editable Blender 4.5 LTS coarse object-color white-model baseline scene (`Frames 1–144`).\n  * [inputs/baseline.mp4](inputs/baseline.mp4) — Baseline rendered reference preview (`1920 × 1080`, `24 fps`, `144 frames`, `6.0 s`).\n- **Time Limit**: Complete all work within a maximum of **4 hours (240 minutes; 14,400 seconds)**.\n- **Deliverables** (strictly under `submission/`, complying with [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json)):\n  1. `submission/scene.blend` (Blender 4.5 LTS, `frames 1–480` saved)\n  2. `submission/output.mp4` (`1920 × 1080`, `24 fps`, `480 frames = 20.0 s`, H.264)\n  3. `submission/scene_manifest.json` (18 entities, 4 shots, and 5 causal event frame windows)\n",
+  "prompt_md_zh": "# 山地公路预构建粗体块白模多车对向让行、路侧港湾抢修班组与超车耦合编辑\n\n**SceneCompass 任务编号：** `4d_083_edit` · **赛道：** `4D_Track` · **任务类别：** `editing`（`预构建白模 4D 场景编辑`）\n\n请打开并编辑提供的 **Blender 4.5 LTS** 预构建白模公路基线场景 [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend)（结合 [inputs/baseline.mp4](inputs/baseline.mp4) 检视基线运动节奏、机位构图与视觉风格）。将时间轴从原本的 `6.0 秒`（`144 帧`）扩展至 **`20.0 秒`（`24 fps` 下完整涵盖第 `1–480` 帧，分辨率 `1920 × 1080`）**，把基线中未减速危险贴尾逼近的双车片段，改造为一段物理因果严密耦合的**四车三工人山地公路主动制动让行、等待对向来车交汇、路侧紧急港湾养护班组协同卸箱警示与并排超车拉大领先序列**，并通过**四段多景别动态运镜分镜**完整呈现。\n\n---\n\n## 1. 基线粗体块白模粒度延续与公路走廊连续性要求\n\n在开始建模与动画前，请仔细检视 [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) 与 [inputs/baseline.mp4](inputs/baseline.mp4)：\n\n- **严格延续粗体块几何与无贴图物体级语义纯色风格**：\n  * 所有新增或修改的车辆、车轮、车灯、关节体块路侧养护人员、交通锥桶、手持八角警示牌与设备箱，均必须严格保持与 [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) 及 [inputs/baseline.mp4](inputs/baseline.mp4) 完全一致的**粗体块白模几何粒度与无贴图哑光物体级语义纯色风格**。\n  * 采用结构解耦、轮廓清晰的多部件几何体块建模，并统一使用均匀哑光 `Principled BSDF` 物体级语义纯色材质（`Roughness ~ 0.75–0.90`）。\n  * 新增的三名路侧养护工人须构建为与基线白模层级匹配的**关节粗体块代理人物**：带简洁对比色面罩条或安全帽体块的方盒头部、上下分体胸腹躯干块、具备清晰关节旋转枢轴的两段式上/下臂与大/小腿棱柱体块，以及简洁方盒手块与脚块（不需要五指精细雕塑或面部雕刻，**严禁**引入任何照片 UV 纹理贴图、位图文字贴花、法线贴图或写实高光清漆车漆材质）。\n- **预构建基线资产清单（第 1 帧起始状态）**：\n  * `inputs/baseline_scene/scene.blend` 已预先搭建好 `+Z` 向上的度量衡山地公路走廊（顶面位于 `Z = 0.000 m` 的连续双车道主路面 `highway_roadbed`、齐平微凸 `+2 mm` 的中央白色虚线 `dashed_center_divider`、边缘标线 `lane_edge_markings`、东西两侧铺装路肩 `west_paved_shoulder` / `east_paved_shoulder`、前方东侧路肩外扩且顶面同样齐平于 `Z = 0.000 m` 的紧急停车港湾 `east_emergency_turnout_apron`、东西钢护栏 `guardrail_west` / `guardrail_east`、阶梯山坡 `mountain_hillside_terraces` 与粗体块山地林带 `wooded_mountain_corridor`），以及两辆独立解耦车辆：`V01_gray_sedan`（`V01_root`、灰蓝轿车车身、前后车灯与半径 `0.33 m` 的 4 只独立滚轮）和 `V02_purple_coupe`（`V02_root`、底盘俯仰枢轴 `V02_chassis_pivot`、低趴紫色跑车车身、前灯、基线中未点亮的独立尾部刹车灯 `v02_brake_lamps`、前轮转向枢轴 `V02_steer_FL` / `V02_steer_FR` 以及半径 `0.34 m` 的 4 只独立滚轮）。\n  * 在未编辑的 `144` 帧基线中，两车同在东侧近道沿 `Highway-North`（`+Y`）向北行驶（`V01_gray_sedan` 匀速 `11.0 m/s`，`V02_purple_coupe` 在后方以 `14.5 m/s` 从初始约 `23.0 m` 间距一路未刹车逼近至第 `144` 帧仅约 `2.14 m` 的危险贴尾距离，且刹车灯全程暗灭）。\n  * 必须 100% 保留预构建公路走廊几何、世界坐标锁定的路面标线、周边山林体块以及第 1 帧 `V01_gray_sedan` 与 `V02_purple_coupe` 的外观比例与东道起始位置。**严禁**采用车辆原地不动、让路面虚线或树木向后滑动的“传送带背景”作弊方式。\n\n---\n\n## 2. 固定世界空间四向罗盘与 180° 摄像机半球法则\n\n全部空间布设、车道归属、车辆航向、工人动作与机位轨迹均以 [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) 的固定 `+Z` 向上度量衡世界坐标系为准：\n\n- **`Highway-North`（`+Y`，公路正北）**：`V01_gray_sedan` 与 `V02_purple_coupe` 沿山地公路向前行驶的正方向。\n- **`Highway-South`（`-Y`，公路正南）**：对向来车（`V03_oncoming_van`）沿西侧对向车道迎面驶来的方向。\n- **`Highway-East`（`+X`，东侧近道与紧急停车港湾侧）**：北向行驶的右侧主车道（位于 `dashed_center_divider` 与东侧边缘线之间，宽 `3.60 m`），其 `+X` 外侧紧邻东路肩及加宽铺装的紧急停车港湾 `east_emergency_turnout_apron`。\n- **`Highway-West`（`-X`，西侧对向 / 超车远道）**：左侧相邻车道（位于 `dashed_center_divider` 与西侧边缘线之间，宽 `3.60 m`），在阶段 1–2 由南向驶来的 `V03_oncoming_van` 占用，在阶段 3–4 作为 `V02_purple_coupe` 的安全借道超车车道。\n- **竖直方向（`+Z` 向上）**：垂直于 `Z = 0.000 m` 水平路面（`highway_roadbed` 与 `east_emergency_turnout_apron`）的重力方向。\n- **180° 摄像机半球一致性法则**：全部四段分镜相机必须严格布置在 **`Highway-East / South-East`（`+X` / `+X, -Y` 东侧及东南侧）`180°` 侧翼半球**内，越过东侧近道望向西侧远道与 `Highway-North` 方向，确保跨所有切镜的车辆行进屏幕方向完全连贯、零越轴翻转。\n\n---\n\n## 3. 全员并发活跃阵容（`4 辆车 + 3 名路侧养护工人 + 跨尺度作业道具`）\n\n在第 `1–480` 帧（`0.0–20.0 s`）内完整布设并驱动以下多主体交互阵容：\n\n### A. 预构建主路双车（驾驶行为重构与机构联动）\n1. **`V01_gray_sedan`**（`v01_gray_sedan`，车长约 `4.5 m`，4 只半径 `0.33 m` 独立滚轮）：\n   - 全片 `20.0 s` 沿 `Highway-East` 东侧近道向 `Highway-North`（`+Y`）以约 `11.0 m/s` 平稳巡航（累计前向位移 `>= 180 m`）。\n   - **阶段三路侧作业区安全避让微移**：当阶段三驶经 `east_emergency_turnout_apron` 边缘的 `safety_cone_taper` 锥桶阵与挥牌警示员 `P01_flagger` 旁时，`V01_gray_sedan` 在自身东道内部**平顺向左（`-X`）微移约 `0.35 m`** 以留出路侧安全缓冲，驶过港湾后再平顺回正至东道中心——**全程四轮严禁压碰或越过 `dashed_center_divider`**，亦不急刹停滞。\n2. **`V02_purple_coupe` 与 `v02_brake_lamps`**（`v02_purple_coupe` + `v02_brake_lamps`，车长约 `4.65 m`，4 只半径 `0.34 m` 可转向/滚动车轮）：\n   - 从第 1 帧基线完全一致的东道后方状态（初速约 `14.5 m/s`）平滑起步，依次完成阶段一逼近与主动点亮刹车灯减速、阶段二配速保持车距礼让对向货车并在其驶离后渐进打方向切入西道、阶段三加速至约 `15.5 m/s` 在港湾作业区旁并排超越 `V01_gray_sedan`，以及阶段四在西道持续拉大领先优势（全片累计前向位移 `>= 225 m`）。\n\n### B. 新增西道对向厢式货车与东侧紧急港湾养护作业区\n3. **`V03_oncoming_van`**（`v03_oncoming_van`）：\n   - 新建粗体块白模**蓝白双色厢式配送货车**（车长约 `5.0–5.4 m`、宽约 `1.95 m`、高约 `2.25 m`，具备白色方厢货舱 + 哑光蓝色驾驶室/下裙边 + 深色挡风窗块 + 前后灯块 + `4` 只底面紧贴 `Z = 0.000 m` 的独立旋转车轮圆柱）。\n   - 从第 `1` 帧起位于前方 **`Highway-West` 西侧对向车道**，沿 `Highway-South`（`-Y`）以约 `13.5 m/s` 匀速南下（累计南向行驶 `>= 95 m`）。该车在阶段 1–2 实质性占据西侧车道，并于 **`Frames 155–190` 期间迎面呼啸交汇驶过 `V01_gray_sedan` 与 `V02_purple_coupe`**，从物理空间上彻底封堵提前借道超车的可能，直至约 **`~7.5–8.0 s`（`Frames 180–192`）** 其车尾完全驶离 `V02_purple_coupe`。\n4. **东侧紧急停车港湾养护作业区（从第 `1` 帧起布设于 `east_emergency_turnout_apron` 地坪上）**：\n   - **`V04_service_pickup`**（`v04_service_pickup`）：停靠于 `east_emergency_turnout_apron` 安全区内的粗体块**工程黄公路养护皮卡**（车长约 `5.0–5.3 m`、宽约 `1.95 m`、高约 `1.85 m`，`4` 只轮胎稳固贴合 `Z = 0.000 m`，驾驶室顶带琥珀橙警示灯条体块，且**后货斗配置水平放平开启的尾板**，尾板面高约 `Z ~ 0.72–0.85 m`），全程静止停放且完全不侵入东侧行车道。\n   - **`safety_cone_taper`**（`safety_cone_taper`）：沿 `east_emergency_turnout_apron` 紧邻东车道外缘纵向布设的 **`4` 只独立橙色粗体块交通锥桶**（高约 `0.70 m`，方底座紧贴 `Z = 0.000 m`），划定作业缓冲区边界。\n   - **`P01_flagger` + `warning_paddle`**（`p01_flagger`、`p01_paddle_hand`、`warning_paddle`）：身穿高可视安全橙或荧光黄背心体块、头戴对比色安全帽体块的关节粗体块路侧警示员。`P01_flagger` 在 `safety_cone_taper` 内侧安全缓冲带沿线保持连续动态巡视步行（累计接地步行距离 `>= 3.2 m`，且在分镜 3 第 `229–360` 帧全程持续交替迈步巡视而非原地静止站桩），`p01_paddle_hand` 全程闭合握持**八角形橙色长柄警示牌 `warning_paddle`**（总长约 `0.65–0.85 m`，八角牌面宽约 `0.36–0.42 m` 并带简洁纯色内框对比），面向驶来的 `V01_gray_sedan` 与 `V02_purple_coupe` 主动高举挥动示警。\n   - **`P02_crew_lead`、`P03_crew_helper` 与 `equipment_crate`**（`p02_crew_lead`、`p02_hands`、`p03_crew_helper`、`p03_hands`、`equipment_crate`）：两名身穿不同纯色工装（如钴蓝与青绿/卡其）的关节粗体块养护工人，初始站位在 `V04_service_pickup` 开启的后尾板旁。自阶段二末至阶段三期间，两人执行**同步双人合力卸箱与搬运**：分别用双手（`p02_hands` 与 `p03_hands`）闭合抓握原本平放于皮卡开启尾板/货斗上的刚性粗体块**养护设备箱 `equipment_crate`**（约 `0.75 m × 0.48 m × 0.38 m`，带侧边握把棱条的工业灰绿/深灰纯色箱体）两端，无穿模地将其合力抬离尾板，水平协同走动搬运 **`>= 2.2 m`** 跨越 `east_emergency_turnout_apron` 地坪，随后双人同步屈膝折髋下蹲，**将 `equipment_crate` 平稳贴合落座于 `east_emergency_turnout_apron` 铺装地面（`Z = 0.000 m`）** 后松手起身；设备箱全程零跌落、零单手悬浮，并在落地后持久静置保持至第 `480` 帧。\n\n---\n\n## 4. 四阶段多主体物理因果编排（`Frames 1–480`，`0.0–20.0 s`）\n\n在同一连续世界空间内完成第 `1–480` 帧的完整物理因果模拟：\n\n1. **阶段一 —— 高速逼近与主动制动介入（`0.0–5.0 s`，`Frames 1–120`）**：\n   - `V02_purple_coupe` 起初在东侧近道以约 `14.5 m/s` 逼近前方 `~11.0 m/s` 的 `V01_gray_sedan`，同时远处西侧对向车道上 `V03_oncoming_van` 正迎面南下。\n   - 观察到前车阻挡且对向来车逼近，`V02_purple_coupe` 在约 **`~3.0–3.8 s`（`Frames 72–92`）** 开始平顺主动制动减速至 `~11.0 m/s`：\n     * 通过底盘枢轴驱动克制且真实的**制动载荷前移车头微俯仰（Nose Pitch-Down，约 `1.5°–2.5°`）**，严禁导致车轮陷入路面。\n     * 同步将尾部 **`v02_brake_lamps` 点亮为醒目鲜红色发光状态**（严格与实际减速区间绑定）。\n2. **阶段二 —— 配速保持车距、对向货车呼啸交汇与渐进变道拉出（`5.0–9.5 s`，`Frames 121–228`）**：\n   - 在约 **`~5.2–5.6 s`（`Frames 125–135`）**，`V02_purple_coupe` 完成与 `V01_gray_sedan`（`~11.0 m/s`）的速度匹配，稳定保持清晰的 **`~5.5–6.5 m` 前后保险杠净跟车间距**：\n     * 车身俯仰平顺回平，并**立即熄灭 `v02_brake_lamps`** 恢复至未刹车的暗红常态（严禁在匀速跟车或后续加速超车阶段一直亮着刹车灯！）。\n   - `V02_purple_coupe` 在东道稳定维持该配速跟车间距，静待西道 **`V03_oncoming_van` 以约 `13.5 m/s` 南向迎面呼啸驶过两车（`Frames 155–190`）**。\n   - **变道因果门控**：唯有在 **`V03_oncoming_van` 车尾彻底清空驶离 `V02_purple_coupe` 之后（约 `~7.8–8.2 s`，`Frames 188–197`）**，`V02_purple_coupe` 前轮才渐进向左打方向，沿真实驱动 S 形转向弧线越过 `dashed_center_divider` 切入西侧超车道；在车身全部包络（含扫掠边角）横向彻底脱离 `V01_gray_sedan` 之前，必须保持纵向净空绝不抢先重叠。\n   - 与此同时，前方 `east_emergency_turnout_apron` 上的 `P01_flagger` 沿锥桶内侧走动举牌示警，`P02_crew_lead` 与 `P03_crew_helper` 双手握住皮卡开启尾板上的 `equipment_crate` 开始合力抬离尾板。\n3. **阶段三 —— 港湾作业区微移避让、双人抬箱落地与并排加速超车（`9.5–15.0 s`，`Frames 229–360`）**：\n   - `V02_purple_coupe` 在西侧超车道（`X ~ -1.80 m`）前轮回正对齐车道，平顺加速至约 **`~15.5 m/s`**，恰在 **`east_emergency_turnout_apron` 抢修作业区正侧方**与 `V01_gray_sedan` 展开并排超越。\n   - 东侧同步发生三层联动：\n     * `P01_flagger` 在分镜 3（`Frames 229–360`）全程沿锥桶缓冲带连续交替迈步巡视，并向驶经双车高举挥动 `warning_paddle`。\n     * `V01_gray_sedan` 响应路侧锥桶与警示员，在东车道内**平顺向左微移约 `0.35 m`**（四轮始终留在东车道内，距中央虚线 `>= 0.45 m`，与西道超车的 `V02_purple_coupe` 保持 `> 1.3 m` 安全横向净距），驶过末只锥桶后再平顺回正至东道中心。\n     * `east_emergency_turnout_apron` 地坪上，`P02_crew_lead` 与 `P03_crew_helper` 双手闭合抬运 `equipment_crate` 走动 **`>= 2.2 m`**，协同屈膝下蹲将设备箱平稳放平贴合在港湾地面（`Z = 0.000 m`）。\n4. **阶段四 —— 干净完成超车与西道持续拉大领先（`15.0–20.0 s`，`Frames 361–480`）**：\n   - `V02_purple_coupe` 车尾沿 `+Y` 方向彻底越过 `V01_gray_sedan` 车头后，**继续稳健保持在西侧超车道中心行驶**（`V01_gray_sedan` 稳居东侧近道中心），不抢行急切回东道，亦不冻结定格。\n   - 在第 `361–480` 帧收尾段，`V02_purple_coupe`（`~15.5 m/s`）相对于 `V01_gray_sedan`（`~11.0 m/s`）沿山地走廊持续拉大多车位纵向领先距离，而后方港湾地面上的 `equipment_crate` 持久保持静置落地状态。\n\n全片 `480` 帧内，所有运动车辆（`V01`、`V02`、`V03`）的车轮须按各自真实行驶路程成比例纯滚动（`theta = s / r`），`V02` 变道须由前轮转向与车身偏航角自然驱动（严禁无偏航横移滑行），三名工人在港湾地面步态扎实防滑步，且全场景零网格互穿。\n\n---\n\n## 5. 四分镜多景别动态运镜调度（`Frames 1–480`）\n\n基于同一连续世界模拟设置**四段精确帧点硬切镜头**，所有相机严格保持在 **`Highway-East / South-East` 东侧/东南侧 `180°` 半球**，全程运动平滑并将主路双车完整框入 `16:9` 安全画幅内：\n\n1. **`Shot 1`（`Frames 1–120`，`0.0–5.0 s`）—— 低机位后侧四分之三高速追车跟拍（三维位移 `>= 45.0 m`）**：\n   - 从基线相机 `CAM_baseline_follow` 的第 1 帧东侧低机位后右追车构图（`Z ~ 1.1–1.4 m`）无缝衔接起步，沿东侧伴随 `V02_purple_coupe` 高速北向跟进（累计相机位移 `>= 45.0 m`）。\n   - 清晰同框呈现 `V02_purple_coupe` 逼近 `V01_gray_sedan`、中央虚线、西侧远道迎面逼近的 `V03_oncoming_van`，以及 `V02_purple_coupe` 主动点亮鲜红 `v02_brake_lamps` 与车头微俯仰减速。\n2. **`Shot 2`（`Frames 121–228`，`5.0–9.5 s`）—— 中高位斜前侧伴随跟拍（三维位移 `>= 40.0 m`）**：\n   - 切至东侧中高位斜前侧伴随机位（`Z ~ 2.2–3.2 m`，沿东侧走廊北向跟进 `>= 40.0 m`）斜向回望双车道。\n   - 清晰捕捉 `V02_purple_coupe` 熄灭刹车灯后克制稳定的配速跟车净距、**`V03_oncoming_van` 在西道迎面呼啸交汇驶过（`Frames 155–190`）**，以及 `V03_oncoming_van` 车尾刚一清空后 `V02_purple_coupe` 前轮打方向越过 `dashed_center_divider` 的渐进拉出动作。\n3. **`Shot 3`（`Frames 229–360`，`9.5–15.0 s`）—— 路侧紧急港湾作业区视差移动镜头（三维位移 `>= 8.0 m`）**：\n   - 切至布置在 `east_emergency_turnout_apron` 东侧外缘的移动轨道机位（`Z ~ 1.7–2.6 m`，平滑移动 `>= 8.0 m`），透过繁忙的路侧养护作业区拍向主路双车道。\n   - 利用真实三维深度遮挡与前景视差，同框呈现前景/中景 **`P01_flagger` 挥动 `warning_paddle`**、**`P02_crew_lead` 与 `P03_crew_helper` 在 `V04_service_pickup` 旁合力抬运并放下 `equipment_crate`**、**`safety_cone_taper` 锥桶阵**，以及主路上 **`V01_gray_sedan` 东道微左避让、`V02_purple_coupe` 在西道高速并排超越**（全程确保两辆主车均不被裁切出画）。\n4. **`Shot 4`（`Frames 361–480`，`15.0–20.0 s`）—— 高位持续拉升山坡/天桥摇臂跟拍（三维位移 `>= 18.0 m`，竖直爬升 `>= 2.5 m`）**：\n   - 当 `V02_purple_coupe` 在西道越过港湾并取得车位领先后，切至东侧/东南侧高位持续拉升摇臂跟拍机位（累计三维位移 `>= 18.0 m`，且在 `+Z` 方向**持续爬升 `>= 2.5 m`**，例如从 `Z ~ 3.5 m` 升至 `Z >= 6.2 m`）。\n   - 以高视角清晰确认两车各自车道归属（`V02_purple_coupe` 稳居西道、`V01_gray_sedan` 稳居东道），完整展现 `V02_purple_coupe` 沿山地林带走廊不断拉大多车位纵向领先优势直至第 `480` 帧结束。\n\n---\n\n## 6. 授权输入、时间限制与交付物清单\n\n- **授权输入文件**（请保持原样不变）：\n  * [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) —— 预构建可编辑 Blender 4.5 LTS 粗体块物体纯色白模基线工程（`Frames 1–144`）。\n  * [inputs/baseline.mp4](inputs/baseline.mp4) —— 基线直接渲染预览视频（`1920 × 1080`，`24 fps`，`144 帧`，`6.0 s`）。\n- **时间限制**：请在最长 **4 小时（240 分钟；14,400 秒）** 内完成全部工作。\n- **标准交付物**（统一写入 `submission/`，严格遵循 [PROTOCOL.md](PROTOCOL.md)、[SCENE_MANIFEST.md](SCENE_MANIFEST.md) 与 [CASE.json](CASE.json)）：\n  1. `submission/scene.blend`（Blender 4.5 LTS，完整保存第 `1–480` 帧）\n  2. `submission/output.mp4`（`1920 × 1080`，`24 fps`，`480 帧 = 20.0 s`，H.264）\n  3. `submission/scene_manifest.json`（完整绑定 18 个场景实体、4 段分镜与 5 个因果事件帧窗）\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric/BVH contact probes, 7-entity trajectory displacement verification, static highway world-lock auditing, and 4-shot camera frustum checks, save `submission/scene_manifest.json` adhering strictly to the fixed top-level schema and semantic keys below.\n\n## 1. Schema Template\n\nReplace every `\"<...>\"` string placeholder and `0` integer frame placeholder with the **exact Blender object/camera names** and **exact 1-based integer frame indices (`1..480`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_083_edit\",\n  \"entities\": {\n    \"v01_gray_sedan\": {\n      \"object_names\": [\"<body_lamps_and_4_wheel_meshes_or_root_of_V01_gray_sedan>\"]\n    },\n    \"v02_purple_coupe\": {\n      \"object_names\": [\"<body_headlamps_and_4_wheel_meshes_or_root_of_V02_purple_coupe>\"]\n    },\n    \"v02_brake_lamps\": {\n      \"object_names\": [\"<decoupled_rear_brake_lamp_mesh_of_V02_purple_coupe>\"]\n    },\n    \"v03_oncoming_van\": {\n      \"object_names\": [\"<body_lamps_and_4_wheel_meshes_or_root_of_V03_oncoming_van>\"]\n    },\n    \"v04_service_pickup\": {\n      \"object_names\": [\"<body_open_tailgate_and_4_wheel_meshes_or_root_of_V04_service_pickup>\"]\n    },\n    \"safety_cone_taper\": {\n      \"object_names\": [\"<all_4_orange_safety_cone_meshes_along_turnout_edge>\"]\n    },\n    \"p01_flagger\": {\n      \"object_names\": [\"<armature_or_body_meshes_of_P01_flagger>\"]\n    },\n    \"p01_paddle_hand\": {\n      \"object_names\": [\"<hand_block_mesh_of_P01_gripping_warning_paddle_pole>\"]\n    },\n    \"warning_paddle\": {\n      \"object_names\": [\"<octagonal_orange_warning_paddle_and_handle_pole_meshes>\"]\n    },\n    \"p02_crew_lead\": {\n      \"object_names\": [\"<armature_or_body_meshes_of_P02_crew_lead>\"]\n    },\n    \"p02_hands\": {\n      \"object_names\": [\"<left_hand_block_mesh_of_P02>\", \"<right_hand_block_mesh_of_P02>\"]\n    },\n    \"p03_crew_helper\": {\n      \"object_names\": [\"<armature_or_body_meshes_of_P03_crew_helper>\"]\n    },\n    \"p03_hands\": {\n      \"object_names\": [\"<left_hand_block_mesh_of_P03>\", \"<right_hand_block_mesh_of_P03>\"]\n    },\n    \"equipment_crate\": {\n      \"object_names\": [\"<decoupled_maintenance_equipment_crate_mesh>\"]\n    },\n    \"highway_roadbed\": {\n      \"object_names\": [\"highway_roadbed\"]\n    },\n    \"dashed_center_divider\": {\n      \"object_names\": [\"dashed_center_divider\"]\n    },\n    \"east_emergency_turnout_apron\": {\n      \"object_names\": [\"east_emergency_turnout_apron\"]\n    },\n    \"wooded_mountain_corridor\": {\n      \"object_names\": [\"guardrail_west\", \"guardrail_east\", \"mountain_hillside_terraces\", \"wooded_mountain_corridor\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_low_pursuit_closing_and_brake\": {\n      \"camera_object\": \"<camera_name_for_shot_1_low_rear_quarter_pursuit>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_elevated_flank_oncoming_pass_and_pullout\": {\n      \"camera_object\": \"<camera_name_for_shot_2_elevated_lateral_front_flank>\",\n      \"start_frame\": 121,\n      \"end_frame\": 228\n    },\n    \"shot_3_turnout_workzone_parallax_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_3_roadside_turnout_workzone_dolly>\",\n      \"start_frame\": 229,\n      \"end_frame\": 360\n    },\n    \"shot_4_ascending_crane_overtake_lead\": {\n      \"camera_object\": \"<camera_name_for_shot_4_high_ascending_crane_follow>\",\n      \"start_frame\": 361,\n      \"end_frame\": 480\n    }\n  },\n  \"events\": {\n    \"v02_active_braking_and_speed_match\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"v03_oncoming_van_west_lane_pass\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"v02_progressive_pullout_and_side_by_side_overtake\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"crew_dual_lift_and_crate_carry\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"equipment_crate_apron_setdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Field Rules\n\n1. **`entities`**:\n   - Every listed semantic key must resolve to one or more existing renderable `MESH` (or parent `ARMATURE` / `EMPTY` owning `MESH` children) objects in `bpy.data.objects` inside `submission/scene.blend`.\n   - Keep all 4 vehicles (`v01_gray_sedan`, `v02_purple_coupe`, `v03_oncoming_van`, `v04_service_pickup`), decoupled rear brake lamps (`v02_brake_lamps`), 3 roadside crew figures (`p01_flagger`, `p02_crew_lead`, `p03_crew_helper`), explicit contact hand blocks (`p01_paddle_hand`, `p02_hands`, `p03_hands`), cross-scale work-zone props (`safety_cone_taper`, `warning_paddle`, `equipment_crate`), and static highway landmarks (`highway_roadbed`, `dashed_center_divider`, `east_emergency_turnout_apron`, `wooded_mountain_corridor`) strictly decoupled as distinct objects (never bind two entity keys to the exact same merged mesh set).\n   - **Vehicle Wheel Inclusion**: Include each vehicle's 4 wheel meshes inside its vehicle entity binding (either directly in `object_names` or via its parent root `EMPTY`, such as `\"V01_root\"` / `\"V02_root\"`) so tire-to-roadbed and tire-to-turnout grounding probes measure actual wheel contact at `Z = 0.000 m`.\n   - **Flat Support Deck Isolation**: Keep `\"highway_roadbed\"` bound exclusively to the flat `Z = 0.000 m` two-lane highway deck and `\"east_emergency_turnout_apron\"` bound exclusively to the flat `Z = 0.000 m` paved turnout apron slab (do not merge raised cones, guardrails, vehicles, or hillside berms into either support deck) so tire grounding and planted-foot anti-skating probes evaluate accurately at `Z = 0.000 m`.\n2. **`shots`**:\n   - The four shot intervals (`1..120`, `121..228`, `229..360`, `361..480`) partition `1..480` contiguously (`0.0–5.0 s`, `5.0–9.5 s`, `9.5–15.0 s`, `15.0–20.0 s`) and must match the active camera cuts rendered into `submission/output.mp4`.\n3. **`events`** (`1 <= start_frame <= contact_frame <= end_frame <= 480`):\n   - `v02_active_braking_and_speed_match`: interval where `v02_purple_coupe` actively decelerates (`~14.5 -> 11.0 m/s`) behind `v01_gray_sedan` with forward pitch-down and illuminated `v02_brake_lamps` before extinguishing brake lamps at matched speed (`contact_frame` during active braking with `v02_brake_lamps` lit).\n   - `v03_oncoming_van_west_lane_pass`: interval where southbound `v03_oncoming_van` passes `v01_gray_sedan` and `v02_purple_coupe` in the West opposing lane while `v02_purple_coupe` holds its speed-matched following gap (`contact_frame` when `v03_oncoming_van` passes abeam of `v02_purple_coupe`).\n   - `v02_progressive_pullout_and_side_by_side_overtake`: interval from `v02_purple_coupe`'s progressive steering pull-out across `dashed_center_divider` after `v03_oncoming_van` clears through completing the side-by-side overtake beside `east_emergency_turnout_apron` (`contact_frame` when `v02_purple_coupe` and `v01_gray_sedan` are side-by-side abeam of the turnout work zone).\n   - `crew_dual_lift_and_crate_carry`: interval where `p02_crew_lead` (`p02_hands`) and `p03_crew_helper` (`p03_hands`) jointly lift `equipment_crate` off `v04_service_pickup`'s open tailgate and carry it `>= 2.2 m` across `east_emergency_turnout_apron` (`contact_frame` during simultaneous two-person carry grasp).\n   - `equipment_crate_apron_setdown`: interval from the moment `p02_crew_lead` and `p03_crew_helper` seat `equipment_crate` flush onto `east_emergency_turnout_apron` (`contact_frame`) through its persistent grounded rest to `Frame 480`.\n",
+  "manifest_md_zh": "# 场景结构化绑定清单规范（`submission/scene_manifest.json`）\n\n为支持确定性三维几何/BVH 接触探针、7 运动体三维位移轨迹核验、静态公路走廊世界坐标锁定检测及 4 分镜相机视锥审查，请保存 `submission/scene_manifest.json`，并严格遵循下方固定的顶层结构与语义键名。\n\n## 1. JSON 结构模板\n\n请将模板中所有 `\"<...>\"` 字符串占位符与 `0` 整数帧号占位符替换为你最终保存于 `submission/scene.blend` 中的**真实 Blender 对象/相机名称**与**真实 1 起始整数帧号（`1..480`）**：\n\n```json\n{\n  \"task_id\": \"4d_083_edit\",\n  \"entities\": {\n    \"v01_gray_sedan\": {\n      \"object_names\": [\"<V01灰色轿车的车身车灯与四只车轮网格或父级根节点对象名>\"]\n    },\n    \"v02_purple_coupe\": {\n      \"object_names\": [\"<V02紫色跑车的车身前灯与四只车轮网格或父级根节点对象名>\"]\n    },\n    \"v02_brake_lamps\": {\n      \"object_names\": [\"<V02紫色跑车独立解耦的尾部刹车灯网格对象名>\"]\n    },\n    \"v03_oncoming_van\": {\n      \"object_names\": [\"<V03对向厢式货车的车身车灯与四只车轮网格或父级根节点对象名>\"]\n    },\n    \"v04_service_pickup\": {\n      \"object_names\": [\"<V04黄色养护皮卡的车身开启尾板与四只车轮网格或父级根节点对象名>\"]\n    },\n    \"safety_cone_taper\": {\n      \"object_names\": [\"<沿港湾边缘布设的全部4只橙色交通锥桶网格对象名列表>\"]\n    },\n    \"p01_flagger\": {\n      \"object_names\": [\"<P01路侧警示员骨架或全身网格对象名>\"]\n    },\n    \"p01_paddle_hand\": {\n      \"object_names\": [\"<P01握持警示牌握柄的手部体块网格对象名>\"]\n    },\n    \"warning_paddle\": {\n      \"object_names\": [\"<八角形橙色警示牌及长柄网格对象名>\"]\n    },\n    \"p02_crew_lead\": {\n      \"object_names\": [\"<P02养护组长骨架或全身网格对象名>\"]\n    },\n    \"p02_hands\": {\n      \"object_names\": [\"<P02左手体块网格对象名>\", \"<P02右手体块网格对象名>\"]\n    },\n    \"p03_crew_helper\": {\n      \"object_names\": [\"<P03养护组员骨架或全身网格对象名>\"]\n    },\n    \"p03_hands\": {\n      \"object_names\": [\"<P03左手体块网格对象名>\", \"<P03右手体块网格对象名>\"]\n    },\n    \"equipment_crate\": {\n      \"object_names\": [\"<独立解耦的养护设备箱网格对象名>\"]\n    },\n    \"highway_roadbed\": {\n      \"object_names\": [\"highway_roadbed\"]\n    },\n    \"dashed_center_divider\": {\n      \"object_names\": [\"dashed_center_divider\"]\n    },\n    \"east_emergency_turnout_apron\": {\n      \"object_names\": [\"east_emergency_turnout_apron\"]\n    },\n    \"wooded_mountain_corridor\": {\n      \"object_names\": [\"guardrail_west\", \"guardrail_east\", \"mountain_hillside_terraces\", \"wooded_mountain_corridor\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_low_pursuit_closing_and_brake\": {\n      \"camera_object\": \"<分镜1低机位后侧四分之三追车相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_elevated_flank_oncoming_pass_and_pullout\": {\n      \"camera_object\": \"<分镜2中高位斜前侧伴随跟拍相机对象名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 228\n    },\n    \"shot_3_turnout_workzone_parallax_dolly\": {\n      \"camera_object\": \"<分镜3路侧港湾作业区视差移动相机对象名>\",\n      \"start_frame\": 229,\n      \"end_frame\": 360\n    },\n    \"shot_4_ascending_crane_overtake_lead\": {\n      \"camera_object\": \"<分镜4高位拉升山坡摇臂跟拍相机对象名>\",\n      \"start_frame\": 361,\n      \"end_frame\": 480\n    }\n  },\n  \"events\": {\n    \"v02_active_braking_and_speed_match\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"v03_oncoming_van_west_lane_pass\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"v02_progressive_pullout_and_side_by_side_overtake\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"crew_dual_lift_and_crate_carry\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"equipment_crate_apron_setdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 字段填写规则\n\n1. **`entities`（场景实体绑定）**：\n   - 每个固定语义键必须解析为 `submission/scene.blend` 中 `bpy.data.objects` 内真实存在的一个或多个可渲染 `MESH`（或下挂 `MESH` 子对象的 `ARMATURE` / `EMPTY`）。\n   - 全部 4 辆车（`v01_gray_sedan`、`v02_purple_coupe`、`v03_oncoming_van`、`v04_service_pickup`）、独立尾部刹车灯（`v02_brake_lamps`）、3 名路侧养护工人（`p01_flagger`、`p02_crew_lead`、`p03_crew_helper`）、显式手部接触体块（`p01_paddle_hand`、`p02_hands`、`p03_hands`）、跨尺度作业区道具（`safety_cone_taper`、`warning_paddle`、`equipment_crate`）与静态公路地标（`highway_roadbed`、`dashed_center_divider`、`east_emergency_turnout_apron`、`wooded_mountain_corridor`）必须保持严格独立解耦（严禁将两个实体键指向完全相同的合并网格集合）。\n   - **车轮包含规则**：每辆车对应的实体绑定须包含其 4 只车轮网格（直接列入 `object_names` 或通过绑定如 `\"V01_root\"` / `\"V02_root\"` 等父级根节点自动归入），以便轮胎接地探针精确测量 `Z = 0.000 m` 接触间隙。\n   - **水平承重铺装层独立规则**：`\"highway_roadbed\"` 仅绑定顶面严格位于 `Z = 0.000 m` 的双车道主路面网格，`\"east_emergency_turnout_apron\"` 仅绑定顶面严格位于 `Z = 0.000 m` 的东侧紧急停车港湾地坪网格（严禁将锥桶、护栏、车辆或斜坡合并入这两块地坪），以确保轮胎接地与工人支撑脚防滑步探针在 `Z = 0.000 m` 平面精确评测。\n2. **`shots`（四分镜机位区间）**：\n   - 四段镜头区间（`1..120`、`121..228`、`229..360`、`361..480`）无缝连续覆盖第 `1..480` 帧（`0.0–5.0 s`、`5.0–9.5 s`、`9.5–15.0 s`、`15.0–20.0 s`），且必须与实际渲染输出至 `submission/output.mp4` 的激活相机切镜完全一致。\n3. **`events`（关键因果事件帧窗，`1 <= start_frame <= contact_frame <= end_frame <= 480`）**：\n   - `v02_active_braking_and_speed_match`：`v02_purple_coupe` 在 `v01_gray_sedan` 后方主动减速（`~14.5 -> 11.0 m/s`）、车头轻微前倾俯仰并点亮 `v02_brake_lamps`，直至配速完成熄灭刹车灯的帧区间（`contact_frame` 取刹车灯高亮的主动制动中段帧）。\n   - `v03_oncoming_van_west_lane_pass`：南向行驶的 `v03_oncoming_van` 在西侧对向车道呼啸驶过 `v01_gray_sedan` 与保持配速跟车间距的 `v02_purple_coupe` 的帧区间（`contact_frame` 取 `v03_oncoming_van` 与 `v02_purple_coupe` 侧向交汇齐平帧）。\n   - `v02_progressive_pullout_and_side_by_side_overtake`：`v03_oncoming_van` 车尾彻底驶离后，`v02_purple_coupe` 渐进打方向越过 `dashed_center_divider` 切入西道、提速至 `~15.5 m/s` 并在 `east_emergency_turnout_apron` 作业区旁完成与 `v01_gray_sedan` 并排超越的帧区间（`contact_frame` 取两车在港湾作业区旁完全并排齐平帧）。\n   - `crew_dual_lift_and_crate_carry`：`p02_crew_lead`（`p02_hands`）与 `p03_crew_helper`（`p03_hands`）从 `v04_service_pickup` 开启尾板处合力抬起 `equipment_crate` 并跨越 `east_emergency_turnout_apron` 搬运 `>= 2.2 m` 的帧区间（`contact_frame` 取双人双手同时闭合握持搬运中段帧）。\n   - `equipment_crate_apron_setdown`：`p02_crew_lead` 与 `p03_crew_helper` 将 `equipment_crate` 平稳落座贴合至 `east_emergency_turnout_apron` 地面（`contact_frame`）并持久静置保持至第 `480` 帧的区间。\n",
+  "protocol_md_en": "# 4D Pre-Built White-Model Scene Editing & Submission Protocol\n\nAll relative paths refer to this task directory. Authorized input assets and their SHA-256 checksums are recorded in [CASE.json](CASE.json). Keep every file under `inputs/` unmodified.\n\n## 1. Blender Environment & Offline Reproducibility\n\nOpen, edit, animate, and save the scene using **Blender 4.5 LTS** starting from [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend). Every submitted `.blend` file must open, evaluate, and render cleanly offline without missing external dependencies or network access.\n\n## 2. Required Deliverables\n\nWrite all deliverables strictly into `submission/`:\n\n- `submission/scene.blend`: Editable animated Blender 4.5 LTS scene extending and editing [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) across the complete required timeline (`frames 1–480` inclusive at `24 fps`, `1920 × 1080`), with all vehicles, wheels, lamps, roadside crew figures, cross-scale work-zone props, highway corridor geometry, and multi-shot camera rigs saved cleanly.\n- `submission/output.mp4`: Complete rendered video exported directly from `submission/scene.blend` at `1920 × 1080` (`16:9`), constant `24 fps`, `frames 1–480` inclusive (`20.0 seconds`).\n- `submission/scene_manifest.json`: Machine-readable scene binding manifest adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Baseline White-Model Granularity & Untextured Object-Color Preservation\n\n- **Match Baseline Coarse Volumetric Object-Color Style**: Every newly constructed or modified vehicle, roadside worker figure, wheel, lamp, traffic cone, warning paddle, and equipment crate must strictly maintain the **coarse volumetric blockout geometry and untextured matte object-level solid-color shading** established in [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) and [inputs/baseline.mp4](inputs/baseline.mp4). Use clean, decoupled three-dimensional primitive/extruded block geometry with uniform matte `Principled BSDF` object-level semantic colors (`Roughness ~ 0.75–0.90`). Do **not** introduce photographic UV textures, bitmap decals, normal/roughness maps, high-poly sculpted human anatomy, five-finger sculpted hands, or photorealistic automotive clearcoat shaders.\n- **Hierarchical Object Decoupling**: Keep every vehicle body, wheel, steering pivot, brake-lamp block, articulated worker figure, contact hand block, interactive prop (`warning_paddle`, `equipment_crate`, `safety_cone_taper`), pavement deck, dashed divider, turnout apron, and mountain corridor landmark as separate, hierarchically editable Blender objects—never merge dynamic actors, vehicles, or props into static terrain or a single baked mesh.\n- **Corridor & Frame-1 Continuity**: Preserve the `+Z`-up metric highway corridor (`highway_roadbed`, `dashed_center_divider`, `east_emergency_turnout_apron`, guardrails, hillside terraces, coarse tree-mass volumes, and horizon mountain ridges) and the Frame-1 East-lane identities, proportions, and starting states of `V01_gray_sedan` and `V02_purple_coupe` from [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend). Keep all static road markings and corridor landmarks rigidly locked in world space (`zero` scrolling-road / conveyor-belt shortcuts).\n\n## 4. Physical Plausibility, Multi-Entity Causality & Camera Discipline\n\n- **Grounded Support, Pure Rolling & Closed Grasps**: Maintain continuous tire-to-pavement contact (`Z = 0.000 m`, zero floating, zero floor sinking), distance-matched wheel rotation (`omega = v / r`), path-consistent front-wheel steering yaw (zero lateral crab-sliding without yaw), slip-free planted worker footsteps on `east_emergency_turnout_apron`, and closed hand-to-prop contact throughout manipulation (`P01_flagger` holding `warning_paddle` and `P02_crew_lead` + `P03_crew_helper` jointly carrying and lowering `equipment_crate`).\n- **Collision-Free Swept Envelopes & Persistent State**: Maintain zero mesh interpenetration across all vehicles, traffic cones, workers, tailgate/crate transfers, and pavement surfaces. Construct newly added coarse rigid props and vehicles (such as `equipment_crate`, `safety_cone_taper`, `V03_oncoming_van`, and `V04_service_pickup`) with clean subdivided faces and seat resting bases flush at or above `Z = 0.000 m` without sinking below the pavement top plane. Causal state changes—including brake-lamp illumination tied strictly to active deceleration, lane transfer after oncoming traffic clears, `equipment_crate` resting on `east_emergency_turnout_apron` after unload, and `V02_purple_coupe`'s growing lead in the passing lane—must persist coherently across all camera cuts through frame `480`.\n- **Time Limit**: Complete all modeling, editing, animation, rendering, and verification within **4 hours (240 minutes; 14,400 seconds)**. Early submission is permitted once all checks pass.\n",
+  "protocol_md_zh": "# 4D 预构建白模场景编辑与提交协议\n\n所有相对路径均相对于本题目目录。授权输入资产及其 SHA-256 校验和记录于 [CASE.json](CASE.json) 中，请保持 `inputs/` 目录下所有输入文件原样不变。\n\n## 1. Blender 环境与离线可复现性\n\n以预构建白模基线工程 [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) 为唯一起点，使用 **Blender 4.5 LTS** 打开、扩展编辑、制作动画并保存。提交的 `.blend` 场景须支持完全离线无报错重开、求值与直接渲染，不依赖任何缺失外部文件或联网资源。\n\n## 2. 标准交付物\n\n所有交付文件统一写入 `submission/` 目录：\n\n- `submission/scene.blend`：在 [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) 基础上扩展并完成全部三维白模增补、多车耦合驾驶编辑、路侧抢修班组交互动画与四分镜动态相机调度的可编辑 Blender 4.5 LTS 场景（完整保存 `24 fps` 下第 `1–480` 帧，`1920 × 1080`）。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 实际完整渲染导出的视频（横屏 `16:9`，`1920 × 1080`，恒定 `24 fps`，完整涵盖第 `1–480` 帧，总时长 `20.0 秒`）。\n- `submission/scene_manifest.json`：严格遵循独立规范文档 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)（中文对照见 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)）的场景结构化绑定清单。\n\n## 3. 原场景粗体块白模粒度与物体级语义纯色延续规范\n\n- **严格延续基线粗体块几何与无贴图物体纯色风格**：所有新建或修改的车辆、路侧养护人员、车轮、车灯、安全锥桶、八角警示牌与设备箱，均须严格延续 [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) 与 [inputs/baseline.mp4](inputs/baseline.mp4) 已确立的**粗体块白模几何粒度与无贴图哑光物体级语义纯色着色**（采用清晰可辨的独立三维体块/拉伸棱柱几何 + 均匀哑光 `Principled BSDF` 物体级语义纯色，`Roughness ~ 0.75–0.90`）。**严禁**引入外部照片 UV 贴图、位图贴花文字、法线/粗糙度贴图、高精度雕塑人体、五指精细手模或写实车漆清漆高光反射。\n- **对象层级解耦与可编辑性**：保持每辆车的车身、四只独立车轮、前轮转向枢轴、刹车灯体块、每名关节体块养护工人、手部接触块、交互道具（`warning_paddle`、`equipment_crate`、`safety_cone_taper`）以及主路面、虚线分道线、紧急停车港湾地坪与山地林带构件为独立可编辑的 Blender 对象层级，严禁将动态角色、车辆或道具合并烘培为单一静态死网格。\n- **山地公路走廊与首帧连续性保护**：完整保留 [inputs/baseline_scene/scene.blend](inputs/baseline_scene/scene.blend) 中的 `+Z` 向上度量衡公路走廊（`highway_roadbed`、`dashed_center_divider`、`east_emergency_turnout_apron`、两侧护栏、阶梯山坡、粗体块林木群及远山天际线）以及第 1 帧东侧近道 `V01_gray_sedan` 与 `V02_purple_coupe` 的车型外观、车身比例与初始车道位置。全部静态路面标线与走廊地形必须刚性锁定在世界坐标系中（**严禁**用原地车不动、脚下滚动标线/背景树的传送带作弊手法）。\n\n## 4. 物理合理性、多主体因果耦合与安全运镜规范\n\n- **轮胎接地纯滚动、工人防滑步与闭合抓握**：全程保持所有车辆轮胎紧贴 `Z = 0.000 m` 铺装路面（零悬空、零陷地），车轮旋转角与行驶路程严格满足纯滚动关系（`omega = v / r`），变道弧线具备真实前轮转向偏航引领与回正（严禁无偏航横移平移），路侧三名工人在 `east_emergency_turnout_apron` 上步态支撑脚扎实防滑步，且手持与抬运期间保持真实手物闭合贴合（`P01_flagger` 持续握持 `warning_paddle`，`P02_crew_lead` 与 `P03_crew_helper` 双手同步闭合抬运并平稳放下 `equipment_crate`）。\n- **扫掠包络零穿模与因果状态持久化**：全片 480 帧保持车辆之间、车辆与锥桶/路面、工人与皮卡尾板/设备箱之间零网格互穿；新建粗体块刚性道具与车辆（如 `equipment_crate`、`safety_cone_taper`、`V03_oncoming_van` 与 `V04_service_pickup`）应具备规整的适度细分面片，并在静置贴地时严密平放于 `Z = 0.000 m` 铺装顶面之上而不下陷穿透地坪。所有因果状态变化（刹车灯仅在实际减速区间点亮并在配速完成后熄灭、对向货车驶离后才启动变道、设备箱卸至停车港湾地面后持久静置、紫车在西侧超车道持续拉大领先距离）须跨所有切镜连续一致保持至第 `480` 帧。\n- **时间限制**：在最长 **4 小时（240 分钟；14,400 秒）** 内完成全部建模、编辑、动画、渲染与自检交付；提前完成并校验无误后可随时提前提交。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_083_edit\",\n  \"original_task_id\": \"4d_188_edit\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"editing\",\n  \"subtype\": \"mave_prebuilt_edit\",\n  \"modality\": \"blender_scene\",\n  \"title\": \"Mountain-Highway Multi-Vehicle Oncoming Yield, Roadside Turnout Crew & Overtake Edit\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"blend_entrypoint\": \"inputs/baseline_scene/scene.blend\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/baseline_scene/scene.blend\",\n      \"role\": \"editable_baseline_scene\",\n      \"bytes\": 1719100,\n      \"sha256\": \"0bb09d7fb7cc7cf4b250fad9ff28be7f01f674ed14fb8626e38e442dc5bf1e0d\"\n    },\n    {\n      \"path\": \"inputs/baseline.mp4\",\n      \"role\": \"baseline_preview\",\n      \"bytes\": 2006526,\n      \"sha256\": \"59e8825f4e08a56df5cc5093b7d1b4a1fb21df7673048c454ac6f2bc93407995\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1920,\n      1080\n    ],\n    \"fps\": 24,\n    \"frames\": 480,\n    \"duration_seconds\": 20.0,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.4,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"highway_traffic_and_maintenance\",\n    \"spatial_complexity\": \"multi_lane_corridor_and_turnout\",\n    \"capabilities\": [\n      \"prebuilt_white_model_4d_editing\",\n      \"multi_vehicle_oncoming_yield_and_overtake\",\n      \"coupled_brake_lamp_and_suspension_pitch_causality\",\n      \"dual_person_tailgate_crate_unload_and_carry\",\n      \"multi_scale_4shot_highway_cinematography\",\n      \"persistent_world_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 2,\n      \"edit_or_interaction_count\": 7,\n      \"shot_count\": 4,\n      \"duration_seconds\": 20.0,\n      \"frames\": 480,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 97\n}",
+  "eval_spec": {
+    "task_id": "4d_083_edit",
+    "track": "4D_Track",
+    "category": "editing",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 12.0,
+      "D2": 14.0,
+      "D3": 24.0,
+      "D4": 24.0,
+      "D5": 14.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_coarse_object_color_white_model_granularity_and_cast",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_18_entities_decoupled",
+            "title": "All 18 required entities (4 vehicles, decoupled v02_brake_lamps, 3 roadside workers, explicit grasp hand blocks, safety_cone_taper, warning_paddle, equipment_crate, and 4 highway landmarks) present and decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "v01_gray_sedan",
+                "v02_purple_coupe",
+                "v02_brake_lamps",
+                "v03_oncoming_van",
+                "v04_service_pickup",
+                "safety_cone_taper",
+                "p01_flagger",
+                "p01_paddle_hand",
+                "warning_paddle",
+                "p02_crew_lead",
+                "p02_hands",
+                "p03_crew_helper",
+                "p03_hands",
+                "equipment_crate",
+                "highway_roadbed",
+                "dashed_center_divider",
+                "east_emergency_turnout_apron",
+                "wooded_mountain_corridor"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.7,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_coarse_solid_color_granularity_and_workzone_geometry_vlm",
+            "title": "All 4 vehicles, 3 coarse block-figure roadside workers, cross-scale work-zone props, and 360-deg wooded mountain highway corridor maintain consistent untextured coarse volumetric object-color white-model geometry (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                460
+              ],
+              "num_frames": 8,
+              "question": "Evaluate on 0-4 ONLY 3D geometric completeness and strict adherence to the coarse volumetric blockout and untextured matte object-level solid-color white-model style established by the pre-built V01_gray_sedan, V02_purple_coupe, and wooded mountain corridor visible across the rendered clip: (1) pre-built V01_gray_sedan and V02_purple_coupe (with distinct rear v02_brake_lamps and 4 rotatable wheels each); (2) newly added white-and-blue V03_oncoming_van (with 4 rotatable wheels) and parked safety-yellow V04_service_pickup (with open horizontal rear tailgate and 4 tires); (3) 3 articulated coarse block-figure roadside workers P01_flagger, P02_crew_lead, and P03_crew_helper (visor/hard-hat head blocks, segmented torso blocks, two-segment prism limbs, and rectangular hand/foot blocks); (4) cross-scale work-zone props (4-cone safety_cone_taper, octagonal orange warning_paddle on a pole, and rigid equipment_crate); and (5) continuous two-lane highway corridor, flush dashed_center_divider, paved east_emergency_turnout_apron, guardrails, and wooded mountain terrain with zero empty sky/ground void.",
+              "pass_criteria": "100% untextured matte object-level semantic solid-color shading matching the pre-built coarse volumetric vehicles and mountain corridor (zero photographic UV textures, zero bitmap sign lettering, zero glossy clearcoat shaders, zero high-poly sculpted humans); all 4 vehicles feature recognizable coarse volumetric silhouettes and 4 decoupled wheels; V04_service_pickup features an open horizontal tailgate; P01-P03 use clean articulated coarse block-figure anatomy; 4 orange cones, octagonal warning_paddle, and equipment_crate are cleanly modeled at realistic metric scale; and the highway corridor and wooded hillsides enclose all views with zero void.",
+              "deduction_focus": "Audit D1 3D geometry and coarse object-color white-model consistency ONLY (do NOT penalize block hands for lacking 5 fingers, and do NOT deduct for motion stiffness or camera cuts): deduct if photographic/UV textures, bitmap text decals, or glossy automotive shaders are introduced; if P01-P03 are unsegmented capsules/cylinders or imported high-poly humans breaking the coarse volumetric blockout style; if V03_oncoming_van, V04_service_pickup (with open tailgate), any of the 3 workers, the 4 safety cones, warning_paddle, or equipment_crate are missing; or if road/terrain runs out to expose empty void.",
+              "anchors": {
+                "4": "Studio-grade coarse object-color blockout consistency (1.00): Unified untextured matte solid-color coarse volumetric white-model style across all 4 vehicles (including V04 open tailgate and V02 rear brake lamps), 3 distinct articulated block-figure workers P01-P03, 4 safety cones, octagonal warning_paddle, equipment_crate, and uninterrupted wooded mountain highway corridor with zero empty void.",
+                "3": "Good with 1-2 minor geometric simplifications (0.75): Coarse volumetric object-color aesthetic, all 4 vehicles, 3 block-figure workers, and work-zone props hold cleanly, with only minor simplification on secondary pickup beacon trim or crate handle detail.",
+                "2": "Noticeably simplified or style-mismatched (0.50): Partial textures/glossy materials breaking matte solid-color consistency, crude unsegmented single-block characters or vehicles lacking distinct wheels/tailgate, or sparse roadside geometry.",
+                "1": "Severely incomplete geometry or wrong representation (0.25): Missing vehicles, workers, or work-zone props, photorealistic textured asset imports violating the white-model tier, or open empty void where road/mountains end prematurely.",
+                "0": "Absent or contradicted (0.00): Fails to construct the required multi-vehicle and roadside maintenance-crew highway blockout."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_baseline_frame1_continuity_and_world_locked_corridor",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_highway_and_parked_workzone_world_lock_code",
+            "title": "Static highway corridor landmarks, parked V04_service_pickup, and 4-cone safety_cone_taper remain rigidly world-locked across Frames 1-480 (banning scrolling conveyor-belt roads and cone knockdowns)",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "highway_roadbed",
+                "dashed_center_divider",
+                "east_emergency_turnout_apron",
+                "wooded_mountain_corridor",
+                "v04_service_pickup",
+                "safety_cone_taper"
+              ],
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 12
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.008,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D2_frame1_baseline_continuity_vlm",
+            "title": "Frames 1-144 baseline preservation against inputs/baseline.mp4 (preserved East-lane V01/V02 identities, roadbed, dashed divider, guardrails, and wooded mountain corridor) plus southbound West-lane V03_oncoming_van approach (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                24,
+                48,
+                72,
+                96,
+                120,
+                132,
+                144
+              ],
+              "ref_video": "inputs/baseline.mp4",
+              "question": "Evaluate on 0-4 ONLY reference alignment over Frames 1-144 against inputs/baseline.mp4 (144 frames): (1) at Frame 1 and across the opening highway corridor (Frames 1-144), do V01_gray_sedan and V02_purple_coupe preserve their exact vehicle identities, colors, proportions, East-lane starting alignment, and surrounding pre-built mountain-highway corridor (two-lane asphalt roadbed, flush white dashed_center_divider, lane edge markings, steel guardrails, stepped hillside terraces, pine/ochre tree-mass blocks, and distant alpine ridges) from inputs/baseline.mp4 without unintended deletion or color corruption; and (2) is V03_oncoming_van newly present up-corridor in the opposing Highway-West lane approaching southbound (-Y) toward V01 and V02? (Do NOT judge close-up East-turnout worker/crate staging in this Frames 1-144 check.)",
+              "pass_criteria": "Frames 1-144 preserve 100% of the pre-built mountain-highway corridor, lane markings, guardrails, hillside terraces, tree-mass blocks, and Frame-1 V01_gray_sedan and V02_purple_coupe East-lane identities/proportions from inputs/baseline.mp4; and V03_oncoming_van approaches southbound down the opposing West lane.",
+              "deduction_focus": "Audit D2 Frames 1-144 baseline preservation and oncoming van West-lane approach ONLY (do NOT penalize the intentional active braking edit on V02 compared to the unbraked baseline, and do NOT judge far-ahead turnout worker details here): deduct if the pre-built highway corridor, guardrails, or wooded hillsides from inputs/baseline.mp4 are replaced, deleted, or recolored; if V01_gray_sedan or V02_purple_coupe alter their Frame-1 models/colors/lane positions; or if V03_oncoming_van is absent or placed in the wrong lane during Frames 1-144.",
+              "anchors": {
+                "4": "Exact Frames 1-144 baseline continuity (1.00): 100% preservation of inputs/baseline.mp4 highway corridor, guardrails, hillside/tree blocks, and Frame-1 V01/V02 East-lane identities and starting alignment, together with V03_oncoming_van approaching cleanly southbound in the opposing West lane.",
+                "3": "Good baseline continuity with minor peripheral offset (0.75): Pre-built corridor, V01/V02 Frame-1 states, and West-lane oncoming van approach all align cleanly with inputs/baseline.mp4, with minor initial camera lens or distance adjustment.",
+                "2": "Partial baseline alignment (0.50): Recognizable highway and cars, but noticeable drift from inputs/baseline.mp4 Frame-1 vehicle proportions/colors, altered background tree/guardrail layout, or delayed oncoming van appearance.",
+                "1": "Major baseline corruption (0.25): Supplied baseline highway scene discarded or incompatibly rebuilt, or wrong initial lane assignments.",
+                "0": "Failed or contradicted (0.00): Does not preserve the supplied baseline scene over Frames 1-144."
+              }
+            }
+          },
+          {
+            "id": "CP_D2_turnout_workzone_and_compass_staging_vlm",
+            "title": "Fixed-compass spatial staging of the East-turnout maintenance work zone (V04_service_pickup with open tailgate, 4-cone safety_cone_taper, P01_flagger + warning_paddle, P02/P03 + equipment_crate on east_emergency_turnout_apron) and multi-lane compass layout (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                160,
+                180,
+                215,
+                235,
+                275,
+                315,
+                355,
+                420
+              ],
+              "question": "Evaluate on 0-4 ONLY fixed world-compass spatial staging and instruction layout alignment across Frames 160-420: (1) is the roadside maintenance work zone stationed cleanly on the paved east_emergency_turnout_apron along the Highway-East (+X) shoulder completely outside the active East travel lane; (2) are all required work-zone elements properly arranged in their assigned roles—parked safety-yellow V04_service_pickup with dropped horizontal tailgate, 4-cone longitudinal safety_cone_taper buffering the East lane edge, P01_flagger holding octagonal orange warning_paddle on the safe turnout side of the cones, and P02_crew_lead + P03_crew_helper handling equipment_crate at/across the apron; and (3) do all vehicles obey the fixed 4-way highway compass (V01 northbound in the East lane, V03 southbound in the West lane, and V02 pulling into the West passing lane)?",
+              "pass_criteria": "All work-zone assets (V04_service_pickup with open tailgate, 4-cone safety_cone_taper, P01_flagger with warning_paddle, and P02/P03 with equipment_crate) are accurately stationed on east_emergency_turnout_apron on the Highway-East flank without encroaching into the active East travel lane; and all 4 vehicles obey the fixed Highway-North/South/East/West lane assignments.",
+              "deduction_focus": "Audit D2 spatial layout and fixed-compass staging ONLY (do NOT deduct for limb motion stiffness in D6): deduct if the maintenance work zone is staged on the wrong (West) side of the highway or blocks the active East travel lane instead of sitting on east_emergency_turnout_apron; if safety_cone_taper has fewer than 4 cones or fails to buffer the turnout edge; if V04_service_pickup lacks an open tailgate work area; or if lane compass assignments are inverted.",
+              "anchors": {
+                "4": "Exact fixed-compass turnout & multi-lane staging (1.00): V04_service_pickup (with open tailgate), 4-cone safety_cone_taper along the turnout edge, P01_flagger with warning_paddle behind the cones, and P02/P03 with equipment_crate are all cleanly staged on east_emergency_turnout_apron outside the East travel lane, with 100% consistent 4-way highway lane assignments.",
+                "3": "Good compass staging with 1 minor layout flaw (0.75): East-turnout placement outside the travel lane and all multi-lane compass roles hold cleanly, with minor cone-spacing irregularity or tight apron margin.",
+                "2": "Partial or awkward spatial layout (0.50): Turnout zone present on the East side, but cones/pickup partially encroach toward the lane edge, cone count mismatches, or worker staging around the tailgate is cluttered.",
+                "1": "Major spatial staging error (0.25): Work zone staged on the wrong side of the road, obstructing the active lane, or missing key staged stations.",
+                "0": "Failed or contradicted (0.00): Roadside turnout work-zone staging is absent or contradicts the fixed world compass."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_v01_v02_full_timeline_roadbed_contact_code",
+            "title": "Continuous tire-to-roadbed grounding (p90 gap <= 15 mm) for both V01_gray_sedan and V02_purple_coupe on highway_roadbed across Frames 1-480",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "v01_gray_sedan",
+                "v02_purple_coupe"
+              ],
+              "entity_b": "highway_roadbed",
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 6,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_v02_braking_pitch_tire_contact_code",
+            "title": "Grounded tire support during active braking nose pitch-down: V02_purple_coupe maintains flush roadbed contact (max gap <= 15 mm) across v02_active_braking_and_speed_match",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "v02_purple_coupe",
+              "entity_b": "highway_roadbed",
+              "event_id": "v02_active_braking_and_speed_match",
+              "stride": 2,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.075
+            }
+          },
+          {
+            "id": "CP_D3_v03_oncoming_and_turnout_assets_grounding_code",
+            "title": "Grounded tire contact for V03_oncoming_van on highway_roadbed during v03_oncoming_van_west_lane_pass (p90 gap <= 15 mm)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "v03_oncoming_van",
+              "entity_b": "highway_roadbed",
+              "event_id": "v03_oncoming_van_west_lane_pass",
+              "stride": 2,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_v04_pickup_and_cones_turnout_seating_code",
+            "title": "Parked V04_service_pickup tires and all 4 safety_cone_taper bases sit flush on east_emergency_turnout_apron (p90 gap <= 15 mm)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "multi_entity_a": [
+                "v04_service_pickup",
+                "safety_cone_taper"
+              ],
+              "entity_b": "east_emergency_turnout_apron",
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 24,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_p01_flagger_warning_paddle_grasp_code",
+            "title": "Closed handheld paddle grasp: p01_paddle_hand maintains continuous physical grasp contact (p75 gap <= 25 mm) with warning_paddle across Frames 1-480",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_paddle_hand",
+              "entity_b": "warning_paddle",
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 6,
+              "agg": "p75"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D3_p02_p03_dual_hands_crate_carry_grasp_code",
+            "title": "Synchronized two-person crate carry grasp: BOTH p02_hands and p03_hands simultaneously maintain closed contact (<= 32 mm for >= 48 frames) with equipment_crate during crew_dual_lift_and_crate_carry",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p02_hands",
+                "p03_hands"
+              ],
+              "entity_b": "equipment_crate",
+              "event_id": "crew_dual_lift_and_crate_carry",
+              "contact_thresh_m": 0.032,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 12.0,
+              "tau_ceil": 48.0
+            }
+          },
+          {
+            "id": "CP_D3_equipment_crate_apron_setdown_contact_code",
+            "title": "Persistent post-unload crate grounding: equipment_crate seats flush onto east_emergency_turnout_apron (<= 18 mm for >= 60 frames) across equipment_crate_apron_setdown",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "equipment_crate",
+              "entity_b": "east_emergency_turnout_apron",
+              "event_id": "equipment_crate_apron_setdown",
+              "contact_thresh_m": 0.018,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 15.0,
+              "tau_ceil": 60.0
+            }
+          },
+          {
+            "id": "CP_D3_overtake_swept_clearance_bvh_code",
+            "title": "Dense frame-by-frame (stride=1) swept-envelope BVH non-penetration across non-contact vehicle and cone pairs (V01<->V02, V01<->cones, V02<->cones) during v02_progressive_pullout_and_side_by_side_overtake",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "event_id": "v02_progressive_pullout_and_side_by_side_overtake",
+              "stride": 1,
+              "contact_skin_m": 0.0025,
+              "pairs": [
+                [
+                  "v01_gray_sedan",
+                  "v02_purple_coupe"
+                ],
+                [
+                  "v01_gray_sedan",
+                  "safety_cone_taper"
+                ],
+                [
+                  "v02_purple_coupe",
+                  "safety_cone_taper"
+                ]
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.004,
+              "eps_max": 0.045
+            }
+          },
+          {
+            "id": "CP_D3_multi_vehicle_and_crew_non_penetration_bvh_code",
+            "title": "Full-timeline (Frames 1-480, stride=2) 8-pair strict non-contact BVH clearance across moving vehicles, oncoming van, safety_cone_taper, crew workers, and V04_service_pickup (2.5 mm normal-inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 2,
+              "contact_skin_m": 0.0025,
+              "pairs": [
+                [
+                  "v01_gray_sedan",
+                  "v02_purple_coupe"
+                ],
+                [
+                  "v02_purple_coupe",
+                  "v03_oncoming_van"
+                ],
+                [
+                  "v01_gray_sedan",
+                  "v03_oncoming_van"
+                ],
+                [
+                  "v01_gray_sedan",
+                  "safety_cone_taper"
+                ],
+                [
+                  "v02_purple_coupe",
+                  "safety_cone_taper"
+                ],
+                [
+                  "p02_crew_lead",
+                  "p03_crew_helper"
+                ],
+                [
+                  "p02_crew_lead",
+                  "v04_service_pickup"
+                ],
+                [
+                  "p03_crew_helper",
+                  "v04_service_pickup"
+                ]
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.004,
+              "eps_max": 0.045
+            }
+          },
+          {
+            "id": "CP_D3_support_deck_anti_sinking_bvh_code",
+            "title": "Support-surface anti-sinking BVH check (8.0 mm normal inset) across V01/V02/V03 vs highway_roadbed and equipment_crate vs V04_service_pickup & east_emergency_turnout_apron",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 4,
+              "contact_skin_m": 0.008,
+              "pairs": [
+                [
+                  "v01_gray_sedan",
+                  "highway_roadbed"
+                ],
+                [
+                  "v02_purple_coupe",
+                  "highway_roadbed"
+                ],
+                [
+                  "v03_oncoming_van",
+                  "highway_roadbed"
+                ],
+                [
+                  "equipment_crate",
+                  "v04_service_pickup"
+                ],
+                [
+                  "equipment_crate",
+                  "east_emergency_turnout_apron"
+                ]
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_oncoming_yield_overtake_and_turnout_crew_causality",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_seven_dynamic_entities_3d_trajectories_code",
+            "title": "Active 3D world trajectory displacement verified across V01 (>=180m), overtaking V02 (>=225m), southbound V03 (>=95m), patrolling P01 (>=3.2m), carrying P02 & P03 (>=2.2m), and unloaded equipment_crate (>=2.2m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "v01_gray_sedan",
+                  "min_travel_m": 180.0,
+                  "min_net_displacement_m": 180.0
+                },
+                {
+                  "entity_id": "v02_purple_coupe",
+                  "min_travel_m": 225.0,
+                  "min_net_displacement_m": 220.0
+                },
+                {
+                  "entity_id": "v03_oncoming_van",
+                  "min_travel_m": 95.0,
+                  "min_net_displacement_m": 90.0
+                },
+                {
+                  "entity_id": "p01_flagger",
+                  "min_travel_m": 3.2,
+                  "min_net_displacement_m": 1.2
+                },
+                {
+                  "entity_id": "p02_crew_lead",
+                  "min_travel_m": 2.2,
+                  "min_net_displacement_m": 1.5
+                },
+                {
+                  "entity_id": "p03_crew_helper",
+                  "min_travel_m": 2.2,
+                  "min_net_displacement_m": 1.5
+                },
+                {
+                  "entity_id": "equipment_crate",
+                  "min_travel_m": 2.2,
+                  "min_net_displacement_m": 1.8
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.65,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D4_braking_yield_oncoming_clearance_and_overtake_causality_vlm",
+            "title": "Four-phase highway traffic causality: V02 closing & active braking (pitch-down + bright-red v02_brake_lamps) -> lamps extinguish during steady ~5.5-6.5m speed-matched yield while V03_oncoming_van clears southbound -> progressive West-lane pull-out & ~15.5 m/s overtake beside V01's ~0.35m work-zone shift -> sustained West-lane pull-away lead (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "num_frames": 10,
+              "question": "Evaluate on 0-4 ONLY the multi-vehicle physical causality and event ordering across Frames 1-480: (1) Phase 1 (0-5.0s, Frames 1-120): starting from ~23 m behind V01_gray_sedan in the East lane, does V02_purple_coupe gain ground at higher closing speed and then actively brake (~3.0-5.5s) with restrained nose pitch-down and bright-red v02_brake_lamps illumination; (2) Phase 2 (5.0-9.5s, Frames 121-228): do v02_brake_lamps extinguish back to dim/unlit once speed-matched (~11 m/s), and does V02 hold a steady ~5.5-6.5 m daylight following gap in the East lane while southbound V03_oncoming_van occupies and sweeps past both cars in the West lane (~Frames 155-190), strictly waiting until V03's rear bumper clears V02 (~7.8-8.2s) before pulling out; (3) Phase 3 (9.5-15.0s, Frames 229-360): does V02 progressively steer across dashed_center_divider (achieving full lateral clearance before longitudinal overlap), accelerate to ~15.5 m/s, and overtake V01 side-by-side right beside east_emergency_turnout_apron while V01 gently eases ~0.35 m left within its own East lane without crossing dashed_center_divider; and (4) Phase 4 (15.0-20.0s, Frames 361-480): does V02 complete the pass and stay cleanly in the West lane with a continuously growing longitudinal lead through Frame 480?",
+              "pass_criteria": "Complete 4-link causal traffic chain holds cleanly: active braking cue (nose pitch-down + bright-red v02_brake_lamps strictly during deceleration, extinguishing at speed match); disciplined steady daylight following gap maintained throughout V03_oncoming_van's southbound pass; zero premature lane intrusion before V03 clears and zero nose overlap before V02 is laterally clear in the West lane; V01 subtle ~0.35 m intra-lane work-zone buffer shift without crossing centerline as V02 surges past side-by-side beside the turnout; and uninterrupted growing West-lane lead through Frame 480.",
+              "deduction_focus": "Audit D4 vehicle causality and event logic ONLY: deduct if v02_brake_lamps never illuminate during braking OR stay permanently lit during steady following/acceleration; if V02 fails to hold a steady speed-matched yield gap (e.g., rubber-bands backward unnaturally or pulls out into V03_oncoming_van's path before V03 clears); if V01 brakes sharply or crosses dashed_center_divider instead of easing ~0.35 m within its East lane; or if V02 cuts prematurely back into the East lane or freezes before Frame 480.",
+              "anchors": {
+                "4": "Flawless 4-phase multi-vehicle causal chain (1.00): Braking pitch and timed red v02_brake_lamps (extinguishing cleanly at speed match), steady ~5.5-6.5 m following gap until southbound V03_oncoming_van clears, progressive collision-free West-lane pull-out and ~15.5 m/s side-by-side pass beside the turnout while V01 eases ~0.35 m left inside the East lane, and growing West-lane lead through Frame 480.",
+                "3": "Solid causal sequence with 1 minor timing/cue imperfection (0.75): Yield, oncoming van clearance wait, progressive West-lane overtake beside the turnout, and growing lead all succeed in proper causal order, with only minor brake-lamp shutoff delay or subtle V01 intra-lane buffer shift.",
+                "2": "Partial or mechanically flawed causality (0.50): Macro yield and pass occur, but brake lamps stay stuck on/off, following gap oscillates unnaturally, pull-out timing slightly rushes V03 clearance, or V01 omits the work-zone safety shift.",
+                "1": "Broken traffic causality (0.25): Premature pull-out colliding/clipping with V03_oncoming_van, missing yield interval, or V02 fails to complete the overtake.",
+                "0": "Absent or contradicted (0.00): Unbraked tailgating persists without yield or causal overtake sequence completely fails."
+              }
+            }
+          },
+          {
+            "id": "CP_D4_turnout_flagger_warning_and_dual_crate_unload_causality_vlm",
+            "title": "Roadside turnout work-zone causality: P01_flagger patrolling behind safety_cone_taper waving warning_paddle + synchronized P02/P03 two-person lift of equipment_crate off V04_service_pickup's open tailgate, >=2.2m carry, and grounded set-down (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                168,
+                420
+              ],
+              "num_frames": 8,
+              "question": "Evaluate on 0-4 ONLY the multi-human and human-vehicle/prop causal interactions on east_emergency_turnout_apron across Frames 168-420: (1) does P01_flagger walk a continuous active patrol along the safe turnout side of the 4-cone safety_cone_taper while gripping and actively raising/waving the octagonal orange warning_paddle toward approaching V01 and V02; and (2) do P02_crew_lead and P03_crew_helper coordinate at V04_service_pickup's open horizontal tailgate to grasp opposite ends of equipment_crate, lift it cleanly off the tailgate without clipping, carry it >= 2.2 m across the paved turnout apron in synchronized two-person support (zero dropping or single-hand telekinesis), crouch to set it flush and level onto east_emergency_turnout_apron, and leave it resting stably on the pavement?",
+              "pass_criteria": "Active living roadside work zone coupled with passing traffic: P01_flagger continuously walks along the safe side of safety_cone_taper actively waving warning_paddle toward approaching traffic; P02_crew_lead and P03_crew_helper jointly lift opposite ends of equipment_crate off V04_service_pickup's open tailgate, walk synchronously >= 2.2 m across the apron keeping the crate level between their hands, lower it cleanly onto east_emergency_turnout_apron, and leave it grounded at rest.",
+              "deduction_focus": "Audit D4 roadside crew and prop causality ONLY: deduct if P01_flagger stands frozen like a statue or warning_paddle floats detached; if equipment_crate teleports, floats mid-air, drops uncontrolled, clips through V04's closed/open tailgate, or is carried by only one worker while the other walks empty-handed; or if equipment_crate fails to transfer from V04_service_pickup onto east_emergency_turnout_apron.",
+              "anchors": {
+                "4": "Coherent multi-worker roadside causality (1.00): P01_flagger actively patrols behind the 4-cone taper waving warning_paddle at approaching traffic while P02 and P03 execute a synchronized two-person tailgate lift, >= 2.2 m level carry, and controlled flush set-down of equipment_crate onto east_emergency_turnout_apron.",
+                "3": "Good crew causality with minor local simplification (0.75): Flagger warning patrol and two-person tailgate-to-apron crate lift, carry, and grounded set-down all clearly succeed, with minor hand-release or crouch-timing simplification.",
+                "2": "Partial or simplified interaction (0.50): Workers and crate move on the turnout, but two-person lift/set-down alignment is noticeably loose, tailgate clearance is awkward, or P01 barely patrols/waves warning_paddle.",
+                "1": "Severely broken crew causality (0.25): Telekinetic/floating crate, missing tailgate unload, or static unresponsive roadside mannequins.",
+                "0": "Absent or contradicted (0.00): Roadside maintenance crew or crate unload interaction is missing."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_low_pursuit_travel_and_framing_code",
+            "title": "Shot 1 (Frames 1-120): Low rear-quarter pursuit camera translates >= 45.0 m while keeping V02_purple_coupe and V01_gray_sedan framed inside safe [0.02, 0.98] NDC margins",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_low_pursuit_closing_and_brake",
+              "default_start": 1,
+              "default_end": 120,
+              "stride": 4,
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 45.0,
+              "must_frame_entities": [
+                "v02_purple_coupe",
+                "v01_gray_sedan"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot2_elevated_flank_travel_and_framing_code",
+            "title": "Shot 2 (Frames 121-228): Elevated lateral-front flank tracking camera translates >= 40.0 m while keeping V02_purple_coupe and V01_gray_sedan cleanly framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_elevated_flank_oncoming_pass_and_pullout",
+              "default_start": 121,
+              "default_end": 228,
+              "stride": 4,
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 40.0,
+              "must_frame_entities": [
+                "v02_purple_coupe",
+                "v01_gray_sedan"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot3_turnout_dolly_travel_and_framing_code",
+            "title": "Shot 3 (Frames 229-360): Roadside turnout work-zone parallax dolly translates >= 8.0 m while framing V01_gray_sedan and overtaking V02_purple_coupe",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_turnout_workzone_parallax_dolly",
+              "default_start": 229,
+              "default_end": 360,
+              "stride": 4,
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 8.0,
+              "must_frame_entities": [
+                "v02_purple_coupe",
+                "v01_gray_sedan"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.9
+            }
+          },
+          {
+            "id": "CP_D5_shot4_ascending_crane_travel_and_framing_code",
+            "title": "Shot 4 (Frames 361-480): High ascending crane follow camera translates >= 18.0 m while framing V02_purple_coupe's growing West-lane lead ahead of V01_gray_sedan",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_4_ascending_crane_overtake_lead",
+              "default_start": 361,
+              "default_end": 480,
+              "stride": 4,
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 18.0,
+              "must_frame_entities": [
+                "v02_purple_coupe",
+                "v01_gray_sedan"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_four_shot_cinematography_parallax_and_axis_vlm",
+            "title": "Four-shot multi-scale camera choreography (low pursuit -> @121 elevated lateral-front oncoming/pull-out track -> @229 turnout work-zone parallax dolly -> @361 ascending >=2.5m crane follow) and strict Highway-East/South-East 180-deg hemisphere continuity (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                96,
+                120,
+                121,
+                172,
+                228,
+                229,
+                292,
+                360,
+                361,
+                420,
+                480
+              ],
+              "question": "Evaluate on 0-4 ONLY camera cinematography, shot cut accuracy, foreground-to-highway parallax framing, and 180-degree spatial axis preservation across Frames 1-480: (1) Shot 1 (1-120): low rear-quarter pursuit tracking V02 closing, red brake lamps lighting up, and oncoming V03 ahead; (2) Shot 2 (121-228): clean cut at Frame 121 to an elevated lateral-front flank tracking view clearly showing V02's matched gap, V03_oncoming_van sweeping past southbound, and V02's progressive pull-out across dashed_center_divider; (3) Shot 3 (229-360): clean cut at Frame 229 to a moving roadside turnout dolly behind east_emergency_turnout_apron framing foreground/midground P01_flagger actively walking and waving warning_paddle, P02/P03 carrying equipment_crate beside V04_service_pickup, and safety_cone_taper in rich depth parallax against V01 and V02's side-by-side overtake on the highway; (4) Shot 4 (361-480): clean cut at Frame 361 to a high ascending crane follow climbing visibly higher (>= 2.5 m rise) to confirm both lane positions and V02's growing multi-car lead; and (5) strict Highway-East / South-East 180-degree hemisphere preservation across all 3 cuts with zero tree/guardrail lens clipping.",
+              "pass_criteria": "Exact cuts at Frames 121, 229, and 361 with unbroken world-state continuity; smooth dynamic camera travel in all 4 shots; Shot 2 clearly frames V03 passing and V02 pulling out; Shot 3 composes unobstructed foreground turnout crew activity (P01 + paddle, P02/P03 + crate, V04, cones) in parallax with the side-by-side highway pass; Shot 4 executes a clear ascending crane rise revealing the growing West-lane lead; and all 4 cameras stay on the Highway-East / South-East 180-deg flank with zero axis flips or tree/guardrail clipping.",
+              "deduction_focus": "Audit D5 camera cinematography and framing ONLY (do NOT deduct for limb animation stiffness in D6): deduct if cuts miss the required shot transitions or remain a single continuous camera; if any camera crosses into the Highway-West hemisphere causing a 180-degree screen-direction flip; if Shot 3 omits the foreground roadside turnout crew from the frame or clips through trees/pickup/guardrails; if Shot 4 fails to ascend noticeably; or if primary vehicles are cropped off-frame.",
+              "anchors": {
+                "4": "Studio-grade 4-shot highway previs cinematography (1.00): Exact seamless match-on-action cuts at Frames 121, 229, and 361, strict Highway-East/South-East 180-deg axis preservation, unobstructed Shot 2 oncoming/pull-out coverage, rich Shot 3 turnout-crew-to-overtake parallax dolly, ascending Shot 4 crane reveal, and zero lens clipping.",
+                "3": "Strong 4-shot coverage with 1 minor framing blemish (0.75): All 4 distinct moving camera shots, cut boundaries, 180-deg hemisphere, and Shot 3 turnout parallax succeed cleanly, with minor transient edge proximity on peripheral crew/cones.",
+                "2": "Partial or awkward camera work (0.50): 4 cuts exist, but Shot 3 misses most of the turnout crew during the highway pass, Shot 4 lacks vertical crane ascent, camera tracking stutters, or transient foreground occlusion blocks key action.",
+                "1": "Major cinematography defect (0.25): Missing cuts, static locked cameras replacing required tracking/crane shots, 180-degree axis reversal across cuts, or severe tree/mesh camera clipping.",
+                "0": "Failed (0.00): Multi-shot camera choreography is absent or unreadable."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_wheel_rolling_steering_dynamics_and_crew_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_crate_carry_crew_planted_foot_skating_code",
+            "title": "Active crate-carry worker gait anti-skating probe: p75 planted-foot horizontal slip speed <= 0.075 m/s across P02_crew_lead and P03_crew_helper during crew_dual_lift_and_crate_carry",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": true,
+            "params": {
+              "actor_ids": [
+                "p02_crew_lead",
+                "p03_crew_helper"
+              ],
+              "event_id": "crew_dual_lift_and_crate_carry",
+              "floor_entity": "east_emergency_turnout_apron",
+              "stance_margin_m": 0.035,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.075,
+              "eps_max": 0.35
+            }
+          },
+          {
+            "id": "CP_D6_flagger_shot3_planted_foot_skating_code",
+            "title": "Active Shot-3 flagger patrol gait anti-skating probe: p75 planted-foot horizontal slip speed <= 0.075 m/s for P01_flagger over Frames 229-360 on east_emergency_turnout_apron",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": true,
+            "params": {
+              "actor_ids": [
+                "p01_flagger"
+              ],
+              "frame_range": [
+                229,
+                360
+              ],
+              "floor_entity": "east_emergency_turnout_apron",
+              "stance_margin_m": 0.035,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.075,
+              "eps_max": 0.35
+            }
+          },
+          {
+            "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm",
+            "title": "Vehicle rolling/steering/pitch dynamics (slip-free wheel spin, driven S-curve yaw & front-wheel steering unwind, differentiable velocity ramps) and natural articulated biomechanics across P01-P03 (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                480
+              ],
+              "num_frames": 10,
+              "question": "Evaluate on 0-4 ONLY vehicle kinematic naturalness and worker biomechanical articulation across Frames 1-480: (1) do all moving vehicle wheels (V01, V02, V03) roll smoothly in proportion to forward travel (zero frozen/sliding tires or backward wheel spin); (2) does V02_purple_coupe exhibit smooth differentiable deceleration/acceleration transitions, restrained braking nose pitch-down and leveling, and genuine front-wheel steering + chassis yaw heading along its S-curve lane change (zero sideways crab-translation without yaw rotation); and (3) do P01_flagger, P02_crew_lead, and P03_crew_helper exhibit natural articulated limb/torso biomechanics—alternating leg strides without foot skating during P01's patrol and P02/P03's carry, fluid shoulder/elbow waving of warning_paddle by P01, and coordinated torso load-lean plus knee/hip crouch flexion by P02 and P03 when lifting, carrying, and setting down equipment_crate?",
+              "pass_criteria": "Continuous distance-matched wheel rotation across all moving vehicles; smooth non-jerky braking and acceleration profiles with realistic suspension pitch settlement; natural driven S-curve lane change led by front-wheel steering and body yaw alignment; and lifelike articulated block-figure gait, paddle-waving, and knee-flexed two-person crate lifting/carrying/lowering across P01-P03 with zero sliding stiff-legged mannequins.",
+              "deduction_focus": "Audit D6 motion dynamics and biomechanical naturalness ONLY: deduct for frozen or backward-spinning vehicle wheels; lateral crab-sliding during V02's lane change or V01's intra-lane shift without corresponding steering/yaw arc; abrupt linear piecewise velocity kinks or exaggerated cartoon chassis pitching; robotic stiff-legged worker translation, foot skating on the turnout apron, or rigid unbent-knee bending during crate set-down.",
+              "anchors": {
+                "4": "Studio-grade vehicle & crew kinematics (1.00): Pure proportional wheel rolling, smooth differentiable braking/acceleration ramps with restrained pitch transfer, driven front-steered S-curve yaw alignment, and natural weight-bearing gait, paddle-waving, and knee-flexed two-person crate carry across P01-P03.",
+                "3": "Good kinematics with 1-2 minor interpolation stiffnesses (0.75): Wheel rolling, driven steering yaw, smooth speed transitions, and articulated worker steps/crouches all read naturally, with slight uniform keyframe pacing on one worker arm or transition.",
+                "2": "Noticeably mechanical or simplified motion (0.50): Visible piecewise-linear speed changes, minimal body yaw/front-wheel steer during lane change, or stiff mannequin-like worker walking/lifting with limited hip/knee weight transfer.",
+                "1": "Severe motion artifacts (0.25): Frozen non-rotating wheels, pure sideways crab-sliding across lanes, or gliding T-pose/stiff-legged workers.",
+                "0": "Broken or static animation (0.00): Vehicles or workers fail to animate coherently."
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_18_entities_decoupled": {
+      "title": "全部 18 个核心场景实体（V01–V04 四辆车、独立尾部刹车灯、P01–P03 三名路侧养护工人、显式抓握手块、4只锥桶阵/八角警示牌/设备箱及四项公路走廊地标）完整存在且独立解耦"
+    },
+    "CP_D1_coarse_solid_color_granularity_and_workzone_geometry_vlm": {
+      "title": "四辆车、三名关节粗体块养护工人、跨尺度作业区道具及 360° 山地林带公路走廊严格保持与预构建双车/山林一致的粗体块无贴图物体级语义纯色白模粒度（0–4 五档锚定）",
+      "criteria": "4分要求全场景 100% 采用与预构建主车及山林走廊一致的无照片贴图哑光物体级语义纯色，四车均具备清晰粗体块轮廓与四只独立车轮（含 V04 开启水平尾板与 V02 尾部刹车灯），P01–P03 采用分体躯干与两段棱柱四肢粗体块结构，锥桶/八角警示牌/设备箱比例准确且公路山林无任何背景虚空。"
+    },
+    "CP_D2_highway_and_parked_workzone_world_lock_code": {
+      "title": "静态公路走廊与停靠作业区世界坐标锁定探针：主路面、中央虚线、紧急停车港湾、山地林带、停靠皮卡 V04 与 4 只安全锥桶在 480 帧内零世界漂移（杜绝传送带滚动路面与撞飞锥桶）"
+    },
+    "CP_D2_frame1_baseline_continuity_vlm": {
+      "title": "Frames 1–144 基线无缝延续性审计（对比 inputs/baseline.mp4 完整保护原公路走廊、护栏林木及东道 V01/V02 外观与首帧状态）及西道南向货车 V03 迎面驶来（0–4 五档锚定）",
+      "criteria": "4分要求在 Frames 1–144 100% 保留 inputs/baseline.mp4 的双车道公路走廊、中央虚线、两侧钢护栏、阶梯山坡林带以及第 1 帧东道 V01/V02 的外观配色与起始对齐，且 V03 在西侧对向车道平稳南向逼近。"
+    },
+    "CP_D2_turnout_workzone_and_compass_staging_vlm": {
+      "title": "东侧紧急港湾养护作业区与四向罗盘空间布设审计：V04（开启尾板）、4 只锥桶缓冲阵、持牌警示员 P01 与抬箱工人 P02/P03 规范布设于 east_emergency_turnout_apron 且不侵占东行车道（0–4 五档锚定）",
+      "criteria": "4分要求 V04（带水平开启尾板）、沿港湾边缘纵向排列的 4 只橙色安全锥桶、锥桶安全侧持八角警示牌的 P01 以及操作设备箱的 P02/P03 完整布设于东侧紧急停车港湾地坪上且零侵占主路行车道，四车严格遵守南北东西固定车道方位。"
+    },
+    "CP_D3_v01_v02_full_timeline_roadbed_contact_code": {
+      "title": "主路双车全时间轴轮胎接地探针：Frames 1–480 全程 V01_gray_sedan 与 V02_purple_coupe 紧贴 highway_roadbed 铺装路面（p90 表面间隙 <= 15 mm，零悬空零驶出路面）"
+    },
+    "CP_D3_v02_braking_pitch_tire_contact_code": {
+      "title": "阶段一主动制动前倾俯仰期间轮胎接地探针：v02_active_braking_and_speed_match 期间 V02_purple_coupe 保持严密贴地（最大表面间隙 <= 15 mm，杜绝俯仰翘轮悬空）"
+    },
+    "CP_D3_v03_oncoming_and_turnout_assets_grounding_code": {
+      "title": "对向货车交汇段轮胎接地探针：v03_oncoming_van_west_lane_pass 期间 V03_oncoming_van 四轮稳固贴合 highway_roadbed（p90 表面间隙 <= 15 mm）"
+    },
+    "CP_D3_v04_pickup_and_cones_turnout_seating_code": {
+      "title": "路侧港湾静置车辆与锥桶落座探针：V04_service_pickup 四轮与 safety_cone_taper 全部锥桶底座严密贴合 east_emergency_turnout_apron（p90 间隙 <= 15 mm）"
+    },
+    "CP_D3_p01_flagger_warning_paddle_grasp_code": {
+      "title": "路侧警示牌持续闭合持握探针：全片 480 帧 p01_paddle_hand 与 warning_paddle 握柄保持稳固持握接触（p75 间隙 <= 25 mm，零脱手悬浮）"
+    },
+    "CP_D3_p02_p03_dual_hands_crate_carry_grasp_code": {
+      "title": "双人同步抬运设备箱闭合抓握探针：crew_dual_lift_and_crate_carry 期间 p02_hands 与 p03_hands 同时与 equipment_crate 保持闭合接触（<= 32 mm 持续 >= 48 帧）"
+    },
+    "CP_D3_equipment_crate_apron_setdown_contact_code": {
+      "title": "设备箱卸货落地持久贴合探针：equipment_crate_apron_setdown 期间 equipment_crate 稳固落座贴合于 east_emergency_turnout_apron 地面（<= 18 mm 持续 >= 60 帧）"
+    },
+    "CP_D3_overtake_swept_clearance_bvh_code": {
+      "title": "变道拉出与并排超车逐帧（stride=1）非接触扫掠净空探针：v02_progressive_pullout_and_side_by_side_overtake 全程 V01<->V02 及两车与安全锥桶之间零体积穿模"
+    },
+    "CP_D3_multi_vehicle_and_crew_non_penetration_bvh_code": {
+      "title": "全片 480 帧（stride=2）八组严格非接触动态配对零穿模检测（主路双车与对向货车 V03、安全锥桶，以及抬箱双工人之间与养护皮卡 V04；2.5 mm 法向内缩 BVH）"
+    },
+    "CP_D3_support_deck_anti_sinking_bvh_code": {
+      "title": "承重铺装面与尾板防下陷 BVH 检测（8.0 mm 法向内缩容差）：V01/V02/V03 与细分主路面、设备箱与皮卡尾板及细分港湾地坪零深陷穿模"
+    },
+    "CP_D4_seven_dynamic_entities_3d_trajectories_code": {
+      "title": "七大动态主体真实三维位移轨迹探针：V01（>=180m）、超车 V02（>=225m）、南向对向货车 V03（>=95m）、连续巡视 P01（>=3.2m）、抬箱 P02 与 P03（>=2.2m）及卸货设备箱（>=2.2m）"
+    },
+    "CP_D4_braking_yield_oncoming_clearance_and_overtake_causality_vlm": {
+      "title": "四阶段多车交通博弈物理因果链：逼近后主动制动俯仰并点亮鲜红刹车灯 → 配速完成熄灭刹车灯并维持 ~5.5–6.5m 净距静待西道 V03 南向清空 → 渐进变道拉出与港湾旁 ~15.5 m/s 并排超车（V01 东道内微左 ~0.35m 避让不越线） → 西道持续拉大领先（0–4 五档锚定）",
+      "criteria": "4分要求刹车灯严格仅在主动减速段高亮并在配速完成后熄灭、V03 车尾清空前严守东道稳定跟车净距不抢行、变道先横向清空再纵向重叠、V01 驶经锥桶旁平顺微左 ~0.35m 且不压中央虚线，以及收尾段紫车稳居西道不断拉大车距。"
+    },
+    "CP_D4_turnout_flagger_warning_and_dual_crate_unload_causality_vlm": {
+      "title": "路侧紧急港湾养护班组多主体交互因果链：P01 沿锥桶内侧连续巡视步行并挥动八角警示牌 + P02 与 P03 从 V04 开启尾板合力抬起设备箱、协同水平搬运 >=2.2m 并屈膝平稳落座于港湾地面（0–4 五档锚定）",
+      "criteria": "4分要求 P01 在锥桶安全侧连续迈步巡视并面向来车主动高举挥动警示牌，P02 与 P03 双人双手同步握持设备箱两端无穿模抬离开启尾板、水平搬运 >=2.2m 零跌落零单手悬浮，并协同屈膝放平在港湾地坪上持久静置。"
+    },
+    "CP_D5_shot1_low_pursuit_travel_and_framing_code": {
+      "title": "分镜 1（Frames 1–120）低机位后侧追车探针：相机累计三维跟进位移 >= 45.0 m，且全程将 V02 与 V01 框入 [0.02, 0.98] NDC 安全视锥"
+    },
+    "CP_D5_shot2_elevated_flank_travel_and_framing_code": {
+      "title": "分镜 2（Frames 121–228）中高位斜前侧伴随跟拍探针：相机累计三维位移 >= 40.0 m，且全程将 V02 与 V01 框入安全视锥"
+    },
+    "CP_D5_shot3_turnout_dolly_travel_and_framing_code": {
+      "title": "分镜 3（Frames 229–360）路侧港湾作业区视差移动探针：相机沿港湾外侧平滑移动 >= 8.0 m，且全程将并排交汇的 V02 与 V01 框入安全视锥"
+    },
+    "CP_D5_shot4_ascending_crane_travel_and_framing_code": {
+      "title": "分镜 4（Frames 361–480）高位拉升山坡摇臂跟拍探针：相机累计三维位移 >= 18.0 m，且全程将西道领先的 V02 与东道 V01 框入安全视锥"
+    },
+    "CP_D5_four_shot_cinematography_parallax_and_axis_vlm": {
+      "title": "四分镜多景别运镜调度（低机位追车 → @121 斜前侧对向交汇与拉出跟拍 → @229 港湾抢修班组前景视差移动镜头 → @361 爬升 >=2.5m 高位摇臂俯拍）及东侧/东南侧 180° 半球轴线一致性（0–4 五档锚定）",
+      "criteria": "4分要求在第 121、229、361 帧准时无缝切镜、四镜均为平滑动态相机、分镜2清晰呈现 V03 交汇与 V02 拉出、分镜3在前景/中景无遮挡同框呈现步行挥牌 P01 与抬箱 P02/P03 及主路并排超车视差、分镜4明显爬升俯拍双车道拉大车距，且全程严守东侧 180° 半球零越轴零树木护栏穿镜。"
+    },
+    "CP_D6_crate_carry_crew_planted_foot_skating_code": {
+      "title": "双人抬箱搬运窗口步态防滑步探针：crew_dual_lift_and_crate_carry 动态行走期间 P02 与 P03 在港湾地坪上的支撑脚水平滑移速度（p75 <= 0.075 m/s）"
+    },
+    "CP_D6_flagger_shot3_planted_foot_skating_code": {
+      "title": "分镜 3 警示员连续巡视步行防滑步探针：Frames 229–360 持续迈步巡视期间 P01_flagger 在港湾地坪上的支撑脚水平滑移速度（p75 <= 0.075 m/s）"
+    },
+    "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm": {
+      "title": "车辆滚动/转向/悬架动力学（车轮纯滚动、前轮转向引领 S 形偏航变道与回正、连续可微平滑加减速俯仰）与三名养护工人自然关节生物力学（0–4 五档锚定）",
+      "criteria": "4分要求全部运动车轮按行驶距离纯滚动无锁死无倒转、加减速曲线平滑且俯仰克制、变道具备真实前轮转向与车身偏航弧线（零无偏航螃蟹横移），且 P01–P03 迈步交替、挥牌及负重折髋屈膝抬放设备箱自然鲜活零滑步。"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

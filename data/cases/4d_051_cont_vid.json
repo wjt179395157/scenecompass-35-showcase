@@ -1,0 +1,1262 @@
+{
+  "task_id": "4d_051_cont_vid",
+  "title_en": "Four-Shot Indoor Volleyball Rally Continuation: Diving Instep Foot-Pancake Save, Two-Forearm Bump-Set, Jump-Spike Into Two-Blocker Deflection, Far-Court Libero Dive, Call-Off Dink Drop-Shot & Sideline Coach Ball-Cart Interaction",
+  "title_zh": "室内排球馆九人多回合全景续写：鱼跃脚背贴地垫救与撑地起身、双前臂高垫二传、三步助跑重扣擦双人拦网手高弹、远端自由人鱼跃救球、呼喊避让上手传配假扣真吊得分与场边教练球车抄球互动（四分镜 · 16秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "视频物理因果续写",
+  "subtype_en": "Causal Video Continuation",
+  "granularity_label_zh": "关节体块白模 · 分件纯色",
+  "granularity_label_en": "Articulated Block-Figure · Multi-Part Flat Solid Color",
+  "specs": {
+    "resolution": "960 × 540",
+    "fps": "24 fps",
+    "frames": 384,
+    "duration": "16.0 s",
+    "engine": "4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "像素级还原开场第 16 帧近西后场透视、蓝黑两队站位腾空姿态、高台白衣裁判与坠球速度矢量，并严格锁定东侧界外教练、备用球车与长凳首帧位于分镜 1 视锥之外",
+    "全回合严格遵循地球重力（g = 9.81 m/s²）与 1–280 帧活球零触地硬约束：精准校验 P01 球鞋平贴地板并以朝上脚背零间隙弹救低球、双掌撑地起身恢复站立",
+    "九人加高台裁判加带轮球车多区并发因果联动：前景 P08 横移清出救球视线、P03 三步助跑重扣擦 P04/P05 双人拦网手高弹、P06 远端鱼跃救球、P01 呼喊要球令 P02 侧撤避让零碰撞、假扣真吊界内得分滚入场边 P07 俯身抄球与中场双手击掌",
+    "四阶段四分镜多尺度摄影机调度（接缝稳拍跟拉 >=0.9m -> 东南边线低机位进攻滑轨 >=2.2m -> 跨网斜向高机位摇臂 >=2.0m -> 全场大远景摇臂拉升 >=1.8m）且全程严守南侧半球西左东右 180° 轴线"
+  ],
+  "highlights_en": [
+    "Pixel-accurate Frame-16 seam handoff across court lines, West red/grey wall pads, perched referee, airborne/loaded Navy-Blue vs Black players, and descending ball velocity, while enforcing off-frustum staging at Frame 1 for East sideline coach P07, wheeled spare-ball cart, and bench",
+    "Strict Earth-gravity (g = 9.81 m/s^2) rally ballistics and deterministic zero-ball-floor-touch verification across Frames 1-280, proving P01's white shoe slides flat on the floor to rebound the ball cleanly off the upward-facing instep before a palm-braced push-up recovery",
+    "9-actor + referee + wheeled ball-cart concurrent living court: P08 sightline-clearing side-step, P03 3-step jump-spike grazing P04/P05's synchronized double block, P06 far-court diving dig, P01/P02 call-off peel-away avoidance (>=0.38m clearance), deceptive dink win rolling to P07's scoop, and mid-court two-hand high-five",
+    "4-phase, 4-shot camera choreography (>=0.9m seam follow -> >=2.2m low sideline attack dolly -> >=2.0m elevated cross-net crane -> >=1.8m wide full-court crane pullback) preserving the Court-Near 180-deg hemisphere"
+  ],
+  "media": [
+    {
+      "label_zh": "inputs/opening.mp4",
+      "label_en": "inputs/opening.mp4",
+      "path": "media/4d_051_cont_vid/opening.mp4",
+      "kind": "video",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png",
+      "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png",
+      "path": "media/4d_051_cont_vid/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Task: Four-Shot Indoor Volleyball Rally Continuation — Diving Instep Foot-Pancake Save, Two-Forearm Bump-Set, Jump-Spike Into Two-Blocker Deflection, Far-Court Libero Dive, Call-Off Dink Drop-Shot & Sideline Coach Ball-Cart Interaction\n\nContinue the indoor volleyball rally seamlessly from the terminal state of `inputs/opening.mp4` (`960 × 540`, `24 fps`, `16 frames`, `0.667 s`), where Frame `1` of your output is the very next `24 fps` sample (`+1/24 s`) after source Frame `16` (**continuation only**—do not prepend, duplicate, or replay any source frames). Reconstruct and animate the living multi-player indoor gymnasium scene in **Blender 4.5 LTS** following the **articulated block-figure proxy granularity and untextured multi-part flat solid-color style** shown in `inputs/granularity_reference.png`, and render a **16.0-second** (`384 frames` at `24 fps`, `960 × 540`, H.264 `.mp4`, no audio) **4-phase, 4-shot multi-camera sequence**.\n\n---\n\n## 1. Fixed World-Space Court Compass, Seam Fidelity & Living Gymnasium Cast\n\n### 1.1 Fixed 4-Way World-Space Court Compass (Anchored to `inputs/opening.mp4` Frame `16`)\n- **`Court-Far` (`North`, Opponent Half Across the Net)**: Away from the opening camera across `tensioned_court_net` into the Black-shirted team's court half (`p04_blocker_a`, `p05_blocker_b`, `p06_opponent_libero`), enclosed in the distance by the far gymnasium end-wall carrying the wall-mounted `HOME / VISITOR` scoreboard box, horizontal red heartbeat wall stripe, and shuttered window bays.\n- **`Court-Near` (`South`, Foreground Navy-Blue Team Half)**: Toward the opening camera on the Navy-Blue team's court half (`p01_backrow_defender`, `p02_setter`, `p03_spiker`, `p08_near_back_cover`, `p09_near_front_jumper`).\n- **`Court-West` (`Left`, Padded Wall & Referee-Stand Sideline)**: Screen-left in `inputs/opening.mp4`, bounded by the indoor gymnasium wall lined with alternating red-and-grey vertical protective wall pads, the red padded left net post, and the elevated red tubular `referee_stand_assembly` where the white-shirted referee stands outside the West sideline.\n- **`Court-East` (`Right`, Open Bench & Ball-Cart Sideline)**: Screen-right in `inputs/opening.mp4` extending past the right net post onto the out-of-bounds East sideline bench apron (strictly outside Shot 1's Frame-1 camera frustum), where `p07_sideline_coach` wheels `spare_ball_cart` alongside `sideline_bench`.\n- **`+Z` (`Up`)**: Vertically upward perpendicular to `court_floor_slab` (`top net tape ~2.43 m`, overhead roof trusses/light bays `~8.0–9.0 m`).\n- **Strict `180°` Sideline Camera Hemisphere Rule**: Keep all 4 shots strictly on the **`Court-Near` (`South-West`, `South`, and `South-East`) `180°` camera hemisphere** looking generally `Court-Far`ward (`North` / `North-East` / `North-West` across `tensioned_court_net`), never crossing north of the net plane, so **`Court-West` (red/grey padded wall, `referee_stand_assembly`, Near-West backcourt) stays consistently on screen-left** and **`Court-East` (right net pin, `p03_spiker`'s right-side attack lane, `p07_sideline_coach`, `spare_ball_cart`, `sideline_bench`) stays consistently on screen-right** across every cut.\n\n### 1.2 White-Model Granularity (`inputs/granularity_reference.png`) & Frame-1 Seam Boundary Split\nModel all active court players, the sideline coach (`P01`–`P09`), and the elevated referee as **articulated block-figure proxies** matching `inputs/granularity_reference.png`: rounded block heads with front directional visor bands indicating gaze direction, multi-part upper/lower torsos with flat garment accent panels, segmented upper/lower arms and legs with true shoulder/elbow/wrist/hip/knee/ankle pivots, distinct block hands and shoes, and untextured matte multi-part flat solid colors per garment/equipment part (never project video frames as UV textures). Model `court_floor_slab` as a **subdivided finite-thickness 3D hardwood slab (`~0.15–0.25 m` thick, `>= 16 × 16` grid subdivisions / `>= 300` triangles—never a zero-thickness 2D plane or single giant quad) with a strictly flat horizontal top surface at court level (`max(v.z) == floor_z`) and zero raised walls, wall pads, baseboards, court-line extrusions, net posts, or referee stand geometry merged into `court_floor_slab`**, keeping court boundary and `3 m` attack lines strictly coplanar/flush and placing enclosing flat-colored gymnasium walls, wall pads, and roof trusses as separate environment objects so no shot ever looks into an empty void.\n\nStrictly separate **Frame-1 Seam-Visible Entities** from **Off-Camera East-Sideline Entities Outside Shot 1's Frame-1 Frustum**:\n\n1. **`[Frame-1 Seam-Visible Entities]` (Must match `inputs/opening.mp4` Frame `16` 1-to-1 on `output.mp4` Frame `1`)**:\n   - **Descending Volleyball (`game_ball`)**: Single continuous `~21 cm` pale volleyball with flat multi-panel color divisions so spin is legible, positioned on Frame `1` high above center-right of `tensioned_court_net` (`~1.9–2.3 m` above the `2.43 m` top tape, screen `~69%` from left, `~22%` from top) carrying forward its `opening.mp4` Frames `14 -> 15 -> 16` downward freefall (`~5.3–5.8 m/s` downward and slightly near-leftward) directly toward `p04_blocker_a`'s raised hand above the net tape.\n   - **Court Structures**: `court_floor_slab`, `tensioned_court_net` (white top tape, mesh net band, antennas, red padded posts), West red/grey padded gym wall with upper red heartbeat stripe and mezzanine band, North scoreboard/window end-wall, and **`referee_stand_assembly`** (red tubular stand beside the West post supporting the white-shirted, grey-shorted referee outside player routes).\n   - **Seam-Visible Near Navy-Blue Team (`5` Articulated Players on `Court-Near`)**:\n     * **`p01_backrow_defender`** (`p01_save_foot`, `p01_hands`): Far-left Near-West backcourt (`screen ~16%` from left), navy long sleeves, black shorts, pale grey knee pads, and white shoes, loaded in a defensive crouch facing North-East.\n     * **`p02_setter`** (`p02_hands`): Near-West-Center mid-backcourt (`screen ~34%` from left), navy short-sleeve jersey, dark long trousers with white knee trim, and dark shoes, crouched facing the net.\n     * **`p08_near_back_cover`**: Prominent foreground Near-Center defender (`screen ~43%` from left, wide stance facing North toward the net), navy short-sleeve jersey with pale back stripe/panel, dark long trousers, and white shoes.\n     * **`p09_near_front_jumper`**: Near-Left-Center front-row jumper (`screen ~58%` from left, just south of `tensioned_court_net`), navy short-sleeve jersey, black shorts, and white shoes, rising into an upward net-challenge jump on Frame `1`.\n     * **`p03_spiker`** (`p03_spike_hand`): Near-East `3 m` attack-line hitter (`screen ~73%` from left), navy jersey with dark sleeves, black shorts, tall white socks, and white shoes, holding a wide defensive ready crouch.\n   - **Seam-Visible Far Black Team (`3` Articulated Opponents on `Court-Far`)**:\n     * **`p04_blocker_a`** (`p04_block_hands`): Far-Center middle blocker (`screen ~67%` from left across the net), black shirt, medium-grey shorts, and dark shoes—**already airborne near jump peak on Frame `1` with his right arm extended high above the white net tape** reaching directly toward the descending `game_ball`.\n     * **`p05_blocker_b`**: Far-East pin blocker (`screen ~82%` from left across the net), black shirt, black shorts, and white socks/shoes facing the net opposite `p03_spiker`.\n     * **`p06_opponent_libero`** (`p06_dig_arms`): Far-Back-East defensive specialist (`screen ~88%` from left across the net), black jersey with contrasting libero chest/waist trim, black shorts, black knee pads, and white shoes. *(Secondary non-manifest 6v6 teammates/opponents and edge-cropped bystanders visible in `inputs/opening.mp4` beyond the 8 active court players `P01`–`P06`, `P08`–`P09` and the elevated referee are exempt and may be omitted so active rally lanes and sightlines remain unobstructed.)*\n\n2. **`[Off-Camera East-Sideline Entities Strictly Outside Shot 1's Frame-1 Frustum]` (`0%` in-frustum vertices on Frame `1`)**:\n   - **`p07_sideline_coach` & `p07_coach_hands`**: Articulated block-figure coach in distinct flat-colored coaching polo/tracksuit attire standing on `court_floor_slab` out-of-bounds along the `Court-South-East` / `Court-East` bench apron, completely outside the right/bottom-right frustum planes of Shot 1 on Frame `1`.\n   - **`spare_ball_cart`**: Wheeled tubular-frame volleyball cart with four floor-contacting caster wheels and an open upper basket holding spare multi-panel volleyballs, gripped by `p07_coach_hands` along the outer `Court-East` sideline apron (`0%` in-frustum vertices on Frame `1`).\n   - **`sideline_bench`**: Flat-colored team bench positioned parallel to the East sideline behind the coach's cart lane (`0%` in-frustum vertices on Frame `1`).\n\n---\n\n## 2. Four-Phase Newtonian Rally & Four-Shot Camera Choreography (`384 Frames` / `16.0 s` @ `24 fps`)\n\nAll airborne ball flights and player jumps must obey **Earth gravity (`g = 9.81 m/s²`)** with zero mid-air steering, zero air-gap phantom rebounds, and **strictly zero contact between `game_ball` and `court_floor_slab` throughout Phases 1–3 (`Frames 1 – 280`)** prior to the Phase 4 point-winning drop-shot landing.\n\n### Phase 1 · Shot 1 (`Frames 1 – 108`, `0.00 s – 4.50 s`) — Seam-Locked Opening Handoff, Net-Tape Lob Redirect, `P01` Diving Instep Foot-Pancake Save & `P02` Two-Forearm Bump-Set\n- **Camera (`shot_1_seam_follow_track`, `Frames 1 – 108`)**: Starts on Frame `1` locked to the exact Near-West backcourt camera pose and projection of `inputs/opening.mp4` Frame `16`, holds rock-steady through `Frame 16` (`0.67 s`) for seamless visual continuity, and then executes a smooth, damped follow-and-widen tracking move (`3D camera travel >= 0.90 m` across `Frames 17 – 108`), keeping `game_ball`, `p01_backrow_defender`, and `p02_setter` cleanly framed inside safe margins throughout.\n- **Causal Action Chain**:\n  1. **Seam Net-Tape Redirect & Foreground Sightline Clearance (`Frames 1 – 16`, `event: seam_net_tape_redirect`)**: Continuing smoothly from Frame `16` of `inputs/opening.mp4`, `game_ball` drops onto airborne `p04_blocker_a`'s outstretched right hand (`p04_block_hands`) above the white net tape around `Frames 5 – 8` (`0–15 mm` zero-gap contact) and is tipped in a high diagonal rainbow lob (`apex ~5.8–6.4 m`) across `tensioned_court_net` deep toward the open Near-West backcourt corner. Near jumper `p09_near_front_jumper` challenges above the near side of the net without touching `game_ball` or `tensioned_court_net`, lands with knee flexion on `court_floor_slab`, and drops back (`>= 1.2 m` total transition) to cover tips; meanwhile foreground defender `p08_near_back_cover` shifts weight and steps `>= 1.1 m` South-Eastward on grounded footsteps (`Frames 4 – 42`) to open an unobstructed camera sightline onto `P01`'s diving save lane.\n  2. **`P01` Diving Instep Foot-Pancake Save & Push-Up Recovery (`Frames 20 – 104`, `event: p01_diving_instep_pancake_save`)**: Reading the deep cross-net lob, `p01_backrow_defender` drives explosively off his loaded back leg (`~2.0–2.4 m` lunge-dive across the Near-West backcourt), drops onto a low chest/thigh slide across `court_floor_slab`, and shoots his extended lead white shoe (`p01_save_foot`, sole sliding flat on `court_floor_slab` for `>= 12 frames`, instep facing upward) right underneath the descending `game_ball` around `Frames 48 – 56`. `game_ball` impacts the **upward-facing instep of `p01_save_foot` with `0–15 mm` zero-gap contact BEFORE any upward ball velocity reversal**—maintaining `>= 50 mm` clearance between `game_ball` and `court_floor_slab` (**strictly zero floor touch by the ball!**)—and rebounds upward in a high `~2.0 s` parabolic pop-up (`apex ~5.4–5.9 m`) toward Near mid-court. Absorbing his horizontal momentum via friction deceleration along `court_floor_slab`, `p01_backrow_defender` plants both palms (`p01_hands`) on the floor (`>= 12 frames` brace), pushes his torso up onto one knee, and rises all the way back onto both feet by `~Frame 104`.\n  3. **`P02` Mid-Court Sprint & High Two-Forearm Bump-Set (`Frames 52 – 108`, `event: p02_forearm_bump_set`)**: Across `Frames 54 – 96`, `p02_setter` executes an active grounded run (`~2.6–3.2 m` at `~1.6–1.9 m/s` with slip-free alternating stance-foot plants on `court_floor_slab`) underneath the popped-up ball, plants both feet cleanly facing the Near-East pin, locks a unified two-forearm/hand platform (`p02_hands`), and around `Frames 98 – 104` cushions a high **two-forearm bump-set** (`0–15 mm` contact) arcing upward (`apex ~6.0–6.6 m`) toward the front-right (`Court-East`) attack line as Shot 1 cuts cleanly on the rising set.\n\n### Phase 2 · Shot 2 (`Frames 109 – 204`, `4.50 s – 8.50 s`) — Low Sideline Net-Attack Tracking Dolly: Full-Net & Coach Ball-Cart Reveal, `P03` 3-Step Jump-Spike & Two-Blocker Sky-Ball Deflection\n- **Camera (`shot_2_low_sideline_attack_dolly`, `Frames 109 – 204`)**: Hard cut at `Frame 109` to a low-angle (`height ~1.15–1.45 m`) tracking dolly along the `Court-South-East` exterior apron (`3D dolly travel >= 2.20 m`, keeping `Court-West` screen-left and `Court-East` screen-right). Reveal the full span of `tensioned_court_net`, front-right attacker `p03_spiker`, opposing blockers `p04_blocker_a` and `p05_blocker_b`, opposing back-row defender `p06_opponent_libero`, and out-of-bounds East sideline coach `p07_sideline_coach` wheeling `spare_ball_cart` past `sideline_bench`; keep `game_ball`, `p03_spiker`, `p04_blocker_a`, `p05_blocker_b`, `p07_sideline_coach`, and `spare_ball_cart` framed inside safe `16:9` margins throughout `Frames 109 – 204` (tilting smoothly upward to track the post-block sky-ball).\n- **Causal Action Chain**:\n  1. **Active Sideline Coach Ball-Cart Positioning (`Frames 109 – 195`)**: Along the outer `Court-East` bench apron well clear of in-bounds play, **`p07_sideline_coach`** maintains a closed two-hand push grasp (`p07_coach_hands <-> spare_ball_cart`, `<= 28 mm` gap) and walks steadily northward (`active grounded alternating-foot walk across Frames 112 – 176` at `~0.55–0.75 m/s`, wheeling `spare_ball_cart` `>= 1.10 m` with all cart wheels rolling flush on `court_floor_slab`), parking `spare_ball_cart` stationary near the East net-post sideline zone around `Frame 185` where the cart remains locked in place through `Frame 384`.\n  2. **`P03` 3-Step Approach & Parabolic Jump-Spike (`Frames 114 – 162`, `event: p03_jump_spike_strike`)**: Tracking `P02`'s descending outside bump-set, **`p03_spiker`** executes a rhythmic **3-step spike approach** (`~2.6 m` across the Near-East attack zone), plants both feet with deep knee bend and backward dual-arm swing, explodes vertically into a true `g = 9.81 m/s²` jump (`~16 frames / 0.67 s` airborne, reaching `~0.55 m` vertical rise so `p03_spike_hand` reaches `~2.95–3.05 m` well above the `2.43 m` top tape), whips torso and shoulder through an overhead hand-strike (`p03_spike_hand <-> game_ball` around `Frames 146 – 153`, `0–15 mm` gap) driving `game_ball` sharply across `tensioned_court_net`, and absorbs a cushioned two-foot landing on the Near court without touching or crossing under the net.\n  3. **Synchronized Two-Blocker Leap & High Hand Deflection (`Frames 120 – 204`, `event: two_blocker_hand_deflection`)**: Across the net, middle blocker **`p04_blocker_a`** shuffles Eastward (`>= 1.6 m` lateral close) to join pin blocker **`p05_blocker_b`** shoulder-to-shoulder (`zero body interpenetration`); both leap together in a synchronized **two-man block wall** above `tensioned_court_net`. Around `3 frames` after `P03`'s strike (`~Frames 149 – 156`), the spiked `game_ball` **grazes and deflects sharply upward-and-deep off the top of `p04_blocker_a`'s raised block hands (`p04_block_hands`, `0–18 mm` gap)** into a high `~2.2 s` sky-ball parabola (`apex ~6.8–7.4 m`) arcing deep toward the Far backcourt while `p06_opponent_libero` turns and sprints backward in pursuit.\n\n### Phase 3 · Shot 3 (`Frames 205 – 300`, `8.50 s – 12.50 s`) — Elevated Cross-Net Diagonal Crane: `P06` Far-Court Diving Dig, `P01`/`P02` Call-Off Avoidance, Standing Overhead Set & `P03` Deceptive Dink Drop-Shot\n- **Camera (`shot_3_elevated_cross_net_crane`, `Frames 205 – 300`)**: Hard cut at `Frame 205` to an elevated diagonal crane (`height ~3.2–4.2 m`) on the `Court-South` / `Court-South-West` hemisphere sweeping `>= 2.00 m` across `Frames 205 – 300` (`Court-West` screen-left, `Court-East` screen-right), looking across `tensioned_court_net` while keeping `game_ball`, `p06_opponent_libero`, `p01_backrow_defender`, `p02_setter`, and `p03_spiker` framed inside safe margins throughout.\n- **Causal Action Chain**:\n  1. **`P06` Far-Court Diving Dig (`Frames 205 – 236`, `event: p06_far_diving_dig`)**: Completing his full-speed retreat into the deep Far court, **`p06_opponent_libero`** launches into an outstretched horizontal **diving dig**, driving his forearm/hand platform (`p06_dig_arms`) underneath the falling sky-ball around `Frames 208 – 214` (`Z ~ 0.24–0.32 m`, `0–16 mm` contact gap, **strictly zero floor touch by `game_ball`**) and lifting a high `~1.9–2.0 s` cross-net survival free-ball (`apex ~5.7–6.1 m`) back across `tensioned_court_net` toward the Near-Center/Near-East zone before sliding to a cushioned floor stop and getting up.\n  2. **`P01`/`P02` Call-Off Collision Avoidance & Standing Overhead Set (`Frames 216 – 270`, `event: p01_calloff_overhead_set`)**: On the Near court, both **`p01_backrow_defender`** (now fully recovered on his feet and jogging forward from Near-West) and **`p02_setter`** initially converge toward the descending free-ball (`Frames 216 – 238`). Around `Frames 234 – 242`, `p01_backrow_defender` visibly raises an arm in a **\"Mine!\" call-off gesture**, and **`p02_setter` actively decelerates and peels off laterally (`maintaining >= 0.40 m body-to-body clearance throughout the event with zero collision`)**, yielding the lane cleanly so `p01_backrow_defender` plants beneath `game_ball` and delivers a crisp **standing two-hand overhead set** (`p01_hands <-> game_ball` around `Frames 255 – 262`, `0–16 mm` gap at `Z ~ 2.1–2.2 m`) arching (`apex ~4.9–5.3 m`) toward the front-right net tape.\n  3. **`P03` Deceptive Jump-Dink Drop-Shot (`Frames 274 – 300`, `event: p03_deceptive_dink_and_floor_win` start)**: **`p03_spiker`** takes a quick two-step takeoff jump (`~Frames 284 – 300`), cocks his spiking arm to draw `p04_blocker_a` and `p05_blocker_b` into a committed block jump, and at peak reach (`~Frames 291 – 295`) softly **tips a deceptive one-hand dink drop-shot** (`p03_spike_hand <-> game_ball`, `0–16 mm` gap) in a gentle rainbow arc (`apex ~2.95–3.10 m`) clearing the top tape and the outstretched block hands toward the unguarded shallow Far-East court.\n\n### Phase 4 · Shot 4 (`Frames 301 – 384`, `12.50 s – 16.00 s`) — Wide Full-Court Sideline Crane Pullback: Inside-Line Drop-Shot Win, Sideline Roll Into `P07` Coach Ball Scoop & Mid-Court Celebratory High-Five\n- **Camera (`shot_4_wide_full_court_crane_pullback`, `Frames 301 – 384`)**: Hard cut at `Frame 301` to a wide full-court crane pullback (`height rising ~2.8 m -> 4.0 m`, `3D crane travel >= 1.80 m`) on the `Court-South` / `Court-South-East` hemisphere (`Court-West` screen-left, `Court-East` screen-right), keeping `game_ball`, `p01_backrow_defender`, `p02_setter`, `p03_spiker`, `p06_opponent_libero`, `p07_sideline_coach`, and `spare_ball_cart` framed inside safe margins through `Frame 384`.\n- **Causal Action Chain**:\n  1. **Point-Winning Far-Court Floor Landing & Damped Sideline Roll (`Frames 301 – 360`, `event: p03_deceptive_dink_and_floor_win` completion)**: Despite `p06_opponent_libero` scrambling forward from the deep Far court, `P03`'s deceptive dink drop-shot **lands cleanly on `court_floor_slab` inside the open Far-East boundary line around `Frames 313 – 319` (`contact_frame`, `0–12 mm` floor impact—point won!)**, executes two damped gravity bounces (`~0.65 m` then `~0.30 m` apex), and decelerates into a smooth floor roll (`~2.2 m/s -> 0.7 m/s`) southward/eastward across the East sideline apron straight toward `p07_sideline_coach` stationed beside the parked `spare_ball_cart`.\n  2. **Sideline Coach Knee-Flexed Ball Scoop & Mid-Court Two-Hand High-Five (`Frames 322 – 384`, `event: coach_ball_scoop_and_midcourt_highfive`)**: Around `Frames 356 – 364`, **`p07_sideline_coach`** flexes hips and knees naturally to **scoop and secure the rolling `game_ball` cleanly in `p07_coach_hands`** (`sustained two-hand grasp <= 26 mm held for >= 18 frames through Frame 384` right beside `spare_ball_cart`). Simultaneously on the Near court, victorious teammates **`p01_backrow_defender`**, **`p02_setter`**, and **`p03_spiker`** jog together to Near mid-court where **`p01_backrow_defender` and `p03_spiker` leap/reach up into a celebratory two-hand high-five (`p01_hands <-> p03_spike_hand` palm-to-palm zero-gap contact around `Frames 358 – 366`)** while `p02_setter` claps beside them through `Frame 384`.\n\n---\n\n## 3. Hard Physical Constraints & Deliverables\n\n- **Zero-Gap Contact Causality & Zero Premature Floor Touch**: Every redirect, instep pancake save, forearm bump-set, jump-spike, double-block deflection, diving dig, standing overhead set, dink tip, point-winning floor bounce, coach scoop, cart push, and celebratory high-five must achieve true physical surface contact (`0 – 16 mm` gap) on rendered integer frames without mesh interpenetration (`0.0000` volumetric overlap across floor, net, cart, bench, ball, and player bodies). `game_ball` must maintain `>= 48 mm` clearance above `court_floor_slab` across all of `Frames 1 – 280`.\n- **Grounded Human Biomechanics**: Drive dives (`P01`, `P06`) with friction-decelerated floor slides and palm-braced recoveries; drive jumps (`P03`, `P04`, `P05`, `P09`) with knee-flexed two-foot takeoffs, `g = 9.81 m/s²` parabolic airtime, and cushioned landings; and ensure on-foot runs/walks (`p02_setter` across `Frames 56 – 94`, `p07_sideline_coach` across `Frames 114 – 172`) plant alternating stance feet cleanly on `court_floor_slab` without foot-skating.\n- **Deliverables**: Write `submission/scene.blend`, `submission/output.mp4` (`960 × 540`, `24 fps`, `384 frames`, `16.0 s`, H.264, no audio), and `submission/scene_manifest.json` matching `SCENE_MANIFEST.md` and `PROTOCOL.md`.\n",
+  "prompt_md_zh": "# 任务：室内排球馆多回合四分镜物理因果续写 —— 鱼跃脚背贴地垫救、双前臂高垫二传、三步助跑重扣擦双人拦网手高弹、远端自由人鱼跃救球、呼喊避让上手传配假扣真吊得分与场边教练球车互动\n\n在 `inputs/opening.mp4`（`960 × 540`、`24 fps`、`16 帧`、`0.667 s`）末帧状态基础上无缝续写室内排球多拍回合，使输出视频的第 `1` 帧严格对应原片第 `16` 帧往后推 `1/24 秒` 的下一采样帧（**仅输出续写片段**——严禁在片头拼接、复制或重播原片帧）。请在 **Blender 4.5 LTS** 中按照 `inputs/granularity_reference.png` 所示的**关节体块白模几何粒度与无贴图分件纯色风格**重建并驱动完整的室内排球馆多人动态场景，渲染导出一段 **16.0 秒**（`24 fps` 共 `384 帧`、`960 × 540`、无音频 H.264 `.mp4`）的**四阶段、四分镜多机位序列**。\n\n---\n\n## 1. 固定世界空间球场方位罗盘、首帧接缝对齐与鲜活球馆角色体系\n\n### 1.1 固定四向世界空间球场罗盘（锚定 `inputs/opening.mp4` 第 `16` 帧）\n- **`Court-Far`（北 / 球网对侧客队半场）**：背离开场相机越过 `tensioned_court_net` 指向黑衣对手半场（`p04_blocker_a`、`p05_blocker_b`、`p06_opponent_libero` 所在半场），远端由带壁挂式 `HOME / VISITOR` 记分牌、红色心电折线横带与百叶窗的球馆北端墙围合。\n- **`Court-Near`（南 / 前景藏青蓝队半场）**：朝向开场相机的藏青蓝队半场（`p01_backrow_defender`、`p02_setter`、`p03_spiker`、`p08_near_back_cover`、`p09_near_front_jumper` 所在半场）。\n- **`Court-West`（左 / 防撞软垫墙与裁判台边线侧）**：对应 `inputs/opening.mp4` 画面左侧，以红灰相间竖向防撞软垫侧墙、左侧红色包垫网柱以及白衣裁判执裁站立的红色管架高台 `referee_stand_assembly` 为界。\n- **`Court-East`（右 / 替补席与备用球推车边线侧）**：对应 `inputs/opening.mp4` 画面右侧并向右侧网柱外侧延伸至东侧界外替补席缓冲带（在第 `1` 帧严格位于分镜 1 相机视锥之外），场边教练 `p07_sideline_coach` 在此沿 `sideline_bench` 旁推行 `spare_ball_cart`。\n- **`+Z`（垂直向上）**：垂直于 `court_floor_slab` 向上（球网白顶带高约 `2.43 m`，球馆顶部钢屋架与灯带高约 `8.0–9.0 m`）。\n- **严格 `180°` 边线相机半球规则**：全部 4 个分镜必须严格保持在 **`Court-Near`（西南、正南、东南）`180°` 相机半球侧**朝 `Court-Far`（北 / 东北 / 西北跨网方向）拍摄，严禁越过球网平面到北侧反拍，确保全片每次切镜前后 **`Court-West`（红灰防撞垫墙、`referee_stand_assembly`、近端西侧后场）始终位于画面左侧**，而 **`Court-East`（右侧网柱、`p03_spiker` 二号位进攻区、`p07_sideline_coach`、`spare_ball_cart`、`sideline_bench`）始终位于画面右侧**，杜绝左右空间轴线翻转。\n\n### 1.2 白模几何粒度（`inputs/granularity_reference.png`）与首帧视锥内外严格划分\n场上全部球员、场边教练（`P01`–`P09`）及高台裁判均须建模为符合 `inputs/granularity_reference.png` 的**关节体块白模（Articulated Block-Figure Proxy）**：带正面朝向横条面罩的圆角体块头部、带分件色块装饰的上下两段式躯干、具备真实肩/肘/腕/髋/膝/踝旋转枢轴的分段四肢、独立手部与球鞋体块，并按服装/护具/器材分件赋予无贴图哑光纯色（严禁将原视频帧作为 UV 贴图投射）。`court_floor_slab` 必须建模为**网格细分（`>= 16 × 16` 细分、`>= 300` 个三角面）且具有 `0.15–0.25 m` 有限厚度的三维硬木地板体块（严禁使用零厚度二维平面或仅 4 个顶点的巨型单面片），其顶面必须严格保持水平齐平于球场标高（`max(v.z) == floor_z`），严禁将任何凸起墙体、防撞垫、踢脚线、凸起标线、网柱或裁判台几何体合并入 `court_floor_slab`**；球场边线与三米进攻线须与地板顶面严格共面齐平，四周围合的纯色体育馆墙体、防撞垫、记分牌与屋架须作为独立环境对象建模，确保任意分镜绝不拍到空洞虚空背景。\n\n严格区分**第 1 帧接缝可见实体**与**第 1 帧位于分镜 1 相机视锥外的东侧场边实体**：\n\n1. **`[第 1 帧接缝可见实体]`（`output.mp4` 第 `1` 帧须与 `inputs/opening.mp4` 第 `16` 帧 1:1 对齐）**：\n   - **高空下落排球（`game_ball`）**：全片唯一连续使用的直径约 `21 cm` 浅色分块排球（带简洁色块拼接以清晰呈现旋转），第 `1` 帧位于 `tensioned_court_net` 中右上方高空（高于 `2.43 m` 白顶带约 `1.9–2.3 m`，画面水平约左起 `69%`、垂直约顶起 `22%`），无缝延续原片第 `14 -> 15 -> 16` 帧的重力下落速度（以约 `5.3–5.8 m/s` 向下略偏近端左侧坠落），直指网口腾空的 `p04_blocker_a` 高举的右手。\n   - **球场建筑与设施**：`court_floor_slab`、`tensioned_court_net`（白色顶带、网带网格、标志杆与红色包垫网柱）、西侧红灰防撞垫墙及上方红色心电折线横带与二层暗窗带、北端记分牌/百叶窗墙面，以及西侧网柱外支撑白衣灰裤裁判的红色管架高台 **`referee_stand_assembly`**。\n   - **接缝可见近端藏青蓝队（`Court-Near` 共 `5` 名关节角色）**：\n     * **`p01_backrow_defender`**（含 `p01_save_foot`、`p01_hands`）：近端最左侧西区后排防守员（画面左起约 `16%`），藏青长袖、黑短裤、浅灰护膝、白色球鞋，屈膝蓄力面朝东北网口。\n     * **`p02_setter`**（含 `p02_hands`）：近端左中后场二传队友（画面左起约 `34%`），藏青短袖球衣、膝部带白条纹的深色长运动裤、深色球鞋，半蹲面朝球网。\n     * **`p08_near_back_cover`**：前景正中醒目后排保护球员（画面左起约 `43%`，宽步背对相机面朝球网），藏青短袖（背部带浅色横条色块）、深色长裤、白色球鞋。\n     * **`p09_near_front_jumper`**：近网左中前排起跳球员（画面左起约 `58%`），藏青短袖、黑短裤、白色球鞋，第 `1` 帧正处于网前向上起跳封堵姿态。\n     * **`p03_spiker`**（含 `p03_spike_hand`）：近端东侧三米线接应/主攻手（画面左起约 `73%`），深色内衬袖藏青球衣、黑短裤、高筒白袜与白色球鞋，呈低姿防守准备态。\n   - **接缝可见远端黑衣对手队（`Court-Far` 共 `3` 名关节角色）**：\n     * **`p04_blocker_a`**（含 `p04_block_hands`）：远端中路副攻（画面左起约 `67%` 球网对侧），黑上衣、中灰短裤、深色球鞋——**第 `1` 帧已腾空跃至最高点且右臂高举越过白顶带**迎向坠落的 `game_ball`。\n     * **`p05_blocker_b`**：远端东侧边翼拦网手（画面左起约 `82%` 球网对侧），黑上衣、黑短裤、白袜白鞋，与 `p03_spiker` 隔网相对。\n     * **`p06_opponent_libero`**（含 `p06_dig_arms`）：远端右后场防守自由人（画面左起约 `88%` 球网对侧），带对比色胸腰拼块的黑色自由人球衣、黑短裤、黑护膝与白色球鞋。*（`inputs/opening.mp4` 中除上述 8 名核心场上球员 `P01`–`P06`、`P08`–`P09` 与高台执裁裁判之外的其余非清单 6v6 队友/对手及边缘半裁切闲置人员均属豁免项，可予省略以保持核心回合路线与相机视线通畅无遮挡。）*\n\n2. **`[第 1 帧严格位于分镜 1 视锥外的东侧场边实体]`（第 `1` 帧视锥内顶点占比必须为 `0%`）**：\n   - **`p07_sideline_coach` 与 `p07_coach_hands`**：身着醒目纯色教练衫与长裤的场边教练，站立在 `Court-South-East` / `Court-East` 东侧界外替补席缓冲带地面上，第 `1` 帧完全位于分镜 1 右侧/右下裁剪面之外。\n   - **`spare_ball_cart`**：底部带四只触地万向轮、上部带开放式镂空球筐（筐内盛放多颗分块备用排球）的金属管架排球推车，由 `p07_coach_hands` 握持停放于东侧界外缓冲带（第 `1` 帧视锥内顶点占比 `0%`）。\n   - **`sideline_bench`**：平行于东侧边线布置在球车通道外侧的纯色替补席长凳（第 `1` 帧视锥内顶点占比 `0%`）。\n\n---\n\n## 2. 四阶段牛顿弹道回合与四分镜摄影机调度（`384 帧` / `16.0 s` @ `24 fps`）\n\n全片所有排球腾空飞行与球员起跳均须严格遵循**地球重力加速度（`g = 9.81 m/s²`）**，严禁空中无接触拐弯或隔空反弹；在阶段四吊球得分落地之前（**阶段一至阶段三 `Frames 1 – 280` 全程**），**`game_ball` 与 `court_floor_slab` 严禁发生任何触地碰撞**。\n\n### 阶段一 · 分镜 1（`Frames 1 – 108`，`0.00 s – 4.50 s`）—— 接缝稳拍承接、网带高吊变线、`P01` 鱼跃脚背贴地垫救与 `P02` 双前臂高垫二传\n- **相机调度（`shot_1_seam_follow_track`，`Frames 1 – 108`）**：第 `1` 帧严格锁定 `inputs/opening.mp4` 第 `16` 帧的近端西侧后场机位与透视投影，`Frames 1 – 16`（`0.67 s`）保持稳拍以确保无缝接缝连续，随后在 `Frames 17 – 108` 平滑阻尼跟拍微拉（`三维相机移动距离 >= 0.90 m`），全程将 `game_ball`、`p01_backrow_defender` 与 `p02_setter` 稳健框入安全边距内。\n- **物理因果动作链**：\n  1. **网口高吊变线与前景让位清出视线（`Frames 1 – 16`，`event: seam_net_tape_redirect`）**：承接原片末帧下落动量，`game_ball` 在 `Frames 5 – 8` 落至腾空的 `p04_blocker_a` 高举的右手（`p04_block_hands`，`0–15 mm` 零间隙接触），被以高弧度斜线彩虹吊球（顶点约 `5.8–6.4 m`）拨过 `tensioned_court_net` 飞向近端西侧后排空当。近网起跳的 `p09_near_front_jumper` 在网前封堵干扰但未触球亦未触网，屈膝缓冲落在 `court_floor_slab` 上并后撤（总位移 `>= 1.2 m`）转入防吊保护；与此同时，前景正中的 `p08_near_back_cover` 在 `Frames 4 – 42` 以接地交替步伐向东南侧横移让位 `>= 1.1 m`，彻底清出相机观察 `P01` 鱼跃脚背救球的无遮挡视线。\n  2. **`P01` 鱼跃脚背贴地垫救与双掌撑地起身（`Frames 20 – 104`，`event: p01_diving_instep_pancake_save`）**：预判到深区斜吊球后，`p01_backrow_defender` 后腿强力蹬地向近端西侧后场鱼跃扑出（约 `2.0–2.4 m` 低平飞扑），胸腹与大腿贴 `court_floor_slab` 滑行，同时将前伸白色球鞋（`p01_save_foot`，鞋底平贴地板滑行持续 `>= 12 帧`、脚背朝上）在 `Frames 48 – 56` 精准插入下落排球正下方。`game_ball` 在发生任何向上速度反转前**与朝上的 `p01_save_foot` 脚背实现 `0–15 mm` 零间隙碰撞**——且球体底面距 `court_floor_slab` 保持 `>= 50 mm` 净空（**排球严禁触地！**）——随即向上弹起约 `2.0 s` 高抛弧线（顶点约 `5.4–5.9 m`）飞向近端中场。`p01_backrow_defender` 借助地板摩擦滑行减速卸力后，双手手掌（`p01_hands`）撑地发力（持续撑地 `>= 12 帧`），收膝蹬起并在 `~Frame 104` 完全恢复双脚站立姿态。\n  3. **`P02` 中场冲刺与双前臂高垫二传（`Frames 52 – 108`，`event: p02_forearm_bump_set`）**：在 `Frames 54 – 96` 期间，`p02_setter` 以无滑步的真实接地奔跑（跑动约 `2.6–3.2 m`，速度 `~1.6–1.9 m/s`，支撑脚稳固踩实 `court_floor_slab`）冲入高弹球落点下方，双脚站定面朝近端东侧二号位，双前臂与双手并拢锁紧（`p02_hands`），在 `Frames 98 – 104` 稳稳完成一次高弧度**双前臂垫球二传**（`0–15 mm` 零间隙触球），将球高高垫向（顶点约 `6.0–6.6 m`）近端东侧三米进攻线，分镜 1 在排球上升途中利落切镜。\n\n### 阶段二 · 分镜 2（`Frames 109 – 204`，`4.50 s – 8.50 s`）—— 东侧边线低机位进攻跟拍滑轨：全网与场边教练球车揭示、`P03` 三步助跑重扣与双人拦网手擦碰冲天球\n- **相机调度（`shot_2_low_sideline_attack_dolly`，`Frames 109 – 204`）**：第 `109` 帧硬切至 `Court-South-East` 东南界外缓冲带低机位（高度约 `1.15–1.45 m`）跟拍滑轨相机（`三维滑轨移动距离 >= 2.20 m`，保持 `Court-West` 在左、`Court-East` 在右）。完整揭示 `tensioned_court_net` 全貌、近端东侧攻手 `p03_spiker`、对侧双人拦网手 `p04_blocker_a` 与 `p05_blocker_b`、远端自由人 `p06_opponent_libero` 以及东侧界外沿 `sideline_bench` 推行 `spare_ball_cart` 的教练 `p07_sideline_coach`；全程将 `game_ball`、`p03_spiker`、`p04_blocker_a`、`p05_blocker_b`、`p07_sideline_coach` 与 `spare_ball_cart` 保持在 `16:9` 安全画幅边距之内（拦网高弹后平滑仰拍追踪冲天球）。\n- **物理因果动作链**：\n  1. **场边教练推行定位备用球车（`Frames 109 – 195`）**：在远离界内比赛路线的 `Court-East` 东侧界外缓冲带上，**`p07_sideline_coach`** 双手闭合握持推车把手（`p07_coach_hands <-> spare_ball_cart` 间隙 `<= 28 mm`），在 `Frames 112 – 176` 以稳健接地交替步伐向北步行（速度约 `0.55–0.75 m/s`，推动 `spare_ball_cart` 四轮贴地滚动前进 `>= 1.10 m`），于 `~Frame 185` 将 `spare_ball_cart` 稳妥停驻在东侧网柱外侧场边位置，并在后续 `Frames 212 – 384` 全程保持静止锁定。\n  2. **`P03` 三步助跑起跳与抛物线重扣（`Frames 114 – 162`，`event: p03_jump_spike_strike`）**：迎着下落的二传高球，**`p03_spiker`** 完成标准**三步扣球助跑**（约 `2.6 m`），双脚制动屈膝配合双臂后摆蓄力，垂直爆发跳起（严格遵循 `g = 9.81 m/s²`，腾空约 `16 帧 / 0.67 s`，起跳高度约 `0.55 m`，使击球手 `p03_spike_hand` 达到 `~2.95–3.05 m` 明显高出 `2.43 m` 白顶带），转髋挥肩在 `Frames 146 – 153` 以手掌猛烈重扣排球（`p03_spike_hand <-> game_ball`，`0–15 mm` 零间隙接触）将球打过 `tensioned_court_net`，随后屈膝双脚平稳落回近端场地（严禁触网或越过中线）。\n  3. **双人并肩起跳拦网与拦网手高弹折转（`Frames 120 – 204`，`event: two_blocker_hand_deflection`）**：球网对侧，副攻 **`p04_blocker_a`** 向东快速并步移动（横移 `>= 1.6 m`）与边翼拦网手 **`p05_blocker_b`** 并肩合拢（零身体穿模），双人同步在 `tensioned_court_net` 上方跃起筑成**双人拦网墙**。在扣球击出后约 `3 帧`（`~Frames 149 – 156`），重扣的 `game_ball` **擦碰 `p04_blocker_a` 高举的拦网手顶部（`p04_block_hands`，`0–18 mm` 间隙）向高空远端剧烈折转高弹**，形成一段约 `2.2 s` 的高空冲天抛物线（顶点约 `6.8–7.4 m`）飞向远端深区，远端后场 `p06_opponent_libero` 立即转身全力向后场冲刺追球。\n\n### 阶段三 · 分镜 3（`Frames 205 – 300`，`8.50 s – 12.50 s`）—— 跨网斜向高机位摇臂：`P06` 远端鱼跃救球、`P01`/`P02` 呼喊避让防撞、站立上手二传与 `P03` 假扣真吊轻吊过网\n- **相机调度（`shot_3_elevated_cross_net_crane`，`Frames 205 – 300`）**：第 `205` 帧硬切至 `Court-South` / `Court-South-West` 半球高机位斜向摇臂相机（高度约 `3.2–4.2 m`，`Frames 205 – 300` 期间 `三维摇臂移动 >= 2.00 m`，保持 `Court-West` 在左、`Court-East` 在右），俯瞰跨越 `tensioned_court_net` 的攻防转换，全程将 `game_ball`、`p06_opponent_libero`、`p01_backrow_defender`、`p02_setter` 与 `p03_spiker` 稳健框入安全边距之内。\n- **物理因果动作链**：\n  1. **`P06` 远端后场鱼跃救球（`Frames 205 – 236`，`event: p06_far_diving_dig`）**：追至远端深区的 **`p06_opponent_libero`** 全力向前鱼跃飞扑，在 `Frames 208 – 214` 将前伸双臂垫球平台（`p06_dig_arms`）探入坠落排球下方（高度 `Z ~ 0.24–0.32 m`，`0–16 mm` 零间隙接触，**`game_ball` 严禁触地**），将球以约 `1.9–2.0 s` 高弧度过渡球（顶点约 `5.7–6.1 m`）高高垫回越过 `tensioned_court_net` 飞向近端中右区域，随后贴地滑行缓冲并撑地起身。\n  2. **`P01`/`P02` 呼喊侧撤防撞避让与站立上手传球（`Frames 216 – 270`，`event: p01_calloff_overhead_set`）**：近端场地上，早已起身恢复站立的 **`p01_backrow_defender`** 与 **`p02_setter`** 起初同时朝过网高球落点跑动汇合（`Frames 216 – 238`）。在 `Frames 234 – 242` 左右，`p01_backrow_defender` 明显抬臂做出**呼喊要球（“我来！”）手势**，**`p02_setter` 立即主动减速向侧后方撤步避让（事件全程两人身体最小净距 `>= 0.40 m`，绝无碰撞穿模）**，让出清晰传球通道；`p01_backrow_defender` 从容迈入球下站稳，在 `Frames 255 – 262` 完成标准**站立双手上手传球**（`p01_hands <-> game_ball`，`Z ~ 2.1–2.2 m` 处 `0–16 mm` 接触），将球精准传向（顶点约 `4.9–5.3 m`）近端右前网口。\n  3. **`P03` 起跳假扣真吊轻推空当（`Frames 274 – 300`，`event: p03_deceptive_dink_and_floor_win` 起始）**：**`p03_spiker`** 快速两步助跑起跳（`~Frames 284 – 300`），做出引臂重扣假动作诱使 `p04_blocker_a` 与 `p05_blocker_b` 双双全力起跳封堵，随后在最高点（`~Frames 291 – 295`）手腕轻巧卸力，**单手轻吊一记彩虹吊球（Drop-Shot）**（`p03_spike_hand <-> game_ball`，`0–16 mm` 间隙，顶点约 `2.95–3.10 m`），越过白顶带与双人拦网指尖坠向拦网身后无人防守的远端东侧浅区空当。\n\n### 阶段四 · 分镜 4（`Frames 301 – 384`，`12.50 s – 16.00 s`）—— 全场边线大远景摇臂拉升：界内吊球落地得分、滚向场边由教练 `P07` 俯身抄球与中场双手击掌庆祝\n- **相机调度（`shot_4_wide_full_court_crane_pullback`，`Frames 301 – 384`）**：第 `301` 帧硬切至 `Court-South` / `Court-South-East` 半球全场广角摇臂拉升相机（高度由 `~2.8 m` 升至 `~4.0 m`，`三维摇臂移动 >= 1.80 m`，保持 `Court-West` 在左、`Court-East` 在右），全程将 `game_ball`、`p01_backrow_defender`、`p02_setter`、`p03_spiker`、`p06_opponent_libero`、`p07_sideline_coach` 与 `spare_ball_cart` 完整框入安全边距直至第 `384` 帧。\n- **物理因果动作链**：\n  1. **远端界内落地得分与阻尼弹跳滚向场边（`Frames 301 – 360`，`event: p03_deceptive_dink_and_floor_win` 完成）**：尽管深区的 `p06_opponent_libero` 奋力向前扑赶，`P03` 的轻吊球仍在 `Frames 313 – 319` **干净利落地落在远端东侧界内空当 `court_floor_slab` 上（`contact_frame`，`0–12 mm` 首次合法触地直接得分！）**，随后经历两次符合重力阻尼衰减的地面弹跳（顶点依次约 `0.65 m` 与 `0.30 m`），并平滑转为地面减速滚动（`~2.2 m/s -> 0.7 m/s`）斜向滚出东侧边线，直奔停好的 `spare_ball_cart` 旁的教练 `p07_sideline_coach`。\n  2. **场边教练屈膝俯身抄球与近端中场双手击掌庆祝（`Frames 322 – 384`，`event: coach_ball_scoop_and_midcourt_highfive`）**：在 `Frames 356 – 364` 左右，**`p07_sideline_coach`** 自然屈髋屈膝俯身，在 `spare_ball_cart` 旁用 **`p07_coach_hands` 将滚来的 `game_ball` 稳稳抄起抱持**（双手闭合握持 `<= 26 mm` 持续保持 `>= 18 帧` 直至第 `384` 帧）。与此同时，近端球场上获胜的 **`p01_backrow_defender`**、**`p02_setter`** 与 **`p03_spiker`** 欢快跑向近端中场汇合，**`p01_backrow_defender` 与 `p03_spiker` 高举双臂完成一次充满活力的双手击掌庆祝（`p01_hands <-> p03_spike_hand` 在 `Frames 358 – 366` 零间隙掌心相击）**，`p02_setter` 在旁鼓掌欢呼定格至第 `384` 帧。\n\n---\n\n## 3. 硬性物理约束与交付物清单\n\n- **整数帧零间隙接触因果与回合中零提前触地**：每一次网口变线、脚背贴地垫救、前臂二传、跳起扣球、双人拦网手擦碰、鱼跃救球、上手传球、轻吊触球、得分落地、教练抄球、推车握把及庆祝击掌，均须在渲染整数帧上达到真实物理表面接触（间隙 `0 – 16 mm`），且地板、球网、球车、长凳、排球与全体角色之间严格零体积穿模。在 `Frames 1 – 280` 整个活球对攻期间，`game_ball` 距离 `court_floor_slab` 必须始终保持 `>= 48 mm` 净空。\n- **接地人体运动学规范**：鱼跃扑救（`P01`、`P06`）须呈现摩擦减速滑行与手掌撑地起身；全部起跳（`P03`、`P04`、`P05`、`P09`）须具备屈膝双脚蹬伸、`g = 9.81 m/s²` 腾空抛物线与屈膝缓冲落地；地面跑动与步行（尤其是 `p02_setter` 在 `Frames 56 – 94` 的冲刺与 `p07_sideline_coach` 在 `Frames 114 – 172` 的推车步行）必须交替踩实 `court_floor_slab`，严禁脚底滑步。\n- **交付文件**：按 `SCENE_MANIFEST.md` 与 `PROTOCOL.md` 规范输出 `submission/scene.blend`、`submission/output.mp4`（`960 × 540`、`24 fps`、`384 帧`、`16.0 s`、无音频 H.264）及 `submission/scene_manifest.json`。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with the exact Blender object names in `submission/scene.blend` and 1-based integer frame indices (`1` to `384`). Every entity below must resolve to a non-empty, mutually disjoint set of renderable 3D mesh objects (bind sub-limb contact entities such as `p01_save_foot`, `p01_hands`, `p02_hands`, `p03_spike_hand`, `p04_block_hands`, `p06_dig_arms`, and `p07_coach_hands` strictly to those designated foot/hand/forearm meshes, and bind each character's root/body entity to the remaining torso, head, leg, shoe, and upper-limb meshes or armature so no two entities share identical mesh sets). Keep `court_floor_slab` strictly limited to the flat-top subdivided hardwood floor slab (`>= 16 × 16` grid / `>= 300` triangles, `0.15–0.25 m` finite thickness, strictly flat horizontal top surface `max(v.z) == floor_z` with zero raised walls, wall pads, baseboards, net posts, or referee stand geometry merged into it):\n\n```json\n{\n  \"entities\": {\n    \"p01_backrow_defender\": { \"object_names\": [\"<articulated_body_or_armature_of_near_west_defender_P01>\"] },\n    \"p01_save_foot\": { \"object_names\": [\"<lead_white_shoe_foot_mesh_of_P01_performing_instep_pancake_save>\"] },\n    \"p01_hands\": { \"object_names\": [\"<left_and_right_hand_meshes_of_P01>\"] },\n    \"p02_setter\": { \"object_names\": [\"<articulated_body_or_armature_of_near_teammate_setter_P02_including_both_shoes>\"] },\n    \"p02_hands\": { \"object_names\": [\"<left_and_right_hand_and_lower_forearm_bump_platform_meshes_of_P02>\"] },\n    \"p03_spiker\": { \"object_names\": [\"<articulated_body_or_armature_of_near_east_attacker_P03>\"] },\n    \"p03_spike_hand\": { \"object_names\": [\"<left_and_right_hand_meshes_of_P03_for_spike_dink_and_highfive>\"] },\n    \"p04_blocker_a\": { \"object_names\": [\"<articulated_body_or_armature_of_far_center_middle_blocker_P04>\"] },\n    \"p04_block_hands\": { \"object_names\": [\"<left_and_right_hand_and_forearm_block_meshes_of_P04>\"] },\n    \"p05_blocker_b\": { \"object_names\": [\"<articulated_body_or_armature_of_far_east_pin_blocker_P05>\"] },\n    \"p06_opponent_libero\": { \"object_names\": [\"<articulated_body_or_armature_of_far_backcourt_libero_P06>\"] },\n    \"p06_dig_arms\": { \"object_names\": [\"<left_and_right_hand_and_forearm_dig_platform_meshes_of_P06>\"] },\n    \"p07_sideline_coach\": { \"object_names\": [\"<articulated_body_or_armature_of_east_sideline_coach_P07_including_both_shoes>\"] },\n    \"p07_coach_hands\": { \"object_names\": [\"<left_and_right_hand_meshes_of_sideline_coach_P07>\"] },\n    \"p08_near_back_cover\": { \"object_names\": [\"<articulated_body_or_armature_of_foreground_center_defender_P08>\"] },\n    \"p09_near_front_jumper\": { \"object_names\": [\"<articulated_body_or_armature_of_near_left_center_net_jumper_P09>\"] },\n    \"game_ball\": { \"object_names\": [\"<single_continuous_multi_panel_volleyball_mesh>\"] },\n    \"tensioned_court_net\": { \"object_names\": [\"<volleyball_net_mesh_white_top_tape_antennas_and_left_right_padded_posts>\"] },\n    \"referee_stand_assembly\": { \"object_names\": [\"<west_post_elevated_red_referee_stand_and_perched_white_shirted_referee_meshes>\"] },\n    \"spare_ball_cart\": { \"object_names\": [\"<wheeled_tubular_ball_cart_frame_open_basket_wheels_and_stored_spare_balls_meshes>\"] },\n    \"sideline_bench\": { \"object_names\": [\"<east_out_of_bounds_apron_team_bench_mesh>\"] },\n    \"court_floor_slab\": { \"object_names\": [\"<flat_top_subdivided_16x16_300tri_15_to_25cm_hardwood_floor_slab_only_no_walls_or_posts>\"] }\n  },\n  \"shots\": {\n    \"shot_1_seam_follow_track\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 108\n    },\n    \"shot_2_low_sideline_attack_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 109,\n      \"end_frame\": 204\n    },\n    \"shot_3_elevated_cross_net_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 205,\n      \"end_frame\": 300\n    },\n    \"shot_4_wide_full_court_crane_pullback\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 301,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"seam_net_tape_redirect\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_diving_instep_pancake_save\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_forearm_bump_set\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p03_jump_spike_strike\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"two_blocker_hand_deflection\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p06_far_diving_dig\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_calloff_overhead_set\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p03_deceptive_dink_and_floor_win\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"coach_ball_scoop_and_midcourt_highfive\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Event Timestamp Conventions (`1` to `384`)\n- `seam_net_tape_redirect`: spans `game_ball`'s opening descent from `Frame 1` through airborne `p04_blocker_a`'s high cross-net tip/redirect above `tensioned_court_net` into the Near-West backcourt; set `contact_frame` to the exact integer frame where `p04_block_hands` contacts `game_ball`.\n- `p01_diving_instep_pancake_save`: spans `p01_backrow_defender`'s lunge-dive, flat-floor slide of `p01_save_foot` beneath `game_ball`, upward instep rebound, chest/thigh floor slide deceleration, and two-hand (`p01_hands`) push-up recovery; set `contact_frame` to the exact zero-gap contact frame between `p01_save_foot` and `game_ball` (strictly zero ball-to-floor contact).\n- `p02_forearm_bump_set`: spans `p02_setter`'s mid-court approach sprint, planted platform stance, and high two-forearm bump-set toward the Near-East attack line; set `contact_frame` to the exact contact frame between `p02_hands` and `game_ball`.\n- `p03_jump_spike_strike`: spans `p03_spiker`'s 3-step approach, two-foot vertical jump, overhead hand-strike driving `game_ball` across `tensioned_court_net`, and cushioned landing; set `contact_frame` to the exact strike frame between `p03_spike_hand` and `game_ball`.\n- `two_blocker_hand_deflection`: spans `p04_blocker_a` and `p05_blocker_b`'s synchronized double-block jump above `tensioned_court_net`, upward-and-deep deflection of `game_ball` off `p04_block_hands`, and far-court landing; set `contact_frame` to the exact deflection frame between `p04_block_hands` and `game_ball`.\n- `p06_far_diving_dig`: spans `p06_opponent_libero`'s deep far-court sprint, low diving forearm/hand dig sending `game_ball` high back over `tensioned_court_net` without floor contact, and slide absorption; set `contact_frame` to the exact dig contact frame between `p06_dig_arms` and `game_ball`.\n- `p01_calloff_overhead_set`: spans recovered `p01_backrow_defender` and `p02_setter`'s near-court convergence, `P01`'s raised-arm call-off and `P02`'s collision-free peel-away (`>= 0.40 m` body clearance throughout the event), and `P01`'s standing two-hand overhead set toward the net; set `contact_frame` to the exact set contact frame between `p01_hands` and `game_ball`.\n- `p03_deceptive_dink_and_floor_win`: spans `p03_spiker`'s jump-dink tip (`p03_spike_hand <-> game_ball` included inside `[start_frame, contact_frame]`), gentle rainbow net crossing, and point-winning landing on the open Far-East `court_floor_slab` inside boundary lines; set `contact_frame` to the exact first zero-gap impact frame where `game_ball` touches `court_floor_slab` to win the point.\n- `coach_ball_scoop_and_midcourt_highfive`: spans `game_ball`'s damped post-landing bounces/roll out to `p07_sideline_coach` beside `spare_ball_cart` (where `p07_coach_hands` scoops and holds `game_ball` through `end_frame` = `384`) alongside `P01`, `P02`, and `P03`'s Near mid-court celebration; set `contact_frame` to the exact palm-to-palm high-five contact frame between `p01_hands` and `p03_spike_hand`.\n",
+  "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n请在 `submission/scene_manifest.json` 中填入 `submission/scene.blend` 内真实存在的 Blender 对象名称及 1 起始整数帧号（`1` 至 `384`）。下列每个实体键必须解析为非空且互不重叠的可渲染三维网格集合（`p01_save_foot`、`p01_hands`、`p02_hands`、`p03_spike_hand`、`p04_block_hands`、`p06_dig_arms`、`p07_coach_hands` 仅绑定对应的脚部或手部/前臂触球网格，角色主体实体则绑定其余躯干、头部、腿脚与大臂网格或骨架根节点，严禁任意两个实体指向完全相同的网格集合）。`court_floor_slab` 仅绑定水平齐平顶面的细分硬木地板体块本身（`>= 16 × 16` 细分 / `>= 300` 个三角面、`0.15–0.25 m` 有限厚度、顶面严格水平 `max(v.z) == floor_z`，严禁将任何凸起墙体、防撞垫、踢脚线、网柱或裁判架几何体合并入该对象）：\n\n```json\n{\n  \"entities\": {\n    \"p01_backrow_defender\": { \"object_names\": [\"<近端西侧后排防守球员P01主体网格或骨架>\"] },\n    \"p01_save_foot\": { \"object_names\": [\"<P01执行脚背贴地垫救的前伸白色球鞋脚部网格>\"] },\n    \"p01_hands\": { \"object_names\": [\"<P01左右手部网格>\"] },\n    \"p02_setter\": { \"object_names\": [\"<近端中路二传队友P02主体网格或骨架_含双脚球鞋>\"] },\n    \"p02_hands\": { \"object_names\": [\"<P02左右手部与前臂垫球平台网格>\"] },\n    \"p03_spiker\": { \"object_names\": [\"<近端东侧主攻手P03主体网格或骨架>\"] },\n    \"p03_spike_hand\": { \"object_names\": [\"<P03用于扣球吊球与击掌的左右手部网格>\"] },\n    \"p04_blocker_a\": { \"object_names\": [\"<远端中路副攻拦网球员P04主体网格或骨架>\"] },\n    \"p04_block_hands\": { \"object_names\": [\"<P04左右拦网手部与前臂网格>\"] },\n    \"p05_blocker_b\": { \"object_names\": [\"<远端东侧边翼双人拦网球员P05主体网格或骨架>\"] },\n    \"p06_opponent_libero\": { \"object_names\": [\"<远端后排自由人P06主体网格或骨架>\"] },\n    \"p06_dig_arms\": { \"object_names\": [\"<P06鱼跃救球左右手部与前臂垫球网格>\"] },\n    \"p07_sideline_coach\": { \"object_names\": [\"<东侧场边教练P07主体网格或骨架_含双脚球鞋>\"] },\n    \"p07_coach_hands\": { \"object_names\": [\"<场边教练P07左右手部网格>\"] },\n    \"p08_near_back_cover\": { \"object_names\": [\"<接缝前景中路让位保护球员P08主体网格或骨架>\"] },\n    \"p09_near_front_jumper\": { \"object_names\": [\"<接缝近网左中起跳掩护球员P09主体网格或骨架>\"] },\n    \"game_ball\": { \"object_names\": [\"<全片唯一连续使用的分块排球网格>\"] },\n    \"tensioned_court_net\": { \"object_names\": [\"<张紧排球网_白色顶带_标志杆与左右防撞网柱总成网格>\"] },\n    \"referee_stand_assembly\": { \"object_names\": [\"<西侧网柱外红色高台裁判架与白衣执裁裁判网格>\"] },\n    \"spare_ball_cart\": { \"object_names\": [\"<带轮管架备用排球推车_镂空球筐_车轮与筐内备用球网格>\"] },\n    \"sideline_bench\": { \"object_names\": [\"<东侧界外缓冲带替补席长凳网格>\"] },\n    \"court_floor_slab\": { \"object_names\": [\"<仅含水平齐平顶面_16x16细分_300三角面_15至25厘米厚硬木地板网格_禁合并墙柱>\"] }\n  },\n  \"shots\": {\n    \"shot_1_seam_follow_track\": {\n      \"camera_object\": \"<分镜1相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 108\n    },\n    \"shot_2_low_sideline_attack_dolly\": {\n      \"camera_object\": \"<分镜2相机对象名>\",\n      \"start_frame\": 109,\n      \"end_frame\": 204\n    },\n    \"shot_3_elevated_cross_net_crane\": {\n      \"camera_object\": \"<分镜3相机对象名>\",\n      \"start_frame\": 205,\n      \"end_frame\": 300\n    },\n    \"shot_4_wide_full_court_crane_pullback\": {\n      \"camera_object\": \"<分镜4相机对象名>\",\n      \"start_frame\": 301,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"seam_net_tape_redirect\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_diving_instep_pancake_save\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_forearm_bump_set\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p03_jump_spike_strike\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"two_blocker_hand_deflection\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p06_far_diving_dig\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_calloff_overhead_set\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p03_deceptive_dink_and_floor_win\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"coach_ball_scoop_and_midcourt_highfive\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 事件时间窗填写约定（`1` 至 `384`）\n- `seam_net_tape_redirect`：覆盖 `game_ball` 从第 `1` 帧延续原片高空下落、由网口腾空的 `p04_blocker_a` 在白带上方高吊变线拨过球网飞向近端西侧后排的过程；`contact_frame` 填 `p04_block_hands` 与 `game_ball` 发生触球变线的精确整数帧。\n- `p01_diving_instep_pancake_save`：覆盖 `p01_backrow_defender` 蹬地鱼跃扑救、`p01_save_foot` 平贴地板伸入下落排球正下方以脚背将球向上弹起、胸腹大腿滑行卸力及双手（`p01_hands`）撑地起身恢复站立的全过程；`contact_frame` 填 `p01_save_foot` 脚背与 `game_ball` 零间隙碰撞（排球严禁触地）的精确整数帧。\n- `p02_forearm_bump_set`：覆盖 `p02_setter` 冲刺到位、双脚站稳架起双前臂平台并将球高垫向近端东侧三米进攻线的过程；`contact_frame` 填 `p02_hands` 与 `game_ball` 触球的精确整数帧。\n- `p03_jump_spike_strike`：覆盖 `p03_spiker` 三步助跑、双脚起跳腾空、挥臂重扣 `game_ball` 过网并屈膝缓冲落地的过程；`contact_frame` 填 `p03_spike_hand` 击打 `game_ball` 的精确整数帧。\n- `two_blocker_hand_deflection`：覆盖 `p04_blocker_a` 与 `p05_blocker_b` 并肩双人起跳拦网、扣球擦碰 `p04_block_hands` 高弹飞向远端深区及双人落地的过程；`contact_frame` 填 `p04_block_hands` 与 `game_ball` 擦碰折转的精确整数帧。\n- `p06_far_diving_dig`：覆盖 `p06_opponent_libero` 在远端后场冲刺鱼跃、在排球触地前用 `p06_dig_arms` 将球高垫回越过 `tensioned_court_net` 及滑行缓冲的过程；`contact_frame` 填 `p06_dig_arms` 与 `game_ball` 触球的精确整数帧。\n- `p01_calloff_overhead_set`：覆盖已起身的 `p01_backrow_defender` 与 `p02_setter` 在近端汇合、`P01` 举手呼喊示意由自己接球而 `P02` 主动减速侧撤避让（事件全程两人间距 `>= 0.40 m` 零碰撞）以及 `P01` 站立双手上手传球的过程；`contact_frame` 填 `p01_hands` 与 `game_ball` 传球接触的精确整数帧。\n- `p03_deceptive_dink_and_floor_win`：覆盖 `p03_spiker` 起跳假扣真吊轻推过网（`[start_frame, contact_frame]` 内包含 `p03_spike_hand` 与 `game_ball` 轻吊触球）并落在远端东侧界内空当 `court_floor_slab` 直接得分的过程；`contact_frame` 填 `game_ball` 首次零间隙触碰远端界内 `court_floor_slab` 得分落地的精确整数帧。\n- `coach_ball_scoop_and_midcourt_highfive`：覆盖得分落地后排球弹跳减速滚向东侧场边被 `p07_sideline_coach` 在 `spare_ball_cart` 旁俯身用 `p07_coach_hands` 抄起稳稳抱持（直至 `end_frame` = `384`），同时近端中场 `P01`、`P02`、`P03` 汇合庆祝并由 `P01` 与 `P03` 双手击掌的过程；`contact_frame` 填 `p01_hands` 与 `p03_spike_hand` 双手击掌贴合的精确整数帧。\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — Causal Video Continuation)\n\n1. **Authorized Inputs**:\n   - `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`\n   - `inputs/opening.mp4` (`960 × 540`, `24 fps`, `16 frames`, `0.667 s`)\n   - `inputs/granularity_reference.png` (articulated block-figure proxy geometry and multi-part flat solid-color shading reference)\n   Keep all input files unmodified; their exact byte sizes and SHA-256 checksums are locked in `CASE.json`.\n\n2. **Continuation Seam Rule**:\n   - Submit **only the continuation segment** (`Frames 1..384`, `16.0 s` at `24 fps`).\n   - Frame `1` of `submission/output.mp4` represents the very next `24 fps` sample (`+1/24 s`) immediately following terminal Frame `16` of `inputs/opening.mp4`. Do **not** prepend, duplicate, or replay `inputs/opening.mp4`.\n\n3. **Offline Reproducibility & Visual Scope**:\n   - Build, animate, and render offline in **Blender 4.5 LTS** without external network calls or UV photo-projection from `inputs/opening.mp4`.\n   - Model all court players and the sideline coach (`P01`–`P09`), the elevated referee stand and referee (`referee_stand_assembly`), the tensioned volleyball net assembly (`tensioned_court_net`), the wheeled spare-ball basket cart (`spare_ball_cart`), the sideline bench (`sideline_bench`), the subdivided finite-thickness hardwood floor (`court_floor_slab`), and the enclosing indoor gymnasium walls/pads/roof trusses at the **articulated block-figure proxy granularity and untextured multi-part flat solid-color shading** shown in `inputs/granularity_reference.png`.\n\n4. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete editable animated Blender 4.5 LTS scene (`frames 1..384` at `24 fps`) containing all decoupled object hierarchies, articulated character rigs, interactive props, and 4 timeline-bound shot cameras.\n   - `submission/output.mp4`: Rendered `960 × 540`, `24 fps`, `384 frames` (`16.0 s`), H.264 (`yuv420p`) video without audio.\n   - `submission/scene_manifest.json`: Valid JSON conforming 1-to-1 to `SCENE_MANIFEST.md` with exact Blender object names and populated 1-based integer event frames.\n",
+  "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 视频物理因果续写）\n\n1. **允许读取输入**：\n   - `CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md`\n   - `inputs/opening.mp4`（`960 × 540`、`24 fps`、`16 帧`、`0.667 s`）\n   - `inputs/granularity_reference.png`（关节体块白模几何粒度与分件纯色着色参考图）\n   所有输入文件的字节数与 SHA-256 校验值已在 `CASE.json` 中锁定，严禁改动。\n\n2. **续写无缝接缝规则**：\n   - **仅渲染提交续写片段**（`Frames 1..384`，`24 fps` 共 `16.0 s`）。\n   - `submission/output.mp4` 的第 `1` 帧对应 `inputs/opening.mp4` 末帧（第 `16` 帧）往后推 `1/24 秒` 的下一采样帧，**严禁在片头拼接、重播或复制原片帧**。\n\n3. **离线复现与白模视觉规范**：\n   - 全程在 **Blender 4.5 LTS** 中离线建模、绑定动画并渲染，严禁外网请求，严禁将原视频帧作为 UV 照片贴图投射到模型表面。\n   - 场上球员与场边教练（`P01`–`P09`）、高台裁判架与裁判（`referee_stand_assembly`）、张紧球网总成（`tensioned_court_net`）、带轮备用球推车（`spare_ball_cart`）、场边替补长凳（`sideline_bench`）、细分有限厚度硬木球场地板（`court_floor_slab`）以及室内体育馆四壁防撞垫与屋架围合结构，均须严格遵循 `inputs/granularity_reference.png` 所示的**关节体块白模几何粒度与无贴图分件纯色着色**。\n\n4. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：完整可编辑的 Blender 4.5 LTS 动态三维场景（时间轴 `1..384` 帧，`24 fps`），包含全部独立解耦的关节角色绑定、球网与球车道具及四分镜切换相机。\n   - `submission/output.mp4`：由场景直接渲染导出的 `960 × 540`、`24 fps`、`384 帧`（`16.0 s`）、无音频 H.264（`yuv420p`）视频。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名规范、填入真实对象名与 1 起始整数事件帧号的 JSON 清单。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_051_cont_vid\",\n  \"original_task_id\": \"4d_041_cont_vid\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"video_continuation\",\n  \"subtype\": \"continuation\",\n  \"modality\": \"video_prefix_and_text\",\n  \"title\": \"Four-Shot Indoor Volleyball Rally Continuation: Diving Instep Foot-Pancake Save, Two-Forearm Bump-Set, Jump-Spike Into Two-Blocker Deflection, Far-Court Libero Dive, Call-Off Dink Drop-Shot & Sideline Coach Ball-Cart Interaction\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/opening.mp4\",\n      \"role\": \"opening_video\",\n      \"bytes\": 334857,\n      \"sha256\": \"6fa659d95337d52735dc33f71d874d50ac478ce3a59f377909e3a9b69897deae\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      960,\n      540\n    ],\n    \"fps\": 24,\n    \"frames\": 384,\n    \"duration_seconds\": 16.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"output_segment\": \"continuation_only\",\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"rendered_video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"opening_frames\": 16,\n  \"blender_version\": \"4.5 LTS\"\n}",
+  "eval_spec": {
+    "task_id": "4d_051_cont_vid",
+    "track": "4D_Track",
+    "category": "generation",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 14.0,
+      "D2": 14.0,
+      "D3": 26.0,
+      "D4": 22.0,
+      "D5": 12.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_volleyball_gym_cast_and_multi_part_proxy_geometry",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_22_volleyball_gym_entities_decoupled",
+            "title": "All 22 required indoor volleyball entities (9 articulated actors P01-P09, 7 contact foot/hand/forearm sub-entities, volleyball, tensioned net assembly, elevated referee stand & referee, wheeled spare-ball cart, sideline bench, and subdivided finite-thickness court floor slab) present and decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "p01_backrow_defender",
+                "p01_save_foot",
+                "p01_hands",
+                "p02_setter",
+                "p02_hands",
+                "p03_spiker",
+                "p03_spike_hand",
+                "p04_blocker_a",
+                "p04_block_hands",
+                "p05_blocker_b",
+                "p06_opponent_libero",
+                "p06_dig_arms",
+                "p07_sideline_coach",
+                "p07_coach_hands",
+                "p08_near_back_cover",
+                "p09_near_front_jumper",
+                "game_ball",
+                "tensioned_court_net",
+                "referee_stand_assembly",
+                "spare_ball_cart",
+                "sideline_bench",
+                "court_floor_slab"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.72,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_static_court_net_and_bench_world_lock",
+            "title": "Static court structures (court_floor_slab, tensioned_court_net, sideline_bench) remain world-locked across all 4 shots (<=5mm drift)",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "court_floor_slab",
+                "tensioned_court_net",
+                "sideline_bench"
+              ],
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 8
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D1_articulated_multi_part_proxy_and_gym_enclosure_vlm",
+            "title": "Articulated block-figure players/coach/referee in multi-part flat solid colors, tensioned volleyball net with top tape/antennas/posts, referee stand, wheeled hollow-basket spare-ball cart, flush court lines, and enclosed padded gymnasium match granularity_reference.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                376
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 10,
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 whether the 3D geometry and shading match inputs/granularity_reference.png: (1) all court players, the sideline coach (P01-P09), and the elevated referee built as clean articulated block-figure proxies with visor-band heads, multi-part torsos/garment panels, segmented limbs, knee pads/socks/shoes, and untextured multi-part flat solid colors; (2) structurally complete tensioned_court_net (white top tape, net mesh band, vertical antennas, padded posts), elevated red referee_stand_assembly, wheeled tubular spare_ball_cart holding spare volleyballs in an open upper basket, sideline_bench, and multi-panel game_ball; (3) complete enclosed indoor gymnasium with flush court lines, West red-and-grey wall pads, red heartbeat wall stripe, North scoreboard/windows, and roof trusses with zero empty void backgrounds.",
+              "pass_criteria": "Clean untextured multi-part flat solid-color articulated block-figure actors matching granularity_reference.png; structurally legible volleyball net, elevated referee stand, wheeled open-basket ball cart, and enclosed padded indoor gymnasium architecture."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_opening_seam_alignment_and_off_frustum_sideline_staging",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_frame1_seam_edge_ssim",
+            "title": "Frame 1 structural silhouette and Near-West backcourt camera projection seam continuity from inputs/opening.mp4 terminal Frame 16 (Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_video": "inputs/opening.mp4",
+              "frames": [
+                16
+              ],
+              "cand_frames": [
+                1
+              ]
+            },
+            "norm": {
+              "tau_floor": 0.22,
+              "tau_ceil": 0.52
+            }
+          },
+          {
+            "id": "CP_D2_sideline_coach_cart_and_bench_off_camera_at_frame1",
+            "title": "Out-of-bounds East sideline cast and equipment (p07_sideline_coach, p07_coach_hands, spare_ball_cart, sideline_bench) start strictly outside Shot 1's Frame-1 camera frustum",
+            "source": "code_blender",
+            "probe_type": "entity_off_camera_at_frame",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_seam_follow_track",
+              "frame": 1,
+              "entity_ids": [
+                "p07_sideline_coach",
+                "p07_coach_hands",
+                "spare_ball_cart",
+                "sideline_bench"
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.0,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D2_opening_seam_cast_pose_and_ball_velocity_vlm",
+            "title": "Frame 1 seamless continuation of inputs/opening.mp4 Frame 16 across court perspective, Navy-Blue vs Black team positions/poses (including airborne p04_blocker_a and rising p09_near_front_jumper), elevated referee, and descending high-arc ball velocity without prepending source frames (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                4,
+                8,
+                11,
+                14,
+                15,
+                16
+              ],
+              "clip_pad_frames": 20,
+              "ref_video": "inputs/opening.mp4",
+              "question": "Compare Frames 1-16 of inputs/opening.mp4 against the opening seam of submission/output.mp4 on 0-4: does output Frame 1 match source Frame 16 1-to-1 in Near-West backcourt perspective, West red-and-grey wall pads, elevated white-shirted referee on the red stand behind the West post, Navy-Blue near players (far-left P01 in long sleeves/knee pads, left-mid P02 in dark trousers, foreground center P08 in dark trousers, rising front-left-center P09 at the net, right-side P03 in white socks), Black far-side opponents (including airborne central P04 in grey shorts with right arm extended high above the white net tape, plus P05 and P06), and game_ball continuing its steep downward descent (~5.5 m/s) onto P04's raised hand above the tape without prepending source frames or resetting the ball? (Note: secondary non-manifest 6v6 teammates/opponents and edge-cropped bystanders beyond P01-P06, P08-P09, and the elevated referee are explicitly exempt and may be omitted.)",
+              "pass_criteria": "Exact 1-to-1 spatial registration, uniform color split, airborne/loaded player postures for the 8 active court players (P01-P06, P08-P09) and perched referee, and smooth continuation of game_ball's downward descent into p04_blocker_a's net-tape redirect immediately after opening.mp4 Frame 16, with zero prepended source frames.",
+              "deduction_focus": "Audit ONLY opening-seam camera registration, court/wall-pad/net/referee-stand alignment, positions/attire/poses of the 8 required seam court players (P01-P06, P08-P09) and elevated referee, descending game_ball velocity continuity, and absence of prepended source frames. STRICT EXEMPTION: Do NOT log defects or deduct any points for omitting exempt non-manifest secondary 6v6 teammates/opponents or edge-cropped bystanders beyond P01-P06, P08-P09, and the elevated referee."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_zero_gap_volleyball_contacts_zero_floor_touch_and_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_seam_net_tape_redirect_contact",
+            "title": "Opening seam net-tape redirect contact between game_ball and airborne p04_block_hands sending the ball deep toward Near-West",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "p04_block_hands",
+              "event_id": "seam_net_tape_redirect",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.016,
+              "eps_max": 0.075
+            }
+          },
+          {
+            "id": "CP_D3_p01_instep_foot_pancake_zero_gap_contact",
+            "title": "Phase 1 zero-gap instep foot-pancake save contact (<=15mm) between descending game_ball and p01_save_foot prior to upward rebound",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "p01_save_foot",
+              "event_id": "p01_diving_instep_pancake_save",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_p01_save_foot_grounded_on_floor_during_pancake",
+            "title": "p01_save_foot slides flat on court_floor_slab (<=22mm for >=12 frames) during P01's low diving instep foot-pancake save",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_save_foot",
+              "entity_b": "court_floor_slab",
+              "event_id": "p01_diving_instep_pancake_save",
+              "contact_thresh_m": 0.022,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 4.0,
+              "tau_ceil": 12.0
+            }
+          },
+          {
+            "id": "CP_D3_p01_hands_pushup_recovery_floor_brace",
+            "title": "p01_hands braces flush on court_floor_slab (<=25mm for >=12 frames) during P01's post-dive push-up recovery back to standing",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "entity_a": "p01_hands",
+              "entity_b": "court_floor_slab",
+              "event_id": "p01_diving_instep_pancake_save",
+              "contact_thresh_m": 0.025,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 4.0,
+              "tau_ceil": 12.0
+            }
+          },
+          {
+            "id": "CP_D3_zero_ball_floor_touch_throughout_active_rally",
+            "title": "Strictly zero floor touch by game_ball across Phases 1-3 active rally (Frames 1-280 minimum ball-to-floor clearance >=48mm)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "court_floor_slab",
+              "frame_range": [
+                1,
+                280
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.015,
+              "tau_ceil": 0.048
+            }
+          },
+          {
+            "id": "CP_D3_p02_two_forearm_bump_set_contact",
+            "title": "Phase 1 zero-gap two-forearm bump-set contact (<=16mm) between game_ball and p02_hands sending set toward front-right attack line",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "p02_hands",
+              "event_id": "p02_forearm_bump_set",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.016,
+              "eps_max": 0.07
+            }
+          },
+          {
+            "id": "CP_D3_p03_overhead_jump_spike_contact",
+            "title": "Phase 2 zero-gap overhead jump-spike contact (<=16mm) between game_ball and p03_spike_hand above net top-tape height",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "p03_spike_hand",
+              "event_id": "p03_jump_spike_strike",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.016,
+              "eps_max": 0.07
+            }
+          },
+          {
+            "id": "CP_D3_two_blocker_p04_hand_deflection_contact",
+            "title": "Phase 2 zero-gap block-deflection contact (<=18mm) between spiked game_ball and leaping p04_block_hands in the two-blocker wall",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "p04_block_hands",
+              "event_id": "two_blocker_hand_deflection",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.018,
+              "eps_max": 0.075
+            }
+          },
+          {
+            "id": "CP_D3_p07_coach_sustained_grasp_wheeling_cart",
+            "title": "Sideline coach p07_coach_hands maintains closed push grasp (<=28mm for >=48 frames) on spare_ball_cart while wheeling it along East bench apron",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p07_coach_hands",
+              "entity_b": "spare_ball_cart",
+              "frame_range": [
+                109,
+                195
+              ],
+              "contact_thresh_m": 0.028,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 18.0,
+              "tau_ceil": 48.0
+            }
+          },
+          {
+            "id": "CP_D3_spare_ball_cart_wheels_grounded_on_floor",
+            "title": "Wheeled spare_ball_cart remains continuously grounded on court_floor_slab (<=18mm) across all 384 frames without floating",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "spare_ball_cart",
+              "entity_b": "court_floor_slab",
+              "frame_range": [
+                1,
+                384
+              ],
+              "contact_thresh_m": 0.018,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 240.0,
+              "tau_ceil": 368.0
+            }
+          },
+          {
+            "id": "CP_D3_p06_far_court_diving_dig_contact",
+            "title": "Phase 3 zero-gap diving dig contact (<=16mm) between game_ball and p06_dig_arms rescuing the deflected spike in the far court",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "p06_dig_arms",
+              "event_id": "p06_far_diving_dig",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.016,
+              "eps_max": 0.07
+            }
+          },
+          {
+            "id": "CP_D3_p01_p02_calloff_collision_avoidance_clearance",
+            "title": "Phase 3 call-off collision avoidance: p02_setter peels off cleanly maintaining >=0.38m body separation from p01_backrow_defender throughout p01_calloff_overhead_set",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_backrow_defender",
+              "entity_b": "p02_setter",
+              "event_id": "p01_calloff_overhead_set",
+              "use_contact_frame": false,
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.12,
+              "tau_ceil": 0.38
+            }
+          },
+          {
+            "id": "CP_D3_p01_standing_overhead_set_contact",
+            "title": "Phase 3 zero-gap standing two-hand overhead set contact (<=16mm) between game_ball and recovered p01_hands",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "p01_hands",
+              "event_id": "p01_calloff_overhead_set",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.016,
+              "eps_max": 0.07
+            }
+          },
+          {
+            "id": "CP_D3_p03_deceptive_dink_drop_tip_contact",
+            "title": "Phase 3 zero-gap deceptive one-hand dink drop-shot contact (<=16mm) between game_ball and p03_spike_hand tipping over the block",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "p03_spike_hand",
+              "event_id": "p03_deceptive_dink_and_floor_win",
+              "use_contact_frame": false,
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.016,
+              "eps_max": 0.07
+            }
+          },
+          {
+            "id": "CP_D3_dink_drop_shot_far_court_floor_landing_contact",
+            "title": "Phase 4 point-winning zero-gap floor landing contact (<=14mm) between game_ball and court_floor_slab at p03_deceptive_dink_and_floor_win contact_frame",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "game_ball",
+              "entity_b": "court_floor_slab",
+              "event_id": "p03_deceptive_dink_and_floor_win",
+              "use_contact_frame": true,
+              "contact_pad_frames": 3,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.014,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_p07_coach_scoop_and_hold_rolling_ball_sustained",
+            "title": "Phase 4 sideline coach p07_coach_hands scoops and holds the rolling game_ball in sustained grasp (<=26mm for >=18 frames) beside spare_ball_cart",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p07_coach_hands",
+              "entity_b": "game_ball",
+              "event_id": "coach_ball_scoop_and_midcourt_highfive",
+              "contact_thresh_m": 0.026,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 6.0,
+              "tau_ceil": 18.0
+            }
+          },
+          {
+            "id": "CP_D3_midcourt_p01_p03_two_hand_highfive_contact",
+            "title": "Phase 4 celebratory mid-court two-hand high-five contact (<=18mm) between p01_hands and p03_spike_hand",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_hands",
+              "entity_b": "p03_spike_hand",
+              "event_id": "coach_ball_scoop_and_midcourt_highfive",
+              "use_contact_frame": true,
+              "contact_pad_frames": 3,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.018,
+              "eps_max": 0.075
+            }
+          },
+          {
+            "id": "CP_D3_multi_pair_court_net_cart_actor_bvh_non_penetration",
+            "title": "Zero volumetric BVH mesh interpenetration across 19 true non-contact ball-net/cart/bench/stand, cart-bench/net, coach-bench/net, actor-net, and actor-actor pairs over 384 frames",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "game_ball",
+                  "tensioned_court_net"
+                ],
+                [
+                  "game_ball",
+                  "spare_ball_cart"
+                ],
+                [
+                  "game_ball",
+                  "sideline_bench"
+                ],
+                [
+                  "game_ball",
+                  "referee_stand_assembly"
+                ],
+                [
+                  "spare_ball_cart",
+                  "sideline_bench"
+                ],
+                [
+                  "spare_ball_cart",
+                  "tensioned_court_net"
+                ],
+                [
+                  "p07_sideline_coach",
+                  "sideline_bench"
+                ],
+                [
+                  "p07_sideline_coach",
+                  "tensioned_court_net"
+                ],
+                [
+                  "referee_stand_assembly",
+                  "p01_backrow_defender"
+                ],
+                [
+                  "referee_stand_assembly",
+                  "p02_setter"
+                ],
+                [
+                  "p03_spiker",
+                  "tensioned_court_net"
+                ],
+                [
+                  "p04_blocker_a",
+                  "tensioned_court_net"
+                ],
+                [
+                  "p05_blocker_b",
+                  "tensioned_court_net"
+                ],
+                [
+                  "p09_near_front_jumper",
+                  "tensioned_court_net"
+                ],
+                [
+                  "p04_blocker_a",
+                  "p05_blocker_b"
+                ],
+                [
+                  "p01_backrow_defender",
+                  "p02_setter"
+                ],
+                [
+                  "p01_backrow_defender",
+                  "p03_spiker"
+                ],
+                [
+                  "p02_setter",
+                  "p03_spiker"
+                ],
+                [
+                  "p01_backrow_defender",
+                  "p08_near_back_cover"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 3
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_support_floor_anti_sinking_bvh_code",
+            "title": "Support-floor anti-sinking BVH check (12mm skin inset) across 8 non-diving actor-floor and wheeled cart-floor pairs over 384 frames",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "spare_ball_cart",
+                  "court_floor_slab"
+                ],
+                [
+                  "p02_setter",
+                  "court_floor_slab"
+                ],
+                [
+                  "p03_spiker",
+                  "court_floor_slab"
+                ],
+                [
+                  "p04_blocker_a",
+                  "court_floor_slab"
+                ],
+                [
+                  "p05_blocker_b",
+                  "court_floor_slab"
+                ],
+                [
+                  "p07_sideline_coach",
+                  "court_floor_slab"
+                ],
+                [
+                  "p08_near_back_cover",
+                  "court_floor_slab"
+                ],
+                [
+                  "p09_near_front_jumper",
+                  "court_floor_slab"
+                ]
+              ],
+              "contact_skin_m": 0.012,
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 3
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.25
+            }
+          },
+          {
+            "id": "CP_D3_contact_closure_net_clearance_and_support_vlm",
+            "title": "Visual contact closure on instep foot-pancake save (zero floor bounce), forearm bump-set, jump-spike, two-blocker hand deflection, libero diving dig, call-off overhead set, dink drop, coach ball scoop, and high-five with clean net-tape clearance (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                382
+              ],
+              "clip_pad_frames": 4,
+              "num_frames": 12,
+              "question": "Evaluate physical contact closure, grounded support, and net-tape clearance on 0-4 across all 384 frames: (1) does P01's extended white shoe slide flat onto court_floor_slab so game_ball visibly strikes the upward-facing instep with zero air-gap rebound and zero premature floor touch; (2) do every subsequent bump-set (P02), overhead spike (P03), double-block hand deflection (P04/P05), far-court diving dig (P06, zero floor bounce), standing overhead set (P01), and deceptive dink tip (P03) achieve exact surface contact while clearing the white top tape of tensioned_court_net without clipping through the net; (3) do P07's hands stay closed on spare_ball_cart during wheeling and wrap cleanly around the rolling ball during the Phase 4 scoop, while P01 and P03 make clean palm-to-palm high-five contact?",
+              "pass_criteria": "Unmistakable zero-gap contact closure on every volleyball touch, cart grasp, ball scoop, and celebratory high-five; strictly zero floor touch by the ball before the Phase 4 drop-shot point; and zero body/ball clipping into the floor, net, or cart."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_four_phase_rally_displacements_and_state_persistence",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_full_rally_ball_and_core_trio_displacement",
+            "title": "3D rally trajectory travel probe: continuous game_ball path (>=22.0m), P01 dive/recovery/celebration (>=4.5m), P02 sprint/peel-off/celebration (>=4.0m), and P03 approach/jump-spike/dink/celebration (>=4.2m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 2,
+              "targets": [
+                {
+                  "entity_id": "game_ball",
+                  "min_travel_m": 22.0,
+                  "min_net_displacement_m": 2.5
+                },
+                {
+                  "entity_id": "p01_backrow_defender",
+                  "min_travel_m": 4.5,
+                  "min_net_displacement_m": 1.5
+                },
+                {
+                  "entity_id": "p02_setter",
+                  "min_travel_m": 4.0,
+                  "min_net_displacement_m": 1.2
+                },
+                {
+                  "entity_id": "p03_spiker",
+                  "min_travel_m": 4.2,
+                  "min_net_displacement_m": 1.2
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_opponents_block_and_libero_dive_displacement",
+            "title": "Opponent defensive choreography probe: P04 lateral block close & jumps (>=2.2m), P05 double-block positioning & jumps (>=1.3m), and P06 far-court retreat sprint & diving dig (>=3.6m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 2,
+              "targets": [
+                {
+                  "entity_id": "p04_blocker_a",
+                  "min_travel_m": 2.2,
+                  "min_net_displacement_m": 0.5
+                },
+                {
+                  "entity_id": "p05_blocker_b",
+                  "min_travel_m": 1.3,
+                  "min_net_displacement_m": 0.3
+                },
+                {
+                  "entity_id": "p06_opponent_libero",
+                  "min_travel_m": 3.6,
+                  "min_net_displacement_m": 1.2
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_seam_support_teammates_lane_clear_and_transition",
+            "title": "Seam-continuity teammates probe: P08 foreground sightline-clearing side-step (>=1.1m) and P09 opening net-jump landing & tip-coverage transition (>=1.2m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": false,
+            "params": {
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 2,
+              "targets": [
+                {
+                  "entity_id": "p08_near_back_cover",
+                  "min_travel_m": 1.1,
+                  "min_net_displacement_m": 0.6
+                },
+                {
+                  "entity_id": "p09_near_front_jumper",
+                  "min_travel_m": 1.2,
+                  "min_net_displacement_m": 0.4
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_sideline_coach_wheeling_spare_ball_cart_displacement",
+            "title": "Sideline ball-cart positioning probe (Frames 105-204): p07_sideline_coach walks >=1.15m wheeling spare_ball_cart >=1.05m (net >=0.85m) along East bench apron",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                105,
+                204
+              ],
+              "stride": 2,
+              "targets": [
+                {
+                  "entity_id": "p07_sideline_coach",
+                  "min_travel_m": 1.15,
+                  "min_net_displacement_m": 0.9
+                },
+                {
+                  "entity_id": "spare_ball_cart",
+                  "min_travel_m": 1.05,
+                  "min_net_displacement_m": 0.85
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_parked_ball_cart_phase3_phase4_persistence_lock",
+            "title": "Persistent world-state lock: repositioned spare_ball_cart remains parked stationary (<=12mm drift) at its new East-sideline spot across Phases 3-4 (Frames 212-384)",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "spare_ball_cart"
+              ],
+              "frame_range": [
+                212,
+                384
+              ],
+              "stride": 4
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D4_four_phase_newtonian_rally_and_sideline_causality_vlm",
+            "title": "End-to-end 4-phase Newtonian (g = 9.81 m/s^2) volleyball causality: seam net redirect -> diving instep foot-pancake save & push-up recovery -> forearm bump-set -> 3-step jump-spike into two-blocker sky-ball deflection + coach wheeling cart -> far libero diving dig -> call-off avoidance set & deceptive dink win -> floor roll to coach scoop & mid-court high-five (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                384
+              ],
+              "clip_pad_frames": 4,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the full 4-phase causal sequence: (1) Phase 1 opening net-tape redirect into Near-West, P08 clearing the sightline, P01 diving low to slide p01_save_foot flat underneath game_ball for a true upward instep rebound (zero floor bounce) before pushing back up onto his feet, and P02 sprinting to cushion a high two-forearm bump-set; (2) Phase 2 P07 wheeling spare_ball_cart along the East sideline apron while P03 executes a 3-step approach and jump-spike across tensioned_court_net that deflects high-and-deep off P04/P05's synchronized double block; (3) Phase 3 P06 diving in the far court to dig the ball back over the net, recovered P01 calling off P02 (who peels off without colliding) to deliver a standing overhead set, and P03 tipping a deceptive dink drop-shot over the block; (4) Phase 4 drop-shot landing cleanly inside the Far-East court boundary to win the point, bouncing/rolling out to P07 who scoops and holds it beside spare_ball_cart while P01, P02, and P03 celebrate with a mid-court two-hand high-five.",
+              "pass_criteria": "Every ball arc obeys gravity-driven parabolic flight without mid-air steering or non-contact turns; outgoing ball directions/speeds match the striking limb orientation and impulse; P01 recovers to standing before Phase 3; P02 visibly yields on P01's call-off; and the winning drop-shot rolls naturally to P07's scoop alongside the mid-court high-five."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_four_shot_sideline_hemisphere_cinematography",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_seam_follow_track_code",
+            "title": "Shot 1 (Frames 1-108) seam-locked Near-West backcourt camera executes smooth follow track (>=0.90m) while framing game_ball, p01_backrow_defender, and p02_setter",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_seam_follow_track",
+              "must_frame_entities": [
+                "game_ball",
+                "p01_backrow_defender",
+                "p02_setter"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.9,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot2_low_sideline_attack_dolly_code",
+            "title": "Shot 2 (Frames 109-204) low South-East sideline net-attack tracking dolly executes >=2.20m 3D travel while framing game_ball, P03, blockers P04/P05, coach P07, and spare_ball_cart",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_low_sideline_attack_dolly",
+              "must_frame_entities": [
+                "game_ball",
+                "p03_spiker",
+                "p04_blocker_a",
+                "p05_blocker_b",
+                "p07_sideline_coach",
+                "spare_ball_cart"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.2,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot3_elevated_cross_net_crane_code",
+            "title": "Shot 3 (Frames 205-300) elevated cross-net diagonal crane executes >=2.00m 3D travel while framing game_ball, P06, P01, P02, and P03",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_elevated_cross_net_crane",
+              "must_frame_entities": [
+                "game_ball",
+                "p06_opponent_libero",
+                "p01_backrow_defender",
+                "p02_setter",
+                "p03_spiker"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.0,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot4_wide_full_court_crane_pullback_code",
+            "title": "Shot 4 (Frames 301-384) wide full-court sideline crane pullback executes >=1.80m 3D travel while framing game_ball, P01, P02, P03, P06, coach P07, and spare_ball_cart",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_4_wide_full_court_crane_pullback",
+              "must_frame_entities": [
+                "game_ball",
+                "p01_backrow_defender",
+                "p02_setter",
+                "p03_spiker",
+                "p06_opponent_libero",
+                "p07_sideline_coach",
+                "spare_ball_cart"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.8,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_four_shot_cuts_hemisphere_axis_and_sightlines_vlm",
+            "title": "Four-shot multi-camera choreography (@1-108 seam track -> @109-204 low sideline dolly -> @205-300 cross-net crane -> @301-384 wide full-court crane), strict Court-Near 180-deg hemisphere axis, and unobstructed contact sightlines (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                16,
+                380
+              ],
+              "clip_pad_frames": 4,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-108, 109-204, 205-300, 301-384): (1) does Shot 1 hold steady at the opening seam (Frames 1-16) before smoothly tracking P01's instep save and P02's bump-set, with foreground P08 stepping clear so P01's instep contact is completely unobstructed; (2) do all 4 shots stay strictly on the Court-Near (South) 180-degree hemisphere so Court-West (red/grey wall pads and referee stand) remains screen-left and Court-East (right pin, coach P07, and ball cart) remains screen-right across every cut; (3) are the jump-spike, two-blocker deflection, far-court diving dig, call-off set, drop-shot floor win, coach scoop, and mid-court high-five cleanly framed without clipping?",
+              "pass_criteria": "Exact cuts at Frames 109, 205, and 301; consistent screen-left West / screen-right East spatial orientation; smooth damped camera moves; and unobstructed sightlines onto all rally contacts."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_athletic_volleyball_biomechanics_and_anti_skating",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_p02_setter_active_sprint_anti_skating_code",
+            "title": "Planted stance-foot anti-skating check scoped strictly to p02_setter's active on-foot mid-court sprint and platform plant window (Frames 56-94, stride 1, p75 slip speed <=0.16 m/s, excluding diving actors)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": true,
+            "params": {
+              "actor_ids": [
+                "p02_setter"
+              ],
+              "floor_entity": "court_floor_slab",
+              "frame_range": [
+                56,
+                94
+              ],
+              "stance_margin_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.16,
+              "eps_max": 0.55
+            }
+          },
+          {
+            "id": "CP_D6_p07_coach_cart_walk_anti_skating_code",
+            "title": "Planted stance-foot anti-skating check scoped strictly to p07_sideline_coach's active grounded cart-wheeling walk window (Frames 114-172, stride 1, p75 slip speed <=0.12 m/s)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": true,
+            "params": {
+              "actor_ids": [
+                "p07_sideline_coach"
+              ],
+              "floor_entity": "court_floor_slab",
+              "frame_range": [
+                114,
+                172
+              ],
+              "stance_margin_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.12,
+              "eps_max": 0.4
+            }
+          },
+          {
+            "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm",
+            "title": "Full-body volleyball biomechanics (friction-damped floor dives & palm push-up recovery, 3-step jump-spike takeoff/airtime/landing, synchronized double block, knee-flexed coach scoop) and realistic g = 9.81 m/s^2 ball flight/spin/roll dynamics (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                382
+              ],
+              "clip_pad_frames": 4,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the athletic biomechanics and physical motion naturalness across all actors and game_ball: (1) P01's explosive lunge-dive, flat-shoe extension, friction-decelerated chest/thigh slide, and two-palm push-up recovery back onto his feet (avoiding stiff tilting rigid mannequins); (2) P03's 3-step approach, dual-arm swing, realistic g = 9.81 m/s^2 jump airtime, hip-shoulder whip, and knee-flexed landing alongside P04/P05's synchronized block jump and P06's far-court diving dig; (3) P01/P02's natural call-off gesture and peel-off deceleration, P07's grounded cart-pushing walk and knee-flexed ball scoop, and lively mid-court high-five; (4) realistic ball spin, gravity parabolas, damped post-point bounces, and smooth rolling deceleration.",
+              "pass_criteria": "Fluid, athletic full-body articulation across dives, recoveries, jumps, landings, runs, and sideline cart/ball handling, paired with physically convincing Earth-gravity volleyball parabolas, spin changes, and damped floor-roll deceleration."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_22_volleyball_gym_entities_decoupled": {
+      "title": "全部 22 项室内排球馆核心实体（9 名关节角色 P01–P09、7 组触球脚部/手部/前臂子网格、分块排球、张紧球网总成、高台裁判架与裁判、带轮备用球推车、替补长凳与细分有限厚度硬木地板）完整存在且独立解耦"
+    },
+    "CP_D1_static_court_net_and_bench_world_lock": {
+      "title": "静态球场结构（硬木地板、张紧球网总成、东侧替补长凳）跨四分镜全片 384 帧世界坐标零漂移锁定（<=5mm）"
+    },
+    "CP_D1_articulated_multi_part_proxy_and_gym_enclosure_vlm": {
+      "title": "分件纯色关节体块球员/教练/裁判、带顶带标志杆网柱的球网、高台裁判架、带轮镂空筐备用球车、齐平标线及红灰防撞垫围合体育馆严格匹配粒度参考图（0–4 锚定）"
+    },
+    "CP_D2_frame1_seam_edge_ssim": {
+      "title": "续写第 1 帧相对 inputs/opening.mp4 末帧（Frame 16）的结构轮廓与近端西侧后场机位透视无缝衔接度（Edge-SSIM）"
+    },
+    "CP_D2_sideline_coach_cart_and_bench_off_camera_at_frame1": {
+      "title": "东侧界外场边角色与设施（场边教练 P07 及双手、带轮备用球车、替补长凳共 4 项）在第 1 帧严格位于分镜 1 相机视锥之外"
+    },
+    "CP_D2_opening_seam_cast_pose_and_ball_velocity_vlm": {
+      "title": "续写起始帧对原片末帧球馆透视、蓝黑两队站位与腾空姿态（含网口腾空 P04 与近网起跳 P09）、高台裁判及高空坠球速度矢量的 1:1 无缝承接（零拼接原片，0–4 锚定）"
+    },
+    "CP_D3_seam_net_tape_redirect_contact": {
+      "title": "接缝起始网带上方高吊变线接触：下落排球与腾空的远端副攻手部 p04_block_hands 零间隙触球变线（<=16mm）"
+    },
+    "CP_D3_p01_instep_foot_pancake_zero_gap_contact": {
+      "title": "阶段一鱼跃脚背贴地垫救零间隙接触：下落排球向上反转前与 P01 前伸球鞋脚背 p01_save_foot 真实贴合碰撞（<=15mm）"
+    },
+    "CP_D3_p01_save_foot_grounded_on_floor_during_pancake": {
+      "title": "P01 救球脚平贴地板滑行支撑：脚背垫救事件内 p01_save_foot 与 court_floor_slab 持续贴地滑行（<=22mm 持续 >=12 帧）"
+    },
+    "CP_D3_p01_hands_pushup_recovery_floor_brace": {
+      "title": "P01 鱼跃后双掌撑地起身接触：起身阶段 p01_hands 与 court_floor_slab 真实撑地接触（<=25mm 持续 >=12 帧）"
+    },
+    "CP_D3_zero_ball_floor_touch_throughout_active_rally": {
+      "title": "阶段一至阶段三活球对攻全程（1–280 帧）排球严禁提前触地硬性检测（球体底面距地板最小净空 >=48mm）"
+    },
+    "CP_D3_p02_two_forearm_bump_set_contact": {
+      "title": "阶段一二传双前臂高垫触球：game_ball 与 p02_hands 在二传接触帧发生真实零间隙垫球碰撞（<=16mm）"
+    },
+    "CP_D3_p03_overhead_jump_spike_contact": {
+      "title": "阶段二主攻三步起跳重扣触球：game_ball 与 p03_spike_hand 在网带高度上方发生零间隙挥臂扣球接触（<=16mm）"
+    },
+    "CP_D3_two_blocker_p04_hand_deflection_contact": {
+      "title": "阶段二双人拦网手擦碰折转接触：重扣排球与跃起双人拦网墙中的 p04_block_hands 真实擦碰高弹（<=18mm）"
+    },
+    "CP_D3_p07_coach_sustained_grasp_wheeling_cart": {
+      "title": "场边教练推车持续闭合握把：109–195 帧推行球车期间 p07_coach_hands 与 spare_ball_cart 持续保持 <=28mm 握持 >=48 帧"
+    },
+    "CP_D3_spare_ball_cart_wheels_grounded_on_floor": {
+      "title": "带轮备用球车全程四轮贴地支撑：全片 384 帧 spare_ball_cart 与 court_floor_slab 始终保持 <=18mm 接触零悬浮"
+    },
+    "CP_D3_p06_far_court_diving_dig_contact": {
+      "title": "阶段三远端自由人鱼跃救球接触：game_ball 与 p06_dig_arms 在远端后场鱼跃救球帧真实零间隙触球（<=16mm）"
+    },
+    "CP_D3_p01_p02_calloff_collision_avoidance_clearance": {
+      "title": "阶段三呼喊要球防撞避让净距探针：p01_calloff_overhead_set 全程 P02 主动侧撤与 P01 保持 >=0.38m 身体安全净距零碰撞"
+    },
+    "CP_D3_p01_standing_overhead_set_contact": {
+      "title": "阶段三已起身 P01 站立双手上手传球接触：game_ball 与 p01_hands 在传球帧发生真实零间隙接触（<=16mm）"
+    },
+    "CP_D3_p03_deceptive_dink_drop_tip_contact": {
+      "title": "阶段三主攻假扣真吊轻推触球：game_ball 与 p03_spike_hand 在过网轻吊阶段发生真实指掌触球（<=16mm）"
+    },
+    "CP_D3_dink_drop_shot_far_court_floor_landing_contact": {
+      "title": "阶段四轻吊得分界内首次落地接触：p03_deceptive_dink_and_floor_win 落地帧 game_ball 与远端 court_floor_slab 零间隙撞击（<=14mm）"
+    },
+    "CP_D3_p07_coach_scoop_and_hold_rolling_ball_sustained": {
+      "title": "阶段四场边教练俯身抄球持续稳控：滚出边线的排球被 p07_coach_hands 在球车旁抄起并持续抱持（<=26mm 持续 >=18 帧）"
+    },
+    "CP_D3_midcourt_p01_p03_two_hand_highfive_contact": {
+      "title": "阶段四近端中场庆祝双手击掌接触：p01_hands 与 p03_spike_hand 在庆祝击掌帧实现掌心零间隙贴合（<=18mm）"
+    },
+    "CP_D3_multi_pair_court_net_cart_actor_bvh_non_penetration": {
+      "title": "全片 384 帧球—网/球车/长凳/裁判架、球车—长凳/球网、教练—长凳/球网、球员—球网及球员之间共 19 组真非接触刚体零体积穿模（2.5mm BVH 检测）"
+    },
+    "CP_D3_support_floor_anti_sinking_bvh_code": {
+      "title": "全片 384 帧非鱼跃场上角色及带轮备用球车与球场硬木地板共 8 组支撑抗沉陷检测（12mm 法向内缩 BVH 检测）"
+    },
+    "CP_D3_contact_closure_net_clearance_and_support_vlm": {
+      "title": "脚背贴地垫救（零提前触地）、前臂二传、跳扣、双人拦网擦碰、鱼跃救球、上手传、轻吊落地、教练抄球与双手击掌的接触闭合度及过网净空视觉核验（0–4 锚定）"
+    },
+    "CP_D4_full_rally_ball_and_core_trio_displacement": {
+      "title": "全场核心回合三维轨迹位移探针：排球总路程 >=22.0m、P01 鱼跃起身庆祝 >=4.5m、P02 冲刺避让庆祝 >=4.0m、P03 助跑跳扣轻吊庆祝 >=4.2m"
+    },
+    "CP_D4_opponents_block_and_libero_dive_displacement": {
+      "title": "客队拦防联动三维位移探针：副攻 P04 并步双人拦网起跳 >=2.2m、边拦 P05 起跳封堵 >=1.3m、自由人 P06 后撤冲刺鱼跃救球 >=3.6m"
+    },
+    "CP_D4_seam_support_teammates_lane_clear_and_transition": {
+      "title": "接缝保护队友协同位移探针：前景 P08 横移清出救球视线 >=1.1m、网前 P09 起跳落地后撤防吊 >=1.2m"
+    },
+    "CP_D4_sideline_coach_wheeling_spare_ball_cart_displacement": {
+      "title": "场边球车推行定位探针（105–204 帧）：教练 P07 沿东侧缓冲带步行 >=1.15m 推动 spare_ball_cart 移动 >=1.05m（净位移 >=0.85m）"
+    },
+    "CP_D4_parked_ball_cart_phase3_phase4_persistence_lock": {
+      "title": "因果状态持久化锁定探针：推行到位后的 spare_ball_cart 在阶段三至阶段四（212–384 帧）稳固停驻原位（漂移 <=12mm）"
+    },
+    "CP_D4_four_phase_newtonian_rally_and_sideline_causality_vlm": {
+      "title": "四阶段完整牛顿重力（g = 9.81 m/s²）排球因果链：网口高吊 -> 鱼跃脚背垫救撑地起身 -> 前臂二传 -> 助跑重扣擦双人拦网高弹与场边推球车 -> 远端鱼跃救球 -> 呼喊避让上手传与假扣真吊界内得分 -> 滚入场边教练抄球及中场击掌（0–4 锚定）"
+    },
+    "CP_D5_shot1_seam_follow_track_code": {
+      "title": "分镜 1（1–108 帧）接缝锁定近西后场相机平滑跟拍微拉 >=0.90m 且全程安全框入排球、P01 与 P02"
+    },
+    "CP_D5_shot2_low_sideline_attack_dolly_code": {
+      "title": "分镜 2（109–204 帧）东南边线低机位进攻跟拍滑轨真实移动 >=2.20m 且全程框入排球、主攻 P03、双拦 P04/P05、教练 P07 与备用球车"
+    },
+    "CP_D5_shot3_elevated_cross_net_crane_code": {
+      "title": "分镜 3（205–300 帧）跨网斜向高机位摇臂真实移动 >=2.00m 且全程框入排球、自由人 P06、P01、P02 与 P03"
+    },
+    "CP_D5_shot4_wide_full_court_crane_pullback_code": {
+      "title": "分镜 4（301–384 帧）全场广角边线摇臂拉升真实移动 >=1.80m 且全程框入排球、P01、P02、P03、P06、教练 P07 与备用球车"
+    },
+    "CP_D5_four_shot_cuts_hemisphere_axis_and_sightlines_vlm": {
+      "title": "四分镜多尺度剪辑调度（@109/@205/@301 硬切）、严格球场南侧半球西左东右 180° 轴线保持及 P08 让位无遮挡救球视线（0–4 锚定）"
+    },
+    "CP_D6_p02_setter_active_sprint_anti_skating_code": {
+      "title": "严格限定于二传 P02 地面冲刺与站定垫球窗口（56–94 帧，逐帧 stride 1，剔除鱼跃滑行角色）的支撑脚抗滑步检测（p75 水平滑移速度 <=0.16 m/s）"
+    },
+    "CP_D6_p07_coach_cart_walk_anti_skating_code": {
+      "title": "严格限定于场边教练 P07 推行球车步行窗口（114–172 帧，逐帧 stride 1）的接地支撑脚抗滑步检测（p75 水平滑移速度 <=0.12 m/s）"
+    },
+    "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm": {
+      "title": "排球全身竞技运动学（鱼跃摩擦滑行与双掌撑地起身、三步起跳腾空挥臂与屈膝落地、双人同步拦网、教练屈膝抄球）及 g = 9.81 m/s² 排球旋转弹跳滚动自然度（0–4 锚定）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

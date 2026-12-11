@@ -1,0 +1,879 @@
+{
+  "task_id": "3d_002_rec_img",
+  "title_en": "12-View Calibrated Multi-Zone Vaulted Exhibition Hall, Glazed Multi-Portal Corridors, Asymmetric Staircases, Cantilevered Display Vitrines & MuJoCo Physics Reconstruction",
+  "title_zh": "12 视角标定交叉拱顶展厅、三向玻璃双门连通走廊、不对称石材双楼梯、悬挑橙色凹龛展柜与 MuJoCo 物理场景重建",
+  "track": "3D_Track",
+  "track_short": "3D",
+  "category": "reconstruction",
+  "category_zh": "重建",
+  "category_en": "Reconstruction",
+  "subtype_zh": "多视图图像三维重建",
+  "subtype_en": "Multi-View 3D Reconstruction",
+  "granularity_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+  "granularity_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+  "specs": {
+    "resolution": "Multi-View 3D + MuJoCo XML",
+    "fps": "Static 3D + Physics Sim",
+    "frames": "Frame 1 + MuJoCo Steps",
+    "duration": "3D + Physics",
+    "engine": "4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/simulation/scene.xml",
+      "submission/coordinate_transform.json",
+      "submission/scene_manifest.json",
+      "submission/render.py",
+      "submission/REPORT.md"
+    ]
+  },
+  "highlights_zh": [
+    "固定 12 相机标定与四向展厅罗盘：严格锁定全部 OpenCV PINHOLE 相机内外参（单一可逆相似变换），打通东侧挂钟黄灰方格砖走廊、北侧挂墙双灭火器走廊、南侧一开一闭不对称玻璃门走廊及西侧超算与不对称双楼梯四大方位",
+    "19 实体水密解耦与真实中空负空间：外围墙与拱顶单面背面剔除保障四象限无遮挡检视；完整保留三组贯通玻璃门洞、四只悬挑玻璃展柜底部 >=0.55m 悬空净空、挂墙双灭火器踢脚线上方悬装净空及双楼梯独立石材踏步",
+    "Blender 4.5 + MuJoCo 4.x 跨引擎物理一致性：要求 >=10 个非焊死自由度刚体（>=8 扇铰链门 + 独立落地超算多层刚体与卡通怪兽立牌）在 0.0mm 初始穿插与 3.0s 重力下漂移 <5.0mm，并验证 7 组标准门扇驱动器无碰撞独立扫掠 >=0.35 rad"
+  ],
+  "highlights_en": [
+    "Fixed 12-Camera Calibration & 4-Way Hall Compass: Locks all OpenCV PINHOLE intrinsics/extrinsics under one global similarity transform connecting the East clock-topped checkered corridor, North extinguisher portal, South asymmetric portal, and West supercomputer alcove & staircases.",
+    "19 Decoupled Entities & True Hollow Negative Spaces: Enforces backface-culled outer walls/vaults for unobstructed oblique inspection, unsealed walk-through glazed portals, >=0.55m floor clearance beneath 4 cantilevered orange vitrines, wall-bracket-mounted extinguishers above skirting, and discrete stair treads.",
+    "Coupled Blender 4.5 & MuJoCo Physics Verification: Requires >=10 non-welded DOF bodies (>=8 hinged doors + freejoint freestanding supercomputer tiers & monster standee) settling within <5.0mm over 3.0s at 0.0mm initial penetration, plus 7 canonical door actuators sweeping >=0.35 rad collision-free."
+  ],
+  "media": [
+    {
+      "label_zh": "images/0001_view_01.jpg",
+      "label_en": "images/0001_view_01.jpg",
+      "path": "media/3d_002_rec_img/images__0001_view_01.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0002_view_02.jpg",
+      "label_en": "images/0002_view_02.jpg",
+      "path": "media/3d_002_rec_img/images__0002_view_02.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0003_view_03.jpg",
+      "label_en": "images/0003_view_03.jpg",
+      "path": "media/3d_002_rec_img/images__0003_view_03.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0004_view_04.jpg",
+      "label_en": "images/0004_view_04.jpg",
+      "path": "media/3d_002_rec_img/images__0004_view_04.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0005_view_05.jpg",
+      "label_en": "images/0005_view_05.jpg",
+      "path": "media/3d_002_rec_img/images__0005_view_05.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0006_view_06.jpg",
+      "label_en": "images/0006_view_06.jpg",
+      "path": "media/3d_002_rec_img/images__0006_view_06.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0007_view_07.jpg",
+      "label_en": "images/0007_view_07.jpg",
+      "path": "media/3d_002_rec_img/images__0007_view_07.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0008_view_08.jpg",
+      "label_en": "images/0008_view_08.jpg",
+      "path": "media/3d_002_rec_img/images__0008_view_08.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0009_view_09.jpg",
+      "label_en": "images/0009_view_09.jpg",
+      "path": "media/3d_002_rec_img/images__0009_view_09.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0010_view_10.jpg",
+      "label_en": "images/0010_view_10.jpg",
+      "path": "media/3d_002_rec_img/images__0010_view_10.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0011_view_11.jpg",
+      "label_en": "images/0011_view_11.jpg",
+      "path": "media/3d_002_rec_img/images__0011_view_11.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0012_view_12.jpg",
+      "label_en": "images/0012_view_12.jpg",
+      "path": "media/3d_002_rec_img/images__0012_view_12.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    }
+  ],
+  "prompt_md_en": "# Calibrated Multi-Zone Vaulted Exhibition Hall 3D & MuJoCo Physics Reconstruction (`3d_002_rec_img`)\n\n**Track:** `3D_Track` · **Category:** `reconstruction` (`rec_img`) · **Target:** Blender 4.5 LTS & MuJoCo 3.x/4.x\n\nReconstruct the static multi-zone groin-vaulted exhibition hall, its three connected glazed-portal corridors, its four cantilevered orange display niches, its asymmetric flanking stone staircases, and its central yellow faceted supercomputer installation recorded in the **12 calibrated photographs** (`images/0001_view_01.jpg` through `images/0012_view_12.jpg`). Deliver one self-contained, editable, render-ready Blender 4.5 LTS scene (`submission/scene.blend`) and a matching self-contained MuJoCo physics scene (`submission/simulation/scene.xml`) registered in the exact same metric coordinate frame. The photographed configuration is the canonical initial and saved state of both deliverables; diagnostic physics tests branch from temporary runtime copies of that state and must never alter or restage the saved deliverables.\n\n---\n\n## 1. Authorized Inputs & Photographed Evidence Boundary\n\nAll paths are relative to this task directory. Leave every input file unmodified:\n\n- `CASE.json`: Task identity, deliverable contract, and task metadata.\n- `PROTOCOL.md`: Execution constraints and deliverable specification.\n- `SCENE_MANIFEST.md`: Canonical 19-entity, calibrated camera, and MuJoCo assembly binding schema for `submission/scene_manifest.json`.\n- `CAMERA_FORMAT.md`: Authoritative calibration schema, OpenCV-to-Blender camera conversion, integer pixel-grid projection convention, and global similarity-transform contract.\n- `inputs.json`: Authoritative pairing of all **12** photographs under `images/` with their fixed calibration records under `cameras/`.\n- `images/0001_view_01.jpg` .. `images/0012_view_12.jpg`: All **12** authorized multi-view photographs.\n- `cameras/0001_view_01.json` .. `cameras/0012_view_12.json`: Fixed per-view intrinsics (`PINHOLE`), distortion records, and extrinsics.\n\nGround all 3D geometry, hollow openings, door angles, mounting interfaces, and PBR materials strictly in cross-view evidence from the 12 supplied photographs. General-purpose vision and 3D reconstruction tools may assist, provided every reconstructed structure and fixture is verified across all observing views. Do **not** hallucinate people, extra props, stock-asset replacements, or fake moving machinery inside static museum exhibits.\n\n---\n\n## 2. Fixed World-Space Hall Compass, Fixed Calibration & Metric Alignment\n\n1. **Fixed World-Space Hall Compass (Anchored to `View 01` / `images/0001_view_01.jpg`)**:\n   - **`Hall-East`** (forward along `View 01`'s optical axis, observed in `Views 01, 02, 09, 12`): Toward the **East Clock-Topped Glazed Double-Door Portal** (`east_portal_door_left` and `east_portal_door_right`, both swung open inward into the hall beneath a glazed rectangular transom and square-housed overhead analog clock), the connected yellow-and-gray **checkered tiled corridor** with its inward-open white side door (`tiled_corridor_white_door`), and the **four recessed orange arched display bays** flanking the clock portal along the `Hall-East` wall (two bays north of the portal in `Views 01, 02, 03` and two bays south of the portal in `Views 01, 08, 09, 12`), each housing a cantilevered wall-mounted illuminated glass showcase (`orange_niche_display_vitrines`).\n   - **`Hall-West`** (directly behind `View 01`, observed in `Views 06, 07, 11`): Toward the central arched alcove containing the **Yellow Faceted Supercomputer Installation** (`yellow_cray_base_and_showcase` and `yellow_cray_faceted_tower`), the paired exhibit plaques on the adjacent north-central pier, the **asymmetric flanking stone staircases** (`northwest_exit_staircase` on the right/north side and `southwest_recessed_staircase` on the left/south side when facing `Hall-West`), and the freestanding **green cartoon monster cutout standee** (`green_monster_standee`) in the `Hall-South-West` corner bay (`Views 07, 08`).\n   - **`Hall-North`** (screen-left from `View 01`, observed in `Views 03, 04, 05`): Toward the **North Side Glazed Double-Door Corridor Portal** (`north_portal_door_left` and `north_portal_door_right`, both swung open inward into the hall, leading into the north smooth-floored cabinet corridor), the **two wall-bracket-mounted red fire extinguishers** (`wall_mounted_fire_extinguishers`) suspended above the dark tile skirting on the white return wall behind `north_portal_door_right`, the `\"Milestones\"` printed wall-text bay to its east (`Views 03, 04`), and the recessed **closed arched dark-framed glazed double doorway** (`northwest_arched_double_doors`) adjacent to `northwest_exit_staircase` (`Views 04, 05, 06, 11`).\n   - **`Hall-South`** (screen-right from `View 01`, observed in `Views 07, 08, 10`): Toward the **South Side Glazed Double-Door Corridor Portal** (`south_portal_door_left` swung open inward into the hall and `south_portal_door_right` closed flush in the dark frame, opening into the south smooth-floored corridor).\n   - **`Hall-Up` (`+Z`)**: Vertically upward in meters from the continuous horizontal hall and corridor floor plane (`hall_and_corridor_floors`) to the cream groin-vaulted ceiling arches and suspended circular disc pendant luminaires (`vault_pendant_luminaires`).\n\n2. **Fixed Camera Calibration & Single Global Similarity Transform (`submission/coordinate_transform.json`)**:\n   - Follow `CAMERA_FORMAT.md` verbatim. Treat all 12 supplied intrinsics (`K`), distortion parameters, and relative extrinsics as strictly fixed. Never alter individual camera poses, focal lengths, principal points, or crops to hide geometric drift.\n   - Construct the entire scene in **one right-handed, `+Z`-up, meter-scaled coordinate frame**, mapped from dataset coordinates by **one invertible global similarity transform** (`X_scene = scale * (rotation @ X_dataset) + translation` with `scale > 0` and proper orthonormal `3x3` `rotation`, `det(rotation) = +1`) recorded in `submission/coordinate_transform.json`, with an explicit metric scale justification and uncertainty note.\n   - Apply the exact same global similarity transform to all 12 Blender cameras, all visible Blender meshes, and all MuJoCo bodies, visual meshes, collision shapes, and joint axes.\n   - Instantiate all **12 calibrated Blender camera objects** in `submission/scene.blend` using their exact canonical `image_id` names `\"0001_view_01\"` through `\"0012_view_12\"` (`hide_render = False`), applying `C_blender = C_opencv @ diag(1, -1, -1, 1)` and exact intrinsics derived from `K` and the native `6205 × 4133` calibration domain. Save `submission/scene.blend` with the calibrated `3:2` render resolution (`scene.render.resolution_x = 6205`, `scene.render.resolution_y = 4133`, or an exact `6205:4133` integer scale with `pixel_aspect_x = pixel_aspect_y = 1.0`), and configure every calibrated camera with `sensor_fit = 'HORIZONTAL'` (or `'AUTO'`) so horizontal field of view and 3D projection stay invariant even if an external inspection pass overrides output dimensions.\n\n---\n\n## 3. Multi-Zone Connected Architecture, 19 Decoupled Entities & Hollow Negative Spaces\n\nReconstruct the cross-vaulted main hall, perimeter pier aisles, three connected walk-through corridors, four orange display alcoves, asymmetric stair approaches, and central installation as **one connected 3D architectural space**. Bind all **19 canonical entities** defined in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects (never fuse props, doors, or piers into a single monolithic shell):\n\n1. **Groin-Vaulted Hall Shell, Piers, Continuous Floors & Pendant Luminaires (`Views 01–12`)**:\n   - **`hall_and_corridor_floors` & `hall_walls_vaults_and_corridors`**: `hall_and_corridor_floors` must span the **continuous horizontal floor across the main vaulted hall and all three connected corridors** (`Hall-East` yellow-and-gray checkered tiled corridor, `Hall-North` smooth gray corridor, and `Hall-South` smooth gray corridor) with flush walk-through thresholds. `hall_walls_vaults_and_corridors` binds the outer perimeter walls, cream groin-vaulted ceiling shell, recessed orange arched niche backing walls, `\"Milestones\"` printed plaster wall bay, fixed dark portal frames and glazed transoms (including the overhead square-housed analog clock above the East portal and the semicircular arched lunette above the North-West vestibule doors), wall signage/plaques (including the illuminated green `Exit` sign above the North-West stairs), and the three connected corridor walls, lockers, ceilings, and far glazed corridor partitions.\n   - **`vault_masonry_piers`**: Reconstruct the interior structural ochre-olive masonry piers and arch pilasters with their dark ceramic tile base skirting (`~0.10–0.12 m` high) as closed watertight 3D solids seated on `hall_and_corridor_floors`, keeping all under-arch circulation aisles around the piers completely open.\n   - **`vault_pendant_luminaires`**: Reconstruct the suspended circular white disc pendant luminaires hanging on vertical rods from molded circular ceiling medallions along the central groin-vault nave (`Views 03, 04, 05, 07, 08, 10`), complete with their smaller cylindrical lower sensor/uplight pods (`>= 2.30 m` clear headroom above `hall_and_corridor_floors`).\n\n2. **Three Glazed Double-Door Corridor Portals, Cantilevered Orange Display Vitrines & Wall-Mounted Extinguishers**:\n   - **East Clock-Topped Tiled-Corridor Portal (`Views 01, 02, 09, 12`)**: Reconstruct **`east_portal_door_left`** (with silver lever handle) and **`east_portal_door_right`** as distinct dark-framed transmissive-glass door leaves with real frame and pane thickness at their photographed inward-open angles, leaving an unobstructed walk-through portal into the checkered tiled corridor. Inside that tiled corridor on the left (`Hall-North`) wall, decouple **`tiled_corridor_white_door`**, the white solid corridor side door swung open `~90 deg` with its silver lever handle. Never seal the portal or glass panes with opaque planes.\n   - **Four Cantilevered Orange Display Vitrines (`Views 01, 02, 03, 08, 09, 12`)**: Inside the four recessed orange arched bays along the `Hall-East` wall (two north and two south of the clock portal), reconstruct **`orange_niche_display_vitrines`** — the four cantilevered wall-mounted dark-framed illuminated glass display cases containing interior exhibit panels/artifacts. Preserve their **true mid-wall cantilever suspension (`>= 0.55 m` open floor clearance beneath every vitrine above `hall_and_corridor_floors`)** and hollow recess geometry without intruding into adjacent archways.\n   - **North Extinguisher Portal & Bracket-Mounted Fire Extinguishers (`Views 03, 04, 05`)**: Reconstruct **`north_portal_door_left`** (with silver lever handle) and **`north_portal_door_right`** at their photographed inward-open angles leading into the north cabinet-lined corridor. Behind `north_portal_door_right` on the white east return wall, decouple **`wall_mounted_fire_extinguishers`** — the compact left red extinguisher (with black flared horn) and taller right red extinguisher (with looped black hose and horn) **mounted on wall brackets above the dark tile skirting (`>= 0.12 m` clear above `hall_and_corridor_floors`)**. Do not drop them onto the floor, and do not merge or interpenetrate them with the wall, jamb, or open glass pane of `north_portal_door_right`.\n   - **North-West Recessed Arched Glazed Double Doorway (`Views 04, 05, 06, 11`)**: Beside `northwest_exit_staircase`, decouple **`northwest_arched_double_doors`**, binding **only the two lower rectangular closed dark-framed glazed door leaves** (with meeting-stile lever handle) below the fixed semicircular arched transom.\n   - **South Asymmetric Corridor Portal (`Views 07, 08, 10`)**: Reconstruct the asymmetric photographed configuration of the `Hall-South` corridor portal: **`south_portal_door_left`** (with silver lever handle) swung **open inward** into the hall, and **`south_portal_door_right`** (with top closer arm) resting **closed flush** inside the right half of the portal frame while keeping the left half open into the south corridor.\n\n3. **Central Yellow Faceted Supercomputer Installation, Asymmetric Staircases & South-West Standee (`Views 05, 06, 07, 08, 11`)**:\n   - **`yellow_cray_base_and_showcase` & `yellow_cray_faceted_tower`**: Reconstruct the `Hall-West` supercomputer exhibit without inventing internal moving machinery:\n     * `yellow_cray_base_and_showcase` binds the curved C-shaped low yellow padded bench/plinth base (seated on `hall_and_corridor_floors` via its dark recessed toe-kick) together with the front transparent acrylic/glass wedge showcase housing visible internal copper coils, transformers, and power-supply electronics, topped by printed information sheets on its flat glass lid.\n     * `yellow_cray_faceted_tower` binds the tall 12-sided faceted yellow-and-black vertical cylindrical tower with its dark smoked-glass/wire-grid central vertical strip, decoupled from `yellow_cray_base_and_showcase` and terminating to seat **flush atop the horizontal upper deck/collar of `yellow_cray_base_and_showcase` (or inside a matching hollow non-overlapping socket) with zero volumetric mesh or collider overlap**.\n   - **Asymmetric Flanking Stone Staircases (`Views 05, 06, 07, 11`)**: Reconstruct both stone/terrazzo stair approaches around the yellow installation without assuming symmetry:\n     * **`northwest_exit_staircase`** (right/north of the yellow installation beneath the green `Exit` sign): wider open stair flight with discrete stone treads and risers (never a smooth ramp!), projecting rounded bullnose bottom step on `hall_and_corridor_floors`, stepped black tile skirting, and dark tubular wall handrail.\n     * **`southwest_recessed_staircase`** (left/south of the yellow installation): narrower stair flight tucked behind the arch pier with discrete treads and risers, curved rounded bottom step on `hall_and_corridor_floors`, and upper dark handrail leading toward the upper white landing pillar.\n   - **`green_monster_standee` (`Views 07, 08`)**: Reconstruct the freestanding contour-cut green cartoon monster cutout standee (with purple scarf and rear floor-bearing easel/support foot) standing on `hall_and_corridor_floors` in the `Hall-South-West` vaulted corner bay, cleanly separated from the surrounding piers and walls.\n\n---\n\n## 4. PBR Materials, Single-Sided Backface-Culled Outer Shell & Interior Lighting\n\n- Author clean UVs and Principled BSDF / PBR materials with explicit base color, roughness, metallic, and glass transmission channels grounded in the 12 photographs: satin-sheen olive-gray hall flooring, yellow-and-gray checkered corridor tiles, ochre-olive piers with glossy dark tile skirting, matte cream groin vaults, saturated orange display alcoves, dark anodized/painted metal door and vitrine frames with transmissive glass panes (`Transmission` / thin-glass roughness preserving clear corridor and extinguisher sightlines), bright yellow supercomputer panels with black vertical trim, transparent acrylic electronics housing with copper/metallic internals, textured terrazzo stair treads, glossy red fire extinguishers, and printed graphic textures on the monster standee and `\"Milestones\"` wall.\n- **Single-Sided Backface-Culled Exterior Enclosure**: Configure the outer perimeter walls, corridor outer shells, and upper vaulted ceiling shell of `hall_walls_vaults_and_corridors` with **inward-facing normals and `material.use_backface_culling = True`** (exempted from closed solid wall thickness) so external oblique diagnostic cameras inspect the interior piers, vaults, portals, stairs, vitrines, and yellow installation unobstructed while all 12 interior calibrated cameras render complete enclosed walls and vaults. Every interior pier, door leaf, staircase, vitrine box, supercomputer tier, extinguisher, and standee must remain a closed, watertight 3D volume.\n- Place real 3D Blender lights at the suspended vault pendant luminaires, illuminated orange display vitrines, yellow alcove backlight, and corridor ceiling strip lights. Do **not** use unlit/emissive shaders on ordinary walls/floors, baked viewpoint reflections, or 2D camera-projected photo cards.\n\n---\n\n## 5. Matching MuJoCo Physics Scene (`submission/simulation/scene.xml`)\n\nBuild a self-contained MuJoCo XML scene (`submission/simulation/scene.xml`, with all visual and collision mesh assets stored under relative paths inside `submission/simulation/`) aligned 1:1 with `submission/scene.blend`:\n\n1. **Explicit Load Paths & `>= 10` Decoupled Movable DOF Bodies (Zero Static Welds on Freestanding Exhibits or Operable Doors)**:\n   - Fix only structural construction and permanently fastened architectural mounts (`hall_and_corridor_floors`, `hall_walls_vaults_and_corridors`, `vault_masonry_piers`, `vault_pendant_luminaires`, `northwest_exit_staircase`, `southwest_recessed_staircase`, and fixed wall-mounted `orange_niche_display_vitrines` / extinguisher wall brackets).\n   - Model **at least 10 independent movable bodies with active degrees of freedom (`hinge` joints or `freejoint`)**:\n     * **Articulated Door Leaves (`>= 8` `hinge` bodies)**: All 6 glazed leaves of the East, North, and South hall portals (`east_portal_door_left`, `east_portal_door_right`, `north_portal_door_left`, `north_portal_door_right`, `south_portal_door_left`, `south_portal_door_right`), `tiled_corridor_white_door` inside the East corridor, and at least one (preferably both) hinged leaf of `northwest_arched_double_doors`.\n     * **Non-Welded `freejoint` Freestanding & Multi-Tier Bodies (`>= 3–4` `freejoint` bodies)**: Decouple `yellow_cray_base_plinth` (resting on `hall_and_corridor_floors`), `yellow_cray_faceted_tower` (borne under gravity through the base support chain without an invisible static weld), `cray_front_acrylic_showcase` (resting on `hall_and_corridor_floors` between the C-bench arms), and `green_monster_standee` (resting via its base/easel stand on `hall_and_corridor_floors`). If `wall_mounted_fire_extinguishers` are modeled as removable cylinders rather than fixed bracket attachments, support them via physical wall-cradle/hook colliders rather than hovering welds.\n   - Use decomposed convex hulls or compound primitives that **preserve open portal walk-through passages, discrete stair treads, hollow orange niches, curved C-bench geometry, and door frame clearances** (never bridge an open portal or stairwell with a single solid convex hull).\n\n2. **Photographed-State Passive Gravity Equilibrium (`0.0 mm` Initial Penetration, `< 5.0 mm` Settling Drift)**:\n   - Initialize `submission/simulation/scene.xml` in the exact photographed state with **`0.0 mm` initial collider interpenetration**.\n   - Under a `3.0 s` passive gravity run (`ctrl = 0`), every movable DOF body must exhibit **`< 5.0 mm` (`0.005 m`) maximum 3D settling drift** with zero toppling, unintended door swing, or loss of support.\n\n3. **Operable Multi-Portal Doors & Single-Actuator Sweep Contract (`>= 8` `hinge` Joints + 7 Canonical `*_motor` Actuators)**:\n   - Fit vertical jamb `hinge` axes, leaf thicknesses, and swept clearances across all portal views. Do **not** invent moving mechanisms on the yellow supercomputer installation.\n   - **Photographed Rest Angle at `qpos = 0` & `ctrl = 0` + Strictly One-Sided `<position>` `ctrlrange` Contract (Symmetric `[-a, +a]` Ranges Forbidden)**: Author every canonical door hinge so `qpos = 0` (`ref = 0`) and `ctrl = 0` hold the **exact photographed resting angle** during passive gravity settling, and implement every canonical `*_motor` actuator below as a position-controlled servo (`<position>` or `<general biastype=\"affine\">` with sufficient `kp` and joint `damping`) declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** — either `\"0.0 +max\"` (`max >= 0.45`) or `\"-max 0.0\"` (`max >= 0.45`), matching the hinge axis sign of that door leaf's **unobstructed swing direction** (**symmetric `[-a, +a]` `ctrlrange` intervals are strictly forbidden**, because driving an already inward-open right leaf backward toward the return wall would collide with `wall_mounted_fire_extinguishers` or adjacent piers!). Specifically, all 6 photographed-open leaves (`east_portal_door_left`, `east_portal_door_right`, `north_portal_door_left`, `north_portal_door_right`, `south_portal_door_left`, `tiled_corridor_white_door`) must have their non-zero `ctrlrange` endpoint oriented in their unobstructed closing/clear direction, while photographed-closed `south_portal_door_right` must have its non-zero `ctrlrange` endpoint oriented inward into the open hall. Commanding **any single actuator individually** to its non-zero `ctrlrange` endpoint must smoothly sweep its target door leaf by **`>= 0.35 rad` within `600` simulation steps** with zero NaNs and zero collision against jambs, thresholds, piers, opposing leaves, or `wall_mounted_fire_extinguishers`:\n     1. Joint `east_portal_left_hinge` + Actuator `east_portal_left_hinge_motor` (`east_portal_door_left`, `>= 0.35 rad` sweep).\n     2. Joint `east_portal_right_hinge` + Actuator `east_portal_right_hinge_motor` (`east_portal_door_right`, `>= 0.35 rad` sweep).\n     3. Joint `north_portal_left_hinge` + Actuator `north_portal_left_hinge_motor` (`north_portal_door_left`, `>= 0.35 rad` sweep).\n     4. Joint `north_portal_right_hinge` + Actuator `north_portal_right_hinge_motor` (`north_portal_door_right`, `>= 0.35 rad` sweep away from `wall_mounted_fire_extinguishers` toward closing).\n     5. Joint `south_portal_left_hinge` + Actuator `south_portal_left_hinge_motor` (`south_portal_door_left`, `>= 0.35 rad` sweep).\n     6. Joint `south_portal_right_hinge` + Actuator `south_portal_right_hinge_motor` (`south_portal_door_right`, `>= 0.35 rad` inward opening sweep from its photographed closed state).\n     7. Joint `corridor_white_door_hinge` + Actuator `corridor_white_door_hinge_motor` (`tiled_corridor_white_door`, `>= 0.35 rad` sweep inside the East tiled corridor).\n   - Include at least **1 additional vertical `hinge` joint** on `northwest_arched_double_doors` (preferably both left and right leaves) so total articulated `hinge`/`slide` joints in `submission/simulation/scene.xml` is **`>= 8`**.\n\n4. **Diagnostic Causal Response Checks (Run on Disposable Copies Only)**:\n   - Without adding any test tool or altering the saved poses in `submission/scene.blend` or `submission/simulation/scene.xml`, execute two diagnostic checks on temporary runtime copies and document quantitative traces in `submission/REPORT.md`:\n     1. *Off-axis finite-mass door pusher contact*: Drive a small finite-mass pusher into gentle handle-side contact with an open portal leaf, verifying zero pre-contact motion, causal momentum transfer in the expected swing direction, clean separation without anomalous kicks, and collision-free coupled clearance relative to the opposing leaf and nearby fixtures.\n     2. *Support-interface perturbation*: Apply a bounded off-center perturbation to a freestanding floor/plinth-borne body (`green_monster_standee` or a tier of the yellow installation) or verify load transfer across a wall-mounted extinguisher bracket, confirming stable recovery without artificial pinning.\n\n---\n\n## 6. Calibrated Rendering, Time Limit & Deliverables\n\n- **Calibrated Rendering (`submission/render.py`)**: Provide a reproducible headless Blender CLI script supporting both `--mode textured` (PBR + transmissive glazing + interior 3D lighting) and `--mode clay` (neutral matte clay override over the exact same geometry and 12 unmodified calibrated cameras `\"0001_view_01\"` .. `\"0012_view_12\"`).\n- **Time Limit**: **4 hours (`240 minutes` / `14,400 seconds`)** maximum wall-clock budget. Early submission is permitted once all deliverables and verification checks are complete.\n- **Required Deliverables under `submission/`**:\n  1. `submission/scene.blend` — Self-contained Blender 4.5 LTS scene with all 19 decoupled entities, backface-culled outer enclosure, packed/local relative textures, interior 3D lights, and all 12 calibrated cameras (`\"0001_view_01\"` .. `\"0012_view_12\"`).\n  2. `submission/simulation/scene.xml` — Self-contained MuJoCo XML scene (all mesh assets under `submission/simulation/`) in the photographed state (`0.0 mm` initial penetration, `< 5.0 mm` passive gravity drift over `3.0 s` across `>= 10` movable DOF bodies, `>= 8` articulated `hinge` joints including all 7 canonical `*_motor` door actuators).\n  3. `submission/coordinate_transform.json` — Invertible `dataset_to_scene` similarity transform (`scale`, `rotation`, `translation`, inverse, units, and metric scale prior justification) conforming to `CAMERA_FORMAT.md`.\n  4. `submission/scene_manifest.json` — Complete JSON manifest conforming to `SCENE_MANIFEST.md`.\n  5. `submission/render.py` — Headless Blender rendering script supporting textured and neutral clay modes across all 12 calibrated cameras.\n  6. `submission/REPORT.md` — Concise technical report documenting the reconstruction pipeline, scale prior and uncertainty, unobserved completions, and honest quantitative results (`passed` / `failed` / `not run`) for passive gravity settling, actuator sweeps, and both diagnostic causal tests.\n",
+  "prompt_md_zh": "# 12 视角标定交叉拱顶多门廊展厅三维几何与 MuJoCo 物理场景重建（`3d_002_rec_img`）\n\n**赛道：** `3D_Track` · **任务大类：** `reconstruction`（`rec_img` · 多视角标定图像三维重建） · **目标引擎：** Blender 4.5 LTS 与 MuJoCo 3.x/4.x\n\n请依据提供的 **12 张固定标定室内多视角实拍照片**（`images/0001_view_01.jpg` 至 `images/0012_view_12.jpg`），完整重建该交叉拱顶（groin-vaulted）历史展览大厅、三组玻璃双门连通走廊（含东侧挂钟方格砖走廊与南北双侧走廊）、东墙四处内凹橙色拱龛悬挑发光玻璃展柜、西侧双侧不对称石材楼梯，以及西侧中央多棱面黄色超算展示装置的三维几何、PBR 材质光照与等比例 MuJoCo 物理仿真场景。需交付一个自包含、可编辑、可直接渲染的 Blender 4.5 LTS 场景（`submission/scene.blend`）以及处于同一米制坐标系下的自包含 MuJoCo 物理场景（`submission/simulation/scene.xml`）。照片记录的静止状态即为两项交付物的标准初始与保存状态；所有诊断性物理交互测试均须在临时运行时副本上执行，严禁篡改或覆盖提交文件中的实拍静止构型。\n\n---\n\n## 1. 授权输入与实拍证据边界\n\n所有路径均相对于当前任务根目录；严禁修改任何输入文件：\n\n- `CASE.json`：任务标识、交付契约与任务元数据。\n- `PROTOCOL.md`：执行约束与六项交付物规范。\n- `SCENE_MANIFEST.md`：`submission/scene_manifest.json` 的 19 项标准实体、标定相机与 MuJoCo 机构绑定规范。\n- `CAMERA_FORMAT.md`：权威相机标定字段定义、OpenCV 至 Blender 坐标系转换、整数像素网格投影约定以及全局相似变换（`dataset_to_scene`）规范。\n- `inputs.json`：将 `images/` 下全部 **12** 张照片与 `cameras/` 下对应标定文件逐一配对的权威索引。\n- `images/0001_view_01.jpg` .. `images/0012_view_12.jpg`：全部 **12** 张授权多视角实拍照片。\n- `cameras/0001_view_01.json` .. `cameras/0012_view_12.json`：固定的逐视角内参矩阵（`PINHOLE`）、畸变记录与外参矩阵。\n\n所有三维几何、中空门洞开孔、门扇开启角度、挂墙/落地支撑方式与 PBR 材质均须严格锚定于 12 张实拍照片的跨视角证据。允许使用通用三维视觉算法辅助建模，但每处结构与设施均须在全部观测视角下交叉核验。严禁凭空捏造人物、无关道具、不符实拍的成品素材替换，或为静态博物馆超算展品凭空杜撰内部可动机械机构。\n\n---\n\n## 2. 固定世界空间展厅罗盘、标定相机锁死与统一米制对齐\n\n1. **固定世界空间展厅四向罗盘（锚定于 `View 01` / `images/0001_view_01.jpg`）**：\n   - **`Hall-East`（东向 · `View 01` 正前方光轴方向，见于 `Views 01, 02, 09, 12`）**：朝向**东侧顶部带方形挂钟的深色框玻璃双门门廊**（`east_portal_door_left` 与 `east_portal_door_right` 均向展厅内敞开，上方设透明矩形亮窗与方形外壳指针式挂钟）、门洞后方连通的**黄灰方格瓷砖走廊**（走廊左侧墙面有一扇向走廊内敞开约 `90°` 的白色实心侧门 `tiled_corridor_white_door`），以及沿东墙对称分布在挂钟门廊南北两侧的**四处橙色半圆拱内凹展龛**（门廊北侧两跨见于 `Views 01, 02, 03`，南侧两跨见于 `Views 01, 08, 09, 12`），每处橙色凹龛内均悬挑安装一只深色边框发光玻璃展柜（`orange_niche_display_vitrines`）。\n   - **`Hall-West`（西向 · `View 01` 正后方，见于 `Views 06, 07, 11`）**：朝向西墙中央浅拱壁龛内的**多棱面黄色超算展示装置**（`yellow_cray_base_and_showcase` 与 `yellow_cray_faceted_tower`）、相邻北中墩柱上的成对展品说明牌、装置两侧**不对称布置的双石材上行楼梯**（面向西墙时右侧/北侧较宽的 `northwest_exit_staircase`，以及左侧/南侧缩入墩柱后方较窄的 `southwest_recessed_staircase`），以及西南角拱跨内独立落地的**绿色卡通怪兽人形立牌**（`green_monster_standee`，见于 `Views 07, 08`）。\n   - **`Hall-North`（北向 · `View 01` 画面左侧，见于 `Views 03, 04, 05`）**：朝向**北侧玻璃双门走廊门廊**（`north_portal_door_left` 与 `north_portal_door_right` 均向展厅内敞开，连通北侧带浅绿灰储物柜的平整灰地坪走廊）、在 `north_portal_door_right` 后方东侧退台白墙上**通过挂架悬空安装于深色踢脚线上方的大小两具红色灭火器**（`wall_mounted_fire_extinguishers`）、其东侧印有 `\"Milestones\"` 历史文字的白墙展湾（`Views 03, 04`），以及紧邻西北楼梯右侧的内凹**闭合态深色框拱顶玻璃双门**（`northwest_arched_double_doors`，见于 `Views 04, 05, 06, 11`）。\n   - **`Hall-South`（南向 · `View 01` 画面右侧，见于 `Views 07, 08, 10`）**：朝向**南侧不对称状态玻璃双门走廊门廊**（左扇 `south_portal_door_left` 向展厅内敞开，右扇 `south_portal_door_right` 处于平齐闭合态，连通南侧平整灰地坪走廊）。\n   - **`Hall-Up`（`+Z` 竖直向上）**：以米（`m`）为单位，从连续水平的展厅与走廊地坪（`hall_and_corridor_floors`）竖直向上指向米白色交叉拱顶与悬吊式白色圆盘吊灯（`vault_pendant_luminaires`）。\n\n2. **固定标定相机与单一全局相似变换（`submission/coordinate_transform.json`）**：\n   - 严格遵循 `CAMERA_FORMAT.md`。将全部 12 组相机内参（`K`）、畸变参数与相对外参视为严格固定常量；严禁逐视角微调相机位姿、焦距、主点或裁切画幅来掩盖几何误差。\n   - 在**统一的右手系、`+Z` 向上、米制单位坐标系**下构建全场景，仅通过**唯一一个可逆全局相似变换**（`X_scene = scale * (rotation @ X_dataset) + translation`，`scale > 0`，`rotation` 为 `det = +1` 的正交旋转矩阵）对齐源数据集坐标并记录于 `submission/coordinate_transform.json`（须注明米制尺度依据与不确定度）。\n   - 将该米制坐标系严格同步至全部 12 台 Blender 相机、可见网格以及全部 MuJoCo 刚体、视觉网格、碰撞体与关节轴线。\n   - 在 `submission/scene.blend` 中使用精确 `image_id` 名称（`\"0001_view_01\"` 至 `\"0012_view_12\"`，`hide_render = False`）实例化全部 **12 台标定相机**，正确应用 `C_blender = C_opencv @ diag(1, -1, -1, 1)` 以及由内参 `K` 与原始 `6205 × 4133` 标定画幅推导的精确相机参数。保存 `submission/scene.blend` 时必须锁定标定 `3:2` 渲染分辨率（`scene.render.resolution_x = 6205`、`scene.render.resolution_y = 4133`，或保持严格 `6205:4133` 整数比例且 `pixel_aspect_x = pixel_aspect_y = 1.0`），并将每台标定相机设为 `sensor_fit = 'HORIZONTAL'`（或 `'AUTO'`），确保水平视场角与三维投影在任何渲染分辨率下严格对齐。\n\n---\n\n## 3. 多分区连通建筑空间、19 个水密解耦实体与真实中空负空间\n\n将交叉拱顶主展厅、墩柱环廊、三条贯通走廊、四处橙色拱龛展柜、双侧不对称石材楼梯与中央超算展品重建为**空间连通一致的三维建筑整体**。按 `SCENE_MANIFEST.md` 将全部 **19 个标准实体**解耦为彼此独立的网格对象（严禁将道具、门扇、展柜与墙地融合成整块粘连单网格）：\n\n1. **交叉拱顶外壳、承重墩柱、连续地坪与悬吊圆盘吊灯（`Views 01–12`）**：\n   - **`hall_and_corridor_floors` 与 `hall_walls_vaults_and_corridors`**：`hall_and_corridor_floors` 必须覆盖**横跨主展厅及东、北、南三条连通走廊的连续水平地坪**（含东走廊黄灰方格砖地坪及南北走廊平整灰地坪），门洞门槛处平滑贯通。`hall_walls_vaults_and_corridors` 绑定外围墙体、米白色交叉拱顶外壳、东墙四处橙色拱龛背墙、`\"Milestones\"` 文字白墙、固定深色门框与玻璃亮窗（含东门廊顶部方形指针挂钟及西北拱门上方固定半圆玻璃亮窗）、墙面指示牌与说明牌（含西北楼梯上方绿色发光 `Exit` 标志），以及三条连通走廊的侧墙、储物柜列、走廊顶板与远端玻璃隔断。\n   - **`vault_masonry_piers`**：将室内黄绿赭石色承重方形/十字形墩柱与拱券壁柱（含底部约 `0.10–0.12 m` 高深色踢脚砖）重建为立于 `hall_and_corridor_floors` 之上的水密闭合三维柱体，保持墩柱四周拱跨通行走廊完全贯通。\n   - **`vault_pendant_luminaires`**：重建沿中轴交叉拱顶各跨中心悬吊的白色发光圆盘吊灯（含顶部圆盘底座、竖直白色吊杆及圆盘下方的圆柱形感应/补光小舱体，见于 `Views 03, 04, 05, 07, 08, 10`，灯体距地净空 `>= 2.30 m`）。\n\n2. **三组走廊玻璃双门门廊、悬挑橙色凹龛玻璃展柜与挂墙灭火器**：\n   - **东侧挂钟方格砖走廊门廊（`Views 01, 02, 09, 12`）**：将 **`east_portal_door_left`**（带银色执手锁）与 **`east_portal_door_right`** 重建为具备真实金属门框截面厚度与透光玻璃面板的独立门扇，严格还原其实拍向厅内敞开的角度，保持通往黄灰方格砖走廊的无遮挡视线与通行净空；同时在方格砖走廊内部左侧（北侧）墙面独立解耦向走廊敞开约 `90°` 的白色实心侧门 **`tiled_corridor_white_door`**。严禁用不透光实心面封死玻璃门或走廊深处。\n   - **东墙四处悬挑发光玻璃展柜（`Views 01, 02, 03, 08, 09, 12`）**：在东墙挂钟门廊南北两侧共四处内凹橙色拱龛内，独立解耦四只悬挑挂墙的深色上下框发光玻璃展柜 **`orange_niche_display_vitrines`**（内含展板与器物几何），**严格保留展柜底部悬空挂墙结构（展柜底面距 `hall_and_corridor_floors` 保留 `>= 0.55 m` 的真实开放负空间净空）**，不得做成落地柜或侵占相邻门洞。\n   - **北侧走廊门廊与挂墙双灭火器（`Views 03, 04, 05`）**：按实拍向厅内敞开角度重建 **`north_portal_door_left`** 与 **`north_portal_door_right`**。在 `north_portal_door_right` 后方的东侧退台白墙上，独立解耦大小两具红色灭火器 **`wall_mounted_fire_extinguishers`**（左侧带黑色喇叭喷筒的小号灭火器与右侧带盘绕黑软管的大号灭火器）：跨视角证据明确显示**两具灭火器均通过墙面挂架悬空安装在深色踢脚线上方（底端距 `hall_and_corridor_floors` 净空 `>= 0.12 m`）**，严禁将其直接放在地板上，亦严禁与墙面、门框或前方的 `north_portal_door_right` 玻璃门扇粘连穿模。\n   - **西北楼梯旁内凹闭合拱门双门扇（`Views 04, 05, 06, 11`）**：在 `northwest_exit_staircase` 右侧内凹拱门处独立解耦 **`northwest_arched_double_doors`**，**仅绑定横梁下方处于闭合态的左右两扇矩形深色框玻璃门扇本体**（上方固定半圆拱形亮窗归入建筑外壳）。\n   - **南侧不对称走廊玻璃双门门廊（`Views 07, 08, 10`）**：精确还原南门廊的不对称开合状态——左扇 **`south_portal_door_left`**（带银色把手）**向展厅内敞开**，右扇 **`south_portal_door_right`**（带顶部闭门器摇臂）**平齐闭合于深色门框右半侧**，门洞左半侧保持向南走廊贯通敞开。\n\n3. **西侧多棱面黄色超算装置、双侧不对称石材楼梯与西南角卡通怪兽立牌（`Views 05, 06, 07, 08, 11`）**：\n   - **`yellow_cray_base_and_showcase` 与 `yellow_cray_faceted_tower`**：按静态博物馆展品真实结构重建西墙浅拱壁龛内的超算装置（严禁凭空捏造运转机械）：\n     * `yellow_cray_base_and_showcase` 绑定下部直接承托于 `hall_and_corridor_floors` 的 C 形弧面黄色软包低底座（含底部深色内退踢脚底座）以及嵌在 C 形开口正前方的透明亚克力/玻璃楔形电源展示柜（内部可见铜管线圈与电源模块，玻璃顶盖平铺印刷说明页）。\n     * `yellow_cray_faceted_tower` 绑定上部十二棱面黄黑竖条超算立柱塔身及正面中央深色竖向观察条，与下部 `yellow_cray_base_and_showcase` 独立解耦，塔身底面必须**平齐落座于 `yellow_cray_base_and_showcase` 的水平上顶面/承托环口之上（或落入严格不穿插的中空匹配承插槽内），严禁与底座发生任何三维网格或碰撞体体积重叠穿模**。\n   - **双侧不对称上行石材楼梯（`Views 05, 06, 07, 11`）**：严禁假设左右对称，按实拍证据分别重建：\n     * **`northwest_exit_staircase`**（面向西墙时位于超算右侧/北侧、绿色 `Exit` 标志下方）：较宽敞开式水磨石/花岗岩楼梯，保留每一级独立踏步与踢面（严禁简化为斜坡！）、略微探出墩柱线的圆弧首级踏步、阶梯状深色踢脚砖及左侧墙面深色圆管扶手。\n     * **`southwest_recessed_staircase`**（面向西墙时位于超算左侧/南侧）：缩在承重墩柱后方的较窄内凹石材楼梯，保留独立踏步与踢面、圆弧首级踏步以及通往上层白色平台柱的深色扶手。\n   - **`green_monster_standee`（`Views 07, 08`）**：重建西南角拱跨内独立落地的绿色卡通大眼怪兽异形裁切立牌（系紫色围巾，带背部落地支撑脚架），稳固立于 `hall_and_corridor_floors` 上并与周围墩柱及背墙完全解耦。\n\n---\n\n## 4. PBR 材质、单面背面剔除外围壳体与室内真实三维光照\n\n- 构建干净 UV 与基于 12 张实拍图像的 Principled BSDF / PBR 材质（明确配置 Base Color、Roughness、Metallic 与玻璃 Transmission 透射通道）：还原半哑光灰绿展厅地坪光泽、东走廊黄灰方格瓷砖、黄绿赭石墩柱与深色高光踢脚砖、米白哑光交叉拱顶、高饱和橙色展龛墙面、带真实透光玻璃面板的深色金属门框与展柜框（确保透过玻璃清晰观测后方走廊及挂墙灭火器）、明黄色多棱超算护板与黑色竖条、透明亚克力电子展示柜及内部铜管金属细节、石材踏步颗粒质感、高光红色灭火器以及卡通立牌和 `\"Milestones\"` 墙面文字贴图。\n- **外围墙体与拱顶单面背面剔除硬性规范**：将 `hall_walls_vaults_and_corridors` 的**外围封闭墙体、走廊外墙壳与交叉拱顶上表皮设为法线朝向室内的单面几何，并开启材质背面剔除（`material.use_backface_culling = True`，豁免于双面实体壁厚要求）**，确保外部四象限斜俯视诊断相机可无遮挡审视室内墩柱、拱顶、门廊、楼梯、展柜与黄色超算装置，同时室内全部 12 台标定相机依然完整渲染封闭墙面与拱顶。所有室内承重墩柱、门扇、楼梯、展柜箱体、超算上下层组件、灭火器与立牌均须保持闭合水密三维体积。\n- 在拱顶圆盘吊灯、橙色凹龛发光展柜、西壁龛背光与走廊顶灯位置布置真实三维 Blender 光源；严禁对普通墙地使用无光照自发光材质（Unlit/Emissive）、视角烘焙高光阴影或二维相机投影照片面片。\n\n---\n\n## 5. 等比例匹配的 MuJoCo 物理仿真场景（`submission/simulation/scene.xml`）\n\n在 `submission/simulation/scene.xml` 中构建与 `submission/scene.blend` 1:1 空间对齐的自包含 MuJoCo 物理场景（所有视觉与碰撞网格均须以相对路径存放于 `submission/simulation/` 目录内）：\n\n1. **明确承重传力链与 `>= 10` 个解耦可动自由度刚体（严禁将可开门扇或独立落地展品静态焊死）**：\n   - 仅允许将固定建筑结构与永久固接件设为静态固定体（`hall_and_corridor_floors`、`hall_walls_vaults_and_corridors`、`vault_masonry_piers`、`vault_pendant_luminaires`、双侧石材楼梯，以及固接于墙体的 `orange_niche_display_vitrines` 与灭火器墙面挂架）。\n   - 必须包含**至少 10 个拥有真实运动自由度（`hinge` 关节或 `freejoint`）的独立可动刚体**：\n     * **可动铰链门扇（`>= 8` 个 `hinge` 刚体）**：东、北、南三组走廊门廊的全部 6 扇玻璃门（`east_portal_door_left`、`east_portal_door_right`、`north_portal_door_left`、`north_portal_door_right`、`south_portal_door_left`、`south_portal_door_right`）、东走廊内部的白色侧门 `tiled_corridor_white_door`，以及西北内凹拱门 `northwest_arched_double_doors` 的至少 1 扇（建议左右 2 扇）门叶。\n     * **非焊死 `freejoint` 独立落地及多层承重展品刚体（`>= 3–4` 个 `freejoint` 刚体）**：将 `yellow_cray_base_plinth`（落地承托于主地坪）、`yellow_cray_faceted_tower`（通过底座承重界面在重力下传递荷载，严禁用隐形静态焊点绕过底座直接悬空固定）、`cray_front_acrylic_showcase`（落地承托于 C 形底座开口处）以及 `green_monster_standee`（通过底座支架稳固立于西南角地坪）建模为真实重力接触的 `freejoint` 刚体。若将两具红色灭火器亦设为可取放 `freejoint` 刚体，须由墙面实体挂钩/托架碰撞体真实承托，不得悬空焊死。\n   - 使用凸分解或复合碰撞基元，**严格保留所有敞开门廊通道、独立楼梯踏步、内凹橙色展龛、C 形弧面底座凹口及门扇扫掠间隙**（严禁用单个大凸包封堵门洞或把楼梯变成斜坡）。\n\n2. **实拍静止态被动重力稳态平衡（`0.0 mm` 初始穿插，`3.0 s` 重力沉降漂移 `< 5.0 mm`）**：\n   - `submission/simulation/scene.xml` 在实拍初始构型下所有独立接触刚体之间必须满足 **`0.0 mm` 初始碰撞穿插**。\n   - 在 `ctrl = 0` 的 `3.0 s` 连续被动重力仿真下，所有可动自由度刚体的最大三维沉降漂移必须 **`< 5.0 mm`（`0.005 m`）**，零倾覆、零自发摆门、零支撑失效。\n\n3. **多门廊可开合铰链机构与单驱动器独立扫掠契约（`>= 8` 个 `hinge` 关节 + 7 组标准 `*_motor` 驱动器）**：\n   - 依据多视角几何联合拟合每扇门的竖直门框铰链轴线、门扇厚度与扫掠净空；严禁在黄色超算展品上捏造机械关节。\n   - **`qpos = 0` 与 `ctrl = 0` 锁定实拍静止角 + 严格单侧锚零 `<position>` `ctrlrange` 契约（严禁对称 `[-a, +a]` 区间）**：所有标准门扇铰链必须定义 **`qpos = 0`（`ref = 0`）且 `ctrl = 0` 精确对应实拍静止开门角度**（保证被动重力测试中门扇稳定保持在实拍角度而不回弹跳变），并将以下 **7 组标准命名的 `*_motor` 驱动器** 实现为位置伺服驱动器（`<position>` 或带足够 `kp` 与关节 `damping` 的 `<general biastype=\"affine\">`），且必须声明**一端严格锚定在 `0.0` 的单侧控制区间 `ctrlrange`**——即根据该门扇铰链轴正方向与**无遮挡摆动方向**的符号关系，严格设为 `\"0.0 +max\"`（`max >= 0.45`）或 `\"-max 0.0\"`（`max >= 0.45`），**严禁使用对称区间 `[-a, +a]`**（否则原本已向厅内敞开的右门扇向后侧退台墙反向驱动时会撞击 `wall_mounted_fire_extinguishers` 或相邻墩柱！）。具体而言，实拍处于敞开态的 6 扇门（`east_portal_door_left`、`east_portal_door_right`、`north_portal_door_left`、`north_portal_door_right`、`south_portal_door_left`、`tiled_corridor_white_door`）的非零 `ctrlrange` 端点必须指向无遮挡的关门/净空方向，而实拍处于闭合态的 `south_portal_door_right` 的非零 `ctrlrange` 端点必须指向朝展厅内敞开的无遮挡方向。确保**单独将任意一个驱动器指令推至其非零 `ctrlrange` 端点**时，目标门扇在 `600` 个仿真步内平顺扫掠 **`>= 0.35 rad`**，全程零 NaN，且不与门框、门槛、墩柱、对侧门扇或墙面挂架灭火器发生碰撞锁死：\n     1. 关节 `east_portal_left_hinge` + 驱动器 `east_portal_left_hinge_motor`（`east_portal_door_left`，扫掠 `>= 0.35 rad`）。\n     2. 关节 `east_portal_right_hinge` + 驱动器 `east_portal_right_hinge_motor`（`east_portal_door_right`，扫掠 `>= 0.35 rad`）。\n     3. 关节 `north_portal_left_hinge` + 驱动器 `north_portal_left_hinge_motor`（`north_portal_door_left`，扫掠 `>= 0.35 rad`）。\n     4. 关节 `north_portal_right_hinge` + 驱动器 `north_portal_right_hinge_motor`（`north_portal_door_right`，背离后方挂墙灭火器朝关门净空方向扫掠 `>= 0.35 rad`）。\n     5. 关节 `south_portal_left_hinge` + 驱动器 `south_portal_left_hinge_motor`（`south_portal_door_left`，扫掠 `>= 0.35 rad`）。\n     6. 关节 `south_portal_right_hinge` + 驱动器 `south_portal_right_hinge_motor`（`south_portal_door_right`，由实拍闭合态向厅内敞开方向扫掠 `>= 0.35 rad`）。\n     7. 关节 `corridor_white_door_hinge` + 驱动器 `corridor_white_door_hinge_motor`（`tiled_corridor_white_door`，在东方格砖走廊内扫掠 `>= 0.35 rad`）。\n   - 另须在西北内凹拱门 `northwest_arched_double_doors` 上包含**至少 1 个额外竖轴 `hinge` 关节**（建议左右双扇均铰接），使全场景 `hinge`/`slide` 关节总数 **`>= 8`**。\n\n4. **诊断性因果物理响应测试（仅在临时副本上运行）**：\n   - 在严禁向提交的 `submission/scene.blend` 或 `submission/simulation/scene.xml` 遗留任何测试工具或改变实拍位姿的前提下，于临时运行时副本上执行两项诊断检验并将定量轨迹记录于 `submission/REPORT.md`：\n     1. *有限质量推杆偏轴触门测试*：用小型有限质量推头轻触一扇敞开玻璃门的把手侧，验证接触前零超距响应、接触冲量沿正确摆动方向传递动量、推头与门扇平顺分离无异常弹跳，以及双门耦合扫掠净空无碰撞。\n     2. *承托界面小扰动测试*：对独立落地/多层承重刚体（如 `green_monster_standee` 或超算底座/展示柜）施加有界偏心微扰，或检验挂墙灭火器托架承力路径，验证释放后在无人工锁死钉固条件下稳定恢复静力平衡。\n\n---\n\n## 6. 标定相机渲染、时间上限与六项交付物\n\n- **标定相机可复现渲染脚本（`submission/render.py`）**：提供无头 Blender 命令行脚本，支持 `--mode textured`（PBR 材质 + 透光玻璃 + 室内三维灯光）与 `--mode clay`（中性哑光白模覆盖，严格复用完全相同的三维几何与 12 台未篡改的标定相机 `\"0001_view_01\"` .. `\"0012_view_12\"`）。\n- **时间上限**：最长 **4 小时（`240 分钟` / `14,400 秒`）**；完成全部交付物与验证后可提前提交。\n- **`submission/` 目录下的六项必需交付物**：\n  1. `submission/scene.blend` —— 自包含 Blender 4.5 LTS 场景（含全部 19 个水密解耦实体、开启背面剔除的外围墙顶外壳、打包或相对路径贴图、室内三维光源以及 `\"0001_view_01\"` .. `\"0012_view_12\"` 共 12 台标定相机）。\n  2. `submission/simulation/scene.xml` —— 自包含 MuJoCo XML 物理场景（所有网格资产位于 `submission/simulation/` 内，初始 `0.0 mm` 零穿插，`>= 10` 个可动自由度刚体在 `ctrl = 0` 下 `3.0 s` 重力漂移 `< 5.0 mm`，`>= 8` 个铰链关节含全部 7 组标准 `*_motor` 门扇驱动器）。\n  3. `submission/coordinate_transform.json` —— 符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 全局相似变换文件（含 `scale`、`rotation`、`translation`、逆变换、单位及米制尺度依据与不确定度）。\n  4. `submission/scene_manifest.json` —— 严格符合 `SCENE_MANIFEST.md` 规范的跨引擎场景清单。\n  5. `submission/render.py` —— 支持 12 台标定相机 PBR 贴图与素模双模式无头渲染的 Python 脚本。\n  6. `submission/REPORT.md` —— 技术与物理验证报告（详述重建管线、尺度先验与不确定度、遮挡面保守补全说明，以及被动重力沉降、关节驱动扫掠与两项诊断性因果接触测试的诚实定量结果：`passed` / `failed` / `not run`）。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact Blender mesh/camera object names from `submission/scene.blend` and exact MuJoCo body, geom, joint, and actuator names from `submission/simulation/scene.xml`. Every entity under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n- `hall_and_corridor_floors` must span the **continuous horizontal floor across the main vaulted exhibition hall and all three connected walk-through corridors** (`Hall-East` checkered tiled corridor, `Hall-North` smooth gray corridor, and `Hall-South` smooth gray corridor).\n- `hall_walls_vaults_and_corridors` must configure its **outer perimeter walls, corridor outer shells, and upper groin-vault ceiling shell as single-sided inward-facing geometry with `material.use_backface_culling = True`** so external oblique diagnostic overview renders view the interior piers, vaults, portals, staircases, display vitrines, and yellow supercomputer installation unobstructed while all 12 interior calibrated cameras render enclosed walls and ceilings.\n- `northwest_arched_double_doors` binds **ONLY the two lower rectangular dark-framed glazed door leaves** beneath the transom bar (the fixed semicircular upper arched lunette glazing and frame belong to `hall_walls_vaults_and_corridors`).\n- Every canonical `*_motor` actuator in `submission/simulation/scene.xml` must be a position-controlled servo holding the photographed resting angle at `qpos = 0` / `ctrl = 0` with a **strictly one-sided `ctrlrange` anchored at `0.0`** (`\"0.0 +max\"` or `\"-max 0.0\"` with `max >= 0.45` along that leaf's unobstructed swing direction; symmetric `[-a, +a]` ranges are forbidden).\n\n```json\n{\n  \"entities\": {\n    \"hall_and_corridor_floors\": {\n      \"object_names\": [\"<continuous_satin_gray_main_hall_floor_east_checkered_tiled_corridor_floor_and_north_south_corridor_floors>\"],\n      \"mujoco_bodies\": [\"<static_floor_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"hall_walls_vaults_and_corridors\": {\n      \"object_names\": [\"<backface_culled_perimeter_walls_cream_groin_vaults_four_orange_arched_niches_fixed_portal_transoms_square_clock_milestones_wall_and_corridor_shells>\"],\n      \"mujoco_bodies\": [\"<static_architectural_shell_and_portal_frames_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"vault_masonry_piers\": {\n      \"object_names\": [\"<watertight_ochre_olive_interior_masonry_piers_and_arch_pilasters_with_dark_tile_base_skirting>\"],\n      \"mujoco_bodies\": [\"<static_masonry_piers_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"vault_pendant_luminaires\": {\n      \"object_names\": [\"<suspended_white_circular_disc_pendant_luminaires_rods_ceiling_medallions_and_lower_sensor_pods>\"],\n      \"mujoco_bodies\": [\"<static_vault_pendant_luminaires_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"orange_niche_display_vitrines\": {\n      \"object_names\": [\"<four_cantilevered_wall_mounted_dark_framed_illuminated_glass_display_vitrines_inside_east_orange_niches>\"],\n      \"mujoco_bodies\": [\"<static_or_mounted_display_vitrines_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"east_portal_door_left\": {\n      \"object_names\": [\"<east_clock_portal_left_north_jamb_inward_open_dark_framed_glazed_door_leaf_and_handle>\"],\n      \"mujoco_bodies\": [\"<articulated_east_portal_door_left_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"east_portal_door_right\": {\n      \"object_names\": [\"<east_clock_portal_right_south_jamb_inward_open_dark_framed_glazed_door_leaf>\"],\n      \"mujoco_bodies\": [\"<articulated_east_portal_door_right_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"tiled_corridor_white_door\": {\n      \"object_names\": [\"<east_checkered_tiled_corridor_open_white_side_door_leaf_and_handle>\"],\n      \"mujoco_bodies\": [\"<articulated_tiled_corridor_white_door_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"north_portal_door_left\": {\n      \"object_names\": [\"<north_corridor_portal_left_west_jamb_inward_open_dark_framed_glazed_door_leaf_and_handle>\"],\n      \"mujoco_bodies\": [\"<articulated_north_portal_door_left_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"north_portal_door_right\": {\n      \"object_names\": [\"<north_corridor_portal_right_east_jamb_inward_open_dark_framed_glazed_door_leaf_in_front_of_extinguishers>\"],\n      \"mujoco_bodies\": [\"<articulated_north_portal_door_right_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"wall_mounted_fire_extinguishers\": {\n      \"object_names\": [\"<two_decoupled_wall_bracket_mounted_red_fire_extinguishers_with_nozzle_and_looped_hose_above_skirting>\"],\n      \"mujoco_bodies\": [\"<wall_bracket_or_cradle_supported_fire_extinguisher_bodies>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"northwest_arched_double_doors\": {\n      \"object_names\": [\"<recessed_northwest_stair_side_lower_rectangular_closed_dark_framed_glazed_double_door_leaves_only>\"],\n      \"mujoco_bodies\": [\"<articulated_northwest_arched_door_left_body>\", \"<articulated_northwest_arched_door_right_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"south_portal_door_left\": {\n      \"object_names\": [\"<south_corridor_portal_left_east_jamb_inward_open_dark_framed_glazed_door_leaf_and_handle>\"],\n      \"mujoco_bodies\": [\"<articulated_south_portal_door_left_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"south_portal_door_right\": {\n      \"object_names\": [\"<south_corridor_portal_right_west_jamb_closed_dark_framed_glazed_door_leaf_and_top_closer>\"],\n      \"mujoco_bodies\": [\"<articulated_south_portal_door_right_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"northwest_exit_staircase\": {\n      \"object_names\": [\"<wider_northwest_stone_stair_flight_discrete_treads_risers_projecting_bullnose_bottom_step_and_handrail>\"],\n      \"mujoco_bodies\": [\"<static_northwest_exit_staircase_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"southwest_recessed_staircase\": {\n      \"object_names\": [\"<narrower_southwest_recessed_stone_stair_flight_discrete_treads_risers_curved_bottom_step_and_handrail>\"],\n      \"mujoco_bodies\": [\"<static_southwest_recessed_staircase_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"yellow_cray_base_and_showcase\": {\n      \"object_names\": [\"<curved_c_shaped_low_yellow_bench_plinth_and_front_transparent_acrylic_electronics_wedge_showcase_with_top_sheets>\"],\n      \"mujoco_bodies\": [\"<movable_yellow_cray_base_plinth_body>\", \"<movable_front_acrylic_electronics_showcase_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"yellow_cray_faceted_tower\": {\n      \"object_names\": [\"<twelve_sided_faceted_yellow_and_black_vertical_supercomputer_tower_with_dark_central_panel>\"],\n      \"mujoco_bodies\": [\"<movable_yellow_cray_faceted_tower_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"green_monster_standee\": {\n      \"object_names\": [\"<freestanding_southwest_bay_green_cartoon_monster_cutout_standee_with_rear_support_foot>\"],\n      \"mujoco_bodies\": [\"<movable_green_monster_standee_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"view_01_east_clock_portal\": {\n      \"camera_object\": \"0001_view_01\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_04_north_extinguisher_portal\": {\n      \"camera_object\": \"0004_view_04\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_06_west_cray_installation\": {\n      \"camera_object\": \"0006_view_06\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_07_southwest_monster_and_cray\": {\n      \"camera_object\": \"0007_view_07\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_08_south_asymmetric_portal\": {\n      \"camera_object\": \"0008_view_08\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<list_at_least_10_non_welded_articulated_door_or_freejoint_exhibit_mujoco_body_names>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"east_portal_door_left\": {\n        \"joint_name\": \"east_portal_left_hinge\",\n        \"actuator_name\": \"east_portal_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"east_portal_door_right\": {\n        \"joint_name\": \"east_portal_right_hinge\",\n        \"actuator_name\": \"east_portal_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"north_portal_door_left\": {\n        \"joint_name\": \"north_portal_left_hinge\",\n        \"actuator_name\": \"north_portal_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"north_portal_door_right\": {\n        \"joint_name\": \"north_portal_right_hinge\",\n        \"actuator_name\": \"north_portal_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"south_portal_door_left\": {\n        \"joint_name\": \"south_portal_left_hinge\",\n        \"actuator_name\": \"south_portal_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"south_portal_door_right\": {\n        \"joint_name\": \"south_portal_right_hinge\",\n        \"actuator_name\": \"south_portal_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"tiled_corridor_white_door\": {\n        \"joint_name\": \"corridor_white_door_hinge\",\n        \"actuator_name\": \"corridor_white_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      }\n    },\n    \"additional_articulated_joints\": [\n      \"<at_least_1_additional_hinge_joint_on_northwest_arched_double_doors_for_8_plus_total_hinge_joints>\"\n    ],\n    \"static_exhibit_interpretations\": {\n      \"yellow_cray_installation_internals\": \"Static museum supercomputer exhibit: modeled as multi-tier rigid bodies without invented moving machinery inside the tower or transparent electronics showcase.\"\n    }\n  }\n}\n```\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n请使用 `submission/scene.blend` 中的精确网格/相机对象名称以及 `submission/simulation/scene.xml` 中的精确 MuJoCo 刚体、几何体、关节与驱动器名称填写 `submission/scene_manifest.json`。`\"entities\"` 下的全部 **19** 个标准实体键均须绑定至独立解耦、互不合并的 Blender 网格对象：\n- `hall_and_corridor_floors` 必须覆盖**横跨主交叉拱顶展厅及三条连通走廊的连续水平地坪**（主厅半哑光灰绿地坪、`Hall-East` 黄灰方格砖走廊地坪，以及 `Hall-North` 与 `Hall-South` 平整灰色走廊地坪）。\n- `hall_walls_vaults_and_corridors` 的**外围封闭墙体、走廊外墙壳与上方交叉拱顶上表皮必须设为法线朝向室内的单面几何并开启材质背面剔除（`material.use_backface_culling = True`）**，确保外部四象限斜俯视诊断相机可无遮挡观察室内墩柱、拱顶、三组门廊、双侧不对称楼梯、悬挑玻璃展柜与黄色超算装置，同时全部 12 台室内标定相机依然完整渲染封闭墙面与拱顶。\n- `northwest_arched_double_doors` **仅绑定横梁下方的左右两扇矩形深色框玻璃门扇本体**（上方的固定半圆拱形亮窗及固定外框归入 `hall_walls_vaults_and_corridors`）。\n- `submission/simulation/scene.xml` 中全部 7 组标准 `*_motor` 驱动器均须为位置伺服驱动器，在 `qpos = 0` / `ctrl = 0` 下锁定实拍静止角，并声明**一端严格锚定在 `0.0` 的单侧 `ctrlrange`**（沿无遮挡摆动方向设为 `\"0.0 +max\"` 或 `\"-max 0.0\"` 且 `max >= 0.45`；严禁使用对称区间 `[-a, +a]`）。\n\n```json\n{\n  \"entities\": {\n    \"hall_and_corridor_floors\": {\n      \"object_names\": [\"<横跨主拱顶展厅半哑光地坪_东侧黄灰方格砖走廊地坪及南北两侧走廊地坪的连续水平地面网格名>\"],\n      \"mujoco_bodies\": [\"<静态地坪刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"hall_walls_vaults_and_corridors\": {\n      \"object_names\": [\"<开启背面剔除的外围墙体_米白交叉拱顶_东墙四处橙色拱形凹龛背墙_固定门框亮窗与方形挂钟_Milestones文字墙及三条走廊外壳网格名>\"],\n      \"mujoco_bodies\": [\"<静态建筑外壳与固定门框刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"vault_masonry_piers\": {\n      \"object_names\": [\"<水密闭合的室内黄绿赭石色承重墩柱与拱券壁柱及深色踢脚砖网格名>\"],\n      \"mujoco_bodies\": [\"<静态室内承重墩柱刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"vault_pendant_luminaires\": {\n      \"object_names\": [\"<中轴交叉拱顶下方悬吊的白色圆盘吊灯_吊杆_顶盘及下部圆柱感应模块网格名>\"],\n      \"mujoco_bodies\": [\"<静态拱顶圆盘吊灯刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"orange_niche_display_vitrines\": {\n      \"object_names\": [\"<东墙四处橙色拱形凹龛内悬挑挂墙的深色框发光玻璃展柜网格名>\"],\n      \"mujoco_bodies\": [\"<挂墙悬挑玻璃展柜刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"east_portal_door_left\": {\n      \"object_names\": [\"<东侧挂钟门廊左扇_北门框铰接向厅内敞开的深色框透明玻璃门扇及把手网格名>\"],\n      \"mujoco_bodies\": [\"<可开合东门廊左玻璃门扇刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"east_portal_door_right\": {\n      \"object_names\": [\"<东侧挂钟门廊右扇_南门框铰接向厅内敞开的深色框透明玻璃门扇网格名>\"],\n      \"mujoco_bodies\": [\"<可开合东门廊右玻璃门扇刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"tiled_corridor_white_door\": {\n      \"object_names\": [\"<东侧黄灰方格砖走廊内部左侧墙面敞开约90度的白色实心侧门扇及把手网格名>\"],\n      \"mujoco_bodies\": [\"<可开合东走廊白色侧门扇刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"north_portal_door_left\": {\n      \"object_names\": [\"<北侧走廊门廊左扇_西门框铰接向厅内敞开的深色框透明玻璃门扇及把手网格名>\"],\n      \"mujoco_bodies\": [\"<可开合北门廊左玻璃门扇刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"north_portal_door_right\": {\n      \"object_names\": [\"<北侧走廊门廊右扇_东门框铰接向厅内敞开且位于灭火器前方的深色框透明玻璃门扇网格名>\"],\n      \"mujoco_bodies\": [\"<可开合北门廊右玻璃门扇刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"wall_mounted_fire_extinguishers\": {\n      \"object_names\": [\"<北门廊东侧退台白墙上独立解耦挂架安装于深色踢脚线上方的大小两具红色灭火器及喇叭筒软管网格名>\"],\n      \"mujoco_bodies\": [\"<挂墙托架支撑或独立安装的红色灭火器刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"northwest_arched_double_doors\": {\n      \"object_names\": [\"<西北楼梯旁内凹拱门横梁下方处于闭合态的左右两扇矩形深色框玻璃双门扇本体网格名>\"],\n      \"mujoco_bodies\": [\"<可开合西北拱门左玻璃门扇刚体名>\", \"<可开合西北拱门右玻璃门扇刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"south_portal_door_left\": {\n      \"object_names\": [\"<南侧走廊门廊左扇_东门框铰接向厅内敞开的深色框透明玻璃门扇及把手网格名>\"],\n      \"mujoco_bodies\": [\"<可开合南门廊左玻璃门扇刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"south_portal_door_right\": {\n      \"object_names\": [\"<南侧走廊门廊右扇_西门框铰接处于闭合平齐状态的深色框透明玻璃门扇及顶部闭门器网格名>\"],\n      \"mujoco_bodies\": [\"<可开合南门廊右玻璃门扇刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"northwest_exit_staircase\": {\n      \"object_names\": [\"<西北侧绿Exit标志下方较宽石材楼梯_独立踏步踢面_外凸圆弧首级踏步及深色扶手网格名>\"],\n      \"mujoco_bodies\": [\"<静态西北较宽石材楼梯刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"southwest_recessed_staircase\": {\n      \"object_names\": [\"<西南侧墩柱后方较窄内凹石材楼梯_独立踏步踢面_圆弧首级踏步及深色扶手网格名>\"],\n      \"mujoco_bodies\": [\"<静态西南较窄内凹石材楼梯刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"yellow_cray_base_and_showcase\": {\n      \"object_names\": [\"<西侧超算展品C形弧面黄色软包低底座与正前方透明亚克力电源铜管展示柜及顶面纸页网格名>\"],\n      \"mujoco_bodies\": [\"<可动C形黄色低底座刚体名>\", \"<可动前方透明亚克力电子展示柜刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"yellow_cray_faceted_tower\": {\n      \"object_names\": [\"<西侧十二棱面黄黑竖条超算立柱塔身及正面深色竖向观察条网格名>\"],\n      \"mujoco_bodies\": [\"<可动黄色多棱超算立柱塔身刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"green_monster_standee\": {\n      \"object_names\": [\"<西南角拱跨内独立落地的绿色卡通怪兽人形立牌及背部支撑脚网格名>\"],\n      \"mujoco_bodies\": [\"<可动绿色卡通怪兽落地立牌刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"view_01_east_clock_portal\": {\n      \"camera_object\": \"0001_view_01\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_04_north_extinguisher_portal\": {\n      \"camera_object\": \"0004_view_04\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_06_west_cray_installation\": {\n      \"camera_object\": \"0006_view_06\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_07_southwest_monster_and_cray\": {\n      \"camera_object\": \"0007_view_07\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_08_south_asymmetric_portal\": {\n      \"camera_object\": \"0008_view_08\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<列出至少10个非静态焊死的铰链门扇或freejoint独立落地展品MuJoCo刚体名称>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"east_portal_door_left\": {\n        \"joint_name\": \"east_portal_left_hinge\",\n        \"actuator_name\": \"east_portal_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"east_portal_door_right\": {\n        \"joint_name\": \"east_portal_right_hinge\",\n        \"actuator_name\": \"east_portal_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"north_portal_door_left\": {\n        \"joint_name\": \"north_portal_left_hinge\",\n        \"actuator_name\": \"north_portal_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"north_portal_door_right\": {\n        \"joint_name\": \"north_portal_right_hinge\",\n        \"actuator_name\": \"north_portal_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"south_portal_door_left\": {\n        \"joint_name\": \"south_portal_left_hinge\",\n        \"actuator_name\": \"south_portal_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"south_portal_door_right\": {\n        \"joint_name\": \"south_portal_right_hinge\",\n        \"actuator_name\": \"south_portal_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"tiled_corridor_white_door\": {\n        \"joint_name\": \"corridor_white_door_hinge\",\n        \"actuator_name\": \"corridor_white_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      }\n    },\n    \"additional_articulated_joints\": [\n      \"<至少1个位于northwest_arched_double_doors上的额外竖轴hinge关节名以满足全场景总铰链关节数>=8>\"\n    ],\n    \"static_exhibit_interpretations\": {\n      \"yellow_cray_installation_internals\": \"静态博物馆超算展品：建模为多层承重刚体组合，严禁在塔身或前方透明亚克力展示柜内部凭空捏造运转机械机构。\"\n    }\n  }\n}\n```\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — 12-View Calibrated Multi-Zone Vaulted Exhibition Hall Reconstruction)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`, `CAMERA_FORMAT.md`, `inputs.json`.\n   - `images/0001_view_01.jpg` through `images/0012_view_12.jpg` (`12` multi-view vaulted exhibition hall photographs).\n   - `cameras/0001_view_01.json` through `cameras/0012_view_12.json` (`12` fixed OpenCV `PINHOLE` camera calibration records).\n\n2. **Coordinate, Camera & Decoupled Geometry Constraints**:\n   - Use one right-handed, `+Z`-up, meter-scaled scene frame related to the dataset frame by **one invertible global similarity transform** recorded in `submission/coordinate_transform.json` (`CAMERA_FORMAT.md`).\n   - Keep all 12 camera intrinsics and relative extrinsics strictly fixed. Instantiate all 12 Blender camera objects inside `submission/scene.blend` using exact canonical names `\"0001_view_01\"` through `\"0012_view_12\"` (`hide_render = False`), configuring each camera with `sensor_fit = 'HORIZONTAL'` (or `'AUTO'`) derived from `K` and `6205 × 4133`, and saving `submission/scene.blend` with the calibrated `3:2` render resolution (`scene.render.resolution_x = 6205`, `scene.render.resolution_y = 4133`, or an exact `6205:4133` integer scale with `pixel_aspect_x = pixel_aspect_y = 1.0`).\n   - Decouple all **19 canonical entities** specified in `SCENE_MANIFEST.md` as distinct mesh objects in `submission/scene.blend`:\n     * `hall_and_corridor_floors` spans the **continuous horizontal floor across the main vaulted hall and all three connected walk-through corridors** (`Hall-East` checkered tiled corridor, `Hall-North` smooth gray corridor, and `Hall-South` smooth gray corridor).\n     * Configure outer perimeter walls, corridor outer shells, and the upper vaulted ceiling shell of `hall_walls_vaults_and_corridors` as single-sided inward-facing geometry with **`material.use_backface_culling = True`** (exempted from the closed watertight solid requirement applied to interior piers, door leaves, staircases, vitrines, supercomputer tiers, and freestanding props) so external oblique diagnostic renders view all interior bays unobstructed.\n     * Preserve true hollow negative spaces: open walk-through doorways across all three corridor portals (never sealed with opaque planes), open under-arch pier aisles, recessed hollow orange display niches with cantilevered glass vitrines (`>= 0.55 m` clear floor gap beneath `orange_niche_display_vitrines`), wall-bracket-mounted red fire extinguishers suspended above the dark skirting (`>= 0.12 m` clear above `hall_and_corridor_floors`, never sitting on the floor or fused to the open glass door leaf), and discrete stair treads/risers on both asymmetric flights (`northwest_exit_staircase` and `southwest_recessed_staircase`).\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS scene with Principled BSDF / PBR materials (including transmissive glass panes on all portal doors, vitrines, and the front electronics showcase), packed or local relative textures, physically placed 3D lights, all 19 decoupled entities, and all 12 calibrated cameras (`\"0001_view_01\"` .. `\"0012_view_12\"`).\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo XML scene (all referenced meshes stored inside `submission/simulation/`) initialized at `0.0 mm` penetration in the photographed state, containing **`>= 10` movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s` with `ctrl = 0`) and **`>= 8` articulated `hinge`/`slide` joints** including the 7 canonical `*_motor` door actuators (`east_portal_left_hinge_motor`, `east_portal_right_hinge_motor`, `north_portal_left_hinge_motor`, `north_portal_right_hinge_motor`, `south_portal_left_hinge_motor`, `south_portal_right_hinge_motor`, `corridor_white_door_hinge_motor`) plus at least 1 hinged leaf on `northwest_arched_double_doors`, alongside non-welded `freejoint` freestanding exhibit bodies (`yellow_cray_base_plinth`, `yellow_cray_faceted_tower`, `cray_front_acrylic_showcase`, `green_monster_standee`). Each canonical `*_motor` actuator MUST be a position-controlled servo (`<position>` / `<general biastype=\"affine\">` with sufficient `kp` and `damping`) holding the exact photographed resting angle at `qpos = 0` / `ctrl = 0` and declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** — either `\"0.0 +max\"` (`max >= 0.45`) or `\"-max 0.0\"` (`max >= 0.45`) aligned with that leaf's unobstructed swing direction (**symmetric `[-a, +a]` ranges are strictly forbidden**) — so commanding **any single actuator individually** to its non-zero `ctrlrange` endpoint sweeps its target door leaf by `>= 0.35 rad` within `600` simulation steps without colliding with jambs, thresholds, piers, opposing leaves, or `wall_mounted_fire_extinguishers`.\n   - `submission/coordinate_transform.json`: Global `dataset_to_scene` similarity transform JSON matching `CAMERA_FORMAT.md`.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n   - `submission/render.py`: Reproducible headless Blender rendering script supporting `--mode textured` and `--mode clay` across all 12 calibrated cameras.\n   - `submission/REPORT.md`: Technical report documenting the metric scale prior, unobserved-region completions, and quantitative MuJoCo verification measurements (`passed` / `failed` / `not run`).\n",
+  "protocol_md_zh": "# 执行与交付协议（`3D_Track` —— 12 视角标定交叉拱顶多门廊展厅三维几何与 MuJoCo 物理重建）\n\n1. **授权只读输入**：\n   - `CASE.json`、`PROMPT.md`、`PROTOCOL.md`、`SCENE_MANIFEST.md`、`CAMERA_FORMAT.md`、`inputs.json`。\n   - `images/0001_view_01.jpg` 至 `images/0012_view_12.jpg`（`12` 张多视角交叉拱顶展厅实拍图像）。\n   - `cameras/0001_view_01.json` 至 `cameras/0012_view_12.json`（`12` 组固定 OpenCV `PINHOLE` 相机内外参标定文件）。\n\n2. **坐标系、标定相机与多刚体水密解耦硬性约束**：\n   - 全场景采用统一的右手系、`+Z` 向上、米制单位坐标系，仅通过**单一可逆全局相似变换**与源数据集坐标系对齐，并按 `CAMERA_FORMAT.md` 记录于 `submission/coordinate_transform.json`。\n   - 严格锁定全部 12 台相机的内参与相对外参；在 `submission/scene.blend` 中以 `\"0001_view_01\"` 至 `\"0012_view_12\"` 精确命名全部 12 台标定相机对象（`hide_render = False`），每台标定相机按内参 `K` 与 `6205 × 4133` 画幅配置 `sensor_fit = 'HORIZONTAL'`（或 `'AUTO'`），并锁定保存 `3:2` 标定渲染分辨率（`scene.render.resolution_x = 6205`、`scene.render.resolution_y = 4133`，或严格 `6205:4133` 整数缩放且 `pixel_aspect_x = pixel_aspect_y = 1.0`）。\n   - 严格按 `SCENE_MANIFEST.md` 将全部 **19 个标准实体**解耦为独立网格对象：\n     * `hall_and_corridor_floors` 覆盖**横跨主交叉拱顶展厅与三条连通走廊的连续水平地坪**（东侧黄灰方格砖走廊、北侧平整灰色走廊、南侧平整灰色走廊）。\n     * `hall_walls_vaults_and_corridors` 的外围封闭墙体、走廊外墙壳与交叉拱顶上表皮须设为法线朝向室内的单面几何并开启背面剔除（`material.use_backface_culling = True`，豁免于室内墩柱、门扇、楼梯、展柜、超算组件与立牌的水密实体厚度要求），保证外部四象限斜俯视诊断相机可无遮挡观察全室内分区。\n     * 真实保留中空负空间：三组走廊玻璃双门门廊必须真实贯通至后方走廊（严禁用不透光平面封死门洞或玻璃）、室内墩柱拱跨走廊贯通、东墙四处内凹橙色拱龛内的悬挑玻璃展柜底部保留 `>= 0.55 m` 悬空离地净空、北门廊东侧退台白墙上的两具红色灭火器通过挂墙托架悬空安装于深色踢脚线上方（离地净空 `>= 0.12 m`，严禁落地放置或与前方敞开的右扇玻璃门穿模融合），以及西侧不对称双楼梯保留独立石材踏步与踢面（严禁简化成平滑斜坡）。\n\n3. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：自包含 Blender 4.5 LTS 场景（含带真实透射玻璃的 PBR 材质、打包或相对路径贴图、真实三维室内照明、19 个独立解耦实体以及 `\"0001_view_01\"` .. `\"0012_view_12\"` 共 12 台标定相机）。\n   - `submission/simulation/scene.xml`：自包含 MuJoCo XML 物理场景（所有引用网格均存放于 `submission/simulation/` 内），初始 `0.0 mm` 零穿插，包含 **`>= 10` 个拥有真实自由度的可动刚体**（`ctrl = 0` 下 `3.0 s` 被动重力沉降漂移 `< 5.0 mm`）及 **`>= 8` 个 `hinge`/`slide` 关节**（含 `east_portal_left_hinge_motor`、`east_portal_right_hinge_motor`、`north_portal_left_hinge_motor`、`north_portal_right_hinge_motor`、`south_portal_left_hinge_motor`、`south_portal_right_hinge_motor`、`corridor_white_door_hinge_motor` 七组标准门扇驱动器以及 `northwest_arched_double_doors` 上至少 1 个铰链门扇，配合非焊死 `freejoint` 独立展品刚体如 C 形黄色低底座、多棱黄色超算塔身、前方透明亚克力电子展示柜与绿色卡通怪兽落地立牌）。每组标准 `*_motor` 驱动器必须为位置伺服驱动器（`<position>` 或带足够 `kp` 与 `damping` 的 `<general biastype=\"affine\">`），使 `qpos = 0` 与 `ctrl = 0` 精确锁定实拍静止开门角，并声明**一端严格锚定在 `0.0` 的单侧控制区间 `ctrlrange`**——按该门扇无遮挡摆动方向严格设为 `\"0.0 +max\"`（`max >= 0.45`）或 `\"-max 0.0\"`（`max >= 0.45`），**严禁使用对称区间 `[-a, +a]`**——确保**单独驱动任意一个驱动器至其非零 `ctrlrange` 端点**即可在 `600` 步内平顺扫掠目标门扇 `>= 0.35 rad`，且全程不与门框、门槛、墩柱、对侧门扇或挂墙灭火器发生碰撞锁死。\n   - `submission/coordinate_transform.json`：符合 `CAMERA_FORMAT.md` 的全局相似变换文件。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 规范的场景清单 JSON。\n   - `submission/render.py`：支持 `--mode textured` 与 `--mode clay` 的 12 视角无头可复现渲染脚本。\n   - `submission/REPORT.md`：记录尺度先验依据、遮挡区保守补全及 MuJoCo 被动沉降与交互测试定量数据的技术报告。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_002_rec_img\",\n  \"original_task_id\": \"3d_004_rec_img\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"reconstruction\",\n  \"subtype\": \"3d_multi_view_rec\",\n  \"modality\": \"multiview_image\",\n  \"title\": \"12-View Calibrated Multi-Zone Vaulted Exhibition Hall, Glazed Multi-Portal Corridors, Asymmetric Staircases, Cantilevered Display Vitrines & MuJoCo Physics Reconstruction\",\n  \"status\": \"active\",\n  \"num_input_views\": 12,\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": \"inputs.json\",\n  \"camera_format\": \"CAMERA_FORMAT.md\",\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"coordinate_transform\": \"submission/coordinate_transform.json\",\n    \"scene_manifest\": \"submission/scene_manifest.json\",\n    \"render_script\": \"submission/render.py\",\n    \"report\": \"submission/REPORT.md\"\n  },\n  \"blender_version\": \"4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 7.0,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"cultural_archive_stage\",\n    \"spatial_complexity\": \"multi_zone\",\n    \"capabilities\": [\n      \"multiview_geometry_reconstruction\",\n      \"mesh_topology_repair\",\n      \"watertight_multibody_decoupling\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_export\",\n      \"articulated_mechanisms\",\n      \"multi_zone_architecture\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 27,\n      \"edit_or_interaction_count\": null,\n      \"shot_count\": 5,\n      \"duration_seconds\": null,\n      \"frames\": null,\n      \"deliverable_count\": 6\n    }\n  },\n  \"plausibility_score\": 91\n}",
+  "eval_spec": {
+    "task_id": "3d_002_rec_img",
+    "track": "3D_Track",
+    "category": "reconstruction",
+    "require_video": false,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "mujoco_assemblies"
+    ],
+    "dimension_weights": {
+      "D1": 20.0,
+      "D2": 18.0,
+      "D3": 22.0,
+      "D4": 18.0,
+      "D5": 10.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_multizone_vaulted_hall_topology_and_hollow_clearances",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_19_vaulted_hall_entities_present_and_decoupled",
+            "title": "All 19 multi-zone vaulted hall entities (continuous floors, backface-culled vaults & corridors, masonry piers, pendant luminaires, 4 cantilevered orange vitrines, 6 portal leaves, corridor white door, arched double doors, wall-mounted fire extinguishers, 2 asymmetric staircases, 2 supercomputer tiers, and monster standee) present as distinct non-merged meshes",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "hall_and_corridor_floors",
+                "hall_walls_vaults_and_corridors",
+                "vault_masonry_piers",
+                "vault_pendant_luminaires",
+                "orange_niche_display_vitrines",
+                "east_portal_door_left",
+                "east_portal_door_right",
+                "tiled_corridor_white_door",
+                "north_portal_door_left",
+                "north_portal_door_right",
+                "wall_mounted_fire_extinguishers",
+                "northwest_arched_double_doors",
+                "south_portal_door_left",
+                "south_portal_door_right",
+                "northwest_exit_staircase",
+                "southwest_recessed_staircase",
+                "yellow_cray_base_and_showcase",
+                "yellow_cray_faceted_tower",
+                "green_monster_standee"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.7,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_cantilevered_orange_vitrines_floor_clearance",
+            "title": "Open hollow negative space beneath orange_niche_display_vitrines: all four cantilevered wall-mounted display cases maintain >=0.55m open floor clearance above hall_and_corridor_floors (never floor-standing blocks)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "orange_niche_display_vitrines",
+              "entity_b": "hall_and_corridor_floors",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.25,
+              "tau_ceil": 0.55
+            }
+          },
+          {
+            "id": "CP_D1_bracket_mounted_extinguishers_above_skirting_clearance",
+            "title": "Cross-view wall-bracket suspension of wall_mounted_fire_extinguishers: both red extinguishers hang >=0.12m clear above hall_and_corridor_floors above the dark skirting (never dropped on the floor)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "wall_mounted_fire_extinguishers",
+              "entity_b": "hall_and_corridor_floors",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.04,
+              "tau_ceil": 0.12
+            }
+          },
+          {
+            "id": "CP_D1_suspended_vault_luminaires_headroom_clearance",
+            "title": "Overhead suspension of vault_pendant_luminaires: circular disc pendant luminaires maintain >=2.30m open headroom clearance above hall_and_corridor_floors",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "vault_pendant_luminaires",
+              "entity_b": "hall_and_corridor_floors",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 1.5,
+              "tau_ceil": 2.3
+            }
+          },
+          {
+            "id": "CP_D1_multizone_vaulted_topology_and_open_portals_vlm",
+            "title": "Multi-zone 3D vaulted structural topology & hollow negative spaces: groin-vaulted nave & open pier aisles, 3 unsealed walk-through portals into connected corridors, 4 recessed orange niches with cantilevered vitrines, asymmetric stone staircases with discrete treads, and faceted yellow supercomputer exhibit (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_01.jpg",
+                "images/0003_view_03.jpg",
+                "images/0005_view_05.jpg",
+                "images/0006_view_06.jpg",
+                "images/0007_view_07.jpg",
+                "images/0010_view_10.jpg"
+              ],
+              "question": "Inspect the candidate 3D multi-view renders (calibrated interior cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do the cream groin vaults, interior masonry piers, and backface-culled outer walls form a clean connected vaulted hall with unobstructed under-arch circulation aisles and visible interior geometry in the exterior oblique views? (2) are all three corridor portals (East clock portal into the checkered corridor with its open white side door, North extinguisher portal, and South asymmetric portal with one open leaf and one closed leaf) genuinely open walk-through passages with transparent glazed door frames rather than sealed opaque walls? (3) do the four recessed orange arched niches house cantilevered wall-mounted glass display vitrines with open floor clearance beneath them? (4) are the central 12-sided yellow supercomputer tower + curved C-bench + front transparent electronics case, the two asymmetric flanking stone staircases (with discrete treads/risers rather than ramps), and the South-West monster standee all reconstructed in coherent 3D proportion?",
+              "pass_criteria": "Textured Principled BSDF / PBR multi-zone groin-vaulted 3D reconstruction with backface-culled exterior inspection visibility, open pier aisles, three unsealed glazed portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete-tread asymmetric staircases, and complete multi-tier yellow supercomputer geometry.",
+              "deduction_focus": "This is a textured Principled BSDF / PBR 3D reconstruction task (never penalize textured PBR surfaces for not being untextured white/clay models). Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY 3D geometric completeness, multi-zone connectivity, object proportions, backface-culled exterior visibility, and hollow negative spaces. Deduct for opaque exterior boxes blocking the quad_NE/NW oblique renders, sealed solid portal openings or opaque door slabs, floor-to-ceiling blocked orange niches, staircases simplified into ramps, missing corridors or secondary portals, or noisy/melted mesh floaters.",
+              "anchors": {
+                "4": "Studio-grade 3D multi-zone vaulted architecture (1.00): Complete groin-vaulted nave, crisp piers, open walk-through East/North/South portals into deep corridors, four hollow orange niches with cantilevered glass vitrines, discrete treads on both asymmetric staircases, faceted yellow supercomputer tower + C-bench + front showcase, monster standee, and unobstructed backface-culled exterior overviews.",
+                "3": "Strong 3D reconstruction with minor local simplifications (0.75): All four hall walls, three open corridor portals, cantilevered vitrines, discrete-tread stairs, and supercomputer tiers are cleanly reconstructed and visible in exterior overviews, with at most 1-2 minor simplifications on secondary fittings (such as far-corridor locker trim or small handle/plaque bevels).",
+                "2": "Partial or blocky 3D geometry with lost negative spaces (0.50): Macro hall layout is recognizable, but portals or corridors are truncated/partially sealed, vitrines lack hollow cantilever relief, stair treads are overly coarse/ramped, or exterior walls block oblique overview inspection.",
+                "1": "Severely incomplete or melted 3D geometry (0.25): Multiple hall zones, portals, or staircases are missing, collapsed into a noisy single shell, or sealed shut across the doorways.",
+                "0": "Absent or unrecognizable (0.00): Fails to reconstruct the multi-zone vaulted exhibition hall in 3D."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_calibrated_reference_and_pbr_material_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_view01_east_clock_portal_edge_ssim",
+            "title": "Calibrated View 01 East clock portal & checkered corridor structural boundary alignment against images/0001_view_01.jpg (Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "images/0001_view_01.jpg",
+              "cand_render_substr": "view_01",
+              "roi_xywh_norm": [
+                0.1,
+                0.24,
+                0.8,
+                0.52
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.18,
+              "tau_ceil": 0.42
+            }
+          },
+          {
+            "id": "CP_D2_view06_west_cray_alcove_edge_ssim",
+            "title": "Calibrated View 06 West yellow supercomputer alcove & pier structural boundary alignment against images/0006_view_06.jpg (Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "images/0006_view_06.jpg",
+              "cand_render_substr": "view_06",
+              "roi_xywh_norm": [
+                0.14,
+                0.26,
+                0.78,
+                0.5
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.18,
+              "tau_ceil": 0.42
+            }
+          },
+          {
+            "id": "CP_D2_multiview_identity_pbr_and_lighting_vlm",
+            "title": "Cross-view fixture identity, transmissive glass, PBR surface finishes, and 3D pendant/vitrine lighting alignment against Views 01, 03, 05, 06, 07, and 10 (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_01.jpg",
+                "images/0003_view_03.jpg",
+                "images/0005_view_05.jpg",
+                "images/0006_view_06.jpg",
+                "images/0007_view_07.jpg",
+                "images/0010_view_10.jpg"
+              ],
+              "question": "Compare the candidate 3D renders against the 6 calibrated reference photographs (Views 01, 03, 05, 06, 07, 10) on 0-4 strictly for reference alignment, fixture identity, PBR material response, glazing transmission, and interior 3D lighting: do the reconstructed surfaces accurately reproduce the satin-sheen olive-gray hall floor, yellow-and-gray checkered East corridor floor tiles, ochre-olive piers with glossy dark tile skirting, cream groin vaults, saturated orange display alcoves with internally lit glass vitrines, square-housed East portal analog clock, transmissive glass panes on all portal door leaves (revealing the two red fire extinguishers behind north_portal_door_right in View 05 and corridor depth in Views 01/05/10), bright yellow faceted supercomputer panels with black vertical trim and transparent front copper/electronics showcase, green Exit sign, green cartoon monster standee, and glowing white circular disc pendant luminaires (with zero hallucinated objects or flat photo-projection cards)?",
+              "pass_criteria": "Faithful cross-view architectural and exhibit identities, differentiated PBR materials (satin floor sheen, checkered corridor tile, matte plaster, transmissive glass, dark metal frames, bright yellow panels, transparent acrylic electronics case, terrazzo stone stairs, red extinguishers), and physically placed 3D interior lighting.",
+              "deduction_focus": "Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY alignment of object identities, door open/closed states, PBR material differentiation, glass transparency, and 3D lighting against the reference photographs. Deduct for untextured clay appearance, opaque white/black glass panes blocking corridor or extinguisher sightlines, missing clock/Milestones/monster-standee/showcase details, unlit flat shading, projected 2D photo cards, or hallucinated props.",
+              "anchors": {
+                "4": "High-fidelity reference, glazing & PBR alignment (1.00): All zones match the photographed colors, door states (including the asymmetric South portal), checkered corridor tiles, square clock, lit orange vitrines, transmissive glass sightlines to the red extinguishers and corridors, yellow supercomputer + transparent copper electronics showcase, monster standee, and realistic 3D pendant/vitrine illumination.",
+                "3": "Good reference & PBR alignment with minor texture simplifications (0.75): All major material contrasts, transmissive door/vitrine glazing, door angles, yellow installation finishes, checkered corridor tiles, and warm interior lighting match well, with only minor simplification of fine print or internal electronics micro-detail.",
+                "2": "Simplified flat shading or partial reference mismatches (0.50): Basic color blocks match the hall, orange niches, and yellow installation, but glazing is overly opaque/frosted, floor lacks realistic sheen/checkered tiling, or 1-2 secondary fixtures (clock, standee, or front electronics internals) are simplified away.",
+                "1": "Major reference or material breakdown (0.25): Untextured monochrome geometry, opaque solid door planes, severe baked projection smearing, or contradicted portal/alcove identities.",
+                "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed vaulted exhibition hall."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_piers_stairs_cray_base_and_standee_floor_contact",
+            "title": "Grounded floor-bearing closure: vault_masonry_piers, northwest_exit_staircase, southwest_recessed_staircase, yellow_cray_base_and_showcase, and green_monster_standee contact hall_and_corridor_floors within <=20mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "vault_masonry_piers",
+                "northwest_exit_staircase",
+                "southwest_recessed_staircase",
+                "yellow_cray_base_and_showcase",
+                "green_monster_standee"
+              ],
+              "entity_b": "hall_and_corridor_floors",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_all_portal_and_corridor_door_leaves_threshold_proximity",
+            "title": "Door-leaf bottom-rail threshold alignment: all 8 portal, corridor, and arched vestibule door assemblies maintain realistic <=35mm sweep clearance above hall_and_corridor_floors without mid-air hovering",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "east_portal_door_left",
+                "east_portal_door_right",
+                "tiled_corridor_white_door",
+                "north_portal_door_left",
+                "north_portal_door_right",
+                "south_portal_door_left",
+                "south_portal_door_right",
+                "northwest_arched_double_doors"
+              ],
+              "entity_b": "hall_and_corridor_floors",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.035,
+              "eps_max": 0.15
+            }
+          },
+          {
+            "id": "CP_D3_multizone_10pair_bvh_non_penetration",
+            "title": "Zero volumetric mesh interpenetration across 10 tight supercomputer-tier, supercomputer-base/pier, door/extinguisher, opposing-door, standee/floor, standee/pier, and standee/wall pairs (2.5mm normal-inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "yellow_cray_base_and_showcase",
+                  "hall_and_corridor_floors"
+                ],
+                [
+                  "yellow_cray_faceted_tower",
+                  "yellow_cray_base_and_showcase"
+                ],
+                [
+                  "yellow_cray_base_and_showcase",
+                  "vault_masonry_piers"
+                ],
+                [
+                  "green_monster_standee",
+                  "hall_and_corridor_floors"
+                ],
+                [
+                  "green_monster_standee",
+                  "vault_masonry_piers"
+                ],
+                [
+                  "green_monster_standee",
+                  "hall_walls_vaults_and_corridors"
+                ],
+                [
+                  "north_portal_door_right",
+                  "wall_mounted_fire_extinguishers"
+                ],
+                [
+                  "east_portal_door_left",
+                  "east_portal_door_right"
+                ],
+                [
+                  "north_portal_door_left",
+                  "north_portal_door_right"
+                ],
+                [
+                  "south_portal_door_left",
+                  "south_portal_door_right"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_grounded_seating_and_bracket_clearance_vlm",
+            "title": "Visual support & clearance equilibrium: flush pier/stair/plinth/standee floor contact, clean door-threshold sweep gaps, cantilevered vitrine seating, and non-clipping separation between north_portal_door_right and wall_mounted_fire_extinguishers (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_01.jpg",
+                "images/0005_view_05.jpg",
+                "images/0006_view_06.jpg",
+                "images/0007_view_07.jpg"
+              ],
+              "question": "Audit the candidate 3D renders on 0-4 strictly for physical support seating, mounting attachment, and absence of floating or interpenetration: do all masonry piers, both stone staircases (bottom bullnose steps), the yellow supercomputer C-bench plinth and front acrylic showcase, and the green monster standee sit flush on the hall floor without hovering or sinking? Do all open glazed door leaves hang cleanly from their portal jambs with realistic bottom-rail floor clearance, and do both red fire extinguishers hang cleanly on the white return wall above the dark skirting behind north_portal_door_right without intersecting the open glass door leaf?",
+              "pass_criteria": "Flush floor contact on all piers, staircases, supercomputer base components, and monster standee; clean jamb attachment and threshold clearance on all door leaves; clean wall-bracket seating on both fire extinguishers and cantilevered vitrines with zero mesh clipping.",
+              "deduction_focus": "Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY physical contact closure, mounting alignment, and absence of hovering or mesh interpenetration. Deduct for hovering piers/stairs/plinths/standees, door leaves sinking into the floor or detached from jambs, fire extinguishers clipping through the open right glass door leaf or dropped on the floor, or vitrines detached from their orange niche walls.",
+              "anchors": {
+                "4": "Flawless physical grounding & clearance separation (1.00): Every pier, stair base, C-bench plinth, front showcase, and standee sits flush on the floor; every door leaf hangs cleanly from its jamb with crisp threshold clearance; fire extinguishers and vitrines mount cleanly to their walls with zero door-glass clipping.",
+                "3": "Clean physical grounding with minor local contact imperfections (0.75): All major structures, door leaves, and exhibits are properly seated without interpenetration, with at most 1-2 minor contact-shadow or small bracket-detail simplifications.",
+                "2": "Noticeable floating or clipping defects (0.50): Visible floor gaps beneath the supercomputer plinth, standee, or stairs, or noticeable clipping between an open door leaf and nearby extinguishers/jambs.",
+                "1": "Severe physical grounding failure (0.25): Multiple floating architectural parts or props, doors deeply buried in floors/walls, or detached mid-air vitrines/extinguishers.",
+                "0": "Broken spatial grounding (0.00): Scene lacks coherent floor and wall support relationships."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_cray_tower_to_base_plinth_load_contact",
+            "title": "Multi-tier supercomputer load path closure: yellow_cray_faceted_tower bears directly on yellow_cray_base_and_showcase within <=20mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "yellow_cray_faceted_tower",
+              "entity_b": "yellow_cray_base_and_showcase",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D4_fire_extinguishers_to_return_wall_mount_contact",
+            "title": "Wall-bracket mounting load path closure: wall_mounted_fire_extinguishers attach directly to hall_walls_vaults_and_corridors within <=30mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "wall_mounted_fire_extinguishers",
+              "entity_b": "hall_walls_vaults_and_corridors",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.03,
+              "eps_max": 0.14
+            }
+          },
+          {
+            "id": "CP_D4_cantilevered_vitrines_to_orange_niche_wall_contact",
+            "title": "Cantilevered showcase wall-mount closure: orange_niche_display_vitrines attach directly to hall_walls_vaults_and_corridors orange niche walls within <=25mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "orange_niche_display_vitrines",
+              "entity_b": "hall_walls_vaults_and_corridors",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D4_mujoco_10body_passive_gravity_settling",
+            "title": "MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies (hinged portal/corridor doors + freejoint freestanding supercomputer tiers & standee) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_gravity_settling",
+            "critical": true,
+            "params": {
+              "min_movable_bodies": 10,
+              "settle_seconds": 3.0
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_calibrated_camera_projection_and_occlusion",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_view01_east_clock_portal_frustum_code",
+            "title": "Calibrated Hall-East camera 0001_view_01 projects east_portal_door_left, east_portal_door_right, and tiled_corridor_white_door cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_01_east_clock_portal",
+              "must_frame_entities": [
+                "east_portal_door_left",
+                "east_portal_door_right",
+                "tiled_corridor_white_door"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view04_north_extinguisher_portal_frustum_code",
+            "title": "Calibrated Hall-North camera 0004_view_04 projects north_portal_door_left, north_portal_door_right, and wall_mounted_fire_extinguishers cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_04_north_extinguisher_portal",
+              "must_frame_entities": [
+                "north_portal_door_left",
+                "north_portal_door_right",
+                "wall_mounted_fire_extinguishers"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view06_west_cray_installation_frustum_code",
+            "title": "Calibrated Hall-West camera 0006_view_06 projects yellow_cray_faceted_tower, yellow_cray_base_and_showcase, and northwest_arched_double_doors cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_06_west_cray_installation",
+              "must_frame_entities": [
+                "yellow_cray_faceted_tower",
+                "yellow_cray_base_and_showcase",
+                "northwest_arched_double_doors"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view07_southwest_standee_frustum_code",
+            "title": "Calibrated Hall-South-West camera 0007_view_07 projects green_monster_standee and yellow_cray_faceted_tower cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_07_southwest_monster_and_cray",
+              "must_frame_entities": [
+                "green_monster_standee",
+                "yellow_cray_faceted_tower"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view08_south_asymmetric_portal_frustum_code",
+            "title": "Calibrated Hall-South camera 0008_view_08 projects south_portal_door_left and south_portal_door_right cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_08_south_asymmetric_portal",
+              "must_frame_entities": [
+                "south_portal_door_left",
+                "south_portal_door_right"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_multiview_projection_and_pier_occlusion_vlm",
+            "title": "Calibrated multi-camera perspective registration, pier-to-stair/vitrine/standee depth occlusion order, through-glass extinguisher registration (View 05), and upward groin-vault pendant framing (View 10) without camera tampering (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_01.jpg",
+                "images/0005_view_05.jpg",
+                "images/0006_view_06.jpg",
+                "images/0007_view_07.jpg",
+                "images/0009_view_09.jpg",
+                "images/0010_view_10.jpg"
+              ],
+              "question": "Compare the candidate calibrated-camera renders (cam_0001_view_01, cam_0005_view_05, cam_0006_view_06, cam_0007_view_07, cam_0009_view_09, cam_0010_view_10) against their matching reference photographs on 0-4 strictly for 3D camera projection alignment and depth occlusion ordering: (1) in View 01 and View 09, do the foreground piers, East clock portal leaves, tiled corridor perspective, and South-East orange vitrines align in framing and pier occlusion? (2) in View 05 and View 06, do the North-West stairs, closed arched double doors, yellow supercomputer alcove, and through-glass sighting of the two red fire extinguishers behind north_portal_door_right match the reference perspective? (3) in View 07 and View 10, do the pier partial occlusion of green_monster_standee (View 07) and the upward-pitched view of the two groin-vault disc pendant luminaires above the asymmetric South portal (View 10) align accurately?",
+              "pass_criteria": "Exact 3D perspective registration, horizontal FOV alignment, and multi-layer pier-to-portal/stair/vitrine/standee occlusion ordering across calibrated Views 01, 05, 06, 07, 09, and 10.",
+              "deduction_focus": "Note that cam_* inspection previews are rendered at 16:9 (1280x720) whereas reference photographs are 3:2 (6205x4133), naturally trimming ~8% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical -- never deduct for that 16:9 vs 3:2 vertical margin difference. Audit ONLY calibrated camera perspective alignment, horizontal FOV framing, and 3D depth occlusion ordering against the reference photographs. Deduct for axis flips, wrong pitch/yaw registration, shifted pier occlusion edges (such as the foreground pier in View 09 or monster standee occlusion in View 07), or missing calibrated camera views.",
+              "anchors": {
+                "4": "Exact calibrated projection & multi-layer occlusion registration (1.00): Views 01, 05, 06, 07, 09, and 10 match reference camera perspectives, upward vault pitch, foreground pier occlusions, and through-glass portal depth ordering seamlessly.",
+                "3": "Accurate calibrated framing with minor perspective offset (0.75): All calibrated views match the reference viewing directions, upward pitch in View 10, and primary pier occlusions, with only slight centimeter-to-decimeter projection shift.",
+                "2": "Noticeable camera misregistration or FOV mismatch (0.50): General viewing directions are recognizable, but focal length, horizon/pitch, or foreground pier occlusion alignment is visibly shifted across multiple views.",
+                "1": "Severe camera pose or axis conversion error (0.25): Calibrated cameras look at wrong walls, suffer broken OpenCV-to-Blender axis conversion, or miss key target zones.",
+                "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed hall."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_mujoco_articulated_multiportal_door_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_mujoco_east_and_north_portal_double_doors_sweep",
+            "title": "MuJoCo East & North double-door portal kinematics: >=8 articulated hinge/slide joints present and all 4 inward-open leaves (east_portal_left/right, north_portal_left/right) sweep >=0.35 rad individually within 600 steps without colliding with jambs or wall_mounted_fire_extinguishers",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 8,
+              "actuator_names": [
+                "east_portal_left_hinge_motor",
+                "east_portal_right_hinge_motor",
+                "north_portal_left_hinge_motor",
+                "north_portal_right_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D6_mujoco_asymmetric_south_and_corridor_doors_sweep",
+            "title": "MuJoCo asymmetric South portal & inner corridor door kinematics: south_portal_left_hinge_motor (open rest), south_portal_right_hinge_motor (closed rest), and corridor_white_door_hinge_motor sweep >=0.35 rad individually within 600 steps without self-collision lockup or NaNs",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 8,
+              "actuator_names": [
+                "south_portal_left_hinge_motor",
+                "south_portal_right_hinge_motor",
+                "corridor_white_door_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_19_vaulted_hall_entities_present_and_decoupled": {
+      "title": "全场景 19 个标准实体（连续地坪/背面剔除拱顶与走廊外壳/承重墩柱/圆盘吊灯/4处悬挑橙龛展柜/三组门廊6扇玻璃门/东走廊白侧门/西北闭合拱门双门/挂墙双灭火器/不对称双石材楼梯/超算上下两层组件/卡通怪兽立牌）齐全且独立解耦"
+    },
+    "CP_D1_cantilevered_orange_vitrines_floor_clearance": {
+      "title": "东墙四处发光玻璃展柜底部真实悬挑负空间：orange_niche_display_vitrines 距连续地坪保持 >=0.55m 开放离地净空（严禁建成落地实心柜）"
+    },
+    "CP_D1_bracket_mounted_extinguishers_above_skirting_clearance": {
+      "title": "北门廊双红色灭火器跨视角挂墙悬装净空：wall_mounted_fire_extinguishers 悬装于深色踢脚线上方，距地保持 >=0.12m 净空（严禁直接落地放置）"
+    },
+    "CP_D1_suspended_vault_luminaires_headroom_clearance": {
+      "title": "中轴交叉拱顶圆盘吊灯顶部悬吊净高：vault_pendant_luminaires 距连续地坪保持 >=2.30m 通行净高"
+    },
+    "CP_D1_multizone_vaulted_topology_and_open_portals_vlm": {
+      "title": "多分区交叉拱顶三维结构拓扑与中空负空间：拱顶与墩柱环廊、三组未封死贯通玻璃门廊、四处悬挑橙龛展柜、独立踏步不对称双楼梯及多棱黄色超算展品（0-4 五档锚定）",
+      "criteria": "完整连通交叉拱顶展厅与三条走廊，外墙背面剔除使斜俯视总览清晰可见室内结构，三组玻璃门洞真实贯通，四只橙龛玻璃展柜悬挑挂墙，左右不对称石材楼梯保留独立踏步踢面，黄色多棱超算与C形底座及前方透明展示柜比例准确。"
+    },
+    "CP_D2_view01_east_clock_portal_edge_ssim": {
+      "title": "标定相机 View 01 东侧挂钟玻璃双门与方格砖走廊结构边缘对齐度（对照 images/0001_view_01.jpg · Edge-SSIM）"
+    },
+    "CP_D2_view06_west_cray_alcove_edge_ssim": {
+      "title": "标定相机 View 06 西侧黄色超算壁龛与承重墩柱结构边缘对齐度（对照 images/0006_view_06.jpg · Edge-SSIM）"
+    },
+    "CP_D2_multiview_identity_pbr_and_lighting_vlm": {
+      "title": "跨视角设施身份、透射玻璃视线、PBR 物理材质与室内圆盘吊灯/展柜三维光照对齐度（对照 Views 01, 03, 05, 06, 07, 10 实拍原图 · 0-4 五档锚定）",
+      "criteria": "跨视角精准还原半哑光灰绿展厅地坪、东走廊黄灰方格瓷砖、黄绿墩柱与深色踢脚砖、米白拱顶、橙色发光展龛、东门廊方形挂钟、全部门扇真实透光玻璃（含透过玻璃可见双红灭火器与走廊纵深）、明黄色超算护板与透明铜管电子展示柜、绿色卡通怪兽立牌及真实三维室内照明。"
+    },
+    "CP_D3_piers_stairs_cray_base_and_standee_floor_contact": {
+      "title": "落地承重结构与展品接地闭合：承重墩柱、西北/西南双侧石材楼梯、超算C形低底座与前展示柜及卡通怪兽立牌全部贴合连续地坪（间隙 <=20mm）"
+    },
+    "CP_D3_all_portal_and_corridor_door_leaves_threshold_proximity": {
+      "title": "全场景 8 组门廊、走廊侧门与西北拱门门扇底边门槛贴合度：底框距连续地坪保持 <=35mm 真实扫掠间隙且零半空悬浮"
+    },
+    "CP_D3_multizone_10pair_bvh_non_penetration": {
+      "title": "全场景 10 组紧密接触与邻近对（超算塔身/底座、超算底座/地坪与墩柱、北门右扇玻璃门/挂墙灭火器、对侧双门扇、怪兽立牌/地坪与墩柱及墙体）零体积穿模（2.5mm 法向内缩 BVH）"
+    },
+    "CP_D3_grounded_seating_and_bracket_clearance_vlm": {
+      "title": "多分区视觉承托与净空平衡：墩柱/楼梯/超算底座/怪兽立牌接地贴合、门扇底边门槛扫掠间隙及北门右扇玻璃门与挂墙双灭火器无穿模分离（0-4 五档锚定）",
+      "criteria": "所有承重墩柱、双侧楼梯首级圆弧踏步、C形黄色底座与前亚克力展示柜及卡通怪兽立牌均严密贴地；各扇玻璃门稳固铰接于门框并保持均匀门槛扫掠缝隙；两具红灭火器挂装于踢脚线上方白墙且不穿透前方敞开的右扇玻璃门。"
+    },
+    "CP_D4_cray_tower_to_base_plinth_load_contact": {
+      "title": "超算装置多层承重传力链闭合：多棱黄色塔身 yellow_cray_faceted_tower 严密承托于下部 yellow_cray_base_and_showcase 之上（间隙 <=20mm）"
+    },
+    "CP_D4_fire_extinguishers_to_return_wall_mount_contact": {
+      "title": "挂墙灭火器支座传力闭合：wall_mounted_fire_extinguishers 与北门廊退台墙体保持真实挂架附着接触（间隙 <=30mm）"
+    },
+    "CP_D4_cantilevered_vitrines_to_orange_niche_wall_contact": {
+      "title": "悬挑玻璃展柜挂墙传力闭合：orange_niche_display_vitrines 与东墙内凹橙色拱龛墙体保持真实挂墙连接（间隙 <=25mm）"
+    },
+    "CP_D4_mujoco_10body_passive_gravity_settling": {
+      "title": "MuJoCo 被动重力稳态平衡：submission/simulation/scene.xml 中 >=10 个非焊死自由度刚体（铰链门扇 + 独立落地超算组件与立牌）在 ctrl=0、0.0mm 初始穿插及 3.0s 重力仿真下沉降漂移 <5.0mm"
+    },
+    "CP_D5_view01_east_clock_portal_frustum_code": {
+      "title": "东向标定相机 0001_view_01 视锥投影校验：东门廊左右双玻璃门扇与方格砖走廊白色侧门精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view04_north_extinguisher_portal_frustum_code": {
+      "title": "北向标定相机 0004_view_04 视锥投影校验：北门廊左右双玻璃门扇与挂墙双红色灭火器精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view06_west_cray_installation_frustum_code": {
+      "title": "西向标定相机 0006_view_06 视锥投影校验：黄色多棱超算塔身、C形底座与前展示柜及西北内凹拱门双门扇精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view07_southwest_standee_frustum_code": {
+      "title": "西南向标定相机 0007_view_07 视锥投影校验：绿色卡通怪兽立牌与黄色多棱超算塔身精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view08_south_asymmetric_portal_frustum_code": {
+      "title": "南向标定相机 0008_view_08 视锥投影校验：南门廊左敞开门扇与右闭合门扇精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_multiview_projection_and_pier_occlusion_vlm": {
+      "title": "多视角标定相机透视配准、墩柱对展柜/楼梯/怪兽立牌深度遮挡层级、View 05 透过玻璃门观测双灭火器对齐及 View 10 仰视拱顶双吊灯构图（0-4 五档锚定）",
+      "criteria": "标定视角 01、05、06、07、09、10 的三维透视构图、前景墩柱遮挡边缘、透过北门右扇玻璃观测灭火器的前后层级以及 View 10 向上仰视交叉拱顶双圆盘吊灯与不对称南门的投影关系与实拍原图严密一致。"
+    },
+    "CP_D6_mujoco_east_and_north_portal_double_doors_sweep": {
+      "title": "MuJoCo 东侧与北侧双门门廊单驱动器运动学：全场景含 >=8 个铰链/滑移关节，且单独驱动东/北门廊全部 4 扇玻璃门驱动器在 600 步内平顺扫掠 >=0.35 rad（零碰撞挂墙灭火器或门框）"
+    },
+    "CP_D6_mujoco_asymmetric_south_and_corridor_doors_sweep": {
+      "title": "MuJoCo 南侧不对称门廊与东走廊白侧门单驱动器运动学：单独驱动南门左敞开扇、南门右闭合扇及东走廊白侧门驱动器在 600 步内各平顺扫掠 >=0.35 rad（零自锁零 NaN）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}
