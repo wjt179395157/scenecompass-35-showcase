@@ -1,0 +1,755 @@
+{
+  "task_id": "4d_085_edit",
+  "track": "4D_Track",
+  "category": "editing",
+  "require_video": true,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "events"
+  ],
+  "dimension_weights": {
+    "D1": 12.0,
+    "D2": 14.0,
+    "D3": 24.0,
+    "D4": 24.0,
+    "D5": 14.0,
+    "D6": 12.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_articulated_solid_color_blockout_and_21_entity_completeness",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_21_entities_decoupled",
+          "title": "All 21 required articulated figures (P01-P07), four duet contact hand blocks, five cross-scale rehearsal props, and five vaulted gallery architectural landmarks present and decoupled",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": true,
+          "params": {
+            "entity_ids": [
+              "p01_red_hair_dancer",
+              "p01_right_hand",
+              "p01_left_hand",
+              "p02_dark_hair_dancer",
+              "p02_right_hand",
+              "p02_left_hand",
+              "p03_choreographer",
+              "rhythm_clapper_block",
+              "p04_cellist",
+              "musician_stool",
+              "cello_body",
+              "cello_bow",
+              "p05_stagehand_west",
+              "p06_stagehand_east",
+              "rolling_mirror_frame",
+              "p07_warmup_dancer",
+              "gallery_floor",
+              "window_light_grid",
+              "north_window_wall",
+              "south_colonnade_piers",
+              "outer_courtyard_walkway"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.72,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D1_baseline_style_and_gallery_fidelity_vlm",
+          "title": "Over Frames 1-144, P01, P02, visible added figures/props, flush 4x3 window_light_grid, and vaulted gallery architecture faithfully preserve the articulated block-figure proxy geometry and untextured object-level solid-color white-model style of inputs/baseline.mp4 (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              144
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 6,
+            "ref_video": "inputs/baseline.mp4",
+            "question": "Evaluate on 0-4 ONLY 3D geometric style preservation and baseline architectural fidelity against inputs/baseline.mp4 over Frames 1-144: (1) do P01_red_hair_dancer (terracotta-red hair cap with low ponytail, white visor band, dusty teal-slate articulated blocks) and P02_dark_hair_dancer (dark-slate hair cap, white visor band, olive-ochre articulated blocks) preserve their exact baseline articulated block-figure proportions and untextured matte object-level solid colors; (2) do all newly added ensemble figures and props visible in Shots 1-2 (such as P04_cellist with musician_stool/cello_body/cello_bow and P03_choreographer with rhythm_clapper_block) strictly match that exact same untextured matte object-level solid-color articulated block-figure aesthetic (rounded visor-band head with solid-color hair cap, segmented chest/pelvis, two-segment limbs, rectangular hand/shoe blocks, zero projected bitmap textures); and (3) are gallery_floor, the flush 4x3 golden window_light_grid, and north_window_wall preserved intact?",
+            "pass_criteria": "Over Frames 1-144, P01 and P02 preserve 100% of their baseline articulated block-figure proportions and untextured matte solid colors from inputs/baseline.mp4; visible added figures and props match the exact same untextured object-level solid-color white-model tier (zero photographic/bitmap UV textures, zero five-finger sculpted humans, zero unarticulated stick/capsule placeholders); flush 4x3 golden window_light_grid and vaulted gallery architecture remain intact.",
+            "deduction_focus": "Audit D1 baseline visual style preservation and geometric fidelity ONLY over Frames 1-144 (do NOT penalize rectangular block hands for lacking 5 fingers, and do NOT deduct for animation timing or camera framing): deduct if P01/P02 alter or lose their baseline articulated block-figure proportions/colors; if visible added characters or props use photorealistic bitmap textures, glossy shaders, or unsegmented capsule/stick primitives inconsistent with inputs/baseline.mp4; or if window_light_grid becomes an obstructive raised step instead of flush with gallery_floor.",
+            "anchors": {
+              "4": "Exact baseline white-model style match (1.00): P01, P02, visible ensemble figures/props, flush 4x3 window_light_grid, and vaulted gallery architecture match inputs/baseline.mp4's untextured object-level solid-color articulated block-figure aesthetic seamlessly.",
+              "3": "Strong baseline style match with 1 minor prop simplification (0.75): Articulated solid-color block-figure tier and gallery landmarks match inputs/baseline.mp4 cleanly, with minor simplification on 1 secondary prop detail.",
+              "2": "Noticeable style drift (0.50): Added figures/props use coarser unsegmented limbs or mismatched textured/glossy materials compared to P01/P02 in inputs/baseline.mp4.",
+              "1": "Severe style violation or corrupted baseline (0.25): Photorealistic textured imports mixed into the untextured blockout, distorted P01/P02 proportions, or damaged gallery landmarks.",
+              "0": "Failed or missing scene geometry (0.00): Baseline gallery or lead dancers are missing or corrupted."
+            }
+          }
+        },
+        {
+          "id": "CP_D1_full_cast_and_props_white_model_completeness_vlm",
+          "title": "Across Shots 3-4 (Frames 253-480), all 7 articulated block-figures (P01-P07), all 5 cross-scale rehearsal props, and the full 360-degree vaulted gallery and outer courtyard enclosure are geometrically complete in untextured object-level solid-color white-model style (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              253,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Evaluate on 0-4 ONLY full-cast 3D geometric completeness and untextured object-level solid-color white-model consistency across Shots 3-4 (Frames 253-480): (1) are all 7 articulated block-figures present with distinct object-level solid attire/hair-cap colors and consistent visor-head segmented block-figure anatomy (P01_red_hair_dancer, P02_dark_hair_dancer, P03_choreographer, P04_cellist, P05_stagehand_west, P06_stagehand_east, and P07_warmup_dancer); (2) are all 5 cross-scale rehearsal props present as clean untextured 3D multi-part blockout assemblies at human-relative scale (two-leaf rhythm_clapper_block, four-legged musician_stool, solid-color cello_body with grounded endpin, separate cello_bow, and tall caster-mounted rolling_mirror_frame on outer_courtyard_walkway); and (3) are south_colonnade_piers, north_window_wall, flush window_light_grid, outer_courtyard_walkway, and the outer cloister courtyard enclosure 100% complete with zero empty background void?",
+            "pass_criteria": "All 7 articulated visor-head block-figures (P01-P07) and all 5 cross-scale props (rhythm_clapper_block, musician_stool, cello_body, cello_bow, rolling_mirror_frame) are visibly present in clean untextured matte object-level solid colors; south_colonnade_piers, flush window_light_grid, outer_courtyard_walkway, and surrounding 360-degree courtyard/gallery architecture are complete with zero void.",
+            "deduction_focus": "Audit D1 7-figure + 5-prop geometric completeness and untextured white-model style ONLY (do NOT penalize block hands for lacking 5 fingers, and do NOT deduct for motion stiffness): deduct if any of P01-P07 or the 5 props (clapper, stool, cello, bow, rolling mirror rack) are missing; if any added character or prop introduces bitmap textures or violates the segmented visor-head block-figure aesthetic; or if wide outer-walkway views expose empty background void.",
+            "anchors": {
+              "4": "Complete 7-figure & 5-prop untextured white-model hall (1.00): All 7 articulated block-figures (P01-P07), all 5 cross-scale rehearsal props, and the full vaulted gallery + outer courtyard enclosure hold consistent untextured object-level solid-color blockout quality with zero void.",
+              "3": "Complete cast with 1-2 minor prop simplifications (0.75): All 7 articulated block-figures and 5 props exist in clean untextured solid colors inside a complete enclosure, with minor simplification on mirror casters or clapper leaves.",
+              "2": "Partial cast/prop omission or style mismatch (0.50): 1-2 ensemble members or props are missing/unsegmented, or materials drift toward textured/monochrome shading.",
+              "1": "Severely incomplete cast or broken enclosure (0.25): Multiple ensemble participants/props missing or empty sky/void exposed outside the colonnade.",
+              "0": "Absent ensemble expansion (0.00): Submission fails to construct the 7-person rehearsal hall and props."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2_baseline_continuity_world_lock_and_compass_staging",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_gallery_architecture_world_lock_code",
+          "title": "All five pre-built architectural landmarks (gallery_floor, window_light_grid, north_window_wall, south_colonnade_piers, outer_courtyard_walkway) remain rigidly locked in world space across Frames 1-480",
+          "source": "code_blender",
+          "probe_type": "static_landmark_world_lock",
+          "critical": true,
+          "params": {
+            "entity_ids": [
+              "gallery_floor",
+              "window_light_grid",
+              "north_window_wall",
+              "south_colonnade_piers",
+              "outer_courtyard_walkway"
+            ],
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 12
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.05
+          }
+        },
+        {
+          "id": "CP_D2_frame1_baseline_continuity_and_lane_launch_vlm",
+          "title": "Over Frames 1-144, P01 (Gallery-West) and P02 (Gallery-East) continue seamlessly from Frame 1 of inputs/baseline.mp4 across window_light_grid and split at Phase-2 launch into Gallery-North (P01) and Gallery-South (P02) passing lanes (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              144
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 6,
+            "ref_video": "inputs/baseline.mp4",
+            "question": "Evaluate on 0-4 ONLY Frame-1 baseline spatial continuity against inputs/baseline.mp4 and initial Phase-2 depth-lane assignment over Frames 1-144: (1) do P01_red_hair_dancer (on Gallery-West, screen-left, terracotta-red hair cap and dusty teal-slate attire) and P02_dark_hair_dancer (on Gallery-East, screen-right, dark-slate hair cap and olive-ochre attire) start from opposite margins of the flush 4x3 window_light_grid seamlessly matching Frame 1 of inputs/baseline.mp4 (while replacing the unedited upright stop with lowered opposed lunges); and (2) as they push out of their lunges after Frame 120, does P01 enter the Gallery-North (+Y, window-side) passing lane heading eastward while P02 enters the Gallery-South (-Y, colonnade-side) passing lane heading westward inside the room?",
+            "pass_criteria": "P01 starts on Gallery-West (screen-left) and P02 starts on Gallery-East (screen-right) of window_light_grid seamlessly matching Frame 1 of inputs/baseline.mp4; upon launching into Phase 2 (Frames 121-144), P01 takes the Gallery-North window-side lane eastward and P02 takes the Gallery-South colonnade-side lane westward through the lit grid.",
+            "deduction_focus": "Audit D2 Frame-1 baseline continuity and north/south depth-lane assignment ONLY over Frames 1-144: deduct strictly if P01 and P02 swap their Frame-1 starting sides or identities relative to inputs/baseline.mp4; if P01 and P02 remain in the unedited upright cautious stand-off without lowering and launching into depth lanes; or if the Phase-2 depth lanes are inverted (P01 taking the south colonnade lane instead of the north window lane).",
+            "anchors": {
+              "4": "Seamless Frame-1 baseline continuity & exact north/south lane launch (1.00): P01 (Gallery-West) and P02 (Gallery-East) match Frame 1 of inputs/baseline.mp4 exactly, lower into opposed lunges on window_light_grid, and launch cleanly into Gallery-North (P01) and Gallery-South (P02) depth lanes.",
+              "3": "Clean baseline continuity with minor lane-entry softness (0.75): Frame-1 starting sides/identities match inputs/baseline.mp4 and north/south lane separation begins clearly by Frame 144, with minor initial stride offset.",
+              "2": "Partial continuity or inverted lanes (0.50): Starting sides match inputs/baseline.mp4, but Phase-2 north/south passing lanes are inverted or indistinct by Frame 144.",
+              "1": "Contradicted baseline start (0.25): P01 and P02 swap starting ends relative to inputs/baseline.mp4 or route outside the gallery bay.",
+              "0": "Unedited baseline clip (0.00): Submission leaves the unedited 6-second upright stand-off unchanged."
+            }
+          }
+        },
+        {
+          "id": "CP_D2_seven_person_world_compass_zone_staging_vlm",
+          "title": "Full-timeline 4-way world-compass zone staging of all 7 participants and props across Gallery-North, Gallery-South outer_courtyard_walkway, Gallery-West, and Gallery-East (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 10,
+            "question": "Evaluate on 0-4 ONLY the fixed 4-way world-compass spatial layout of all 7 rehearsal participants across Frames 1-480: (1) does P01 pass eastward along the Gallery-North window-side lane to Gallery-East and rebound to center while P02 passes westward along the Gallery-South colonnade-side lane to Gallery-West and rebounds to center (both staying inside the main gallery bay rather than routing behind piers); (2) does P03_choreographer pace laterally along the Gallery-South archway threshold and step aside beside the west-central pier flank so the central archway stays completely open; (3) is P04_cellist seated on musician_stool with cello_body/cello_bow beside the Gallery-North-West pier clear of window_light_grid; (4) do P05_stagehand_west and P06_stagehand_east push rolling_mirror_frame eastward along outer_courtyard_walkway on the south (-Y, courtyard) side of south_colonnade_piers — from outside the Gallery-South-West archway bay to park on outer_courtyard_walkway just south/outside of the Gallery-South-East archway bay (slightly toward its outer east flank so the sightline through that east archway to P07_warmup_dancer remains unobstructed); and (5) is P07_warmup_dancer staged in the Gallery-East alcove outside window_light_grid?",
+            "pass_criteria": "P01 (north lane -> east -> center) and P02 (south lane -> west -> center) stay within the central lit grid corridor; P03 paces the Gallery-South threshold and stations clear beside the west-central pier; P04 sits beside the Gallery-North-West pier; P05 and P06 roll rolling_mirror_frame eastward along outer_courtyard_walkway on the south (-Y, courtyard) side of south_colonnade_piers and park it outside the Gallery-South-East archway's east flank without blocking the east-archway sightline to P07; P07 warms up in the Gallery-East alcove outside window_light_grid.",
+            "deduction_focus": "Audit D2 4-way world-compass zone placement ONLY: deduct strictly if P05/P06 roll rolling_mirror_frame across the interior gallery_floor blocking the duet instead of along outer_courtyard_walkway on the south (-Y) side of south_colonnade_piers; if the parked mirror blocks the central archway or totally occludes P07_warmup_dancer through the east archway; if P01/P02 swap north/south lanes or duck behind piers; or if P03, P04, or P07 are placed in wrong compass zones.",
+            "anchors": {
+              "4": "Exact 7-person world-compass zone layout (1.00): Duet north/south lanes inside window_light_grid, P03 at Gallery-South threshold clearing to west-central pier flank, P04 at Gallery-North-West pier, P05/P06 rolling rolling_mirror_frame eastward along south (-Y) outer_courtyard_walkway to park outside the SE archway's east flank without blocking P07, and P07 in the Gallery-East alcove.",
+              "3": "Accurate compass zones with 1 minor parking offset (0.75): All 7 participants occupy their exact assigned compass zones and outer/inner corridors, with slight centering offset on the parked mirror or P07's alcove margin.",
+              "2": "Partial compass zone error (0.50): Most roles are staged, but rolling_mirror_frame intrudes onto the inner gallery or partially blocks an archway sightline, or 1-2 ensemble zones drift.",
+              "1": "Major spatial misplacement (0.25): Multiple ensemble roles occupy wrong compass quadrants or obstruct the central duet corridor.",
+              "0": "Missing 7-person layout (0.00): Surrounding rehearsal ensemble zones are absent."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3_duet_palm_mechanics_ensemble_prop_contacts_and_bvh_safety",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_p01_floor_palm_lunge_brace_code",
+          "title": "Phase-1 loaded floor-palm brace: p01_right_hand plants flush onto Z=0 gallery_floor (<= 24 mm for >= 14 frames during p01_floor_palm_lunge_brace)",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": true,
+          "params": {
+            "entity_a": "p01_right_hand",
+            "entity_b": "gallery_floor",
+            "event_id": "p01_floor_palm_lunge_brace",
+            "contact_thresh_m": 0.024,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 4.0,
+            "tau_ceil": 14.0
+          }
+        },
+        {
+          "id": "CP_D3_p03_clapper_cue_hold_contact_code",
+          "title": "Phase-1-to-2 clapper launch cue: p03_choreographer maintains physical hand contact (<= 32 mm for >= 12 frames) with rhythm_clapper_block during p03_clapper_launch_cue",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "entity_a": "p03_choreographer",
+            "entity_b": "rhythm_clapper_block",
+            "event_id": "p03_clapper_launch_cue",
+            "contact_thresh_m": 0.032,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 4.0,
+            "tau_ceil": 12.0
+          }
+        },
+        {
+          "id": "CP_D3_mid_grid_inside_palm_check_code",
+          "title": "Phase-2 mid-grid inside-palm compressive check: p01_right_hand and p02_right_hand maintain closed palm-to-palm contact (<= 28 mm for >= 12 frames during mid_grid_inside_palm_compressive_check)",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": true,
+          "params": {
+            "entity_a": "p01_right_hand",
+            "entity_b": "p02_right_hand",
+            "event_id": "mid_grid_inside_palm_compressive_check",
+            "contact_thresh_m": 0.028,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 4.0,
+            "tau_ceil": 12.0
+          }
+        },
+        {
+          "id": "CP_D3_cello_bow_on_cello_body_contact_code",
+          "title": "Continuous cello accompaniment contact: cello_bow maintains continuous physical string-zone contact with cello_body across Frames 1-480 (mean gap <= 26 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "cello_bow",
+            "entity_b": "cello_body",
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 12,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.026,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D3_cellist_seated_on_stool_support_code",
+          "title": "Cellist seated support: p04_cellist remains physically seated in flush contact with musician_stool across Frames 1-480 (mean gap <= 22 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "p04_cellist",
+            "entity_b": "musician_stool",
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 24,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.022,
+            "eps_max": 0.10
+          }
+        },
+        {
+          "id": "CP_D3_stagehands_mirror_push_contacts_code",
+          "title": "Outer-walkway dual-stagehand mirror push: both p05_stagehand_west and p06_stagehand_east simultaneously maintain hands-on contact (<= 40 mm) with rolling_mirror_frame during stagehands_rolling_mirror_transit",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "p05_stagehand_west",
+              "p06_stagehand_east"
+            ],
+            "entity_b": "rolling_mirror_frame",
+            "event_id": "stagehands_rolling_mirror_transit",
+            "contact_thresh_m": 0.040,
+            "stride": 2
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 10.0,
+            "tau_ceil": 36.0
+          }
+        },
+        {
+          "id": "CP_D3_rolling_mirror_walkway_caster_support_code",
+          "title": "Grounded mirror-rack casters: rolling_mirror_frame rests flush on the Z=0 outer_courtyard_walkway deck across Frames 1-480 (mean gap <= 20 mm, zero floating rack)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "rolling_mirror_frame",
+            "entity_b": "outer_courtyard_walkway",
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 24,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.020,
+            "eps_max": 0.090
+          }
+        },
+        {
+          "id": "CP_D3_finale_north_hand_counterbalance_clasp_code",
+          "title": "Phase-4 Gallery-North counterbalance clasp: p01_right_hand and p02_left_hand maintain sustained closed clasp contact (<= 30 mm for >= 24 frames during finale_two_hand_counterbalance_clasp)",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": true,
+          "params": {
+            "entity_a": "p01_right_hand",
+            "entity_b": "p02_left_hand",
+            "event_id": "finale_two_hand_counterbalance_clasp",
+            "contact_thresh_m": 0.030,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 8.0,
+            "tau_ceil": 24.0
+          }
+        },
+        {
+          "id": "CP_D3_finale_south_hand_counterbalance_clasp_code",
+          "title": "Phase-4 Gallery-South counterbalance clasp: p01_left_hand and p02_right_hand maintain sustained closed clasp contact (<= 30 mm for >= 24 frames during finale_two_hand_counterbalance_clasp)",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": true,
+          "params": {
+            "entity_a": "p01_left_hand",
+            "entity_b": "p02_right_hand",
+            "event_id": "finale_two_hand_counterbalance_clasp",
+            "contact_thresh_m": 0.030,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 8.0,
+            "tau_ceil": 24.0
+          }
+        },
+        {
+          "id": "CP_D3_multi_pair_gallery_non_penetration_code",
+          "title": "Full-timeline 10-pair BVH non-penetration across P01-vs-P02 cross-lane pass & duck-spin, floor grounding, colonnade piers, rolling_mirror_frame on outer_courtyard_walkway, musician_stool, and P07 warm-up (2.5 mm normal-inset BVH check)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": true,
+          "params": {
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 4,
+            "pairs": [
+              [
+                "p01_red_hair_dancer",
+                "p02_dark_hair_dancer"
+              ],
+              [
+                "p01_red_hair_dancer",
+                "gallery_floor"
+              ],
+              [
+                "p02_dark_hair_dancer",
+                "gallery_floor"
+              ],
+              [
+                "p01_red_hair_dancer",
+                "south_colonnade_piers"
+              ],
+              [
+                "p02_dark_hair_dancer",
+                "south_colonnade_piers"
+              ],
+              [
+                "p01_red_hair_dancer",
+                "north_window_wall"
+              ],
+              [
+                "rolling_mirror_frame",
+                "south_colonnade_piers"
+              ],
+              [
+                "rolling_mirror_frame",
+                "outer_courtyard_walkway"
+              ],
+              [
+                "p07_warmup_dancer",
+                "gallery_floor"
+              ],
+              [
+                "musician_stool",
+                "gallery_floor"
+              ]
+            ]
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.004,
+            "eps_max": 0.045
+          }
+        }
+      ]
+    },
+    {
+      "id": "R4_living_rehearsal_trajectories_and_four_phase_duet_causality",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_ten_entity_living_rehearsal_trajectories_code",
+          "title": "Active 3D world displacement verified across all 7 articulated figures (P01-P07), rhythm_clapper_block, reciprocating cello_bow (>= 1.15 m), and rolling_mirror_frame (>= 3.10 m)",
+          "source": "code_blender",
+          "probe_type": "entity_displacement_range",
+          "critical": true,
+          "params": {
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 3,
+            "targets": [
+              {
+                "entity_id": "p01_red_hair_dancer",
+                "min_travel_m": 5.2,
+                "min_net_displacement_m": 1.4
+              },
+              {
+                "entity_id": "p02_dark_hair_dancer",
+                "min_travel_m": 5.2,
+                "min_net_displacement_m": 1.4
+              },
+              {
+                "entity_id": "p03_choreographer",
+                "min_travel_m": 1.75,
+                "min_net_displacement_m": 0.55
+              },
+              {
+                "entity_id": "rhythm_clapper_block",
+                "min_travel_m": 1.75,
+                "min_net_displacement_m": 0.55
+              },
+              {
+                "entity_id": "p04_cellist",
+                "min_travel_m": 0.14,
+                "min_net_displacement_m": 0.0
+              },
+              {
+                "entity_id": "cello_bow",
+                "min_travel_m": 1.15,
+                "min_net_displacement_m": 0.0
+              },
+              {
+                "entity_id": "p05_stagehand_west",
+                "min_travel_m": 3.10,
+                "min_net_displacement_m": 2.50
+              },
+              {
+                "entity_id": "p06_stagehand_east",
+                "min_travel_m": 3.10,
+                "min_net_displacement_m": 2.50
+              },
+              {
+                "entity_id": "rolling_mirror_frame",
+                "min_travel_m": 3.10,
+                "min_net_displacement_m": 2.50
+              },
+              {
+                "entity_id": "p07_warmup_dancer",
+                "min_travel_m": 1.35,
+                "min_net_displacement_m": 0.08
+              }
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.55,
+            "tau_ceil": 0.95
+          }
+        },
+        {
+          "id": "CP_D4_four_phase_duet_palm_check_duck_spin_and_counterbalance_vlm",
+          "title": "Four-phase duet physical causality: Phase-1 deep opposed lunges & P01 loaded right-palm floor brace -> Phase-2 north/south lane split, yielded inside-palm compressive check & P02 low 360-deg duck-spin under P01 high arm arc -> Phase-3 exchanged receiving lunges, planted 180-deg pivots & rebound -> Phase-4 ~25-deg two-hand counterbalance lean & held asymmetric tableau (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Evaluate on 0-4 ONLY the four-phase duet choreography and physical contact causality across Frames 1-480: (1) Phase 1 (0.0-5.0 s): do P01 and P02 lower into deep opposed lunges at opposite ends of window_light_grid while P01 plants p01_right_hand flat onto gallery_floor, visibly accepting elbow/shoulder load before unloading cleanly prior to push-off; (2) Phase 2 (5.0-10.5 s): after pushing off into the Gallery-North (P01) and Gallery-South (P02) passing lanes, do their inside right palms (p01_right_hand <-> p02_right_hand) meet at mid-grid in a visibly yielded compressive check (elbows/shoulders flexing on contact without premature recoil) before P02 drops into a low 360-degree rotational duck-spin westward directly underneath P01's high sweeping right-arm arc without torso or limb clipping; (3) Phase 3 (10.5-15.0 s): do P01 (now on Gallery-East) and P02 (now on Gallery-West) decelerate into exchanged ends, pivot 180 degrees inward on planted shoes without dragging loaded soles, absorb into inward-facing receiving lunges, and rebound back toward center; and (4) Phase 4 (15.0-20.0 s): do they clasp both hands at mid-grid, lean outward away from center at ~25 degrees mutual counterbalance tension, and draw smoothly into a poised low asymmetric duet tableau held through Frame 480?",
+            "pass_criteria": "All 4 duet phases execute in continuous causal sequence: deep opposed lunges with loaded P01 right-palm floor brace and clean unload -> P03 clapper launch -> Gallery-North/Gallery-South lane split, yielded mid-grid right-palm compressive check, and P02 low 360-deg duck-spin under P01's high sweeping arm arc -> exchanged-end receiving lunges, planted 180-deg inward pivots, and center rebound -> mutual two-hand clasp with ~25-deg outward counterbalance lean settling into a held asymmetric low duet tableau.",
+            "deduction_focus": "Audit D4 duet event ordering and contact cause-and-effect ONLY: deduct strictly if P01 skips the flat floor-palm brace or hovering air-taps without elbow/shoulder load; if P01/P02 miss palm-to-palm contact at mid-grid, recoil before palms touch, or clip arms/torsos through each other; if P02 omits the low 360-deg rotational duck-spin under P01's high arm arc; if dancers fail to exchange ends and rebound; or if Phase 4 omits the ~25-deg outward two-hand counterbalance lean before the final hold.",
+            "anchors": {
+              "4": "Flawless 4-phase duet contact & rotational causality (1.00): Loaded P01 floor-palm lunge brace + clean unload, yielded mid-grid inside-palm compressive check steering into P02's low 360-deg duck-spin under P01's high arm arc, clean exchanged-end 180-deg planted pivots & rebound, and taut ~25-deg mutual two-hand counterbalance lean settling into a poised duet tableau.",
+              "3": "Complete 4-phase choreography with 1 minor local softness (0.75): Floor-palm brace, mid-grid inside-palm check, low 360-deg duck-spin under high arm, side exchange/rebound, and two-hand counterbalance finale all occur in proper causal sequence, with minor compression/lean angle softness on 1 beat.",
+              "2": "Partial duet causality (0.50): Dancers exchange sides and return to center, but 1-2 signature contact mechanics (e.g., inside-palm compressive yield, low 360-deg duck-spin under arm, or ~25-deg outward counterbalance lean) are abbreviated or loose.",
+              "1": "Severely broken duet mechanics (0.25): Air-gap non-contacts, torso clipping during the pass, missing side exchange, or frozen/teleported transitions across cuts.",
+              "0": "Unedited or failed choreography (0.00): Duet remains in the unedited cautious stand-off or fails to execute the cross-lane exchange."
+            }
+          }
+        },
+        {
+          "id": "CP_D4_ensemble_cue_bowing_mirror_transit_and_warmup_coupling_vlm",
+          "title": "Living 5-person ensemble coupling across Phases 1-4: P03 clapper launch cue & sightline step-aside, P04 continuous tempo-linked cello bowing, P05/P06 rolling_mirror_frame eastward outer-walkway transit & SE outer-flank park, and P07 alcove floor-sweep-to-balance progression (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 10,
+            "question": "Evaluate on 0-4 ONLY the active causal coupling and living-world coordination of the 5 surrounding rehearsal participants (P03-P07) across Frames 1-480: (1) does P03_choreographer pace laterally along the Gallery-South archway threshold, clap rhythm_clapper_block sharply together right before the Phase-1-to-Phase-2 duet launch (~4.4-5.0 s), and step cleanly aside beside the west-central pier flank so the central archway sightline stays unobstructed; (2) does seated P04_cellist bow cello_body continuously back-and-forth with cello_bow across all 4 phases (visibly quickening bow strokes during Phase 2 and sustaining a broad closing stroke in Phase 4); (3) do P05_stagehand_west and P06_stagehand_east push rolling_mirror_frame eastward along outer_courtyard_walkway on the south (-Y, courtyard) side of south_colonnade_piers across Phases 1-3 and park/steady it on outer_courtyard_walkway just south/outside of the Gallery-South-East archway bay's outer east flank in Phase 4 (leaving the sightline through the east archway to P07_warmup_dancer unobstructed); and (4) does P07_warmup_dancer execute a grounded floor-sweep leg extension and controlled rise into an upright balance pose in the Gallery-East alcove outside window_light_grid?",
+            "pass_criteria": "P03 paces >=1.8 m, claps rhythm_clapper_block at the Phase-1->2 launch cue, and clears the central archway; P04 bows cello_body continuously throughout all 480 frames; P05 and P06 keep hands on rolling_mirror_frame while rolling it eastward along outer_courtyard_walkway on the south (-Y) side of south_colonnade_piers and parking it outside the Gallery-South-East archway's east flank in Phase 4 without obstructing P07; P07 completes a floor-sweep extension to upright balance rise in the Gallery-East alcove.",
+            "deduction_focus": "Audit D4 background-foreground ensemble causality ONLY: deduct if P03's clapper strike is desynchronized from the Phase-2 launch or P03 blocks the central archway during Shots 3-4; if P04 freezes idle for long stretches or bows thin air off cello_body; if rolling_mirror_frame glides by itself without P05/P06 pushing it, clips piers, or stops across the central archway or occludes P07; or if P07 stands motionless like a static statue.",
+            "anchors": {
+              "4": "Richly coupled 7-person living rehearsal hall (1.00): Synchronized P03 clapper launch cue + clean step-aside, expressive full-timeline P04 cello bowing, hands-on two-stagehand P05/P06 rolling_mirror_frame transit along south (-Y) outer_courtyard_walkway and unobstructed SE outer-flank park, and active P07 floor-sweep-to-balance warm-up.",
+              "3": "Active living ensemble with 1 minor timing looseness (0.75): All 5 surrounding roles (P03, P04, P05, P06, P07) and props move actively and coherently throughout, with slight timing looseness on P03's clap or P04's tempo shift.",
+              "2": "Partially static or loosely coupled ensemble (0.50): Some ensemble motion occurs, but 1-2 background participants freeze after Phase 2, mirror parking partially blocks an archway view, or prop contact looks detached.",
+              "1": "Mostly frozen mannequin bystanders (0.25): Surrounding figures barely move or obstruct the central duet/camera corridor.",
+              "0": "Absent ensemble (0.00): P03-P07 and their props are missing or completely static."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5_four_shot_column_threading_cinematography_and_south_hemisphere",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_shot1_low_dolly_travel_and_framing_code",
+          "title": "Shot 1 (Frames 1-120) low floor-level three-quarter tracking dolly executes >= 1.75 m 3D travel while framing both P01 and P02 across window_light_grid",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_1_low_floor_lunge_dolly",
+            "must_frame_entities": [
+              "p01_red_hair_dancer",
+              "p02_dark_hair_dancer"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 1.75,
+            "stride": 4
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          }
+        },
+        {
+          "id": "CP_D5_shot2_steep_oblique_crane_travel_and_framing_code",
+          "title": "Shot 2 (Frames 121-252) steep elevated oblique crane executes >= 2.35 m 3D travel while keeping both passing dancers (P01 and P02) cleanly inside the 16:9 frustum",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_2_steep_oblique_exchange_crane",
+            "must_frame_entities": [
+              "p01_red_hair_dancer",
+              "p02_dark_hair_dancer"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 2.35,
+            "stride": 3
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.50,
+            "tau_ceil": 0.92
+          }
+        },
+        {
+          "id": "CP_D5_shot3_column_threading_crane_travel_and_framing_code",
+          "title": "Shot 3 (Frames 253-360) column-threading archway tracking crane executes >= 3.40 m 3D outer-to-inner travel while framing both exchanged dancers (P01 and P02)",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "shot_3_column_threading_archway_crane",
+            "must_frame_entities": [
+              "p01_red_hair_dancer",
+              "p02_dark_hair_dancer"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 3.40,
+            "stride": 3
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.50,
+            "tau_ceil": 0.92
+          }
+        },
+        {
+          "id": "CP_D5_shot4_symmetrical_pullback_travel_and_framing_code",
+          "title": "Shot 4 (Frames 361-480) wide symmetrical colonnade crane pullback executes >= 1.95 m 3D travel while framing central duet (P01, P02), northwest cellist (P04), and east alcove dancer (P07)",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_4_symmetrical_colonnade_pullback_crane",
+            "must_frame_entities": [
+              "p01_red_hair_dancer",
+              "p02_dark_hair_dancer",
+              "p04_cellist",
+              "p07_warmup_dancer"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 1.95,
+            "stride": 4
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          }
+        },
+        {
+          "id": "CP_D5_four_shot_cinematography_archway_threading_and_180_axis_vlm",
+          "title": "Four-shot camera grammar (Shot 1 low floor dolly -> @121 steep oblique lane-separating crane -> @253 outer-to-inner column-threading archway crane -> @361 wide 7-person symmetrical colonnade pullback across outer_courtyard_walkway & south_colonnade_piers) maintains unobstructed sightlines and Gallery-South 180-deg hemisphere continuity (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Evaluate on 0-4 ONLY multi-scale camera cinematography, cut timing (@121, @253, @361), architectural sightlines, and 180-degree spatial axis consistency across Frames 1-480: (1) Shot 1 (Frames 1-120): low floor-level three-quarter tracking dolly inside Gallery-South-West clearly framing opposed lunges, P01's right-palm floor brace, window_light_grid, P04_cellist, and P03's clapper cue; (2) Shot 2 (Frames 121-252): steep elevated oblique crane-over cleanly separating the Gallery-North (P01) and Gallery-South (P02) lanes on screen and showing both supporting feet, the mid-grid right-palm compressive check, and P02's low 360-deg duck-spin without body-on-body or pier/spandrel occlusion; (3) Shot 3 (Frames 253-360): genuine column-threading archway tracking crane gliding smoothly from outer_courtyard_walkway on the south (-Y) side of south_colonnade_piers (revealing P05/P06 rolling rolling_mirror_frame eastward along the outer walkway and passing P03 beside the pier) northward THROUGH the wide central archway of south_colonnade_piers into the gallery interior as P01 and P02 stick their exchanged receiving lunges and pivot; and (4) Shot 4 (Frames 361-480): wide centered symmetrical colonnade crane pulling back/rising southward along the central Gallery-South outer walkway/courtyard axis looking northward across outer_courtyard_walkway and south_colonnade_piers so all 7 rehearsal participants (P05/P06 with the parked mirror on the outer east walkway flank plus interior P01, P02, P03, P04, and unobstructed P07 through the east archway) read together inside 16:9, keeping Gallery-West on screen-left and Gallery-East on screen-right across all 4 shots.",
+            "pass_criteria": "Four distinct moving camera shots cutting cleanly near Frames 121, 253, and 361; Shot 1 tracks low at floor level revealing P01's palm brace; Shot 2 views from a steep elevated oblique angle separating north/south passing lanes with zero pier or body occlusion; Shot 3 physically glides from south (-Y) outer_courtyard_walkway through the open central colonnade archway into the gallery interior while revealing the outer-walkway mirror crew and P03; Shot 4 pulls back southward across outer_courtyard_walkway and south_colonnade_piers with a wide lens to frame all 7 figures clearly; all 4 shots strictly preserve the Gallery-South 180-degree hemisphere (Gallery-West left, Gallery-East right).",
+            "deduction_focus": "Audit D5 camera choreography, archway threading, sightlines, and 180-deg hemisphere ONLY (do NOT deduct for limb articulation stiffness): deduct strictly if any shot is a static locked camera; if Shot 2 is too low to separate the depth lanes or suffers pier/arch/body occlusion during the palm check; if Shot 3 stays wholly inside the gallery instead of gliding from outer_courtyard_walkway through the central archway of south_colonnade_piers, or clips through a stone pier; if any shot crosses to Gallery-North flipping left/right screen geography; or if Shot 4 uses too narrow a lens/stays too close so P05/P06 on outer_courtyard_walkway or P04/P07 are cropped out.",
+            "anchors": {
+              "4": "Exemplary 4-shot architectural cinematography (1.00): Crisp low floor dolly in Shot 1, unobstructed steep oblique lane-separating crane in Shot 2, seamless outer-to-inner column-threading central archway glide in Shot 3 revealing outer-walkway P05/P06/mirror & P03, wide symmetrical 7-person colonnade crane pullback across outer_courtyard_walkway & south_colonnade_piers in Shot 4, and strict Gallery-South 180-deg hemisphere continuity across all cuts.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cut timings, outer-to-inner archway threading in Shot 3, and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 outer participant.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 3 barely threads the archway or misses P05/P06's outer-walkway mirror transit, Shot 2 has partial occlusion or shallow angle, or Shot 4 crops 1-2 peripheral participants.",
+              "1": "Major camera defects (0.25): Pier wipe/clipping blocks key contacts, 180-deg axis flips left/right across cuts, or cameras are mostly static.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_grounded_footwork_anti_skating_and_ensemble_biomechanics",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_active_window_planted_foot_skating_code",
+          "title": "Active-locomotion grounded footwork anti-skating probe across continuously walking/lunging P01, P02, P05, and P06 over Frames 15-380 at Z=0 floor level (p75 planted-foot horizontal slip <= 0.07 m/s without stationary-bystander dilution)",
+          "source": "code_blender",
+          "probe_type": "foot_skating_speed",
+          "critical": true,
+          "params": {
+            "actor_ids": [
+              "p01_red_hair_dancer",
+              "p02_dark_hair_dancer",
+              "p05_stagehand_west",
+              "p06_stagehand_east"
+            ],
+            "floor_entity": "gallery_floor",
+            "stance_margin_m": 0.035,
+            "frame_range": [
+              15,
+              380
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.07,
+            "eps_max": 0.35
+          }
+        },
+        {
+          "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm",
+          "title": "Full-body biomechanical naturalness across P01/P02 deep lunges, elbow/shoulder compression on floor & mid-grid palm contacts, fluid 360-deg duck-spin, ~25-deg counterbalance tension, and P03-P07 ensemble motion (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Evaluate on 0-4 ONLY full-body motion trajectories and biomechanical naturalness across all 7 articulated figures (P01-P07): (1) do P01 and P02 move with authentic human weight transfer across their lowered approach footsteps, coiled opposed lunges, visible shoulder/elbow flexion and load acceptance during P01's right-palm floor brace and the mid-grid right-palm compressive check, continuous rotational momentum during P02's low 360-degree duck-spin under P01's sweeping overhead arm arc, planted-shoe 180-degree inward pivots (zero loaded-sole dragging), taut ~25-degree mutual outward counterbalance lean, and poised held finale; and (2) do P03-P07 exhibit natural articulated motion across P03's lateral pacing and two-hand clapper strike, P04's rhythmic wrist/elbow/torso cello bowing sway, P05/P06's coordinated walking stride while pushing rolling_mirror_frame along outer_courtyard_walkway, and P07's smooth floor-sweep extension to upright balance rise?",
+            "pass_criteria": "Convincing pelvis weight drops, knee/hip flexion, visible elbow/shoulder load compression on floor and palm-to-palm contacts, smooth continuous angular momentum through P02's low 360-deg duck-spin, locked planted-shoe pivots without skating, believable ~25-deg tensile counterbalance lean on P01/P02, and natural alternating footsteps, bowing articulation, and balance control across P03-P07 without stiff chess-piece gliding or sudden pose pops.",
+            "deduction_focus": "Audit D6 biomechanical kinematics ONLY: deduct strictly for robotic linear keyframe interpolation lacking anticipation, compression, or follow-through; rigid chess-piece gliding without alternating footsteps on P01, P02, P03, P05, or P06; stiff upright rotation instead of a lowered 360-deg duck-spin on P02; zero elbow/shoulder yield during palm contacts; pose snaps at shot cuts; or stiff unarticulated torso/arm motion on P04 or P07.",
+            "anchors": {
+              "4": "Studio-grade contemporary dance & ensemble kinematics (1.00): Weighted deep lunges, authentic elbow/shoulder load yield on floor and mid-grid palm contacts, fluid low 360-deg duck-spin under high arm arc, locked pivots, taut ~25-deg counterbalance tension, and natural articulated motion across all 7 participants.",
+              "3": "Natural overall biomechanics with 1-2 minor easing stiffnesses (0.75): Duet weight transfers, palm compressions, duck-spin, pivots, counterbalance lean, and P03-P07 actions read convincingly, with slight uniform interpolation on 1 peripheral motion.",
+              "2": "Noticeably stiff / programmatic keyframing (0.50): Macro choreography occurs, but lunges, duck-spin, or counterbalance lean look mechanically linear with limited joint yield or minor foot sliding on stagehands.",
+              "1": "Severely robotic or broken kinematics (0.25): Characters glide like rigid chess pieces without alternating steps, spin stiffly without pelvis lowering, or suffer unnatural limb twists.",
+              "0": "Static or corrupted animation (0.00): Figures remain mostly frozen or rig hierarchies break apart."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
