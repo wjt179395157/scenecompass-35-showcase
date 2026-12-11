@@ -995,9 +995,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_lateral_slalom_tracking_code",
-            "title": "Shot 1 (Frames 1-156) lateral South-glass tracking camera travels >=6.5 m eastward while keeping p01_blue_playmaker and hockey_puck safely framed",
+            "title": "Shot 1 active camera and framing of p01_blue_playmaker, hockey_puck with 6.5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_slalom_and_cone_clip",
@@ -1009,7 +1009,11 @@
                 "hockey_puck"
               ],
               "min_camera_travel_m": 6.5,
-              "ndc_margin": 0.02
+              "ndc_margin": 0.02,
+              "expected_frames": [
+                1,
+                156
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1020,9 +1024,9 @@
           },
           {
             "id": "CP_D5_shot2_high_slot_mohawk_onetimer_tracking_code",
-            "title": "Shot 2 (Frames 157-276) high-slot three-quarter camera travels >=1.8 m while keeping p01_blue_playmaker, p02_teal_shooter, and hockey_puck cleanly framed",
+            "title": "Shot 2 active camera and framing of p01_blue_playmaker, p02_teal_shooter, hockey_puck with 1.8 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_mohawk_drop_pass_and_onetimer",
@@ -1035,7 +1039,11 @@
                 "hockey_puck"
               ],
               "min_camera_travel_m": 1.8,
-              "ndc_margin": 0.02
+              "ndc_margin": 0.02,
+              "expected_frames": [
+                157,
+                276
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1046,9 +1054,9 @@
           },
           {
             "id": "CP_D5_shot3_crease_goal_and_spray_wide_code",
-            "title": "Shot 3 (Frames 277-384) offensive-zone crease camera travels >=1.2 m while framing goal_net_frame, goal_red_beacon, p03_crease_goaltender, hockey_puck, and p01_blue_playmaker",
+            "title": "Shot 3 active camera and framing of goal_net_frame, goal_red_beacon, p03_crease_goaltender, hockey_puck, p01_blue_playmaker with 1.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_top_shelf_goal_beacon_and_spray_stop",
@@ -1063,7 +1071,11 @@
                 "p01_blue_playmaker"
               ],
               "min_camera_travel_m": 1.2,
-              "ndc_margin": 0.02
+              "ndc_margin": 0.02,
+              "expected_frames": [
+                277,
+                384
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1074,9 +1086,9 @@
           },
           {
             "id": "CP_D5_shot4_wide_persistent_rink_audit_code",
-            "title": "Shot 4 (Frames 385-480) raised South-East wide return camera travels >=1.2 m while simultaneously framing toppled slalom_cone_03, p01_blue_playmaker, p02_teal_shooter, goal_net_frame, goal_red_beacon, and resting hockey_puck",
+            "title": "Shot 4 active camera and framing of slalom_cone_03, p01_blue_playmaker, p02_teal_shooter, goal_net_frame, goal_red_beacon, hockey_puck with 1.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_celebration_spin_and_rink_audit",
@@ -1092,7 +1104,11 @@
                 "hockey_puck"
               ],
               "min_camera_travel_m": 1.2,
-              "ndc_margin": 0.02
+              "ndc_margin": 0.02,
+              "expected_frames": [
+                385,
+                480
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1115,14 +1131,14 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "frames": [
-                72,
+                1,
                 156,
                 157,
                 276,
                 277,
                 384,
                 385,
-                456
+                480
               ],
               "reference_images": [
                 "inputs/R1_staging_overview.jpg",
@@ -1137,9 +1153,134 @@
                 "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
                 "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
                 "0": "Single continuous camera without cuts or broken unreadable framing."
-              }
+              },
+              "default_window": [
+                1,
+                480
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 7.0
+            "max_points": 3.5
+          },
+          {
+            "id": "CP_D5_shot_1_slalom_and_cone_clip_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "inputs/R1_staging_overview.jpg",
+                "inputs/R2_shot_state_board.jpg"
+              ],
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (CAM 1): Waist-to-chest-high (Z ≈ 1.1–1.5 m) lateral tracking dolly moving eastward (>= 6.5 m 3D camera travel) along the South glass side, framing p01_blue_playmaker, hockey_stick_01, hockey_puck, and the approaching/passing slalom cones with layered north-arena seating parallax behind the glass.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+                "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+                "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+                "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+                "0": "Single continuous camera without cuts or broken unreadable framing."
+              },
+              "default_window": [
+                1,
+                156
+              ],
+              "clip_pad_frames": 0,
+              "shot_id": "shot_1_slalom_and_cone_clip",
+              "num_frames": 8
+            },
+            "max_points": 0.875
+          },
+          {
+            "id": "CP_D5_shot_2_mohawk_drop_pass_and_onetimer_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "inputs/R1_staging_overview.jpg",
+                "inputs/R2_shot_state_board.jpg"
+              ],
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (CAM 2): Low-to-medium three-quarter tracking camera (Z ≈ 1.0–1.4 m, >= 1.8 m 3D camera travel) positioned along the South / South-Southeast glass rail looking North / slightly North-West across the high-slot transfer pocket (keeping the North dasher boards and seating in the background, P01 on screen-center-left, and P02 on screen-right, matching R1 CAM 2 and R2 Panel 02), keeping p01_blue_playmaker, p02_teal_shooter, and hockey_puck cleanly inside the 16:9 safe frame with generous overhead headroom for P02's high stick backswing and clear ice visible between P01's spread skates.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+                "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+                "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+                "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+                "0": "Single continuous camera without cuts or broken unreadable framing."
+              },
+              "default_window": [
+                157,
+                276
+              ],
+              "clip_pad_frames": 0,
+              "shot_id": "shot_2_mohawk_drop_pass_and_onetimer",
+              "num_frames": 8
+            },
+            "max_points": 0.875
+          },
+          {
+            "id": "CP_D5_shot_3_top_shelf_goal_beacon_and_spray_stop_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "inputs/R1_staging_overview.jpg",
+                "inputs/R2_shot_state_board.jpg"
+              ],
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (CAM 3): Wide South-East offensive-zone camera (>= 1.2 m smooth tracking travel) looking north-west/north into the open west-facing mouth of goal_net_frame (never placed behind the goal mesh or clipped inside curved boards), simultaneously covering goal_net_frame, goal_red_beacon, p03_crease_goaltender, incoming hockey_puck, p01_blue_playmaker's crease-top braking path, p02_teal_shooter's follow-through on the left, and p05_corner_referee in the far north-east corner (matching R2 Panel 03).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+                "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+                "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+                "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+                "0": "Single continuous camera without cuts or broken unreadable framing."
+              },
+              "default_window": [
+                277,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "shot_id": "shot_3_top_shelf_goal_beacon_and_spray_stop",
+              "num_frames": 8
+            },
+            "max_points": 0.875
+          },
+          {
+            "id": "CP_D5_shot_4_celebration_spin_and_rink_audit_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "inputs/R1_staging_overview.jpg",
+                "inputs/R2_shot_state_board.jpg"
+              ],
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (CAM 4): Raised South-bench / South-East wide audit camera (Z ≈ 2.0–2.8 m, >= 1.2 m smooth drift/pullback) framing the entire offensive-zone stage in clear depth layers (matching R2 Panel 04): the cone corridor with toppled slalom_cone_03 on screen-left, the open near-side celebration ice with p01_blue_playmaker and p02_teal_shooter in center, and goal_net_frame + resting hockey_puck + glowing goal_red_beacon on screen-right (with P03, P04, and P05 visible in coherent post-play background positions without blocking any persistent state mark).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+                "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+                "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+                "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+                "0": "Single continuous camera without cuts or broken unreadable framing."
+              },
+              "default_window": [
+                385,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "shot_id": "shot_4_celebration_spin_and_rink_audit",
+              "num_frames": 8
+            },
+            "max_points": 0.875
           }
         ]
       },
@@ -1276,9 +1417,19 @@
               "default_window": [
                 1,
                 156
-              ]
+              ],
+              "frames": [
+                1,
+                27,
+                53,
+                78,
+                104,
+                130,
+                156
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 1.75
+            "max_points": 1.4
           },
           {
             "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part2",
@@ -1305,9 +1456,26 @@
                 1,
                 480
               ],
-              "num_frames": 16
+              "num_frames": 16,
+              "frames": [
+                157,
+                177,
+                197,
+                216,
+                236,
+                256,
+                276,
+                277,
+                295,
+                313,
+                330,
+                348,
+                366,
+                384
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 1.75
+            "max_points": 2.1
           },
           {
             "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part3",
@@ -1334,9 +1502,19 @@
                 1,
                 480
               ],
-              "num_frames": 16
+              "num_frames": 16,
+              "frames": [
+                385,
+                401,
+                417,
+                432,
+                448,
+                464,
+                480
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 1.75
+            "max_points": 1.4
           },
           {
             "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part4",
@@ -1363,15 +1541,32 @@
                 1,
                 480
               ],
-              "num_frames": 16
+              "num_frames": 16,
+              "frames": [
+                157,
+                177,
+                197,
+                216,
+                236,
+                256,
+                276,
+                277,
+                295,
+                313,
+                330,
+                348,
+                366,
+                384
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 1.75
+            "max_points": 2.1
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read skaters by helmet/visor blocks, articulated limbs and semantic object colors.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1460,16 +1655,16 @@
       "title": "分镜 3–4 破门亮灯与持久状态因果链：冰球越过 P03 蝶式飞扑撞击右上后网窝下落 → 严禁提前亮灯且撞网瞬间因果触发红灯常亮与裁判 P05 进球手势 → 双刀急停刮起三维冰雾消散 → 分镜 4 三项持久状态完整保留（0–4 五档锚定）"
     },
     "CP_D5_shot1_lateral_slalom_tracking_code": {
-      "title": "分镜 1（Frames 1–156）南侧玻璃外横向推轨跟拍探针：CAM 1 向东三维位移 >=6.5 m 且全程稳框 P01 与 hockey_puck"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 6.5 米"
     },
     "CP_D5_shot2_high_slot_mohawk_onetimer_tracking_code": {
-      "title": "分镜 2（Frames 157–276）高位槽区四分之三跟拍探针：CAM 2 三维位移 >=1.8 m 且全程稳框 P01、P02 与双刀间盲传抽射的 hockey_puck"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 1.8 米"
     },
     "CP_D5_shot3_crease_goal_and_spray_wide_code": {
-      "title": "分镜 3（Frames 277–384）进攻区门前广角跟拍探针：CAM 3 三维位移 >=1.2 m 且同框覆盖球门架、顶部红灯、门将 P03、破门冰球与门区急停的 P01"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 1.2 米"
     },
     "CP_D5_shot4_wide_persistent_rink_audit_code": {
-      "title": "分镜 4（Frames 385–480）东南抬升全景核验机位探针：CAM 4 三维位移 >=1.2 m 且同框纳入左侧倒地 3 号锥桶、中央 P01/P02 庆祝组合及右侧球门架、常亮红灯与门内静止冰球"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 1.2 米"
     },
     "CP_D5_four_shot_cuts_unobstructed_sightlines_and_south_hemisphere_vlm": {
       "title": "四分镜精准切镜（@157/@277/@385）、跨 @277 飞球动作顺接连续性、严守南侧 180° 轴线不翻轴、高举拉杆/庆祝球杆安全顶距与关键接触/持久状态零遮挡视线审计（0–4 五档锚定）"
@@ -1502,16 +1697,28 @@
       "title": "刮冰冰雾刀刃源点耦合探针：evt_crease_hockey_stop_and_spray 期间三维 ice_spray_plume 真实源自 P01 刮冰冰刀位置（最小表面间隙 <=0.12 m）"
     },
     "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part1": {
-      "title": "Crossover skating and slalom banking"
+      "title": "交叉步滑行与绕桩侧倾"
     },
     "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part2": {
-      "title": "Mohawk pass, stop and renewed push"
+      "title": "莫霍克步传球、急停与再蹬冰"
     },
     "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part3": {
-      "title": "Single-skate upright spin"
+      "title": "单冰刀直立旋转"
     },
     "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part4": {
-      "title": "Goalie butterfly, dive and recovery"
+      "title": "门将蝶式封堵、扑救与起身"
+    },
+    "CP_D5_shot_1_slalom_and_cone_clip_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_mohawk_drop_pass_and_onetimer_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_top_shelf_goal_beacon_and_spray_stop_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_celebration_spin_and_rink_audit_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1533,7 +1740,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 87.12,
+      "total_score": 87.21,
       "dimensions": [
         {
           "id": "D1",
@@ -1566,15 +1773,15 @@
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.875,
-          "score": 12.25,
+          "normalized": 0.8438,
+          "score": 11.81,
           "max_score": 14.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.5,
-          "score": 3.5,
+          "normalized": 0.575,
+          "score": 4.03,
           "max_score": 7.0
         }
       ],
@@ -1614,9 +1821,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 28..468] The scene correctly captures the required articulated blockout skaters, goal cage, arena geometry, and solid shading style matching the reference granularity. | Observed Defects: None",
+          "evidence": "[Level 3/4 (0.75) | Frame 4..480] The scene accurately models all skaters using articulated block proxies, matte solid shading, hollow goal cage, and an arena enclosure without non-diegetic artifacts, showing only minor seating simplifications. | Observed Defects: Frame 28..468: Minor geometry simplifications on the secondary arena tiered seating and perimeter architecture compared to reference fidelity standards.",
           "raw_level": 3,
-          "observed_defects": [],
+          "observed_defects": [
+            "Frame 28..468: Minor geometry simplifications on the secondary arena tiered seating and perimeter architecture compared to reference fidelity standards."
+          ],
           "max_points": 7.0,
           "earned_points": 5.25
         },
@@ -1681,11 +1890,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 12..480] The staging and choreography match the core trajectory, persistent states, and shot milestones of R1 and R2 cleanly, with minor spatial and framing deviations. | Observed Defects: Frame 258..338: Camera framing and placement of the pursuing defenseman slightly compress the spacing compared to the R2 storyboard panel composition.; Frame 416..468: Placement of the background official and distance to the tipped cone show minor perspective offset relative to the R1 blueprint overview.",
+          "evidence": "[Level 3/4 (0.75) | Frame 12..480] The spatial staging accurately adheres to R1 and R2 across the four shots, correctly placing the supporting skaters and tracking persistent states with only minor composition discrepancies. | Observed Defects: Frame 192..258: Minor deviation in camera perspective and framing compared to Shot 2 of R2, with supporting skaters slightly altering the clean two-actor composition.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 258..338: Camera framing and placement of the pursuing defenseman slightly compress the spacing compared to the R2 storyboard panel composition.",
-            "Frame 416..468: Placement of the background official and distance to the tipped cone show minor perspective offset relative to the R1 blueprint overview."
+            "Frame 192..258: Minor deviation in camera perspective and framing compared to Shot 2 of R2, with supporting skaters slightly altering the clean two-actor composition."
           ],
           "max_points": 7.0,
           "earned_points": 5.25
@@ -1957,16 +2165,17 @@
           "item": "[D4] Shots 1-2 physical causality: unparented stickhandling, trailing-skate clip tipping & sliding Cone #3, clean between-skates Mohawk drop-pass, no-trap one-timer launch, and late P04 stick-poke backcheck (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.75,
+          "score": 0.5,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 12..292] The required physical causal sequence—slalom control, cone tipping upon skate contact, Mohawk drop-pass, and one-timer setup—proceeds in correct order with minor motion damping shortcuts. | Observed Defects: Frame 120..136: Cone 3 tip dynamics appear slightly abrupt rather than undergoing a fully gradual friction slide upon trailing skate impact.; Frame 240..270: Stickhandling and puck release lack extended free micro-glides, showing minor stick parenting characteristics.",
-          "raw_level": 3,
+          "evidence": "[Level 2/4 (0.50) | Frames 12..292] Core causal actions occur in order, but physical interactions rely on noticeable shortcuts, including rigid puck handling and stiff cone tipping dynamics. | Observed Defects: Frame 118..136: Cone #3 tips over with minimal physical impulse interaction from the skate and lacks a natural friction slide.; Frame 184..248: Puck control shows slight rigid adherence to the stick blade during transitions, and the drop-pass timing exhibits minor stiffness.; Frame 268..280: The one-timer contact lacks clear momentum transfer and elevation dynamics on the puck.",
+          "raw_level": 2,
           "observed_defects": [
-            "Frame 120..136: Cone 3 tip dynamics appear slightly abrupt rather than undergoing a fully gradual friction slide upon trailing skate impact.",
-            "Frame 240..270: Stickhandling and puck release lack extended free micro-glides, showing minor stick parenting characteristics."
+            "Frame 118..136: Cone #3 tips over with minimal physical impulse interaction from the skate and lacks a natural friction slide.",
+            "Frame 184..248: Puck control shows slight rigid adherence to the stick blade during transitions, and the drop-pass timing exhibits minor stiffness.",
+            "Frame 268..280: The one-timer contact lacks clear momentum transfer and elevation dynamics on the puck."
           ],
           "max_points": 5.5,
-          "earned_points": 4.125
+          "earned_points": 2.75
         },
         {
           "id": "CP_D4_goalie_dive_beacon_trigger_ref_signal_and_spray_persistence_vlm",
@@ -1975,16 +2184,16 @@
           "item": "[D4] Shots 3-4 physical causality: puck beating P03's butterfly dive into upper mesh, strictly post-impact red beacon ON & P05 goal signal, two-blade braking spray burst, and Shot 4 persistent states (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 274..480] The primary causal sequence of shot, goal beacon activation, referee reaction, and scene persistence is present, but exhibits minor timing shortcuts on the beacon trigger and simplified ice spray physics. | Observed Defects: Frame 284..308: Goal beacon triggers and illuminates red slightly before the puck physically impacts the upper back mesh.; Frame 292..360: Ice spray plume during P01's stop is minimally visible or lacks realistic particle dispersion dynamics upon blade deceleration.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 277..480] The sequence correctly portrays the shot, goalie dive, goal signaling, beacon lighting, and world state persistence into Shot 4, with minor timing and effect simplifications. | Observed Defects: Frames 277..360: Ice spray plume during the deceleration stop is absent or barely visible.; Frames 284..300: Red goal beacon triggers slightly ahead of puck impact with the net mesh.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 284..308: Goal beacon triggers and illuminates red slightly before the puck physically impacts the upper back mesh.",
-            "Frame 292..360: Ice spray plume during P01's stop is minimally visible or lacks realistic particle dispersion dynamics upon blade deceleration."
+            "Frames 277..360: Ice spray plume during the deceleration stop is absent or barely visible.",
+            "Frames 284..300: Red goal beacon triggers slightly ahead of puck impact with the net mesh."
           ],
           "max_points": 5.5,
-          "earned_points": 2.75
+          "earned_points": 4.125
         },
         {
           "id": "CP_D4_p01_high_speed_slalom_glide_code",
@@ -2016,12 +2225,12 @@
           "id": "CP_D5_shot1_lateral_slalom_tracking_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_frustum_and_rail_kinematics",
-          "item": "[D5] Shot 1 (Frames 1-156) lateral South-glass tracking camera travels >=6.5 m eastward while keeping p01_blue_playmaker and hockey_puck safely framed",
+          "item": "[D5] Shot 1 active camera and framing of p01_blue_playmaker, hockey_puck with 6.5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_slalom_and_cone_clip [1,156] cam=CAM 1 · Lateral slalom dolly: framing_rate=100.00%, cam_travel=15.11m (req>=6.50m) -> norm=1.00",
+          "evidence": "shot_1_slalom_and_cone_clip [1,156] CAM 1 · Lateral slalom dolly: framing=1.000, path=15.43m, credited travel=15.43/6.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.75,
           "earned_points": 1.75
         },
@@ -2029,12 +2238,12 @@
           "id": "CP_D5_shot2_high_slot_mohawk_onetimer_tracking_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_frustum_and_rail_kinematics",
-          "item": "[D5] Shot 2 (Frames 157-276) high-slot three-quarter camera travels >=1.8 m while keeping p01_blue_playmaker, p02_teal_shooter, and hockey_puck cleanly framed",
+          "item": "[D5] Shot 2 active camera and framing of p01_blue_playmaker, p02_teal_shooter, hockey_puck with 1.8 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_mohawk_drop_pass_and_onetimer [157,276] cam=CAM 2 · High-slot transfer: framing_rate=100.00%, cam_travel=5.45m (req>=1.80m) -> norm=1.00",
+          "evidence": "shot_2_mohawk_drop_pass_and_onetimer [157,276] CAM 2 · High-slot transfer: framing=1.000, path=5.61m, credited travel=5.61/1.8m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.75,
           "earned_points": 1.75
         },
@@ -2042,12 +2251,12 @@
           "id": "CP_D5_shot3_crease_goal_and_spray_wide_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_frustum_and_rail_kinematics",
-          "item": "[D5] Shot 3 (Frames 277-384) offensive-zone crease camera travels >=1.2 m while framing goal_net_frame, goal_red_beacon, p03_crease_goaltender, hockey_puck, and p01_blue_playmaker",
+          "item": "[D5] Shot 3 active camera and framing of goal_net_frame, goal_red_beacon, p03_crease_goaltender, hockey_puck, p01_blue_playmaker with 1.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_top_shelf_goal_beacon_and_spray_stop [277,384] cam=CAM 3 · Goal and crease sweep: framing_rate=100.00%, cam_travel=4.36m (req>=1.20m) -> norm=1.00",
+          "evidence": "shot_3_top_shelf_goal_beacon_and_spray_stop [277,384] CAM 3 · Goal and crease sweep: framing=1.000, path=4.40m, credited travel=4.40/1.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.75,
           "earned_points": 1.75
         },
@@ -2055,12 +2264,12 @@
           "id": "CP_D5_shot4_wide_persistent_rink_audit_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_frustum_and_rail_kinematics",
-          "item": "[D5] Shot 4 (Frames 385-480) raised South-East wide return camera travels >=1.2 m while simultaneously framing toppled slalom_cone_03, p01_blue_playmaker, p02_teal_shooter, goal_net_frame, goal_red_beacon, and resting hockey_puck",
+          "item": "[D5] Shot 4 active camera and framing of slalom_cone_03, p01_blue_playmaker, p02_teal_shooter, goal_net_frame, goal_red_beacon, hockey_puck with 1.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_celebration_spin_and_rink_audit [385,480] cam=CAM 4 · South-East audit: framing_rate=100.00%, cam_travel=1.31m (req>=1.20m) -> norm=1.00",
+          "evidence": "shot_4_celebration_spin_and_rink_audit [385,480] CAM 4 · South-East audit: framing=1.000, path=1.36m, credited travel=1.36/1.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.75,
           "earned_points": 1.75
         },
@@ -2073,40 +2282,174 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 48..480] Cuts occur at the specified key boundaries and South hemisphere orientation is strictly maintained. The framing is functional and preserves action continuity, though composition is slightly loose in later shots. | Observed Defects: Frame 157..276: Framing is somewhat loose and subject tracking shows minor framing drift relative to key interaction points.; Frame 385..456: Shot 4 framing is excessively wide, reducing visibility of persistent ice states and player celebration details.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The four shots cut cleanly at the expected markers from the southern hemisphere, keeping the action axis coherent, but exhibit minor framing flaws and distant wide framing in Shot 4. | Observed Defects: Frame 240..276: Shot 2 framing cuts off the top of the stick blade during the pass release; Frame 385..480: Shot 4 camera position is extremely far wide, placing key action deep in the background with black foreground stanchions partially cluttering the lower view",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 157..276: Framing is somewhat loose and subject tracking shows minor framing drift relative to key interaction points.",
-            "Frame 385..456: Shot 4 framing is excessively wide, reducing visibility of persistent ice states and player celebration details."
+            "Frame 240..276: Shot 2 framing cuts off the top of the stick blade during the pass release",
+            "Frame 385..480: Shot 4 camera position is extremely far wide, placing key action deep in the background with black foreground stanchions partially cluttering the lower view"
           ],
-          "max_points": 7.0,
-          "earned_points": 5.25
+          "max_points": 3.5,
+          "earned_points": 2.625
         },
         {
-          "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm",
-          "dimension": "D6",
-          "rubric_id": "R6_skating_edgework_goalie_dive_and_spin_biomechanics",
-          "item": "[D6] Full-cast ice-hockey biomechanics: P01 inward crossover banking, Mohawk hip turnout, two-blade braking counter-lean, fresh push & upright single-blade 360-deg spin, P02 rotational slapshot, P03 butterfly glove dive, and P04 lunging stride (0-4 anchored)",
+          "id": "CP_D5_shot_1_slalom_and_cone_clip_view",
+          "dimension": "D5",
+          "rubric_id": "R5_match_cuts_sightlines_and_180_axis",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..156] CAM 1 executes the requested lateral tracking motion along the rink with stable trajectory and clean sightlines to the cones and skater, maintaining proper framing throughout. | Observed Defects: Frame 1..156: Single isolated clip evaluated without subsequent sequence cuts, though CAM 1 tracking trajectory remains stable and legible with slight tightness on subject framing.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..156: Single isolated clip evaluated without subsequent sequence cuts, though CAM 1 tracking trajectory remains stable and legible with slight tightness on subject framing."
+          ],
+          "max_points": 0.875,
+          "earned_points": 0.6562
+        },
+        {
+          "id": "CP_D5_shot_2_mohawk_drop_pass_and_onetimer_view",
+          "dimension": "D5",
+          "rubric_id": "R5_match_cuts_sightlines_and_180_axis",
+          "item": "[D5] Shot 2 storyboard and screen direction",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 8..456] Skaters perform the required macro movements, but joint articulation and weight shifts remain stiff and mechanical across several transitions. | Observed Defects: Frame 32..120: Slalom locomotion lacks fluid crossover mechanics, exhibiting rigid torso posturing and limited knee flexion.; Frame 188..258: Mohawk transition features mechanical hip rotation and linear glide translation rather than organic edge engagement.; Frame 290..336: Slapshot and goalie movements show stiff keyframing with limited kinetic whip and weight transfer.; Frame 336..432: Stop and celebration spin lack smooth friction dynamics, displaying robotic upright balance.",
+          "evidence": "[Level 2/4 (0.50) | Frames 157..276] The camera maintains a low-angle tracking view from the south hemisphere, but spatial staging reverses the intended subject placement and foreground clutter disrupts framing. | Observed Defects: Frame 157..191: Inverted lateral staging placement relative to R2 Shot 2 (P02 teal is on screen-left rather than screen-right, with P01 blue deeper to the right).; Frame 242..276: A foreground red figure intrudes into the frame on the left, partially cluttering the shot composition.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 32..120: Slalom locomotion lacks fluid crossover mechanics, exhibiting rigid torso posturing and limited knee flexion.",
-            "Frame 188..258: Mohawk transition features mechanical hip rotation and linear glide translation rather than organic edge engagement.",
-            "Frame 290..336: Slapshot and goalie movements show stiff keyframing with limited kinetic whip and weight transfer.",
-            "Frame 336..432: Stop and celebration spin lack smooth friction dynamics, displaying robotic upright balance."
+            "Frame 157..191: Inverted lateral staging placement relative to R2 Shot 2 (P02 teal is on screen-left rather than screen-right, with P01 blue deeper to the right).",
+            "Frame 242..276: A foreground red figure intrudes into the frame on the left, partially cluttering the shot composition."
           ],
-          "max_points": 7.0,
-          "earned_points": 3.5
+          "max_points": 0.875,
+          "earned_points": 0.4375
+        },
+        {
+          "id": "CP_D5_shot_3_top_shelf_goal_beacon_and_spray_stop_view",
+          "dimension": "D5",
+          "rubric_id": "R5_match_cuts_sightlines_and_180_axis",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 277..384] Camera 3 framing preserves the 180-degree axis, maintaining clear visibility of the net, beacon, goaltender, shooter, and playmaker with smooth motion. | Observed Defects: Frame 277..384: Camera framing is slightly wide and static relative to ideal close dynamic tracking, leading to modest compositional looseness.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 277..384: Camera framing is slightly wide and static relative to ideal close dynamic tracking, leading to modest compositional looseness."
+          ],
+          "max_points": 0.875,
+          "earned_points": 0.6562
+        },
+        {
+          "id": "CP_D5_shot_4_celebration_spin_and_rink_audit_view",
+          "dimension": "D5",
+          "rubric_id": "R5_match_cuts_sightlines_and_180_axis",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 385..480] The camera preserves the general South hemisphere angle and captures all primary elements, but exhibits overly distant framing compared to reference requirements alongside visible foreground obstructions entering view. | Observed Defects: Frame 385..480: Camera framing is substantially wider and positioned further back than R2 Panel 04 reference, resulting in subjects appearing small with excess empty ice.; Frame 426..480: Camera motion introduces foreground stanchions entering the bottom frame, partially distracting from the wide composition.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 385..480: Camera framing is substantially wider and positioned further back than R2 Panel 04 reference, resulting in subjects appearing small with excess empty ice.",
+            "Frame 426..480: Camera motion introduces foreground stanchions entering the bottom frame, partially distracting from the wide composition."
+          ],
+          "max_points": 0.875,
+          "earned_points": 0.4375
+        },
+        {
+          "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part1",
+          "dimension": "D6",
+          "rubric_id": "R6_skating_edgework_goalie_dive_and_spin_biomechanics",
+          "item": "[D6] Crossover skating and slalom banking",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..156] Slalom crossover mechanics are broadly discernible, but motion interpolation remains somewhat stiff with limited lateral weight transfer. | Observed Defects: Frame 1..156: The figure exhibits rigid, repetitive leg cycles with minimal dynamic torso lean into turns and slight foot sliding during the slalom maneuvers.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 1..156: The figure exhibits rigid, repetitive leg cycles with minimal dynamic torso lean into turns and slight foot sliding during the slalom maneuvers."
+          ],
+          "max_points": 1.4,
+          "earned_points": 0.7
+        },
+        {
+          "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_skating_edgework_goalie_dive_and_spin_biomechanics",
+          "item": "[D6] Mohawk pass, stop and renewed push",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 157..276] The Mohawk stance and pass setup are recognizable with open hips, but motion transitions into the stop and renewed push show minor linear interpolation and sliding artifacts. | Observed Defects: Frame 197..236: The blue skater assumes an open hip stance for the pass, but the feet exhibit robotic linear keyframing and sliding without a clean, natural blade engagement into the stop before pushing off.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 197..236: The blue skater assumes an open hip stance for the pass, but the feet exhibit robotic linear keyframing and sliding without a clean, natural blade engagement into the stop before pushing off."
+          ],
+          "max_points": 2.1,
+          "earned_points": 1.575
+        },
+        {
+          "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_skating_edgework_goalie_dive_and_spin_biomechanics",
+          "item": "[D6] Single-skate upright spin",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frames 385..480] The single-skate upright spin gesture is recognizable through raised arms and lifted leg, but rotation and biomechanical continuity are incomplete. | Observed Defects: Frames 401..448: The blue skater raises the arms and lifts a leg but lacks continuous single-skate rotational momentum, showing minimal turn completion and stiff robotic interpolation.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frames 401..448: The blue skater raises the arms and lifts a leg but lacks continuous single-skate rotational momentum, showing minimal turn completion and stiff robotic interpolation."
+          ],
+          "max_points": 1.4,
+          "earned_points": 0.7
+        },
+        {
+          "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part4",
+          "dimension": "D6",
+          "rubric_id": "R6_skating_edgework_goalie_dive_and_spin_biomechanics",
+          "item": "[D6] Goalie butterfly, dive and recovery",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frames 277..384] The goalie's butterfly and recovery are recognizable in Shot 3, but the biomechanical motion lacks dynamic anticipation and exhibits stiff keyframe interpolation. | Observed Defects: Frames 277..348: Goalie displays linear keyframing into the butterfly drop without realistic weight transfer or dynamic dive recovery.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frames 277..348: Goalie displays linear keyframing into the butterfly drop without realistic weight transfer or dynamic dive recovery."
+          ],
+          "max_points": 2.1,
+          "earned_points": 1.05
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 87.12 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 87.21 / 100.",
+      "provenance": {
+        "task_id": "4d_159_gen_img",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "697eb39167854ff813751a689eae1d43f6016e517578ec2348c3c65e53112958",
+          "scene.blend": "2a4b1363f1e1277732ef00368841b4538f2af0304e1f3fe5d58c2a16a9d15e05",
+          "scene_manifest.json": "79c0d1eb39e96a78c1236e0ca3ab5f76c0094f6038c4a36ad56fa5d6e73086a3"
+        },
+        "spec_sha256": "36f3944a76bcc88b72ed4ea7d3335ad94162f77b3fecdaae6862212dc4f62382",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

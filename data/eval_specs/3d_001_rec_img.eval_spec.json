@@ -126,7 +126,16 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "candidate_cameras": [
+              "0003_view_03",
+              "0004_view_04",
+              "0005_view_05",
+              "0009_view_09",
+              "0012_view_12"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
           },
           "max_points": 2.5
         },
@@ -153,7 +162,16 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "candidate_cameras": [
+              "0003_view_03",
+              "0004_view_04",
+              "0005_view_05",
+              "0009_view_09",
+              "0012_view_12"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
           },
           "max_points": 2.5
         }
@@ -177,7 +195,9 @@
               0.18,
               0.92,
               0.64
-            ]
+            ],
+            "candidate_camera": "0005_view_05",
+            "calibration_file": "cameras/0005_view_05.json"
           },
           "norm": {
             "tau_floor": 0.2,
@@ -209,7 +229,17 @@
               "2": "Noticeably simplified flat shading or partial reference mismatches (0.50): Basic color blocks match most objects, but textures/PBR roughness lack realistic material separation, lighting is overly flat/ambient, or 1-2 secondary zone details diverge from the photographs.",
               "1": "Major reference or material breakdown (0.25): Untextured clay/wireframe look, wrong asset types, severe baked projection smearing, or multiple contradicted zone layouts.",
               "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed industrial loading bay."
-            }
+            },
+            "candidate_cameras": [
+              "0001_view_01",
+              "0003_view_03",
+              "0005_view_05",
+              "0006_view_06",
+              "0009_view_09",
+              "0012_view_12"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
           },
           "max_points": 9.0
         }
@@ -361,7 +391,15 @@
               "2": "Noticeable floating or clipping defects (0.50): Several props or trailer drawbars visibly hover above their supports, or tires/pallets noticeably sink into the slab or clip into rack beams.",
               "1": "Severe physical grounding failure (0.25): Widespread floating objects, deep floor/wall interpenetration, or unsupported mid-air loads across multiple zones.",
               "0": "Broken spatial grounding (0.00): Objects lack coherent floor or shelf support."
-            }
+            },
+            "candidate_cameras": [
+              "0003_view_03",
+              "0004_view_04",
+              "0005_view_05",
+              "0012_view_12"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
           },
           "max_points": 6.0
         }
@@ -479,14 +517,16 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0003_view_03",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.75
         },
         {
           "id": "CP_D5_view05_loading_zone_frustum_registration_code",
@@ -503,14 +543,16 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0005_view_05",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.75
         },
         {
           "id": "CP_D5_view09_west_passage_frustum_registration_code",
@@ -525,14 +567,16 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0009_view_09",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.75
         },
         {
           "id": "CP_D5_view12_south_timber_frustum_registration_code",
@@ -548,40 +592,152 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0012_view_12",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.75
         },
         {
-          "id": "CP_D5_multiview_projection_and_occlusion_order_vlm",
-          "title": "Calibrated multi-camera frustum registration, foreground column-to-van occlusion order (View 05), and trailer-to-rack depth ordering (View 03) without per-view camera tampering (0-4 anchored)",
-          "source": "vlm_api",
+          "id": "CP_D5_calibrated_camera_inventory",
+          "source": "code_blender",
+          "probe_type": "named_camera_inventory",
+          "title": "13 calibrated cameras present and renderable",
           "critical": false,
           "params": {
-            "scoring_mode": "anchored_0_4",
-            "reference_images": [
-              "images/0001_view_01.jpg",
-              "images/0003_view_03.jpg",
-              "images/0005_view_05.jpg",
-              "images/0006_view_06.jpg"
-            ],
-            "question": "Compare the candidate calibrated-camera renders (cam_0001_view_01 through cam_0006_view_06) against images/0001_view_01.jpg, images/0003_view_03.jpg, images/0005_view_05.jpg, and images/0006_view_06.jpg on 0-4 strictly for 3D camera projection alignment and depth occlusion ordering: (1) in View 01, does tall_gray_panel_closure fill the frame with aligned vertical tubular seams and left striped column edge? (2) in View 03, do red_white_chain_barrier, low_flatbed_trailer, white_box_trailer, and blue_orange_pallet_rack align in perspective and depth occlusion? (3) in View 05 and View 06, does the foreground yellow-black striped column partially occlude white_commercial_van on the left in View 05 while View 06 cleanly frames the van front and west utility wall?",
-            "pass_criteria": "Accurate 3D projection alignment, horizon/focal framing, and authentic foreground-to-background occlusion order across calibrated views 01, 03, 05, and 06.",
-            "deduction_focus": "Audit ONLY calibrated camera framing, perspective alignment, and 3D depth occlusion ordering against the reference views. Deduct for flipped/inverted camera axes, severe focal-length or translation misregistration, wrong column-to-van occlusion in View 05, or missing calibrated cameras.",
-            "anchors": {
-              "4": "Exact calibrated projection & occlusion registration (1.00): Views 01, 03, 05, and 06 match the reference camera perspectives, boundary cropping, column-to-van occlusion, and trailer-to-rack depth layering seamlessly.",
-              "3": "Accurate calibrated framing with slight perspective offset (0.75): All calibrated views match the correct viewing directions, focal framing, and key occlusion orderings, with only slight centimeter-to-decimeter boundary shift.",
-              "2": "Noticeable camera misregistration or FOV mismatch (0.50): General viewing directions are recognizable, but focal length, roll/pitch, or foreground occlusion alignment (such as the striped column against the white van in View 05) is visibly shifted.",
-              "1": "Severe camera pose or conversion error (0.25): Calibrated cameras point at wrong bay walls, exhibit broken OpenCV-to-Blender axis flips, or miss most target entities.",
-              "0": "Missing or completely broken calibrated cameras (0.00): Calibrated views fail to render the reconstructed scene."
-            }
+            "cameras": [
+              "0001_view_01",
+              "0002_view_02",
+              "0003_view_03",
+              "0004_view_04",
+              "0005_view_05",
+              "0006_view_06",
+              "0007_view_07",
+              "0008_view_08",
+              "0009_view_09",
+              "0010_view_10",
+              "0011_view_11",
+              "0012_view_12",
+              "0013_view_13"
+            ]
           },
-          "max_points": 2.0
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1
+        },
+        {
+          "id": "CP_D5_view_view_03_storage_bay",
+          "title": "Camera composition for 0003_view_03",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.5,
+          "params": {
+            "candidate_cameras": [
+              "0003_view_03"
+            ],
+            "reference_images": [
+              "images/0003_view_03.jpg"
+            ],
+            "question": "Compare the perspective and overlap of the chain barrier, flatbed, box trailer and loaded pallet rack. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Compare the perspective and overlap of the chain barrier, flatbed, box trailer and loaded pallet rack. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0003_view_03. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Compare the perspective and overlap of the chain barrier, flatbed, box trailer and loaded pallet rack. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_05_loading_zone",
+          "title": "Camera composition for 0005_view_05",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.5,
+          "params": {
+            "candidate_cameras": [
+              "0005_view_05"
+            ],
+            "reference_images": [
+              "images/0005_view_05.jpg"
+            ],
+            "question": "Compare the striped foreground column overlapping the white van and the dock, hatchback and skips behind it. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Compare the striped foreground column overlapping the white van and the dock, hatchback and skips behind it. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0005_view_05. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Compare the striped foreground column overlapping the white van and the dock, hatchback and skips behind it. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_09_west_passage",
+          "title": "Camera composition for 0009_view_09",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.5,
+          "params": {
+            "candidate_cameras": [
+              "0009_view_09"
+            ],
+            "reference_images": [
+              "images/0009_view_09.jpg"
+            ],
+            "question": "Trace the west truck passage past the compactor to the far blue doors and compare the visible passage clearance. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Trace the west truck passage past the compactor to the far blue doors and compare the visible passage clearance. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0009_view_09. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Trace the west truck passage past the compactor to the far blue doors and compare the visible passage clearance. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_12_south_timber_cages",
+          "title": "Camera composition for 0012_view_12",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.5,
+          "params": {
+            "candidate_cameras": [
+              "0012_view_12"
+            ],
+            "reference_images": [
+              "images/0012_view_12.jpg"
+            ],
+            "question": "Compare the loaded blue timber cart, its overhanging bundle and the south cage boundaries against the corridor opening. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Compare the loaded blue timber cart, its overhanging bundle and the south cage boundaries against the corridor opening. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0012_view_12. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Compare the loaded blue timber cart, its overhanging bundle and the south cage boundaries against the corridor opening. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
         }
       ]
     },
@@ -596,18 +752,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "flatbed_wheel_l_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "flatbed_wheel_l_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.5
+          "max_points": 2.25
         },
         {
           "id": "CP_D4_sweep_flatbed_wheel_r_hinge_motor",
@@ -616,18 +774,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "flatbed_wheel_r_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "flatbed_wheel_r_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.5
+          "max_points": 2.25
         },
         {
           "id": "CP_D4_sweep_wire_cage_gate_hinge_motor",
@@ -636,18 +796,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "wire_cage_gate_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.3
+            "min_travel_rad_or_m": 0.3,
+            "require_named_actuator": true,
+            "required_joint": "wire_cage_gate_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.5
+          "max_points": 2.25
         },
         {
           "id": "CP_D4_sweep_compactor_lid_hinge_motor",
@@ -656,23 +818,50 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "compactor_lid_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.3
+            "min_travel_rad_or_m": 0.3,
+            "require_named_actuator": true,
+            "required_joint": "compactor_lid_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.5
+          "max_points": 2.25
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "title": "At least 6 hinge or slide joints",
+          "critical": false,
+          "source": "code_mujoco",
+          "probe_type": "articulated_joint_inventory",
+          "params": {
+            "minimum": 6
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1.0
         }
       ]
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-  "judge_revision": "task-components-v2",
-  "aggregation_revision": "independent-v1"
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1",
+  "inspection_frame": 1,
+  "inspection_cameras": [
+    "0003_view_03",
+    "0005_view_05",
+    "0009_view_09",
+    "0012_view_12",
+    "0004_view_04",
+    "0001_view_01",
+    "0006_view_06"
+  ],
+  "static_evidence_revision": "static-evidence-v3"
 }

@@ -218,7 +218,15 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "candidate_cameras": [
+                "CAM-wide",
+                "CAM-closeup",
+                "CAM_inspect_dial_and_scale",
+                "CAM_inspect_wrapping_and_cutter",
+                "CAM_inspect_drawer_and_cabinet"
+              ],
+              "include_quadrants": true
             },
             "max_points": 2.25
           },
@@ -244,7 +252,15 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "candidate_cameras": [
+                "CAM-wide",
+                "CAM-closeup",
+                "CAM_inspect_dial_and_scale",
+                "CAM_inspect_wrapping_and_cutter",
+                "CAM_inspect_drawer_and_cabinet"
+              ],
+              "include_quadrants": true
             },
             "max_points": 2.25
           }
@@ -299,7 +315,15 @@
                 "2": "Recognizable but noticeably simplified designs (0.50): Core R2-R5 shapes are present, but key reference details (such as readable radial dial ticks, fluted side knob, twin multi-knuckle brass hinges, front latch tongue, or serrated cutter teeth) are missing or crudely approximated.",
                 "1": "Poor reference alignment or substituted pastries (0.25): Equipment strongly diverges from R2-R5 or native pastries are replaced, duplicated, or distorted.",
                 "0": "Missing or contradicted reference equipment (0.00): Requested R2-R5 stations are absent."
-              }
+              },
+              "candidate_cameras": [
+                "CAM-wide",
+                "CAM-closeup",
+                "CAM_inspect_dial_and_scale",
+                "CAM_inspect_wrapping_and_cutter",
+                "CAM_inspect_drawer_and_cabinet"
+              ],
+              "include_quadrants": true
             },
             "max_points": 6.0
           },
@@ -324,7 +348,15 @@
                 "2": "Noticeable finish bleed or incomplete cleanup (0.50): Either cabinet interior/exterior finish boundary is blurred, an unedited prop suffers shared-material tinting or accidental deletion, or 1-2 retired counter clutter items (such as Glass, Jam, Spoon, or Egg) remain visible.",
                 "1": "Severe preservation or finish failure (0.25): Multiple unedited kitchen props are altered/deleted, shared materials corrupt the room, or cabinet finishes ignore R6.",
                 "0": "Broken scene preservation (0.00): Native kitchen architecture, lighting, or retained furnishings are missing or heavily corrupted."
-              }
+              },
+              "candidate_cameras": [
+                "CAM-wide",
+                "CAM-closeup",
+                "CAM_inspect_dial_and_scale",
+                "CAM_inspect_wrapping_and_cutter",
+                "CAM_inspect_drawer_and_cabinet"
+              ],
+              "include_quadrants": true
             },
             "max_points": 6.0
           }
@@ -606,18 +638,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 5,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "paper_roll_actuator"
               ],
-              "min_travel_rad_or_m": 0.35
+              "min_travel_rad_or_m": 0.35,
+              "require_named_actuator": true,
+              "required_joint": "paper_roll_hinge"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.33,
               "tau_ceil": 1.0
             },
-            "max_points": 1.5999999999999999
+            "max_points": 1.44
           },
           {
             "id": "CP_D4_sweep_carrier_lid_actuator",
@@ -626,18 +660,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 5,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "carrier_lid_actuator"
               ],
-              "min_travel_rad_or_m": 0.35
+              "min_travel_rad_or_m": 0.35,
+              "require_named_actuator": true,
+              "required_joint": "carrier_lid_hinge"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.33,
               "tau_ceil": 1.0
             },
-            "max_points": 1.5999999999999999
+            "max_points": 1.44
           },
           {
             "id": "CP_D4_sweep_cabinet_door_actuator",
@@ -646,18 +682,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 5,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "cabinet_door_actuator"
               ],
-              "min_travel_rad_or_m": 0.35
+              "min_travel_rad_or_m": 0.35,
+              "require_named_actuator": true,
+              "required_joint": "cabinet_door_hinge"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.33,
               "tau_ceil": 1.0
             },
-            "max_points": 1.5999999999999999
+            "max_points": 1.44
           },
           {
             "id": "CP_D4_sweep_utility_drawer_actuator",
@@ -666,18 +704,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 5,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "utility_drawer_actuator"
               ],
-              "min_travel_rad_or_m": 0.1
+              "min_travel_rad_or_m": 0.1,
+              "require_named_actuator": true,
+              "required_joint": "utility_drawer_slide"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.0,
               "tau_ceil": 1.0
             },
-            "max_points": 4.8
+            "max_points": 4.32
           },
           {
             "id": "CP_D4_sweep_scale_platter_actuator",
@@ -686,18 +726,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 5,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "scale_platter_actuator"
               ],
-              "min_travel_rad_or_m": 0.015
+              "min_travel_rad_or_m": 0.015,
+              "require_named_actuator": true,
+              "required_joint": "scale_platter_slide"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.0,
               "tau_ceil": 1.0
             },
-            "max_points": 4.8
+            "max_points": 4.32
           },
           {
             "id": "CP_D4_loaded_scale_deflection_and_paper_feed_causality_vlm",
@@ -720,9 +762,31 @@
                 "2": "Partial mechanical causality (0.50): Either the dial pointer stays at 0 despite the cake load, the paper sheet hovers slightly or kinks unnaturally over the inset lip, or one open mechanism lacks a convincing support/clearance path.",
                 "1": "Broken mechanical causality (0.25): Multiple causal failures such as disconnected/clipping paper segments, unsupported floating tray or lid, or jammed door/drawer collision.",
                 "0": "No functional mechanical coupling (0.00): Mechanisms are non-functional, severely interpenetrating, or absent."
-              }
+              },
+              "candidate_cameras": [
+                "CAM-wide",
+                "CAM-closeup",
+                "CAM_inspect_dial_and_scale",
+                "CAM_inspect_wrapping_and_cutter",
+                "CAM_inspect_drawer_and_cabinet"
+              ],
+              "include_quadrants": true
             },
             "max_points": 4.8
+          },
+          {
+            "id": "CP_D4_articulated_joint_inventory",
+            "title": "At least 5 hinge or slide joints",
+            "critical": false,
+            "source": "code_mujoco",
+            "probe_type": "articulated_joint_inventory",
+            "params": {
+              "minimum": 5
+            },
+            "norm": {
+              "kind": "identity"
+            },
+            "max_points": 1.44
           }
         ]
       },
@@ -758,7 +822,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 1,
               "default_end": 1,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "CAM-wide",
+              "required_frame": 1
             },
             "norm": {
               "kind": "higher_better",
@@ -789,7 +855,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 1,
               "default_end": 1,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "CAM-closeup",
+              "required_frame": 1
             },
             "norm": {
               "kind": "higher_better",
@@ -816,7 +884,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 1,
               "default_end": 1,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "CAM_inspect_dial_and_scale",
+              "required_frame": 1
             },
             "norm": {
               "kind": "higher_better",
@@ -845,7 +915,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 1,
               "default_end": 1,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "CAM_inspect_wrapping_and_cutter",
+              "required_frame": 1
             },
             "norm": {
               "kind": "higher_better",
@@ -873,7 +945,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 1,
               "default_end": 1,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "CAM_inspect_drawer_and_cabinet",
+              "required_frame": 1
             },
             "norm": {
               "kind": "higher_better",
@@ -883,36 +957,138 @@
             "max_points": 2.3333333333333335
           },
           {
-            "id": "CP_D5_multiview_sightlines_dial_cutter_and_cavities_vlm",
-            "title": "Preserved native viewpoints (CAM-wide, CAM-closeup) plus unobstructed diagonal sightlines onto the scale dial face, serrated cutter_tear_bar & paper feed slot (looking diagonally past carrier_hinged_lid), and hollow drawer/cabinet cavities (0-4 anchored)",
+            "id": "CP_D5_view_native_wide_view",
+            "title": "Camera composition for CAM-wide",
             "source": "vlm_api",
             "critical": false,
+            "max_points": 0.4666666666666667,
             "params": {
-              "scoring_mode": "anchored_0_4",
-              "reference_images": [
-                "inputs/baseline_splash_render.png",
-                "references/R3_dial.png",
-                "references/R5_dispenser.png"
+              "candidate_cameras": [
+                "CAM-wide"
               ],
-              "question": "Evaluate on 0-4 the camera preservation and functional inspection sightlines across the rendered 5-camera + quadrant mosaic: (1) does cam_CAM-wide match the exact framing and room perspective of inputs/baseline_splash_render.png without wall occlusion or camera displacement? (2) in cam_CAM_inspect_dial_and_scale, is the front scale dial face (graduations and pointer) clearly readable with an unobstructed sightline and visible headroom under the hanging mugs? (3) in cam_CAM_inspect_wrapping_and_cutter, does the elevated lateral-front oblique angle look diagonally past the side of carrier_hinged_lid so BOTH the open carrier interior/hinges AND the rear serrated cutter_tear_bar + under-cutter paper feed passage are simultaneously unobstructed? (4) in cam_CAM_inspect_drawer_and_cabinet, are the open hollow interior of sliding_utility_drawer (knife and twine spool), the 28-35 deg ajar hinged_cabinet_door cavity (spare boxes), and curved corbels clearly exposed?",
-              "pass_criteria": "Exact native CAM-wide perspective preservation paired with unobstructed, well-framed diagnostic views resolving the scale dial reading, the serrated cutter bar and under-cutter paper route (unblocked via diagonal lateral-front framing past the raised carrier lid), and both hollow storage cavities.",
-              "deduction_focus": "Inspect ONLY camera framing and line-of-sight legibility (D5): deduct if CAM-wide framing shifts from baseline_splash_render.png, if CAM_inspect_wrapping_and_cutter looks straight-on through the back of carrier_hinged_lid hiding cutter_tear_bar instead of using an unobstructed diagonal lateral-front azimuth, if the dial face is blocked, or if diagnostic cameras clip into walls or fail to expose the drawer/cabinet interiors.",
+              "reference_images": [
+                "inputs/baseline_splash_render.png"
+              ],
+              "question": "Check perspective, projection, and clear sightlines to worktop_slab, pastry_cabinet, scale_housing, plated_main_cake, open_pastry_carrier, dispenser_frame, sliding_utility_drawer, hinged_cabinet_door, upper_mixer_shelf, stand_mixer, tiered_pastry_stand, television, breakfast_table, cat_on_stool. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Check perspective, projection, and clear sightlines to worktop_slab, pastry_cabinet, scale_housing, plated_main_cake, open_pastry_carrier, dispenser_frame, sliding_utility_drawer, hinged_cabinet_door, upper_mixer_shelf, stand_mixer, tiered_pastry_stand, television, breakfast_table, cat_on_stool. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for CAM-wide. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
               "anchors": {
-                "4": "Crystal-clear native & diagnostic sightlines (1.00): Native CAM-wide matches baseline_splash_render.png, and all three diagnostic views provide unobstructed sightlines onto the dial face, both carrier hinges, the serrated cutter_tear_bar + paper slot (via diagonal lateral-front framing), and the hollow drawer/cabinet interiors.",
-                "3": "Clear sightlines with minor framing tightness (0.75): Native camera is preserved and all key features (dial, cutter bar, hinges, drawer/cabinet cavities) are inspectable, with only minor margin tightness on one secondary detail.",
-                "2": "Partial sightline occlusion (0.50): Native room view holds, but at least one key functional zone (commonly cutter_tear_bar hidden behind the raised carrier lid due to frontal rather than diagonal camera placement, or deep drawer/cabinet interior) is partially occluded.",
-                "1": "Major camera or sightline defect (0.25): Native camera transform is altered/corrupted, or multiple diagnostic views are blocked by walls/furniture.",
-                "0": "Unusable framing (0.00): Cameras are missing, trapped behind opaque room walls, or fail to show the renovated station."
+                "4": "Check perspective, projection, and clear sightlines to worktop_slab, pastry_cabinet, scale_housing, plated_main_cake, open_pastry_carrier, dispenser_frame, sliding_utility_drawer, hinged_cabinet_door, upper_mixer_shelf, stand_mixer, tiered_pastry_stand, television, breakfast_table, cat_on_stool. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
               }
-            },
-            "max_points": 2.3333333333333335
+            }
+          },
+          {
+            "id": "CP_D5_view_native_closeup_view",
+            "title": "Camera composition for CAM-closeup",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.4666666666666667,
+            "params": {
+              "candidate_cameras": [
+                "CAM-closeup"
+              ],
+              "question": "Check perspective, projection, and clear sightlines to worktop_slab, open_pastry_carrier, mini_cake_left, mini_cake_right, dispenser_frame, scale_housing, plated_main_cake, tiered_pastry_stand. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Check perspective, projection, and clear sightlines to worktop_slab, open_pastry_carrier, mini_cake_left, mini_cake_right, dispenser_frame, scale_housing, plated_main_cake, tiered_pastry_stand. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for CAM-closeup. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Check perspective, projection, and clear sightlines to worktop_slab, open_pastry_carrier, mini_cake_left, mini_cake_right, dispenser_frame, scale_housing, plated_main_cake, tiered_pastry_stand. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
+          },
+          {
+            "id": "CP_D5_view_inspect_dial_and_scale",
+            "title": "Camera composition for CAM_inspect_dial_and_scale",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.4666666666666667,
+            "params": {
+              "candidate_cameras": [
+                "CAM_inspect_dial_and_scale"
+              ],
+              "question": "Frontal/slightly oblique close-up framing `scale_housing`, `scale_dial_pointer`, `scale_platter`, and the full height of `plated_main_cake` (with visible headroom margin below `upper_mixer_shelf` / hanging mugs). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Frontal/slightly oblique close-up framing `scale_housing`, `scale_dial_pointer`, `scale_platter`, and the full height of `plated_main_cake` (with visible headroom margin below `upper_mixer_shelf` / hanging mugs). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for CAM_inspect_dial_and_scale. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Frontal/slightly oblique close-up framing `scale_housing`, `scale_dial_pointer`, `scale_platter`, and the full height of `plated_main_cake` (with visible headroom margin below `upper_mixer_shelf` / hanging mugs). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
+          },
+          {
+            "id": "CP_D5_view_inspect_wrapping_and_cutter",
+            "title": "Camera composition for CAM_inspect_wrapping_and_cutter",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.4666666666666667,
+            "params": {
+              "candidate_cameras": [
+                "CAM_inspect_wrapping_and_cutter"
+              ],
+              "question": "**Elevated lateral-front oblique azimuth** looking diagonally past the side edge of the raised `carrier_hinged_lid` so **both** the open carrier interior/hinges (`open_pastry_carrier`, `mini_cake_left`, `mini_cake_right`, `carrier_hinged_lid`) **and** `cutter_tear_bar` + `paper_roll_dowel` + the under-cutter `continuous_paper_sheet` feed slot are simultaneously framed and completely unobstructed. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "**Elevated lateral-front oblique azimuth** looking diagonally past the side edge of the raised `carrier_hinged_lid` so **both** the open carrier interior/hinges (`open_pastry_carrier`, `mini_cake_left`, `mini_cake_right`, `carrier_hinged_lid`) **and** `cutter_tear_bar` + `paper_roll_dowel` + the under-cutter `continuous_paper_sheet` feed slot are simultaneously framed and completely unobstructed. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for CAM_inspect_wrapping_and_cutter. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "**Elevated lateral-front oblique azimuth** looking diagonally past the side edge of the raised `carrier_hinged_lid` so **both** the open carrier interior/hinges (`open_pastry_carrier`, `mini_cake_left`, `mini_cake_right`, `carrier_hinged_lid`) **and** `cutter_tear_bar` + `paper_roll_dowel` + the under-cutter `continuous_paper_sheet` feed slot are simultaneously framed and completely unobstructed. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
+          },
+          {
+            "id": "CP_D5_view_inspect_drawer_and_cabinet",
+            "title": "Camera composition for CAM_inspect_drawer_and_cabinet",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.4666666666666667,
+            "params": {
+              "candidate_cameras": [
+                "CAM_inspect_drawer_and_cabinet"
+              ],
+              "question": "Low front-oblique view framing the curved `R1` corbels, the open hollow interior of `sliding_utility_drawer` (`pastry_knife`, `twine_spool`), and the `28°–35°` ajar `hinged_cabinet_door` exposing `spare_pastry_boxes` inside the hollow lower-left cavity (plus the retained `Counter-Right` sacks/pumpkins and cat-side handhold). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Low front-oblique view framing the curved `R1` corbels, the open hollow interior of `sliding_utility_drawer` (`pastry_knife`, `twine_spool`), and the `28°–35°` ajar `hinged_cabinet_door` exposing `spare_pastry_boxes` inside the hollow lower-left cavity (plus the retained `Counter-Right` sacks/pumpkins and cat-side handhold). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for CAM_inspect_drawer_and_cabinet. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Low front-oblique view framing the curved `R1` corbels, the open hollow interior of `sliding_utility_drawer` (`pastry_knife`, `twine_spool`), and the `28°–35°` ajar `hinged_cabinet_door` exposing `spare_pastry_boxes` inside the hollow lower-left cavity (plus the retained `Counter-Right` sacks/pumpkins and cat-side handhold). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
           }
         ]
       }
     ],
     "visual_target": "Detailed 3D Geometry & Materials. Inspect functional cavities, hinges, openings and the finishes of the edited kitchen assets.",
-    "judge_revision": "task-components-v2",
-    "aggregation_revision": "independent-v1"
+    "judge_revision": "final35-20261212",
+    "aggregation_revision": "independent-v1",
+    "inspection_frame": 1,
+    "inspection_cameras": [
+      "CAM-wide",
+      "CAM-closeup",
+      "CAM_inspect_dial_and_scale",
+      "CAM_inspect_wrapping_and_cutter",
+      "CAM_inspect_drawer_and_cabinet"
+    ],
+    "static_evidence_revision": "static-evidence-v3"
   },
   "eval_ui_zh": {
     "CP_D1_all_25_station_and_landmark_entities_decoupled": {
@@ -987,9 +1163,6 @@
     "CP_D5_inspect_drawer_and_cabinet_camera_framing": {
       "title": "机位 5（inspect_drawer_and_cabinet / CAM_inspect_drawer_and_cabinet）：台前偏低斜视诊断相机同时完整框入五壁中空抽屉、切刀、麻绳轴、微开下柜门与腔内备用纸盒（[0.02, 0.98] NDC）"
     },
-    "CP_D5_multiview_sightlines_dial_cutter_and_cavities_vlm": {
-      "title": "原生视角保护与五机位无遮挡对角视线审计：CAM-wide 严密对齐原场景基线视角，且侧前对角诊断机位绕过提篮上盖侧缘同时清晰通视双合页与锯齿切纸刀走纸缝隙、正面表盘刻度及中空抽屉/下柜腔体内部（0–4 五档锚定）"
-    },
     "CP_D3_mujoco_9body_passive_gravity_settling": {
       "title": "MuJoCo 4.x 多刚体被动重力平衡探针（submission/simulation/scene.xml）：不少于 9 个独立自由度刚体在 ctrl=0 下经 2.5 s 重力静置最大漂移 <= 5.0 mm 且零初始穿模"
     },
@@ -1009,10 +1182,28 @@
       "title": "scale_platter_actuator 独立行程检查（阈值 0.015，铰链用弧度，滑轨用米）"
     },
     "CP_D1_hollow_cavities_and_cross_scale_topology_vlm_part1": {
-      "title": "cabinet, drawer and worktop recesses"
+      "title": "橱柜、抽屉与工作台凹槽"
     },
     "CP_D1_hollow_cavities_and_cross_scale_topology_vlm_part2": {
-      "title": "pastry carrier and countertop tools"
+      "title": "糕点提盒与台面工具"
+    },
+    "CP_D4_articulated_joint_inventory": {
+      "title": "物理场景至少含 5 个铰链或滑动关节"
+    },
+    "CP_D5_view_native_wide_view": {
+      "title": "CAM-wide 机位构图、遮挡与视线"
+    },
+    "CP_D5_view_native_closeup_view": {
+      "title": "CAM-closeup 机位构图、遮挡与视线"
+    },
+    "CP_D5_view_inspect_dial_and_scale": {
+      "title": "CAM_inspect_dial_and_scale 机位构图、遮挡与视线"
+    },
+    "CP_D5_view_inspect_wrapping_and_cutter": {
+      "title": "CAM_inspect_wrapping_and_cutter 机位构图、遮挡与视线"
+    },
+    "CP_D5_view_inspect_drawer_and_cabinet": {
+      "title": "CAM_inspect_drawer_and_cabinet 机位构图、遮挡与视线"
     }
   },
   "generation_results": [
@@ -1082,7 +1273,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 93.48,
+      "total_score": 93.36,
       "dimensions": [
         {
           "id": "D1",
@@ -1115,8 +1306,8 @@
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.9583,
-          "score": 13.42,
+          "normalized": 0.95,
+          "score": 13.3,
           "max_score": 14.0
         }
       ],
@@ -1161,21 +1352,38 @@
           "earned_points": 4.5
         },
         {
-          "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm",
+          "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm_part1",
           "dimension": "D1",
           "rubric_id": "R1_cross_scale_station_topology_and_hollow_cavities",
-          "item": "[D1] Cross-scale 3D structural topology: curved R1 corbels & flush brass-bezel inset, genuine 5-wall hollow pull-out drawer with knife/twine, hollow lower cabinet cavity behind 28-35 deg ajar door, cat-side through-handhold, and hollow carrier & paper-dispenser construction (0-4 anchored)",
+          "item": "[D1] cabinet, drawer and worktop recesses",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | cam_CAM-closeup to quad_SW] The primary assemblies, hollow containers, corbels, carrier, and paper dispenser are accurately modeled with genuine 3D topology, showing only minor hardware simplifications. | Observed Defects: cam_CAM_inspect_drawer_and_cabinet: The sliding utility drawer is partially occluded and exhibits minor structural simplification in the interior secondary hardware compared to reference assets.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_drawer_and_cabinet, cam_CAM_inspect_wrapping_and_cutter, cam_CAM_inspect_dial_and_scale] The cabinet cavity, open drawer box, and recessed worktop details are modeled with proper depth, showing only minor visual noise. | Observed Defects: cam_CAM_inspect_drawer_and_cabinet: High render noise partially obscures fine edge bevels of the cabinet bay and drawer walls.",
           "raw_level": 3,
           "observed_defects": [
-            "cam_CAM_inspect_drawer_and_cabinet: The sliding utility drawer is partially occluded and exhibits minor structural simplification in the interior secondary hardware compared to reference assets."
+            "cam_CAM_inspect_drawer_and_cabinet: High render noise partially obscures fine edge bevels of the cabinet bay and drawer walls."
           ],
-          "max_points": 4.5,
-          "earned_points": 3.375
+          "max_points": 2.25,
+          "earned_points": 1.6875
+        },
+        {
+          "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm_part2",
+          "dimension": "D1",
+          "rubric_id": "R1_cross_scale_station_topology_and_hollow_cavities",
+          "item": "[D1] pastry carrier and countertop tools",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_wrapping_and_cutter, cam_CAM_inspect_dial_and_scale] The pastry carrier features visible wall thickness, interior recess space for items, hinges, and countertop tool integration, with slight fidelity simplifications. | Observed Defects: cam_CAM_inspect_wrapping_and_cutter: Carrier internal cavity depth and seating geometry show minor simplification compared to reference R4.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_CAM_inspect_wrapping_and_cutter: Carrier internal cavity depth and seating geometry show minor simplification compared to reference R4."
+          ],
+          "max_points": 2.25,
+          "earned_points": 1.6875
         },
         {
           "id": "CP_D2_retired_cloche_and_prep_clutter_removed",
@@ -1199,11 +1407,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_dial_and_scale, cam_CAM_inspect_wrapping_and_cutter] The primary equipment forms, materials, and native pastry models match references R2 through R5 well, with minor detail fidelity reductions. | Observed Defects: cam_CAM_inspect_dial_and_scale: High noise levels obscure the fine dial graduations, screw details, and side knob geometry compared to R2 and R3.; cam_CAM_inspect_wrapping_and_cutter: Hinge screws and fine serration on the cutter bar appear slightly simplified or noisy relative to R4 and R5 reference assets.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_dial_and_scale, cam_CAM_inspect_wrapping_and_cutter, cam_CAM-closeup] All required equipment (scale, carrier, dispenser) and native pastries are accurately positioned and geometrically aligned to references R2-R5, exhibiting only subtle finish deviations under noise. | Observed Defects: cam_CAM_inspect_dial_and_scale: Heavy rendering noise obscures subtle dial markings and pointer clarity.; cam_CAM_inspect_wrapping_and_cutter: Latch and hinge details show minor simplification due to sample grain.",
           "raw_level": 3,
           "observed_defects": [
-            "cam_CAM_inspect_dial_and_scale: High noise levels obscure the fine dial graduations, screw details, and side knob geometry compared to R2 and R3.",
-            "cam_CAM_inspect_wrapping_and_cutter: Hinge screws and fine serration on the cutter bar appear slightly simplified or noisy relative to R4 and R5 reference assets."
+            "cam_CAM_inspect_dial_and_scale: Heavy rendering noise obscures subtle dial markings and pointer clarity.",
+            "cam_CAM_inspect_wrapping_and_cutter: Latch and hinge details show minor simplification due to sample grain."
           ],
           "max_points": 6.0,
           "earned_points": 4.5
@@ -1217,12 +1425,9 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | cam_CAM-closeup, cam_CAM-wide, cam_CAM_inspect_drawer_and_cabinet, cam_CAM_inspect_dial_and_scale] Cabinet finishes, counter cleanup, and background kitchen elements generally adhere to reference specifications with only minor boundary and inset finishing nuances. | Observed Defects: cam_CAM_inspect_drawer_and_cabinet: Minor edge definition and material differentiation along the interior cabinet frame joints relative to R6.; cam_CAM-closeup: Slight grain and edge softening on the worktop inset bezel integration.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM-wide, cam_CAM-closeup, cam_CAM_inspect_drawer_and_cabinet] The sage-green exterior and timber interior partition matches reference R6. The worktop inset, bezel, and removal of specified clutter items are preserved without texture bleed on the breakfast table or surrounding props. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": [
-            "cam_CAM_inspect_drawer_and_cabinet: Minor edge definition and material differentiation along the interior cabinet frame joints relative to R6.",
-            "cam_CAM-closeup: Slight grain and edge softening on the worktop inset bezel integration."
-          ],
+          "observed_defects": [],
           "max_points": 6.0,
           "earned_points": 4.5
         },
@@ -1315,7 +1520,7 @@
           "passed": true,
           "evidence": "Peak normal-inset (2.0mm) BVH triangle-overlap fraction across 16 pair(s) over [1,1] = 0.0100 (worst: continuous_paper_sheet<->dispenser_frame @ frame 1) -> norm=0.83",
           "max_points": 3.7142857142857144,
-          "earned_points": 3.0977
+          "earned_points": 3.0979
         },
         {
           "id": "CP_D3_mujoco_9body_passive_gravity_settling",
@@ -1336,12 +1541,12 @@
           "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
           "item": "[D4] paper_roll_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "paper_roll_actuator:travel=1.570(ok)",
-          "max_points": 1.5999999999999999,
-          "earned_points": 1.6
+          "evidence": "MuJoCo sweep: paper_roll_actuator:travel=1.570(ok) -> norm=1.00",
+          "max_points": 1.44,
+          "earned_points": 1.44
         },
         {
           "id": "CP_D4_sweep_carrier_lid_actuator",
@@ -1349,12 +1554,12 @@
           "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
           "item": "[D4] carrier_lid_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "carrier_lid_actuator:travel=0.878(ok)",
-          "max_points": 1.5999999999999999,
-          "earned_points": 1.6
+          "evidence": "MuJoCo sweep: carrier_lid_actuator:travel=0.878(ok) -> norm=1.00",
+          "max_points": 1.44,
+          "earned_points": 1.44
         },
         {
           "id": "CP_D4_sweep_cabinet_door_actuator",
@@ -1362,12 +1567,12 @@
           "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
           "item": "[D4] cabinet_door_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "cabinet_door_actuator:travel=0.559(ok)",
-          "max_points": 1.5999999999999999,
-          "earned_points": 1.6
+          "evidence": "MuJoCo sweep: cabinet_door_actuator:travel=0.559(ok) -> norm=1.00",
+          "max_points": 1.44,
+          "earned_points": 1.44
         },
         {
           "id": "CP_D4_sweep_utility_drawer_actuator",
@@ -1375,12 +1580,12 @@
           "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
           "item": "[D4] utility_drawer_actuator: reach required travel (0.1 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "utility_drawer_actuator:travel=0.118(ok)",
-          "max_points": 4.8,
-          "earned_points": 4.8
+          "evidence": "MuJoCo sweep: utility_drawer_actuator:travel=0.118(ok) -> norm=1.00",
+          "max_points": 4.32,
+          "earned_points": 4.32
         },
         {
           "id": "CP_D4_sweep_scale_platter_actuator",
@@ -1388,12 +1593,12 @@
           "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
           "item": "[D4] scale_platter_actuator: reach required travel (0.015 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "scale_platter_actuator:travel=0.018(ok)",
-          "max_points": 4.8,
-          "earned_points": 4.8
+          "evidence": "MuJoCo sweep: scale_platter_actuator:travel=0.018(ok) -> norm=1.00",
+          "max_points": 4.32,
+          "earned_points": 4.32
         },
         {
           "id": "CP_D4_loaded_scale_deflection_and_paper_feed_causality_vlm",
@@ -1404,14 +1609,27 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..8] Mechanical causality is generally sound across the counter station with plausible structural bearing and mechanism poses, showing only minor stiffness in the paper drape and slight ambiguity in dial deflection under load. | Observed Defects: Frame 3: In cam_CAM_inspect_dial_and_scale, the scale dial pointer deflection is somewhat ambiguous and appears minimally deflected despite the substantial bread/cake loaf load on the platter.; Frame 5: In cam_CAM_inspect_wrapping_and_cutter, the paper feed path underneath the cutter bar exhibits minor rigid planar stiffness rather than natural gravity drape over the rim.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM-wide, cam_CAM-closeup, cam_CAM_inspect_dial_and_scale, cam_CAM_inspect_wrapping_and_cutter, cam_CAM_inspect_drawer_and_cabinet] Mechanical coupling and causality are consistently preserved across the scale, paper dispenser, and hinged elements with only minor stiffness and noise ambiguity. | Observed Defects: cam_CAM_inspect_dial_and_scale: Pointer deflection and dial details are partially obscured by render grain, making precise mechanical displacement verification slightly ambiguous.; cam_CAM_inspect_wrapping_and_cutter: Paper feed path shows slight stiff planar transition under the cutter bar.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 3: In cam_CAM_inspect_dial_and_scale, the scale dial pointer deflection is somewhat ambiguous and appears minimally deflected despite the substantial bread/cake loaf load on the platter.",
-            "Frame 5: In cam_CAM_inspect_wrapping_and_cutter, the paper feed path underneath the cutter bar exhibits minor rigid planar stiffness rather than natural gravity drape over the rim."
+            "cam_CAM_inspect_dial_and_scale: Pointer deflection and dial details are partially obscured by render grain, making precise mechanical displacement verification slightly ambiguous.",
+            "cam_CAM_inspect_wrapping_and_cutter: Paper feed path shows slight stiff planar transition under the cutter bar."
           ],
           "max_points": 4.8,
           "earned_points": 3.6
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "dimension": "D4",
+          "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
+          "item": "[D4] At least 5 hinge or slide joints",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "6 hinge/slide joints; required 5 -> norm=1.00",
+          "max_points": 1.44,
+          "earned_points": 1.44
         },
         {
           "id": "CP_D5_native_wide_camera_station_and_landmarks_framing",
@@ -1479,27 +1697,274 @@
           "earned_points": 2.3333
         },
         {
-          "id": "CP_D5_multiview_sightlines_dial_cutter_and_cavities_vlm",
+          "id": "CP_D5_view_native_wide_view",
           "dimension": "D5",
           "rubric_id": "R5_native_camera_preservation_and_five_shot_sightlines",
-          "item": "[D5] Preserved native viewpoints (CAM-wide, CAM-closeup) plus unobstructed diagonal sightlines onto the scale dial face, serrated cutter_tear_bar & paper feed slot (looking diagonally past carrier_hinged_lid), and hollow drawer/cabinet cavities (0-4 anchored)",
+          "item": "[D5] Camera composition for CAM-wide",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..9] Camera framing and overall sightlines across wide and inspection cameras are well-maintained with clear sightlines to the primary elements, showing only minor tightness. | Observed Defects: Frame 1..9: cam_CAM_inspect_wrapping_and_cutter exhibits moderate framing tightness, partially obscuring the lower clearance around the paper cutter path.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM-wide] Camera framing and depth order generally match the reference, with minor alignment deviations along the perimeter. | Observed Defects: cam_CAM-wide: Perspective and framing slightly tighter than baseline, causing minor boundary cropping at the top and left edges.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..9: cam_CAM_inspect_wrapping_and_cutter exhibits moderate framing tightness, partially obscuring the lower clearance around the paper cutter path."
+            "cam_CAM-wide: Perspective and framing slightly tighter than baseline, causing minor boundary cropping at the top and left edges."
           ],
-          "max_points": 2.3333333333333335,
-          "earned_points": 1.75
+          "max_points": 0.4666666666666667,
+          "earned_points": 0.35
+        },
+        {
+          "id": "CP_D5_view_native_closeup_view",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_five_shot_sightlines",
+          "item": "[D5] Camera composition for CAM-closeup",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_CAM-closeup] The camera framing captures the primary assets including the worktop, pastry carrier, scale, and tiered stand clearly, with only minor occlusion from foreground furniture. | Observed Defects: cam_CAM-closeup: Slight clutter and occlusion around foreground chairs slightly obstruct direct sightlines to the lower base of the worktop unit.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_CAM-closeup: Slight clutter and occlusion around foreground chairs slightly obstruct direct sightlines to the lower base of the worktop unit."
+          ],
+          "max_points": 0.4666666666666667,
+          "earned_points": 0.35
+        },
+        {
+          "id": "CP_D5_view_inspect_dial_and_scale",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_five_shot_sightlines",
+          "item": "[D5] Camera composition for CAM_inspect_dial_and_scale",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | cam_CAM_inspect_dial_and_scale] The view correctly frames the scale housing, dial pointer, and platter, but crops the top edge of the plated cake, missing the intended headroom margin. | Observed Defects: cam_CAM_inspect_dial_and_scale: Top of plated_main_cake is slightly cropped at the top frame border rather than having clear headroom margin.",
+          "raw_level": 2,
+          "observed_defects": [
+            "cam_CAM_inspect_dial_and_scale: Top of plated_main_cake is slightly cropped at the top frame border rather than having clear headroom margin."
+          ],
+          "max_points": 0.4666666666666667,
+          "earned_points": 0.2333
+        },
+        {
+          "id": "CP_D5_view_inspect_wrapping_and_cutter",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_five_shot_sightlines",
+          "item": "[D5] Camera composition for CAM_inspect_wrapping_and_cutter",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_wrapping_and_cutter] The camera frames both the carrier interior with cakes and hinges and the paper roll cutter assembly diagonally as requested, compressed to level 3 per evaluation guidelines. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 0.4666666666666667,
+          "earned_points": 0.35
+        },
+        {
+          "id": "CP_D5_view_inspect_drawer_and_cabinet",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_five_shot_sightlines",
+          "item": "[D5] Camera composition for CAM_inspect_drawer_and_cabinet",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_drawer_and_cabinet] The camera frames the lower cabinet, pumpkins, and ajar door effectively, though framing on the upper drawer elements shows minor alignment clipping. | Observed Defects: cam_CAM_inspect_drawer_and_cabinet: The upper drawer interior and its contents are partially occluded by the steep angle and corbel crop.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_CAM_inspect_drawer_and_cabinet: The upper drawer interior and its contents are partially occluded by the steep angle and corbel crop."
+          ],
+          "max_points": 0.4666666666666667,
+          "earned_points": 0.35
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 93.48 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 93.36 / 100.",
+      "provenance": {
+        "task_id": "3d_057_edit",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "scene.blend": "88e6ad22fa2aae27a7a51df8a2640ddd0d19ebda185867ed791e24de42df49ae",
+          "scene_manifest.json": "33c9f759eb52b16ddb9ea3a212d8becaffd7c9785024819af022d29b457a1f60",
+          "simulation/meshes/breakfast_table_finish_53.obj": "d51ec2cbeda7910b1892a4bf02a2bcea49e82912feee2b44f1e1559f773faf09",
+          "simulation/meshes/breakfast_table_finish_54.obj": "f869b10c021e58733e95807f7d792294d9b9d6f222c3acc86d68a09ef6c74e2f",
+          "simulation/meshes/carrier_hinged_lid_finish_01.obj": "ea2edc9f65c17d6c68f04fc91df5b8d051e97570e69aea60ebaea06b59fb9d7e",
+          "simulation/meshes/carrier_hinged_lid_finish_02.obj": "c07fb5ddd67d61ea566570abbefae088237a30b1c53773ce5e17dd02038d5465",
+          "simulation/meshes/carrier_hinged_lid_finish_04.obj": "1a681cae40dd754b1221ff0f1af064d0cb14f6fa5b17a1bece0f5033141ccd4d",
+          "simulation/meshes/carrier_hinged_lid_finish_05.obj": "387cb1d31317103a029b6a47db30c0d87c22f4315ce934b457213f485571a51c",
+          "simulation/meshes/carrier_hinged_lid_finish_09.obj": "5ea92758984c6b742fd5b592b5f528bcaaf36abc792bb6d28b9cc33127008c9c",
+          "simulation/meshes/carrier_hinged_lid_finish_10.obj": "16df65a1da073f3d91b0f93d3a2492d223c21ca02c7d6ee92826782f55d2f09b",
+          "simulation/meshes/carrier_hinged_lid_finish_11.obj": "982ccb6dceabb02e7ba38e738ec4a811ee3fbf7a4bed20ad992ccb58933e40b8",
+          "simulation/meshes/cat_on_stool_finish_41.obj": "52a3daa3adb4b85c5e519343cea239a2b4d79c2128e663d3e4fe2289c80ed7f7",
+          "simulation/meshes/cat_on_stool_finish_55.obj": "f7c99e8f9181b2110a1d1926a703d44ad17099eb9c6f3b0c35d6b323119ad6c2",
+          "simulation/meshes/cat_on_stool_finish_56.obj": "eae0fc4a9812fe21065b072cd2a9d9692edde9be3f17f04e9f79d101a9f812e8",
+          "simulation/meshes/cat_on_stool_finish_57.obj": "d28f1b0a6f8eb2f29dddf15b3e2d1b3ceed8008418c4a536cc18b8240cdf92f5",
+          "simulation/meshes/cat_on_stool_finish_58.obj": "d174d80cd673150e246c3c781b33aaff2dd13b91d9df908a6cd7d3c0bc4c6c55",
+          "simulation/meshes/cat_on_stool_finish_59.obj": "5a695f0c090cd018a94500618f4846e2fbbd798ae9014f9208e6f5848fc1cfb6",
+          "simulation/meshes/continuous_paper_sheet_finish_01.obj": "15395772a49b96447b9114670ca2759053adf147947d5b4d81c872fdbc1d0488",
+          "simulation/meshes/continuous_paper_sheet_finish_02.obj": "d427dc3ece55eeec23aa06435a32914e088907e77b6c73475685517d6cd3d981",
+          "simulation/meshes/cutter_tear_bar_finish_03.obj": "afdc10f1428759f746e8ffb0d44710d4839f20452c61454bdb863868220e47d0",
+          "simulation/meshes/cutter_tear_bar_finish_06.obj": "1dc0d9040e0372845bb2efcee2672706913cf95fd1a57d119efb92b114258022",
+          "simulation/meshes/cutter_tear_bar_finish_07.obj": "7be148c464fd34e3b1656d91e01bcf0a564494d88c3b874b61f364b8fbee0546",
+          "simulation/meshes/cutter_tear_bar_finish_13.obj": "327b6c140af89f81ea780ac143ef370e41f87fa5ab8d3641bf3ba1fcfad5979c",
+          "simulation/meshes/dining_chair_nearby_finish_38.obj": "26e6b34ed2c0cd3195f84c1bd29533c92f6b35f9de86ddaabd9b4caad9173a0e",
+          "simulation/meshes/dining_chair_nearby_finish_39.obj": "2ea956494b23532b577bd4baaffeb07cc274f642369de2a72c3d67e7dcc1167c",
+          "simulation/meshes/dining_chair_nearby_finish_40.obj": "263ad0ded0d27b4ad72da713b56238a0b52c57e2ab6d471d91173540e62eecea",
+          "simulation/meshes/dining_chair_nearby_finish_41.obj": "4854124e2ef4080e110676ec86542d696b8294652ca9a78a29d8bbd3cf0f6ea9",
+          "simulation/meshes/dispenser_frame_finish_05.obj": "83643526f7f156e17908f1918296298ba07ebe175465e7abcc2b4f9867a2064f",
+          "simulation/meshes/dispenser_frame_finish_11.obj": "483c7a96f94589db83856f9b8dae74ab29009ec70b18685a071a4220fbc1e173",
+          "simulation/meshes/dispenser_frame_finish_13.obj": "5eeb4e0d83f83abffe7bdc6e2e130e416f51b8d4fe6f98dcd1578e37f1314725",
+          "simulation/meshes/dispenser_frame_finish_14.obj": "cbf43b6c3f46ddb0753854a6c91307ceaf7e2b4589a6da963d18dee75f0a0f08",
+          "simulation/meshes/dispenser_frame_finish_26.obj": "d688da4954b73f0efb0ef0cdfe4b9cd83196bf181a787aeffa64c7591c493b87",
+          "simulation/meshes/dispenser_frame_finish_30.obj": "7bb2d695eed59749b655c624256f54b2ae279390c762d811baef1c14efbf4590",
+          "simulation/meshes/hinged_cabinet_door_finish_04.obj": "73eca4c503963be21f226e140d30f9fb1ff47a11d7ad027b73d457f0f8149298",
+          "simulation/meshes/hinged_cabinet_door_finish_05.obj": "6393cad2d9d84231db678b009295256c404043ac429959bb82f84681400eb96b",
+          "simulation/meshes/hinged_cabinet_door_finish_11.obj": "0f263332ba14b1f5262485ab3783e564ab57a1fcf894c5d400d0da0091a9d19c",
+          "simulation/meshes/hinged_cabinet_door_finish_12.obj": "61b360f68f9542173ac1b3c00412c081db84b1bd5369304a95b9c50cea5a71be",
+          "simulation/meshes/hinged_cabinet_door_finish_13.obj": "02aaab49b546300e692340a93bab4401bbe6fe7805ca6dfe1dcfee3c9ff10a5e",
+          "simulation/meshes/hinged_cabinet_door_finish_14.obj": "7c55214264ac6cf86ff3abbbbf717cfcbc68cb98d611740ead0ddc48d305f2bb",
+          "simulation/meshes/kitchen_floor_finish_42.obj": "a301ddf2b096800f2771a33dd9fffe8c7feb68873f8fe8b9f2ed06b563de86e3",
+          "simulation/meshes/mini_cake_left_finish_19.obj": "67f8d61e448c56db2a6057b710f4f081da6ee69d88b97bc72cff613a9ee0e1f8",
+          "simulation/meshes/mini_cake_left_finish_20.obj": "47be2c0f95fc18880ee35324391d37e16d015c189eb7f3528b90b72bb3e7fc07",
+          "simulation/meshes/mini_cake_left_finish_21.obj": "bbf03e270a9bad88278da2176183815f6ff9ce1199feef9aca95b4e52527269a",
+          "simulation/meshes/mini_cake_left_finish_22.obj": "6d5b2822235c58bf4eabad5349a94963690ba1cee7f2b0d0f139f17f2c851de7",
+          "simulation/meshes/mini_cake_left_finish_23.obj": "9b5e862b0cd65b0ad11cdd5d158afa1e220d16d28f5a0af4332c6a9700634953",
+          "simulation/meshes/mini_cake_right_finish_19.obj": "219ab87ab70d2b111176f667dfdbf38b1b2a63b093719f1bc5a4cdff0e608ad9",
+          "simulation/meshes/mini_cake_right_finish_20.obj": "262e81abbe6078393ff1de6cdbc05f11d79a6d2e7dd98e838873572182751933",
+          "simulation/meshes/mini_cake_right_finish_21.obj": "2c22d00837ce9a325f8821984ae85cca8581639b33e129a9374ba81f1206fc7d",
+          "simulation/meshes/mini_cake_right_finish_22.obj": "0ca70d2b384ac8a6a7fe877c7b7e8ae4e3c58c281d172d1c91ba37a5994ccb1b",
+          "simulation/meshes/mini_cake_right_finish_23.obj": "5aed4c41f5a2d363a7840d2f159c62db81f7c03fb33c01691de5a6a27dc10707",
+          "simulation/meshes/open_pastry_carrier_finish_01.obj": "3b709d88bd233264866e6e55267ac2ad4ca72593f8f3eeb8da318eb033929e5f",
+          "simulation/meshes/open_pastry_carrier_finish_02.obj": "902943509d6b1985b1089838360fdb15ccb86b4203b00b0df2ce21526753294c",
+          "simulation/meshes/open_pastry_carrier_finish_03.obj": "f35e8c3ee1635be7f0379d18be2144fbcb6394e9d89f11c2d6712742ec266551",
+          "simulation/meshes/open_pastry_carrier_finish_04.obj": "9f8b4468c2c36488bfe144c54275d03af31f12e67da15f079121036c7674ba87",
+          "simulation/meshes/open_pastry_carrier_finish_05.obj": "2c3530fed40114a268f9b71d9f91c2a1d1edbc0ead69e3159f6c4fc4d0b9dfb6",
+          "simulation/meshes/open_pastry_carrier_finish_09.obj": "a9ed98f3e4e75436f81f9e54811da29f85a69a2789ab60a452674c94bda1ccb7",
+          "simulation/meshes/open_pastry_carrier_finish_11.obj": "0eb097f07121e9ce0e7c68ae755331210927ec58f945ffd1da18317e259386d0",
+          "simulation/meshes/open_pastry_carrier_finish_21.obj": "9a2a5b68e8960229c10fa328281398106d14ca7553a990dc6af8f3a2ab69cc5e",
+          "simulation/meshes/open_pastry_carrier_finish_22.obj": "2ae5669ca14852995777a7f7ddb187f4a761981671c8e8e96951395a243242ec",
+          "simulation/meshes/open_pastry_carrier_finish_23.obj": "a7aeedf0f010757721a03742cc56bc6630694cf8c68591e7b8b9df6d9993048c",
+          "simulation/meshes/paper_roll_dowel_finish_01.obj": "ef1fd3aa5103d40afdc969b4bfb9b75c72894547e7a8749ac7963bbf4e941320",
+          "simulation/meshes/paper_roll_dowel_finish_02.obj": "319de3b7339a613b8ae24dc3cca87b8d6879abda3aeab2dd7bf7ec360380daa0",
+          "simulation/meshes/paper_roll_dowel_finish_03.obj": "4ccdd9990286bcee5ab453a0b3dd2800baab22967d0f13147fb38019adf2ed10",
+          "simulation/meshes/paper_roll_dowel_finish_04.obj": "b9e1a4303073778b773c76cd76793918a53578c55f5ab1bedbb5546c60e854be",
+          "simulation/meshes/paper_roll_dowel_finish_05.obj": "00430864e245d2d8b4d9c0ffa59fe4f52999331772b2b023618df9b3ed7c759d",
+          "simulation/meshes/paper_roll_dowel_finish_06.obj": "9646a8fb012f1dfd037fe72155c52196f18b6a6e8cc1e86ed8705fec302d3a81",
+          "simulation/meshes/paper_roll_dowel_finish_07.obj": "bea26a8c948b97a9f0ab98a197bd999b630ef4be3453bec11aff587474cfb38f",
+          "simulation/meshes/paper_roll_dowel_finish_08.obj": "385a1aafd0cd56ad8cdf8b181404d66a687202545af572724d8e670b92690a8c",
+          "simulation/meshes/pastry_cabinet_finish_05.obj": "5104f8ba4576cfa2269b72e6d46756064149eea4b585e202497befd0ba017101",
+          "simulation/meshes/pastry_cabinet_finish_06.obj": "f51325febaf773293fa44c7de8ec8315d7a8ad6f4dbf51d28f2c6d448fb6538d",
+          "simulation/meshes/pastry_cabinet_finish_07.obj": "0159e25939514f8aa6143baecda3abc04a09152b06cbc485be960ea85e5f96c4",
+          "simulation/meshes/pastry_cabinet_finish_11.obj": "e87fe17a97382290b832e5fbb7d5abc79d8d428f10262a0f53b6e4221ace2b4a",
+          "simulation/meshes/pastry_cabinet_finish_13.obj": "bcc58302f00edfc870b780e5936cd4cd73ca3c69371078ac4cc7e2f51ce2bf45",
+          "simulation/meshes/pastry_cabinet_finish_28.obj": "580e40f2676a342af24faaa354588c5fcdc85235e649948a828e0c426c615310",
+          "simulation/meshes/pastry_cabinet_finish_29.obj": "0e855810e32063736ac9573388c70d4eebac24ec080eee32525dc26d78d693b8",
+          "simulation/meshes/pastry_cabinet_finish_30.obj": "a0dd3f5e2fb2cadfd132eabc9fe96186c1d9c4a1c78ca17e353f980f29e17fc1",
+          "simulation/meshes/pastry_knife_finish_03.obj": "c7ab20fd723168b38125fecdd445c892c54c2f37e1733a30ed06a1fb42d2c1ae",
+          "simulation/meshes/pastry_knife_finish_04.obj": "8c550bab138a23a00bb8632fcf3a7d23874d18f3eb495e10b418a5991a5daa36",
+          "simulation/meshes/pastry_knife_finish_06.obj": "b3c1fa9a9a212cad3f436d269efbac2e743c64976de5a7c0b973e863e3c260cd",
+          "simulation/meshes/pastry_knife_finish_24.obj": "99f974b44cb1f41dafb636cfdf81ad1d4378fad14f14327167a8d26cf64ee961",
+          "simulation/meshes/plated_main_cake_finish_17.obj": "eb4919815eed0cfe195ab295b1a9f366986541c7965348700f47b29a4ea342c7",
+          "simulation/meshes/plated_main_cake_finish_18.obj": "7cc1675066409f3d2e7eb11e3bc169115cc48385036def810394841a3abf0f2a",
+          "simulation/meshes/preserved_pastry_display_finish_60.obj": "fb84ddce65769dbf880d91b4b4558a250d7e0630dc82ebf53e141388506a1a45",
+          "simulation/meshes/preserved_pastry_display_finish_61.obj": "ac752990b7cd43f0ccd2994be2a908e633010387830fdd64d8a872b8193e8037",
+          "simulation/meshes/preserved_pastry_display_finish_62.obj": "720ba3cd8c5540dc010acf0aabd12f42530fc9da357edc03fa682295139a240e",
+          "simulation/meshes/preserved_pastry_display_finish_63.obj": "1dff801549a95810bf6120353f814729ea66bdcd4c4867f46b747f44bd98a109",
+          "simulation/meshes/preserved_pastry_display_finish_64.obj": "79334761978542ab83539cb43233d674adb4f970fe51036e0419b975db71702f",
+          "simulation/meshes/preserved_pastry_display_finish_65.obj": "8f8cd29f48c0549963e3574320634c4f3ab4d669d006eba0d30a4b41cc9e9142",
+          "simulation/meshes/preserved_pastry_display_finish_66.obj": "efa1faed22f8c08a86dac9a10c490d35d52fe884ca1f243a6b3962d71d6bdcfd",
+          "simulation/meshes/preserved_right_bays_finish_67.obj": "bdfb3bc37ab3898fc11467fc3cf636712170b184e98017d89a42ce7cc88481eb",
+          "simulation/meshes/preserved_right_bays_finish_68.obj": "897189658b4ea5c43b6e59e4cdd9def952fc3176e7d0ab99827b5ca3847cffd3",
+          "simulation/meshes/preserved_right_bays_finish_69.obj": "892cb354dc3fe2b5429ca073a74d0387b2f66a0cc682d3909358f9516fc477ac",
+          "simulation/meshes/preserved_right_bays_finish_70.obj": "5f0225e647870e8913f75e78202e19b3ba705bbaf7fb66b66f553e504a13855a",
+          "simulation/meshes/preserved_right_bays_finish_71.obj": "db6b941ee5aee313f0182ae5af19fa58e89d0a5a75fcd39bf25db638002bf18c",
+          "simulation/meshes/preserved_right_bays_finish_72.obj": "ccab364fdf5ce726106b3d447848f25e4bc3dded22795391e2b22fc329b099e4",
+          "simulation/meshes/preserved_right_bays_finish_73.obj": "e2f280cd61c651718666a6faa7411e2f6b49180ca89e5c45a22c472938d9ae91",
+          "simulation/meshes/preserved_right_bays_finish_74.obj": "1409603d61371f615d2b867d023c9308e38be516865ba9ed6ba2ef64919046af",
+          "simulation/meshes/room_context_finish_33.obj": "c4344a2e34e4cafadc67aa0a840770f0030874c913f70b242dcf54a3baf76534",
+          "simulation/meshes/room_context_finish_38.obj": "6d4f7f1a277dc8dd4c39a3ed1760dd7af663f4d2a6e873324ce5af516b326832",
+          "simulation/meshes/room_context_finish_39.obj": "b1368ffe6c5b0f9c0802e9e215332111231f4b6c9cb1aad29efa04d654f5858a",
+          "simulation/meshes/room_context_finish_40.obj": "2e1f0a84447586a878019ac8f8643853be83ddda0b377a6d8eb65768ce7b5eab",
+          "simulation/meshes/room_context_finish_41.obj": "47060b575293f2920cf433bf41ad0f52f6c942215af388c33125143f7ca5f7e5",
+          "simulation/meshes/room_context_finish_75.obj": "0c0b25b42c8c15a1a58425aa5bb5fe5ea500d5eed47e91e9af6b6f905e37dd0d",
+          "simulation/meshes/room_context_finish_76.obj": "1be7952ec4e1c6ad2dbc09b7da57cf49268892ac9186e56dec21595ae05ba48e",
+          "simulation/meshes/room_context_finish_77.obj": "63343500b7e23276e03834c38f3675f61280ff3e253778e1844b7db6ab0d1898",
+          "simulation/meshes/room_context_finish_78.obj": "55ba66a1f2915a21c304757aab3d67cbb80b02b359b19120662b2db1c60f179e",
+          "simulation/meshes/room_context_finish_79.obj": "8758e76cba6777e524f856b5236ea2456ac780db05c86b843b40c05640ad19a4",
+          "simulation/meshes/room_context_finish_80.obj": "265ae3f35ac3a39193411a8f0fcdfafe8c44f29e2349a5d2f198d1fb4382a5e7",
+          "simulation/meshes/room_context_finish_81.obj": "0ffb515340a0df84be48d575663a812f9e8962c4e0f04160a7486f60f9b83700",
+          "simulation/meshes/room_context_finish_82.obj": "3a9774d6ce25859878f1111b33c5b75b4f9c2270ff4c58d4a8207168bd0ef391",
+          "simulation/meshes/room_context_finish_83.obj": "fc196d72b50ed4677875315310a5192d6dbe8761a539d8e2d21b028249abc3d2",
+          "simulation/meshes/room_context_finish_84.obj": "64bfc315509b1f1cae73b9c9b31c4459fee74a81fc6e46784e2cb755cd137b7b",
+          "simulation/meshes/room_context_finish_85.obj": "4145497d92f042688347489c1398a0d41df1da1e397a1da64a49bc93d944b219",
+          "simulation/meshes/room_context_finish_86.obj": "7a20e5c7859ee61fa04d5f927525911901518479c1757706b02afc6d02d178ee",
+          "simulation/meshes/room_context_finish_87.obj": "409e77f7f38f8e6d03af74218020b72b63b3ce1f94dc70202211a82e174ac6c9",
+          "simulation/meshes/room_context_finish_88.obj": "c28789a359c2cb95d14b25dddba4834ac7b190ad57566531c07930aab1098136",
+          "simulation/meshes/room_context_finish_89.obj": "f448ecce8b48edf6e4d7b2d8cf9ab7dff1ddae5f5584aeee1816163f88764c3a",
+          "simulation/meshes/scale_dial_pointer_finish_04.obj": "3fe47dd4c2fa4515070f9e1f9b47ff43f93fcd8eb2442c0269d36c952d1082d3",
+          "simulation/meshes/scale_dial_pointer_finish_05.obj": "4117cb81a3879d34164ced01f7a90a744087412fcdb57ff3ebcac7d0c074140f",
+          "simulation/meshes/scale_dial_pointer_finish_16.obj": "ca443a4f9ae88d799328319fd827491a3ead48170daa033de906707a31590f17",
+          "simulation/meshes/scale_housing_finish_03.obj": "3b968db565f58df22e85d2d455e77eee6be00800cdd2654a82a3eab9bffb6be3",
+          "simulation/meshes/scale_housing_finish_04.obj": "aaa5e76182fbd19360600c1bc8dc08bc4a412ae282061ece312e60db3ea7d3e3",
+          "simulation/meshes/scale_housing_finish_05.obj": "0835979463eaf1cde8d685824af9584922d06881b80f6de669adb92985562e22",
+          "simulation/meshes/scale_housing_finish_07.obj": "2fe6b0719e0fb5e5952be69627f4ac9bbebee6daffb780b4fff4847375f2b5e9",
+          "simulation/meshes/scale_housing_finish_11.obj": "d40e9ecc044e79cac6c5a8f31f564493b98abc2348cf84d718bec7117b1e7ba4",
+          "simulation/meshes/scale_housing_finish_13.obj": "daa61680f43713c4e7e575d2628ca09c994d84cf695356b8f9b25c9554d45a5f",
+          "simulation/meshes/scale_housing_finish_16.obj": "3b688e736fedae4acd372a839c370c08b3e38213007057865feef3d1961eba66",
+          "simulation/meshes/scale_housing_finish_30.obj": "0dbe3e33226f32967aec9088d8cf3e856fb780a536b00df8914eabbe668267fe",
+          "simulation/meshes/scale_housing_finish_31.obj": "6261d0a9c769734c4e92a8f802250b77789cd9292da57f537587ca22c5f80470",
+          "simulation/meshes/scale_housing_finish_32.obj": "9b955d073f236322400d68601e07951d5cf990170a26deb4f4e47e7f432027c5",
+          "simulation/meshes/scale_platter_finish_03.obj": "6e6cd155c7c799309a35e948f7b1ded5e2796c23f10fd6056ae6d0454355374b",
+          "simulation/meshes/scale_platter_finish_04.obj": "334cdcab576cc25443cb338c5921615d9e52669b023f3b28303aca0780057311",
+          "simulation/meshes/scale_platter_finish_05.obj": "a4695f2eac6f1384a21f5ad9e5890e9d6ed83f36557fd860eb524755eede7a9c",
+          "simulation/meshes/scale_platter_finish_09.obj": "aa82dc1c2e7de60f736e5c637c6634894c84869688d5d95ec7551f45b12c0a3e",
+          "simulation/meshes/sliding_utility_drawer_finish_04.obj": "2c0330f6e1f2a85d9c96215c2fe938429585024f5d0feb68639cd106b5fc6137",
+          "simulation/meshes/sliding_utility_drawer_finish_05.obj": "4ab3b21e92c69c808abee648128e6de31465555fb5528c3af8ba92797f50352a",
+          "simulation/meshes/sliding_utility_drawer_finish_06.obj": "f0d56a1c3ace2751cad4468e15bc2438832f84d8e22f3f93a7e65a3359e3ecfa",
+          "simulation/meshes/sliding_utility_drawer_finish_07.obj": "a6e303d71525e7891023c6a533084204f493c80ed0301fa5720cf17cb77c080b",
+          "simulation/meshes/sliding_utility_drawer_finish_13.obj": "d2bd1575f94c9518ea0d1199171adeb9a5f40ed495c9c46000a74df4ba559b70",
+          "simulation/meshes/sliding_utility_drawer_finish_15.obj": "c4fed19568a1209304f29e28412c6446492ee3c9fddd44e2a2c4e94cd3fe95a0",
+          "simulation/meshes/spare_pastry_boxes_finish_01.obj": "806f16c62e229216bae555646145ac3e775ac8cd6b0e6543e4d3b27c8c5c0b44",
+          "simulation/meshes/spare_pastry_boxes_finish_02.obj": "91e89222989a7130194f982ddb0ccd42a5a3a3a7c69dfb68599fd1cb9f599971",
+          "simulation/meshes/spare_pastry_boxes_finish_08.obj": "43da814af982cfda0e27d49ef1bb21d00742cdf1c7ea507f04665b11409bd233",
+          "simulation/meshes/spare_pastry_boxes_finish_10.obj": "e7d3e67923ac7f01f1eb21cec690c05cc6be2fb2e62e738efc25594d1c78ed01",
+          "simulation/meshes/stand_mixer_finish_43.obj": "7195bc5c64fe14c59c40de0df233ae473c7586da4eec4a6661fd5b9a06519e93",
+          "simulation/meshes/stand_mixer_finish_44.obj": "f9a608088fd71b5f6bdf40e6d3eaca1946a003840af2570c9c5455c9b94e94d8",
+          "simulation/meshes/stand_mixer_finish_45.obj": "00fdc2b609143e4cdf7d6ae3f52a2b17032caff2498b741e5013fb40beef733f",
+          "simulation/meshes/stand_mixer_finish_46.obj": "7d598070c995e501cdb12b22e8d23fe99909e87198b6d815fe7199d9ec2e04e7",
+          "simulation/meshes/stand_mixer_finish_47.obj": "e30126707179dee46237d6bc68474a77e47b92a8fe226208d828afa2c8edeead",
+          "simulation/meshes/stand_mixer_finish_48.obj": "35e6d5cac3e5bc437523973301f908f65fa665a57a754cd965947cbcb9bd406a",
+          "simulation/meshes/stand_mixer_finish_49.obj": "4e8a80a4aa2307187985b5af2ff2bc16bef98b4d8a5197e3d902800c4ad12e64",
+          "simulation/meshes/stand_mixer_finish_50.obj": "a077062884d9d870085fcef5896634b75a3a1f286ca794650040de35c9826530",
+          "simulation/meshes/stand_mixer_finish_51.obj": "cd6bc12d5f006c025327124984a5c456b10470994d51cdbc6a9abd494d90cfe7",
+          "simulation/meshes/television_finish_35.obj": "9f9ceab21849a8324c1cab1ce271283b0ed7844cd294d8f4265ad6c717be39dd",
+          "simulation/meshes/television_finish_36.obj": "b0980b4d6083f88d356f7b29e43e814ae0cd71429e48b002b4925cdc45c6456d",
+          "simulation/meshes/television_finish_37.obj": "2db189794b2f30a9d529faa5e59497d699ff73bdf930e81fc53677e675bd082f",
+          "simulation/meshes/tiered_pastry_stand_finish_52.obj": "3ac49c362e48d9b260f2ece235eb6e5506e6f932da80137bfb1b2fa9ec7b9670",
+          "simulation/meshes/twine_spool_finish_01.obj": "e1f2f4bcb2ee69b529a0c805ba416731495adca8aa1ca12940b37f84f88eceaa",
+          "simulation/meshes/twine_spool_finish_08.obj": "69ffef3173a9c213bc228bd648284228261de58d5b2a5e74d0600d787e98b771",
+          "simulation/meshes/twine_spool_finish_25.obj": "612dd6047e7f66012bd88b6f66149d667ae3d3b223bda4ad26deed4a375ad5c0",
+          "simulation/meshes/upper_mixer_shelf_finish_33.obj": "698a7a1ab1a03bdcfba5b0f1180341554bf88375d4d204a62e5a483db1ea57f8",
+          "simulation/meshes/upper_mixer_shelf_finish_34.obj": "2a8bb882b6d8fb9d40acb201c8ce13da426cd1cddc238455aec42872b1f95f8a",
+          "simulation/meshes/worktop_slab_finish_04.obj": "9e9f69a8d6028ec4ea2dd995054876074e17553a96ca2c736f8cfe50536ff938",
+          "simulation/meshes/worktop_slab_finish_05.obj": "d0f2e0939743ebe8d7005811a1b0718d9f0e6e7544c724de65e62601ca7c9643",
+          "simulation/meshes/worktop_slab_finish_12.obj": "8e1e090fe587cfc162a86049d90072c57cc3d1e9229a8a079470f2dd82e41d26",
+          "simulation/meshes/worktop_slab_finish_26.obj": "3e8d69fadc80bf64e1de71a959ae53fe09bec2c49ff9fbc83dbec5a5cdf3919b",
+          "simulation/meshes/worktop_slab_finish_27.obj": "7f220669da821386d94b2cec9456c51850435ee93b17313e179bbf1d8a1cd401",
+          "simulation/scene.xml": "9c18308165da19915d57b14391ab24d867b126bfcd68e729864ebf95c1386eec"
+        },
+        "spec_sha256": "ec344185db01f9fdc666d5f524a26b1497b54dcdf96c9a3637395cce3d3854d1",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

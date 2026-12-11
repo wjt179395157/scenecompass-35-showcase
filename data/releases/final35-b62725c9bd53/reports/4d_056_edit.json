@@ -1,0 +1,420 @@
+{
+  "g0_passed": true,
+  "total_score": 87.69,
+  "dimensions": [
+    {
+      "id": "D1",
+      "name": "D1 - Spatial Layout & Geometry",
+      "normalized": 0.875,
+      "score": 8.75,
+      "max_score": 10.0
+    },
+    {
+      "id": "D2",
+      "name": "D2 - Instruction & Reference Alignment",
+      "normalized": 1.0,
+      "score": 15.0,
+      "max_score": 15.0
+    },
+    {
+      "id": "D3",
+      "name": "D3 - Physical Plausibility & Contact",
+      "normalized": 1.0,
+      "score": 20.0,
+      "max_score": 20.0
+    },
+    {
+      "id": "D4",
+      "name": "D4 - Causal Interaction",
+      "normalized": 0.8125,
+      "score": 20.31,
+      "max_score": 25.0
+    },
+    {
+      "id": "D5",
+      "name": "D5 - Camera & Shot Framing",
+      "normalized": 0.875,
+      "score": 13.12,
+      "max_score": 15.0
+    },
+    {
+      "id": "D6",
+      "name": "D6 - Motion & Action Naturalness",
+      "normalized": 0.7,
+      "score": 10.5,
+      "max_score": 15.0
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP_D1_entities_decoupled",
+      "dimension": "D1",
+      "rubric_id": "R1_geometry_and_baseline_style",
+      "item": "[D1] All 15 required actor, vessel, liquid, tray, and cloth entities present and decoupled as editable meshes",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Resolved 15/15 required entities; merged_pairs=[] -> norm=1.00",
+      "max_points": 5.0,
+      "earned_points": 5.0
+    },
+    {
+      "id": "CP_D1_baseline_granularity_vlm",
+      "dimension": "D1",
+      "rubric_id": "R1_geometry_and_baseline_style",
+      "item": "[D1] Newly modeled second tumbler glass, wooden serving tray, liquid columns, and folded kitchen cloth match baseline geometric granularity and untextured shading",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 430..532] The added tumbler glasses, rimmed wooden serving tray, liquid geometry, and folded cloth match the baseline solid-shading aesthetic and geometric granularity cleanly. | Observed Defects: None",
+      "raw_level": 3,
+      "observed_defects": [],
+      "max_points": 5.0,
+      "earned_points": 3.75
+    },
+    {
+      "id": "CP_D2_hob_and_carrots_removed_code",
+      "dimension": "D2",
+      "rubric_id": "R2_right_counter_clearing_and_left_preservation",
+      "item": "[D2] Right-foreground Black ceramic hob, three loose carrots, and right-side apple removed from renderable scene objects",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Remaining forbidden visible objects: [] -> norm=1.00",
+      "max_points": 5.0,
+      "earned_points": 5.0
+    },
+    {
+      "id": "CP_D2_counter_layout_vlm",
+      "dimension": "D2",
+      "rubric_id": "R2_right_counter_clearing_and_left_preservation",
+      "item": "[D2] Right-foreground ceramic hob and carrots cleared and replaced by newly modeled wooden serving tray with two side-by-side empty glasses and adjacent folded cloth",
+      "probe_source": "vlm_api",
+      "scoring_mode": "binary",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "[Binary | Frame 1..120] The hob, carrots, and right apple are gone, replaced by a wooden tray with two empty glasses and an adjacent folded cloth, with the left platter and fridge intact.",
+      "max_points": 5.0,
+      "earned_points": 5.0
+    },
+    {
+      "id": "CP_D2_left_kitchen_preservation_ssim",
+      "dimension": "D2",
+      "rubric_id": "R2_right_counter_clearing_and_left_preservation",
+      "item": "[D2] Non-edited left refrigerator, bottle, and fruit platter region preserved in Shot 1 (RGB-SSIM vs. baseline.mp4 over frames 1-120)",
+      "probe_source": "code_image",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "RGB_SSIM=0.9722 (floor=0.74, ceil=0.95 -> norm=1.00)",
+      "max_points": 5.0,
+      "earned_points": 5.0
+    },
+    {
+      "id": "CP_D3_glasses_on_tray_support",
+      "dimension": "D3",
+      "rubric_id": "R3_mechanical_seating_and_contact_precision",
+      "item": "[D3] Both tumbler glasses rest flush on the wooden serving tray across the 840-frame timeline (zero floating)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "mean surface gap(glass_2 <-> serving_tray) over frames [1,840] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+      "max_points": 4.0,
+      "earned_points": 4.0
+    },
+    {
+      "id": "CP_D3_hand_pitcher_pour_grip",
+      "dimension": "D3",
+      "rubric_id": "R3_mechanical_seating_and_contact_precision",
+      "item": "[D3] Character pouring forearm/wrist-hand maintains closed physical contact with blender pitcher during pours (zero telekinetic floating pitcher)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "mean surface gap(chef_pouring_hand <-> blender_pitcher) over frames [312,322] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+      "max_points": 4.0,
+      "earned_points": 4.0
+    },
+    {
+      "id": "CP_D3_cloth_tray_wipe_contact",
+      "dimension": "D3",
+      "rubric_id": "R3_mechanical_seating_and_contact_precision",
+      "item": "[D3] Folded kitchen cloth makes true physical surface contact with serving tray during drip wipe cleanup (zero air wiping)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Sustained contact (<=15mm) for (kitchen_cloth <-> serving_tray) over [616,722]: held=31 frames (longest_streak=31f, min_gap=0.0mm) -> norm=1.00",
+      "max_points": 4.0,
+      "earned_points": 4.0
+    },
+    {
+      "id": "CP_D3_pitcher_and_lid_final_seating",
+      "dimension": "D3",
+      "rubric_id": "R3_mechanical_seating_and_contact_precision",
+      "item": "[D3] Blender lid and pitcher sit flush and seated at finale frames 800-840 without floating",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "mean surface gap(blender_lid <-> blender_pitcher) over frames [800,840] = 0.3 mm (min=0.3mm, max=0.3mm) -> norm=1.00",
+      "max_points": 4.0,
+      "earned_points": 4.0
+    },
+    {
+      "id": "CP_D3_tray_counter_non_penetration",
+      "dimension": "D3",
+      "rubric_id": "R3_mechanical_seating_and_contact_precision",
+      "item": "[D3] Zero volumetric mesh interpenetration between blender pitcher and serving tray (2.5mm normal-inset BVH check)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 4 pair(s) over [240,720] = 0.0000 (worst: kitchen_cloth<->glass_2 @ frame 720) -> norm=1.00",
+      "max_points": 4.0,
+      "earned_points": 4.0
+    },
+    {
+      "id": "CP_D4_vessel_fill_and_depletion_code",
+      "dimension": "D4",
+      "rubric_id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+      "item": "[D4] 3D fluid volume transfer: both glasses start empty, finish evenly filled without overflowing (0.35-0.85 height, |diff|<=0.12), and pitcher liquid height drops >=30%",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Glass1 0.00->0.73, Glass2 0.00->0.73 (|diff|=0.00), Pitcher 0.44->0.26 (drop=39.9%) -> norm=1.00",
+      "max_points": 6.25,
+      "earned_points": 6.25
+    },
+    {
+      "id": "CP_D4_dual_pour_stream_continuity_vlm",
+      "dimension": "D4",
+      "rubric_id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+      "item": "[D4] Sequential pour & stream cutoff: smoothie pours cleanly from spout into Glass 1, stops completely during transit, and pours into Glass 2 as pitcher level drops",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 430..532] The sequential pouring into both glasses occurs with proper stream cutoff between them, though minor volume depletion and spill causality inconsistencies are present. | Observed Defects: Frame 503..532: Pitcher liquid level resets or inconsistently depletes relative to the total volume poured into both glasses, and a spill spontaneously appears on the tray without direct causal stream contact.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 503..532: Pitcher liquid level resets or inconsistently depletes relative to the total volume poured into both glasses, and a spill spontaneously appears on the tray without direct causal stream contact."
+      ],
+      "max_points": 6.25,
+      "earned_points": 4.6875
+    },
+    {
+      "id": "CP_D4_spout_drip_and_cloth_wipe_causality_vlm",
+      "dimension": "D4",
+      "rubric_id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+      "item": "[D4] Object-scene drip & cloth wipe causality: spout drip lands on wooden tray at end of Pour 2 and disappears only when wiped by the kitchen cloth (leaving stain on cloth)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 616..722] The drip appears beside the glass and is wiped away by the cloth, but minor spatial alignment and contact details prevent full execution. | Observed Defects: Frame 661..677: Cloth passes over the spill spot, but the cloth does not clearly retain a distinct transfer stain while the wipe interaction lacks precise contact dynamics.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 661..677: Cloth passes over the spill spot, but the cloth does not clearly retain a distinct transfer stain while the wipe interaction lacks precise contact dynamics."
+      ],
+      "max_points": 6.25,
+      "earned_points": 4.6875
+    },
+    {
+      "id": "CP_D4_finale_recap_and_state_persistence_vlm",
+      "dimension": "D4",
+      "rubric_id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+      "item": "[D4] End-state persistence: pitcher returned to motor base with low residual smoothie and capped evenly with black lid while both filled glasses rest on clean tray through frame 840",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frames 696..840] Most finale requirements are fulfilled, including glass states, tray placement, and blender seating, with only minor lid placement contact offsets observed. | Observed Defects: Frame 792..840: The lid placement onto the blender pitcher shows a slight visual offset during contact before settling.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 792..840: The lid placement onto the blender pitcher shows a slight visual offset during contact before settling."
+      ],
+      "max_points": 6.25,
+      "earned_points": 4.6875
+    },
+    {
+      "id": "CP_D5_shot2_tracking_travel_and_frustum",
+      "dimension": "D5",
+      "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "item": "[D5] Shot 2 active camera and framing of blender_pitcher, glass_1, glass_2, serving_tray with 0.35 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_2_tracking_pour_and_wipe [220,706] CAM 02 | Oblique counter tracking: framing=1.000, path=0.93m, credited travel=0.93/0.35m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.5,
+      "earned_points": 2.5
+    },
+    {
+      "id": "CP_D5_three_shot_180_axis_continuity_vlm",
+      "dimension": "D5",
+      "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "item": "[D5] Three-shot edit (wide -> tracking close-up -> wide) maintains 180-deg spatial axis, smooth match-on-action timing, and unobstructed view of pours and wipe",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..840] The sequence follows the three-shot structure with acceptable continuity and framing across the cuts, despite minor transition timing discrepancies. | Observed Defects: Frame 215..220: Cut transition occurs with slight motion mismatch between shot setups.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 215..220: Cut transition occurs with slight motion mismatch between shot setups."
+      ],
+      "max_points": 3.75,
+      "earned_points": 2.8125
+    },
+    {
+      "id": "CP_D5_shot_1_wide_unlidding_camera",
+      "dimension": "D5",
+      "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "item": "[D5] Shot 1 active camera and framing of blender_motor_base, blender_pitcher, blender_lid",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_1_wide_unlidding [1,219] CAM 01 | Source framing: framing=1.000, path=0.00m, credited travel=0.00/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.5,
+      "earned_points": 2.5
+    },
+    {
+      "id": "CP_D5_shot_3_wide_recap_finale_camera",
+      "dimension": "D5",
+      "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "item": "[D5] Shot 3 active camera and framing of blender_motor_base, blender_pitcher, glass_1, glass_2, serving_tray",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_3_wide_recap_finale [707,840] CAM 01 | Source framing: framing=1.000, path=0.00m, credited travel=0.00/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.5,
+      "earned_points": 2.5
+    },
+    {
+      "id": "CP_D5_shot_1_wide_unlidding_view",
+      "dimension": "D5",
+      "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "item": "[D5] Shot 1 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..219] The camera maintains a stable, unobstructed wide shot framing the unlidding and initial pitcher lift clearly without discontinuity. | Observed Defects: None",
+      "raw_level": 3,
+      "observed_defects": [],
+      "max_points": 1.25,
+      "earned_points": 0.9375
+    },
+    {
+      "id": "CP_D5_shot_2_tracking_pour_and_wipe_view",
+      "dimension": "D5",
+      "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "item": "[D5] Shot 2 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 220..706] Framing covers the pour and wipe legibly with consistent spatial orientation, but dynamic lateral camera tracking is minimal. | Observed Defects: Frame 220..706: The camera maintains a relatively static, slightly drifting high-angle oblique framing rather than executing a noticeable continuous lateral tracking glide following the pitcher spout across both glasses and the wipe.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 220..706: The camera maintains a relatively static, slightly drifting high-angle oblique framing rather than executing a noticeable continuous lateral tracking glide following the pitcher spout across both glasses and the wipe."
+      ],
+      "max_points": 1.25,
+      "earned_points": 0.9375
+    },
+    {
+      "id": "CP_D5_shot_3_wide_recap_finale_view",
+      "dimension": "D5",
+      "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "item": "[D5] Shot 3 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 707..840] The return to the wide shot preserves proper spatial screen direction and frames all final props cleanly without obstruction. | Observed Defects: None",
+      "raw_level": 3,
+      "observed_defects": [],
+      "max_points": 1.25,
+      "earned_points": 0.9375
+    },
+    {
+      "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part1",
+      "dimension": "D6",
+      "rubric_id": "R6_pouring_and_wiping_motion_naturalness",
+      "item": "[D6] Lift and tilt through both pours",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 272..540] Lift, tilt, and both pours are coordinated across the torso and arms, showing minor mechanical stiffness during recovery. | Observed Defects: Frame 350..430: Transition and reset between first and second pour exhibit stiff wrist articulation and linear keyframe motion.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 350..430: Transition and reset between first and second pour exhibit stiff wrist articulation and linear keyframe motion."
+      ],
+      "max_points": 7.5,
+      "earned_points": 5.625
+    },
+    {
+      "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2",
+      "dimension": "D6",
+      "rubric_id": "R6_pouring_and_wiping_motion_naturalness",
+      "item": "[D6] Cloth pickup and wipe articulation",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 608..730] Cloth pickup and the wiping trajectory are completed along the target area, though wrist motion exhibits slight mechanical stiffness during the wipe. | Observed Defects: Frame 649..689: The wiping motion shows rigid, linear wrist articulation without natural dynamic wrist flexion or pressure variation across the wipe stroke.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 649..689: The wiping motion shows rigid, linear wrist articulation without natural dynamic wrist flexion or pressure variation across the wipe stroke."
+      ],
+      "max_points": 4.5,
+      "earned_points": 3.375
+    },
+    {
+      "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3",
+      "dimension": "D6",
+      "rubric_id": "R6_pouring_and_wiping_motion_naturalness",
+      "item": "[D6] Lid pickup and capping motion",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.5,
+      "passed": true,
+      "evidence": "[Level 2/4 (0.50) | Frame 741..812] Lid pickup and capping motion is performed and clearly recognizable, but joints show notable programmatic stiffness and mechanical interpolation during the placement transition. | Observed Defects: Frame 759..794: The right hand approaches and picks up the lid with stiff, robotic linear trajectory, displaying limited natural wrist rotation and biomechanical anticipation when lifting and seating the lid onto the pitcher.",
+      "raw_level": 2,
+      "observed_defects": [
+        "Frame 759..794: The right hand approaches and picks up the lid with stiff, robotic linear trajectory, displaying limited natural wrist rotation and biomechanical anticipation when lifting and seating the lid onto the pitcher."
+      ],
+      "max_points": 3.0,
+      "earned_points": 1.5
+    }
+  ],
+  "aggregation_revision": "independent-v1",
+  "judge_revision": "final35-20261212",
+  "model_name": "Codex - gpt-6.2-sol (max)",
+  "g0_reasons": [],
+  "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 87.69 / 100.",
+  "provenance": {
+    "task_id": "4d_056_edit",
+    "release": "final35-b62725c9bd53",
+    "source_run": "codex_gpt62_sol_max_golden35",
+    "submission_sha256": {
+      "output.mp4": "51fb14d5c43772dc91658fc4702008de4b1430450a3679fccc598a2800c1d998",
+      "scene.blend": "caa99086fbdfa07352b00f8ce4af973ef286abe6f3e815b053f609d23c3e76e3",
+      "scene_manifest.json": "018e9cc1ba4684e3c695ad9ef423e8fb7cb506461233ca9d3f566b3167ff621c"
+    },
+    "spec_sha256": "dbcc47f81fa20f2aba092214c3e64bb30fb53fad679d42986897a6dca0939b07",
+    "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+    "executed_release": "final35-753b2d73fb1f",
+    "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+    "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+  }
+}

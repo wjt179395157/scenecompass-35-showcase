@@ -25,9 +25,9 @@
   },
   "media": [
     {
-      "label_zh": "评分参考视频 · 960×540 · 24 fps · 18 帧",
-      "label_en": "Scoring reference video · 960×540 · 24 fps · 18 frames",
-      "path": "data/releases/final35-b62725c9bd53/references/4d_045_cont_vid/opening.mp4",
+      "label_zh": "公开参考预览（评分版本见素材说明）",
+      "label_en": "Public reference preview (see scoring asset notes)",
+      "path": "media/4d_045_cont_vid/opening.mp4",
       "kind": "video",
       "is_granularity_ref": false
     },
@@ -118,7 +118,14 @@
                 "inputs/granularity_reference.png"
               ],
               "question": "Evaluate on 0-4 whether all 4 players, 4 brooms, 4 house/delivery curling stones (with handles & strike bands), concentric house rings, backboard bumper with out-of-play stones, and far scoreboard wall match the untextured articulated block-figure proxy style of inputs/granularity_reference.png while conserving every scene element from inputs/opening.mp4.",
-              "pass_criteria": "Clean untextured solid-color articulated block-figures with directional visor bands, two-part torsos, and segmented limbs matching granularity_reference.png; dimensional curling stones with distinct red/yellow handles; concentric house rings, far bumper, corner dead stones, and scoreboard wall conserved."
+              "pass_criteria": "Clean untextured solid-color articulated block-figures with directional visor bands, two-part torsos, and segmented limbs matching granularity_reference.png; dimensional curling stones with distinct red/yellow handles; concentric house rings, far bumper, corner dead stones, and scoreboard wall conserved.",
+              "ref_frames": [
+                1,
+                9,
+                16,
+                17,
+                18
+              ]
             },
             "max_points": 6.0
           }
@@ -164,7 +171,22 @@
               "num_frames": 6,
               "ref_video": "inputs/opening.mp4",
               "question": "Compare the opening frames of the continuation against inputs/opening.mp4 (Frames 1-18) on 0-4: does Frame 1 seamlessly continue from source Frame 18 in camera perspective, house-stone positions, P01/P02 bent sweeping postures flanking active_red_stone, P03 crouched behind the house, and P04 standing behind P03 without replaying or jumping?",
-              "pass_criteria": "Exact spatial and kinematic seam match to source Frame 18 with smooth forward glide continuation and zero replay or pose teleportation."
+              "pass_criteria": "Exact spatial and kinematic seam match to source Frame 18 with smooth forward glide continuation and zero replay or pose teleportation.",
+              "ref_frames": [
+                1,
+                9,
+                16,
+                17,
+                18
+              ],
+              "frames": [
+                1,
+                2,
+                3,
+                6,
+                9,
+                12
+              ]
             },
             "max_points": 6.5
           }
@@ -186,7 +208,8 @@
               "event_id": "first_stone_angled_split_impact",
               "use_contact_frame": true,
               "contact_pad_frames": 2,
-              "agg": "min"
+              "agg": "min",
+              "stride": 1
             },
             "norm": {
               "kind": "lower_better",
@@ -207,7 +230,8 @@
               "event_id": "second_stone_takeout_and_p03_hop",
               "use_contact_frame": true,
               "contact_pad_frames": 2,
-              "agg": "min"
+              "agg": "min",
+              "stride": 1
             },
             "norm": {
               "kind": "lower_better",
@@ -228,7 +252,8 @@
               "event_id": "backboard_rebound_and_celebration",
               "use_contact_frame": true,
               "contact_pad_frames": 3,
-              "agg": "min"
+              "agg": "min",
+              "stride": 1
             },
             "norm": {
               "kind": "lower_better",
@@ -349,7 +374,7 @@
               "tau_floor": 0.35,
               "tau_ceil": 0.95
             },
-            "max_points": 8.333333333333334
+            "max_points": 8
           },
           {
             "id": "CP_D4_untouched_wing_stone_stationary_lock_code",
@@ -365,14 +390,14 @@
                 1,
                 384
               ],
-              "stride": 8
+              "stride": 1
             },
             "norm": {
               "kind": "lower_better",
               "eps_tol": 0.01,
               "eps_max": 0.15
             },
-            "max_points": 8.333333333333334
+            "max_points": 3
           },
           {
             "id": "CP_D4_sweeper_slip_and_double_takeout_causality_vlm",
@@ -388,9 +413,35 @@
               "clip_pad_frames": 8,
               "num_frames": 12,
               "question": "Evaluate on 0-4 the full causal chain: (1) P02 slipping onto a sliding knee around Frame 82-120 while snatching p02_broom clear of active_red_stone; (2) active_red_stone splitting off front_yellow_stone into the left ring while driving front_yellow_stone into inner_back_stone; (3) crouched skip P03 lifting p03_broom and hopping/straddling cleanly over the ejected inner_back_stone while P04 steps aside and P01 helps P02 stand up; (4) inner_back_stone rebounding ~0.35m off backboard_bumper before settling under friction while P01/P02 tap brooms and P03 points to the new stone arrangement.",
-              "pass_criteria": "Realistic 2D angular collision vectors, convincing friction deceleration on all three moving stones, clear non-fouling broom snatch on P02's knee slide, crisp timed evasion hop by P03, authentic damped backboard rebound, and natural 4-player post-shot interaction."
+              "pass_criteria": "Realistic 2D angular collision vectors, convincing friction deceleration on all three moving stones, clear non-fouling broom snatch on P02's knee slide, crisp timed evasion hop by P03, authentic damped backboard rebound, and natural 4-player post-shot interaction.",
+              "frames": [
+                76,
+                84,
+                104,
+                118,
+                135,
+                136,
+                137,
+                138,
+                139,
+                154,
+                155,
+                156,
+                157,
+                158,
+                170,
+                205,
+                245,
+                262,
+                263,
+                264,
+                265,
+                266,
+                307,
+                384
+              ]
             },
-            "max_points": 8.333333333333334
+            "max_points": 14
           }
         ]
       },
@@ -400,9 +451,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot2_diagonal_crane_travel_and_framing_code",
-            "title": "Shot 2 house diagonal tracking crane executes genuine 3D travel (>=1.8m) while keeping all three colliding stones and skip P03 framed",
+            "title": "Shot 2 active camera and framing of active_red_stone, front_yellow_stone, inner_back_stone, p03_house_skip with 1.8 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_house_diagonal_crane",
@@ -414,14 +465,18 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.8,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                121,
+                252
+              ]
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
             },
-            "max_points": 6.0
+            "max_points": 2.0
           },
           {
             "id": "CP_D5_three_shot_cuts_and_unobstructed_impacts_vlm",
@@ -431,15 +486,142 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                85,
-                340
+                1,
+                384
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 10,
               "question": "Evaluate on 0-4 the 3-shot multi-camera cinematography across exact cut boundaries (Frames 1-120, 121-252, 253-384): 180-degree Rink-Front hemisphere axis preservation, match-on-action stone velocity continuity across cuts, and completely unobstructed sightlines onto both stone-to-stone collisions and the backboard rebound.",
-              "pass_criteria": "Seamless match-on-action cuts at Frames 121 and 253, consistent left/right rink orientation, damped crane motion, and zero player/broom occlusion blocking the stone collision instants."
+              "pass_criteria": "Seamless match-on-action cuts at Frames 121 and 253, consistent left/right rink orientation, damped crane motion, and zero player/broom occlusion blocking the stone collision instants.",
+              "frames": [
+                1,
+                120,
+                121,
+                252,
+                253,
+                384
+              ]
             },
-            "max_points": 6.0
+            "max_points": 3.0
+          },
+          {
+            "id": "CP_D5_shot_1_downsheet_push_in_camera",
+            "title": "Shot 1 active camera and framing of active_red_stone, p01_left_sweeper, p02_right_sweeper with 2.4 m camera travel",
+            "source": "code_blender",
+            "probe_type": "storyboard_camera",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_1_downsheet_push_in",
+              "must_frame_entities": [
+                "active_red_stone",
+                "p01_left_sweeper",
+                "p02_right_sweeper"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.4,
+              "stride": 4,
+              "expected_frames": [
+                1,
+                120
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D5_shot_3_tactical_elevated_wide_camera",
+            "title": "Shot 3 active camera and framing of active_red_stone, front_yellow_stone, inner_back_stone, right_wing_stone, backboard_bumper, p01_left_sweeper, p02_right_sweeper, p03_house_skip, p04_opposing_vice with 1.3 m camera travel",
+            "source": "code_blender",
+            "probe_type": "storyboard_camera",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_3_tactical_elevated_wide",
+              "must_frame_entities": [
+                "active_red_stone",
+                "front_yellow_stone",
+                "inner_back_stone",
+                "right_wing_stone",
+                "backboard_bumper",
+                "p01_left_sweeper",
+                "p02_right_sweeper",
+                "p03_house_skip",
+                "p04_opposing_vice"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.3,
+              "stride": 4,
+              "expected_frames": [
+                253,
+                384
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D5_shot_1_downsheet_push_in_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                120
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 1): Starts at the exact elevated down-sheet perspective of inputs/opening.mp4 Frame 18 and executes a smooth ~2.4 m forward push-in toward Rink-Rear.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_1_downsheet_push_in"
+            },
+            "max_points": 1.0
+          },
+          {
+            "id": "CP_D5_shot_2_house_diagonal_crane_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                121,
+                252
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 2): Hard cut at Frame 121 (5.0 s) to a medium-close diagonal tracking crane (~1.8 m height, 3D arcing push-in travel >= 1.8 m) on the Rink-Front-Right side looking Rink-Rear-Left across the house rings, keeping all four house/active stones and players unobstructed.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_2_house_diagonal_crane"
+            },
+            "max_points": 1.0
+          },
+          {
+            "id": "CP_D5_shot_3_tactical_elevated_wide_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                253,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 3): Hard cut at Frame 253 (10.5 s) to an elevated wide tactical crane shot (~3.4 m height, 3D crane travel >= 1.3 m) on the Rink-Front side framing the entire house rings, backboard_bumper, scoreboard wall, all stones, and all four players.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_3_tactical_elevated_wide"
+            },
+            "max_points": 1.0
           }
         ]
       },
@@ -472,9 +654,25 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                76,
+                83,
+                91,
+                98,
+                105,
+                113,
+                120,
+                200,
+                208,
+                215,
+                223,
+                231,
+                238,
+                246
+              ]
             },
-            "max_points": 4.333333333333333
+            "max_points": 4
           },
           {
             "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part2",
@@ -501,9 +699,25 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                21,
+                41,
+                60,
+                80,
+                100,
+                120,
+                151,
+                156,
+                160,
+                164,
+                169,
+                174,
+                178
+              ]
             },
-            "max_points": 4.333333333333333
+            "max_points": 3
           },
           {
             "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part3",
@@ -530,15 +744,39 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                128,
+                135,
+                136,
+                137,
+                138,
+                139,
+                148,
+                154,
+                155,
+                156,
+                157,
+                158,
+                166,
+                206,
+                220,
+                262,
+                263,
+                264,
+                265,
+                266,
+                284,
+                308
+              ]
             },
-            "max_points": 4.333333333333333
+            "max_points": 6
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Preserve curling cast, segmented limbs and object colors at the continuation seam.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -579,7 +817,7 @@
       "title": "全链路多主体因果：P02 滑跪急抽刷避犯规 → 三壶斜分双飞连环碰撞 → 队长 P03 分腿跃起躲飞壶 + P01 拉起 P02 → 黄壶撞后挡板回弹与碰刷庆祝（0–4 五档锚定）"
     },
     "CP_D5_shot2_diagonal_crane_travel_and_framing_code": {
-      "title": "分镜 2 大本营斜向摇臂跟拍真实三维移动（>= 1.80 m）且全程将三颗碰撞冰壶与队长 P03 安全框入视锥"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 1.8 米"
     },
     "CP_D5_three_shot_cuts_and_unobstructed_impacts_vlm": {
       "title": "三分镜剪辑调度（@1-120 俯视推进 → @121-252 斜向摇臂特写 → @253-384 战术全景摇升）、180° 轴线与碰撞点零遮挡（0–4 五档锚定）"
@@ -588,13 +826,28 @@
       "title": "冰上运动生物力学与渐进摩擦减速：俯身高频刷冰节奏、冰面滑跪惯性、队长应激跃起闪避及石壶平滑摩擦停稳（0–4 五档锚定）"
     },
     "CP_D6_curling_biomechanics_and_ice_friction_vlm_part1": {
-      "title": "Sweeper slip and recovery"
+      "title": "刷冰员滑倒与恢复平衡"
     },
     "CP_D6_curling_biomechanics_and_ice_friction_vlm_part2": {
-      "title": "Player strokes and weight transfer"
+      "title": "队员刷冰动作与重心转移"
     },
     "CP_D6_curling_biomechanics_and_ice_friction_vlm_part3": {
-      "title": "Stone collision and frictional deceleration"
+      "title": "冰壶碰撞与摩擦减速"
+    },
+    "CP_D5_shot_1_downsheet_push_in_camera": {
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 2.4 米"
+    },
+    "CP_D5_shot_1_downsheet_push_in_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_house_diagonal_crane_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_tactical_elevated_wide_camera": {
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 1.3 米"
+    },
+    "CP_D5_shot_3_tactical_elevated_wide_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -616,7 +869,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 78.26,
+      "total_score": 78.47,
       "dimensions": [
         {
           "id": "D1",
@@ -628,8 +881,8 @@
         {
           "id": "D2",
           "name": "D2 - Instruction & Reference Alignment",
-          "normalized": 0.379,
-          "score": 4.93,
+          "normalized": 0.3788,
+          "score": 4.92,
           "max_score": 13.0
         },
         {
@@ -642,22 +895,22 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.8333,
-          "score": 20.83,
+          "normalized": 0.72,
+          "score": 18.0,
           "max_score": 25.0
         },
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.875,
-          "score": 10.5,
+          "normalized": 0.8576,
+          "score": 10.29,
           "max_score": 12.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.5,
-          "score": 6.5,
+          "normalized": 0.75,
+          "score": 9.75,
           "max_score": 13.0
         }
       ],
@@ -684,10 +937,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..260] The block-figure proxies, curling equipment, and environment faithfully match the target reference style with only minor geometric simplifications. | Observed Defects: Frame 1..260: Minor geometric simplifications in proxy joints and stone strike bands relative to the reference standard.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..260] The block-figure proxies, brooms, stones, house markings, and background scoreboard enclosure closely match the reference geometry and style with only minor modeling simplifications. | Observed Defects: Frame 1..260: Minor simplification in background board geometry and slight interpenetration of proxy meshes during close interaction.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..260: Minor geometric simplifications in proxy joints and stone strike bands relative to the reference standard."
+            "Frame 1..260: Minor simplification in background board geometry and slight interpenetration of proxy meshes during close interaction."
           ],
           "max_points": 6.0,
           "earned_points": 4.5
@@ -703,7 +956,7 @@
           "passed": false,
           "evidence": "EDGE_SSIM=0.2423 (floor=0.24, ceil=0.54 -> norm=0.01)",
           "max_points": 6.5,
-          "earned_points": 0.052
+          "earned_points": 0.0496
         },
         {
           "id": "CP_D2_seam_pose_and_velocity_continuity_vlm",
@@ -714,10 +967,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..48] The camera perspective, background elements, and player poses match the reference video seam cleanly, with only slight continuity variance at the transition point. | Observed Defects: Frame 1..10: Slight mismatch in the exact forward slide speed and subtle position offset of the active stone relative to the baseline seam transition point.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..12] Overall camera perspective, character configuration, and positions match the baseline reference cleanly, with only minor seam alignment discrepancies. | Observed Defects: Frame 1: Slight spatial offset in curling stone placement and sweeper poses compared directly to source Frame 18.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..10: Slight mismatch in the exact forward slide speed and subtle position offset of the active stone relative to the baseline seam transition point."
+            "Frame 1: Slight spatial offset in curling stone placement and sweeper poses compared directly to source Frame 18."
           ],
           "max_points": 6.5,
           "earned_points": 4.875
@@ -797,8 +1050,8 @@
           "score": 1.0,
           "passed": true,
           "evidence": "3D trajectory travel over [1,340]: active_red_stone:path=9.30m/net=8.94m(req>=5.5m), front_yellow_stone:path=1.34m/net=1.18m(req>=1.2m), inner_back_stone:path=4.21m/net=3.54m(req>=2.8m) -> norm=1.00",
-          "max_points": 8.333333333333334,
-          "earned_points": 8.3333
+          "max_points": 8,
+          "earned_points": 8.0
         },
         {
           "id": "CP_D4_untouched_wing_stone_stationary_lock_code",
@@ -810,8 +1063,8 @@
           "score": 1.0,
           "passed": true,
           "evidence": "Max 3D world drift across static landmarks ['right_wing_stone'] over [1,384] = 0.0 mm (worst: right_wing_stone) -> norm=1.00",
-          "max_points": 8.333333333333334,
-          "earned_points": 8.3333
+          "max_points": 3,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D4_sweeper_slip_and_double_takeout_causality_vlm",
@@ -822,28 +1075,28 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 52..358] The core causal sequence is present, but physical momentum transfer and agent interactions display noticeably simplified and mechanical execution. | Observed Defects: Frame 86..139: Sweeper slip and recovery exhibits stiff weight transfer and rigid mechanical limb transitions.; Frame 113..192: Stone collision impulse transfer and friction deceleration appear slightly uniform without convincing angular deflection.; Frame 218..271: Agent evasion and post-event interactions show slight keyframe stiffness during the hop and recovery.",
+          "evidence": "[Level 2/4 (0.50) | Frame 76..384] The core double-takeout sequence executes recognizably, but character reactions and stone dynamics show noticeable mechanical stiffness and simplified physical interactions. | Observed Defects: Frame 104..170: P03 does not perform a crisp hopping/straddling evasion over the ejected stone, exhibiting stiff posture and minimal clearance.; Frame 205..266: Stone collisions and rebounds display simplified linear momentum transfer with unnatural deceleration at the backboard.; Frame 262..384: Post-shot interactions lack natural weight transfer and fluid multi-agent coordination during the standing assistance and broom tap.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 86..139: Sweeper slip and recovery exhibits stiff weight transfer and rigid mechanical limb transitions.",
-            "Frame 113..192: Stone collision impulse transfer and friction deceleration appear slightly uniform without convincing angular deflection.",
-            "Frame 218..271: Agent evasion and post-event interactions show slight keyframe stiffness during the hop and recovery."
+            "Frame 104..170: P03 does not perform a crisp hopping/straddling evasion over the ejected stone, exhibiting stiff posture and minimal clearance.",
+            "Frame 205..266: Stone collisions and rebounds display simplified linear momentum transfer with unnatural deceleration at the backboard.",
+            "Frame 262..384: Post-shot interactions lack natural weight transfer and fluid multi-agent coordination during the standing assistance and broom tap."
           ],
-          "max_points": 8.333333333333334,
-          "earned_points": 4.1667
+          "max_points": 14,
+          "earned_points": 7.0
         },
         {
           "id": "CP_D5_shot2_diagonal_crane_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_three_shot_rink_cinematography",
-          "item": "[D5] Shot 2 house diagonal tracking crane executes genuine 3D travel (>=1.8m) while keeping all three colliding stones and skip P03 framed",
+          "item": "[D5] Shot 2 active camera and framing of active_red_stone, front_yellow_stone, inner_back_stone, p03_house_skip with 1.8 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_house_diagonal_crane [121,252] cam=CAM_02_Diagonal_House_Crane: framing_rate=100.00%, cam_travel=2.60m (req>=1.80m) -> norm=1.00",
-          "max_points": 6.0,
-          "earned_points": 6.0
+          "evidence": "shot_2_house_diagonal_crane [121,252] CAM_02_Diagonal_House_Crane: framing=1.000, path=2.60m, credited travel=2.60/1.8m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+          "max_points": 2.0,
+          "earned_points": 2.0
         },
         {
           "id": "CP_D5_three_shot_cuts_and_unobstructed_impacts_vlm",
@@ -854,39 +1107,164 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frames 77..348] Shot cuts and spatial continuity mostly follow the 180-degree axis, though minor occlusions and framing jumps are present across cut transitions. | Observed Defects: Frame 121..142: Cut boundary exhibits minor framing jump and partial occlusion of the central stone area by players.; Frame 227..255: Player positioning creates slight sightline obstruction toward the stones during the transition.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..384] Shot cuts at frames 121 and 253 generally maintain the spatial axis, but minor continuity jumps and minor player occlusion during stone approach are present. | Observed Defects: Frame 252..253: Match-on-action cut introduces a slight jump in sweeping player perspective and placement relative to the house circle.; Frame 253..384: Partial sightline obstruction of center stone interaction by the foreground sweepers.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 121..142: Cut boundary exhibits minor framing jump and partial occlusion of the central stone area by players.",
-            "Frame 227..255: Player positioning creates slight sightline obstruction toward the stones during the transition."
+            "Frame 252..253: Match-on-action cut introduces a slight jump in sweeping player perspective and placement relative to the house circle.",
+            "Frame 253..384: Partial sightline obstruction of center stone interaction by the foreground sweepers."
           ],
-          "max_points": 6.0,
-          "earned_points": 4.5
+          "max_points": 3.0,
+          "earned_points": 2.25
         },
         {
-          "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm",
-          "dimension": "D6",
-          "rubric_id": "R6_ice_gliding_sweeping_and_evasion_biomechanics",
-          "item": "[D6] Athletic sweeping cadence, knee-slide inertia on ice, explosive skip straddle-hop reflex, and smooth asymptotic stone deceleration without abrupt freezes (0-4 anchored)",
+          "id": "CP_D5_shot_1_downsheet_push_in_camera",
+          "dimension": "D5",
+          "rubric_id": "R5_three_shot_rink_cinematography",
+          "item": "[D5] Shot 1 active camera and framing of active_red_stone, p01_left_sweeper, p02_right_sweeper with 2.4 m camera travel",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "shot_1_downsheet_push_in [1,120] CAM_01_Downsheet_Push_In: framing=1.000, path=2.40m, credited travel=2.40/2.4m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D5_shot_3_tactical_elevated_wide_camera",
+          "dimension": "D5",
+          "rubric_id": "R5_three_shot_rink_cinematography",
+          "item": "[D5] Shot 3 active camera and framing of active_red_stone, front_yellow_stone, inner_back_stone, right_wing_stone, backboard_bumper, p01_left_sweeper, p02_right_sweeper, p03_house_skip, p04_opposing_vice with 1.3 m camera travel",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.896,
+          "passed": true,
+          "evidence": "shot_3_tactical_elevated_wide [253,384] CAM_03_Tactical_Full_House: framing=0.889, path=1.56m, credited travel=1.56/1.3m, viewing direction=1.000, race direction=1.000 -> norm=0.90",
+          "max_points": 2.0,
+          "earned_points": 1.7914
+        },
+        {
+          "id": "CP_D5_shot_1_downsheet_push_in_view",
+          "dimension": "D5",
+          "rubric_id": "R5_three_shot_rink_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..360] Biomechanics and friction curves capture the curling actions at a basic level, but exhibit noticeable keyframe stiffness, linear interpolation, and minor sliding artifacts. | Observed Defects: Frame 1..99: Linear keyframe cycling during sweeping with limited torso weight shift.; Frame 132..197: Mechanical knee-slide and abrupt stand-up lacking natural momentum damping.; Frame 229..295: Stiff limb movement and minor foot skating during player repositioning.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..120] Framing and perspective remain stable and centered down-sheet, but the forward camera translation is noticeably subtle relative to the requested distance. | Observed Defects: Frame 1..120: Forward push-in distance is minimal and nearly static rather than a distinct ~2.4 m dolly movement toward Rink-Rear.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 1..99: Linear keyframe cycling during sweeping with limited torso weight shift.",
-            "Frame 132..197: Mechanical knee-slide and abrupt stand-up lacking natural momentum damping.",
-            "Frame 229..295: Stiff limb movement and minor foot skating during player repositioning."
+            "Frame 1..120: Forward push-in distance is minimal and nearly static rather than a distinct ~2.4 m dolly movement toward Rink-Rear."
           ],
-          "max_points": 13.0,
-          "earned_points": 6.5
+          "max_points": 1.0,
+          "earned_points": 0.75
+        },
+        {
+          "id": "CP_D5_shot_2_house_diagonal_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_three_shot_rink_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..252] The hard cut and tracking crane trajectory maintain reasonable framing and stability, but foreground characters partially obstruct the house rings and active stones in the latter half. | Observed Defects: Frame 177..252: Significant subject occlusion occurs as foreground sweepers cluster directly in front of the house stones, partially blocking the key sightlines across the rings during camera travel.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 177..252: Significant subject occlusion occurs as foreground sweepers cluster directly in front of the house stones, partially blocking the key sightlines across the rings during camera travel."
+          ],
+          "max_points": 1.0,
+          "earned_points": 0.75
+        },
+        {
+          "id": "CP_D5_shot_3_tactical_elevated_wide_view",
+          "dimension": "D5",
+          "rubric_id": "R5_three_shot_rink_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 253..384] Shot cut correctly initiates an elevated wide framing capturing the house, players, and scoreboard. Camera motion is somewhat stiff and limited. | Observed Defects: Frames 253..384: Camera trajectory is relatively static or shows minimal perceptible crane translation across the duration, failing to demonstrate noticeable dynamic travel.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 253..384: Camera trajectory is relatively static or shows minimal perceptible crane translation across the duration, failing to demonstrate noticeable dynamic travel."
+          ],
+          "max_points": 1.0,
+          "earned_points": 0.75
+        },
+        {
+          "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part1",
+          "dimension": "D6",
+          "rubric_id": "R6_ice_gliding_sweeping_and_evasion_biomechanics",
+          "item": "[D6] Sweeper slip and recovery",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 76..246] The sweeper's loss of balance and subsequent leg reload are clearly depicted, though the recovery motion exhibits slightly robotic keyframing. | Observed Defects: Frame 208..246: Weight transfer and balance adjustment during slip recovery show noticeable linear interpolation and mechanical stiffness in the lower body joints.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 208..246: Weight transfer and balance adjustment during slip recovery show noticeable linear interpolation and mechanical stiffness in the lower body joints."
+          ],
+          "max_points": 4,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_ice_gliding_sweeping_and_evasion_biomechanics",
+          "item": "[D6] Player strokes and weight transfer",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..178] Curling sweeping and evasion motions are clearly present with visible changes of support, though keyframe transitions display slight stiffness. | Observed Defects: Frame 1..100: Sweeper arm strokes and body lean exhibit stiff, mechanical looping motion with limited fluid weight shift across feet.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..100: Sweeper arm strokes and body lean exhibit stiff, mechanical looping motion with limited fluid weight shift across feet."
+          ],
+          "max_points": 3,
+          "earned_points": 2.25
+        },
+        {
+          "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_ice_gliding_sweeping_and_evasion_biomechanics",
+          "item": "[D6] Stone collision and frictional deceleration",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 128..308] Collision and deceleration are recognizable with minor deviations in friction curve smoothness. | Observed Defects: Frames 156..220: The stone collision exhibits slightly abrupt linear momentum transfer, followed by rapid unnatural deceleration rather than a realistic smooth friction curve.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 156..220: The stone collision exhibits slightly abrupt linear momentum transfer, followed by rapid unnatural deceleration rather than a realistic smooth friction curve."
+          ],
+          "max_points": 6,
+          "earned_points": 4.5
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 78.26 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 78.47 / 100.",
+      "provenance": {
+        "task_id": "4d_045_cont_vid",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "7178b72a94912741b6dccda83e92b3b1fc7332bb3f3aa97e97ef552033cffa34",
+          "scene.blend": "42e672a14870153d14bfa9876a0b8ea0cffcea9f2a1104faa8f59c1ebaaa3fd0",
+          "scene_manifest.json": "a3b5d79863309ef5860120c2eabfdfc67cb4b3375264c969927c8ae5310a3bfb"
+        },
+        "spec_sha256": "3fac8452a84a0b4abfb317ee9c1b90f1ecc5b91956e5715fabc811f583c9747c",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ],
   "asset_versions": "data/releases/final35-b62725c9bd53/asset-versions.html"

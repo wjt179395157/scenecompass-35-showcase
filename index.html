@@ -556,13 +556,19 @@
     </div>
   </div>
 
-  <script id="verified-scores" type="application/json">{"3d_001_rec_img": 75.48, "3d_002_rec_img": 79.96, "3d_003_rec_img": 91.66, "3d_043_rec_vid": 90.93, "3d_044_rec_vid": 93.28, "4d_028_rec_vid": 75.15, "4d_033_rec_vid": 89.67, "4d_023_rec_vid": 83.52, "4d_045_cont_vid": 78.26, "4d_047_cont_vid": 81.35, "4d_051_cont_vid": 79.32, "3d_057_edit": 93.48, "3d_059_edit": 93.54, "4d_052_edit": 77.25, "4d_056_edit": 80.0, "4d_070_edit": 80.14, "4d_080_edit": 85.67, "4d_064_edit": 85.83, "4d_066_edit": 89.77, "4d_083_edit": 79.47, "4d_085_edit": 81.97, "4d_096_edit": 81.87, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 83.24, "4d_116_gen_txt": 85.0, "4d_122_gen_txt": 86.73, "4d_153_gen_img": 83.49, "4d_147_gen_img": 69.19, "4d_132_gen_img": 81.01, "4d_145_gen_img": 81.72, "4d_159_gen_img": 87.12, "4d_160_gen_img": 81.84, "4d_137_gen_img": 81.76}</script>
+  <script id="verified-scores" type="application/json">{"3d_001_rec_img": 78.19, "3d_002_rec_img": 83.09, "3d_003_rec_img": 91.64, "3d_043_rec_vid": 90.25, "3d_044_rec_vid": 92.78, "4d_028_rec_vid": 69.68, "4d_033_rec_vid": 84.96, "4d_023_rec_vid": 84.78, "4d_045_cont_vid": 78.47, "4d_047_cont_vid": 86.08, "4d_051_cont_vid": 84.35, "3d_057_edit": 93.36, "3d_059_edit": 93.54, "4d_052_edit": 81.88, "4d_056_edit": 87.69, "4d_070_edit": 87.14, "4d_080_edit": 88.64, "4d_064_edit": 85.75, "4d_066_edit": 87.88, "4d_083_edit": 86.22, "4d_085_edit": 84.97, "4d_096_edit": 87.48, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 89.24, "4d_116_gen_txt": 89.5, "4d_122_gen_txt": 89.7, "4d_153_gen_img": 86.0, "4d_157_gen_img": 0.0, "4d_147_gen_img": 77.69, "4d_132_gen_img": 86.91, "4d_145_gen_img": 87.18, "4d_159_gen_img": 87.21, "4d_160_gen_img": 89.23, "4d_137_gen_img": 86.46}</script>
   <script id="run-timings" type="application/json">{"3d_001_rec_img": [7068, 211], "3d_043_rec_vid": [2544, 671], "3d_044_rec_vid": [6984, 379], "4d_028_rec_vid": [14012, 206], "4d_033_rec_vid": [10479, 1129], "4d_047_cont_vid": [5496, 175], "4d_051_cont_vid": [3865, 2325], "3d_057_edit": [3970, 1557], "3d_059_edit": [2237, 1120], "4d_070_edit": [14401, 1491], "4d_064_edit": [6197, 143], "3d_097_gen_txt": [3574, 595], "4d_122_gen_txt": [13575, 1535], "4d_153_gen_img": [8361, 1295], "4d_147_gen_img": [5827, 908]}</script>
-  <script src="data/cases_bundle.js?v=c68f242ea6d0"></script>
+  <script src="data/cases_bundle.js?v=e7c490f0ae92"></script>
   <script>
     (function () {
       let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
       const verifiedScores = JSON.parse(document.getElementById("verified-scores").textContent);
+      // Frozen score provenance
+      const frozen = bundle.frozen_release;
+      const releasePath = `data/releases/${encodeURIComponent(frozen.version)}`;
+      function gateLabel(pass) {
+        return lang === 'zh' ? (pass ? 'G0 通过' : 'G0 未通过') : (pass ? 'G0 passed' : 'G0 failed');
+      }
       const runTimings = JSON.parse(document.getElementById("run-timings").textContent);
       const formatTime = seconds => `${(seconds / 60).toFixed(1)} ${lang === "zh" ? "分钟" : "min"}`;
 
@@ -798,7 +804,7 @@
         document.getElementById("brand-tagline").textContent = t.tagline;
         document.getElementById("hero-eyebrow").textContent = t.eyebrow;
         document.getElementById("hero-title").textContent = t.heroTitle;
-        document.getElementById("hero-desc").innerHTML = t.heroDesc;
+        document.getElementById("hero-desc").innerHTML = `${t.heroDesc} <a href="${releasePath}/scores.json">${lang === 'zh' ? '冻结复评成绩' : 'Frozen re-evaluation scores'} · ${escapeHtml(frozen.version)}</a>`;
         document.getElementById("show-planned-label").textContent = t.showPlanned;
         document.getElementById("back-to-gallery").textContent = t.backBtn;
 
@@ -912,7 +918,7 @@
             ? (c.cell_label_zh || c.cell_label || "3D · 精细几何")
             : (c.cell_label_en || c.cell_label || "3D · Detailed");
           const score = verifiedScores[c.task_id] ?? c.top_score;
-          const scoreBadge = score != null ? `<span class="overlay-score">${t.scoreBadge(score)}</span>` : "";
+          const scoreBadge = score != null ? `<span class="overlay-score">${t.scoreBadge(score)} · ${gateLabel(c.g0_passed)}</span>` : "";
 
           return `<article class="case-card ${isPub ? "" : "planned"}" data-tid="${c.task_id}" data-pub="${isPub}">
             <div class="card-thumb">
@@ -1083,8 +1089,8 @@
           const runs = cdata.generation_results || [];
           if (!runs.length) {
             tabBody = `<div class="empty-state">
-              <h4>${t.genEmptyTitle}</h4>
-              <p style="margin:0;font-size:13.5px;max-width:560px;margin-inline:auto;">${t.genEmptyDesc}</p>
+              <h4>${lang === "zh" ? "暂无公开生成预览" : "Generation preview unavailable"}</h4>
+              <p style="margin:0;font-size:13.5px;max-width:560px;margin-inline:auto;">${lang === "zh" ? "可在测评结果页查看冻结报告。" : "The Evaluation tab contains the frozen report."}</p>
             </div>`;
           } else {
             tabBody = runs.map(r => {
@@ -1101,9 +1107,9 @@
               return `<div class="result-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
                   <h3 style="margin:0;font-size:17px;">${t.genModel}: ${escapeHtml(r.model_name)}</h3>
-                  ${timing ? `<span class="stat-chip">${lang === "zh" ? "作答用时" : "Generation time"} <b>${formatTime(timing[0])}</b></span>
-                    <span class="stat-chip">${lang === "zh" ? "交卷至出分" : "Submission to score"} <b>${formatTime(timing[1])}</b></span>`
-                    : `<span class="stat-chip">${lang === "zh" ? "历史记录耗时" : "Recorded runtime"} <b>${escapeHtml(r.duration || "—")}</b></span>`}
+                  ${timing ? `<span class="stat-chip">${lang === "zh" ? "原始生成用时" : "Historical generation time"} <b>${formatTime(timing[0])}</b></span>
+                    <span class="stat-chip">${lang === "zh" ? "原评测交卷至出分" : "Historical submission-to-score time"} <b>${formatTime(timing[1])}</b></span>`
+                    : `<span class="stat-chip">${lang === "zh" ? "历史记录耗时" : "Historical recorded runtime"} <b>${escapeHtml(r.duration || "—")}</b></span>`}
                 </div>
                 ${sumTxt ? `<p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">${escapeHtml(sumTxt)}</p>` : ""}
                 <div class="media-gallery">${mediaCards}</div>
@@ -1171,12 +1177,16 @@
               </div>`;
 
           const backendCodeDrawers = `
+            <details class="aux-doc"><summary>${lang === 'zh' ? '下载冻结评测源码与配置' : 'Download frozen evaluator source and configuration'}</summary>
+              ${frozen.sources.map(name => `<p><a href="${releasePath}/evaluator/${encodeURIComponent(name)}">${escapeHtml(name)}</a></p>`).join('')}
+              <p><a href="${releasePath}/specs/${encodeURIComponent(cdata.task_id)}.eval_spec.json">${escapeHtml(cdata.task_id)}.eval_spec.json</a></p>
+            </details>
             ${espec ? `<details class="aux-doc">
               <summary>${lang === "zh" ? `查看本题结构化评测配置 JSON (data/eval_specs/${cdata.task_id}.eval_spec.json)` : `View Task Evaluation Spec JSON (data/eval_specs/${cdata.task_id}.eval_spec.json)`}</summary>
               <pre class="code-block-dark">${escapeHtml(JSON.stringify(espec, null, 2))}</pre>
             </details>` : ""}
             ${evalSrc ? `<details class="aux-doc">
-              <summary>${lang === "zh" ? "查看后台通用评测引擎完整源码 (evaluator/eval_engine.py — G0 + Blender 3D/BVH + SSIM + 两阶段 0-4 锚定 VLM + 结构感知四级聚合)" : "View Canonical Evaluation Engine Source Code (evaluator/eval_engine.py)"}</summary>
+              <summary>${lang === "zh" ? "查看冻结评测引擎主模块源码 (eval_engine.py)" : "View Canonical Evaluation Engine Source Code (evaluator/eval_engine.py)"}</summary>
               <pre class="code-block-dark">${escapeHtml(evalSrc)}</pre>
             </details>` : ""}
           `;
@@ -1281,7 +1291,9 @@
                 }
                 const sc = typeof cp.score === "number" ? cp.score : 0;
                 let verdictBadge = "";
-                if (cp.scoring_mode === "anchored_0_4" && cp.raw_level !== undefined) {
+                if (cp.scoring_mode === 'skipped') {
+                  verdictBadge = lang === 'zh' ? '未执行' : 'Skipped';
+                } else if (cp.scoring_mode === "anchored_0_4" && cp.raw_level !== undefined) {
                   const icon = cp.raw_level === 4 ? "✅" : (cp.raw_level === 3 ? "🟢" : (cp.raw_level === 2 ? "⚠️" : "❌"));
                   verdictBadge = `${icon} Level ${cp.raw_level}/4 (${sc.toFixed(2)})`;
                 } else if (cp.scoring_mode === "binary") {
@@ -1297,14 +1309,17 @@
                   <td style="font-size:12.5px;line-height:1.55;">${escapeHtml(cp.evidence || "")}</td>
                 </tr>`;
               }).join("");
-              const takeaway = ev.takeaway || "";
+              const provenance = ev.provenance;
+              const reportPath = `${releasePath}/reports/${encodeURIComponent(activeCaseId)}.json`;
+              const takeaway = (ev.g0_reasons || []).join(' · ');
               return `<div class="result-card">
                 <div class="score-banner">
                   <div>
-                    <div style="font-size:12px;font-weight:700;color:var(--green);">${t.evalTotal} (${escapeHtml(ev.model_name || "Agent")}) · ${(ev.aggregation_revision ? (lang === "zh" ? "独立计分 · " : "Independent scoring · ") : "") + escapeHtml(ev.judge_revision || (lang === "zh" ? "原版评分准则" : "Original rubric"))}</div>
+                    <div style="font-size:12px;font-weight:700;color:var(--green);">${lang === "zh" ? "冻结复评" : "Frozen re-evaluation"} · ${escapeHtml(provenance.release)} · ${escapeHtml(provenance.source_run)}${ev.model_name ? ` · ${escapeHtml(ev.model_name)}` : ""} · ${(ev.aggregation_revision ? (lang === "zh" ? "独立计分 · " : "Independent scoring · ") : "") + escapeHtml(ev.judge_revision || (lang === "zh" ? "原版评分准则" : "Original rubric"))}</div>
                     <div class="score-big">${ev.total_score} <span style="font-size:16px;font-weight:600;">/ 100</span></div>
                   </div>
-                  <div style="flex:1;min-width:240px;font-size:13.5px;color:var(--text);">${escapeHtml(takeaway)}</div>
+                  <div style="flex:1;min-width:240px;font-size:13.5px;color:var(--text);"><strong>${gateLabel(ev.g0_passed)}</strong> ${escapeHtml(takeaway)}
+                    <p><a href="${reportPath}">${lang === 'zh' ? '逐项报告及提交文件哈希' : 'Checkpoint report and submission hashes'}</a> · <a href="${releasePath}/release.json">${lang === 'zh' ? '版本清单' : 'Release manifest'}</a></p></div>
                 </div>
                 ${archHtml}
                 ${dims}

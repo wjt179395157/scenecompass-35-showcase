@@ -790,9 +790,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_establishing_crane_code",
-            "title": "Shot 1 elevated establishing crane executes >=2.0m 3D camera sweep while keeping wide_luggage_gate and attendant P05 framed",
+            "title": "Shot 1 active camera and framing of wide_luggage_gate, P05 with 2.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_establishing_crane",
@@ -801,8 +801,12 @@
                 "P05"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 2.0,
-              "stride": 4
+              "min_camera_travel_m": 2.2,
+              "stride": 4,
+              "expected_frames": [
+                1,
+                120
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -813,9 +817,9 @@
           },
           {
             "id": "CP_D5_shot2_low_gate_mishap_track_code",
-            "title": "Shot 2 low-angle gate-mishap tracking camera executes >=1.8m 3D travel while keeping east_suitcase, spilled travel_thermos, and wide_luggage_gate framed",
+            "title": "Shot 2 active camera and framing of east_suitcase, travel_thermos, wide_luggage_gate with 2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_low_gate_mishap_track",
@@ -825,8 +829,12 @@
                 "wide_luggage_gate"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 1.8,
-              "stride": 4
+              "min_camera_travel_m": 2,
+              "stride": 4,
+              "expected_frames": [
+                121,
+                240
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -837,9 +845,9 @@
           },
           {
             "id": "CP_D5_shot3_pillar_threading_lateral_dolly_code",
-            "title": "Shot 3 lateral pillar-threading tracking camera executes >=4.0m genuine 3D dolly travel while keeping counter-flowing cast (P01, P03, P06, P07) and both suitcases framed",
+            "title": "Shot 3 active camera and framing of P01, P03, P06, P07, west_suitcase, east_suitcase with 4.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_pillar_threading_dolly",
@@ -852,8 +860,12 @@
                 "east_suitcase"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 4.0,
-              "stride": 4
+              "min_camera_travel_m": 4.2,
+              "stride": 4,
+              "expected_frames": [
+                241,
+                372
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -864,9 +876,9 @@
           },
           {
             "id": "CP_D5_shot4_threshold_lift_arc_code",
-            "title": "Shot 4 doorway-threshold orbital arc executes >=1.4m 3D camera arc travel while keeping both west_suitcase and east_suitcase framed",
+            "title": "Shot 4 active camera and framing of west_suitcase, east_suitcase with 1.6 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_threshold_lift_arc",
@@ -875,8 +887,12 @@
                 "east_suitcase"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 1.4,
-              "stride": 4
+              "min_camera_travel_m": 1.6,
+              "stride": 4,
+              "expected_frames": [
+                373,
+                492
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -887,9 +903,9 @@
           },
           {
             "id": "CP_D5_shot5_departure_pullback_crane_code",
-            "title": "Shot 5 diagonal platform-length pull-back crane executes >=1.8m 3D pull-back travel while keeping wide_luggage_gate and attendant P05 framed",
+            "title": "Shot 5 active camera and framing of wide_luggage_gate, P05 with 2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_5_departure_pullback_crane",
@@ -898,8 +914,12 @@
                 "P05"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 1.8,
-              "stride": 4
+              "min_camera_travel_m": 2,
+              "stride": 4,
+              "expected_frames": [
+                493,
+                600
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -923,9 +943,116 @@
               "num_frames": 12,
               "question": "Evaluate on 0-4 the 5-shot camera cinematography across Frames 1-600: (1) Do cuts occur cleanly at Frames 121 (5.0s), 241 (10.0s), 373 (15.5s), and 493 (20.5s) across five distinct camera setups (Shot 1 elevated concourse-to-track crane; Shot 2 ~0.85m low-angle gate-level tracking; Shot 3 brisk >=4.2m lateral tracking along Concourse South gliding smoothly behind two foreground structural pillars for two crisp parallax wipes without clipping pillar geometry; Shot 4 medium-close doorway threshold orbital arc exposing the platform-train gap; Shot 5 diagonal platform-length pull-back crane)? (2) Do all 5 shots strictly obey the 180-degree Station-South hemisphere rule so Station-West remains screen-left and Station-East remains screen-right across every cut with unobstructed sightlines onto the decisive interactions?",
               "pass_criteria": "Exact 5-shot edit boundaries, distinct camera heights and 3D trajectories matching each shot's directorial role, two clean foreground parallax pillar wipes in Shot 3 with zero mesh clipping or prolonged total occlusion, strict 180-degree Station-South axis consistency across all cuts, and match-on-action continuity.",
-              "deduction_focus": "Deduct strictly from 4 within D5 camera scope if: camera cuts are missing or mistimed; Shot 3 misses the two foreground pillar parallax wipes or clips inside pillar/wall meshes; any cut crosses the 180-degree axis flipping East/West screen direction; or decisive interactions (snag/thermos handoff, counter-flow, threshold lifts) are cropped out of frame."
+              "deduction_focus": "Deduct strictly from 4 within D5 camera scope if: camera cuts are missing or mistimed; Shot 3 misses the two foreground pillar parallax wipes or clips inside pillar/wall meshes; any cut crosses the 180-degree axis flipping East/West screen direction; or decisive interactions (snag/thermos handoff, counter-flow, threshold lifts) are cropped out of frame.",
+              "frames": [
+                1,
+                120,
+                121,
+                240,
+                241,
+                372,
+                373,
+                492,
+                493,
+                600
+              ]
             },
-            "max_points": 2.3333333333333335
+            "max_points": 1.1666666666666667
+          },
+          {
+            "id": "CP_D5_shot_1_establishing_crane_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                120
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_establishing_crane): Elevated wide crane camera on the Station-South concourse side (Y ≈ -7.4 m -> -6.4 m, ~3.8 m -> 2.7 m height, >= 2.2 m smooth lateral-forward crane sweep looking Station-North), keeping wide_luggage_gate, attendant P05, Concourse South, colonnaded Platform Two, the overhead departure board, and the recessed north rail track clearly framed in one sweeping vista.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_1_establishing_crane"
+            },
+            "max_points": 0.23333333333333334
+          },
+          {
+            "id": "CP_D5_shot_2_low_gate_mishap_track_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                121,
+                240
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_2_low_gate_mishap_track): Hard cut at Frame 121 (5.00 s) to a low-angle (~0.85 m lens height) lateral-diagonal tracking camera on Concourse South (Y ≈ -4.5 m -> -3.9 m, >= 2.0 m travel moving westward toward center while looking Station-North), keeping east_suitcase, the spilled travel_thermos, wide_luggage_gate, the narrow turnstile curbs, and the stopping background train unobstructed inside the frame.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_2_low_gate_mishap_track"
+            },
+            "max_points": 0.23333333333333334
+          },
+          {
+            "id": "CP_D5_shot_3_pillar_threading_dolly_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                241,
+                372
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_3_pillar_threading_dolly): Hard cut at Frame 241 (10.00 s) to an eye-level (~1.45 m height) high-speed lateral dolly tracking shot along Concourse South at Y ≈ -4.8 m looking Station-North (3D camera travel >= 4.2 m, specifically ~5.2 m lateral sweep from X ≈ -2.8 m to X ≈ +2.4 m) — gliding ~1.2 m Station-South of (behind) the two Y ≈ -3.6 m south-concourse foreground pillars (X ≈ -1.65 m and X ≈ +0.85 m), producing two guaranteed foreground pillar parallax wipes with zero camera-pillar geometry clipping while keeping P01, P03, P06, P07, west_suitcase, and east_suitcase 2.4 – 9.6 m in front of the lens inside the camera frustum!",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_3_pillar_threading_dolly"
+            },
+            "max_points": 0.23333333333333334
+          },
+          {
+            "id": "CP_D5_shot_4_threshold_lift_arc_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                373,
+                492
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_4_threshold_lift_arc): Hard cut at Frame 373 (15.50 s) to a medium-close orbital arc camera on Platform Two (Y ≈ +1.8 m .. +2.2 m, ~1.35 m height, >= 1.6 m 3D orbital arc travel on the Station-South side looking Station-North into the open central doorway), keeping both west_suitcase and east_suitcase framed while clearly exposing the ~0.12 m horizontal platform-to-train threshold gap, ~0.10 m cabin sill step-up, train_door_left, train_door_right, and the cabin interior floor.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_4_threshold_lift_arc"
+            },
+            "max_points": 0.23333333333333334
+          },
+          {
+            "id": "CP_D5_shot_5_departure_pullback_crane_view",
+            "title": "Shot 5 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                493,
+                600
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_5_departure_pullback_crane): Hard cut at Frame 493 (20.50 s) to a diagonal pull-back and rising crane shot on the Station-South-East concourse side (Y ≈ -3.6 m -> -5.2 m, Z ≈ 2.1 m -> 3.1 m, >= 2.0 m 3D pull-back travel looking Station-North-West), keeping wide_luggage_gate, attendant P05, Platform Two, and transit_train framed together through frame 600.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_5_departure_pullback_crane"
+            },
+            "max_points": 0.23333333333333334
           }
         ]
       },
@@ -991,9 +1118,32 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                21,
+                41,
+                60,
+                80,
+                100,
+                120,
+                373,
+                393,
+                413,
+                432,
+                452,
+                472,
+                492,
+                493,
+                511,
+                529,
+                546,
+                564,
+                582,
+                600
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 2.0
           },
           {
             "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part2",
@@ -1020,9 +1170,25 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                121,
+                141,
+                161,
+                180,
+                200,
+                220,
+                240,
+                241,
+                263,
+                285,
+                306,
+                328,
+                350,
+                372
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 4.0
           },
           {
             "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part3",
@@ -1049,15 +1215,31 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                121,
+                141,
+                161,
+                180,
+                200,
+                220,
+                240,
+                373,
+                393,
+                413,
+                432,
+                452,
+                472,
+                492
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 4.0
           }
         ]
       }
     ],
     "visual_target": "Coarse Blockout Proxy · Multi-Part Flat Color. Use coarse rectangular limbs, solid mitten ends and box shoes for the metro ensemble.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1116,19 +1298,19 @@
       "title": "窄闸卡轮翻箱掉杯贴地滚 -> 蹲捡递还与推开宽门 -> 列车停稳滑门 -> 九人东西对称分流 -> 双人抬箱跨缝登车 -> 锁门密闭发车完整因果链（0–4 锚定）"
     },
     "CP_D5_shot1_establishing_crane_code": {
-      "title": "分镜 1 高空全景建立摇臂真实三维运镜 >=2.0m 且全程稳定框住宽通道门与站务员 P05"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 2.2 米"
     },
     "CP_D5_shot2_low_gate_mishap_track_code": {
-      "title": "分镜 2 低机位闸口跟拍相机真实三维位移 >=1.8m 且全程稳定框住东侧行李箱、滚落保温杯与宽通道门"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 2 米"
     },
     "CP_D5_shot3_pillar_threading_lateral_dolly_code": {
-      "title": "分镜 3 南站厅前景双立柱后侧高速横移相机真实三维位移 >=4.0m 且全程稳定框住双向交会核心人物与两只行李箱"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 4.2 米"
     },
     "CP_D5_shot4_threshold_lift_arc_code": {
-      "title": "分镜 4 车门门槛中近景环绕弧线相机真实三维位移 >=1.4m 且全程稳定框住两只跨缝登车行李箱"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 1.6 米"
     },
     "CP_D5_shot5_departure_pullback_crane_code": {
-      "title": "分镜 5 站台纵深对角拉远升镜摇臂真实三维位移 >=1.8m 且全程稳定框住宽通道门与发车站务员 P05"
+      "title": "分镜 5 实际机位与主体入镜检查，运镜距离 2 米"
     },
     "CP_D5_five_shot_cinematography_pillar_parallax_and_axis_vlm": {
       "title": "五分镜导演视听语法（高空摇臂 -> 0.85m 低机位跟拍 -> 南站厅前景双立柱后侧视差横移零穿模 -> 门槛环绕弧线 -> 站台对角拉升）与严格 180° 轴线（0–4 锚定）"
@@ -1140,13 +1322,28 @@
       "title": "列车高速平滑制动与牵引加速曲线、站务员小跑与旅客快慢步态速度对比、单膝跪扶/蹲捡/双人抬箱重心转移与滚动减速自然度（0–4 锚定）"
     },
     "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part1": {
-      "title": "Train braking, departure and door easing"
+      "title": "列车制动、起步与车门缓动"
     },
     "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part2": {
-      "title": "Pedestrian speed hierarchy and stumble recovery"
+      "title": "行人速度层次与绊倒后恢复"
     },
     "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part3": {
-      "title": "Crouch pickup and shared suitcase boarding lift"
+      "title": "蹲身拾物与合抬行李登车"
+    },
+    "CP_D5_shot_1_establishing_crane_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_low_gate_mishap_track_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_pillar_threading_dolly_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_threshold_lift_arc_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_5_departure_pullback_crane_view": {
+      "title": "分镜 5 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1168,7 +1365,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 86.73,
+      "total_score": 89.7,
       "dimensions": [
         {
           "id": "D1",
@@ -1201,15 +1398,15 @@
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.9163,
-          "score": 12.83,
+          "normalized": 0.9142,
+          "score": 12.8,
           "max_score": 14.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.375,
-          "score": 4.5,
+          "normalized": 0.625,
+          "score": 7.5,
           "max_score": 12.0
         }
       ],
@@ -1249,10 +1446,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..492] The two-zone metro hall, turnstiles, train interior, and blockout character models generally match the required low-poly geometric style with only minor modeling simplifications. | Observed Defects: Frame 1..492: Minor geometric simplification where the recessed track pit lacks depth under certain camera angles, and small interpenetrations occur around suitcase handle geometry.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..492] The scene constructs the two-zone metro environment, turnstiles, colonnade, hollow train interior, and blockout character models in alignment with the style reference, exhibiting only minor structural and geometric simplifications. | Observed Defects: Frame 165..219: Suitcase handle geometry exhibits minor clipping and simplified attachment during character pickup interaction.; Frame 383..437: Train threshold and interior floor interface shows slightly simplified edge alignment relative to platform gap.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..492: Minor geometric simplification where the recessed track pit lacks depth under certain camera angles, and small interpenetrations occur around suitcase handle geometry."
+            "Frame 165..219: Suitcase handle geometry exhibits minor clipping and simplified attachment during character pickup interaction.",
+            "Frame 383..437: Train threshold and interior floor interface shows slightly simplified edge alignment relative to platform gap."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1266,10 +1464,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..118] The core layout, train direction, and cast staging generally adhere to instructions, with minor spatial positioning discrepancies. | Observed Defects: Frame 1..118: Passenger cast alignment and gate interaction exhibit minor spatial drift relative to the required compass layout.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..118] The initial station compass, train direction, turnstiles, and main cast staging are largely consistent with the prompt requirements, exhibiting only minor staging imperfections. | Observed Defects: Frame 1..118: Minor spatial compression and simplified placement of secondary cast elements around platform benches.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..118: Passenger cast alignment and gate interaction exhibit minor spatial drift relative to the required compass layout."
+            "Frame 1..118: Minor spatial compression and simplified placement of secondary cast elements around platform benches."
           ],
           "max_points": 10.0,
           "earned_points": 7.5
@@ -1452,11 +1650,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 121..600] The primary causal sequence across all shots executes properly according to the narrative timeline, exhibiting minor mechanical stiffness in object manipulation and transfer dynamics. | Observed Defects: Frame 165..208: Suitcase tipping and thermos interaction show simplified mechanical keyframing with minimal weight transfer dynamics.; Frame 382..469: Suitcase dual-lift across the train threshold lacks natural physical momentum transfer and dynamic grip deformation.",
+          "evidence": "[Level 3/4 (0.75) | Frame 121..600] The full causal sequence across all shots executes properly, including the curb snag, thermos recovery, counterflow clearance, threshold boarding, and train departure, showing only minor mechanical interpolation. | Observed Defects: Frames 130-180: The suitcase snag and thermos rolling exhibit simplified rigid keyframing with minimal dynamic momentum transfer upon tipping.; Frames 400-470: Joint suitcase lift over the threshold gap shows slightly stiff weight transfer and rigid mechanical hand-coupling.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 165..208: Suitcase tipping and thermos interaction show simplified mechanical keyframing with minimal weight transfer dynamics.",
-            "Frame 382..469: Suitcase dual-lift across the train threshold lacks natural physical momentum transfer and dynamic grip deformation."
+            "Frames 130-180: The suitcase snag and thermos rolling exhibit simplified rigid keyframing with minimal dynamic momentum transfer upon tipping.",
+            "Frames 400-470: Joint suitcase lift over the threshold gap shows slightly stiff weight transfer and rigid mechanical hand-coupling."
           ],
           "max_points": 3.7142857142857144,
           "earned_points": 2.7857
@@ -1465,12 +1663,12 @@
           "id": "CP_D5_shot1_establishing_crane_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_pillar_threading_cinematography",
-          "item": "[D5] Shot 1 elevated establishing crane executes >=2.0m 3D camera sweep while keeping wide_luggage_gate and attendant P05 framed",
+          "item": "[D5] Shot 1 active camera and framing of wide_luggage_gate, P05 with 2.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_establishing_crane [1,120] cam=shot_1_establishing_crane: framing_rate=100.00%, cam_travel=2.80m (req>=2.00m) -> norm=1.00",
+          "evidence": "shot_1_establishing_crane [1,120] shot_1_establishing_crane: framing=1.000, path=2.82m, credited travel=2.82/2.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1478,12 +1676,12 @@
           "id": "CP_D5_shot2_low_gate_mishap_track_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_pillar_threading_cinematography",
-          "item": "[D5] Shot 2 low-angle gate-mishap tracking camera executes >=1.8m 3D travel while keeping east_suitcase, spilled travel_thermos, and wide_luggage_gate framed",
+          "item": "[D5] Shot 2 active camera and framing of east_suitcase, travel_thermos, wide_luggage_gate with 2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_low_gate_mishap_track [121,240] cam=shot_2_low_gate_mishap_track: framing_rate=98.89%, cam_travel=2.14m (req>=1.80m) -> norm=1.00",
+          "evidence": "shot_2_low_gate_mishap_track [121,240] shot_2_low_gate_mishap_track: framing=0.978, path=2.16m, credited travel=2.16/2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1491,12 +1689,12 @@
           "id": "CP_D5_shot3_pillar_threading_lateral_dolly_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_pillar_threading_cinematography",
-          "item": "[D5] Shot 3 lateral pillar-threading tracking camera executes >=4.0m genuine 3D dolly travel while keeping counter-flowing cast (P01, P03, P06, P07) and both suitcases framed",
+          "item": "[D5] Shot 3 active camera and framing of P01, P03, P06, P07, west_suitcase, east_suitcase with 4.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_pillar_threading_dolly [241,372] cam=shot_3_pillar_threading_dolly: framing_rate=98.48%, cam_travel=5.10m (req>=4.00m) -> norm=1.00",
+          "evidence": "shot_3_pillar_threading_dolly [241,372] shot_3_pillar_threading_dolly: framing=0.985, path=5.20m, credited travel=5.20/4.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1504,25 +1702,25 @@
           "id": "CP_D5_shot4_threshold_lift_arc_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_pillar_threading_cinematography",
-          "item": "[D5] Shot 4 doorway-threshold orbital arc executes >=1.4m 3D camera arc travel while keeping both west_suitcase and east_suitcase framed",
+          "item": "[D5] Shot 4 active camera and framing of west_suitcase, east_suitcase with 1.6 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
-          "score": 0.748,
+          "score": 0.76,
           "passed": true,
-          "evidence": "Shot shot_4_threshold_lift_arc [373,492] cam=shot_4_threshold_lift_arc: framing_rate=81.67%, cam_travel=2.12m (req>=1.40m) -> norm=0.75",
+          "evidence": "shot_4_threshold_lift_arc [373,492] shot_4_threshold_lift_arc: framing=0.823, path=2.16m, credited travel=2.16/1.6m, viewing direction=1.000, race direction=1.000 -> norm=0.76",
           "max_points": 2.3333333333333335,
-          "earned_points": 1.7453
+          "earned_points": 1.7742
         },
         {
           "id": "CP_D5_shot5_departure_pullback_crane_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_pillar_threading_cinematography",
-          "item": "[D5] Shot 5 diagonal platform-length pull-back crane executes >=1.8m 3D pull-back travel while keeping wide_luggage_gate and attendant P05 framed",
+          "item": "[D5] Shot 5 active camera and framing of wide_luggage_gate, P05 with 2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_5_departure_pullback_crane [493,600] cam=shot_5_departure_pullback_crane: framing_rate=100.00%, cam_travel=2.50m (req>=1.80m) -> norm=1.00",
+          "evidence": "shot_5_departure_pullback_crane [493,600] shot_5_departure_pullback_crane: framing=1.000, path=2.51m, credited travel=2.51/2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1535,14 +1733,99 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..600] The camera cleanly executes the five-shot sequence and adheres to the 180-degree axis rule, with only minor transient framing and pillar occlusion imperfections. | Observed Defects: Frame 121..240: Minor crowding and near-occlusion of action at gate line during low-angle framing in Shot 2.; Frame 241..372: Slight brief obstruction of subject visibility during pillar wipe transitions in Shot 3.",
+          "evidence": "[Level 3/4 (0.75) | Frames 1..600] All five camera setups and cut boundaries are present with preserved 180-degree axis orientation, displaying only minor framing occlusion during Shot 2. | Observed Defects: Frame 121..240: Minor crowding and near-field occlusion during low-angle gate tracking interaction.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 121..240: Minor crowding and near-occlusion of action at gate line during low-angle framing in Shot 2.",
-            "Frame 241..372: Slight brief obstruction of subject visibility during pillar wipe transitions in Shot 3."
+            "Frame 121..240: Minor crowding and near-field occlusion during low-angle gate tracking interaction."
           ],
-          "max_points": 2.3333333333333335,
-          "earned_points": 1.75
+          "max_points": 1.1666666666666667,
+          "earned_points": 0.875
+        },
+        {
+          "id": "CP_D5_shot_1_establishing_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..120] The crane camera tracks smoothly forward and downward across the concourse framing the gates, track, and board, but structural pillars create noticeable foreground occlusion in the second half. | Observed Defects: Frame 69..120: Prominent white vertical structural pillar heavily occludes the central action and gate vista as the camera advances forward.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 69..120: Prominent white vertical structural pillar heavily occludes the central action and gate vista as the camera advances forward."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
+        },
+        {
+          "id": "CP_D5_shot_2_low_gate_mishap_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 121..240] The camera executes the required low-angle tracking motion, but sightlines to the main action are repeatedly obstructed by static structural geometry early on and crossing foreground characters toward the end. | Observed Defects: Frame 121..130: Major foreground column occlusion on the right half of the frame temporarily obstructs key elements.; Frame 206..240: Passing foreground characters heavily occlude the central interaction sightlines near the end of the shot.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 121..130: Major foreground column occlusion on the right half of the frame temporarily obstructs key elements.",
+            "Frame 206..240: Passing foreground characters heavily occlude the central interaction sightlines near the end of the shot."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.1167
+        },
+        {
+          "id": "CP_D5_shot_3_pillar_threading_dolly_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 241..372] The lateral tracking dolly shot accurately executes the trajectory past the foreground pillars at eye level with smooth motion and correct perspective wipe. Minor score compression is applied. | Observed Defects: Frame 278..335: Foreground pillar S03 and S04 occupy a substantial central portion of the frame during tracking, creating transient heavy occlusions of the station turnstiles and subjects.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 278..335: Foreground pillar S03 and S04 occupy a substantial central portion of the frame during tracking, creating transient heavy occlusions of the station turnstiles and subjects."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
+        },
+        {
+          "id": "CP_D5_shot_4_threshold_lift_arc_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 373..492] The camera executes the required orbital arc tracking the doorway and threshold, with minor occlusions by moving characters along the path. | Observed Defects: Frame 407..424: Passing characters cause temporary partial obstruction of the threshold gap and suitcase interaction during the arc motion.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 407..424: Passing characters cause temporary partial obstruction of the threshold gap and suitcase interaction during the arc motion."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
+        },
+        {
+          "id": "CP_D5_shot_5_departure_pullback_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+          "item": "[D5] Shot 5 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 493..600] The diagonal pullback and rising crane motion successfully executes over frames 493 to 600, preserving the spatial axis and keeping the gate, attendant, and departing train in frame with only minor foreground pillar crowding. | Observed Defects: Frame 539..569: The foreground pillar partially crowds the left/center of the frame during the rising pullback, causing minor visual clutter around the primary subject framing.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 539..569: The foreground pillar partially crowds the left/center of the frame during the rising pullback, causing minor visual clutter around the primary subject framing."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
         },
         {
           "id": "CP_D6_nine_actor_planted_foot_anti_skating_code",
@@ -1554,33 +1837,83 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [175,535] = 1.765 m/s (1074 stance samples) -> norm=0.00",
-          "max_points": 6.0,
+          "max_points": 2.0,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm",
+          "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
-          "item": "[D6] Motion & action naturalness: smooth train service braking (~7.5->0 m/s) & re-acceleration vs. attendant jog (~2.4 m/s) and commuter walk cycles, natural weight transfer during P03 one-knee stumble, P01 crouch pickup, and dual-person suitcase lifts (0-4 anchored)",
+          "item": "[D6] Train braking, departure and door easing",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..600] The animation successfully establishes the required speed hierarchy, deceleration, and key character actions, but exhibits minor foot sliding and linear interpolation stiffness throughout certain interaction phases. | Observed Defects: Frame 55..110: Characters exhibit minor foot sliding relative to the floor during gait cycles.; Frame 164..219: Weight transfer during the crouch and pickup interaction lacks organic follow-through, appearing somewhat linear in keyframe pacing.; Frame 437..491: Suitcase boarding motion displays slight stiffness in arm and torso coordination.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..600] The train braking, departure, and door motion mostly fulfill the core requirements, showing recognizable deceleration and acceleration with mild linear easing artifacts. | Observed Defects: Frame 40..80: Train deceleration into the platform exhibits somewhat linear interpolation rather than natural braking curves.; Frame 520..560: Door closing transition features slightly abrupt linear easing before departure.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 55..110: Characters exhibit minor foot sliding relative to the floor during gait cycles.",
-            "Frame 164..219: Weight transfer during the crouch and pickup interaction lacks organic follow-through, appearing somewhat linear in keyframe pacing.",
-            "Frame 437..491: Suitcase boarding motion displays slight stiffness in arm and torso coordination."
+            "Frame 40..80: Train deceleration into the platform exhibits somewhat linear interpolation rather than natural braking curves.",
+            "Frame 520..560: Door closing transition features slightly abrupt linear easing before departure."
           ],
-          "max_points": 6.0,
-          "earned_points": 4.5
+          "max_points": 2.0,
+          "earned_points": 1.5
+        },
+        {
+          "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+          "item": "[D6] Pedestrian speed hierarchy and stumble recovery",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 121..372] Speed contrasts between commuters are evident, and the stumbling character successfully recovers balance, though biomechanical transitions exhibit moderate stiffness. | Observed Defects: Frames 161..220: Robotic limb interpolation and minor foot sliding during the stumble, pickup, and recovery motions.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 161..220: Robotic limb interpolation and minor foot sliding during the stumble, pickup, and recovery motions."
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+          "item": "[D6] Crouch pickup and shared suitcase boarding lift",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..492] Crouch pickup and shared suitcase boarding lift are clearly depicted, showing readable coordination despite minor interpolation stiffness and slight foot sliding. | Observed Defects: Frame 161..180: Pickup motion exhibits slight linear torso lowering and rapid knee bending with limited weight shifting before grasping the fallen item.; Frame 373..413: Shared suitcase boarding lift displays slightly stiff arm hold and partial foot sliding across the threshold.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 161..180: Pickup motion exhibits slight linear torso lowering and rapid knee bending with limited weight shifting before grasping the fallen item.",
+            "Frame 373..413: Shared suitcase boarding lift displays slightly stiff arm hold and partial foot sliding across the threshold."
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 86.73 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 89.7 / 100.",
+      "provenance": {
+        "task_id": "4d_122_gen_txt",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "2ef7f387c074202dd8bb8259950dfacd924691d0df15cbe6859218291249a197",
+          "scene.blend": "ecb265c020967c6b589d52385f7069d490d6b4833b523220a1fda40db744af16",
+          "scene_manifest.json": "d02b62e62f8c23f702e6bef1febee15b6270ebdd4843c23d731b337a541c746f"
+        },
+        "spec_sha256": "44488812f19026df38e79b5781685d12a3502138bd016039111d41b747b23c96",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

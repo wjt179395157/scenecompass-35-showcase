@@ -164,11 +164,11 @@
       "checkpoints": [
         {
           "id": "CP_D2_multishot_10frame_macro_edge_ssim",
-          "title": "Frame-aligned multi-shot structural silhouette registration against inputs/reference.mp4 across 10 anchor frames spanning Shots 1-10 (Edge-SSIM)",
+          "title": "Ten matched reference frames: structural contour alignment",
           "source": "code_image",
           "critical": false,
           "params": {
-            "metric": "edge_ssim",
+            "metric": "boundary_f1",
             "ref_video": "inputs/reference.mp4",
             "frames": [
               45,
@@ -184,8 +184,9 @@
             ]
           },
           "norm": {
-            "tau_floor": 0.24,
-            "tau_ceil": 0.56
+            "kind": "higher_better",
+            "tau_floor": 0.35,
+            "tau_ceil": 0.85
           },
           "max_points": 5.0
         },
@@ -1001,9 +1002,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot01_front_setup_framing",
-          "title": "Shot 1 (Frames 1-89) frontal setup close-up frames rider_gloves manipulation at green_pencil_crossbar before lowered-arm stepping",
+          "title": "Shot 1 active camera and framing of rider_gloves",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_01_front_pencil_setup",
@@ -1012,7 +1013,11 @@
             ],
             "ndc_margin": -0.08,
             "min_camera_travel_m": 0.0,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              1,
+              89
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1023,9 +1028,9 @@
         },
         {
           "id": "CP_D5_shot02_macro_glove_putty_framing",
-          "title": "Shot 2 (Frames 90-132) macro insert frames yellow_block_putty_cradle during gloved-hand putty molding",
+          "title": "Shot 2 active camera and framing of yellow_block_putty_cradle",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_02_macro_glove_putty_press",
@@ -1034,7 +1039,11 @@
             ],
             "ndc_margin": -0.12,
             "min_camera_travel_m": 0.0,
-            "stride": 2
+            "stride": 2,
+            "expected_frames": [
+              90,
+              132
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1045,9 +1054,9 @@
         },
         {
           "id": "CP_D5_shot03_side_seating_framing",
-          "title": "Shot 3 (Frames 133-190) side profile frames rider_gloves seating green_pencil_crossbar inside safe frustum",
+          "title": "Shot 3 active camera and framing of rider_gloves, green_pencil_crossbar",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_03_side_crossbar_seating",
@@ -1057,7 +1066,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 2
+            "stride": 2,
+            "expected_frames": [
+              133,
+              190
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1068,9 +1081,9 @@
         },
         {
           "id": "CP_D5_shot04_lateral_tracking_dolly_and_framing",
-          "title": "Shot 4 (Frames 191-683) lateral side-tracking dolly executes >=4.5m smooth camera travel while framing rider_body and bike_frame_and_fork across the 4-pencil traverse",
+          "title": "Shot 4 active camera and framing of rider_body, bike_frame_and_fork with 4.5 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_04_side_tracking_pencil_course",
@@ -1080,7 +1093,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 4.5,
-            "stride": 6
+            "stride": 6,
+            "expected_frames": [
+              191,
+              683
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1091,9 +1108,9 @@
         },
         {
           "id": "CP_D5_shot05_frontal_hippie_jump_framing",
-          "title": "Shot 5 (Frames 684-770) frontal gate view frames green_pencil_crossbar, crossbar_letter_blocks, and vaulting rider_body",
+          "title": "Shot 5 active camera and framing of green_pencil_crossbar, crossbar_letter_blocks, rider_body",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_05_frontal_crossbar_hippie_jump",
@@ -1104,7 +1121,11 @@
             ],
             "ndc_margin": 0.015,
             "min_camera_travel_m": 0.0,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              684,
+              770
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1115,9 +1136,9 @@
         },
         {
           "id": "CP_D5_shot06_stepped_climb_wide_framing",
-          "title": "Shot 6 (Frames 771-881) side-wide frames lower_climb_steps, high_blue_block, playing_card_house, and ascending rider_body",
+          "title": "Shot 6 active camera and framing of lower_climb_steps, high_blue_block, playing_card_house, rider_body",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_06_side_stepped_block_climb",
@@ -1129,7 +1150,11 @@
             ],
             "ndc_margin": 0.015,
             "min_camera_travel_m": 0.0,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              771,
+              881
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1140,9 +1165,9 @@
         },
         {
           "id": "CP_D5_shot07_overhead_card_collapse_framing",
-          "title": "Shot 7 (Frames 882-996) elevated spotlit overhead frames high_blue_block, collapsing playing_card_house, and rider_body",
+          "title": "Shot 7 active camera and framing of high_blue_block, playing_card_house, rider_body",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_07_overhead_card_house_collapse",
@@ -1153,7 +1178,11 @@
             ],
             "ndc_margin": 0.015,
             "min_camera_travel_m": 0.0,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              882,
+              996
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1164,9 +1193,9 @@
         },
         {
           "id": "CP_D5_shot08_high_oblique_balls_framing",
-          "title": "Shot 8 (Frames 997-1093) high-oblique wall-lane view frames red_exercise_ball, blue_exercise_ball, and frontflipping rider_body",
+          "title": "Shot 8 active camera and framing of red_exercise_ball, blue_exercise_ball, rider_body",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_08_high_oblique_red_ball_frontflip",
@@ -1177,7 +1206,11 @@
             ],
             "ndc_margin": 0.015,
             "min_camera_travel_m": 0.0,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              997,
+              1093
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1188,9 +1221,9 @@
         },
         {
           "id": "CP_D5_shot09_topdown_kicker_backflip_framing",
-          "title": "Shot 9 (Frames 1094-1159) nadir top-down view frames red_prism_block and backflipping rider_body across yellow_kicker_ramp",
+          "title": "Shot 9 active camera and framing of red_prism_block, rider_body",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_09_topdown_kicker_backflip",
@@ -1200,7 +1233,11 @@
             ],
             "ndc_margin": 0.015,
             "min_camera_travel_m": 0.0,
-            "stride": 2
+            "stride": 2,
+            "expected_frames": [
+              1094,
+              1159
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1211,9 +1248,9 @@
         },
         {
           "id": "CP_D5_shot10_oblique_replay_and_finish_tracking",
-          "title": "Shot 10 (Frames 1160-1315) low-oblique replay and finish camera translates >=1.4m north-eastward while framing rubik_cube_landmark and finish_high_green_block",
+          "title": "Shot 10 active camera and framing of rubik_cube_landmark, finish_high_green_block with 1.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_10_oblique_replay_and_green_finish",
@@ -1223,7 +1260,11 @@
             ],
             "ndc_margin": 0.015,
             "min_camera_travel_m": 1.4,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              1160,
+              1315
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1240,26 +1281,238 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
-              45,
-              110,
-              165,
-              350,
-              718,
-              845,
+              1,
+              89,
+              90,
+              132,
+              133,
+              190,
+              191,
+              683,
+              684,
+              770,
+              771,
+              881,
               882,
-              955,
-              1025,
-              1115,
-              1195,
-              1300
+              996,
+              997,
+              1093,
+              1094,
+              1159,
+              1160,
+              1315
             ],
-            "clip_pad_frames": 5,
+            "clip_pad_frames": 0,
             "ref_video": "inputs/reference.mp4",
             "question": "Evaluate on 0-4 the 10-shot camera cinematography and framing continuity against inputs/reference.mp4: do the opening close-ups/macro glove insert (Shots 1-3), smooth lateral tracking dolly (Shot 4), centered frontal crossbar view (Shot 5), side stepped-climb wide (Shot 6), spotlit high-oblique overhead (Shot 7), rear-wall high-oblique ball angle (Shot 8), nadir top-down kicker overhead (Shot 9), and low-oblique replay-to-finish tracking shot (Shot 10) match the reference focal framing, viewing elevations, spotlight pool readability, and 180-degree spatial axis without awkward subject clipping?",
             "pass_criteria": "Accurate 10-shot camera angles, lens focal lengths, smooth lateral tracking in Shots 4 and 10, crisp overhead spotlight-pool framing in Shots 7 and 9, unbroken 180-degree stage axis, and clean visibility of active contact points and airborne flips.",
-            "deduction_focus": "Deduct strictly within D5 scope if: camera angles flatten overhead shots into side views or omit the macro glove insert; lateral tracking in Shot 4 or Shot 10 is jerky or static so the rider exits prematurely; camera cuts flip the 180-degree left/right stage axis; or active contact points/wheels are accidentally cropped off-screen during key stunts."
+            "deduction_focus": "Deduct strictly within D5 scope if: camera angles flatten overhead shots into side views or omit the macro glove insert; lateral tracking in Shot 4 or Shot 10 is jerky or static so the rider exits prematurely; camera cuts flip the 180-degree left/right stage axis; or active contact points/wheels are accidentally cropped off-screen during key stunts.",
+            "default_window": [
+              1,
+              1315
+            ]
           },
-          "max_points": 1.2727272727272727
+          "max_points": 0.6363636363636364
+        },
+        {
+          "id": "CP_D5_shot_01_front_pencil_setup_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_01_front_pencil_setup (Frames 1 – 89): Medium frontal close-up of the rider behind green_pencil_crossbar; both rider_gloves hold and release the green pencil shaft (Frames 1–40) before the rider steps rightward toward the yellow 'a' block end (Frames 65–89).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              1,
+              89
+            ],
+            "shot_id": "shot_01_front_pencil_setup",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_02_macro_glove_putty_press_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_02_macro_glove_putty_press (Frames 90 – 132): Hard cut at Frame 90 to a tight macro insert of rider_gloves pressing and molding the compact red putty cradle (yellow_block_putty_cradle, seated atop the yellow 'a' block of crossbar_letter_blocks) firmly against green_pencil_crossbar with closed contact (zero hover gap, zero mesh penetration).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              90,
+              132
+            ],
+            "shot_id": "shot_02_macro_glove_putty_press",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_03_side_crossbar_seating_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_03_side_crossbar_seating (Frames 133 – 190): Hard cut at Frame 133 to a medium side profile facing Stage-Rear (stage_backdrop_wall lower blue band); standing planted on stage_floor, the rider extends both arms rightward to seat green_pencil_crossbar securely into yellow_block_putty_cradle atop the yellow 'a' block (crossbar_letter_blocks). Once seated at Frame 190, both green_pencil_crossbar and yellow_block_putty_cradle remain locked in their mounted world positions for the remainder of the timeline.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              133,
+              190
+            ],
+            "shot_id": "shot_03_side_crossbar_seating",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_04_side_tracking_pencil_course_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_04_side_tracking_pencil_course (Frames 191 – 683): Hard cut at Frame 191 to a sustained lateral dolly shot from Stage-Front (South) tracking Stage-Right (East) -> Stage-Left (West) (>= 4.5 m smooth camera translation) parallel to stage_backdrop_wall.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              191,
+              683
+            ],
+            "shot_id": "shot_04_side_tracking_pencil_course",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_05_frontal_crossbar_hippie_jump_view",
+          "title": "Shot 5 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_05_frontal_crossbar_hippie_jump (Frames 684 – 770): Hard cut at Frame 684 to a frontal medium-wide camera looking Northward at green_pencil_crossbar spanning crossbar_letter_blocks (red 'A' block with giant yellow paperclip on screen-left, yellow 'a' block on screen-right).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              684,
+              770
+            ],
+            "shot_id": "shot_05_frontal_crossbar_hippie_jump",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_06_side_stepped_block_climb_view",
+          "title": "Shot 6 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_06_side_stepped_block_climb (Frames 771 – 881): Hard cut at Frame 771 to a side-wide view from Stage-Front (South). Sweeping past the foreground flat 6 of Clubs card, the rider turns West -> East and hops progressively up lower_climb_steps (Tier 1 red-and-blue block ~Frames 788–820 -> Tier 2 medium green block ~Frames 825–855) onto the tallest Tier 3 high_blue_block (~Frames 860–881), while playing_card_house stands fully upright across the gap to the East.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              771,
+              881
+            ],
+            "shot_id": "shot_06_side_stepped_block_climb",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_07_overhead_card_house_collapse_view",
+          "title": "Shot 7 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Anchor Cut #1 (Frame 881 -> Frame 882, 00:29.396) into shot_07_overhead_card_house_collapse (Frames 882 – 996): Match-on-action cut to an elevated high-oblique spotlit overhead camera: at Frame 882, the rider and both wheels must still be poised on top of high_blue_block (never use the cut to advance the bike across the gap).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              882,
+              996
+            ],
+            "shot_id": "shot_07_overhead_card_house_collapse",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_08_high_oblique_red_ball_frontflip_view",
+          "title": "Shot 8 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_08_high_oblique_red_ball_frontflip (Frames 997 – 1093): Hard cut at Frame 997 to a high-oblique camera along stage_backdrop_wall framing red_exercise_ball and blue_exercise_ball. Charging into red_exercise_ball (Frames 1016–1026), the rider plants the front wheel and upper shoulder/torso against red_exercise_ball and rebounds into an inverted 360° frontflip (Frames 1027–1048, wheels inverted overhead around Frame 1034), landing both tires back on stage_floor (~Frame 1050) and pedaling out while blue_exercise_ball stays completely untouched and stationary.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              997,
+              1093
+            ],
+            "shot_id": "shot_08_high_oblique_red_ball_frontflip",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_09_topdown_kicker_backflip_view",
+          "title": "Shot 9 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_09_topdown_kicker_backflip (Frames 1094 – 1159): Hard cut at Frame 1094 to a spotlit nadir top-down camera directly above yellow_kicker_ramp and red_prism_block. Entering from West (screen-left), the rider compresses up yellow_kicker_ramp (Frames 1104–1113), launches into a full 360° airborne backflip completely clearing red_prism_block without touching its ridge (Frames 1114–1135), and lands on stage_floor to the East (~Frame 1136–1159).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              1094,
+              1159
+            ],
+            "shot_id": "shot_09_topdown_kicker_backflip",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
+        },
+        {
+          "id": "CP_D5_shot_10_oblique_replay_and_green_finish_view",
+          "title": "Shot 10 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "clip_pad_frames": 0,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Anchor Cut #2 (Frame 1159 -> Frame 1160, 00:38.672) into shot_10_oblique_replay_and_green_finish (Frames 1160 – 1315): Hard cut at Frame 1160 to a low-oblique wide camera from Stage-Front (South) looking North-East across yellow_kicker_ramp and red_prism_block toward stage_backdrop_wall, rubik_cube_landmark, finish_low_green_step, and finish_high_green_block. Editorial Multi-Angle Replay + Seamless Finish: Exactly matching inputs/reference.mp4, Frames 1160–1215 present alternate-angle replay coverage of the same yellow_kicker_ramp -> red_prism_block 360° backflip (rider re-approaching yellow_kicker_ramp at Frames 1160–1175, launching off yellow_kicker_ramp at Frames 1176–1183, rotating inverted high above red_prism_block around Frames 1190–1202 with full clearance over both the red prism and the background diagonal yellow pencil, and landing on stage_floor around Frame 1212). From that landing (Frames 1213–1315), the camera tracks/pans smoothly North-Eastward closer toward finish_high_green_block and rubik_cube_landmark (>= 1.4 m travel) as the rider rolls onto finish_low_green_step (Frames 1248–1268), hops up onto finish_high_green_block (Frames 1275–1285), and executes controlled hopping clockwise pivots (Frames 1286–1315) to hold a poised front-wheel-supported trackstand balance atop finish_high_green_block beside rubik_cube_landmark through Frame 1315.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "default_window": [
+              1160,
+              1315
+            ],
+            "shot_id": "shot_10_oblique_replay_and_green_finish",
+            "num_frames": 8
+          },
+          "max_points": 0.06363636363636363
         }
       ]
     },
@@ -1436,6 +1689,6 @@
     }
   ],
   "visual_target": "Detailed Proxy · Object-Level Solid Color. Read the rider, seatless bike and volumetric toy obstacles by geometry and object colors.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

@@ -928,9 +928,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_lateral_slalom_tracking_code",
-          "title": "Shot 1 (Frames 1-156) lateral South-glass tracking camera travels >=6.5 m eastward while keeping p01_blue_playmaker and hockey_puck safely framed",
+          "title": "Shot 1 active camera and framing of p01_blue_playmaker, hockey_puck with 6.5 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_slalom_and_cone_clip",
@@ -942,7 +942,11 @@
               "hockey_puck"
             ],
             "min_camera_travel_m": 6.5,
-            "ndc_margin": 0.02
+            "ndc_margin": 0.02,
+            "expected_frames": [
+              1,
+              156
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -953,9 +957,9 @@
         },
         {
           "id": "CP_D5_shot2_high_slot_mohawk_onetimer_tracking_code",
-          "title": "Shot 2 (Frames 157-276) high-slot three-quarter camera travels >=1.8 m while keeping p01_blue_playmaker, p02_teal_shooter, and hockey_puck cleanly framed",
+          "title": "Shot 2 active camera and framing of p01_blue_playmaker, p02_teal_shooter, hockey_puck with 1.8 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_mohawk_drop_pass_and_onetimer",
@@ -968,7 +972,11 @@
               "hockey_puck"
             ],
             "min_camera_travel_m": 1.8,
-            "ndc_margin": 0.02
+            "ndc_margin": 0.02,
+            "expected_frames": [
+              157,
+              276
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -979,9 +987,9 @@
         },
         {
           "id": "CP_D5_shot3_crease_goal_and_spray_wide_code",
-          "title": "Shot 3 (Frames 277-384) offensive-zone crease camera travels >=1.2 m while framing goal_net_frame, goal_red_beacon, p03_crease_goaltender, hockey_puck, and p01_blue_playmaker",
+          "title": "Shot 3 active camera and framing of goal_net_frame, goal_red_beacon, p03_crease_goaltender, hockey_puck, p01_blue_playmaker with 1.2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_top_shelf_goal_beacon_and_spray_stop",
@@ -996,7 +1004,11 @@
               "p01_blue_playmaker"
             ],
             "min_camera_travel_m": 1.2,
-            "ndc_margin": 0.02
+            "ndc_margin": 0.02,
+            "expected_frames": [
+              277,
+              384
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1007,9 +1019,9 @@
         },
         {
           "id": "CP_D5_shot4_wide_persistent_rink_audit_code",
-          "title": "Shot 4 (Frames 385-480) raised South-East wide return camera travels >=1.2 m while simultaneously framing toppled slalom_cone_03, p01_blue_playmaker, p02_teal_shooter, goal_net_frame, goal_red_beacon, and resting hockey_puck",
+          "title": "Shot 4 active camera and framing of slalom_cone_03, p01_blue_playmaker, p02_teal_shooter, goal_net_frame, goal_red_beacon, hockey_puck with 1.2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_celebration_spin_and_rink_audit",
@@ -1025,7 +1037,11 @@
               "hockey_puck"
             ],
             "min_camera_travel_m": 1.2,
-            "ndc_margin": 0.02
+            "ndc_margin": 0.02,
+            "expected_frames": [
+              385,
+              480
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1048,14 +1064,14 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
-              72,
+              1,
               156,
               157,
               276,
               277,
               384,
               385,
-              456
+              480
             ],
             "reference_images": [
               "inputs/R1_staging_overview.jpg",
@@ -1070,9 +1086,134 @@
               "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
               "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
               "0": "Single continuous camera without cuts or broken unreadable framing."
-            }
+            },
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0
           },
-          "max_points": 7.0
+          "max_points": 3.5
+        },
+        {
+          "id": "CP_D5_shot_1_slalom_and_cone_clip_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "inputs/R1_staging_overview.jpg",
+              "inputs/R2_shot_state_board.jpg"
+            ],
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (CAM 1): Waist-to-chest-high (Z ≈ 1.1–1.5 m) lateral tracking dolly moving eastward (>= 6.5 m 3D camera travel) along the South glass side, framing p01_blue_playmaker, hockey_stick_01, hockey_puck, and the approaching/passing slalom cones with layered north-arena seating parallax behind the glass.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+              "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+              "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+              "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+              "0": "Single continuous camera without cuts or broken unreadable framing."
+            },
+            "default_window": [
+              1,
+              156
+            ],
+            "clip_pad_frames": 0,
+            "shot_id": "shot_1_slalom_and_cone_clip",
+            "num_frames": 8
+          },
+          "max_points": 0.875
+        },
+        {
+          "id": "CP_D5_shot_2_mohawk_drop_pass_and_onetimer_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "inputs/R1_staging_overview.jpg",
+              "inputs/R2_shot_state_board.jpg"
+            ],
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (CAM 2): Low-to-medium three-quarter tracking camera (Z ≈ 1.0–1.4 m, >= 1.8 m 3D camera travel) positioned along the South / South-Southeast glass rail looking North / slightly North-West across the high-slot transfer pocket (keeping the North dasher boards and seating in the background, P01 on screen-center-left, and P02 on screen-right, matching R1 CAM 2 and R2 Panel 02), keeping p01_blue_playmaker, p02_teal_shooter, and hockey_puck cleanly inside the 16:9 safe frame with generous overhead headroom for P02's high stick backswing and clear ice visible between P01's spread skates.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+              "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+              "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+              "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+              "0": "Single continuous camera without cuts or broken unreadable framing."
+            },
+            "default_window": [
+              157,
+              276
+            ],
+            "clip_pad_frames": 0,
+            "shot_id": "shot_2_mohawk_drop_pass_and_onetimer",
+            "num_frames": 8
+          },
+          "max_points": 0.875
+        },
+        {
+          "id": "CP_D5_shot_3_top_shelf_goal_beacon_and_spray_stop_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "inputs/R1_staging_overview.jpg",
+              "inputs/R2_shot_state_board.jpg"
+            ],
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (CAM 3): Wide South-East offensive-zone camera (>= 1.2 m smooth tracking travel) looking north-west/north into the open west-facing mouth of goal_net_frame (never placed behind the goal mesh or clipped inside curved boards), simultaneously covering goal_net_frame, goal_red_beacon, p03_crease_goaltender, incoming hockey_puck, p01_blue_playmaker's crease-top braking path, p02_teal_shooter's follow-through on the left, and p05_corner_referee in the far north-east corner (matching R2 Panel 03).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+              "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+              "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+              "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+              "0": "Single continuous camera without cuts or broken unreadable framing."
+            },
+            "default_window": [
+              277,
+              384
+            ],
+            "clip_pad_frames": 0,
+            "shot_id": "shot_3_top_shelf_goal_beacon_and_spray_stop",
+            "num_frames": 8
+          },
+          "max_points": 0.875
+        },
+        {
+          "id": "CP_D5_shot_4_celebration_spin_and_rink_audit_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "inputs/R1_staging_overview.jpg",
+              "inputs/R2_shot_state_board.jpg"
+            ],
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (CAM 4): Raised South-bench / South-East wide audit camera (Z ≈ 2.0–2.8 m, >= 1.2 m smooth drift/pullback) framing the entire offensive-zone stage in clear depth layers (matching R2 Panel 04): the cone corridor with toppled slalom_cone_03 on screen-left, the open near-side celebration ice with p01_blue_playmaker and p02_teal_shooter in center, and goal_net_frame + resting hockey_puck + glowing goal_red_beacon on screen-right (with P03, P04, and P05 visible in coherent post-play background positions without blocking any persistent state mark).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+              "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+              "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+              "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+              "0": "Single continuous camera without cuts or broken unreadable framing."
+            },
+            "default_window": [
+              385,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "shot_id": "shot_4_celebration_spin_and_rink_audit",
+            "num_frames": 8
+          },
+          "max_points": 0.875
         }
       ]
     },
@@ -1209,9 +1350,19 @@
             "default_window": [
               1,
               156
-            ]
+            ],
+            "frames": [
+              1,
+              27,
+              53,
+              78,
+              104,
+              130,
+              156
+            ],
+            "clip_pad_frames": 0
           },
-          "max_points": 1.75
+          "max_points": 1.4
         },
         {
           "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part2",
@@ -1238,9 +1389,26 @@
               1,
               480
             ],
-            "num_frames": 16
+            "num_frames": 16,
+            "frames": [
+              157,
+              177,
+              197,
+              216,
+              236,
+              256,
+              276,
+              277,
+              295,
+              313,
+              330,
+              348,
+              366,
+              384
+            ],
+            "clip_pad_frames": 0
           },
-          "max_points": 1.75
+          "max_points": 2.1
         },
         {
           "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part3",
@@ -1267,9 +1435,19 @@
               1,
               480
             ],
-            "num_frames": 16
+            "num_frames": 16,
+            "frames": [
+              385,
+              401,
+              417,
+              432,
+              448,
+              464,
+              480
+            ],
+            "clip_pad_frames": 0
           },
-          "max_points": 1.75
+          "max_points": 1.4
         },
         {
           "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm_part4",
@@ -1296,14 +1474,31 @@
               1,
               480
             ],
-            "num_frames": 16
+            "num_frames": 16,
+            "frames": [
+              157,
+              177,
+              197,
+              216,
+              236,
+              256,
+              276,
+              277,
+              295,
+              313,
+              330,
+              348,
+              366,
+              384
+            ],
+            "clip_pad_frames": 0
           },
-          "max_points": 1.75
+          "max_points": 2.1
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read skaters by helmet/visor blocks, articulated limbs and semantic object colors.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

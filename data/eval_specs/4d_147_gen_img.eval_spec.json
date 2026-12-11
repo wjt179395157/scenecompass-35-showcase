@@ -409,9 +409,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_panoramic_and_tracking_camera_travel_code",
-          "title": "Shot 2 fast low-angle tracking (>=2.2m) and Shot 3 elevated panoramic crane (>=2.5m) execute genuine 3D camera motion while keeping crew and ladder framed",
+          "title": "Shot 3 active camera and framing of p01_lead, p02_scba, p03_mid, p04_spotter, aluminum_ladder, red_pickup_truck, charcoal_pickup_truck, silver_pickup_truck with 2.5 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_elevated_panoramic_crane",
@@ -419,25 +419,32 @@
               "p01_lead",
               "p02_scba",
               "p03_mid",
+              "p04_spotter",
               "aluminum_ladder",
-              "charcoal_pickup_truck"
+              "red_pickup_truck",
+              "charcoal_pickup_truck",
+              "silver_pickup_truck"
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.5,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              277,
+              420
+            ]
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.94
           },
-          "max_points": 4.0
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_shot4_tailgate_arc_travel_and_frustum_code",
-          "title": "Shot 4 tailgate loading camera executes genuine 3D orbital arc travel (>=1.6m) keeping docked charcoal pickup, ladder, chainsaw, and crew framed",
+          "title": "Shot 4 active camera and framing of p01_lead, p04_spotter, aluminum_ladder, charcoal_pickup_truck with 1.6 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_tailgate_loading_arc",
@@ -449,14 +456,18 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 1.6,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              421,
+              576
+            ]
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.94
           },
-          "max_points": 4.0
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_four_shot_editorial_grammar_and_axis_vlm",
@@ -466,15 +477,162 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
-              90,
-              520
+              1,
+              576
             ],
-            "clip_pad_frames": 10,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-120, 121-276, 277-420, 421-576): camera elevation/scale contrast (especially the transition from low-angle mishap tracking into the elevated panoramic full-yard crane shot and down into the tailgate loading arc), damped camera easing, unobstructed action staging, and 180-degree spatial axis & velocity continuity across all three cuts.",
-            "pass_criteria": "Distinct 4-shot visual storytelling at exact specified time cuts, dramatic yet spatially coherent high-angle panoramic reveal in Shot 3 showing all trucks and crew simultaneously, smooth camera damping, zero cab/fence camera clipping, and seamless match-on-action across every cut."
+            "pass_criteria": "Distinct 4-shot visual storytelling at exact specified time cuts, dramatic yet spatially coherent high-angle panoramic reveal in Shot 3 showing all trucks and crew simultaneously, smooth camera damping, zero cab/fence camera clipping, and seamless match-on-action across every cut.",
+            "frames": [
+              1,
+              120,
+              121,
+              276,
+              277,
+              420,
+              421,
+              576
+            ]
           },
-          "max_points": 4.0
+          "max_points": 2.0
+        },
+        {
+          "id": "CP_D5_shot_1_calibrated_opening_track_camera",
+          "title": "Shot 1 active camera and framing of p01_lead, p02_scba, p03_mid, aluminum_ladder with 1.4 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_1_calibrated_opening_track",
+            "must_frame_entities": [
+              "p01_lead",
+              "p02_scba",
+              "p03_mid",
+              "aluminum_ladder"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 1.4,
+            "stride": 4,
+            "expected_frames": [
+              1,
+              120
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.94
+          },
+          "max_points": 2.0
+        },
+        {
+          "id": "CP_D5_shot_2_low_angle_mishap_track_camera",
+          "title": "Shot 2 active camera and framing of p01_lead, p02_scba, p03_mid, aluminum_ladder with 2.2 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_2_low_angle_mishap_track",
+            "must_frame_entities": [
+              "p01_lead",
+              "p02_scba",
+              "p03_mid",
+              "aluminum_ladder"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 2.2,
+            "stride": 4,
+            "expected_frames": [
+              121,
+              276
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.94
+          },
+          "max_points": 2.0
+        },
+        {
+          "id": "CP_D5_shot_1_calibrated_opening_track_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              120
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 1): Frame 1 matches inputs/start.png's camera pose, horizon, and framing (only P01, P02, P03 visible in frame) from Yard-Front looking Yard-Rear. Hold locked over 0.0 – 0.8 s (Frames 1 – 19), then dolly smoothly ~1.4 m toward Yard-Right over 0.8 – 5.0 s (Frames 20 – 120).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_1_calibrated_opening_track",
+            "reference_images": [
+              "inputs/start.png"
+            ]
+          },
+          "max_points": 0.5
+        },
+        {
+          "id": "CP_D5_shot_2_low_angle_mishap_track_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              121,
+              276
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 2): Hard cut at Frame 121 (5.0 s) to a low-angle (~0.75 m height) brisk diagonal tracking camera on the Yard-Front side (3D camera travel >= 2.2 m moving from Yard-Left toward center while looking Yard-Rear), framing the foreground crew in close perspective with the rear driving lane visible behind them.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_2_low_angle_mishap_track"
+          },
+          "max_points": 0.5
+        },
+        {
+          "id": "CP_D5_shot_3_elevated_panoramic_crane_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              277,
+              420
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 3): Hard cut at Frame 277 (11.5 s) to an elevated panoramic wide crane camera (~4.2 m height, >= 2.5 m lateral-forward crane sweep toward Yard-Right) positioned well back on the Yard-Front side looking down toward Yard-Rear, capturing all three trucks and the entire four-person crew simultaneously.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_3_elevated_panoramic_crane"
+          },
+          "max_points": 0.5
+        },
+        {
+          "id": "CP_D5_shot_4_tailgate_loading_arc_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              421,
+              576
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 4): Hard cut at Frame 421 (17.5 s) to a medium-wide arcing camera (~1.5 m height, 3D orbital arc travel >= 1.6 m) on the Yard-Front-Right (South-East) side of the docked Charcoal Pickup's rear bed, looking North-West directly into the open cargo bed so the bed floor, front bulkhead wall behind the cab, horizontal tailgate shelf, 4.2 m ladder, chainsaw, and all four firefighters (P01–P04) remain unobstructed.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_4_tailgate_loading_arc"
+          },
+          "max_points": 0.5
         }
       ]
     },
@@ -520,7 +678,7 @@
               40,
               560
             ],
-            "clip_pad_frames": 8,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Stumble and assisted recovery. Cite the relevant camera view or frame range.",
             "pass_criteria": "The stumbling actor loses balance, engages the support and rises with a coordinated pull-up.",
@@ -534,9 +692,18 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              121,
+              147,
+              173,
+              198,
+              224,
+              250,
+              276
+            ]
           },
-          "max_points": 3.6666666666666665
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part2",
@@ -549,7 +716,7 @@
               40,
               560
             ],
-            "clip_pad_frames": 8,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Ladder carrier coordination and guiding gestures. Cite the relevant camera view or frame range.",
             "pass_criteria": "The three carriers coordinate the ladder movement with their running cadence and the guiding gestures.",
@@ -563,9 +730,32 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              121,
+              147,
+              173,
+              198,
+              224,
+              250,
+              276,
+              277,
+              301,
+              325,
+              348,
+              372,
+              396,
+              420,
+              421,
+              447,
+              473,
+              498,
+              524,
+              550,
+              576
+            ]
           },
-          "max_points": 3.6666666666666665
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part3",
@@ -578,7 +768,7 @@
               40,
               560
             ],
-            "clip_pad_frames": 8,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Pickup steering and wheel travel. Cite the relevant camera view or frame range.",
             "pass_criteria": "Pickup steering, yaw and wheel rotation follow the curved backing and driving paths.",
@@ -592,14 +782,37 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120,
+              277,
+              301,
+              325,
+              348,
+              372,
+              396,
+              420,
+              421,
+              447,
+              473,
+              498,
+              524,
+              550,
+              576
+            ]
           },
-          "max_points": 3.6666666666666665
+          "max_points": 3.0
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read firefighters by helmet/visor, SCBA and segmented object-color geometry.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

@@ -1,0 +1,552 @@
+{
+  "g0_passed": true,
+  "total_score": 89.7,
+  "dimensions": [
+    {
+      "id": "D1",
+      "name": "D1 - Spatial Layout & Geometry",
+      "normalized": 0.9167,
+      "score": 12.83,
+      "max_score": 14.0
+    },
+    {
+      "id": "D2",
+      "name": "D2 - Instruction & Reference Alignment",
+      "normalized": 0.75,
+      "score": 7.5,
+      "max_score": 10.0
+    },
+    {
+      "id": "D3",
+      "name": "D3 - Physical Plausibility & Contact",
+      "normalized": 1.0,
+      "score": 24.0,
+      "max_score": 24.0
+    },
+    {
+      "id": "D4",
+      "name": "D4 - Causal Interaction",
+      "normalized": 0.9643,
+      "score": 25.07,
+      "max_score": 26.0
+    },
+    {
+      "id": "D5",
+      "name": "D5 - Camera & Shot Framing",
+      "normalized": 0.9142,
+      "score": 12.8,
+      "max_score": 14.0
+    },
+    {
+      "id": "D6",
+      "name": "D6 - Motion & Action Naturalness",
+      "normalized": 0.625,
+      "score": 7.5,
+      "max_score": 12.0
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP_D1_all_18_station_entities_decoupled",
+      "dimension": "D1",
+      "rubric_id": "R1_two_zone_metro_architecture_and_blockout_granularity",
+      "item": "[D1] All 18 required entities (9 actors P01-P09, transit_train, train_door_left, train_door_right, west_suitcase, east_suitcase, travel_thermos, wide_luggage_gate, platform_pillars, station_floor) present and decoupled",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Resolved 18/18 required entities; merged_pairs=[] -> norm=1.00",
+      "max_points": 4.666666666666667,
+      "earned_points": 4.6667
+    },
+    {
+      "id": "CP_D1_static_station_architecture_world_lock",
+      "dimension": "D1",
+      "rubric_id": "R1_two_zone_metro_architecture_and_blockout_granularity",
+      "item": "[D1] Static station architecture (two-row platform_pillars and station_floor) remains strictly world-locked across all 5 camera cuts (<=2mm drift over frames 1-600)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Max 3D world drift across static landmarks ['platform_pillars', 'station_floor'] over [1,600] = 0.0 mm (worst: station_floor) -> norm=1.00",
+      "max_points": 4.666666666666667,
+      "earned_points": 4.6667
+    },
+    {
+      "id": "CP_D1_two_zone_metro_hall_and_blockout_geometry_vlm",
+      "dimension": "D1",
+      "rubric_id": "R1_two_zone_metro_architecture_and_blockout_granularity",
+      "item": "[D1] Connected two-zone metro hall (concourse, symmetric west & east standard turnstiles, hinged wide_luggage_gate, two-row structural colonnade, Platform Two, recessed track, departure board), hollow interior train with sliding twin doors, suitcases, thermos, and 9 connected rectangular blockout actors match granularity_reference.png (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..492] The scene constructs the two-zone metro environment, turnstiles, colonnade, hollow train interior, and blockout character models in alignment with the style reference, exhibiting only minor structural and geometric simplifications. | Observed Defects: Frame 165..219: Suitcase handle geometry exhibits minor clipping and simplified attachment during character pickup interaction.; Frame 383..437: Train threshold and interior floor interface shows slightly simplified edge alignment relative to platform gap.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 165..219: Suitcase handle geometry exhibits minor clipping and simplified attachment during character pickup interaction.",
+        "Frame 383..437: Train threshold and interior floor interface shows slightly simplified edge alignment relative to platform gap."
+      ],
+      "max_points": 4.666666666666667,
+      "earned_points": 3.5
+    },
+    {
+      "id": "CP_D2_station_compass_and_initial_cast_staging_vlm",
+      "dimension": "D2",
+      "rubric_id": "R2_station_compass_and_multi_zone_staging_alignment",
+      "item": "[D2] Opening spatial staging & Fixed World-Space Station Compass alignment: East-to-West arriving train on North track, West & East luggage pairs converging across South concourse, attendant at booth, P06-P07 inside train, and P08-P09 on opposite Platform Two benches (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..118] The initial station compass, train direction, turnstiles, and main cast staging are largely consistent with the prompt requirements, exhibiting only minor staging imperfections. | Observed Defects: Frame 1..118: Minor spatial compression and simplified placement of secondary cast elements around platform benches.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 1..118: Minor spatial compression and simplified placement of secondary cast elements around platform benches."
+      ],
+      "max_points": 10.0,
+      "earned_points": 7.5
+    },
+    {
+      "id": "CP_D3_spilled_thermos_floor_roll_contact",
+      "dimension": "D3",
+      "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+      "item": "[D3] Grounded spilled thermos floor-roll contact (travel_thermos <=25mm on station_floor sustained for >=14 frames during east_suitcase_snag_and_thermos_spill, banning mid-air hovering)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Sustained contact (<=25mm) for (travel_thermos <-> station_floor) over [121,200]: held=30 frames (longest_streak=30f, min_gap=0.0mm) -> norm=1.00",
+      "max_points": 3.4285714285714284,
+      "earned_points": 3.4286
+    },
+    {
+      "id": "CP_D3_thermos_two_person_handoff_contact",
+      "dimension": "D3",
+      "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+      "item": "[D3] True simultaneous two-person physical handoff contact (P01 and P04 both <=35mm on travel_thermos) during spilled thermos rescue (zero telekinetic transfer)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "min surface gap(P01+P04 <-> travel_thermos) over frames [151,226] = 0.2 mm (min=0.2mm, max=2378.3mm) -> norm=1.00",
+      "max_points": 3.4285714285714284,
+      "earned_points": 3.4286
+    },
+    {
+      "id": "CP_D3_dual_person_west_suitcase_boarding_lift",
+      "dimension": "D3",
+      "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+      "item": "[D3] Simultaneous dual-person boarding contact (P01 and P02 both <=35mm on west_suitcase) sustained for >=20 frames while lifting west_suitcase over the platform-to-train threshold gap",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Sustained contact (<=35mm) for (P01+P02 <-> west_suitcase) over [385,422]: held=38 frames (longest_streak=38f, min_gap=0.0mm) -> norm=1.00",
+      "max_points": 3.4285714285714284,
+      "earned_points": 3.4286
+    },
+    {
+      "id": "CP_D3_dual_person_east_suitcase_boarding_lift",
+      "dimension": "D3",
+      "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+      "item": "[D3] Simultaneous dual-person boarding contact (P03 and P04 both <=35mm on east_suitcase) sustained for >=20 frames while lifting east_suitcase over the platform-to-train threshold gap",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Sustained contact (<=35mm) for (P03+P04 <-> east_suitcase) over [437,479]: held=43 frames (longest_streak=43f, min_gap=0.0mm) -> norm=1.00",
+      "max_points": 3.4285714285714284,
+      "earned_points": 3.4286
+    },
+    {
+      "id": "CP_D3_boarded_suitcases_supported_inside_train",
+      "dimension": "D3",
+      "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+      "item": "[D3] Both west_suitcase and east_suitcase rest physically supported on transit_train interior floor (<=25mm mean gap) across door closure and departure frames 492-598",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "mean surface gap(west_suitcase+east_suitcase <-> transit_train) over frames [492,598] = 1.0 mm (min=1.0mm, max=1.0mm) -> norm=1.00",
+      "max_points": 3.4285714285714284,
+      "earned_points": 3.4286
+    },
+    {
+      "id": "CP_D3_departure_twin_doors_sealed_flush",
+      "dimension": "D3",
+      "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+      "item": "[D3] Twin central sliding doors (train_door_left and train_door_right) remain sealed flush (<=35mm mean seam gap) throughout westbound train departure frames 540-600",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "mean surface gap(train_door_left <-> train_door_right) over frames [540,600] = 4.0 mm (min=4.0mm, max=4.0mm) -> norm=1.00",
+      "max_points": 3.4285714285714284,
+      "earned_points": 3.4286
+    },
+    {
+      "id": "CP_D3_multi_pair_crowd_pillar_door_non_penetration",
+      "dimension": "D3",
+      "rubric_id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+      "item": "[D3] Zero volumetric mesh interpenetration across counter-flowing commuters, suitcases, wide_luggage_gate, sliding train doors, platform_pillars, travel_thermos, and station_floor across frames 1-600 (2.5mm normal-inset BVH check)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 18 pair(s) over [1,600] = 0.0000 (worst: P03<->station_floor @ frame 597) -> norm=1.00",
+      "max_points": 3.4285714285714284,
+      "earned_points": 3.4286
+    },
+    {
+      "id": "CP_D4_concourse_bench_and_train_arrival_displacements",
+      "dimension": "D4",
+      "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+      "item": "[D4] 3D arrival & boarding trajectories over frames 1-490: transit_train (>=18m), luggage pairs P01-P04 (>=7.5-8.0m), attendant P05 (>=2.6m), bench commuters P08 (>=4.5m) & P09 (>=2.5m), both suitcases (>=7.5m), and wide_luggage_gate 90-deg swing (>=0.42m)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "3D trajectory travel over [1,490]: transit_train:path=26.09m/net=26.09m(req>=18.0m), P01:path=17.14m/net=11.50m(req>=7.5m), P02:path=17.20m/net=12.84m(req>=7.5m), P03:path=20.09m/net=13.28m(req>=8.0m), P04:path=21.40m/net=13.60m(req>=8.0m), P05:path=8.54m/net=2.11m(req>=2.6m), P08:path=12.09m/net=8.32m(req>=4.5m), P09:path=6.83m/net=4.23m(req>=2.5m), west_suitcase:path=17.42m/net=12.41m(req>=7.5m), east_suitcase:path=19.90m/net=13.19m(req>=7.5m), wide_luggage_gate:path=0.91m/net=0.82m(req>=0.4m) -> norm=1.00",
+      "max_points": 3.7142857142857144,
+      "earned_points": 3.7143
+    },
+    {
+      "id": "CP_D4_wide_gate_and_train_doors_open_displacements",
+      "dimension": "D4",
+      "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+      "item": "[D4] Event-bound mechanism opening during wide_gate_and_train_doors_open: wide_luggage_gate swings 90-deg open (>=0.42m) while stopped train slides train_door_left and train_door_right open (>=0.45m each)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "3D trajectory travel over [173,221]: wide_luggage_gate:path=0.91m/net=0.82m(req>=0.4m), train_door_left:path=0.70m/net=0.70m(req>=0.5m), train_door_right:path=0.70m/net=0.70m(req>=0.5m) -> norm=1.00",
+      "max_points": 3.7142857142857144,
+      "earned_points": 3.7143
+    },
+    {
+      "id": "CP_D4_platform_bidirectional_counterflow_displacements",
+      "dimension": "D4",
+      "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+      "item": "[D4] Event-bound bidirectional counter-flow travel during platform_bidirectional_counterflow across P01-P04, alighting P06-P07, west_suitcase, and east_suitcase (>=3.0m path, >=2.4m net each)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "3D trajectory travel over [241,372]: P01:path=6.03m/net=6.02m(req>=3.0m), P02:path=6.57m/net=6.44m(req>=3.0m), P03:path=5.77m/net=4.64m(req>=3.0m), P04:path=5.25m/net=4.00m(req>=3.0m), P06:path=7.07m/net=6.58m(req>=3.0m), P07:path=7.27m/net=6.87m(req>=3.0m), west_suitcase:path=6.73m/net=6.70m(req>=3.0m), east_suitcase:path=5.57m/net=4.59m(req>=3.0m) -> norm=1.00",
+      "max_points": 3.7142857142857144,
+      "earned_points": 3.7143
+    },
+    {
+      "id": "CP_D4_stationary_doors_alighting_and_thermos_displacements",
+      "dimension": "D4",
+      "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+      "item": "[D4] Stationary-dwell relative 3D displacements (frames 175-490 while train is stopped): train_door_left & train_door_right slide open (>=0.45m each), alighting P06 & P07 exit across Platform Two into concourse (>=6.0m each), and travel_thermos boards with P04 (>=5.0m)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "3D trajectory travel over [175,490]: train_door_left:path=0.70m/net=0.70m(req>=0.5m), train_door_right:path=0.70m/net=0.70m(req>=0.5m), P06:path=13.12m/net=11.23m(req>=6.0m), P07:path=13.48m/net=11.89m(req>=6.0m), travel_thermos:path=14.99m/net=8.88m(req>=5.0m) -> norm=1.00",
+      "max_points": 3.7142857142857144,
+      "earned_points": 3.7143
+    },
+    {
+      "id": "CP_D4_pre_departure_gate_and_doors_close_displacements",
+      "dimension": "D4",
+      "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+      "item": "[D4] Pre-departure closure over frames 490-539 (while train is still stationary): wide_luggage_gate swings 90-deg shut (>=0.42m) and train_door_left & train_door_right slide shut (>=0.45m each)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "3D trajectory travel over [490,539]: wide_luggage_gate:path=0.91m/net=0.82m(req>=0.4m), train_door_left:path=0.70m/net=0.70m(req>=0.5m), train_door_right:path=0.70m/net=0.70m(req>=0.5m) -> norm=1.00",
+      "max_points": 3.7142857142857144,
+      "earned_points": 3.7143
+    },
+    {
+      "id": "CP_D4_synchronized_westbound_train_departure_displacements",
+      "dimension": "D4",
+      "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+      "item": "[D4] Synchronized westbound train departure over frames 540-600: transit_train, closed twin doors, all 6 boarded commuters (P01-P04, P08-P09), both suitcases, and travel_thermos accelerate Station-Westward together (>=2.8m)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "3D trajectory travel over [540,600]: transit_train:path=4.78m/net=4.78m(req>=2.8m), train_door_left:path=4.78m/net=4.78m(req>=2.8m), train_door_right:path=4.78m/net=4.78m(req>=2.8m), P01:path=4.78m/net=4.78m(req>=2.8m), P02:path=4.78m/net=4.78m(req>=2.8m), P03:path=4.78m/net=4.78m(req>=2.8m), P04:path=4.78m/net=4.78m(req>=2.8m), P08:path=4.78m/net=4.78m(req>=2.8m), P09:path=4.78m/net=4.78m(req>=2.8m), west_suitcase:path=4.78m/net=4.78m(req>=2.8m), east_suitcase:path=4.78m/net=4.78m(req>=2.8m), travel_thermos:path=4.78m/net=4.78m(req>=2.8m) -> norm=1.00",
+      "max_points": 3.7142857142857144,
+      "earned_points": 3.7143
+    },
+    {
+      "id": "CP_D4_gate_snag_thermos_rescue_and_counterflow_causality_vlm",
+      "dimension": "D4",
+      "rubric_id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+      "item": "[D4] Multi-entity causal chain across Shots 2-5: narrow-chute wheel snag tipping east_suitcase -> travel_thermos floor roll & P01 crouch-handoff to P04 -> P05 pushing open wide_luggage_gate + stopped train sliding twin doors open -> symmetrical 9-person counter-flow -> dual-person threshold lifts -> gate re-latch, flush door seal & departure (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 121..600] The full causal sequence across all shots executes properly, including the curb snag, thermos recovery, counterflow clearance, threshold boarding, and train departure, showing only minor mechanical interpolation. | Observed Defects: Frames 130-180: The suitcase snag and thermos rolling exhibit simplified rigid keyframing with minimal dynamic momentum transfer upon tipping.; Frames 400-470: Joint suitcase lift over the threshold gap shows slightly stiff weight transfer and rigid mechanical hand-coupling.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frames 130-180: The suitcase snag and thermos rolling exhibit simplified rigid keyframing with minimal dynamic momentum transfer upon tipping.",
+        "Frames 400-470: Joint suitcase lift over the threshold gap shows slightly stiff weight transfer and rigid mechanical hand-coupling."
+      ],
+      "max_points": 3.7142857142857144,
+      "earned_points": 2.7857
+    },
+    {
+      "id": "CP_D5_shot1_establishing_crane_code",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 1 active camera and framing of wide_luggage_gate, P05 with 2.2 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_1_establishing_crane [1,120] shot_1_establishing_crane: framing=1.000, path=2.82m, credited travel=2.82/2.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.3333333333333335,
+      "earned_points": 2.3333
+    },
+    {
+      "id": "CP_D5_shot2_low_gate_mishap_track_code",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 2 active camera and framing of east_suitcase, travel_thermos, wide_luggage_gate with 2 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_2_low_gate_mishap_track [121,240] shot_2_low_gate_mishap_track: framing=0.978, path=2.16m, credited travel=2.16/2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.3333333333333335,
+      "earned_points": 2.3333
+    },
+    {
+      "id": "CP_D5_shot3_pillar_threading_lateral_dolly_code",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 3 active camera and framing of P01, P03, P06, P07, west_suitcase, east_suitcase with 4.2 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_3_pillar_threading_dolly [241,372] shot_3_pillar_threading_dolly: framing=0.985, path=5.20m, credited travel=5.20/4.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.3333333333333335,
+      "earned_points": 2.3333
+    },
+    {
+      "id": "CP_D5_shot4_threshold_lift_arc_code",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 4 active camera and framing of west_suitcase, east_suitcase with 1.6 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 0.76,
+      "passed": true,
+      "evidence": "shot_4_threshold_lift_arc [373,492] shot_4_threshold_lift_arc: framing=0.823, path=2.16m, credited travel=2.16/1.6m, viewing direction=1.000, race direction=1.000 -> norm=0.76",
+      "max_points": 2.3333333333333335,
+      "earned_points": 1.7742
+    },
+    {
+      "id": "CP_D5_shot5_departure_pullback_crane_code",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 5 active camera and framing of wide_luggage_gate, P05 with 2 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_5_departure_pullback_crane [493,600] shot_5_departure_pullback_crane: framing=1.000, path=2.51m, credited travel=2.51/2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.3333333333333335,
+      "earned_points": 2.3333
+    },
+    {
+      "id": "CP_D5_five_shot_cinematography_pillar_parallax_and_axis_vlm",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Five-shot directorial grammar (establishing crane @1-120 -> low-angle gate track @121-240 -> lateral pillar-threading dolly behind two south-concourse foreground pillars @241-372 -> threshold orbital arc @373-492 -> diagonal pull-back crane @493-600), strict 180-deg Station-South axis, and zero camera-pillar clipping (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frames 1..600] All five camera setups and cut boundaries are present with preserved 180-degree axis orientation, displaying only minor framing occlusion during Shot 2. | Observed Defects: Frame 121..240: Minor crowding and near-field occlusion during low-angle gate tracking interaction.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 121..240: Minor crowding and near-field occlusion during low-angle gate tracking interaction."
+      ],
+      "max_points": 1.1666666666666667,
+      "earned_points": 0.875
+    },
+    {
+      "id": "CP_D5_shot_1_establishing_crane_view",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 1 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..120] The crane camera tracks smoothly forward and downward across the concourse framing the gates, track, and board, but structural pillars create noticeable foreground occlusion in the second half. | Observed Defects: Frame 69..120: Prominent white vertical structural pillar heavily occludes the central action and gate vista as the camera advances forward.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 69..120: Prominent white vertical structural pillar heavily occludes the central action and gate vista as the camera advances forward."
+      ],
+      "max_points": 0.23333333333333334,
+      "earned_points": 0.175
+    },
+    {
+      "id": "CP_D5_shot_2_low_gate_mishap_track_view",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 2 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.5,
+      "passed": true,
+      "evidence": "[Level 2/4 (0.50) | Frame 121..240] The camera executes the required low-angle tracking motion, but sightlines to the main action are repeatedly obstructed by static structural geometry early on and crossing foreground characters toward the end. | Observed Defects: Frame 121..130: Major foreground column occlusion on the right half of the frame temporarily obstructs key elements.; Frame 206..240: Passing foreground characters heavily occlude the central interaction sightlines near the end of the shot.",
+      "raw_level": 2,
+      "observed_defects": [
+        "Frame 121..130: Major foreground column occlusion on the right half of the frame temporarily obstructs key elements.",
+        "Frame 206..240: Passing foreground characters heavily occlude the central interaction sightlines near the end of the shot."
+      ],
+      "max_points": 0.23333333333333334,
+      "earned_points": 0.1167
+    },
+    {
+      "id": "CP_D5_shot_3_pillar_threading_dolly_view",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 3 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 241..372] The lateral tracking dolly shot accurately executes the trajectory past the foreground pillars at eye level with smooth motion and correct perspective wipe. Minor score compression is applied. | Observed Defects: Frame 278..335: Foreground pillar S03 and S04 occupy a substantial central portion of the frame during tracking, creating transient heavy occlusions of the station turnstiles and subjects.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 278..335: Foreground pillar S03 and S04 occupy a substantial central portion of the frame during tracking, creating transient heavy occlusions of the station turnstiles and subjects."
+      ],
+      "max_points": 0.23333333333333334,
+      "earned_points": 0.175
+    },
+    {
+      "id": "CP_D5_shot_4_threshold_lift_arc_view",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 4 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 373..492] The camera executes the required orbital arc tracking the doorway and threshold, with minor occlusions by moving characters along the path. | Observed Defects: Frame 407..424: Passing characters cause temporary partial obstruction of the threshold gap and suitcase interaction during the arc motion.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 407..424: Passing characters cause temporary partial obstruction of the threshold gap and suitcase interaction during the arc motion."
+      ],
+      "max_points": 0.23333333333333334,
+      "earned_points": 0.175
+    },
+    {
+      "id": "CP_D5_shot_5_departure_pullback_crane_view",
+      "dimension": "D5",
+      "rubric_id": "R5_five_shot_pillar_threading_cinematography",
+      "item": "[D5] Shot 5 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 493..600] The diagonal pullback and rising crane motion successfully executes over frames 493 to 600, preserving the spatial axis and keeping the gate, attendant, and departing train in frame with only minor foreground pillar crowding. | Observed Defects: Frame 539..569: The foreground pillar partially crowds the left/center of the frame during the rising pullback, causing minor visual clutter around the primary subject framing.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 539..569: The foreground pillar partially crowds the left/center of the frame during the rising pullback, causing minor visual clutter around the primary subject framing."
+      ],
+      "max_points": 0.23333333333333334,
+      "earned_points": 0.175
+    },
+    {
+      "id": "CP_D6_nine_actor_planted_foot_anti_skating_code",
+      "dimension": "D6",
+      "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+      "item": "[D6] Grounded bipedal gait across all 9 characters (P01-P09) on station_floor during stationary-train platform operations (p75 planted-foot slip speed <=0.12 m/s over frames 175-535)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 0.0,
+      "passed": false,
+      "evidence": "p75 planted-foot horizontal slip speed over [175,535] = 1.765 m/s (1074 stance samples) -> norm=0.00",
+      "max_points": 2.0,
+      "earned_points": 0.0
+    },
+    {
+      "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part1",
+      "dimension": "D6",
+      "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+      "item": "[D6] Train braking, departure and door easing",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..600] The train braking, departure, and door motion mostly fulfill the core requirements, showing recognizable deceleration and acceleration with mild linear easing artifacts. | Observed Defects: Frame 40..80: Train deceleration into the platform exhibits somewhat linear interpolation rather than natural braking curves.; Frame 520..560: Door closing transition features slightly abrupt linear easing before departure.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 40..80: Train deceleration into the platform exhibits somewhat linear interpolation rather than natural braking curves.",
+        "Frame 520..560: Door closing transition features slightly abrupt linear easing before departure."
+      ],
+      "max_points": 2.0,
+      "earned_points": 1.5
+    },
+    {
+      "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part2",
+      "dimension": "D6",
+      "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+      "item": "[D6] Pedestrian speed hierarchy and stumble recovery",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frames 121..372] Speed contrasts between commuters are evident, and the stumbling character successfully recovers balance, though biomechanical transitions exhibit moderate stiffness. | Observed Defects: Frames 161..220: Robotic limb interpolation and minor foot sliding during the stumble, pickup, and recovery motions.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frames 161..220: Robotic limb interpolation and minor foot sliding during the stumble, pickup, and recovery motions."
+      ],
+      "max_points": 4.0,
+      "earned_points": 3.0
+    },
+    {
+      "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part3",
+      "dimension": "D6",
+      "rubric_id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+      "item": "[D6] Crouch pickup and shared suitcase boarding lift",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 121..492] Crouch pickup and shared suitcase boarding lift are clearly depicted, showing readable coordination despite minor interpolation stiffness and slight foot sliding. | Observed Defects: Frame 161..180: Pickup motion exhibits slight linear torso lowering and rapid knee bending with limited weight shifting before grasping the fallen item.; Frame 373..413: Shared suitcase boarding lift displays slightly stiff arm hold and partial foot sliding across the threshold.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 161..180: Pickup motion exhibits slight linear torso lowering and rapid knee bending with limited weight shifting before grasping the fallen item.",
+        "Frame 373..413: Shared suitcase boarding lift displays slightly stiff arm hold and partial foot sliding across the threshold."
+      ],
+      "max_points": 4.0,
+      "earned_points": 3.0
+    }
+  ],
+  "aggregation_revision": "independent-v1",
+  "judge_revision": "final35-20261212",
+  "model_name": "Codex - gpt-6.2-sol (max)",
+  "g0_reasons": [],
+  "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 89.7 / 100.",
+  "provenance": {
+    "task_id": "4d_122_gen_txt",
+    "release": "final35-b62725c9bd53",
+    "source_run": "codex_gpt62_sol_max_golden35",
+    "submission_sha256": {
+      "output.mp4": "2ef7f387c074202dd8bb8259950dfacd924691d0df15cbe6859218291249a197",
+      "scene.blend": "ecb265c020967c6b589d52385f7069d490d6b4833b523220a1fda40db744af16",
+      "scene_manifest.json": "d02b62e62f8c23f702e6bef1febee15b6270ebdd4843c23d731b337a541c746f"
+    },
+    "spec_sha256": "44488812f19026df38e79b5781685d12a3502138bd016039111d41b747b23c96",
+    "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+    "executed_release": "final35-753b2d73fb1f",
+    "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+    "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+  }
+}

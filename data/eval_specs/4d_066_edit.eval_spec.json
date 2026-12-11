@@ -670,9 +670,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_low_chase_dive_whip_travel_and_framing_code",
-          "title": "Shot 1 (Frames 1-156) low-chase, under-chassis fly-through, and whip-pan camera executes >= 10.5 m 3D travel while keeping P01 and bmx_bike_01 cleanly framed",
+          "title": "Shot 1 active camera and framing of p01_lead_bmx_rider, bmx_bike_01 with 10.5 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_low_chase_under_bike_dive_whip",
@@ -682,7 +682,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 10.5,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              1,
+              156
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -693,9 +697,9 @@
         },
         {
           "id": "CP_D5_shot2_elevated_coordination_crane_travel_and_framing_code",
-          "title": "Shot 2 (Frames 157-264) elevated park-terrace crane executes >= 2.6 m 3D lateral arc travel while framing P01, dropping-in P02, and walking spotter P04",
+          "title": "Shot 2 active camera and framing of p01_lead_bmx_rider, p02_challenger_bmx_rider, p04_deck_spotter with 2.6 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_elevated_terrace_coordination_crane",
@@ -706,7 +710,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.6,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              157,
+              264
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -717,9 +725,9 @@
         },
         {
           "id": "CP_D5_shot3_low_hip_jump_track_travel_and_framing_code",
-          "title": "Shot 3 (Frames 265-348) close low-angle hip-tracking dolly executes >= 2.4 m 3D lateral travel while keeping airborne P02 and bmx_bike_02 cleanly inside the 16:9 frustum",
+          "title": "Shot 3 active camera and framing of p02_challenger_bmx_rider, bmx_bike_02 with 2.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_low_hip_jump_tracking",
@@ -729,7 +737,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.4,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              265,
+              348
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -740,9 +752,9 @@
         },
         {
           "id": "CP_D5_shot4_wide_park_master_pullback_travel_and_framing_code",
-          "title": "Shot 4 (Frames 349-432) wide elevated 3/4 park master crane executes >= 2.4 m 3D pullback/rise while framing both riders (P01, P02), mechanic P05, and docked bmx_bike_03",
+          "title": "Shot 4 active camera and framing of p01_lead_bmx_rider, p02_challenger_bmx_rider, p05_deck_mechanic, bmx_bike_03 with 2.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_wide_park_master_pullback",
@@ -754,7 +766,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.4,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              349,
+              432
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -785,9 +801,123 @@
               "2": "Partial cinematography flaws (0.50): Four shots exist, but Shot 1 avoids diving under the airborne bike or whips abruptly, 1-2 shots have weak camera travel, or Shot 4 crops peripheral crew.",
               "1": "Major camera or axis defect (0.25): Camera clips through terrain or bike geometry, flips the 180-deg axis across cuts, or loses primary riders out of frame.",
               "0": "Failed camera setup (0.00): Single static/uncut camera ignoring the 4-shot specification."
-            }
+            },
+            "frames": [
+              1,
+              156,
+              157,
+              264,
+              265,
+              348,
+              349,
+              432
+            ]
           },
-          "max_points": 2.8
+          "max_points": 1.4
+        },
+        {
+          "id": "CP_D5_shot_1_low_chase_under_bike_dive_whip_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              156
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_low_chase_under_bike_dive_whip): Use a wide-angle lens (~16 – 20 mm full-frame equivalent) on the Park-South-West -> Park-South 180° hemisphere (3D camera travel >= 10.5 m with zero cuts):",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Studio-grade 4-shot action cinematography (1.00): Thrilling collision-free under-chassis fly-through and silky whip-pan in Shot 1, crisp cuts at @157/@265/@349 into dynamic elevated crane, close low hip-track, and full 5-actor/3-BMX master pullback, zero tree occlusion, and rock-solid Park-South 180-deg axis continuity.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): Genuine under-chassis pass + whip-pan, all 4 moving shots, and strict 180-deg axis hold cleanly, with brief frame-edge proximity on P01's helmet visor at zenith or 1 peripheral deck walker.",
+              "2": "Partial cinematography flaws (0.50): Four shots exist, but Shot 1 avoids diving under the airborne bike or whips abruptly, 1-2 shots have weak camera travel, or Shot 4 crops peripheral crew.",
+              "1": "Major camera or axis defect (0.25): Camera clips through terrain or bike geometry, flips the 180-deg axis across cuts, or loses primary riders out of frame.",
+              "0": "Failed camera setup (0.00): Single static/uncut camera ignoring the 4-shot specification."
+            },
+            "shot_id": "shot_1_low_chase_under_bike_dive_whip"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_2_elevated_terrace_coordination_crane_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              157,
+              264
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_2_elevated_terrace_coordination_crane): Hard cut at Frame 157 (6.50 s) to an elevated lateral crane/arc shot on the Park-South / South-East hemisphere (height ~2.8 – 3.5 m, sweeping westward >= 2.6 m 3D travel looking North / North-West across the walkway deck and central jump pocket).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Studio-grade 4-shot action cinematography (1.00): Thrilling collision-free under-chassis fly-through and silky whip-pan in Shot 1, crisp cuts at @157/@265/@349 into dynamic elevated crane, close low hip-track, and full 5-actor/3-BMX master pullback, zero tree occlusion, and rock-solid Park-South 180-deg axis continuity.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): Genuine under-chassis pass + whip-pan, all 4 moving shots, and strict 180-deg axis hold cleanly, with brief frame-edge proximity on P01's helmet visor at zenith or 1 peripheral deck walker.",
+              "2": "Partial cinematography flaws (0.50): Four shots exist, but Shot 1 avoids diving under the airborne bike or whips abruptly, 1-2 shots have weak camera travel, or Shot 4 crops peripheral crew.",
+              "1": "Major camera or axis defect (0.25): Camera clips through terrain or bike geometry, flips the 180-deg axis across cuts, or loses primary riders out of frame.",
+              "0": "Failed camera setup (0.00): Single static/uncut camera ignoring the 4-shot specification."
+            },
+            "shot_id": "shot_2_elevated_terrace_coordination_crane"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_3_low_hip_jump_tracking_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              265,
+              348
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_3_low_hip_jump_tracking): Hard cut at Frame 265 (11.00 s) to a close low-angle lateral tracking dolly on the Park-South / South-West hemisphere (height ~0.75 – 1.10 m, tracking westward >= 2.4 m 3D travel looking North / North-East across the cross-hip dirt spine).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Studio-grade 4-shot action cinematography (1.00): Thrilling collision-free under-chassis fly-through and silky whip-pan in Shot 1, crisp cuts at @157/@265/@349 into dynamic elevated crane, close low hip-track, and full 5-actor/3-BMX master pullback, zero tree occlusion, and rock-solid Park-South 180-deg axis continuity.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): Genuine under-chassis pass + whip-pan, all 4 moving shots, and strict 180-deg axis hold cleanly, with brief frame-edge proximity on P01's helmet visor at zenith or 1 peripheral deck walker.",
+              "2": "Partial cinematography flaws (0.50): Four shots exist, but Shot 1 avoids diving under the airborne bike or whips abruptly, 1-2 shots have weak camera travel, or Shot 4 crops peripheral crew.",
+              "1": "Major camera or axis defect (0.25): Camera clips through terrain or bike geometry, flips the 180-deg axis across cuts, or loses primary riders out of frame.",
+              "0": "Failed camera setup (0.00): Single static/uncut camera ignoring the 4-shot specification."
+            },
+            "shot_id": "shot_3_low_hip_jump_tracking"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_4_wide_park_master_pullback_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              349,
+              432
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_4_wide_park_master_pullback): Hard cut at Frame 349 (14.50 s) to a wide elevated 3/4 park master crane pullback on the Park-South hemisphere (height rising ~3.2 -> 4.6 m, pulling backward and upward >= 2.4 m 3D travel with a wide ~20 – 24 mm lens looking North so Park-West is screen-left and Park-East is screen-right).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Studio-grade 4-shot action cinematography (1.00): Thrilling collision-free under-chassis fly-through and silky whip-pan in Shot 1, crisp cuts at @157/@265/@349 into dynamic elevated crane, close low hip-track, and full 5-actor/3-BMX master pullback, zero tree occlusion, and rock-solid Park-South 180-deg axis continuity.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): Genuine under-chassis pass + whip-pan, all 4 moving shots, and strict 180-deg axis hold cleanly, with brief frame-edge proximity on P01's helmet visor at zenith or 1 peripheral deck walker.",
+              "2": "Partial cinematography flaws (0.50): Four shots exist, but Shot 1 avoids diving under the airborne bike or whips abruptly, 1-2 shots have weak camera travel, or Shot 4 crops peripheral crew.",
+              "1": "Major camera or axis defect (0.25): Camera clips through terrain or bike geometry, flips the 180-deg axis across cuts, or loses primary riders out of frame.",
+              "0": "Failed camera setup (0.00): Single static/uncut camera ignoring the 4-shot specification."
+            },
+            "shot_id": "shot_4_wide_park_master_pullback"
+          },
+          "max_points": 0.35
         }
       ]
     },
@@ -870,6 +1000,29 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              27,
+              53,
+              78,
+              104,
+              130,
+              156,
+              265,
+              279,
+              293,
+              306,
+              320,
+              334,
+              348,
+              349,
+              363,
+              377,
+              390,
+              404,
+              418,
+              432
             ]
           },
           "max_points": 4.0
@@ -899,6 +1052,22 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              27,
+              53,
+              78,
+              104,
+              130,
+              156,
+              265,
+              279,
+              293,
+              306,
+              320,
+              334,
+              348
             ]
           },
           "max_points": 4.0
@@ -928,6 +1097,22 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              157,
+              175,
+              193,
+              210,
+              228,
+              246,
+              264,
+              349,
+              363,
+              377,
+              390,
+              404,
+              418,
+              432
             ]
           },
           "max_points": 2.0
@@ -936,6 +1121,6 @@
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Read BMX riders, bicycle frames and course through neutral-clay geometry.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

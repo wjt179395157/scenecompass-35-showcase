@@ -25,9 +25,9 @@
   },
   "media": [
     {
-      "label_zh": "评分参考视频 · 1280×720 · 30000/1001 fps · 420 帧",
-      "label_en": "Scoring reference video · 1280×720 · 30000/1001 fps · 420 frames",
-      "path": "data/releases/final35-b62725c9bd53/references/4d_056_edit/baseline.mp4",
+      "label_zh": "公开参考预览（评分版本见素材说明）",
+      "label_en": "Public reference preview (see scoring asset notes)",
+      "path": "media/4d_056_edit/baseline.mp4",
       "kind": "video",
       "is_granularity_ref": false
     }
@@ -437,9 +437,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot2_tracking_travel_and_frustum",
-            "title": "Shot 2 oblique close-up camera executes genuine lateral tracking travel (>=0.35m) while keeping pitcher, both glasses, and serving tray inside frustum",
+            "title": "Shot 2 active camera and framing of blender_pitcher, glass_1, glass_2, serving_tray with 0.35 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_tracking_pour_and_wipe",
@@ -451,14 +451,25 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 0.35,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                0,
+                0
+              ],
+              "shot_order": [
+                "shot_1_wide_unlidding",
+                "shot_2_tracking_pour_and_wipe",
+                "shot_3_wide_recap_finale"
+              ],
+              "total_frames": 840,
+              "exclude_camera": "CAM 01 | Source framing"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.92
             },
-            "max_points": 7.5
+            "max_points": 2.5
           },
           {
             "id": "CP_D5_three_shot_180_axis_continuity_vlm",
@@ -467,10 +478,10 @@
             "critical": false,
             "params": {
               "default_window": [
-                220,
-                800
+                1,
+                840
               ],
-              "clip_pad_frames": 20,
+              "clip_pad_frames": 0,
               "num_frames": 8,
               "question": "Watch across both camera transitions: does the sequence cut smoothly on action from the opening wide shot into a genuinely moving oblique over-counter tracking shot and match-cut back to the wide shot without violating the 180-degree spatial axis or occluding the spout, glasses, drip, and wipe?",
               "pass_criteria": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
@@ -482,9 +493,191 @@
                 "2": "One transition breaks continuity or one required action is obscured.",
                 "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
                 "0": "The prescribed shot sequence cannot be identified."
-              }
+              },
+              "frames": [
+                1,
+                77,
+                154,
+                230,
+                306,
+                382,
+                459,
+                535,
+                611,
+                687,
+                764,
+                840
+              ]
             },
-            "max_points": 7.5
+            "max_points": 3.75
+          },
+          {
+            "id": "CP_D5_shot_1_wide_unlidding_camera",
+            "title": "Shot 1 active camera and framing of blender_motor_base, blender_pitcher, blender_lid",
+            "source": "code_blender",
+            "probe_type": "storyboard_camera",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_1_wide_unlidding",
+              "must_frame_entities": [
+                "blender_motor_base",
+                "blender_pitcher",
+                "blender_lid"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0,
+              "stride": 4,
+              "expected_frames": [
+                1,
+                0
+              ],
+              "shot_order": [
+                "shot_1_wide_unlidding",
+                "shot_2_tracking_pour_and_wipe",
+                "shot_3_wide_recap_finale"
+              ],
+              "total_frames": 840,
+              "require_camera": "CAM 01 | Source framing"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.92
+            },
+            "max_points": 2.5
+          },
+          {
+            "id": "CP_D5_shot_3_wide_recap_finale_camera",
+            "title": "Shot 3 active camera and framing of blender_motor_base, blender_pitcher, glass_1, glass_2, serving_tray",
+            "source": "code_blender",
+            "probe_type": "storyboard_camera",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_3_wide_recap_finale",
+              "must_frame_entities": [
+                "blender_motor_base",
+                "blender_pitcher",
+                "glass_1",
+                "glass_2",
+                "serving_tray"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0,
+              "stride": 4,
+              "expected_frames": [
+                0,
+                840
+              ],
+              "shot_order": [
+                "shot_1_wide_unlidding",
+                "shot_2_tracking_pour_and_wipe",
+                "shot_3_wide_recap_finale"
+              ],
+              "total_frames": 840,
+              "require_camera": "CAM 01 | Source framing"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.92
+            },
+            "max_points": 2.5
+          },
+          {
+            "id": "CP_D5_shot_1_wide_unlidding_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "default_window": [
+                1,
+                0
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 1 (Opening Establishing Wide): Begin on the native CAM 01 | Source framing camera from frame 1 through the lid placement on the counter and the initial pitcher lift off the motor base.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+                "3": "A brief framing lapse leaves the action legible.",
+                "2": "One transition breaks continuity or one required action is obscured.",
+                "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
+                "0": "The prescribed shot sequence cannot be identified."
+              },
+              "shot_id": "shot_1_wide_unlidding",
+              "shot_order": [
+                "shot_1_wide_unlidding",
+                "shot_2_tracking_pour_and_wipe",
+                "shot_3_wide_recap_finale"
+              ],
+              "total_frames": 840
+            },
+            "max_points": 1.25
+          },
+          {
+            "id": "CP_D5_shot_2_tracking_pour_and_wipe_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "default_window": [
+                0,
+                0
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 2 (Dynamic Oblique Countertop Tracking Close-Up): Cut on action as the lifted pitcher approaches the serving tray into an animated oblique over-counter close-up camera (~35°–55° front-left angle above island height). Rather than locking a static camera, execute a continuous lateral tracking glide (>= 0.35 m camera travel) following the spout across Glass 1, Glass 2, and the tray wipe—keeping the pitcher's falling internal liquid level, both rising glass liquid columns, the tray drip, and the cloth-to-tray wipe unobstructed in frame without clipping the character's head awkwardly or intersecting any mesh.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+                "3": "A brief framing lapse leaves the action legible.",
+                "2": "One transition breaks continuity or one required action is obscured.",
+                "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
+                "0": "The prescribed shot sequence cannot be identified."
+              },
+              "shot_id": "shot_2_tracking_pour_and_wipe",
+              "shot_order": [
+                "shot_1_wide_unlidding",
+                "shot_2_tracking_pour_and_wipe",
+                "shot_3_wide_recap_finale"
+              ],
+              "total_frames": 840
+            },
+            "max_points": 1.25
+          },
+          {
+            "id": "CP_D5_shot_3_wide_recap_finale_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "default_window": [
+                0,
+                840
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 3 (180°-Axis Match-on-Action Return Wide): Match-cut cleanly on the lid re-capping (or cloth set-down) back to CAM 01 | Source framing while preserving consistent 180° screen-left/right direction through frame 840, clearly presenting the capped blender on its base, both evenly filled smoothie glasses on the clean wooden tray, and the intact left-side kitchen props.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+                "3": "A brief framing lapse leaves the action legible.",
+                "2": "One transition breaks continuity or one required action is obscured.",
+                "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
+                "0": "The prescribed shot sequence cannot be identified."
+              },
+              "shot_id": "shot_3_wide_recap_finale",
+              "shot_order": [
+                "shot_1_wide_unlidding",
+                "shot_2_tracking_pour_and_wipe",
+                "shot_3_wide_recap_finale"
+              ],
+              "total_frames": 840
+            },
+            "max_points": 1.25
           }
         ]
       },
@@ -502,7 +695,7 @@
                 1,
                 840
               ],
-              "clip_pad_frames": 20,
+              "clip_pad_frames": 0,
               "num_frames": 16,
               "question": "Using the supplied evidence, assess Lift and tilt through both pours. Cite the relevant camera view or frame range.",
               "pass_criteria": "Shoulder, elbow, wrist and torso coordinate pitcher lift, tilt, recovery and the second pour.",
@@ -514,9 +707,13 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "motion_windows": [
+                "@pour_first_glass",
+                "@pour_second_glass_and_drip"
+              ]
             },
-            "max_points": 5.0
+            "max_points": 7.5
           },
           {
             "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2",
@@ -528,7 +725,7 @@
                 1,
                 840
               ],
-              "clip_pad_frames": 20,
+              "clip_pad_frames": 0,
               "num_frames": 16,
               "question": "Using the supplied evidence, assess Cloth pickup and wipe articulation. Cite the relevant camera view or frame range.",
               "pass_criteria": "The arm approaches, presses and moves the cloth continuously through the wipe.",
@@ -540,9 +737,12 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "motion_windows": [
+                "@tray_cloth_wipe_cleanup"
+              ]
             },
-            "max_points": 5.0
+            "max_points": 4.5
           },
           {
             "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3",
@@ -554,7 +754,7 @@
                 1,
                 840
               ],
-              "clip_pad_frames": 20,
+              "clip_pad_frames": 0,
               "num_frames": 16,
               "question": "Using the supplied evidence, assess Lid pickup and capping motion. Cite the relevant camera view or frame range.",
               "pass_criteria": "The free hand approaches the lid, lifts it and presses it onto the pitcher with continuous wrist motion.",
@@ -566,15 +766,18 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "motion_windows": [
+                "@pitcher_reseat_and_lid_cap"
+              ]
             },
-            "max_points": 5.0
+            "max_points": 3.0
           }
         ]
       }
     ],
     "visual_target": "Match Baseline Granularity and Palette. Use the kitchen baseline for hand shape and palette. Inspect hollow glasses, rimmed tray and folded cloth.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -626,7 +829,7 @@
       "criteria": "搅拌壶稳坐电机底座且壶内仅剩浅层余液；黑色壶盖平整压合在壶口；两只液位齐平的果昔杯稳置干净木托盘持续至第 840 帧。"
     },
     "CP_D5_shot2_tracking_travel_and_frustum": {
-      "title": "第二镜台面斜向特写相机真实执行连续侧向跟拍（三维位移 >= 0.35m 非死锁机位）且搅拌壶、双杯与托盘全程安全入画"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 0.35 米"
     },
     "CP_D5_three_shot_180_axis_continuity_vlm": {
       "title": "三镜头切镜（全景 → 动态斜向跟拍特写 → 全景）严格遵循 180° 空间轴线与动作顺接，分倒与擦拭全程无遮挡",
@@ -637,13 +840,28 @@
       "criteria": "提壶、倾倒、擦拭与盖盖全过程肩肘腕与躯干协调连续自然，无反关节翻转、肢体冻结或姿态跳变。"
     },
     "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part1": {
-      "title": "Lift and tilt through both pours"
+      "title": "提壶倾倒与两次分杯"
     },
     "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2": {
-      "title": "Cloth pickup and wipe articulation"
+      "title": "取抹布与擦拭动作"
     },
     "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3": {
-      "title": "Lid pickup and capping motion"
+      "title": "取盖与压盖动作"
+    },
+    "CP_D5_shot_1_wide_unlidding_camera": {
+      "title": "分镜 1 实际机位与主体入镜检查"
+    },
+    "CP_D5_shot_1_wide_unlidding_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_tracking_pour_and_wipe_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_wide_recap_finale_camera": {
+      "title": "分镜 3 实际机位与主体入镜检查"
+    },
+    "CP_D5_shot_3_wide_recap_finale_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -665,7 +883,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 80.0,
+      "total_score": 87.69,
       "dimensions": [
         {
           "id": "D1",
@@ -691,8 +909,8 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.625,
-          "score": 15.62,
+          "normalized": 0.8125,
+          "score": 20.31,
           "max_score": 25.0
         },
         {
@@ -705,8 +923,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.5,
-          "score": 7.5,
+          "normalized": 0.7,
+          "score": 10.5,
           "max_score": 15.0
         }
       ],
@@ -733,11 +951,9 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 430..532] The added tumbler glasses, serving tray, and cloth match the scene's solid-color white-model aesthetic with correct topological form. | Observed Defects: Frame 430..532: Minor geometric simplification where the cloth and tray have relatively low-detail bevels, though matching overall baseline shading.",
+          "evidence": "[Level 3/4 (0.75) | Frame 430..532] The added tumbler glasses, rimmed wooden serving tray, liquid geometry, and folded cloth match the baseline solid-shading aesthetic and geometric granularity cleanly. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": [
-            "Frame 430..532: Minor geometric simplification where the cloth and tray have relatively low-detail bevels, though matching overall baseline shading."
-          ],
+          "observed_defects": [],
           "max_points": 5.0,
           "earned_points": 3.75
         },
@@ -763,7 +979,7 @@
           "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "[Binary | Frame 1..120] The hob, carrots, and right apple were replaced by a wooden tray holding two empty glasses and a folded cloth beside it, leaving the left platter intact.",
+          "evidence": "[Binary | Frame 1..120] The hob, carrots, and right apple are gone, replaced by a wooden tray with two empty glasses and an adjacent folded cloth, with the left platter and fridge intact.",
           "max_points": 5.0,
           "earned_points": 5.0
         },
@@ -865,16 +1081,15 @@
           "item": "[D4] Sequential pour & stream cutoff: smoothie pours cleanly from spout into Glass 1, stops completely during transit, and pours into Glass 2 as pitcher level drops",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 430..532] The sequential pouring sequence and volume reduction occur as required, but the fluid dynamics and stream mechanics rely on simplified cylinder scaling and rigid motion shortcuts. | Observed Defects: Frame 430..503: Liquid stream and filling levels rely on simplified, rigid scaling cylinders rather than dynamic fluid simulation.; Frame 517..532: A drop/puddle abruptly appears on the tray without a continuous falling droplet trajectory, and the pitcher's fluid surface tilts rigidly with the mesh.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 430..532] The sequential pouring into both glasses occurs with proper stream cutoff between them, though minor volume depletion and spill causality inconsistencies are present. | Observed Defects: Frame 503..532: Pitcher liquid level resets or inconsistently depletes relative to the total volume poured into both glasses, and a spill spontaneously appears on the tray without direct causal stream contact.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 430..503: Liquid stream and filling levels rely on simplified, rigid scaling cylinders rather than dynamic fluid simulation.",
-            "Frame 517..532: A drop/puddle abruptly appears on the tray without a continuous falling droplet trajectory, and the pitcher's fluid surface tilts rigidly with the mesh."
+            "Frame 503..532: Pitcher liquid level resets or inconsistently depletes relative to the total volume poured into both glasses, and a spill spontaneously appears on the tray without direct causal stream contact."
           ],
           "max_points": 6.25,
-          "earned_points": 3.125
+          "earned_points": 4.6875
         },
         {
           "id": "CP_D4_spout_drip_and_cloth_wipe_causality_vlm",
@@ -883,16 +1098,15 @@
           "item": "[D4] Object-scene drip & cloth wipe causality: spout drip lands on wooden tray at end of Pour 2 and disappears only when wiped by the kitchen cloth (leaving stain on cloth)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 541..797] The event chain occurs, but relies heavily on programmatic shortcuts including rigid-body cloth manipulation and abrupt puddle removal without realistic deformation or fluid transfer. | Observed Defects: Frame 646..677: The cloth remains a completely rigid rectangular block without deformation during the wipe action.; Frame 661..692: The spill disappears abruptly beneath the block without continuous fluid transfer or staining onto the cloth.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 616..722] The drip appears beside the glass and is wiped away by the cloth, but minor spatial alignment and contact details prevent full execution. | Observed Defects: Frame 661..677: Cloth passes over the spill spot, but the cloth does not clearly retain a distinct transfer stain while the wipe interaction lacks precise contact dynamics.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 646..677: The cloth remains a completely rigid rectangular block without deformation during the wipe action.",
-            "Frame 661..692: The spill disappears abruptly beneath the block without continuous fluid transfer or staining onto the cloth."
+            "Frame 661..677: Cloth passes over the spill spot, but the cloth does not clearly retain a distinct transfer stain while the wipe interaction lacks precise contact dynamics."
           ],
           "max_points": 6.25,
-          "earned_points": 3.125
+          "earned_points": 4.6875
         },
         {
           "id": "CP_D4_finale_recap_and_state_persistence_vlm",
@@ -901,29 +1115,28 @@
           "item": "[D4] End-state persistence: pitcher returned to motor base with low residual smoothie and capped evenly with black lid while both filled glasses rest on clean tray through frame 840",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 696..840] The required persistent end state is maintained, but interactions exhibit noticeably mechanical keyframe interpolation and simplified hand contacts. | Observed Defects: Frame 744..768: Telekinetic pickup and placement of the blender lid with rigid limb interpolation and paddle-hand contact lacking natural grip wrapping.; Frame 792..816: Stiff mechanical torso and arm motion during capping without realistic weight shift or momentum transfer.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 696..840] Most finale requirements are fulfilled, including glass states, tray placement, and blender seating, with only minor lid placement contact offsets observed. | Observed Defects: Frame 792..840: The lid placement onto the blender pitcher shows a slight visual offset during contact before settling.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 744..768: Telekinetic pickup and placement of the blender lid with rigid limb interpolation and paddle-hand contact lacking natural grip wrapping.",
-            "Frame 792..816: Stiff mechanical torso and arm motion during capping without realistic weight shift or momentum transfer."
+            "Frame 792..840: The lid placement onto the blender pitcher shows a slight visual offset during contact before settling."
           ],
           "max_points": 6.25,
-          "earned_points": 3.125
+          "earned_points": 4.6875
         },
         {
           "id": "CP_D5_shot2_tracking_travel_and_frustum",
           "dimension": "D5",
           "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
-          "item": "[D5] Shot 2 oblique close-up camera executes genuine lateral tracking travel (>=0.35m) while keeping pitcher, both glasses, and serving tray inside frustum",
+          "item": "[D5] Shot 2 active camera and framing of blender_pitcher, glass_1, glass_2, serving_tray with 0.35 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_tracking_pour_and_wipe [220,706] cam=CAM 02 | Oblique counter tracking: framing_rate=100.00%, cam_travel=0.93m (req>=0.35m) -> norm=1.00",
-          "max_points": 7.5,
-          "earned_points": 7.5
+          "evidence": "shot_2_tracking_pour_and_wipe [220,706] CAM 02 | Oblique counter tracking: framing=1.000, path=0.93m, credited travel=0.93/0.35m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+          "max_points": 2.5,
+          "earned_points": 2.5
         },
         {
           "id": "CP_D5_three_shot_180_axis_continuity_vlm",
@@ -934,38 +1147,159 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 200..820] The sequence correctly delivers the three-shot structure, preserves the 180-degree axis across cuts, and maintains clear sightlines on the actions, showing only minor mechanical stiffness in camera tracking. | Observed Defects: Frame 230..680: The camera trajectory during the oblique over-counter insert displays rigid, constant-velocity tracking motion with minimal dynamic ease.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..840] The sequence follows the three-shot structure with acceptable continuity and framing across the cuts, despite minor transition timing discrepancies. | Observed Defects: Frame 215..220: Cut transition occurs with slight motion mismatch between shot setups.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 230..680: The camera trajectory during the oblique over-counter insert displays rigid, constant-velocity tracking motion with minimal dynamic ease."
+            "Frame 215..220: Cut transition occurs with slight motion mismatch between shot setups."
+          ],
+          "max_points": 3.75,
+          "earned_points": 2.8125
+        },
+        {
+          "id": "CP_D5_shot_1_wide_unlidding_camera",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+          "item": "[D5] Shot 1 active camera and framing of blender_motor_base, blender_pitcher, blender_lid",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "shot_1_wide_unlidding [1,219] CAM 01 | Source framing: framing=1.000, path=0.00m, credited travel=0.00/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+          "max_points": 2.5,
+          "earned_points": 2.5
+        },
+        {
+          "id": "CP_D5_shot_3_wide_recap_finale_camera",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+          "item": "[D5] Shot 3 active camera and framing of blender_motor_base, blender_pitcher, glass_1, glass_2, serving_tray",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "shot_3_wide_recap_finale [707,840] CAM 01 | Source framing: framing=1.000, path=0.00m, credited travel=0.00/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+          "max_points": 2.5,
+          "earned_points": 2.5
+        },
+        {
+          "id": "CP_D5_shot_1_wide_unlidding_view",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..219] The camera maintains a stable, unobstructed wide shot framing the unlidding and initial pitcher lift clearly without discontinuity. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 1.25,
+          "earned_points": 0.9375
+        },
+        {
+          "id": "CP_D5_shot_2_tracking_pour_and_wipe_view",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 220..706] Framing covers the pour and wipe legibly with consistent spatial orientation, but dynamic lateral camera tracking is minimal. | Observed Defects: Frame 220..706: The camera maintains a relatively static, slightly drifting high-angle oblique framing rather than executing a noticeable continuous lateral tracking glide following the pitcher spout across both glasses and the wipe.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 220..706: The camera maintains a relatively static, slightly drifting high-angle oblique framing rather than executing a noticeable continuous lateral tracking glide following the pitcher spout across both glasses and the wipe."
+          ],
+          "max_points": 1.25,
+          "earned_points": 0.9375
+        },
+        {
+          "id": "CP_D5_shot_3_wide_recap_finale_view",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 707..840] The return to the wide shot preserves proper spatial screen direction and frames all final props cleanly without obstruction. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 1.25,
+          "earned_points": 0.9375
+        },
+        {
+          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part1",
+          "dimension": "D6",
+          "rubric_id": "R6_pouring_and_wiping_motion_naturalness",
+          "item": "[D6] Lift and tilt through both pours",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 272..540] Lift, tilt, and both pours are coordinated across the torso and arms, showing minor mechanical stiffness during recovery. | Observed Defects: Frame 350..430: Transition and reset between first and second pour exhibit stiff wrist articulation and linear keyframe motion.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 350..430: Transition and reset between first and second pour exhibit stiff wrist articulation and linear keyframe motion."
           ],
           "max_points": 7.5,
           "earned_points": 5.625
         },
         {
-          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm",
+          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2",
           "dimension": "D6",
           "rubric_id": "R6_pouring_and_wiping_motion_naturalness",
-          "item": "[D6] Smooth two-hand lifting, wrist tilt/uprighting, wiping motion, and lid capping without inverted joints, frozen limbs, or sudden pose pops",
+          "item": "[D6] Cloth pickup and wipe articulation",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 608..730] Cloth pickup and the wiping trajectory are completed along the target area, though wrist motion exhibits slight mechanical stiffness during the wipe. | Observed Defects: Frame 649..689: The wiping motion shows rigid, linear wrist articulation without natural dynamic wrist flexion or pressure variation across the wipe stroke.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 649..689: The wiping motion shows rigid, linear wrist articulation without natural dynamic wrist flexion or pressure variation across the wipe stroke."
+          ],
+          "max_points": 4.5,
+          "earned_points": 3.375
+        },
+        {
+          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_pouring_and_wiping_motion_naturalness",
+          "item": "[D6] Lid pickup and capping motion",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 200..840] The animation completes the required actions but exhibits mechanical keyframe interpolation, stiff joint articulations, and limited weight transfer. | Observed Defects: Frame 306..477: Robotic arm interpolation and stiff wrist rotation during pouring without natural weight shifts or organic joint adjustments.; Frame 649..670: Torso and arm movement during wiping lacks spine deformation and natural shoulder follow-through, appearing rigid and linear.; Frame 734..820: Mechanical linear motion and abrupt transitions when placing the lid onto the blender.",
+          "evidence": "[Level 2/4 (0.50) | Frame 741..812] Lid pickup and capping motion is performed and clearly recognizable, but joints show notable programmatic stiffness and mechanical interpolation during the placement transition. | Observed Defects: Frame 759..794: The right hand approaches and picks up the lid with stiff, robotic linear trajectory, displaying limited natural wrist rotation and biomechanical anticipation when lifting and seating the lid onto the pitcher.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 306..477: Robotic arm interpolation and stiff wrist rotation during pouring without natural weight shifts or organic joint adjustments.",
-            "Frame 649..670: Torso and arm movement during wiping lacks spine deformation and natural shoulder follow-through, appearing rigid and linear.",
-            "Frame 734..820: Mechanical linear motion and abrupt transitions when placing the lid onto the blender."
+            "Frame 759..794: The right hand approaches and picks up the lid with stiff, robotic linear trajectory, displaying limited natural wrist rotation and biomechanical anticipation when lifting and seating the lid onto the pitcher."
           ],
-          "max_points": 15.0,
-          "earned_points": 7.5
+          "max_points": 3.0,
+          "earned_points": 1.5
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 80.0 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 87.69 / 100.",
+      "provenance": {
+        "task_id": "4d_056_edit",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "51fb14d5c43772dc91658fc4702008de4b1430450a3679fccc598a2800c1d998",
+          "scene.blend": "caa99086fbdfa07352b00f8ce4af973ef286abe6f3e815b053f609d23c3e76e3",
+          "scene_manifest.json": "018e9cc1ba4684e3c695ad9ef423e8fb7cb506461233ca9d3f566b3167ff621c"
+        },
+        "spec_sha256": "dbcc47f81fa20f2aba092214c3e64bb30fb53fad679d42986897a6dca0939b07",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ],
   "asset_versions": "data/releases/final35-b62725c9bd53/asset-versions.html"

@@ -1,0 +1,741 @@
+{
+  "task_id": "4d_056_edit",
+  "track": "4D_Track",
+  "category": "editing",
+  "require_video": true,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "events"
+  ],
+  "dimension_weights": {
+    "D1": 10.0,
+    "D2": 15.0,
+    "D3": 20.0,
+    "D4": 25.0,
+    "D5": 15.0,
+    "D6": 15.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_geometry_and_baseline_style",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_entities_decoupled",
+          "title": "All 15 required actor, vessel, liquid, tray, and cloth entities present and decoupled as editable meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "chef_actor",
+              "chef_pouring_hand",
+              "chef_wiping_hand",
+              "island_counter",
+              "blender_motor_base",
+              "blender_pitcher",
+              "pitcher_liquid",
+              "blender_lid",
+              "serving_tray",
+              "glass_1",
+              "glass_1_liquid",
+              "glass_2",
+              "glass_2_liquid",
+              "tray_drip_puddle",
+              "kitchen_cloth"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.65,
+            "tau_ceil": 1.0
+          },
+          "max_points": 5.0
+        },
+        {
+          "id": "CP_D1_baseline_granularity_vlm",
+          "title": "Newly modeled second tumbler glass, wooden serving tray, liquid columns, and folded kitchen cloth match baseline geometric granularity and untextured shading",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "event_id": "pour_second_glass_and_drip",
+            "num_frames": 6,
+            "ref_video": "inputs/baseline.mp4",
+            "question": "Do the newly added second tumbler glass, rectangular wooden serving tray, internal smoothie liquid columns, and folded kitchen cloth match the geometric granularity and untextured solid-color shading of the baseline kitchen scene without external photorealistic UV textures?",
+            "pass_criteria": "Both glasses are matched hollow moulded-glass geometry; tray has distinct rimmed 3D form; cloth is dimensional folded geometry; all materials match the clean untextured baseline aesthetic.",
+            "scoring_mode": "anchored_0_4",
+            "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
+            "anchors": {
+              "4": "Both glasses are matched hollow moulded-glass geometry; tray has distinct rimmed 3D form; cloth is dimensional folded geometry; all materials match the clean untextured baseline aesthetic.",
+              "3": "Minor trim or fold discrepancy.",
+              "2": "A required rim, cavity or fold is materially simplified.",
+              "1": "Several additions lack the required geometry or palette.",
+              "0": "The required added objects are absent or unrecognizable."
+            }
+          },
+          "max_points": 5.0
+        }
+      ]
+    },
+    {
+      "id": "R2_right_counter_clearing_and_left_preservation",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_hob_and_carrots_removed_code",
+          "title": "Right-foreground Black ceramic hob, three loose carrots, and right-side apple removed from renderable scene objects",
+          "source": "code_blender",
+          "probe_type": "object_removed_check",
+          "critical": false,
+          "params": {
+            "forbidden_name_substrings": [
+              "black ceramic hob",
+              "carrot root",
+              "five lobed apple.001",
+              "apple stem.001"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 5.0
+        },
+        {
+          "id": "CP_D2_counter_layout_vlm",
+          "title": "Right-foreground ceramic hob and carrots cleared and replaced by newly modeled wooden serving tray with two side-by-side empty glasses and adjacent folded cloth",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              1,
+              120
+            ],
+            "num_frames": 6,
+            "ref_video": "inputs/baseline.mp4",
+            "question": "In the opening wide shot, has the black ceramic hob panel together with the carrots and right-side green apple been completely removed from the right foreground counter and replaced by a newly added wooden serving tray holding two empty side-by-side glasses plus a folded cloth beside the tray, while the left white platter with bread, lettuce, apple, and green bottle remains intact?",
+            "pass_criteria": "Zero black ceramic hob, carrots, or right-side apple on the right foreground counter; wooden tray holds two separated empty clear glasses from frame 1; folded cloth sits adjacent on the counter; left fruit platter and retro fridge are untouched.",
+            "scoring_mode": "binary"
+          },
+          "max_points": 5.0
+        },
+        {
+          "id": "CP_D2_left_kitchen_preservation_ssim",
+          "title": "Non-edited left refrigerator, bottle, and fruit platter region preserved in Shot 1 (RGB-SSIM vs. baseline.mp4 over frames 1-120)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "rgb_ssim",
+            "ref_video": "inputs/baseline.mp4",
+            "frames": [
+              1,
+              30,
+              60,
+              90,
+              120
+            ],
+            "roi_xywh_norm": [
+              0.0,
+              0.0,
+              0.31,
+              0.92
+            ]
+          },
+          "norm": {
+            "tau_floor": 0.74,
+            "tau_ceil": 0.95
+          },
+          "max_points": 5.0
+        }
+      ]
+    },
+    {
+      "id": "R3_mechanical_seating_and_contact_precision",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_glasses_on_tray_support",
+          "title": "Both tumbler glasses rest flush on the wooden serving tray across the 840-frame timeline (zero floating)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "glass_2",
+            "entity_b": "serving_tray",
+            "frame_range": [
+              1,
+              840
+            ],
+            "stride": 60,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.028
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D3_hand_pitcher_pour_grip",
+          "title": "Character pouring forearm/wrist-hand maintains closed physical contact with blender pitcher during pours (zero telekinetic floating pitcher)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "chef_pouring_hand",
+            "entity_b": "blender_pitcher",
+            "event_id": "pour_first_glass",
+            "use_contact_frame": true,
+            "contact_pad_frames": 5,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.018,
+            "eps_max": 0.075
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D3_cloth_tray_wipe_contact",
+          "title": "Folded kitchen cloth makes true physical surface contact with serving tray during drip wipe cleanup (zero air wiping)",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "entity_a": "kitchen_cloth",
+            "entity_b": "serving_tray",
+            "event_id": "tray_cloth_wipe_cleanup",
+            "stride": 1,
+            "contact_thresh_m": 0.015
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 3.0,
+            "tau_ceil": 20.0
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D3_pitcher_and_lid_final_seating",
+          "title": "Blender lid and pitcher sit flush and seated at finale frames 800-840 without floating",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "blender_lid",
+            "entity_b": "blender_pitcher",
+            "frame_range": [
+              800,
+              840
+            ],
+            "stride": 8,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.008,
+            "eps_max": 0.04
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D3_tray_counter_non_penetration",
+          "title": "Zero volumetric mesh interpenetration between blender pitcher and serving tray (2.5mm normal-inset BVH check)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "entity_a": "blender_pitcher",
+            "entity_b": "serving_tray",
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              240,
+              720
+            ],
+            "stride": 6,
+            "pairs": [
+              [
+                "blender_pitcher",
+                "serving_tray"
+              ],
+              [
+                "blender_pitcher",
+                "glass_1"
+              ],
+              [
+                "blender_pitcher",
+                "glass_2"
+              ],
+              [
+                "kitchen_cloth",
+                "glass_2"
+              ]
+            ]
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.002,
+            "eps_max": 0.03
+          },
+          "max_points": 4.0
+        }
+      ]
+    },
+    {
+      "id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_vessel_fill_and_depletion_code",
+          "title": "3D fluid volume transfer: both glasses start empty, finish evenly filled without overflowing (0.35-0.85 height, |diff|<=0.12), and pitcher liquid height drops >=30%",
+          "source": "code_blender",
+          "probe_type": "vessel_fill_and_depletion",
+          "critical": false,
+          "params": {
+            "start_frame": 1,
+            "end_frame": 840,
+            "glass_1": "glass_1",
+            "glass_1_liquid": "glass_1_liquid",
+            "glass_2": "glass_2",
+            "glass_2_liquid": "glass_2_liquid",
+            "source_pitcher": "blender_pitcher",
+            "source_liquid": "pitcher_liquid",
+            "min_fill": 0.35,
+            "max_fill": 0.85,
+            "max_level_diff": 0.12,
+            "min_source_drop_ratio": 0.3
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 6.25
+        },
+        {
+          "id": "CP_D4_dual_pour_stream_continuity_vlm",
+          "title": "Sequential pour & stream cutoff: smoothie pours cleanly from spout into Glass 1, stops completely during transit, and pours into Glass 2 as pitcher level drops",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "event_id": "pour_second_glass_and_drip",
+            "clip_pad_frames": 150,
+            "num_frames": 8,
+            "question": "Watch the pouring video clip covering both glasses: does the smoothie stream pour from the tilted spout into Glass 1, stop completely when uprighted between glasses, and then pour into Glass 2 until both glasses reach matching levels while the orange smoothie level inside the clear pitcher visibly decreases?",
+            "pass_criteria": "Both glasses start empty and fill sequentially to visually matching levels without overflowing; pouring stream stops cleanly during transit between Glass 1 and Glass 2; smoothie level inside the clear pitcher visibly drops.",
+            "scoring_mode": "anchored_0_4",
+            "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
+            "anchors": {
+              "4": "Both glasses start empty and fill sequentially to visually matching levels without overflowing; pouring stream stops cleanly during transit between Glass 1 and Glass 2; smoothie level inside the clear pitcher visibly drops.",
+              "3": "Slight fill mismatch with clear transfer and cutoff.",
+              "2": "Both pours occur but one cutoff or depletion cue is weak.",
+              "1": "Only one convincing transfer or major volume inconsistency.",
+              "0": "No visible transfer into either glass."
+            }
+          },
+          "max_points": 6.25
+        },
+        {
+          "id": "CP_D4_spout_drip_and_cloth_wipe_causality_vlm",
+          "title": "Object-scene drip & cloth wipe causality: spout drip lands on wooden tray at end of Pour 2 and disappears only when wiped by the kitchen cloth (leaving stain on cloth)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "event_id": "tray_cloth_wipe_cleanup",
+            "clip_pad_frames": 75,
+            "num_frames": 8,
+            "question": "Watch the second-pour completion and cleanup clip: does a residual orange smoothie drip fall onto the wooden serving tray beside Glass 2 when finishing the second pour, and does the character then pick up the folded cloth and wipe across that exact spot so the drip puddle is removed from the tray while leaving an orange stain on the cloth?",
+            "pass_criteria": "Tray starts clean before Pour 2 ends; orange drip appears on tray beside Glass 2 as pitcher tilts up; character presses and wipes cloth over the drip; tray surface becomes clean again after the wipe.",
+            "scoring_mode": "anchored_0_4",
+            "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
+            "anchors": {
+              "4": "Tray starts clean before Pour 2 ends; orange drip appears on tray beside Glass 2 as pitcher tilts up; character presses and wipes cloth over the drip; tray surface becomes clean again after the wipe.",
+              "3": "Complete sequence with a small spatial offset.",
+              "2": "Drip and cleanup visible but cloth contact or timing is unclear.",
+              "1": "Only the drip or the cleanup is visible.",
+              "0": "Neither event occurs or the sequence is reversed."
+            }
+          },
+          "max_points": 6.25
+        },
+        {
+          "id": "CP_D4_finale_recap_and_state_persistence_vlm",
+          "title": "End-state persistence: pitcher returned to motor base with low residual smoothie and capped evenly with black lid while both filled glasses rest on clean tray through frame 840",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              720,
+              840
+            ],
+            "clip_pad_frames": 24,
+            "num_frames": 6,
+            "question": "Watch the closing shot through frame 840: is the depleted pitcher seated squarely back on the blender motor base with its black lid pressed evenly onto the rim, while both evenly filled smoothie glasses sit undisturbed on the wiped-clean wooden tray and the used cloth rests beside the tray?",
+            "pass_criteria": "Pitcher is seated on motor base with visibly reduced smoothie heel; black lid is capped evenly on pitcher rim; both filled glasses remain upright on clean wooden tray through frame 840.",
+            "scoring_mode": "anchored_0_4",
+            "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
+            "anchors": {
+              "4": "Pitcher is seated on motor base with visibly reduced smoothie heel; black lid is capped evenly on pitcher rim; both filled glasses remain upright on clean wooden tray through frame 840.",
+              "3": "A minor lid or seating offset, with the final state sustained.",
+              "2": "One required final state is missing or briefly resets.",
+              "1": "Several final states fail or reset.",
+              "0": "The required final arrangement is absent."
+            }
+          },
+          "max_points": 6.25
+        }
+      ]
+    },
+    {
+      "id": "R5_dynamic_tracking_camera_and_match_cuts",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_shot2_tracking_travel_and_frustum",
+          "title": "Shot 2 active camera and framing of blender_pitcher, glass_1, glass_2, serving_tray with 0.35 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_2_tracking_pour_and_wipe",
+            "must_frame_entities": [
+              "blender_pitcher",
+              "glass_1",
+              "glass_2",
+              "serving_tray"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.35,
+            "stride": 4,
+            "expected_frames": [
+              0,
+              0
+            ],
+            "shot_order": [
+              "shot_1_wide_unlidding",
+              "shot_2_tracking_pour_and_wipe",
+              "shot_3_wide_recap_finale"
+            ],
+            "total_frames": 840,
+            "exclude_camera": "CAM 01 | Source framing"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.5
+        },
+        {
+          "id": "CP_D5_three_shot_180_axis_continuity_vlm",
+          "title": "Three-shot edit (wide -> tracking close-up -> wide) maintains 180-deg spatial axis, smooth match-on-action timing, and unobstructed view of pours and wipe",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              1,
+              840
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Watch across both camera transitions: does the sequence cut smoothly on action from the opening wide shot into a genuinely moving oblique over-counter tracking shot and match-cut back to the wide shot without violating the 180-degree spatial axis or occluding the spout, glasses, drip, and wipe?",
+            "pass_criteria": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+            "scoring_mode": "anchored_0_4",
+            "deduction_focus": "Identify the visible checkpoint-specific discrepancy described in the scoring anchors and cite the affected frames.",
+            "anchors": {
+              "4": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+              "3": "A brief framing lapse leaves the action legible.",
+              "2": "One transition breaks continuity or one required action is obscured.",
+              "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
+              "0": "The prescribed shot sequence cannot be identified."
+            },
+            "frames": [
+              1,
+              77,
+              154,
+              230,
+              306,
+              382,
+              459,
+              535,
+              611,
+              687,
+              764,
+              840
+            ]
+          },
+          "max_points": 3.75
+        },
+        {
+          "id": "CP_D5_shot_1_wide_unlidding_camera",
+          "title": "Shot 1 active camera and framing of blender_motor_base, blender_pitcher, blender_lid",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_1_wide_unlidding",
+            "must_frame_entities": [
+              "blender_motor_base",
+              "blender_pitcher",
+              "blender_lid"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 4,
+            "expected_frames": [
+              1,
+              0
+            ],
+            "shot_order": [
+              "shot_1_wide_unlidding",
+              "shot_2_tracking_pour_and_wipe",
+              "shot_3_wide_recap_finale"
+            ],
+            "total_frames": 840,
+            "require_camera": "CAM 01 | Source framing"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.5
+        },
+        {
+          "id": "CP_D5_shot_3_wide_recap_finale_camera",
+          "title": "Shot 3 active camera and framing of blender_motor_base, blender_pitcher, glass_1, glass_2, serving_tray",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_3_wide_recap_finale",
+            "must_frame_entities": [
+              "blender_motor_base",
+              "blender_pitcher",
+              "glass_1",
+              "glass_2",
+              "serving_tray"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 4,
+            "expected_frames": [
+              0,
+              840
+            ],
+            "shot_order": [
+              "shot_1_wide_unlidding",
+              "shot_2_tracking_pour_and_wipe",
+              "shot_3_wide_recap_finale"
+            ],
+            "total_frames": 840,
+            "require_camera": "CAM 01 | Source framing"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.5
+        },
+        {
+          "id": "CP_D5_shot_1_wide_unlidding_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              1,
+              0
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 1 (Opening Establishing Wide): Begin on the native CAM 01 | Source framing camera from frame 1 through the lid placement on the counter and the initial pitcher lift off the motor base.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+              "3": "A brief framing lapse leaves the action legible.",
+              "2": "One transition breaks continuity or one required action is obscured.",
+              "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
+              "0": "The prescribed shot sequence cannot be identified."
+            },
+            "shot_id": "shot_1_wide_unlidding",
+            "shot_order": [
+              "shot_1_wide_unlidding",
+              "shot_2_tracking_pour_and_wipe",
+              "shot_3_wide_recap_finale"
+            ],
+            "total_frames": 840
+          },
+          "max_points": 1.25
+        },
+        {
+          "id": "CP_D5_shot_2_tracking_pour_and_wipe_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              0,
+              0
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 2 (Dynamic Oblique Countertop Tracking Close-Up): Cut on action as the lifted pitcher approaches the serving tray into an animated oblique over-counter close-up camera (~35°–55° front-left angle above island height). Rather than locking a static camera, execute a continuous lateral tracking glide (>= 0.35 m camera travel) following the spout across Glass 1, Glass 2, and the tray wipe—keeping the pitcher's falling internal liquid level, both rising glass liquid columns, the tray drip, and the cloth-to-tray wipe unobstructed in frame without clipping the character's head awkwardly or intersecting any mesh.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+              "3": "A brief framing lapse leaves the action legible.",
+              "2": "One transition breaks continuity or one required action is obscured.",
+              "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
+              "0": "The prescribed shot sequence cannot be identified."
+            },
+            "shot_id": "shot_2_tracking_pour_and_wipe",
+            "shot_order": [
+              "shot_1_wide_unlidding",
+              "shot_2_tracking_pour_and_wipe",
+              "shot_3_wide_recap_finale"
+            ],
+            "total_frames": 840
+          },
+          "max_points": 1.25
+        },
+        {
+          "id": "CP_D5_shot_3_wide_recap_finale_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              0,
+              840
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 3 (180°-Axis Match-on-Action Return Wide): Match-cut cleanly on the lid re-capping (or cloth set-down) back to CAM 01 | Source framing while preserving consistent 180° screen-left/right direction through frame 840, clearly presenting the capped blender on its base, both evenly filled smoothie glasses on the clean wooden tray, and the intact left-side kitchen props.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Three clear shots (opening wide -> moving oblique tracking insert -> closing wide); consistent left/right spatial orientation across cuts; clear unobstructed visibility of both pours and tray wipe.",
+              "3": "A brief framing lapse leaves the action legible.",
+              "2": "One transition breaks continuity or one required action is obscured.",
+              "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
+              "0": "The prescribed shot sequence cannot be identified."
+            },
+            "shot_id": "shot_3_wide_recap_finale",
+            "shot_order": [
+              "shot_1_wide_unlidding",
+              "shot_2_tracking_pour_and_wipe",
+              "shot_3_wide_recap_finale"
+            ],
+            "total_frames": 840
+          },
+          "max_points": 1.25
+        }
+      ]
+    },
+    {
+      "id": "R6_pouring_and_wiping_motion_naturalness",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part1",
+          "title": "Lift and tilt through both pours",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              1,
+              840
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 16,
+            "question": "Using the supplied evidence, assess Lift and tilt through both pours. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Shoulder, elbow, wrist and torso coordinate pitcher lift, tilt, recovery and the second pour.",
+            "scoring_mode": "anchored_0_4",
+            "deduction_focus": "Score only Lift and tilt through both pours. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Shoulder, elbow, wrist and torso coordinate pitcher lift, tilt, recovery and the second pour.",
+              "3": "The required Lift and tilt through both pours is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "motion_windows": [
+              "@pour_first_glass",
+              "@pour_second_glass_and_drip"
+            ]
+          },
+          "max_points": 7.5
+        },
+        {
+          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part2",
+          "title": "Cloth pickup and wipe articulation",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              1,
+              840
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 16,
+            "question": "Using the supplied evidence, assess Cloth pickup and wipe articulation. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The arm approaches, presses and moves the cloth continuously through the wipe.",
+            "scoring_mode": "anchored_0_4",
+            "deduction_focus": "Score only Cloth pickup and wipe articulation. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "The arm approaches, presses and moves the cloth continuously through the wipe.",
+              "3": "The required Cloth pickup and wipe articulation is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "motion_windows": [
+              "@tray_cloth_wipe_cleanup"
+            ]
+          },
+          "max_points": 4.5
+        },
+        {
+          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm_part3",
+          "title": "Lid pickup and capping motion",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "default_window": [
+              1,
+              840
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 16,
+            "question": "Using the supplied evidence, assess Lid pickup and capping motion. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The free hand approaches the lid, lifts it and presses it onto the pitcher with continuous wrist motion.",
+            "scoring_mode": "anchored_0_4",
+            "deduction_focus": "Score only Lid pickup and capping motion. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "The free hand approaches the lid, lifts it and presses it onto the pitcher with continuous wrist motion.",
+              "3": "The required Lid pickup and capping motion is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "motion_windows": [
+              "@pitcher_reseat_and_lid_cap"
+            ]
+          },
+          "max_points": 3.0
+        }
+      ]
+    }
+  ],
+  "visual_target": "Match Baseline Granularity and Palette. Use the kitchen baseline for hand shape and palette. Inspect hollow glasses, rimmed tray and folded cloth.",
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1"
+}

@@ -881,9 +881,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_roof_a_track_travel_and_framing",
-            "title": "Shot 1 (Frames 1-120) executes genuine eastward tracking motion (>=5.5m 3D camera travel) along Roof A's South flank while keeping p01_lead_traceur cleanly framed",
+            "title": "Shot 1 active camera and framing of p01_lead_traceur with 5.5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_roof_a_kong_vault_track",
@@ -892,7 +892,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 5.5,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                1,
+                120
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -903,9 +907,9 @@
           },
           {
             "id": "CP_D5_shot2_alley_zipline_track_travel_and_framing",
-            "title": "Shot 2 (Frames 121-240) executes aerial canyon tracking (>=7.0m 3D camera travel) across the alley while keeping p01_lead_traceur and zipline_pulley_trolley framed",
+            "title": "Shot 2 active camera and framing of p01_lead_traceur, zipline_pulley_trolley with 7 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_alley_zipline_and_canyon_track",
@@ -915,7 +919,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 7.0,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                121,
+                240
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -926,9 +934,9 @@
           },
           {
             "id": "CP_D5_shot3_billboard_flip_chase_travel_and_framing",
-            "title": "Shot 3 (Frames 241-403) executes three-quarter rooftop chase (>=6.0m 3D camera travel) across Roof B while keeping p01_lead_traceur framed through wall-run and side-flip launch",
+            "title": "Shot 3 active camera and framing of p01_lead_traceur with 6 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_billboard_wall_run_and_flip_chase",
@@ -937,7 +945,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 6.0,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                241,
+                403
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -948,9 +960,9 @@
           },
           {
             "id": "CP_D5_shot4_helipad_roll_and_3roof_crane_framing",
-            "title": "Shot 4 (Frames 404-504) executes landing follow into elevated South-Southeast crane pullback (>=5.5m 3D camera travel) keeping p01_lead_traceur cleanly framed",
+            "title": "Shot 4 active camera and framing of p01_lead_traceur with 5.5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_helipad_roll_and_three_roof_crane",
@@ -959,7 +971,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 5.5,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                404,
+                504
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -976,19 +992,117 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                96,
+                1,
                 504
               ],
-              "clip_pad_frames": 6,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "reference_images": [
                 "inputs/R2_shot_state_board.jpg"
               ],
               "question": "Evaluate on 0-4 the 4-shot camera choreography across exact cut boundaries (Frames 1-120, 121-240, 241-403, 404-504): (1) Do all three cuts (@121 trolley load, @241 Roof B wall approach, @404 late flip descent before touchdown) match seamlessly on 3D pose and velocity without action replay or spatial jumps? (2) Do all 4 cameras stay on the consistent Southern 180-degree hemisphere so West (Roof A) stays on screen-left and East (Roof C) stays on screen-right across every cut matching R2 Panels 01-04? (3) Does Shot 2 reveal deep street-canyon parallax below the cable, and does Shot 4's elevated South-Southeast crane pullback separate Roof C (kneeling P01, P03, open yellow gates), Roof B (docked trolley beside bumper, sprinting P02, curved billboard), and Roof A (open HVAC lid) cleanly without projection occlusion?",
               "pass_criteria": "Exact frame-accurate match-on-action cuts at Frames 121, 241, and 404; unbroken Southern 180-degree screen-direction continuity across all 4 shots; clear sightlines onto active contacts and deep alley traffic in Shot 2; and clean lateral-elevated projection separation of all 3 roofs and all 4 persistent states in Shot 4 matching R2 Panel 04.",
-              "deduction_focus": "Deduct strictly from 4 if: cuts occur at wrong frames or exhibit pose/position jumps or replayed actions; any camera crosses the 180-degree axis flipping Roof A to screen-right; foreground parapets or masts occlude palm-latch, grip-bumper, wall-shoe, or roll contacts; or Shot 4 fails to reveal the docked trolley on Roof B and open HVAC lid on Roof A simultaneously."
+              "deduction_focus": "Deduct strictly from 4 if: cuts occur at wrong frames or exhibit pose/position jumps or replayed actions; any camera crosses the 180-degree axis flipping Roof A to screen-right; foreground parapets or masts occlude palm-latch, grip-bumper, wall-shoe, or roll contacts; or Shot 4 fails to reveal the docked trolley on Roof B and open HVAC lid on Roof A simultaneously.",
+              "frames": [
+                1,
+                120,
+                121,
+                240,
+                241,
+                403,
+                404,
+                504
+              ]
             },
-            "max_points": 2.4
+            "max_points": 1.2
+          },
+          {
+            "id": "CP_D5_shot_1_roof_a_kong_vault_track_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                120
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/R2_shot_state_board.jpg"
+              ],
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 1. Phase 1 · Shot 1 (0.00 s – 5.00 s, Frames 1 – 120) — shot_1_roof_a_kong_vault_track (CAM 1: 28 mm South-Flank Eastward Track on ROOF A, >= 5.5 m 3D Camera Travel): Framing: On Frame 1, CAM 1 frames P01 on ROOF A's west run-up lane and hvac_unit_housing looking North-Northeast (p02_pursuit_traceur, alley_delivery_van, and p04_alley_sidewalk_walker strictly outside CAM 1's frustum), then tracks Eastward alongside P01 and widens/rises slightly as P01 leaps for zipline_pulley_trolley.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_1_roof_a_kong_vault_track"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_2_alley_zipline_and_canyon_track_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                121,
+                240
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/R2_shot_state_board.jpg"
+              ],
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 2. Phase 2 · Shot 2 (5.00 s – 10.00 s, Frames 121 – 240) — shot_2_alley_zipline_and_canyon_track (CAM 2: 24 mm South-Side Aerial Canyon Track Looking North-Northeast, >= 7.0 m 3D Camera Travel): Framing: Hard match-on-action cut at Frame 121 to CAM 2 tracking parallel-diagonal to the descending cable from the South side of the alley looking North-Northeast (matching R2 Panel 02: ROOF A and open HVAC lid on screen-left, deep brick street canyon below center, ROOF B and curved_billboard_wall on screen-right).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_2_alley_zipline_and_canyon_track"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_3_billboard_wall_run_and_flip_chase_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                241,
+                403
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/R2_shot_state_board.jpg"
+              ],
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 3. Phase 3 · Shot 3 (10.00 s – 16.79 s, Frames 241 – 403) — shot_3_billboard_wall_run_and_flip_chase (CAM 3: 28 mm Low-Medium Three-Quarter Chase Along ROOF B Looking North-Northeast, >= 6.0 m 3D Camera Travel): Framing: Hard match-on-action cut at Frame 241 to CAM 3 tracking eastward along ROOF B's open apron to frame P01's diagonal wall-run contacts on curved_billboard_wall and following his eastward takeoff across the second gap toward ROOF C's yellow safety gates (matching R2 Panel 03).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_3_billboard_wall_run_and_flip_chase"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_4_helipad_roll_and_three_roof_crane_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                404,
+                504
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/R2_shot_state_board.jpg"
+              ],
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 4. Phase 4 · Shot 4 (16.83 s – 21.00 s, Frames 404 – 504) — shot_4_helipad_roll_and_three_roof_crane (CAM 4: 24 mm Touchdown Follow into Elevated South-Southeast Crane Pullback Looking West-Northwest, >= 5.5 m 3D Camera Travel): Match-on-Action Touchdown, Shoulder-Roll & Single-Knee Finish: Continuing Frame 403's exact descending velocity without pose reset, P01 untucks into a two-foot landing on roof_c_helipad_deck_slab inside the open gate lane (~Frame 408–410, ~17.0 s), channels forward momentum immediately into a diagonal Parkour Shoulder-Roll (Frames 411–442, smooth feet -> knees -> tucked forearm/shoulder -> diagonal back -> feet contact transfer with zero head impact or slab penetration), and pivots smoothly (Frames 443–450) into a poised 3-point single-knee landing crouch facing West with his grounded knee, opposite lead foot, and stabilizing hand planted firmly on roof_c_helipad_deck_slab directly across the central white H bars of helipad_h_marking (Frames 450–504, subtle chest-breathing micro-motion, while P03 raises spotter_signal_baton clear outside the H circle).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_4_helipad_roll_and_three_roof_crane"
+            },
+            "max_points": 0.3
           }
         ]
       },
@@ -1057,7 +1171,7 @@
                 20,
                 496
               ],
-              "clip_pad_frames": 6,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Sprint, Kong vault and zipline transfer. Cite the relevant camera view or frame range.",
               "pass_criteria": "The runner preloads the Kong vault, transfers support to the zipline and absorbs the drop.",
@@ -1071,7 +1185,30 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                21,
+                41,
+                60,
+                80,
+                100,
+                120,
+                121,
+                141,
+                161,
+                180,
+                200,
+                220,
+                240,
+                241,
+                247,
+                252,
+                258,
+                264,
+                269,
+                275
+              ]
             },
             "max_points": 4.4
           },
@@ -1086,7 +1223,7 @@
                 20,
                 496
               ],
-              "clip_pad_frames": 6,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Wall-run, side-flip and landing roll. Cite the relevant camera view or frame range.",
               "pass_criteria": "The banked wall-run feeds a side-flip with a ballistic arc, followed by a continuous shoulder roll and kneeling recovery.",
@@ -1100,7 +1237,23 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                241,
+                268,
+                295,
+                322,
+                349,
+                376,
+                403,
+                404,
+                421,
+                437,
+                454,
+                471,
+                487,
+                504
+              ]
             },
             "max_points": 4.4
           },
@@ -1115,7 +1268,7 @@
                 20,
                 496
               ],
-              "clip_pad_frames": 6,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Pursuit, supporting cast and van kinematics. Cite the relevant camera view or frame range.",
               "pass_criteria": "The pursuer changes direction with weight transfer, supporting actors walk with grounded steps, and van wheels track travel.",
@@ -1129,7 +1282,30 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                21,
+                41,
+                60,
+                80,
+                100,
+                120,
+                121,
+                141,
+                161,
+                180,
+                200,
+                220,
+                240,
+                404,
+                421,
+                437,
+                454,
+                471,
+                487,
+                504
+              ]
             },
             "max_points": 2.2
           }
@@ -1137,7 +1313,7 @@
       }
     ],
     "visual_target": "Detailed Proxy · Object-Level Solid Color. Read parkour performers by sculpted head/hood silhouettes, jointed limbs and object colors.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1226,16 +1402,16 @@
       "title": "分镜 3–4 物理因果与三屋顶持久状态总审计：P03 提前推开双黄门并持棒快步撤离 → P01 弧形壁 3–4 步离地蹬墙跑接 g=9.81 m/s² 抛物线 360° 侧空翻穿双黄门 → 肩滚翻接 H 标朝西三点单膝定格，尾镜无遮挡同框三屋顶四项持久状态与冲上 Roof B 的追兵 P02（0–4 五档锚定）"
     },
     "CP_D5_shot1_roof_a_track_travel_and_framing": {
-      "title": "分镜 1（Frames 1–120）Roof A 南侧向东横移跟拍视锥探针：三维相机位移 >=5.5m 且全程稳固框入领跑者 p01_lead_traceur"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 5.5 米"
     },
     "CP_D5_shot2_alley_zipline_track_travel_and_framing": {
-      "title": "分镜 2（Frames 121–240）街巷峡谷高空斜向跟拍视锥探针：三维相机位移 >=7.0m 且全程稳固框入 p01_lead_traceur 与 zipline_pulley_trolley"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 7 米"
     },
     "CP_D5_shot3_billboard_flip_chase_travel_and_framing": {
-      "title": "分镜 3（Frames 241–403）Roof B 四分之三追逐跟拍视锥探针：三维相机位移 >=6.0m 且全程稳固框入蹬墙跑至起跳侧空翻的 p01_lead_traceur"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 6 米"
     },
     "CP_D5_shot4_helipad_roll_and_3roof_crane_framing": {
-      "title": "分镜 4（Frames 404–504）落地跟随顺接南偏东南高机位三屋顶摇臂拉升视锥探针：三维相机位移 >=5.5m 且全程稳固框入领跑者 p01_lead_traceur"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 5.5 米"
     },
     "CP_D5_four_shot_match_cuts_hemisphere_and_audit_sightlines_vlm": {
       "title": "四分镜精准动作顺接切镜（@121/@241/@404）、南侧 180° 半球西左东右轴线一致性、分镜 2 深街巷视差及分镜 4 三屋顶持久状态无重叠投影分离度（0–4 五档锚定）"
@@ -1250,13 +1426,25 @@
       "title": "五连高难跑酷全身生物力学（爆发冲刺、双掌猩猩跳、滑索钟摆悬吊与制动下落、弧形倾斜蹬墙跑、地球重力 360° 团身侧空翻、斜向肩滚翻与微呼吸单膝跪姿）、P02 追击敏捷度、P03/P04 步态与货车四轮滚动自然度（0–4 五档锚定）"
     },
     "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part1": {
-      "title": "Sprint, Kong vault and zipline transfer"
+      "title": "冲刺、猩猩跳与滑索承重转换"
     },
     "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part2": {
-      "title": "Wall-run, side-flip and landing roll"
+      "title": "蹬墙跑、侧空翻与落地滚翻"
     },
     "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part3": {
-      "title": "Pursuit, supporting cast and van kinematics"
+      "title": "追逐者、配角与厢式车运动"
+    },
+    "CP_D5_shot_1_roof_a_kong_vault_track_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_alley_zipline_and_canyon_track_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_billboard_wall_run_and_flip_chase_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_helipad_roll_and_three_roof_crane_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1278,7 +1466,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 81.84,
+      "total_score": 89.23,
       "dimensions": [
         {
           "id": "D1",
@@ -1304,22 +1492,22 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.875,
-          "score": 21.88,
+          "normalized": 0.9062,
+          "score": 22.66,
           "max_score": 25.0
         },
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.9,
-          "score": 10.8,
+          "normalized": 0.9437,
+          "score": 11.32,
           "max_score": 12.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.1667,
-          "score": 2.17,
+          "normalized": 0.6346,
+          "score": 8.25,
           "max_score": 13.0
         }
       ],
@@ -1359,11 +1547,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..504] The environment and characters generally capture the stepped industrial layout and solid white-model shading style, showing minor geometric simplifications on secondary props. | Observed Defects: Frame 57..113: HVAC interior fan rotor geometry is simplified and partially clipped.; Frame 392..448: Double yellow gate structure shows simplified tubular framing compared to reference target.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..504] The scene effectively captures the required 3D layout, articulated proxy figures, and clean untextured solid-color shading matching the reference style, exhibiting only minor simplifications in interior mechanical cavities and background cityscape detailing. | Observed Defects: Frame 57..113: The HVAC unit opens but has a simplified interior cavity structure relative to full mechanical reference specifications.; Frame 169..225: The background cityscape uses simplified low-poly proxy blocks with reduced structural architectural detailing.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 57..113: HVAC interior fan rotor geometry is simplified and partially clipped.",
-            "Frame 392..448: Double yellow gate structure shows simplified tubular framing compared to reference target."
+            "Frame 57..113: The HVAC unit opens but has a simplified interior cavity structure relative to full mechanical reference specifications.",
+            "Frame 169..225: The background cityscape uses simplified low-poly proxy blocks with reduced structural architectural detailing."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1390,11 +1578,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..496] The staging topology faithfully adheres to the stepped roof heights and major set pieces from the references. Minor state initialization and gate transition timing deviations are present. | Observed Defects: Frame 1..64: HVAC hatch lid is partially ajar and opens abruptly rather than starting fully flush.; Frame 392..426: Yellow gates on Roof C are already open prior to the runner's approach rather than visibly swinging open dynamically during the sequence.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..496] The sequence follows the stepped roof topology, asset states, and staging from the references, with only minor spatial and timing discrepancies. | Observed Defects: Frame 1..114: Initial placement and framing of the HVAC unit and zipline anchor show minor spatial proportion variations relative to the reference blueprint.; Frame 392..426: Yellow safety gate swing animation timing and positioning on Roof C show slight alignment deviations from R2 Panel 03.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..64: HVAC hatch lid is partially ajar and opens abruptly rather than starting fully flush.",
-            "Frame 392..426: Yellow gates on Roof C are already open prior to the runner's approach rather than visibly swinging open dynamically during the sequence."
+            "Frame 1..114: Initial placement and framing of the HVAC unit and zipline anchor show minor spatial proportion variations relative to the reference blueprint.",
+            "Frame 392..426: Yellow safety gate swing animation timing and positioning on Roof C show slight alignment deviations from R2 Panel 03."
           ],
           "max_points": 6.0,
           "earned_points": 4.5
@@ -1553,7 +1741,7 @@
           "passed": true,
           "evidence": "p90 surface gap(alley_delivery_van+p04_alley_sidewalk_walker <-> alley_road_and_sidewalk_slab) over frames [121,240] = 40.8 mm (min=0.0mm, max=54.3mm) -> norm=0.79",
           "max_points": 1.6,
-          "earned_points": 1.264
+          "earned_points": 1.2635
         },
         {
           "id": "CP_D3_spotter_baton_sustained_grasp",
@@ -1679,17 +1867,16 @@
           "item": "[D4] Shots 1-2 multi-level causality: P01 Kong-vault pops HVAC hatch revealing continuously spinning fan rotor -> leaps to load zipline trolley -> accelerates across alley above moving van & walker -> docks at Roof B bumper, stranding pursuing P02 onto flank stair (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..240] The primary causal sequence of the vault, zipline descent, and pursuit diversion is functional, but relies on noticeably mechanical kinematics and simplified momentum transfer. | Observed Defects: Frame 54..81: HVAC lid pops open abruptly without natural hinge damping, and the hand-vault impulse transfer lacks realistic contact weight deformation.; Frame 107..134: Zipline grab shows rigid attachment without dynamic cable sag or spring recoil under P01's landing mass.; Frame 187..213: P01's trolley stop and drop onto Roof B exhibits simplified momentum arrest with limited inertial swing.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..240] Core causal sequence across shots 1 and 2 executes well, including vault, lid opening, zipline traversal, and secondary elements, but shows minor mechanical keyframing stiffness during contact and dismount. | Observed Defects: Frame 54..81: HVAC hatch lid pops open without substantial physical impulse contact delay, showing rigid mechanical interpolation.; Frame 187..240: Pulley arrest and character dismount on Roof B lack soft dynamic momentum transfer; character transitions abruptly into standing posture.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 54..81: HVAC lid pops open abruptly without natural hinge damping, and the hand-vault impulse transfer lacks realistic contact weight deformation.",
-            "Frame 107..134: Zipline grab shows rigid attachment without dynamic cable sag or spring recoil under P01's landing mass.",
-            "Frame 187..213: P01's trolley stop and drop onto Roof B exhibits simplified momentum arrest with limited inertial swing."
+            "Frame 54..81: HVAC hatch lid pops open without substantial physical impulse contact delay, showing rigid mechanical interpolation.",
+            "Frame 187..240: Pulley arrest and character dismount on Roof B lack soft dynamic momentum transfer; character transitions abruptly into standing posture."
           ],
           "max_points": 3.125,
-          "earned_points": 1.5625
+          "earned_points": 2.3438
         },
         {
           "id": "CP_D4_shots3_4_wallrun_flip_gates_and_3roof_audit_vlm",
@@ -1700,11 +1887,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 241..504] The sequence partially realizes the multi-agent events and roof transitions, but relies on simplified keyframe physics and lacks convincing contact causality for the gate interaction and landing momentum. | Observed Defects: Frame 384..408: P01's aerial flip exhibits mechanical linear trajectory without realistic angular momentum and impact absorption.; Frame 408..432: Spotter agent P03 and the yellow gates lack clear physical unlatching interaction prior to P01's landing.",
+          "evidence": "[Level 2/4 (0.50) | Frame 241..504] Core causal actions and persistent roof states occur across the sequence, but key agent interactions and aerial flips exhibit noticeable mechanical stiffness and simplified physics. | Observed Defects: Frame 384..432: The side-flip trajectory and aerial flip motion lack realistic gravity and momentum transfer, appearing floaty.; Frame 408..456: The safety spotter's gate manipulation and clearing motion lack detailed causal physical interaction with the gate panels.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 384..408: P01's aerial flip exhibits mechanical linear trajectory without realistic angular momentum and impact absorption.",
-            "Frame 408..432: Spotter agent P03 and the yellow gates lack clear physical unlatching interaction prior to P01's landing."
+            "Frame 384..432: The side-flip trajectory and aerial flip motion lack realistic gravity and momentum transfer, appearing floaty.",
+            "Frame 408..456: The safety spotter's gate manipulation and clearing motion lack detailed causal physical interaction with the gate panels."
           ],
           "max_points": 3.125,
           "earned_points": 1.5625
@@ -1713,12 +1900,12 @@
           "id": "CP_D5_shot1_roof_a_track_travel_and_framing",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
-          "item": "[D5] Shot 1 (Frames 1-120) executes genuine eastward tracking motion (>=5.5m 3D camera travel) along Roof A's South flank while keeping p01_lead_traceur cleanly framed",
+          "item": "[D5] Shot 1 active camera and framing of p01_lead_traceur with 5.5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_roof_a_kong_vault_track [1,120] cam=CAM 1 • Eastward roof track: framing_rate=100.00%, cam_travel=16.91m (req>=5.50m) -> norm=1.00",
+          "evidence": "shot_1_roof_a_kong_vault_track [1,120] CAM 1 • Eastward roof track: framing=1.000, path=17.28m, credited travel=17.28/5.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1726,12 +1913,12 @@
           "id": "CP_D5_shot2_alley_zipline_track_travel_and_framing",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
-          "item": "[D5] Shot 2 (Frames 121-240) executes aerial canyon tracking (>=7.0m 3D camera travel) across the alley while keeping p01_lead_traceur and zipline_pulley_trolley framed",
+          "item": "[D5] Shot 2 active camera and framing of p01_lead_traceur, zipline_pulley_trolley with 7 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_alley_zipline_and_canyon_track [121,240] cam=CAM 2 • Freight avenue descent: framing_rate=100.00%, cam_travel=16.90m (req>=7.00m) -> norm=1.00",
+          "evidence": "shot_2_alley_zipline_and_canyon_track [121,240] CAM 2 • Freight avenue descent: framing=1.000, path=17.29m, credited travel=17.29/7m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1739,12 +1926,12 @@
           "id": "CP_D5_shot3_billboard_flip_chase_travel_and_framing",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
-          "item": "[D5] Shot 3 (Frames 241-403) executes three-quarter rooftop chase (>=6.0m 3D camera travel) across Roof B while keeping p01_lead_traceur framed through wall-run and side-flip launch",
+          "item": "[D5] Shot 3 active camera and framing of p01_lead_traceur with 6 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_billboard_wall_run_and_flip_chase [241,403] cam=CAM 3 • Wall and second gap: framing_rate=100.00%, cam_travel=43.07m (req>=6.00m) -> norm=1.00",
+          "evidence": "shot_3_billboard_wall_run_and_flip_chase [241,403] CAM 3 • Wall and second gap: framing=1.000, path=43.49m, credited travel=43.49/6m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1752,12 +1939,12 @@
           "id": "CP_D5_shot4_helipad_roll_and_3roof_crane_framing",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
-          "item": "[D5] Shot 4 (Frames 404-504) executes landing follow into elevated South-Southeast crane pullback (>=5.5m 3D camera travel) keeping p01_lead_traceur cleanly framed",
+          "item": "[D5] Shot 4 active camera and framing of p01_lead_traceur with 5.5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_helipad_roll_and_three_roof_crane [404,504] cam=CAM 4 • Helipad to district crane: framing_rate=100.00%, cam_travel=29.19m (req>=5.50m) -> norm=1.00",
+          "evidence": "shot_4_helipad_roll_and_three_roof_crane [404,504] CAM 4 • Helipad to district crane: framing=1.000, path=29.19m, credited travel=29.19/5.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1768,17 +1955,85 @@
           "item": "[D5] Four-shot match-on-action cuts (@121, @241, @404), consistent Southern 180-deg hemisphere (West screen-left, East screen-right), deep canyon parallax in Shot 2, and unobstructed three-roof projection separation in Shot 4 (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..504] Cut boundaries align accurately at frames 121, 241, and 404 while preserving the 180-degree spatial axis. Sightlines remain clear, though framing transitions show slight composition variances from the reference boards. | Observed Defects: Frame 241..300: Framing in Shot 3 starts very wide and somewhat distant compared to reference storyboard framing, slightly diminishing focus on the initial run approach.; Frame 404..450: Shot 4 transition exhibits a slightly loose framing shift before settling into the wide three-roof audit crane pullback.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 241..300: Framing in Shot 3 starts very wide and somewhat distant compared to reference storyboard framing, slightly diminishing focus on the initial run approach.",
+            "Frame 404..450: Shot 4 transition exhibits a slightly loose framing shift before settling into the wide three-roof audit crane pullback."
+          ],
+          "max_points": 1.2,
+          "earned_points": 0.9
+        },
+        {
+          "id": "CP_D5_shot_1_roof_a_kong_vault_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 1..120] The camera executes the required eastward tracking trajectory and maintains clear sightlines on the primary parkour run and vault. A minor framing intrusion occurs early in the shot. | Observed Defects: Frames 1..35: Framing includes secondary character (p02_pursuit_traceur) entering the left side of the frustum, slightly departing from the strict framing constraint.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 1..35: Framing includes secondary character (p02_pursuit_traceur) entering the left side of the frustum, slightly departing from the strict framing constraint."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_2_alley_zipline_and_canyon_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..240] Camera executes smooth parallel tracking along the alley canyon maintaining proper orientation, though subject scale is smaller than reference panel. | Observed Defects: Frame 121..240: Camera framing is pulled significantly farther back into an overhead aerial perspective compared to R2 Panel 02, diminishing subject prominence across the zipline traverse.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 121..240: Camera framing is pulled significantly farther back into an overhead aerial perspective compared to R2 Panel 02, diminishing subject prominence across the zipline traverse."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_3_billboard_wall_run_and_flip_chase_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 90..504] The camera setup maintains reasonable screen direction across the sequence, but cut boundaries exhibit visible match-on-action discrepancies and imperfect framing transitions. | Observed Defects: Frame 121..133: Action discontinuity and spatial jump across the Shot 1 to Shot 2 cut boundary.; Frame 404..430: Cut transition lacks precise match-on-action alignment during the descent.; Frame 467..504: Final wide pullback exhibits slight compositional crowding between Roof A and Roof B structures.",
+          "evidence": "[Level 2/4 (0.50) | Frame 241..403] The camera executes tracking across the sequence, but starts from an excessively high angle and experiences minor framing drift during the final gap leap. | Observed Defects: Frame 241..270: Extreme high-angle bird's-eye perspective deviates from the specified low-medium three-quarter chase angle.; Frame 380..403: Camera trajectory exhibits awkward framing drift during the gap leap, losing optimal composition relative to R2 panel 03.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 121..133: Action discontinuity and spatial jump across the Shot 1 to Shot 2 cut boundary.",
-            "Frame 404..430: Cut transition lacks precise match-on-action alignment during the descent.",
-            "Frame 467..504: Final wide pullback exhibits slight compositional crowding between Roof A and Roof B structures."
+            "Frame 241..270: Extreme high-angle bird's-eye perspective deviates from the specified low-medium three-quarter chase angle.",
+            "Frame 380..403: Camera trajectory exhibits awkward framing drift during the gap leap, losing optimal composition relative to R2 panel 03."
           ],
-          "max_points": 2.4,
-          "earned_points": 1.2
+          "max_points": 0.3,
+          "earned_points": 0.15
+        },
+        {
+          "id": "CP_D5_shot_4_helipad_roll_and_three_roof_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 404..504] The camera motion executes the planned touchdown follow and elevated crane pullback across the roofs smoothly, maintaining unobstructed sightlines with only minor framing imbalance in the extreme wide pullback. | Observed Defects: Frame 447..504: The crane pullback transitions rapidly to a very distant wide shot, leaving the primary performer tiny in frame and slightly de-emphasizing the key landing pose.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 447..504: The crane pullback transitions rapidly to a very distant wide shot, leaving the primary performer tiny in frame and slightly de-emphasizing the key landing pose."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
         },
         {
           "id": "CP_D6_spotter_roof_c_active_walk_anti_skating",
@@ -1790,7 +2045,7 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [331,440] = 2.850 m/s (109 stance samples) -> norm=0.00",
-          "max_points": 4.333333333333333,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
@@ -1803,33 +2058,84 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [121,240] = 2.918 m/s (119 stance samples) -> norm=0.00",
-          "max_points": 4.333333333333333,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm",
+          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_acrobatic_parkour_biomechanics_and_multi_actor_kinematics",
-          "item": "[D6] Full-body parkour acrobatics (Kong vault, pendulum zipline swing & arrest, banked wall-run steps, g=9.81 m/s^2 tucked side-flip, diagonal shoulder-roll & breathing kneel), P02 pursuit agility, P03/P04 gaits, and van rolling-wheel kinematics (0-4 anchored)",
+          "item": "[D6] Sprint, Kong vault and zipline transfer",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 14..502] The full parkour sequence is recognizable, but character motions display noticeable stiffness, linear interpolation in jumps, and foot sliding during wall interaction. | Observed Defects: Frame 40..80: Vault lacks full fluid hip flexion and natural follow-through, showing stiff torso posing.; Frame 300..340: Wall-run exhibits foot sliding and rigid body orientation against the curved board.; Frame 370..410: Drop and landing trajectory lacks realistic gravity arc, feeling slightly linear with abrupt landing deceleration.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 1..240] The sprint, vault over the rooftop unit, and zipline transfer are executed clearly, though minor linear interpolation and limited impact absorption soften the realism. | Observed Defects: Frames 41..60: Vault takeoff shows slight foot sliding and reduced anticipation/preload before hand contact.; Frames 220..240: Zipline landing exhibits stiff knee flexion with modest impact absorption follow-through.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 40..80: Vault lacks full fluid hip flexion and natural follow-through, showing stiff torso posing.",
-            "Frame 300..340: Wall-run exhibits foot sliding and rigid body orientation against the curved board.",
-            "Frame 370..410: Drop and landing trajectory lacks realistic gravity arc, feeling slightly linear with abrupt landing deceleration."
+            "Frames 41..60: Vault takeoff shows slight foot sliding and reduced anticipation/preload before hand contact.",
+            "Frames 220..240: Zipline landing exhibits stiff knee flexion with modest impact absorption follow-through."
           ],
-          "max_points": 4.333333333333333,
-          "earned_points": 2.1667
+          "max_points": 4.4,
+          "earned_points": 3.3
+        },
+        {
+          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_parkour_biomechanics_and_multi_actor_kinematics",
+          "item": "[D6] Wall-run, side-flip and landing roll",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 241..504] The sequence clearly executes the wall-run, aerial flip, and landing roll into recovery, showing minor kinematic stiffness and foot sliding. | Observed Defects: Frames 295..322: Wall-run foot plant shows slight sliding against the billboard surface.; Frames 403..437: Transition between the flip landing and roll displays somewhat rigid keyframe interpolation.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 295..322: Wall-run foot plant shows slight sliding against the billboard surface.",
+            "Frames 403..437: Transition between the flip landing and roll displays somewhat rigid keyframe interpolation."
+          ],
+          "max_points": 4.4,
+          "earned_points": 3.3
+        },
+        {
+          "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_parkour_biomechanics_and_multi_actor_kinematics",
+          "item": "[D6] Pursuit, supporting cast and van kinematics",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 1..504] Pursuit dynamics and secondary actor movements are recognizable overall, but show minor stiffness and tracking limitations. | Observed Defects: Frames 404..454: Supporting figure in orange exhibits stiff linear locomotion and mild foot sliding on the helipad.; Frames 121..240: Ground vehicle translation displays slight linear pacing without noticeable wheel rotation detail.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 404..454: Supporting figure in orange exhibits stiff linear locomotion and mild foot sliding on the helipad.",
+            "Frames 121..240: Ground vehicle translation displays slight linear pacing without noticeable wheel rotation detail."
+          ],
+          "max_points": 2.2,
+          "earned_points": 1.65
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 81.84 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 89.23 / 100.",
+      "provenance": {
+        "task_id": "4d_160_gen_img",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "ebc735d2c0d7dc73e9239843a8f563bac3f31dd7226c40faf374b25cd72a9dd4",
+          "scene.blend": "86c8fb489be5356371355e471cc52afad910a97652497649eb9a5682124e203e",
+          "scene_manifest.json": "dc83a7ba1cf23e7cf285200e584c0d5864f3a3bb70bc91ec8a5a568fd031337d"
+        },
+        "spec_sha256": "d151707845afd8b38224642c14dd2d5a397896e5a7fea0498fb2f60ce8dda13e",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

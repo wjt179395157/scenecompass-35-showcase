@@ -817,9 +817,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_garden_establishing_track_code",
-            "title": "Shot 1 (Frames 1-120) medium-wide establishing tracking camera executes >= 1.6m 3D travel while keeping p01_gardener, hose_spray_nozzle, p02_prankster_boy, and standpipe_tap_pillar framed",
+            "title": "Shot 1 active camera and framing of p01_gardener, hose_spray_nozzle, p02_prankster_boy, standpipe_tap_pillar with 1.6 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_garden_establishing_track",
@@ -831,7 +831,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.6,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                1,
+                120
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -842,9 +846,9 @@
           },
           {
             "id": "CP_D5_shot2_low_split_depth_kink_and_cutoff_code",
-            "title": "Shot 2 (Frames 121-252) low two-depth oblique push-in executes >= 0.9m 3D travel while keeping both p02_prankster_boy and p01_gardener + hose_spray_nozzle framed simultaneously",
+            "title": "Shot 2 active camera and framing of p01_gardener, hose_spray_nozzle, p02_prankster_boy with 0.9 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_low_split_depth_kink_and_cutoff",
@@ -855,7 +859,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 0.9,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                121,
+                252
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -866,9 +874,9 @@
           },
           {
             "id": "CP_D5_shot3_hose_surge_whip_pan_and_recoil_code",
-            "title": "Shot 3 (Frames 253-348) high-speed lateral hose-line whip-pan / tracking dolly executes >= 2.5m 3D lateral travel arriving cleanly onto p01_gardener and hose_spray_nozzle for the surge splash and full recoil",
+            "title": "Shot 3 active camera and framing of p01_gardener, hose_spray_nozzle with 2.5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_hose_surge_whip_pan_and_recoil",
@@ -878,7 +886,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 2.5,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                253,
+                348
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -889,9 +901,9 @@
           },
           {
             "id": "CP_D5_shot4_getaway_chase_and_tap_shutoff_code",
-            "title": "Shot 4 (Frames 349-456) medium-wide cross-action tracking camera executes >= 1.8m 3D travel framing p01_gardener, p02_prankster_boy, p04_tap_helper, standpipe_tap_pillar, and tap_cross_handle",
+            "title": "Shot 4 active camera and framing of p01_gardener, p02_prankster_boy, p04_tap_helper, standpipe_tap_pillar, tap_cross_handle with 1.8 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_getaway_chase_and_tap_shutoff",
@@ -904,7 +916,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.8,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                349,
+                456
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -915,9 +931,9 @@
           },
           {
             "id": "CP_D5_shot5_elevated_backyard_aftermath_pullback_code",
-            "title": "Shot 5 (Frames 457-576) elevated master crane pullback executes >= 2.0m 3D travel framing all 5 actors (p01-p05), gardener_sun_hat, garden_wheelbarrow, and standpipe_tap_pillar",
+            "title": "Shot 5 active camera and framing of p01_gardener, gardener_sun_hat, p02_prankster_boy, p03_yard_assistant, p04_tap_helper, p05_hedge_gardener, garden_wheelbarrow, standpipe_tap_pillar with 2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_5_elevated_backyard_aftermath_pullback",
@@ -933,7 +949,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 2.0,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                457,
+                576
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -950,16 +970,123 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                105,
-                485
+                1,
+                576
               ],
-              "clip_pad_frames": 12,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Evaluate on 0-4 the 5-shot cinematography across cuts at Frames 121, 253, 349, and 457: (1) Does Shot 2 use a genuine low oblique two-depth staging that makes BOTH p02's foreground blue-sneaker hose clamp and p01's midground dry-nozzle inspection simultaneously legible without cropping either actor's head? (2) Does Shot 3 (Frames 253-348) open on p02's kink release at Frame 258 and execute a fast, unbroken lateral hose-line whip-pan / tracking dolly along garden_hose_line straight to p01's peering face right as the surge erupts (~Frame 272), with ZERO cut between kink release and face splash and unobstructed sightlines (neither hat brim nor hand hiding the splash)? (3) Do all 5 shots remain strictly on the Garden-South 180-deg hemisphere so Garden-West (flowerbed/gardener) stays screen-left and Garden-East (standpipe/tap) stays screen-right across every cut?",
               "pass_criteria": "Crisp match-on-action cuts at Frames 121, 253, 349, and 457; unobstructed two-depth cause-and-effect readability in Shot 2; energetic unbroken hose-line whip-pan from kink release to face recoil in Shot 3; clear cross-action staging in Shot 4 and elevated full-yard closure in Shot 5; and 100% 180-deg left/right spatial axis consistency.",
-              "deduction_focus": "Deduct if any cut crosses the 180-deg axis (flipping flowerbed to screen-right and standpipe to screen-left), if Shot 3 fails to whip-track from p02's released kink to p01's face or cuts mid-surge, if the hat brim/hand occludes the face splash or tap shutoff, or if active actors' heads/hats are cropped out of frame."
+              "deduction_focus": "Deduct if any cut crosses the 180-deg axis (flipping flowerbed to screen-right and standpipe to screen-left), if Shot 3 fails to whip-track from p02's released kink to p01's face or cuts mid-surge, if the hat brim/hand occludes the face splash or tap shutoff, or if active actors' heads/hats are cropped out of frame.",
+              "frames": [
+                1,
+                120,
+                121,
+                252,
+                253,
+                348,
+                349,
+                456,
+                457,
+                576
+              ]
             },
-            "max_points": 2.0
+            "max_points": 1.0
+          },
+          {
+            "id": "CP_D5_shot_1_garden_establishing_track_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                120
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 1): Medium-wide eye/chest-level tracking camera (~1.40 m height, 3D camera travel >= 1.6 m) on the Garden-South / Garden-Southeast side gliding smoothly along the path to establish p01_gardener (head-to-toe with gardener_sun_hat), raised_stone_flowerbed on screen-left, standpipe_tap_pillar + standpipe_tap_valve on screen-right, and the continuous green garden_hose_line linking tap to hose_spray_nozzle. Keep p04_tap_helper strictly outside Shot 1's frustum on Frame 1.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_1_garden_establishing_track"
+            },
+            "max_points": 0.2
+          },
+          {
+            "id": "CP_D5_shot_2_low_split_depth_kink_and_cutoff_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                121,
+                252
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 2): Hard match-on-action cut at Frame 121 (5.00 s) to a low oblique two-depth camera (~0.50–0.65 m height, 3D camera travel >= 0.9 m gradual oblique push-in) on the Garden-South side of the hose line, staging p02_prankster_boy and the mid-path hose prominently in the lower-right foreground while keeping p01_gardener (full head/hat silhouette), hose_spray_nozzle, water_spray_jet, and flowerbed_bloom_clusters unobstructed in the upper-left midground.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_2_low_split_depth_kink_and_cutoff"
+            },
+            "max_points": 0.2
+          },
+          {
+            "id": "CP_D5_shot_3_hose_surge_whip_pan_and_recoil_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                253,
+                348
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 3): Hard cut at Frame 253 (10.50 s) onto p02_prankster_boy's clamped 180° hose kink on the Garden-South side. The instant p02_prankster_boy releases the kink at Frame 258 (10.75 s), the camera executes an unbroken high-speed lateral whip-pan and fast tracking dolly (3D camera travel >= 2.5 m from Garden-East toward Garden-West) racing directly along garden_hose_line to follow the pressure surge into hose_spray_nozzle and p01_gardener's peering face, then holding smoothly on p01_gardener's full recoil (Frames 271–348)—do NOT cut between kink release (Frame 258) and face splash (~Frame 272)!",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_3_hose_surge_whip_pan_and_recoil"
+            },
+            "max_points": 0.2
+          },
+          {
+            "id": "CP_D5_shot_4_getaway_chase_and_tap_shutoff_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                349,
+                456
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 4): Hard match-on-action cut at Frame 349 (14.50 s) to a dynamic medium-wide cross-action tracking camera (~1.45 m height, 3D camera travel >= 1.8 m) on the Garden-South hemisphere framing shade_tree_trunk on screen-left, p01_gardener and the grounded gardener_sun_hat in center-left, and standpipe_tap_pillar + garden_wheelbarrow on screen-right.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_4_getaway_chase_and_tap_shutoff"
+            },
+            "max_points": 0.2
+          },
+          {
+            "id": "CP_D5_shot_5_elevated_backyard_aftermath_pullback_view",
+            "title": "Shot 5 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                457,
+                576
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 5): Hard match-on-action cut at Frame 457 (19.00 s) to an elevated panoramic crane pullback (rising to ~3.0–3.2 m height on the Garden-South hemisphere, 3D camera travel >= 2.0 m) framing all five actors and the complete enclosed backyard.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_5_elevated_backyard_aftermath_pullback"
+            },
+            "max_points": 0.2
           }
         ]
       },
@@ -1053,7 +1180,7 @@
                 24,
                 552
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Stomp and recoil, stumble and dodge. Cite the relevant camera view or frame range.",
               "pass_criteria": "The stomp precedes recoil, and the startled actor shifts weight through the stumble and dodge.",
@@ -1067,9 +1194,32 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                121,
+                143,
+                165,
+                186,
+                208,
+                230,
+                252,
+                253,
+                269,
+                285,
+                300,
+                316,
+                332,
+                348,
+                349,
+                367,
+                385,
+                402,
+                420,
+                438,
+                456
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 4.0
           },
           {
             "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part2",
@@ -1082,7 +1232,7 @@
                 24,
                 552
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Valve shutoff, clipping and hat pickup. Cite the relevant camera view or frame range.",
               "pass_criteria": "The hand drives valve rotation and clipping, and the hat pickup involves a supported stoop.",
@@ -1096,9 +1246,25 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                349,
+                367,
+                385,
+                402,
+                420,
+                438,
+                456,
+                457,
+                477,
+                497,
+                516,
+                536,
+                556,
+                576
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 3.0
           },
           {
             "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part3",
@@ -1111,7 +1277,7 @@
                 24,
                 552
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Hose deformation and wheelbarrow travel. Cite the relevant camera view or frame range.",
               "pass_criteria": "Wheelbarrow rotation tracks travel and hose deformation progresses continuously through the kink.",
@@ -1125,15 +1291,38 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                21,
+                41,
+                60,
+                80,
+                100,
+                120,
+                121,
+                143,
+                165,
+                186,
+                208,
+                230,
+                252,
+                253,
+                269,
+                285,
+                300,
+                316,
+                332,
+                348
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 3.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Use articulated visor-head figures and solid grasping hands for the hose and nozzle contacts.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1207,19 +1396,19 @@
       "title": "阶段四至五顺时针旋阀断水与持久世界因果链：P04 顺时针旋转十字阀柄 → 延迟泄压水流归零、P03 独轮车落腿避水驻车、P02 绕树冲刺与探头张望及 P01 弯腰拾帽（0–4 五档锚定）"
     },
     "CP_D5_shot1_garden_establishing_track_code": {
-      "title": "分镜 1（Frames 1–120）中全景花园步道建置跟拍探针：相机三维位移 >= 1.6 m，稳定同框 P01、喷嘴、潜行男孩 P02 与立柱水栓"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 1.6 米"
     },
     "CP_D5_shot2_low_split_depth_kink_and_cutoff_code": {
-      "title": "分镜 2（Frames 121–252）低机位双景深斜向缓推探针：相机三维位移 >= 0.9 m，全程同时稳框近景踩管男孩 P02 与中景查枪园丁 P01 + 喷嘴"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 0.9 米"
     },
     "CP_D5_shot3_hose_surge_whip_pan_and_recoil_code": {
-      "title": "分镜 3（Frames 253–348）沿软管高速横向急摇跟拍探针：相机三维横移 >= 2.5 m，紧随水锤抵达并稳框 P01 与喷嘴完整受惊闪避过程"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 2.5 米"
     },
     "CP_D5_shot4_getaway_chase_and_tap_shutoff_code": {
-      "title": "分镜 4（Frames 349–456）动态中全景交叉动作跟拍探针：相机三维位移 >= 1.8 m，同框呈现 P01、逃跑男孩 P02、关阀帮手 P04、立柱水栓与十字阀柄"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 1.8 米"
     },
     "CP_D5_shot5_elevated_backyard_aftermath_pullback_code": {
-      "title": "分镜 5（Frames 457–576）高位后院全景摇臂后拉探针：相机三维后拉爬升 >= 2.0 m，完整框入全员五名角色（P01–P05）、草帽、独轮车与立柱水栓"
+      "title": "分镜 5 实际机位与主体入镜检查，运镜距离 2 米"
     },
     "CP_D5_five_shot_cinematography_whip_pan_and_180_hemisphere_vlm": {
       "title": "五分镜喜剧视听语言（中全景建置 → @121 低机位双景深 → @253 一镜到底沿软管横向急摇跟拍直击喷脸不切镜 → @349 交叉动作跟拍 → @457 高位全景摇臂后拉）及南侧 180° 轴线一致性（0–4 五档锚定）"
@@ -1237,13 +1426,28 @@
       "title": "全员五角色与机构生物力学自然度：P01 受惊急仰踉跄闪避、抹脸与屈膝拾帽，P02 猫腰潜行、踩管、摆臂冲刺与树后探头，P03 前轮等距滚动推车，P04 减速站定旋阀，P05 剪枝侧闪及软管连续弹性形变（0–4 五档锚定）"
     },
     "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part1": {
-      "title": "Stomp and recoil, stumble and dodge"
+      "title": "踩踏与反冲、踉跄与闪避"
     },
     "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part2": {
-      "title": "Valve shutoff, clipping and hat pickup"
+      "title": "关阀、修剪与拾帽"
     },
     "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part3": {
-      "title": "Hose deformation and wheelbarrow travel"
+      "title": "软管变形与独轮车行进"
+    },
+    "CP_D5_shot_1_garden_establishing_track_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_low_split_depth_kink_and_cutoff_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_hose_surge_whip_pan_and_recoil_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_getaway_chase_and_tap_shutoff_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_5_elevated_backyard_aftermath_pullback_view": {
+      "title": "分镜 5 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1265,7 +1469,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 81.01,
+      "total_score": 86.91,
       "dimensions": [
         {
           "id": "D1",
@@ -1284,29 +1488,29 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.963,
-          "score": 23.11,
+          "normalized": 0.9422,
+          "score": 22.61,
           "max_score": 24.0
         },
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.85,
-          "score": 20.4,
+          "normalized": 0.9,
+          "score": 21.6,
           "max_score": 24.0
         },
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.9583,
-          "score": 11.5,
+          "normalized": 0.9542,
+          "score": 11.45,
           "max_score": 12.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.125,
-          "score": 1.5,
+          "normalized": 0.5625,
+          "score": 6.75,
           "max_score": 12.0
         }
       ],
@@ -1346,10 +1550,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The 3D environment, character volumetric blockouts, and primary props match the requested untextured solid-shading style with only minor geometric simplifications. | Observed Defects: Frame 1..576: Minor geometrical simplifications on secondary props and background assets relative to the full target blockout granularity.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] All required 3D blockout characters, props, and garden enclosure assets are fully present with appropriate solid matte coloring and clean spatial layout, exhibiting only slight stylistic deviations. | Observed Defects: Frame 1..576: Minor stylized faceting across tree foliage and garden elements deviates slightly from the clean planar blockout style of the reference asset.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..576: Minor geometrical simplifications on secondary props and background assets relative to the full target blockout granularity."
+            "Frame 1..576: Minor stylized faceting across tree foliage and garden elements deviates slightly from the clean planar blockout style of the reference asset."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1376,11 +1580,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 12..540] The spatial staging accurately aligns with the reference compass, character designs, and continuous hose connection, showing only minor discrepancies in extraneous background elements. | Observed Defects: Frame 12..540: Additional extraneous background characters and props are present along the hedge that are not part of the source reference staging.; Frame 12..96: Minor color desaturation and simplified geometry on the tap pillar compared to inputs/S1_garden_path.png and inputs/X1_tap.png.",
+          "evidence": "[Level 3/4 (0.75) | Frame 12..540] The garden compass staging, character scale/palettes, and hose connection align well with the reference images with minor background discrepancies. | Observed Defects: Frame 12..540: Minor spatial background deviations and extra background proxy figures present outside reference specifications.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 12..540: Additional extraneous background characters and props are present along the hedge that are not part of the source reference staging.",
-            "Frame 12..96: Minor color desaturation and simplified geometry on the tap pillar compared to inputs/S1_garden_path.png and inputs/X1_tap.png."
+            "Frame 12..540: Minor spatial background deviations and extra background proxy figures present outside reference specifications."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1394,11 +1597,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 38..538] Most 5-phase prompt beats and persistent aftermath elements are present across the actors, with minor omissions in persistent wet decals and slightly simplified tap interaction. | Observed Defects: Frame 276..318: Hat falls cleanly, but persistent wet surface marks on the path/character are lacking after the splash.; Frame 396..528: Hose and tap interaction in Phase 4-5 shows simplified contact alignment during shutoff.",
+          "evidence": "[Level 3/4 (0.75) | Frame 38..538] Most 5-phase story beats are completed across the characters, though minor discrepancies appear in hat handling and spray timing. | Observed Defects: Frame 276..318: The gardener's hat detaches with duplicate artifacting visible on the ground while another disappears.; Frame 396..436: Hose spray remains active during the tap shut-off phase instead of immediate zero flow.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 276..318: Hat falls cleanly, but persistent wet surface marks on the path/character are lacking after the splash.",
-            "Frame 396..528: Hose and tap interaction in Phase 4-5 shows simplified contact alignment during shutoff."
+            "Frame 276..318: The gardener's hat detaches with duplicate artifacting visible on the ground while another disappears.",
+            "Frame 396..436: Hose spray remains active during the tap shut-off phase instead of immediate zero flow."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1544,7 +1747,7 @@
           "passed": true,
           "evidence": "Peak normal-inset (8.0mm) BVH triangle-overlap fraction across 8 pair(s) over [1,576] = 0.0195 (worst: p01_gardener<->garden_lawn_and_path_slab @ frame 509) -> norm=0.81",
           "max_points": 2.0,
-          "earned_points": 1.612
+          "earned_points": 1.6124
         },
         {
           "id": "CP_D3_hose_compression_grounding_and_prop_seating_vlm",
@@ -1553,16 +1756,16 @@
           "item": "[D3] Visual contact closure: 180-deg folded hose clamp under p02's hands & blue sneaker without ground sinking, flush foot/wheelbarrow grounding, seated hose couplings, and clean hat pickup contact (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.75,
+          "score": 0.5,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 72..504] Core contact and grounding interactions are largely preserved across props and characters, with minor contact penetration and slight hovering during the hose step sequence. | Observed Defects: Frame 152..224: The prankster's foot hovers slightly above the hose rather than producing a clean physical compression flush to the path.; Frame 262..312: Minor mesh interpenetration occurs between the hose segments and the gardener's foot as he stumbles.",
-          "raw_level": 3,
+          "evidence": "[Level 2/4 (0.50) | Frame 72..504] Core contact and grounding elements are present, but noticeable mechanical shortcuts, minor hose clipping, and slight prop penetration occur. | Observed Defects: Frame 152..224: Contact between the prankster boy's shoe and the hose shows minor interpenetration/clipping rather than firm compression seating.; Frame 312..432: The gardener's hat clips slightly into the ground plane after falling.",
+          "raw_level": 2,
           "observed_defects": [
-            "Frame 152..224: The prankster's foot hovers slightly above the hose rather than producing a clean physical compression flush to the path.",
-            "Frame 262..312: Minor mesh interpenetration occurs between the hose segments and the gardener's foot as he stumbles."
+            "Frame 152..224: Contact between the prankster boy's shoe and the hose shows minor interpenetration/clipping rather than firm compression seating.",
+            "Frame 312..432: The gardener's hat clips slightly into the ground plane after falling."
           ],
           "max_points": 2.0,
-          "earned_points": 1.5
+          "earned_points": 1.0
         },
         {
           "id": "CP_D4_phase1_to_3_sneak_wheelbarrow_and_hedge_dodge_trajectories_code",
@@ -1610,16 +1813,16 @@
           "item": "[D4] Phases 1-3 hydrostatic cause-and-effect chain: 180-deg kink fold -> ~0.35-0.50s delayed trickle-to-zero cutoff -> dry face-aimed inspection -> kink release -> ~0.50-0.60s delayed face-splash deflection, >= 1.1m recoil, gravity hat drop, and spray whip (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 105..358] The primary cause-and-effect sequence occurs (clamping hose, inspecting nozzle, eruption upon release, stumble and hat loss), but physical mechanics such as proper hose deformation, fluid deflection, and delay dynamics are noticeably simplified. | Observed Defects: Frame 136..179: Boy kneels and touches the hose, but there is no clear 180-degree kink loop formed; the water stops almost abruptly without a natural hydrostatic trickle delay.; Frame 284..306: The water spray erupts and clips through the gardener's model without realistic surface deflection or wet-map accumulation, and the hat falls with slightly mechanical linear motion.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 115..348] The primary causal sequence of kinking, flow cutoff, nozzle inspection, surge delay, face hit, and backward stumble with hat displacement is executed properly, though minor mechanical simplifications are present in the fluid collision dynamics. | Observed Defects: Frames 136..179: Hose kink clamping lacks distinct tactile contact and sharp 180-degree deformation before flow cuts off.; Frames 272..306: Surge eruption and water impact on the gardener's face exhibit simplified deflection mechanics, with limited fluid adherence or face-wetting simulation.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 136..179: Boy kneels and touches the hose, but there is no clear 180-degree kink loop formed; the water stops almost abruptly without a natural hydrostatic trickle delay.",
-            "Frame 284..306: The water spray erupts and clips through the gardener's model without realistic surface deflection or wet-map accumulation, and the hat falls with slightly mechanical linear motion."
+            "Frames 136..179: Hose kink clamping lacks distinct tactile contact and sharp 180-degree deformation before flow cuts off.",
+            "Frames 272..306: Surge eruption and water impact on the gardener's face exhibit simplified deflection mechanics, with limited fluid adherence or face-wetting simulation."
           ],
           "max_points": 4.8,
-          "earned_points": 2.4
+          "earned_points": 3.6
         },
         {
           "id": "CP_D4_tap_clockwise_shutoff_getaway_and_persistent_state_causality_vlm",
@@ -1630,11 +1833,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 341..576] The primary causal events occur correctly in sequence: the helper reaches the tap to shut off the water, the spray stops, the boy moves behind the tree, and the gardener retrieves the hat. Minor animation stiffness and contact simplifications are present. | Observed Defects: Frame 425..450: The tap handle interaction lacks precise physical contact wrapping, showing slightly simplified hand alignment during rotation.; Frame 475..526: The gardener stooping motion exhibits mechanical keyframe interpolation and simplified contact when picking up the hat.",
+          "evidence": "[Level 3/4 (0.75) | Frames 349..576] The multi-agent causal chain functions correctly across the shutoff, getaway, and hat retrieval sequence, showing only minor keyframing and interaction stiffness. | Observed Defects: Frame 425..450: Tap rotation interaction lacks distinct contact articulation and exhibits stiff keyframed timing.; Frame 475..526: Hat retrieval features simplified posture transition and rigid hand-to-object attachment.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 425..450: The tap handle interaction lacks precise physical contact wrapping, showing slightly simplified hand alignment during rotation.",
-            "Frame 475..526: The gardener stooping motion exhibits mechanical keyframe interpolation and simplified contact when picking up the hat."
+            "Frame 425..450: Tap rotation interaction lacks distinct contact articulation and exhibits stiff keyframed timing.",
+            "Frame 475..526: Hat retrieval features simplified posture transition and rigid hand-to-object attachment."
           ],
           "max_points": 4.8,
           "earned_points": 3.6
@@ -1643,12 +1846,12 @@
           "id": "CP_D5_shot1_garden_establishing_track_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
-          "item": "[D5] Shot 1 (Frames 1-120) medium-wide establishing tracking camera executes >= 1.6m 3D travel while keeping p01_gardener, hose_spray_nozzle, p02_prankster_boy, and standpipe_tap_pillar framed",
+          "item": "[D5] Shot 1 active camera and framing of p01_gardener, hose_spray_nozzle, p02_prankster_boy, standpipe_tap_pillar with 1.6 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_garden_establishing_track [1,120] cam=shot_1_garden_establishing_track: framing_rate=100.00%, cam_travel=1.90m (req>=1.60m) -> norm=1.00",
+          "evidence": "shot_1_garden_establishing_track [1,120] shot_1_garden_establishing_track: framing=1.000, path=1.93m, credited travel=1.93/1.6m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.0,
           "earned_points": 2.0
         },
@@ -1656,12 +1859,12 @@
           "id": "CP_D5_shot2_low_split_depth_kink_and_cutoff_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
-          "item": "[D5] Shot 2 (Frames 121-252) low two-depth oblique push-in executes >= 0.9m 3D travel while keeping both p02_prankster_boy and p01_gardener + hose_spray_nozzle framed simultaneously",
+          "item": "[D5] Shot 2 active camera and framing of p01_gardener, hose_spray_nozzle, p02_prankster_boy with 0.9 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_low_split_depth_kink_and_cutoff [121,252] cam=shot_2_low_split_depth_kink_and_cutoff: framing_rate=100.00%, cam_travel=1.11m (req>=0.90m) -> norm=1.00",
+          "evidence": "shot_2_low_split_depth_kink_and_cutoff [121,252] shot_2_low_split_depth_kink_and_cutoff: framing=1.000, path=1.11m, credited travel=1.11/0.9m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.0,
           "earned_points": 2.0
         },
@@ -1669,12 +1872,12 @@
           "id": "CP_D5_shot3_hose_surge_whip_pan_and_recoil_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
-          "item": "[D5] Shot 3 (Frames 253-348) high-speed lateral hose-line whip-pan / tracking dolly executes >= 2.5m 3D lateral travel arriving cleanly onto p01_gardener and hose_spray_nozzle for the surge splash and full recoil",
+          "item": "[D5] Shot 3 active camera and framing of p01_gardener, hose_spray_nozzle with 2.5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_hose_surge_whip_pan_and_recoil [253,348] cam=shot_3_hose_surge_whip_pan_and_recoil: framing_rate=84.38%, cam_travel=5.48m (req>=2.50m) -> norm=1.00",
+          "evidence": "shot_3_hose_surge_whip_pan_and_recoil [253,348] shot_3_hose_surge_whip_pan_and_recoil: framing=0.848, path=5.64m, credited travel=5.64/2.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.0,
           "earned_points": 2.0
         },
@@ -1682,12 +1885,12 @@
           "id": "CP_D5_shot4_getaway_chase_and_tap_shutoff_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
-          "item": "[D5] Shot 4 (Frames 349-456) medium-wide cross-action tracking camera executes >= 1.8m 3D travel framing p01_gardener, p02_prankster_boy, p04_tap_helper, standpipe_tap_pillar, and tap_cross_handle",
+          "item": "[D5] Shot 4 active camera and framing of p01_gardener, p02_prankster_boy, p04_tap_helper, standpipe_tap_pillar, tap_cross_handle with 1.8 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_getaway_chase_and_tap_shutoff [349,456] cam=shot_4_getaway_chase_and_tap_shutoff: framing_rate=93.33%, cam_travel=2.19m (req>=1.80m) -> norm=1.00",
+          "evidence": "shot_4_getaway_chase_and_tap_shutoff [349,456] shot_4_getaway_chase_and_tap_shutoff: framing=0.936, path=2.22m, credited travel=2.22/1.8m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.0,
           "earned_points": 2.0
         },
@@ -1695,12 +1898,12 @@
           "id": "CP_D5_shot5_elevated_backyard_aftermath_pullback_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
-          "item": "[D5] Shot 5 (Frames 457-576) elevated master crane pullback executes >= 2.0m 3D travel framing all 5 actors (p01-p05), gardener_sun_hat, garden_wheelbarrow, and standpipe_tap_pillar",
+          "item": "[D5] Shot 5 active camera and framing of p01_gardener, gardener_sun_hat, p02_prankster_boy, p03_yard_assistant, p04_tap_helper, p05_hedge_gardener, garden_wheelbarrow, standpipe_tap_pillar with 2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_5_elevated_backyard_aftermath_pullback [457,576] cam=shot_5_elevated_backyard_aftermath_pullback: framing_rate=100.00%, cam_travel=2.31m (req>=2.00m) -> norm=1.00",
+          "evidence": "shot_5_elevated_backyard_aftermath_pullback [457,576] shot_5_elevated_backyard_aftermath_pullback: framing=1.000, path=2.31m, credited travel=2.31/2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.0,
           "earned_points": 2.0
         },
@@ -1713,14 +1916,99 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 93..497] The 5-shot sequence preserves the 180-degree spatial axis consistently across all cuts, maintaining the flowerbed on screen-left and the standpipe on screen-right. The whip-pan connects the hose release to the splash without breaking continuity, though minor framing tightness and camera instability are observed. | Observed Defects: Frame 140..243: Shot 2 framing cuts slightly tight on the gardener's upper torso and head/hat during the low-angle perspective.; Frame 253..312: Shot 3 whip-pan along the hose line toward the gardener's face exhibits minor tracking and framing instability during the water surge.",
+          "evidence": "[Level 3/4 (0.75) | Frames 1..576] The five-shot structure and 180-degree spatial axis are preserved across all cuts. Staging and sightlines capture the key interactions well, with minor framing imperfections during Shot 2 and the whip-pan. | Observed Defects: Frames 121..252: Framing in Shot 2 crops the top of the gardener's hat and head boundary noticeably.; Frames 253..272: The whip-pan transition from the foot release to the gardener's face has slight framing jitter during high acceleration.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 140..243: Shot 2 framing cuts slightly tight on the gardener's upper torso and head/hat during the low-angle perspective.",
-            "Frame 253..312: Shot 3 whip-pan along the hose line toward the gardener's face exhibits minor tracking and framing instability during the water surge."
+            "Frames 121..252: Framing in Shot 2 crops the top of the gardener's hat and head boundary noticeably.",
+            "Frames 253..272: The whip-pan transition from the foot release to the gardener's face has slight framing jitter during high acceleration."
           ],
-          "max_points": 2.0,
-          "earned_points": 1.5
+          "max_points": 1.0,
+          "earned_points": 0.75
+        },
+        {
+          "id": "CP_D5_shot_1_garden_establishing_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..120] Framing and sightlines clearly capture the gardener, flowerbed, and hose setup, though tracking camera translation along the path is noticeably subtle. | Observed Defects: Frame 1..120: Minimal camera translation observed along the path, appearing mostly static rather than executing a distinct >= 1.6 m 3D tracking trajectory.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..120: Minimal camera translation observed along the path, appearing mostly static rather than executing a distinct >= 1.6 m 3D tracking trajectory."
+          ],
+          "max_points": 0.2,
+          "earned_points": 0.15
+        },
+        {
+          "id": "CP_D5_shot_2_low_split_depth_kink_and_cutoff_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..252] The cut and split-depth framing cleanly capture both subjects and the hose, though camera push-in travel is limited. | Observed Defects: Frame 121..252: Camera framing remains essentially static without the specified gradual oblique push-in distance travel (>= 0.9 m).",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 121..252: Camera framing remains essentially static without the specified gradual oblique push-in distance travel (>= 0.9 m)."
+          ],
+          "max_points": 0.2,
+          "earned_points": 0.15
+        },
+        {
+          "id": "CP_D5_shot_3_hose_surge_whip_pan_and_recoil_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 253..348] The cut and subsequent camera whip pan follow the surge along the hose without internal cuts, maintaining proper framing and spatial continuity throughout the gardener's recoil. | Observed Defects: Frames 260..275: Whip pan/dolly tracking velocity is somewhat abrupt and causes minor framing instability as it reframes onto the gardener.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 260..275: Whip pan/dolly tracking velocity is somewhat abrupt and causes minor framing instability as it reframes onto the gardener."
+          ],
+          "max_points": 0.2,
+          "earned_points": 0.15
+        },
+        {
+          "id": "CP_D5_shot_4_getaway_chase_and_tap_shutoff_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 349..456] The cut and basic framing capture the required subjects across screen-left, center, and screen-right, but the camera trajectory lacks the full dynamic tracking travel specified. | Observed Defects: Frame 349..456: The camera motion remains largely static or exhibits minimal tracking travel rather than dynamic tracking across >= 1.8 m.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 349..456: The camera motion remains largely static or exhibits minimal tracking travel rather than dynamic tracking across >= 1.8 m."
+          ],
+          "max_points": 0.2,
+          "earned_points": 0.15
+        },
+        {
+          "id": "CP_D5_shot_5_elevated_backyard_aftermath_pullback_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_cinematography_and_hose_whip_pan",
+          "item": "[D5] Shot 5 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 457..576] The camera frames the complete backyard scene and actors cleanly across the cut, but the required crane pullback motion is minimal or largely static. | Observed Defects: Frame 457..576: The camera maintains a mostly static wide view rather than executing an obvious elevated panoramic crane pullback trajectory with significant vertical lift and backward travel.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 457..576: The camera maintains a mostly static wide view rather than executing an obvious elevated panoramic crane pullback trajectory with significant vertical lift and backward travel."
+          ],
+          "max_points": 0.2,
+          "earned_points": 0.1
         },
         {
           "id": "CP_D6_p03_wheelbarrow_walk_anti_skating_code",
@@ -1732,7 +2020,7 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [1,235] = 1.080 m/s (234 stance samples) -> norm=0.00",
-          "max_points": 3.0,
+          "max_points": 0.6666666666666666,
           "earned_points": 0.0
         },
         {
@@ -1745,7 +2033,7 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [349,442] = 5.417 m/s (93 stance samples) -> norm=0.00",
-          "max_points": 3.0,
+          "max_points": 0.6666666666666666,
           "earned_points": 0.0
         },
         {
@@ -1758,33 +2046,82 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [349,418] = 5.587 m/s (69 stance samples) -> norm=0.00",
-          "max_points": 3.0,
+          "max_points": 0.6666666666666666,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm",
+          "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
-          "item": "[D6] Full-cast biomechanical & mechanical motion naturalness: p01 startle recoil, stumble-dodge, face-wipe & knee-flexed hat stoop; p02 crouched sneak, kink stomp, arm-pumping sprint & tree peek; p03 distance-matched rolling wheelbarrow push; p04 jogging decel & rotary valve turn; p05 shear clipping & dodge; and elastic hose deformation (0-4 anchored)",
+          "item": "[D6] Stomp and recoil, stumble and dodge",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..456] The sequence shows the stomp preceding the recoil, with the actor stumbling and dodging, though the motion exhibits mild linear keyframe stiffness. | Observed Defects: Frame 269..316: Stumble and dodge motion displays linear keyframe interpolation with minimal dynamic weight shift during the recoil reaction.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 269..316: Stumble and dodge motion displays linear keyframe interpolation with minimal dynamic weight shift during the recoil reaction."
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
+          "item": "[D6] Valve shutoff, clipping and hat pickup",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 16..560] While all key narrative actions are performed across the characters, noticeable linear interpolation, foot sliding, and mechanical upper-body stiffness persist throughout major movements. | Observed Defects: Frame 120..216: Prankster boy exhibits stiff sliding locomotion and mechanical knee flexion during the hose stomp.; Frame 264..360: Gardener's backward recoil exhibits linear root translation with sliding footwork and limited natural weight transfer.; Frame 456..552: Hat retrieval and valve shutoff show noticeable joint stiffness and simplified keyframe easing.",
+          "evidence": "[Level 2/4 (0.50) | Frames 349..576] Valve operation and hat retrieval are recognizable, but keyframe interpolation and biomechanical weight shifts remain stiff and simplified. | Observed Defects: Frames 420..456: Valve shutoff interaction lacks detailed hand-contact kinematics and rotational follow-through.; Frames 497..536: Hat pickup features mechanical linear bending and foot sliding during the stoop.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 120..216: Prankster boy exhibits stiff sliding locomotion and mechanical knee flexion during the hose stomp.",
-            "Frame 264..360: Gardener's backward recoil exhibits linear root translation with sliding footwork and limited natural weight transfer.",
-            "Frame 456..552: Hat retrieval and valve shutoff show noticeable joint stiffness and simplified keyframe easing."
+            "Frames 420..456: Valve shutoff interaction lacks detailed hand-contact kinematics and rotational follow-through.",
+            "Frames 497..536: Hat pickup features mechanical linear bending and foot sliding during the stoop."
           ],
           "max_points": 3.0,
           "earned_points": 1.5
+        },
+        {
+          "id": "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_multi_actor_locomotion_recoil_and_mechanism_kinematics",
+          "item": "[D6] Hose deformation and wheelbarrow travel",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..348] The wheelbarrow travel and hose deformation largely track the intended action, with minor stiffness observed during the kink transition. | Observed Defects: Frame 143..208: Hose deformation around the kink point shows slight linear interpolation rather than a fully dynamic curvature response.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 143..208: Hose deformation around the kink point shows slight linear interpolation rather than a fully dynamic curvature response."
+          ],
+          "max_points": 3.0,
+          "earned_points": 2.25
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 81.01 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 86.91 / 100.",
+      "provenance": {
+        "task_id": "4d_132_gen_img",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "462e15dcfcbccd1eb9f5eacf3cad1c477dc115d748bdb84581c6395c1e07fa16",
+          "scene.blend": "b4431afb50413392baded123e200aeae82ad36eb2cbca377a75f128622aed7ac",
+          "scene_manifest.json": "acbd9e7b9a23c6af8cafcf98b2424d216d5450e5b4b47707d329d143e73d8b3f"
+        },
+        "spec_sha256": "6a7370315c35ac6e30599af35a04029749731a677ffd19c788f871c7c02260d4",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

@@ -872,9 +872,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_waterline_master_dolly_code",
-          "title": "Shot 1 low water-line symmetrical Northward master executes >= 2.8m forward dolly-in while keeping starting_blocks, s2_out..s5_out, and lead center incoming swimmer s3_in cleanly framed",
+          "title": "Shot 1 active camera and framing of starting_blocks, s2_out, s3_out, s4_out, s5_out, s3_in with 2.8 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_waterline_master_dolly",
@@ -888,7 +888,12 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.8,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              1,
+              96
+            ],
+            "pool_view": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -899,9 +904,9 @@
         },
         {
           "id": "CP_D5_shot2_lane3_frontal_exchange_code",
-          "title": "Shot 2 frontal telephoto Block 3 camera executes >= 0.6m tracking adjustment while keeping s3_in, s3_out, and j02_lane3_timer_official inside safe framing margins",
+          "title": "Shot 2 active camera and framing of s3_in, s3_out, j02_lane3_timer_official with 0.6 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_lane3_frontal_exchange",
@@ -912,7 +917,12 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.6,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              97,
+              168
+            ],
+            "pool_view": 2
           },
           "norm": {
             "kind": "higher_better",
@@ -923,9 +933,9 @@
         },
         {
           "id": "CP_D5_shot3_diagonal_bulkhead_crossover_code",
-          "title": "Shot 3 West-Southwest diagonal 3/4 bulkhead camera executes >= 1.4m controlled glide while keeping s2_in, s2_out, s4_in, j01_relay_takeoff_judge, and wall_pace_clock_hand inside frustum",
+          "title": "Shot 3 active camera and framing of s2_in, s2_out, s4_in, j01_relay_takeoff_judge, wall_pace_clock_hand with 1.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_diagonal_bulkhead_crossover",
@@ -938,7 +948,12 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 1.4,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              169,
+              276
+            ],
+            "pool_view": 3
           },
           "norm": {
             "kind": "higher_better",
@@ -949,9 +964,9 @@
         },
         {
           "id": "CP_D5_shot4_elevated_lateral_sprint_crane_code",
-          "title": "Shot 4 elevated West-Southwest lateral crane tracks >= 4.5m southward down the pool while keeping all 4 outgoing 2nd-leg sprinters (s2_out, s3_out, s4_out, s5_out) framed",
+          "title": "Shot 4 active camera and framing of s2_out, s3_out, s4_out, s5_out with 4.5 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_elevated_lateral_sprint_crane",
@@ -963,7 +978,12 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 4.5,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              277,
+              384
+            ],
+            "pool_view": 4
           },
           "norm": {
             "kind": "higher_better",
@@ -980,16 +1000,108 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
-              72,
-              336
+              1,
+              384
             ],
-            "clip_pad_frames": 10,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Evaluate on 0-4 ONLY the 4-shot camera cinematography, cut continuity, sightline clarity, and 180-degree pool hemisphere preservation across Frames 1-96, 97-168, 169-276, and 277-384: (1) Do hard cuts occur cleanly at Frames 97, 169, and 277 across four distinct camera setups (low symmetrical Northward dolly -> frontal Block 3 telephoto -> West-Southwest diagonal 3/4 bulkhead view -> elevated West-Southwest lateral southward crane)? (2) Is the South / West-Southwest 180-degree hemisphere strictly respected across all 4 shots so West-to-East lane order (Blocks 1..5 left-to-right in Shots 1-2, near-to-far in Shots 3-4) and the left-to-right (North-bulkhead to South-course) sprint direction across Shot 3 into Shot 4 never flip? (3) Are wall touches, block takeoffs, airborne dive arcs, and water entries kept completely unobstructed by overhead pennants, guardrails, or foreground heads without frame-edge clipping?",
             "pass_criteria": "Crisp match-on-action hard cuts at Frames 97, 169, and 277, distinct focal-length/elevation contrast across all 4 shots, zero 180-degree axis violation (left-to-right North-to-South race vector preserved seamlessly from Shot 3 into Shot 4), unobstructed sightlines onto decisive touches and takeoffs, and smooth damped camera movement.",
-            "deduction_focus": "Deduct if any cut crosses the 180-degree axis (e.g., placing Shot 4 on the East wall so swimmers suddenly swim right-to-left instead of left-to-right after Shot 3); if overhead pennants, blocks, or foreground figures occlude a featured wall touch or dive takeoff; if camera motion is jerky or clips through walls/ropes; or if airborne divers/entries clip off frame edges."
+            "deduction_focus": "Deduct if any cut crosses the 180-degree axis (e.g., placing Shot 4 on the East wall so swimmers suddenly swim right-to-left instead of left-to-right after Shot 3); if overhead pennants, blocks, or foreground figures occlude a featured wall touch or dive takeoff; if camera motion is jerky or clips through walls/ropes; or if airborne divers/entries clip off frame edges.",
+            "frames": [
+              1,
+              96,
+              97,
+              168,
+              169,
+              276,
+              277,
+              384
+            ]
           },
-          "max_points": 2.4
+          "max_points": 1.2
+        },
+        {
+          "id": "CP_D5_shot_1_waterline_master_dolly_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              96
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Positioned low above the center pool water (~0.45–0.75 m above water level, ~20–24 m South of the bulkhead at Frame 1, matching inputs/panel_1.jpg's low waterline perspective) aiming straight Pool-North to establish the symmetrical 5-lane bulkhead horizon (Blocks 1..5 reading left-to-right West -> East), four receding lane_divider_lines, overhead pennant cord, rear guardrail, and centered North double-door portal (inputs/panel_1.jpg). Executes a smooth forward dolly-in (>= 2.8 m northward 3D camera travel) while keeping starting_blocks, s2_out..s5_out, and the lead center-lane incoming swimmer s3_in cleanly inside safe frame margins. Track the incoming swimmers toward the north touchpads, then the outgoing leg away from the blocks. In shots 3 and 4 the southward race axis must project screen-right. Judge the part visible in this shot.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_1_waterline_master_dolly",
+            "reference_images": [
+              "inputs/panel_1.jpg"
+            ]
+          },
+          "max_points": 0.3
+        },
+        {
+          "id": "CP_D5_shot_2_lane3_frontal_exchange_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              97,
+              168
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Hard cut at Frame 97 (4.00 s) to a frontal telephoto medium-close camera on the Lane 3 centerline looking Pool-North at Block 3 (legible raised numeral 3 and front grab bar, flanked symmetrically by Blocks 2 & 4 and j02_lane3_timer_official, with vertical framing room below Block 3 for the water touch and dive entry). Executes a restrained backward/pedestal tracking pull (>= 0.6 m 3D camera travel) to hold s3_in, s3_out, and j02_lane3_timer_official cleanly framed without bottom-edge clipping. Track the incoming swimmers toward the north touchpads, then the outgoing leg away from the blocks. In shots 3 and 4 the southward race axis must project screen-right. Judge the part visible in this shot.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_2_lane3_frontal_exchange"
+          },
+          "max_points": 0.3
+        },
+        {
+          "id": "CP_D5_shot_3_diagonal_bulkhead_crossover_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              169,
+              276
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Hard cut at Frame 169 (7.00 s) to the diagonal 3/4 bulkhead viewpoint on the Pool-West-Southwest side near Block 2 looking Northeast across the receding row of Blocks 2, 3, 4, and 5 along screen-left, open competition lane water across screen-right, and the Pool-East guardrail, clerestory columns, and circular wall pace-clock (wall_pace_clock_hand) in the upper-right background (inputs/panel_3.jpg). Executes a smooth controlled lateral/arcing glide (>= 1.4 m 3D camera travel) keeping s2_in, s2_out, s4_in, j01_relay_takeoff_judge, and wall_pace_clock_hand continuously framed with ample right-side lead room for the airborne dives. Track the incoming swimmers toward the north touchpads, then the outgoing leg away from the blocks. In shots 3 and 4 the southward race axis must project screen-right. Judge the part visible in this shot.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_3_diagonal_bulkhead_crossover",
+            "reference_images": [
+              "inputs/panel_3.jpg"
+            ]
+          },
+          "max_points": 0.3
+        },
+        {
+          "id": "CP_D5_shot_4_elevated_lateral_sprint_crane_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              277,
+              384
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Hard cut at Frame 277 (11.50 s) to an elevated lateral crane camera (~3.2–4.2 m above water level on the Pool-West-Southwest side) tracking smoothly Pool-South alongside the competition lanes (>= 4.5 m 3D camera travel) while angled East / East-Northeast across Lanes 2..5—preserving 180° hemisphere continuity (North bulkhead toward screen-left/rear, South sprint direction toward screen-right, Lane 2 near to Lane 5 far) and keeping all four outgoing 2nd-leg swimmers (s2_out, s3_out, s4_out, s5_out) framed inside safe margins through Frame 384. Track the incoming swimmers toward the north touchpads, then the outgoing leg away from the blocks. In shots 3 and 4 the southward race axis must project screen-right. Judge the part visible in this shot.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_4_elevated_lateral_sprint_crane"
+          },
+          "max_points": 0.3
         }
       ]
     },
@@ -1033,7 +1145,7 @@
               12,
               372
             ],
-            "clip_pad_frames": 8,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Freestyle arm, torso and kick cycles. Cite the relevant camera view or frame range.",
             "pass_criteria": "Swimmers sustain alternating arm, torso and kick cycles with readable propulsion.",
@@ -1047,7 +1159,23 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              17,
+              33,
+              48,
+              64,
+              80,
+              96,
+              277,
+              295,
+              313,
+              330,
+              348,
+              366,
+              384
+            ]
           },
           "max_points": 4.8
         },
@@ -1062,7 +1190,7 @@
               12,
               372
             ],
-            "clip_pad_frames": 8,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Block mount, dive arc and streamline. Cite the relevant camera view or frame range.",
             "pass_criteria": "Each outgoing swimmer loads the block, extends into a dive arc and straightens into streamline.",
@@ -1076,7 +1204,30 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              97,
+              109,
+              121,
+              132,
+              144,
+              156,
+              168,
+              169,
+              187,
+              205,
+              222,
+              240,
+              258,
+              276,
+              277,
+              295,
+              313,
+              330,
+              348,
+              366,
+              384
+            ]
           },
           "max_points": 4.8
         },
@@ -1091,7 +1242,7 @@
               12,
               372
             ],
-            "clip_pad_frames": 8,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Officials’ timing gestures and hip hinge. Cite the relevant camera view or frame range.",
             "pass_criteria": "Officials articulate the timing gesture and hip hinge while maintaining balance.",
@@ -1105,7 +1256,30 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              17,
+              33,
+              48,
+              64,
+              80,
+              96,
+              97,
+              109,
+              121,
+              132,
+              144,
+              156,
+              168,
+              169,
+              187,
+              205,
+              222,
+              240,
+              258,
+              276
+            ]
           },
           "max_points": 2.4
         }
@@ -1113,6 +1287,6 @@
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use neutral-clay segmented swimmers and paddle palms. Read exchanges by arm reach and contact.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

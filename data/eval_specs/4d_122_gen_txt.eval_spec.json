@@ -737,9 +737,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_establishing_crane_code",
-          "title": "Shot 1 elevated establishing crane executes >=2.0m 3D camera sweep while keeping wide_luggage_gate and attendant P05 framed",
+          "title": "Shot 1 active camera and framing of wide_luggage_gate, P05 with 2.2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_establishing_crane",
@@ -748,8 +748,12 @@
               "P05"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 2.0,
-            "stride": 4
+            "min_camera_travel_m": 2.2,
+            "stride": 4,
+            "expected_frames": [
+              1,
+              120
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -760,9 +764,9 @@
         },
         {
           "id": "CP_D5_shot2_low_gate_mishap_track_code",
-          "title": "Shot 2 low-angle gate-mishap tracking camera executes >=1.8m 3D travel while keeping east_suitcase, spilled travel_thermos, and wide_luggage_gate framed",
+          "title": "Shot 2 active camera and framing of east_suitcase, travel_thermos, wide_luggage_gate with 2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_low_gate_mishap_track",
@@ -772,8 +776,12 @@
               "wide_luggage_gate"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 1.8,
-            "stride": 4
+            "min_camera_travel_m": 2,
+            "stride": 4,
+            "expected_frames": [
+              121,
+              240
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -784,9 +792,9 @@
         },
         {
           "id": "CP_D5_shot3_pillar_threading_lateral_dolly_code",
-          "title": "Shot 3 lateral pillar-threading tracking camera executes >=4.0m genuine 3D dolly travel while keeping counter-flowing cast (P01, P03, P06, P07) and both suitcases framed",
+          "title": "Shot 3 active camera and framing of P01, P03, P06, P07, west_suitcase, east_suitcase with 4.2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_pillar_threading_dolly",
@@ -799,8 +807,12 @@
               "east_suitcase"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 4.0,
-            "stride": 4
+            "min_camera_travel_m": 4.2,
+            "stride": 4,
+            "expected_frames": [
+              241,
+              372
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -811,9 +823,9 @@
         },
         {
           "id": "CP_D5_shot4_threshold_lift_arc_code",
-          "title": "Shot 4 doorway-threshold orbital arc executes >=1.4m 3D camera arc travel while keeping both west_suitcase and east_suitcase framed",
+          "title": "Shot 4 active camera and framing of west_suitcase, east_suitcase with 1.6 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_threshold_lift_arc",
@@ -822,8 +834,12 @@
               "east_suitcase"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 1.4,
-            "stride": 4
+            "min_camera_travel_m": 1.6,
+            "stride": 4,
+            "expected_frames": [
+              373,
+              492
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -834,9 +850,9 @@
         },
         {
           "id": "CP_D5_shot5_departure_pullback_crane_code",
-          "title": "Shot 5 diagonal platform-length pull-back crane executes >=1.8m 3D pull-back travel while keeping wide_luggage_gate and attendant P05 framed",
+          "title": "Shot 5 active camera and framing of wide_luggage_gate, P05 with 2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_5_departure_pullback_crane",
@@ -845,8 +861,12 @@
               "P05"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 1.8,
-            "stride": 4
+            "min_camera_travel_m": 2,
+            "stride": 4,
+            "expected_frames": [
+              493,
+              600
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -870,9 +890,116 @@
             "num_frames": 12,
             "question": "Evaluate on 0-4 the 5-shot camera cinematography across Frames 1-600: (1) Do cuts occur cleanly at Frames 121 (5.0s), 241 (10.0s), 373 (15.5s), and 493 (20.5s) across five distinct camera setups (Shot 1 elevated concourse-to-track crane; Shot 2 ~0.85m low-angle gate-level tracking; Shot 3 brisk >=4.2m lateral tracking along Concourse South gliding smoothly behind two foreground structural pillars for two crisp parallax wipes without clipping pillar geometry; Shot 4 medium-close doorway threshold orbital arc exposing the platform-train gap; Shot 5 diagonal platform-length pull-back crane)? (2) Do all 5 shots strictly obey the 180-degree Station-South hemisphere rule so Station-West remains screen-left and Station-East remains screen-right across every cut with unobstructed sightlines onto the decisive interactions?",
             "pass_criteria": "Exact 5-shot edit boundaries, distinct camera heights and 3D trajectories matching each shot's directorial role, two clean foreground parallax pillar wipes in Shot 3 with zero mesh clipping or prolonged total occlusion, strict 180-degree Station-South axis consistency across all cuts, and match-on-action continuity.",
-            "deduction_focus": "Deduct strictly from 4 within D5 camera scope if: camera cuts are missing or mistimed; Shot 3 misses the two foreground pillar parallax wipes or clips inside pillar/wall meshes; any cut crosses the 180-degree axis flipping East/West screen direction; or decisive interactions (snag/thermos handoff, counter-flow, threshold lifts) are cropped out of frame."
+            "deduction_focus": "Deduct strictly from 4 within D5 camera scope if: camera cuts are missing or mistimed; Shot 3 misses the two foreground pillar parallax wipes or clips inside pillar/wall meshes; any cut crosses the 180-degree axis flipping East/West screen direction; or decisive interactions (snag/thermos handoff, counter-flow, threshold lifts) are cropped out of frame.",
+            "frames": [
+              1,
+              120,
+              121,
+              240,
+              241,
+              372,
+              373,
+              492,
+              493,
+              600
+            ]
           },
-          "max_points": 2.3333333333333335
+          "max_points": 1.1666666666666667
+        },
+        {
+          "id": "CP_D5_shot_1_establishing_crane_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              120
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_establishing_crane): Elevated wide crane camera on the Station-South concourse side (Y ≈ -7.4 m -> -6.4 m, ~3.8 m -> 2.7 m height, >= 2.2 m smooth lateral-forward crane sweep looking Station-North), keeping wide_luggage_gate, attendant P05, Concourse South, colonnaded Platform Two, the overhead departure board, and the recessed north rail track clearly framed in one sweeping vista.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_1_establishing_crane"
+          },
+          "max_points": 0.23333333333333334
+        },
+        {
+          "id": "CP_D5_shot_2_low_gate_mishap_track_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              121,
+              240
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_2_low_gate_mishap_track): Hard cut at Frame 121 (5.00 s) to a low-angle (~0.85 m lens height) lateral-diagonal tracking camera on Concourse South (Y ≈ -4.5 m -> -3.9 m, >= 2.0 m travel moving westward toward center while looking Station-North), keeping east_suitcase, the spilled travel_thermos, wide_luggage_gate, the narrow turnstile curbs, and the stopping background train unobstructed inside the frame.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_2_low_gate_mishap_track"
+          },
+          "max_points": 0.23333333333333334
+        },
+        {
+          "id": "CP_D5_shot_3_pillar_threading_dolly_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              241,
+              372
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_3_pillar_threading_dolly): Hard cut at Frame 241 (10.00 s) to an eye-level (~1.45 m height) high-speed lateral dolly tracking shot along Concourse South at Y ≈ -4.8 m looking Station-North (3D camera travel >= 4.2 m, specifically ~5.2 m lateral sweep from X ≈ -2.8 m to X ≈ +2.4 m) — gliding ~1.2 m Station-South of (behind) the two Y ≈ -3.6 m south-concourse foreground pillars (X ≈ -1.65 m and X ≈ +0.85 m), producing two guaranteed foreground pillar parallax wipes with zero camera-pillar geometry clipping while keeping P01, P03, P06, P07, west_suitcase, and east_suitcase 2.4 – 9.6 m in front of the lens inside the camera frustum!",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_3_pillar_threading_dolly"
+          },
+          "max_points": 0.23333333333333334
+        },
+        {
+          "id": "CP_D5_shot_4_threshold_lift_arc_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              373,
+              492
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_4_threshold_lift_arc): Hard cut at Frame 373 (15.50 s) to a medium-close orbital arc camera on Platform Two (Y ≈ +1.8 m .. +2.2 m, ~1.35 m height, >= 1.6 m 3D orbital arc travel on the Station-South side looking Station-North into the open central doorway), keeping both west_suitcase and east_suitcase framed while clearly exposing the ~0.12 m horizontal platform-to-train threshold gap, ~0.10 m cabin sill step-up, train_door_left, train_door_right, and the cabin interior floor.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_4_threshold_lift_arc"
+          },
+          "max_points": 0.23333333333333334
+        },
+        {
+          "id": "CP_D5_shot_5_departure_pullback_crane_view",
+          "title": "Shot 5 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              493,
+              600
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_5_departure_pullback_crane): Hard cut at Frame 493 (20.50 s) to a diagonal pull-back and rising crane shot on the Station-South-East concourse side (Y ≈ -3.6 m -> -5.2 m, Z ≈ 2.1 m -> 3.1 m, >= 2.0 m 3D pull-back travel looking Station-North-West), keeping wide_luggage_gate, attendant P05, Platform Two, and transit_train framed together through frame 600.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_5_departure_pullback_crane"
+          },
+          "max_points": 0.23333333333333334
         }
       ]
     },
@@ -938,9 +1065,32 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120,
+              373,
+              393,
+              413,
+              432,
+              452,
+              472,
+              492,
+              493,
+              511,
+              529,
+              546,
+              564,
+              582,
+              600
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 2.0
         },
         {
           "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part2",
@@ -967,9 +1117,25 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              121,
+              141,
+              161,
+              180,
+              200,
+              220,
+              240,
+              241,
+              263,
+              285,
+              306,
+              328,
+              350,
+              372
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm_part3",
@@ -996,14 +1162,30 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              121,
+              141,
+              161,
+              180,
+              200,
+              220,
+              240,
+              373,
+              393,
+              413,
+              432,
+              452,
+              472,
+              492
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 4.0
         }
       ]
     }
   ],
   "visual_target": "Coarse Blockout Proxy · Multi-Part Flat Color. Use coarse rectangular limbs, solid mitten ends and box shoes for the metro ensemble.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

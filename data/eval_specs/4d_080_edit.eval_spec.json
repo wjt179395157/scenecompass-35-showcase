@@ -764,9 +764,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_coaster_chase_travel_and_framing_code",
-          "title": "Shot 1 (Frames 1-240) 6-DOF coaster-POV canyon chase executes >= 110.0 m 3D travel while keeping all three racing gliders (glider_cyan, glider_orange, glider_violet) cleanly inside the 16:9 frustum",
+          "title": "Shot 1 active camera and framing of glider_cyan, glider_orange, glider_violet with 120 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_coaster_pov_canyon_chase",
@@ -776,8 +776,12 @@
               "glider_violet"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 110.0,
-            "stride": 4
+            "min_camera_travel_m": 120,
+            "stride": 4,
+            "expected_frames": [
+              1,
+              240
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -788,9 +792,9 @@
         },
         {
           "id": "CP_D5_shot2_terrace_lateral_dolly_travel_and_framing_code",
-          "title": "Shot 2 (Frames 241-336) Canyon-West terrace lateral tracking dolly executes >= 17.5 m 3D downstream travel while keeping all three gliders (glider_orange, glider_cyan, glider_violet) inside the 16:9 frustum",
+          "title": "Shot 2 active camera and framing of glider_orange, glider_cyan, glider_violet with 18 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_crosswind_terrace_lateral_dolly",
@@ -800,8 +804,12 @@
               "glider_violet"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 17.5,
-            "stride": 3
+            "min_camera_travel_m": 18,
+            "stride": 3,
+            "expected_frames": [
+              241,
+              336
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -812,9 +820,9 @@
         },
         {
           "id": "CP_D5_shot3_landing_crane_travel_and_framing_code",
-          "title": "Shot 3 (Frames 337-432) cliffside finish-deck landing crane executes >= 11.5 m 3D forward-and-upward travel while framing landing gliders (glider_orange, glider_cyan) and both ground-crew marshals (p01_finish_flagger, p02_deck_catcher)",
+          "title": "Shot 3 active camera and framing of glider_orange, glider_cyan, p01_finish_flagger, p02_deck_catcher with 12 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_finish_deck_landing_crane",
@@ -825,8 +833,12 @@
               "p02_deck_catcher"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 11.5,
-            "stride": 3
+            "min_camera_travel_m": 12,
+            "stride": 3,
+            "expected_frames": [
+              337,
+              432
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -857,9 +869,95 @@
               "2": "Partial cinematography flaws (0.50): Three shots exist, but Shot 2/3 camera motion is sluggish, a spire/strut briefly obscures a racer, or framing crops 1 marshal/glider during landing.",
               "1": "Major camera or axis failure (0.25): 180-deg axis flips between Shot 2 and Shot 3, camera clips through canyon rock, or racers frequently leave frame.",
               "0": "Failed camera setup (0.00): Single uncut shot ignoring the 3-shot structure or unreadable camera framing."
-            }
+            },
+            "frames": [
+              1,
+              240,
+              241,
+              336,
+              337,
+              432
+            ]
           },
-          "max_points": 3.5
+          "max_points": 1.75
+        },
+        {
+          "id": "CP_D5_shot_1_coaster_pov_canyon_chase_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              240
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 6-DOF Coaster-POV First-Person Chase (camera 3D travel >= 120.0 m): Faithfully transfers the plunge, clockwise right-banked roll, sustained banked sweep, turn-rate progression, and climbing recovery of inputs/reference.mp4 into the canyon corridor. Keep all three complete glider silhouettes (glider_cyan, glider_orange, and glider_violet) ahead of the camera and cleanly inside the 16:9 frame with safe screen margins across all 240 frames, while keeping race order, the gate_03–gate_04 inside overtake, aperture clearances, and the upward-latching crown confirmation tabs on gate_01–gate_06 unobstructed by cliffs, stay struts, or near-plane clipping.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Studio-grade 3-shot aerial-to-deck cinematography (1.00): Dynamic 6-DOF coaster chase in Shot 1 with crystal-clear gate/overtake/tab sightlines, sweeping West-terrace lateral dolly in Shot 2 framing spires/turbines/blimp, panoramic Upstream-West landing crane in Shot 3 framing marshals + touchdowns + fly-by, and rock-solid 180-deg hemisphere continuity across @241 and @337.",
+              "3": "Strong 3-shot camera execution with 1 minor framing tightness (0.75): All 3 moving shots, @241/@337 cuts, unobstructed action sightlines, and West 180-deg continuity hold cleanly, with brief frame-edge tightness on 1 wingtip or blimp.",
+              "2": "Partial cinematography flaws (0.50): Three shots exist, but Shot 2/3 camera motion is sluggish, a spire/strut briefly obscures a racer, or framing crops 1 marshal/glider during landing.",
+              "1": "Major camera or axis failure (0.25): 180-deg axis flips between Shot 2 and Shot 3, camera clips through canyon rock, or racers frequently leave frame.",
+              "0": "Failed camera setup (0.00): Single uncut shot ignoring the 3-shot structure or unreadable camera framing."
+            },
+            "shot_id": "shot_1_coaster_pov_canyon_chase"
+          },
+          "max_points": 0.5833333333333334
+        },
+        {
+          "id": "CP_D5_shot_2_crosswind_terrace_lateral_dolly_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              241,
+              336
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cliff-Terrace Crosswind Chicane Lateral Tracking Dolly (camera 3D travel >= 18.0 m): Positioned along an elevated Canyon-West-Wall terrace looking North-East across the twin-spire narrows (preserving the West 180° hemisphere: flight travels upstream-left to downstream-right), dolly smoothly >= 18.0 m downstream parallel to the pack (~4.8–6.2 m/s). Keep all three gliders (glider_orange, glider_cyan, glider_violet) cleanly framed inside the 16:9 frustum while showcasing crosswind_twin_spires, both spinning 3-blade canyon_wind_turbines (with their color-tipped index blades), the corrective spire bank of glider_cyan/glider_violet, and cruising race_marshal_blimp overhead.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Studio-grade 3-shot aerial-to-deck cinematography (1.00): Dynamic 6-DOF coaster chase in Shot 1 with crystal-clear gate/overtake/tab sightlines, sweeping West-terrace lateral dolly in Shot 2 framing spires/turbines/blimp, panoramic Upstream-West landing crane in Shot 3 framing marshals + touchdowns + fly-by, and rock-solid 180-deg hemisphere continuity across @241 and @337.",
+              "3": "Strong 3-shot camera execution with 1 minor framing tightness (0.75): All 3 moving shots, @241/@337 cuts, unobstructed action sightlines, and West 180-deg continuity hold cleanly, with brief frame-edge tightness on 1 wingtip or blimp.",
+              "2": "Partial cinematography flaws (0.50): Three shots exist, but Shot 2/3 camera motion is sluggish, a spire/strut briefly obscures a racer, or framing crops 1 marshal/glider during landing.",
+              "1": "Major camera or axis failure (0.25): 180-deg axis flips between Shot 2 and Shot 3, camera clips through canyon rock, or racers frequently leave frame.",
+              "0": "Failed camera setup (0.00): Single uncut shot ignoring the 3-shot structure or unreadable camera framing."
+            },
+            "shot_id": "shot_2_crosswind_terrace_lateral_dolly"
+          },
+          "max_points": 0.5833333333333334
+        },
+        {
+          "id": "CP_D5_shot_3_finish_deck_landing_crane_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              337,
+              432
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cliffside Finish-Deck Landing Crane (camera 3D travel >= 12.0 m): Remaining on the consistent Upstream-West 180° hemisphere looking North-East across cliffside_landing_deck, crane smoothly >= 12.0 m forward and upward into an elevated wide landing panorama. Keep glider_orange, glider_cyan, P01_finish_flagger (waving checkered_signal_paddle), and P02_deck_catcher (rolling arrestor_service_cart) continuously inside the 16:9 safe frustum across Frames 337–432, while clearly framing both nose-high flared belly-skid touchdowns, glider_violet's banked outer-edge victory fly-by, and race_marshal_blimp cruising above the downstream horizon.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Studio-grade 3-shot aerial-to-deck cinematography (1.00): Dynamic 6-DOF coaster chase in Shot 1 with crystal-clear gate/overtake/tab sightlines, sweeping West-terrace lateral dolly in Shot 2 framing spires/turbines/blimp, panoramic Upstream-West landing crane in Shot 3 framing marshals + touchdowns + fly-by, and rock-solid 180-deg hemisphere continuity across @241 and @337.",
+              "3": "Strong 3-shot camera execution with 1 minor framing tightness (0.75): All 3 moving shots, @241/@337 cuts, unobstructed action sightlines, and West 180-deg continuity hold cleanly, with brief frame-edge tightness on 1 wingtip or blimp.",
+              "2": "Partial cinematography flaws (0.50): Three shots exist, but Shot 2/3 camera motion is sluggish, a spire/strut briefly obscures a racer, or framing crops 1 marshal/glider during landing.",
+              "1": "Major camera or axis failure (0.25): 180-deg axis flips between Shot 2 and Shot 3, camera clips through canyon rock, or racers frequently leave frame.",
+              "0": "Failed camera setup (0.00): Single uncut shot ignoring the 3-shot structure or unreadable camera framing."
+            },
+            "shot_id": "shot_3_finish_deck_landing_crane"
+          },
+          "max_points": 0.5833333333333334
         }
       ]
     },
@@ -918,6 +1016,22 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              41,
+              81,
+              120,
+              160,
+              200,
+              240,
+              241,
+              257,
+              273,
+              288,
+              304,
+              320,
+              336
             ]
           },
           "max_points": 3.142857142857143
@@ -947,6 +1061,22 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              41,
+              81,
+              120,
+              160,
+              200,
+              240,
+              241,
+              257,
+              273,
+              288,
+              304,
+              320,
+              336
             ]
           },
           "max_points": 3.142857142857143
@@ -976,6 +1106,15 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              337,
+              353,
+              369,
+              384,
+              400,
+              416,
+              432
             ]
           },
           "max_points": 3.142857142857143
@@ -1005,6 +1144,29 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              41,
+              81,
+              120,
+              160,
+              200,
+              240,
+              241,
+              257,
+              273,
+              288,
+              304,
+              320,
+              336,
+              337,
+              353,
+              369,
+              384,
+              400,
+              416,
+              432
             ]
           },
           "max_points": 1.5714285714285714
@@ -1013,6 +1175,6 @@
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read craft, gates, canyon and marshals by separate volumetric parts and flat part colors.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

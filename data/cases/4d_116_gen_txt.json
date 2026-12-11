@@ -877,13 +877,13 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_ground_bay_yield_track_code",
-            "title": "Shot 1 (Frames 1-120) low ground-bay tracking camera moves >= 2.0m while keeping p01, p02, wheeled_flatbed_cart, and manual_pallet_jack cleanly framed inside the 16:9 frustum",
+            "title": "Shot 1 active camera and framing of p01_cart_puller_lead, p02_cart_pusher_rear, wheeled_flatbed_cart, manual_pallet_jack with 2.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_ground_bay_yield_and_ramp_entry",
-              "min_camera_travel_m": 2.0,
+              "min_camera_travel_m": 2.2,
               "ndc_margin": 0.02,
               "stride": 4,
               "must_frame_entities": [
@@ -891,6 +891,10 @@
                 "p02_cart_pusher_rear",
                 "wheeled_flatbed_cart",
                 "manual_pallet_jack"
+              ],
+              "expected_frames": [
+                1,
+                120
               ]
             },
             "norm": {
@@ -902,13 +906,13 @@
           },
           {
             "id": "CP_D5_shot2_ramp_ascent_crane_code",
-            "title": "Shot 2 (Frames 121-240) lateral ascending ramp crane/dolly moves >= 2.4m while keeping p01, p02, wheeled_flatbed_cart, primary_instrument_crate, and safety_wheel_chock cleanly framed",
+            "title": "Shot 2 active camera and framing of p01_cart_puller_lead, p02_cart_pusher_rear, wheeled_flatbed_cart, primary_instrument_crate, safety_wheel_chock with 2.6 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_ramp_ascent_and_chock_crane",
-              "min_camera_travel_m": 2.4,
+              "min_camera_travel_m": 2.6,
               "ndc_margin": 0.02,
               "stride": 4,
               "must_frame_entities": [
@@ -917,6 +921,10 @@
                 "wheeled_flatbed_cart",
                 "primary_instrument_crate",
                 "safety_wheel_chock"
+              ],
+              "expected_frames": [
+                121,
+                240
               ]
             },
             "norm": {
@@ -928,13 +936,13 @@
           },
           {
             "id": "CP_D5_shot3_over_guardrail_relay_framing_code",
-            "title": "Shot 3 (Frames 241-360) tight diagonal two-tier vertical camera moves >= 1.1m while keeping p01, p02, p03, p04, and primary_instrument_crate cleanly framed across mezzanine_guardrail",
+            "title": "Shot 3 active camera and framing of p01_cart_puller_lead, p02_cart_pusher_rear, p03_mezzanine_receiver, p04_mezzanine_stacker, primary_instrument_crate with 1.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_over_guardrail_relay_framing",
-              "min_camera_travel_m": 1.1,
+              "min_camera_travel_m": 1.2,
               "ndc_margin": 0.02,
               "stride": 4,
               "must_frame_entities": [
@@ -943,6 +951,10 @@
                 "p03_mezzanine_receiver",
                 "p04_mezzanine_stacker",
                 "primary_instrument_crate"
+              ],
+              "expected_frames": [
+                241,
+                360
               ]
             },
             "norm": {
@@ -954,13 +966,13 @@
           },
           {
             "id": "CP_D5_shot4_mezzanine_bench_and_hoist_arc_code",
-            "title": "Shot 4 (Frames 361-468) mezzanine-level dynamic arc camera moves >= 2.0m while simultaneously framing p03, p04, primary_instrument_crate, p05, and hoisted secondary_parts_crate",
+            "title": "Shot 4 active camera and framing of p03_mezzanine_receiver, p04_mezzanine_stacker, primary_instrument_crate, p05_hoist_operator, secondary_parts_crate with 2.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_mezzanine_bench_and_jib_hoist_arc",
-              "min_camera_travel_m": 2.0,
+              "min_camera_travel_m": 2.2,
               "ndc_margin": 0.02,
               "stride": 4,
               "must_frame_entities": [
@@ -969,6 +981,10 @@
                 "primary_instrument_crate",
                 "p05_hoist_operator",
                 "secondary_parts_crate"
+              ],
+              "expected_frames": [
+                361,
+                468
               ]
             },
             "norm": {
@@ -980,13 +996,13 @@
           },
           {
             "id": "CP_D5_shot5_three_level_master_pullback_code",
-            "title": "Shot 5 (Frames 469-576) wide three-level master pullback crane moves >= 2.2m while framing all 7 workers (p01-p07) and both delivered crates across Lower Bay, Mid-Landing, and Upper Mezzanine",
+            "title": "Shot 5 active camera and framing of p01_cart_puller_lead, p02_cart_pusher_rear, p03_mezzanine_receiver, p04_mezzanine_stacker, p05_hoist_operator, p06_pallet_jack_worker, p07_floor_foreman, primary_instrument_crate, secondary_parts_crate with 2.4 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_5_three_level_master_pullback",
-              "min_camera_travel_m": 2.2,
+              "min_camera_travel_m": 2.4,
               "ndc_margin": 0.02,
               "stride": 4,
               "must_frame_entities": [
@@ -999,6 +1015,10 @@
                 "p07_floor_foreman",
                 "primary_instrument_crate",
                 "secondary_parts_crate"
+              ],
+              "expected_frames": [
+                469,
+                576
               ]
             },
             "norm": {
@@ -1022,9 +1042,117 @@
               "num_frames": 10,
               "question": "Evaluate on 0-4 the 5-shot camera grammar, cut accuracy, unobstructed action sightlines, and 180-degree Workshop-South hemisphere consistency across Frames 1-576: (1) Do hard cuts occur cleanly at Frames 121, 241, 361, and 469 with continuous match-on-action world states? (2) Does Shot 1 track low in the ground bay exposing the pallet-jack yield and ramp entry; Shot 2 ascend laterally parallel to the ramp exposing the uphill climb, wheel-chock placement, and upper-mezzanine prep; Shot 3 frame a clear two-tier diagonal view showing positive air clearance above mezzanine_guardrail during the 4-worker crate handoff; Shot 4 arc smoothly at mezzanine height keeping both the bench placement and the swinging jib-hoist entry through mezzanine_loading_gate unobstructed; and Shot 5 pull back into a wide 3-level master view framing all 7 workers and both delivered crates? (3) Does every shot stay strictly on the Workshop-South 180-deg hemisphere so Workshop-West (ramp toe) never flips from screen-left and Workshop-East (landing/hoist bay) never flips from screen-right?",
               "pass_criteria": "Exact 5-shot progression cutting at Frames 121/241/361/469, zero camera clipping through walls/columns/guardrails, unobstructed visual readability of the wheel-chock wedge, over-guardrail air gap, and open-gate jib swing, complete 7-worker 3-tier framing in Shot 5, and rock-solid left-to-right screen-geography preservation across all cuts.",
-              "deduction_focus": "Deduct strictly from 4 if: any shot crosses the 180-degree axis and flips ramp/mezzanine left-right geography; cuts miss the 121/241/361/469 boundaries; columns, walls, or crate bodies occlude the wheel-chock placement, over-guardrail clearance gap, or jib-hook latch; or active workers/heads clip outside the frame."
+              "deduction_focus": "Deduct strictly from 4 if: any shot crosses the 180-degree axis and flips ramp/mezzanine left-right geography; cuts miss the 121/241/361/469 boundaries; columns, walls, or crate bodies occlude the wheel-chock placement, over-guardrail clearance gap, or jib-hook latch; or active workers/heads clip outside the frame.",
+              "clip_pad_frames": 0,
+              "frames": [
+                1,
+                120,
+                121,
+                240,
+                241,
+                360,
+                361,
+                468,
+                469,
+                576
+              ]
             },
-            "max_points": 2.3333333333333335
+            "max_points": 1.1666666666666667
+          },
+          {
+            "id": "CP_D5_shot_1_ground_bay_yield_and_ramp_entry_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                120
+              ],
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Low-angle (~0.90–1.15 m height) lateral-tracking dolly in the Workshop-South lower bay (3D camera travel >= 2.2 m tracking Workshop-Eastward while looking Workshop-North / North-Northeast), keeping P01, P02, wheeled_flatbed_cart, and manual_pallet_jack continuously framed inside the 16:9 safe frustum with P06, P07, and the inclined_workshop_ramp toe clearly legible.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "clip_pad_frames": 0,
+              "shot_id": "shot_1_ground_bay_yield_and_ramp_entry"
+            },
+            "max_points": 0.23333333333333334
+          },
+          {
+            "id": "CP_D5_shot_2_ramp_ascent_and_chock_crane_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                121,
+                240
+              ],
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Hard cut at Frame 121 (5.00 s) to a lateral ascending crane / parallel dolly on the Workshop-South side (3D camera travel >= 2.6 m climbing eastward and upward parallel to inclined_workshop_ramp), keeping P01, P02, wheeled_flatbed_cart, primary_instrument_crate, and safety_wheel_chock continuously inside the 16:9 safe frustum while revealing P03, P04, and P05 preparing on the Upper Mezzanine Deck above.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "clip_pad_frames": 0,
+              "shot_id": "shot_2_ramp_ascent_and_chock_crane"
+            },
+            "max_points": 0.23333333333333334
+          },
+          {
+            "id": "CP_D5_shot_3_over_guardrail_relay_framing_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                241,
+                360
+              ],
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Hard cut at Frame 241 (10.00 s) to a tight diagonal two-tier vertical framing on the Workshop-South-Southwest hemisphere (3D camera travel >= 1.2 m subtle rising vertical arc looking North-Northeast), keeping P01, P02 (on mid_level_landing), P03, P04 (on upper_mezzanine_deck_slab), and primary_instrument_crate continuously framed with an unobstructed sightline across the top bar of mezzanine_guardrail.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "clip_pad_frames": 0,
+              "shot_id": "shot_3_over_guardrail_relay_framing"
+            },
+            "max_points": 0.23333333333333334
+          },
+          {
+            "id": "CP_D5_shot_4_mezzanine_bench_and_jib_hoist_arc_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                361,
+                468
+              ],
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Hard cut at Frame 361 (15.00 s) to an elevated mezzanine-level dynamic lateral-orbital tracking camera on the Workshop-South hemisphere (3D camera travel >= 2.2 m sweeping along the mezzanine front perspective), keeping P03, P04, primary_instrument_crate, P05, and secondary_parts_crate continuously inside the 16:9 safe frustum so both upper-deck deliveries read simultaneously.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "clip_pad_frames": 0,
+              "shot_id": "shot_4_mezzanine_bench_and_jib_hoist_arc"
+            },
+            "max_points": 0.23333333333333334
+          },
+          {
+            "id": "CP_D5_shot_5_three_level_master_pullback_view",
+            "title": "Shot 5 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                469,
+                576
+              ],
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera: Hard cut at Frame 469 (19.50 s) to a wide three-level architectural master crane pullback in the Workshop-South hall (3D camera travel >= 2.4 m pulling back and rising gently), framing all seven crew members (P01–P07) and both delivered crates (primary_instrument_crate and secondary_parts_crate) simultaneously inside the 16:9 safe frustum across Lower Ground Bay, Mid-Level Landing, and Upper Mezzanine Deck.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "clip_pad_frames": 0,
+              "shot_id": "shot_5_three_level_master_pullback"
+            },
+            "max_points": 0.23333333333333334
           }
         ]
       },
@@ -1108,9 +1236,26 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                21,
+                41,
+                60,
+                80,
+                100,
+                120,
+                121,
+                141,
+                161,
+                180,
+                200,
+                220,
+                240
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 3.3333333333333335
+            "max_points": 4.0
           },
           {
             "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part2",
@@ -1136,9 +1281,33 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                121,
+                141,
+                161,
+                180,
+                200,
+                220,
+                240,
+                241,
+                261,
+                281,
+                300,
+                320,
+                340,
+                360,
+                361,
+                379,
+                397,
+                414,
+                432,
+                450,
+                468
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 3.3333333333333335
+            "max_points": 4.0
           },
           {
             "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part3",
@@ -1164,15 +1333,32 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                361,
+                379,
+                397,
+                414,
+                432,
+                450,
+                468,
+                469,
+                487,
+                505,
+                522,
+                540,
+                558,
+                576
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 3.3333333333333335
+            "max_points": 2.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read the workshop crew, cart and chock through articulated blocks and separate flat colors.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1252,19 +1438,19 @@
       "title": "五阶段完整跨层物理因果链：液压车主动礼让 -> 斜坡重力坡阻减速（~1.2 至 0.75 m/s）、挡块前刹停与亲手楔紧止轮块 -> 四人跨护栏零擦碰接力上检验台 -> 开活门外旋吊臂、P02 亲手挂钩、>=1.30m 垂直吊升穿门落座与回关活门（0–4 五档锚定）"
     },
     "CP_D5_shot1_ground_bay_yield_track_code": {
-      "title": "分镜 1（1–120 帧）底层低机位横向跟拍推轨探针：相机三维位移 >= 2.0 m，全程稳定框入 p01、p02、wheeled_flatbed_cart 与 manual_pallet_jack"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 2.2 米"
     },
     "CP_D5_shot2_ramp_ascent_crane_code": {
-      "title": "分镜 2（121–240 帧）斜坡侧向同步攀升摇臂/推轨探针：相机三维位移 >= 2.4 m，全程稳定框入 p01、p02、wheeled_flatbed_cart、primary_instrument_crate 与 safety_wheel_chock"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 2.6 米"
     },
     "CP_D5_shot3_over_guardrail_relay_framing_code": {
-      "title": "分镜 3（241–360 帧）中层至夹层紧凑双层斜向竖构图探针：相机三维位移 >= 1.1 m，全程稳定同框 p01、p02、p03、p04 与越栏交接的 primary_instrument_crate"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 1.2 米"
     },
     "CP_D5_shot4_mezzanine_bench_and_hoist_arc_code": {
-      "title": "分镜 4（361–468 帧）夹层标高动态弧线跟拍探针：相机三维位移 >= 2.0 m，同步框入抬箱上台的 p03、p04、primary_instrument_crate 与悬臂吊装的 p05、secondary_parts_crate"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 2.2 米"
     },
     "CP_D5_shot5_three_level_master_pullback_code": {
-      "title": "分镜 5（469–576 帧）三层车间建筑全景后拉摇臂探针：相机三维位移 >= 2.2 m，将全员 7 名工人（p01–p07）与两只已送达货箱全部纳入 16:9 安全视锥"
+      "title": "分镜 5 实际机位与主体入镜检查，运镜距离 2.4 米"
     },
     "CP_D5_five_shot_grammar_sightlines_and_180_axis_vlm": {
       "title": "五分镜多机位视听语法（底层低跟拍 -> @121 斜坡爬升摇臂 -> @241 双层跨栏特写 -> @361 夹层双路弧线 -> @469 三层七人全景后拉）、无遮挡动作视线与车间南侧 180° 轴线连续性（0–4 五档锚定）"
@@ -1279,13 +1465,28 @@
       "title": "全员七角色生物力学与机械运动自然度：前倾上坡蹬地与 ~1.2->0.75 m/s 平顺减速及车轮真实自转、屈膝楔止轮块与四人重物上举承重转移、悬臂吊阻尼升降回转及全员双足自然步态（0–4 五档锚定）"
     },
     "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part1": {
-      "title": "Grade deceleration, wheel rotation and uphill effort"
+      "title": "坡道减速、车轮转动与上坡发力"
     },
     "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part2": {
-      "title": "Chock placement, crate lift and receiver load absorption"
+      "title": "放置止轮块、抬箱与接箱缓冲"
     },
     "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part3": {
-      "title": "Crane hoist and swing damping"
+      "title": "吊机起吊与摆动衰减"
+    },
+    "CP_D5_shot_1_ground_bay_yield_and_ramp_entry_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_ramp_ascent_and_chock_crane_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_over_guardrail_relay_framing_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_mezzanine_bench_and_jib_hoist_arc_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_5_three_level_master_pullback_view": {
+      "title": "分镜 5 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1307,7 +1508,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 85.0,
+      "total_score": 89.5,
       "dimensions": [
         {
           "id": "D1",
@@ -1347,8 +1548,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.1667,
-          "score": 2.0,
+          "normalized": 0.5417,
+          "score": 6.5,
           "max_score": 12.0
         }
       ],
@@ -1388,10 +1589,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The three-tier workshop, props, and characters match the required low-poly white-model reference style and structural topology, exhibiting only minor surface intersections during hand-object interactions. | Observed Defects: Frame 320..448: Minor geometric interpenetration occurs between character hands and crate surfaces during lifting and transfer.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The three-tier workshop layout, props, and articulated block characters match the required style and geometry with only minor simplifications. | Observed Defects: Frame 1..576: Minor simplification in structural framing joints and truss connectivity relative to full industrial specification.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 320..448: Minor geometric interpenetration occurs between character hands and crate surfaces during lifting and transfer."
+            "Frame 1..576: Minor simplification in structural framing joints and truss connectivity relative to full industrial specification."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1405,11 +1606,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..180] Spatial layout, ramp orientation, worker staging, and cart propagation align well with core compass instructions, exhibiting only minor staging omissions. | Observed Defects: Frame 1..103: P07 clipboard is missing or indistinct during early signaling sequence.; Frame 129..180: Minor framing drift slightly obscures spatial clearance around foreground pallet jack lane.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..180] The compass orientation, ramp geometry, and initial positions of all seven workers and systems align well with requirements, exhibiting only minor staging imperfections. | Observed Defects: Frame 1..52: The spatial layout and worker staging follow instructions, but minor positioning offsets and proxy alignment discrepancies occur in the foreground lane.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..103: P07 clipboard is missing or indistinct during early signaling sequence.",
-            "Frame 129..180: Minor framing drift slightly obscures spatial clearance around foreground pallet jack lane."
+            "Frame 1..52: The spatial layout and worker staging follow instructions, but minor positioning offsets and proxy alignment discrepancies occur in the foreground lane."
           ],
           "max_points": 10.0,
           "earned_points": 7.5
@@ -1683,11 +1883,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The multi-agent workflow sequence is carried out in correct causal order across all phases, but minor mechanical keyframe transitions and slight contact discrepancies are visible during the chock placement and crate handoff. | Observed Defects: Frame 260..275: The wheel chock placement shows mechanical snapping into position with slight hand-contact offset.; Frame 310..325: The crate handoff over the guardrail exhibits slight interpenetration and robotic keyframe motion between the four workers.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The multi-tier causal relay successfully completes all core phases in order, including yielding, ramp ascent, crate handoff, and jib crane hoisting, exhibiting only minor mechanical interpolation and slight contact simplifications. | Observed Defects: Frames 262..315: The primary crate transfer shows slight kinematic stiffness and minor penetration/loose contact near the railing during the handoff.; Frames 419..471: Secondary crate hoist and gate interaction shows simplified mechanical constraints and slight sliding during placement.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 260..275: The wheel chock placement shows mechanical snapping into position with slight hand-contact offset.",
-            "Frame 310..325: The crate handoff over the guardrail exhibits slight interpenetration and robotic keyframe motion between the four workers."
+            "Frames 262..315: The primary crate transfer shows slight kinematic stiffness and minor penetration/loose contact near the railing during the handoff.",
+            "Frames 419..471: Secondary crate hoist and gate interaction shows simplified mechanical constraints and slight sliding during placement."
           ],
           "max_points": 3.0,
           "earned_points": 2.25
@@ -1696,12 +1896,12 @@
           "id": "CP_D5_shot1_ground_bay_yield_track_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_multi_level_camera_choreography",
-          "item": "[D5] Shot 1 (Frames 1-120) low ground-bay tracking camera moves >= 2.0m while keeping p01, p02, wheeled_flatbed_cart, and manual_pallet_jack cleanly framed inside the 16:9 frustum",
+          "item": "[D5] Shot 1 active camera and framing of p01_cart_puller_lead, p02_cart_pusher_rear, wheeled_flatbed_cart, manual_pallet_jack with 2.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_ground_bay_yield_and_ramp_entry [1,120] cam=CAM 01 / Transit dolly: framing_rate=100.00%, cam_travel=2.59m (req>=2.00m) -> norm=1.00",
+          "evidence": "shot_1_ground_bay_yield_and_ramp_entry [1,120] CAM 01 / Transit dolly: framing=1.000, path=2.65m, credited travel=2.65/2.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1709,12 +1909,12 @@
           "id": "CP_D5_shot2_ramp_ascent_crane_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_multi_level_camera_choreography",
-          "item": "[D5] Shot 2 (Frames 121-240) lateral ascending ramp crane/dolly moves >= 2.4m while keeping p01, p02, wheeled_flatbed_cart, primary_instrument_crate, and safety_wheel_chock cleanly framed",
+          "item": "[D5] Shot 2 active camera and framing of p01_cart_puller_lead, p02_cart_pusher_rear, wheeled_flatbed_cart, primary_instrument_crate, safety_wheel_chock with 2.6 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_ramp_ascent_and_chock_crane [121,240] cam=CAM 02 / Grade crane: framing_rate=100.00%, cam_travel=5.20m (req>=2.40m) -> norm=1.00",
+          "evidence": "shot_2_ramp_ascent_and_chock_crane [121,240] CAM 02 / Grade crane: framing=1.000, path=5.38m, credited travel=5.38/2.6m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1722,12 +1922,12 @@
           "id": "CP_D5_shot3_over_guardrail_relay_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_multi_level_camera_choreography",
-          "item": "[D5] Shot 3 (Frames 241-360) tight diagonal two-tier vertical camera moves >= 1.1m while keeping p01, p02, p03, p04, and primary_instrument_crate cleanly framed across mezzanine_guardrail",
+          "item": "[D5] Shot 3 active camera and framing of p01_cart_puller_lead, p02_cart_pusher_rear, p03_mezzanine_receiver, p04_mezzanine_stacker, primary_instrument_crate with 1.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_over_guardrail_relay_framing [241,360] cam=CAM 03 / Rail transfer arc: framing_rate=100.00%, cam_travel=1.79m (req>=1.10m) -> norm=1.00",
+          "evidence": "shot_3_over_guardrail_relay_framing [241,360] CAM 03 / Rail transfer arc: framing=1.000, path=1.84m, credited travel=1.84/1.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1735,12 +1935,12 @@
           "id": "CP_D5_shot4_mezzanine_bench_and_hoist_arc_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_multi_level_camera_choreography",
-          "item": "[D5] Shot 4 (Frames 361-468) mezzanine-level dynamic arc camera moves >= 2.0m while simultaneously framing p03, p04, primary_instrument_crate, p05, and hoisted secondary_parts_crate",
+          "item": "[D5] Shot 4 active camera and framing of p03_mezzanine_receiver, p04_mezzanine_stacker, primary_instrument_crate, p05_hoist_operator, secondary_parts_crate with 2.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_mezzanine_bench_and_jib_hoist_arc [361,468] cam=CAM 04 / Upper delivery sweep: framing_rate=100.00%, cam_travel=3.12m (req>=2.00m) -> norm=1.00",
+          "evidence": "shot_4_mezzanine_bench_and_jib_hoist_arc [361,468] CAM 04 / Upper delivery sweep: framing=1.000, path=3.22m, credited travel=3.22/2.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1748,12 +1948,12 @@
           "id": "CP_D5_shot5_three_level_master_pullback_code",
           "dimension": "D5",
           "rubric_id": "R5_five_shot_multi_level_camera_choreography",
-          "item": "[D5] Shot 5 (Frames 469-576) wide three-level master pullback crane moves >= 2.2m while framing all 7 workers (p01-p07) and both delivered crates across Lower Bay, Mid-Landing, and Upper Mezzanine",
+          "item": "[D5] Shot 5 active camera and framing of p01_cart_puller_lead, p02_cart_pusher_rear, p03_mezzanine_receiver, p04_mezzanine_stacker, p05_hoist_operator, p06_pallet_jack_worker, p07_floor_foreman, primary_instrument_crate, secondary_parts_crate with 2.4 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_5_three_level_master_pullback [469,576] cam=CAM 05 / Hall master pullback: framing_rate=100.00%, cam_travel=2.61m (req>=2.20m) -> norm=1.00",
+          "evidence": "shot_5_three_level_master_pullback [469,576] CAM 05 / Hall master pullback: framing=1.000, path=2.69m, credited travel=2.69/2.4m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.3333333333333335,
           "earned_points": 2.3333
         },
@@ -1766,14 +1966,98 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The camera grammar successfully establishes the 5-shot structure, preserves the 180-degree axis throughout, and captures key interactions with only minor framing clutter and slight foreground occlusions. | Observed Defects: Frame 121..140: Shot transition to Shot 2 includes brief visual occlusion by a foreground figure head in the lower frustum.; Frame 361..380: Shot 4 high-angle arc framing partially masks the lower tier cart alignment behind the foreground rail.",
+          "evidence": "[Level 3/4 (0.75) | Frames 1..576] The 5-shot sequence follows the correct cut timing and maintains the 180-degree axis consistently, showing minor camera framing imperfections at the boundaries. | Observed Defects: Frames 121, 241, 361, 469: Minor framing occlusions occur where foreground figures transiently clip into the bottom frame edge during transitions.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 121..140: Shot transition to Shot 2 includes brief visual occlusion by a foreground figure head in the lower frustum.",
-            "Frame 361..380: Shot 4 high-angle arc framing partially masks the lower tier cart alignment behind the foreground rail."
+            "Frames 121, 241, 361, 469: Minor framing occlusions occur where foreground figures transiently clip into the bottom frame edge during transitions."
           ],
-          "max_points": 2.3333333333333335,
-          "earned_points": 1.75
+          "max_points": 1.1666666666666667,
+          "earned_points": 0.875
+        },
+        {
+          "id": "CP_D5_shot_1_ground_bay_yield_and_ramp_entry_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..120] The camera executes the required low-angle lateral tracking movement across the workshop, maintaining visibility of the subjects and ramp entry with only minor framing tight spots near the bottom edge. | Observed Defects: Frame 50..120: Minor framing drift as foreground pallet jack handle touches the bottom frame margin.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 50..120: Minor framing drift as foreground pallet jack handle touches the bottom frame margin."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
+        },
+        {
+          "id": "CP_D5_shot_2_ramp_ascent_and_chock_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..240] Camera cuts cleanly at frame 121 and executes an ascending crane tracking motion parallel to the ramp, maintaining visibility of the cart and workers, though a foreground figure slightly encroaches on the lower frame. | Observed Defects: Frame 121..172: Foreground character head/torso enters the lower-left foreground and causes partial obstruction of the primary subject view.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 121..172: Foreground character head/torso enters the lower-left foreground and causes partial obstruction of the primary subject view."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
+        },
+        {
+          "id": "CP_D5_shot_3_over_guardrail_relay_framing_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 241..360] The camera executes the required hard cut and subtle rising trajectory, maintaining sightlines on the relay action across both tiers with minor framing intrusion. | Observed Defects: Frames 241..275: Foreground figure head slightly intrudes into the lower left corner of the frame, causing minor visual clutter in the framing setup.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 241..275: Foreground figure head slightly intrudes into the lower left corner of the frame, causing minor visual clutter in the framing setup."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
+        },
+        {
+          "id": "CP_D5_shot_4_mezzanine_bench_and_jib_hoist_arc_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 361..468] Camera cuts cleanly at frame 361 into an elevated lateral sweep along the mezzanine level, keeping key subjects framed despite minor right-edge crowding toward the end. | Observed Defects: Frame 437..468: The lateral sweep tracks rightward, causing the jib hoist arm and secondary crate area to crowd near the frame right edge.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 437..468: The lateral sweep tracks rightward, causing the jib hoist arm and secondary crate area to crowd near the frame right edge."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
+        },
+        {
+          "id": "CP_D5_shot_5_three_level_master_pullback_view",
+          "dimension": "D5",
+          "rubric_id": "R5_five_shot_multi_level_camera_choreography",
+          "item": "[D5] Shot 5 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 469..576] The hard cut to the master view captures all three levels and crew cleanly within safe margins, though camera translation along the crane pullback trajectory is slightly understated. | Observed Defects: Frame 469..576: The camera pullback and elevation change is very subtle, resulting in relatively static framing across the shot duration rather than a pronounced >= 2.4 m crane pullback.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 469..576: The camera pullback and elevation change is very subtle, resulting in relatively static framing across the shot duration rather than a pronounced >= 2.4 m crane pullback."
+          ],
+          "max_points": 0.23333333333333334,
+          "earned_points": 0.175
         },
         {
           "id": "CP_D6_lower_bay_walkers_foot_skating_code",
@@ -1785,7 +2069,7 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [80,290] = 1.668 m/s (420 stance samples) -> norm=0.00",
-          "max_points": 4.0,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
@@ -1798,34 +2082,82 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [350,432] = 1.766 m/s (164 stance samples) -> norm=0.00",
-          "max_points": 4.0,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm",
+          "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_grade_resistance_heavy_lift_and_multi_actor_biomechanics",
-          "item": "[D6] Full-crew biomechanical & mechanical motion naturalness: forward-leaning uphill cart haul with smooth ~1.2->0.75 m/s grade deceleration and rotating wheels, knee-flexed 4-worker overhead crate relay, damped pendulum-controlled jib hoist/swing, and natural bipedal gait across all 7 crew (0-4 anchored)",
+          "item": "[D6] Grade deceleration, wheel rotation and uphill effort",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..576] Core sequence requirements are executed, but the motion trajectories and biomechanical articulation exhibit persistent mechanical keyframing, foot sliding, and limited weight dynamics. | Observed Defects: Frame 1..129: Workers moving the flatbed cart up the ramp exhibit visible foot skating and stiff keyframe sliding along the incline.; Frame 193..257: Placement of the chock shows rigid knee bending with minimal realistic hip and ankle articulation.; Frame 320..384: Dual overhead crate lift and handoff lack believable mass and weight transfer, showing stiff arm extension without bodily compression.; Frame 448..512: Crane slewing and hoist descent follow linear trajectories lacking inertial damping.",
+          "evidence": "[Level 2/4 (0.50) | Frames 41..161] The crew hauls the cart uphill with leaning postures, but foot sliding and somewhat rigid linear velocity are present along the ramp. | Observed Defects: Frames 60..141: Uphill climb displays robotic foot skating without fully convincing weight transfer or pronounced grade deceleration.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 1..129: Workers moving the flatbed cart up the ramp exhibit visible foot skating and stiff keyframe sliding along the incline.",
-            "Frame 193..257: Placement of the chock shows rigid knee bending with minimal realistic hip and ankle articulation.",
-            "Frame 320..384: Dual overhead crate lift and handoff lack believable mass and weight transfer, showing stiff arm extension without bodily compression.",
-            "Frame 448..512: Crane slewing and hoist descent follow linear trajectories lacking inertial damping."
+            "Frames 60..141: Uphill climb displays robotic foot skating without fully convincing weight transfer or pronounced grade deceleration."
           ],
           "max_points": 4.0,
           "earned_points": 2.0
+        },
+        {
+          "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_grade_resistance_heavy_lift_and_multi_actor_biomechanics",
+          "item": "[D6] Chock placement, crate lift and receiver load absorption",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..468] Workers bend knees and hips for the chock and crate lift, and receivers take the load, but motion transitions exhibit minor linear keyframing. | Observed Defects: Frame 240..300: Linear robotic torso movement and slight foot sliding during chock placement and initial lift bending.; Frame 320..360: Limited dynamic weight transfer in receivers when accepting the crate at the upper railing.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 240..300: Linear robotic torso movement and slight foot sliding during chock placement and initial lift bending.",
+            "Frame 320..360: Limited dynamic weight transfer in receivers when accepting the crate at the upper railing."
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_grade_resistance_heavy_lift_and_multi_actor_biomechanics",
+          "item": "[D6] Crane hoist and swing damping",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 361..576] The crane hoists and swings the cargo smoothly across the platform with recognizable damping, showing only slight linear interpolation artifacts. | Observed Defects: Frames 414..468: Minor robotic linear interpolation and slight lack of natural sway damping as the crane hoists and swings the box upward.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 414..468: Minor robotic linear interpolation and slight lack of natural sway damping as the crane hoists and swings the box upward."
+          ],
+          "max_points": 2.0,
+          "earned_points": 1.5
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 85.0 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 89.5 / 100.",
+      "provenance": {
+        "task_id": "4d_116_gen_txt",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "01cd1105f2ed3c80796809045b7b3050d0db4d09a02d202f2a27cdd0fce67305",
+          "scene.blend": "761aa831e9c117f48bdec4a2d04aa75408d8dd64f9470d6f7ff3ccf8193928d8",
+          "scene_manifest.json": "a51e2c5bcb2aa9b23d066ee96aad230469c70dc060f8648d82d262f0ae16cdaf"
+        },
+        "spec_sha256": "1bdc7df25b2f64d7c2f133ed9b1d4357b725f2b8bfa59c14d653afebf1d2f291",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

@@ -1,0 +1,493 @@
+{
+  "g0_passed": true,
+  "total_score": 77.69,
+  "dimensions": [
+    {
+      "id": "D1",
+      "name": "D1 - Spatial Layout & Geometry",
+      "normalized": 0.875,
+      "score": 10.5,
+      "max_score": 12.0
+    },
+    {
+      "id": "D2",
+      "name": "D2 - Instruction & Reference Alignment",
+      "normalized": 0.5833,
+      "score": 5.83,
+      "max_score": 10.0
+    },
+    {
+      "id": "D3",
+      "name": "D3 - Physical Plausibility & Contact",
+      "normalized": 0.8142,
+      "score": 20.36,
+      "max_score": 25.0
+    },
+    {
+      "id": "D4",
+      "name": "D4 - Causal Interaction",
+      "normalized": 0.8125,
+      "score": 22.75,
+      "max_score": 28.0
+    },
+    {
+      "id": "D5",
+      "name": "D5 - Camera & Shot Framing",
+      "normalized": 0.8958,
+      "score": 10.75,
+      "max_score": 12.0
+    },
+    {
+      "id": "D6",
+      "name": "D6 - Motion & Action Naturalness",
+      "normalized": 0.5769,
+      "score": 7.5,
+      "max_score": 13.0
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "CP_D1_all_13_entities_decoupled",
+      "dimension": "D1",
+      "rubric_id": "R1_granularity_and_full_yard_conservation",
+      "item": "[D1] All 13 required actors (P01-P04), hand pairs, open-rung ladder, chainsaw, 3 pickup trucks, and asphalt lot present and decoupled",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Resolved 13/13 required entities; merged_pairs=[] -> norm=1.00",
+      "max_points": 6.0,
+      "earned_points": 6.0
+    },
+    {
+      "id": "CP_D1_white_model_granularity_and_vehicles_vlm",
+      "dimension": "D1",
+      "rubric_id": "R1_granularity_and_full_yard_conservation",
+      "item": "[D1] Articulated block-figure anatomy on 4 firefighters, open-rung twin-rail ladder, and 3 functional open-bed pickup trucks with wheels & hinged tailgate match granularity_reference.png (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..360] Scene faithfully implements the articulated block-figure style, ladder topology, vehicles, and yard perimeter with minor geometric simplifications. | Observed Defects: Frame 1..360: Charcoal truck cargo bed geometry and tailgate lack detailed functional mechanical separation matching full fidelity targets.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 1..360: Charcoal truck cargo bed geometry and tailgate lack detailed functional mechanical separation matching full fidelity targets."
+      ],
+      "max_points": 6.0,
+      "earned_points": 4.5
+    },
+    {
+      "id": "CP_D2_p04_off_camera_frame1_code",
+      "dimension": "D2",
+      "rubric_id": "R2_first_frame_spatial_alignment",
+      "item": "[D2] Frame 1 strict cast fidelity: P04 starts completely outside Shot 1 camera frustum on Frame 1 (matching start.png's 3-person cast)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "In-frustum vertex fraction of off-camera entities ['p04_spotter'] at frame 1 = 0.0000 (0.0000 = strictly off-camera) -> norm=1.00",
+      "max_points": 3.3333333333333335,
+      "earned_points": 3.3333
+    },
+    {
+      "id": "CP_D2_frame1_edge_ssim",
+      "dimension": "D2",
+      "rubric_id": "R2_first_frame_spatial_alignment",
+      "item": "[D2] Frame 1 yard & cast macro-silhouette alignment against inputs/start.png (Yard-ROI Edge-SSIM excluding upper tree-twig noise)",
+      "probe_source": "code_image",
+      "scoring_mode": "continuous_ramp",
+      "score": 0.0,
+      "passed": false,
+      "evidence": "EDGE_SSIM=0.0762 (floor=0.14, ceil=0.44 -> norm=0.00)",
+      "max_points": 3.3333333333333335,
+      "earned_points": 0.0
+    },
+    {
+      "id": "CP_D2_frame1_pose_and_3truck_layout_vlm",
+      "dimension": "D2",
+      "rubric_id": "R2_first_frame_spatial_alignment",
+      "item": "[D2] Frame 1 strictly reproduces start.png (ONLY 3 visible firefighters P01/P02/P03, zero extra person on Frame 1, flat-plane tilted ladder, chainsaw, and 3-pickup layout; 0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..12] The initial setup reproduces the 3-person cast, chainsaw placement, and overall layout adequately, though minor background and shadow alignment deviations are present. | Observed Defects: Frame 1..12: Background pickup truck positioning and camera field of view are slightly altered compared to the reference image.; Frame 1..12: Ladder rung shadows on the asphalt are noticeably faint or simplified compared to the reference.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 1..12: Background pickup truck positioning and camera field of view are slightly altered compared to the reference image.",
+        "Frame 1..12: Ladder rung shadows on the asphalt are noticeably faint or simplified compared to the reference."
+      ],
+      "max_points": 3.3333333333333335,
+      "earned_points": 2.5
+    },
+    {
+      "id": "CP_D3_emergency_ladder_grounded_before_rescue",
+      "dimension": "D3",
+      "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+      "item": "[D3] Emergency ladder grounding: aluminum_ladder rests flush on ground_asphalt (<=25mm mean gap) during rescue interval before P01 assists P02 (zero floating drop)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "mean surface gap(aluminum_ladder <-> ground_asphalt) over frames [212,276] = 8.5 mm (min=8.5mm, max=8.5mm) -> norm=1.00",
+      "max_points": 4.166666666666667,
+      "earned_points": 4.1667
+    },
+    {
+      "id": "CP_D3_p01_p02_hand_pull_rescue_contact",
+      "dimension": "D3",
+      "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+      "item": "[D3] True physical hand-pull rescue contact (<=25mm) between p01_hands and p02_scba held for >=14 frames during assist recovery (zero telekinetic self-stand)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Sustained contact (<=25mm) for (p01_hands <-> p02_scba) over [212,276]: held=34 frames (longest_streak=33f, min_gap=0.0mm) -> norm=1.00",
+      "max_points": 4.166666666666667,
+      "earned_points": 4.1667
+    },
+    {
+      "id": "CP_D3_three_person_sprint_synchronized_grip",
+      "dimension": "D3",
+      "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+      "item": "[D3] Simultaneous 3-person physical carry contact (p01_hands + p03_hands + p02_hands all <=30mm on aluminum_ladder) sustained for >=36 frames during diagonal lot sprint",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "Sustained contact (<=30mm) for (p01_hands+p03_hands+p02_hands <-> aluminum_ladder) over [277,420]: held=95 frames (longest_streak=95f, min_gap=0.0mm) -> norm=1.00",
+      "max_points": 4.166666666666667,
+      "earned_points": 4.1667
+    },
+    {
+      "id": "CP_D3_finale_ladder_and_chainsaw_supported_in_truck_bed",
+      "dimension": "D3",
+      "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+      "item": "[D3] Both aluminum_ladder and foreground_chainsaw rest physically supported inside charcoal_pickup_truck cargo bed at finale frames 545-576 (<=25mm gap, off asphalt)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 0.885,
+      "passed": true,
+      "evidence": "mean surface gap(aluminum_ladder+foreground_chainsaw <-> charcoal_pickup_truck) over frames [545,576] = 30.3 mm (min=18.1mm, max=115.8mm) -> norm=0.89",
+      "max_points": 4.166666666666667,
+      "earned_points": 3.6892
+    },
+    {
+      "id": "CP_D3_finale_equipment_off_asphalt_clearance",
+      "dimension": "D3",
+      "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+      "item": "[D3] Loaded aluminum_ladder and foreground_chainsaw are completely elevated off ground_asphalt (>=0.60m clearance) inside truck bed at frames 545-576",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "min surface gap(aluminum_ladder <-> ground_asphalt) over frames [545,576] = 810.0 mm (min=810.0mm, max=810.0mm) -> norm=1.00",
+      "max_points": 4.166666666666667,
+      "earned_points": 4.1667
+    },
+    {
+      "id": "CP_D3_multi_pair_yard_non_penetration",
+      "dimension": "D3",
+      "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+      "item": "[D3] Zero volumetric mesh interpenetration across ladder, falling P02, chainsaw, 3 moving pickup trucks, and asphalt across all 576 frames (2.5mm thickness-clamped BVH check)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 0.0,
+      "passed": false,
+      "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 5 pair(s) over [1,576] = 0.0833 (worst: p02_scba<->ground_asphalt @ frame 333) -> norm=0.00",
+      "max_points": 4.166666666666667,
+      "earned_points": 0.0
+    },
+    {
+      "id": "CP_D4_three_truck_convoy_displacement_code",
+      "dimension": "D4",
+      "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
+      "item": "[D4] 3D vehicle dispatch trajectories: red_pickup_truck reverses & departs (>=9.0m), charcoal_pickup_truck reverses into loading bay (>=5.5m), and silver_pickup_truck queues rightward (>=3.0m)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "3D trajectory travel over [1,430]: red_pickup_truck:path=15.97m/net=9.89m(req>=9.0m), charcoal_pickup_truck:path=22.24m/net=10.76m(req>=5.5m), silver_pickup_truck:path=13.72m/net=3.04m(req>=3.0m) -> norm=1.00",
+      "max_points": 7.0,
+      "earned_points": 7.0
+    },
+    {
+      "id": "CP_D4_phase1_roll_and_red_truck_reverse_vlm",
+      "dimension": "D4",
+      "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
+      "item": "[D4] Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 jogs in from off-camera Yard-Right to close red pickup tailgate and wave its curved reversal out (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..120] Both concurrent causal threads are executed successfully: the ladder is rolled 90 degrees to vertical with clear ground clearance, and the background firefighter enters, closes the tailgate, and signals the reversing truck, showing only minor kinematic stiffness. | Observed Defects: Frame 50..85: Ladder rolling dynamics display slight rigid linear interpolation rather than natural gravitational weight shift during the 90-degree roll.; Frame 70..115: Background red truck reversing arc and firefighter hand wave show slightly mechanical timing and limited weight transfer.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 50..85: Ladder rolling dynamics display slight rigid linear interpolation rather than natural gravitational weight shift during the 90-degree roll.",
+        "Frame 70..115: Background red truck reversing arc and firefighter hand wave show slightly mechanical timing and limited weight transfer."
+      ],
+      "max_points": 7.0,
+      "earned_points": 5.25
+    },
+    {
+      "id": "CP_D4_phase2_chainsaw_trip_setdown_and_rescue_vlm",
+      "dimension": "D4",
+      "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
+      "item": "[D4] Shot 2 mishap & rescue causal order: P02 turns & forward boot-toe trips on chainsaw -> hands-and-knee forward fall -> P01+P03 set ladder flat on asphalt FIRST -> P01 pulls P02 up + P03 clears chainsaw + 3-truck bay swap (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frames 121..276] The full multi-agent physical causal sequence executes reliably, including the trip, ladder set-down, rescue lift, chainsaw retrieval, and vehicle maneuvers, with only minor mechanical stiffness during agent interactions. | Observed Defects: Frames 130..155: P02 trips and stumbles with somewhat rigid torso pitch and limited momentum transfer across the chainsaw contact.; Frames 220..250: Assistance grasp between P01 and P02 exhibits slight interpenetration and robotic joint interpolation.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frames 130..155: P02 trips and stumbles with somewhat rigid torso pitch and limited momentum transfer across the chainsaw contact.",
+        "Frames 220..250: Assistance grasp between P01 and P02 exhibits slight interpenetration and robotic joint interpolation."
+      ],
+      "max_points": 7.0,
+      "earned_points": 5.25
+    },
+    {
+      "id": "CP_D4_phase3_4_convoy_dock_sprint_and_bed_load_vlm",
+      "dimension": "D4",
+      "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
+      "item": "[D4] Shots 3-4 nose-in docking, tailgate drop, curved 3-person shoulder sprint & bulkhead-stopped 4.2m ladder slide: charcoal truck parks cab-to-fence & drops tailgate toward yard, 3 crew curve-jog aligned, and 4 crew slide unshrunk ladder + chainsaw into bed (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 277..576] The multi-agent convoy docking, ladder carry, and cargo bed loading sequence follow correct physical causality and logical ordering. Minor mechanical keyframing and simplified contact wrapping prevent a higher evaluation. | Observed Defects: Frame 440..576: The ladder loading sequence exhibits slight penetration and sliding mechanics without distinct physical friction response or full hand-to-rung contact wrapping during final placement.; Frame 522..576: Placement of peripheral equipment exhibits minor programmatic keyframe snapping rather than natural weight transfer.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 440..576: The ladder loading sequence exhibits slight penetration and sliding mechanics without distinct physical friction response or full hand-to-rung contact wrapping during final placement.",
+        "Frame 522..576: Placement of peripheral equipment exhibits minor programmatic keyframe snapping rather than natural weight transfer."
+      ],
+      "max_points": 7.0,
+      "earned_points": 5.25
+    },
+    {
+      "id": "CP_D5_panoramic_and_tracking_camera_travel_code",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Shot 3 active camera and framing of p01_lead, p02_scba, p03_mid, p04_spotter, aluminum_ladder, red_pickup_truck, charcoal_pickup_truck, silver_pickup_truck with 2.5 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_3_elevated_panoramic_crane [277,420] 03   BAY SWAP  /  panoramic crane: framing=1.000, path=4.19m, credited travel=4.19/2.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.0,
+      "earned_points": 2.0
+    },
+    {
+      "id": "CP_D5_shot4_tailgate_arc_travel_and_frustum_code",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Shot 4 active camera and framing of p01_lead, p04_spotter, aluminum_ladder, charcoal_pickup_truck with 1.6 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_4_tailgate_loading_arc [421,576] 04   SECURE  /  tailgate arc: framing=1.000, path=2.06m, credited travel=2.06/1.6m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.0,
+      "earned_points": 2.0
+    },
+    {
+      "id": "CP_D5_four_shot_editorial_grammar_and_axis_vlm",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Four-shot directorial grammar (opening track -> low-angle fast track @121 -> elevated full-yard panorama @277 -> tailgate arc @421), 180-deg axis, and match-on-action cuts (0-4 anchored)",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 1..576] The 4-shot structure follows the specified boundaries with clear scale variation, including the elevated wide reveal in Shot 3, showing good overall continuity and camera easing despite minor staging crowding and axis shift. | Observed Defects: Frame 121..276: Slight axis jump and spatial disorientation during the transition into the low mishap angle relative to the previous shot setup.; Frame 421..576: Minor framing crowding at tailgate loading with characters partially obscuring direct line of sight to the bed insertion.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 121..276: Slight axis jump and spatial disorientation during the transition into the low mishap angle relative to the previous shot setup.",
+        "Frame 421..576: Minor framing crowding at tailgate loading with characters partially obscuring direct line of sight to the bed insertion."
+      ],
+      "max_points": 2.0,
+      "earned_points": 1.5
+    },
+    {
+      "id": "CP_D5_shot_1_calibrated_opening_track_camera",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Shot 1 active camera and framing of p01_lead, p02_scba, p03_mid, aluminum_ladder with 1.4 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_1_calibrated_opening_track [1,120] 01   DEPLOY  /  opening track: framing=0.976, path=1.40m, credited travel=1.40/1.4m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.0,
+      "earned_points": 2.0
+    },
+    {
+      "id": "CP_D5_shot_2_low_angle_mishap_track_camera",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Shot 2 active camera and framing of p01_lead, p02_scba, p03_mid, aluminum_ladder with 2.2 m camera travel",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 1.0,
+      "passed": true,
+      "evidence": "shot_2_low_angle_mishap_track [121,276] 02   MISHAP  /  low tracking cut: framing=1.000, path=3.41m, credited travel=3.41/2.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+      "max_points": 2.0,
+      "earned_points": 2.0
+    },
+    {
+      "id": "CP_D5_shot_1_calibrated_opening_track_view",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Shot 1 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frames 1..120] The camera matches the initial framing cleanly and follows the required rightward dolly trajectory with minor tracking deviations. | Observed Defects: Frames 20..120: Minor lateral tracking drift and slight horizon tilt deviation during the rightward dolly movement.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frames 20..120: Minor lateral tracking drift and slight horizon tilt deviation during the rightward dolly movement."
+      ],
+      "max_points": 0.5,
+      "earned_points": 0.375
+    },
+    {
+      "id": "CP_D5_shot_2_low_angle_mishap_track_view",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Shot 2 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.5,
+      "passed": true,
+      "evidence": "[Level 2/4 (0.50) | Frame 121..276] Shot 2 establishes the low angle and keeps the foreground action framed, but the dynamic diagonal camera travel is notably compressed. | Observed Defects: Frame 121..276: Camera maintains a mostly stationary frontal tracking perspective rather than executing a noticeable diagonal dynamic travel >= 2.2 m across the yard.",
+      "raw_level": 2,
+      "observed_defects": [
+        "Frame 121..276: Camera maintains a mostly stationary frontal tracking perspective rather than executing a noticeable diagonal dynamic travel >= 2.2 m across the yard."
+      ],
+      "max_points": 0.5,
+      "earned_points": 0.25
+    },
+    {
+      "id": "CP_D5_shot_3_elevated_panoramic_crane_view",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Shot 3 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 277..420] The elevated wide crane perspective captures the three vehicles and crew clearly without major framing issues, showing only minor trajectory flatness. | Observed Defects: Frames 277..420: The camera sweep toward Yard-Right is very subtle and mostly static/linear rather than a distinct dynamic crane sweep, though all three trucks and crew remain framed in the wide shot.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frames 277..420: The camera sweep toward Yard-Right is very subtle and mostly static/linear rather than a distinct dynamic crane sweep, though all three trucks and crew remain framed in the wide shot."
+      ],
+      "max_points": 0.5,
+      "earned_points": 0.375
+    },
+    {
+      "id": "CP_D5_shot_4_tailgate_loading_arc_view",
+      "dimension": "D5",
+      "rubric_id": "R5_four_shot_multi_speed_cinematography",
+      "item": "[D5] Shot 4 storyboard and screen direction",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.5,
+      "passed": true,
+      "evidence": "[Level 2/4 (0.50) | Frame 421..576] The shot cuts at the correct frame and keeps the core tailgate area framed, but the camera trajectory lacks the dynamic orbital arc travel and exhibits minor occlusion. | Observed Defects: Frame 421..576: The camera remains completely static rather than performing the specified 3D orbital arc travel (>= 1.6 m) around the pickup bed.; Frame 487..532: Characters move close to the camera, partially occluding view onto pickup bed interactions.",
+      "raw_level": 2,
+      "observed_defects": [
+        "Frame 421..576: The camera remains completely static rather than performing the specified 3D orbital arc travel (>= 1.6 m) around the pickup bed.",
+        "Frame 487..532: Characters move close to the camera, partially occluding view onto pickup bed interactions."
+      ],
+      "max_points": 0.5,
+      "earned_points": 0.25
+    },
+    {
+      "id": "CP_D6_planted_foot_skating_sprint_code",
+      "dimension": "D6",
+      "rubric_id": "R6_high_dynamics_human_and_vehicle_kinematics",
+      "item": "[D6] Planted-foot stance stability probe across 3-person sprint & carry: horizontal foot-skating slip speed of P01, P02, and P03 on asphalt (p75 <= 0.06 m/s)",
+      "probe_source": "code_blender",
+      "scoring_mode": "continuous_ramp",
+      "score": 0.0,
+      "passed": false,
+      "evidence": "p75 planted-foot horizontal slip speed over [290,440] = 2.727 m/s (225 stance samples) -> norm=0.00",
+      "max_points": 2.0,
+      "earned_points": 0.0
+    },
+    {
+      "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part1",
+      "dimension": "D6",
+      "rubric_id": "R6_high_dynamics_human_and_vehicle_kinematics",
+      "item": "[D6] Stumble and assisted recovery",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 121..276] The stumble, fall, and assisted recovery are clearly depicted, exhibiting recognizable weight transfer despite slight joint stiffness. | Observed Defects: Frame 173..250: Foot sliding and slightly rigid keyframe interpolation during the fall and assisted recovery phase.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 173..250: Foot sliding and slightly rigid keyframe interpolation during the fall and assisted recovery phase."
+      ],
+      "max_points": 4.0,
+      "earned_points": 3.0
+    },
+    {
+      "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part2",
+      "dimension": "D6",
+      "rubric_id": "R6_high_dynamics_human_and_vehicle_kinematics",
+      "item": "[D6] Ladder carrier coordination and guiding gestures",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.75,
+      "passed": true,
+      "evidence": "[Level 3/4 (0.75) | Frame 121..576] The carriers generally coordinate carrying and positioning the ladder with guiding gestures, though some foot sliding and minor stiffness in limb transitions are present. | Observed Defects: Frame 348..420: The carrier locomotion shows slight sliding and rigid stepping cadence while carrying the ladder towards the truck.; Frame 447..498: Coordination during ladder handoff and placement into the truck bed exhibits slight linear interpolation and abrupt stops.",
+      "raw_level": 3,
+      "observed_defects": [
+        "Frame 348..420: The carrier locomotion shows slight sliding and rigid stepping cadence while carrying the ladder towards the truck.",
+        "Frame 447..498: Coordination during ladder handoff and placement into the truck bed exhibits slight linear interpolation and abrupt stops."
+      ],
+      "max_points": 4.0,
+      "earned_points": 3.0
+    },
+    {
+      "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm_part3",
+      "dimension": "D6",
+      "rubric_id": "R6_high_dynamics_human_and_vehicle_kinematics",
+      "item": "[D6] Pickup steering and wheel travel",
+      "probe_source": "vlm_api",
+      "scoring_mode": "anchored_0_4",
+      "score": 0.5,
+      "passed": true,
+      "evidence": "[Level 2/4 (0.50) | Frames 1..576] Pickup steering and wheel travel along curved paths are essentially absent during the observed sequences, representing a significant deficiency relative to the prompt requirement. | Observed Defects: Frames 277..420: The pickup truck remains completely stationary rather than performing active steering, yaw, and curved backing/driving maneuvers.",
+      "raw_level": 2,
+      "observed_defects": [
+        "Frames 277..420: The pickup truck remains completely stationary rather than performing active steering, yaw, and curved backing/driving maneuvers."
+      ],
+      "max_points": 3.0,
+      "earned_points": 1.5
+    }
+  ],
+  "aggregation_revision": "independent-v1",
+  "judge_revision": "final35-20261212",
+  "model_name": "Codex - gpt-6.2-sol (max)",
+  "g0_reasons": [],
+  "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 77.69 / 100.",
+  "provenance": {
+    "task_id": "4d_147_gen_img",
+    "release": "final35-b62725c9bd53",
+    "source_run": "codex_gpt62_sol_max_golden35",
+    "submission_sha256": {
+      "output.mp4": "3f70d4935be9010cb89c83792ebb05de205b63a7488194738cf9fe6745d1b8bc",
+      "scene.blend": "f3ab36c42b31cdb11ea280a551f1d78cd14810755c1105944e1a3182b4cbafe4",
+      "scene_manifest.json": "0334972ab58b67b44e4c9fcca6521079e621571f92d4ed660612f8b8d74e083a"
+    },
+    "spec_sha256": "d6fd089f1d943a30c42d087266cb63f4fff03e508ae6467aa9a30ee6e3f105ee",
+    "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+    "executed_release": "final35-753b2d73fb1f",
+    "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+    "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+  }
+}

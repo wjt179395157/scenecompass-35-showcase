@@ -651,9 +651,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_low_pursuit_travel_and_framing_code",
-            "title": "Shot 1 (Frames 1-120): Low rear-quarter pursuit camera translates >= 45.0 m while keeping V02_purple_coupe and V01_gray_sedan framed inside safe [0.02, 0.98] NDC margins",
+            "title": "Shot 1 active camera and framing of v02_purple_coupe, v01_gray_sedan with 45 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_low_pursuit_closing_and_brake",
@@ -665,6 +665,10 @@
               "must_frame_entities": [
                 "v02_purple_coupe",
                 "v01_gray_sedan"
+              ],
+              "expected_frames": [
+                1,
+                120
               ]
             },
             "norm": {
@@ -676,9 +680,9 @@
           },
           {
             "id": "CP_D5_shot2_elevated_flank_travel_and_framing_code",
-            "title": "Shot 2 (Frames 121-228): Elevated lateral-front flank tracking camera translates >= 40.0 m while keeping V02_purple_coupe and V01_gray_sedan cleanly framed",
+            "title": "Shot 2 active camera and framing of v02_purple_coupe, v01_gray_sedan with 40 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_elevated_flank_oncoming_pass_and_pullout",
@@ -690,6 +694,10 @@
               "must_frame_entities": [
                 "v02_purple_coupe",
                 "v01_gray_sedan"
+              ],
+              "expected_frames": [
+                121,
+                228
               ]
             },
             "norm": {
@@ -701,9 +709,9 @@
           },
           {
             "id": "CP_D5_shot3_turnout_dolly_travel_and_framing_code",
-            "title": "Shot 3 (Frames 229-360): Roadside turnout work-zone parallax dolly translates >= 8.0 m while framing V01_gray_sedan and overtaking V02_purple_coupe",
+            "title": "Shot 3 active camera and framing of v02_purple_coupe, v01_gray_sedan with 8 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_turnout_workzone_parallax_dolly",
@@ -715,6 +723,10 @@
               "must_frame_entities": [
                 "v02_purple_coupe",
                 "v01_gray_sedan"
+              ],
+              "expected_frames": [
+                229,
+                360
               ]
             },
             "norm": {
@@ -726,9 +738,9 @@
           },
           {
             "id": "CP_D5_shot4_ascending_crane_travel_and_framing_code",
-            "title": "Shot 4 (Frames 361-480): High ascending crane follow camera translates >= 18.0 m while framing V02_purple_coupe's growing West-lane lead ahead of V01_gray_sedan",
+            "title": "Shot 4 active camera and framing of v02_purple_coupe, v01_gray_sedan with 18 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_ascending_crane_overtake_lead",
@@ -740,6 +752,10 @@
               "must_frame_entities": [
                 "v02_purple_coupe",
                 "v01_gray_sedan"
+              ],
+              "expected_frames": [
+                361,
+                480
               ]
             },
             "norm": {
@@ -758,16 +774,12 @@
               "scoring_mode": "anchored_0_4",
               "frames": [
                 1,
-                96,
                 120,
                 121,
-                172,
                 228,
                 229,
-                292,
                 360,
                 361,
-                420,
                 480
               ],
               "question": "Evaluate on 0-4 ONLY camera cinematography, shot cut accuracy, foreground-to-highway parallax framing, and 180-degree spatial axis preservation across Frames 1-480: (1) Shot 1 (1-120): low rear-quarter pursuit tracking V02 closing, red brake lamps lighting up, and oncoming V03 ahead; (2) Shot 2 (121-228): clean cut at Frame 121 to an elevated lateral-front flank tracking view clearly showing V02's matched gap, V03_oncoming_van sweeping past southbound, and V02's progressive pull-out across dashed_center_divider; (3) Shot 3 (229-360): clean cut at Frame 229 to a moving roadside turnout dolly behind east_emergency_turnout_apron framing foreground/midground P01_flagger actively walking and waving warning_paddle, P02/P03 carrying equipment_crate beside V04_service_pickup, and safety_cone_taper in rich depth parallax against V01 and V02's side-by-side overtake on the highway; (4) Shot 4 (361-480): clean cut at Frame 361 to a high ascending crane follow climbing visibly higher (>= 2.5 m rise) to confirm both lane positions and V02's growing multi-car lead; and (5) strict Highway-East / South-East 180-degree hemisphere preservation across all 3 cuts with zero tree/guardrail lens clipping.",
@@ -779,9 +791,118 @@
                 "2": "Partial or awkward camera work (0.50): 4 cuts exist, but Shot 3 misses most of the turnout crew during the highway pass, Shot 4 lacks vertical crane ascent, camera tracking stutters, or transient foreground occlusion blocks key action.",
                 "1": "Major cinematography defect (0.25): Missing cuts, static locked cameras replacing required tracking/crane shots, 180-degree axis reversal across cuts, or severe tree/mesh camera clipping.",
                 "0": "Failed (0.00): Multi-shot camera choreography is absent or unreadable."
-              }
+              },
+              "default_window": [
+                1,
+                480
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 2.8
+            "max_points": 1.4
+          },
+          {
+            "id": "CP_D5_shot_1_low_pursuit_closing_and_brake_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 1. Shot 1 (Frames 1–120, 0.0–5.0 s) — Low Rear-Quarter Pursuit Tracking Camera (>= 45.0 m 3D travel): Begin seamlessly from the low rear-right pursuit framing of CAM_baseline_follow on the Highway-East flank (Z ~ 1.1–1.4 m), tracking rapidly northward (>= 45.0 m travel) behind and slightly right of V02_purple_coupe. Clearly frame V02_purple_coupe closing on V01_gray_sedan, dashed_center_divider, V03_oncoming_van looming southbound in the West lane ahead, and V02_purple_coupe's braking onset (v02_brake_lamps illuminating bright red + subtle nose pitch-down).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Studio-grade 4-shot highway previs cinematography (1.00): Exact seamless match-on-action cuts at Frames 121, 229, and 361, strict Highway-East/South-East 180-deg axis preservation, unobstructed Shot 2 oncoming/pull-out coverage, rich Shot 3 turnout-crew-to-overtake parallax dolly, ascending Shot 4 crane reveal, and zero lens clipping.",
+                "3": "Strong 4-shot coverage with 1 minor framing blemish (0.75): All 4 distinct moving camera shots, cut boundaries, 180-deg hemisphere, and Shot 3 turnout parallax succeed cleanly, with minor transient edge proximity on peripheral crew/cones.",
+                "2": "Partial or awkward camera work (0.50): 4 cuts exist, but Shot 3 misses most of the turnout crew during the highway pass, Shot 4 lacks vertical crane ascent, camera tracking stutters, or transient foreground occlusion blocks key action.",
+                "1": "Major cinematography defect (0.25): Missing cuts, static locked cameras replacing required tracking/crane shots, 180-degree axis reversal across cuts, or severe tree/mesh camera clipping.",
+                "0": "Failed (0.00): Multi-shot camera choreography is absent or unreadable."
+              },
+              "default_window": [
+                1,
+                120
+              ],
+              "clip_pad_frames": 0,
+              "shot_id": "shot_1_low_pursuit_closing_and_brake",
+              "num_frames": 8
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_2_elevated_flank_oncoming_pass_and_pullout_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 2. Shot 2 (Frames 121–228, 5.0–9.5 s) — Elevated Lateral-Front Flank Tracking Camera (>= 40.0 m 3D travel): Cut to an elevated oblique lateral-front tracking camera (Z ~ 2.2–3.2 m, >= 40.0 m northward travel along the Highway-East shoulder/corridor) looking obliquely back/across both lanes. Frame V02_purple_coupe's disciplined speed-matched following gap behind V01_gray_sedan (brake lamps extinguished) as V03_oncoming_van sweeps past southbound in the West lane (Frames 155–190), followed immediately by V02_purple_coupe's progressive front-wheel steering pull-out across dashed_center_divider into the cleared West lane.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Studio-grade 4-shot highway previs cinematography (1.00): Exact seamless match-on-action cuts at Frames 121, 229, and 361, strict Highway-East/South-East 180-deg axis preservation, unobstructed Shot 2 oncoming/pull-out coverage, rich Shot 3 turnout-crew-to-overtake parallax dolly, ascending Shot 4 crane reveal, and zero lens clipping.",
+                "3": "Strong 4-shot coverage with 1 minor framing blemish (0.75): All 4 distinct moving camera shots, cut boundaries, 180-deg hemisphere, and Shot 3 turnout parallax succeed cleanly, with minor transient edge proximity on peripheral crew/cones.",
+                "2": "Partial or awkward camera work (0.50): 4 cuts exist, but Shot 3 misses most of the turnout crew during the highway pass, Shot 4 lacks vertical crane ascent, camera tracking stutters, or transient foreground occlusion blocks key action.",
+                "1": "Major cinematography defect (0.25): Missing cuts, static locked cameras replacing required tracking/crane shots, 180-degree axis reversal across cuts, or severe tree/mesh camera clipping.",
+                "0": "Failed (0.00): Multi-shot camera choreography is absent or unreadable."
+              },
+              "default_window": [
+                121,
+                228
+              ],
+              "clip_pad_frames": 0,
+              "shot_id": "shot_2_elevated_flank_oncoming_pass_and_pullout",
+              "num_frames": 8
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_3_turnout_workzone_parallax_dolly_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 3. Shot 3 (Frames 229–360, 9.5–15.0 s) — Roadside Turnout Work-Zone Parallax Dolly (>= 8.0 m 3D travel): Cut to a roadside dolly camera moving smoothly (>= 8.0 m travel at Z ~ 1.7–2.6 m) along the Highway-East perimeter of east_emergency_turnout_apron behind the active maintenance zone. Compose rich foreground-to-midground parallax framing P01_flagger waving warning_paddle, P02_crew_lead & P03_crew_helper carrying and setting down equipment_crate beside V04_service_pickup, and safety_cone_taper against V01_gray_sedan easing slightly left in the near lane while V02_purple_coupe surges side-by-side past V01_gray_sedan in the far West lane (using real 3D depth occlusion without losing either car off-screen).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Studio-grade 4-shot highway previs cinematography (1.00): Exact seamless match-on-action cuts at Frames 121, 229, and 361, strict Highway-East/South-East 180-deg axis preservation, unobstructed Shot 2 oncoming/pull-out coverage, rich Shot 3 turnout-crew-to-overtake parallax dolly, ascending Shot 4 crane reveal, and zero lens clipping.",
+                "3": "Strong 4-shot coverage with 1 minor framing blemish (0.75): All 4 distinct moving camera shots, cut boundaries, 180-deg hemisphere, and Shot 3 turnout parallax succeed cleanly, with minor transient edge proximity on peripheral crew/cones.",
+                "2": "Partial or awkward camera work (0.50): 4 cuts exist, but Shot 3 misses most of the turnout crew during the highway pass, Shot 4 lacks vertical crane ascent, camera tracking stutters, or transient foreground occlusion blocks key action.",
+                "1": "Major cinematography defect (0.25): Missing cuts, static locked cameras replacing required tracking/crane shots, 180-degree axis reversal across cuts, or severe tree/mesh camera clipping.",
+                "0": "Failed (0.00): Multi-shot camera choreography is absent or unreadable."
+              },
+              "default_window": [
+                229,
+                360
+              ],
+              "clip_pad_frames": 0,
+              "shot_id": "shot_3_turnout_workzone_parallax_dolly",
+              "num_frames": 8
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_4_ascending_crane_overtake_lead_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. 4. Shot 4 (Frames 361–480, 15.0–20.0 s) — High Ascending Hillside / Overpass Crane Follow (>= 18.0 m 3D travel, rising >= 2.5 m): Once V02_purple_coupe has pulled ahead in the West lane past the turnout, cut to an elevated ascending crane follow camera on the Highway-East / South-East flank (>= 18.0 m 3D travel while climbing >= 2.5 m in +Z, e.g., rising from Z ~ 3.5 m up to Z >= 6.2 m). Confirm both cars' distinct lane positions (V02_purple_coupe in the West lane, V01_gray_sedan in the East lane) and showcase V02_purple_coupe opening a growing multi-car-length longitudinal lead down the wooded mountain corridor through Frame 480.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Studio-grade 4-shot highway previs cinematography (1.00): Exact seamless match-on-action cuts at Frames 121, 229, and 361, strict Highway-East/South-East 180-deg axis preservation, unobstructed Shot 2 oncoming/pull-out coverage, rich Shot 3 turnout-crew-to-overtake parallax dolly, ascending Shot 4 crane reveal, and zero lens clipping.",
+                "3": "Strong 4-shot coverage with 1 minor framing blemish (0.75): All 4 distinct moving camera shots, cut boundaries, 180-deg hemisphere, and Shot 3 turnout parallax succeed cleanly, with minor transient edge proximity on peripheral crew/cones.",
+                "2": "Partial or awkward camera work (0.50): 4 cuts exist, but Shot 3 misses most of the turnout crew during the highway pass, Shot 4 lacks vertical crane ascent, camera tracking stutters, or transient foreground occlusion blocks key action.",
+                "1": "Major cinematography defect (0.25): Missing cuts, static locked cameras replacing required tracking/crane shots, 180-degree axis reversal across cuts, or severe tree/mesh camera clipping.",
+                "0": "Failed (0.00): Multi-shot camera choreography is absent or unreadable."
+              },
+              "default_window": [
+                361,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "shot_id": "shot_4_ascending_crane_overtake_lead",
+              "num_frames": 8
+            },
+            "max_points": 0.35
           }
         ]
       },
@@ -858,9 +979,33 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                121,
+                139,
+                157,
+                174,
+                192,
+                210,
+                228,
+                229,
+                251,
+                273,
+                294,
+                316,
+                338,
+                360,
+                361,
+                381,
+                401,
+                420,
+                440,
+                460,
+                480
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 3.3333333333333335
+            "max_points": 3.0
           },
           {
             "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part2",
@@ -883,9 +1028,33 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                21,
+                41,
+                60,
+                80,
+                100,
+                120,
+                229,
+                251,
+                273,
+                294,
+                316,
+                338,
+                360,
+                361,
+                381,
+                401,
+                420,
+                440,
+                460,
+                480
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 3.3333333333333335
+            "max_points": 3.0
           },
           {
             "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part3",
@@ -908,15 +1077,32 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                121,
+                139,
+                157,
+                174,
+                192,
+                210,
+                228,
+                229,
+                251,
+                273,
+                294,
+                316,
+                338,
+                360
+              ],
+              "clip_pad_frames": 0
             },
-            "max_points": 3.3333333333333335
+            "max_points": 4.0
           }
         ]
       }
     ],
     "visual_target": "Coarse Blockout Proxy · Object-Level Solid Color. Match baseline coarse vehicles. Workers use two-part limbs, joint pivots, box hands and feet.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -980,16 +1166,16 @@
       "criteria": "4分要求 P01 在锥桶安全侧连续迈步巡视并面向来车主动高举挥动警示牌，P02 与 P03 双人双手同步握持设备箱两端无穿模抬离开启尾板、水平搬运 >=2.2m 零跌落零单手悬浮，并协同屈膝放平在港湾地坪上持久静置。"
     },
     "CP_D5_shot1_low_pursuit_travel_and_framing_code": {
-      "title": "分镜 1（Frames 1–120）低机位后侧追车探针：相机累计三维跟进位移 >= 45.0 m，且全程将 V02 与 V01 框入 [0.02, 0.98] NDC 安全视锥"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 45 米"
     },
     "CP_D5_shot2_elevated_flank_travel_and_framing_code": {
-      "title": "分镜 2（Frames 121–228）中高位斜前侧伴随跟拍探针：相机累计三维位移 >= 40.0 m，且全程将 V02 与 V01 框入安全视锥"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 40 米"
     },
     "CP_D5_shot3_turnout_dolly_travel_and_framing_code": {
-      "title": "分镜 3（Frames 229–360）路侧港湾作业区视差移动探针：相机沿港湾外侧平滑移动 >= 8.0 m，且全程将并排交汇的 V02 与 V01 框入安全视锥"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 8 米"
     },
     "CP_D5_shot4_ascending_crane_travel_and_framing_code": {
-      "title": "分镜 4（Frames 361–480）高位拉升山坡摇臂跟拍探针：相机累计三维位移 >= 18.0 m，且全程将西道领先的 V02 与东道 V01 框入安全视锥"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 18 米"
     },
     "CP_D5_four_shot_cinematography_parallax_and_axis_vlm": {
       "title": "四分镜多景别运镜调度（低机位追车 → @121 斜前侧对向交汇与拉出跟拍 → @229 港湾抢修班组前景视差移动镜头 → @361 爬升 >=2.5m 高位摇臂俯拍）及东侧/东南侧 180° 半球轴线一致性（0–4 五档锚定）",
@@ -1006,13 +1192,25 @@
       "criteria": "4分要求全部运动车轮按行驶距离纯滚动无锁死无倒转、加减速曲线平滑且俯仰克制、变道具备真实前轮转向与车身偏航弧线（零无偏航螃蟹横移），且 P01–P03 迈步交替、挥牌及负重折髋屈膝抬放设备箱自然鲜活零滑步。"
     },
     "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part1": {
-      "title": "Wheel travel and steered lane change"
+      "title": "车轮行进与转向换道"
     },
     "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part2": {
-      "title": "Braking, acceleration and suspension settling"
+      "title": "制动、加速与悬架回稳"
     },
     "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part3": {
-      "title": "Flagging and coordinated crate handling"
+      "title": "挥旗指挥与协同搬箱"
+    },
+    "CP_D5_shot_1_low_pursuit_closing_and_brake_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_elevated_flank_oncoming_pass_and_pullout_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_turnout_workzone_parallax_dolly_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_ascending_crane_overtake_lead_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1034,7 +1232,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 79.47,
+      "total_score": 86.22,
       "dimensions": [
         {
           "id": "D1",
@@ -1060,8 +1258,8 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.75,
-          "score": 18.0,
+          "normalized": 0.8333,
+          "score": 20.0,
           "max_score": 24.0
         },
         {
@@ -1074,8 +1272,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.1667,
-          "score": 2.0,
+          "normalized": 0.5625,
+          "score": 6.75,
           "max_score": 12.0
         }
       ],
@@ -1102,11 +1300,9 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..460] The scene maintains unified coarse volumetric geometry, solid matte shading, and all required assets (vehicles, workers, cones, paddle) across the corridor with minimal prop simplification. | Observed Defects: Frame 263..329: Minor geometric simplification observed on the equipment crate handles and pickup tailgate latch details relative to the vehicle primitives.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..460] All required vehicles, articulated coarse block workers, work-zone props, and continuous road/terrain geometry are fully represented in matching solid-color blockout style. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": [
-            "Frame 263..329: Minor geometric simplification observed on the equipment crate handles and pickup tailgate latch details relative to the vehicle primitives."
-          ],
+          "observed_defects": [],
           "max_points": 6.0,
           "earned_points": 4.5
         },
@@ -1132,10 +1328,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..144] Highway assets, vehicle identities, and the oncoming van addition match reference requirements well, though an abrupt perspective change occurs toward the end of the interval. | Observed Defects: Frame 132..144: Premature camera cut to an elevated side angle deviates from the continuous corridor tracking perspective established in the baseline reference.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..144] Corridor assets, vehicle identities, and the oncoming van approach in the opposite lane align well with the reference baseline, with only slight framing/cut timing differences. | Observed Defects: Frame 132..144: Camera cut departs earlier from the baseline follow-cam perspective relative to the baseline clip structure.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 132..144: Premature camera cut to an elevated side angle deviates from the continuous corridor tracking perspective established in the baseline reference."
+            "Frame 132..144: Camera cut departs earlier from the baseline follow-cam perspective relative to the baseline clip structure."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1149,10 +1345,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 160..420] The turnout work zone and vehicles adhere well to directional and spatial staging requirements on the East shoulder, but there is a slight defect with the cone buffer count. | Observed Defects: Frame 235..315: The longitudinal taper contains only 3 visible traffic cones buffering the turnout area rather than the specified 4-cone taper setup.",
+          "evidence": "[Level 3/4 (0.75) | Frame 160..420] The turnout work zone is correctly positioned on the east apron clear of active lanes, containing the required vehicles, flagger, crew, and crate. Minor layout irregularities in cone spacing warrant a slight reduction toward the center scale. | Observed Defects: Frame 235..315: The longitudinal safety cone taper spacing is unevenly distributed along the apron edge, leaving a relatively wide gap between the flagger and the rear cones.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 235..315: The longitudinal taper contains only 3 visible traffic cones buffering the turnout area rather than the specified 4-cone taper setup."
+            "Frame 235..315: The longitudinal safety cone taper spacing is unevenly distributed along the apron edge, leaving a relatively wide gap between the flagger and the rear cones."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1309,10 +1505,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The multi-vehicle causal chain follows the correct sequence with active braking, waiting for the oncoming van to clear, smooth overtaking past the work zone, and sustained West-lane lead. | Observed Defects: Frame 107..161: V02 brake lamp deactivation timing is slightly abrupt relative to vehicle deceleration settling.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The vehicle causality sequence correctly depicts closing, braking with illuminated tail lamps, waiting for the oncoming van to clear, and pulling out into the passing lane beside the work zone. | Observed Defects: Frame 107..140: Brake light deactivation and transition to following distance exhibit minor timing stiffness.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 107..161: V02 brake lamp deactivation timing is slightly abrupt relative to vehicle deceleration settling."
+            "Frame 107..140: Brake light deactivation and transition to following distance exhibit minor timing stiffness."
           ],
           "max_points": 8.0,
           "earned_points": 6.0
@@ -1324,27 +1520,26 @@
           "item": "[D4] Roadside turnout work-zone causality: P01_flagger patrolling behind safety_cone_taper waving warning_paddle + synchronized P02/P03 two-person lift of equipment_crate off V04_service_pickup's open tailgate, >=2.2m carry, and grounded set-down (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 168..420] Roadside workers and props are present with basic coordinated poses, but the full multi-stage lift, extended carry, and grounded placement causality is simplified and partially realized. | Observed Defects: Frame 240..312: P02 and P03 remain mostly static holding the crate behind the truck without a full 2.2 m walking carry or grounded set-down sequence onto the pavement.; Frame 240..312: P01 flagger performs minimal walking patrol along the safety cone taper while holding the paddle.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 168..420] The flagger actively holds and waves the paddle while the crew performs a synchronized dual lift and lower of the crate onto the apron, though spatial translation is somewhat limited. | Observed Defects: Frame 240..312: Workers P02 and P03 handle the crate near the vehicle, but movement distance across the apron is minimal before lowering, and flagger patrol range is restricted.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 240..312: P02 and P03 remain mostly static holding the crate behind the truck without a full 2.2 m walking carry or grounded set-down sequence onto the pavement.",
-            "Frame 240..312: P01 flagger performs minimal walking patrol along the safety cone taper while holding the paddle."
+            "Frame 240..312: Workers P02 and P03 handle the crate near the vehicle, but movement distance across the apron is minimal before lowering, and flagger patrol range is restricted."
           ],
           "max_points": 8.0,
-          "earned_points": 4.0
+          "earned_points": 6.0
         },
         {
           "id": "CP_D5_shot1_low_pursuit_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
-          "item": "[D5] Shot 1 (Frames 1-120): Low rear-quarter pursuit camera translates >= 45.0 m while keeping V02_purple_coupe and V01_gray_sedan framed inside safe [0.02, 0.98] NDC margins",
+          "item": "[D5] Shot 1 active camera and framing of v02_purple_coupe, v01_gray_sedan with 45 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_low_pursuit_closing_and_brake [1,120] cam=CAM_01 · Low pursuit: framing_rate=100.00%, cam_travel=68.99m (req>=45.00m) -> norm=1.00",
+          "evidence": "shot_1_low_pursuit_closing_and_brake [1,120] CAM_01 · Low pursuit: framing=1.000, path=70.60m, credited travel=70.60/45m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1352,12 +1547,12 @@
           "id": "CP_D5_shot2_elevated_flank_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
-          "item": "[D5] Shot 2 (Frames 121-228): Elevated lateral-front flank tracking camera translates >= 40.0 m while keeping V02_purple_coupe and V01_gray_sedan cleanly framed",
+          "item": "[D5] Shot 2 active camera and framing of v02_purple_coupe, v01_gray_sedan with 40 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_elevated_flank_oncoming_pass_and_pullout [121,228] cam=CAM_02 · Oncoming flank: framing_rate=100.00%, cam_travel=42.68m (req>=40.00m) -> norm=1.00",
+          "evidence": "shot_2_elevated_flank_oncoming_pass_and_pullout [121,228] CAM_02 · Oncoming flank: framing=1.000, path=44.06m, credited travel=44.06/40m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1365,12 +1560,12 @@
           "id": "CP_D5_shot3_turnout_dolly_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
-          "item": "[D5] Shot 3 (Frames 229-360): Roadside turnout work-zone parallax dolly translates >= 8.0 m while framing V01_gray_sedan and overtaking V02_purple_coupe",
+          "item": "[D5] Shot 3 active camera and framing of v02_purple_coupe, v01_gray_sedan with 8 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_turnout_workzone_parallax_dolly [229,360] cam=CAM_03 · Turnout dolly: framing_rate=100.00%, cam_travel=9.56m (req>=8.00m) -> norm=1.00",
+          "evidence": "shot_3_turnout_workzone_parallax_dolly [229,360] CAM_03 · Turnout dolly: framing=1.000, path=9.88m, credited travel=9.88/8m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1378,12 +1573,12 @@
           "id": "CP_D5_shot4_ascending_crane_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
-          "item": "[D5] Shot 4 (Frames 361-480): High ascending crane follow camera translates >= 18.0 m while framing V02_purple_coupe's growing West-lane lead ahead of V01_gray_sedan",
+          "item": "[D5] Shot 4 active camera and framing of v02_purple_coupe, v01_gray_sedan with 18 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_ascending_crane_overtake_lead [361,480] cam=CAM_04 · Rising crane: framing_rate=100.00%, cam_travel=48.24m (req>=18.00m) -> norm=1.00",
+          "evidence": "shot_4_ascending_crane_overtake_lead [361,480] CAM_04 · Rising crane: framing=1.000, path=49.49m, credited travel=49.49/18m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1396,13 +1591,77 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..480] All four shots cut accurately at the designated keyframes, maintain 180-degree axis discipline on the east side, and execute the required crane and tracking camera movements with only minor framing edge timing defects. | Observed Defects: Frame 340..360: In Shot 3, the camera movement rapidly dollies past the turnout crew, causing P01 and the road work elements to exit framing slightly early during the climax of the overtake.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The four required shots and cut transitions are executed with proper spatial axis consistency and parallax tracking. A minor framing compression occurs late in Shot 3. | Observed Defects: Frame 340..360: Tight framing near the end of Shot 3 partially crowds the overtake vehicles near the lower frame boundary before the transition",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 340..360: In Shot 3, the camera movement rapidly dollies past the turnout crew, causing P01 and the road work elements to exit framing slightly early during the climax of the overtake."
+            "Frame 340..360: Tight framing near the end of Shot 3 partially crowds the overtake vehicles near the lower frame boundary before the transition"
           ],
-          "max_points": 2.8,
-          "earned_points": 2.1
+          "max_points": 1.4,
+          "earned_points": 1.05
+        },
+        {
+          "id": "CP_D5_shot_1_low_pursuit_closing_and_brake_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 1..120] Shot 1 executes low pursuit framing tracking behind the purple coupe with clear sightlines to the lead vehicle, divider, and brake onset. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 0.35,
+          "earned_points": 0.2625
+        },
+        {
+          "id": "CP_D5_shot_2_elevated_flank_oncoming_pass_and_pullout_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..228] Shot 2 maintains smooth elevated lateral tracking along the shoulder, preserving spatial continuity and framing the passing van and cars clearly. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 0.35,
+          "earned_points": 0.2625
+        },
+        {
+          "id": "CP_D5_shot_3_turnout_workzone_parallax_dolly_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 229..360] The camera executes the required roadside parallax dolly along the turnout zone, maintaining readable framing of the flagger and traffic, but loses the maintenance crew late in the shot. | Observed Defects: Frame 341..360: Camera pans away and completely loses the turnout maintenance crew from the frustum as it pans right to track the passing vehicles.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 341..360: Camera pans away and completely loses the turnout maintenance crew from the frustum as it pans right to track the passing vehicles."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.2625
+        },
+        {
+          "id": "CP_D5_shot_4_ascending_crane_overtake_lead_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 361..480] Shot 4 maintains continuous tracking, clean line-of-sight, and proper screen direction along the corridor, though the vertical crane movement feels understated. | Observed Defects: Frame 361..480: The vertical ascent of the camera is relatively subtle across the sequence, keeping framing fairly low rather than executing an expansive high crane rise.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 361..480: The vertical ascent of the camera is relatively subtle across the sequence, keeping framing fairly low rather than executing an expansive high crane rise."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.2625
         },
         {
           "id": "CP_D6_crate_carry_crew_planted_foot_skating_code",
@@ -1414,7 +1673,7 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [222,302] = 1.933 m/s (80 stance samples) -> norm=0.00",
-          "max_points": 4.0,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
@@ -1427,32 +1686,82 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [229,360] = 2.469 m/s (65 stance samples) -> norm=0.00",
-          "max_points": 4.0,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm",
+          "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_wheel_rolling_steering_dynamics_and_crew_kinematics",
-          "item": "[D6] Vehicle rolling/steering/pitch dynamics (slip-free wheel spin, driven S-curve yaw & front-wheel steering unwind, differentiable velocity ramps) and natural articulated biomechanics across P01-P03 (0-4 anchored)",
+          "item": "[D6] Wheel travel and steered lane change",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 121..480] Wheel rotation matches forward ground travel reasonably well, but front wheel steering leading the vehicle's lateral yaw during the lane change is understated. | Observed Defects: Frame 294..360: Front wheels show minimal to no perceptible steering angle leading the vehicle yaw during the lane shift past the roadwork zone.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 294..360: Front wheels show minimal to no perceptible steering angle leading the vehicle yaw during the lane shift past the roadwork zone."
+          ],
+          "max_points": 3.0,
+          "earned_points": 2.25
+        },
+        {
+          "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_wheel_rolling_steering_dynamics_and_crew_kinematics",
+          "item": "[D6] Braking, acceleration and suspension settling",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..480] Vehicle maneuvers and character motions show noticeable mechanical stiffness, including limited steering yaw during lane shifts and simplified limb articulation without proper foot planting. | Observed Defects: Frame 120..180: Purple coupe exhibits simplified lateral translation during lane transition with minimal body yaw and steering angle.; Frame 240..340: Workers display mechanical limb motion and sliding foot contact with minimal weight transfer during crate manipulation.",
+          "evidence": "[Level 2/4 (0.50) | Frame 1..480] Speed transitions are recognizable across the sequences, but chassis pitch and suspension settling are deficient. | Observed Defects: Frame 100..360: Vehicles exhibit linear velocity adjustments and lack visible suspension compression, pitch, or settling dynamics during braking and acceleration.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 120..180: Purple coupe exhibits simplified lateral translation during lane transition with minimal body yaw and steering angle.",
-            "Frame 240..340: Workers display mechanical limb motion and sliding foot contact with minimal weight transfer during crate manipulation."
+            "Frame 100..360: Vehicles exhibit linear velocity adjustments and lack visible suspension compression, pitch, or settling dynamics during braking and acceleration."
+          ],
+          "max_points": 3.0,
+          "earned_points": 1.5
+        },
+        {
+          "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_wheel_rolling_steering_dynamics_and_crew_kinematics",
+          "item": "[D6] Flagging and coordinated crate handling",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 229..316] The flagging and coordinated crate handling actions are clearly recognizable and carried out through the sequence, but minor linear interpolation and weight transfer stiffness are present. | Observed Defects: Frame 229..294: Flagger arm holding the paddle exhibits stiff, linear motion with minimal biomechanical follow-through; Frame 251..316: Crate carriers exhibit slight sliding feet and lack natural weight transfer during the coordinated set-down",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 229..294: Flagger arm holding the paddle exhibits stiff, linear motion with minimal biomechanical follow-through",
+            "Frame 251..316: Crate carriers exhibit slight sliding feet and lack natural weight transfer during the coordinated set-down"
           ],
           "max_points": 4.0,
-          "earned_points": 2.0
+          "earned_points": 3.0
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 79.47 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 86.22 / 100.",
+      "provenance": {
+        "task_id": "4d_083_edit",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "f770ac2e52a1115d8a563d09ce4d04895b0585b58ca55cf0a28d1435efd1d268",
+          "scene.blend": "6456712eff30b81050dc821d1be531f3f1641fb3e84005cee25e3e79b7000ec2",
+          "scene_manifest.json": "7edc9a67a7228ee085d9f7c33a775f8caf3fbc7e633326b2f80b8843a863e540"
+        },
+        "spec_sha256": "c6d8676173276005addb839938ceae84430838350b7eb70e65074eff1079f4e4",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

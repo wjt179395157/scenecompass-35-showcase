@@ -552,9 +552,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_full_360_orbit_travel_and_framing_code",
-          "title": "Shot 1 camera executes genuine continuous 360-deg internal orbital travel (>= 14.0 m) while keeping both sparring fighters P01 and P02 (centers and highest airborne toes) inside the 16:9 frustum",
+          "title": "Shot 1 active camera and framing of p01_fighter_a, p02_fighter_b with 18 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_full_360_low_orbit",
@@ -563,8 +563,12 @@
               "p02_fighter_b"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 14.0,
-            "stride": 3
+            "min_camera_travel_m": 18,
+            "stride": 3,
+            "expected_frames": [
+              1,
+              144
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -575,9 +579,9 @@
         },
         {
           "id": "CP_D5_shot2_elevated_crane_travel_and_framing_code",
-          "title": "Shot 2 elevated diagonal crane executes genuine 3D crane travel (>= 1.8 m) over Frames 145-264 while framing P02 and cartwheeling/kicking challenger P03",
+          "title": "Shot 2 active camera and framing of p02_fighter_b, p03_challenger with 2.2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_elevated_tag_in_crane",
@@ -586,8 +590,12 @@
               "p03_challenger"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 1.8,
-            "stride": 4
+            "min_camera_travel_m": 2.2,
+            "stride": 4,
+            "expected_frames": [
+              145,
+              264
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -598,9 +606,9 @@
         },
         {
           "id": "CP_D5_shot3_low_lateral_track_travel_and_framing_code",
-          "title": "Shot 3 fast low-angle lateral tracking camera executes genuine lateral travel (>= 2.0 m) over Frames 265-372 while framing P02, P03, and retreating tambourine musician P05",
+          "title": "Shot 3 active camera and framing of p02_fighter_b, p03_challenger, p05_tambourine_player with 2.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_low_lateral_sweep_rescue_track",
@@ -610,8 +618,12 @@
               "p05_tambourine_player"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 2.0,
-            "stride": 4
+            "min_camera_travel_m": 2.4,
+            "stride": 4,
+            "expected_frames": [
+              265,
+              372
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -622,9 +634,9 @@
         },
         {
           "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
-          "title": "Shot 4 ring-to-panoramic crane executes >= 3.0 m 3D pull-back and rise over Frames 373-480 while continuously framing P02, P03, and berimbau leader P04",
+          "title": "Shot 4 active camera and framing of p02_fighter_b, p03_challenger, p04_berimbau_player with 3.8 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_musician_pov_to_wide_finale_crane",
@@ -634,8 +646,12 @@
               "p04_berimbau_player"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 3.0,
-            "stride": 4
+            "min_camera_travel_m": 3.8,
+            "stride": 4,
+            "expected_frames": [
+              373,
+              480
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -666,9 +682,123 @@
               "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
               "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
               "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
-            }
+            },
+            "frames": [
+              1,
+              144,
+              145,
+              264,
+              265,
+              372,
+              373,
+              480
+            ]
           },
-          "max_points": 2.8
+          "max_points": 1.4
+        },
+        {
+          "id": "CP_D5_shot_1_full_360_low_orbit_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              144
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 1): Start on Frame 1 in the Roda-South front quadrant looking Roda-North (matching the front-side relative bearing of P01 and P02 in inputs/reference.mp4, without the foreground passerby occlusion). Execute one smooth, unbroken 360° clockwise revolution as seen from above (Roda-South -> Roda-West at ~1.5 s -> Roda-North at ~3.0 s -> Roda-East at ~4.5 s -> returning to Roda-South at 6.0 s, Frame 144) at a low camera height (~0.75 m, rising gently to ~1.05 m mid-orbit and returning to ~0.80 m) along a ~3.0 – 3.3 m radius internal orbit inside the ~3.8 – 4.0 m Roda perimeter (3D camera travel >= 18.0 m) using an ultra-wide lens (~16 – 18 mm full-frame equivalent). Because the camera orbits *inside* the outer spectator ring with an ultra-wide vertical field of view (~2.4 – 2.8 m vertical span even for the nearer fighter), no outer participant's back ever blocks P01 and P02, both fighters' complete silhouettes (from planted palms/feet at Z = 0.0 m to highest inverted airborne toes) stay continuously inside the 16:9 frame with generous margin, and the opposite side of the Roda (P03–P07), instruments, P08, and 360° courtyard landmarks sweep across the background in full 3D parallax.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_1_full_360_low_orbit"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_2_elevated_tag_in_crane_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              145,
+              264
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 2): Hard cut at Frame 145 (6.0 s) to an elevated diagonal crane camera on the Roda-South / South-East hemisphere (height ~2.8 m sweeping diagonally westward and slightly downward to ~2.1 m, 3D camera travel >= 2.2 m, looking toward Roda-North-West / North so Roda-West is screen-left and Roda-East is screen-right).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_2_elevated_tag_in_crane"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_3_low_lateral_sweep_rescue_track_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              265,
+              372
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 3): Hard cut at Frame 265 (11.0 s) to a fast low-angle (~0.75 m height) lateral-arc tracking camera on the Roda-South / South-East hemisphere (3D camera travel >= 2.4 m tracking eastward while looking toward Roda-North / North-East, preserving the 180° axis), keeping an unobstructed close-to-medium sightline on the sweep contact, floor roll, musician evasion, and two-person pull-up rescue.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_3_low_lateral_sweep_rescue_track"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_4_musician_pov_to_wide_finale_crane_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              373,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 4): Hard cut at Frame 373 (15.5 s) on the Roda-South hemisphere looking Roda-North (~20 – 22 mm wide-angle full-frame equivalent lens): start at an immersive ring-level viewpoint just inside the Roda-South arc (~2.0 m south of center, height ~1.35 m) closely framing P02 and P03 returning to center ring in front of P04's rapid closing berimbau_bow strikes and P05's pandeiro_tambourine, then pull smoothly backward and crane upward (>= 3.8 m 3D pull-back and rise out to ~6.5 – 7.5 m south of center at ~3.2 – 3.6 m height on Roda-South) over 16.2 – 20.0 s (Frames 389 – 480) into an elevated full-courtyard panoramic finale framing all 8 characters (P01–P08), both instruments, musician_bench, the rear walkway, stone retaining wall, and braced fence cleanly inside the 16:9 frame.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_4_musician_pov_to_wide_finale_crane"
+          },
+          "max_points": 0.35
         }
       ]
     },
@@ -729,6 +859,22 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              25,
+              49,
+              72,
+              96,
+              120,
+              144,
+              145,
+              165,
+              185,
+              204,
+              224,
+              244,
+              264
             ]
           },
           "max_points": 4.0
@@ -758,6 +904,15 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              265,
+              283,
+              301,
+              318,
+              336,
+              354,
+              372
             ]
           },
           "max_points": 4.0
@@ -787,6 +942,22 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              25,
+              49,
+              72,
+              96,
+              120,
+              144,
+              373,
+              391,
+              409,
+              426,
+              444,
+              462,
+              480
             ]
           },
           "max_points": 2.0
@@ -795,6 +966,6 @@
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use clay figures with segmented limbs for the roda and solid instrument silhouettes.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

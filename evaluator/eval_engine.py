@@ -30,6 +30,9 @@ SceneCompass Canonical Parameterized Evaluation Engine (Unified 3D & 4D)
 """
 from __future__ import annotations
 
+import inspect
+import engine_3d
+
 import argparse
 import base64
 import io
@@ -38,6 +41,8 @@ import os
 import re
 import subprocess
 import tempfile
+import inspect as motion_inspect
+import engine_motion
 from pathlib import Path
 from typing import Any
 
@@ -332,6 +337,229 @@ def resolve_window(params):
         return sf, ef
     return scene.frame_start, scene.frame_end
 
+def shot_window(params, shots):
+    sid = params['shot_id']
+    order = params.get('shot_order', [sid])
+    previous = 0
+    for name in order:
+        row = shots.get(name) or {}
+        start, end = row.get('start_frame'), row.get('end_frame')
+        if type(start) is not int or type(end) is not int or not 1 <= start <= end:
+            raise ValueError(f'{name}: missing or invalid shot interval {start}..{end}')
+        if 'shot_order' in params and start != previous + 1:
+            raise ValueError(f'{name}: expected contiguous start at {previous + 1}')
+        previous = end
+    if 'total_frames' in params and previous != params['total_frames']:
+        raise ValueError('Last shot does not reach the required final frame')
+    bounds = shots[sid]['start_frame'], shots[sid]['end_frame']
+    for actual, required in zip(bounds, params.get('expected_frames', params.get('default_window', ()))):
+        if required and actual != required:
+            raise ValueError(f'{sid}: submitted interval {bounds} differs from storyboard')
+    return bounds
+
+
+def pool_metrics(view, north, east, delta, looks, rights):
+    """Axes and displacement are scene-relative; no Blender world-axis convention."""
+    from math import hypot
+
+    def dot(a, b):
+        return sum(x*y for x, y in zip(a,b))
+
+    along = dot(delta, north)
+    distance = {1: max(0, along), 2: hypot(max(0, -along), delta[2]),
+                3: None, 4: max(0, -along)}[view]
+    good = 0
+    for look, right in zip(looks, rights):
+        if view < 3:
+            ok = dot(look, north) > abs(dot(look, east)) and dot(right, east) > 0
+        else:
+            ok = dot(look, east) > 0 and dot(right, north) < 0
+            if view == 3:
+                ok = ok and dot(look, north) > 0
+        good += int(ok)
+    return distance, good / max(1, len(looks))
+
+
+def relay_progress(view, north, starts, ends):
+    # Positive motion along the race axis is required for each visible lane.
+    sign = 1 if view == 1 else -1
+    return sum(a is not None and b is not None and
+               sign * sum((y-x)*n for x,y,n in zip(a,b,north)) > 0
+               for a,b in zip(starts,ends)) / len(starts)
+
+
+def storyboard_camera(p):
+    # Globals here are supplied by the Blender harness at integration time.
+    sid = p['shot_id']
+    sf, ef = shot_window(p, shot_map)
+    name = shot_map[sid].get('camera_object')
+    if not name or name == p.get('exclude_camera') or p.get('require_camera', name) != name:
+        raise ValueError(f'{sid}: wrong or missing camera {name!r}')
+    frames = sorted({*range(sf, ef+1, max(1,p.get('stride',4))), ef})
+    if not (scene.frame_start <= sf <= ef <= scene.frame_end):
+        raise ValueError(f'{sid}: shot outside scene timeline')
+    for marker in scene.timeline_markers:
+        if marker.camera and sf <= marker.frame <= ef and marker.camera.name != name:
+            raise ValueError(f'{sid}: {marker.camera.name} active at {marker.frame}')
+    targets = p['must_frame_entities']
+    meshes = {tid: resolve_objs(tid) for tid in targets}
+    def geometry(tid, dg):
+        _, vs, _, _ = build_world_bvh(meshes.get(tid) or resolve_objs(tid), dg)
+        return vs
+    def center(vertices):
+        return sum(vertices, Vector((0,0,0))) / len(vertices)
+    margin = p.get('ndc_margin', .02)
+    positions, looks, rights = [], [], []
+    hits = 0
+    view = p.get('pool_view')
+    endpoints = []
+    for f in frames:
+        scene.frame_set(f)
+        if not scene.camera or scene.camera.name != name or scene.camera.type != 'CAMERA':
+            raise ValueError(f'{sid}: declared camera {name} inactive at {f}')
+        dg = bpy.context.evaluated_depsgraph_get()
+        cam = scene.camera.evaluated_get(dg)
+        transform = cam.matrix_world
+        positions.append(transform.translation.copy())
+        if view:
+            if f == sf:
+                def landmark(tid):
+                    vs = geometry(tid, dg)
+                    if not vs:
+                        raise ValueError(f'{sid}: unresolved pool landmark {tid}')
+                    return Vector(tuple((min(v[i] for v in vs)+max(v[i] for v in vs))/2 for i in range(3)))
+                north = landmark('bulkhead_touch_pads') - landmark('pool_water_surface')
+                north.z = 0
+                if north.length < .01:
+                    raise ValueError(f'{sid}: pool longitudinal axis undefined')
+                north.normalize()
+                east = north.cross(Vector((0,0,1)))
+            rotation = transform.to_quaternion()
+            looks.append(rotation @ Vector((0,0,-1)))
+            rights.append(rotation @ Vector((1,0,0)))
+        if view in (1,4) and f in (sf,ef):
+            suffix = 'in' if view == 1 else 'out'
+            swimmers = [geometry(f's{lane}_{suffix}', dg) for lane in range(2,6)]
+            endpoints.append([center(vs) if vs else None for vs in swimmers])
+        for tid in targets:
+            vs = geometry(tid, dg)
+            if not vs:
+                continue
+            mid, top = [world_to_camera_view(scene, cam, v) for v in (center(vs),max(vs,key=lambda v:v.z))]
+            hits += int(mid.z > 0 and top.z > 0 and margin <= mid.x <= 1-margin and margin <= mid.y <= 1-margin and 0 <= top.x <= 1 and margin <= top.y <= 1-margin)
+    vis = hits / (len(frames)*len(targets))
+    travel = sum((b-a).length for a,b in zip(positions,positions[1:]))
+    metres = scene.unit_settings.scale_length or 1
+    travel *= metres
+    signed, facing = None, 1.0
+    if view:
+        signed, facing = pool_metrics(view, north, east, (positions[-1]-positions[0])*metres, looks, rights)
+    race = relay_progress(view, north, *endpoints) if view in (1,4) else 1.0
+    credited = travel if signed is None else signed
+    minimum = p.get('min_camera_travel_m',0)
+    fraction = min(1, credited/minimum) if minimum else 1
+    return dict(raw_value=vis*fraction*facing*race, vis_rate=vis, camera_travel_m=travel,
+                evidence=f'{sid} [{sf},{ef}] {name}: framing={vis:.3f}, path={travel:.2f}m, credited travel={credited:.2f}/{minimum:g}m, viewing direction={facing:.3f}, race direction={race:.3f}')
+
+
+# final35 probefix: planted sole slip
+def foot_parts(objects, side):
+    """Prefer a distinct sole mesh, then foot mesh, then foot-weighted skin vertices."""
+    import re
+
+    def rank(name):
+        name = re.sub(r'([a-z])([A-Z])', r'\1 \2', name)
+        words = set(re.findall(r'[a-z]+', name.lower()))
+        if not words.intersection((side, side[0])):
+            return 0
+        if 'sole' in words:
+            return 3
+        return 2 if words.intersection(('foot', 'shoe', 'boot')) else 0
+
+    candidates = []
+    for obj in objects:
+        if obj.type != 'MESH' or obj.hide_render:
+            continue
+        priority = rank(obj.name)
+        if priority:
+            candidates.append((priority, obj, None))
+        groups = {g.index for g in obj.vertex_groups if rank(g.name)}
+        if groups:
+            candidates.append((1, obj, groups))
+    best = max((r for r, _, _ in candidates), default=0)
+    return [(o, g) for r, o, g in candidates if r == best]
+
+
+def sole_contact(parts, dg, floor, ray_z, margin):
+    # Track corresponding evaluated vertices across frames, so rocking onto a toe
+    # does not create a fictitious displacement from a changing contact centroid.
+    contacts = {}
+    min_gap = None
+    for obj, groups in parts:
+        eo = obj.evaluated_get(dg)
+        if eo.hide_render:
+            continue
+        for v in eo.data.vertices:
+            if groups and not any(g.group in groups and g.weight >= 0.5 for g in v.groups):
+                continue
+            pt = eo.matrix_world @ v.co
+            hit = floor.ray_cast((pt.x, pt.y, ray_z), (0, 0, -1))[0]
+            if hit is None:
+                continue
+            gap = pt.z - hit.z
+            min_gap = gap if min_gap is None else min(min_gap, gap)
+            if abs(gap) <= margin:
+                contacts[obj.name, v.index] = (pt.x, pt.y)
+    return contacts if min_gap is not None and min_gap >= -margin else {}
+
+
+def planted_sole_slip(p):
+    from statistics import median
+
+    sf, ef = resolve_window(p)
+    frames = sorted({*range(sf, ef + 1, p['stride']), ef})
+    actors = p['actor_ids']
+    feet = {(a, side): foot_parts(resolve_objs(a), side) for a in actors for side in ('left', 'right')}
+    floor_objects = resolve_objs(p['floor_entity'])
+    scale = scene.unit_settings.scale_length or 1.0
+    margin = p['stance_margin_m'] / scale
+    bindings = {f'{a}/{s}': [o.name for o, _ in parts] for (a, s), parts in feet.items()}
+    evidence = {'window': [sf, ef], 'foot_meshes': bindings}
+    if not all(feet.values()) or not floor_objects or sf < scene.frame_start or ef > scene.frame_end or ef <= sf:
+        return dict(evidence='Missing foot/floor bindings or invalid frame window', raw_value=1e9, **evidence)
+    previous = {}
+    samples = {a: [] for a in actors}
+    for i, frame in enumerate(frames):
+        scene.frame_set(frame)
+        dg = bpy.context.evaluated_depsgraph_get()
+        floor, verts, _, _ = build_world_bvh(floor_objects, dg)
+        if floor is None:
+            return dict(evidence=f'Missing floor surface at frame {frame}', raw_value=1e9, **evidence)
+        ray_z = max(v.z for v in verts) + 1.0
+        speeds = {a: [] for a in actors}
+        for foot, parts in feet.items():
+            current = sole_contact(parts, dg, floor, ray_z, margin)
+            last = previous.get(foot, {})
+            shared = current.keys() & last.keys()
+            if shared:
+                distance = median(math.dist(current[k], last[k]) for k in shared)
+                speeds[foot[0]].append(distance * scale * fps / (frame - frames[i-1]))
+            previous[foot] = current
+        for actor in actors:
+            if speeds[actor]:
+                samples[actor].append(max(speeds[actor]))
+    # At least one supporting foot per actor over half of the sampled intervals.
+    # Use the worse actor; a stable partner cannot hide an unsupported/sliding lifter.
+    counts = {a: len(v) for a, v in samples.items()}
+    intervals = len(frames) - 1
+    vals = [sorted(v)[int(.75 * (len(v)-1))] if len(v)*2 >= intervals else 1e9
+            for v in samples.values()]
+    val = max(vals)
+    return dict(raw_value=val, supported_intervals=counts, intervals=intervals,
+                evidence=f'Planted sole slip, m/s per actor {dict(zip(actors, vals))}; '
+                         f'supported intervals {counts}/{intervals}; bound feet {bindings}', **evidence)
+
+
 results = {}
 for probe in cfg.get("blender_probes", []):
     pid = probe["id"]
@@ -361,6 +589,14 @@ for probe in cfg.get("blender_probes", []):
                 "merged_pairs": merged_pairs,
                 "evidence": f"Resolved {len(req_ids)-len(missing)}/{len(req_ids)} required entities; merged_pairs={merged_pairs}"
             }
+
+        elif ptype == "named_camera_inventory":
+            missing = [name for name in p['cameras'] if name not in scene.objects or scene.objects[name].type != 'CAMERA' or scene.objects[name].hide_render]
+            results[pid] = dict(raw_value=1-len(missing)/len(p['cameras']), evidence=f'Missing or hidden calibrated cameras: {missing}')
+
+        elif ptype == "stair_mesh_measure":
+            scene.frame_set(1)
+            results[pid] = stair_measure(resolve_objs(p['entity']), bpy.context.evaluated_depsgraph_get(), p['metric'], p['minimum'])
 
         elif ptype == "object_removed_check":
             forbidden = [s.lower() for s in p.get("forbidden_name_substrings", [])]
@@ -661,6 +897,9 @@ for probe in cfg.get("blender_probes", []):
                     "evidence": f"In-frustum vertex fraction of off-camera entities {eids} at frame {f_chk} = {in_view_frac:.4f} (0.0000 = strictly off-camera)",
                 }
 
+        elif ptype == "continuous_rehearsal_travel":
+            results[pid] = rehearsal_travel(scene, resolve_objs, p)
+
         elif ptype == "entity_displacement_range":
             sf, ef = resolve_window(p)
             stride = max(1, int(p.get("stride", 4)))
@@ -692,6 +931,9 @@ for probe in cfg.get("blender_probes", []):
                 "raw_value": val,
                 "evidence": f"3D trajectory travel over [{sf},{ef}]: " + ", ".join(notes),
             }
+
+        elif ptype == "planted_sole_slip_speed":
+            results[pid] = planted_sole_slip(p)
 
         elif ptype == "foot_skating_speed":
             sf, ef = resolve_window(p)
@@ -730,6 +972,9 @@ for probe in cfg.get("blender_probes", []):
                 "evidence": f"p75 planted-foot horizontal slip speed over [{sf},{ef}] = {val:.3f} m/s ({len(slip_speeds)} stance samples)"
             }
 
+        elif ptype == "storyboard_camera":
+            results[pid] = storyboard_camera(p)
+
         elif ptype == "camera_shot_and_frustum":
             sid = p.get("shot_id")
             sh = shot_map.get(sid) or {}
@@ -738,6 +983,12 @@ for probe in cfg.get("blender_probes", []):
             cam_name = sh.get("camera_object")
             cam_obj = bpy.data.objects.get(cam_name) if cam_name else None
             stride = max(1, int(p.get("stride", 4)))
+            if 'required_camera' in p:
+                if (cam_name != p['required_camera'] or cam_obj is None or cam_obj.type != 'CAMERA'
+                        or cam_obj.name not in scene.objects or cam_obj.hide_render
+                        or sf != p['required_frame'] or ef != p['required_frame']):
+                    results[pid] = dict(raw_value=0.0, evidence=f'Invalid camera or frame binding for {sid}: {cam_name!r} [{sf},{ef}]')
+                    continue
             target_ids = p.get("must_frame_entities", [])
             margin = float(p.get("ndc_margin", 0.02))
 
@@ -774,10 +1025,14 @@ for probe in cfg.get("blender_probes", []):
                 "evidence": f"Shot {sid} [{sf},{ef}] cam={cam_name or (scene.camera.name if scene.camera else None)}: framing_rate={vis_rate:.2%}, cam_travel={travel_m:.2f}m (req>={min_travel:.2f}m)"
             }
     except Exception as exc:
-        results[pid] = {"raw_value": 0.0, "error": str(exc), "evidence": f"Probe error: {exc}"}
+        results[pid] = {"raw_value": 0.0, "error": str(exc), "error_type": type(exc).__name__, "evidence": f"Probe error: {exc}"}
 
 open(out_path, "w", encoding="utf-8").write(json.dumps(results, indent=2, ensure_ascii=False))
 '''
+
+
+BLENDER_PROBE_HARNESS = (motion_inspect.getsource(engine_motion.grade_track) + '\n' +
+                         motion_inspect.getsource(engine_motion.rehearsal_travel) + '\n' + BLENDER_PROBE_HARNESS)
 
 
 def extract_mp4_clip_data_url(video_path: Path, start_frame: int, end_frame: int, pad_frames: int = 24) -> tuple[str, int, int]:
@@ -845,7 +1100,7 @@ def build_timestamped_mosaic(video_path: Path, frame_indices: list[int], title: 
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def build_static_views_mosaic(image_paths: list[Path], title: str) -> str:
+def build_static_views_mosaic(image_paths: list[Path], title: str, preserve_aspect=False) -> str:
     """Arrange rendered 3D multi-view inspection PNGs into a labeled 2xN mosaic for VLM evaluation."""
     cols = min(3, max(1, len(image_paths)))
     rows = (len(image_paths) + cols - 1) // cols
@@ -855,7 +1110,14 @@ def build_static_views_mosaic(image_paths: list[Path], title: str) -> str:
     cv2.putText(canvas, title[:96], (10, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 225, 255), 1, cv2.LINE_AA)
     for idx, pth in enumerate(image_paths):
         im = cv2.imread(str(pth))
-        tile = cv2.resize(im, (tw, th)) if im is not None else np.zeros((th, tw, 3), dtype=np.uint8)
+        if preserve_aspect and im is not None:
+            scale = min(tw / im.shape[1], th / im.shape[0])
+            width, height = max(1, round(im.shape[1]*scale)), max(1, round(im.shape[0]*scale))
+            left, top = (tw-width)//2, (th-height)//2
+            tile = np.zeros((th, tw, 3), dtype=np.uint8)
+            tile[top:top+height, left:left+width] = cv2.resize(im, (width, height), interpolation=cv2.INTER_AREA)
+        else:
+            tile = cv2.resize(im, (tw, th)) if im is not None else np.zeros((th, tw, 3), dtype=np.uint8)
         cv2.rectangle(tile, (0, 0), (260, 24), (12, 12, 16), -1)
         cv2.putText(tile, pth.stem[:32], (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 235, 130), 1, cv2.LINE_AA)
         r, c = divmod(idx, cols)
@@ -955,6 +1217,212 @@ if pts:
 '''
 
 
+# final35 native camera and contour checks v3
+def optical_error(scene, camera, record):
+    """Measure a custom lens by rendering nine asymmetric targets through its camera data."""
+    import bpy
+    import math
+    import numpy as np
+    import os
+
+    w, h = scene.render.resolution_x, scene.render.resolution_y
+    nw, nh = record['image']['width_px'], record['image']['height_px']
+    k = record['intrinsics']['K']
+    grid = bpy.data.scenes.new('_imagefix_projection')
+    mesh = bpy.data.meshes.new('_imagefix_marks')
+    mat = bpy.data.materials.new('_imagefix_emission')
+    lens = bpy.data.objects.new('_imagefix_lens', camera.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.copy())
+    lens_data = lens.data
+    marks = bpy.data.objects.new('_imagefix_marks', mesh)
+    fd = os.memfd_create('projection.png')
+    path = f'/proc/self/fd/{fd}'
+    image = None
+    try:
+        grid.collection.objects.link(lens)
+        grid.collection.objects.link(marks)
+        grid.camera = lens
+        grid.render.engine = 'CYCLES'
+        grid.cycles.device = 'CPU'
+        grid.cycles.shading_system = True
+        grid.cycles.samples = 4
+        grid.cycles.use_denoising = False
+        grid.render.film_transparent = True
+        grid.render.resolution_percentage = 100
+        grid.render.resolution_x, grid.render.resolution_y = w, h
+        grid.render.pixel_aspect_x = scene.render.pixel_aspect_x
+        grid.render.pixel_aspect_y = scene.render.pixel_aspect_y
+        grid.render.image_settings.color_mode = 'RGBA'
+        grid.render.image_settings.file_format = 'PNG'
+        grid.render.threads_mode = 'FIXED'
+        grid.render.threads = 2
+        mat.use_nodes = True
+        nodes = mat.node_tree.nodes
+        mat.node_tree.links.new(nodes.new('ShaderNodeEmission').outputs[0], nodes.get('Material Output').inputs['Surface'])
+        mesh.materials.append(mat)
+        positions = [(0.11,.14),(.47,.10),(.87,.17),(.16,.49),(.53,.52),(.90,.45),(.09,.87),(.44,.81),(.84,.91)]
+        vertices = []
+        for x, y in positions:
+            for dx, dy in [(-5,-5),(-5,5),(5,5),(5,-5)]:
+                u, v = (x+dx/w)*nw, (y+dy/h)*nh
+                vertices.append(((u-k[0][2])/k[0][0], -(v-k[1][2])/k[1][1], -1))
+        mesh.from_pydata(vertices, [], [list(range(i,i+4)) for i in range(0,len(vertices),4)])
+        bpy.ops.render.render(scene=grid.name)
+        bpy.data.images['Render Result'].save_render(path, scene=grid)
+        image = bpy.data.images.load(path, check_existing=False)
+        values = np.empty(w*h*4, dtype=np.float32)
+        image.pixels.foreach_get(values)
+        alpha = values.reshape(h,w,4)[::-1,:,3]
+        errors = []
+        for x,y in positions:
+            cx,cy = x*w,y*h
+            left,top = int(cx)-22,int(cy)-22
+            ys,xs = np.where(alpha[top:top+45,left:left+45] > .5)
+            if len(xs) < 45:
+                return float(math.hypot(w,h))
+            errors.append(math.hypot(left+xs.mean()+.5-cx,top+ys.mean()+.5-cy))
+        return float(max(errors))
+    finally:
+        if image is not None:
+            bpy.data.images.remove(image)
+        os.close(fd)
+        bpy.data.scenes.remove(grid)
+        bpy.data.objects.remove(marks,do_unlink=True)
+        bpy.data.objects.remove(lens,do_unlink=True)
+        bpy.data.cameras.remove(lens_data)
+        bpy.data.meshes.remove(mesh)
+        bpy.data.materials.remove(mat)
+
+
+def projection_error(scene, camera, record):
+    import bpy
+    import math
+    from mathutils import Vector
+
+    if camera.data.type == 'CUSTOM':
+        return optical_error(scene, camera, record)
+    if camera.data.type != 'PERSP':
+        return None
+    native = record['image']
+    width, height = native['width_px'], native['height_px']
+    k = record['intrinsics']['K']
+    render = scene.render
+    w, h = render.resolution_x, render.resolution_y
+    dg = bpy.context.evaluated_depsgraph_get()
+    evaluated = camera.evaluated_get(dg)
+    matrix = evaluated.calc_matrix_camera(dg, x=w, y=h, scale_x=render.pixel_aspect_x,
+                                          scale_y=render.pixel_aspect_y)
+    residuals = []
+    for x in (0.1, 0.5, 0.9):
+        for y in (0.1, 0.5, 0.9):
+            ray_x = (x * width - k[0][2]) / k[0][0]
+            ray_y = (y * height - k[1][2]) / k[1][1]
+            clip = matrix @ Vector((ray_x, -ray_y, -1, 1))
+            u, v = (1 + clip.x / clip.w) / 2, (1 - clip.y / clip.w) / 2
+            residuals.append(math.hypot((u-x)*w, (v-y)*h))
+    return max(residuals)
+
+
+def render_calibrated(scene, camera, record, target, render_still):
+    import json
+    render = scene.render
+    w, h = record['image']['width_px'], record['image']['height_px']
+    previous = (render.resolution_x, render.resolution_y, render.use_border, render.use_crop_to_border)
+    try:
+        render.resolution_x = min(1280, w)
+        render.resolution_y = round(render.resolution_x * h / w)
+        render.use_border = render.use_crop_to_border = False
+        error = projection_error(scene, camera, record)
+        target.parent.mkdir(exist_ok=True)
+        # Two pixels on the inspection raster allow rounding and small Blender K approximations.
+        valid = error is not None and error <= 2.0
+        target.with_suffix('.json').write_text(json.dumps({'max_error_px': error, 'valid': valid,
+            'raster': [render.resolution_x, render.resolution_y]}))
+        render_still(target)
+        if not target.is_file():
+            raise RuntimeError(f'Calibrated render failed: {target}')
+    finally:
+        render.resolution_x, render.resolution_y, render.use_border, render.use_crop_to_border = previous
+
+
+def calibration_records(task_dir, spec):
+    import json
+    from pathlib import PurePosixPath
+    records = {}
+    refs = {}
+    for rubric in spec['rubrics']:
+        for row in rubric['checkpoints']:
+            p = row['params']
+            if 'calibration_file' in p:
+                refs[p['candidate_camera']] = p['ref_image']
+            if p.get('calibrated_pairs'):
+                images = p['reference_images']
+                if [PurePosixPath(img).stem for img in images] != p['candidate_cameras']:
+                    raise ValueError(f"Camera/reference pairing mismatch in {row['id']}")
+                refs.update(zip(p['candidate_cameras'], images))
+    for camera, image in refs.items():
+        path = task_dir / 'cameras' / (camera+'.json')
+        record = json.loads(path.read_text())
+        intr = record['intrinsics']
+        k = intr['K']
+        if (intr['model'] != 'PINHOLE' or intr['distortion']['model'] != 'none'
+                or k[0][1] or k[1][0] or k[2] != [0, 0, 1] or min(k[0][0], k[1][1]) <= 0
+                or record['image']['path'] != image
+                or (intr['calibration_width_px'], intr['calibration_height_px']) !=
+                   (record['image']['width_px'], record['image']['height_px'])):
+            raise ValueError(f"Unsupported calibration in {path}")
+        records[camera] = record
+    return records
+
+
+def boundary_f1(reference, candidate):
+    """Symmetric contour precision/recall with one pixel of alignment tolerance."""
+    import cv2
+    import numpy as np
+
+    def edges(image):
+        small = cv2.resize(image, (320, 180), interpolation=cv2.INTER_AREA)
+        gray = cv2.GaussianBlur(cv2.cvtColor(small, cv2.COLOR_BGR2GRAY), (3, 3), 0.8)
+        return cv2.Canny(gray, 35, 85, L2gradient=True) > 0
+
+    a, b = edges(reference), edges(candidate)
+    if not a.any() or not b.any():
+        return 0.0
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))
+    def covered(points, other):
+        near = cv2.dilate(other.astype(np.uint8), kernel)
+        return float(near[points].mean())
+
+    precision, recall = covered(b, a), covered(a, b)
+    return 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+
+
+def render_case_cameras(blend_path, spec, out_dir, task_dir):
+    # Use a fresh evaluator-owned directory; submitted or stale PNGs cannot satisfy a pair.
+    preamble = BLENDER_3D_MULTIVIEW_HARNESS.split('# 1) Render up to 8')[0]
+    plan = spec['inspection_cameras']
+    script = preamble + inspect.getsource(engine_3d.render_name) + f"\nscene.frame_set({spec['inspection_frame']!r})\n"
+    records = calibration_records(task_dir, spec)
+    script += inspect.getsource(optical_error) + "\n" + inspect.getsource(projection_error) + "\n" + inspect.getsource(render_calibrated)
+    script += f"\nrecords = {records!r}\n"
+    script += f"for name in {plan!r}:\n" + """    camera = scene.objects.get(name)
+    if camera is None or camera.type != 'CAMERA' or camera.hide_render:
+        continue
+    scene.camera = camera
+    target = out_dir / render_name(name)
+    if name in records:
+        render_calibrated(scene, camera, records[name], target, render_still)
+    else:
+        render_still(target)
+    if not target.is_file():
+        raise RuntimeError(f'Inspection render failed for {name}')
+"""
+    script += BLENDER_3D_MULTIVIEW_HARNESS[BLENDER_3D_MULTIVIEW_HARNESS.index('# 2) Render 4'):]
+    path = out_dir / 'inspection.py'
+    path.write_text(script, encoding='utf8')
+    subprocess.run(['blender', '-b', str(blend_path), '--python-exit-code', '1', '--python', str(path), '--', str(out_dir)], timeout=2400, check=True)
+    return sorted(out_dir.glob('*.png'))
+
+
 def ensure_3d_inspection_renders(blend_path: Path, submission_dir: Path) -> list[Path]:
     """Render deterministic native-camera + 4-quadrant inspection PNGs for 3D_Track submissions."""
     render_dir = submission_dir / "_eval_renders"
@@ -991,6 +1459,9 @@ def run_mujoco_probes(submission_dir: Path, mujoco_probes: list[dict[str, Any]])
         return out
     try:
         import mujoco
+    except ImportError:
+        raise
+    try:
         model = mujoco.MjModel.from_xml_path(str(xml_path))
     except Exception as exc:
         for cp in mujoco_probes:
@@ -1027,6 +1498,10 @@ def run_mujoco_probes(submission_dir: Path, mujoco_probes: list[dict[str, Any]])
                     "raw_value": worst_err,
                     "evidence": f"MuJoCo gravity settle ({sim_sec:.1f}s across {len(movable_bids)} DOF bodies): max_drift={max_drift*1000:.2f}mm, max_init_pen={init_pen*1000:.2f}mm",
                 }
+            elif ptype == 'articulated_joint_inventory':
+                types = (int(mujoco.mjtJoint.mjJNT_HINGE), int(mujoco.mjtJoint.mjJNT_SLIDE))
+                count = sum(int(j) in types for j in model.jnt_type)
+                out[pid] = dict(raw_value=min(1, count/p['minimum']), evidence=f'{count} hinge/slide joints; required {p["minimum"]}')
             elif ptype == "mujoco_actuator_sweep":
                 req_acts = p.get("actuator_names") or []
                 min_joints = int(p.get("min_articulated_joints", max(1, len(req_acts))))
@@ -1045,6 +1520,19 @@ def run_mujoco_probes(submission_dir: Path, mujoco_probes: list[dict[str, Any]])
                     mujoco.mj_forward(model, data)
                     aid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, tgt)
                     jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, tgt.replace("_motor", ""))
+                    if p.get('require_named_actuator'):
+                        if aid < 0:
+                            notes.append(f'{tgt}:missing actuator')
+                            continue
+                        if int(model.actuator_trntype[aid]) != int(mujoco.mjtTrn.mjTRN_JOINT):
+                            notes.append(f'{tgt}:expected joint transmission')
+                            continue
+                        actual = int(model.actuator_trnid[aid, 0])
+                        expected = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, p['required_joint'])
+                        if actual not in hinge_slide_jnts or actual != expected:
+                            notes.append(f'{tgt}:incorrect joint binding')
+                            continue
+                        jid = actual
                     if aid >= 0:
                         jid = int(model.actuator_trnid[aid, 0]) if jid < 0 else jid
                         qadr = int(model.jnt_qposadr[jid])
@@ -1075,6 +1563,27 @@ def run_mujoco_probes(submission_dir: Path, mujoco_probes: list[dict[str, Any]])
     return out
 
 
+def shot_window(params, shots):
+    sid = params['shot_id']
+    order = params.get('shot_order', [sid])
+    previous = 0
+    for name in order:
+        row = shots.get(name) or {}
+        start, end = row.get('start_frame'), row.get('end_frame')
+        if type(start) is not int or type(end) is not int or not 1 <= start <= end:
+            raise ValueError(f'{name}: missing or invalid shot interval {start}..{end}')
+        if 'shot_order' in params and start != previous + 1:
+            raise ValueError(f'{name}: expected contiguous start at {previous + 1}')
+        previous = end
+    if 'total_frames' in params and previous != params['total_frames']:
+        raise ValueError('Last shot does not reach the required final frame')
+    bounds = shots[sid]['start_frame'], shots[sid]['end_frame']
+    for actual, required in zip(bounds, params.get('expected_frames', params.get('default_window', ()))):
+        if required and actual != required:
+            raise ValueError(f'{sid}: submitted interval {bounds} differs from storyboard')
+    return bounds
+
+
 def run_vlm_checkpoint(
     client: OpenAI,
     vlm_model: str,
@@ -1093,8 +1602,29 @@ def run_vlm_checkpoint(
     """
     p = cp_spec.get("params") or {}
     scoring_mode = p.get("scoring_mode", "anchored_0_4")
+    if p.get('candidate_cameras'):
+        video_path = None
+        all_views = static_renders or []
+        static_renders = engine_3d.select_renders(all_views, p['candidate_cameras'])
+        if p.get('include_quadrants'):
+            static_renders.extend(r for r in all_views if r.stem.startswith('quad_'))
+        if not static_renders:
+            return dict(score=0.0, evidence=f"Required camera evidence absent: {p['candidate_cameras']}", scoring_mode=scoring_mode)
+        for name in p.get('reference_images', []) + ([p['ref_video']] if 'ref_video' in p else []):
+            if not (task_dir / name).is_file():
+                raise FileNotFoundError(task_dir / name)
     evt_map = manifest.get("events") or {}
-    if "frames" in p:
+    if p.get('motion_windows'):
+        frames = engine_motion.motion_frames(p, manifest)
+        sf, ef = frames[0], frames[-1]
+    elif p.get('shot_id') and 'default_window' in p:
+        try:
+            sf, ef = shot_window(p, manifest.get('shots') or {})
+        except ValueError as exc:
+            return {'score': 0.0, 'evidence': str(exc), 'scoring_mode': 'invalid_shot'}
+        count = min(ef-sf+1, int(p.get('num_frames',8)))
+        frames = [sf+round(i*(ef-sf)/max(1,count-1)) for i in range(count)]
+    elif "frames" in p:
         frames = [int(x) for x in p["frames"]]
         sf, ef = min(frames), max(frames)
     elif p.get("event_id") in evt_map:
@@ -1122,8 +1652,9 @@ def run_vlm_checkpoint(
     if "ref_video" in p:
         ref_vp = task_dir / p["ref_video"]
         if ref_vp.is_file():
-            ref_mosaic = build_timestamped_mosaic(ref_vp, frames, f"Baseline Reference `{p['ref_video']}` - Frames {frames[0]}..{frames[-1]}")
-            base_content.append({"type": "text", "text": f"Baseline scene reference `{p['ref_video']}` over frames {frames}:"})
+            ref_frames = p.get('ref_frames', frames)
+            ref_mosaic = build_timestamped_mosaic(ref_vp, ref_frames, f"Baseline Reference `{p['ref_video']}` - Frames {ref_frames[0]}..{ref_frames[-1]}")
+            base_content.append({"type": "text", "text": f"Baseline scene reference `{p['ref_video']}` over frames {ref_frames}:"})
             base_content.append({"type": "image_url", "image_url": {"url": ref_mosaic}})
 
     video_part: list[dict[str, Any]] = []
@@ -1141,7 +1672,7 @@ def run_vlm_checkpoint(
             {"type": "image_url", "image_url": {"url": mosaic_url}},
         ]
     elif static_renders:
-        mosaic_url = build_static_views_mosaic(static_renders[:10], f"{cp_spec['id']} - 3D Multi-View Inspection Renders")
+        mosaic_url = build_static_views_mosaic(static_renders[:10], f"{cp_spec['id']} - 3D Multi-View Inspection Renders", preserve_aspect=p.get("calibrated_pairs", False))
         mosaic_part = [
             {"type": "text", "text": f"Candidate 3D scene multi-view renders (`submission/scene.blend`, {[r.stem for r in static_renders[:10]]}):"},
             {"type": "image_url", "image_url": {"url": mosaic_url}},
@@ -1259,13 +1790,15 @@ def run_vlm_checkpoint(
             response_format={"type": "json_object"},
             messages=[
                 {"role": "system", "content": sys_prompt},
-                {"role": "user", "content": base_content + mosaic_part + [{"type": "text", "text": user_q}]},
+                {"role": "user", "content": base_content + video_part + mosaic_part + [{"type": "text", "text": user_q}]},
             ],
         )
 
     parsed = json.loads(resp.choices[0].message.content)
     if scoring_mode == "binary":
-        passed = bool(parsed.get("passed", False))
+        if type(parsed.get("passed")) is not bool:
+            raise ValueError("Missing binary judge verdict")
+        passed = parsed["passed"]
         ev = f"[Binary | {parsed.get('checked_frames', '')}] {parsed.get('evidence', '')}".strip()
         return {
             "score": 1.0 if passed else 0.0,
@@ -1274,7 +1807,9 @@ def run_vlm_checkpoint(
             "evidence": ev,
         }
 
-    raw_lvl = max(0, min(4, int(round(float(parsed.get("level", 0))))))
+    raw_lvl = parsed.get("level")
+    if type(raw_lvl) is not int or not 0 <= raw_lvl <= 4:
+        raise ValueError("Invalid anchored judge verdict")
     defects = parsed.get("observed_defects") or []
     if isinstance(defects, str):
         defects = [defects] if defects.strip() else []
@@ -1379,6 +1914,11 @@ def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, d
 
 
 def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Path, model_label: str) -> dict[str, Any]:
+    with tempfile.TemporaryDirectory() as render_dir:
+        return _evaluate_submission(task_dir, submission_dir, eval_spec_path, model_label, Path(render_dir))
+
+
+def _evaluate_submission(task_dir, submission_dir, eval_spec_path, model_label, render_dir):
     eval_spec = json.loads(eval_spec_path.read_text(encoding="utf-8"))
     manifest_path = submission_dir / "scene_manifest.json"
     blend_path = submission_dir / "scene.blend"
@@ -1398,8 +1938,13 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
             fc = int(cap_chk.get(cv2.CAP_PROP_FRAME_COUNT))
             vw = int(cap_chk.get(cv2.CAP_PROP_FRAME_WIDTH))
             vh = int(cap_chk.get(cv2.CAP_PROP_FRAME_HEIGHT))
-            cap_chk.release()
-            if fc <= 0 or vw <= 0 or vh <= 0:
+            decoded = 0
+            try:
+                while cap_chk.read()[0]:
+                    decoded += 1
+            finally:
+                cap_chk.release()
+            if fc <= 0 or vw <= 0 or vh <= 0 or decoded < fc:
                 g0_reasons.append("Unreadable or empty submission/output.mp4")
 
     manifest: dict[str, Any] = {}
@@ -1427,19 +1972,22 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
 
     static_renders: list[Path] = []
     if not eval_spec.get("require_video", True) and blend_path.is_file():
-        static_renders = ensure_3d_inspection_renders(blend_path, submission_dir)
+        if eval_spec.get('inspection_cameras'):
+            static_renders = render_case_cameras(blend_path, eval_spec, render_dir, task_dir)
+        else:
+            static_renders = ensure_3d_inspection_renders(blend_path, submission_dir)
 
     cp_outcomes: dict[str, dict[str, Any]] = {}
 
     # 1) Run headless Blender deterministic geometric/physical probes
-    if blend_path.is_file() and blender_probes:
+    if not g0_reasons and blend_path.is_file() and blender_probes:
         with tempfile.TemporaryDirectory() as td:
             td_p = Path(td)
             cfg_f = td_p / "probe_cfg.json"
             out_f = td_p / "probe_out.json"
             script_f = td_p / "run_probes.py"
             cfg_f.write_text(json.dumps({"manifest": manifest, "blender_probes": blender_probes}), encoding="utf-8")
-            script_f.write_text(BLENDER_PROBE_HARNESS, encoding="utf-8")
+            script_f.write_text(inspect.getsource(engine_3d.stair_measure) + "\n" + BLENDER_PROBE_HARNESS, encoding="utf-8")
             proc = subprocess.run(
                 ["blender", "-b", str(blend_path), "--python", str(script_f), "--", str(cfg_f), str(out_f)],
                 capture_output=True,
@@ -1452,6 +2000,8 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
                 raw_b = json.loads(out_f.read_text(encoding="utf-8"))
         for cp in blender_probes:
             ro = raw_b.get(cp["id"], {"raw_value": 0.0, "evidence": "Not evaluated"})
+            if not g0_reasons and (cp["id"] not in raw_b or (ro.get("error") and ro.get("error_type") != "ValueError")):
+                raise RuntimeError(f"Blender checkpoint {cp['id']}: {ro}")
             rv = float(ro.get("raw_value", 0.0))
             norm = cp.get("norm") or {"kind": "identity"}
             if norm["kind"] == "higher_better":
@@ -1467,12 +2017,15 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
             }
     else:
         for cp in blender_probes:
-            cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "continuous_ramp", "evidence": "scene.blend missing"}
+            cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "skipped", "evidence": "Skipped due to G0 gate failure"}
 
     g0_passed = len(g0_reasons) == 0
 
     # 1b) Run deterministic MuJoCo 4.x physics probes when present (3D_Track)
-    if mujoco_probes:
+    if not g0_passed:
+        for cp in mujoco_probes:
+            cp_outcomes[cp['id']] = {"score": 0.0, "scoring_mode": "skipped", "evidence": "Skipped due to G0 gate failure"}
+    elif mujoco_probes:
         raw_mj = run_mujoco_probes(submission_dir, mujoco_probes)
         for cp in mujoco_probes:
             ro = raw_mj.get(cp["id"], {"raw_value": 0.0, "evidence": "Not evaluated"})
@@ -1492,15 +2045,35 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
 
     # 2) Run deterministic visual similarity probes (RGB-SSIM / Edge-SSIM on unedited / boundary / calibrated views)
     for cp in image_probes:
+        if not g0_passed:
+            cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "skipped", "evidence": "Skipped due to G0 gate failure"}
+            continue
         p = cp.get("params") or {}
         mode = p.get("metric", "rgb_ssim")
         ref_video = task_dir / p["ref_video"] if "ref_video" in p else None
         ref_image = task_dir / p["ref_image"] if "ref_image" in p else None
         cand_image_glob = p.get("cand_render_substr")
+        if p.get('candidate_camera'):
+            if not ref_image or not ref_image.is_file():
+                raise FileNotFoundError(ref_image)
+            if not engine_3d.select_renders(static_renders, [p['candidate_camera']]):
+                cp_outcomes[cp['id']] = dict(score=0.0, scoring_mode='continuous_ramp', evidence='Missing '+p['candidate_camera'])
+                continue
+        calibration_note = ""
         score_vals = []
         if ref_image and ref_image.is_file() and cand_image_glob and static_renders:
             im_r = cv2.imread(str(ref_image))
             matched = [r for r in static_renders if cand_image_glob.lower() in r.stem.lower()]
+            if p.get('candidate_camera'):
+                matched = engine_3d.select_renders(static_renders, [p['candidate_camera']])
+            if p.get('calibration_file'):
+                target = render_dir / engine_3d.render_name(p['candidate_camera'])
+                check = json.loads(target.with_suffix('.json').read_text())
+                calibration_note = f"; K max error {check['max_error_px']} px at {check['raster']}"
+                if not check['valid']:
+                    cp_outcomes[cp['id']] = dict(score=0.0, scoring_mode='continuous_ramp', evidence='Camera calibration mismatch' + calibration_note)
+                    continue
+                matched = [target]
             if matched and im_r is not None:
                 im_c = cv2.imread(str(matched[0]))
                 if im_c is not None:
@@ -1546,21 +2119,41 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
                         rx, ry, rw, rh = p["roi_xywh_norm"]
                         mask = np.zeros((h, w), dtype=np.uint8)
                         mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255
-                    v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == "edge_ssim" else compute_rgb_ssim(im_r, im_c, mask=mask)
+                    if mode == "boundary_f1":
+                        v = boundary_f1(im_r, im_c)
+                    else:
+                        v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == "edge_ssim" else compute_rgb_ssim(im_r, im_c, mask=mask)
                     score_vals.append(v)
             cap_r.release()
             cap_c.release()
-        raw_sim = float(np.mean(score_vals)) if score_vals else 0.0
+        expected = len(p.get("frames", [1])) if ref_video else 1
+        if not score_vals or len(score_vals) != expected:
+            raise RuntimeError(f"{cp['id']}: incomplete SSIM evidence ({len(score_vals)}/{expected})")
+        raw_sim = float(np.mean(score_vals))
         norm = cp.get("norm") or {"tau_floor": 0.55, "tau_ceil": 0.92}
         s = ramp_higher_better(raw_sim, norm["tau_floor"], norm["tau_ceil"])
-        ev = f"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})"
+        ev = f"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})" + calibration_note
         cp_outcomes[cp["id"]] = {"score": s, "scoring_mode": "continuous_ramp", "evidence": ev}
 
     # 3) Run Internal KLink API VLM probes (continuous MP4 video clip or 3D multi-view renders)
     if vlm_probes and g0_passed:
         client, vlm_model = load_internal_klink_client()
-        for cp in vlm_probes:
-            cp_outcomes[cp["id"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest, static_renders=static_renders)
+        def judge_one(cp):
+            cache_dir = os.environ.get('SCENECOMPASS_CASE_CACHE')
+            cache_file = Path(cache_dir) / (cp['id'] + '.json') if cache_dir else None
+            if cache_file and cache_file.is_file():
+                cp_outcomes[cp['id']] = json.loads(cache_file.read_text())
+                return
+            value = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest, static_renders=static_renders)
+            cp_outcomes[cp['id']] = value
+            if cache_file:
+                cache_file.parent.mkdir(parents=True, exist_ok=True)
+                temp = cache_file.with_suffix('.pending')
+                temp.write_text(json.dumps(value, ensure_ascii=False))
+                temp.replace(cache_file)
+        import concurrent.futures
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(judge_one, vlm_probes))
     else:
         for cp in vlm_probes:
             cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "skipped", "evidence": "Skipped due to G0 gate failure"}

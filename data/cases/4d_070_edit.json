@@ -546,9 +546,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_setup_crane_travel_and_framing_code",
-            "title": "Shot 1 (Frames 1-108) setup crane executes >= 1.5 m 3D pull-back travel while keeping central automaton a01_clockwork_automaton cleanly framed",
+            "title": "Shot 1 active camera and framing of a01_clockwork_automaton with 1.6 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_winding_setup_crane",
@@ -556,8 +556,12 @@
                 "a01_clockwork_automaton"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 1.5,
-              "stride": 4
+              "min_camera_travel_m": 1.6,
+              "stride": 4,
+              "expected_frames": [
+                1,
+                108
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -568,9 +572,9 @@
           },
           {
             "id": "CP_D5_shot2_low_240_orbit_travel_and_framing_code",
-            "title": "Shot 2 (Frames 109-252) camera executes genuine continuous 240-deg low-angle orbital travel (>= 9.0 m) while keeping central performer a01_clockwork_automaton (center and highest top) inside the 16:9 frustum",
+            "title": "Shot 2 active camera and framing of a01_clockwork_automaton with 9.5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_low_240_clockwise_orbit",
@@ -578,8 +582,12 @@
                 "a01_clockwork_automaton"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 9.0,
-              "stride": 3
+              "min_camera_travel_m": 9.5,
+              "stride": 3,
+              "expected_frames": [
+                109,
+                252
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -590,9 +598,9 @@
           },
           {
             "id": "CP_D5_shot3_hazard_rescue_track_travel_and_framing_code",
-            "title": "Shot 3 (Frames 253-372) low diagonal tracking camera travels >= 2.0 m while simultaneously framing both a01_clockwork_automaton and brass_oil_can",
+            "title": "Shot 3 active camera and framing of a01_clockwork_automaton, brass_oil_can with 2.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_low_diagonal_hazard_rescue_track",
@@ -601,8 +609,12 @@
                 "brass_oil_can"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 2.0,
-              "stride": 4
+              "min_camera_travel_m": 2.2,
+              "stride": 4,
+              "expected_frames": [
+                253,
+                372
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -613,9 +625,9 @@
           },
           {
             "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
-            "title": "Shot 4 (Frames 373-480) elevated panoramic belfry crane travels >= 1.7 m while keeping both central a01_clockwork_automaton and east-platform p05_escapement_rigger framed",
+            "title": "Shot 4 active camera and framing of a01_clockwork_automaton, p05_escapement_rigger with 1.8 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_elevated_belfry_finale_crane",
@@ -624,8 +636,12 @@
                 "p05_escapement_rigger"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 1.7,
-              "stride": 4
+              "min_camera_travel_m": 1.8,
+              "stride": 4,
+              "expected_frames": [
+                373,
+                480
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -656,9 +672,123 @@
                 "2": "Partial cinematography (0.50): Four shots exist, but Shot 2 orbits <180 degrees or suffers transient pier/artisan occlusion, 1-2 shots have minimal camera movement, or Shot 4 crops outer artisans.",
                 "1": "Major camera defects (0.25): Jerky/broken orbit losing A01, 180-deg axis flips between Shots 1/3/4, or Shot 3 misses the cart yank and oil-can rescue.",
                 "0": "Failed camera grammar (0.00): Single static camera or unreadable framing throughout."
-              }
+              },
+              "frames": [
+                1,
+                108,
+                109,
+                252,
+                253,
+                372,
+                373,
+                480
+              ]
             },
-            "max_points": 2.8
+            "max_points": 1.4
+          },
+          {
+            "id": "CP_D5_shot_1_winding_setup_crane_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                108
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Medium-Wide Setup Crane (camera 3D travel >= 1.6 m): Begins slightly on Belfry-South-West (~2.6 m from center, Z ≈ 1.45 m) looking north-northeast across A01's three-quarter coiled stance so both P01 cranking T_winding_wrench (3 full turns) on A01's dorsal winding_key and A01's spinning front chest gears (plus east-side P02 steadying A01's left shoulder and the backlit clock wall behind them) read without occlusion; smoothly cranes backward and upward (to ~4.2 m south of center, Z ≈ 1.85 m) as P01 and P02 retreat >= 2.2 m into the r >= 3.35 m safety perimeter and A01 drops onto the Belfry-West pressure_pawl_plate for Flare Cycle 1.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Exemplary 4-shot belfry cinematography (1.00): Unobstructed setup crane push-out in Shot 1, unbroken occlusion-free 240-deg low-angle clockwise orbit (SE to NE) in Shot 2 with full-body flare margins, dynamic @253 low diagonal hazard/rescue tracking in Shot 3, elevated @373 6-figure + gear-wall panoramic crane in Shot 4, and strict Belfry-South 180-deg axis consistency across Shots 1, 3, and 4.",
+                "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): All 4 moving shots, ~240-deg low orbit, cut timings (@109/@253/@373), and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 wide boot tip or peripheral artisan.",
+                "2": "Partial cinematography (0.50): Four shots exist, but Shot 2 orbits <180 degrees or suffers transient pier/artisan occlusion, 1-2 shots have minimal camera movement, or Shot 4 crops outer artisans.",
+                "1": "Major camera defects (0.25): Jerky/broken orbit losing A01, 180-deg axis flips between Shots 1/3/4, or Shot 3 misses the cart yank and oil-can rescue.",
+                "0": "Failed camera grammar (0.00): Single static camera or unreadable framing throughout."
+              },
+              "shot_id": "shot_1_winding_setup_crane"
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_2_low_240_clockwise_orbit_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                109,
+                252
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Continuous 240° Low-Angle Clockwise Orbital Sweep (Z ≈ 0.55–0.62 m height, camera 3D travel >= 9.5 m): Using a wide lens (~20–24 mm focal length) pitched slightly upward toward A01's torso (aim height Z ≈ 0.70 m) inside the clear R ≈ 2.75–2.95 m inner-ring corridor (safely outside A01's 2.0 m flare envelope yet *inside* the r >= 3.35 m artisan perimeter so artisan backs never block A01), orbit smoothly 240° clockwise (viewed from +Z above: sweeping from Belfry-South-East through Belfry-South, Belfry-West, and Belfry-North to Belfry-North-East). Keep A01's entire head/top-hat crest, alternating planted palms, pressure_pawl_plate ratchet advances, under-hip airborne boot clearance, and surrounding artisans P01–P05 clearly framed across genuine 360° room parallax with safe margins.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Exemplary 4-shot belfry cinematography (1.00): Unobstructed setup crane push-out in Shot 1, unbroken occlusion-free 240-deg low-angle clockwise orbit (SE to NE) in Shot 2 with full-body flare margins, dynamic @253 low diagonal hazard/rescue tracking in Shot 3, elevated @373 6-figure + gear-wall panoramic crane in Shot 4, and strict Belfry-South 180-deg axis consistency across Shots 1, 3, and 4.",
+                "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): All 4 moving shots, ~240-deg low orbit, cut timings (@109/@253/@373), and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 wide boot tip or peripheral artisan.",
+                "2": "Partial cinematography (0.50): Four shots exist, but Shot 2 orbits <180 degrees or suffers transient pier/artisan occlusion, 1-2 shots have minimal camera movement, or Shot 4 crops outer artisans.",
+                "1": "Major camera defects (0.25): Jerky/broken orbit losing A01, 180-deg axis flips between Shots 1/3/4, or Shot 3 misses the cart yank and oil-can rescue.",
+                "0": "Failed camera grammar (0.00): Single static camera or unreadable framing throughout."
+              },
+              "shot_id": "shot_2_low_240_clockwise_orbit"
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_3_low_diagonal_hazard_rescue_track_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                253,
+                372
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Fast Low Diagonal Tracking Cut (Z ≈ 0.68–0.78 m, camera 3D travel >= 2.2 m): Cuts at Frame 253 (10.5 s) back onto the Belfry-South 180° hemisphere (~3.3–4.0 m south of center with a ~21–24 mm wide lens), tracking >= 2.2 m diagonally westward to frame Belfry-West on screen-left and A01 on right-center—simultaneously capturing A01's wide westward boot sweep narrowly clearing tool_service_cart (~10–15 cm margin), P03's abrupt brake and ~0.85 m westward yank, brass_oil_can's ~0.41 s gravitational drop onto belfry_floor, and P04's crouch-grasp-and-restow rescue, with wall_great_gear and belfry_pendulum visibly turning/swinging in the rear.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Exemplary 4-shot belfry cinematography (1.00): Unobstructed setup crane push-out in Shot 1, unbroken occlusion-free 240-deg low-angle clockwise orbit (SE to NE) in Shot 2 with full-body flare margins, dynamic @253 low diagonal hazard/rescue tracking in Shot 3, elevated @373 6-figure + gear-wall panoramic crane in Shot 4, and strict Belfry-South 180-deg axis consistency across Shots 1, 3, and 4.",
+                "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): All 4 moving shots, ~240-deg low orbit, cut timings (@109/@253/@373), and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 wide boot tip or peripheral artisan.",
+                "2": "Partial cinematography (0.50): Four shots exist, but Shot 2 orbits <180 degrees or suffers transient pier/artisan occlusion, 1-2 shots have minimal camera movement, or Shot 4 crops outer artisans.",
+                "1": "Major camera defects (0.25): Jerky/broken orbit losing A01, 180-deg axis flips between Shots 1/3/4, or Shot 3 misses the cart yank and oil-can rescue.",
+                "0": "Failed camera grammar (0.00): Single static camera or unreadable framing throughout."
+              },
+              "shot_id": "shot_3_low_diagonal_hazard_rescue_track"
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_4_elevated_belfry_finale_crane_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                373,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Elevated Panoramic Belfry Crane (rising >= 1.8 m up to Z ≈ 3.85 m on Belfry-South): Rises and pulls back smoothly along Belfry-South (~5.1–6.2 m south of center, rising from Z ≈ 2.0 m to Z ≈ 3.85 m) while preserving the Belfry-South 180° hemisphere (Belfry-West left, Belfry-East right), framing all 6 figures (A01 + P01–P05), floor_gear_medallion, wall_great_gear, and belfry_pendulum continuously from Frame 373 through 480 as P05 pulls escapement_brake_lever at ~17.2 s (>= 0.35 m locked pendulum offset) and A01 transitions from its two-hand freeze into a held standing bow amid artisan applause.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Exemplary 4-shot belfry cinematography (1.00): Unobstructed setup crane push-out in Shot 1, unbroken occlusion-free 240-deg low-angle clockwise orbit (SE to NE) in Shot 2 with full-body flare margins, dynamic @253 low diagonal hazard/rescue tracking in Shot 3, elevated @373 6-figure + gear-wall panoramic crane in Shot 4, and strict Belfry-South 180-deg axis consistency across Shots 1, 3, and 4.",
+                "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): All 4 moving shots, ~240-deg low orbit, cut timings (@109/@253/@373), and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 wide boot tip or peripheral artisan.",
+                "2": "Partial cinematography (0.50): Four shots exist, but Shot 2 orbits <180 degrees or suffers transient pier/artisan occlusion, 1-2 shots have minimal camera movement, or Shot 4 crops outer artisans.",
+                "1": "Major camera defects (0.25): Jerky/broken orbit losing A01, 180-deg axis flips between Shots 1/3/4, or Shot 3 misses the cart yank and oil-can rescue.",
+                "0": "Failed camera grammar (0.00): Single static camera or unreadable framing throughout."
+              },
+              "shot_id": "shot_4_elevated_belfry_finale_crane"
+            },
+            "max_points": 0.35
           }
         ]
       },
@@ -719,9 +849,18 @@
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
+              ],
+              "frames": [
+                109,
+                133,
+                157,
+                180,
+                204,
+                228,
+                252
               ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 5.0
           },
           {
             "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part2",
@@ -748,9 +887,25 @@
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
+              ],
+              "frames": [
+                253,
+                273,
+                293,
+                312,
+                332,
+                352,
+                372,
+                373,
+                391,
+                409,
+                426,
+                444,
+                462,
+                480
               ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 3.0
           },
           {
             "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part3",
@@ -777,15 +932,38 @@
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
+              ],
+              "frames": [
+                1,
+                19,
+                37,
+                54,
+                72,
+                90,
+                108,
+                253,
+                273,
+                293,
+                312,
+                332,
+                352,
+                372,
+                373,
+                391,
+                409,
+                426,
+                444,
+                462,
+                480
               ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 2.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read the retargeted automaton and gears by jointed solid geometry and object colors.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -836,16 +1014,16 @@
       "criteria": "4分要求扫腿在2.0m盘缘外以~10–15cm间隙避碰推车、向西急刹后拽引发油壶前翻并经~0.41s真实重力坠落至盘外固定主地面（零慢放漂浮），且P04避开扫腿屈膝拾壶归位至托盘后留驻车旁。"
     },
     "CP_D5_shot1_setup_crane_travel_and_framing_code": {
-      "title": "分镜 1（Frames 1–108）上发条后拉摇臂运镜探针：相机三维拉出位移 >= 1.5 m，且全程稳定框入中心机械人偶 A01"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 1.6 米"
     },
     "CP_D5_shot2_low_240_orbit_travel_and_framing_code": {
-      "title": "分镜 2（Frames 109–252）连续 240° 超低仰角环绕运镜探针：相机累计三维环绕位移 >= 9.0 m，且全程将中心机械人偶 A01（重心与最高点）框入 16:9 安全视锥"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 9.5 米"
     },
     "CP_D5_shot3_hazard_rescue_track_travel_and_framing_code": {
-      "title": "分镜 3（Frames 253–372）低机位斜向险情抢救跟拍探针：相机累计横移 >= 2.0 m，且同时将旋转的 A01 与黄铜油壶框入视锥"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 2.2 米"
     },
     "CP_D5_shot4_finale_crane_travel_and_framing_code": {
-      "title": "分镜 4（Frames 373–480）高机位钟楼全景升降摇臂探针：相机累计抬升后拉 >= 1.7 m，且同时将中心 A01 与东侧高台 P05 框入视锥"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 1.8 米"
     },
     "CP_D5_four_shot_belfry_cinematography_and_axis_vlm": {
       "title": "四分镜多景别运镜调度（西南朝东北摇臂兼顾背钥与胸轮 → @109 净空内环 240° 低机位顺时针环绕东南至东北 → @253 低角度斜向快跟险情抢救 → @373 高机位六人全景升降摇臂）及分镜 1/3/4 南侧 180° 轴线一致性（0–4 五档锚定）",
@@ -859,13 +1037,25 @@
       "criteria": "4分要求A01大V字旋腿充满离心角动量且支撑掌压实无滑移无悬停、倒立定格与屈膝落脚保持鞠躬自然流畅，P01–P05双手旋扳手、后仰猛拽推车、折髋屈膝深蹲拾壶及登阶拉杆鼓掌鲜活自然零棋子滑移。"
     },
     "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part1": {
-      "title": "Flare cycles and wrist-to-shoulder load transfer"
+      "title": "托马斯全旋周期与腕肩承重转移"
     },
     "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part2": {
-      "title": "Handstand freeze, landing and bow"
+      "title": "倒立定格、落地与鞠躬"
     },
     "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part3": {
-      "title": "Artisan pulling, crouching and lever work"
+      "title": "工匠拉拽、下蹲与操纵杠杆"
+    },
+    "CP_D5_shot_1_winding_setup_crane_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_low_240_clockwise_orbit_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_low_diagonal_hazard_rescue_track_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_elevated_belfry_finale_crane_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -887,7 +1077,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 80.14,
+      "total_score": 87.14,
       "dimensions": [
         {
           "id": "D1",
@@ -913,8 +1103,8 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.6667,
-          "score": 16.0,
+          "normalized": 0.8333,
+          "score": 20.0,
           "max_score": 24.0
         },
         {
@@ -927,8 +1117,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.375,
-          "score": 4.5,
+          "normalized": 0.625,
+          "score": 7.5,
           "max_score": 12.0
         }
       ],
@@ -955,10 +1145,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..460] The scene adheres well to the solid-color white-model blockout style with all primary characters, props, and 360-degree environment intact, exhibiting only minor simplifications. | Observed Defects: Frame 1..460: Peripheral architectural details and secondary mechanical trim show minor geometric simplification relative to references.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..460] Adheres well to the solid-color articulated block-figure style with fully enclosed 360-degree environment and required props, showing only slight geometric simplification. | Observed Defects: Frame 1..460: Minor simplification observed in peripheral wall mechanisms and secondary arch trim geometry relative to reference.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..460: Peripheral architectural details and secondary mechanical trim show minor geometric simplification relative to references."
+            "Frame 1..460: Minor simplification observed in peripheral wall mechanisms and secondary arch trim geometry relative to reference."
           ],
           "max_points": 6.0,
           "earned_points": 4.5
@@ -985,10 +1175,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 56..216] The retargeted flare motion, wind-up, and alternating palm plants generally track the reference dance well, with correct role decoupling and staging across the environment, exhibiting only minor drift in straddle width. | Observed Defects: Frame 125..216: The straddle angle narrows somewhat during leg sweeps compared to the source reference breakdancer's full wide-V extension, showing slight simplification during rotation transitions.",
+          "evidence": "[Level 3/4 (0.75) | Frame 56..216] Automaton A01 effectively retargets the flare sequence from reference.mp4, maintaining proper handedness, wind-up, and environmental decoupling without studio leakage, showing only minor straddle drift during transitions. | Observed Defects: Frame 125..147: Minor leg clearance and straddle angle reduction during the initial flare transition relative to the reference video.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 125..216: The straddle angle narrows somewhat during leg sweeps compared to the source reference breakdancer's full wide-V extension, showing slight simplification during rotation transitions."
+            "Frame 125..147: Minor leg clearance and straddle angle reduction during the initial flare transition relative to the reference video."
           ],
           "max_points": 7.0,
           "earned_points": 5.25
@@ -1082,7 +1272,7 @@
           "passed": true,
           "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 8 pair(s) over [1,480] = 0.0089 (worst: p03_cart_apprentice<->tool_service_cart @ frame 433) -> norm=0.88",
           "max_points": 3.4285714285714284,
-          "earned_points": 3.0171
+          "earned_points": 3.0172
         },
         {
           "id": "CP_D4_nine_entity_living_belfry_trajectories_code",
@@ -1104,16 +1294,15 @@
           "item": "[D4] Mechanical causal chain across Phases 1, 2, and 4: 3-turn dorsal key winding & >=2.2m retreat to r>=3.35m -> selective Belfry-West right-palm pressure_pawl_plate ratcheting floor_gear_medallion (~22.5-30 deg/step across 8 cycles), wall_great_gear, and belfry_pendulum -> P05 brake-lever lock at ~17.2s (>=0.35m pendulum offset) & A01 freeze-to-held-bow (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..480] Mechanical cause-and-effect sequences are generally present across the phases, but exhibit simplified coupling dynamics and timing looseness during the ratchet strokes and brake arrest. | Observed Defects: Frame 107..374: The floor medallion and pendulum motion exhibit continuous rotation and loose causal coupling with the specific right-palm pawl depressions rather than discrete, strictly locked impulse-driven ratchet steps.; Frame 410..435: The brake lever interaction and arrest of the pendulum/gears show slight timing imprecision relative to the exact off-center lock requirement.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The multi-agent mechanical sequence—including winding and retreat, palm-driven gear and pendulum pumping, and the brake-lever arrest with the finale freeze—is executed in proper causal order with only minor timing softness. | Observed Defects: Frame 107..374: Ratcheting motion of the floor gear medallion exhibits mild timing softness relative to the right-palm contact impulses on the pressure plate.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 107..374: The floor medallion and pendulum motion exhibit continuous rotation and loose causal coupling with the specific right-palm pawl depressions rather than discrete, strictly locked impulse-driven ratchet steps.",
-            "Frame 410..435: The brake lever interaction and arrest of the pendulum/gears show slight timing imprecision relative to the exact off-center lock requirement."
+            "Frame 107..374: Ratcheting motion of the floor gear medallion exhibits mild timing softness relative to the right-palm contact impulses on the pressure plate."
           ],
           "max_points": 8.0,
-          "earned_points": 4.0
+          "earned_points": 6.0
         },
         {
           "id": "CP_D4_oversweep_cart_yank_and_oil_can_rescue_causality_vlm",
@@ -1122,26 +1311,26 @@
           "item": "[D4] Phase-3 hazard-and-rescue causal chain (Frames 253-372): A01 wide westward boot sweep ~10-15 cm near-miss outside 2.0 m rim -> P03 abrupt brake & ~0.85 m westward cart yank -> inertial brass_oil_can tip & ~0.41 s Newtonian fall outside medallion -> P04 crouch-grasp-restow & cart-side station (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 248..376] The initial near-miss and inertial tumble off the cart execute adequately, but the subsequent retrieval and tray restow causality is only partially realized. | Observed Defects: Frame 321..358: Technician P04 bends down toward the fallen oil can but does not cleanly grasp, lift, and restow it upright onto the cart tray, leaving the causal rescue sequence incomplete.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 248..376] The 4-link causal chain executes correctly in sequence: near-miss leg sweep, cart yank, inertial oil-can tumble to the floor outside the medallion, and P04's retrieval and restow, with only minor floor-contact simplification. | Observed Defects: Frames 285..321: brass_oil_can tumble and contact dynamic displays minor simplified floor bounce before P04 recovery.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 321..358: Technician P04 bends down toward the fallen oil can but does not cleanly grasp, lift, and restow it upright onto the cart tray, leaving the causal rescue sequence incomplete."
+            "Frames 285..321: brass_oil_can tumble and contact dynamic displays minor simplified floor bounce before P04 recovery."
           ],
           "max_points": 8.0,
-          "earned_points": 4.0
+          "earned_points": 6.0
         },
         {
           "id": "CP_D5_shot1_setup_crane_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
-          "item": "[D5] Shot 1 (Frames 1-108) setup crane executes >= 1.5 m 3D pull-back travel while keeping central automaton a01_clockwork_automaton cleanly framed",
+          "item": "[D5] Shot 1 active camera and framing of a01_clockwork_automaton with 1.6 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_winding_setup_crane [1,108] cam=shot_1_winding_setup_crane: framing_rate=100.00%, cam_travel=2.25m (req>=1.50m) -> norm=1.00",
+          "evidence": "shot_1_winding_setup_crane [1,108] shot_1_winding_setup_crane: framing=1.000, path=2.25m, credited travel=2.25/1.6m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1149,12 +1338,12 @@
           "id": "CP_D5_shot2_low_240_orbit_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
-          "item": "[D5] Shot 2 (Frames 109-252) camera executes genuine continuous 240-deg low-angle orbital travel (>= 9.0 m) while keeping central performer a01_clockwork_automaton (center and highest top) inside the 16:9 frustum",
+          "item": "[D5] Shot 2 active camera and framing of a01_clockwork_automaton with 9.5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_low_240_clockwise_orbit [109,252] cam=shot_2_low_240_clockwise_orbit: framing_rate=100.00%, cam_travel=11.94m (req>=9.00m) -> norm=1.00",
+          "evidence": "shot_2_low_240_clockwise_orbit [109,252] shot_2_low_240_clockwise_orbit: framing=1.000, path=11.98m, credited travel=11.98/9.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1162,12 +1351,12 @@
           "id": "CP_D5_shot3_hazard_rescue_track_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
-          "item": "[D5] Shot 3 (Frames 253-372) low diagonal tracking camera travels >= 2.0 m while simultaneously framing both a01_clockwork_automaton and brass_oil_can",
+          "item": "[D5] Shot 3 active camera and framing of a01_clockwork_automaton, brass_oil_can with 2.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_low_diagonal_hazard_rescue_track [253,372] cam=shot_3_low_diagonal_hazard_rescue_track: framing_rate=100.00%, cam_travel=2.39m (req>=2.00m) -> norm=1.00",
+          "evidence": "shot_3_low_diagonal_hazard_rescue_track [253,372] shot_3_low_diagonal_hazard_rescue_track: framing=1.000, path=2.40m, credited travel=2.40/2.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1175,12 +1364,12 @@
           "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
-          "item": "[D5] Shot 4 (Frames 373-480) elevated panoramic belfry crane travels >= 1.7 m while keeping both central a01_clockwork_automaton and east-platform p05_escapement_rigger framed",
+          "item": "[D5] Shot 4 active camera and framing of a01_clockwork_automaton, p05_escapement_rigger with 1.8 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_elevated_belfry_finale_crane [373,480] cam=shot_4_elevated_belfry_finale_crane: framing_rate=100.00%, cam_travel=2.20m (req>=1.70m) -> norm=1.00",
+          "evidence": "shot_4_elevated_belfry_finale_crane [373,480] shot_4_elevated_belfry_finale_crane: framing=1.000, path=2.20m, credited travel=2.20/1.8m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1193,14 +1382,81 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The sequence executes the four-shot structure with correct cut points, smooth camera motion, and proper axis consistency. Minor edge proximity and partial sightline obstruction in early Shot 1 prevent a top-tier rating. | Observed Defects: Frame 1..35: In Shot 1, the dorsal wrench interaction behind A01 is partially occluded by A01's torso angle prior to the full push-out.; Frame 205..225: In Shot 2, A01's extended leg sweep approaches very close to the top frame boundary.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] All four shots cut cleanly at the specified frame intervals with correct 180-degree axis preservation and smooth motion, showing only minor frame margin crowding during Shot 2. | Observed Defects: Frame 109..252: Shot 2 orbit trajectory tracks slightly wide, briefly pushing sweeping boot extremities close to frame edges.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..35: In Shot 1, the dorsal wrench interaction behind A01 is partially occluded by A01's torso angle prior to the full push-out.",
-            "Frame 205..225: In Shot 2, A01's extended leg sweep approaches very close to the top frame boundary."
+            "Frame 109..252: Shot 2 orbit trajectory tracks slightly wide, briefly pushing sweeping boot extremities close to frame edges."
           ],
-          "max_points": 2.8,
-          "earned_points": 2.1
+          "max_points": 1.4,
+          "earned_points": 1.05
+        },
+        {
+          "id": "CP_D5_shot_1_winding_setup_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 1..108] The crane shot executes a smooth backward and upward trajectory, framing the automaton and technicians while keeping key interactions visible against the belfry background. | Observed Defects: Frames 1..62: Camera crane trajectory initiates backwards movement slightly later than optimal, maintaining a tighter framing on the initial winding interaction before pulling out.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 1..62: Camera crane trajectory initiates backwards movement slightly later than optimal, maintaining a tighter framing on the initial winding interaction before pulling out."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.2625
+        },
+        {
+          "id": "CP_D5_shot_2_low_240_clockwise_orbit_view",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 109..252] The 240-degree low orbital sweep is executed smoothly with proper framing and clear sightlines, showing only minor framing proximity at the upper boundary. | Observed Defects: Frame 191..211: Extended boot tip comes close to the upper edge of the frame during the rotation.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 191..211: Extended boot tip comes close to the upper edge of the frame during the rotation."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.2625
+        },
+        {
+          "id": "CP_D5_shot_3_low_diagonal_hazard_rescue_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 253..372] Shot 3 maintains proper low-angle framing, cut placement, and clear sightlines onto the key action without breaking the 180-degree axis, though camera displacement along the diagonal path is slightly constrained. | Observed Defects: Frame 253..372: Camera tracking motion along the diagonal is relatively minimal compared to the expected prominent trajectory, keeping framing mostly static relative to the center ring.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 253..372: Camera tracking motion along the diagonal is relatively minimal compared to the expected prominent trajectory, keeping framing mostly static relative to the center ring."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.2625
+        },
+        {
+          "id": "CP_D5_shot_4_elevated_belfry_finale_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_low_240_orbit_and_four_shot_belfry_cinematography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 373..480] The camera maintains proper framing, preserves the spatial axis, and keeps all figures and key clockwork elements cleanly in view throughout the shot finale. | Observed Defects: Frame 373..480: The camera elevation and pullback along the crane path are subtle, exhibiting slightly limited vertical rise compared to full specified amplitude.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 373..480: The camera elevation and pullback along the crane path are subtle, exhibiting slightly limited vertical rise compared to full specified amplitude."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.2625
         },
         {
           "id": "CP_D6_artisan_planted_foot_skating_code",
@@ -1212,32 +1468,81 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [50,370] = 1.018 m/s (1273 stance samples) -> norm=0.00",
-          "max_points": 6.0,
+          "max_points": 2.0,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm",
+          "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_centrifugal_flare_and_artisan_workshop_biomechanics",
-          "item": "[D6] Full-body biomechanical naturalness across A01's 8 centrifugal wide-V Thomas flare cycles, shoulder/wrist weight transfers, handstand freeze-to-bow recovery, and P01-P05's rotary wrenching, cart yank, deep crouch rescue, and stair climb (0-4 anchored)",
+          "item": "[D6] Flare cycles and wrist-to-shoulder load transfer",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..480] Overall motion trajectories, flare rotations, freeze, landing, and ensemble interactions are executed well with plausible biomechanics, exhibiting only minor linear interpolation stiffness. | Observed Defects: Frame 132..262: Flares exhibit slight mechanical pacing and linear joint interpolation during hand-to-hand weight transitions on the central floor medallion.; Frame 306..349: P04 shows minor foot sliding and rigid knee articulation during the crouch to retrieve the brass oil can.",
+          "evidence": "[Level 3/4 (0.75) | Frame 109..252] The continuous flare cycles show proper momentum and arm support transfer, exhibiting only minor joint stiffness across hand exchanges. | Observed Defects: Frame 133..180: Minor mechanical stiffness observed during rotational hand switches, slightly dampening shoulder load transition smoothness.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 132..262: Flares exhibit slight mechanical pacing and linear joint interpolation during hand-to-hand weight transitions on the central floor medallion.",
-            "Frame 306..349: P04 shows minor foot sliding and rigid knee articulation during the crouch to retrieve the brass oil can."
+            "Frame 133..180: Minor mechanical stiffness observed during rotational hand switches, slightly dampening shoulder load transition smoothness."
           ],
-          "max_points": 6.0,
-          "earned_points": 4.5
+          "max_points": 5.0,
+          "earned_points": 3.75
+        },
+        {
+          "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_centrifugal_flare_and_artisan_workshop_biomechanics",
+          "item": "[D6] Handstand freeze, landing and bow",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 373..480] The automaton successfully executes the handstand freeze, recovers feet to the floor, and delivers a concluding bow with clear balance and readable kinematics, exhibiting only minor linear interpolation stiffness. | Observed Defects: Frame 409..444: Slight mechanical stiffness and linear timing in the transition from handstand descent into the standing bow pose.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 409..444: Slight mechanical stiffness and linear timing in the transition from handstand descent into the standing bow pose."
+          ],
+          "max_points": 3.0,
+          "earned_points": 2.25
+        },
+        {
+          "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_centrifugal_flare_and_artisan_workshop_biomechanics",
+          "item": "[D6] Artisan pulling, crouching and lever work",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] Artisan actions including bracing, cart pulling, crouching to retrieve an item, and lever operation are present and functionally clear, with minor joint stiffness. | Observed Defects: Frame 332..372: Artisan crouching motion exhibits slight linear interpolation and stiff foot placement while recovering the object.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 332..372: Artisan crouching motion exhibits slight linear interpolation and stiff foot placement while recovering the object."
+          ],
+          "max_points": 2.0,
+          "earned_points": 1.5
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 80.14 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 87.14 / 100.",
+      "provenance": {
+        "task_id": "4d_070_edit",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "c6858fb5096ed697b564e7e90008b59ab76417fdf453b91c2922284f1203af11",
+          "scene.blend": "3501e2049fd023af4e81ab38ff5cf962420898b01d38a2a4947e39f7442521ae",
+          "scene_manifest.json": "3e5d8e0b0ceed01a75fc1b64efa655849154ece466d008b097999adac3847f09"
+        },
+        "spec_sha256": "45c83c640215d9673184660578cc580776723e7a605c62dc74c8f8c4af82e038",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

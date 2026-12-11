@@ -1,0 +1,943 @@
+{
+  "task_id": "4d_028_rec_vid",
+  "track": "4D_Track",
+  "category": "reconstruction",
+  "require_video": true,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "events"
+  ],
+  "dimension_weights": {
+    "D1": 14.0,
+    "D2": 16.0,
+    "D3": 24.0,
+    "D4": 22.0,
+    "D5": 12.0,
+    "D6": 12.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_seven_dancer_and_multilevel_hall_blockout",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_12_dancers_and_hall_landmarks_decoupled",
+          "title": "All 7 performers (P01-P07) and 5 hall structures (lattice tower, X-staircases, floor light strip, columns/pit, floor) present and decoupled",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "p01_soloist",
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c",
+              "p05_ensemble_a",
+              "p06_ensemble_b",
+              "p07_ensemble_c",
+              "central_lattice_tower",
+              "paired_x_staircases",
+              "floor_light_strip",
+              "hall_columns_and_enclosure",
+              "hall_floor"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.72,
+            "tau_ceil": 1.0
+          },
+          "max_points": 4.666666666666667
+        },
+        {
+          "id": "CP_D1_static_hall_landmarks_world_locked",
+          "title": "Architectural world-space invariance: central_lattice_tower, paired_x_staircases, and floor_light_strip remain fixed across all 964 frames (zero per-shot shifting)",
+          "source": "code_blender",
+          "probe_type": "static_landmark_world_lock",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "central_lattice_tower",
+              "paired_x_staircases",
+              "floor_light_strip"
+            ],
+            "frame_range": [
+              1,
+              964
+            ],
+            "stride": 20
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.25
+          },
+          "max_points": 4.666666666666667
+        },
+        {
+          "id": "CP_D1_block_figure_and_industrial_hall_geometry_vlm",
+          "title": "All 7 articulated block-figure dancers (white-top vs skin-torso roles) and multi-story hall geometry (X-staircases, lattice tower, 4 columns, light strip, rear pit) match granularity_reference.png (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "frames": [
+              110,
+              220,
+              290,
+              460,
+              560,
+              740,
+              840,
+              940
+            ],
+            "ref_video": "inputs/reference.mp4",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "question": "Evaluate on 0-4 whether all 7 dancers (white-top soloist P01, 3 skin-torso male lifters P02-P04, 3 white-top female dancers P05-P07) and the multi-level industrial hall (central lattice tower, criss-crossing X-staircases, 4 columns, foreground horizontal light strip, rear curved pit, window bays) match the articulated block-figure multi-part flat-color granularity of inputs/granularity_reference.png while preserving the 3D architectural proportions of inputs/reference.mp4.",
+            "pass_criteria": "Complete 7-dancer cast in untextured multi-part flat colors matching granularity_reference.png, paired with an accurate 3D volumetric industrial hall featuring the open lattice tower, symmetrical X-staircases, four flanking columns, and fixed foreground light strip."
+          },
+          "max_points": 4.666666666666667
+        }
+      ]
+    },
+    {
+      "id": "R2_multishot_spatiotemporal_alignment_to_reference",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_multishot_keyframe_macro_edge_ssim",
+          "title": "Frame-aligned multi-shot silhouette & architectural registration against inputs/reference.mp4 across 8 anchor frames (Edge-SSIM)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "edge_ssim",
+            "ref_video": "inputs/reference.mp4",
+            "frames": [
+              110,
+              210,
+              285,
+              375,
+              470,
+              620,
+              750,
+              900
+            ]
+          },
+          "norm": {
+            "tau_floor": 0.22,
+            "tau_ceil": 0.52
+          },
+          "max_points": 8.0
+        },
+        {
+          "id": "CP_D2_full_7dancer_blocking_and_cut_timing_vlm",
+          "title": "Frame-aligned 7-dancer spatial blocking, cut timing, and ordinal depth ordering against inputs/reference.mp4 across all 4 choreography phases (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "frames": [
+              60,
+              120,
+              200,
+              280,
+              380,
+              490,
+              556,
+              630,
+              750,
+              845,
+              945
+            ],
+            "ref_video": "inputs/reference.mp4",
+            "question": "Compare the candidate reconstruction against inputs/reference.mp4 across the sampled frames on 0-4: do all 7 dancers match the reference spatial positions, depth ordering relative to central_lattice_tower and floor_light_strip, shot cut boundaries (@176, @331, @421, @538, @575, @692), overhead lift timing, outer dancer floor positions, and final 7-person cluster layout?",
+            "pass_criteria": "Accurate 7-dancer spatial blocking, background-to-foreground depth registration against the tower and light strip, and faithful shot-cut synchronization across all 964 frames."
+          },
+          "max_points": 8.0
+        }
+      ]
+    },
+    {
+      "id": "R3_multi_lifter_closed_contacts_and_non_penetration",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_overhead_lift_three_lifter_sustained_contact",
+          "title": "Phase 1 overhead lift: all 3 male lifters (P02, P03, P04) simultaneously maintain closed load-bearing contact (<=55mm) with soloist P01 for >=35 frames",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c"
+            ],
+            "entity_b": "p01_soloist",
+            "event_id": "three_lifter_overhead_hoist",
+            "contact_thresh_m": 0.055,
+            "stride": 2
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 8.0,
+            "tau_ceil": 36.0
+          },
+          "max_points": 6.0
+        },
+        {
+          "id": "CP_D3_horizontal_arm_bridge_multi_supporter_contact",
+          "title": "Phase 4 horizontal suspension: at least 4 core bridge supporters (P03, P04, P05, P06) simultaneously maintain closed arm/hand contact (<=60mm) with suspended soloist P01 for >=50 frames",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "p03_lifter_b",
+              "p04_lifter_c",
+              "p05_ensemble_a",
+              "p06_ensemble_b"
+            ],
+            "entity_b": "p01_soloist",
+            "event_id": "six_supporter_horizontal_arm_bridge",
+            "contact_thresh_m": 0.06,
+            "stride": 2
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 10.0,
+            "tau_ceil": 50.0
+          },
+          "max_points": 6.0
+        },
+        {
+          "id": "CP_D3_soloist_clear_of_tower_no_hidden_rigging",
+          "title": "Zero hidden tower attachment: soloist P01 remains physically separated (>=0.35m) from central_lattice_tower throughout the overhead lift",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "p01_soloist",
+            "entity_b": "central_lattice_tower",
+            "frame_range": [
+              60,
+              320
+            ],
+            "stride": 8,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.1,
+            "tau_ceil": 0.35
+          },
+          "max_points": 6.0
+        },
+        {
+          "id": "CP_D3_seven_dancer_and_floor_non_penetration_bvh",
+          "title": "Zero volumetric mesh interpenetration across densely interacting dancer pairs and hall_floor across all 964 frames (2.5mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "pairs": [
+              [
+                "p01_soloist",
+                "p02_lifter_a"
+              ],
+              [
+                "p01_soloist",
+                "p03_lifter_b"
+              ],
+              [
+                "p01_soloist",
+                "p04_lifter_c"
+              ],
+              [
+                "p01_soloist",
+                "p05_ensemble_a"
+              ],
+              [
+                "p01_soloist",
+                "p06_ensemble_b"
+              ],
+              [
+                "p01_soloist",
+                "hall_floor"
+              ],
+              [
+                "p02_lifter_a",
+                "hall_floor"
+              ],
+              [
+                "p05_ensemble_a",
+                "hall_floor"
+              ]
+            ],
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              1,
+              964
+            ],
+            "stride": 8
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.07
+          },
+          "max_points": 6.0
+        }
+      ]
+    },
+    {
+      "id": "R4_full_ensemble_travel_and_weight_transfer_causality",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_all_7_dancers_active_3d_trajectories_code",
+          "title": "Full-cast 3D motion coverage: all 7 performers (P01 soloist + P02-P07 ensemble) execute substantial 3D spatial travel across the 38.56s performance (zero static background mannequins)",
+          "source": "code_blender",
+          "probe_type": "entity_displacement_range",
+          "critical": false,
+          "params": {
+            "frame_range": [
+              1,
+              964
+            ],
+            "stride": 6,
+            "targets": [
+              {
+                "entity_id": "p01_soloist",
+                "min_travel_m": 5.5,
+                "min_net_displacement_m": 0.8
+              },
+              {
+                "entity_id": "p02_lifter_a",
+                "min_travel_m": 5.0,
+                "min_net_displacement_m": 0.8
+              },
+              {
+                "entity_id": "p03_lifter_b",
+                "min_travel_m": 3.8,
+                "min_net_displacement_m": 0.5
+              },
+              {
+                "entity_id": "p04_lifter_c",
+                "min_travel_m": 3.8,
+                "min_net_displacement_m": 0.5
+              },
+              {
+                "entity_id": "p05_ensemble_a",
+                "min_travel_m": 5.0,
+                "min_net_displacement_m": 0.8
+              },
+              {
+                "entity_id": "p06_ensemble_b",
+                "min_travel_m": 4.2,
+                "min_net_displacement_m": 0.6
+              },
+              {
+                "entity_id": "p07_ensemble_c",
+                "min_travel_m": 5.0,
+                "min_net_displacement_m": 0.8
+              }
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.35,
+            "tau_ceil": 0.95
+          },
+          "max_points": 11.0
+        },
+        {
+          "id": "CP_D4_load_transfer_and_arm_bridge_causality_vlm",
+          "title": "Multi-person load-bearing causality: 3-lifter overhead hoist, inverted 2-lifter lowering onto P01's feet, outer dancer floor rolls, and 6-supporter horizontal arm-bridge suspension & dual rise (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              50,
+              955
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Evaluate on 0-4 the physical weight-transfer causality across the 7-person ensemble: (1) do P02-P04 establish closed contact before hoisting P01 overhead and tilting her inverted? (2) do two central lifters control P01's inverted descent onto her feet while outer dancers execute floor lunges/rolls? (3) in Shot 7 (Frames 692-964), do P02-P07 form a closed 6-person interlocked arm bridge supporting P01's horizontal face-down pitches and pushing her smoothly back upright twice?",
+            "pass_criteria": "Readable, closed load-bearing grips before every lift and pitch; convincing momentum absorption by lifters' knees/trunks; zero mid-air levitation or unsupported holds; and coordinated 7-person convergence into the horizontal arm-bridge finale."
+          },
+          "max_points": 11.0
+        }
+      ]
+    },
+    {
+      "id": "R5_multishot_hall_cinematography_and_framing",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_wide_and_close_shots_frustum_framing_code",
+          "title": "Shot 2 active camera and framing of p01_soloist, p02_lifter_a, p03_lifter_b, p04_lifter_c, p05_ensemble_a, p06_ensemble_b, p07_ensemble_c, central_lattice_tower, paired_x_staircases, floor_light_strip",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_2_symmetric_hall_wide_a",
+            "must_frame_entities": [
+              "p01_soloist",
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c",
+              "p05_ensemble_a",
+              "p06_ensemble_b",
+              "p07_ensemble_c",
+              "central_lattice_tower",
+              "paired_x_staircases",
+              "floor_light_strip"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 6,
+            "expected_frames": [
+              176,
+              330
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 0.8571428571428571
+        },
+        {
+          "id": "CP_D5_multishot_match_on_action_and_parallax_vlm",
+          "title": "Seven-shot hall edit and match-on-action at frames 176, 331, 421, 538, 575 and 692",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              964
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 10,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Compare all seven views with the reference. Inspect the cuts at 176, 331, 421, 538, 575 and 692 for axis, depth and match-on-action continuity.",
+            "pass_criteria": "Faithful camera heights, focal framing, foreground floor-reflection/light-strip depth cue, 180-degree Hall-Front axis preservation, and seamless match-on-action pose/velocity continuity across every cut.",
+            "frames": [
+              1,
+              175,
+              176,
+              330,
+              331,
+              420,
+              421,
+              537,
+              538,
+              574,
+              575,
+              691,
+              692,
+              964
+            ]
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D5_shot_1_low_medium_lift_camera",
+          "title": "Shot 1 active camera and framing of p01_soloist, p02_lifter_a, p03_lifter_b, p04_lifter_c",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_1_low_medium_lift",
+            "must_frame_entities": [
+              "p01_soloist",
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 6,
+            "expected_frames": [
+              1,
+              175
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 0.8571428571428571
+        },
+        {
+          "id": "CP_D5_shot_3_medium_upright_regroup_camera",
+          "title": "Shot 3 active camera and framing of p01_soloist, p02_lifter_a, p03_lifter_b, p04_lifter_c",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_3_medium_upright_regroup",
+            "must_frame_entities": [
+              "p01_soloist",
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 6,
+            "expected_frames": [
+              331,
+              420
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 0.8571428571428571
+        },
+        {
+          "id": "CP_D5_shot_4_symmetric_hall_wide_b_camera",
+          "title": "Shot 4 active camera and framing of p01_soloist, p02_lifter_a, p03_lifter_b, p04_lifter_c, p05_ensemble_a, p06_ensemble_b, p07_ensemble_c, central_lattice_tower, paired_x_staircases, floor_light_strip",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_4_symmetric_hall_wide_b",
+            "must_frame_entities": [
+              "p01_soloist",
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c",
+              "p05_ensemble_a",
+              "p06_ensemble_b",
+              "p07_ensemble_c",
+              "central_lattice_tower",
+              "paired_x_staircases",
+              "floor_light_strip"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 6,
+            "expected_frames": [
+              421,
+              537
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 0.8571428571428571
+        },
+        {
+          "id": "CP_D5_shot_5_medium_wide_convergence_camera",
+          "title": "Shot 5 active camera and framing of p01_soloist, p02_lifter_a, p03_lifter_b, p04_lifter_c, p05_ensemble_a, p06_ensemble_b, p07_ensemble_c",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_5_medium_wide_convergence",
+            "must_frame_entities": [
+              "p01_soloist",
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c",
+              "p05_ensemble_a",
+              "p06_ensemble_b",
+              "p07_ensemble_c"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 6,
+            "expected_frames": [
+              538,
+              574
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 0.8571428571428571
+        },
+        {
+          "id": "CP_D5_shot_6_medium_low_arc_camera",
+          "title": "Shot 6 active camera and framing of p01_soloist, p02_lifter_a, p03_lifter_b, p04_lifter_c, p05_ensemble_a, p06_ensemble_b, p07_ensemble_c",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_6_medium_low_arc",
+            "must_frame_entities": [
+              "p01_soloist",
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c",
+              "p05_ensemble_a",
+              "p06_ensemble_b",
+              "p07_ensemble_c"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 6,
+            "expected_frames": [
+              575,
+              691
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 0.8571428571428571
+        },
+        {
+          "id": "CP_D5_shot_7_close_bridge_suspension_camera",
+          "title": "Shot 7 active camera and framing of p01_soloist, p02_lifter_a, p03_lifter_b, p04_lifter_c, p05_ensemble_a, p06_ensemble_b, p07_ensemble_c",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_7_close_bridge_suspension",
+            "must_frame_entities": [
+              "p01_soloist",
+              "p02_lifter_a",
+              "p03_lifter_b",
+              "p04_lifter_c",
+              "p05_ensemble_a",
+              "p06_ensemble_b",
+              "p07_ensemble_c"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 6,
+            "expected_frames": [
+              692,
+              964
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 0.8571428571428571
+        },
+        {
+          "id": "CP_D5_shot_1_low_medium_lift_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              175
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_low_medium_lift): Low-angle medium-wide camera tracking inward from Hall-Front toward the central group beneath central_lattice_tower.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_1_low_medium_lift"
+          },
+          "max_points": 0.42857142857142855
+        },
+        {
+          "id": "CP_D5_shot_2_symmetric_hall_wide_a_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              176,
+              330
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Hall-front symmetric floor-level wide. Keep seven dancers, columns, staircases, tower and foreground light strip legible.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_2_symmetric_hall_wide_a"
+          },
+          "max_points": 0.42857142857142855
+        },
+        {
+          "id": "CP_D5_shot_3_medium_upright_regroup_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              331,
+              420
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut to medium group framing around upright P01 as the outer dancers regroup.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_3_medium_upright_regroup"
+          },
+          "max_points": 0.42857142857142855
+        },
+        {
+          "id": "CP_D5_shot_4_symmetric_hall_wide_b_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              421,
+              537
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Return to the symmetric hall wide as seven dancers converge behind the light strip.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_4_symmetric_hall_wide_b"
+          },
+          "max_points": 0.42857142857142855
+        },
+        {
+          "id": "CP_D5_shot_5_medium_wide_convergence_view",
+          "title": "Shot 5 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              538,
+              574
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut tighter to medium-wide convergence under the tower. Maintain hall-front axis.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_5_medium_wide_convergence"
+          },
+          "max_points": 0.42857142857142855
+        },
+        {
+          "id": "CP_D5_shot_6_medium_low_arc_view",
+          "title": "Shot 6 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              575,
+              691
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Tighten again on the low interlocked arc. Preserve hall-left/right and pose continuity.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_6_medium_low_arc"
+          },
+          "max_points": 0.42857142857142855
+        },
+        {
+          "id": "CP_D5_shot_7_close_bridge_suspension_view",
+          "title": "Shot 7 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              692,
+              964
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_7_close_bridge_suspension, Frames 692 – 964): Tight medium-close front/slightly-elevated camera just Hall-Front of floor_light_strip framing all 7 crouched performers and the curved rear pit behind them, executing subtle vertical/push adjustments as P01 pitches and rises.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_7_close_bridge_suspension"
+          },
+          "max_points": 0.42857142857142855
+        }
+      ]
+    },
+    {
+      "id": "R6_acrobatic_inversion_and_ensemble_biomechanics",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_lifter_planted_foot_stability_code",
+          "title": "Planted-foot anti-skating probe on load-bearing lifters (P03, P04) during overhead hoist and inverted catch",
+          "source": "code_blender",
+          "probe_type": "planted_sole_slip_speed",
+          "critical": false,
+          "params": {
+            "frame_range": [
+              65,
+              315
+            ],
+            "stride": 2,
+            "actor_ids": [
+              "p03_lifter_b",
+              "p04_lifter_c"
+            ],
+            "floor_entity": "hall_floor",
+            "stance_margin_m": 0.04
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.16,
+            "eps_max": 0.7
+          },
+          "max_points": 2.0
+        },
+        {
+          "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part1",
+          "title": "Lift preparation and shared load",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              40,
+              950
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Using the supplied evidence, assess Lift preparation and shared load. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The ensemble bends under the load and transfers support continuously as the dancer rises.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "deduction_focus": "Score only Lift preparation and shared load. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "The ensemble bends under the load and transfers support continuously as the dancer rises.",
+              "3": "The required Lift preparation and shared load is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "frames": [
+              1,
+              30,
+              59,
+              88,
+              117,
+              146,
+              175
+            ]
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part2",
+          "title": "Inversion and pitch control",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              40,
+              950
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Using the supplied evidence, assess Inversion and pitch control. Cite the relevant camera view or frame range.",
+            "pass_criteria": "During inversion and pitch the airborne body and supporting hands follow a continuous, weighted path.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "deduction_focus": "Score only Inversion and pitch control. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "During inversion and pitch the airborne body and supporting hands follow a continuous, weighted path.",
+              "3": "The required Inversion and pitch control is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "frames": [
+              176,
+              202,
+              227,
+              253,
+              279,
+              304,
+              330,
+              692,
+              737,
+              783,
+              828,
+              873,
+              919,
+              964
+            ]
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm_part3",
+          "title": "Floor roll and supported recovery",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              40,
+              950
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "ref_video": "inputs/reference.mp4",
+            "question": "Using the supplied evidence, assess Floor roll and supported recovery. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Floor contact progresses through the roll and knee and hip flexion absorb the return to support.",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "deduction_focus": "Score only Floor roll and supported recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Floor contact progresses through the roll and knee and hip flexion absorb the return to support.",
+              "3": "The required Floor roll and supported recovery is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "frames": [
+              176,
+              217,
+              257,
+              298,
+              339,
+              379,
+              420
+            ]
+          },
+          "max_points": 3.0
+        }
+      ]
+    }
+  ],
+  "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read the seven dancers through articulated body segments and part colors during the supported lift.",
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1"
+}

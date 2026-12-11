@@ -1,0 +1,948 @@
+{
+  "task_id": "3d_098_gen_txt",
+  "track": "3D_Track",
+  "category": "generation",
+  "require_video": false,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "mujoco_assemblies"
+  ],
+  "dimension_weights": {
+    "D1": 22.0,
+    "D2": 16.0,
+    "D3": 30.0,
+    "D4": 22.0,
+    "D5": 10.0,
+    "D6": 0
+  },
+  "rubrics": [
+    {
+      "id": "R1_multilevel_archive_topology_and_hollow_clearances",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_19_archive_entities_present_and_decoupled",
+          "title": "All 19 multi-level map archive structures, glazed bridge panels, 4 coupled archive mechanisms, hollow flat-file top drawer, shelving bays, chairs, and archival map/tube props present as distinct non-merged Blender meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "archive_building_shell",
+              "reading_bridge_glazing",
+              "intake_counter",
+              "intake_lift_guide_rail",
+              "intake_lift_tray",
+              "counter_map_tube",
+              "reading_table",
+              "map_registration_frame",
+              "reading_table_map_tube",
+              "reading_chair_nw",
+              "reading_chair_ne",
+              "reading_chair_sw",
+              "reading_chair_se",
+              "shelving_bays_abc",
+              "ladder_guide_rail",
+              "rolling_stack_ladder",
+              "flat_file_cabinet",
+              "flat_file_top_drawer",
+              "survey_map_sheet"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.7,
+            "tau_ceil": 1.0
+          },
+          "max_points": 7.333333333333333
+        },
+        {
+          "id": "CP_D1_stacks_ladder_to_flat_file_aisle_clearance",
+          "title": "True open working-aisle clearance in Map Stacks: rolling_stack_ladder and east-wall flat_file_cabinet maintain >=0.90m open spatial separation so drawer pull-out and ladder travel do not crowd the stacks aisle",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "rolling_stack_ladder",
+            "entity_b": "flat_file_cabinet",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.9
+          },
+          "max_points": 7.333333333333333
+        },
+        {
+          "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm_part1",
+          "title": "level changes, circulation and bridge clearances",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Using the supplied evidence, assess level changes, circulation and bridge clearances. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Trace circulation between both levels, the sunken court and clear volume beneath the glazed bridge.",
+            "deduction_focus": "Score only level changes, circulation and bridge clearances. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Trace circulation between both levels, the sunken court and clear volume beneath the glazed bridge.",
+              "3": "The required level changes, circulation and bridge clearances is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "candidate_cameras": [
+              "cam_01_vestibule_to_reading_sightline",
+              "cam_02_bridge_to_niche_lift_sightline",
+              "cam_03_reading_table_and_stacks_portal",
+              "cam_04_stacks_ladder_and_bays_abc",
+              "cam_05_hollow_flat_file_and_survey_map",
+              "cam_06_lower_court_under_bridge_clearance"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 3.6666666666666665
+        },
+        {
+          "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm_part2",
+          "title": "archive furniture, drawers and recesses",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Using the supplied evidence, assess archive furniture, drawers and recesses. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Inspect visible depth and usable openings of the archive drawer, storage recesses and integrated furnishings.",
+            "deduction_focus": "Score only archive furniture, drawers and recesses. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Inspect visible depth and usable openings of the archive drawer, storage recesses and integrated furnishings.",
+              "3": "The required archive furniture, drawers and recesses is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "candidate_cameras": [
+              "cam_01_vestibule_to_reading_sightline",
+              "cam_02_bridge_to_niche_lift_sightline",
+              "cam_03_reading_table_and_stacks_portal",
+              "cam_04_stacks_ladder_and_bays_abc",
+              "cam_05_hollow_flat_file_and_survey_map",
+              "cam_06_lower_court_under_bridge_clearance"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 3.6666666666666665
+        }
+      ]
+    },
+    {
+      "id": "R2_archive_compass_routes_and_pbr_material_alignment",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_archive_compass_routes_and_rest_staging_vlm",
+          "title": "Adherence to Fixed 5-Axis Archive Compass (+X East Map Stacks, -X West Vestibule/Court/Niche/Stair, +Y North Clerestory/Registration Edge/Ladder Rail, -Y South Entry), grade-separated public vs staff routes, and exact rest-pose staging of all 19 entities (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Evaluate the renders on 0-4 strictly for spatial instruction alignment against the Fixed 5-Axis Archive Compass, separated upper-public vs lower-staff circulation routes, and required saved rest-pose configurations: (1) is Intake Vestibule at the southwest upper level (-X/-Y) with a low return wall turning visitors eastward onto Reading Bridge, intake_counter along the north-west side of the vestibule approach facing the east exit, lengthwise counter_map_tube clear of the upper receiving hatch, and a descending Staff Stair reaching the lower Unloading Niche just north-west of the bridge span without using the bridge? (2) is reading_table placed east-west beneath the +Y north clerestory on Reading Floor aligned with the Map Stacks portal, with upright clear red-grid map_registration_frame along its north edge exposing the white light panel and two black crosses, diagonal reading_table_map_tube clear of the frame sweep, and 4 chairs (two per long side with northeast reading_chair_ne pulled out slightly)? (3) in +X Map Stacks, are shelving_bays_abc set along the +Y north wall labeled A, B, C from west to east below continuous ladder_guide_rail with rolling_stack_ladder parked at Bay A, flat_file_cabinet set against the +X east wall facing -X west with closed hollow flat_file_top_drawer holding survey_map_sheet (blue river crossing its front-left north-west corner), and intake_lift_tray (with integral blue cylindrical locator) parked on the lower niche sill?",
+            "pass_criteria": "Exact 5-zone Archive Compass orientation, grade-separated public bridge route vs staff stair route, and faithful rest-pose placement of all 4 mechanisms and archival props (parked niche lift tray with blue locator, upright red-grid registration frame exposing white panel & two black crosses, diagonal & counter anti-roll tubes, 4 chairs with NE chair slightly pulled out, Bay-A parked ladder across labeled Bays A-B-C, and east-wall flat file housing survey_map_sheet with front-left blue river).",
+            "deduction_focus": "Audit ONLY spatial adherence to the specified Archive Compass directions, route separation, and saved rest-pose staging required by PROMPT.md. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for mirrored East/West or North/South zones, public and delivery routes crossing at grade, staff stair missing or routing over the bridge, ladder not parked at Bay A or bays misordered, registration frame saved closed instead of upright, NE chair not pulled out or missing chairs/tubes, or survey map river placed in the wrong corner.",
+            "anchors": {
+              "4": "Exact Archive Compass, dual-route & rest-pose fidelity (1.00): All 5 zones, compass axes, separated upper/lower circulation routes, and every rest-state detail across all 4 mechanisms, tubes, chairs (including slightly pulled-out NE chair), labeled Bays A-B-C, blue lift locator, and front-left blue-river survey map match instructions cleanly.",
+              "3": "Accurate archive layout with 1 minor rest-staging offset (0.75): All 5 compass zones, separated two-level routes, and all 4 mechanism rest states are in their correct positions, with at most 1 minor detail deviation (such as subtle NE chair pull-out angle or minor label placement).",
+              "2": "Noticeable layout, route, or rest-pose discrepancies (0.50): Two-level archive is recognizable, but 1-2 zones or rest states deviate from instructions (e.g., swapped compass orientation, ladder parked at wrong bay, registration frame saved flat, or staff/delivery routes interfering).",
+              "1": "Major spatial contradiction (0.25): Multiple zones, routes, or mechanisms contradict the specified Archive Compass and workflow layout.",
+              "0": "Unaligned layout (0.00): Fails to follow the specified multi-level map archive layout."
+            },
+            "candidate_cameras": [
+              "cam_01_vestibule_to_reading_sightline",
+              "cam_02_bridge_to_niche_lift_sightline",
+              "cam_03_reading_table_and_stacks_portal",
+              "cam_04_stacks_ladder_and_bays_abc",
+              "cam_05_hollow_flat_file_and_survey_map",
+              "cam_06_lower_court_under_bridge_clearance"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 8.0
+        },
+        {
+          "id": "CP_D2_pbr_materials_legible_markings_and_daylight_vlm",
+          "title": "Principled BSDF PBR material differentiation, legible functional markings (blue river, bay labels A/B/C, retaining-wall mid-travel stripe, red registration grid, two black crosses, blue locator), real light-panel diffuser shading, and clerestory/bridge daylighting (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for Principled BSDF PBR material differentiation, legibility of required archival markings, and physically plausible daylight + interior illumination: (1) are architectural concrete retaining walls, stone/wood floor and bridge decking, timber furniture joinery, powder-coated steel cabinets/shelving, brushed metal guide rails/hardware, clear refractive/transmissive bridge and vitrine glazing, matte archival map paper, anti-roll end-capped tubes, and the cobalt-blue cylindrical lift locator visually differentiated with realistic roughness/metallic/transmission responses? (2) are all five functional markings clearly legible on their actual 3D surfaces: the blue river crossing the front-left corner of survey_map_sheet, bay labels A, B, C on shelving_bays_abc, the horizontal mid-travel calibration stripe on the retaining wall beside intake_lift_guide_rail, the red orthogonal grid on clear map_registration_frame, and the two black registration crosses on the white diffuser light panel? (3) does natural daylight enter through the north clerestory, sunken court, and glazed bridge with balanced interior fill lighting and real light-source illumination rather than flat clay or unlit Emission shortcuts?",
+            "pass_criteria": "Distinct Principled BSDF PBR materials across concrete, timber, powder-coated steel, brushed metal, clear glass, paper, and blue locator; crisp legibility of all 5 required functional markings (river, A/B/C labels, mid-wall stripe, red grid, black crosses); and natural clerestory/court daylighting + interior lighting.",
+            "deduction_focus": "Audit ONLY PBR material realism, glazing transparency, legibility of the 5 functional markings, light-panel diffuser shading, and lighting quality. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for uniform clay/plastic shading, opaque black glazing in interior/bridge views, missing or unreadable functional markings (missing river, missing A/B/C bay labels, missing mid-wall stripe, missing red grid or black crosses), unlit flat Emission substitutes, or dark unreadable niche/drawer interiors.",
+            "anchors": {
+              "4": "Studio-grade PBR finish, crisp functional markings & architectural daylighting (1.00): Convincing Principled BSDF responses across concrete, wood, painted/brushed metals, clear glass, paper, and blue locator; all 5 functional markings (blue river, A/B/C labels, retaining-wall stripe, red grid, two black crosses) are sharp and readable under natural north clerestory daylight and balanced interior fill.",
+              "3": "Good PBR materials, markings & lighting with minor simplifications (0.75): Clear material separation, transparent glass, and readable functional markings under balanced daylight, with at most 1 minor procedural texture or label simplification.",
+              "2": "Flat/plastic materials or missing 1-2 functional markings (0.50): Basic color coding exists, but materials appear overly uniform/plastic, lighting is flat or dim in the sunken niche, or 1-2 required markings (such as the mid-wall stripe, bay labels, or crosses) are faint/missing.",
+              "1": "Untextured clay, opaque glazing, or missing markings (0.25): Mostly monochrome shading, opaque glass panels, or most functional archival markings omitted.",
+              "0": "Broken rendering (0.00): Untextured, black, or corrupted render output."
+            },
+            "candidate_cameras": [
+              "cam_01_vestibule_to_reading_sightline",
+              "cam_02_bridge_to_niche_lift_sightline",
+              "cam_03_reading_table_and_stacks_portal",
+              "cam_04_stacks_ladder_and_bays_abc",
+              "cam_05_hollow_flat_file_and_survey_map",
+              "cam_06_lower_court_under_bridge_clearance"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 8.0
+        }
+      ]
+    },
+    {
+      "id": "R3_gravity_seating_contacts_and_12pair_bvh_clearances",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_counter_map_tube_seated_on_intake_counter",
+          "title": "Closed gravity seating on intake counter: anti-roll counter_map_tube rests flush on intake_counter worktop within <=12mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "counter_map_tube",
+            "entity_b": "intake_counter",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.012,
+            "eps_max": 0.08
+          },
+          "max_points": 2.75
+        },
+        {
+          "id": "CP_D3_table_tube_and_registration_frame_on_reading_table",
+          "title": "Reading-table bearing contact closure: diagonal reading_table_map_tube and hinged map_registration_frame maintain physical bearing contact (<=12mm) with reading_table",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "reading_table_map_tube",
+              "map_registration_frame"
+            ],
+            "entity_b": "reading_table",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.012,
+            "eps_max": 0.08
+          },
+          "max_points": 2.75
+        },
+        {
+          "id": "CP_D3_lift_tray_parked_on_niche_guide_sill",
+          "title": "Lower unloading-sill hoist seating: intake_lift_tray rests in closed physical contact (<=12mm) with intake_lift_guide_rail and its lower sill stop",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "intake_lift_tray",
+            "entity_b": "intake_lift_guide_rail",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.012,
+            "eps_max": 0.08
+          },
+          "max_points": 2.75
+        },
+        {
+          "id": "CP_D3_survey_map_seated_in_hollow_top_drawer",
+          "title": "Hollow flat-file drawer payload seating: decoupled survey_map_sheet lies flush on the interior bed of 5-wall flat_file_top_drawer within <=12mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "survey_map_sheet",
+            "entity_b": "flat_file_top_drawer",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.012,
+            "eps_max": 0.08
+          },
+          "max_points": 2.75
+        },
+        {
+          "id": "CP_D3_ladder_top_hooks_engaged_on_guide_rail",
+          "title": "Overhead ladder rail capture: upper hooks of rolling_stack_ladder engage continuous ladder_guide_rail within <=15mm bearing contact",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "rolling_stack_ladder",
+            "entity_b": "ladder_guide_rail",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.08
+          },
+          "max_points": 2.75
+        },
+        {
+          "id": "CP_D3_ladder_wheels_chairs_and_fixtures_grounded_on_floor",
+          "title": "Complete floor grounding closure: rolling_stack_ladder bottom wheels, reading_table, all 4 reading chairs, shelving_bays_abc, flat_file_cabinet, and intake_counter rest flush on archive_building_shell floor within <=15mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "rolling_stack_ladder",
+              "reading_table",
+              "reading_chair_nw",
+              "reading_chair_ne",
+              "reading_chair_sw",
+              "reading_chair_se",
+              "shelving_bays_abc",
+              "flat_file_cabinet",
+              "intake_counter"
+            ],
+            "entity_b": "archive_building_shell",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.08
+          },
+          "max_points": 2.75
+        },
+        {
+          "id": "CP_D3_twelve_pair_separated_clearance_bvh_non_penetration",
+          "title": "Zero volumetric mesh interpenetration across 12 separated obstacle, chair-to-table, tube-to-mechanism, and stacks ladder-to-cabinet clearance pairs (2.0mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "pairs": [
+              [
+                "reading_table_map_tube",
+                "map_registration_frame"
+              ],
+              [
+                "reading_chair_nw",
+                "reading_table"
+              ],
+              [
+                "reading_chair_ne",
+                "reading_table"
+              ],
+              [
+                "reading_chair_sw",
+                "reading_table"
+              ],
+              [
+                "reading_chair_se",
+                "reading_table"
+              ],
+              [
+                "reading_chair_nw",
+                "map_registration_frame"
+              ],
+              [
+                "reading_chair_ne",
+                "map_registration_frame"
+              ],
+              [
+                "rolling_stack_ladder",
+                "shelving_bays_abc"
+              ],
+              [
+                "rolling_stack_ladder",
+                "flat_file_cabinet"
+              ],
+              [
+                "rolling_stack_ladder",
+                "flat_file_top_drawer"
+              ],
+              [
+                "counter_map_tube",
+                "intake_lift_guide_rail"
+              ],
+              [
+                "counter_map_tube",
+                "intake_lift_tray"
+              ]
+            ],
+            "contact_skin_m": 0.002,
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.004,
+            "eps_max": 0.06
+          },
+          "max_points": 2.75
+        },
+        {
+          "id": "CP_D3_visual_support_closure_antiroll_and_non_clipping_vlm",
+          "title": "Visual support closure, anti-roll map-tube seating & zero clipping: hooked ladder on rail + both wheels on floor, anti-roll end-capped tubes flush on counter & table, 4 chairs grounded, lift tray seated on niche sill, and survey map flat inside hollow drawer (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for physical support closure, credible anti-roll bearing details, and zero mesh clipping: (1) do both counter_map_tube and reading_table_map_tube feature visible flat-sided/shaped anti-roll end caps or retaining seats resting flush on their tabletops without hovering or sinking? (2) does rolling_stack_ladder hook cleanly onto ladder_guide_rail at the top while both bottom wheels sit directly on the stacks floor without floating or clipping into shelving_bays_abc? (3) does survey_map_sheet lie flat inside the 5-wall hollow flat_file_top_drawer without poking through drawer walls? (4) does intake_lift_tray sit cleanly on its lower niche sill inside intake_lift_guide_rail, and do all 4 reading chairs, reading_table, shelving_bays_abc, flat_file_cabinet, and intake_counter sit flush on the floor?",
+            "pass_criteria": "All 19 entities exhibit closed physical bearing contact with zero mid-air hovering, credible anti-roll geometry on both map tubes, hooked top guides and floor-seated wheels on rolling_stack_ladder, flat non-clipping survey map inside the hollow top drawer, and grounded chairs and furniture.",
+            "deduction_focus": "Audit ONLY physical contact closure, anti-roll tube support plausibility, and absence of mesh interpenetration. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct for floating tubes/chairs/ladder wheels, smooth round uncapped cylinders lacking anti-roll geometry, ladder hooks detached from or piercing the rail, map sheet clipping through drawer faces, or furniture sinking into floors/walls.",
+            "anchors": {
+              "4": "Flawless contact seating, anti-roll detailing & zero clipping (1.00): Every ladder hook, wheel, anti-roll end-capped map tube, survey map sheet, lift tray guide, hinge, and chair/table leg makes crisp, non-penetrating physical contact.",
+              "3": "Clean physical grounding with 1-2 minor contact imperfections (0.75): All major mechanisms, anti-roll tubes, chairs, and map sheet are properly seated with at most a tiny millimeter-scale gap or minor hardware touch simplification.",
+              "2": "Noticeable hovering, missing anti-roll tube detail, or mesh clipping (0.50): One or more items visibly hover or clip into adjacent surfaces, or map tubes lack credible anti-roll end caps/retaining geometry.",
+              "1": "Severe physical contact breakdown (0.25): Multiple floating props/furniture, detached mid-air ladder hooks/wheels, or deep mesh interpenetrations.",
+              "0": "Broken physical grounding (0.00): Objects lack coherent physical support across the archive."
+            },
+            "candidate_cameras": [
+              "cam_01_vestibule_to_reading_sightline",
+              "cam_02_bridge_to_niche_lift_sightline",
+              "cam_03_reading_table_and_stacks_portal",
+              "cam_04_stacks_ladder_and_bays_abc",
+              "cam_05_hollow_flat_file_and_survey_map",
+              "cam_06_lower_court_under_bridge_clearance"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 2.75
+        }
+      ]
+    },
+    {
+      "id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling_to_D3",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_mujoco_11body_passive_gravity_settling",
+          "title": "MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies in submission/simulation/scene.xml (4 actuated mechanisms + passive ladder wheels + freejoint chairs, anti-roll tubes & survey map) settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_gravity_settling",
+          "critical": false,
+          "params": {
+            "min_movable_bodies": 11,
+            "settle_seconds": 3.0
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.045
+          },
+          "max_points": 8.0
+        }
+      ]
+    },
+    {
+      "id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_four_mechanism_workflow_coupling_and_clearances_vlm",
+          "title": "Four-mechanism kinematic coupling & zero-interference workflow geometry: niche-to-counter vertical hoist & flush receiving hatch alignment, 90-deg red-grid registration frame <-> two black crosses overlay geometry clear of diagonal tube & chairs, 2.0m Bay A->C ladder rail sweep clear of 0.55m west drawer opening (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for mechanical cause-and-effect geometry, cross-mechanism clearance envelopes, and independent qpos0 operability across all four archive mechanisms: (1) does intake_lift_guide_rail connect the lower Unloading Niche sill vertically to the upper receiving hatch ledge beside intake_counter clear of the delivery lane, staff stair, and counter_map_tube, with the mid-wall calibration stripe positioned halfway up and the blue locator visible through reading_bridge_glazing? (2) do the dimensions, north-edge hinge axis, and red grid spacing of upright map_registration_frame match the white diffuser light panel so folding 90 deg downward overlays red grid intersections onto the two black crosses while completely clearing diagonal reading_table_map_tube and all 4 chairs? (3) does continuous ladder_guide_rail allow rolling_stack_ladder to travel ~2.0m east from Bay A across Bay B to Bay C without snagging, while flat_file_cabinet sits far enough south/clear that flat_file_top_drawer can pull ~0.55m west simultaneously with ladder at Bay C without collision or closing the aisle to the stacks portal?",
+            "pass_criteria": "All four mechanisms are independently operable from rest and spatially coordinated: unobstructed vertical lift channel docking flush at the counter receiving ledge with mid-wall stripe & bridge visibility, span- and grid-matched 90-deg registration frame clearing the diagonal tube and 4 chairs, and non-overlapping Bay A-to-C rolling ladder lane and 0.55m west flat-file drawer pull-out preserving the stacks working aisle.",
+            "deduction_focus": "Audit ONLY mechanical coupling alignment, swept-volume obstacle clearances, registration grid-to-cross geometric correspondence, lift-to-hatch alignment, and ladder-to-drawer aisle non-interference. Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Deduct if counter_map_tube or reading_table_map_tube/chairs block mechanism sweeps, if registration frame dimensions/hinge cannot overlay the white light panel crosses, if lift guide blocks the stair/lane or misses the upper receiving ledge, or if rolling_stack_ladder at Bay C collides with flat_file_top_drawer's westward pull-out.",
+            "anchors": {
+              "4": "Precision archive mechanical coordination & zero-interference sweeps (1.00): All four mechanisms exhibit exact kinematic alignment -- flush vertical lift-to-hatch guide clear of stair/lane with mid-wall stripe, grid-matched 90-deg registration frame clearing tube and chairs, and ample >=1.0m lateral clearance between the Bay A->C ladder envelope and the 0.55m open flat-file drawer.",
+              "3": "Sound mechanical alignment with minor hardware simplification (0.75): All four swept envelopes are unobstructed and geometrically matched to their targets (receiving hatch, light-panel crosses, Bay C shelves, and west drawer aisle), with only minor runner/hinge hardware simplification.",
+              "2": "Questionable alignment or swept-envelope interference risk (0.50): Mechanisms are recognizable, but 1 assembly shows clear geometric mismatch or tight collision risk (e.g., table tube/chair encroaching on registration frame fold, lift hatch misaligned with counter, or ladder lane crowding the open drawer).",
+              "1": "Broken mechanical coupling (0.25): Multiple assemblies lack functional guides/hinges or visibly block each other's travel envelopes.",
+              "0": "Non-functional static props (0.00): Assemblies cannot operate coherently."
+            },
+            "candidate_cameras": [
+              "cam_01_vestibule_to_reading_sightline",
+              "cam_02_bridge_to_niche_lift_sightline",
+              "cam_03_reading_table_and_stacks_portal",
+              "cam_04_stacks_ladder_and_bays_abc",
+              "cam_05_hollow_flat_file_and_survey_map",
+              "cam_06_lower_court_under_bridge_clearance"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 8.0
+        }
+      ]
+    },
+    {
+      "id": "R5_diagnostic_camera_frustums_and_multilevel_sightlines",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_shot01_vestibule_to_reading_sightline_frustum_code",
+          "title": "Diagnostic camera cam_01_vestibule_to_reading_sightline frames reading_table, map_registration_frame, and reading_table_map_tube across the glazed bridge inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_01_vestibule_to_reading_sightline",
+            "must_frame_entities": [
+              "reading_table",
+              "map_registration_frame",
+              "reading_table_map_tube"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_01_vestibule_to_reading_sightline",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot02_bridge_to_niche_lift_sightline_frustum_code",
+          "title": "Diagnostic camera cam_02_bridge_to_niche_lift_sightline frames intake_lift_tray, intake_lift_guide_rail, intake_counter, and counter_map_tube looking through the glazed bridge inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_02_bridge_to_niche_lift_sightline",
+            "must_frame_entities": [
+              "intake_lift_tray",
+              "intake_lift_guide_rail",
+              "intake_counter",
+              "counter_map_tube"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_02_bridge_to_niche_lift_sightline",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot03_reading_table_and_stacks_portal_frustum_code",
+          "title": "Diagnostic camera cam_03_reading_table_and_stacks_portal frames reading_table, map_registration_frame, reading_table_map_tube, and all 4 reading chairs inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_03_reading_table_and_stacks_portal",
+            "must_frame_entities": [
+              "reading_table",
+              "map_registration_frame",
+              "reading_table_map_tube",
+              "reading_chair_nw",
+              "reading_chair_ne",
+              "reading_chair_sw",
+              "reading_chair_se"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_03_reading_table_and_stacks_portal",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot04_stacks_ladder_and_bays_abc_frustum_code",
+          "title": "Diagnostic camera cam_04_stacks_ladder_and_bays_abc frames shelving_bays_abc, ladder_guide_rail, and rolling_stack_ladder inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_04_stacks_ladder_and_bays_abc",
+            "must_frame_entities": [
+              "shelving_bays_abc",
+              "ladder_guide_rail",
+              "rolling_stack_ladder"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_04_stacks_ladder_and_bays_abc",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot05_hollow_flat_file_and_survey_map_frustum_code",
+          "title": "Diagnostic camera cam_05_hollow_flat_file_and_survey_map frames flat_file_cabinet, flat_file_top_drawer, and survey_map_sheet inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_05_hollow_flat_file_and_survey_map",
+            "must_frame_entities": [
+              "flat_file_cabinet",
+              "flat_file_top_drawer",
+              "survey_map_sheet"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_05_hollow_flat_file_and_survey_map",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot06_lower_court_under_bridge_clearance_frustum_code",
+          "title": "Diagnostic camera cam_06_lower_court_under_bridge_clearance frames intake_lift_tray and intake_lift_guide_rail beneath the reading bridge soffit from the sunken delivery lane inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_06_lower_court_under_bridge_clearance",
+            "must_frame_entities": [
+              "intake_lift_tray",
+              "intake_lift_guide_rail"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_06_lower_court_under_bridge_clearance",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_view_shot_01_vestibule_to_reading_sightline",
+          "title": "Camera composition for cam_01_vestibule_to_reading_sightline",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_01_vestibule_to_reading_sightline"
+            ],
+            "question": "(`~24 mm` wide lens, elevated public-approach vantage `~1.75 m` above `Z = 0.000 m` inside `Intake Vestibule` `~1.5–2.0 m` west of the bridge's west glazed panel, looking East-North-East across the glazed bridge): Frames `reading_table`, the upright red-grid `map_registration_frame` (and white light panel), and `reading_table_map_tube` along the prescribed oblique entrance sightline across `reading_bridge_glazing`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~24 mm` wide lens, elevated public-approach vantage `~1.75 m` above `Z = 0.000 m` inside `Intake Vestibule` `~1.5–2.0 m` west of the bridge's west glazed panel, looking East-North-East across the glazed bridge): Frames `reading_table`, the upright red-grid `map_registration_frame` (and white light panel), and `reading_table_map_tube` along the prescribed oblique entrance sightline across `reading_bridge_glazing`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_01_vestibule_to_reading_sightline. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~24 mm` wide lens, elevated public-approach vantage `~1.75 m` above `Z = 0.000 m` inside `Intake Vestibule` `~1.5–2.0 m` west of the bridge's west glazed panel, looking East-North-East across the glazed bridge): Frames `reading_table`, the upright red-grid `map_registration_frame` (and white light panel), and `reading_table_map_tube` along the prescribed oblique entrance sightline across `reading_bridge_glazing`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_02_bridge_to_niche_lift_sightline",
+          "title": "Camera composition for cam_02_bridge_to_niche_lift_sightline",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_02_bridge_to_niche_lift_sightline"
+            ],
+            "question": "(`~20–22 mm` wide lens, viewer height `~1.65 m` above `Z = 0.000 m` positioned on the **eastern half of `Reading Bridge`** looking downward and West-North-West **through** the north `reading_bridge_glazing` into the sunken `Unloading Niche` and up toward the vestibule hatch): Cleanly frames both sunken `intake_lift_tray` (with its blue cylindrical locator on the lower sill) and `intake_lift_guide_rail` (showing the mid-wall calibration stripe) together with upper `intake_counter` and `counter_map_tube` inside `2%` NDC margins. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~20–22 mm` wide lens, viewer height `~1.65 m` above `Z = 0.000 m` positioned on the **eastern half of `Reading Bridge`** looking downward and West-North-West **through** the north `reading_bridge_glazing` into the sunken `Unloading Niche` and up toward the vestibule hatch): Cleanly frames both sunken `intake_lift_tray` (with its blue cylindrical locator on the lower sill) and `intake_lift_guide_rail` (showing the mid-wall calibration stripe) together with upper `intake_counter` and `counter_map_tube` inside `2%` NDC margins. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_02_bridge_to_niche_lift_sightline. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~20–22 mm` wide lens, viewer height `~1.65 m` above `Z = 0.000 m` positioned on the **eastern half of `Reading Bridge`** looking downward and West-North-West **through** the north `reading_bridge_glazing` into the sunken `Unloading Niche` and up toward the vestibule hatch): Cleanly frames both sunken `intake_lift_tray` (with its blue cylindrical locator on the lower sill) and `intake_lift_guide_rail` (showing the mid-wall calibration stripe) together with upper `intake_counter` and `counter_map_tube` inside `2%` NDC margins. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_03_reading_table_and_stacks_portal",
+          "title": "Camera composition for cam_03_reading_table_and_stacks_portal",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_03_reading_table_and_stacks_portal"
+            ],
+            "question": "(`~26 mm` lens, eye height `~1.55 m` above `Z = 0.000 m` west-south-west of `reading_table` looking East-North-East across the table and straight through the wide open west partition portal into `Map Stacks`): Frames `reading_table`, upright `map_registration_frame` (exposing the white light panel and two black crosses), diagonal `reading_table_map_tube`, and all four decoupled chairs (`reading_chair_nw`, slightly pulled-out `reading_chair_ne`, `reading_chair_sw`, `reading_chair_se`). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~26 mm` lens, eye height `~1.55 m` above `Z = 0.000 m` west-south-west of `reading_table` looking East-North-East across the table and straight through the wide open west partition portal into `Map Stacks`): Frames `reading_table`, upright `map_registration_frame` (exposing the white light panel and two black crosses), diagonal `reading_table_map_tube`, and all four decoupled chairs (`reading_chair_nw`, slightly pulled-out `reading_chair_ne`, `reading_chair_sw`, `reading_chair_se`). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_03_reading_table_and_stacks_portal. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~26 mm` lens, eye height `~1.55 m` above `Z = 0.000 m` west-south-west of `reading_table` looking East-North-East across the table and straight through the wide open west partition portal into `Map Stacks`): Frames `reading_table`, upright `map_registration_frame` (exposing the white light panel and two black crosses), diagonal `reading_table_map_tube`, and all four decoupled chairs (`reading_chair_nw`, slightly pulled-out `reading_chair_ne`, `reading_chair_sw`, `reading_chair_se`). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_04_stacks_ladder_and_bays_abc",
+          "title": "Camera composition for cam_04_stacks_ladder_and_bays_abc",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_04_stacks_ladder_and_bays_abc"
+            ],
+            "question": "(`~26 mm` lens, standing height `~1.65 m` above `Z = 0.000 m` in the south-west working area of `Map Stacks` looking North-North-East): Cleanly frames all three labeled north-wall bays **A, B, C** (`shelving_bays_abc`), the continuous overhead `ladder_guide_rail`, and `rolling_stack_ladder` parked at Bay A with top hooks engaged and both bottom wheels seated on the floor. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~26 mm` lens, standing height `~1.65 m` above `Z = 0.000 m` in the south-west working area of `Map Stacks` looking North-North-East): Cleanly frames all three labeled north-wall bays **A, B, C** (`shelving_bays_abc`), the continuous overhead `ladder_guide_rail`, and `rolling_stack_ladder` parked at Bay A with top hooks engaged and both bottom wheels seated on the floor. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_04_stacks_ladder_and_bays_abc. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~26 mm` lens, standing height `~1.65 m` above `Z = 0.000 m` in the south-west working area of `Map Stacks` looking North-North-East): Cleanly frames all three labeled north-wall bays **A, B, C** (`shelving_bays_abc`), the continuous overhead `ladder_guide_rail`, and `rolling_stack_ladder` parked at Bay A with top hooks engaged and both bottom wheels seated on the floor. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_05_hollow_flat_file_and_survey_map",
+          "title": "Camera composition for cam_05_hollow_flat_file_and_survey_map",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_05_hollow_flat_file_and_survey_map"
+            ],
+            "question": "(`~32 mm` lens, elevated oblique inspection vantage `~1.75 m` above `Z = 0.000 m` in the west working aisle of `Map Stacks` looking downward and East-South-East through the clear tempered-glass top vitrine panel of `flat_file_cabinet`): Frames `flat_file_cabinet`, the five-wall hollow `flat_file_top_drawer`, and `survey_map_sheet` inside the drawer bed with its **blue river crossing the front-left (north-west) corner** clearly legible. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~32 mm` lens, elevated oblique inspection vantage `~1.75 m` above `Z = 0.000 m` in the west working aisle of `Map Stacks` looking downward and East-South-East through the clear tempered-glass top vitrine panel of `flat_file_cabinet`): Frames `flat_file_cabinet`, the five-wall hollow `flat_file_top_drawer`, and `survey_map_sheet` inside the drawer bed with its **blue river crossing the front-left (north-west) corner** clearly legible. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_05_hollow_flat_file_and_survey_map. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~32 mm` lens, elevated oblique inspection vantage `~1.75 m` above `Z = 0.000 m` in the west working aisle of `Map Stacks` looking downward and East-South-East through the clear tempered-glass top vitrine panel of `flat_file_cabinet`): Frames `flat_file_cabinet`, the five-wall hollow `flat_file_top_drawer`, and `survey_map_sheet` inside the drawer bed with its **blue river crossing the front-left (north-west) corner** clearly legible. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_06_lower_court_under_bridge_clearance",
+          "title": "Camera composition for cam_06_lower_court_under_bridge_clearance",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_06_lower_court_under_bridge_clearance"
+            ],
+            "question": "(`~22–24 mm` wide lens, sunken-court vantage `~1.35 m` above the `2.40 m`-sunken northwest/west delivery lane looking East-South-East beneath the `Reading Bridge` soffit toward the `Unloading Niche` and `Staff Stair` lower landing): Frames `intake_lift_tray` and `intake_lift_guide_rail` cleanly inside `2%` NDC margins while visibly showing the `>= 2.10 m` standing headroom beneath the overhead `Reading Bridge` soffit and the unobstructed lower delivery lane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~22–24 mm` wide lens, sunken-court vantage `~1.35 m` above the `2.40 m`-sunken northwest/west delivery lane looking East-South-East beneath the `Reading Bridge` soffit toward the `Unloading Niche` and `Staff Stair` lower landing): Frames `intake_lift_tray` and `intake_lift_guide_rail` cleanly inside `2%` NDC margins while visibly showing the `>= 2.10 m` standing headroom beneath the overhead `Reading Bridge` soffit and the unobstructed lower delivery lane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_06_lower_court_under_bridge_clearance. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~22–24 mm` wide lens, sunken-court vantage `~1.35 m` above the `2.40 m`-sunken northwest/west delivery lane looking East-South-East beneath the `Reading Bridge` soffit toward the `Unloading Niche` and `Staff Stair` lower landing): Frames `intake_lift_tray` and `intake_lift_guide_rail` cleanly inside `2%` NDC margins while visibly showing the `>= 2.10 m` standing headroom beneath the overhead `Reading Bridge` soffit and the unobstructed lower delivery lane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps_to_D4",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_sweep_flat_file_top_drawer_motor",
+          "title": "flat_file_top_drawer_motor: reach required travel (0.32 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "flat_file_top_drawer_motor"
+            ],
+            "min_travel_rad_or_m": 0.32,
+            "require_named_actuator": true,
+            "required_joint": "flat_file_top_drawer"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 3.15
+        },
+        {
+          "id": "CP_D4_sweep_rolling_ladder_rail_motor",
+          "title": "rolling_ladder_rail_motor: reach required travel (0.85 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "rolling_ladder_rail_motor"
+            ],
+            "min_travel_rad_or_m": 0.85,
+            "require_named_actuator": true,
+            "required_joint": "rolling_ladder_rail"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 3.15
+        },
+        {
+          "id": "CP_D4_sweep_intake_lift_tray_motor",
+          "title": "intake_lift_tray_motor: reach required travel (0.85 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "intake_lift_tray_motor"
+            ],
+            "min_travel_rad_or_m": 0.85,
+            "require_named_actuator": true,
+            "required_joint": "intake_lift_tray"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 3.15
+        },
+        {
+          "id": "CP_D4_sweep_registration_frame_hinge_motor",
+          "title": "registration_frame_hinge_motor: reach required travel (1.2 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "registration_frame_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 1.2,
+            "require_named_actuator": true,
+            "required_joint": "registration_frame_hinge"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 3.15
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "title": "At least 6 hinge or slide joints",
+          "critical": false,
+          "source": "code_mujoco",
+          "probe_type": "articulated_joint_inventory",
+          "params": {
+            "minimum": 6
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1.4000000000000001
+        }
+      ]
+    }
+  ],
+  "visual_target": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin. Inspect the bridge, court clearances, archive circulation and visible glazing from the named cameras.",
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1",
+  "inspection_frame": 1,
+  "inspection_cameras": [
+    "cam_01_vestibule_to_reading_sightline",
+    "cam_02_bridge_to_niche_lift_sightline",
+    "cam_03_reading_table_and_stacks_portal",
+    "cam_04_stacks_ladder_and_bays_abc",
+    "cam_05_hollow_flat_file_and_survey_map",
+    "cam_06_lower_court_under_bridge_clearance"
+  ],
+  "static_evidence_revision": "static-evidence-v3"
+}

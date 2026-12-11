@@ -612,9 +612,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_full_360_orbit_travel_and_framing_code",
-            "title": "Shot 1 camera executes genuine continuous 360-deg internal orbital travel (>= 14.0 m) while keeping both sparring fighters P01 and P02 (centers and highest airborne toes) inside the 16:9 frustum",
+            "title": "Shot 1 active camera and framing of p01_fighter_a, p02_fighter_b with 18 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_full_360_low_orbit",
@@ -623,8 +623,12 @@
                 "p02_fighter_b"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 14.0,
-              "stride": 3
+              "min_camera_travel_m": 18,
+              "stride": 3,
+              "expected_frames": [
+                1,
+                144
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -635,9 +639,9 @@
           },
           {
             "id": "CP_D5_shot2_elevated_crane_travel_and_framing_code",
-            "title": "Shot 2 elevated diagonal crane executes genuine 3D crane travel (>= 1.8 m) over Frames 145-264 while framing P02 and cartwheeling/kicking challenger P03",
+            "title": "Shot 2 active camera and framing of p02_fighter_b, p03_challenger with 2.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_elevated_tag_in_crane",
@@ -646,8 +650,12 @@
                 "p03_challenger"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 1.8,
-              "stride": 4
+              "min_camera_travel_m": 2.2,
+              "stride": 4,
+              "expected_frames": [
+                145,
+                264
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -658,9 +666,9 @@
           },
           {
             "id": "CP_D5_shot3_low_lateral_track_travel_and_framing_code",
-            "title": "Shot 3 fast low-angle lateral tracking camera executes genuine lateral travel (>= 2.0 m) over Frames 265-372 while framing P02, P03, and retreating tambourine musician P05",
+            "title": "Shot 3 active camera and framing of p02_fighter_b, p03_challenger, p05_tambourine_player with 2.4 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_low_lateral_sweep_rescue_track",
@@ -670,8 +678,12 @@
                 "p05_tambourine_player"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 2.0,
-              "stride": 4
+              "min_camera_travel_m": 2.4,
+              "stride": 4,
+              "expected_frames": [
+                265,
+                372
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -682,9 +694,9 @@
           },
           {
             "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
-            "title": "Shot 4 ring-to-panoramic crane executes >= 3.0 m 3D pull-back and rise over Frames 373-480 while continuously framing P02, P03, and berimbau leader P04",
+            "title": "Shot 4 active camera and framing of p02_fighter_b, p03_challenger, p04_berimbau_player with 3.8 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_musician_pov_to_wide_finale_crane",
@@ -694,8 +706,12 @@
                 "p04_berimbau_player"
               ],
               "ndc_margin": 0.02,
-              "min_camera_travel_m": 3.0,
-              "stride": 4
+              "min_camera_travel_m": 3.8,
+              "stride": 4,
+              "expected_frames": [
+                373,
+                480
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -726,9 +742,123 @@
                 "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
                 "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
                 "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
-              }
+              },
+              "frames": [
+                1,
+                144,
+                145,
+                264,
+                265,
+                372,
+                373,
+                480
+              ]
             },
-            "max_points": 2.8
+            "max_points": 1.4
+          },
+          {
+            "id": "CP_D5_shot_1_full_360_low_orbit_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                144
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 1): Start on Frame 1 in the Roda-South front quadrant looking Roda-North (matching the front-side relative bearing of P01 and P02 in inputs/reference.mp4, without the foreground passerby occlusion). Execute one smooth, unbroken 360° clockwise revolution as seen from above (Roda-South -> Roda-West at ~1.5 s -> Roda-North at ~3.0 s -> Roda-East at ~4.5 s -> returning to Roda-South at 6.0 s, Frame 144) at a low camera height (~0.75 m, rising gently to ~1.05 m mid-orbit and returning to ~0.80 m) along a ~3.0 – 3.3 m radius internal orbit inside the ~3.8 – 4.0 m Roda perimeter (3D camera travel >= 18.0 m) using an ultra-wide lens (~16 – 18 mm full-frame equivalent). Because the camera orbits *inside* the outer spectator ring with an ultra-wide vertical field of view (~2.4 – 2.8 m vertical span even for the nearer fighter), no outer participant's back ever blocks P01 and P02, both fighters' complete silhouettes (from planted palms/feet at Z = 0.0 m to highest inverted airborne toes) stay continuously inside the 16:9 frame with generous margin, and the opposite side of the Roda (P03–P07), instruments, P08, and 360° courtyard landmarks sweep across the background in full 3D parallax.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+                "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+                "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+                "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+                "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+              },
+              "shot_id": "shot_1_full_360_low_orbit"
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_2_elevated_tag_in_crane_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                145,
+                264
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 2): Hard cut at Frame 145 (6.0 s) to an elevated diagonal crane camera on the Roda-South / South-East hemisphere (height ~2.8 m sweeping diagonally westward and slightly downward to ~2.1 m, 3D camera travel >= 2.2 m, looking toward Roda-North-West / North so Roda-West is screen-left and Roda-East is screen-right).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+                "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+                "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+                "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+                "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+              },
+              "shot_id": "shot_2_elevated_tag_in_crane"
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_3_low_lateral_sweep_rescue_track_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                265,
+                372
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 3): Hard cut at Frame 265 (11.0 s) to a fast low-angle (~0.75 m height) lateral-arc tracking camera on the Roda-South / South-East hemisphere (3D camera travel >= 2.4 m tracking eastward while looking toward Roda-North / North-East, preserving the 180° axis), keeping an unobstructed close-to-medium sightline on the sweep contact, floor roll, musician evasion, and two-person pull-up rescue.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+                "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+                "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+                "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+                "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+              },
+              "shot_id": "shot_3_low_lateral_sweep_rescue_track"
+            },
+            "max_points": 0.35
+          },
+          {
+            "id": "CP_D5_shot_4_musician_pov_to_wide_finale_crane_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                373,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 4): Hard cut at Frame 373 (15.5 s) on the Roda-South hemisphere looking Roda-North (~20 – 22 mm wide-angle full-frame equivalent lens): start at an immersive ring-level viewpoint just inside the Roda-South arc (~2.0 m south of center, height ~1.35 m) closely framing P02 and P03 returning to center ring in front of P04's rapid closing berimbau_bow strikes and P05's pandeiro_tambourine, then pull smoothly backward and crane upward (>= 3.8 m 3D pull-back and rise out to ~6.5 – 7.5 m south of center at ~3.2 – 3.6 m height on Roda-South) over 16.2 – 20.0 s (Frames 389 – 480) into an elevated full-courtyard panoramic finale framing all 8 characters (P01–P08), both instruments, musician_bench, the rear walkway, stone retaining wall, and braced fence cleanly inside the 16:9 frame.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+                "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+                "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+                "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+                "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+              },
+              "shot_id": "shot_4_musician_pov_to_wide_finale_crane"
+            },
+            "max_points": 0.35
           }
         ]
       },
@@ -789,6 +919,22 @@
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
+              ],
+              "frames": [
+                1,
+                25,
+                49,
+                72,
+                96,
+                120,
+                144,
+                145,
+                165,
+                185,
+                204,
+                224,
+                244,
+                264
               ]
             },
             "max_points": 4.0
@@ -818,6 +964,15 @@
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
+              ],
+              "frames": [
+                265,
+                283,
+                301,
+                318,
+                336,
+                354,
+                372
               ]
             },
             "max_points": 4.0
@@ -847,6 +1002,22 @@
               },
               "reference_images": [
                 "inputs/granularity_reference.png"
+              ],
+              "frames": [
+                1,
+                25,
+                49,
+                72,
+                96,
+                120,
+                144,
+                373,
+                391,
+                409,
+                426,
+                444,
+                462,
+                480
               ]
             },
             "max_points": 2.0
@@ -855,7 +1026,7 @@
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use clay figures with segmented limbs for the roda and solid instrument silhouettes.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -915,16 +1086,16 @@
       "criteria": "4分要求钩踝引发同向侧后缓冲滑滚、乐手举鼓急退与路人绕宽零碰撞、左右双人真实紧握拉扶起身及圆心右手相握致敬与 P08 在全景画框内继续东行五环完整闭环。"
     },
     "CP_D5_shot1_full_360_orbit_travel_and_framing_code": {
-      "title": "分镜 1 连续 360° 内环环绕运镜探针：相机累计三维环绕位移 >= 14.0 m，且全程将中心攻防双人 P01 与 P02（重心与最高腾空脚尖）完整框入安全视锥"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 18 米"
     },
     "CP_D5_shot2_elevated_crane_travel_and_framing_code": {
-      "title": "分镜 2 中高机位斜向摇臂探针：Frames 145–264 相机三维摇移 >= 1.8 m，且全程将迎战 P02 与侧手翻/新月踢切入的 P03 稳固框入安全视锥"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 2.2 米"
     },
     "CP_D5_shot3_low_lateral_track_travel_and_framing_code": {
-      "title": "分镜 3 低机位快速横向跟拍探针：Frames 265–372 相机三维横移 >= 2.0 m，且全程将 P02、P03 与急退举鼓乐手 P05 框入安全视锥"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 2.4 米"
     },
     "CP_D5_shot4_finale_crane_travel_and_framing_code": {
-      "title": "分镜 4 阵内近景拉升大远景摇臂探针：Frames 373–480 相机三维拉升位移 >= 3.0 m，且持续将 P02、P03 与北侧弓琴主乐手 P04 框入视锥"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 3.8 米"
     },
     "CP_D5_four_shot_cinematography_orbit_and_180_axis_vlm": {
       "title": "四分镜多景别运镜调度（超广角 360° 低仰角内圈环绕 → @145 斜向摇臂 → @265 低机位快跟 → @373 >=3.8m 拉升八人完整同框大远景）及分镜 2–4 南侧 180° 轴线一致性（0–4 五档锚定）",
@@ -938,13 +1109,25 @@
       "criteria": "4分要求手脚撑地旋转与倒立充满惯性与关节协调、P02 摔倒呈圆弧缓冲滑滚而非直板拍地、拉扶具备屈膝重心上移，且外圈拍手奏乐、P06 顺时针轮转步伐与 P08 扛箱迈步鲜活自然零滑步。"
     },
     "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part1": {
-      "title": "Hand-supported kicks and inverted cartwheels"
+      "title": "手撑踢腿与倒立侧手翻"
     },
     "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part2": {
-      "title": "Floor roll and assisted recovery"
+      "title": "地面翻滚与协助起身"
     },
     "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part3": {
-      "title": "Ginga, instrument playing and ensemble timing"
+      "title": "摇摆步、乐器演奏与群体节奏"
+    },
+    "CP_D5_shot_1_full_360_low_orbit_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_elevated_tag_in_crane_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_low_lateral_sweep_rescue_track_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_musician_pov_to_wide_finale_crane_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -966,7 +1149,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 85.83,
+      "total_score": 85.75,
       "dimensions": [
         {
           "id": "D1",
@@ -999,8 +1182,8 @@
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.95,
-          "score": 13.3,
+          "normalized": 0.9437,
+          "score": 13.21,
           "max_score": 14.0
         },
         {
@@ -1034,10 +1217,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..460] The neutral-clay blockout style, character proportions, and 360-degree courtyard architecture are cleanly realized with only minor prop simplifications. | Observed Defects: Frame 1..460: Small geometric simplifications on secondary props and wire/striker details on the berimbau.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..460] The scene adheres well to the monochrome clay block-figure style with articulated two-part torsos, visor bands, and courtyard environment, showing only minor simplifications on fine prop elements. | Observed Defects: Frame 1..460: Berimbau wire and striker stick geometry are simplified/absent on the instrument silhouette.; Frame 67..132: Background foliage forms and peripheral architectural elements exhibit slight planar geometry simplifications.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..460: Small geometric simplifications on secondary props and wire/striker details on the berimbau."
+            "Frame 1..460: Berimbau wire and striker stick geometry are simplified/absent on the instrument silhouette.",
+            "Frame 67..132: Background foliage forms and peripheral architectural elements exhibit slight planar geometry simplifications."
           ],
           "max_points": 6.0,
           "earned_points": 4.5
@@ -1064,11 +1248,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..120] The core Capoeira exchange beats and the staging of the surrounding Roda participants are clearly preserved with only minor timing and pose variations. | Observed Defects: Frame 35..52: The hand-planted spinning kick counter exhibits slight timing and pose drift compared to the source reference.; Frame 69..86: Limb positioning during the inverted exchange shows minor simplification relative to reference choreography.",
+          "evidence": "[Level 3/4 (0.75) | Frames 1..120] The core Capoeira exchange, cartwheel, crouches, and additional Roda staging elements are represented with only slight timing deviations. | Observed Defects: Frames 18..52: Timing and limb trajectories for P01's hand-planted sweep and P02's counter kick show minor pose simplifications relative to the baseline reference.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 35..52: The hand-planted spinning kick counter exhibits slight timing and pose drift compared to the source reference.",
-            "Frame 69..86: Limb positioning during the inverted exchange shows minor simplification relative to reference choreography."
+            "Frames 18..52: Timing and limb trajectories for P01's hand-planted sweep and P02's counter kick show minor pose simplifications relative to the baseline reference."
           ],
           "max_points": 7.0,
           "earned_points": 5.25
@@ -1214,7 +1397,7 @@
           "passed": true,
           "evidence": "3D trajectory travel over [1,480]: p01_fighter_a:path=9.27m/net=2.77m(req>=4.2m), p02_fighter_b:path=14.30m/net=0.29m(req>=5.5m), p03_challenger:path=14.02m/net=4.31m(req>=5.8m), p04_berimbau_player:path=2.21m/net=0.01m(req>=0.4m), p05_tambourine_player:path=4.17m/net=0.01m(req>=1.4m), p06_ring_clapper_west:path=14.36m/net=5.50m(req>=5.0m), p07_ring_clapper_se:path=6.01m/net=1.40m(req>=1.5m), p08_walkway_passerby:path=12.68m/net=11.71m(req>=9.5m), shoulder_crate:path=12.83m/net=11.71m(req>=9.5m) -> norm=0.90",
           "max_points": 8.0,
-          "earned_points": 7.184
+          "earned_points": 7.1828
         },
         {
           "id": "CP_D4_phase2_cartwheel_tag_in_and_ring_rotation_vlm",
@@ -1225,11 +1408,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 145..264] The tag-in sequence, cartwheel entry between fighters, retreat of P01, and subsequent kick-duck dynamic causality are largely preserved with minor timing and ground-contact imperfections. | Observed Defects: Frame 162..196: P03's cartwheel lacks solid ground contact with both hands planted cleanly during the inversion, showing slightly floaty weight transfer.; Frame 213..247: Peripheral ring rebalancing by P06 behind the bench has minor spatial looseness during the transition.",
+          "evidence": "[Level 3/4 (0.75) | Frame 145..264] P03 executes an entry between the fighters prompting P01's exit and a subsequent kick-dodge sequence, but hand placement and peripheral ring movement show minor physical imperfections. | Observed Defects: Frame 162..179: Cartwheel lacks grounded two-handed support and inverted verticality; peripheral rebalancing along the bench is simplified.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 162..196: P03's cartwheel lacks solid ground contact with both hands planted cleanly during the inversion, showing slightly floaty weight transfer.",
-            "Frame 213..247: Peripheral ring rebalancing by P06 behind the bench has minor spatial looseness during the transition."
+            "Frame 162..179: Cartwheel lacks grounded two-handed support and inverted verticality; peripheral rebalancing along the bench is simplified."
           ],
           "max_points": 8.0,
           "earned_points": 6.0
@@ -1243,11 +1425,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 253..480] The five-link physical causality sequence is executed with correct multi-agent event ordering, including the sweep, evasion, two-agent assisted pull-up, and closing salute, showing only minor contact penetration and slight grip slippage. | Observed Defects: Frame 289..313: P03's sweep makes contact at an offset angle rather than cleanly hooking behind the planted ankle, leading to minor slippage before the fall impulse registers.; Frame 337..361: The dual pull-up rescue exhibits slight hand-to-wrist penetration and sliding contacts rather than firm, locked grasping.",
+          "evidence": "[Level 3/4 (0.75) | Frame 253..480] The five-link causal sequence is preserved across all main phases, though slight spatial gaps occur during the sweep contact and dual rescue pull. | Observed Defects: Frame 289..313: P02's tumble initiates slightly before physical ankle contact occurs, showing an imprecise impulse transfer.; Frame 337..361: The dual pull-up rescue exhibits slight hand detachment with visible air gap rather than a firmly closed grasp.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 289..313: P03's sweep makes contact at an offset angle rather than cleanly hooking behind the planted ankle, leading to minor slippage before the fall impulse registers.",
-            "Frame 337..361: The dual pull-up rescue exhibits slight hand-to-wrist penetration and sliding contacts rather than firm, locked grasping."
+            "Frame 289..313: P02's tumble initiates slightly before physical ankle contact occurs, showing an imprecise impulse transfer.",
+            "Frame 337..361: The dual pull-up rescue exhibits slight hand detachment with visible air gap rather than a firmly closed grasp."
           ],
           "max_points": 8.0,
           "earned_points": 6.0
@@ -1256,12 +1438,12 @@
           "id": "CP_D5_shot1_full_360_orbit_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
-          "item": "[D5] Shot 1 camera executes genuine continuous 360-deg internal orbital travel (>= 14.0 m) while keeping both sparring fighters P01 and P02 (centers and highest airborne toes) inside the 16:9 frustum",
+          "item": "[D5] Shot 1 active camera and framing of p01_fighter_a, p02_fighter_b with 18 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_full_360_low_orbit [1,144] cam=CAM 01 • Clockwise ground-level orbit: framing_rate=100.00%, cam_travel=20.25m (req>=14.00m) -> norm=1.00",
+          "evidence": "shot_1_full_360_low_orbit [1,144] CAM 01 • Clockwise ground-level orbit: framing=1.000, path=20.54m, credited travel=20.54/18m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1269,12 +1451,12 @@
           "id": "CP_D5_shot2_elevated_crane_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
-          "item": "[D5] Shot 2 elevated diagonal crane executes genuine 3D crane travel (>= 1.8 m) over Frames 145-264 while framing P02 and cartwheeling/kicking challenger P03",
+          "item": "[D5] Shot 2 active camera and framing of p02_fighter_b, p03_challenger with 2.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_elevated_tag_in_crane [145,264] cam=CAM 02 • Diagonal tag-in crane: framing_rate=100.00%, cam_travel=2.70m (req>=1.80m) -> norm=1.00",
+          "evidence": "shot_2_elevated_tag_in_crane [145,264] CAM 02 • Diagonal tag-in crane: framing=1.000, path=2.75m, credited travel=2.75/2.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1282,12 +1464,12 @@
           "id": "CP_D5_shot3_low_lateral_track_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
-          "item": "[D5] Shot 3 fast low-angle lateral tracking camera executes genuine lateral travel (>= 2.0 m) over Frames 265-372 while framing P02, P03, and retreating tambourine musician P05",
+          "item": "[D5] Shot 3 active camera and framing of p02_fighter_b, p03_challenger, p05_tambourine_player with 2.4 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_low_lateral_sweep_rescue_track [265,372] cam=CAM 03 • Rasteira lateral track: framing_rate=100.00%, cam_travel=2.39m (req>=2.00m) -> norm=1.00",
+          "evidence": "shot_3_low_lateral_sweep_rescue_track [265,372] CAM 03 • Rasteira lateral track: framing=1.000, path=2.46m, credited travel=2.46/2.4m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1295,12 +1477,12 @@
           "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
           "dimension": "D5",
           "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
-          "item": "[D5] Shot 4 ring-to-panoramic crane executes >= 3.0 m 3D pull-back and rise over Frames 373-480 while continuously framing P02, P03, and berimbau leader P04",
+          "item": "[D5] Shot 4 active camera and framing of p02_fighter_b, p03_challenger, p04_berimbau_player with 3.8 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_musician_pov_to_wide_finale_crane [373,480] cam=CAM 04 • Ring to courtyard crane: framing_rate=100.00%, cam_travel=5.42m (req>=3.00m) -> norm=1.00",
+          "evidence": "shot_4_musician_pov_to_wide_finale_crane [373,480] CAM 04 • Ring to courtyard crane: framing=1.000, path=5.42m, credited travel=5.42/3.8m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.8,
           "earned_points": 2.8
         },
@@ -1313,14 +1495,79 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The sequence effectively delivers the four distinct camera shots with consistent spatial axis continuity and smooth motion trajectories, showing only minor edge framing clipping on peripheral subjects. | Observed Defects: Frame 40..60: Feet and head of the central combatant briefly cut off by the low camera framing during the orbit.; Frame 436..480: Shot 4 finale framing marginally clips perimeter figures near frame edges during the wide pull-back.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] All four requested shots execute cleanly near frames 145, 265, and 373 with proper 180-degree axis preservation and full panoramic pull-back in Shot 4, showing only minor edge-framing tightness during the initial orbit. | Observed Defects: Frame 40..60: Shot 1 camera trajectory passes very close to the action, with occasional tight edge framing on high inverted limb extensions.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 40..60: Feet and head of the central combatant briefly cut off by the low camera framing during the orbit.",
-            "Frame 436..480: Shot 4 finale framing marginally clips perimeter figures near frame edges during the wide pull-back."
+            "Frame 40..60: Shot 1 camera trajectory passes very close to the action, with occasional tight edge framing on high inverted limb extensions."
           ],
-          "max_points": 2.8,
-          "earned_points": 2.1
+          "max_points": 1.4,
+          "earned_points": 1.05
+        },
+        {
+          "id": "CP_D5_shot_1_full_360_low_orbit_view",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..144] Shot 1 executes a continuous 360-degree low orbit capturing central fighters with clear line of sight, showing minor edge proximity during fast passes. | Observed Defects: Frames 21-42: Nearer fighter torso and limbs pass close to the frame boundary during low orbit passes.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 21-42: Nearer fighter torso and limbs pass close to the frame boundary during low orbit passes."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.2625
+        },
+        {
+          "id": "CP_D5_shot_2_elevated_tag_in_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 145..264] Shot cut occurs cleanly at frame 145 and maintains the elevated perspective from South/South-East looking North/North-West. However, translational crane movement is subtle rather than dynamic. | Observed Defects: Frame 145..264: Camera movement is minimal and exhibits limited crane translation across the interval, mostly holding a semi-static elevated perspective.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 145..264: Camera movement is minimal and exhibits limited crane translation across the interval, mostly holding a semi-static elevated perspective."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.2625
+        },
+        {
+          "id": "CP_D5_shot_3_low_lateral_sweep_rescue_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 265..372] Shot 3 maintains proper 180-degree axis and framing of the key interaction, but features minimal camera translation compared to the specified lateral tracking requirements. | Observed Defects: Frame 265..372: Minimal lateral tracking translation across the interval, resulting in predominantly static framing rather than the required dynamic lateral-arc sweep tracking camera.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 265..372: Minimal lateral tracking translation across the interval, resulting in predominantly static framing rather than the required dynamic lateral-arc sweep tracking camera."
+          ],
+          "max_points": 0.35,
+          "earned_points": 0.175
+        },
+        {
+          "id": "CP_D5_shot_4_musician_pov_to_wide_finale_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_360_orbit_and_four_shot_camera_grammar",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 373..480] Shot 4 successfully cuts into an immersive ring-level viewpoint and cranes smoothly backward and upward into an elevated wide finale framing the entire courtyard, maintaining clear axis and smooth trajectory. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 0.35,
+          "earned_points": 0.2625
         },
         {
           "id": "CP_D6_planted_foot_skating_roda_code",
@@ -1332,33 +1579,83 @@
           "score": 1.0,
           "passed": true,
           "evidence": "p75 planted-foot horizontal slip speed over [408,480] = 0.000 m/s (144 stance samples) -> norm=1.00",
-          "max_points": 6.0,
-          "earned_points": 6.0
+          "max_points": 2.0,
+          "earned_points": 2.0
         },
         {
-          "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm",
+          "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_acrobatic_and_living_crowd_biomechanics",
-          "item": "[D6] Full-body biomechanical naturalness across coupled spinning kicks, inverted cartwheels, cushioned hip-to-shoulder floor roll, dual pull-up weight transfer, instrument playing, and rear-walkway crate gait (0-4 anchored)",
+          "item": "[D6] Hand-supported kicks and inverted cartwheels",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 49..120] The inverted acrobatic movement is recognizable and follows the intended trajectory, though it exhibits minor stiffness during the hand-plant support phase. | Observed Defects: Frame 72..96: The hand-supported inverted cartwheel (aú) displays slightly linear weight shifting and rigid arm placement onto the floor rather than a smooth biomechanical load transfer.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 72..96: The hand-supported inverted cartwheel (aú) displays slightly linear weight shifting and rigid arm placement onto the floor rather than a smooth biomechanical load transfer."
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_and_living_crowd_biomechanics",
+          "item": "[D6] Floor roll and assisted recovery",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 283..354] The floor roll decelerates and transitions into an assisted recovery where knee flexion occurs, though motion curves show minor robotic stiffness. | Observed Defects: Frames 283..318: The floor roll exhibits somewhat stiff torso rotation and slightly abrupt momentum dissipation upon settling on the ground.; Frames 318..354: Knee loading and physical strain during the assisted pull-up lack full organic weight resistance, showing slight linear joint interpolation.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 283..318: The floor roll exhibits somewhat stiff torso rotation and slightly abrupt momentum dissipation upon settling on the ground.",
+            "Frames 318..354: Knee loading and physical strain during the assisted pull-up lack full organic weight resistance, showing slight linear joint interpolation."
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_acrobatic_and_living_crowd_biomechanics",
+          "item": "[D6] Ginga, instrument playing and ensemble timing",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..480] Animation exhibits mechanical transitions, noticeable foot sliding during steps and pivots, and stiff torso keyframing across acrobatic and crowd actions. | Observed Defects: Frame 45..110: Foot sliding and unnatural pivot mechanics during the acrobatic cartwheels and kicks.; Frame 219..320: Mechanical linear interpolation and rigid torso movement during the fall and recovery sequence.; Frame 349..436: Background characters show stiff rhythmic clapping and sliding during footsteps.",
+          "evidence": "[Level 2/4 (0.50) | Frame 1..480] Coordinated ginga and ensemble actions are recognizable, but foot sliding and stiff, linear joint interpolation across the performers weaken overall biomechanical naturalness. | Observed Defects: Frame 1..144: Noticeable foot skating and sliding during the ginga steps of central capoeiristas.; Frame 373..480: Roda participants exhibit robotic, linear arm interpolation while clapping and playing instruments, lacking organic weight transfer and follow-through.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 45..110: Foot sliding and unnatural pivot mechanics during the acrobatic cartwheels and kicks.",
-            "Frame 219..320: Mechanical linear interpolation and rigid torso movement during the fall and recovery sequence.",
-            "Frame 349..436: Background characters show stiff rhythmic clapping and sliding during footsteps."
+            "Frame 1..144: Noticeable foot skating and sliding during the ginga steps of central capoeiristas.",
+            "Frame 373..480: Roda participants exhibit robotic, linear arm interpolation while clapping and playing instruments, lacking organic weight transfer and follow-through."
           ],
-          "max_points": 6.0,
-          "earned_points": 3.0
+          "max_points": 2.0,
+          "earned_points": 1.0
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 85.83 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 85.75 / 100.",
+      "provenance": {
+        "task_id": "4d_064_edit",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "a9d3547d35d6b4ce9001708423420f9fb19017db56235fadb74ea4529d6fa92d",
+          "scene.blend": "fdaeb8f4d897b85ad4399ee26742fcb2c41b8c4a0cf1ae1163c341fe90ca33a2",
+          "scene_manifest.json": "381cb9be90b94f0851908d460b21c128bb988d99468a0e187c84b9f35b1277cf"
+        },
+        "spec_sha256": "5e195a68dd0a92ba0c8d209393a09a590790394f3206bcb915d17242491d52a8",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

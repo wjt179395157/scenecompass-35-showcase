@@ -155,7 +155,17 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "candidate_cameras": [
+              "0001_view_0001",
+              "0003_view_0003",
+              "0006_view_0006",
+              "0008_view_0008",
+              "0011_view_0011",
+              "0016_view_0016"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
           },
           "max_points": 2.0
         },
@@ -183,7 +193,17 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "candidate_cameras": [
+              "0001_view_0001",
+              "0003_view_0003",
+              "0006_view_0006",
+              "0008_view_0008",
+              "0011_view_0011",
+              "0016_view_0016"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
           },
           "max_points": 2.0
         }
@@ -207,7 +227,9 @@
               0.24,
               0.68,
               0.52
-            ]
+            ],
+            "candidate_camera": "0001_view_0001",
+            "calibration_file": "cameras/0001_view_0001.json"
           },
           "norm": {
             "kind": "higher_better",
@@ -230,7 +252,9 @@
               0.24,
               0.76,
               0.54
-            ]
+            ],
+            "candidate_camera": "0006_view_0006",
+            "calibration_file": "cameras/0006_view_0006.json"
           },
           "norm": {
             "kind": "higher_better",
@@ -263,7 +287,17 @@
               "2": "Simplified flat shading or partial reference mismatches (0.50): Basic color blocks match the table, lawn, brick house, and props, but surfaces look overly uniform/plastic, hexagonal paver pattern or radial plank seams are weak, French-door glass is opaque, or 1-2 secondary prop appearances mismatch.",
               "1": "Major reference or material breakdown (0.25): Untextured clay geometry, severe baked-projection smearing, contradicted door/prop identities, or hallucinated furniture.",
               "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed garden courtyard."
-            }
+            },
+            "candidate_cameras": [
+              "0001_view_0001",
+              "0003_view_0003",
+              "0005_view_0005",
+              "0006_view_0006",
+              "0008_view_0008",
+              "0016_view_0016"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
           },
           "max_points": 5.333333333333333
         }
@@ -475,7 +509,15 @@
               "2": "Noticeable floating or clipping defects (0.50): Visible air gaps beneath table feet, vase, ball, or multiple props, or noticeable clipping between the under-table ball and X-stretcher rail.",
               "1": "Severe physical grounding failure (0.25): Multiple hovering props, table legs or soccer ball deeply buried in the ground slab, or detached mid-air doors/bouquet.",
               "0": "Broken spatial grounding (0.00): Scene lacks coherent support and contact relationships."
-            }
+            },
+            "candidate_cameras": [
+              "0001_view_0001",
+              "0006_view_0006",
+              "0008_view_0008",
+              "0013_view_0013"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
           },
           "max_points": 4.4
         }
@@ -642,14 +684,16 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0001_view_0001",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 1.4285714285714286
+          "max_points": 1.2619047619047619
         },
         {
           "id": "CP_D5_view0004_east_steps_and_terrace_bench_frustum_code",
@@ -667,14 +711,16 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0004_view_0004",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 1.4285714285714286
+          "max_points": 1.2619047619047619
         },
         {
           "id": "CP_D5_view0006_south_french_doors_and_slide_frustum_code",
@@ -692,14 +738,16 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0006_view_0006",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 1.4285714285714286
+          "max_points": 1.2619047619047619
         },
         {
           "id": "CP_D5_view0008_southwest_chairs_chest_and_hutch_frustum_code",
@@ -717,14 +765,16 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0008_view_0008",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 1.4285714285714286
+          "max_points": 1.2619047619047619
         },
         {
           "id": "CP_D5_view0010_northwest_gate_and_shed_door_frustum_code",
@@ -742,14 +792,16 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0010_view_0010",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 1.4285714285714286
+          "max_points": 1.2619047619047619
         },
         {
           "id": "CP_D5_view0018_elevated_turntable_and_watering_can_frustum_code",
@@ -767,42 +819,211 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "0018_view_0018",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
           },
-          "max_points": 1.4285714285714286
+          "max_points": 1.2619047619047619
         },
         {
-          "id": "CP_D5_multiview_projection_and_table_occlusion_vlm",
-          "title": "Calibrated 360-degree orbit & elevated oblique perspective registration, opposing North-East/South-West vase side-cutout azimuths, table-leg/X-stretcher depth occlusion over under_table_soccer_ball in the North X-quadrant, and foreground-centerpiece vs background-architecture parallax across Views 0001, 0003, 0006, 0008, 0013, and 0016 (0-4 anchored)",
-          "source": "vlm_api",
+          "id": "CP_D5_calibrated_camera_inventory",
+          "source": "code_blender",
+          "probe_type": "named_camera_inventory",
+          "title": "18 calibrated cameras present and renderable",
           "critical": false,
           "params": {
-            "scoring_mode": "anchored_0_4",
-            "reference_images": [
-              "images/0001_view_0001.jpg",
-              "images/0003_view_0003.jpg",
-              "images/0006_view_0006.jpg",
-              "images/0008_view_0008.jpg",
-              "images/0013_view_0013.jpg",
-              "images/0016_view_0016.jpg"
-            ],
-            "question": "Compare the candidate calibrated-camera renders (cam_0001_view_0001, cam_0003_view_0003, cam_0006_view_0006, cam_0008_view_0008, cam_0013_view_0013, cam_0016_view_0016) against their matching reference photographs on 0-4 strictly for 3D camera projection registration and depth occlusion ordering: (1) across the 360-degree table-height orbit (Views 0001, 0003, 0006, 0008), do the radial tabletop ellipse, the orientation of the hollow vase's two opposing circular side cutouts (smaller South-West cutout in Views 0001/0003/0016 vs larger North-East cutout in Views 0006/0008/0013 with pass-through sightline in View 0008), the partial leg/X-stretcher occlusions of under_table_soccer_ball in the Courtyard-North X-base quadrant, and the aligned background landmarks (shed black door & dark glazed pot in View 0001, tree & watering can peek in View 0003, outward-open French doors & slide/umbrella in View 0006, folded chairs/chest/hutch & pond spheres in View 0008) match the photographed perspective? (2) in elevated downward-pitched Views 0013 and 0016, do the steeper tabletop ellipse, flush slate turntable disc, and tabletop-rim occlusion (including tabletop occlusion of the soccer ball in View 0016) align cleanly?",
-            "pass_criteria": "Accurate 3D perspective registration, horizontal FOV framing, opposing North-East/South-West vase side-cutout orientation, table-leg/rim occlusion ordering over the North-quadrant soccer ball, and foreground-to-background parallax alignment across orbit Views 0001, 0003, 0006, 0008 and elevated Views 0013, 0016.",
-            "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for external diagnostic quad_* tiles. Audit ONLY calibrated camera perspective alignment, horizontal FOV registration, and 3D depth occlusion ordering against the reference photographs. Deduct for OpenCV-to-Blender axis flips, wrong camera pitch/yaw, rotated vase side cutouts facing wrong compass azimuths, soccer ball placed in the wrong X-base quadrant, or shifted foreground-to-background parallax.",
-            "anchors": {
-              "4": "Exact calibrated projection & multi-layer occlusion registration (1.00): Orbit Views 0001, 0003, 0006, 0008 and elevated Views 0013, 0016 match reference camera perspectives, tabletop ellipses, opposing vase side-cutout azimuths, North-quadrant ball/leg occlusions, and background landmark parallax seamlessly.",
-              "3": "Accurate calibrated framing with minor perspective offset (0.75): All calibrated views match reference viewing directions, elevated pitch in Views 0013/0016, and foreground table-to-ball/background occlusions, with only slight centimeter-to-decimeter projection shift.",
-              "2": "Noticeable camera misregistration or quadrant/azimuth mismatch (0.50): Viewing directions are broadly recognizable, but focal length, tabletop pitch, ball quadrant occlusion, or background landmark alignment is visibly shifted across multiple views.",
-              "1": "Severe camera pose or axis conversion error (0.25): Calibrated cameras point at wrong courtyard walls, suffer broken OpenCV-to-Blender axis conversion, or miss the central table.",
-              "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed courtyard."
-            }
+            "cameras": [
+              "0001_view_0001",
+              "0002_view_0002",
+              "0003_view_0003",
+              "0004_view_0004",
+              "0005_view_0005",
+              "0006_view_0006",
+              "0007_view_0007",
+              "0008_view_0008",
+              "0009_view_0009",
+              "0010_view_0010",
+              "0011_view_0011",
+              "0012_view_0012",
+              "0013_view_0013",
+              "0014_view_0014",
+              "0015_view_0015",
+              "0016_view_0016",
+              "0017_view_0017",
+              "0018_view_0018"
+            ]
           },
-          "max_points": 1.4285714285714286
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1
+        },
+        {
+          "id": "CP_D5_view_view_0001_north_shed_and_centerpiece",
+          "title": "Camera composition for 0001_view_0001",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0001_view_0001"
+            ],
+            "reference_images": [
+              "images/0001_view_0001.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, dark_glazed_planter_pot. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, dark_glazed_planter_pot. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0001_view_0001. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, dark_glazed_planter_pot. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0004_east_terrace_steps_and_bench",
+          "title": "Camera composition for 0004_view_0004",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0004_view_0004"
+            ],
+            "reference_images": [
+              "images/0004_view_0004.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, upper_terrace_wooden_bench. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, upper_terrace_wooden_bench. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0004_view_0004. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, upper_terrace_wooden_bench. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0006_south_house_french_doors_and_slide",
+          "title": "Camera composition for 0006_view_0006",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0006_view_0006"
+            ],
+            "reference_images": [
+              "images/0006_view_0006.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to house_french_door_left, house_french_door_right, kids_plastic_garden_slide, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to house_french_door_left, house_french_door_right, kids_plastic_garden_slide, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0006_view_0006. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to house_french_door_left, house_french_door_right, kids_plastic_garden_slide, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0008_southwest_chairs_hutch_and_pond",
+          "title": "Camera composition for 0008_view_0008",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0008_view_0008"
+            ],
+            "reference_images": [
+              "images/0008_view_0008.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0008_view_0008. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0010_northwest_gate_shed_and_pond",
+          "title": "Camera composition for 0010_view_0010",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0010_view_0010"
+            ],
+            "reference_images": [
+              "images/0010_view_0010.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0010_view_0010. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0018_elevated_turntable_and_watering_can",
+          "title": "Camera composition for 0018_view_0018",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0018_view_0018"
+            ],
+            "reference_images": [
+              "images/0018_view_0018.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, galvanized_watering_can. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, galvanized_watering_can. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0018_view_0018. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, galvanized_watering_can. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
         }
       ]
     },
@@ -817,18 +1038,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "turntable_disc_hinge_motor"
             ],
-            "min_travel_rad_or_m": 1.1
+            "min_travel_rad_or_m": 1.1,
+            "require_named_actuator": true,
+            "required_joint": "turntable_disc_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_french_door_left_hinge_motor",
@@ -837,18 +1060,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "french_door_left_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "french_door_left_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_french_door_right_hinge_motor",
@@ -857,18 +1082,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "french_door_right_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "french_door_right_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_shed_black_door_hinge_motor",
@@ -877,18 +1104,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "shed_black_door_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "shed_black_door_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_side_garden_gate_hinge_motor",
@@ -897,18 +1126,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "side_garden_gate_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "side_garden_gate_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_storage_chest_lid_hinge_motor",
@@ -917,23 +1148,54 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "storage_chest_lid_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "storage_chest_lid_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "title": "At least 6 hinge or slide joints",
+          "critical": false,
+          "source": "code_mujoco",
+          "probe_type": "articulated_joint_inventory",
+          "params": {
+            "minimum": 6
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1.2000000000000002
         }
       ]
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect table slats and supports, brick walls, foliage and the calibrated courtyard layout.",
-  "judge_revision": "task-components-v2",
-  "aggregation_revision": "independent-v1"
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1",
+  "inspection_frame": 1,
+  "inspection_cameras": [
+    "0001_view_0001",
+    "0004_view_0004",
+    "0006_view_0006",
+    "0008_view_0008",
+    "0010_view_0010",
+    "0018_view_0018",
+    "0003_view_0003",
+    "0011_view_0011",
+    "0016_view_0016",
+    "0005_view_0005",
+    "0013_view_0013"
+  ],
+  "static_evidence_revision": "static-evidence-v3"
 }

@@ -420,9 +420,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot2_dynamic_arc_and_frustum",
-            "title": "Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, and mug safely inside frustum",
+            "title": "Shot 2 active camera and framing of visitor_actor, employee_actor, folder_106, desk_mug with 0.45 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_desk_dynamic_arc",
@@ -434,14 +434,25 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 0.45,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                0,
+                0
+              ],
+              "shot_order": [
+                "shot_1_corridor_approach",
+                "shot_2_desk_dynamic_arc",
+                "shot_3_corridor_departure"
+              ],
+              "total_frames": 900,
+              "exclude_camera": "Source camera"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.95
             },
-            "max_points": 7.5
+            "max_points": 2.5
           },
           {
             "id": "CP_D5_match_on_action_cuts_vlm",
@@ -451,10 +462,10 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                340,
-                500
+                1,
+                900
               ],
-              "clip_pad_frames": 24,
+              "clip_pad_frames": 0,
               "num_frames": 8,
               "question": "Evaluate on 0-4 the cinematic quality of the 3-shot sequence (corridor -> dynamic desk-side arcing medium close-up -> corridor): match-on-action pose/velocity continuity across both cuts, natural camera easing, 180-degree axis preservation, and clean sightlines onto the '106' cover, mug spill, and bimanual handoff.",
               "pass_criteria": "Cuts occur seamlessly mid-motion with exact pose and velocity match across Shot 1->2 and Shot 2->3; Shot 2 arcing camera exhibits smooth ease-in/ease-out damping rather than constant mechanical rail speed, keeps '106' cover, puddle, and both hands unobstructed without torso/arm self-occlusion or tight edge crowding, and preserves 180-degree spatial axis.",
@@ -465,9 +476,185 @@
                 "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
                 "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
                 "0": "Missing multi-shot insert or completely broken camera framing."
-              }
+              },
+              "frames": [
+                1,
+                83,
+                164,
+                246,
+                328,
+                410,
+                491,
+                573,
+                655,
+                737,
+                818,
+                900
+              ]
             },
-            "max_points": 7.5
+            "max_points": 3.75
+          },
+          {
+            "id": "CP_D5_shot_1_corridor_approach_camera",
+            "title": "Shot 1 active camera and framing of visitor_actor",
+            "source": "code_blender",
+            "probe_type": "storyboard_camera",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_1_corridor_approach",
+              "must_frame_entities": [
+                "visitor_actor"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0,
+              "stride": 4,
+              "expected_frames": [
+                1,
+                0
+              ],
+              "shot_order": [
+                "shot_1_corridor_approach",
+                "shot_2_desk_dynamic_arc",
+                "shot_3_corridor_departure"
+              ],
+              "total_frames": 900,
+              "require_camera": "Source camera"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 0.95
+            },
+            "max_points": 2.5
+          },
+          {
+            "id": "CP_D5_shot_3_corridor_departure_camera",
+            "title": "Shot 3 active camera and framing of visitor_actor",
+            "source": "code_blender",
+            "probe_type": "storyboard_camera",
+            "critical": false,
+            "params": {
+              "shot_id": "shot_3_corridor_departure",
+              "must_frame_entities": [
+                "visitor_actor"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0,
+              "stride": 4,
+              "expected_frames": [
+                0,
+                900
+              ],
+              "shot_order": [
+                "shot_1_corridor_approach",
+                "shot_2_desk_dynamic_arc",
+                "shot_3_corridor_departure"
+              ],
+              "total_frames": 900,
+              "require_camera": "Source camera"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 0.95
+            },
+            "max_points": 2.5
+          },
+          {
+            "id": "CP_D5_shot_1_corridor_approach_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                0
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 1 (Opening Corridor Approach): Preserve the native animated Source camera from frame 1 until the visiting group arrives at the Office 106 doorway and Visitor with folder initiates the reach toward the desk.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Fluid editorial cinematography: true mid-motion match-on-action cuts, damped cinematic arc camera, crystal-clear sightlines on '106' cover, mug rim spill, and dual-hand grip throughout, and flawless 180-degree spatial continuity.",
+                "3": "Clean 3-shot structure, consistent 180-degree axis, and zero wall clipping, with minor imperfections such as slightly constant-speed mechanical arc motion, brief partial limb occlusion of the mug/folder, or a slight pause around a cut.",
+                "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
+                "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
+                "0": "Missing multi-shot insert or completely broken camera framing."
+              },
+              "shot_id": "shot_1_corridor_approach",
+              "shot_order": [
+                "shot_1_corridor_approach",
+                "shot_2_desk_dynamic_arc",
+                "shot_3_corridor_departure"
+              ],
+              "total_frames": 900
+            },
+            "max_points": 1.25
+          },
+          {
+            "id": "CP_D5_shot_2_desk_dynamic_arc_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                0,
+                0
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 2 (Dynamic Lateral-Arcing Desk Insert): Cut on action to a newly authored animated camera inside/beside Office 106 positioned slightly above desktop height at an oblique angle across the desk. Rather than locking a static camera, execute a smooth, continuous ~45°–65° lateral-arcing push-in and subtle reframe along the desk side that keeps both participants' full heads (zero top-edge clipping), the \"106\" folder cover, the forearm-mug impact, the expanding desktop puddle, the simultaneous dual-hand folder grip, and the free-hand mug uprighting unobstructed in frame without clipping through any wall or doorframe.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Fluid editorial cinematography: true mid-motion match-on-action cuts, damped cinematic arc camera, crystal-clear sightlines on '106' cover, mug rim spill, and dual-hand grip throughout, and flawless 180-degree spatial continuity.",
+                "3": "Clean 3-shot structure, consistent 180-degree axis, and zero wall clipping, with minor imperfections such as slightly constant-speed mechanical arc motion, brief partial limb occlusion of the mug/folder, or a slight pause around a cut.",
+                "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
+                "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
+                "0": "Missing multi-shot insert or completely broken camera framing."
+              },
+              "shot_id": "shot_2_desk_dynamic_arc",
+              "shot_order": [
+                "shot_1_corridor_approach",
+                "shot_2_desk_dynamic_arc",
+                "shot_3_corridor_departure"
+              ],
+              "total_frames": 900
+            },
+            "max_points": 1.25
+          },
+          {
+            "id": "CP_D5_shot_3_corridor_departure_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                0,
+                900
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 3 (Match-on-Action Corridor Departure): As Visitor with folder finishes retracting their empty hand and turns to step away down the corridor with the group, execute a clean 180°-axis-consistent Match-on-Action cut back to Source camera and preserve the remainder of the native corridor walk and second-office visit through frame 900.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "anchors": {
+                "4": "Fluid editorial cinematography: true mid-motion match-on-action cuts, damped cinematic arc camera, crystal-clear sightlines on '106' cover, mug rim spill, and dual-hand grip throughout, and flawless 180-degree spatial continuity.",
+                "3": "Clean 3-shot structure, consistent 180-degree axis, and zero wall clipping, with minor imperfections such as slightly constant-speed mechanical arc motion, brief partial limb occlusion of the mug/folder, or a slight pause around a cut.",
+                "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
+                "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
+                "0": "Missing multi-shot insert or completely broken camera framing."
+              },
+              "shot_id": "shot_3_corridor_departure",
+              "shot_order": [
+                "shot_1_corridor_approach",
+                "shot_2_desk_dynamic_arc",
+                "shot_3_corridor_departure"
+              ],
+              "total_frames": 900
+            },
+            "max_points": 1.25
           }
         ]
       },
@@ -486,7 +673,7 @@
                 1,
                 900
               ],
-              "clip_pad_frames": 24,
+              "clip_pad_frames": 0,
               "num_frames": 16,
               "question": "Using the supplied evidence, assess Visitor reach, mug impact and recoil. Cite the relevant camera view or frame range.",
               "pass_criteria": "The visitor shifts weight into the reach and recoils visibly at the mug impact.",
@@ -497,9 +684,12 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "motion_windows": [
+                "@mug_brush_and_tip"
+              ]
             },
-            "max_points": 5.0
+            "max_points": 6.0
           },
           {
             "id": "CP_D6_whole_body_coordination_vlm_part2",
@@ -512,7 +702,7 @@
                 1,
                 900
               ],
-              "clip_pad_frames": 24,
+              "clip_pad_frames": 0,
               "num_frames": 16,
               "question": "Using the supplied evidence, assess Employee gaze and asymmetric high-low reach. Cite the relevant camera view or frame range.",
               "pass_criteria": "The seated employee tracks the exchange while coordinating the elevated folder and lower mug with asymmetric shoulder motion.",
@@ -523,9 +713,12 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "motion_windows": [
+                "@dual_grip_folder_handoff"
+              ]
             },
-            "max_points": 5.0
+            "max_points": 6.0
           },
           {
             "id": "CP_D6_whole_body_coordination_vlm_part3",
@@ -538,7 +731,7 @@
                 1,
                 900
               ],
-              "clip_pad_frames": 24,
+              "clip_pad_frames": 0,
               "num_frames": 16,
               "question": "Using the supplied evidence, assess Pivot and return to corridor stride. Cite the relevant camera view or frame range.",
               "pass_criteria": "The visitor turns with a planted pivot and blends back into the departure stride.",
@@ -549,15 +742,18 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "motion_windows": [
+                "#shot_3_corridor_departure"
+              ]
             },
-            "max_points": 5.0
+            "max_points": 3.0
           }
         ]
       }
     ],
     "visual_target": "Match Baseline Granularity and Palette. Use the supplied office baseline for hand shape and palette. Inspect folder thickness, raised 106, hollow mug and hand-prop coupling.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -609,7 +805,7 @@
       "criteria": "离开走廊全程访客双手空手，文件夹未闪回访客手中。"
     },
     "CP_D5_shot2_dynamic_arc_and_frustum": {
-      "title": "第二镜桌面相机完成真实三维弧线位移（>=0.45 m）且全程将两人头部、文件夹与水杯安全框入视锥"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 0.45 米"
     },
     "CP_D5_match_on_action_cuts_vlm": {
       "title": "三镜头动作顺接剪辑节奏、加减速弧线运镜阻尼、180 度轴线与核心交互无遮挡构图（0–4 五档锚定）",
@@ -620,13 +816,28 @@
       "criteria": "4分要求真实骨盆/躯干重心转移、碰杯微反应、员工高低双手非对称肩背协调及转身落脚无滑步；若躯干僵硬仅手臂摆动或存在程序化匀速插值/滑步则按 0–4 档位扣分。"
     },
     "CP_D6_whole_body_coordination_vlm_part1": {
-      "title": "Visitor reach, mug impact and recoil"
+      "title": "访客伸手、碰杯与回缩"
     },
     "CP_D6_whole_body_coordination_vlm_part2": {
-      "title": "Employee gaze and asymmetric high-low reach"
+      "title": "员工视线与双手高低位伸取"
     },
     "CP_D6_whole_body_coordination_vlm_part3": {
-      "title": "Pivot and return to corridor stride"
+      "title": "转身并恢复走廊步态"
+    },
+    "CP_D5_shot_1_corridor_approach_camera": {
+      "title": "分镜 1 实际机位与主体入镜检查"
+    },
+    "CP_D5_shot_1_corridor_approach_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_desk_dynamic_arc_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_corridor_departure_camera": {
+      "title": "分镜 3 实际机位与主体入镜检查"
+    },
+    "CP_D5_shot_3_corridor_departure_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -648,7 +859,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 77.25,
+      "total_score": 81.88,
       "dimensions": [
         {
           "id": "D1",
@@ -674,22 +885,22 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.75,
-          "score": 18.75,
+          "normalized": 0.8125,
+          "score": 20.31,
           "max_score": 25.0
         },
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.75,
-          "score": 11.25,
+          "normalized": 0.8542,
+          "score": 12.81,
           "max_score": 15.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.5,
-          "score": 7.5,
+          "normalized": 0.6,
+          "score": 9.0,
           "max_score": 15.0
         }
       ],
@@ -716,11 +927,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 384..408] Props closely match baseline matte shading and modeling style. Minor primitive simplifications exist in the puddle contour and folder edges. | Observed Defects: Frame 394..408: The spilled water puddle appears as a fairly simple geometric patch rather than a fully organic fluid boundary.; Frame 384..408: The brick-red '106' folder exhibits basic sharp edge geometry without detailed beveling.",
+          "evidence": "[Level 3/4 (0.75) | Frame 384..408] Props match the required matte palette and include key features like the hollow mug and legible '106' folder, with minor geometric simplifications. | Observed Defects: Frame 394..408: Spilled puddle uses a simplified geometric contour on the desk.; Frame 384..408: Folder geometry lacks beveling along the outer edges.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 394..408: The spilled water puddle appears as a fairly simple geometric patch rather than a fully organic fluid boundary.",
-            "Frame 384..408: The brick-red '106' folder exhibits basic sharp edge geometry without detailed beveling."
+            "Frame 394..408: Spilled puddle uses a simplified geometric contour on the desk.",
+            "Frame 384..408: Folder geometry lacks beveling along the outer edges."
           ],
           "max_points": 5.0,
           "earned_points": 3.75
@@ -734,7 +945,7 @@
           "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "[Binary | Frame 274..355] The multi-part wall map on the corridor wall outside Office 106 has been fully removed, leaving a clean ivory wall surface matching the surroundings, while the plaque and dark box remain intact.",
+          "evidence": "[Binary | Frame 274..355] Across frames 274-355 in the candidate render, the wall map outside Office 106 has been fully removed, leaving bare ivory wall matching the surroundings, while the 106 plaque and dark box remain intact.",
           "max_points": 5.0,
           "earned_points": 5.0
         },
@@ -851,11 +1062,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 384..408] Basic causal sequence is maintained from contact to spill, but tipping mechanics and liquid expansion rely on simplified, programmatic physics. | Observed Defects: Frame 394..401: Mug rotates and falls with simplified keyframe motion lacking realistic impact bounce and settling dynamics.; Frame 401..408: Liquid puddle emerges and expands as a flat geometric plane rather than dynamically pouring from the mug opening.",
+          "evidence": "[Level 2/4 (0.50) | Frames 384..408] Causal sequence is maintained from contact to tip and spill, but the physics implementation relies on programmatic rotation and simplified liquid expansion. | Observed Defects: Frames 391..398: The mug tipping follows a linear keyframe rotation rather than natural physics-based settling.; Frames 401..408: The liquid appears on the desk as a simplified expanding puddle rather than a dynamic fluid stream pouring from the rim.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 394..401: Mug rotates and falls with simplified keyframe motion lacking realistic impact bounce and settling dynamics.",
-            "Frame 401..408: Liquid puddle emerges and expands as a flat geometric plane rather than dynamically pouring from the mug opening."
+            "Frames 391..398: The mug tipping follows a linear keyframe rotation rather than natural physics-based settling.",
+            "Frames 401..408: The liquid appears on the desk as a simplified expanding puddle rather than a dynamic fluid stream pouring from the rim."
           ],
           "max_points": 6.25,
           "earned_points": 3.125
@@ -867,16 +1078,15 @@
           "item": "[D4] Coupled two-person folder handoff and dry-zone mug recovery",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 398..446] The macro sequence is completed with the folder held clear and the mug set upright, but lacks detailed grasp articulation and exhibits mechanical prop rotation. | Observed Defects: Frame 398..419: Lack of articulated finger wrapping on folder edges during the transfer; hands act primarily as rigid contact blocks.; Frame 419..439: Mug uprighting rotation is mechanically keyframed with loose, sliding palm contact rather than a tight, articulated grasp.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 398..446] The transfer and mug recovery complete successfully with the folder kept dry, but coupling displays minor contact offset during the motion. | Observed Defects: Frames 412..432: Coupling between the free hand and the mug shows loose contact and slight sliding during the uprighting motion.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 398..419: Lack of articulated finger wrapping on folder edges during the transfer; hands act primarily as rigid contact blocks.",
-            "Frame 419..439: Mug uprighting rotation is mechanically keyframed with loose, sliding palm contact rather than a tight, articulated grasp."
+            "Frames 412..432: Coupling between the free hand and the mug shows loose contact and slight sliding during the uprighting motion."
           ],
           "max_points": 6.25,
-          "earned_points": 3.125
+          "earned_points": 4.6875
         },
         {
           "id": "CP_D4_departure_state_persistence",
@@ -887,7 +1097,7 @@
           "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "[Binary | Frame 475..620] Throughout the corridor departure sequence, the visitor's hands remain completely empty, with the '106' folder staying in the office employee's possession.",
+          "evidence": "[Binary | Frame 475..620] As the visitor walks down the hallway, both hands remain empty with no folder reappearing.",
           "max_points": 6.25,
           "earned_points": 6.25
         },
@@ -895,14 +1105,14 @@
           "id": "CP_D5_shot2_dynamic_arc_and_frustum",
           "dimension": "D5",
           "rubric_id": "R5_dynamic_camera_and_match_cuts",
-          "item": "[D5] Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, and mug safely inside frustum",
+          "item": "[D5] Shot 2 active camera and framing of visitor_actor, employee_actor, folder_106, desk_mug with 0.45 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_desk_dynamic_arc [368,462] cam=106 Desk Insert | lateral arc: framing_rate=100.00%, cam_travel=1.29m (req>=0.45m) -> norm=1.00",
-          "max_points": 7.5,
-          "earned_points": 7.5
+          "evidence": "shot_2_desk_dynamic_arc [368,462] 106 Desk Insert | lateral arc: framing=1.000, path=1.29m, credited travel=1.29/0.45m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+          "max_points": 2.5,
+          "earned_points": 2.5
         },
         {
           "id": "CP_D5_match_on_action_cuts_vlm",
@@ -911,41 +1121,168 @@
           "item": "[D5] Cinematic match-on-action editorial pacing, eased arc trajectory, 180-deg axis, and unobstructed staging across all 3 shots (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 316..524] The sequence covers the 3-shot layout and preserves basic orientation, but transitions lack fluid match-on-action continuity and camera arc motion feels programmatic. | Observed Defects: Frame 363..386: Jump across Cut 1 displays slight action discontinuity and hesitation rather than seamless dynamic match-on-action.; Frame 386..454: The camera arc tracking the interaction operates at a stiff, mechanical linear velocity with awkward perspective angles crowding the desk items.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..900] The sequence maintains consistent spatial orientation and clear multi-shot structure, but exhibits slightly mechanical camera motion and minor framing crowding. | Observed Defects: Frame 360..470: Camera arc in Shot 2 moves with rigid linear speed and exhibits sudden deceleration at endpoints.; Frame 380..420: Visitor torso and arm partially crowd sightlines to the handoff interaction and desk surface.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 363..386: Jump across Cut 1 displays slight action discontinuity and hesitation rather than seamless dynamic match-on-action.",
-            "Frame 386..454: The camera arc tracking the interaction operates at a stiff, mechanical linear velocity with awkward perspective angles crowding the desk items."
+            "Frame 360..470: Camera arc in Shot 2 moves with rigid linear speed and exhibits sudden deceleration at endpoints.",
+            "Frame 380..420: Visitor torso and arm partially crowd sightlines to the handoff interaction and desk surface."
           ],
-          "max_points": 7.5,
-          "earned_points": 3.75
+          "max_points": 3.75,
+          "earned_points": 2.8125
         },
         {
-          "id": "CP_D6_whole_body_coordination_vlm",
-          "dimension": "D6",
-          "rubric_id": "R6_temporal_motion_naturalness",
-          "item": "[D6] Biomechanical human motion naturalness: weight shift, spine/shoulder counter-balance, startle reflex timing, and pivot gait without robotic interpolation (0-4 anchored)",
+          "id": "CP_D5_shot_1_corridor_approach_camera",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_camera_and_match_cuts",
+          "item": "[D5] Shot 1 active camera and framing of visitor_actor",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "shot_1_corridor_approach [1,367] Source camera: framing=1.000, path=9.44m, credited travel=9.44/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+          "max_points": 2.5,
+          "earned_points": 2.5
+        },
+        {
+          "id": "CP_D5_shot_3_corridor_departure_camera",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_camera_and_match_cuts",
+          "item": "[D5] Shot 3 active camera and framing of visitor_actor",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "shot_3_corridor_departure [463,900] Source camera: framing=1.000, path=13.62m, credited travel=13.62/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
+          "max_points": 2.5,
+          "earned_points": 2.5
+        },
+        {
+          "id": "CP_D5_shot_1_corridor_approach_view",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_camera_and_match_cuts",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 1..367] The camera maintains a continuous tracking shot following the group down the corridor and pans smoothly toward doorway 106, though framing becomes slightly tight upon arrival. | Observed Defects: Frames 262..367: Tracking camera trajectory becomes somewhat rigid and crowded behind the characters as they enter Office 106, partially obstructing clear sightlines into the office interior.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 262..367: Tracking camera trajectory becomes somewhat rigid and crowded behind the characters as they enter Office 106, partially obstructing clear sightlines into the office interior."
+          ],
+          "max_points": 1.25,
+          "earned_points": 0.9375
+        },
+        {
+          "id": "CP_D5_shot_2_desk_dynamic_arc_view",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_camera_and_match_cuts",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 368..462] Shot 2 establishes the dynamic lateral arc framing across the desk without wall clipping, preserving spatial continuity and capturing key interactions with minor mechanical tracking stiffness. | Observed Defects: Frame 368..395: Foreground bystander body partially intrudes into right frame edge, slightly crowding the interaction sightline.; Frame 408..462: Camera trajectory is somewhat mechanical and linear rather than a fluidly damped arc.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 368..395: Foreground bystander body partially intrudes into right frame edge, slightly crowding the interaction sightline.",
+            "Frame 408..462: Camera trajectory is somewhat mechanical and linear rather than a fluidly damped arc."
+          ],
+          "max_points": 1.25,
+          "earned_points": 0.9375
+        },
+        {
+          "id": "CP_D5_shot_3_corridor_departure_view",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_camera_and_match_cuts",
+          "item": "[D5] Shot 3 storyboard and screen direction",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 326..524] Characters display rigid, programmatic keyframing with limited weight transfer, mechanical arm reaches, and noticeable foot sliding during turns and walking. | Observed Defects: Frame 371..414: Visitor's reach lacks torso and pelvis weight shift, moving almost purely via isolated arm joint rotation.; Frame 414..436: Minimal reactive recoil or dynamic physical anticipation when the mug is knocked over.; Frame 457..500: Characters exhibit stiff, programmatic spine movement and noticeable sliding/skating during the pivot and hallway walking transition.",
+          "evidence": "[Level 2/4 (0.50) | Frame 463..900] The cut returns to the corridor view and tracks the movement toward the second office, but framing is crowded and sightlines onto the interior interaction are partially blocked. | Observed Defects: Frame 463..525: The cut back to the corridor source camera occurs with minor pose discontinuity relative to the visitor retraction.; Frame 775..900: Characters heavily obstruct sightlines into the second office interaction from the hallway camera angle.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 371..414: Visitor's reach lacks torso and pelvis weight shift, moving almost purely via isolated arm joint rotation.",
-            "Frame 414..436: Minimal reactive recoil or dynamic physical anticipation when the mug is knocked over.",
-            "Frame 457..500: Characters exhibit stiff, programmatic spine movement and noticeable sliding/skating during the pivot and hallway walking transition."
+            "Frame 463..525: The cut back to the corridor source camera occurs with minor pose discontinuity relative to the visitor retraction.",
+            "Frame 775..900: Characters heavily obstruct sightlines into the second office interaction from the hallway camera angle."
           ],
-          "max_points": 15.0,
-          "earned_points": 7.5
+          "max_points": 1.25,
+          "earned_points": 0.625
+        },
+        {
+          "id": "CP_D6_whole_body_coordination_vlm_part1",
+          "dimension": "D6",
+          "rubric_id": "R6_temporal_motion_naturalness",
+          "item": "[D6] Visitor reach, mug impact and recoil",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 376..416] The action sequence showing the reach and mug disturbance is recognizable, but weight shift and natural recoil dynamics remain stiff and limited. | Observed Defects: Frame 387..405: Visitor hand motion and reach toward the desk lack fluid weight transfer through the torso, exhibiting stiff biomechanical pacing during the interaction and mug tipping event.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 387..405: Visitor hand motion and reach toward the desk lack fluid weight transfer through the torso, exhibiting stiff biomechanical pacing during the interaction and mug tipping event."
+          ],
+          "max_points": 6.0,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D6_whole_body_coordination_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_temporal_motion_naturalness",
+          "item": "[D6] Employee gaze and asymmetric high-low reach",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 357..433] The seated employee coordinates gaze tracking and asymmetric reach between the folder and mug, though torso and shoulder movements show mild programmatic stiffness. | Observed Defects: Frame 382..418: Linear torso translation and stiff shoulder biomechanics during the asymmetric reach toward the folder and falling mug, lacking realistic weight anticipation and follow-through.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 382..418: Linear torso translation and stiff shoulder biomechanics during the asymmetric reach toward the folder and falling mug, lacking realistic weight anticipation and follow-through."
+          ],
+          "max_points": 6.0,
+          "earned_points": 4.5
+        },
+        {
+          "id": "CP_D6_whole_body_coordination_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_temporal_motion_naturalness",
+          "item": "[D6] Pivot and return to corridor stride",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 455..900] The pivot transition into the corridor stride is recognizable, but weight transfer and planting show clear linear keyframing and sliding. | Observed Defects: Frame 663..752: The visitor's turn lacks clear foot planting and weight transfer during the pivot, showing noticeable sliding and linear body rotation before re-entering the corridor stride.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 663..752: The visitor's turn lacks clear foot planting and weight transfer during the pivot, showing noticeable sliding and linear body rotation before re-entering the corridor stride."
+          ],
+          "max_points": 3.0,
+          "earned_points": 1.5
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 77.25 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 81.88 / 100.",
+      "provenance": {
+        "task_id": "4d_052_edit",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "038d6f8af2bab32244e54cf6d4c53899425c7ddd85864a08af16fd358173d529",
+          "scene.blend": "38c6e489b664050a160094bafa9c25a63f5f74c382b869c17d8df4316ea67e41",
+          "scene_manifest.json": "71533f387b9aa77a6f680035454de7504b886fb0efd449c9a8281a74a9252f41"
+        },
+        "spec_sha256": "7437d9eedc68c0ccedea160c75f8e725cd6c93ba9a804abb10477a8ca0714f61",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ],
   "asset_versions": "data/releases/final35-b62725c9bd53/asset-versions.html"

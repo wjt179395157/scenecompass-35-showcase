@@ -222,7 +222,16 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "candidate_cameras": [
+                "Cam Pouf Details ",
+                "Cam Living",
+                "Cam Sofa Back",
+                "CAM_inspect_portal_and_raft",
+                "CAM_wide_sofa_rug_and_lamp",
+                "Cam_z_inspect_sink_window"
+              ],
+              "include_quadrants": true
             },
             "max_points": 2.25
           },
@@ -249,7 +258,16 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "candidate_cameras": [
+                "Cam Pouf Details ",
+                "Cam Living",
+                "Cam Sofa Back",
+                "CAM_inspect_portal_and_raft",
+                "CAM_wide_sofa_rug_and_lamp",
+                "Cam_z_inspect_sink_window"
+              ],
+              "include_quadrants": true
             },
             "max_points": 2.25
           }
@@ -310,7 +328,16 @@
                 "2": "Recognizable but noticeably simplified or mismatched details (0.50): Core forms exist, but an explicit reference rule fails (e.g., R3 panel color order swapped or ribs identical, lamp shade uses flat unlit Emission washing out pleats, or R1/R2 wood-vs-felt material separation is blurred).",
                 "1": "Poor reference alignment (0.25): Multiple assemblies diverge strongly from R1/R2/R3/R6 or old divider/canvas fragments remain visible.",
                 "0": "Missing or contradicted reference assemblies (0.00): Requested R1/R2/R3/R6 installations are absent."
-              }
+              },
+              "candidate_cameras": [
+                "Cam Pouf Details ",
+                "Cam Living",
+                "Cam Sofa Back",
+                "CAM_inspect_portal_and_raft",
+                "CAM_wide_sofa_rug_and_lamp",
+                "Cam_z_inspect_sink_window"
+              ],
+              "include_quadrants": true
             },
             "max_points": 6.666666666666667
           },
@@ -335,7 +362,16 @@
                 "2": "Noticeable finish, glazing, or isolation flaw (0.50): Either sink-window frosting/clear-stroke geometry is imprecise, cushion piping/count deviates slightly, or one shared material leaks onto dining chairs or neighboring windows.",
                 "1": "Severe preservation or specification failure (0.25): Native sofa body is replaced, multiple untouched flat objects/doors are altered or deleted, or sink-window frosting is missing.",
                 "0": "Broken scene hygiene (0.00): Native flat architecture or retained furnishings are heavily corrupted."
-              }
+              },
+              "candidate_cameras": [
+                "Cam Pouf Details ",
+                "Cam Living",
+                "Cam Sofa Back",
+                "CAM_inspect_portal_and_raft",
+                "CAM_wide_sofa_rug_and_lamp",
+                "Cam_z_inspect_sink_window"
+              ],
+              "include_quadrants": true
             },
             "max_points": 6.666666666666667
           }
@@ -634,18 +670,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 4,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "divider_leaf_window_actuator"
               ],
-              "min_travel_rad_or_m": 0.3
+              "min_travel_rad_or_m": 0.3,
+              "require_named_actuator": true,
+              "required_joint": "divider_leaf_window_slide"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
             },
-            "max_points": 3.0
+            "max_points": 2.7
           },
           {
             "id": "CP_D4_sweep_divider_leaf_wall_actuator",
@@ -654,18 +692,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 4,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "divider_leaf_wall_actuator"
               ],
-              "min_travel_rad_or_m": 0.3
+              "min_travel_rad_or_m": 0.3,
+              "require_named_actuator": true,
+              "required_joint": "divider_leaf_wall_slide"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
             },
-            "max_points": 3.0
+            "max_points": 2.7
           },
           {
             "id": "CP_D4_sweep_portal_transom_actuator",
@@ -674,18 +714,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 4,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "portal_transom_actuator"
               ],
-              "min_travel_rad_or_m": 0.35
+              "min_travel_rad_or_m": 0.35,
+              "require_named_actuator": true,
+              "required_joint": "portal_transom_hinge"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
             },
-            "max_points": 3.0
+            "max_points": 2.7
           },
           {
             "id": "CP_D4_sweep_lamp_boom_swivel_actuator",
@@ -694,18 +736,20 @@
             "probe_type": "mujoco_actuator_sweep",
             "critical": false,
             "params": {
-              "min_articulated_joints": 4,
+              "min_articulated_joints": 1,
               "actuator_names": [
                 "lamp_boom_swivel_actuator"
               ],
-              "min_travel_rad_or_m": 0.35
+              "min_travel_rad_or_m": 0.35,
+              "require_named_actuator": true,
+              "required_joint": "lamp_boom_swivel_hinge"
             },
             "norm": {
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
             },
-            "max_points": 3.0
+            "max_points": 2.7
           },
           {
             "id": "CP_D4_threshold_load_paths_clearances_and_optical_causality_vlm",
@@ -729,9 +773,32 @@
                 "2": "Partial physical or optical causality (0.50): Either one clearance envelope (lamp-to-leaf/raft gap, raft-to-track-light separation, or rug-edge foot seating) is awkward, lamp lighting lacks realistic diffuser falloff, or the frosted band fails to show real transmitted optical blur contrast against the clear strokes.",
                 "1": "Broken architectural causality (0.25): Multiple causal failures such as blocked central passage, floating/unsupported raft or leaves, lamp obstructing sliding travel, or opaque painted sink window.",
                 "0": "No credible physical coupling (0.00): Assemblies severely obstruct one another, float without load paths, or fail functional clearances."
-              }
+              },
+              "candidate_cameras": [
+                "Cam Pouf Details ",
+                "Cam Living",
+                "Cam Sofa Back",
+                "CAM_inspect_portal_and_raft",
+                "CAM_wide_sofa_rug_and_lamp",
+                "Cam_z_inspect_sink_window"
+              ],
+              "include_quadrants": true
             },
             "max_points": 6.0
+          },
+          {
+            "id": "CP_D4_articulated_joint_inventory",
+            "title": "At least 4 hinge or slide joints",
+            "critical": false,
+            "source": "code_mujoco",
+            "probe_type": "articulated_joint_inventory",
+            "params": {
+              "minimum": 4
+            },
+            "norm": {
+              "kind": "identity"
+            },
+            "max_points": 1.2000000000000002
           }
         ]
       },
@@ -756,7 +823,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 3,
               "default_end": 3,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "Cam Pouf Details ",
+              "required_frame": 3
             },
             "norm": {
               "kind": "higher_better",
@@ -788,7 +857,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 3,
               "default_end": 3,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "Cam Living",
+              "required_frame": 3
             },
             "norm": {
               "kind": "higher_better",
@@ -816,7 +887,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 3,
               "default_end": 3,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "Cam Sofa Back",
+              "required_frame": 3
             },
             "norm": {
               "kind": "higher_better",
@@ -846,7 +919,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 3,
               "default_end": 3,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "CAM_inspect_portal_and_raft",
+              "required_frame": 3
             },
             "norm": {
               "kind": "higher_better",
@@ -877,7 +952,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 3,
               "default_end": 3,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "CAM_wide_sofa_rug_and_lamp",
+              "required_frame": 3
             },
             "norm": {
               "kind": "higher_better",
@@ -901,7 +978,9 @@
               "min_camera_travel_m": 0.0,
               "default_start": 3,
               "default_end": 3,
-              "stride": 1
+              "stride": 1,
+              "required_camera": "Cam_z_inspect_sink_window",
+              "required_frame": 3
             },
             "norm": {
               "kind": "higher_better",
@@ -911,36 +990,162 @@
             "max_points": 2.0
           },
           {
-            "id": "CP_D5_multiview_sightlines_and_native_camera_integrity_vlm",
-            "title": "Preserved native camera viewpoints (Cam Pouf Details , Cam Living, Cam Sofa Back, Cam Table Details ) plus unobstructed interior diagnostic sightlines onto hollow portal hardware & ceiling raft anchors, full sofa/rug/lamp seating contacts, and kitchen sink lower-quarter frosted glazing (0-4 anchored)",
+            "id": "CP_D5_view_native_pouf_baseline_view",
+            "title": "Camera composition for Cam Pouf Details ",
             "source": "vlm_api",
             "critical": false,
+            "max_points": 0.3333333333333333,
             "params": {
-              "scoring_mode": "anchored_0_4",
-              "reference_images": [
-                "inputs/baseline_flat_render.png",
-                "references/R1_fitted_acoustic_divider.png",
-                "references/R2_suspended_felt_raft.png"
+              "candidate_cameras": [
+                "Cam Pouf Details "
               ],
-              "question": "Evaluate on 0-4 the camera preservation and complementary multi-view sightlines across the rendered scene mosaic. Note: quad_* tiles in the mosaic are automated exterior bounding-box views of the preserved apartment outer shell and garden; inspect and grade the interior retrofit and camera sightlines strictly from the eight interior cam_* tiles (cam_CAM_* and cam_Cam_*), and never log exterior-shell occlusion on quad_* tiles as a defect: (1) does cam_Cam_Pouf_Details_ match the exact perspective, room enclosure, and foreground framing of inputs/baseline_flat_render.png without camera shift or hidden walls/ceiling? (2) does cam_CAM_inspect_portal_and_raft provide an unobstructed interior sightline that resolves BOTH the divider's hollow overhead track/transom/side-guide support AND the raft's independent ceiling anchor rods and wavy underside ribs without one masking the other, plus visible air gaps around the pleated lamp? (3) does cam_CAM_wide_sofa_rug_and_lamp clearly expose the full rounded_bound_rug perimeter, all four sofa cushions/bolsters, and the stone-base lamp footprint inside the living room? (4) does cam_Cam_z_inspect_sink_window give a clear close/medium interior view of the kitchen sink pane resolving the lower-quarter frosted band and both rising clear strokes?",
-              "pass_criteria": "Exact baseline perspective preservation on Cam Pouf Details  with intact room enclosure, paired with unobstructed interior diagnostic views that cleanly separate and expose the portal track/guide hardware, independent ceiling raft suspension, full sofa/rug/lamp contacts, far-wall triptych, and kitchen sink frosted glazing.",
-              "deduction_focus": "Inspect ONLY camera framing, room-enclosure visibility, and line-of-sight legibility across the eight interior cam_* tiles (D5; ignore automated exterior quad_* building-shell tiles and never penalize quad_* tiles for showing the preserved apartment exterior walls/garden): deduct ONLY if native cam_Cam_* perspectives shift or interior room-enclosure walls/ceiling are hidden, if any solver-authored cam_CAM_*/cam_Cam_z_* diagnostic camera is placed outside opaque walls or clips into furniture, if the raft completely masks the portal header hardware in cam_CAM_inspect_portal_and_raft, or if cam_Cam_z_inspect_sink_window is too distant or obstructed to read the frosted band and two clear strokes.",
+              "reference_images": [
+                "inputs/baseline_flat_render.png"
+              ],
+              "question": "Check perspective, projection, and clear sightlines to preserved_armchair_and_poufs, preserved_dining_table, sink_window_pane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Check perspective, projection, and clear sightlines to preserved_armchair_and_poufs, preserved_dining_table, sink_window_pane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for Cam Pouf Details . Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
               "anchors": {
-                "4": "Crystal-clear native & diagnostic sightlines (1.00): Native cam_Cam_Pouf_Details_ matches baseline_flat_render.png with intact enclosure, and all three interior diagnostic cam_* views provide unobstructed, well-margined sightlines onto portal hardware, ceiling raft rods/baffles, full sofa/rug/lamp contacts, and the frosted sink pane.",
-                "3": "Clear sightlines with minor framing tightness (0.75): Native cam_Cam_* viewpoints are preserved and all target interfaces (track/guides, raft anchors, sofa/rug/lamp, triptych, sink pane) are inspectable across the interior cam_* tiles, with only minor edge tightness on one secondary detail.",
-                "2": "Partial sightline occlusion (0.50): Native room perspective holds, but at least one interior diagnostic cam_* view partially masks a key interface (e.g., raft occluding header hardware, wall clipping, or distant/oblique sink window framing).",
-                "1": "Major camera or sightline defect (0.25): Native cam_Cam_* transform or clip_start is altered, interior room enclosure is hidden, or multiple diagnostic cam_* cameras are blocked by walls.",
-                "0": "Unusable interior camera framing (0.00): Required interior cam_* cameras are missing, blocked by walls, or fail to show the interior retrofit."
+                "4": "Check perspective, projection, and clear sightlines to preserved_armchair_and_poufs, preserved_dining_table, sink_window_pane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
               }
-            },
-            "max_points": 2.0
+            }
+          },
+          {
+            "id": "CP_D5_view_native_living_threshold_view",
+            "title": "Camera composition for Cam Living",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.3333333333333333,
+            "params": {
+              "candidate_cameras": [
+                "Cam Living"
+              ],
+              "question": "Check perspective, projection, and clear sightlines to pleated_lamp_stone_base, pleated_lamp_shade, preserved_sofa_frame, woven_seat_cushions, loose_throw_pillows, preserved_armchair_and_poufs, preserved_side_table, preserved_dining_table, sink_window_pane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Check perspective, projection, and clear sightlines to pleated_lamp_stone_base, pleated_lamp_shade, preserved_sofa_frame, woven_seat_cushions, loose_throw_pillows, preserved_armchair_and_poufs, preserved_side_table, preserved_dining_table, sink_window_pane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for Cam Living. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Check perspective, projection, and clear sightlines to pleated_lamp_stone_base, pleated_lamp_shade, preserved_sofa_frame, woven_seat_cushions, loose_throw_pillows, preserved_armchair_and_poufs, preserved_side_table, preserved_dining_table, sink_window_pane. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
+          },
+          {
+            "id": "CP_D5_view_native_sofa_back_triptych_view",
+            "title": "Camera composition for Cam Sofa Back",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.3333333333333333,
+            "params": {
+              "candidate_cameras": [
+                "Cam Sofa Back"
+              ],
+              "question": "Check perspective, projection, and clear sightlines to textile_relief_left, textile_relief_center, textile_relief_right, preserved_sofa_frame, preserved_armchair_and_poufs. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Check perspective, projection, and clear sightlines to textile_relief_left, textile_relief_center, textile_relief_right, preserved_sofa_frame, preserved_armchair_and_poufs. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for Cam Sofa Back. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Check perspective, projection, and clear sightlines to textile_relief_left, textile_relief_center, textile_relief_right, preserved_sofa_frame, preserved_armchair_and_poufs. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
+          },
+          {
+            "id": "CP_D5_view_inspect_portal_and_raft",
+            "title": "Camera composition for CAM_inspect_portal_and_raft",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.3333333333333333,
+            "params": {
+              "candidate_cameras": [
+                "CAM_inspect_portal_and_raft"
+              ],
+              "question": "Living-side oblique upward/threshold view inside the living room simultaneously framing `acoustic_portal_frame` (including its hollow underside track slot and side floor guides), `portal_transom_flap`, `divider_leaf_window_side`, `divider_leaf_wall_side`, `suspended_felt_raft` (wavy underside baffles and timber collar), `raft_suspension_cables` (all the way to their ceiling anchors on `String Course`), and `pleated_lamp_shade` (showing visible air gaps to both the leaf and raft). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Living-side oblique upward/threshold view inside the living room simultaneously framing `acoustic_portal_frame` (including its hollow underside track slot and side floor guides), `portal_transom_flap`, `divider_leaf_window_side`, `divider_leaf_wall_side`, `suspended_felt_raft` (wavy underside baffles and timber collar), `raft_suspension_cables` (all the way to their ceiling anchors on `String Course`), and `pleated_lamp_shade` (showing visible air gaps to both the leaf and raft). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for CAM_inspect_portal_and_raft. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Living-side oblique upward/threshold view inside the living room simultaneously framing `acoustic_portal_frame` (including its hollow underside track slot and side floor guides), `portal_transom_flap`, `divider_leaf_window_side`, `divider_leaf_wall_side`, `suspended_felt_raft` (wavy underside baffles and timber collar), `raft_suspension_cables` (all the way to their ceiling anchors on `String Course`), and `pleated_lamp_shade` (showing visible air gaps to both the leaf and raft). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
+          },
+          {
+            "id": "CP_D5_view_inspect_sofa_rug_and_lamp",
+            "title": "Camera composition for CAM_wide_sofa_rug_and_lamp",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.3333333333333333,
+            "params": {
+              "candidate_cameras": [
+                "CAM_wide_sofa_rug_and_lamp"
+              ],
+              "question": "Elevated interior living-room diagonal view from the bookcase/stair side framing the entire `rounded_bound_rug` footprint and bound perimeter, `preserved_sofa_frame`, `woven_seat_cushions`, both rectangular `loose_throw_pillows`, both outer-arm `terracotta_bolsters`, and the complete `R6` lamp (`pleated_lamp_stone_base`, `lamp_stem_and_arm`, `pleated_lamp_shade`). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Elevated interior living-room diagonal view from the bookcase/stair side framing the entire `rounded_bound_rug` footprint and bound perimeter, `preserved_sofa_frame`, `woven_seat_cushions`, both rectangular `loose_throw_pillows`, both outer-arm `terracotta_bolsters`, and the complete `R6` lamp (`pleated_lamp_stone_base`, `lamp_stem_and_arm`, `pleated_lamp_shade`). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for CAM_wide_sofa_rug_and_lamp. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Elevated interior living-room diagonal view from the bookcase/stair side framing the entire `rounded_bound_rug` footprint and bound perimeter, `preserved_sofa_frame`, `woven_seat_cushions`, both rectangular `loose_throw_pillows`, both outer-arm `terracotta_bolsters`, and the complete `R6` lamp (`pleated_lamp_stone_base`, `lamp_stem_and_arm`, `pleated_lamp_shade`). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
+          },
+          {
+            "id": "CP_D5_view_inspect_sink_window",
+            "title": "Camera composition for Cam_z_inspect_sink_window",
+            "source": "vlm_api",
+            "critical": false,
+            "max_points": 0.3333333333333333,
+            "params": {
+              "candidate_cameras": [
+                "Cam_z_inspect_sink_window"
+              ],
+              "question": "Interior kitchen-side close/medium view looking straight across the kitchen sink faucet (`Tap.001`) at `sink_window_pane` (`Glass Window.004`) so the lower-quarter frosted band, sharp pane boundaries, and two parallel clear strokes rising toward the faucet end are large, unobstructed, and unmistakable. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "pass_criteria": "Interior kitchen-side close/medium view looking straight across the kitchen sink faucet (`Tap.001`) at `sink_window_pane` (`Glass Window.004`) so the lower-quarter frosted band, sharp pane boundaries, and two parallel clear strokes rising toward the faucet end are large, unobstructed, and unmistakable. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "deduction_focus": "Grade only Camera composition for Cam_z_inspect_sink_window. Cite the named view and the visible deviation.",
+              "scoring_mode": "anchored_0_4",
+              "anchors": {
+                "4": "Interior kitchen-side close/medium view looking straight across the kitchen sink faucet (`Tap.001`) at `sink_window_pane` (`Glass Window.004`) so the lower-quarter frosted band, sharp pane boundaries, and two parallel clear strokes rising toward the faucet end are large, unobstructed, and unmistakable. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+                "3": "Framing and depth order hold with a small local margin or alignment error.",
+                "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+                "1": "Only an isolated landmark establishes the intended direction.",
+                "0": "Missing view or incompatible viewpoint."
+              }
+            }
           }
         ]
       }
     ],
     "visual_target": "Detailed 3D Geometry & Materials. Inspect portal depth, suspended felt, wall relief and the isolated furnishing finishes.",
-    "judge_revision": "task-components-v2",
-    "aggregation_revision": "independent-v1"
+    "judge_revision": "final35-20261212",
+    "aggregation_revision": "independent-v1",
+    "inspection_frame": 3,
+    "inspection_cameras": [
+      "Cam Pouf Details ",
+      "Cam Living",
+      "Cam Sofa Back",
+      "CAM_inspect_portal_and_raft",
+      "CAM_wide_sofa_rug_and_lamp",
+      "Cam_z_inspect_sink_window"
+    ],
+    "static_evidence_revision": "static-evidence-v3"
   },
   "eval_ui_zh": {
     "CP_D1_all_25_retrofit_and_landmark_entities_decoupled": {
@@ -1015,9 +1220,6 @@
     "CP_D5_inspect_sink_window_camera_framing": {
       "title": "机位 6（inspect_sink_window / Cam_z_inspect_sink_window）：厨房内侧水槽窗专项诊断相机完整框入 sink_window_pane 磨砂与透明上升条纹细节（[0.02, 0.98] NDC）"
     },
-    "CP_D5_multiview_sightlines_and_native_camera_integrity_vlm": {
-      "title": "原生相机视角保护与互补室内诊断视线通透度审计：Cam Pouf Details  严密对齐原场景基线透视且围护墙顶完整，三台新增室内诊断相机互不遮挡地清晰呈现中空顶吊轨与侧导槽、独立吸顶云筏吊杆与波浪底肋、地毯沙发落地灯落脚接触及水槽窗下四分之一双斜透亮纹磨砂细节（0–4 五档锚定）"
-    },
     "CP_D3_mujoco_10body_passive_gravity_settling": {
       "title": "MuJoCo 4.x 多刚体被动重力平衡探针（submission/simulation/scene.xml）：不少于 10 个独立自由度刚体（4 组机构 + 4 件自由沙发靠垫/滚枕 + 自由配重石材灯座 + 自由台面器物）在 ctrl=0 下经 2.5 s 重力静置最大漂移 <= 5.0 mm 且零初始穿模"
     },
@@ -1034,10 +1236,31 @@
       "title": "lamp_boom_swivel_actuator 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
     },
     "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part1": {
-      "title": "portal track, hangers and transom"
+      "title": "门洞轨道、吊挂件与门楣横窗"
     },
     "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part2": {
-      "title": "raft, wall relief and furnishing construction"
+      "title": "筏体、墙面浮雕与家具构造"
+    },
+    "CP_D4_articulated_joint_inventory": {
+      "title": "物理场景至少含 4 个铰链或滑动关节"
+    },
+    "CP_D5_view_native_pouf_baseline_view": {
+      "title": "Cam Pouf Details  机位构图、遮挡与视线"
+    },
+    "CP_D5_view_native_living_threshold_view": {
+      "title": "Cam Living 机位构图、遮挡与视线"
+    },
+    "CP_D5_view_native_sofa_back_triptych_view": {
+      "title": "Cam Sofa Back 机位构图、遮挡与视线"
+    },
+    "CP_D5_view_inspect_portal_and_raft": {
+      "title": "CAM_inspect_portal_and_raft 机位构图、遮挡与视线"
+    },
+    "CP_D5_view_inspect_sofa_rug_and_lamp": {
+      "title": "CAM_wide_sofa_rug_and_lamp 机位构图、遮挡与视线"
+    },
+    "CP_D5_view_inspect_sink_window": {
+      "title": "Cam_z_inspect_sink_window 机位构图、遮挡与视线"
     }
   },
   "generation_results": [
@@ -1156,22 +1379,39 @@
           "earned_points": 4.5
         },
         {
-          "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm",
+          "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part1",
           "dimension": "D1",
           "rubric_id": "R1_coupled_threshold_topology_and_hollow_track_architecture",
-          "item": "[D1] Cross-zone 3D structural topology: genuinely hollow recessed portal header track, operable hinged portal_transom_flap, top-hung open-slat + vertically-channeled padded leaves with side-only floor guides, multi-baffle sculpted felt raft, three distinct-curvature relief panels, and articulated stone-base pleated floor lamp (0-4 anchored)",
+          "item": "[D1] portal track, hangers and transom",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | All mosaic views] The primary assemblies, including the acoustic divider, ceiling raft, wall relief triptych, and lamp, are accurately modeled in 3D with correct overall topology and proportions, showing only minor hardware simplifications. | Observed Defects: cam_CAM_inspect_portal_and_raft: Overhead track channel mechanical interfaces and transom flap hinge details appear simplified.; cam_Cam_Living: Floor guides and track hardware lack fine mechanical fastener detail.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_portal_and_raft, cam_Cam_Living] The portal track, transom bars, and sliding divider structure are modeled and aligned well, showing minor simplifications in hardware articulation. | Observed Defects: cam_CAM_inspect_portal_and_raft: Overhead track cavity and top-hung mounting hardware show simplified geometry compared to reference specifications.",
           "raw_level": 3,
           "observed_defects": [
-            "cam_CAM_inspect_portal_and_raft: Overhead track channel mechanical interfaces and transom flap hinge details appear simplified.",
-            "cam_Cam_Living: Floor guides and track hardware lack fine mechanical fastener detail."
+            "cam_CAM_inspect_portal_and_raft: Overhead track cavity and top-hung mounting hardware show simplified geometry compared to reference specifications."
           ],
-          "max_points": 4.5,
-          "earned_points": 3.375
+          "max_points": 2.25,
+          "earned_points": 1.6875
+        },
+        {
+          "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm_part2",
+          "dimension": "D1",
+          "rubric_id": "R1_coupled_threshold_topology_and_hollow_track_architecture",
+          "item": "[D1] raft, wall relief and furnishing construction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_Cam_Living, cam_Cam_Sofa_Back, cam_CAM_inspect_portal_and_raft, cam_CAM_wide_sofa_rug_and_lamp] The suspended felt raft, sliding acoustic divider, and wall panels generally capture the required geometry and proportions well, with only slight relief depth deviations. | Observed Defects: cam_Cam_Sofa_Back: Minor texture flatness and depth discrepancy on the triptych wall relief compared to reference R3; cam_CAM_inspect_portal_and_raft: Suspended felt raft ribs show slight simplification in undercut depth",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_Cam_Sofa_Back: Minor texture flatness and depth discrepancy on the triptych wall relief compared to reference R3",
+            "cam_CAM_inspect_portal_and_raft: Suspended felt raft ribs show slight simplification in undercut depth"
+          ],
+          "max_points": 2.25,
+          "earned_points": 1.6875
         },
         {
           "id": "CP_D2_retired_divider_lamp_art_and_rug_removed",
@@ -1195,11 +1435,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_portal_and_raft, cam_CAM_wide_sofa_rug_and_lamp, cam_Cam_Kitchen_Table, cam_Cam_Living] All reference assemblies (R1, R2, R3, R6) are accurately integrated with proper materials, coloring, and removal of prior assets, exhibiting only minor cosmetic variations. | Observed Defects: cam_CAM_inspect_portal_and_raft: Floor lamp shade pleats show minor contrast loss due to lighting.; cam_CAM_wide_sofa_rug_and_lamp: Minor variation in rib silhouette depth on the acoustic divider panels relative to R1.",
+          "evidence": "[Level 3/4 (0.75) | cam_Cam_Pouf_Details_, cam_Cam_Living, cam_Cam_Sofa_Back, cam_CAM_inspect_portal_and_raft, cam_CAM_wide_sofa_rug_and_lamp] The assemblies closely follow the geometry, material separation, and color sequence of references R1, R2, R3, and R6, exhibiting only subtle finish deviations. | Observed Defects: cam_Cam_Sofa_Back: Minor contrast and texture variation on the triptych relief panels compared to R3; cam_CAM_inspect_portal_and_raft: Slight wood grain and tint variation on the ceiling raft rim relative to R2",
           "raw_level": 3,
           "observed_defects": [
-            "cam_CAM_inspect_portal_and_raft: Floor lamp shade pleats show minor contrast loss due to lighting.",
-            "cam_CAM_wide_sofa_rug_and_lamp: Minor variation in rib silhouette depth on the acoustic divider panels relative to R1."
+            "cam_Cam_Sofa_Back: Minor contrast and texture variation on the triptych relief panels compared to R3",
+            "cam_CAM_inspect_portal_and_raft: Slight wood grain and tint variation on the ceiling raft rim relative to R2"
           ],
           "max_points": 6.666666666666667,
           "earned_points": 5.0
@@ -1213,10 +1453,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_portal_and_raft, cam_CAM_wide_sofa_rug_and_lamp, cam_Cam_Kitchen_Table, cam_Cam_Living] The sofa reupholstery, cushions, and rug align reasonably well with references R4 and R5 with preserved flat furnishings, showing only minor execution defects in the window glazing details. | Observed Defects: cam_Cam_Kitchen_Table: The kitchen sink window frosting and clear stroke detailing lack sharp boundary definition and precision as specified.",
+          "evidence": "[Level 3/4 (0.75) | cam_Cam_Pouf_Details_, cam_Cam_Living, cam_Cam_Sofa_Back, cam_CAM_inspect_portal_and_raft, cam_CAM_wide_sofa_rug_and_lamp, cam_Cam_z_inspect_sink_window] The scene properly preserves the sofa geometry, upholstery materials, rug styling, and untouched room furnishings, but the kitchen window frosting execution shows minor precision deviations. | Observed Defects: cam_Cam_z_inspect_sink_window: The frosting pattern on the lower portion of the sink window displays broad, somewhat diffuse geometric bands rather than crisp, well-defined rising clear strokes restricted purely to the lower quarter band.",
           "raw_level": 3,
           "observed_defects": [
-            "cam_Cam_Kitchen_Table: The kitchen sink window frosting and clear stroke detailing lack sharp boundary definition and precision as specified."
+            "cam_Cam_z_inspect_sink_window: The frosting pattern on the lower portion of the sink window displays broad, somewhat diffuse geometric bands rather than crisp, well-defined rising clear strokes restricted purely to the lower quarter band."
           ],
           "max_points": 6.666666666666667,
           "earned_points": 5.0
@@ -1331,12 +1571,12 @@
           "rubric_id": "R4_coupled_architectural_causality_and_mujoco_physics_twin",
           "item": "[D4] divider_leaf_window_actuator: reach required travel (0.3 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "divider_leaf_window_actuator:travel=0.410(ok)",
-          "max_points": 3.0,
-          "earned_points": 3.0
+          "evidence": "MuJoCo sweep: divider_leaf_window_actuator:travel=0.410(ok) -> norm=1.00",
+          "max_points": 2.7,
+          "earned_points": 2.7
         },
         {
           "id": "CP_D4_sweep_divider_leaf_wall_actuator",
@@ -1344,12 +1584,12 @@
           "rubric_id": "R4_coupled_architectural_causality_and_mujoco_physics_twin",
           "item": "[D4] divider_leaf_wall_actuator: reach required travel (0.3 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "divider_leaf_wall_actuator:travel=0.410(ok)",
-          "max_points": 3.0,
-          "earned_points": 3.0
+          "evidence": "MuJoCo sweep: divider_leaf_wall_actuator:travel=0.410(ok) -> norm=1.00",
+          "max_points": 2.7,
+          "earned_points": 2.7
         },
         {
           "id": "CP_D4_sweep_portal_transom_actuator",
@@ -1357,12 +1597,12 @@
           "rubric_id": "R4_coupled_architectural_causality_and_mujoco_physics_twin",
           "item": "[D4] portal_transom_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "portal_transom_actuator:travel=0.596(ok)",
-          "max_points": 3.0,
-          "earned_points": 3.0
+          "evidence": "MuJoCo sweep: portal_transom_actuator:travel=0.596(ok) -> norm=1.00",
+          "max_points": 2.7,
+          "earned_points": 2.7
         },
         {
           "id": "CP_D4_sweep_lamp_boom_swivel_actuator",
@@ -1370,12 +1610,12 @@
           "rubric_id": "R4_coupled_architectural_causality_and_mujoco_physics_twin",
           "item": "[D4] lamp_boom_swivel_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "binary",
+          "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "lamp_boom_swivel_actuator:travel=0.535(ok)",
-          "max_points": 3.0,
-          "earned_points": 3.0
+          "evidence": "MuJoCo sweep: lamp_boom_swivel_actuator:travel=0.535(ok) -> norm=1.00",
+          "max_points": 2.7,
+          "earned_points": 2.7
         },
         {
           "id": "CP_D4_threshold_load_paths_clearances_and_optical_causality_vlm",
@@ -1386,13 +1626,26 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..4] Clearances, structural load paths, and threshold passages are largely maintained according to specifications, with minor softness in optical transmission contrast. | Observed Defects: Frame 1..4: The floor lamp base placement is fairly close to the sliding divider threshold, leaving modest clearance along the corner edge, and optical contrast across the frosted window pane appears relatively flat.",
+          "evidence": "[Level 3/4 (0.75) | cam_Cam_Pouf_Details_, cam_Cam_Living, cam_Cam_Sofa_Back, cam_CAM_inspect_portal_and_raft, cam_CAM_wide_sofa_rug_and_lamp, cam_Cam_z_inspect_sink_window] Threshold clearances, structural load paths, and suspended raft placement are sound with minor optical softness on the window glass. | Observed Defects: cam_Cam_z_inspect_sink_window: The frosted transition on the lower pane exhibits slightly flattened transmission contrast rather than distinct sharp-to-soft optical blur.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..4: The floor lamp base placement is fairly close to the sliding divider threshold, leaving modest clearance along the corner edge, and optical contrast across the frosted window pane appears relatively flat."
+            "cam_Cam_z_inspect_sink_window: The frosted transition on the lower pane exhibits slightly flattened transmission contrast rather than distinct sharp-to-soft optical blur."
           ],
           "max_points": 6.0,
           "earned_points": 4.5
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "dimension": "D4",
+          "rubric_id": "R4_coupled_architectural_causality_and_mujoco_physics_twin",
+          "item": "[D4] At least 4 hinge or slide joints",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "4 hinge/slide joints; required 4 -> norm=1.00",
+          "max_points": 1.2000000000000002,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D5_native_pouf_baseline_camera_framing",
@@ -1473,28 +1726,271 @@
           "earned_points": 2.0
         },
         {
-          "id": "CP_D5_multiview_sightlines_and_native_camera_integrity_vlm",
+          "id": "CP_D5_view_native_pouf_baseline_view",
           "dimension": "D5",
           "rubric_id": "R5_native_camera_preservation_and_six_shot_diagnostic_sightlines",
-          "item": "[D5] Preserved native camera viewpoints (Cam Pouf Details , Cam Living, Cam Sofa Back, Cam Table Details ) plus unobstructed interior diagnostic sightlines onto hollow portal hardware & ceiling raft anchors, full sofa/rug/lamp seating contacts, and kitchen sink lower-quarter frosted glazing (0-4 anchored)",
+          "item": "[D5] Camera composition for Cam Pouf Details ",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_portal_and_raft, cam_CAM_wide_sofa_rug_and_lamp, cam_Cam_Kitchen_Table, cam_Cam_Living] Interior diagnostic views generally provide clear sightlines onto key elements with minor framing tightness and slight overlap. | Observed Defects: cam_CAM_inspect_portal_and_raft: slight overlap between the acoustic raft underside and the top track of the sliding portal, partially tightening sightlines onto the upper guide brackets.; cam_CAM_wide_sofa_rug_and_lamp: high-angle framing exhibits mild edge proximity on the far edges of the rug perimeter.",
+          "evidence": "[Level 3/4 (0.75) | cam_Cam_Pouf_Details_] Camera framing and relative perspective accurately preserve sightlines to the poufs, armchair, and background elements with minor framing differences. | Observed Defects: cam_Cam_Pouf_Details_: Minor focal length or framing shift compared to the baseline composition, with slightly softer focus and slight shift in framing around the background dining area.",
           "raw_level": 3,
           "observed_defects": [
-            "cam_CAM_inspect_portal_and_raft: slight overlap between the acoustic raft underside and the top track of the sliding portal, partially tightening sightlines onto the upper guide brackets.",
-            "cam_CAM_wide_sofa_rug_and_lamp: high-angle framing exhibits mild edge proximity on the far edges of the rug perimeter."
+            "cam_Cam_Pouf_Details_: Minor focal length or framing shift compared to the baseline composition, with slightly softer focus and slight shift in framing around the background dining area."
           ],
-          "max_points": 2.0,
-          "earned_points": 1.5
+          "max_points": 0.3333333333333333,
+          "earned_points": 0.25
+        },
+        {
+          "id": "CP_D5_view_native_living_threshold_view",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_six_shot_diagnostic_sightlines",
+          "item": "[D5] Camera composition for Cam Living",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_Cam_Living] Perspective, camera alignment, and primary sightlines to foreground and midground furnishings are largely maintained with slight framing deviations. | Observed Defects: cam_Cam_Living: Minor cropping and partial occlusion of background dining elements behind the portal frame.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_Cam_Living: Minor cropping and partial occlusion of background dining elements behind the portal frame."
+          ],
+          "max_points": 0.3333333333333333,
+          "earned_points": 0.25
+        },
+        {
+          "id": "CP_D5_view_native_sofa_back_triptych_view",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_six_shot_diagnostic_sightlines",
+          "item": "[D5] Camera composition for Cam Sofa Back",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_Cam_Sofa_Back] The camera registration, sightlines, and framing properly display the triptych wall relief, sofa back, and accent chair. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 0.3333333333333333,
+          "earned_points": 0.25
+        },
+        {
+          "id": "CP_D5_view_inspect_portal_and_raft",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_six_shot_diagnostic_sightlines",
+          "item": "[D5] Camera composition for CAM_inspect_portal_and_raft",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_portal_and_raft] The camera frames the acoustic portal, sliding leaves, suspended felt raft, and lamp shade adequately with recognizable sightlines, displaying minor margin crop at the anchors. | Observed Defects: cam_CAM_inspect_portal_and_raft: Minor crop on the upper suspension cable ceiling anchors and lower floor guide details.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_CAM_inspect_portal_and_raft: Minor crop on the upper suspension cable ceiling anchors and lower floor guide details."
+          ],
+          "max_points": 0.3333333333333333,
+          "earned_points": 0.25
+        },
+        {
+          "id": "CP_D5_view_inspect_sofa_rug_and_lamp",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_six_shot_diagnostic_sightlines",
+          "item": "[D5] Camera composition for CAM_wide_sofa_rug_and_lamp",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_wide_sofa_rug_and_lamp] The view is recognizable and accurately captures the diagonal perspective framing the sofa, cushions, bolsters, and rug, but misses clear sightline framing for the specified R6 lamp elements. | Observed Defects: cam_CAM_wide_sofa_rug_and_lamp: The R6 lamp with pleated shade, stem, and base is not clearly framed in its expected position or configuration behind the sofa.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_CAM_wide_sofa_rug_and_lamp: The R6 lamp with pleated shade, stem, and base is not clearly framed in its expected position or configuration behind the sofa."
+          ],
+          "max_points": 0.3333333333333333,
+          "earned_points": 0.25
+        },
+        {
+          "id": "CP_D5_view_inspect_sink_window",
+          "dimension": "D5",
+          "rubric_id": "R5_native_camera_preservation_and_six_shot_diagnostic_sightlines",
+          "item": "[D5] Camera composition for Cam_z_inspect_sink_window",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_Cam_z_inspect_sink_window] The camera framing aligns well with the sink, faucet, and window pane, clearly showing the requested features with proper sightlines. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 0.3333333333333333,
+          "earned_points": 0.25
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 93.54 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 93.54 / 100.",
+      "provenance": {
+        "task_id": "3d_059_edit",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "scene.blend": "c82a0f6c9dff4e731068fa9303ecdc555e197d47c8842aea73a2652e59ae05a0",
+          "scene_manifest.json": "afcd240faf9970af04f379cc064cf8118a62b5e53af0af19bfc5eeea89008c79",
+          "simulation/meshes/col_loose_throw_pillow_wall.obj": "56f51d94b7dedda6ec135ec09284170aaba74bee52e30d8553b456e6c3d70bc6",
+          "simulation/meshes/col_loose_throw_pillow_window.obj": "96136088a1a8eafa3defc2794575a4ba7beb5a3b3a84027a3ba9137654db44cc",
+          "simulation/meshes/col_terracotta_bolster_wall.obj": "d380c2d6d8603340bfd790a9e8fa96ca0e340929fc278233f558848ea27da750",
+          "simulation/meshes/col_terracotta_bolster_window.obj": "790d661ae31049028e4f15c8802d83c802629dcb24d146b1a5ebcc7c3bee418d",
+          "simulation/meshes/viz_000_preserved_sofa_frame_fabric_sofa.obj": "c59a60e9b77340328c5a4b5c806aff56d715be1c0f4b163822728ee0d5ea6462",
+          "simulation/meshes/viz_001_preserved_sofa_frame_metal_sliding_door.obj": "11eaf3a67b4d8757d48859cf7a1fcd51565cee8b0bd8ded138bec287a51acd48",
+          "simulation/meshes/viz_002_woven_seat_cushions_fabric_sofa.obj": "af67c8405afcd5ccb49a096a1e34d854f90db0b582bfd2b5f7c565c419e38e1c",
+          "simulation/meshes/viz_003_sink_window_pane_glass_window.obj": "3f9adfb3b8760bc321540381baa177c1fa4c6ef4cc8b54b917fbae3b59e5775d",
+          "simulation/meshes/viz_004_preserved_floor_and_walls_floor.obj": "4dcacd721075c9b3c8ae6c647c564242e662ccea73fd6944754cd3d665e5e1b4",
+          "simulation/meshes/viz_005_preserved_floor_and_walls_base.obj": "fcc83f270f554b1e04b7939909a626d077b2110f71ae2b827583dc92bd66be52",
+          "simulation/meshes/viz_006_preserved_floor_and_walls_grey_wall.obj": "344e6af873b6bf93d503131c826e0e6644d85383709769f7dfd62b77fcd17438",
+          "simulation/meshes/viz_007_preserved_floor_and_walls_wallpaper.obj": "51ca90e36aeaf336f3c8c3a802e8dacb50c953f177389e4af98b9b3b9be4134f",
+          "simulation/meshes/viz_008_preserved_ceiling_slab_floor.obj": "1cb11a4efbae472210e715903c922e43334cf6c8d40d1b6ece887d5a0a20aef1",
+          "simulation/meshes/viz_009_preserved_ceiling_slab_base.obj": "6e1bfbff1db3b728de3f079d1fb8e438bbb005b63c726d1ae7a8330db337c6f3",
+          "simulation/meshes/viz_010_preserved_ceiling_slab_metal_sliding_door.obj": "2274096500d075c4b4e8d545ee1af5ed39b26214e9b2239ddbfd5504f3f54b43",
+          "simulation/meshes/viz_011_preserved_dining_table_antracite.obj": "7d4031c62f239c5b7e1b3de60f8300ae5c6d8c27fdad58240f5c59e367bc45c1",
+          "simulation/meshes/viz_012_preserved_dining_table_anta_cucina.obj": "4f24b4d6c52b2181ffb52f58772fc36d34be02702ebe15de89ce84eae6e69ab0",
+          "simulation/meshes/viz_013_preserved_track_lights_metal_dark.obj": "e9798389afdb1e6df8c61645413f640d74cd1cf4098933706b20faa4c9441e2d",
+          "simulation/meshes/viz_014_preserved_track_lights_aluminium.obj": "9cbd9b3c756d7c328196d0c5578d0887272ab991d680802037bffe11063995d1",
+          "simulation/meshes/viz_015_preserved_track_lights_chrome.002.obj": "368254ea536b257b024585a9de695cc6c1b1afa2d107cd7b472560069c6b3105",
+          "simulation/meshes/viz_016_preserved_track_lights_glass_spot.obj": "795e4ab53a643b1436016d0101a463144b2ecd0a6bd6594df978a7e1c3fccd20",
+          "simulation/meshes/viz_017_preserved_armchair_and_poufs_velvet.obj": "cb2ffc1297825c39bb98f61b1c521eaf6b0bc7fe463869a4e6c163f8fa195b1b",
+          "simulation/meshes/viz_018_preserved_armchair_and_poufs_wood.obj": "bd7a4177f43c8963f856e8595eccc30ebaadb4aad9299789b78b4ef880ad4ab5",
+          "simulation/meshes/viz_019_preserved_armchair_and_poufs_red_leather.obj": "5ec8f8355521b99de6f0c3fa87ba0b3df3e9fb61b6521dafacbfe6023131c1ba",
+          "simulation/meshes/viz_020_preserved_armchair_and_poufs_pillow.obj": "dcf4d3b480b476abd894e7881618c4099f17c8c80f8b1d5fb2fdcb95b649d399",
+          "simulation/meshes/viz_021_preserved_armchair_and_poufs_fabric_pouf.obj": "6738dccfb88975c8149303fa8a4448db2ac901e8affabf86b0cfc5d68b98a9e2",
+          "simulation/meshes/viz_022_preserved_armchair_and_poufs_fabric_pouf_2.obj": "3e15864f5f9d2bb05c5dd82840a1cebceea1727b66481ce743d7475406bb022c",
+          "simulation/meshes/viz_023_preserved_side_table_table.obj": "a135ea7881aac4c07ff7e92678d81770d018ce3eab085801b1cc7c2c363b08e6",
+          "simulation/meshes/viz_024_preserved_side_table_rubber_table.obj": "d9925201744f69aae0b7f4823a304a93d0a24ba53674134919bf201d2995c2bc",
+          "simulation/meshes/viz_025_preserved_side_table_chrome_door.obj": "dbaa7e97035c2957978fa9a70b9829bd6f6f011e1d27cb019e70d4b5dd000418",
+          "simulation/meshes/viz_026_bottiglia_cristallo_glass_bottle.obj": "517611bb98722bd285af78f104f79a75a9d6bef8538b4e673e169b813be0ed68",
+          "simulation/meshes/viz_027_preserved_side_table_glass_bottle.obj": "2a164ae986a629d355ad9a294da97593032db69491842d2a80472f018e50dd36",
+          "simulation/meshes/viz_028_preserved_bookcase_and_tv_rubber.obj": "8507703dc78cbfdce9d77fb60eec93b6d69a964d55d963c065855e0748334de7",
+          "simulation/meshes/viz_029_preserved_bookcase_and_tv_lamp_pubble_grey.obj": "12ba22d831303d1f6b317cd680f34a8c28a35198b94abd71942f8fb2be9e0786",
+          "simulation/meshes/viz_030_preserved_bookcase_and_tv_lamp_gubi.obj": "1eeb454d96d346574d6b6f5b130a5ede47d6e1e1440f23ea9a65e64a3c95a067",
+          "simulation/meshes/viz_031_preserved_bookcase_and_tv_lamp_metal_grey.obj": "5cacc7c43f538b25e2b7f1a47350da245161de125ab9af8f05cd3ae116deca6c",
+          "simulation/meshes/viz_032_preserved_bookcase_and_tv_wood_library.obj": "cc093d8a4b35a6747d87c1981a78e122742c54bca00fa24d1723898fcc8479a2",
+          "simulation/meshes/viz_033_preserved_bookcase_and_tv_glass_plane_library.obj": "e4b760d68eccd38b57682b218eb4a6af86ef3dfb07429a70af6c6d07e846c89a",
+          "simulation/meshes/viz_034_preserved_bookcase_and_tv_metal_dark.obj": "c2f1b9301e989f93f502b0627c19e26a499a756b97f11417fb92ba2eb4c6359d",
+          "simulation/meshes/viz_035_preserved_bookcase_and_tv_tv_panel.obj": "8b076b14ebb960ed3d017bb33282974aa2a21bfd6a18d0e3daf3161bb7abeb25",
+          "simulation/meshes/viz_036_preserved_bookcase_and_tv_base_tv.obj": "96f4fe67708386033f159c71f2e331e1c98b24845c27f2aa2521669f8932d900",
+          "simulation/meshes/viz_037_preserved_bookcase_and_tv_display.obj": "37f3605dcb559dd4faea09ced0e0fc7bcb0bcf63e584e3dac49c9f4a25ffbd9f",
+          "simulation/meshes/viz_038_preserved_bookcase_and_tv_tv.obj": "96c3d23f3278d9f1aea497e5166a94874b81f701ccf3064ffb084afe165dd5f0",
+          "simulation/meshes/viz_039_preserved_bookcase_and_tv_glass_tv.obj": "de2d842462412ffb2cf1fada1973c5dd949097e221a510d29e07cb11348ffafc",
+          "simulation/meshes/viz_040_preserved_bookcase_and_tv_book.obj": "2e37c57455e3ab53d33e1138e9d006c6ab677982a2833925fb5aaa1f5e2fe133",
+          "simulation/meshes/viz_041_preserved_bookcase_and_tv_book_page_living.obj": "7945d55c6563825b113cbbe779a5be2f07ea9ddf94541ea4abde3128732967a3",
+          "simulation/meshes/viz_042_preserved_bookcase_and_tv_book.obj": "706ca05043365d20a1587e35aa8e86b7062790f1ffbca41c6f616e0b3d5de76f",
+          "simulation/meshes/viz_043_preserved_bookcase_and_tv_book_page_living.obj": "6c7ccac90a8cb390c9a1f16aaf0f91a35f3f5e90237880ad9dcc1859f8468f79",
+          "simulation/meshes/viz_044_vase_vase.obj": "5b0f58da006ef1b0b816507f5370727a5a544b7444d9b421a039c6331a7e15da",
+          "simulation/meshes/viz_045_new_works_kizu_table_lamp_small_mat1_white_translucent.obj": "642f18ed7e1e04c637f869ad8aa0bd72a232c5ec883de824518132dd291802fb",
+          "simulation/meshes/viz_046_new_works_kizu_table_lamp_small_mat1_marble.obj": "ddc012ed66f866872a101fd94c523ce170e30dc4597b99c137ff924d3e2b3495",
+          "simulation/meshes/viz_047_new_works_kizu_table_lamp_small_mat1_plastic.obj": "c64e0eada3007b5df3a38865ac1fcced25d589d7aa8c9505c019a7e2ecb5e38f",
+          "simulation/meshes/viz_048_new_works_kizu_table_lamp_small_mat1_lamp_emission.obj": "10256f1d2447ba7da54e795d9c84c51aaac2c46582dfc33057917c1136c1dfb2",
+          "simulation/meshes/viz_049_new_works_kizu_table_lamp_small_mat1_metal.obj": "34a068d244c394d1b96d20df72ecaafc13b51011269ba28ea79d48adafaa72b7",
+          "simulation/meshes/viz_050_acoustic_portal_frame_qt_quartered_oak_longitudin.obj": "4abfe79d6b5110a56ee14d804eb41d24e1705bcbadb356c7786fdc941dd92f1b",
+          "simulation/meshes/viz_051_acoustic_portal_frame_qt_quartered_oak_horizontal.obj": "574bb53ee4ebb7281707bdc2e929763b92d6eb009a9c72e8274e6c9b9e107e63",
+          "simulation/meshes/viz_052_acoustic_portal_frame_qt_blackened_steel_and_flus.obj": "6be895411c51fcb753f281d0284e3d923572cb4c7fb9daf1accf2265123bc127",
+          "simulation/meshes/viz_053_acoustic_portal_frame_qt_graphite_construction_li.obj": "285313a4d83af0a16ea0b50dd2f1b06ddf446a14ea84000da37ba44beb7ef34d",
+          "simulation/meshes/viz_054_portal_transom_flap_qt_quartered_oak_horizontal.obj": "8b136ea5b11677d504bbd043c0a6ad13b3a0db9ce843c2ec664a87224284f812",
+          "simulation/meshes/viz_055_portal_transom_flap_qt_quartered_oak_longitudin.obj": "3639adc5f7f5a3eb1d86027405da32d26a9769a66cac722abc47b952938f3fb8",
+          "simulation/meshes/viz_056_acoustic_portal_frame_qt_aged_bronze_fixing_hardw.obj": "ab9c89156f666a82df6e2252f9a08941a2fd154b0d5a03512328a0a6d0bb8ec0",
+          "simulation/meshes/viz_057_portal_transom_flap_qt_aged_bronze_fixing_hardw.obj": "13decb81a006e608754cd6f712706f92929920dc538d98c7b9188df20dbe8cf4",
+          "simulation/meshes/viz_058_divider_leaf_window_side_qt_quartered_oak_longitudin.obj": "e6655261728699ee239c95f6f6e367e75084502d14838b01ed7a956e34016c23",
+          "simulation/meshes/viz_059_divider_leaf_window_side_qt_blackened_steel_and_flus.obj": "55c10d692b146f694490c45cbf23bda232e7c07264590de744ebec9879fee725",
+          "simulation/meshes/viz_060_divider_leaf_window_side_qt_aged_bronze_fixing_hardw.obj": "b4f24de22175c09c671c3c9a413ff7ab6deae532c203d4cb110cdbb6c01be0c6",
+          "simulation/meshes/viz_061_divider_leaf_window_side_qt_quartered_oak_horizontal.obj": "04d22c1654569de2e5391914187a10f5622710fb1feebf530d382d6e40bf7f86",
+          "simulation/meshes/viz_062_divider_leaf_window_side_qt_channel_welt_oat_linen.obj": "0d805408d5292967ed13a8e0e439d6dcdff69ff7223abc78af635047fa374b1d",
+          "simulation/meshes/viz_063_divider_leaf_window_side_qt_channel_upholstery_oat_m.obj": "00b3edd1e4ed815fa07fc114a3a203913dc7c34ba7b274cfffb26ea574e53a45",
+          "simulation/meshes/viz_064_divider_leaf_wall_side_qt_quartered_oak_longitudin.obj": "a7b9759021f960cb24fdd67e654ec4736d5ff3ed3dbde51d336eba91bff74b69",
+          "simulation/meshes/viz_065_divider_leaf_wall_side_qt_blackened_steel_and_flus.obj": "be222cd7f853ff4b5dda9eac051b50bc638dc09d9d719e0ecc7c5c50c0206bc1",
+          "simulation/meshes/viz_066_divider_leaf_wall_side_qt_aged_bronze_fixing_hardw.obj": "59c197fab267b8da71b34ee63ca97751855c4a3ececfe9e9bff8a59216b90142",
+          "simulation/meshes/viz_067_divider_leaf_wall_side_qt_quartered_oak_horizontal.obj": "8183d4dd0f3a78b60d81d20d89ac13d7b5356dadcdbf464fe252101f6e5efbe3",
+          "simulation/meshes/viz_068_divider_leaf_wall_side_qt_channel_welt_oat_linen.obj": "231dddc02110c4398a545e6fb0fe1efd042df04b7fec7119c7e36427a20c310d",
+          "simulation/meshes/viz_069_divider_leaf_wall_side_qt_channel_upholstery_oat_m.obj": "30dfc870ee48eaf91d0fa67fd1ec70dc2943fa50104ab9e9257f99dc03644c66",
+          "simulation/meshes/viz_070_suspended_felt_raft_qt_quartered_oak_horizontal.obj": "f4d280fe275f8996b166f738c8f4c4704bdb18b3e6d7c1d28267441db09490ec",
+          "simulation/meshes/viz_071_suspended_felt_raft_qt_raft_backing_pressed_fla.obj": "cdf901efbb2ff40b056d71f99b2a5f6cf1d78ba694f5934bfcdcf1c217479c06",
+          "simulation/meshes/viz_072_suspended_felt_raft_qt_cloud_light_ivory_needle.obj": "5c8114730b0f83eb3785e6eecf7af22a50af07aa34812808a5d9d47b0be65577",
+          "simulation/meshes/viz_073_suspended_felt_raft_qt_cloud_fins_exterior_face.obj": "e608f7de51e9d0e26802bc8c67a62f60ce62267a4a95372c0a73098ee6574cb9",
+          "simulation/meshes/viz_074_raft_suspension_cables_qt_aged_bronze_fixing_hardw.obj": "ca99daeaa3d4ae00b8774509dd76d4ad38e8e2d25e8acc01e57751eca01f8e6c",
+          "simulation/meshes/viz_075_raft_suspension_cables_qt_warm_brushed_brass.obj": "78ee4783833b2b1acbec0fb85df2f75c8a4670005a553146ae35467e85fe7a0a",
+          "simulation/meshes/viz_076_raft_suspension_cables_qt_blackened_steel_and_flus.obj": "bc0f3bc1248b4862a7eb5cb2572cff956584b481a4d62ce0e885280096763e7f",
+          "simulation/meshes/viz_077_textile_relief_left_qt_quartered_oak_longitudin.obj": "986f6eaf2af18ee6b2fd70ec795a76c7676fd49f9b811fc42271a321f01031f6",
+          "simulation/meshes/viz_078_textile_relief_left_qt_cork_isolating_reveal.obj": "d6c3462b36a9c504885c87b66be6da6bcfe3128befddfb98cfe34f544f2f7055",
+          "simulation/meshes/viz_079_textile_relief_left_qt_compressed_wool_sienna.obj": "ce79f9115a9b6040eb69fad32b5fa45ad0de817cfe16b3a82a340582f8e4fe7e",
+          "simulation/meshes/viz_080_textile_relief_left_qt_pressed_wool_fired_clay.obj": "6abd89841f93a7d13a25ba397fb7d32345470a9c2fd33701c29284d351dbc247",
+          "simulation/meshes/viz_081_textile_relief_center_qt_quartered_oak_longitudin.obj": "f6cd2261e1716880505c3ccd98257c9c7b15d869b7a91efc3abedcbd31affb69",
+          "simulation/meshes/viz_082_textile_relief_center_qt_cork_isolating_reveal.obj": "ad3bbf885684781bb8d5f0d1420999a5c58285f31b7152211db4221ba5f4fe75",
+          "simulation/meshes/viz_083_textile_relief_center_qt_pressed_felt_natural_ivo.obj": "e831ca3a8940c31c1a39190144d83b299dbc45c0364faae5ec33d6e1b5a8dd73",
+          "simulation/meshes/viz_084_textile_relief_center_qt_cloud_light_ivory_needle.obj": "d3626a4d981d16c6c77375c99a44d089c49fe243e3d406fde9bac7cea98aec6d",
+          "simulation/meshes/viz_085_textile_relief_right_qt_quartered_oak_longitudin.obj": "87ef96524d7d2bd6f6c777e3783b2d3a37332777e7f841c8465fb81d99b4a75d",
+          "simulation/meshes/viz_086_textile_relief_right_qt_cork_isolating_reveal.obj": "f5019e255824f027f39748b9211851bd887c93b349114616acc8f9e48ec287a1",
+          "simulation/meshes/viz_087_textile_relief_right_qt_compressed_wool_shadow_o.obj": "3954afaa5f8ce949c214ef6cf88b3e4789839c6d1903a1622bffbfb72612f19c",
+          "simulation/meshes/viz_088_textile_relief_right_qt_pressed_wool_olive_leaf.obj": "e80318755ce528df404e10d12b2635a4265fb4e7fa89c1a1949cd248b1f9ca06",
+          "simulation/meshes/viz_089_loose_throw_pillow_window_qt_flax_boucl_feather_cushi.obj": "093fd8140a3dd8e43654283fce9bb810fdd6c1871f8899a736175b9b72a0b5e4",
+          "simulation/meshes/viz_090_loose_throw_pillow_window_qt_oat_linen_piping.obj": "5ab97216cb013a7a41d2412b738217086a7dfa7e5b4485f30bd6e059559eefa8",
+          "simulation/meshes/viz_091_loose_throw_pillow_wall_qt_flax_boucl_feather_cushi.obj": "7e86b3ede1817dba87a7e130f7785ce55650e1bb23a882026858ad4846176ed7",
+          "simulation/meshes/viz_092_loose_throw_pillow_wall_qt_oat_linen_piping.obj": "7846462e5b1afbd7b797c033261b5e75a88e590c41c2724e7675d6caa3fccdb3",
+          "simulation/meshes/viz_093_terracotta_bolster_window_qt_cinnamon_terracotta_line.obj": "457877ca36108e6084fa9c0dfbee5fb151937444bc05df6d912e7c5a91b623c6",
+          "simulation/meshes/viz_094_terracotta_bolster_window_qt_contrast_bolster_piping_.obj": "21d59be0dbd7216d585111a88076426b13b74521ba518302b0281b075465f1af",
+          "simulation/meshes/viz_095_terracotta_bolster_window_qt_cinnamon_linen_endcaps.obj": "306aeaa8947901eb14573aa5f186f2c13acf57fe89a5afaef1a096e4a0c7fb53",
+          "simulation/meshes/viz_096_terracotta_bolster_wall_qt_cinnamon_terracotta_line.obj": "30771ae64615d95a781b09f9dc6a92742c2c61e346b6eb23847d0bec64b3bb10",
+          "simulation/meshes/viz_097_terracotta_bolster_wall_qt_contrast_bolster_piping_.obj": "f6db2db02aeb1221dab43117ea4ee0047c21781fd5146bbc34be20b9663ba6aa",
+          "simulation/meshes/viz_098_terracotta_bolster_wall_qt_cinnamon_linen_endcaps.obj": "9dfb9272c7234ddfd32b6f9bdbbb29858be49c0e2862e4467f5877f6a3f1fcc9",
+          "simulation/meshes/viz_099_rounded_bound_rug_qt_rug_selvedge_sage_twist.obj": "4540a1f5b8eac56e6409e5a6297e8217b50ee5949962861ddd9d7d8d7c146b99",
+          "simulation/meshes/viz_100_rounded_bound_rug_qt_rug_inlaid_yarn_flax.obj": "f2c9960d71a1c3f4bd5f1217e0c05073e79499f06f8a1de75df72d1eb9f424cc",
+          "simulation/meshes/viz_101_pleated_lamp_stone_base_qt_honed_pale_limestone.obj": "28c41f2c305c1750d65078aa9ba4bebcf9a215d969f73d18935b13af18b95399",
+          "simulation/meshes/viz_102_pleated_lamp_stone_base_qt_warm_brushed_brass.obj": "d8759b37931aa23e91bb9e24777bf9a57dcf785353b310cd451e83db35b95a29",
+          "simulation/meshes/viz_103_pleated_lamp_stone_base_qt_aged_bronze_fixing_hardw.obj": "cb9a17616d4ef8370eb4ff60c8caab955940c2aaae8ae66288756236f57871cf",
+          "simulation/meshes/viz_104_lamp_stem_and_arm_qt_aged_bronze_fixing_hardw.obj": "1e32e1831715a0a12cc7c4bea850af7817e9ba6ea3f083253c9da7c59f9b3559",
+          "simulation/meshes/viz_105_lamp_stem_and_arm_qt_quartered_oak_longitudin.obj": "357f6bc6387db7c3cd42419fda2f3a83733a92e189941a7e3cd33012abbe264a",
+          "simulation/meshes/viz_106_lamp_stem_and_arm_qt_warm_brushed_brass.obj": "6f1a0efa322cc24a2e2a14308338787d356f1aa2ac08b191c56168b787a0240e",
+          "simulation/meshes/viz_107_lamp_stem_and_arm_qt_porcelain_lampholder.obj": "3cf8051cae21f8fa110abb468100659c04dbd8903ca3f49da1f9deb48f58b1a6",
+          "simulation/meshes/viz_108_lamp_stem_and_arm_qt_fine_off_white_pleated_l.obj": "9f7ee6903c0006604f3b9d8c4023690f206a173c60262aa0c617121de9dee332",
+          "simulation/meshes/viz_109_lamp_stem_and_arm_qt_linen_shade_hem_bound_ed.obj": "594cd905f1dc414cdc577b47c0fc24139f68dd90dc509c8ae18ea0b1ff3713b0",
+          "simulation/meshes/viz_110_lamp_stem_and_arm_qt_linen_lamp_opal_undersid.obj": "483d4996f05e2fc13b4db0201478e53af17ce32dc8c0c273cc96c88f35a6f83f",
+          "simulation/meshes/viz_111_kitchen_stationary_context_base.obj": "e1c1590ac0b9cd9c4a79591d42614cf1173531cd17985e2d16806502f751fa88",
+          "simulation/meshes/viz_112_kitchen_stationary_context_lead.obj": "0acc4ded1217869e2a46f606bafbfb96a241cbac2036fe4c288d5d447147a3ee",
+          "simulation/meshes/viz_113_kitchen_stationary_context_anta_cucina.obj": "3e7d5e761921ed82c252f4da9d58dce13e453778de714a0699f2dc35930586d4",
+          "simulation/meshes/viz_114_kitchen_stationary_context_chrome_door.obj": "c10858ecbf097832a53b98495fa652769785af55b51f3d160cd406d666338edd",
+          "simulation/meshes/viz_115_kitchen_stationary_context_alumin.obj": "d1c1403f3070c2b171371da9a9bed13d21843f6ee48aaefe42449cd4bff1c51a",
+          "simulation/meshes/viz_116_kitchen_stationary_context_alum_map.obj": "e50613501e4ea37bce07c17a8c76858d33142f28310fd6956e5adb6d10fe5595",
+          "simulation/meshes/viz_117_kitchen_stationary_context_book_kitchen.obj": "939ee3278e7843a9038c578f34b36086a801294af2dd23aadf6abf22056ba244",
+          "simulation/meshes/viz_118_kitchen_stationary_context_book_kitchen.001.obj": "f21d6cc392d7cee43108b8d02cf600eb6e32b84cbaee36546e55f4e00cd88997",
+          "simulation/meshes/viz_119_kitchen_stationary_context_book_kitchen.002.obj": "f80b1f00aa2f7d0cd94512b7c09dbd09ef926783f79a0c0eeaf6ce038d69b040",
+          "simulation/meshes/viz_120_kitchen_stationary_context_book_kitchen.003.obj": "c00c7ada31beac27efd4e9de2f95c10dd8b69b0967a822f2df619a45466d99f6",
+          "simulation/meshes/viz_121_kitchen_stationary_context_book_kitchen.004.obj": "b9d00e05f12ffc2200df102e63ffd59daca0e8f6cca556e96209f84dbade863b",
+          "simulation/meshes/viz_122_kitchen_stationary_context_book_kitchen_page.obj": "0c518404f560a042e97ed10744510257cf12b1dc264724116abd5621202b280e",
+          "simulation/meshes/viz_123_kitchen_stationary_context_glass_kitchen.obj": "6480c1a387bd2c0304745434613e23cd187ef9ab1d3588b090f048395f816efc",
+          "simulation/meshes/viz_124_kitchen_stationary_context_plaster.obj": "d0ad3377bd7a7a7d58ee526aa8a0fd2b10bac26173b66c439b3a42bb02b651c5",
+          "simulation/meshes/viz_125_kitchen_stationary_context_fridge_side.obj": "26b0f66affc35cd5638d76a127b48fb512b16248937bfa6326a20d3194a90e35",
+          "simulation/meshes/viz_126_kitchen_stationary_context_fridge.obj": "1eb16d078cf070500156ef946c85deec76c44b32c26a753015786b10bc0f2330",
+          "simulation/meshes/viz_127_kitchen_stationary_context_fridge_handle.obj": "1db37cf33a8b24420ca0896d0ce855334a19dcc190f17006af6ec9dde326e42a",
+          "simulation/meshes/viz_128_kitchen_stationary_context_fridge_base.obj": "759da01c5be3e5a363b65d487e425ac4995cee8b8f24b18204ea946705ca9b79",
+          "simulation/meshes/viz_129_kitchen_stationary_context_antracite.obj": "b13aa1bcdf56a3d74fa3334f37410996658e1ccc2bb3ec5237757d6d11189e65",
+          "simulation/meshes/viz_130_kitchen_stationary_context_metal_dark.obj": "7a7180172f8353eec118f2689ea182e48b1d80e2b3bce4af10b8c1ccbfa344ab",
+          "simulation/meshes/viz_131_native_glazed_openings_window.obj": "30ce85118c6868a1dc261076a590b5f9e511e473ed4484cd372ab037c35ca208",
+          "simulation/meshes/viz_132_native_glazed_openings_alumin.obj": "5b8f3a9dd9ab43d530ec4d181072d9cfd2c7f84c2ca324139f5d48d0d4e2fb2c",
+          "simulation/meshes/viz_133_native_glazed_openings_rubber.obj": "31bb4fd5fd0f2207f9e1355a7d03784de3e4444cc6c393f76353d1013b553971",
+          "simulation/meshes/viz_134_native_glazed_openings_foregrou.001.obj": "dfb7003b55df50cba2139cfe9029abf7f29bbfa52d7e1a92f05835258cc2f97f",
+          "simulation/meshes/viz_135_native_glazed_openings_door.obj": "d38e37c2fcdff56ae29dbe1dffa53943b9d701e61d28421fbbcb80e58dd7127e",
+          "simulation/meshes/viz_136_native_glazed_openings_alumin.obj": "065ab1d9d5a2a8f0d0753e5fb469c3ee3cffa9470eefea47354270238021c1be",
+          "simulation/meshes/viz_137_native_glazed_openings_glass_window.obj": "a2a005ffd0da0aeecc90140728002ac7eca05c1272c575e9190029056809d324",
+          "simulation/meshes/viz_138_native_glazed_openings_foregrou.obj": "c2178f1c345a9792747cccb4aba6aa9ecb3848664699491bcd9d656815cd57d8",
+          "simulation/meshes/viz_139_stair_context_floor.obj": "8d67e3c388864c1c180d72532917ca68c5483aa7734f4f9206af644960ef7a09",
+          "simulation/meshes/viz_140_native_dining_chairs_fabric.obj": "075fc85f5a30643b723248368f1a15c3df88be8dfea3dd1099f5d494a9ee9ce7",
+          "simulation/meshes/viz_141_rounded_bound_rug_woven_rug_border_and_backin.obj": "7a6d3d0164fb1e7718cfc483a124e1850de2b8f6d8d4def0fc5e73d10261bec8",
+          "simulation/meshes/viz_142_rounded_bound_rug_ivory_woven_rug_field.obj": "1cc0e03b159ab39e0d29269d9d4fef99f0863fa606f8fe1a00507dfe0cf561f0",
+          "simulation/scene.xml": "f49ddb7ff1b18730d7ea0080747fd4f93c8ad5868b8d4bcbbd5ad09ffa25eedc"
+        },
+        "spec_sha256": "834a6d180e0947a691047ae0507a2ea20c457a095d6a49cfa1d417b04ee36ed2",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

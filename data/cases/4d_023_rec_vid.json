@@ -923,9 +923,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot01_street_entrance_framing",
-            "title": "Shot 1 (Frames 1-17) upper street entrance whip-pan frames street_cyclist and entrance_suv cleanly inside camera frustum",
+            "title": "Shot 1 active camera and framing of street_cyclist, entrance_suv",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_01_street_entrance",
@@ -935,7 +935,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 0.0,
-              "stride": 1
+              "stride": 1,
+              "expected_frames": [
+                1,
+                17
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -946,9 +950,9 @@
           },
           {
             "id": "CP_D5_shot02_wall_upper_launch_framing",
-            "title": "Shot 2 (Frames 18-35) upper retaining-wall tracking camera (>=0.4m travel) frames Skater 1 and board_1_black_jacket through lip launch",
+            "title": "Shot 2 active camera and framing of skater_1_black_jacket, board_1_black_jacket with 0.4 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_02_wall_upper_launch_fail",
@@ -958,7 +962,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 0.4,
-              "stride": 1
+              "stride": 1,
+              "expected_frames": [
+                18,
+                35
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -969,9 +977,9 @@
           },
           {
             "id": "CP_D5_shot03_wall_lower_bail_framing",
-            "title": "Shot 3 (Frames 36-79) lower plaza camera frames Skater 1 cleanly throughout mid-air bail and hands-and-knees tumble",
+            "title": "Shot 3 active camera and framing of skater_1_black_jacket",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_03_wall_lower_bail_fall",
@@ -980,7 +988,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 0.0,
-              "stride": 2
+              "stride": 2,
+              "expected_frames": [
+                36,
+                79
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -991,9 +1003,9 @@
           },
           {
             "id": "CP_D5_shot04_wall_lower_walkoff_framing",
-            "title": "Shot 4 (Frames 80-110) lower plaza jump-cut camera frames Skater 1 during recovery walk-off toward kiosks",
+            "title": "Shot 4 active camera and framing of skater_1_black_jacket",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_04_wall_lower_walkoff",
@@ -1002,7 +1014,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 0.0,
-              "stride": 2
+              "stride": 2,
+              "expected_frames": [
+                80,
+                110
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1013,9 +1029,9 @@
           },
           {
             "id": "CP_D5_shot09_wall_follow_drop_make_framing",
-            "title": "Shot 9 (Frames 623-740) continuous over-the-wall follow camera (>=4.5m 3D travel) keeps board_1_black_jacket framed across approach, airborne drop, touchdown, and rollaway",
+            "title": "Shot 9 active camera and framing of board_1_black_jacket with 4.5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_09_wall_follow_drop_make",
@@ -1024,7 +1040,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 4.5,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                623,
+                740
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1035,9 +1055,9 @@
           },
           {
             "id": "CP_D5_shot10_wall_lower_replay_make_framing",
-            "title": "Shot 10 (Frames 741-803) lower retaining-wall replay camera frames Skater 1 and board_1_black_jacket across launch, landed crouch, and kiosk rollaway",
+            "title": "Shot 10 active camera and framing of skater_1_black_jacket, board_1_black_jacket",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_10_wall_lower_replay_make",
@@ -1047,7 +1067,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 0.0,
-              "stride": 2
+              "stride": 2,
+              "expected_frames": [
+                741,
+                803
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1058,9 +1082,9 @@
           },
           {
             "id": "CP_D5_shot11_kiosk_finale_cruise_framing",
-            "title": "Shot 11 (Frames 804-832) medium-telephoto kiosk-row finale camera frames Skater 1 during upright skateboard cruise beside dining pavilions",
+            "title": "Shot 11 active camera and framing of skater_1_black_jacket",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_11_kiosk_finale_cruise",
@@ -1069,7 +1093,11 @@
               ],
               "ndc_margin": 0.005,
               "min_camera_travel_m": 0.0,
-              "stride": 2
+              "stride": 2,
+              "expected_frames": [
+                804,
+                832
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1086,9 +1114,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot05_planter_run_tracking_framing",
-            "title": "Shot 5 (Frames 111-402) skyward-tilt to low planter-side tracking camera (>=5.0m travel) frames board_2_planter_rider across close push run and planter-corner launch",
+            "title": "Shot 5 active camera and framing of board_2_planter_rider with 5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_05_planter_run_descent",
@@ -1097,7 +1125,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 5.0,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                111,
+                402
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1108,9 +1140,9 @@
           },
           {
             "id": "CP_D5_shot06_low_ledge_match_landing_framing",
-            "title": "Shot 6 (Frames 403-487) visual-rhyme low wide follow camera (>=1.8m travel) frames Skater 3 and board_3_ledge_rider from airborne entry through rollaway",
+            "title": "Shot 6 active camera and framing of skater_3_loose_tee_jeans, board_3_ledge_rider with 1.8 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_06_low_ledge_match_landing",
@@ -1120,7 +1152,11 @@
               ],
               "ndc_margin": 0.015,
               "min_camera_travel_m": 1.8,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                403,
+                487
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1131,9 +1167,9 @@
           },
           {
             "id": "CP_D5_shot07_night_ledge_insert_framing",
-            "title": "Shot 7 (Frames 488-534) night spotlight fisheye follow camera (>=0.7m travel) frames board_4_shirtless_rider across curb drop and rollaway",
+            "title": "Shot 7 active camera and framing of board_4_shirtless_rider with 0.7 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_07_night_ledge_insert",
@@ -1142,7 +1178,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 0.7,
-              "stride": 2
+              "stride": 2,
+              "expected_frames": [
+                488,
+                534
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1153,9 +1193,9 @@
           },
           {
             "id": "CP_D5_shot08_stone_stairs_leap_framing",
-            "title": "Shot 8 (Frames 535-622) elevated stair-set pan-and-tilt camera frames Skater 4 and board_4_shirtless_rider across upper approach, 9-stair flight, and lower rollaway",
+            "title": "Shot 8 active camera and framing of skater_4_shirtless_rider, board_4_shirtless_rider",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_08_stone_stairs_leap",
@@ -1165,7 +1205,11 @@
               ],
               "ndc_margin": 0.01,
               "min_camera_travel_m": 0.0,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                535,
+                622
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1190,9 +1234,253 @@
               "ref_video": "inputs/reference.mp4",
               "question": "Evaluate on 0-4 strictly within D5 (camera cinematography, perspective, and shot framing): (1) does the montage reproduce the distinctive skate-video lens & motion contrast—opening Dutch street whip-pan, ultra-low wide fisheye tracking (including flying right off the retaining-wall drop behind Skater 1 in Shot 9), skyward canopy tilt-down into close foot-and-deck tracking in Shot 5, night spotlight vignette in Shot 7, and elevated telephoto pan on the stone stairs in Shot 8? (2) does Site A strictly preserve the 180-degree viewing hemisphere (retaining wall screen-left, kiosks/dome background, left-to-right drop and cruise travel) across all lower-plaza views while keeping active boards and landings cleanly readable?",
               "pass_criteria": "Authentic skate-cinematography focal-length variety, smooth dynamic tracking parallax (especially the Shot 5 tilt-to-deck sweep and Shot 9 over-the-wall plunge), seamless Frame 402->403 visual-rhyme framing handoff, strict 180-degree Site A axis consistency, and unobstructed sightlines onto every launch and touchdown.",
-              "deduction_focus": "Deduct strictly for D5 camera defects: (1) static distant centered wide cameras replacing dynamic low follow-cams or over-the-wall tracking; (2) 180-degree left/right screen-direction flips on Site A's retaining wall; (3) severe unintended out-of-frame clipping of active skateboards or landing touchpoints; (4) missing night spotlight falloff in Shot 7."
+              "deduction_focus": "Deduct strictly for D5 camera defects: (1) static distant centered wide cameras replacing dynamic low follow-cams or over-the-wall tracking; (2) 180-degree left/right screen-direction flips on Site A's retaining wall; (3) severe unintended out-of-frame clipping of active skateboards or landing touchpoints; (4) missing night spotlight falloff in Shot 7.",
+              "frames": [
+                1,
+                17,
+                18,
+                35,
+                36,
+                79,
+                80,
+                110,
+                111,
+                402,
+                403,
+                487,
+                488,
+                534,
+                535,
+                622,
+                623,
+                740,
+                741,
+                803,
+                804,
+                832
+              ]
             },
-            "max_points": 1.4
+            "max_points": 0.7
+          },
+          {
+            "id": "CP_D5_shot_01_street_entrance_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                17
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_01_street_entrance (Frames 1 – 17, 0.00 – 0.71 s): Handheld Dutch-rolled whip-pan across upper_street_and_deck tracking entrance_suv and street_cyclist riding rightward past the parked street sedan and distant sidewalk walkers.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_01_street_entrance"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_02_wall_upper_launch_fail_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                18,
+                35
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_02_wall_upper_launch_fail (Frames 18 – 35, 0.71 – 1.46 s): Hard cut at Frame 18 to an ultra-low wide-angle tracking camera on upper_street_and_deck. skater_1_black_jacket crouches deeply on board_1_black_jacket, grabs the rail/nose past parked_plaza_vehicles and upper_wall_spectators, launches airborne off the lip of retaining_wall_structure (Frames 28 – 35), and begins pulling board_1_black_jacket off his feet into his hands over Frames 31 – 35 as he initiates a mid-air bail.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_02_wall_upper_launch_fail"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_03_wall_lower_bail_fall_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                36,
+                79
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_03_wall_lower_bail_fall (Frames 36 – 79, 1.46 – 3.29 s): Hard cut at Frame 36 to a low angle on lower_plaza_ground looking Plaza-North/Plaza-Eastward across plaza_kiosks_and_glass_buildings while lower_kiosk_pedestrians walk Plaza-Westward (leftward) along the kiosk fronts. Entering Frame 36 mid-drop holding the bailed board_1_black_jacket vertically beside him, skater_1_black_jacket releases and kicks board_1_black_jacket completely clear of his body (Frames 37 – 54), touches down off-balance (~Frame 56), and pitches forward onto hands and knees across lower_plaza_ground (Frames 58 – 79).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_03_wall_lower_bail_fall"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_04_wall_lower_walkoff_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                80,
+                110
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_04_wall_lower_walkoff (Frames 80 – 110, 3.33 – 4.58 s): Editorial forward time-skip jump cut at Frame 80 on the lower plaza (a 1-frame stepped editorial actor/board pose transition at Frame 79 -> 80 is expected while Site A's architecture stays world-locked): board_1_black_jacket rests/rolls inverted in the lower-left foreground completely separated from the rider while skater_1_black_jacket walks rightward on foot across lower_plaza_ground, glancing back toward the wall.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_04_wall_lower_walkoff"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_05_planter_run_descent_view",
+            "title": "Shot 5 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                111,
+                402
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_05_planter_run_descent (Frames 111 – 402, 4.63 – 16.75 s): Hard cut at Frame 111 to a skyward view into Site B's tree canopy; skater_2_shorts_crew_socks enters the lower frame (~Frame 124) before the camera tilts swiftly down (Frames 150 – 175) to a close tracking detail of his planted front shoe and pushing rear foot on board_2_planter_rider as the background passerby (planter_and_ledge_bystanders) walks past. Sweeping ultra-low against the bright sky (Frames 195 – 235), the camera captures Skater 2's mid-run pop and front-hand nose grab, his return to planter_plaza_ground, and his energetic rear-foot pushes in the paved lane alongside granite_tree_planter (Frames 255 – 330). Over Frames 335 – 370, Skater 2 crouches low on planter_plaza_ground in the travel lane directly beside the vertical stone side face of granite_tree_planter (never riding atop the raised tree-box rim), grabs the toe-side rail of board_2_planter_rider, and pops/launches airborne past the end corner of granite_tree_planter (Frames 370 – 402), leaving board_2_planter_rider descending rightward at Frame 402.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_05_planter_run_descent"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_06_low_ledge_match_landing_view",
+            "title": "Shot 6 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                403,
+                487
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_06_low_ledge_match_landing (Frames 403 – 487, 16.79 – 20.29 s): Hard visual-rhyme match cut at Frame 403 into Site C—matching the descending board's screen travel and pitch from Frame 402 while switching rider, site, and wide low follow-camera. At Frame 403, skater_3_loose_tee_jeans and board_3_ledge_rider are already airborne beside the low stone ledge (low_ledge_and_market_structures) with the background spectator (planter_and_ledge_bystanders) watching; all four wheels touch down onto low_ledge_plaza_ground (~Frame 416), Skater 3 absorbs the impact through deep knee flexion (Frames 418 – 452), and rolls smoothly rightward past the timber market stall (Frames 453 – 487).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_06_low_ledge_match_landing"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_07_night_ledge_insert_view",
+            "title": "Shot 7 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                488,
+                534
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_07_night_ledge_insert (Frames 488 – 534, 20.33 – 22.25 s): Hard cut at Frame 488 to Site D's dark fisheye spotlight insert. skater_4_shirtless_rider pops board_4_shirtless_rider off the low curved night curb (Frames 495 – 510), lands cleanly onto the lit pavement (~Frame 512), and rolls rightward (Frames 514 – 534).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_07_night_ledge_insert"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_08_stone_stairs_leap_view",
+            "title": "Shot 8 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                535,
+                622
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_08_stone_stairs_leap (Frames 535 – 622, 22.29 – 25.92 s): Hard cut at Frame 535 to an elevated medium-telephoto pan-and-tilt camera at Site E. skater_4_shirtless_rider rolls fast leftward across the upper stone deck (Frames 535 – 556), pops tail-against-stone at the top lip (~Frame 558), tucks both knees high while grabbing the nose of board_4_shirtless_rider mid-air (Frames 564 – 586) to clear the entire 9-step stone_stair_flight with positive 3D swept clearance (zero stair-tread clipping or grazing), lands squarely on the lower stone plaza (~Frame 592) with deep crouch compression (Frames 593 – 609), and extends smoothly into a fast leftward rollaway past the twin-bin receptacle (Frames 610 – 622).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_08_stone_stairs_leap"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_09_wall_follow_drop_make_view",
+            "title": "Shot 9 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                623,
+                740
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_09_wall_follow_drop_make (Frames 623 – 740, 25.96 – 30.83 s): Hard cut at Frame 623 back to the exact same world-locked Site A, entering with skater_1_black_jacket already rolling fast across upper_street_and_deck (a 1-frame stepped reset returning Skater 1 & Board 1 to the upper approach deck at Frame 622 -> 623 is permitted; do not add a standing start). An ultra-low wide-angle follow-camera skims the asphalt beside his hand-grabbed crouch (Frames 635 – 658), launches over the lip of retaining_wall_structure right behind/beneath him (Frames 660 – 706, reproducing the reference edit's dramatic slow-motion airborne float above plaza_kiosks_and_glass_buildings past upper_wall_spectators), captures all four wheels of board_1_black_jacket stomping onto lower_plaza_ground (~Frame 708) with a deep forward torso fold and hand counterbalance without bailing, and tracks his clean rollaway (Frames 716 – 740).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_09_wall_follow_drop_make"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_10_wall_lower_replay_make_view",
+            "title": "Shot 10 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                741,
+                803
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_10_wall_lower_replay_make (Frames 741 – 803, 30.88 – 33.46 s): Hard cut at Frame 741 to a low second-angle camera stationed at the base of the exact same world-locked retaining_wall_structure, executing an editorial multi-angle instant replay of the successful wall drop in real-time cadence (use a clean 1-frame stepped actor/board pose reset at Frame 740 -> 741 back to the upper wall approach while keeping all Site A architecture immobile): skater_1_black_jacket approaches the upper coping past upper_wall_spectators (Frames 741 – 752), launches high off the wall (Frames 753 – 774), lands squarely on board_1_black_jacket atop lower_plaza_ground (~Frame 776) absorbing load into a deep crouch, and rolls away Plaza-Eastward along the kiosk fronts (Frames 784 – 803).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_10_wall_lower_replay_make"
+            },
+            "max_points": 0.06363636363636363
+          },
+          {
+            "id": "CP_D5_shot_11_kiosk_finale_cruise_view",
+            "title": "Shot 11 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                804,
+                832
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "ref_video": "inputs/reference.mp4",
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. shot_11_kiosk_finale_cruise (Frames 804 – 832, 33.50 – 34.67 s): Hard cut at Frame 804 to a medium-telephoto rear-three-quarter tracking view along plaza_kiosks_and_glass_buildings as skater_1_black_jacket stands upright in skate stance atop board_1_black_jacket, cruising smoothly Plaza-Eastward (~3.5–4.0 m/s) across lower_plaza_ground beside the dining pavilions with his arms relaxing outward while the lens pushes tighter on his upper body (board_1_black_jacket visible under his shoes at Frames 804 – 807 before passing below the bottom frame edge).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_11_kiosk_finale_cruise"
+            },
+            "max_points": 0.06363636363636363
           }
         ]
       },
@@ -1289,9 +1577,18 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                111,
+                160,
+                208,
+                256,
+                305,
+                354,
+                402
+              ]
             },
-            "max_points": 1.8333333332500001
+            "max_points": 1.4666666666
           },
           {
             "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part2",
@@ -1319,9 +1616,18 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                535,
+                550,
+                564,
+                578,
+                593,
+                608,
+                622
+              ]
             },
-            "max_points": 1.8333333332500001
+            "max_points": 2.1999999999
           },
           {
             "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part3",
@@ -1349,9 +1655,25 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                18,
+                28,
+                38,
+                48,
+                59,
+                69,
+                79,
+                623,
+                642,
+                662,
+                682,
+                701,
+                720,
+                740
+              ]
             },
-            "max_points": 1.8333333332500001
+            "max_points": 2.9333333332
           },
           {
             "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part4",
@@ -1379,15 +1701,24 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                804,
+                809,
+                813,
+                818,
+                823,
+                827,
+                832
+              ]
             },
-            "max_points": 1.8333333332500001
+            "max_points": 0.7333333333
           }
         ]
       }
     ],
     "visual_target": "Detailed Proxy · Neutral Clay. Read the skaters and clothing by sculpted silhouette in neutral clay.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1479,37 +1810,37 @@
       "title": "六大滑板事件物理因果链审计：点尾起跳 vs 墙沿/树池拐角抓板飞出力学差异、首次弃板扑倒 vs 二次双机位稳健落地动量延续及九级石阶落地传力（0–4 五档锚定）"
     },
     "CP_D5_shot01_street_entrance_framing": {
-      "title": "分镜 1（Frames 1–17）街口微倾摇移镜头完整框入骑行者与行驶 SUV 视锥构图探针"
+      "title": "分镜 1 实际机位与主体入镜检查"
     },
     "CP_D5_shot02_wall_upper_launch_framing": {
-      "title": "分镜 2（Frames 18–35）墙顶超低广角推进相机（位移 >= 0.4 m）框入滑手 1 与滑板起跳视锥探针"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 0.4 米"
     },
     "CP_D5_shot03_wall_lower_bail_framing": {
-      "title": "分镜 3（Frames 36–79）墙下低角度机位框入滑手 1 空中弃板与扑地翻滚视锥探针"
+      "title": "分镜 3 实际机位与主体入镜检查"
     },
     "CP_D5_shot04_wall_lower_walkoff_framing": {
-      "title": "分镜 4（Frames 80–110）下层广场起身徒步走开机位安全视锥构图探针"
+      "title": "分镜 4 实际机位与主体入镜检查"
     },
     "CP_D5_shot09_wall_follow_drop_make_framing": {
-      "title": "分镜 9（Frames 623–740）越墙俯冲连续跟拍相机（三维位移 >= 4.5 m）全程稳固框入 board_1_black_jacket 探针"
+      "title": "分镜 9 实际机位与主体入镜检查，运镜距离 4.5 米"
     },
     "CP_D5_shot10_wall_lower_replay_make_framing": {
-      "title": "分镜 10（Frames 741–803）墙根第二机位回放镜头框入滑手 1 与滑板飞落、深蹲缓冲及滑离视锥探针"
+      "title": "分镜 10 实际机位与主体入镜检查"
     },
     "CP_D5_shot11_kiosk_finale_cruise_framing": {
-      "title": "分镜 11（Frames 804–832）餐饮亭长廊中长焦收尾镜头框入滑手 1 站板滑行巡航上身构图探针"
+      "title": "分镜 11 实际机位与主体入镜检查"
     },
     "CP_D5_shot05_planter_run_tracking_framing": {
-      "title": "分镜 5（Frames 111–402）树冠下摇至低掠长跟拍相机（三维位移 >= 5.0 m）框入 board_2_planter_rider 蹬地与拐角腾空探针"
+      "title": "分镜 5 实际机位与主体入镜检查，运镜距离 5 米"
     },
     "CP_D5_shot06_low_ledge_match_landing_framing": {
-      "title": "分镜 6（Frames 403–487）视觉押韵低广角横移跟拍相机（三维位移 >= 1.8 m）框入滑手 3 与滑板落地滑行探针"
+      "title": "分镜 6 实际机位与主体入镜检查，运镜距离 1.8 米"
     },
     "CP_D5_shot07_night_ledge_insert_framing": {
-      "title": "分镜 7（Frames 488–534）夜间聚光鱼眼跟拍相机（三维位移 >= 0.7 m）框入 board_4_shirtless_rider 路缘落地探针"
+      "title": "分镜 7 实际机位与主体入镜检查，运镜距离 0.7 米"
     },
     "CP_D5_shot08_stone_stairs_leap_framing": {
-      "title": "分镜 8（Frames 535–622）石阶中长焦摇移机位全程框入滑手 4 与滑板飞越九级石阶及下层滑离探针"
+      "title": "分镜 8 实际机位与主体入镜检查"
     },
     "CP_D5_eleven_shot_camera_choreography_and_axis_vlm": {
       "title": "十一分镜滑板纪录片摄影语法：微倾街口摇移、贴地鱼眼越墙俯冲、树冠下摇接脚板特写、视觉押韵切镜、夜间聚光、石阶长焦摇拍及场地 A 180° 轴线守恒（0–4 五档锚定）"
@@ -1527,16 +1858,49 @@
       "title": "分镜 11 餐饮亭旁站立踏板滑行耦合巡航探针：Frames 804–832 期间滑手 1 与 board_1_black_jacket 同步向东协同滑行（行程 >= 1.8 m，净位移 >= 1.3 m）"
     },
     "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part1": {
-      "title": "Push foot and wheel travel"
+      "title": "蹬地脚与轮子行进"
     },
     "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part2": {
-      "title": "Airborne tuck and grab"
+      "title": "腾空收身与抓板"
     },
     "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part3": {
-      "title": "Landing crouch and tumble recovery"
+      "title": "落地屈膝与翻滚起身"
     },
     "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part4": {
-      "title": "Cruise balance and steering"
+      "title": "滑行平衡与转向"
+    },
+    "CP_D5_shot_01_street_entrance_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_02_wall_upper_launch_fail_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_03_wall_lower_bail_fall_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_04_wall_lower_walkoff_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_05_planter_run_descent_view": {
+      "title": "分镜 5 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_06_low_ledge_match_landing_view": {
+      "title": "分镜 6 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_07_night_ledge_insert_view": {
+      "title": "分镜 7 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_08_stone_stairs_leap_view": {
+      "title": "分镜 8 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_09_wall_follow_drop_make_view": {
+      "title": "分镜 9 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_10_wall_lower_replay_make_view": {
+      "title": "分镜 10 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_11_kiosk_finale_cruise_view": {
+      "title": "分镜 11 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1558,7 +1922,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 83.52,
+      "total_score": 84.78,
       "dimensions": [
         {
           "id": "D1",
@@ -1577,8 +1941,8 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.95,
-          "score": 20.9,
+          "normalized": 0.975,
+          "score": 21.45,
           "max_score": 22.0
         },
         {
@@ -1591,15 +1955,15 @@
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.975,
-          "score": 13.65,
+          "normalized": 0.9739,
+          "score": 13.63,
           "max_score": 14.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.536,
-          "score": 5.0,
+          "normalized": 0.6135,
+          "score": 5.73,
           "max_score": 9.333333333
         }
       ],
@@ -1652,11 +2016,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 10..780] The 3D clay proxy models and silhouettes across skaters, gear, and architecture are largely faithful and well-defined, exhibiting only minor simplifications. | Observed Defects: Frame 504: The night-time scene environment features a stark circular vignette void rather than a fully realized continuous 3D enclosure.; Frame 573..600: The architectural stone wall and plaza ground planes appear slightly simplified with minimal structural relief relative to the reference scene.",
+          "evidence": "[Level 3/4 (0.75) | Frame 10..780] The skaters exhibit clear clay silhouette differentiation and articulated boards, while the environments reflect the matte clay reference style with only minor background simplifications. | Observed Defects: Frame 504: The night environment relies on heavy localized circular vignetting that hides background site geometry into total darkness rather than displaying complete untextured clay architectural volumes.; Frame 573: The stair set and courtyard environment are noticeably simplified, featuring bare flat brick texture mapping without the full depth and surrounding structural context seen in the reference.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 504: The night-time scene environment features a stark circular vignette void rather than a fully realized continuous 3D enclosure.",
-            "Frame 573..600: The architectural stone wall and plaza ground planes appear slightly simplified with minimal structural relief relative to the reference scene."
+            "Frame 504: The night environment relies on heavy localized circular vignetting that hides background site geometry into total darkness rather than displaying complete untextured clay architectural volumes.",
+            "Frame 573: The stair set and courtyard environment are noticeably simplified, featuring bare flat brick texture mapping without the full depth and surrounding structural context seen in the reference."
           ],
           "max_points": 3.75,
           "earned_points": 2.8125
@@ -1683,11 +2047,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 12..815] The cut timeline and key montage sequences align well with the reference shots across the timeline, though minor spatial and framing discrepancies exist at select transition points. | Observed Defects: Frame 403..405: The visual-rhyme transition at the cut has slight spatial misalignment in skater trajectory and ledge positioning compared to the reference cut framing.; Frame 573..623: The stair set and jump trajectory show minor discrepancies in scale and camera pitch relative to the reference anchor.",
+          "evidence": "[Level 3/4 (0.75) | Frame 12..815] All required cuts, setups, and site alignments are mostly intact across the montage with minor framing discrepancies. | Observed Defects: Frame 403..405: Visual-rhyme cut handoff shows minor spatial/pose mismatch compared to reference anchor.; Frame 504: Night scene insert exhibits slight framing disparity relative to the reference perspective.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 403..405: The visual-rhyme transition at the cut has slight spatial misalignment in skater trajectory and ledge positioning compared to the reference cut framing.",
-            "Frame 573..623: The stair set and jump trajectory show minor discrepancies in scale and camera pitch relative to the reference anchor."
+            "Frame 403..405: Visual-rhyme cut handoff shows minor spatial/pose mismatch compared to reference anchor.",
+            "Frame 504: Night scene insert exhibits slight framing disparity relative to the reference perspective."
           ],
           "max_points": 7.5,
           "earned_points": 5.625
@@ -1816,16 +2180,16 @@
           "item": "[D3] Visual physical contact audit: planted shoes on decks, closed hand-to-nose grabs, four-wheel ground seating, grounded spectators/vehicles, and zero surface clipping across all 5 sites (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 18..832] Contact between feet, hands, and the skateboard exhibits mechanical alignment with intermittent floating gaps and loose grab seating. | Observed Defects: Frame 92..166: Skater feet and hands show noticeable detachment and floating relative to the skateboard during flight and tumbling phases.; Frame 684..758: Hand contact on the deck during the grab maneuver shows minor gaps and lack of secure seating.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 18..832] Overall physical contact and ground support are maintained across the clip, with vehicles, spectators, and boards resting appropriately on the pavement, but minor contact seating and grab penetration defects prevent a higher score. | Observed Defects: Frame 18..92: Skater shoes exhibit minor sliding and inconsistent seating on the deck surface during the initial rollout and fall sequence.; Frame 684..758: Hand-to-board grab contact during airborne maneuvers displays slight penetration and imperfect closure along the board edge.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 92..166: Skater feet and hands show noticeable detachment and floating relative to the skateboard during flight and tumbling phases.",
-            "Frame 684..758: Hand contact on the deck during the grab maneuver shows minor gaps and lack of secure seating."
+            "Frame 18..92: Skater shoes exhibit minor sliding and inconsistent seating on the deck surface during the initial rollout and fall sequence.",
+            "Frame 684..758: Hand-to-board grab contact during airborne maneuvers displays slight penetration and imperfect closure along the board edge."
           ],
           "max_points": 2.2,
-          "earned_points": 1.1
+          "earned_points": 1.65
         },
         {
           "id": "CP_D4_attempt1_bail_board_rider_separation",
@@ -1992,11 +2356,12 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 18..803] Core causal actions including pop, bail separation, and rollouts occur in correct sequence, showing minor stiffness and simplified trajectory dynamics. | Observed Defects: Frame 89..161: Skater bail lacks realistic physical momentum transfer, appearing slightly floaty and disconnected during ground tumble.; Frame 589..660: Flight arc over stairs displays simplified constant-velocity descent rather than natural parabolic gravity acceleration.",
+          "evidence": "[Level 3/4 (0.75) | Frames 18..803] Core physical causality is maintained across the tricks, bail, and landings, though subtle keyframe linearity and simplified momentum transfers prevent a completely natural dynamic. | Observed Defects: Frames 18..89: Attempt 1 board separation exhibits floaty and simplified momentum dissipation rather than realistic physical impact and tumbling.; Frames 589..660: Shot 8 stair descent shows rigid, slightly mechanical keyframed trajectory and weight absorption upon touchdown.; Frames 732..803: Rollaway transitions across Shot 9 and Shot 10 display minor velocity stiffness and linear interpolation.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 89..161: Skater bail lacks realistic physical momentum transfer, appearing slightly floaty and disconnected during ground tumble.",
-            "Frame 589..660: Flight arc over stairs displays simplified constant-velocity descent rather than natural parabolic gravity acceleration."
+            "Frames 18..89: Attempt 1 board separation exhibits floaty and simplified momentum dissipation rather than realistic physical impact and tumbling.",
+            "Frames 589..660: Shot 8 stair descent shows rigid, slightly mechanical keyframed trajectory and weight absorption upon touchdown.",
+            "Frames 732..803: Rollaway transitions across Shot 9 and Shot 10 display minor velocity stiffness and linear interpolation."
           ],
           "max_points": 1.5384615384615385,
           "earned_points": 1.1538
@@ -2018,12 +2383,12 @@
           "id": "CP_D5_shot01_street_entrance_framing",
           "dimension": "D5",
           "rubric_id": "R5a_retaining_wall_plaza_shot_cameras",
-          "item": "[D5] Shot 1 (Frames 1-17) upper street entrance whip-pan frames street_cyclist and entrance_suv cleanly inside camera frustum",
+          "item": "[D5] Shot 1 active camera and framing of street_cyclist, entrance_suv",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_01_street_entrance [1,17] cam=shot_01_street_entrance: framing_rate=100.00%, cam_travel=1.61m (req>=0.00m) -> norm=1.00",
+          "evidence": "shot_01_street_entrance [1,17] shot_01_street_entrance: framing=1.000, path=1.61m, credited travel=1.61/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.0,
           "earned_points": 1.0
         },
@@ -2031,12 +2396,12 @@
           "id": "CP_D5_shot02_wall_upper_launch_framing",
           "dimension": "D5",
           "rubric_id": "R5a_retaining_wall_plaza_shot_cameras",
-          "item": "[D5] Shot 2 (Frames 18-35) upper retaining-wall tracking camera (>=0.4m travel) frames Skater 1 and board_1_black_jacket through lip launch",
+          "item": "[D5] Shot 2 active camera and framing of skater_1_black_jacket, board_1_black_jacket with 0.4 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_02_wall_upper_launch_fail [18,35] cam=shot_02_wall_upper_launch_fail: framing_rate=100.00%, cam_travel=3.20m (req>=0.40m) -> norm=1.00",
+          "evidence": "shot_02_wall_upper_launch_fail [18,35] shot_02_wall_upper_launch_fail: framing=1.000, path=3.20m, credited travel=3.20/0.4m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.0,
           "earned_points": 1.0
         },
@@ -2044,12 +2409,12 @@
           "id": "CP_D5_shot03_wall_lower_bail_framing",
           "dimension": "D5",
           "rubric_id": "R5a_retaining_wall_plaza_shot_cameras",
-          "item": "[D5] Shot 3 (Frames 36-79) lower plaza camera frames Skater 1 cleanly throughout mid-air bail and hands-and-knees tumble",
+          "item": "[D5] Shot 3 active camera and framing of skater_1_black_jacket",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_03_wall_lower_bail_fall [36,79] cam=shot_03_wall_lower_bail_fall: framing_rate=100.00%, cam_travel=3.51m (req>=0.00m) -> norm=1.00",
+          "evidence": "shot_03_wall_lower_bail_fall [36,79] shot_03_wall_lower_bail_fall: framing=1.000, path=3.56m, credited travel=3.56/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.0,
           "earned_points": 1.0
         },
@@ -2057,12 +2422,12 @@
           "id": "CP_D5_shot04_wall_lower_walkoff_framing",
           "dimension": "D5",
           "rubric_id": "R5a_retaining_wall_plaza_shot_cameras",
-          "item": "[D5] Shot 4 (Frames 80-110) lower plaza jump-cut camera frames Skater 1 during recovery walk-off toward kiosks",
+          "item": "[D5] Shot 4 active camera and framing of skater_1_black_jacket",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_04_wall_lower_walkoff [80,110] cam=shot_04_wall_lower_walkoff: framing_rate=100.00%, cam_travel=8.92m (req>=0.00m) -> norm=1.00",
+          "evidence": "shot_04_wall_lower_walkoff [80,110] shot_04_wall_lower_walkoff: framing=1.000, path=8.92m, credited travel=8.92/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.0,
           "earned_points": 1.0
         },
@@ -2070,12 +2435,12 @@
           "id": "CP_D5_shot09_wall_follow_drop_make_framing",
           "dimension": "D5",
           "rubric_id": "R5a_retaining_wall_plaza_shot_cameras",
-          "item": "[D5] Shot 9 (Frames 623-740) continuous over-the-wall follow camera (>=4.5m 3D travel) keeps board_1_black_jacket framed across approach, airborne drop, touchdown, and rollaway",
+          "item": "[D5] Shot 9 active camera and framing of board_1_black_jacket with 4.5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_09_wall_follow_drop_make [623,740] cam=shot_09_wall_follow_drop_make: framing_rate=100.00%, cam_travel=15.43m (req>=4.50m) -> norm=1.00",
+          "evidence": "shot_09_wall_follow_drop_make [623,740] shot_09_wall_follow_drop_make: framing=1.000, path=15.43m, credited travel=15.43/4.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.0,
           "earned_points": 1.0
         },
@@ -2083,12 +2448,12 @@
           "id": "CP_D5_shot10_wall_lower_replay_make_framing",
           "dimension": "D5",
           "rubric_id": "R5a_retaining_wall_plaza_shot_cameras",
-          "item": "[D5] Shot 10 (Frames 741-803) lower retaining-wall replay camera frames Skater 1 and board_1_black_jacket across launch, landed crouch, and kiosk rollaway",
+          "item": "[D5] Shot 10 active camera and framing of skater_1_black_jacket, board_1_black_jacket",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_10_wall_lower_replay_make [741,803] cam=shot_10_wall_lower_replay_make: framing_rate=100.00%, cam_travel=5.91m (req>=0.00m) -> norm=1.00",
+          "evidence": "shot_10_wall_lower_replay_make [741,803] shot_10_wall_lower_replay_make: framing=1.000, path=5.91m, credited travel=5.91/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.0,
           "earned_points": 1.0
         },
@@ -2096,12 +2461,12 @@
           "id": "CP_D5_shot11_kiosk_finale_cruise_framing",
           "dimension": "D5",
           "rubric_id": "R5a_retaining_wall_plaza_shot_cameras",
-          "item": "[D5] Shot 11 (Frames 804-832) medium-telephoto kiosk-row finale camera frames Skater 1 during upright skateboard cruise beside dining pavilions",
+          "item": "[D5] Shot 11 active camera and framing of skater_1_black_jacket",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_11_kiosk_finale_cruise [804,832] cam=shot_11_kiosk_finale_cruise: framing_rate=100.00%, cam_travel=4.65m (req>=0.00m) -> norm=1.00",
+          "evidence": "shot_11_kiosk_finale_cruise [804,832] shot_11_kiosk_finale_cruise: framing=1.000, path=4.65m, credited travel=4.65/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.0,
           "earned_points": 1.0
         },
@@ -2109,12 +2474,12 @@
           "id": "CP_D5_shot05_planter_run_tracking_framing",
           "dimension": "D5",
           "rubric_id": "R5b_montage_sites_and_cinematography",
-          "item": "[D5] Shot 5 (Frames 111-402) skyward-tilt to low planter-side tracking camera (>=5.0m travel) frames board_2_planter_rider across close push run and planter-corner launch",
+          "item": "[D5] Shot 5 active camera and framing of board_2_planter_rider with 5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_05_planter_run_descent [111,402] cam=shot_05_planter_run_descent: framing_rate=80.82%, cam_travel=63.46m (req>=5.00m) -> norm=1.00",
+          "evidence": "shot_05_planter_run_descent [111,402] shot_05_planter_run_descent: framing=0.811, path=65.26m, credited travel=65.26/5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.4,
           "earned_points": 1.4
         },
@@ -2122,12 +2487,12 @@
           "id": "CP_D5_shot06_low_ledge_match_landing_framing",
           "dimension": "D5",
           "rubric_id": "R5b_montage_sites_and_cinematography",
-          "item": "[D5] Shot 6 (Frames 403-487) visual-rhyme low wide follow camera (>=1.8m travel) frames Skater 3 and board_3_ledge_rider from airborne entry through rollaway",
+          "item": "[D5] Shot 6 active camera and framing of skater_3_loose_tee_jeans, board_3_ledge_rider with 1.8 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_06_low_ledge_match_landing [403,487] cam=shot_06_low_ledge_match_landing: framing_rate=100.00%, cam_travel=8.43m (req>=1.80m) -> norm=1.00",
+          "evidence": "shot_06_low_ledge_match_landing [403,487] shot_06_low_ledge_match_landing: framing=1.000, path=8.43m, credited travel=8.43/1.8m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.4,
           "earned_points": 1.4
         },
@@ -2135,12 +2500,12 @@
           "id": "CP_D5_shot07_night_ledge_insert_framing",
           "dimension": "D5",
           "rubric_id": "R5b_montage_sites_and_cinematography",
-          "item": "[D5] Shot 7 (Frames 488-534) night spotlight fisheye follow camera (>=0.7m travel) frames board_4_shirtless_rider across curb drop and rollaway",
+          "item": "[D5] Shot 7 active camera and framing of board_4_shirtless_rider with 0.7 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_07_night_ledge_insert [488,534] cam=shot_07_night_ledge_insert: framing_rate=100.00%, cam_travel=9.73m (req>=0.70m) -> norm=1.00",
+          "evidence": "shot_07_night_ledge_insert [488,534] shot_07_night_ledge_insert: framing=1.000, path=9.73m, credited travel=9.73/0.7m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.4,
           "earned_points": 1.4
         },
@@ -2148,12 +2513,12 @@
           "id": "CP_D5_shot08_stone_stairs_leap_framing",
           "dimension": "D5",
           "rubric_id": "R5b_montage_sites_and_cinematography",
-          "item": "[D5] Shot 8 (Frames 535-622) elevated stair-set pan-and-tilt camera frames Skater 4 and board_4_shirtless_rider across upper approach, 9-stair flight, and lower rollaway",
+          "item": "[D5] Shot 8 active camera and framing of skater_4_shirtless_rider, board_4_shirtless_rider",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_08_stone_stairs_leap [535,622] cam=shot_08_stone_stairs_leap: framing_rate=100.00%, cam_travel=1.24m (req>=0.00m) -> norm=1.00",
+          "evidence": "shot_08_stone_stairs_leap [535,622] shot_08_stone_stairs_leap: framing=1.000, path=1.24m, credited travel=1.24/0m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 1.4,
           "earned_points": 1.4
         },
@@ -2166,14 +2531,202 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..832] The camera cinematography captures the multi-shot skate sequence, vignette lighting, and spatial orientation adequately, though minor framing and tracking variations are present. | Observed Defects: Frame 152..228: Shot 5 close foot/deck framing partially cuts off the upper body and board interaction relative to reference composition.; Frame 605..630: Shot 8 high-angle perspective is somewhat distant and lacks smooth tracking responsiveness on the stair descent.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..832] The camera cinematography follows the reference shot progression accurately, including the vignette and 180-degree axis, with only slight framing and perspective simplifications. | Observed Defects: Frame 111..160: Tilt-down from sky canopy tracks cleanly to subject but loses tight framing on the deck footwork compared to reference; Frame 535..622: Static high-angle pan on stairs replaces the authentic dynamic ground telephoto follow angle",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 152..228: Shot 5 close foot/deck framing partially cuts off the upper body and board interaction relative to reference composition.",
-            "Frame 605..630: Shot 8 high-angle perspective is somewhat distant and lacks smooth tracking responsiveness on the stair descent."
+            "Frame 111..160: Tilt-down from sky canopy tracks cleanly to subject but loses tight framing on the deck footwork compared to reference",
+            "Frame 535..622: Static high-angle pan on stairs replaces the authentic dynamic ground telephoto follow angle"
           ],
-          "max_points": 1.4,
-          "earned_points": 1.05
+          "max_points": 0.7,
+          "earned_points": 0.525
+        },
+        {
+          "id": "CP_D5_shot_01_street_entrance_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..17] The camera executes the required Dutch-roll whip-pan tracking the vehicle and cyclist, matching the reference framing with minor keyframe linearity. | Observed Defects: Frame 10..17: Handheld roll and pan trajectory exhibits slightly rigid linear interpolation rather than natural organic camera shake.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 10..17: Handheld roll and pan trajectory exhibits slightly rigid linear interpolation rather than natural organic camera shake."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_02_wall_upper_launch_fail_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 18..35] The camera executes the required cut, tracking, and low-angle perspective with minor framing offsets relative to the reference. | Observed Defects: Frame 18..35: Camera placement deviates moderately from the reference low-angle wide perspective, resulting in looser tracking and slight framing offset during the skater's jump.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 18..35: Camera placement deviates moderately from the reference low-angle wide perspective, resulting in looser tracking and slight framing offset during the skater's jump."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_03_wall_lower_bail_fall_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 36..79] Camera maintains the requested low-angle perspective, spatial axis, and unobstructed line of sight onto the bail sequence with minor framing looseness. | Observed Defects: Frames 36-48: The framing is slightly wider and the pan tracking is somewhat loose compared to the reference, leaving excess open space on the right side.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 36-48: The framing is slightly wider and the pan tracking is somewhat loose compared to the reference, leaving excess open space on the right side."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_04_wall_lower_walkoff_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 80..110] Shot cut, spatial orientation, and subject visibility are maintained smoothly, though framing remains somewhat looser than the reference trajectory. | Observed Defects: Frames 80..110: Camera framing is slightly wider and less dynamic in push-in tracking compared to reference, resulting in a looser framing on the subject as he walks forward.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 80..110: Camera framing is slightly wider and less dynamic in push-in tracking compared to reference, resulting in a looser framing on the subject as he walks forward."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_05_planter_run_descent_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 5 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 111..402] Camera roughly captures the sequence of actions, but path tracking and framing are noticeably simplified and deviate in positioning across the descent. | Observed Defects: Frame 111..150: Initial camera tilt down lags behind subject motion, resulting in awkward early framing.; Frame 319..402: Camera tracking trajectory drifts too far back and alters angle compared to baseline ground framing.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 111..150: Initial camera tilt down lags behind subject motion, resulting in awkward early framing.",
+            "Frame 319..402: Camera tracking trajectory drifts too far back and alters angle compared to baseline ground framing."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0318
+        },
+        {
+          "id": "CP_D5_shot_06_low_ledge_match_landing_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 6 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 403..487] The camera cut and low-angle perspective capture the landing and trajectory effectively, with only minor framing lag during the roll-out. | Observed Defects: Frames 451..487: The camera framing slightly lags behind the subject during the rightward roll past the market structure, keeping the skater somewhat distant and off-center relative to the dynamic follow in the reference.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 451..487: The camera framing slightly lags behind the subject during the rightward roll past the market structure, keeping the skater somewhat distant and off-center relative to the dynamic follow in the reference."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_07_night_ledge_insert_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 7 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 488..534] The camera sets up the low fisheye insert view accurately with clear sightlines, but tracking during the landing rollout remains slightly static rather than following the full trajectory. | Observed Defects: Frames 514..534: The camera tracks too tightly and fails to capture the subject rolling rightward out of frame as seen in the reference, instead keeping the skater centered and stationary in frame space.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 514..534: The camera tracks too tightly and fails to capture the subject rolling rightward out of frame as seen in the reference, instead keeping the skater centered and stationary in frame space."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_08_stone_stairs_leap_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 8 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 535..622] The camera maintains an elevated tracking pan across the action with clear sightlines and preserved spatial direction, though framing is wider than the baseline reference. | Observed Defects: Frames 535..622: Camera framing is somewhat loose and distant compared to the medium-telephoto baseline, resulting in the subject appearing relatively small in the frame during the leap.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 535..622: Camera framing is somewhat loose and distant compared to the medium-telephoto baseline, resulting in the subject appearing relatively small in the frame during the leap."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_09_wall_follow_drop_make_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 9 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 623..740] Camera follows the drop and landing smoothly while keeping the subject framed. Trajectory height is slightly elevated compared to reference. | Observed Defects: Frames 660..706: The camera trajectory drifts higher and further back than the low-angle perspective seen in reference framing, slightly altering the dramatic scale of the drop.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 660..706: The camera trajectory drifts higher and further back than the low-angle perspective seen in reference framing, slightly altering the dramatic scale of the drop."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_10_wall_lower_replay_make_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 10 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 741..803] The camera cut and angle capture the replay sequence appropriately, maintaining sightlines and axis consistency, with only minor tracking pan abruptness near landing. | Observed Defects: Frame 768..776: Rapid camera re-framing/pan causes transient subject displacement towards upper-right quadrant rather than smooth centered tracking through landing.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 768..776: Rapid camera re-framing/pan causes transient subject displacement towards upper-right quadrant rather than smooth centered tracking through landing."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
+        },
+        {
+          "id": "CP_D5_shot_11_kiosk_finale_cruise_view",
+          "dimension": "D5",
+          "rubric_id": "R5b_montage_sites_and_cinematography",
+          "item": "[D5] Shot 11 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 804..832] Camera framing and tracking follow the reference action smoothly with minor framing discrepancy. | Observed Defects: Frames 808..812: Framing pushes in slightly slower than reference, keeping skateboard visible longer than intended.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 808..812: Framing pushes in slightly slower than reference, keeping skateboard visible longer than intended."
+          ],
+          "max_points": 0.06363636363636363,
+          "earned_points": 0.0477
         },
         {
           "id": "CP_D6_attempt1_walkoff_planted_foot_anti_skating",
@@ -2185,33 +2738,99 @@
           "score": 0.572,
           "passed": true,
           "evidence": "p75 planted-foot horizontal slip speed over [80,110] = 0.490 m/s (30 stance samples) -> norm=0.57",
-          "max_points": 4.666666666666667,
-          "earned_points": 2.6693
+          "max_points": 2.0,
+          "earned_points": 1.143
         },
         {
-          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm",
+          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_skateboarding_wheel_push_and_landing_biomechanics",
-          "item": "[D6] Skateboarding & full-body biomechanics: rear-foot pavement pushes, distance-matched wheel rotation & truck lean, high-tuck nose grabs, deep knee/hip landing shock absorption, hands-and-knees tumble, recovery walk, and upright cruise balance (0-4 anchored)",
+          "item": "[D6] Push foot and wheel travel",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 18..832] The animations depict the major skateboarding actions and jumps, but characters exhibit mechanical keyframing, stiff landings, and noticeable sliding during movement cycles. | Observed Defects: Frame 18..92: Character jumps and board behaves unnaturally without realistic weight and momentum transfer.; Frame 92..166: Walking pedestrians show stiff limb movement and slight sliding on pavement.; Frame 536..610: Skater landing down the stairs exhibits rigid joint behavior with limited shock-absorbing flexion.",
+          "evidence": "[Level 2/4 (0.50) | Frame 111..402] Push actions and skateboard travel are recognizable, but keyframe interpolation displays noticeable mechanical stiffness and minor wheel slip relative to ground movement. | Observed Defects: Frame 160..256: Push biomechanics are partially stiff with unnatural leg stroke velocity curves, and wheel rotation lacks full synchronization with ground speed.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 18..92: Character jumps and board behaves unnaturally without realistic weight and momentum transfer.",
-            "Frame 92..166: Walking pedestrians show stiff limb movement and slight sliding on pavement.",
-            "Frame 536..610: Skater landing down the stairs exhibits rigid joint behavior with limited shock-absorbing flexion."
+            "Frame 160..256: Push biomechanics are partially stiff with unnatural leg stroke velocity curves, and wheel rotation lacks full synchronization with ground speed."
           ],
-          "max_points": 4.666666666666667,
-          "earned_points": 2.3333
+          "max_points": 1.4666666666,
+          "earned_points": 0.7333
+        },
+        {
+          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_skateboarding_wheel_push_and_landing_biomechanics",
+          "item": "[D6] Airborne tuck and grab",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frames 550..593] The airborne leap and crouch trajectory are recognizable, but the specific deck grab action is mostly missing or poorly articulated during the jump arc. | Observed Defects: Frames 564..578: The skateboarder crouches during the leap over the stairs but lacks a distinct manual reach and grab of the deck board, presenting a loose tuck posture rather than an articulated grab.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frames 564..578: The skateboarder crouches during the leap over the stairs but lacks a distinct manual reach and grab of the deck board, presenting a loose tuck posture rather than an articulated grab."
+          ],
+          "max_points": 2.1999999999,
+          "earned_points": 1.1
+        },
+        {
+          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_skateboarding_wheel_push_and_landing_biomechanics",
+          "item": "[D6] Landing crouch and tumble recovery",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 48..79, Frames 701..740] Landing crouch and recovery transitions are clearly conveyed, displaying expected physical behavior with moderate stiffness and minor momentum deviations. | Observed Defects: Frames 48..79: The impact absorption and subsequent slide/tumble lack physical weight and continuous rotational momentum, appearing somewhat stiffly posed during ground contact.; Frames 701..740: Touchdown crouch demonstrates rigid knee compression with reduced follow-through dissipation.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 48..79: The impact absorption and subsequent slide/tumble lack physical weight and continuous rotational momentum, appearing somewhat stiffly posed during ground contact.",
+            "Frames 701..740: Touchdown crouch demonstrates rigid knee compression with reduced follow-through dissipation."
+          ],
+          "max_points": 2.9333333332,
+          "earned_points": 2.2
+        },
+        {
+          "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm_part4",
+          "dimension": "D6",
+          "rubric_id": "R6_skateboarding_wheel_push_and_landing_biomechanics",
+          "item": "[D6] Cruise balance and steering",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 804..832] Cruising balance and steering follow the overall movement, showing acceptable mechanics with mild torso stiffness across the sequence. | Observed Defects: Frames 813-832: The skater's upper body maintains an overly rigid posture with reduced organic balance adjustments relative to the reference footage.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 813-832: The skater's upper body maintains an overly rigid posture with reduced organic balance adjustments relative to the reference footage."
+          ],
+          "max_points": 0.7333333333,
+          "earned_points": 0.55
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 83.52 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 84.78 / 100.",
+      "provenance": {
+        "task_id": "4d_023_rec_vid",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "3c56b9497771639e9b1a982c08b5e2b3e5b569bfcca90933e7c46b6f41999d6f",
+          "scene.blend": "0b197fbd99ae62f0b8fcd75980472e19658132bcf21351b8dbbfc1a3e4fd78aa",
+          "scene_manifest.json": "f541ecf7281d772709e5e919685f80f2c2e286243747877d7cacf4bd3f02c8ba"
+        },
+        "spec_sha256": "4b3c20fa4b7a07a7065dd1daf6f41ba76cef75d15bbeb92dfe32c84652bde7ac",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

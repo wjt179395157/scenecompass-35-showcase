@@ -225,18 +225,24 @@
               "scoring_mode": "anchored_0_4",
               "frames": [
                 1,
-                4,
-                8,
-                11,
-                14,
-                15,
-                16
+                2,
+                3,
+                6,
+                9,
+                12
               ],
               "clip_pad_frames": 20,
               "ref_video": "inputs/opening.mp4",
               "question": "Compare Frames 1-16 of inputs/opening.mp4 against the opening seam of submission/output.mp4 on 0-4: does output Frame 1 match source Frame 16 1-to-1 in Near-West backcourt perspective, West red-and-grey wall pads, elevated white-shirted referee on the red stand behind the West post, Navy-Blue near players (far-left P01 in long sleeves/knee pads, left-mid P02 in dark trousers, foreground center P08 in dark trousers, rising front-left-center P09 at the net, right-side P03 in white socks), Black far-side opponents (including airborne central P04 in grey shorts with right arm extended high above the white net tape, plus P05 and P06), and game_ball continuing its steep downward descent (~5.5 m/s) onto P04's raised hand above the tape without prepending source frames or resetting the ball? (Note: secondary non-manifest 6v6 teammates/opponents and edge-cropped bystanders beyond P01-P06, P08-P09, and the elevated referee are explicitly exempt and may be omitted.)",
               "pass_criteria": "Exact 1-to-1 spatial registration, uniform color split, airborne/loaded player postures for the 8 active court players (P01-P06, P08-P09) and perched referee, and smooth continuation of game_ball's downward descent into p04_blocker_a's net-tape redirect immediately after opening.mp4 Frame 16, with zero prepended source frames.",
-              "deduction_focus": "Audit ONLY opening-seam camera registration, court/wall-pad/net/referee-stand alignment, positions/attire/poses of the 8 required seam court players (P01-P06, P08-P09) and elevated referee, descending game_ball velocity continuity, and absence of prepended source frames. STRICT EXEMPTION: Do NOT log defects or deduct any points for omitting exempt non-manifest secondary 6v6 teammates/opponents or edge-cropped bystanders beyond P01-P06, P08-P09, and the elevated referee."
+              "deduction_focus": "Audit ONLY opening-seam camera registration, court/wall-pad/net/referee-stand alignment, positions/attire/poses of the 8 required seam court players (P01-P06, P08-P09) and elevated referee, descending game_ball velocity continuity, and absence of prepended source frames. STRICT EXEMPTION: Do NOT log defects or deduct any points for omitting exempt non-manifest secondary 6v6 teammates/opponents or edge-cropped bystanders beyond P01-P06, P08-P09, and the elevated referee.",
+              "ref_frames": [
+                1,
+                8,
+                14,
+                15,
+                16
+              ]
             },
             "max_points": 4.666666666666667
           }
@@ -979,9 +985,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_seam_follow_track_code",
-            "title": "Shot 1 (Frames 1-108) seam-locked Near-West backcourt camera executes smooth follow track (>=0.90m) while framing game_ball, p01_backrow_defender, and p02_setter",
+            "title": "Shot 1 active camera and framing of game_ball, p01_backrow_defender, p02_setter with 0.9 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_seam_follow_track",
@@ -992,7 +998,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 0.9,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                1,
+                108
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1003,9 +1013,9 @@
           },
           {
             "id": "CP_D5_shot2_low_sideline_attack_dolly_code",
-            "title": "Shot 2 (Frames 109-204) low South-East sideline net-attack tracking dolly executes >=2.20m 3D travel while framing game_ball, P03, blockers P04/P05, coach P07, and spare_ball_cart",
+            "title": "Shot 2 active camera and framing of game_ball, p03_spiker, p04_blocker_a, p05_blocker_b, p07_sideline_coach, spare_ball_cart with 2.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_low_sideline_attack_dolly",
@@ -1019,7 +1029,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 2.2,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                109,
+                204
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1030,9 +1044,9 @@
           },
           {
             "id": "CP_D5_shot3_elevated_cross_net_crane_code",
-            "title": "Shot 3 (Frames 205-300) elevated cross-net diagonal crane executes >=2.00m 3D travel while framing game_ball, P06, P01, P02, and P03",
+            "title": "Shot 3 active camera and framing of game_ball, p06_opponent_libero, p01_backrow_defender, p02_setter, p03_spiker with 2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_elevated_cross_net_crane",
@@ -1045,7 +1059,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 2.0,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                205,
+                300
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1056,9 +1074,9 @@
           },
           {
             "id": "CP_D5_shot4_wide_full_court_crane_pullback_code",
-            "title": "Shot 4 (Frames 301-384) wide full-court sideline crane pullback executes >=1.80m 3D travel while framing game_ball, P01, P02, P03, P06, coach P07, and spare_ball_cart",
+            "title": "Shot 4 active camera and framing of game_ball, p01_backrow_defender, p02_setter, p03_spiker, p06_opponent_libero, p07_sideline_coach, spare_ball_cart with 1.8 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_wide_full_court_crane_pullback",
@@ -1073,7 +1091,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.8,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                301,
+                384
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1090,15 +1112,101 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                16,
-                380
+                1,
+                384
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-108, 109-204, 205-300, 301-384): (1) does Shot 1 hold steady at the opening seam (Frames 1-16) before smoothly tracking P01's instep save and P02's bump-set, with foreground P08 stepping clear so P01's instep contact is completely unobstructed; (2) do all 4 shots stay strictly on the Court-Near (South) 180-degree hemisphere so Court-West (red/grey wall pads and referee stand) remains screen-left and Court-East (right pin, coach P07, and ball cart) remains screen-right across every cut; (3) are the jump-spike, two-blocker deflection, far-court diving dig, call-off set, drop-shot floor win, coach scoop, and mid-court high-five cleanly framed without clipping?",
-              "pass_criteria": "Exact cuts at Frames 109, 205, and 301; consistent screen-left West / screen-right East spatial orientation; smooth damped camera moves; and unobstructed sightlines onto all rally contacts."
+              "pass_criteria": "Exact cuts at Frames 109, 205, and 301; consistent screen-left West / screen-right East spatial orientation; smooth damped camera moves; and unobstructed sightlines onto all rally contacts.",
+              "frames": [
+                1,
+                108,
+                109,
+                204,
+                205,
+                300,
+                301,
+                384
+              ]
             },
-            "max_points": 2.4
+            "max_points": 1.2
+          },
+          {
+            "id": "CP_D5_shot_1_seam_follow_track_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                108
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_seam_follow_track, Frames 1 – 108): Starts on Frame 1 locked to the exact Near-West backcourt camera pose and projection of inputs/opening.mp4 Frame 16, holds rock-steady through Frame 16 (0.67 s) for seamless visual continuity, and then executes a smooth, damped follow-and-widen tracking move (3D camera travel >= 0.90 m across Frames 17 – 108), keeping game_ball, p01_backrow_defender, and p02_setter cleanly framed inside safe margins throughout.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_1_seam_follow_track"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_2_low_sideline_attack_dolly_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                109,
+                204
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_2_low_sideline_attack_dolly, Frames 109 – 204): Hard cut at Frame 109 to a low-angle (height ~1.15–1.45 m) tracking dolly along the Court-South-East exterior apron (3D dolly travel >= 2.20 m, keeping Court-West screen-left and Court-East screen-right). Reveal the full span of tensioned_court_net, front-right attacker p03_spiker, opposing blockers p04_blocker_a and p05_blocker_b, opposing back-row defender p06_opponent_libero, and out-of-bounds East sideline coach p07_sideline_coach wheeling spare_ball_cart past sideline_bench; keep game_ball, p03_spiker, p04_blocker_a, p05_blocker_b, p07_sideline_coach, and spare_ball_cart framed inside safe 16:9 margins throughout Frames 109 – 204 (tilting smoothly upward to track the post-block sky-ball).",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_2_low_sideline_attack_dolly"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_3_elevated_cross_net_crane_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                205,
+                300
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_3_elevated_cross_net_crane, Frames 205 – 300): Hard cut at Frame 205 to an elevated diagonal crane (height ~3.2–4.2 m) on the Court-South / Court-South-West hemisphere sweeping >= 2.00 m across Frames 205 – 300 (Court-West screen-left, Court-East screen-right), looking across tensioned_court_net while keeping game_ball, p06_opponent_libero, p01_backrow_defender, p02_setter, and p03_spiker framed inside safe margins throughout.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_3_elevated_cross_net_crane"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_4_wide_full_court_crane_pullback_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                301,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_4_wide_full_court_crane_pullback, Frames 301 – 384): Hard cut at Frame 301 to a wide full-court crane pullback (height rising ~2.8 m -> 4.0 m, 3D crane travel >= 1.80 m) on the Court-South / Court-South-East hemisphere (Court-West screen-left, Court-East screen-right), keeping game_ball, p01_backrow_defender, p02_setter, p03_spiker, p06_opponent_libero, p07_sideline_coach, and spare_ball_cart framed inside safe margins through Frame 384.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_4_wide_full_court_crane_pullback"
+            },
+            "max_points": 0.3
           }
         ]
       },
@@ -1167,7 +1275,7 @@
                 1,
                 382
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Diving save and recovery. Cite the relevant camera view or frame range.",
               "pass_criteria": "The defender reaches the diving instep save, accepts floor contact and recovers with coordinated joints.",
@@ -1181,7 +1289,23 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                20,
+                34,
+                48,
+                62,
+                76,
+                90,
+                104,
+                205,
+                210,
+                215,
+                220,
+                226,
+                231,
+                236
+              ]
             },
             "max_points": 2.857142857142857
           },
@@ -1196,7 +1320,7 @@
                 1,
                 382
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Jump takeoff and landing. Cite the relevant camera view or frame range.",
               "pass_criteria": "Takeoffs show preload and extension; landings show supported joint flexion.",
@@ -1210,7 +1334,23 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                109,
+                125,
+                141,
+                156,
+                172,
+                188,
+                204,
+                205,
+                221,
+                237,
+                252,
+                268,
+                284,
+                300
+              ]
             },
             "max_points": 2.857142857142857
           },
@@ -1225,7 +1365,7 @@
                 1,
                 382
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Ball flight, spin and floor roll. Cite the relevant camera view or frame range.",
               "pass_criteria": "Flight bends under gravity, contact changes flight or spin, and the final floor roll damps.",
@@ -1239,7 +1379,37 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                19,
+                37,
+                54,
+                72,
+                90,
+                108,
+                109,
+                125,
+                141,
+                156,
+                172,
+                188,
+                204,
+                205,
+                221,
+                237,
+                252,
+                268,
+                284,
+                300,
+                301,
+                315,
+                329,
+                342,
+                356,
+                370,
+                384
+              ]
             },
             "max_points": 2.857142857142857
           },
@@ -1254,7 +1424,7 @@
                 1,
                 382
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Sideline cart handling. Cite the relevant camera view or frame range.",
               "pass_criteria": "The sideline handler coordinates arms and torso with cart and ball handling.",
@@ -1268,7 +1438,16 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                105,
+                122,
+                138,
+                154,
+                171,
+                188,
+                204
+              ]
             },
             "max_points": 1.4285714285714286
           }
@@ -1276,7 +1455,7 @@
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read volleyball contact and instep action from the segmented figures and part colors.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1377,16 +1556,16 @@
       "title": "四阶段完整牛顿重力（g = 9.81 m/s²）排球因果链：网口高吊 -> 鱼跃脚背垫救撑地起身 -> 前臂二传 -> 助跑重扣擦双人拦网高弹与场边推球车 -> 远端鱼跃救球 -> 呼喊避让上手传与假扣真吊界内得分 -> 滚入场边教练抄球及中场击掌（0–4 锚定）"
     },
     "CP_D5_shot1_seam_follow_track_code": {
-      "title": "分镜 1（1–108 帧）接缝锁定近西后场相机平滑跟拍微拉 >=0.90m 且全程安全框入排球、P01 与 P02"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 0.9 米"
     },
     "CP_D5_shot2_low_sideline_attack_dolly_code": {
-      "title": "分镜 2（109–204 帧）东南边线低机位进攻跟拍滑轨真实移动 >=2.20m 且全程框入排球、主攻 P03、双拦 P04/P05、教练 P07 与备用球车"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 2.2 米"
     },
     "CP_D5_shot3_elevated_cross_net_crane_code": {
-      "title": "分镜 3（205–300 帧）跨网斜向高机位摇臂真实移动 >=2.00m 且全程框入排球、自由人 P06、P01、P02 与 P03"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 2 米"
     },
     "CP_D5_shot4_wide_full_court_crane_pullback_code": {
-      "title": "分镜 4（301–384 帧）全场广角边线摇臂拉升真实移动 >=1.80m 且全程框入排球、P01、P02、P03、P06、教练 P07 与备用球车"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 1.8 米"
     },
     "CP_D5_four_shot_cuts_hemisphere_axis_and_sightlines_vlm": {
       "title": "四分镜多尺度剪辑调度（@109/@205/@301 硬切）、严格球场南侧半球西左东右 180° 轴线保持及 P08 让位无遮挡救球视线（0–4 锚定）"
@@ -1401,16 +1580,28 @@
       "title": "排球全身竞技运动学（鱼跃摩擦滑行与双掌撑地起身、三步起跳腾空挥臂与屈膝落地、双人同步拦网、教练屈膝抄球）及 g = 9.81 m/s² 排球旋转弹跳滚动自然度（0–4 锚定）"
     },
     "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part1": {
-      "title": "Diving save and recovery"
+      "title": "鱼跃救球与起身"
     },
     "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part2": {
-      "title": "Jump takeoff and landing"
+      "title": "起跳与落地"
     },
     "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part3": {
-      "title": "Ball flight, spin and floor roll"
+      "title": "球的飞行、旋转与落地滚动"
     },
     "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part4": {
-      "title": "Sideline cart handling"
+      "title": "场边推车操作"
+    },
+    "CP_D5_shot_1_seam_follow_track_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_low_sideline_attack_dolly_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_elevated_cross_net_crane_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_wide_full_court_crane_pullback_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1432,7 +1623,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 79.32,
+      "total_score": 84.35,
       "dimensions": [
         {
           "id": "D1",
@@ -1465,15 +1656,15 @@
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.9,
-          "score": 10.8,
+          "normalized": 0.95,
+          "score": 11.4,
           "max_score": 12.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.1667,
-          "score": 2.0,
+          "normalized": 0.5357,
+          "score": 6.43,
           "max_score": 12.0
         }
       ],
@@ -1513,11 +1704,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..376] Gym enclosure, characters, and major court props match the target style and reference granularity well, with only minor structural simplifications on peripheral props. | Observed Defects: Frame 1..376: Referee stand ladder lacks open rung hollow topology in lower base segments, appearing partially solid.; Frame 209..376: Ball cart mesh features simplified planar side walls rather than open tubular wireframe geometry.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..376] The indoor gymnasium enclosure, court net structure, referee stand, and multi-part flat-shaded block characters are largely complete and aligned with the target layout, showing only minor stylistic variations. | Observed Defects: Frame 1..376: Figure geometry displays minor stylization inconsistencies relative to the clean planar reference block-proxy style.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..376: Referee stand ladder lacks open rung hollow topology in lower base segments, appearing partially solid.",
-            "Frame 209..376: Ball cart mesh features simplified planar side walls rather than open tubular wireframe geometry."
+            "Frame 1..376: Figure geometry displays minor stylization inconsistencies relative to the clean planar reference block-proxy style."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1557,11 +1747,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..16] The opening seam aligns well overall with the reference camera angle, player configurations, and scene geometry, exhibiting only minor trajectory and posture offsets at the transition. | Observed Defects: Frame 1..4: Minor spatial offset in player P04's arm positioning relative to the net tape compared to reference Frame 16.; Frame 1..8: Slight ball trajectory velocity mismatch at the initial handoff seam.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..16] The initial seam aligns moderately well with reference geometry, player placement, and referee setup, showing minor programmatic registration offsets. | Observed Defects: Frame 1..3: Minor discrepancy in ball trajectory velocity and slight positional offsets for background players relative to opening frame 16.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..4: Minor spatial offset in player P04's arm positioning relative to the net tape compared to reference Frame 16.",
-            "Frame 1..8: Slight ball trajectory velocity mismatch at the initial handoff seam."
+            "Frame 1..3: Minor discrepancy in ball trajectory velocity and slight positional offsets for background players relative to opening frame 16."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1822,12 +2011,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..384] Contact events frequently exhibit air gaps or interpenetrations, reflecting mechanical approximations rather than precise physical contact closures. | Observed Defects: Frame 60..85: Incomplete foot-to-ball contact closure during the low dig, with visible air gap before rebound.; Frame 150..220: Imprecise contact seating during net block deflection and subsequent dig, showing minor surface interpenetration and imprecise touch closure.; Frame 340..380: High-five and ball-scooping interactions exhibit loose alignment and lack definitive contact closure.",
+          "evidence": "[Level 2/4 (0.50) | Frame 1..382] Physical contacts and support equilibrium are partially realized with noticeable rigid gaps and minor clipping throughout the rally. | Observed Defects: Frame 70..105: Visible gap and mechanical placement during player floor recovery and foot contact.; Frame 313..382: High-five and cart grasp contact show noticeable air gaps and minor penetration with proxies.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 60..85: Incomplete foot-to-ball contact closure during the low dig, with visible air gap before rebound.",
-            "Frame 150..220: Imprecise contact seating during net block deflection and subsequent dig, showing minor surface interpenetration and imprecise touch closure.",
-            "Frame 340..380: High-five and ball-scooping interactions exhibit loose alignment and lack definitive contact closure."
+            "Frame 70..105: Visible gap and mechanical placement during player floor recovery and foot contact.",
+            "Frame 313..382: High-five and cart grasp contact show noticeable air gaps and minor penetration with proxies."
           ],
           "max_points": 1.3,
           "earned_points": 0.65
@@ -1906,11 +2094,12 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..384] The multi-phase rally generally follows the intended narrative order, but physical causality suffers from noticeable trajectory simplification and weak impulse contacts. | Observed Defects: Frame 36..105: Non-contact ball redirection occurs near the net, lacking realistic impulse transfer from player limbs.; Frame 280..349: Ball trajectory displays linear interpolation shortcuts rather than proper gravity-governed parabolic arcs during the final sequence.",
+          "evidence": "[Level 2/4 (0.50) | Frame 1..384] The full multi-phase rally sequence is broadly realized in overall structure, but key physical interactions rely on noticeably mechanical interpolation and simplified collision responses. | Observed Defects: Frame 36..71: P01 instep save exhibits stiff body sliding without organic ground friction or clear contact impulse mechanics.; Frame 245..314: Ball trajectories during the block deflection and dink drop-shot show simplified linear keyframing rather than fully natural gravitational deceleration.; Frame 349..384: Ball roll to P07 and the concluding celebration show simplified interaction logic with slight non-contact stopping.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 36..105: Non-contact ball redirection occurs near the net, lacking realistic impulse transfer from player limbs.",
-            "Frame 280..349: Ball trajectory displays linear interpolation shortcuts rather than proper gravity-governed parabolic arcs during the final sequence."
+            "Frame 36..71: P01 instep save exhibits stiff body sliding without organic ground friction or clear contact impulse mechanics.",
+            "Frame 245..314: Ball trajectories during the block deflection and dink drop-shot show simplified linear keyframing rather than fully natural gravitational deceleration.",
+            "Frame 349..384: Ball roll to P07 and the concluding celebration show simplified interaction logic with slight non-contact stopping."
           ],
           "max_points": 3.6666666666666665,
           "earned_points": 1.8333
@@ -1919,12 +2108,12 @@
           "id": "CP_D5_shot1_seam_follow_track_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
-          "item": "[D5] Shot 1 (Frames 1-108) seam-locked Near-West backcourt camera executes smooth follow track (>=0.90m) while framing game_ball, p01_backrow_defender, and p02_setter",
+          "item": "[D5] Shot 1 active camera and framing of game_ball, p01_backrow_defender, p02_setter with 0.9 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_seam_follow_track [1,108] cam=shot_1_seam_follow_track: framing_rate=100.00%, cam_travel=3.97m (req>=0.90m) -> norm=1.00",
+          "evidence": "shot_1_seam_follow_track [1,108] shot_1_seam_follow_track: framing=1.000, path=3.97m, credited travel=3.97/0.9m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1932,12 +2121,12 @@
           "id": "CP_D5_shot2_low_sideline_attack_dolly_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
-          "item": "[D5] Shot 2 (Frames 109-204) low South-East sideline net-attack tracking dolly executes >=2.20m 3D travel while framing game_ball, P03, blockers P04/P05, coach P07, and spare_ball_cart",
+          "item": "[D5] Shot 2 active camera and framing of game_ball, p03_spiker, p04_blocker_a, p05_blocker_b, p07_sideline_coach, spare_ball_cart with 2.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_low_sideline_attack_dolly [109,204] cam=shot_2_low_sideline_attack_dolly: framing_rate=100.00%, cam_travel=2.44m (req>=2.20m) -> norm=1.00",
+          "evidence": "shot_2_low_sideline_attack_dolly [109,204] shot_2_low_sideline_attack_dolly: framing=1.000, path=2.45m, credited travel=2.45/2.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1945,12 +2134,12 @@
           "id": "CP_D5_shot3_elevated_cross_net_crane_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
-          "item": "[D5] Shot 3 (Frames 205-300) elevated cross-net diagonal crane executes >=2.00m 3D travel while framing game_ball, P06, P01, P02, and P03",
+          "item": "[D5] Shot 3 active camera and framing of game_ball, p06_opponent_libero, p01_backrow_defender, p02_setter, p03_spiker with 2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_elevated_cross_net_crane [205,300] cam=shot_3_elevated_cross_net_crane: framing_rate=100.00%, cam_travel=3.48m (req>=2.00m) -> norm=1.00",
+          "evidence": "shot_3_elevated_cross_net_crane [205,300] shot_3_elevated_cross_net_crane: framing=1.000, path=3.49m, credited travel=3.49/2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1958,12 +2147,12 @@
           "id": "CP_D5_shot4_wide_full_court_crane_pullback_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
-          "item": "[D5] Shot 4 (Frames 301-384) wide full-court sideline crane pullback executes >=1.80m 3D travel while framing game_ball, P01, P02, P03, P06, coach P07, and spare_ball_cart",
+          "item": "[D5] Shot 4 active camera and framing of game_ball, p01_backrow_defender, p02_setter, p03_spiker, p06_opponent_libero, p07_sideline_coach, spare_ball_cart with 1.8 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_wide_full_court_crane_pullback [301,384] cam=shot_4_wide_full_court_crane_pullback: framing_rate=100.00%, cam_travel=3.02m (req>=1.80m) -> norm=1.00",
+          "evidence": "shot_4_wide_full_court_crane_pullback [301,384] shot_4_wide_full_court_crane_pullback: framing=1.000, path=3.03m, credited travel=3.03/1.8m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1974,16 +2163,83 @@
           "item": "[D5] Four-shot multi-camera choreography (@1-108 seam track -> @109-204 low sideline dolly -> @205-300 cross-net crane -> @301-384 wide full-court crane), strict Court-Near 180-deg hemisphere axis, and unobstructed contact sightlines (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 12..384] The camera preserves the general 180-degree axis and keeps the court action framed, but the required multi-camera shot structure and cut boundaries are noticeably simplified or absent. | Observed Defects: Frame 109..204: The expected hard cut at Frame 109 does not switch to a distinctly framed setup, continuing a relatively continuous camera perspective rather than executing a four-shot multi-camera edit structure.; Frame 205..301: Camera transitions lack precise multi-camera coverage changes, resulting in continuous tracking/panning rather than distinct cut boundaries.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..384] The four shots cut accurately near specified boundaries and maintain the 180-degree spatial axis consistently across cuts, though minor occlusion occurs during the instep sequence in Shot 1. | Observed Defects: Frame 40..60: Partial occlusion of the instep contact point by foreground player positioning during Shot 1.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 109..204: The expected hard cut at Frame 109 does not switch to a distinctly framed setup, continuing a relatively continuous camera perspective rather than executing a four-shot multi-camera edit structure.",
-            "Frame 205..301: Camera transitions lack precise multi-camera coverage changes, resulting in continuous tracking/panning rather than distinct cut boundaries."
+            "Frame 40..60: Partial occlusion of the instep contact point by foreground player positioning during Shot 1."
           ],
-          "max_points": 2.4,
-          "earned_points": 1.2
+          "max_points": 1.2,
+          "earned_points": 0.9
+        },
+        {
+          "id": "CP_D5_shot_1_seam_follow_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 1..108] The camera maintains visual continuity from the opening pose and executes a smooth tracking motion keeping primary subjects framed, with only minor safe-margin crowding near the upper edge during the ball's peak. | Observed Defects: Frames 47..77: Camera tracking and widening slightly lags behind the rapid ball arc, pushing the ball close to the upper frustum margin.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 47..77: Camera tracking and widening slightly lags behind the rapid ball arc, pushing the ball close to the upper frustum margin."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_2_low_sideline_attack_dolly_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 109..204] Shot framing successfully establishes the court, net, and relevant subjects within safe margins, but the required dolly travel and vertical tracking tilt are somewhat compressed. | Observed Defects: Frame 109..204: Camera motion remains largely static to minimal drift rather than executing a noticeable dynamic low dolly tracking trajectory (>= 2.2m) with pronounced upward tilt tracking the sky-ball.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 109..204: Camera motion remains largely static to minimal drift rather than executing a noticeable dynamic low dolly tracking trajectory (>= 2.2m) with pronounced upward tilt tracking the sky-ball."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_3_elevated_cross_net_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 205..300] The elevated diagonal shot cuts cleanly at frame 205 and maintains unobstructed visibility of key players, net, and ball. The crane sweep is somewhat restrained, but all framing constraints and safe margins are adequately met. | Observed Defects: Frame 205..300: Camera crane translation is relatively minimal and slightly static, offering limited dynamic sweep across the court interval.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 205..300: Camera crane translation is relatively minimal and slightly static, offering limited dynamic sweep across the court interval."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_4_wide_full_court_crane_pullback_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_sideline_hemisphere_cinematography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 301..384] The hard cut into the wide full-court crane pullback is established at Frame 301, tracking all required entities within margins across the shot duration. | Observed Defects: Frame 301..384: Camera trajectory pulls back with slightly mechanical uniform velocity curve.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 301..384: Camera trajectory pulls back with slightly mechanical uniform velocity curve."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
         },
         {
           "id": "CP_D6_p02_setter_active_sprint_anti_skating_code",
@@ -1995,7 +2251,7 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [56,94] = 5.340 m/s (38 stance samples) -> norm=0.00",
-          "max_points": 4.0,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
@@ -2008,32 +2264,100 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [114,172] = 1.359 m/s (58 stance samples) -> norm=0.00",
-          "max_points": 4.0,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm",
+          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_athletic_volleyball_biomechanics_and_anti_skating",
-          "item": "[D6] Full-body volleyball biomechanics (friction-damped floor dives & palm push-up recovery, 3-step jump-spike takeoff/airtime/landing, synchronized double block, knee-flexed coach scoop) and realistic g = 9.81 m/s^2 ball flight/spin/roll dynamics (0-4 anchored)",
+          "item": "[D6] Diving save and recovery",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 20..104] The diving save and subsequent recovery are successfully executed, though minor stiffness and linear interpolation occur during the floor slide and rising motion. | Observed Defects: Frame 34..62: Defender slide and floor contact lacks realistic deceleration friction and weight transfer during the dive.; Frame 62..90: Torso and limb articulation during the recovery phase shows stiff keyframe transitions.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 34..62: Defender slide and floor contact lacks realistic deceleration friction and weight transfer during the dive.",
+            "Frame 62..90: Torso and limb articulation during the recovery phase shows stiff keyframe transitions."
+          ],
+          "max_points": 2.857142857142857,
+          "earned_points": 2.1429
+        },
+        {
+          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_athletic_volleyball_biomechanics_and_anti_skating",
+          "item": "[D6] Jump takeoff and landing",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..382] While core acrobatic actions and ballistics occur, character biomechanics display evident programmatic stiffness and foot sliding. | Observed Defects: Frame 36..105: Diving and sliding motions exhibit rigid body rotations lacking realistic athletic weight transfer and spine deformation.; Frame 140..243: Locomotion shows noticeable foot skating and linear keyframe interpolation during running steps and decelerations.",
+          "evidence": "[Level 2/4 (0.50) | Frame 109..300] Jump takeoffs and landings are recognizable across the net exchanges, but extension and landing flexion exhibit notable stiffness and limited weight compression. | Observed Defects: Frame 141..172: Front-row blockers jump with minimal pre-compression, exhibiting linear vertical ascent and stiff landing impact with little joint flexion absorption.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 36..105: Diving and sliding motions exhibit rigid body rotations lacking realistic athletic weight transfer and spine deformation.",
-            "Frame 140..243: Locomotion shows noticeable foot skating and linear keyframe interpolation during running steps and decelerations."
+            "Frame 141..172: Front-row blockers jump with minimal pre-compression, exhibiting linear vertical ascent and stiff landing impact with little joint flexion absorption."
           ],
-          "max_points": 4.0,
-          "earned_points": 2.0
+          "max_points": 2.857142857142857,
+          "earned_points": 1.4286
+        },
+        {
+          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_athletic_volleyball_biomechanics_and_anti_skating",
+          "item": "[D6] Ball flight, spin and floor roll",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..384] Ball trajectory, bounces, and floor roll are largely consistent with physical arcs, exhibiting minor keyframe linearity and abrupt stopping. | Observed Defects: Frame 54..90: Ball trajectory exhibits slightly linear keyframing between net transitions with minimal gravity arc.; Frame 342..384: Floor roll damping slows somewhat abruptly upon settling.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 54..90: Ball trajectory exhibits slightly linear keyframing between net transitions with minimal gravity arc.",
+            "Frame 342..384: Floor roll damping slows somewhat abruptly upon settling."
+          ],
+          "max_points": 2.857142857142857,
+          "earned_points": 2.1429
+        },
+        {
+          "id": "CP_D6_diving_acrobatics_jump_parabolas_and_ballistics_vlm_part4",
+          "dimension": "D6",
+          "rubric_id": "R6_athletic_volleyball_biomechanics_and_anti_skating",
+          "item": "[D6] Sideline cart handling",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 105..204] Cart handling is present, but motion displays noticeable robotic joint rigidity and limited natural biomechanical coordination. | Observed Defects: Frame 105..204: Sideline cart handler exhibits stiff, minimal torso coordination and linear limb positioning while pushing and managing the cart.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 105..204: Sideline cart handler exhibits stiff, minimal torso coordination and linear limb positioning while pushing and managing the cart."
+          ],
+          "max_points": 1.4285714285714286,
+          "earned_points": 0.7143
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 79.32 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 84.35 / 100.",
+      "provenance": {
+        "task_id": "4d_051_cont_vid",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "bc75b98ec61ee7759ffb021aeffb4e9628906523f729296ea3bf484e69c0009e",
+          "scene.blend": "8d34fb30ca7e5f23407b36261acb6a09342e4586f4b54143d6b3f8b2fec7eeb1",
+          "scene_manifest.json": "c8f8e14cff9046d31b4485110342edf65f9ce1d99d7279d7f316aa2023c3f2a9"
+        },
+        "spec_sha256": "c0569756cdffe69688503c163160d59f511356895691546c9b38cf97f46e6a75",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

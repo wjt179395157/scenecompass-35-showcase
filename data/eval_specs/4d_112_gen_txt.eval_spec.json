@@ -855,9 +855,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_corridor_steadicam_lead_code",
-          "title": "Shot 1 (frames 1-120) backstage corridor Steadicam lead/back-tracking camera executes >=2.8 m 3D travel while keeping p01_prop_runner and hero_lantern_staff framed",
+          "title": "Shot 1 active camera and framing of p01_prop_runner, hero_lantern_staff with 2.8 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_corridor_steadicam_lead",
@@ -867,7 +867,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.8,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              1,
+              120
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -878,9 +882,9 @@
         },
         {
           "id": "CP_D5_shot2_wing_handoff_and_flybar_duck_track_code",
-          "title": "Shot 2 (frames 121-240) Stage-Left wing-gallery lateral tracking camera executes >=1.8 m 3D travel while keeping p02_wing_stagehand and hero_lantern_staff framed",
+          "title": "Shot 2 active camera and framing of p02_wing_stagehand, hero_lantern_staff with 1.8 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_wing_handoff_and_flybar_duck_track",
@@ -890,7 +894,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 1.8,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              121,
+              240
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -901,9 +909,9 @@
         },
         {
           "id": "CP_D5_shot3_stage_diagonal_wagon_crane_code",
-          "title": "Shot 3 (frames 241-360) elevated stage-diagonal crane/dolly executes >=2.4 m 3D travel while keeping rolling_scenic_riser_wagon, p04_wagon_lead, p02_wing_stagehand, and p05_lead_performer framed",
+          "title": "Shot 3 active camera and framing of rolling_scenic_riser_wagon, p04_wagon_lead, p02_wing_stagehand, p05_lead_performer with 2.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_stage_diagonal_wagon_crane",
@@ -915,7 +923,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.4,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              241,
+              360
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -926,9 +938,9 @@
         },
         {
           "id": "CP_D5_shot4_riser_handoff_and_climb_arc_code",
-          "title": "Shot 4 (frames 361-468) medium-close riser orbital arc executes >=2.6 m 3D arc travel while keeping rolling_scenic_riser_wagon, p05_lead_performer, and hero_lantern_staff framed",
+          "title": "Shot 4 active camera and framing of rolling_scenic_riser_wagon, p05_lead_performer, hero_lantern_staff with 2.6 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_riser_handoff_and_climb_arc",
@@ -939,7 +951,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.6,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              361,
+              468
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -950,9 +966,9 @@
         },
         {
           "id": "CP_D5_shot5_proscenium_curtain_reveal_master_code",
-          "title": "Shot 5 (frames 469-576) auditorium house-center proscenium pullback master crane executes >=3.0 m 3D pullback travel while framing p05_lead_performer, hero_lantern_staff, and rolling_scenic_riser_wagon",
+          "title": "Shot 5 active camera and framing of p05_lead_performer, hero_lantern_staff, rolling_scenic_riser_wagon with 3 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_5_proscenium_curtain_reveal_master",
@@ -963,7 +979,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 3.0,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              469,
+              576
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -994,9 +1014,151 @@
               "2": "Partial cinematography execution (0.50): 5 shots exist, but 1-2 cameras are nearly static, partial wall/leg occlusion briefly obscures an interaction, or cut timing drifts.",
               "1": "Broken sightlines or 180-degree axis flip (0.25): Closed proscenium curtain or wall blocks Shots 2-4, camera clips inside geometry, or Stage-Left/Stage-Right flips across cuts.",
               "0": "Failed camera setup (0.00): Single static camera or completely misframed empty views."
-            }
+            },
+            "frames": [
+              1,
+              120,
+              121,
+              240,
+              241,
+              360,
+              361,
+              468,
+              469,
+              576
+            ]
           },
-          "max_points": 2.3333333333333335
+          "max_points": 1.1666666666666667
+        },
+        {
+          "id": "CP_D5_shot_1_corridor_steadicam_lead_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              120
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_corridor_steadicam_lead): Eye-level (~1.45 m above the floor) wide Steadicam (~24–28 mm focal length) gliding eastward (>= 2.8 m smooth back-tracking/leading travel) along the unobstructed south interior lane of Zone A while looking North-West panning smoothly toward North, moving ahead of p01_prop_runner and keeping both p01_prop_runner and hero_lantern_staff cleanly framed from rack lift to the Wing Crossover Portal.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Masterful 5-shot multi-zone theater cinematography (1.00): Exact @121/@241/@361/@469 cuts, smooth purposeful 3D camera motion in all 5 shots, unobstructed onstage sightlines north of the closed curtains in Shots 2-4 transitioning to a grand auditorium pullback in Shot 5, and rock-solid 180-deg South hemisphere continuity.",
+              "3": "Strong 5-shot grammar & axis consistency with 1 minor framing tightness (0.75): All 5 distinct moving camera setups, cut timings, and 180-deg screen directions hold cleanly, with minor edge tightness during one transition.",
+              "2": "Partial cinematography execution (0.50): 5 shots exist, but 1-2 cameras are nearly static, partial wall/leg occlusion briefly obscures an interaction, or cut timing drifts.",
+              "1": "Broken sightlines or 180-degree axis flip (0.25): Closed proscenium curtain or wall blocks Shots 2-4, camera clips inside geometry, or Stage-Left/Stage-Right flips across cuts.",
+              "0": "Failed camera setup (0.00): Single static camera or completely misframed empty views."
+            },
+            "shot_id": "shot_1_corridor_steadicam_lead"
+          },
+          "max_points": 0.23333333333333334
+        },
+        {
+          "id": "CP_D5_shot_2_wing_handoff_and_flybar_duck_track_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              121,
+              240
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_2_wing_handoff_and_flybar_duck_track): Hard cut at Frame 121 to an eye-level (~1.45 m height) wide (~24 mm) lateral tracking camera positioned inside the downstage-left wing pocket just north of the closed proscenium curtain line, tracking >= 1.8 m eastward while looking North into Zone B and the Stage-Left #1 wing entry. Keep p02_wing_stagehand and hero_lantern_staff continuously framed in the foreground/midground while clearly showing p03_flyman_rigger, rising_counterweight_arbor climbing the upstage-left guide wall, and the Stage-Left end of descending_fly_bar_batten.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Masterful 5-shot multi-zone theater cinematography (1.00): Exact @121/@241/@361/@469 cuts, smooth purposeful 3D camera motion in all 5 shots, unobstructed onstage sightlines north of the closed curtains in Shots 2-4 transitioning to a grand auditorium pullback in Shot 5, and rock-solid 180-deg South hemisphere continuity.",
+              "3": "Strong 5-shot grammar & axis consistency with 1 minor framing tightness (0.75): All 5 distinct moving camera setups, cut timings, and 180-deg screen directions hold cleanly, with minor edge tightness during one transition.",
+              "2": "Partial cinematography execution (0.50): 5 shots exist, but 1-2 cameras are nearly static, partial wall/leg occlusion briefly obscures an interaction, or cut timing drifts.",
+              "1": "Broken sightlines or 180-degree axis flip (0.25): Closed proscenium curtain or wall blocks Shots 2-4, camera clips inside geometry, or Stage-Left/Stage-Right flips across cuts.",
+              "0": "Failed camera setup (0.00): Single static camera or completely misframed empty views."
+            },
+            "shot_id": "shot_2_wing_handoff_and_flybar_duck_track"
+          },
+          "max_points": 0.23333333333333334
+        },
+        {
+          "id": "CP_D5_shot_3_stage_diagonal_wagon_crane_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              241,
+              360
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_3_stage_diagonal_wagon_crane): Hard cut at Frame 241 to an elevated (~2.8 m -> 2.1 m height) wide (~24 mm) diagonal crane/dolly moving >= 2.4 m eastward and slightly descending inside the downstage margin just north of the closed proscenium curtains while looking North-East -> North, keeping rolling_scenic_riser_wagon, p04_wagon_lead, p02_wing_stagehand, and p05_lead_performer framed together across the stage deck.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Masterful 5-shot multi-zone theater cinematography (1.00): Exact @121/@241/@361/@469 cuts, smooth purposeful 3D camera motion in all 5 shots, unobstructed onstage sightlines north of the closed curtains in Shots 2-4 transitioning to a grand auditorium pullback in Shot 5, and rock-solid 180-deg South hemisphere continuity.",
+              "3": "Strong 5-shot grammar & axis consistency with 1 minor framing tightness (0.75): All 5 distinct moving camera setups, cut timings, and 180-deg screen directions hold cleanly, with minor edge tightness during one transition.",
+              "2": "Partial cinematography execution (0.50): 5 shots exist, but 1-2 cameras are nearly static, partial wall/leg occlusion briefly obscures an interaction, or cut timing drifts.",
+              "1": "Broken sightlines or 180-degree axis flip (0.25): Closed proscenium curtain or wall blocks Shots 2-4, camera clips inside geometry, or Stage-Left/Stage-Right flips across cuts.",
+              "0": "Failed camera setup (0.00): Single static camera or completely misframed empty views."
+            },
+            "shot_id": "shot_3_stage_diagonal_wagon_crane"
+          },
+          "max_points": 0.23333333333333334
+        },
+        {
+          "id": "CP_D5_shot_4_riser_handoff_and_climb_arc_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              361,
+              468
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_4_riser_handoff_and_climb_arc): Hard cut at Frame 361 to a medium-close (~1.35 m lens height, ~28–32 mm) dynamic orbital arc sweeping >= 2.6 m from Stage-Left-Center toward Stage-Right-Center inside the downstage playing margin north of the closed curtains while staying aimed North at the locked riser, keeping rolling_scenic_riser_wagon, p05_lead_performer, and hero_lantern_staff continuously framed.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Masterful 5-shot multi-zone theater cinematography (1.00): Exact @121/@241/@361/@469 cuts, smooth purposeful 3D camera motion in all 5 shots, unobstructed onstage sightlines north of the closed curtains in Shots 2-4 transitioning to a grand auditorium pullback in Shot 5, and rock-solid 180-deg South hemisphere continuity.",
+              "3": "Strong 5-shot grammar & axis consistency with 1 minor framing tightness (0.75): All 5 distinct moving camera setups, cut timings, and 180-deg screen directions hold cleanly, with minor edge tightness during one transition.",
+              "2": "Partial cinematography execution (0.50): 5 shots exist, but 1-2 cameras are nearly static, partial wall/leg occlusion briefly obscures an interaction, or cut timing drifts.",
+              "1": "Broken sightlines or 180-degree axis flip (0.25): Closed proscenium curtain or wall blocks Shots 2-4, camera clips inside geometry, or Stage-Left/Stage-Right flips across cuts.",
+              "0": "Failed camera setup (0.00): Single static camera or completely misframed empty views."
+            },
+            "shot_id": "shot_4_riser_handoff_and_climb_arc"
+          },
+          "max_points": 0.23333333333333334
+        },
+        {
+          "id": "CP_D5_shot_5_proscenium_curtain_reveal_master_view",
+          "title": "Shot 5 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              469,
+              576
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_5_proscenium_curtain_reveal_master): Hard cut at Frame 469 outside into the Auditorium House centerline looking straight North at the Proscenium Arch, pulling smoothly backward (Southward) and rising gently (~1.75 m -> 2.35 m above the stage floor datum, >= 3.0 m 3D pullback travel, ~24–28 mm master lens) to frame the entire proscenium portal while keeping p05_lead_performer, hero_lantern_staff, and rolling_scenic_riser_wagon centered inside the arch.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Masterful 5-shot multi-zone theater cinematography (1.00): Exact @121/@241/@361/@469 cuts, smooth purposeful 3D camera motion in all 5 shots, unobstructed onstage sightlines north of the closed curtains in Shots 2-4 transitioning to a grand auditorium pullback in Shot 5, and rock-solid 180-deg South hemisphere continuity.",
+              "3": "Strong 5-shot grammar & axis consistency with 1 minor framing tightness (0.75): All 5 distinct moving camera setups, cut timings, and 180-deg screen directions hold cleanly, with minor edge tightness during one transition.",
+              "2": "Partial cinematography execution (0.50): 5 shots exist, but 1-2 cameras are nearly static, partial wall/leg occlusion briefly obscures an interaction, or cut timing drifts.",
+              "1": "Broken sightlines or 180-degree axis flip (0.25): Closed proscenium curtain or wall blocks Shots 2-4, camera clips inside geometry, or Stage-Left/Stage-Right flips across cuts.",
+              "0": "Failed camera setup (0.00): Single static camera or completely misframed empty views."
+            },
+            "shot_id": "shot_5_proscenium_curtain_reveal_master"
+          },
+          "max_points": 0.23333333333333334
         }
       ]
     },
@@ -1154,9 +1316,25 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              121,
+              141,
+              161,
+              180,
+              200,
+              220,
+              240,
+              361,
+              379,
+              397,
+              414,
+              432,
+              450,
+              468
             ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part2",
@@ -1183,9 +1361,25 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120,
+              121,
+              141,
+              161,
+              180,
+              200,
+              220,
+              240
             ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_crouch_duck_riser_step_up_and_speed_contrast_naturalness_vlm_part3",
@@ -1212,14 +1406,37 @@
             },
             "reference_images": [
               "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              121,
+              141,
+              161,
+              180,
+              200,
+              220,
+              240,
+              241,
+              261,
+              281,
+              300,
+              320,
+              340,
+              360,
+              469,
+              487,
+              505,
+              522,
+              540,
+              558,
+              576
             ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 2.0
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read backstage characters through segmented limbs, block grasping hands and separate flat-color parts.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

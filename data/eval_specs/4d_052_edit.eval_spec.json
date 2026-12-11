@@ -379,9 +379,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot2_dynamic_arc_and_frustum",
-          "title": "Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, and mug safely inside frustum",
+          "title": "Shot 2 active camera and framing of visitor_actor, employee_actor, folder_106, desk_mug with 0.45 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_desk_dynamic_arc",
@@ -393,14 +393,25 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.45,
-            "stride": 4
+            "stride": 4,
+            "expected_frames": [
+              0,
+              0
+            ],
+            "shot_order": [
+              "shot_1_corridor_approach",
+              "shot_2_desk_dynamic_arc",
+              "shot_3_corridor_departure"
+            ],
+            "total_frames": 900,
+            "exclude_camera": "Source camera"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.95
           },
-          "max_points": 7.5
+          "max_points": 2.5
         },
         {
           "id": "CP_D5_match_on_action_cuts_vlm",
@@ -410,10 +421,10 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
-              340,
-              500
+              1,
+              900
             ],
-            "clip_pad_frames": 24,
+            "clip_pad_frames": 0,
             "num_frames": 8,
             "question": "Evaluate on 0-4 the cinematic quality of the 3-shot sequence (corridor -> dynamic desk-side arcing medium close-up -> corridor): match-on-action pose/velocity continuity across both cuts, natural camera easing, 180-degree axis preservation, and clean sightlines onto the '106' cover, mug spill, and bimanual handoff.",
             "pass_criteria": "Cuts occur seamlessly mid-motion with exact pose and velocity match across Shot 1->2 and Shot 2->3; Shot 2 arcing camera exhibits smooth ease-in/ease-out damping rather than constant mechanical rail speed, keeps '106' cover, puddle, and both hands unobstructed without torso/arm self-occlusion or tight edge crowding, and preserves 180-degree spatial axis.",
@@ -424,9 +435,185 @@
               "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
               "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
               "0": "Missing multi-shot insert or completely broken camera framing."
-            }
+            },
+            "frames": [
+              1,
+              83,
+              164,
+              246,
+              328,
+              410,
+              491,
+              573,
+              655,
+              737,
+              818,
+              900
+            ]
           },
-          "max_points": 7.5
+          "max_points": 3.75
+        },
+        {
+          "id": "CP_D5_shot_1_corridor_approach_camera",
+          "title": "Shot 1 active camera and framing of visitor_actor",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_1_corridor_approach",
+            "must_frame_entities": [
+              "visitor_actor"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 4,
+            "expected_frames": [
+              1,
+              0
+            ],
+            "shot_order": [
+              "shot_1_corridor_approach",
+              "shot_2_desk_dynamic_arc",
+              "shot_3_corridor_departure"
+            ],
+            "total_frames": 900,
+            "require_camera": "Source camera"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 2.5
+        },
+        {
+          "id": "CP_D5_shot_3_corridor_departure_camera",
+          "title": "Shot 3 active camera and framing of visitor_actor",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_3_corridor_departure",
+            "must_frame_entities": [
+              "visitor_actor"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0,
+            "stride": 4,
+            "expected_frames": [
+              0,
+              900
+            ],
+            "shot_order": [
+              "shot_1_corridor_approach",
+              "shot_2_desk_dynamic_arc",
+              "shot_3_corridor_departure"
+            ],
+            "total_frames": 900,
+            "require_camera": "Source camera"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 2.5
+        },
+        {
+          "id": "CP_D5_shot_1_corridor_approach_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              0
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 1 (Opening Corridor Approach): Preserve the native animated Source camera from frame 1 until the visiting group arrives at the Office 106 doorway and Visitor with folder initiates the reach toward the desk.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Fluid editorial cinematography: true mid-motion match-on-action cuts, damped cinematic arc camera, crystal-clear sightlines on '106' cover, mug rim spill, and dual-hand grip throughout, and flawless 180-degree spatial continuity.",
+              "3": "Clean 3-shot structure, consistent 180-degree axis, and zero wall clipping, with minor imperfections such as slightly constant-speed mechanical arc motion, brief partial limb occlusion of the mug/folder, or a slight pause around a cut.",
+              "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
+              "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
+              "0": "Missing multi-shot insert or completely broken camera framing."
+            },
+            "shot_id": "shot_1_corridor_approach",
+            "shot_order": [
+              "shot_1_corridor_approach",
+              "shot_2_desk_dynamic_arc",
+              "shot_3_corridor_departure"
+            ],
+            "total_frames": 900
+          },
+          "max_points": 1.25
+        },
+        {
+          "id": "CP_D5_shot_2_desk_dynamic_arc_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              0,
+              0
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 2 (Dynamic Lateral-Arcing Desk Insert): Cut on action to a newly authored animated camera inside/beside Office 106 positioned slightly above desktop height at an oblique angle across the desk. Rather than locking a static camera, execute a smooth, continuous ~45°–65° lateral-arcing push-in and subtle reframe along the desk side that keeps both participants' full heads (zero top-edge clipping), the \"106\" folder cover, the forearm-mug impact, the expanding desktop puddle, the simultaneous dual-hand folder grip, and the free-hand mug uprighting unobstructed in frame without clipping through any wall or doorframe.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Fluid editorial cinematography: true mid-motion match-on-action cuts, damped cinematic arc camera, crystal-clear sightlines on '106' cover, mug rim spill, and dual-hand grip throughout, and flawless 180-degree spatial continuity.",
+              "3": "Clean 3-shot structure, consistent 180-degree axis, and zero wall clipping, with minor imperfections such as slightly constant-speed mechanical arc motion, brief partial limb occlusion of the mug/folder, or a slight pause around a cut.",
+              "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
+              "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
+              "0": "Missing multi-shot insert or completely broken camera framing."
+            },
+            "shot_id": "shot_2_desk_dynamic_arc",
+            "shot_order": [
+              "shot_1_corridor_approach",
+              "shot_2_desk_dynamic_arc",
+              "shot_3_corridor_departure"
+            ],
+            "total_frames": 900
+          },
+          "max_points": 1.25
+        },
+        {
+          "id": "CP_D5_shot_3_corridor_departure_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              0,
+              900
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Shot 3 (Match-on-Action Corridor Departure): As Visitor with folder finishes retracting their empty hand and turns to step away down the corridor with the group, execute a clean 180°-axis-consistent Match-on-Action cut back to Source camera and preserve the remainder of the native corridor walk and second-office visit through frame 900.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Fluid editorial cinematography: true mid-motion match-on-action cuts, damped cinematic arc camera, crystal-clear sightlines on '106' cover, mug rim spill, and dual-hand grip throughout, and flawless 180-degree spatial continuity.",
+              "3": "Clean 3-shot structure, consistent 180-degree axis, and zero wall clipping, with minor imperfections such as slightly constant-speed mechanical arc motion, brief partial limb occlusion of the mug/folder, or a slight pause around a cut.",
+              "2": "All 3 shots and basic axis are present, but camera feels stiffly programmatic, key interaction details are partially crowded/angled away from the lens, or action continuity across cuts feels segmented.",
+              "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
+              "0": "Missing multi-shot insert or completely broken camera framing."
+            },
+            "shot_id": "shot_3_corridor_departure",
+            "shot_order": [
+              "shot_1_corridor_approach",
+              "shot_2_desk_dynamic_arc",
+              "shot_3_corridor_departure"
+            ],
+            "total_frames": 900
+          },
+          "max_points": 1.25
         }
       ]
     },
@@ -445,7 +632,7 @@
               1,
               900
             ],
-            "clip_pad_frames": 24,
+            "clip_pad_frames": 0,
             "num_frames": 16,
             "question": "Using the supplied evidence, assess Visitor reach, mug impact and recoil. Cite the relevant camera view or frame range.",
             "pass_criteria": "The visitor shifts weight into the reach and recoils visibly at the mug impact.",
@@ -456,9 +643,12 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "motion_windows": [
+              "@mug_brush_and_tip"
+            ]
           },
-          "max_points": 5.0
+          "max_points": 6.0
         },
         {
           "id": "CP_D6_whole_body_coordination_vlm_part2",
@@ -471,7 +661,7 @@
               1,
               900
             ],
-            "clip_pad_frames": 24,
+            "clip_pad_frames": 0,
             "num_frames": 16,
             "question": "Using the supplied evidence, assess Employee gaze and asymmetric high-low reach. Cite the relevant camera view or frame range.",
             "pass_criteria": "The seated employee tracks the exchange while coordinating the elevated folder and lower mug with asymmetric shoulder motion.",
@@ -482,9 +672,12 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "motion_windows": [
+              "@dual_grip_folder_handoff"
+            ]
           },
-          "max_points": 5.0
+          "max_points": 6.0
         },
         {
           "id": "CP_D6_whole_body_coordination_vlm_part3",
@@ -497,7 +690,7 @@
               1,
               900
             ],
-            "clip_pad_frames": 24,
+            "clip_pad_frames": 0,
             "num_frames": 16,
             "question": "Using the supplied evidence, assess Pivot and return to corridor stride. Cite the relevant camera view or frame range.",
             "pass_criteria": "The visitor turns with a planted pivot and blends back into the departure stride.",
@@ -508,14 +701,17 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "motion_windows": [
+              "#shot_3_corridor_departure"
+            ]
           },
-          "max_points": 5.0
+          "max_points": 3.0
         }
       ]
     }
   ],
   "visual_target": "Match Baseline Granularity and Palette. Use the supplied office baseline for hand shape and palette. Inspect folder thickness, raised 106, hollow mug and hand-prop coupling.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

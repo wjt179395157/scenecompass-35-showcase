@@ -768,9 +768,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_low_plank_stepover_dolly_code",
-          "title": "Shot 1 (Frames 1-120) low lateral tracking dolly executes >= 2.15 m 3D camera travel while keeping R01_atlas_carrier, heavy_tool_bag, and timber_plank_obstacle cleanly framed",
+          "title": "Shot 1 active camera and framing of r01_atlas_carrier, heavy_tool_bag, timber_plank_obstacle with 2.2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_low_plank_stepover_dolly",
@@ -780,8 +780,12 @@
               "timber_plank_obstacle"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 2.15,
-            "stride": 4
+            "min_camera_travel_m": 2.2,
+            "stride": 4,
+            "expected_frames": [
+              1,
+              120
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -792,9 +796,9 @@
         },
         {
           "id": "CP_D5_shot2_rising_parabolic_toss_crane_code",
-          "title": "Shot 2 (Frames 121-252) rising vertical-diagonal crane executes >= 2.35 m 3D camera travel while continuously tracking heavy_tool_bag from lower-deck coiled release up into the upper receiving cradle",
+          "title": "Shot 2 active camera and framing of heavy_tool_bag with 2.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_rising_parabolic_toss_crane",
@@ -802,8 +806,12 @@
               "heavy_tool_bag"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 2.35,
-            "stride": 3
+            "min_camera_travel_m": 2.4,
+            "stride": 3,
+            "expected_frames": [
+              121,
+              252
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -814,9 +822,9 @@
         },
         {
           "id": "CP_D5_shot3_upper_latch_lock_dolly_code",
-          "title": "Shot 3 (Frames 253-360) upper-deck oblique medium dolly executes >= 1.35 m 3D camera travel while framing P01_upper_receiver, tipping_receiving_cradle, cradle_stop_latch, and heavy_tool_bag",
+          "title": "Shot 3 active camera and framing of p01_upper_receiver, tipping_receiving_cradle, cradle_stop_latch, heavy_tool_bag with 1.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_upper_latch_lock_dolly",
@@ -827,8 +835,12 @@
               "heavy_tool_bag"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 1.35,
-            "stride": 3
+            "min_camera_travel_m": 1.4,
+            "stride": 3,
+            "expected_frames": [
+              253,
+              360
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -839,9 +851,9 @@
         },
         {
           "id": "CP_D5_shot4_wide_two_tier_pullback_crane_code",
-          "title": "Shot 4 (Frames 361-480) wide receding two-tier architectural crane pullback executes >= 2.45 m 3D camera travel while framing all six actors (R01, P01, P02, P03, P04, P05) across all scaffold tiers",
+          "title": "Shot 4 active camera and framing of r01_atlas_carrier, p01_upper_receiver, p02_plank_carpenter, p03_deck_mate, p04_barrow_pusher, p05_ladder_climber with 2.5 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_wide_two_tier_pullback_crane",
@@ -854,8 +866,12 @@
               "p05_ladder_climber"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 2.45,
-            "stride": 4
+            "min_camera_travel_m": 2.5,
+            "stride": 4,
+            "expected_frames": [
+              361,
+              480
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -886,9 +902,123 @@
               "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
               "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
               "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
-            }
+            },
+            "frames": [
+              1,
+              120,
+              121,
+              252,
+              253,
+              360,
+              361,
+              480
+            ]
           },
-          "max_points": 2.8
+          "max_points": 1.4
+        },
+        {
+          "id": "CP_D5_shot_1_low_plank_stepover_dolly_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              120
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Track smoothly eastward (>= 2.2 m 3D camera travel) at low deck/aisle height (~0.85–1.35 m) in the Bay-South-West to Bay-South corridor looking north-northeast, clearly framing P02/P03 laying down timber_plank_obstacle, R01_atlas_carrier's high-knee step-over across timber_plank_obstacle with heavy_tool_bag, P04_barrow_pusher wheeling mortar_wheelbarrow in foreground parallax, and P05_ladder_climber starting up scaffold_access_ladder on screen-left.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_1_low_plank_stepover_dolly"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_2_rising_parabolic_toss_crane_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              121,
+              252
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 121 to a rising vertical-diagonal crane (>= 2.4 m total 3D camera travel including >= 1.6 m upward +Z elevation gain) in the Bay-South corridor: start low enough to frame R01_atlas_carrier's planted stance, coiled underhand preload, and explosive two-hand release on lower_scaffold_deck, then crane smoothly upward and eastward in sync with heavy_tool_bag's g = 9.81 m/s² parabolic flight to reveal clean lip clearance, first impact inside tipping_receiving_cradle, and the full ~35°–45° inward tip onto the upper bolster stop with P01_upper_receiver standing safely clear (zero foreground scaffold post hiding release, impact, or stop seating).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_2_rising_parabolic_toss_crane"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_3_upper_latch_lock_dolly_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              253,
+              360
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 253 to an elevated Bay-South-East oblique medium dolly (>= 1.4 m 3D camera travel at ~3.0–3.6 m elevation) looking north-northwest across upper_receiving_deck, clearly framing P01_upper_receiver stepping forward to slide/engage cradle_stop_latch (p01_hands <-> cradle_stop_latch) and bracing one hand on the upper guardrail to inspect heavy_tool_bag inside the locked red cradle on screen-right, while revealing P05_ladder_climber topping out from scaffold_access_ladder onto the Bay-West upper platform in background depth on screen-left.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_3_upper_latch_lock_dolly"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_4_wide_two_tier_pullback_crane_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              361,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 361 to a wide centered Bay-South architectural crane pullback (>= 2.5 m 3D camera travel receding southward/upward), framing all 6 actors (R01_atlas_carrier on lower_scaffold_deck, P01_upper_receiver + locked tipping_receiving_cradle + heavy_tool_bag on upper_receiving_deck, P02_plank_carpenter & P03_deck_mate stacking timber_plank_obstacle onto lumber_storage_rack, P04_barrow_pusher parking mortar_wheelbarrow in the foreground aisle, and P05_ladder_climber atop the Bay-West upper platform) across all three vertical elevations through Frame 480.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_4_wide_two_tier_pullback_crane"
+          },
+          "max_points": 0.35
         }
       ]
     },
@@ -969,9 +1099,18 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part2",
@@ -995,9 +1134,18 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              121,
+              143,
+              165,
+              186,
+              208,
+              230,
+              252
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part3",
@@ -1021,14 +1169,37 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120,
+              253,
+              271,
+              289,
+              306,
+              324,
+              342,
+              360,
+              361,
+              381,
+              401,
+              420,
+              440,
+              460,
+              480
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 2.0
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Preserve baseline scaffold and worker hierarchy, separate joints and flat part colors.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

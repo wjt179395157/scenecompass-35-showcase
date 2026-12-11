@@ -83,7 +83,7 @@
             "tau_floor": 0.2,
             "tau_ceil": 0.38
           },
-          "max_points": 4.0
+          "max_points": 1
         },
         {
           "id": "CP_D1_folding_stand_book_stack_elevation_above_floor",
@@ -106,7 +106,7 @@
             "tau_floor": 0.2,
             "tau_ceil": 0.36
           },
-          "max_points": 4.0
+          "max_points": 1
         },
         {
           "id": "CP_D1_coffee_table_props_elevation_above_floor",
@@ -129,42 +129,10 @@
             "tau_floor": 0.15,
             "tau_ceil": 0.28
           },
-          "max_points": 4.0
+          "max_points": 1
         },
         {
-          "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part1",
-          "title": "firebox, openings and three-riser stair",
-          "source": "vlm_api",
-          "critical": false,
-          "params": {
-            "scoring_mode": "anchored_0_4",
-            "ref_video": "42445680.mov",
-            "frames": [
-              109,
-              1898,
-              2100,
-              4025,
-              5332,
-              7414,
-              9713,
-              10313,
-              10914
-            ],
-            "question": "Using the supplied evidence, assess firebox, openings and three-riser stair. Cite the relevant camera view or frame range.",
-            "pass_criteria": "Inspect the recessed firebox around the stove, open portals and three risers located inside the split-level doorway.",
-            "deduction_focus": "Score only firebox, openings and three-riser stair. Cite the observable deviation and frame or camera. Other components are scored independently.",
-            "anchors": {
-              "4": "Inspect the recessed firebox around the stove, open portals and three risers located inside the split-level doorway.",
-              "3": "The required firebox, openings and three-riser stair is clear with a minor localized deviation.",
-              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
-              "1": "Only isolated elements are recognizable; the main requirement fails.",
-              "0": "The required feature or action is absent or contradicted."
-            }
-          },
-          "max_points": 2.0
-        },
-        {
-          "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm_part2",
+          "id": "CP_D1_furniture_cavities",
           "title": "furniture cavities and architectural detailing",
           "source": "vlm_api",
           "critical": false,
@@ -191,9 +159,176 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "candidate_cameras": [
+              "frame_00108",
+              "frame_01897",
+              "frame_07413",
+              "frame_09712",
+              "frame_10312",
+              "frame_10913"
+            ],
+            "include_quadrants": true
           },
-          "max_points": 2.0
+          "max_points": 2
+        },
+        {
+          "id": "CP_D1_stair_risers",
+          "title": "Three vertical stair risers",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 2,
+          "params": {
+            "ref_video": "42445680.mov",
+            "frames": [
+              9713
+            ],
+            "candidate_cameras": [
+              "frame_09712"
+            ],
+            "question": "Are exactly three vertical wooden risers visible along the ascending run? A smooth ramp has no risers.",
+            "pass_criteria": "Are exactly three vertical wooden risers visible along the ascending run? A smooth ramp has no risers.",
+            "deduction_focus": "Grade only Three vertical stair risers. Cite the named view and the visible deviation.",
+            "scoring_mode": "binary",
+            "fail_triggers": "The named feature is absent or contradicted in the specified view."
+          }
+        },
+        {
+          "id": "CP_D1_stair_treads",
+          "title": "Two intermediate treads and landing nosing",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 2,
+          "params": {
+            "ref_video": "42445680.mov",
+            "frames": [
+              9713
+            ],
+            "candidate_cameras": [
+              "frame_09712"
+            ],
+            "question": "Are there two full horizontal intermediate treads followed by the top landing nosing? Inspect the walking surfaces and their front edges.",
+            "pass_criteria": "Are there two full horizontal intermediate treads followed by the top landing nosing? Inspect the walking surfaces and their front edges.",
+            "deduction_focus": "Grade only Two intermediate treads and landing nosing. Cite the named view and the visible deviation.",
+            "scoring_mode": "binary",
+            "fail_triggers": "The named feature is absent or contradicted in the specified view."
+          }
+        },
+        {
+          "id": "CP_D1_stair_portal",
+          "title": "Stair placement in the south portal",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 2,
+          "params": {
+            "ref_video": "42445680.mov",
+            "frames": [
+              9713
+            ],
+            "candidate_cameras": [
+              "frame_09712"
+            ],
+            "question": "Is the stair run recessed within the one open south split-level doorway, ascending away from the living floor? Grade only location and portal openness.",
+            "pass_criteria": "Is the stair run recessed within the one open south split-level doorway, ascending away from the living floor? Grade only location and portal openness.",
+            "deduction_focus": "Grade only Stair placement in the south portal. Cite the named view and the visible deviation.",
+            "scoring_mode": "binary",
+            "fail_triggers": "The named feature is absent or contradicted in the specified view."
+          }
+        },
+        {
+          "id": "CP_D1_stair_stringer",
+          "title": "Angled right-hand stringer",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 1,
+          "params": {
+            "ref_video": "42445680.mov",
+            "frames": [
+              9713
+            ],
+            "candidate_cameras": [
+              "frame_09712"
+            ],
+            "question": "Is there a distinct angled wooden stringer along the right edge as viewed ascending?",
+            "pass_criteria": "Is there a distinct angled wooden stringer along the right edge as viewed ascending?",
+            "deduction_focus": "Grade only Angled right-hand stringer. Cite the named view and the visible deviation.",
+            "scoring_mode": "binary",
+            "fail_triggers": "The named feature is absent or contradicted in the specified view."
+          }
+        },
+        {
+          "id": "CP_D1_firebox",
+          "title": "Recessed brick firebox",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 1.5,
+          "params": {
+            "ref_video": "42445680.mov",
+            "frames": [
+              10313
+            ],
+            "candidate_cameras": [
+              "frame_10312"
+            ],
+            "question": "Does the brick inglenook visibly recede around the cast-iron stove, with rear and side surfaces enclosing the stove?",
+            "pass_criteria": "Does the brick inglenook visibly recede around the cast-iron stove, with rear and side surfaces enclosing the stove?",
+            "deduction_focus": "Grade only Recessed brick firebox. Cite the named view and the visible deviation.",
+            "scoring_mode": "binary",
+            "fail_triggers": "The named feature is absent or contradicted in the specified view."
+          }
+        },
+        {
+          "id": "CP_D1_entry_opening",
+          "title": "Open west entry threshold",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.5,
+          "params": {
+            "ref_video": "42445680.mov",
+            "frames": [
+              109
+            ],
+            "candidate_cameras": [
+              "frame_00108"
+            ],
+            "question": "Does the open west entry doorway provide a clear opening at the threshold?",
+            "pass_criteria": "Does the open west entry doorway provide a clear opening at the threshold?",
+            "deduction_focus": "Grade only Open west entry threshold. Cite the named view and the visible deviation.",
+            "scoring_mode": "binary",
+            "fail_triggers": "The named feature is absent or contradicted in the specified view."
+          }
+        },
+        {
+          "id": "CP_D1_stair_triangles",
+          "title": "Stair subdivision (at least 400 triangles)",
+          "critical": false,
+          "source": "code_blender",
+          "probe_type": "stair_mesh_measure",
+          "params": {
+            "entity": "staircase_treads_and_stringers",
+            "metric": "triangles",
+            "minimum": 400
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1
+        },
+        {
+          "id": "CP_D1_stair_thickness",
+          "title": "Solid stair tread depth (at least 0.12 m)",
+          "critical": false,
+          "source": "code_blender",
+          "probe_type": "stair_mesh_measure",
+          "params": {
+            "entity": "staircase_treads_and_stringers",
+            "metric": "thickness",
+            "minimum": 0.12
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1
         }
       ]
     },
@@ -229,7 +364,16 @@
               "2": "Simplified flat-color shading or noticeable prop mismatches (0.50): Macro colors match most furnishings, but materials lack realistic roughness/specular contrast (e.g., matte gray instead of glossy black piano or opaque planes instead of cabinet glass) or several characteristic props/cushions are generic or omitted.",
               "1": "Major reference or material breakdown (0.25): Untextured clay look, smeared 2D video projection artifacts, wrong room layout, or multiple contradicted/hallucinated furnishings.",
               "0": "Unaligned or broken (0.00): Does not visually correspond to the walkthrough living room."
-            }
+            },
+            "candidate_cameras": [
+              "frame_00108",
+              "frame_01897",
+              "frame_07413",
+              "frame_09712",
+              "frame_10312",
+              "frame_10913"
+            ],
+            "include_quadrants": true
           },
           "max_points": 8.0
         },
@@ -259,7 +403,16 @@
               "2": "Overly flat uniform fill or poorly balanced point lights (0.50): Scene is visible, but relies on uniform ambient light with weak directional shadows or exhibits overly dark corners and harsh local hotspots.",
               "1": "Broken lighting or unlit/emissive shader shortcut (0.25): Ordinary walls, floors, or furniture use unlit Emission shaders, severe overexposure, or near-black unlit renders.",
               "0": "Unreadable or completely unlit render (0.00): Scene illumination fails."
-            }
+            },
+            "candidate_cameras": [
+              "frame_00108",
+              "frame_01897",
+              "frame_07413",
+              "frame_09712",
+              "frame_10312",
+              "frame_10913"
+            ],
+            "include_quadrants": true
           },
           "max_points": 8.0
         }
@@ -503,7 +656,16 @@
               "2": "Noticeable floating or clipping defects (0.50): Several tabletop props, folding stand/stool legs, or seating pieces visibly hover above their support or noticeably sink/clip into the floor, tabletop, or adjacent walls.",
               "1": "Severe physical grounding failure (0.25): Widespread mid-air floating props, deep floor/table interpenetration, or unsupported mid-air structures.",
               "0": "Broken spatial grounding (0.00): Objects lack coherent floor, hearth, or tabletop support."
-            }
+            },
+            "candidate_cameras": [
+              "frame_00108",
+              "frame_01897",
+              "frame_07413",
+              "frame_09712",
+              "frame_10312",
+              "frame_10913"
+            ],
+            "include_quadrants": true
           },
           "max_points": 4.8
         }
@@ -670,7 +832,9 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "frame_00108",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -692,7 +856,9 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "frame_01897",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -715,7 +881,9 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "frame_07413",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -737,7 +905,9 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "frame_09712",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -761,7 +931,9 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "frame_10312",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -784,7 +956,9 @@
             ],
             "ndc_margin": 0.015,
             "min_camera_travel_m": 0.0,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "frame_10913",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -794,33 +968,166 @@
           "max_points": 1.4285714285714286
         },
         {
-          "id": "CP_D5_multiview_calibrated_registration_and_occlusion_vlm",
-          "title": "Calibrated 6-camera frustum registration, foreground-to-background occlusion ordering, and open doorway/staircase/firebox sightlines against 42445680.mov without per-frame pose tampering (0-4 anchored)",
+          "id": "CP_D5_view_shot_frame_00108_entry_to_fireplace_panoramic",
+          "title": "Camera composition for frame_00108",
           "source": "vlm_api",
           "critical": false,
+          "max_points": 0.2380952380952381,
           "params": {
-            "scoring_mode": "anchored_0_4",
+            "candidate_cameras": [
+              "frame_00108"
+            ],
             "ref_video": "42445680.mov",
             "frames": [
-              109,
-              1898,
-              7414,
-              9713,
-              10313,
+              109
+            ],
+            "question": "Opening panoramic sightline from the double oak entry doorway across `sofa_back_console_table`, `console_dark_metal_bowl`, `three_seat_leather_sofa`, and `folding_x_book_stand` toward the brick fireplace and beamed ceiling. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Opening panoramic sightline from the double oak entry doorway across `sofa_back_console_table`, `console_dark_metal_bowl`, `three_seat_leather_sofa`, and `folding_x_book_stand` toward the brick fireplace and beamed ceiling. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for frame_00108. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Opening panoramic sightline from the double oak entry doorway across `sofa_back_console_table`, `console_dark_metal_bowl`, `three_seat_leather_sofa`, and `folding_x_book_stand` toward the brick fireplace and beamed ceiling. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_frame_01897_upright_piano_corner",
+          "title": "Camera composition for frame_01897",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "frame_01897"
+            ],
+            "ref_video": "42445680.mov",
+            "frames": [
+              1898
+            ],
+            "question": "`Room-West` `upright_black_piano` with closed horizontal fallboard lid, small boxes, brass pedals, and top units. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "`Room-West` `upright_black_piano` with closed horizontal fallboard lid, small boxes, brass pedals, and top units. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for frame_01897. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "`Room-West` `upright_black_piano` with closed horizontal fallboard lid, small boxes, brass pedals, and top units. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_frame_07413_coffee_table_and_rug",
+          "title": "Camera composition for frame_07413",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "frame_07413"
+            ],
+            "ref_video": "42445680.mov",
+            "frames": [
+              7414
+            ],
+            "question": "Central `slatted_coffee_table`, `coffee_table_books_and_diffuser` (*Vogue* & *Woodwork* stacks, wooden platter with yellow ceramic reed diffuser, coasters), and `coffee_table_area_rug`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Central `slatted_coffee_table`, `coffee_table_books_and_diffuser` (*Vogue* & *Woodwork* stacks, wooden platter with yellow ceramic reed diffuser, coasters), and `coffee_table_area_rug`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for frame_07413. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Central `slatted_coffee_table`, `coffee_table_books_and_diffuser` (*Vogue* & *Woodwork* stacks, wooden platter with yellow ceramic reed diffuser, coasters), and `coffee_table_area_rug`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_frame_09712_loveseat_and_staircase",
+          "title": "Camera composition for frame_09712",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "frame_09712"
+            ],
+            "ref_video": "42445680.mov",
+            "frames": [
+              9713
+            ],
+            "question": "`Room-South-East` `curved_leather_loveseat` (with two bird-print cushions) alongside the 3-riser stepped `staircase_treads_and_stringers` recessed inside the open `Room-South` split-level portal. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "`Room-South-East` `curved_leather_loveseat` (with two bird-print cushions) alongside the 3-riser stepped `staircase_treads_and_stringers` recessed inside the open `Room-South` split-level portal. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for frame_09712. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "`Room-South-East` `curved_leather_loveseat` (with two bird-print cushions) alongside the 3-riser stepped `staircase_treads_and_stringers` recessed inside the open `Room-South` split-level portal. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_frame_10312_fireplace_stove_and_paper_lamp",
+          "title": "Camera composition for frame_10312",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "frame_10312"
+            ],
+            "ref_video": "42445680.mov",
+            "frames": [
+              10313
+            ],
+            "question": "`Room-East` `arched_brick_fireplace_and_hearth`, recessed hollow firebox with `cast_iron_wood_stove`, `hearth_tools_and_log_baskets`, `leather_club_armchair`, circular mirror wall sculpture, and `tall_paper_floor_lamp`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "`Room-East` `arched_brick_fireplace_and_hearth`, recessed hollow firebox with `cast_iron_wood_stove`, `hearth_tools_and_log_baskets`, `leather_club_armchair`, circular mirror wall sculpture, and `tall_paper_floor_lamp`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for frame_10312. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "`Room-East` `arched_brick_fireplace_and_hearth`, recessed hollow firebox with `cast_iron_wood_stove`, `hearth_tools_and_log_baskets`, `leather_club_armchair`, circular mirror wall sculpture, and `tall_paper_floor_lamp`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_frame_10913_round_cabinet_and_entry_doors",
+          "title": "Camera composition for frame_10913",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "frame_10913"
+            ],
+            "ref_video": "42445680.mov",
+            "frames": [
               10914
             ],
-            "question": "Compare the 6 candidate calibrated-camera renders (cam_frame_00108, cam_frame_01897, cam_frame_07413, cam_frame_09712, cam_frame_10312, cam_frame_10913) against the corresponding walkthrough frames [109, 1898, 7414, 9713, 10313, 10914] from 42445680.mov on 0-4 strictly for 3D camera projection alignment, perspective framing, and foreground-to-background occlusion ordering (IMPORTANT: the 16:9 1280x720 multi-view inspection harness symmetrically crops 12.5% off the top and bottom borders relative to the native 4:3 1920x1440 calibrated video frames; do NOT penalize minor top/bottom margin framing differences due to that 16:9 vs 4:3 render aspect difference, and do NOT penalize exterior-wall occlusion on automated quad_* orbital tiles when evaluating the 6 calibrated interior cam_frame_* views): (1) does cam_frame_00108 align the opening doorway perspective past the swung-open right oak door leaf across sofa_back_console_table, three_seat_leather_sofa, and folding_x_book_stand toward the brick fireplace? (2) do cam_frame_01897 and cam_frame_07413 align upright_black_piano and slatted_coffee_table with its tabletop stacks/diffuser and area rug? (3) does cam_frame_09712 align curved_leather_loveseat on the left alongside the 3-riser stepped lower wooden staircase recessed inside the open Room-South split-level portal on the upper right? (4) do cam_frame_10312 and cam_frame_10913 accurately align the recessed brick fireplace/wood stove/tall paper floor lamp and the double oak entry doors/woven cone lamp/round_glazed_display_cabinet?",
-            "pass_criteria": "Exact 3D projection alignment, field-of-view framing, foreground-to-background occlusion ordering, and open sightlines into the entry doorway, lower staircase, and recessed fireplace across all 6 calibrated evaluation cameras.",
-            "deduction_focus": "Audit ONLY calibrated 3D perspective registration, focal framing, depth occlusion ordering, and open architectural sightlines across the 6 calibrated cameras (never deduct for minor top/bottom margin framing differences between 16:9 1280x720 diagnostic renders and 4:3 1920x1440 calibrated keyframes, and never deduct for exterior-wall occlusion on automated quad_* orbital tiles). Deduct for wrong viewing directions, broken OpenCV-to-Blender forward/depth axis flips, large translation/FOV drift, sealed doorway/firebox sightlines, or missing calibrated camera renders.",
+            "question": "`Room-North-West` `round_glazed_display_cabinet`, `woven_cone_floor_lamp`, sandstone arch pier, `oriental_entry_rug`, and `double_oak_entry_doors`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "`Room-North-West` `round_glazed_display_cabinet`, `woven_cone_floor_lamp`, sandstone arch pier, `oriental_entry_rug`, and `double_oak_entry_doors`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for frame_10913. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
             "anchors": {
-              "4": "Exact 6-camera calibrated registration (1.00): All 6 calibrated views match the walkthrough camera perspectives, focal framing, foreground-to-background occlusion layering, and doorway/staircase/firebox sightlines accurately.",
-              "3": "Accurate calibrated framing with minor decimeter-scale offset (0.75): All 6 calibrated cameras point at the exact intended zones with matching depth occlusion ordering and sightlines, showing only slight boundary framing shift.",
-              "2": "Noticeable camera misregistration or FOV mismatch (0.50): Viewing zones are recognizable, but focal length, translation, or depth occlusion layering diverges noticeably in 2 or more calibrated views.",
-              "1": "Severe camera pose or axis-conversion error (0.25): Calibrated cameras point at wrong walls, invert OpenCV-to-Blender forward axes, or miss target zones.",
-              "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed living room."
+              "4": "`Room-North-West` `round_glazed_display_cabinet`, `woven_cone_floor_lamp`, sandstone arch pier, `oriental_entry_rug`, and `double_oak_entry_doors`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
             }
-          },
-          "max_points": 1.4285714285714286
+          }
         }
       ]
     },
@@ -835,18 +1142,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "entry_right_door_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "entry_right_door_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_entry_left_door_hinge_motor",
@@ -855,18 +1164,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "entry_left_door_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "entry_left_door_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_wood_stove_door_hinge_motor",
@@ -875,18 +1186,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "wood_stove_door_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "wood_stove_door_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_round_cabinet_left_door_hinge_motor",
@@ -895,18 +1208,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "round_cabinet_left_door_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "round_cabinet_left_door_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_round_cabinet_right_door_hinge_motor",
@@ -915,18 +1230,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "round_cabinet_right_door_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "round_cabinet_right_door_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
         },
         {
           "id": "CP_D4_sweep_piano_fallboard_hinge_motor",
@@ -935,23 +1252,49 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 6,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "piano_fallboard_hinge_motor"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "piano_fallboard_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
           },
-          "max_points": 2.0
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "title": "At least 6 hinge or slide joints",
+          "critical": false,
+          "source": "code_mujoco",
+          "probe_type": "articulated_joint_inventory",
+          "params": {
+            "minimum": 6
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1.2000000000000002
         }
       ]
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect the recessed fireplace, three risers inside the split-level doorway and passive woven floor lamp.",
-  "judge_revision": "task-components-v2",
-  "aggregation_revision": "independent-v1"
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1",
+  "inspection_frame": 1,
+  "inspection_cameras": [
+    "frame_00108",
+    "frame_01897",
+    "frame_07413",
+    "frame_09712",
+    "frame_10312",
+    "frame_10913"
+  ],
+  "static_evidence_revision": "static-evidence-v3"
 }

@@ -133,7 +133,15 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "candidate_cameras": [
+              "CAM-wide",
+              "CAM-closeup",
+              "CAM_inspect_dial_and_scale",
+              "CAM_inspect_wrapping_and_cutter",
+              "CAM_inspect_drawer_and_cabinet"
+            ],
+            "include_quadrants": true
           },
           "max_points": 2.25
         },
@@ -159,7 +167,15 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "candidate_cameras": [
+              "CAM-wide",
+              "CAM-closeup",
+              "CAM_inspect_dial_and_scale",
+              "CAM_inspect_wrapping_and_cutter",
+              "CAM_inspect_drawer_and_cabinet"
+            ],
+            "include_quadrants": true
           },
           "max_points": 2.25
         }
@@ -214,7 +230,15 @@
               "2": "Recognizable but noticeably simplified designs (0.50): Core R2-R5 shapes are present, but key reference details (such as readable radial dial ticks, fluted side knob, twin multi-knuckle brass hinges, front latch tongue, or serrated cutter teeth) are missing or crudely approximated.",
               "1": "Poor reference alignment or substituted pastries (0.25): Equipment strongly diverges from R2-R5 or native pastries are replaced, duplicated, or distorted.",
               "0": "Missing or contradicted reference equipment (0.00): Requested R2-R5 stations are absent."
-            }
+            },
+            "candidate_cameras": [
+              "CAM-wide",
+              "CAM-closeup",
+              "CAM_inspect_dial_and_scale",
+              "CAM_inspect_wrapping_and_cutter",
+              "CAM_inspect_drawer_and_cabinet"
+            ],
+            "include_quadrants": true
           },
           "max_points": 6.0
         },
@@ -239,7 +263,15 @@
               "2": "Noticeable finish bleed or incomplete cleanup (0.50): Either cabinet interior/exterior finish boundary is blurred, an unedited prop suffers shared-material tinting or accidental deletion, or 1-2 retired counter clutter items (such as Glass, Jam, Spoon, or Egg) remain visible.",
               "1": "Severe preservation or finish failure (0.25): Multiple unedited kitchen props are altered/deleted, shared materials corrupt the room, or cabinet finishes ignore R6.",
               "0": "Broken scene preservation (0.00): Native kitchen architecture, lighting, or retained furnishings are missing or heavily corrupted."
-            }
+            },
+            "candidate_cameras": [
+              "CAM-wide",
+              "CAM-closeup",
+              "CAM_inspect_dial_and_scale",
+              "CAM_inspect_wrapping_and_cutter",
+              "CAM_inspect_drawer_and_cabinet"
+            ],
+            "include_quadrants": true
           },
           "max_points": 6.0
         }
@@ -521,18 +553,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 5,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "paper_roll_actuator"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "paper_roll_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.33,
             "tau_ceil": 1.0
           },
-          "max_points": 1.5999999999999999
+          "max_points": 1.44
         },
         {
           "id": "CP_D4_sweep_carrier_lid_actuator",
@@ -541,18 +575,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 5,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "carrier_lid_actuator"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "carrier_lid_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.33,
             "tau_ceil": 1.0
           },
-          "max_points": 1.5999999999999999
+          "max_points": 1.44
         },
         {
           "id": "CP_D4_sweep_cabinet_door_actuator",
@@ -561,18 +597,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 5,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "cabinet_door_actuator"
             ],
-            "min_travel_rad_or_m": 0.35
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "cabinet_door_hinge"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.33,
             "tau_ceil": 1.0
           },
-          "max_points": 1.5999999999999999
+          "max_points": 1.44
         },
         {
           "id": "CP_D4_sweep_utility_drawer_actuator",
@@ -581,18 +619,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 5,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "utility_drawer_actuator"
             ],
-            "min_travel_rad_or_m": 0.1
+            "min_travel_rad_or_m": 0.1,
+            "require_named_actuator": true,
+            "required_joint": "utility_drawer_slide"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.0,
             "tau_ceil": 1.0
           },
-          "max_points": 4.8
+          "max_points": 4.32
         },
         {
           "id": "CP_D4_sweep_scale_platter_actuator",
@@ -601,18 +641,20 @@
           "probe_type": "mujoco_actuator_sweep",
           "critical": false,
           "params": {
-            "min_articulated_joints": 5,
+            "min_articulated_joints": 1,
             "actuator_names": [
               "scale_platter_actuator"
             ],
-            "min_travel_rad_or_m": 0.015
+            "min_travel_rad_or_m": 0.015,
+            "require_named_actuator": true,
+            "required_joint": "scale_platter_slide"
           },
           "norm": {
             "kind": "higher_better",
             "tau_floor": 0.0,
             "tau_ceil": 1.0
           },
-          "max_points": 4.8
+          "max_points": 4.32
         },
         {
           "id": "CP_D4_loaded_scale_deflection_and_paper_feed_causality_vlm",
@@ -635,9 +677,31 @@
               "2": "Partial mechanical causality (0.50): Either the dial pointer stays at 0 despite the cake load, the paper sheet hovers slightly or kinks unnaturally over the inset lip, or one open mechanism lacks a convincing support/clearance path.",
               "1": "Broken mechanical causality (0.25): Multiple causal failures such as disconnected/clipping paper segments, unsupported floating tray or lid, or jammed door/drawer collision.",
               "0": "No functional mechanical coupling (0.00): Mechanisms are non-functional, severely interpenetrating, or absent."
-            }
+            },
+            "candidate_cameras": [
+              "CAM-wide",
+              "CAM-closeup",
+              "CAM_inspect_dial_and_scale",
+              "CAM_inspect_wrapping_and_cutter",
+              "CAM_inspect_drawer_and_cabinet"
+            ],
+            "include_quadrants": true
           },
           "max_points": 4.8
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "title": "At least 5 hinge or slide joints",
+          "critical": false,
+          "source": "code_mujoco",
+          "probe_type": "articulated_joint_inventory",
+          "params": {
+            "minimum": 5
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1.44
         }
       ]
     },
@@ -673,7 +737,9 @@
             "min_camera_travel_m": 0.0,
             "default_start": 1,
             "default_end": 1,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "CAM-wide",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -704,7 +770,9 @@
             "min_camera_travel_m": 0.0,
             "default_start": 1,
             "default_end": 1,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "CAM-closeup",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -731,7 +799,9 @@
             "min_camera_travel_m": 0.0,
             "default_start": 1,
             "default_end": 1,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "CAM_inspect_dial_and_scale",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -760,7 +830,9 @@
             "min_camera_travel_m": 0.0,
             "default_start": 1,
             "default_end": 1,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "CAM_inspect_wrapping_and_cutter",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -788,7 +860,9 @@
             "min_camera_travel_m": 0.0,
             "default_start": 1,
             "default_end": 1,
-            "stride": 1
+            "stride": 1,
+            "required_camera": "CAM_inspect_drawer_and_cabinet",
+            "required_frame": 1
           },
           "norm": {
             "kind": "higher_better",
@@ -798,34 +872,136 @@
           "max_points": 2.3333333333333335
         },
         {
-          "id": "CP_D5_multiview_sightlines_dial_cutter_and_cavities_vlm",
-          "title": "Preserved native viewpoints (CAM-wide, CAM-closeup) plus unobstructed diagonal sightlines onto the scale dial face, serrated cutter_tear_bar & paper feed slot (looking diagonally past carrier_hinged_lid), and hollow drawer/cabinet cavities (0-4 anchored)",
+          "id": "CP_D5_view_native_wide_view",
+          "title": "Camera composition for CAM-wide",
           "source": "vlm_api",
           "critical": false,
+          "max_points": 0.4666666666666667,
           "params": {
-            "scoring_mode": "anchored_0_4",
-            "reference_images": [
-              "inputs/baseline_splash_render.png",
-              "references/R3_dial.png",
-              "references/R5_dispenser.png"
+            "candidate_cameras": [
+              "CAM-wide"
             ],
-            "question": "Evaluate on 0-4 the camera preservation and functional inspection sightlines across the rendered 5-camera + quadrant mosaic: (1) does cam_CAM-wide match the exact framing and room perspective of inputs/baseline_splash_render.png without wall occlusion or camera displacement? (2) in cam_CAM_inspect_dial_and_scale, is the front scale dial face (graduations and pointer) clearly readable with an unobstructed sightline and visible headroom under the hanging mugs? (3) in cam_CAM_inspect_wrapping_and_cutter, does the elevated lateral-front oblique angle look diagonally past the side of carrier_hinged_lid so BOTH the open carrier interior/hinges AND the rear serrated cutter_tear_bar + under-cutter paper feed passage are simultaneously unobstructed? (4) in cam_CAM_inspect_drawer_and_cabinet, are the open hollow interior of sliding_utility_drawer (knife and twine spool), the 28-35 deg ajar hinged_cabinet_door cavity (spare boxes), and curved corbels clearly exposed?",
-            "pass_criteria": "Exact native CAM-wide perspective preservation paired with unobstructed, well-framed diagnostic views resolving the scale dial reading, the serrated cutter bar and under-cutter paper route (unblocked via diagonal lateral-front framing past the raised carrier lid), and both hollow storage cavities.",
-            "deduction_focus": "Inspect ONLY camera framing and line-of-sight legibility (D5): deduct if CAM-wide framing shifts from baseline_splash_render.png, if CAM_inspect_wrapping_and_cutter looks straight-on through the back of carrier_hinged_lid hiding cutter_tear_bar instead of using an unobstructed diagonal lateral-front azimuth, if the dial face is blocked, or if diagnostic cameras clip into walls or fail to expose the drawer/cabinet interiors.",
+            "reference_images": [
+              "inputs/baseline_splash_render.png"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to worktop_slab, pastry_cabinet, scale_housing, plated_main_cake, open_pastry_carrier, dispenser_frame, sliding_utility_drawer, hinged_cabinet_door, upper_mixer_shelf, stand_mixer, tiered_pastry_stand, television, breakfast_table, cat_on_stool. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to worktop_slab, pastry_cabinet, scale_housing, plated_main_cake, open_pastry_carrier, dispenser_frame, sliding_utility_drawer, hinged_cabinet_door, upper_mixer_shelf, stand_mixer, tiered_pastry_stand, television, breakfast_table, cat_on_stool. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for CAM-wide. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
             "anchors": {
-              "4": "Crystal-clear native & diagnostic sightlines (1.00): Native CAM-wide matches baseline_splash_render.png, and all three diagnostic views provide unobstructed sightlines onto the dial face, both carrier hinges, the serrated cutter_tear_bar + paper slot (via diagonal lateral-front framing), and the hollow drawer/cabinet interiors.",
-              "3": "Clear sightlines with minor framing tightness (0.75): Native camera is preserved and all key features (dial, cutter bar, hinges, drawer/cabinet cavities) are inspectable, with only minor margin tightness on one secondary detail.",
-              "2": "Partial sightline occlusion (0.50): Native room view holds, but at least one key functional zone (commonly cutter_tear_bar hidden behind the raised carrier lid due to frontal rather than diagonal camera placement, or deep drawer/cabinet interior) is partially occluded.",
-              "1": "Major camera or sightline defect (0.25): Native camera transform is altered/corrupted, or multiple diagnostic views are blocked by walls/furniture.",
-              "0": "Unusable framing (0.00): Cameras are missing, trapped behind opaque room walls, or fail to show the renovated station."
+              "4": "Check perspective, projection, and clear sightlines to worktop_slab, pastry_cabinet, scale_housing, plated_main_cake, open_pastry_carrier, dispenser_frame, sliding_utility_drawer, hinged_cabinet_door, upper_mixer_shelf, stand_mixer, tiered_pastry_stand, television, breakfast_table, cat_on_stool. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
             }
-          },
-          "max_points": 2.3333333333333335
+          }
+        },
+        {
+          "id": "CP_D5_view_native_closeup_view",
+          "title": "Camera composition for CAM-closeup",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.4666666666666667,
+          "params": {
+            "candidate_cameras": [
+              "CAM-closeup"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to worktop_slab, open_pastry_carrier, mini_cake_left, mini_cake_right, dispenser_frame, scale_housing, plated_main_cake, tiered_pastry_stand. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to worktop_slab, open_pastry_carrier, mini_cake_left, mini_cake_right, dispenser_frame, scale_housing, plated_main_cake, tiered_pastry_stand. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for CAM-closeup. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to worktop_slab, open_pastry_carrier, mini_cake_left, mini_cake_right, dispenser_frame, scale_housing, plated_main_cake, tiered_pastry_stand. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_inspect_dial_and_scale",
+          "title": "Camera composition for CAM_inspect_dial_and_scale",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.4666666666666667,
+          "params": {
+            "candidate_cameras": [
+              "CAM_inspect_dial_and_scale"
+            ],
+            "question": "Frontal/slightly oblique close-up framing `scale_housing`, `scale_dial_pointer`, `scale_platter`, and the full height of `plated_main_cake` (with visible headroom margin below `upper_mixer_shelf` / hanging mugs). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Frontal/slightly oblique close-up framing `scale_housing`, `scale_dial_pointer`, `scale_platter`, and the full height of `plated_main_cake` (with visible headroom margin below `upper_mixer_shelf` / hanging mugs). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for CAM_inspect_dial_and_scale. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Frontal/slightly oblique close-up framing `scale_housing`, `scale_dial_pointer`, `scale_platter`, and the full height of `plated_main_cake` (with visible headroom margin below `upper_mixer_shelf` / hanging mugs). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_inspect_wrapping_and_cutter",
+          "title": "Camera composition for CAM_inspect_wrapping_and_cutter",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.4666666666666667,
+          "params": {
+            "candidate_cameras": [
+              "CAM_inspect_wrapping_and_cutter"
+            ],
+            "question": "**Elevated lateral-front oblique azimuth** looking diagonally past the side edge of the raised `carrier_hinged_lid` so **both** the open carrier interior/hinges (`open_pastry_carrier`, `mini_cake_left`, `mini_cake_right`, `carrier_hinged_lid`) **and** `cutter_tear_bar` + `paper_roll_dowel` + the under-cutter `continuous_paper_sheet` feed slot are simultaneously framed and completely unobstructed. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "**Elevated lateral-front oblique azimuth** looking diagonally past the side edge of the raised `carrier_hinged_lid` so **both** the open carrier interior/hinges (`open_pastry_carrier`, `mini_cake_left`, `mini_cake_right`, `carrier_hinged_lid`) **and** `cutter_tear_bar` + `paper_roll_dowel` + the under-cutter `continuous_paper_sheet` feed slot are simultaneously framed and completely unobstructed. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for CAM_inspect_wrapping_and_cutter. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "**Elevated lateral-front oblique azimuth** looking diagonally past the side edge of the raised `carrier_hinged_lid` so **both** the open carrier interior/hinges (`open_pastry_carrier`, `mini_cake_left`, `mini_cake_right`, `carrier_hinged_lid`) **and** `cutter_tear_bar` + `paper_roll_dowel` + the under-cutter `continuous_paper_sheet` feed slot are simultaneously framed and completely unobstructed. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_inspect_drawer_and_cabinet",
+          "title": "Camera composition for CAM_inspect_drawer_and_cabinet",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.4666666666666667,
+          "params": {
+            "candidate_cameras": [
+              "CAM_inspect_drawer_and_cabinet"
+            ],
+            "question": "Low front-oblique view framing the curved `R1` corbels, the open hollow interior of `sliding_utility_drawer` (`pastry_knife`, `twine_spool`), and the `28°–35°` ajar `hinged_cabinet_door` exposing `spare_pastry_boxes` inside the hollow lower-left cavity (plus the retained `Counter-Right` sacks/pumpkins and cat-side handhold). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Low front-oblique view framing the curved `R1` corbels, the open hollow interior of `sliding_utility_drawer` (`pastry_knife`, `twine_spool`), and the `28°–35°` ajar `hinged_cabinet_door` exposing `spare_pastry_boxes` inside the hollow lower-left cavity (plus the retained `Counter-Right` sacks/pumpkins and cat-side handhold). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for CAM_inspect_drawer_and_cabinet. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Low front-oblique view framing the curved `R1` corbels, the open hollow interior of `sliding_utility_drawer` (`pastry_knife`, `twine_spool`), and the `28°–35°` ajar `hinged_cabinet_door` exposing `spare_pastry_boxes` inside the hollow lower-left cavity (plus the retained `Counter-Right` sacks/pumpkins and cat-side handhold). Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
         }
       ]
     }
   ],
   "visual_target": "Detailed 3D Geometry & Materials. Inspect functional cavities, hinges, openings and the finishes of the edited kitchen assets.",
-  "judge_revision": "task-components-v2",
-  "aggregation_revision": "independent-v1"
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1",
+  "inspection_frame": 1,
+  "inspection_cameras": [
+    "CAM-wide",
+    "CAM-closeup",
+    "CAM_inspect_dial_and_scale",
+    "CAM_inspect_wrapping_and_cutter",
+    "CAM_inspect_drawer_and_cabinet"
+  ],
+  "static_evidence_revision": "static-evidence-v3"
 }

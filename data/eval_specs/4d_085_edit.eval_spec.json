@@ -469,14 +469,14 @@
           "id": "CP_D4_ten_entity_living_rehearsal_trajectories_code",
           "title": "Active 3D world displacement verified across all 7 articulated figures (P01-P07), rhythm_clapper_block, reciprocating cello_bow (>= 1.15 m), and rolling_mirror_frame (>= 3.10 m)",
           "source": "code_blender",
-          "probe_type": "entity_displacement_range",
+          "probe_type": "continuous_rehearsal_travel",
           "critical": false,
           "params": {
             "frame_range": [
               1,
               480
             ],
-            "stride": 3,
+            "stride": 1,
             "targets": [
               {
                 "entity_id": "p01_red_hair_dancer",
@@ -528,14 +528,15 @@
                 "min_travel_m": 1.35,
                 "min_net_displacement_m": 0.08
               }
-            ]
+            ],
+            "max_step_m": 0.3
           },
           "norm": {
             "kind": "higher_better",
-            "tau_floor": 0.55,
-            "tau_ceil": 0.95
+            "tau_floor": 0,
+            "tau_ceil": 1
           },
-          "max_points": 8.0
+          "max_points": 6
         },
         {
           "id": "CP_D4_four_phase_duet_palm_check_duck_spin_and_counterbalance_vlm",
@@ -561,7 +562,7 @@
               "0": "Unedited or failed choreography (0.00): Duet remains in the unedited cautious stand-off or fails to execute the cross-lane exchange."
             }
           },
-          "max_points": 8.0
+          "max_points": 11
         },
         {
           "id": "CP_D4_ensemble_cue_bowing_mirror_transit_and_warmup_coupling_vlm",
@@ -587,7 +588,7 @@
               "0": "Absent ensemble (0.00): P03-P07 and their props are missing or completely static."
             }
           },
-          "max_points": 8.0
+          "max_points": 7
         }
       ]
     },
@@ -597,9 +598,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_low_dolly_travel_and_framing_code",
-          "title": "Shot 1 (Frames 1-120) low floor-level three-quarter tracking dolly executes >= 1.75 m 3D travel while framing both P01 and P02 across window_light_grid",
+          "title": "Shot 1 active camera and framing of p01_red_hair_dancer, p02_dark_hair_dancer with 1.8 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_low_floor_lunge_dolly",
@@ -608,8 +609,12 @@
               "p02_dark_hair_dancer"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 1.75,
-            "stride": 4
+            "min_camera_travel_m": 1.8,
+            "stride": 4,
+            "expected_frames": [
+              1,
+              120
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -620,9 +625,9 @@
         },
         {
           "id": "CP_D5_shot2_steep_oblique_crane_travel_and_framing_code",
-          "title": "Shot 2 (Frames 121-252) steep elevated oblique crane executes >= 2.35 m 3D travel while keeping both passing dancers (P01 and P02) cleanly inside the 16:9 frustum",
+          "title": "Shot 2 active camera and framing of p01_red_hair_dancer, p02_dark_hair_dancer with 2.4 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_steep_oblique_exchange_crane",
@@ -631,8 +636,12 @@
               "p02_dark_hair_dancer"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 2.35,
-            "stride": 3
+            "min_camera_travel_m": 2.4,
+            "stride": 3,
+            "expected_frames": [
+              121,
+              252
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -643,9 +652,9 @@
         },
         {
           "id": "CP_D5_shot3_column_threading_crane_travel_and_framing_code",
-          "title": "Shot 3 (Frames 253-360) column-threading archway tracking crane executes >= 3.40 m 3D outer-to-inner travel while framing both exchanged dancers (P01 and P02)",
+          "title": "Shot 3 active camera and framing of p01_red_hair_dancer, p02_dark_hair_dancer with 3.5 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_column_threading_archway_crane",
@@ -654,8 +663,12 @@
               "p02_dark_hair_dancer"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 3.4,
-            "stride": 3
+            "min_camera_travel_m": 3.5,
+            "stride": 3,
+            "expected_frames": [
+              253,
+              360
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -666,9 +679,9 @@
         },
         {
           "id": "CP_D5_shot4_symmetrical_pullback_travel_and_framing_code",
-          "title": "Shot 4 (Frames 361-480) wide symmetrical colonnade crane pullback executes >= 1.95 m 3D travel while framing central duet (P01, P02), northwest cellist (P04), and east alcove dancer (P07)",
+          "title": "Shot 4 active camera and framing of p01_red_hair_dancer, p02_dark_hair_dancer, p04_cellist, p07_warmup_dancer with 2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_symmetrical_colonnade_pullback_crane",
@@ -679,8 +692,12 @@
               "p07_warmup_dancer"
             ],
             "ndc_margin": 0.02,
-            "min_camera_travel_m": 1.95,
-            "stride": 4
+            "min_camera_travel_m": 2,
+            "stride": 4,
+            "expected_frames": [
+              361,
+              480
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -711,9 +728,123 @@
               "2": "Partial camera grammar (0.50): Four shots exist, but Shot 3 barely threads the archway or misses P05/P06's outer-walkway mirror transit, Shot 2 has partial occlusion or shallow angle, or Shot 4 crops 1-2 peripheral participants.",
               "1": "Major camera defects (0.25): Pier wipe/clipping blocks key contacts, 180-deg axis flips left/right across cuts, or cameras are mostly static.",
               "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
-            }
+            },
+            "frames": [
+              1,
+              120,
+              121,
+              252,
+              253,
+              360,
+              361,
+              480
+            ]
           },
-          "max_points": 2.8
+          "max_points": 1.4
+        },
+        {
+          "id": "CP_D5_shot_1_low_floor_lunge_dolly_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              120
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Track smoothly (>= 1.8 m 3D camera travel) at low floor level (~0.45–0.70 m height) inside the Gallery-South-West colonnade interior looking northeast across window_light_grid, keeping P01_red_hair_dancer (screen-left), P02_dark_hair_dancer (screen-right), P01's loaded p01_right_hand floor-palm brace, window_light_grid, P04_cellist at the Gallery-North-West pier, and P03's clapper launch cue unobstructed inside the 16:9 frame.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot architectural cinematography (1.00): Crisp low floor dolly in Shot 1, unobstructed steep oblique lane-separating crane in Shot 2, seamless outer-to-inner column-threading central archway glide in Shot 3 revealing outer-walkway P05/P06/mirror & P03, wide symmetrical 7-person colonnade crane pullback across outer_courtyard_walkway & south_colonnade_piers in Shot 4, and strict Gallery-South 180-deg hemisphere continuity across all cuts.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cut timings, outer-to-inner archway threading in Shot 3, and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 outer participant.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 3 barely threads the archway or misses P05/P06's outer-walkway mirror transit, Shot 2 has partial occlusion or shallow angle, or Shot 4 crops 1-2 peripheral participants.",
+              "1": "Major camera defects (0.25): Pier wipe/clipping blocks key contacts, 180-deg axis flips left/right across cuts, or cameras are mostly static.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_1_low_floor_lunge_dolly"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_2_steep_oblique_exchange_crane_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              121,
+              252
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 121 to a steep elevated oblique crane (>= 2.4 m 3D camera travel, elevated inside the Gallery-South vault clear of pier capitals and spandrels) looking steeply down across window_light_grid so the Gallery-North (P01) and Gallery-South (P02) passing lanes separate cleanly vertically/diagonally on screen, exposing both dancers' supporting feet, the mid-grid p01_right_hand <-> p02_right_hand compressive check, and P02's low 360° duck-spin under P01's high arm arc with zero body-on-body or pier occlusion.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot architectural cinematography (1.00): Crisp low floor dolly in Shot 1, unobstructed steep oblique lane-separating crane in Shot 2, seamless outer-to-inner column-threading central archway glide in Shot 3 revealing outer-walkway P05/P06/mirror & P03, wide symmetrical 7-person colonnade crane pullback across outer_courtyard_walkway & south_colonnade_piers in Shot 4, and strict Gallery-South 180-deg hemisphere continuity across all cuts.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cut timings, outer-to-inner archway threading in Shot 3, and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 outer participant.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 3 barely threads the archway or misses P05/P06's outer-walkway mirror transit, Shot 2 has partial occlusion or shallow angle, or Shot 4 crops 1-2 peripheral participants.",
+              "1": "Major camera defects (0.25): Pier wipe/clipping blocks key contacts, 180-deg axis flips left/right across cuts, or cameras are mostly static.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_2_steep_oblique_exchange_crane"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_3_column_threading_archway_crane_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              253,
+              360
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 253 to a dynamic tracking crane (>= 3.5 m 3D camera travel, using a wide ~18–24 mm architectural focal length) starting out on outer_courtyard_walkway on the south (-Y, courtyard) side of south_colonnade_piers (framing P05_stagehand_west and P06_stagehand_east wheeling rolling_mirror_frame eastward along the outer walkway on the south side of the piers and passing P03_choreographer stationed clear beside the pier flank) and gliding smoothly northward through the central wide open archway bay of south_colonnade_piers into the gallery interior as P01 (Gallery-East) and P02 (Gallery-West) land their exchanged receiving lunges, pivot inward on planted shoes, and rebound toward mid-grid.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot architectural cinematography (1.00): Crisp low floor dolly in Shot 1, unobstructed steep oblique lane-separating crane in Shot 2, seamless outer-to-inner column-threading central archway glide in Shot 3 revealing outer-walkway P05/P06/mirror & P03, wide symmetrical 7-person colonnade crane pullback across outer_courtyard_walkway & south_colonnade_piers in Shot 4, and strict Gallery-South 180-deg hemisphere continuity across all cuts.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cut timings, outer-to-inner archway threading in Shot 3, and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 outer participant.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 3 barely threads the archway or misses P05/P06's outer-walkway mirror transit, Shot 2 has partial occlusion or shallow angle, or Shot 4 crops 1-2 peripheral participants.",
+              "1": "Major camera defects (0.25): Pier wipe/clipping blocks key contacts, 180-deg axis flips left/right across cuts, or cameras are mostly static.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_3_column_threading_archway_crane"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_4_symmetrical_colonnade_pullback_crane_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              361,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 361 to a wide centered symmetrical colonnade crane (>= 2.0 m 3D camera pullback/rise southward along the central Gallery-South outer walkway/courtyard axis, using a wide ~18–24 mm architectural lens) looking northward across outer_courtyard_walkway and south_colonnade_piers so all 7 rehearsal participants — P05_stagehand_west and P06_stagehand_east beside the parked rolling_mirror_frame on outer_courtyard_walkway just south/outside of the Gallery-South-East archway's east flank in the outer colonnade zone, together with P01 and P02 in their ~25° mutual two-hand counterbalance lean and final duet tableau on window_light_grid, P03_choreographer, P04_cellist at the Gallery-North-West pier, and P07_warmup_dancer unobstructed through the east archway inside the Gallery-East alcove — fit cleanly inside the 16:9 frame through Frame 480.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot architectural cinematography (1.00): Crisp low floor dolly in Shot 1, unobstructed steep oblique lane-separating crane in Shot 2, seamless outer-to-inner column-threading central archway glide in Shot 3 revealing outer-walkway P05/P06/mirror & P03, wide symmetrical 7-person colonnade crane pullback across outer_courtyard_walkway & south_colonnade_piers in Shot 4, and strict Gallery-South 180-deg hemisphere continuity across all cuts.",
+              "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cut timings, outer-to-inner archway threading in Shot 3, and 180-deg axis hold cleanly, with brief frame-edge proximity on 1 outer participant.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 3 barely threads the archway or misses P05/P06's outer-walkway mirror transit, Shot 2 has partial occlusion or shallow angle, or Shot 4 crops 1-2 peripheral participants.",
+              "1": "Major camera defects (0.25): Pier wipe/clipping blocks key contacts, 180-deg axis flips left/right across cuts, or cameras are mostly static.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_4_symmetrical_colonnade_pullback_crane"
+          },
+          "max_points": 0.35
         }
       ]
     },
@@ -771,9 +902,32 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120,
+              151,
+              159,
+              166,
+              174,
+              182,
+              189,
+              197,
+              361,
+              381,
+              401,
+              420,
+              440,
+              460,
+              480
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 4
         },
         {
           "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part2",
@@ -797,9 +951,25 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              180,
+              192,
+              204,
+              216,
+              228,
+              240,
+              252,
+              253,
+              271,
+              289,
+              306,
+              324,
+              342,
+              360
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 4
         },
         {
           "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm_part3",
@@ -823,14 +993,37 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120,
+              253,
+              271,
+              289,
+              306,
+              324,
+              342,
+              360,
+              361,
+              381,
+              401,
+              420,
+              440,
+              460,
+              480
+            ]
           },
-          "max_points": 3.3333333333333335
+          "max_points": 2
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Match the gallery baseline cast proportions and object-level flat colors.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

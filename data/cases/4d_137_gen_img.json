@@ -1021,9 +1021,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_wide_clearance_dolly_code",
-            "title": "Shot 1 (Frames 1-144) wide S1.png-axis establishing dolly executes >= 0.90m 3D camera travel while framing p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, and green_living_sofa",
+            "title": "Shot 1 active camera and framing of p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, green_living_sofa with 0.9 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_wide_clearance_dolly",
@@ -1035,7 +1035,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 0.9,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                1,
+                144
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1046,9 +1050,9 @@
           },
           {
             "id": "CP_D5_shot2_low_prep_and_drip_track_code",
-            "title": "Shot 2 (Frames 145-288) medium low-angle prep & paint-drip close-tracking camera executes >= 0.85m 3D travel while keeping p01_lead_painter (full body + top bun), paint_bucket, paint_brush, and newspaper_drop_cloth framed",
+            "title": "Shot 2 active camera and framing of p01_lead_painter, paint_bucket, paint_brush, newspaper_drop_cloth with 0.85 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_low_prep_and_drip_track",
@@ -1060,7 +1064,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 0.85,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                145,
+                288
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1071,9 +1079,9 @@
           },
           {
             "id": "CP_D5_shot3_elevated_climb_and_strokes_crane_code",
-            "title": "Shot 3 (Frames 289-456) diagonal elevated rising crane/arc executes >= 1.20m 3D travel while framing elevated p01_lead_painter (with hair-bun headroom), p02_spotter_partner, wooden_painting_chair, and paint_brush",
+            "title": "Shot 3 active camera and framing of p01_lead_painter, p02_spotter_partner, wooden_painting_chair, paint_brush with 1.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_elevated_climb_and_strokes_crane",
@@ -1085,7 +1093,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.2,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                289,
+                456
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1096,9 +1108,9 @@
           },
           {
             "id": "CP_D5_shot4_room_wide_audit_pullback_code",
-            "title": "Shot 4 (Frames 457-576) room-wide pullback audit executes >= 1.25m 3D travel while simultaneously framing all 4 workers, relocated green_living_sofa, wooden_painting_chair, paint_bucket, and newspaper_drop_cloth",
+            "title": "Shot 4 active camera and framing of p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, p04_hallway_supply_porter, green_living_sofa, wooden_painting_chair, paint_bucket, newspaper_drop_cloth with 1.25 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_room_wide_audit_pullback",
@@ -1114,7 +1126,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.25,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                457,
+                576
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1131,16 +1147,105 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                115,
-                530
+                1,
+                576
               ],
-              "clip_pad_frames": 10,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-144, 145-288, 289-456, 457-576): (1) Distinct multi-scale camera grammar from Shot 1's wide living-room establishing dolly to Shot 2's medium low-angle floor-prep and falling-droplet close-track, up into Shot 3's rising diagonal crane/arc keeping p01_lead_painter's top hair bun safely inside the upper frame at +0.44m chair elevation while clearly framing all 5 upper-wall strokes and the right-side tray handoff, and out into Shot 4's full-room audit pullback; (2) Unobstructed sightlines — neither relocated green_living_sofa, pendant_ceiling_lamp, nor chair/body backs hide the brush dip, droplet flight/impact, chair step-up, or 5 diminishing wall strokes; (3) Strict Room-South 180-degree hemisphere preservation (West window always screen-left, East hallway doorway always screen-right).",
               "pass_criteria": "Exact match-on-action cuts at Frames 145, 289, and 457, smooth damped 3D camera motion, crystal-clear unobstructed sightlines onto the falling paint drop and all 5 diminishing wall strokes, generous headroom above p01's elevated top bun in Shot 3, and unwavering screen-left (window) / screen-right (doorway) 180-degree spatial continuity.",
-              "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping window to screen-right), if relocated green_living_sofa or pendant_ceiling_lamp blocks Shot 2's droplet impact or Shot 3's brush strokes, if p01's head/bun clips the top edge of the frame while standing on wooden_painting_chair, or if camera motion clips through walls/furniture."
+              "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping window to screen-right), if relocated green_living_sofa or pendant_ceiling_lamp blocks Shot 2's droplet impact or Shot 3's brush strokes, if p01's head/bun clips the top edge of the frame while standing on wooden_painting_chair, or if camera motion clips through walls/furniture.",
+              "frames": [
+                1,
+                144,
+                145,
+                288,
+                289,
+                456,
+                457,
+                576
+              ]
             },
-            "max_points": 2.4
+            "max_points": 1.2
+          },
+          {
+            "id": "CP_D5_shot_1_wide_clearance_dolly_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                144
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_wide_clearance_dolly): Start from a wide eye/chest-level living-room establishing perspective aligned with [inputs/S1.png](inputs/S1.png) inside the Room-South foreground, and execute a smooth backward-and-lateral dolly glide (>= 0.90 m 3D camera travel) keeping p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, green_living_sofa, the Room-West window, and the Room-East open doorway cleanly framed.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_1_wide_clearance_dolly",
+              "reference_images": [
+                "inputs/S1.png"
+              ]
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_2_low_prep_and_drip_track_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                145,
+                288
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_2_low_prep_and_drip_track): Cut at Frame 145 to a medium low-angle tracking camera (camera height ~0.55–0.80 m positioned with an unobstructed sightline into the cleared back_wall corridor—never blocked by the relocated green_living_sofa), gliding laterally/diagonally by >= 0.85 m while keeping p01_lead_painter (full body including her top hair bun!), newspaper_drop_cloth, paint_bucket, paint_brush, and wooden_painting_chair safely inside the 16:9 frame.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_2_low_prep_and_drip_track"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_3_elevated_climb_and_strokes_crane_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                289,
+                456
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_3_elevated_climb_and_strokes_crane): Cut at Frame 289 to a diagonal elevated medium-close rising crane and arc (>= 1.20 m 3D curved travel within the Room-South hemisphere, rising to Z ≈ 1.75–2.05 m) that tracks p01_lead_painter's +0.44 m chair ascent while maintaining generous upper frustum headroom above her hair bun (Z ≈ 2.14 m when standing on the chair) and providing an unobstructed three-quarter view of p02_spotter_partner's two-hand backrest brace, wooden_painting_chair, paint_brush, all five upper-wall strokes wall_paint_stroke_01..05, and the mid-ground/right-side crew tray handoff.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_3_elevated_climb_and_strokes_crane"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_4_room_wide_audit_pullback_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                457,
+                576
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_4_room_wide_audit_pullback): Cut at Frame 457 to a smooth room-wide crane/dolly pullback (>= 1.25 m southward camera retreat inside the Room-South hemisphere) opening into a comprehensive architectural tableau of the entire living room.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_4_room_wide_audit_pullback"
+            },
+            "max_points": 0.3
           }
         ]
       },
@@ -1209,7 +1314,7 @@
                 1,
                 144
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Sofa squat, carry and load sharing. Cite the relevant camera view or frame range.",
               "pass_criteria": "The sofa carriers squat under load, rise together and share weight while moving.",
@@ -1223,7 +1328,16 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                25,
+                49,
+                72,
+                96,
+                120,
+                144
+              ]
             },
             "max_points": 2.857142857142857
           },
@@ -1238,7 +1352,7 @@
                 16,
                 520
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Chair ascent, descent and balance. Cite the relevant camera view or frame range.",
               "pass_criteria": "The worker shifts the pelvis over the supporting foot while mounting and descending the chair.",
@@ -1252,7 +1366,23 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                289,
+                317,
+                345,
+                372,
+                400,
+                428,
+                456,
+                457,
+                477,
+                497,
+                516,
+                536,
+                556,
+                576
+              ]
             },
             "max_points": 2.857142857142857
           },
@@ -1267,7 +1397,7 @@
                 16,
                 520
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Five brush strokes and wrist articulation. Cite the relevant camera view or frame range.",
               "pass_criteria": "Shoulder, elbow and wrist coordinate through each of the five paint strokes.",
@@ -1281,7 +1411,16 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                289,
+                317,
+                345,
+                372,
+                400,
+                428,
+                456
+              ]
             },
             "max_points": 2.857142857142857
           },
@@ -1296,7 +1435,7 @@
                 16,
                 520
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Supply cart wheel rotation. Cite the relevant camera view or frame range.",
               "pass_criteria": "Cart casters rotate consistently with the supply cart's ground travel.",
@@ -1310,7 +1449,30 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                25,
+                49,
+                72,
+                96,
+                120,
+                144,
+                145,
+                169,
+                193,
+                216,
+                240,
+                264,
+                288,
+                289,
+                317,
+                345,
+                372,
+                400,
+                428,
+                456
+              ]
             },
             "max_points": 1.4285714285714286
           }
@@ -1318,7 +1480,7 @@
       }
     ],
     "visual_target": "Detailed Proxy · Multi-Part Flat Color. Read renovation work through articulated workers, distinct part colors and sculpted thumb/mitten or grouped-finger hands.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1422,16 +1584,16 @@
       "title": "阶段三至四核心材质损耗与多人协同因果：P02 双手扶椅 + P01 登高不二次蘸漆刷出五道自左向右单调递减刷痕（厚长饱满 -> 中长 -> 短细干刷收尾且刷尖载漆同步减少）+ 窗帘微风轻摆 + P04/P03 托盘交接与扶椅下地（0–4 锚定）"
     },
     "CP_D5_shot1_wide_clearance_dolly_code": {
-      "title": "分镜 1（Frames 1–144）对齐 S1.png 轴线全景建立滑轨相机真实移动 >=0.90m 且全程稳框 P01、P02、P03 与 green_living_sofa"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 0.9 米"
     },
     "CP_D5_shot2_low_prep_and_drip_track_code": {
-      "title": "分镜 2（Frames 145–288）低机位近景铺报与重力滴漆跟拍相机真实移动 >=0.85m 且全程安全框入 P01（含头顶发髻）、油漆桶、油漆刷与报纸防滴垫"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 0.85 米"
     },
     "CP_D5_shot3_elevated_climb_and_strokes_crane_code": {
-      "title": "分镜 3（Frames 289–456）斜向攀升弧线摇臂相机真实移动 >=1.20m 且在 +0.44m 登高全程稳框 P01（头顶发髻不切顶）、扶椅 P02、实木椅与油漆刷"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 1.2 米"
     },
     "CP_D5_shot4_room_wide_audit_pullback_code": {
-      "title": "分镜 4（Frames 457–576）全客厅状态终审后拉相机真实移动 >=1.25m 且同时框入全部四名工人、前移绿沙发、实木椅、油漆桶与报纸防滴垫"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 1.25 米"
     },
     "CP_D5_four_shot_cuts_sightlines_and_180_hemisphere_vlm": {
       "title": "四分镜多尺度公寓装修运镜（@145/@289/@457 准时切镜、低机位滴漆特写、登高攀升防切顶摇臂、无沙发/吊灯遮挡视线）及严格南侧 180° 半球西左东右轴线一致性（0–4 锚定）"
@@ -1446,16 +1608,28 @@
       "title": "四人班组全身生物力学与机械运动自然度：屈膝合力抬沙发、俯身蘸漆、单腿承重骨盆转移上下 +0.44m 木椅（零僵直升降）、肩肘腕联动五道刷墙及交替迈步与推车滚轮自转（0–4 锚定）"
     },
     "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part1": {
-      "title": "Sofa squat, carry and load sharing"
+      "title": "下蹲抬沙发、搬运与分担载荷"
     },
     "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part2": {
-      "title": "Chair ascent, descent and balance"
+      "title": "上椅、下椅与平衡"
     },
     "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part3": {
-      "title": "Five brush strokes and wrist articulation"
+      "title": "五道刷痕与手腕动作"
     },
     "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part4": {
-      "title": "Supply cart wheel rotation"
+      "title": "物料推车车轮旋转"
+    },
+    "CP_D5_shot_1_wide_clearance_dolly_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_low_prep_and_drip_track_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_elevated_climb_and_strokes_crane_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_room_wide_audit_pullback_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1474,7 +1648,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 81.76,
+      "total_score": 86.46,
       "dimensions": [
         {
           "id": "D1",
@@ -1493,29 +1667,29 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.9211,
-          "score": 22.11,
+          "normalized": 0.9342,
+          "score": 22.42,
           "max_score": 24.0
         },
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.9062,
-          "score": 21.75,
+          "normalized": 0.9375,
+          "score": 22.5,
           "max_score": 24.0
         },
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.95,
-          "score": 11.4,
+          "normalized": 0.9437,
+          "score": 11.32,
           "max_score": 12.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.1667,
-          "score": 2.0,
+          "normalized": 0.4762,
+          "score": 5.71,
           "max_score": 12.0
         }
       ],
@@ -1555,12 +1729,9 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..456] The 3D scene successfully represents all characters, furniture, architectural enclosures, and props with solid color styling consistent with the reference. Minor geometric clipping and simplified paint geometry prevent a flawless rating. | Observed Defects: Frame 196..261: Minor geometrical clipping between character limbs and the chair structure during handling.; Frame 391..456: The paint application on the wall displays simplified geometry without surface depth.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..456] The characters, room geometry, furniture, and tools adhere closely to the multi-part solid white-model styling and proportions shown in the reference assets with no significant geometric gaps or missing components. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": [
-            "Frame 196..261: Minor geometrical clipping between character limbs and the chair structure during handling.",
-            "Frame 391..456: The paint application on the wall displays simplified geometry without surface depth."
-          ],
+          "observed_defects": [],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
         },
@@ -1573,10 +1744,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..144] The room layout matches S1 closely, the lead painter adheres to C1, and the props from P1 are correctly brought in on the utility cart with minimal reference discrepancy. | Observed Defects: Frame 1..144: Minor scale and prop arrangement differences on the utility cart compared to inputs/P1.png, though key props are present.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..144] Layout and character appearances largely match references S1, C1, and P1 with only slight spatial and prop discrepancies. | Observed Defects: Frame 1: The sofa starts slightly forward rather than flush against the back wall as seen in S1.; Frame 48..144: Minor alignment and scale variance on props placed on the utility cart compared to P1.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..144: Minor scale and prop arrangement differences on the utility cart compared to inputs/P1.png, though key props are present."
+            "Frame 1: The sofa starts slightly forward rather than flush against the back wall as seen in S1.",
+            "Frame 48..144: Minor alignment and scale variance on props placed on the utility cart compared to P1."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1590,11 +1762,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 154..576] Most persistent spatial states, worker placements, and causal props align consistently across the sequence, with minor rendering and visibility discrepancies in distant frames. | Observed Defects: Frame 465..576: Masking tape detail on the window sill/baseboard is barely discernible or omitted at wide distance.; Frame 525..576: Wall paint strokes display slight scale and contrast popping across the wide camera pull-back.",
+          "evidence": "[Level 3/4 (0.75) | Frame 160..576] Most elements successfully maintain spatial consistency and persistence through the finale, with only minor detail omissions. | Observed Defects: Frame 465..576: The masking tape strip along the sill/baseboard is faint or missing.; Frame 525..576: Minor spatial simplification and occlusion around the final worker positions relative to the drop cloth.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 465..576: Masking tape detail on the window sill/baseboard is barely discernible or omitted at wide distance.",
-            "Frame 525..576: Wall paint strokes display slight scale and contrast popping across the wide camera pull-back."
+            "Frame 465..576: The masking tape strip along the sill/baseboard is faint or missing.",
+            "Frame 525..576: Minor spatial simplification and occlusion around the final worker positions relative to the drop cloth."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1608,7 +1780,7 @@
           "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "[Binary | Frame 225..576] Paint drips appear solely on the newspaper drop cloth, leaving bare hardwood floor areas clean.",
+          "evidence": "[Binary | Frame 225..576] A purple paint drip stain appears and stays on the drop cloth beside the bucket, while the uncovered hardwood floor remains clean.",
           "max_points": 4.666666666666667,
           "earned_points": 4.6667
         },
@@ -1853,16 +2025,16 @@
           "item": "[D3] Visual audit of closed hand grasps (5-finger or sculpted thumb-and-curled-finger-group), zero chair tipping/sinking under +0.44m elevated load, and flush floor/wall contact seating across all 4 workers and props (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 24..510] Contact closure and support stability are partially achieved, but noticeable programmatic simplifications in hand grasping and foot placement on the chair prevent a higher score. | Observed Defects: Frame 294..402: Slight penetration and imperfect hand wrapping observed on the chair uprights during bracing.; Frame 348..456: Foot-to-chair contact exhibits slight sliding and rigid alignment issues during the mounting and painting phases.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 24..510] Contact closure and support stability are generally solid throughout, with four chair legs well-grounded, though minor foot sliding and hand clipping occur during chair interaction. | Observed Defects: Frames 294..348: Minor interpenetration and sliding contact between p01's feet and the wooden chair seat during mounting.; Frames 348..456: Hand placement of the spotter on the chair frame displays slight geometry clipping with the backrest uprights.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 294..402: Slight penetration and imperfect hand wrapping observed on the chair uprights during bracing.",
-            "Frame 348..456: Foot-to-chair contact exhibits slight sliding and rigid alignment issues during the mounting and painting phases."
+            "Frames 294..348: Minor interpenetration and sliding contact between p01's feet and the wooden chair seat during mounting.",
+            "Frames 348..456: Hand placement of the spotter on the chair frame displays slight geometry clipping with the backrest uprights."
           ],
           "max_points": 1.263157894736842,
-          "earned_points": 0.6316
+          "earned_points": 0.9474
         },
         {
           "id": "CP_D4_sofa_clearance_and_window_swing_displacement_code",
@@ -1949,16 +2121,15 @@
           "item": "[D4] Phase 2 protective floor staging & g = 9.81 m/s^2 gravity paint-drip causality: drop-cloth unfolded before chair/bucket placement, clean brush immersion, downward droplet acceleration, and impact-synced drop_cloth_paint_stain (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 145..288] The core sequence occurs but exhibits noticeably simplified fluid and interaction physics. | Observed Defects: Frame 240..256: The falling paint droplet causality is simplified, with the drip and stain appearing suddenly without fully resolved continuous gravity trajectory.; Frame 209..240: Placement sequence of drop cloth, chair, and bucket shows minor temporal overlap and simplified contact handling.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frames 145..288] The sequence follows the causal requirements of unfolding the cloth, placing objects, and dipping the brush, but features minor programmatic shortcuts in droplet physics. | Observed Defects: Frame 240..256: The falling paint droplet and impact splat formation are overly simplified and exhibit mechanical timing rather than natural fluid dynamics.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 240..256: The falling paint droplet causality is simplified, with the drip and stain appearing suddenly without fully resolved continuous gravity trajectory.",
-            "Frame 209..240: Placement sequence of drop cloth, chair, and bucket shows minor temporal overlap and simplified contact handling."
+            "Frame 240..256: The falling paint droplet and impact splat formation are overly simplified and exhibit mechanical timing rather than natural fluid dynamics."
           ],
           "max_points": 3.0,
-          "earned_points": 1.5
+          "earned_points": 2.25
         },
         {
           "id": "CP_D4_five_stroke_monotonic_paint_depletion_and_crew_prep_causality_vlm",
@@ -1969,11 +2140,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 289..576] The primary sequence of stepping up, applying distinct paint strokes, and concurrent background actions occurs reasonably well, though the brush-stroke revelation and multi-agent interactions exhibit minor mechanical shortcuts. | Observed Defects: Frame 367..446: Strokes appear slightly pre-placed or reveal without realistic bristle-fluid dynamic depletion.; Frame 446..498: Porter and prep worker handoff interaction shows simplified mechanical motion with imperfect contact wrapping.",
+          "evidence": "[Level 3/4 (0.75) | Frames 289..576] The multi-entity actions, monotonic stroke depletion, chair support, and supply handoff occur in proper causal order with minor mechanical animation stiffness. | Observed Defects: Frames 341..446: Paint stroke application appears somewhat uniform in reveal timing with slightly simplified contact deformation on the wall surface.; Frames 446..498: Cart handoff between secondary workers exhibits simplified, slightly stiff joint manipulation during the exchange.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 367..446: Strokes appear slightly pre-placed or reveal without realistic bristle-fluid dynamic depletion.",
-            "Frame 446..498: Porter and prep worker handoff interaction shows simplified mechanical motion with imperfect contact wrapping."
+            "Frames 341..446: Paint stroke application appears somewhat uniform in reveal timing with slightly simplified contact deformation on the wall surface.",
+            "Frames 446..498: Cart handoff between secondary workers exhibits simplified, slightly stiff joint manipulation during the exchange."
           ],
           "max_points": 3.0,
           "earned_points": 2.25
@@ -1982,12 +2153,12 @@
           "id": "CP_D5_shot1_wide_clearance_dolly_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_apartment_renovation_cinematography",
-          "item": "[D5] Shot 1 (Frames 1-144) wide S1.png-axis establishing dolly executes >= 0.90m 3D camera travel while framing p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, and green_living_sofa",
+          "item": "[D5] Shot 1 active camera and framing of p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, green_living_sofa with 0.9 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_wide_clearance_dolly [1,144] cam=shot_1_wide_clearance_dolly: framing_rate=100.00%, cam_travel=1.00m (req>=0.90m) -> norm=1.00",
+          "evidence": "shot_1_wide_clearance_dolly [1,144] shot_1_wide_clearance_dolly: framing=1.000, path=1.00m, credited travel=1.00/0.9m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1995,12 +2166,12 @@
           "id": "CP_D5_shot2_low_prep_and_drip_track_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_apartment_renovation_cinematography",
-          "item": "[D5] Shot 2 (Frames 145-288) medium low-angle prep & paint-drip close-tracking camera executes >= 0.85m 3D travel while keeping p01_lead_painter (full body + top bun), paint_bucket, paint_brush, and newspaper_drop_cloth framed",
+          "item": "[D5] Shot 2 active camera and framing of p01_lead_painter, paint_bucket, paint_brush, newspaper_drop_cloth with 0.85 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_low_prep_and_drip_track [145,288] cam=shot_2_low_prep_and_drip_track: framing_rate=100.00%, cam_travel=1.70m (req>=0.85m) -> norm=1.00",
+          "evidence": "shot_2_low_prep_and_drip_track [145,288] shot_2_low_prep_and_drip_track: framing=1.000, path=1.70m, credited travel=1.70/0.85m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -2008,12 +2179,12 @@
           "id": "CP_D5_shot3_elevated_climb_and_strokes_crane_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_apartment_renovation_cinematography",
-          "item": "[D5] Shot 3 (Frames 289-456) diagonal elevated rising crane/arc executes >= 1.20m 3D travel while framing elevated p01_lead_painter (with hair-bun headroom), p02_spotter_partner, wooden_painting_chair, and paint_brush",
+          "item": "[D5] Shot 3 active camera and framing of p01_lead_painter, p02_spotter_partner, wooden_painting_chair, paint_brush with 1.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_elevated_climb_and_strokes_crane [289,456] cam=shot_3_elevated_climb_and_strokes_crane: framing_rate=100.00%, cam_travel=1.57m (req>=1.20m) -> norm=1.00",
+          "evidence": "shot_3_elevated_climb_and_strokes_crane [289,456] shot_3_elevated_climb_and_strokes_crane: framing=1.000, path=1.57m, credited travel=1.57/1.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -2021,12 +2192,12 @@
           "id": "CP_D5_shot4_room_wide_audit_pullback_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_apartment_renovation_cinematography",
-          "item": "[D5] Shot 4 (Frames 457-576) room-wide pullback audit executes >= 1.25m 3D travel while simultaneously framing all 4 workers, relocated green_living_sofa, wooden_painting_chair, paint_bucket, and newspaper_drop_cloth",
+          "item": "[D5] Shot 4 active camera and framing of p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, p04_hallway_supply_porter, green_living_sofa, wooden_painting_chair, paint_bucket, newspaper_drop_cloth with 1.25 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_room_wide_audit_pullback [457,576] cam=shot_4_room_wide_audit_pullback: framing_rate=100.00%, cam_travel=2.68m (req>=1.25m) -> norm=1.00",
+          "evidence": "shot_4_room_wide_audit_pullback [457,576] shot_4_room_wide_audit_pullback: framing=1.000, path=2.68m, credited travel=2.68/1.25m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -2039,14 +2210,83 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 105..540] The camera maintains 180-degree spatial continuity and follows the intended multi-shot grammar, but minor framing and occlusion imperfections are present. | Observed Defects: Frame 153..190: Foreground cart and objects partially obstruct the primary action field during the floor preparation sequence.; Frame 341..417: Headroom becomes slightly constrained near the upper frame edge while the painter is elevated on the chair.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..576] The 4-shot structure follows the intended framing, maintaining screen direction and 180-degree continuity across cuts, with minor occlusion and framing tightness during tracking. | Observed Defects: Frame 145..288: Shot 2 maintains a low-angle tracking shot where foreground cart and characters partially obscure floor actions and the falling droplet visibility.; Frame 289..360: In Shot 3, the rising camera trajectory has slight framing instability as the character steps onto the chair.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 153..190: Foreground cart and objects partially obstruct the primary action field during the floor preparation sequence.",
-            "Frame 341..417: Headroom becomes slightly constrained near the upper frame edge while the painter is elevated on the chair."
+            "Frame 145..288: Shot 2 maintains a low-angle tracking shot where foreground cart and characters partially obscure floor actions and the falling droplet visibility.",
+            "Frame 289..360: In Shot 3, the rising camera trajectory has slight framing instability as the character steps onto the chair."
           ],
-          "max_points": 2.4,
-          "earned_points": 1.8
+          "max_points": 1.2,
+          "earned_points": 0.9
+        },
+        {
+          "id": "CP_D5_shot_1_wide_clearance_dolly_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_apartment_renovation_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..144] The camera framing successfully captures the room, sofa, workers, doorway, and window without occlusion, though camera translation is noticeably limited. | Observed Defects: Frame 1..144: The backward/lateral dolly trajectory is mostly static or shows very minimal travel relative to the requested substantial dolly glide distance, maintaining a largely static establishing view.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1..144: The backward/lateral dolly trajectory is mostly static or shows very minimal travel relative to the requested substantial dolly glide distance, maintaining a largely static establishing view."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_2_low_prep_and_drip_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_apartment_renovation_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 145..288] Camera executes tracking shot, but foreground occlusion and headroom clipping occur. | Observed Defects: Frame 145..186: Foreground utility cart and worker bodies partially obstruct the back wall corridor view.; Frame 186..227: The lead painter's top hair bun and upper head slightly clip the upper frame boundary as she walks closer.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 145..186: Foreground utility cart and worker bodies partially obstruct the back wall corridor view.",
+            "Frame 186..227: The lead painter's top hair bun and upper head slightly clip the upper frame boundary as she walks closer."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.15
+        },
+        {
+          "id": "CP_D5_shot_3_elevated_climb_and_strokes_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_apartment_renovation_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 289..456] The crane movement generally follows the ascent and wall strokes while keeping key staging in view, showing minor headroom compression mid-motion. | Observed Defects: Frame 337..384: Headroom becomes slightly tight near the upper boundary during the peak ascent before the camera adjusts upward to reveal the strokes.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 337..384: Headroom becomes slightly tight near the upper boundary during the peak ascent before the camera adjusts upward to reveal the strokes."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_4_room_wide_audit_pullback_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_apartment_renovation_cinematography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 457..576] The camera executes the wide pullback framing the room and characters adequately, but exhibits minor keyframe easing that slows translation early. | Observed Defects: Frame 491..576: Camera retreat decelerates early and rests almost static across the final third of the shot rather than sustaining continuous dynamic pullback motion.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 491..576: Camera retreat decelerates early and rests almost static across the final third of the shot rather than sustaining continuous dynamic pullback motion."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
         },
         {
           "id": "CP_D6_p04_porter_cart_entry_floor_anti_skating_code",
@@ -2058,7 +2298,7 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [1,144] = 1.025 m/s (143 stance samples) -> norm=0.00",
-          "max_points": 4.0,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
@@ -2071,33 +2311,99 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [310,440] = 0.937 m/s (130 stance samples) -> norm=0.00",
-          "max_points": 4.0,
+          "max_points": 1.0,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm",
+          "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_chair_climb_weight_transfer_brushwork_and_floor_gait",
-          "item": "[D6] Full-body renovation biomechanics across all 4 workers: load-sharing sofa carry, hip/knee bend during brush dip, single-leg pelvis weight transfer onto/off +0.44m chair seat, articulated shoulder-elbow-wrist 5-stroke brushwork, and rolling cart gait (0-4 anchored)",
+          "item": "[D6] Sofa squat, carry and load sharing",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
           "score": 0.5,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 16..520] Characters perform the expected actions, but exhibit noticeable foot sliding, stiff chair ascent mechanics, and linear robotic arm strokes. | Observed Defects: Frame 108..153: Noticeable foot skating and sliding when moving the sofa and walking.; Frame 291..337: Mechanical weight transfer during the chair climb, exhibiting stiff hip and knee articulation.; Frame 337..428: Stiff arm and wrist articulation during wall painting strokes, showing linear interpolation without natural brush contact flex.",
+          "evidence": "[Level 2/4 (0.50) | Frame 1..144] Sofa carrying is recognizable, but lacks proper coordinated squatting, realistic weight sharing, and natural biomechanical weight transfer. | Observed Defects: Frame 25..120: Carriers demonstrate limited synchronized squatting and lack realistic weight transfer dynamics when handling the sofa, showing rigid posture and sliding footsteps.",
           "raw_level": 2,
           "observed_defects": [
-            "Frame 108..153: Noticeable foot skating and sliding when moving the sofa and walking.",
-            "Frame 291..337: Mechanical weight transfer during the chair climb, exhibiting stiff hip and knee articulation.",
-            "Frame 337..428: Stiff arm and wrist articulation during wall painting strokes, showing linear interpolation without natural brush contact flex."
+            "Frame 25..120: Carriers demonstrate limited synchronized squatting and lack realistic weight transfer dynamics when handling the sofa, showing rigid posture and sliding footsteps."
           ],
-          "max_points": 4.0,
-          "earned_points": 2.0
+          "max_points": 2.857142857142857,
+          "earned_points": 1.4286
+        },
+        {
+          "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_chair_climb_weight_transfer_brushwork_and_floor_gait",
+          "item": "[D6] Chair ascent, descent and balance",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 289..576] The mounting and descending actions on the chair are recognizable, but the motion shows stiff, linear interpolation during the weight transfer phases. | Observed Defects: Frame 317..345: The worker ascends the chair with somewhat linear pelvic translation, lacking full biomechanical weight shift over the supporting leg.; Frame 456..477: During descent, the pelvic trajectory drops linearly without complete natural anticipation and weight transfer before contact with the floor.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 317..345: The worker ascends the chair with somewhat linear pelvic translation, lacking full biomechanical weight shift over the supporting leg.",
+            "Frame 456..477: During descent, the pelvic trajectory drops linearly without complete natural anticipation and weight transfer before contact with the floor."
+          ],
+          "max_points": 2.857142857142857,
+          "earned_points": 1.4286
+        },
+        {
+          "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_chair_climb_weight_transfer_brushwork_and_floor_gait",
+          "item": "[D6] Five brush strokes and wrist articulation",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 317..456] Five painting strokes are visible and clear, though wrist articulation exhibits noticeable rigidity during motion. | Observed Defects: Frames 345..456: Brush strokes display stiff wrist articulation with mostly rigid elbow/shoulder-driven translation across the paint marks.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 345..456: Brush strokes display stiff wrist articulation with mostly rigid elbow/shoulder-driven translation across the paint marks."
+          ],
+          "max_points": 2.857142857142857,
+          "earned_points": 2.1429
+        },
+        {
+          "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm_part4",
+          "dimension": "D6",
+          "rubric_id": "R6_chair_climb_weight_transfer_brushwork_and_floor_gait",
+          "item": "[D6] Supply cart wheel rotation",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frames 145..240] Wheel rotation tracks cart translation inconsistently, showing noticeable sliding along the floor. | Observed Defects: Frames 145..240: Supply cart wheels exhibit minimal to sliding rotation relative to linear travel speed across the floor.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frames 145..240: Supply cart wheels exhibit minimal to sliding rotation relative to linear travel speed across the floor."
+          ],
+          "max_points": 1.4285714285714286,
+          "earned_points": 0.7143
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 81.76 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 86.46 / 100.",
+      "provenance": {
+        "task_id": "4d_137_gen_img",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "d0716fb5a2e43ddf49b030ccb9bd8c916c2359a570a2e5d0da06fd6b3299cc21",
+          "scene.blend": "1788e4643e9366f6feffd0f564d70600952722aa1dd4d91cde39b7e3c677330e",
+          "scene_manifest.json": "c89fc9376a45613185f41af420605e70d1f0a6f8c844bd09c73b2384ba3aeb35"
+        },
+        "spec_sha256": "8feafa0d4c24256c768fa4586f7660b58b06ee21586b76c3367acd8ab28cbcd6",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

@@ -1,0 +1,993 @@
+{
+  "task_id": "3d_097_gen_txt",
+  "track": "3D_Track",
+  "category": "generation",
+  "require_video": false,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "mujoco_assemblies"
+  ],
+  "dimension_weights": {
+    "D1": 22.0,
+    "D2": 16.0,
+    "D3": 32.0,
+    "D4": 20.0,
+    "D5": 10.0,
+    "D6": 0
+  },
+  "rubrics": [
+    {
+      "id": "R1_multizone_kitchen_topology_and_hollow_clearances",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_19_kitchen_entities_present_and_decoupled",
+          "title": "All 19 multi-zone teaching kitchen structures, 4 coupled mechanisms, hollow vessels/cabinetry, and cross-scale culinary props present as distinct non-merged Blender meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "kitchen_room_shell",
+              "pass_through_counter_frame",
+              "south_plating_island",
+              "rubber_stop_bracket",
+              "gravity_latch_pin",
+              "hinged_bridge_leaf",
+              "service_rail_cart",
+              "ceramic_soup_tureen",
+              "tureen_lid",
+              "serving_ladle",
+              "stainless_sink_basin",
+              "under_sink_hinged_door",
+              "hollow_cutlery_drawer",
+              "chef_cleaver",
+              "whisk_tool",
+              "overhead_hook_carriage",
+              "hanging_copper_skillet",
+              "east_pantry_rack",
+              "stacked_stockpots"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.7,
+            "tau_ceil": 1.0
+          },
+          "max_points": 7.333333333333333
+        },
+        {
+          "id": "CP_D1_overhead_skillet_above_cart_open_clearance",
+          "title": "True open overhead pass-through clearance: hanging_copper_skillet suspended from overhead_hook_carriage maintains >=0.25m open vertical separation above service_rail_cart",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "hanging_copper_skillet",
+            "entity_b": "service_rail_cart",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.12,
+            "tau_ceil": 0.25
+          },
+          "max_points": 7.333333333333333
+        },
+        {
+          "id": "CP_D1_hollow_cavities_and_passthrough_topology_vlm_part1",
+          "title": "room shell, zones and pass-through",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Using the supplied evidence, assess room shell, zones and pass-through. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Trace the five kitchen zones and the open serving window; inspect visibility through the exterior inspection shell.",
+            "deduction_focus": "Score only room shell, zones and pass-through. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Trace the five kitchen zones and the open serving window; inspect visibility through the exterior inspection shell.",
+              "3": "The required room shell, zones and pass-through is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "candidate_cameras": [
+              "cam_01_south_wide_overview",
+              "cam_02_bridge_latch_closeup",
+              "cam_03_cart_hollow_tureen",
+              "cam_04_west_sink_hollow_drawer",
+              "cam_05_overhead_skillet_pantry",
+              "cam_06_north_prep_sightline"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 3.6666666666666665
+        },
+        {
+          "id": "CP_D1_hollow_cavities_and_passthrough_topology_vlm_part2",
+          "title": "island frame, recessed fittings and mechanisms",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Using the supplied evidence, assess island frame, recessed fittings and mechanisms. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Inspect the open under-island frame, recessed drawer and functional cavities at the named diagnostic views.",
+            "deduction_focus": "Score only island frame, recessed fittings and mechanisms. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Inspect the open under-island frame, recessed drawer and functional cavities at the named diagnostic views.",
+              "3": "The required island frame, recessed fittings and mechanisms is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "candidate_cameras": [
+              "cam_01_south_wide_overview",
+              "cam_02_bridge_latch_closeup",
+              "cam_03_cart_hollow_tureen",
+              "cam_04_west_sink_hollow_drawer",
+              "cam_05_overhead_skillet_pantry",
+              "cam_06_north_prep_sightline"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 3.6666666666666665
+        }
+      ]
+    },
+    {
+      "id": "R2_kitchen_compass_layout_and_pbr_material_alignment",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_kitchen_compass_and_zone_layout_vlm",
+          "title": "Adherence to Fixed World-Space Kitchen Compass (+Y North Prep, Central Pass-Through, -Y South Plating Island, -X West Sink/Drawer Bank, +X East Pantry Rack) and exact parked rest-pose staging of all 4 assemblies (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Evaluate the candidate 3D multi-view renders on 0-4 strictly for spatial instruction alignment against the Fixed World-Space Kitchen Compass and required rest-pose layout: (1) are Prep Zone North (+Y, subway-tile splashback, clerestory windows, north prep counter), Central Pass-Through Counter, Student Plating Station South (-Y, butcher-block island across the ~0.65m bridge gap), West Dishwashing Sink & Drawer Bank (-X, positioned completely west of the south plating island), and East Pantry Rack (+X with stacked_stockpots) arranged in their specified compass relationships? (2) in the saved static rest state, is hinged_bridge_leaf parked upright at the west bay of the pass-through window directly opposite rubber_stop_bracket on south_plating_island, with cross-scale brass gravity_latch_pin parked in its retracted/unlocked west portal guide coaxially aligned just outside the bridge leaf's brass striker keep? (3) is service_rail_cart parked on twin counter guide rails in the central-east pass-through bay (with tureen_lid placed beside open ceramic_soup_tureen), hollow_cutlery_drawer staged at its ~0.15-0.18m partial inspection detent laterally clear of closed under_sink_hinged_door, and overhead_hook_carriage + hanging_copper_skillet suspended beneath the pass-through header?",
+            "pass_criteria": "Exact 5-zone Kitchen Compass arrangement and accurate static rest-pose staging of all 4 interactive assemblies and cross-scale nested props (including upright hinged_bridge_leaf paired with retracted coaxially aligned gravity_latch_pin, rail-mounted cart with open tureen and adjacent lid, partially staged drawer west of the plating island, and overhead skillet carriage) without mirrored axes or misplaced stations.",
+            "deduction_focus": "Audit ONLY spatial adherence to the specified compass directions, relative zone placements, and parked rest-pose configurations required by PROMPT.md. Deduct for swapped East/West or North/South zones, west drawer bank overlapping the south plating island instead of sitting west of it, bridge leaf saved folded down instead of upright at rest, tureen lid covering and hiding the tureen cavity instead of resting beside it, cart placed on the floor instead of counter guide rails, or missing north prep zone.",
+            "anchors": {
+              "4": "Exact compass & rest-pose instruction fidelity (1.00): All 5 functional zones, compass orientations, and all 4 interactive assemblies + nested props match every spatial and rest-state placement requirement cleanly.",
+              "3": "Accurate spatial layout with 1 minor rest-staging deviation (0.75): All 5 compass zones and 4 assemblies are in the right relative positions and rest poses, with at most 1 minor placement offset on a secondary prop or trim element.",
+              "2": "Noticeable layout or rest-pose discrepancies (0.50): Core island and pass-through exist, but 1-2 zones or mechanism rest states deviate from instructions (e.g., swapped East/West stations, lid hiding tureen interior, drawer aligned behind the south island, or mispositioned overhead track).",
+              "1": "Major spatial contradiction (0.25): Multiple zones or mechanisms contradict the specified Kitchen Compass or rest-pose inventory.",
+              "0": "Unaligned layout (0.00): Does not follow the specified teaching kitchen architecture and mechanism layout."
+            },
+            "candidate_cameras": [
+              "cam_01_south_wide_overview",
+              "cam_02_bridge_latch_closeup",
+              "cam_03_cart_hollow_tureen",
+              "cam_04_west_sink_hollow_drawer",
+              "cam_05_overhead_skillet_pantry",
+              "cam_06_north_prep_sightline"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 8.0
+        },
+        {
+          "id": "CP_D2_pbr_materials_and_kitchen_lighting_vlm",
+          "title": "Principled BSDF PBR material differentiation (quarry & subway tile, end-grain butcher block, machined brass, hammered copper, brushed 304 stainless, glazed stoneware, EPDM rubber, tempered glass) and natural clerestory + task lighting (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Audit the candidate 3D renders on 0-4 strictly for Principled BSDF PBR material realism and physically plausible interior + daylight illumination: are quarry floor tiles, glossy ceramic subway splashback tiles, warm end-grain maple butcher block (south_plating_island & hinged_bridge_leaf), walnut cart trim, polished machined brass (gravity_latch_pin & striker keep), hammered copper (hanging_copper_skillet), brushed stainless steel (stainless_sink_basin, guide rails, east_pantry_rack, stacked_stockpots, chef_cleaver, whisk_tool, serving_ladle), matte glazed stoneware (ceramic_soup_tureen & tureen_lid), matte black EPDM elastomer (rubber_stop_bracket), and clear tempered glass cabinet/counter inspection inserts visually distinct with realistic roughness/metallic responses under north clerestory sunlight and warm kitchen task lighting (with zero monochrome clay meshes or unlit Emission-faked surfaces)?",
+            "pass_criteria": "Rich, physically differentiated Principled BSDF materials across wood, tile, brass, copper, stainless steel, stoneware, rubber, and clear glass, paired with balanced clerestory daylight and interior task lighting that illuminates hollow cavities cleanly.",
+            "deduction_focus": "Audit ONLY PBR material differentiation, surface roughness/metallic plausibility, glass transparency, and lighting quality. Deduct for untextured uniform clay/plastic shading, indistinguishable metals (brass vs copper vs stainless), opaque glass panels hiding under-sink/drawer interiors, flat ambient/unlit Emission shading, or severely dark unreadable cavities.",
+            "anchors": {
+              "4": "Studio-grade PBR finish & architectural lighting (1.00): Distinct, physically convincing Principled BSDF responses across tile, end-grain maple, brass, hammered copper, brushed stainless, glazed ceramic, black rubber, and clear glass under natural north clerestory light and warm task luminaires.",
+              "3": "Good PBR materials & lighting with minor texture simplifications (0.75): Clear metallic, wood, ceramic, tile, rubber, and glass material separation with well-lit cavities, showing only minor procedural grain or tile-grout simplification.",
+              "2": "Flat/plastic solid colors or weak lighting (0.50): Basic color coding exists, but surfaces look like uniform matte/plastic shaders lacking realistic metallic/wood roughness variation, or lighting is overly flat/dim inside cavities.",
+              "1": "Untextured clay or broken shading (0.25): Mostly monochrome clay appearance, opaque black glass, or harsh unlit/blown-out lighting.",
+              "0": "Broken rendering (0.00): Completely untextured, black, or corrupted render output."
+            },
+            "candidate_cameras": [
+              "cam_01_south_wide_overview",
+              "cam_02_bridge_latch_closeup",
+              "cam_03_cart_hollow_tureen",
+              "cam_04_west_sink_hollow_drawer",
+              "cam_05_overhead_skillet_pantry",
+              "cam_06_north_prep_sightline"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 8.0
+        }
+      ]
+    },
+    {
+      "id": "R3_gravity_seating_contacts_and_13pair_bvh_non_penetration",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_tureen_and_lid_seated_in_service_rail_cart",
+          "title": "Closed gravity seating on rail cart: ceramic_soup_tureen and tureen_lid rest flush inside service_rail_cart recessed tray deck within <=12mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "ceramic_soup_tureen",
+              "tureen_lid"
+            ],
+            "entity_b": "service_rail_cart",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.012,
+            "eps_max": 0.08
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D3_ladle_nested_contact_inside_tureen",
+          "title": "Nested utensil contact closure: serving_ladle rests in physical bearing contact (<=12mm) inside open hollow ceramic_soup_tureen",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "serving_ladle",
+            "entity_b": "ceramic_soup_tureen",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.012,
+            "eps_max": 0.08
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D3_rail_cart_wheels_on_counter_rails_contact",
+          "title": "Rail-guided wheel contact closure: service_rail_cart flanged wheels rest directly on pass_through_counter_frame guide rails within <=12mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "service_rail_cart",
+            "entity_b": "pass_through_counter_frame",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.012,
+            "eps_max": 0.08
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D3_cleaver_and_whisk_seated_in_hollow_drawer",
+          "title": "Closed gravity seating inside hollow drawer: loose chef_cleaver and whisk_tool rest flush on hollow_cutlery_drawer interior floor within <=12mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "chef_cleaver",
+              "whisk_tool"
+            ],
+            "entity_b": "hollow_cutlery_drawer",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.012,
+            "eps_max": 0.08
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D3_stacked_stockpots_on_east_pantry_rack_contact",
+          "title": "Pantry cookware gravity seating: stacked_stockpots maintain closed bearing contact (<=15mm) with east_pantry_rack shelving",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "stacked_stockpots",
+            "entity_b": "east_pantry_rack",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.09
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D3_island_and_pantry_rack_grounded_on_floor",
+          "title": "Floor-standing fixture grounding: south_plating_island and east_pantry_rack legs rest flush on kitchen_room_shell floor slab within <=15mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "south_plating_island",
+              "east_pantry_rack"
+            ],
+            "entity_b": "kitchen_room_shell",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.08
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D3_thirteen_pair_nested_and_hinged_bvh_non_penetration",
+          "title": "Zero volumetric mesh interpenetration across 13 tight nested, rail-guided, drawer-borne, and hinged assembly pairs (2.0mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "pairs": [
+              [
+                "gravity_latch_pin",
+                "hinged_bridge_leaf"
+              ],
+              [
+                "hinged_bridge_leaf",
+                "pass_through_counter_frame"
+              ],
+              [
+                "service_rail_cart",
+                "pass_through_counter_frame"
+              ],
+              [
+                "ceramic_soup_tureen",
+                "service_rail_cart"
+              ],
+              [
+                "tureen_lid",
+                "service_rail_cart"
+              ],
+              [
+                "tureen_lid",
+                "ceramic_soup_tureen"
+              ],
+              [
+                "serving_ladle",
+                "ceramic_soup_tureen"
+              ],
+              [
+                "hollow_cutlery_drawer",
+                "pass_through_counter_frame"
+              ],
+              [
+                "under_sink_hinged_door",
+                "pass_through_counter_frame"
+              ],
+              [
+                "chef_cleaver",
+                "hollow_cutlery_drawer"
+              ],
+              [
+                "whisk_tool",
+                "hollow_cutlery_drawer"
+              ],
+              [
+                "chef_cleaver",
+                "whisk_tool"
+              ],
+              [
+                "stacked_stockpots",
+                "east_pantry_rack"
+              ]
+            ],
+            "contact_skin_m": 0.002,
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.004,
+            "eps_max": 0.06
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D3_visual_contact_equilibrium_and_non_clipping_vlm",
+          "title": "Visual support closure & zero clipping across nested props and cabinetry: cart wheels on rails, tureen/lid/ladle seating, cleaver/whisk inside drawer, stockpots on rack, and island/rack legs on tile slab (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Audit the candidate 3D multi-view renders on 0-4 strictly for physical support contact closure and zero mesh interpenetration: (1) do all four flanged wheels of service_rail_cart sit directly on the twin stainless guide rails without hovering or sinking into the sill? (2) do ceramic_soup_tureen and tureen_lid sit flush inside the cart's recessed tray deck while serving_ladle rests stably inside the hollow bowl without piercing through the ceramic wall? (3) do chef_cleaver and whisk_tool rest flat on the floor of hollow_cutlery_drawer without clipping through drawer sides or each other? (4) do stacked_stockpots sit flush on east_pantry_rack shelves, hanging_copper_skillet connect cleanly via hook/clevis to overhead_hook_carriage, and all counter/island/rack bases sit flush on the quarry-tile floor?",
+            "pass_criteria": "Every wheeled cart, nested vessel/lid/ladle, drawer utensil, suspended skillet hook, stockpot, and floor-standing island/rack rests in closed physical contact with zero mid-air hovering and zero mesh clipping.",
+            "deduction_focus": "Audit ONLY physical contact closure, grounded seating equilibrium, and absence of mesh interpenetration. Deduct for floating utensils/pots/tureens, ladle or cleaver blades poking through vessel/drawer walls, cart wheels hovering above or buried inside counter rails, disconnected floating overhead skillet, or furniture sinking into the floor.",
+            "anchors": {
+              "4": "Flawless contact seating & zero clipping (1.00): Every rail wheel, nested ceramic piece, ladle, drawer tool, hook link, stockpot, and floor leg makes crisp, non-penetrating physical contact with realistic contact grounding.",
+              "3": "Clean physical grounding with 1-2 minor contact imperfections (0.75): All major nested props, cart wheels, and furniture supports are properly seated with at most a tiny millimeter-scale gap or minor hardware touch detail.",
+              "2": "Noticeable hovering or mesh clipping (0.50): One or more props visibly float above their trays/drawers/shelves, or blades/wheels noticeably clip into adjacent walls or rails.",
+              "1": "Severe physical contact breakdown (0.25): Multiple floating props, deep wall/floor interpenetrations, or disconnected mid-air mechanism parts.",
+              "0": "Broken physical grounding (0.00): Objects lack coherent physical support across the scene."
+            },
+            "candidate_cameras": [
+              "cam_01_south_wide_overview",
+              "cam_02_bridge_latch_closeup",
+              "cam_03_cart_hollow_tureen",
+              "cam_04_west_sink_hollow_drawer",
+              "cam_05_overhead_skillet_pantry",
+              "cam_06_north_prep_sightline"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 3.0
+        }
+      ]
+    },
+    {
+      "id": "R4_mujoco_multibody_equilibrium_and_coupled_readiness_to_D3",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_mujoco_15body_passive_gravity_settling",
+          "title": "MuJoCo passive gravity equilibrium: >=15 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_gravity_settling",
+          "critical": false,
+          "params": {
+            "min_movable_bodies": 15,
+            "settle_seconds": 3.0
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.045
+          },
+          "max_points": 8.0
+        }
+      ]
+    },
+    {
+      "id": "R4_mujoco_multibody_equilibrium_and_coupled_readiness",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_mechanical_coupling_and_bridge_alignment_vlm",
+          "title": "Mechanical coupling & swept-clearance readiness across all 4 assemblies: coaxial brass gravity_latch_pin <-> striker keep + hinged_bridge_leaf <-> rubber_stop_bracket flush bridge geometry, unobstructed rail-cart track, separated drawer/door sweeps, and clear overhead skillet track (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "question": "Audit the candidate 3D renders on 0-4 strictly for mechanical cause-and-effect geometry and collision-free kinematic alignment across the four assemblies: (1) is cross-scale brass gravity_latch_pin coaxially aligned in its west portal guide just outside the brass striker keep of upright hinged_bridge_leaf so sliding it eastward positively locks the upright leaf while its retracted rest position leaves the leaf free to fold 90 deg southward, and do hinged_bridge_leaf's span, sill hinge axis, and rubber_stop_bracket (recessed one leaf thickness below the north top edge of south_plating_island) match the ~0.65m aisle gap to form a flush level counter bridge without hitting portal columns or service_rail_cart? (2) do the twin stainless guide rails give service_rail_cart a clear eastward travel span across the pass-through window? (3) are hollow_cutlery_drawer and under_sink_hinged_door laterally separated (>=0.20m) and positioned completely west of south_plating_island so their >=0.42m pull-out and 95-deg swing arcs cannot collide? (4) does overhead_hook_carriage run along a continuous overhead track with >=0.25m skillet clearance above the upright bridge leaf and cart?",
+            "pass_criteria": "Credible, interference-free mechanical alignment across all four interactive assemblies: coaxially aligned retracted brass latch pin + striker keep + flush-span 90-deg bridge leaf + recessed rubber landing bracket, unobstructed east-west cart rails, non-overlapping drawer slide and 95-deg cabinet door swing envelopes west of the plating island, and >=0.25m high-clearance overhead skillet track.",
+            "deduction_focus": "Audit ONLY mechanical coupling geometry, coaxial latch-to-keep alignment, hinge/slide placement, bridge span-to-gap matching, and swept-path obstacle clearance. Deduct if gravity_latch_pin is misaligned with hinged_bridge_leaf's striker keep or blocks the rest-state folding sweep, if hinged_bridge_leaf is too short/long to land level on rubber_stop_bracket or collides with portal uprights/cart rails, if drawer pull-out hits south_plating_island or under_sink_hinged_door, or if overhead skillet hangs low enough to strike the upright bridge leaf or tureen.",
+            "anchors": {
+              "4": "Precision mechanical engineering & zero-interference layout (1.00): All four mechanisms exhibit exact geometric coupling -- coaxially aligned retracted brass latch & bridge striker keep, span-matched 90-deg drop leaf & one-thickness-recessed rubber stop bracket, clear twin cart rails, laterally separated non-colliding drawer & 95-deg sink door west of the island, and ample >=0.25m overhead skillet clearance.",
+              "3": "Sound mechanical alignment with minor hardware simplification (0.75): All four mechanism travel paths are unobstructed and geometrically matched (including coaxial latch-to-keep alignment and bridge span to rubber stop bracket), with only minor hinge-knuckle or roller-guide visual simplification.",
+              "2": "Questionable mechanical alignment or tight interference risk (0.50): Most mechanisms are recognizable, but 1 assembly shows clear geometric mismatch (e.g., latch pin misaligned with bridge striker keep, bridge span visibly mismatched with aisle gap/stop bracket, or drawer aligned where full pull-out hits the island).",
+              "1": "Broken mechanical coupling (0.25): Multiple assemblies lack credible bearings/rails or visibly block each other's travel paths.",
+              "0": "Non-functional static props (0.00): Mechanisms lack physical guides, hinges, latches, or operable clearances."
+            },
+            "candidate_cameras": [
+              "cam_01_south_wide_overview",
+              "cam_02_bridge_latch_closeup",
+              "cam_03_cart_hollow_tureen",
+              "cam_04_west_sink_hollow_drawer",
+              "cam_05_overhead_skillet_pantry",
+              "cam_06_north_prep_sightline"
+            ],
+            "include_quadrants": true
+          },
+          "max_points": 8.0
+        }
+      ]
+    },
+    {
+      "id": "R5_diagnostic_camera_frustum_and_sightlines",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_shot01_south_wide_overview_frustum_code",
+          "title": "Diagnostic camera cam_01_south_wide_overview frames hinged_bridge_leaf, service_rail_cart, hanging_copper_skillet, and south_plating_island inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_01_south_wide_overview",
+            "must_frame_entities": [
+              "hinged_bridge_leaf",
+              "service_rail_cart",
+              "hanging_copper_skillet",
+              "south_plating_island"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_01_south_wide_overview",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot02_bridge_latch_closeup_frustum_code",
+          "title": "Diagnostic camera cam_02_bridge_latch_closeup frames gravity_latch_pin, hinged_bridge_leaf, and rubber_stop_bracket inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_02_bridge_latch_closeup",
+            "must_frame_entities": [
+              "gravity_latch_pin",
+              "hinged_bridge_leaf",
+              "rubber_stop_bracket"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_02_bridge_latch_closeup",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot03_cart_hollow_tureen_frustum_code",
+          "title": "Diagnostic camera cam_03_cart_hollow_tureen frames service_rail_cart, ceramic_soup_tureen, tureen_lid, and serving_ladle inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_03_cart_hollow_tureen",
+            "must_frame_entities": [
+              "service_rail_cart",
+              "ceramic_soup_tureen",
+              "tureen_lid",
+              "serving_ladle"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_03_cart_hollow_tureen",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot04_west_sink_hollow_drawer_frustum_code",
+          "title": "Diagnostic camera cam_04_west_sink_hollow_drawer frames stainless_sink_basin, under_sink_hinged_door, hollow_cutlery_drawer, chef_cleaver, and whisk_tool inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_04_west_sink_hollow_drawer",
+            "must_frame_entities": [
+              "stainless_sink_basin",
+              "under_sink_hinged_door",
+              "hollow_cutlery_drawer",
+              "chef_cleaver",
+              "whisk_tool"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_04_west_sink_hollow_drawer",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot05_overhead_skillet_pantry_frustum_code",
+          "title": "Diagnostic camera cam_05_overhead_skillet_pantry frames overhead_hook_carriage, hanging_copper_skillet, east_pantry_rack, and stacked_stockpots inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_05_overhead_skillet_pantry",
+            "must_frame_entities": [
+              "overhead_hook_carriage",
+              "hanging_copper_skillet",
+              "east_pantry_rack",
+              "stacked_stockpots"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_05_overhead_skillet_pantry",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_shot06_north_prep_sightline_frustum_code",
+          "title": "Diagnostic camera cam_06_north_prep_sightline frames hinged_bridge_leaf, service_rail_cart, and south_plating_island through the pass-through window inside valid NDC bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_06_north_prep_sightline",
+            "must_frame_entities": [
+              "hinged_bridge_leaf",
+              "service_rail_cart",
+              "south_plating_island"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "cam_06_north_prep_sightline",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.4285714285714286
+        },
+        {
+          "id": "CP_D5_view_shot_01_south_wide_overview",
+          "title": "Camera composition for cam_01_south_wide_overview",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_01_south_wide_overview"
+            ],
+            "question": "(`~24 mm` wide lens, elevated three-quarter vantage `~1.9 m` high in the South-West student aisle looking North-East): Frames `south_plating_island`, `hinged_bridge_leaf`, `service_rail_cart`, and `hanging_copper_skillet` cleanly in the central composition while showing `pass_through_counter_frame`, `east_pantry_rack`, and Prep Zone North through the open pass-through window. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~24 mm` wide lens, elevated three-quarter vantage `~1.9 m` high in the South-West student aisle looking North-East): Frames `south_plating_island`, `hinged_bridge_leaf`, `service_rail_cart`, and `hanging_copper_skillet` cleanly in the central composition while showing `pass_through_counter_frame`, `east_pantry_rack`, and Prep Zone North through the open pass-through window. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_01_south_wide_overview. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~24 mm` wide lens, elevated three-quarter vantage `~1.9 m` high in the South-West student aisle looking North-East): Frames `south_plating_island`, `hinged_bridge_leaf`, `service_rail_cart`, and `hanging_copper_skillet` cleanly in the central composition while showing `pass_through_counter_frame`, `east_pantry_rack`, and Prep Zone North through the open pass-through window. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_02_bridge_latch_closeup",
+          "title": "Camera composition for cam_02_bridge_latch_closeup",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_02_bridge_latch_closeup"
+            ],
+            "question": "(`~35 mm` lens, eye-to-chest height `~1.35 m` in the south aisle facing the west pass-through bay): Tight medium close-up framing `gravity_latch_pin` (in its retracted west guide aligned with the striker keep), upright `hinged_bridge_leaf`, and `rubber_stop_bracket` on the north fascia of `south_plating_island`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~35 mm` lens, eye-to-chest height `~1.35 m` in the south aisle facing the west pass-through bay): Tight medium close-up framing `gravity_latch_pin` (in its retracted west guide aligned with the striker keep), upright `hinged_bridge_leaf`, and `rubber_stop_bracket` on the north fascia of `south_plating_island`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_02_bridge_latch_closeup. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~35 mm` lens, eye-to-chest height `~1.35 m` in the south aisle facing the west pass-through bay): Tight medium close-up framing `gravity_latch_pin` (in its retracted west guide aligned with the striker keep), upright `hinged_bridge_leaf`, and `rubber_stop_bracket` on the north fascia of `south_plating_island`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_03_cart_hollow_tureen",
+          "title": "Camera composition for cam_03_cart_hollow_tureen",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_03_cart_hollow_tureen"
+            ],
+            "question": "(`~35 mm` lens, elevated oblique vantage `~1.6 m` high just south-east of the rail cart looking downward and north-west into the cart tray): Clearly frames `service_rail_cart` on the twin guide rails, the **open hollow cavity of `ceramic_soup_tureen`**, `serving_ladle` nested inside the bowl, and `tureen_lid` seated beside it on the recessed deck. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~35 mm` lens, elevated oblique vantage `~1.6 m` high just south-east of the rail cart looking downward and north-west into the cart tray): Clearly frames `service_rail_cart` on the twin guide rails, the **open hollow cavity of `ceramic_soup_tureen`**, `serving_ladle` nested inside the bowl, and `tureen_lid` seated beside it on the recessed deck. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_03_cart_hollow_tureen. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~35 mm` lens, elevated oblique vantage `~1.6 m` high just south-east of the rail cart looking downward and north-west into the cart tray): Clearly frames `service_rail_cart` on the twin guide rails, the **open hollow cavity of `ceramic_soup_tureen`**, `serving_ladle` nested inside the bowl, and `tureen_lid` seated beside it on the recessed deck. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_04_west_sink_hollow_drawer",
+          "title": "Camera composition for cam_04_west_sink_hollow_drawer",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_04_west_sink_hollow_drawer"
+            ],
+            "question": "(`~28 mm` lens, elevated oblique vantage `~1.65 m` high over the open south-west dishwashing floor looking north-west across the west cabinetry bank): Simultaneously frames the recessed five-wall `stainless_sink_basin`, the glass-paneled `under_sink_hinged_door` revealing the hollow under-sink P-trap cavity, and the partially staged five-wall `hollow_cutlery_drawer` (plus clear glass countertop insert) containing `chef_cleaver` and `whisk_tool`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~28 mm` lens, elevated oblique vantage `~1.65 m` high over the open south-west dishwashing floor looking north-west across the west cabinetry bank): Simultaneously frames the recessed five-wall `stainless_sink_basin`, the glass-paneled `under_sink_hinged_door` revealing the hollow under-sink P-trap cavity, and the partially staged five-wall `hollow_cutlery_drawer` (plus clear glass countertop insert) containing `chef_cleaver` and `whisk_tool`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_04_west_sink_hollow_drawer. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~28 mm` lens, elevated oblique vantage `~1.65 m` high over the open south-west dishwashing floor looking north-west across the west cabinetry bank): Simultaneously frames the recessed five-wall `stainless_sink_basin`, the glass-paneled `under_sink_hinged_door` revealing the hollow under-sink P-trap cavity, and the partially staged five-wall `hollow_cutlery_drawer` (plus clear glass countertop insert) containing `chef_cleaver` and `whisk_tool`. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_05_overhead_skillet_pantry",
+          "title": "Camera composition for cam_05_overhead_skillet_pantry",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_05_overhead_skillet_pantry"
+            ],
+            "question": "(`~28 mm` lens, standing eye level `~1.65 m` in the south-central aisle looking East-North-East): Frames `overhead_hook_carriage` and `hanging_copper_skillet` (highlighting its `>= 0.25 m` open vertical gap above the counter assemblies) together with `east_pantry_rack` and `stacked_stockpots` in Kitchen-East. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~28 mm` lens, standing eye level `~1.65 m` in the south-central aisle looking East-North-East): Frames `overhead_hook_carriage` and `hanging_copper_skillet` (highlighting its `>= 0.25 m` open vertical gap above the counter assemblies) together with `east_pantry_rack` and `stacked_stockpots` in Kitchen-East. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_05_overhead_skillet_pantry. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~28 mm` lens, standing eye level `~1.65 m` in the south-central aisle looking East-North-East): Frames `overhead_hook_carriage` and `hanging_copper_skillet` (highlighting its `>= 0.25 m` open vertical gap above the counter assemblies) together with `east_pantry_rack` and `stacked_stockpots` in Kitchen-East. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        },
+        {
+          "id": "CP_D5_view_shot_06_north_prep_sightline",
+          "title": "Camera composition for cam_06_north_prep_sightline",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "cam_06_north_prep_sightline"
+            ],
+            "question": "(`~26 mm` lens, standing eye level `~1.6 m` in Prep Zone North looking Kitchen-South `-Y` through the open serving window): Frames `hinged_bridge_leaf`, `service_rail_cart`, and `south_plating_island` through the unobstructed pass-through portal. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "(`~26 mm` lens, standing eye level `~1.6 m` in Prep Zone North looking Kitchen-South `-Y` through the open serving window): Frames `hinged_bridge_leaf`, `service_rail_cart`, and `south_plating_island` through the unobstructed pass-through portal. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for cam_06_north_prep_sightline. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "(`~26 mm` lens, standing eye level `~1.6 m` in Prep Zone North looking Kitchen-South `-Y` through the open serving window): Frames `hinged_bridge_leaf`, `service_rail_cart`, and `south_plating_island` through the unobstructed pass-through portal. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_mujoco_coupled_six_actuator_kinematic_sweeps_to_D4",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_sweep_gravity_latch_pin_motor",
+          "title": "gravity_latch_pin_motor: reach required travel (0.04 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "gravity_latch_pin_motor"
+            ],
+            "min_travel_rad_or_m": 0.04,
+            "require_named_actuator": true,
+            "required_joint": "gravity_latch_pin"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_hinged_bridge_leaf_motor",
+          "title": "hinged_bridge_leaf_motor: reach required travel (0.32 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "hinged_bridge_leaf_motor"
+            ],
+            "min_travel_rad_or_m": 0.32,
+            "require_named_actuator": true,
+            "required_joint": "hinged_bridge_leaf"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_service_rail_cart_motor",
+          "title": "service_rail_cart_motor: reach required travel (0.32 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "service_rail_cart_motor"
+            ],
+            "min_travel_rad_or_m": 0.32,
+            "require_named_actuator": true,
+            "required_joint": "service_rail_cart"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_hollow_cutlery_drawer_motor",
+          "title": "hollow_cutlery_drawer_motor: reach required travel (0.32 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "hollow_cutlery_drawer_motor"
+            ],
+            "min_travel_rad_or_m": 0.32,
+            "require_named_actuator": true,
+            "required_joint": "hollow_cutlery_drawer"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_under_sink_hinged_door_motor",
+          "title": "under_sink_hinged_door_motor: reach required travel (0.32 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "under_sink_hinged_door_motor"
+            ],
+            "min_travel_rad_or_m": 0.32,
+            "require_named_actuator": true,
+            "required_joint": "under_sink_hinged_door"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_overhead_hook_carriage_motor",
+          "title": "overhead_hook_carriage_motor: reach required travel (0.32 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "overhead_hook_carriage_motor"
+            ],
+            "min_travel_rad_or_m": 0.32,
+            "require_named_actuator": true,
+            "required_joint": "overhead_hook_carriage"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "title": "At least 7 hinge or slide joints",
+          "critical": false,
+          "source": "code_mujoco",
+          "probe_type": "articulated_joint_inventory",
+          "params": {
+            "minimum": 7
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1.2000000000000002
+        }
+      ]
+    }
+  ],
+  "visual_target": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin. Inspect teaching-kitchen zones, bolt and folding bridge geometry, named views and specified PBR finish.",
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1",
+  "inspection_frame": 1,
+  "inspection_cameras": [
+    "cam_01_south_wide_overview",
+    "cam_02_bridge_latch_closeup",
+    "cam_03_cart_hollow_tureen",
+    "cam_04_west_sink_hollow_drawer",
+    "cam_05_overhead_skillet_pantry",
+    "cam_06_north_prep_sightline"
+  ],
+  "static_evidence_revision": "static-evidence-v3"
+}

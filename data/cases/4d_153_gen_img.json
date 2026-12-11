@@ -724,9 +724,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_entry_gimbal_tracking_code",
-            "title": "Shot 1 backward-tracking entry gimbal executes >= 11.0m 3D camera travel while keeping P01, P02, bike_dark, and bike_teal framed",
+            "title": "Shot 1 active camera and framing of P01, P02, bike_dark, bike_teal with 11 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_entry_backward_track",
@@ -738,7 +738,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 11.0,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                1,
+                108
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -749,9 +753,9 @@
           },
           {
             "id": "CP_D5_shot2_low_obstacle_tracking_code",
-            "title": "Shot 2 low-angle diagonal tracking gimbal executes >= 12.0m 3D camera travel while keeping both diverging riders and mountain bikes framed",
+            "title": "Shot 2 active camera and framing of P01, P02, bike_dark, bike_teal with 12 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_low_split_and_branch_clear_track",
@@ -763,7 +767,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 12.0,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                109,
+                240
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -774,9 +782,9 @@
           },
           {
             "id": "CP_D5_shot3_elevated_feature_crane_code",
-            "title": "Shot 3 elevated panoramic crane executes >= 9.0m 3D sweeping travel while keeping tabletop aerial rider and banked-berm rider framed simultaneously",
+            "title": "Shot 3 active camera and framing of P01, P02, bike_dark, bike_teal with 9 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_elevated_feature_crane_arc",
@@ -788,7 +796,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 9.0,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                241,
+                372
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -799,9 +811,9 @@
           },
           {
             "id": "CP_D5_shot4_runout_reunion_tracking_code",
-            "title": "Shot 4 lower runout backward-tracking gimbal executes >= 10.5m 3D camera travel converging cleanly onto Frame 480 with both riders and bikes inside frustum",
+            "title": "Shot 4 active camera and framing of P01, P02, bike_dark, bike_teal with 10.5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_runout_reunion_track",
@@ -813,7 +825,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 10.5,
-              "stride": 4
+              "stride": 4,
+              "expected_frames": [
+                373,
+                480
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -830,16 +846,105 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                85,
-                410
+                1,
+                480
               ],
-              "clip_pad_frames": 10,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-108, 109-240, 241-372, 373-480): (1) Distinct elevation and perspective contrast from Shot 1 chest-level backward gimbal to Shot 2's low-angle (~0.8m) fast diagonal tracking passing cleanly behind foreground East pine trunks without clipping, up to Shot 3's elevated (~3.8m) panoramic crane revealing the entire split-line park (tabletop jump, berm wall, branch crew, media deck, and uphill push-track), and back down to Shot 4's runout backward gimbal; (2) Strict 180-degree Trail-South/Southeast hemisphere preservation so P01 (Trail-West) always remains on screen-left and P02 (Trail-East) always remains on screen-right across every cut; (3) Smooth damped camera velocity matching and unobstructed sightlines onto key interactions.",
               "pass_criteria": "Crisp match-on-action cuts at Frames 109, 241, and 373, natural foreground pine-trunk parallax in Shot 2 without camera-mesh clipping, sweeping panoramic multi-zone clarity in Shot 3, unwavering screen-left (P01) vs screen-right (P02) 180-degree spatial consistency, and generous breathing room around helmets and front tires.",
-              "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping P01 to screen-right and P02 to screen-left), if a camera clips through tree trunks or terrain, if foreground foliage hides the branch clearing or jump apex, or if rider helmets/front wheels suffer severe frame-edge cropping."
+              "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping P01 to screen-right and P02 to screen-left), if a camera clips through tree trunks or terrain, if foreground foliage hides the branch clearing or jump apex, or if rider helmets/front wheels suffer severe frame-edge cropping.",
+              "frames": [
+                1,
+                108,
+                109,
+                240,
+                241,
+                372,
+                373,
+                480
+              ]
             },
-            "max_points": 2.4
+            "max_points": 1.2
+          },
+          {
+            "id": "CP_D5_shot_1_entry_backward_track_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                108
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 1): Frame 1 matches inputs/start.png in chest-level (~1.35 m) gimbal perspective, ~40 mm focal length, horizon, and framing (only P01, bike_dark, P02, bike_teal visible). Tracks smoothly backward (Trail-Southward, 3D camera travel >= 11.0 m, moving ~18–19 m down Zone A) in step with the accelerating riders so as to maintain a steady ~4.5–5.5 m frontal standoff ahead of both bikes all the way through Frame 108 without crowding or clipping either rider.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_1_entry_backward_track",
+              "reference_images": [
+                "inputs/start.png"
+              ]
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_2_low_split_and_branch_clear_track_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                109,
+                240
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 2): Hard cut at Frame 109 (4.50 s) to a low-angle (~0.80 m height above local trail grade) high-speed diagonal backward-tracking gimbal (3D camera travel >= 12.0 m, maintaining ~5–7 m lead standoff) inside Zone B on the Trail-South-Southeast side looking Trail-North-Northwest, sweeping down-course while gliding cleanly behind two foreground Trail-East pine trunks (natural parallax without geometry clipping) to frame the approaching riders, the emergency branch-clearing crew, the photographer on timber_media_deck, and the far-Trail-East uphill return rider together.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_2_low_split_and_branch_clear_track"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_3_elevated_feature_crane_arc_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                241,
+                372
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 3): Hard match-on-action cut at Frame 241 (10.00 s)—right as P01 reaches parabolic jump apex and P02 carves mid-berm—to an elevated panoramic crane camera (~3.8 m height above grade, 3D crane-dolly arc travel >= 9.0 m) on the Trail-South-Southeast side looking Trail-North-Northwest across the entire Zone B amphitheater, keeping both riders/bikes continuously framed while giving unobstructed aerial visibility of the tabletop deck, berm wall, cleared branch crew, media deck photographer, and uphill push-track rider.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_3_elevated_feature_crane_arc"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_4_runout_reunion_track_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                373,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 4): Hard match-on-action cut at Frame 373 (15.50 s) back to a chest-level (~1.35 m) smooth backward-tracking gimbal (3D camera travel >= 10.5 m, maintaining a steady ~4.5–5.5 m frontal standoff) leading the reunited pair ~18 m Trail-Southward down the Zone C Lower Runout Corridor (offset ~5 m Trail-West of Zone A), looking ~8° West of Trail-North (~40 mm focal length) so all Zone B actors, bike_return, fallen_pine_branch, timber_media_deck, and media_camera_rig remain >= 6 m strictly outside the right (Trail-East) frustum border at Frame 480.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_4_runout_reunion_track"
+            },
+            "max_points": 0.3
           }
         ]
       },
@@ -883,7 +988,7 @@
                 20,
                 468
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Wheel rolling and curved tracking. Cite the relevant camera view or frame range.",
               "pass_criteria": "Wheel rotation and steering agree with travel and wheelbase on all three bicycles.",
@@ -897,7 +1002,30 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                19,
+                37,
+                54,
+                72,
+                90,
+                108,
+                109,
+                131,
+                153,
+                174,
+                196,
+                218,
+                240,
+                373,
+                391,
+                409,
+                426,
+                444,
+                462,
+                480
+              ]
             },
             "max_points": 3.4285714285714284
           },
@@ -912,7 +1040,7 @@
                 20,
                 468
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Seated pedaling, attack crouch and berm pumping. Cite the relevant camera view or frame range.",
               "pass_criteria": "Riders transfer weight between seated pedaling, attack crouch and pumping the berm.",
@@ -926,7 +1054,30 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                19,
+                37,
+                54,
+                72,
+                90,
+                108,
+                109,
+                131,
+                153,
+                174,
+                196,
+                218,
+                240,
+                241,
+                263,
+                285,
+                306,
+                328,
+                350,
+                372
+              ]
             },
             "max_points": 3.4285714285714284
           },
@@ -941,7 +1092,7 @@
                 20,
                 468
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Whip and landing absorption. Cite the relevant camera view or frame range.",
               "pass_criteria": "The aerial whip changes attitude continuously and the rider absorbs the landing through the joints.",
@@ -955,7 +1106,16 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                226,
+                235,
+                244,
+                253,
+                262,
+                271,
+                280
+              ]
             },
             "max_points": 3.4285714285714284
           },
@@ -970,7 +1130,7 @@
                 20,
                 468
               ],
-              "clip_pad_frames": 8,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Support crew torso and prop motion. Cite the relevant camera view or frame range.",
               "pass_criteria": "Supporting figures coordinate their torso and arms with the assigned props and movements.",
@@ -984,7 +1144,30 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                109,
+                131,
+                153,
+                174,
+                196,
+                218,
+                240,
+                241,
+                263,
+                285,
+                306,
+                328,
+                350,
+                372,
+                373,
+                391,
+                409,
+                426,
+                444,
+                462,
+                480
+              ]
             },
             "max_points": 1.7142857142857142
           }
@@ -992,7 +1175,7 @@
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read riders and bicycles through articulated blocks and separate flat-color parts at both anchor frames.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1063,16 +1246,16 @@
       "title": "首段踩踏提速站立分线（避让中央干木棍）与末段柔和控速、外弧收弯汇合至 end.png 持续前滚状态因果链（0–4 锚定）"
     },
     "CP_D5_shot1_entry_gimbal_tracking_code": {
-      "title": "分镜 1 上游胸位后退跟拍相机真实三维位移 >=11.0m 且全程稳框双骑手与双山地车"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 11 米"
     },
     "CP_D5_shot2_low_obstacle_tracking_code": {
-      "title": "分镜 2 低机位（0.8m）斜向跟拍相机真实三维位移 >=12.0m 且全程稳框高速分线双骑手与双车"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 12 米"
     },
     "CP_D5_shot3_elevated_feature_crane_code": {
-      "title": "分镜 3 高机位（3.8m）全景弧线摇臂相机真实三维位移 >=9.0m 且同时稳框飞包腾空车与高弯墙压弯车"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 9 米"
     },
     "CP_D5_shot4_runout_reunion_tracking_code": {
-      "title": "分镜 4 下游汇合后退跟拍相机真实三维位移 >=10.5m 且平顺收敛至第 480 帧双人双车构图"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 10.5 米"
     },
     "CP_D5_four_shot_grammar_parallax_and_180_axis_vlm": {
       "title": "四分镜高速山地车视听语言（胸位跟拍 -> 0.8m 穿松树干视差低跟拍 -> 3.8m 全景剧场摇臂 -> 汇合跟拍）与严格 180° 左右轴线保持（0–4 锚定）"
@@ -1084,16 +1267,28 @@
       "title": "三车六轮真实路程匹配滚动、轴距转向跟随与向心压弯、踩踏/攻击骑姿/落地缓冲生物力学及清障拖枝与上山推车步态自然度（0–4 锚定）"
     },
     "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part1": {
-      "title": "Wheel rolling and curved tracking"
+      "title": "车轮滚动与弯道轨迹"
     },
     "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part2": {
-      "title": "Seated pedaling, attack crouch and berm pumping"
+      "title": "坐姿踏蹬、低重心骑姿与压弯发力"
     },
     "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part3": {
-      "title": "Whip and landing absorption"
+      "title": "腾空甩尾与落地缓冲"
     },
     "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part4": {
-      "title": "Support crew torso and prop motion"
+      "title": "工作人员躯干与道具运动"
+    },
+    "CP_D5_shot_1_entry_backward_track_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_low_split_and_branch_clear_track_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_elevated_feature_crane_arc_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_runout_reunion_track_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1115,7 +1310,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 83.49,
+      "total_score": 86.0,
       "dimensions": [
         {
           "id": "D1",
@@ -1127,8 +1322,8 @@
         {
           "id": "D2",
           "name": "D2 - Instruction & Reference Alignment",
-          "normalized": 0.502,
-          "score": 7.03,
+          "normalized": 0.552,
+          "score": 7.73,
           "max_score": 14.0
         },
         {
@@ -1141,8 +1336,8 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.8125,
-          "score": 20.31,
+          "normalized": 0.875,
+          "score": 21.88,
           "max_score": 25.0
         },
         {
@@ -1155,8 +1350,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.75,
-          "score": 9.75,
+          "normalized": 0.7692,
+          "score": 10.0,
           "max_score": 13.0
         }
       ],
@@ -1196,10 +1391,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..372] The articulated block characters, mountain bikes, terrain ramps, and forest corridor geometry closely follow the target white-model style with only minor background mesh simplifications. | Observed Defects: Frame 160..266: Certain distant props and secondary foliage elements exhibit simplified topological definition and minor geometric planar artifacts compared to foreground assets.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..372] The articulated block figures, bicycles, and multi-depth forest environment are fully realized in low-poly flat color shading with only minor geometric simplifications. | Observed Defects: Frame 160..266: Background terrain features and track ramp geometry display minor topological simplifications relative to target assets.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 160..266: Certain distant props and secondary foliage elements exhibit simplified topological definition and minor geometric planar artifacts compared to foreground assets."
+            "Frame 160..266: Background terrain features and track ramp geometry display minor topological simplifications relative to target assets."
           ],
           "max_points": 4.0,
           "earned_points": 3.0
@@ -1241,7 +1436,7 @@
           "passed": false,
           "evidence": "EDGE_SSIM=0.1430 (floor=0.14, ceil=0.44 -> norm=0.01)",
           "max_points": 2.8,
-          "earned_points": 0.028
+          "earned_points": 0.0278
         },
         {
           "id": "CP_D2_end_edge_ssim",
@@ -1263,15 +1458,15 @@
           "item": "[D2] Exact dual-boundary seam fidelity: Frame 1 reproduces inputs/start.png and Frame 480 reproduces inputs/end.png with ONLY P01, bike_dark, P02, and bike_teal visible on both boundary frames (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..12, Frame 468..480] Opening frames match inputs/start.png well in layout and cast, but terminal frames exhibit noticeable spatial and orientation discrepancies compared to inputs/end.png. | Observed Defects: Frame 474..480: P02's bike snaps into an exaggerated broadside profile rather than accurately matching the perspective and angle in inputs/end.png, with abrupt pose adjustments near the final frame.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..12, Frame 468..480] The initial and terminal frames generally respect the required 2-rider cast, positions, and relative orientations matching the start and end anchors, with only minor seam alignment imperfections. | Observed Defects: Frame 480: The orientation and posture of P02 snap abruptly into the profile angle rather than naturally easing, and the background details show minor framing simplification compared to the reference.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 474..480: P02's bike snaps into an exaggerated broadside profile rather than accurately matching the perspective and angle in inputs/end.png, with abrupt pose adjustments near the final frame."
+            "Frame 480: The orientation and posture of P02 snap abruptly into the profile angle rather than naturally easing, and the background details show minor framing simplification compared to the reference."
           ],
           "max_points": 2.8,
-          "earned_points": 1.4
+          "earned_points": 2.1
         },
         {
           "id": "CP_D3_p01_aerial_and_run_bike_contact",
@@ -1438,11 +1633,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 109..372] The multi-agent causal chain resolves in the correct sequence, but displays noticeable keyframe stiffness in the jump dynamics and object handling. | Observed Defects: Frame 181..252: The trail branch dragging by marshals shows mechanical and stiff linear translation with limited physical contact dynamics.; Frame 229..276: The tabletop jump and landing compression lack visible fork travel and organic body dampening, resulting in rigid keyframed trajectory tracking.",
+          "evidence": "[Level 3/4 (0.75) | Frame 109..372] The primary causal chains execute in the correct order: the branch is cleared prior to the rider's exit, the jump parabola occurs, and the berm carve is performed, though motion exhibits minor mechanical stiffness. | Observed Defects: Frames 229..252: Bike jump whip and suspension compression show slightly stiff mechanical keyframing.; Frames 205..252: Marshalls clearing the branch exhibit minor linear sliding and simplified weight transfer.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 181..252: The trail branch dragging by marshals shows mechanical and stiff linear translation with limited physical contact dynamics.",
-            "Frame 229..276: The tabletop jump and landing compression lack visible fork travel and organic body dampening, resulting in rigid keyframed trajectory tracking."
+            "Frames 229..252: Bike jump whip and suspension compression show slightly stiff mechanical keyframing.",
+            "Frames 205..252: Marshalls clearing the branch exhibit minor linear sliding and simplified weight transfer."
           ],
           "max_points": 6.25,
           "earned_points": 4.6875
@@ -1454,27 +1649,27 @@
           "item": "[D4] Opening drop-in acceleration & line split (Frames 1-108) and closing speed moderation & sweeping Trail-East side-carve reunion into Frame 480 (Frames 373-480) physical causality (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..480] The split divergence and closing convergence events occur, but rider dynamics and turns exhibit noticeable mechanical stiffness and simplified rotational shortcuts. | Observed Defects: Frame 1..96: Both riders remain seated and pedal with mechanical, uniform cadence rather than rising into a realistic standing attack position during the split acceleration.; Frame 444..480: The right rider (P02) turns sharply into the side-on orientation with rigid pivoting rather than natural wheelbase-curved momentum and weight transfer.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The entry divergence and closing reunion execute the expected pathing and orientation targets. Minor mechanical stiffness in turning kinematics is visible, compressed to center scale. | Observed Defects: Frame 1..96: Pedaling kinematics and weight shifting lack natural dynamic force coupling to acceleration.; Frame 444..480: The right rider's turn to side-on orientation exhibits slight mechanical sliding rather than pure tire-traction carving.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 1..96: Both riders remain seated and pedal with mechanical, uniform cadence rather than rising into a realistic standing attack position during the split acceleration.",
-            "Frame 444..480: The right rider (P02) turns sharply into the side-on orientation with rigid pivoting rather than natural wheelbase-curved momentum and weight transfer."
+            "Frame 1..96: Pedaling kinematics and weight shifting lack natural dynamic force coupling to acceleration.",
+            "Frame 444..480: The right rider's turn to side-on orientation exhibits slight mechanical sliding rather than pure tire-traction carving."
           ],
           "max_points": 6.25,
-          "earned_points": 3.125
+          "earned_points": 4.6875
         },
         {
           "id": "CP_D5_shot1_entry_gimbal_tracking_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_high_speed_trail_cinematography",
-          "item": "[D5] Shot 1 backward-tracking entry gimbal executes >= 11.0m 3D camera travel while keeping P01, P02, bike_dark, and bike_teal framed",
+          "item": "[D5] Shot 1 active camera and framing of P01, P02, bike_dark, bike_teal with 11 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_entry_backward_track [1,108] cam=01 · Entry | backward gimbal: framing_rate=100.00%, cam_travel=18.79m (req>=11.00m) -> norm=1.00",
+          "evidence": "shot_1_entry_backward_track [1,108] 01 · Entry | backward gimbal: framing=1.000, path=19.44m, credited travel=19.44/11m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1482,12 +1677,12 @@
           "id": "CP_D5_shot2_low_obstacle_tracking_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_high_speed_trail_cinematography",
-          "item": "[D5] Shot 2 low-angle diagonal tracking gimbal executes >= 12.0m 3D camera travel while keeping both diverging riders and mountain bikes framed",
+          "item": "[D5] Shot 2 active camera and framing of P01, P02, bike_dark, bike_teal with 12 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_low_split_and_branch_clear_track [109,240] cam=02 · Split | low diagonal gimbal: framing_rate=100.00%, cam_travel=13.38m (req>=12.00m) -> norm=1.00",
+          "evidence": "shot_2_low_split_and_branch_clear_track [109,240] 02 · Split | low diagonal gimbal: framing=1.000, path=13.52m, credited travel=13.52/12m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1495,12 +1690,12 @@
           "id": "CP_D5_shot3_elevated_feature_crane_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_high_speed_trail_cinematography",
-          "item": "[D5] Shot 3 elevated panoramic crane executes >= 9.0m 3D sweeping travel while keeping tabletop aerial rider and banked-berm rider framed simultaneously",
+          "item": "[D5] Shot 3 active camera and framing of P01, P02, bike_dark, bike_teal with 9 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_elevated_feature_crane_arc [241,372] cam=03 · Features | elevated crane arc: framing_rate=100.00%, cam_travel=28.02m (req>=9.00m) -> norm=1.00",
+          "evidence": "shot_3_elevated_feature_crane_arc [241,372] 03 · Features | elevated crane arc: framing=1.000, path=28.98m, credited travel=28.98/9m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1508,12 +1703,12 @@
           "id": "CP_D5_shot4_runout_reunion_tracking_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_high_speed_trail_cinematography",
-          "item": "[D5] Shot 4 lower runout backward-tracking gimbal executes >= 10.5m 3D camera travel converging cleanly onto Frame 480 with both riders and bikes inside frustum",
+          "item": "[D5] Shot 4 active camera and framing of P01, P02, bike_dark, bike_teal with 10.5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_runout_reunion_track [373,480] cam=04 · Runout | backward gimbal: framing_rate=100.00%, cam_travel=17.37m (req>=10.50m) -> norm=1.00",
+          "evidence": "shot_4_runout_reunion_track [373,480] 04 · Runout | backward gimbal: framing=1.000, path=17.77m, credited travel=17.77/10.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1526,14 +1721,79 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 75..420] The multi-shot structure correctly preserves screen direction and spatial axis with clean framing across transitions, showing minor tracking stiffness and brief foreground occlusion. | Observed Defects: Frame 174..233: Foreground tree trunk elements pass very close and partially obscure sightlines to background action during Shot 2 tracking.; Frame 241..321: High-angle crane in Shot 3 exhibits slightly stiff linear tracking velocity relative to riders.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] Four-shot camera sequence maintains 180-degree axis and relative screen positions cleanly across all cut points, with minor foreground visual crowding in Shot 2. | Observed Defects: Frame 109..130: Low-angle tracking shot features transient occlusion from stylized foreground geometry, slightly obscuring action timing.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 174..233: Foreground tree trunk elements pass very close and partially obscure sightlines to background action during Shot 2 tracking.",
-            "Frame 241..321: High-angle crane in Shot 3 exhibits slightly stiff linear tracking velocity relative to riders."
+            "Frame 109..130: Low-angle tracking shot features transient occlusion from stylized foreground geometry, slightly obscuring action timing."
           ],
-          "max_points": 2.4,
-          "earned_points": 1.8
+          "max_points": 1.2,
+          "earned_points": 0.9
+        },
+        {
+          "id": "CP_D5_shot_1_entry_backward_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_high_speed_trail_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..108] The camera executes a smooth backward tracking motion maintaining frontal framing of both riders along the path without obstruction or clipping. | Observed Defects: None",
+          "raw_level": 3,
+          "observed_defects": [],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_2_low_split_and_branch_clear_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_high_speed_trail_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 109..240] The low-angle tracking shot captures the required staging and characters effectively, though temporary foreground occlusion interrupts the framing mid-shot. | Observed Defects: Frame 146: Large black geometry occlusion momentarily sweeps across the left side of the frame during camera tracking.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 146: Large black geometry occlusion momentarily sweeps across the left side of the frame during camera tracking."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_3_elevated_feature_crane_arc_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_high_speed_trail_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 241..372] The hard cut and elevated crane tracking shot are smoothly executed with stable subject framing, though background feature visibility drops off as the arc tightens. | Observed Defects: Frame 297..372: The camera arcs and tracks closely alongside the riders, losing the wide panoramic view of the Zone B features (photographer deck, branch crew, and features exit frame).",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 297..372: The camera arcs and tracks closely alongside the riders, losing the wide panoramic view of the Zone B features (photographer deck, branch crew, and features exit frame)."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_4_runout_reunion_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_high_speed_trail_cinematography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 373..480] The backward tracking camera maintains consistent sightlines and appropriate framing throughout the shot, with minor framing drift near the end. | Observed Defects: Frame 465..480: The camera framing exhibits slight drift and framing asymmetry as the right-hand rider turns abruptly, disrupting the consistent frontal standoff composition.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 465..480: The camera framing exhibits slight drift and framing asymmetry as the right-hand rider turns abruptly, disrupting the consistent frontal standoff composition."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
         },
         {
           "id": "CP_D6_photographer_deck_planted_foot_anti_skating_code",
@@ -1545,33 +1805,99 @@
           "score": 1.0,
           "passed": true,
           "evidence": "p75 planted-foot horizontal slip speed over [115,365] = 0.000 m/s (125 stance samples) -> norm=1.00",
-          "max_points": 6.5,
-          "earned_points": 6.5
+          "max_points": 1.0,
+          "earned_points": 1.0
         },
         {
-          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm",
+          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_mtb_rolling_suspension_and_human_gait_kinematics",
-          "item": "[D6] Distance-matched wheel rotation, wheelbase-coupled steering & banking kinematics, pedal/attack-stance biomechanics, and grounded hauling/uphill-walking gaits across all 6 actors and 3 bikes (0-4 anchored)",
+          "item": "[D6] Wheel rolling and curved tracking",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 12..476] While macro bicycling and background activities are recognizable, character motion relies on noticeably rigid keyframe interpolation, stiff joint mechanics, and foot sliding. | Observed Defects: Frame 20..101: Riders display stiff, programmatic torso and limb poses while pedaling with minimal weight transfer.; Frame 183..264: Crew members dragging the log exhibit simplified, sliding foot motion lacking realistic ground friction and dynamic weight shift.; Frame 264..346: Riders over the jumps show stiff landing and berm transitions without realistic shock absorption in the joints.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] Wheel rotation generally follows the bicycle paths across segments, though minor discrepancies in rotational coupling and turning tracking are visible. | Observed Defects: Frame 1..108: Bikes exhibit slight sliding where wheel rotational speed does not perfectly couple with linear travel speed.; Frame 373..480: Wheel rotation on turns demonstrates minor linear interpolation without natural tire slip or roll matching.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 20..101: Riders display stiff, programmatic torso and limb poses while pedaling with minimal weight transfer.",
-            "Frame 183..264: Crew members dragging the log exhibit simplified, sliding foot motion lacking realistic ground friction and dynamic weight shift.",
-            "Frame 264..346: Riders over the jumps show stiff landing and berm transitions without realistic shock absorption in the joints."
+            "Frame 1..108: Bikes exhibit slight sliding where wheel rotational speed does not perfectly couple with linear travel speed.",
+            "Frame 373..480: Wheel rotation on turns demonstrates minor linear interpolation without natural tire slip or roll matching."
           ],
-          "max_points": 6.5,
-          "earned_points": 3.25
+          "max_points": 3.4285714285714284,
+          "earned_points": 2.5714
+        },
+        {
+          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_mtb_rolling_suspension_and_human_gait_kinematics",
+          "item": "[D6] Seated pedaling, attack crouch and berm pumping",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..372] Riders show transitions between seated posture and standing riding over terrain, but full biomechanical weight shift and aggressive pumping on the berm are relatively muted. | Observed Defects: Frame 240..285: Posture changes across the jump and berm lack deep attack crouches and distinct dynamic pumping compression.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 240..285: Posture changes across the jump and berm lack deep attack crouches and distinct dynamic pumping compression."
+          ],
+          "max_points": 3.4285714285714284,
+          "earned_points": 2.5714
+        },
+        {
+          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_mtb_rolling_suspension_and_human_gait_kinematics",
+          "item": "[D6] Whip and landing absorption",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 226..280] The aerial whip motion and landing absorption are mostly functional and recognizable, exhibiting continuous attitude shift with minor stiffness on impact. | Observed Defects: Frames 244..262: The whip rotation and landing impact absorption show slight joint rigidity upon touchdown on the ramp.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 244..262: The whip rotation and landing impact absorption show slight joint rigidity upon touchdown on the ramp."
+          ],
+          "max_points": 3.4285714285714284,
+          "earned_points": 2.5714
+        },
+        {
+          "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm_part4",
+          "dimension": "D6",
+          "rubric_id": "R6_mtb_rolling_suspension_and_human_gait_kinematics",
+          "item": "[D6] Support crew torso and prop motion",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 109..263] Support crew members coordinate with their props, but movements display minor programmatic stiffness and limited weight dynamics. | Observed Defects: Frame 131..218: Crew members handling props exhibit stiff, linear torso and arm motions lacking natural weight transfer and biomechanical follow-through.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 131..218: Crew members handling props exhibit stiff, linear torso and arm motions lacking natural weight transfer and biomechanical follow-through."
+          ],
+          "max_points": 1.7142857142857142,
+          "earned_points": 1.2857
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 83.49 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 86.0 / 100.",
+      "provenance": {
+        "task_id": "4d_153_gen_img",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "a3c976bce39d08bc58d649917062325a0d1955dd8905a2ee9e8053fbf15c0cdf",
+          "scene.blend": "3a018d06051527f548f4e465b35ce64da74f34229bb567e5ae740fe1a4c0f360",
+          "scene_manifest.json": "07288ee7e61042c5061a5042bd750a420a38e44af639e04df7cb0ff2d675529b"
+        },
+        "spec_sha256": "e18c0c7431513d2355034f5fa2dfe0458d3efeada786e1e6537f467bb428124b",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

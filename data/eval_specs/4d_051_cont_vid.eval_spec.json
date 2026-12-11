@@ -165,18 +165,24 @@
             "scoring_mode": "anchored_0_4",
             "frames": [
               1,
-              4,
-              8,
-              11,
-              14,
-              15,
-              16
+              2,
+              3,
+              6,
+              9,
+              12
             ],
             "clip_pad_frames": 20,
             "ref_video": "inputs/opening.mp4",
             "question": "Compare Frames 1-16 of inputs/opening.mp4 against the opening seam of submission/output.mp4 on 0-4: does output Frame 1 match source Frame 16 1-to-1 in Near-West backcourt perspective, West red-and-grey wall pads, elevated white-shirted referee on the red stand behind the West post, Navy-Blue near players (far-left P01 in long sleeves/knee pads, left-mid P02 in dark trousers, foreground center P08 in dark trousers, rising front-left-center P09 at the net, right-side P03 in white socks), Black far-side opponents (including airborne central P04 in grey shorts with right arm extended high above the white net tape, plus P05 and P06), and game_ball continuing its steep downward descent (~5.5 m/s) onto P04's raised hand above the tape without prepending source frames or resetting the ball? (Note: secondary non-manifest 6v6 teammates/opponents and edge-cropped bystanders beyond P01-P06, P08-P09, and the elevated referee are explicitly exempt and may be omitted.)",
             "pass_criteria": "Exact 1-to-1 spatial registration, uniform color split, airborne/loaded player postures for the 8 active court players (P01-P06, P08-P09) and perched referee, and smooth continuation of game_ball's downward descent into p04_blocker_a's net-tape redirect immediately after opening.mp4 Frame 16, with zero prepended source frames.",
-            "deduction_focus": "Audit ONLY opening-seam camera registration, court/wall-pad/net/referee-stand alignment, positions/attire/poses of the 8 required seam court players (P01-P06, P08-P09) and elevated referee, descending game_ball velocity continuity, and absence of prepended source frames. STRICT EXEMPTION: Do NOT log defects or deduct any points for omitting exempt non-manifest secondary 6v6 teammates/opponents or edge-cropped bystanders beyond P01-P06, P08-P09, and the elevated referee."
+            "deduction_focus": "Audit ONLY opening-seam camera registration, court/wall-pad/net/referee-stand alignment, positions/attire/poses of the 8 required seam court players (P01-P06, P08-P09) and elevated referee, descending game_ball velocity continuity, and absence of prepended source frames. STRICT EXEMPTION: Do NOT log defects or deduct any points for omitting exempt non-manifest secondary 6v6 teammates/opponents or edge-cropped bystanders beyond P01-P06, P08-P09, and the elevated referee.",
+            "ref_frames": [
+              1,
+              8,
+              14,
+              15,
+              16
+            ]
           },
           "max_points": 4.666666666666667
         }
@@ -919,9 +925,9 @@
       "checkpoints": [
         {
           "id": "CP_D5_shot1_seam_follow_track_code",
-          "title": "Shot 1 (Frames 1-108) seam-locked Near-West backcourt camera executes smooth follow track (>=0.90m) while framing game_ball, p01_backrow_defender, and p02_setter",
+          "title": "Shot 1 active camera and framing of game_ball, p01_backrow_defender, p02_setter with 0.9 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_1_seam_follow_track",
@@ -932,7 +938,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 0.9,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              1,
+              108
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -943,9 +953,9 @@
         },
         {
           "id": "CP_D5_shot2_low_sideline_attack_dolly_code",
-          "title": "Shot 2 (Frames 109-204) low South-East sideline net-attack tracking dolly executes >=2.20m 3D travel while framing game_ball, P03, blockers P04/P05, coach P07, and spare_ball_cart",
+          "title": "Shot 2 active camera and framing of game_ball, p03_spiker, p04_blocker_a, p05_blocker_b, p07_sideline_coach, spare_ball_cart with 2.2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_2_low_sideline_attack_dolly",
@@ -959,7 +969,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.2,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              109,
+              204
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -970,9 +984,9 @@
         },
         {
           "id": "CP_D5_shot3_elevated_cross_net_crane_code",
-          "title": "Shot 3 (Frames 205-300) elevated cross-net diagonal crane executes >=2.00m 3D travel while framing game_ball, P06, P01, P02, and P03",
+          "title": "Shot 3 active camera and framing of game_ball, p06_opponent_libero, p01_backrow_defender, p02_setter, p03_spiker with 2 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_3_elevated_cross_net_crane",
@@ -985,7 +999,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 2.0,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              205,
+              300
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -996,9 +1014,9 @@
         },
         {
           "id": "CP_D5_shot4_wide_full_court_crane_pullback_code",
-          "title": "Shot 4 (Frames 301-384) wide full-court sideline crane pullback executes >=1.80m 3D travel while framing game_ball, P01, P02, P03, P06, coach P07, and spare_ball_cart",
+          "title": "Shot 4 active camera and framing of game_ball, p01_backrow_defender, p02_setter, p03_spiker, p06_opponent_libero, p07_sideline_coach, spare_ball_cart with 1.8 m camera travel",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "storyboard_camera",
           "critical": false,
           "params": {
             "shot_id": "shot_4_wide_full_court_crane_pullback",
@@ -1013,7 +1031,11 @@
             ],
             "ndc_margin": 0.02,
             "min_camera_travel_m": 1.8,
-            "stride": 3
+            "stride": 3,
+            "expected_frames": [
+              301,
+              384
+            ]
           },
           "norm": {
             "kind": "higher_better",
@@ -1030,15 +1052,101 @@
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
-              16,
-              380
+              1,
+              384
             ],
-            "clip_pad_frames": 4,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-108, 109-204, 205-300, 301-384): (1) does Shot 1 hold steady at the opening seam (Frames 1-16) before smoothly tracking P01's instep save and P02's bump-set, with foreground P08 stepping clear so P01's instep contact is completely unobstructed; (2) do all 4 shots stay strictly on the Court-Near (South) 180-degree hemisphere so Court-West (red/grey wall pads and referee stand) remains screen-left and Court-East (right pin, coach P07, and ball cart) remains screen-right across every cut; (3) are the jump-spike, two-blocker deflection, far-court diving dig, call-off set, drop-shot floor win, coach scoop, and mid-court high-five cleanly framed without clipping?",
-            "pass_criteria": "Exact cuts at Frames 109, 205, and 301; consistent screen-left West / screen-right East spatial orientation; smooth damped camera moves; and unobstructed sightlines onto all rally contacts."
+            "pass_criteria": "Exact cuts at Frames 109, 205, and 301; consistent screen-left West / screen-right East spatial orientation; smooth damped camera moves; and unobstructed sightlines onto all rally contacts.",
+            "frames": [
+              1,
+              108,
+              109,
+              204,
+              205,
+              300,
+              301,
+              384
+            ]
           },
-          "max_points": 2.4
+          "max_points": 1.2
+        },
+        {
+          "id": "CP_D5_shot_1_seam_follow_track_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              108
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_seam_follow_track, Frames 1 – 108): Starts on Frame 1 locked to the exact Near-West backcourt camera pose and projection of inputs/opening.mp4 Frame 16, holds rock-steady through Frame 16 (0.67 s) for seamless visual continuity, and then executes a smooth, damped follow-and-widen tracking move (3D camera travel >= 0.90 m across Frames 17 – 108), keeping game_ball, p01_backrow_defender, and p02_setter cleanly framed inside safe margins throughout.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_1_seam_follow_track"
+          },
+          "max_points": 0.3
+        },
+        {
+          "id": "CP_D5_shot_2_low_sideline_attack_dolly_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              109,
+              204
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_2_low_sideline_attack_dolly, Frames 109 – 204): Hard cut at Frame 109 to a low-angle (height ~1.15–1.45 m) tracking dolly along the Court-South-East exterior apron (3D dolly travel >= 2.20 m, keeping Court-West screen-left and Court-East screen-right). Reveal the full span of tensioned_court_net, front-right attacker p03_spiker, opposing blockers p04_blocker_a and p05_blocker_b, opposing back-row defender p06_opponent_libero, and out-of-bounds East sideline coach p07_sideline_coach wheeling spare_ball_cart past sideline_bench; keep game_ball, p03_spiker, p04_blocker_a, p05_blocker_b, p07_sideline_coach, and spare_ball_cart framed inside safe 16:9 margins throughout Frames 109 – 204 (tilting smoothly upward to track the post-block sky-ball).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_2_low_sideline_attack_dolly"
+          },
+          "max_points": 0.3
+        },
+        {
+          "id": "CP_D5_shot_3_elevated_cross_net_crane_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              205,
+              300
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_3_elevated_cross_net_crane, Frames 205 – 300): Hard cut at Frame 205 to an elevated diagonal crane (height ~3.2–4.2 m) on the Court-South / Court-South-West hemisphere sweeping >= 2.00 m across Frames 205 – 300 (Court-West screen-left, Court-East screen-right), looking across tensioned_court_net while keeping game_ball, p06_opponent_libero, p01_backrow_defender, p02_setter, and p03_spiker framed inside safe margins throughout.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_3_elevated_cross_net_crane"
+          },
+          "max_points": 0.3
+        },
+        {
+          "id": "CP_D5_shot_4_wide_full_court_crane_pullback_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              301,
+              384
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_4_wide_full_court_crane_pullback, Frames 301 – 384): Hard cut at Frame 301 to a wide full-court crane pullback (height rising ~2.8 m -> 4.0 m, 3D crane travel >= 1.80 m) on the Court-South / Court-South-East hemisphere (Court-West screen-left, Court-East screen-right), keeping game_ball, p01_backrow_defender, p02_setter, p03_spiker, p06_opponent_libero, p07_sideline_coach, and spare_ball_cart framed inside safe margins through Frame 384.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "shot_id": "shot_4_wide_full_court_crane_pullback"
+          },
+          "max_points": 0.3
         }
       ]
     },
@@ -1107,7 +1215,7 @@
               1,
               382
             ],
-            "clip_pad_frames": 4,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Diving save and recovery. Cite the relevant camera view or frame range.",
             "pass_criteria": "The defender reaches the diving instep save, accepts floor contact and recovers with coordinated joints.",
@@ -1121,7 +1229,23 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              20,
+              34,
+              48,
+              62,
+              76,
+              90,
+              104,
+              205,
+              210,
+              215,
+              220,
+              226,
+              231,
+              236
+            ]
           },
           "max_points": 2.857142857142857
         },
@@ -1136,7 +1260,7 @@
               1,
               382
             ],
-            "clip_pad_frames": 4,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Jump takeoff and landing. Cite the relevant camera view or frame range.",
             "pass_criteria": "Takeoffs show preload and extension; landings show supported joint flexion.",
@@ -1150,7 +1274,23 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              109,
+              125,
+              141,
+              156,
+              172,
+              188,
+              204,
+              205,
+              221,
+              237,
+              252,
+              268,
+              284,
+              300
+            ]
           },
           "max_points": 2.857142857142857
         },
@@ -1165,7 +1305,7 @@
               1,
               382
             ],
-            "clip_pad_frames": 4,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Ball flight, spin and floor roll. Cite the relevant camera view or frame range.",
             "pass_criteria": "Flight bends under gravity, contact changes flight or spin, and the final floor roll damps.",
@@ -1179,7 +1319,37 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              1,
+              19,
+              37,
+              54,
+              72,
+              90,
+              108,
+              109,
+              125,
+              141,
+              156,
+              172,
+              188,
+              204,
+              205,
+              221,
+              237,
+              252,
+              268,
+              284,
+              300,
+              301,
+              315,
+              329,
+              342,
+              356,
+              370,
+              384
+            ]
           },
           "max_points": 2.857142857142857
         },
@@ -1194,7 +1364,7 @@
               1,
               382
             ],
-            "clip_pad_frames": 4,
+            "clip_pad_frames": 0,
             "num_frames": 12,
             "question": "Using the supplied evidence, assess Sideline cart handling. Cite the relevant camera view or frame range.",
             "pass_criteria": "The sideline handler coordinates arms and torso with cart and ball handling.",
@@ -1208,7 +1378,16 @@
               "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
               "1": "Only isolated elements are recognizable; the main requirement fails.",
               "0": "The required feature or action is absent or contradicted."
-            }
+            },
+            "frames": [
+              105,
+              122,
+              138,
+              154,
+              171,
+              188,
+              204
+            ]
           },
           "max_points": 1.4285714285714286
         }
@@ -1216,6 +1395,6 @@
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read volleyball contact and instep action from the segmented figures and part colors.",
-  "judge_revision": "task-components-v2",
+  "judge_revision": "final35-20261212",
   "aggregation_revision": "independent-v1"
 }

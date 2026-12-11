@@ -1,0 +1,1205 @@
+{
+  "task_id": "4d_096_edit",
+  "track": "4D_Track",
+  "category": "editing",
+  "require_video": true,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "events"
+  ],
+  "dimension_weights": {
+    "D1": 12.0,
+    "D2": 14.0,
+    "D3": 24.0,
+    "D4": 24.0,
+    "D5": 14.0,
+    "D6": 12.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_articulated_multipart_flat_color_blockout_and_21_entity_completeness",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_21_entities_decoupled",
+          "title": "All 21 required entities (R01 + P01-P05 six articulated figures, explicit contact hand blocks, pivoting tipping_receiving_cradle, cradle_stop_latch, heavy_tool_bag, timber_plank_obstacle, mortar_wheelbarrow, and seven industrial hall/scaffold landmarks) present and decoupled",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "r01_atlas_carrier",
+              "r01_left_hand",
+              "r01_right_hand",
+              "heavy_tool_bag",
+              "p01_upper_receiver",
+              "p01_hands",
+              "tipping_receiving_cradle",
+              "cradle_stop_latch",
+              "p02_plank_carpenter",
+              "p03_deck_mate",
+              "timber_plank_obstacle",
+              "p04_barrow_pusher",
+              "mortar_wheelbarrow",
+              "p05_ladder_climber",
+              "workshop_floor_slab",
+              "lower_scaffold_deck",
+              "upper_receiving_deck",
+              "two_tier_scaffold_frame",
+              "scaffold_access_ladder",
+              "lumber_storage_rack",
+              "industrial_hall_enclosure"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.72,
+            "tau_ceil": 1.0
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D1_baseline_multipart_flat_color_granularity_vlm",
+          "title": "Opening Frames 1-144 baseline style match: all four newly added workers (P02-P05), hollow red-sided tipping_receiving_cradle, cradle_stop_latch, timber_plank_obstacle, and mortar_wheelbarrow match the articulated block-figure proxy geometry and untextured multi-part flat solid-color white-model style of inputs/baseline.mp4 (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              144
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/baseline.mp4",
+            "question": "Evaluate on 0-4 ONLY 3D geometric completeness and visual style consistency with the pre-built baseline video inputs/baseline.mp4 across Frames 1-144: (1) do R01_atlas_carrier (off-white armor, dark-slate mechanical core/roll-cage/hands/feet, cyan visor, yellow shoulder collars), heavy_tool_bag (yellow lower body, dark charcoal hood, black handle strap), and P01_upper_receiver (white hard-hat, charcoal shirt with lime safety harness straps, olive-slate trousers, brown boots) preserve their exact baseline articulated block-figure proportions and untextured multi-part flat solid colors; (2) do all 4 newly added site workers (P02_plank_carpenter, P03_deck_mate, P04_barrow_pusher, P05_ladder_climber) match the exact articulated block-figure anatomy (rounded visor-band head with distinct solid-color safety hard-hat cap, multi-part shirt/vest torso blocks, separate trouser pelvis and two-segment leg prisms, two-segment arms, rectangular block hands, flat boot blocks) and untextured matte multi-part flat colors; (3) are tipping_receiving_cradle (hollow red-sided pivoting trough on a horizontal axle support), cradle_stop_latch, timber_plank_obstacle, and single-wheel mortar_wheelbarrow (tub, twin handles, rear legs, front wheel) cleanly constructed in matching untextured multi-part flat colors; and (4) is 100% of the two-tier scaffold and 360-degree industrial hall enclosure intact with zero empty void?",
+            "pass_criteria": "100% of figures (R01 + P01-P05), mechanisms, and construction props match the untextured matte multi-part flat solid-color articulated block-figure aesthetic of inputs/baseline.mp4 (zero projected photographic/bitmap UV textures, zero five-finger sculpted humans, zero unsegmented capsule/stick placeholders); R01, heavy_tool_bag, and P01 preserve their baseline proportions and multi-part colors; tipping_receiving_cradle has a true hollow open trough with red sidewalls and crosswise hinge mount; cradle_stop_latch, timber_plank_obstacle, and single-wheel mortar_wheelbarrow are recognizable 3D multi-part blockout props; and the 360-degree industrial hall and scaffold remain intact with zero void.",
+            "deduction_focus": "Audit D1 3D geometry and baseline white-model style consistency ONLY (do NOT penalize rectangular block hands for lacking 5 fingers, and do NOT deduct for animation timing or camera cuts): deduct if newly added workers are unsegmented capsules/sticks or photorealistic textured humans inconsistent with inputs/baseline.mp4; if bitmap/woodgrain/grunge image textures are applied; if tipping_receiving_cradle is a solid flat slab lacking a hollow trough and sidewalls; if any of P02-P05, cradle_stop_latch, timber_plank_obstacle, or mortar_wheelbarrow are missing; or if baseline hall/scaffold architecture is deleted exposing empty void.",
+            "anchors": {
+              "4": "Studio-grade baseline style match & 6-actor completeness (1.00): R01, P01-P05, hollow red-sided tipping_receiving_cradle + cradle_stop_latch, timber_plank_obstacle, and single-wheel mortar_wheelbarrow seamlessly match the untextured multi-part flat solid-color articulated block-figure tier of inputs/baseline.mp4 inside the complete 360-degree industrial hall.",
+              "3": "Strong baseline consistency with 1-2 minor prop simplifications (0.75): All 6 figures and all mechanical/construction props match the articulated multi-part flat-color blockout tier of inputs/baseline.mp4 cleanly, with minor simplification on latch witness marks or barrow leg braces.",
+              "2": "Noticeable style drift or geometric omission (0.50): Added workers use coarser unsegmented limbs or mismatched textured/monochrome materials compared to P01 in inputs/baseline.mp4, or 1-2 props/mechanisms lack clear 3D functional structure.",
+              "1": "Severe style violation or missing cast (0.25): Multiple workers or core props (tipping cradle, plank, wheelbarrow) missing, photorealistic textured assets mixed into the untextured blockout, or broken hall enclosure.",
+              "0": "Failed or unedited (0.00): Submission fails to add the multi-worker cast and receiving cradle mechanism or corrupts the baseline scene."
+            }
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D1_shots2_4_upper_cradle_latch_and_six_actor_style_vlm",
+          "title": "Frames 145-480 close-up & wide 3D structural integrity: hollow open trough, red sidewalls, crosswise hinge & bolster stop of tipping_receiving_cradle, cradle_stop_latch, all six articulated block-figures (R01, P01-P05), mortar_wheelbarrow, racked timber_plank_obstacle, and 360-deg industrial_hall_enclosure maintain clean untextured multi-part flat solid-color geometry (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              145,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Evaluate on 0-4 ONLY 3D structural geometry and untextured multi-part flat solid-color white-model fidelity across Frames 145-480 (covering Shot 2 upper crane rise, Shot 3 upper-deck close/medium view, and Shot 4 wide two-tier pullback): (1) when viewed closely on upper_receiving_deck, does tipping_receiving_cradle exhibit a genuine 3D hollow open trough with distinct red sidewalls, inward retaining end wall, crosswise horizontal hinge axle, and fixed upper-deck bolster hard stop (rather than a flat solid plate); (2) is cradle_stop_latch a readable, decoupled 3D mechanical locking bar/dog with distinct flat solid color; (3) do all 6 articulated block-figures (R01_atlas_carrier and workers P01-P05 with distinct hard-hat caps, shirt/vest torso blocks, trouser legs, rectangular hands, and boots), single-wheel mortar_wheelbarrow, and timber_plank_obstacle on lumber_storage_rack maintain clean untextured matte multi-part flat solid colors without shader pop-in or UV texture artifacts; and (4) do the wide crane and oblique views remain 100% enclosed by industrial_hall_enclosure with zero empty background void?",
+            "pass_criteria": "Across Frames 145-480, close/medium upper-deck and wide views confirm a true 3D hollow open-mouthed tipping_receiving_cradle (red sidewalls, inward retaining wall, visible horizontal axle mount, fixed bolster stop), a distinct 3D cradle_stop_latch, all 6 articulated multi-part flat-color figures (R01 + P01-P05), heavy_tool_bag, mortar_wheelbarrow, timber_plank_obstacle, lumber_storage_rack, and 100% intact 360-degree industrial_hall_enclosure with zero textures and zero void.",
+            "deduction_focus": "Audit D1 3D geometry and untextured multi-part flat-color style across Frames 145-480 ONLY (do NOT deduct for motion timing or camera pacing): deduct strictly if Shot 2/3 upper-deck views reveal tipping_receiving_cradle is a flat non-hollow slab lacking sidewalls/hinge/bolster stop; if cradle_stop_latch is missing or invisible; if any actor or prop swaps to textured/high-poly meshes or disappears during Shots 2-4; or if elevated/wide crane views expose empty background sky/void outside industrial_hall_enclosure.",
+            "anchors": {
+              "4": "Complete multi-tier 3D mechanism & 6-actor flat-color geometry (1.00): Upper-deck close views confirm a crisp hollow red-sided tipping_receiving_cradle with crosswise axle, bolster stop, and 3D cradle_stop_latch, while wide views show all 6 articulated multi-part flat-color actors, props, and 360-degree hall enclosure intact with zero void.",
+              "3": "Clean 3D mechanism and cast geometry with 1 minor detail simplification (0.75): Hollow red-sided hopper, bolster stop, cradle_stop_latch, all 6 multi-part flat-color figures, and 360-degree hall hold cleanly across Shots 2-4, with minor geometric simplification on counterweight brackets or barrow leg struts.",
+              "2": "Partial mechanism simplification or style inconsistency (0.50): Cradle trough is overly shallow/crude, cradle_stop_latch lacks clear 3D form, or 1-2 characters/props drift in material shading across later shots.",
+              "1": "Major geometric defect or exposed void (0.25): Cradle is a flat non-hollow block, latch or crew members disappear in Shots 2-4, textured imports appear, or elevated crane angles expose empty void.",
+              "0": "Corrupted or missing upper bay / cast (0.00): Upper cradle mechanism, latch, or multi-actor scene breaks down across Frames 145-480."
+            }
+          },
+          "max_points": 4.0
+        }
+      ]
+    },
+    {
+      "id": "R2_baseline_continuity_world_lock_and_compass_staging",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_industrial_scaffold_architecture_world_lock_code",
+          "title": "All seven pre-built industrial hall and scaffold landmarks (workshop_floor_slab, lower_scaffold_deck, upper_receiving_deck, two_tier_scaffold_frame, scaffold_access_ladder, lumber_storage_rack, industrial_hall_enclosure) remain rigidly locked in world space across Frames 1-480",
+          "source": "code_blender",
+          "probe_type": "static_landmark_world_lock",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "workshop_floor_slab",
+              "lower_scaffold_deck",
+              "upper_receiving_deck",
+              "two_tier_scaffold_frame",
+              "scaffold_access_ladder",
+              "lumber_storage_rack",
+              "industrial_hall_enclosure"
+            ],
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 12
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.05
+          },
+          "max_points": 4.666666666666667
+        },
+        {
+          "id": "CP_D2_frame1_baseline_continuity_and_compass_staging_vlm",
+          "title": "Frames 1-144 baseline alignment: seamless Frame-1 continuity with inputs/baseline.mp4 for R01/bag/P01 and accurate fixed world-compass staging of tipping_receiving_cradle, P02/P03 + plank, P04 + wheelbarrow, and P05 on west ladder (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              144
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "ref_video": "inputs/baseline.mp4",
+            "question": "Evaluate on 0-4 ONLY baseline spatial continuity against inputs/baseline.mp4 and fixed world-compass staging across Frames 1-144: (1) do R01_atlas_carrier carrying heavy_tool_bag on the Bay-West side of lower_scaffold_deck (Z=0.45 m, screen-left) and P01_upper_receiver on the Bay-East upper_receiving_deck (Z=2.65 m, screen-right) preserve their exact Frame-1 starting identities, deck levels, and spatial relationship from inputs/baseline.mp4; (2) is the passive red-sided tipping_receiving_cradle (with cradle_stop_latch) mounted right in the open west-facing receiving notch of Bay-East upper_receiving_deck in its outward-tilted open ready pose; and (3) are P02_plank_carpenter & P03_deck_mate with timber_plank_obstacle (at the front-west margin of lower_scaffold_deck placing the plank crosswise ahead of R01), P04_barrow_pusher with mortar_wheelbarrow (in the ground-level Bay-South foreground aisle pushing eastward from Bay-West toward Bay-East), and P05_ladder_climber (on the Bay-West scaffold_access_ladder climbing upward) staged in their assigned world-compass zones?",
+            "pass_criteria": "R01 + heavy_tool_bag start on Bay-West of lower_scaffold_deck heading eastward and P01 starts on Bay-East upper_receiving_deck seamlessly continuing Frame 1 of inputs/baseline.mp4; tipping_receiving_cradle + cradle_stop_latch are mounted at the Z=2.65 m Bay-East west-edge receiving notch tilted outward ready to receive; P02 and P03 lay timber_plank_obstacle crosswise onto lower_scaffold_deck ahead of R01; P04 wheels mortar_wheelbarrow eastward along the foreground Bay-South floor aisle; and P05 climbs the Bay-West scaffold_access_ladder.",
+            "deduction_focus": "Audit D2 spatial layout, baseline Frame-1 fidelity, and fixed world-compass assignment ONLY: deduct strictly if R01 or P01 swap sides, deck levels, or colors relative to inputs/baseline.mp4; if tipping_receiving_cradle is mounted in the wrong bay or starts already tipped closed before bag impact; if P04 pushes mortar_wheelbarrow in the wrong direction or collides with the scaffold/lumber rack instead of the Bay-South foreground aisle; or if P05 climbs in thin air away from Bay-West scaffold_access_ladder.",
+            "anchors": {
+              "4": "Exact baseline continuity & 5-lane world-compass staging (1.00): Frame-1 states of R01, heavy_tool_bag, P01, and scaffold/hall match inputs/baseline.mp4 seamlessly, tipping_receiving_cradle + latch sit poised in the Bay-East upper receiving notch, and P02/P03 + plank, P04 + wheelbarrow, and P05 on west ladder occupy their exact assigned compass zones.",
+              "3": "Accurate staging with 1 minor peripheral spacing offset (0.75): Baseline continuity and all 6 actor / prop compass stations match cleanly, with minor initial offset on P04's foreground lane start or P02/P03's step-back margin.",
+              "2": "Partial compass or zone error (0.50): Multi-worker cast exists, but 1-2 stations (e.g., wheelbarrow direction/lane or plank laydown position) deviate from the assigned world-compass zones.",
+              "1": "Major spatial breakdown (0.25): R01/P01 contradict baseline starting positions, cradle misplaced away from the upper receiving notch, or multiple workers positioned in colliding/wrong bays.",
+              "0": "Unedited baseline or wrong scene (0.00): Leaves the unedited 6-second two-actor walk unchanged or discards the baseline scaffold scene."
+            }
+          },
+          "max_points": 4.666666666666667
+        },
+        {
+          "id": "CP_D2_shots2_4_persistent_world_state_and_compass_stations_vlm",
+          "title": "Frames 145-480 persistent world-state & multi-tier compass destinations: preserved industrial hall/scaffold geography and accurate destination alignment of all 6 actors and 5 dynamic props across Bay-East upper deck (P01, tipping_receiving_cradle, cradle_stop_latch, heavy_tool_bag), lower deck (R01), Bay-West upper platform (P05), Bay-South-West lumber_storage_rack (P02/P03 + timber_plank_obstacle), and Bay-South-East aisle (P04 + parked mortar_wheelbarrow) (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              145,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Evaluate on 0-4 ONLY persistent world-space geography and multi-tier compass station alignment across Frames 145-480 (Shots 2-4): (1) do the two-tier scaffold bays, blue-mat workshop_floor_slab, Bay-West scaffold_access_ladder, Bay-South-West lumber_storage_rack, and Bay-North multi-window masonry wall remain spatially consistent across all shot cuts without teleporting props or flipped left/right geography; (2) does R01_atlas_carrier throw from the east half of lower_scaffold_deck (Z=0.45 m) beside -- rather than directly underneath -- the Bay-East upper_receiving_deck receiving edge, and remain grounded on lower_scaffold_deck afterward; and (3) by Shots 3-4, do all 6 actors and 5 dynamic props occupy their required world-compass completion stations: P01_upper_receiver + tipping_receiving_cradle + engaged cradle_stop_latch + retained heavy_tool_bag on Bay-East upper_receiving_deck (Z=2.65 m, screen-right), P05_ladder_climber topped out atop the Bay-West upper scaffold platform (Z=2.65 m, screen-left), P02_plank_carpenter & P03_deck_mate beside lumber_storage_rack with timber_plank_obstacle stacked on the Bay-South-West floor margin, and P04_barrow_pusher with parked mortar_wheelbarrow on the Bay-South-East foreground floor aisle?",
+            "pass_criteria": "Persistent world-space architecture and prop states hold seamlessly across Shots 2-4 without teleports or axis inversions; R01 throws from lower_scaffold_deck beside (not beneath) the Bay-East upper receiving lip; P01, tipping_receiving_cradle, engaged cradle_stop_latch, and heavy_tool_bag occupy Bay-East upper_receiving_deck; P05 finishes atop the Bay-West Z=2.65 m upper platform; P02 and P03 stack timber_plank_obstacle onto Bay-South-West lumber_storage_rack; and P04 parks mortar_wheelbarrow on the Bay-South-East foreground floor margin.",
+            "deduction_focus": "Audit D2 persistent spatial layout and destination compass stations across Frames 145-480 ONLY: deduct strictly if R01 throws from directly underneath the solid upper deck overhang instead of beside the receiving edge; if props or actors teleport or vanish across shot cuts (@253 or @361); if P05 remains on the ground/mid-ladder instead of reaching the Bay-West upper platform; if timber_plank_obstacle is abandoned on lower_scaffold_deck instead of stacked at Bay-South-West lumber_storage_rack; or if mortar_wheelbarrow ends up in the wrong compass zone.",
+            "anchors": {
+              "4": "Seamless persistent world state & exact 6-actor compass completion (1.00): Zero spatial drift or prop teleports across Shots 2-4, R01 positioned beside the upper receiving edge on lower_scaffold_deck, and all 6 actors + 5 props accurately aligned at their Bay-East upper, Bay-West upper, lower deck, Bay-South-West lumber rack, and Bay-South-East foreground stations.",
+              "3": "Consistent world geography with 1 minor terminal offset (0.75): All 3 vertical tiers and 6 actor compass stations hold consistently across Shots 2-4, with minor spacing offset on P04's final barrow park or P02/P03's stance beside lumber_storage_rack.",
+              "2": "Partial spatial drift or wrong terminal station (0.50): Core upper-deck catch station holds, but 1-2 secondary stations (e.g., plank left on lower deck instead of moved to lumber_storage_rack, or P05 not on Bay-West upper platform) miss their assigned compass zones.",
+              "1": "Severe world-state discontinuity (0.25): Actors or props teleport across cuts, R01 throws from directly beneath the upper deck slab, or multiple compass stations are inverted.",
+              "0": "Broken world state (0.00): Scene loses spatial coherence across Frames 145-480."
+            }
+          },
+          "max_points": 4.666666666666667
+        }
+      ]
+    },
+    {
+      "id": "R3_multi_level_contacts_plank_clearance_cradle_catch_latch_lock_and_bvh",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_p02_carpenter_plank_carry_contact_code",
+          "title": "Early Phase-1 dual-carpenter plank handling: both p02_plank_carpenter and p03_deck_mate maintain simultaneous hands-on contact (<= 42 mm for >= 14 frames) with timber_plank_obstacle during carpenters_plank_laydown",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "p02_plank_carpenter",
+              "p03_deck_mate"
+            ],
+            "entity_b": "timber_plank_obstacle",
+            "event_id": "carpenters_plank_laydown",
+            "contact_thresh_m": 0.042,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 4.0,
+            "tau_ceil": 14.0
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_p03_mate_plank_carry_and_deck_seat_code",
+          "title": "Sustained plank flush deck seating across R01 step-over: timber_plank_obstacle rests flush on Z=0.45 m lower_scaffold_deck across Frames 60-240 (p90 gap <= 18 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "timber_plank_obstacle",
+            "entity_b": "lower_scaffold_deck",
+            "frame_range": [
+              60,
+              240
+            ],
+            "stride": 6,
+            "agg": "p90"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.018,
+            "eps_max": 0.085
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_plank_stacked_on_lumber_rack_finale_code",
+          "title": "Phase-4 lumber-rack plank stacking contact: timber_plank_obstacle rests seated on lumber_storage_rack across Frames 430-480 (mean gap <= 25 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "timber_plank_obstacle",
+            "entity_b": "lumber_storage_rack",
+            "frame_range": [
+              430,
+              480
+            ],
+            "stride": 5,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.12
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_r01_left_hand_bag_carry_grip_code",
+          "title": "Closed left-hand bag handle grip: r01_left_hand maintains flush grip contact (<= 32 mm for >= 48 frames) with heavy_tool_bag across r01_two_hand_bag_carry_and_stepover",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "entity_a": "r01_left_hand",
+            "entity_b": "heavy_tool_bag",
+            "event_id": "r01_two_hand_bag_carry_and_stepover",
+            "contact_thresh_m": 0.032,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 16.0,
+            "tau_ceil": 48.0
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_r01_right_hand_bag_carry_grip_code",
+          "title": "Closed right-hand bag handle grip: r01_right_hand maintains flush grip contact (<= 32 mm for >= 48 frames) with heavy_tool_bag across r01_two_hand_bag_carry_and_stepover",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "entity_a": "r01_right_hand",
+            "entity_b": "heavy_tool_bag",
+            "event_id": "r01_two_hand_bag_carry_and_stepover",
+            "contact_thresh_m": 0.032,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 16.0,
+            "tau_ceil": 48.0
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_bag_cradle_first_impact_contact_code",
+          "title": "Parabolic flight catch impact: heavy_tool_bag lands in flush contact inside tipping_receiving_cradle (min gap <= 28 mm) around parabolic_bag_heave_and_cradle_tip_catch contact_frame",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "heavy_tool_bag",
+            "entity_b": "tipping_receiving_cradle",
+            "event_id": "parabolic_bag_heave_and_cradle_tip_catch",
+            "use_contact_frame": true,
+            "contact_pad_frames": 8,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.028,
+            "eps_max": 0.12
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_bag_cradle_impact_and_retention_code",
+          "title": "Hollow cradle catch & post-tip retention: heavy_tool_bag remains seated in flush interior contact with tipping_receiving_cradle across Frames 252-480 (p90 gap <= 25 mm, zero bounce-out)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "heavy_tool_bag",
+            "entity_b": "tipping_receiving_cradle",
+            "frame_range": [
+              252,
+              480
+            ],
+            "stride": 6,
+            "agg": "p90"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.12
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_p01_hands_stop_latch_engagement_code",
+          "title": "Phase-3 mechanical stop-latch lock: p01_hands maintain physical contact (<= 35 mm for >= 12 frames) with cradle_stop_latch during p01_cradle_stop_latch_lock",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "entity_a": "p01_hands",
+            "entity_b": "cradle_stop_latch",
+            "event_id": "p01_cradle_stop_latch_lock",
+            "contact_thresh_m": 0.035,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 4.0,
+            "tau_ceil": 12.0
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_stop_latch_locks_cradle_finale_code",
+          "title": "Engaged latch mechanical retention: cradle_stop_latch stays locked in flush contact with tipping_receiving_cradle across Frames 335-480 (mean gap <= 28 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "cradle_stop_latch",
+            "entity_b": "tipping_receiving_cradle",
+            "frame_range": [
+              335,
+              480
+            ],
+            "stride": 8,
+            "agg": "mean"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.028,
+            "eps_max": 0.12
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_p04_wheelbarrow_handle_push_contact_code",
+          "title": "Foreground wheelbarrow push grip: p04_barrow_pusher maintains sustained handle grip contact (<= 38 mm for >= 120 frames) with mortar_wheelbarrow during p04_wheelbarrow_aisle_transit",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "entity_a": "p04_barrow_pusher",
+            "entity_b": "mortar_wheelbarrow",
+            "event_id": "p04_wheelbarrow_aisle_transit",
+            "contact_thresh_m": 0.038,
+            "stride": 2
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 36.0,
+            "tau_ceil": 120.0
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_p05_ladder_rung_climb_contact_code",
+          "title": "West ladder rung-by-rung climb contact: p05_ladder_climber maintains continuous hand/foot rung contact (<= 38 mm for >= 120 frames) with scaffold_access_ladder during p05_west_ladder_ascent",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "entity_a": "p05_ladder_climber",
+            "entity_b": "scaffold_access_ladder",
+            "event_id": "p05_west_ladder_ascent",
+            "contact_thresh_m": 0.038,
+            "stride": 2
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 36.0,
+            "tau_ceil": 120.0
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_non_contact_obstacle_and_lane_clearance_bvh_code",
+          "title": "Full-timeline 12-pair critical non-contact obstacle & lane clearance BVH check: R01 plank step-over, airborne bag vs scaffold pipes & upper deck, P01 hands-off clearance from moving bag & cradle, and multi-lane actor/barrow separation (3.0 mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "contact_skin_m": 0.003,
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 4,
+            "pairs": [
+              [
+                "r01_atlas_carrier",
+                "timber_plank_obstacle"
+              ],
+              [
+                "r01_atlas_carrier",
+                "two_tier_scaffold_frame"
+              ],
+              [
+                "r01_atlas_carrier",
+                "upper_receiving_deck"
+              ],
+              [
+                "heavy_tool_bag",
+                "two_tier_scaffold_frame"
+              ],
+              [
+                "heavy_tool_bag",
+                "upper_receiving_deck"
+              ],
+              [
+                "heavy_tool_bag",
+                "timber_plank_obstacle"
+              ],
+              [
+                "p01_upper_receiver",
+                "tipping_receiving_cradle"
+              ],
+              [
+                "p01_upper_receiver",
+                "heavy_tool_bag"
+              ],
+              [
+                "p02_plank_carpenter",
+                "r01_atlas_carrier"
+              ],
+              [
+                "p03_deck_mate",
+                "r01_atlas_carrier"
+              ],
+              [
+                "mortar_wheelbarrow",
+                "two_tier_scaffold_frame"
+              ],
+              [
+                "mortar_wheelbarrow",
+                "lumber_storage_rack"
+              ]
+            ]
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.004,
+            "eps_max": 0.05
+          },
+          "max_points": 1.8461538461538463
+        },
+        {
+          "id": "CP_D3_floor_deck_and_bolster_anti_sinking_bvh_code",
+          "title": "Full-timeline 7-pair load-bearing deck, floor, and bolster anti-sinking BVH check across R01 on lower_scaffold_deck, P01 & tipping_receiving_cradle on upper_receiving_deck, and P02/P03/P04/mortar_wheelbarrow on workshop_floor_slab (9.0 mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "contact_skin_m": 0.009,
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 4,
+            "pairs": [
+              [
+                "r01_atlas_carrier",
+                "lower_scaffold_deck"
+              ],
+              [
+                "p01_upper_receiver",
+                "upper_receiving_deck"
+              ],
+              [
+                "tipping_receiving_cradle",
+                "upper_receiving_deck"
+              ],
+              [
+                "p02_plank_carpenter",
+                "workshop_floor_slab"
+              ],
+              [
+                "p03_deck_mate",
+                "workshop_floor_slab"
+              ],
+              [
+                "p04_barrow_pusher",
+                "workshop_floor_slab"
+              ],
+              [
+                "mortar_wheelbarrow",
+                "workshop_floor_slab"
+              ]
+            ]
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.006,
+            "eps_max": 0.08
+          },
+          "max_points": 1.8461538461538463
+        }
+      ]
+    },
+    {
+      "id": "R4_living_construction_trajectories_parabolic_toss_and_tipping_cradle_causality",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_pre_impact_cradle_and_latch_stasis_code",
+          "title": "Zero premature pre-impact tipping or latch motion: passive tipping_receiving_cradle and cradle_stop_latch remain stationary in their ready state across Frames 1-150 prior to airborne bag arrival",
+          "source": "code_blender",
+          "probe_type": "static_landmark_world_lock",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "tipping_receiving_cradle",
+              "cradle_stop_latch"
+            ],
+            "frame_range": [
+              1,
+              150
+            ],
+            "stride": 6
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.045
+          },
+          "max_points": 4.8
+        },
+        {
+          "id": "CP_D4_eleven_entity_living_construction_trajectories_code",
+          "title": "Active 3D world displacement verified across all 6 actors (R01, P01-P05), parabolic heavy_tool_bag (>= 5.0 m), tipping_receiving_cradle, cradle_stop_latch, timber_plank_obstacle, and mortar_wheelbarrow (>= 3.95 m)",
+          "source": "code_blender",
+          "probe_type": "entity_displacement_range",
+          "critical": false,
+          "params": {
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 3,
+            "targets": [
+              {
+                "entity_id": "r01_atlas_carrier",
+                "min_travel_m": 2.1,
+                "min_net_displacement_m": 1.45
+              },
+              {
+                "entity_id": "heavy_tool_bag",
+                "min_travel_m": 5.0,
+                "min_net_displacement_m": 3.35
+              },
+              {
+                "entity_id": "tipping_receiving_cradle",
+                "min_travel_m": 0.06,
+                "min_net_displacement_m": 0.05
+              },
+              {
+                "entity_id": "cradle_stop_latch",
+                "min_travel_m": 0.045,
+                "min_net_displacement_m": 0.035
+              },
+              {
+                "entity_id": "p01_upper_receiver",
+                "min_travel_m": 0.55,
+                "min_net_displacement_m": 0.04
+              },
+              {
+                "entity_id": "p02_plank_carpenter",
+                "min_travel_m": 2.2,
+                "min_net_displacement_m": 0.15
+              },
+              {
+                "entity_id": "p03_deck_mate",
+                "min_travel_m": 2.2,
+                "min_net_displacement_m": 0.15
+              },
+              {
+                "entity_id": "timber_plank_obstacle",
+                "min_travel_m": 2.4,
+                "min_net_displacement_m": 0.15
+              },
+              {
+                "entity_id": "p04_barrow_pusher",
+                "min_travel_m": 3.9,
+                "min_net_displacement_m": 3.6
+              },
+              {
+                "entity_id": "mortar_wheelbarrow",
+                "min_travel_m": 3.95,
+                "min_net_displacement_m": 3.7
+              },
+              {
+                "entity_id": "p05_ladder_climber",
+                "min_travel_m": 2.25,
+                "min_net_displacement_m": 1.95
+              }
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.55,
+            "tau_ceil": 0.95
+          },
+          "max_points": 4.8
+        },
+        {
+          "id": "CP_D4_plank_retrieval_to_lumber_rack_displacement_code",
+          "title": "One-way Phases 2-4 plank retrieval & lumber-rack transfer across Frames 120-480: P02, P03, and timber_plank_obstacle translate from lower_scaffold_deck to Bay-South-West lumber_storage_rack",
+          "source": "code_blender",
+          "probe_type": "entity_displacement_range",
+          "critical": false,
+          "params": {
+            "frame_range": [
+              120,
+              480
+            ],
+            "stride": 3,
+            "targets": [
+              {
+                "entity_id": "timber_plank_obstacle",
+                "min_travel_m": 1.25,
+                "min_net_displacement_m": 1.05
+              },
+              {
+                "entity_id": "p02_plank_carpenter",
+                "min_travel_m": 1.2,
+                "min_net_displacement_m": 0.8
+              },
+              {
+                "entity_id": "p03_deck_mate",
+                "min_travel_m": 1.2,
+                "min_net_displacement_m": 0.8
+              }
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.95
+          },
+          "max_points": 4.8
+        },
+        {
+          "id": "CP_D4_parabolic_bag_heave_passive_cradle_tip_and_latch_lock_vlm",
+          "title": "Four-phase core relay & mechanical causality: R01 high-knee step-over across timber_plank_obstacle -> planted coiled two-hand heave & true 9.81 m/s^2 parabolic bag flight (~0.85-1.05 s flight) -> impact-triggered ~35-45 deg inward cradle tip onto bolster hard stop without bounce-out -> P01 stop-latch lock & guardrail-braced inspection (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Evaluate on 0-4 ONLY the core four-phase material relay and passive tipping-cradle physical causality across Frames 1-480: (1) Phase 1 (0.0-5.0 s): does R01_atlas_carrier walk eastward along lower_scaffold_deck carrying heavy_tool_bag in both hands and step cleanly over timber_plank_obstacle with high knee/foot lift and zero clipping; (2) Phase 2 (5.0-10.5 s): does R01 plant both feet beside (not under) the Bay-East upper receiving edge, coil downward, and heave heavy_tool_bag upward (~6.6-7.0 s release) onto a gravity-consistent 9.81 m/s^2 parabolic arc (~0.85-1.05 s free flight) that clears the entry lip and lands directly inside the hollow open trough of tipping_receiving_cradle (~7.5-8.0 s impact); (3) upon bag impact (with ZERO premature anticipation before impact and zero P01 hand intervention), does the bag's momentum and weight drive tipping_receiving_cradle inward ~35-45 degrees onto its fixed upper-deck bolster hard stop (~8.4-9.2 s) while retaining heavy_tool_bag inside without bouncing out; and (4) Phases 3-4 (10.5-20.0 s): after the cradle settles, does P01_upper_receiver step forward to slide/engage cradle_stop_latch locking the cradle, and brace one hand on the upper guardrail while leaning in to inspect the captured bag?",
+            "pass_criteria": "All 4 causal beats execute cleanly in order: high-knee step-over clearing timber_plank_obstacle -> planted coiled two-hand heave releasing heavy_tool_bag onto an unguided 9.81 m/s^2 parabolic flight arc clear of scaffold tubes/lips -> first load-bearing contact inside hollow tipping_receiving_cradle driving a ~35-45 deg inward tip onto the fixed bolster stop (no pre-tipping, no P01 hand catching, no bag bounce-out) -> P01 sliding/locking cradle_stop_latch and bracing one hand on the upper guardrail to inspect the retained bag through Frame 480.",
+            "deduction_focus": "Audit D4 event ordering and Newtonian/mechanical causality ONLY: deduct strictly if R01 clips feet through timber_plank_obstacle instead of stepping over it; if heavy_tool_bag follows a non-parabolic floaty/zig-zag path or clips scaffold rails/deck lips; if tipping_receiving_cradle starts rotating BEFORE heavy_tool_bag impacts it, snaps instantaneously, or fails to tip ~35-45 deg inward; if P01 catches or steadies the moving bag/cradle by hand; or if P01 omits engaging cradle_stop_latch before the final inspection.",
+            "anchors": {
+              "4": "Flawless Newtonian projectile & passive tipping-cradle causality (1.00): Clean high-knee plank step-over, planted coiled heave into an authentic 9.81 m/s^2 parabolic arc, impact-triggered ~35-45 deg inward hopper tip onto the bolster hard stop retaining the bag cleanly, and crisp hands-on cradle_stop_latch engagement + guardrail-braced inspection by P01.",
+              "3": "Complete 4-phase causal chain with 1 minor local softness (0.75): Plank step-over, parabolic heave, impact-driven cradle tip-in, latch lock, and guardrail inspection all occur in exact causal order, with minor settle damping or follow-through softness.",
+              "2": "Partial mechanical causality (0.50): Bag reaches the upper cradle and tips it, but exhibits slightly floaty non-parabolic flight, minor pre-contact cradle motion, or abbreviated latch engagement.",
+              "1": "Broken physical causality (0.25): Bag clips through deck/rails, teleports or snaps into the cradle, cradle tips without causal impact, or plank step-over is skipped.",
+              "0": "Unedited or failed relay (0.00): R01 never tosses heavy_tool_bag into a tipping upper-deck cradle."
+            }
+          },
+          "max_points": 4.8
+        },
+        {
+          "id": "CP_D4_multi_worker_plank_wheelbarrow_and_ladder_coupling_vlm",
+          "title": "Living 4-worker site workflow coupling across Phases 1-4: P02/P03 early plank laydown & Phase 3-4 retrieval onto lumber_storage_rack, P04 >=4.0 m wheelbarrow push with spinning wheel & leg park, and P05 rung-by-rung west ladder climb & upper platform top-out (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 10,
+            "question": "Evaluate on 0-4 ONLY the active causal coordination and living-world workflow of the 4 surrounding construction workers (P02, P03, P04, P05) across Frames 1-480: (1) do P02_plank_carpenter and P03_deck_mate carry timber_plank_obstacle onto lower_scaffold_deck early in Phase 1 before R01 reaches it, step safely clear while R01 steps over it and throws the bag, and then retrieve timber_plank_obstacle in Phases 3-4 to stack it neatly onto lumber_storage_rack; (2) does P04_barrow_pusher push single-wheel mortar_wheelbarrow >=4.0 m eastward across the foreground workshop_floor_slab aisle with a visibly rotating front wheel across Phases 1-3 and lower its rear support legs to park cleanly in Phase 4; and (3) does P05_ladder_climber climb upward rung-by-rung (hand-over-hand and foot-on-rung) up the west scaffold_access_ladder across Phases 1-3 and step cleanly through the west gate onto the Z=2.65 m Bay-West upper platform?",
+            "pass_criteria": "P02 and P03 lay timber_plank_obstacle ahead of R01 in Phase 1, step clear, and retrieve/stack it onto lumber_storage_rack in Phases 3-4; P04 pushes mortar_wheelbarrow >=4.0 m eastward along the foreground aisle with continuous front-wheel rotation and lowers its rear legs to park in Phase 4; P05 climbs scaffold_access_ladder rung-by-rung from ground level onto the Bay-West upper platform.",
+            "deduction_focus": "Audit D4 surrounding crew workflow causality ONLY: deduct if timber_plank_obstacle appears/moves by itself without P02/P03 carrying it or is never retrieved to lumber_storage_rack; if mortar_wheelbarrow slides with a frozen non-rotating wheel or without P04 gripping its handles; if P05 floats upward like an elevator without rung-by-rung hand/foot climbing or fails to top out onto the west upper platform; or if crew members freeze motionless after Phase 1.",
+            "anchors": {
+              "4": "Richly coordinated 6-actor living construction site (1.00): Synchronized P02/P03 plank laydown, clearance, and lumber-rack stacking, smooth >=4.0 m P04 wheelbarrow transit with spinning wheel and leg-down park, and authentic rung-by-rung P05 west ladder climb and upper-deck top-out.",
+              "3": "Active living site crew with 1 minor detail looseness (0.75): All 4 workers (P02-P05) execute their complete multi-phase workflows coherently, with minor looseness on wheel spin speed or final plank alignment on the rack.",
+              "2": "Partially active or loosely coupled crew (0.50): Workers move initially, but 1-2 secondary tasks (such as Phase 3-4 plank retrieval to the rack or wheelbarrow leg-down parking) are omitted or detached.",
+              "1": "Mostly static or broken background crew (0.25): Props move without hands-on worker drive, P05 glides vertically without climbing rungs, or most workers stand frozen.",
+              "0": "Absent site crew (0.00): P02-P05 and their construction tasks are missing."
+            }
+          },
+          "max_points": 4.8
+        }
+      ]
+    },
+    {
+      "id": "R5_four_shot_multi_scale_cinematography_and_bay_south_hemisphere",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_shot1_low_plank_stepover_dolly_code",
+          "title": "Shot 1 active camera and framing of r01_atlas_carrier, heavy_tool_bag, timber_plank_obstacle with 2.2 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_1_low_plank_stepover_dolly",
+            "must_frame_entities": [
+              "r01_atlas_carrier",
+              "heavy_tool_bag",
+              "timber_plank_obstacle"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 2.2,
+            "stride": 4,
+            "expected_frames": [
+              1,
+              120
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.8
+        },
+        {
+          "id": "CP_D5_shot2_rising_parabolic_toss_crane_code",
+          "title": "Shot 2 active camera and framing of heavy_tool_bag with 2.4 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_2_rising_parabolic_toss_crane",
+            "must_frame_entities": [
+              "heavy_tool_bag"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 2.4,
+            "stride": 3,
+            "expected_frames": [
+              121,
+              252
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.8
+        },
+        {
+          "id": "CP_D5_shot3_upper_latch_lock_dolly_code",
+          "title": "Shot 3 active camera and framing of p01_upper_receiver, tipping_receiving_cradle, cradle_stop_latch, heavy_tool_bag with 1.4 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_3_upper_latch_lock_dolly",
+            "must_frame_entities": [
+              "p01_upper_receiver",
+              "tipping_receiving_cradle",
+              "cradle_stop_latch",
+              "heavy_tool_bag"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 1.4,
+            "stride": 3,
+            "expected_frames": [
+              253,
+              360
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.8
+        },
+        {
+          "id": "CP_D5_shot4_wide_two_tier_pullback_crane_code",
+          "title": "Shot 4 active camera and framing of r01_atlas_carrier, p01_upper_receiver, p02_plank_carpenter, p03_deck_mate, p04_barrow_pusher, p05_ladder_climber with 2.5 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_4_wide_two_tier_pullback_crane",
+            "must_frame_entities": [
+              "r01_atlas_carrier",
+              "p01_upper_receiver",
+              "p02_plank_carpenter",
+              "p03_deck_mate",
+              "p04_barrow_pusher",
+              "p05_ladder_climber"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 2.5,
+            "stride": 4,
+            "expected_frames": [
+              361,
+              480
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.8
+        },
+        {
+          "id": "CP_D5_four_shot_cinematography_sightlines_and_south_hemisphere_vlm",
+          "title": "Four-shot camera grammar (Shot 1 low tracking dolly -> @121 rising >=1.6m vertical-diagonal crane following parabolic arc -> @253 upper-deck oblique medium dolly with P05 west top-out in depth -> @361 wide 6-actor two-tier crane pullback) maintains unobstructed sightlines and Bay-South 180-deg hemisphere continuity (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Evaluate on 0-4 ONLY multi-scale camera cinematography, cut timing (@121, @253, @361), unobstructed scaffold sightlines, and Bay-South 180-degree hemisphere continuity across Frames 1-480: (1) Shot 1 (Frames 1-120): low lateral tracking dolly following R01 stepping over timber_plank_obstacle while framing P04's foreground mortar_wheelbarrow parallax and P05 starting up the west ladder; (2) Shot 2 (Frames 121-252): rising vertical-diagonal crane climbing >=1.6 m vertically from R01's coiled heave on the lower deck up with heavy_tool_bag's parabolic arc into tipping_receiving_cradle as it tips inward onto the upper bolster (with zero foreground scaffold post masking release, lip clearance, or impact); (3) Shot 3 (Frames 253-360): upper-deck Bay-South-East oblique medium dolly clearly framing P01 engaging cradle_stop_latch and inspecting heavy_tool_bag on screen-right while revealing P05_ladder_climber topping out onto the Bay-West upper platform in background depth on screen-left; and (4) Shot 4 (Frames 361-480): wide receding two-tier crane pullback framing all 6 actors across floor, lower deck, west upper platform, and east upper deck while keeping Bay-West on screen-left and Bay-East on screen-right across all 4 shots.",
+            "pass_criteria": "Four distinct moving camera shots cutting cleanly near Frames 121, 253, and 361; Shot 1 tracks low laterally showing plank step-over and foreground wheelbarrow parallax; Shot 2 cranes markedly upward (>=1.6 m vertical rise) tracking the full parabolic throw and cradle tip-in without post occlusion; Shot 3 frames P01's latch lock and inspection in medium view with P05 topping out onto the west upper deck in background depth; Shot 4 pulls back wide to frame all 6 actors across both tiers and floor; all 4 shots strictly preserve the Bay-South 180-deg hemisphere (Bay-West left, Bay-East right).",
+            "deduction_focus": "Audit D5 camera choreography, vertical crane rise, sightlines, and 180-deg hemisphere ONLY (do NOT deduct for limb articulation stiffness): deduct strictly if any shot is a static locked camera; if Shot 2 fails to climb vertically with the airborne bag or crops the bag's apex/release; if Shot 3 omits P05 topping out in background depth or hides cradle_stop_latch behind the cradle wall/worker; if any shot crosses to Bay-North flipping left/right geography; or if Shot 4 crops peripheral workers so fewer than 6 actors are visible.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "frames": [
+              1,
+              120,
+              121,
+              252,
+              253,
+              360,
+              361,
+              480
+            ]
+          },
+          "max_points": 1.4
+        },
+        {
+          "id": "CP_D5_shot_1_low_plank_stepover_dolly_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              120
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Track smoothly eastward (>= 2.2 m 3D camera travel) at low deck/aisle height (~0.85–1.35 m) in the Bay-South-West to Bay-South corridor looking north-northeast, clearly framing P02/P03 laying down timber_plank_obstacle, R01_atlas_carrier's high-knee step-over across timber_plank_obstacle with heavy_tool_bag, P04_barrow_pusher wheeling mortar_wheelbarrow in foreground parallax, and P05_ladder_climber starting up scaffold_access_ladder on screen-left.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_1_low_plank_stepover_dolly"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_2_rising_parabolic_toss_crane_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              121,
+              252
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 121 to a rising vertical-diagonal crane (>= 2.4 m total 3D camera travel including >= 1.6 m upward +Z elevation gain) in the Bay-South corridor: start low enough to frame R01_atlas_carrier's planted stance, coiled underhand preload, and explosive two-hand release on lower_scaffold_deck, then crane smoothly upward and eastward in sync with heavy_tool_bag's g = 9.81 m/s² parabolic flight to reveal clean lip clearance, first impact inside tipping_receiving_cradle, and the full ~35°–45° inward tip onto the upper bolster stop with P01_upper_receiver standing safely clear (zero foreground scaffold post hiding release, impact, or stop seating).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_2_rising_parabolic_toss_crane"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_3_upper_latch_lock_dolly_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              253,
+              360
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 253 to an elevated Bay-South-East oblique medium dolly (>= 1.4 m 3D camera travel at ~3.0–3.6 m elevation) looking north-northwest across upper_receiving_deck, clearly framing P01_upper_receiver stepping forward to slide/engage cradle_stop_latch (p01_hands <-> cradle_stop_latch) and bracing one hand on the upper guardrail to inspect heavy_tool_bag inside the locked red cradle on screen-right, while revealing P05_ladder_climber topping out from scaffold_access_ladder onto the Bay-West upper platform in background depth on screen-left.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_3_upper_latch_lock_dolly"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_4_wide_two_tier_pullback_crane_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              361,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Cut at Frame 361 to a wide centered Bay-South architectural crane pullback (>= 2.5 m 3D camera travel receding southward/upward), framing all 6 actors (R01_atlas_carrier on lower_scaffold_deck, P01_upper_receiver + locked tipping_receiving_cradle + heavy_tool_bag on upper_receiving_deck, P02_plank_carpenter & P03_deck_mate stacking timber_plank_obstacle onto lumber_storage_rack, P04_barrow_pusher parking mortar_wheelbarrow in the foreground aisle, and P05_ladder_climber atop the Bay-West upper platform) across all three vertical elevations through Frame 480.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot two-tier industrial cinematography (1.00): Crisp low parallax dolly in Shot 1, sweeping >=1.6 m rising vertical-diagonal crane tracking the full parabolic arc & cradle tip in Shot 2, layered oblique upper-deck medium dolly uniting P01 latch lock with P05 background top-out in Shot 3, full 6-actor two-tier pullback in Shot 4, and strict Bay-South 180-deg axis continuity.",
+              "3": "Strong 4-shot camera work with 1 minor framing tightness (0.75): All 4 moving shots, @121/@253/@361 cuts, Shot 2 vertical climb, Shot 3 depth staging, and 180-deg hemisphere hold cleanly, with brief edge tightness on 1 peripheral worker.",
+              "2": "Partial camera grammar (0.50): Four shots exist, but Shot 2's vertical crane climb is shallow, Shot 3 misses P05 in background depth, or minor scaffold-tube occlusion crosses an action beat.",
+              "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
+              "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_4_wide_two_tier_pullback_crane"
+          },
+          "max_points": 0.35
+        }
+      ]
+    },
+    {
+      "id": "R6_grounded_footwork_anti_skating_and_six_actor_biomechanics",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_p04_wheelbarrow_active_walk_foot_skating_code",
+          "title": "High-duty-cycle wheelbarrow push anti-skating probe: P04_barrow_pusher over active push stride Frames 12-250 on flat Z=0 workshop_floor_slab (stride=1, p75 planted-foot horizontal slip <= 0.075 m/s without stationary-hold dilution)",
+          "source": "code_blender",
+          "probe_type": "foot_skating_speed",
+          "critical": false,
+          "params": {
+            "actor_ids": [
+              "p04_barrow_pusher"
+            ],
+            "floor_entity": "workshop_floor_slab",
+            "stance_margin_m": 0.028,
+            "frame_range": [
+              12,
+              250
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.075,
+            "eps_max": 0.35
+          },
+          "max_points": 1.0
+        },
+        {
+          "id": "CP_D6_carpenters_laydown_active_walk_foot_skating_code",
+          "title": "High-duty-cycle plank-laydown carry anti-skating probe: P02_plank_carpenter and P03_deck_mate over active carry Frames 4-56 on flat Z=0 workshop_floor_slab (stride=1, p75 planted-foot horizontal slip <= 0.085 m/s without idle-wait dilution)",
+          "source": "code_blender",
+          "probe_type": "foot_skating_speed",
+          "critical": false,
+          "params": {
+            "actor_ids": [
+              "p02_plank_carpenter",
+              "p03_deck_mate"
+            ],
+            "floor_entity": "workshop_floor_slab",
+            "stance_margin_m": 0.028,
+            "frame_range": [
+              4,
+              56
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.085,
+            "eps_max": 0.35
+          },
+          "max_points": 1.0
+        },
+        {
+          "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part1",
+          "title": "Robot plank step-over and single-foot balance",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              120
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Using the supplied evidence, assess Robot plank step-over and single-foot balance. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The robot shifts weight onto one planted foot and flexes the opposite knee to clear the plank.",
+            "deduction_focus": "Score only Robot plank step-over and single-foot balance. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "The robot shifts weight onto one planted foot and flexes the opposite knee to clear the plank.",
+              "3": "The required Robot plank step-over and single-foot balance is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120
+            ]
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part2",
+          "title": "Overhead heave and extension",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              121,
+              252
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Using the supplied evidence, assess Overhead heave and extension. Cite the relevant camera view or frame range.",
+            "pass_criteria": "A visible coil precedes the overhead heave and extension continues through release.",
+            "deduction_focus": "Score only Overhead heave and extension. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "A visible coil precedes the overhead heave and extension continues through release.",
+              "3": "The required Overhead heave and extension is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "frames": [
+              121,
+              143,
+              165,
+              186,
+              208,
+              230,
+              252
+            ]
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm_part3",
+          "title": "Crew lifting, wheelbarrow and ladder coordination",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Using the supplied evidence, assess Crew lifting, wheelbarrow and ladder coordination. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Crew members transfer weight during lifting, wheelbarrow pushing and rung-by-rung climbing.",
+            "deduction_focus": "Score only Crew lifting, wheelbarrow and ladder coordination. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Crew members transfer weight during lifting, wheelbarrow pushing and rung-by-rung climbing.",
+              "3": "The required Crew lifting, wheelbarrow and ladder coordination is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "frames": [
+              1,
+              21,
+              41,
+              60,
+              80,
+              100,
+              120,
+              253,
+              271,
+              289,
+              306,
+              324,
+              342,
+              360,
+              361,
+              381,
+              401,
+              420,
+              440,
+              460,
+              480
+            ]
+          },
+          "max_points": 2.0
+        }
+      ]
+    }
+  ],
+  "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Preserve baseline scaffold and worker hierarchy, separate joints and flat part colors.",
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1"
+}

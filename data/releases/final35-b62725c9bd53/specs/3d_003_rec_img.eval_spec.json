@@ -1,0 +1,1201 @@
+{
+  "task_id": "3d_003_rec_img",
+  "track": "3D_Track",
+  "category": "reconstruction",
+  "require_video": false,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "mujoco_assemblies"
+  ],
+  "dimension_weights": {
+    "D1": 20.0,
+    "D2": 16.0,
+    "D3": 42.0,
+    "D4": 12.0,
+    "D5": 10.0,
+    "D6": 0
+  },
+  "rubrics": [
+    {
+      "id": "R1_courtyard_multizone_topology_and_hollow_clearances",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_24_courtyard_entities_present_and_decoupled",
+          "title": "All 24 brick-walled garden courtyard entities (subdivided paver-and-lawn terrain, radial-slatted table, inset slate turntable disc, hollow cutout vase, dried palm bouquet, under-table soccer ball, brick house facade, left/right French doors, ivy brick shed & fence perimeter, shed black door, timber side gate, tree trunk, galvanized watering can, kids slide, folded umbrella, folded wooden chairs, storage chest base & hinged lid, wooden hutch, upper terrace bench, dark glazed pot, twin step terracotta planters, and pond spheres/blue pots) present as distinct non-merged meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "hexagonal_paver_patio_and_lawn_terrain",
+              "radial_slatted_garden_table",
+              "inset_slate_turntable_disc",
+              "hollow_cutout_wooden_vase",
+              "dried_palm_and_sphere_bouquet",
+              "under_table_soccer_ball",
+              "brick_house_facade_and_windows",
+              "house_french_door_left",
+              "house_french_door_right",
+              "ivy_brick_shed_and_fence_perimeter",
+              "garden_shed_black_door",
+              "timber_side_garden_gate",
+              "garden_tree_trunk",
+              "galvanized_watering_can",
+              "kids_plastic_garden_slide",
+              "folded_patio_umbrella",
+              "folded_wooden_garden_chairs",
+              "courtyard_storage_chest_base",
+              "courtyard_storage_chest_lid",
+              "wooden_garden_hutch",
+              "upper_terrace_wooden_bench",
+              "dark_glazed_planter_pot",
+              "twin_step_terracotta_planters",
+              "pond_border_spheres_and_glazed_pots"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.7,
+            "tau_ceil": 1.0
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D1_turntable_disc_elevated_above_patio_clearance",
+          "title": "Open under-table negative-space headroom: flush tabletop inset_slate_turntable_disc sits >=0.68m clear above hexagonal_paver_patio_and_lawn_terrain (never collapsed or fused into a floor pedestal)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "inset_slate_turntable_disc",
+            "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.45,
+            "tau_ceil": 0.68
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D1_tabletop_turntable_clear_of_under_table_ball",
+          "title": "Open vertical cavity between tabletop centerpiece and under-table ball: inset_slate_turntable_disc maintains >=0.45m open vertical separation above under_table_soccer_ball",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "inset_slate_turntable_disc",
+            "entity_b": "under_table_soccer_ball",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.25,
+            "tau_ceil": 0.45
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D1_storage_chest_lid_elevated_above_ground_clearance",
+          "title": "Decoupled upper lid elevation: courtyard_storage_chest_lid maintains >=0.65m vertical clearance above hexagonal_paver_patio_and_lawn_terrain atop courtyard_storage_chest_base",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "courtyard_storage_chest_lid",
+            "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.35,
+            "tau_ceil": 0.65
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm_part1",
+          "title": "courtyard perimeter and buildings",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_0001.jpg",
+              "images/0003_view_0003.jpg",
+              "images/0006_view_0006.jpg",
+              "images/0008_view_0008.jpg",
+              "images/0011_view_0011.jpg",
+              "images/0016_view_0016.jpg"
+            ],
+            "question": "Using the supplied evidence, assess courtyard perimeter and buildings. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Identify the enclosing courtyard structures and their spatial relationship around the center across the supplied views.",
+            "deduction_focus": "Score only courtyard perimeter and buildings. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Identify the enclosing courtyard structures and their spatial relationship around the center across the supplied views.",
+              "3": "The required courtyard perimeter and buildings is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "candidate_cameras": [
+              "0001_view_0001",
+              "0003_view_0003",
+              "0006_view_0006",
+              "0008_view_0008",
+              "0011_view_0011",
+              "0016_view_0016"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
+          },
+          "max_points": 2.0
+        },
+        {
+          "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm_part2",
+          "title": "table, vase and furniture cavities",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_0001.jpg",
+              "images/0003_view_0003.jpg",
+              "images/0006_view_0006.jpg",
+              "images/0008_view_0008.jpg",
+              "images/0011_view_0011.jpg",
+              "images/0016_view_0016.jpg"
+            ],
+            "question": "Using the supplied evidence, assess table, vase and furniture cavities. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Inspect open space between the table legs and X stretcher, inset turntable and open vase mouth across views.",
+            "deduction_focus": "Score only table, vase and furniture cavities. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Inspect open space between the table legs and X stretcher, inset turntable and open vase mouth across views.",
+              "3": "The required table, vase and furniture cavities is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "candidate_cameras": [
+              "0001_view_0001",
+              "0003_view_0003",
+              "0006_view_0006",
+              "0008_view_0008",
+              "0011_view_0011",
+              "0016_view_0016"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
+          },
+          "max_points": 2.0
+        }
+      ]
+    },
+    {
+      "id": "R2_calibrated_reference_and_pbr_daylight_alignment",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_view0001_north_table_and_shed_edge_ssim",
+          "title": "Calibrated View 0001 Courtyard-North radial table, hollow vase, X-base & brick shed structural boundary alignment against images/0001_view_0001.jpg (Edge-SSIM)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "edge_ssim",
+            "ref_image": "images/0001_view_0001.jpg",
+            "cand_render_substr": "0001_view_0001",
+            "roi_xywh_norm": [
+              0.16,
+              0.24,
+              0.68,
+              0.52
+            ],
+            "candidate_camera": "0001_view_0001",
+            "calibration_file": "cameras/0001_view_0001.json"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.16,
+            "tau_ceil": 0.4
+          },
+          "max_points": 5.333333333333333
+        },
+        {
+          "id": "CP_D2_view0006_south_house_and_centerpiece_edge_ssim",
+          "title": "Calibrated View 0006 Courtyard-South brick house facade, outward-open French doors, slide & centerpiece structural boundary alignment against images/0006_view_0006.jpg (Edge-SSIM)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "edge_ssim",
+            "ref_image": "images/0006_view_0006.jpg",
+            "cand_render_substr": "0006_view_0006",
+            "roi_xywh_norm": [
+              0.12,
+              0.24,
+              0.76,
+              0.54
+            ],
+            "candidate_camera": "0006_view_0006",
+            "calibration_file": "cameras/0006_view_0006.json"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.16,
+            "tau_ceil": 0.4
+          },
+          "max_points": 5.333333333333333
+        },
+        {
+          "id": "CP_D2_multiview_identity_pbr_and_daylight_vlm",
+          "title": "Cross-view prop identity, PBR material differentiation (weathered radial wood, dark slate disc, carved wood vase, dried palm/spheres, teal-black ball, hexagonal pavers, stock brick, transmissive French-door glass, galvanized metal, glazed/terracotta ceramics), and natural 3D daylight alignment against Views 0001, 0003, 0005, 0006, 0008, and 0016 (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_0001.jpg",
+              "images/0003_view_0003.jpg",
+              "images/0005_view_0005.jpg",
+              "images/0006_view_0006.jpg",
+              "images/0008_view_0008.jpg",
+              "images/0016_view_0016.jpg"
+            ],
+            "question": "Compare the candidate 3D renders against the 6 calibrated reference photographs (Views 0001, 0003, 0005, 0006, 0008, 0016) on 0-4 strictly for reference fidelity, object identity, PBR material response, glazing transparency, and outdoor 3D lighting: do the reconstructed surfaces faithfully reproduce the weathered brown-gray radial wooden tabletop planks, matte dark-gray circular slate turntable disc, rough carved wood hollow vase, tan fan-palm leaf and decorative dried spheres, teal-green soccer ball with black pentagons, interlocking hexagonal concrete pavers transitioning into green grass lawn, yellow-and-red London stock brick house wall with red lintels and white multi-pane windows, outward-open white glazed French doors with transmissive glass panes, black timber shed door, orange-and-green kids slide with draped grey top mat, slate-green folded umbrella, folded wooden chairs, black storage chest, brown wooden hutch, silver galvanized watering can, glossy metallic pond spheres, glazed/terracotta planters, and natural overcast-bright outdoor illumination?",
+            "pass_criteria": "Faithful cross-view identities, door open/closed states, differentiated PBR materials across wood, slate, masonry, concrete pavers, foliage, transmissive glass, galvanized metal, reflective spheres, and ceramics, plus coherent 3D outdoor daylight.",
+            "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for backface-culled outer perimeter walls in external quad_* diagnostic tiles. Audit ONLY alignment of object identities, door states, PBR material differentiation, glass transparency, and 3D daylight against the reference photographs. Deduct for untextured monochrome clay appearance, missing radial plank seams or soccer-ball pentagons, opaque solid slabs replacing French-door glass, wrong colors/identities on the slide/umbrella/shed door/watering can/spheres, unlit flat Emission shading, 2D projected photo billboards, or hallucinated dining chairs.",
+            "anchors": {
+              "4": "High-fidelity reference, PBR material & daylight alignment (1.00): All foreground and perimeter objects match photographed colors, textures, door states, transmissive French-door glass, radial plank grain, slate disc sheen, teal-black ball markings, hexagonal pavers, metallic spheres/watering can, and natural 3D outdoor lighting.",
+              "3": "Good reference & PBR alignment with minor texture simplifications (0.75): All major material contrasts, object colors, door angles, radial table planks, slate turntable, teal-black ball, hexagonal pavers, brickwork, and outdoor lighting match well, with only minor simplification of fine foliage/brick micro-grain.",
+              "2": "Simplified flat shading or partial reference mismatches (0.50): Basic color blocks match the table, lawn, brick house, and props, but surfaces look overly uniform/plastic, hexagonal paver pattern or radial plank seams are weak, French-door glass is opaque, or 1-2 secondary prop appearances mismatch.",
+              "1": "Major reference or material breakdown (0.25): Untextured clay geometry, severe baked-projection smearing, contradicted door/prop identities, or hallucinated furniture.",
+              "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed garden courtyard."
+            },
+            "candidate_cameras": [
+              "0001_view_0001",
+              "0003_view_0003",
+              "0005_view_0005",
+              "0006_view_0006",
+              "0008_view_0008",
+              "0016_view_0016"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
+          },
+          "max_points": 5.333333333333333
+        }
+      ]
+    },
+    {
+      "id": "R3_grounded_support_contacts_and_split_bvh_clearances",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_table_ball_can_and_furnishings_ground_contact",
+          "title": "Grounded terrain-bearing closure: radial_slatted_garden_table, under_table_soccer_ball, garden_tree_trunk, galvanized_watering_can, kids_plastic_garden_slide, folded_wooden_garden_chairs, courtyard_storage_chest_base, wooden_garden_hutch, upper_terrace_wooden_bench, dark_glazed_planter_pot, twin_step_terracotta_planters, and pond_border_spheres_and_glazed_pots contact hexagonal_paver_patio_and_lawn_terrain within <=25mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "radial_slatted_garden_table",
+              "under_table_soccer_ball",
+              "garden_tree_trunk",
+              "galvanized_watering_can",
+              "kids_plastic_garden_slide",
+              "folded_wooden_garden_chairs",
+              "courtyard_storage_chest_base",
+              "wooden_garden_hutch",
+              "upper_terrace_wooden_bench",
+              "dark_glazed_planter_pot",
+              "twin_step_terracotta_planters",
+              "pond_border_spheres_and_glazed_pots"
+            ],
+            "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.14
+          },
+          "max_points": 4.4
+        },
+        {
+          "id": "CP_D3_house_french_doors_frame_attachment_contact",
+          "title": "Outward-open French casement jamb attachment: house_french_door_left and house_french_door_right attach cleanly to brick_house_facade_and_windows within <=35mm without mid-air detachment",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "house_french_door_left",
+              "house_french_door_right"
+            ],
+            "entity_b": "brick_house_facade_and_windows",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.035,
+            "eps_max": 0.15
+          },
+          "max_points": 4.4
+        },
+        {
+          "id": "CP_D3_strict_non_contact_clearance_bvh",
+          "title": "Zero volumetric mesh interpenetration across 10 strict non-contact clearance pairs (under_table_soccer_ball vs radial_slatted_garden_table X-base, paired open French doors, adjacent South lawn/apron furnishings, tree trunk, watering can & pond spheres/pots vs table, and shed door vs side gate; 2.5mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "pairs": [
+              [
+                "under_table_soccer_ball",
+                "radial_slatted_garden_table"
+              ],
+              [
+                "house_french_door_left",
+                "house_french_door_right"
+              ],
+              [
+                "kids_plastic_garden_slide",
+                "folded_patio_umbrella"
+              ],
+              [
+                "folded_patio_umbrella",
+                "folded_wooden_garden_chairs"
+              ],
+              [
+                "folded_wooden_garden_chairs",
+                "courtyard_storage_chest_lid"
+              ],
+              [
+                "courtyard_storage_chest_base",
+                "wooden_garden_hutch"
+              ],
+              [
+                "galvanized_watering_can",
+                "radial_slatted_garden_table"
+              ],
+              [
+                "garden_tree_trunk",
+                "radial_slatted_garden_table"
+              ],
+              [
+                "pond_border_spheres_and_glazed_pots",
+                "radial_slatted_garden_table"
+              ],
+              [
+                "garden_shed_black_door",
+                "timber_side_garden_gate"
+              ]
+            ],
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.065
+          },
+          "max_points": 4.4
+        },
+        {
+          "id": "CP_D3_resting_support_anti_sinking_bvh",
+          "title": "Anti-sinking support interface check across 8 resting load-bearing pairs (table feet, soccer ball, watering can, slide, planters, and folded chairs on subdivided terrain slab, plus hollow vase on slate turntable disc; 6.0mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "pairs": [
+              [
+                "radial_slatted_garden_table",
+                "hexagonal_paver_patio_and_lawn_terrain"
+              ],
+              [
+                "under_table_soccer_ball",
+                "hexagonal_paver_patio_and_lawn_terrain"
+              ],
+              [
+                "hollow_cutout_wooden_vase",
+                "inset_slate_turntable_disc"
+              ],
+              [
+                "galvanized_watering_can",
+                "hexagonal_paver_patio_and_lawn_terrain"
+              ],
+              [
+                "kids_plastic_garden_slide",
+                "hexagonal_paver_patio_and_lawn_terrain"
+              ],
+              [
+                "dark_glazed_planter_pot",
+                "hexagonal_paver_patio_and_lawn_terrain"
+              ],
+              [
+                "twin_step_terracotta_planters",
+                "hexagonal_paver_patio_and_lawn_terrain"
+              ],
+              [
+                "folded_wooden_garden_chairs",
+                "hexagonal_paver_patio_and_lawn_terrain"
+              ]
+            ],
+            "contact_skin_m": 0.006,
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.2
+          },
+          "max_points": 4.4
+        },
+        {
+          "id": "CP_D3_grounded_paver_seating_and_xbase_ball_clearance_vlm",
+          "title": "Visual support & clearance equilibrium: flush 4-foot X-base seating on hexagonal pavers, flush slate turntable inset, clean vase-to-turntable seating, grounded soccer ball with clear non-clipping separation from X-stretcher rails, and grounded perimeter props (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_0001.jpg",
+              "images/0006_view_0006.jpg",
+              "images/0008_view_0008.jpg",
+              "images/0013_view_0013.jpg"
+            ],
+            "question": "Audit the candidate 3D renders on 0-4 strictly for physical support closure, flush inset seating, and absence of hovering or interpenetration: (1) do all four contoured foot ends of radial_slatted_garden_table's crossed X-stretcher sit flush on the level hexagonal pavers without hovering or plunging beneath the slab? (2) does inset_slate_turntable_disc sit flush inside the central circular tabletop recess, with hollow_cutout_wooden_vase resting cleanly atop the slate disc and dried_palm_and_sphere_bouquet seated inside the open vase mouth? (3) does under_table_soccer_ball rest directly on the hexagonal pavers inside the X-base quadrant without sinking into the stone or clipping into the timber X-rails, and do perimeter props (slide, planters, chairs, hutch, watering can) sit grounded on their respective terrain surfaces?",
+            "pass_criteria": "Flush four-foot table seating on level hexagonal pavers, flush slate turntable disc inset, grounded hollow vase and seated bouquet, non-sinking non-clipping under-table soccer ball, hinge-aligned outward-open French doors, and grounded perimeter garden props.",
+            "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for backface-culled outer perimeter walls in external quad_* diagnostic tiles. Audit ONLY physical contact closure, flush inset alignment, and absence of mid-air floating or mesh interpenetration. Deduct for table legs/X-base hovering above or buried inside the pavers, soccer ball clipping through the X-stretcher timber or sinking half-buried into the patio, floating vase or mid-air bouquet stems, detached doors, or hovering planters/slide/chairs.",
+            "anchors": {
+              "4": "Flawless physical grounding & clearance separation (1.00): Table X-base feet, soccer ball, planters, slide, chairs, hutch, and watering can sit flush on their terrain surfaces; slate disc sits flush in the tabletop; hollow vase and bouquet seat cleanly; zero clipping between the ball and X-stretcher rails.",
+              "3": "Clean physical grounding with minor local contact imperfections (0.75): Centerpiece stack, table feet, soccer ball, doors, and major garden props are properly grounded without interpenetration, with at most 1-2 minor contact-shadow or distant-prop seating imperfections.",
+              "2": "Noticeable floating or clipping defects (0.50): Visible air gaps beneath table feet, vase, ball, or multiple props, or noticeable clipping between the under-table ball and X-stretcher rail.",
+              "1": "Severe physical grounding failure (0.25): Multiple hovering props, table legs or soccer ball deeply buried in the ground slab, or detached mid-air doors/bouquet.",
+              "0": "Broken spatial grounding (0.00): Scene lacks coherent support and contact relationships."
+            },
+            "candidate_cameras": [
+              "0001_view_0001",
+              "0006_view_0006",
+              "0008_view_0008",
+              "0013_view_0013"
+            ],
+            "include_quadrants": true,
+            "calibrated_pairs": true
+          },
+          "max_points": 4.4
+        }
+      ]
+    },
+    {
+      "id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_turntable_disc_to_radial_table_seat_contact",
+          "title": "Centerpiece tier-1 load interface closure: inset_slate_turntable_disc seats directly in radial_slatted_garden_table central recess within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "inset_slate_turntable_disc",
+            "entity_b": "radial_slatted_garden_table",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.1
+          },
+          "max_points": 3.3333333333333335
+        },
+        {
+          "id": "CP_D3_hollow_vase_to_turntable_disc_load_contact",
+          "title": "Centerpiece tier-2 dry-friction load interface closure: hollow_cutout_wooden_vase rests directly atop inset_slate_turntable_disc within <=18mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "hollow_cutout_wooden_vase",
+            "entity_b": "inset_slate_turntable_disc",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.018,
+            "eps_max": 0.1
+          },
+          "max_points": 3.3333333333333335
+        },
+        {
+          "id": "CP_D3_dried_bouquet_to_hollow_vase_seating_contact",
+          "title": "Centerpiece tier-3 hollow-vessel load interface closure: dried_palm_and_sphere_bouquet seats directly inside hollow_cutout_wooden_vase within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "dried_palm_and_sphere_bouquet",
+            "entity_b": "hollow_cutout_wooden_vase",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.1
+          },
+          "max_points": 3.3333333333333335
+        },
+        {
+          "id": "CP_D3_storage_chest_lid_to_chest_base_seat_contact",
+          "title": "Hinged storage chest closure: courtyard_storage_chest_lid seats directly atop courtyard_storage_chest_base within <=25mm in the photographed closed state",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "courtyard_storage_chest_lid",
+            "entity_b": "courtyard_storage_chest_base",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.12
+          },
+          "max_points": 3.3333333333333335
+        },
+        {
+          "id": "CP_D3_shed_door_and_side_gate_frame_mount_contact",
+          "title": "North-West perimeter hinge-mount closure: garden_shed_black_door and timber_side_garden_gate attach cleanly to ivy_brick_shed_and_fence_perimeter frames within <=35mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "garden_shed_black_door",
+              "timber_side_garden_gate"
+            ],
+            "entity_b": "ivy_brick_shed_and_fence_perimeter",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.035,
+            "eps_max": 0.15
+          },
+          "max_points": 3.3333333333333335
+        },
+        {
+          "id": "CP_D3_mujoco_11body_passive_gravity_settling",
+          "title": "MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies (6 articulated turntable/door/gate/chest-lid hinges + >=5 freejoint hollow vase, seated bouquet, under-table soccer ball, galvanized watering can & planters) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_gravity_settling",
+          "critical": false,
+          "params": {
+            "min_movable_bodies": 11,
+            "settle_seconds": 3.0
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.05
+          },
+          "max_points": 3.3333333333333335
+        }
+      ]
+    },
+    {
+      "id": "R5_calibrated_18view_camera_projection_and_occlusion",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_view0001_north_shed_and_centerpiece_frustum_code",
+          "title": "Calibrated Courtyard-North camera 0001_view_0001 projects inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, and dark_glazed_planter_pot cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "view_0001_north_shed_and_centerpiece",
+            "must_frame_entities": [
+              "inset_slate_turntable_disc",
+              "hollow_cutout_wooden_vase",
+              "under_table_soccer_ball",
+              "dark_glazed_planter_pot"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "0001_view_0001",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.2619047619047619
+        },
+        {
+          "id": "CP_D5_view0004_east_steps_and_terrace_bench_frustum_code",
+          "title": "Calibrated Courtyard-East camera 0004_view_0004 projects inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, and upper_terrace_wooden_bench cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "view_0004_east_terrace_steps_and_bench",
+            "must_frame_entities": [
+              "inset_slate_turntable_disc",
+              "under_table_soccer_ball",
+              "twin_step_terracotta_planters",
+              "upper_terrace_wooden_bench"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "0004_view_0004",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.2619047619047619
+        },
+        {
+          "id": "CP_D5_view0006_south_french_doors_and_slide_frustum_code",
+          "title": "Calibrated Courtyard-South camera 0006_view_0006 projects house_french_door_left, house_french_door_right, kids_plastic_garden_slide, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "view_0006_south_house_french_doors_and_slide",
+            "must_frame_entities": [
+              "house_french_door_left",
+              "house_french_door_right",
+              "kids_plastic_garden_slide",
+              "hollow_cutout_wooden_vase"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "0006_view_0006",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.2619047619047619
+        },
+        {
+          "id": "CP_D5_view0008_southwest_chairs_chest_and_hutch_frustum_code",
+          "title": "Calibrated Courtyard-South-West camera 0008_view_0008 projects folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "view_0008_southwest_chairs_hutch_and_pond",
+            "must_frame_entities": [
+              "folded_wooden_garden_chairs",
+              "courtyard_storage_chest_lid",
+              "wooden_garden_hutch",
+              "hollow_cutout_wooden_vase"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "0008_view_0008",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.2619047619047619
+        },
+        {
+          "id": "CP_D5_view0010_northwest_gate_and_shed_door_frustum_code",
+          "title": "Calibrated Courtyard-North-West camera 0010_view_0010 projects timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "view_0010_northwest_gate_shed_and_pond",
+            "must_frame_entities": [
+              "timber_side_garden_gate",
+              "garden_shed_black_door",
+              "under_table_soccer_ball",
+              "hollow_cutout_wooden_vase"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "0010_view_0010",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.2619047619047619
+        },
+        {
+          "id": "CP_D5_view0018_elevated_turntable_and_watering_can_frustum_code",
+          "title": "Calibrated elevated Courtyard-East camera 0018_view_0018 projects radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, and galvanized_watering_can cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "view_0018_elevated_turntable_and_watering_can",
+            "must_frame_entities": [
+              "radial_slatted_garden_table",
+              "inset_slate_turntable_disc",
+              "hollow_cutout_wooden_vase",
+              "galvanized_watering_can"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1,
+            "required_camera": "0018_view_0018",
+            "required_frame": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.2619047619047619
+        },
+        {
+          "id": "CP_D5_calibrated_camera_inventory",
+          "source": "code_blender",
+          "probe_type": "named_camera_inventory",
+          "title": "18 calibrated cameras present and renderable",
+          "critical": false,
+          "params": {
+            "cameras": [
+              "0001_view_0001",
+              "0002_view_0002",
+              "0003_view_0003",
+              "0004_view_0004",
+              "0005_view_0005",
+              "0006_view_0006",
+              "0007_view_0007",
+              "0008_view_0008",
+              "0009_view_0009",
+              "0010_view_0010",
+              "0011_view_0011",
+              "0012_view_0012",
+              "0013_view_0013",
+              "0014_view_0014",
+              "0015_view_0015",
+              "0016_view_0016",
+              "0017_view_0017",
+              "0018_view_0018"
+            ]
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1
+        },
+        {
+          "id": "CP_D5_view_view_0001_north_shed_and_centerpiece",
+          "title": "Camera composition for 0001_view_0001",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0001_view_0001"
+            ],
+            "reference_images": [
+              "images/0001_view_0001.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, dark_glazed_planter_pot. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, dark_glazed_planter_pot. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0001_view_0001. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, dark_glazed_planter_pot. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0004_east_terrace_steps_and_bench",
+          "title": "Camera composition for 0004_view_0004",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0004_view_0004"
+            ],
+            "reference_images": [
+              "images/0004_view_0004.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, upper_terrace_wooden_bench. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, upper_terrace_wooden_bench. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0004_view_0004. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, upper_terrace_wooden_bench. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0006_south_house_french_doors_and_slide",
+          "title": "Camera composition for 0006_view_0006",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0006_view_0006"
+            ],
+            "reference_images": [
+              "images/0006_view_0006.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to house_french_door_left, house_french_door_right, kids_plastic_garden_slide, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to house_french_door_left, house_french_door_right, kids_plastic_garden_slide, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0006_view_0006. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to house_french_door_left, house_french_door_right, kids_plastic_garden_slide, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0008_southwest_chairs_hutch_and_pond",
+          "title": "Camera composition for 0008_view_0008",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0008_view_0008"
+            ],
+            "reference_images": [
+              "images/0008_view_0008.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0008_view_0008. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0010_northwest_gate_shed_and_pond",
+          "title": "Camera composition for 0010_view_0010",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0010_view_0010"
+            ],
+            "reference_images": [
+              "images/0010_view_0010.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0010_view_0010. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, hollow_cutout_wooden_vase. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        },
+        {
+          "id": "CP_D5_view_view_0018_elevated_turntable_and_watering_can",
+          "title": "Camera composition for 0018_view_0018",
+          "source": "vlm_api",
+          "critical": false,
+          "max_points": 0.2380952380952381,
+          "params": {
+            "candidate_cameras": [
+              "0018_view_0018"
+            ],
+            "reference_images": [
+              "images/0018_view_0018.jpg"
+            ],
+            "question": "Check perspective, projection, and clear sightlines to radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, galvanized_watering_can. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "pass_criteria": "Check perspective, projection, and clear sightlines to radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, galvanized_watering_can. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+            "deduction_focus": "Grade only Camera composition for 0018_view_0018. Cite the named view and the visible deviation.",
+            "scoring_mode": "anchored_0_4",
+            "anchors": {
+              "4": "Check perspective, projection, and clear sightlines to radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, galvanized_watering_can. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
+              "3": "Framing and depth order hold with a small local margin or alignment error.",
+              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
+              "1": "Only an isolated landmark establishes the intended direction.",
+              "0": "Missing view or incompatible viewpoint."
+            },
+            "calibrated_pairs": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics_to_D4",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_sweep_turntable_disc_hinge_motor",
+          "title": "turntable_disc_hinge_motor: reach required travel (1.1 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "turntable_disc_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 1.1,
+            "require_named_actuator": true,
+            "required_joint": "turntable_disc_hinge"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_french_door_left_hinge_motor",
+          "title": "french_door_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "french_door_left_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "french_door_left_hinge"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_french_door_right_hinge_motor",
+          "title": "french_door_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "french_door_right_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "french_door_right_hinge"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_shed_black_door_hinge_motor",
+          "title": "shed_black_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "shed_black_door_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "shed_black_door_hinge"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_side_garden_gate_hinge_motor",
+          "title": "side_garden_gate_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "side_garden_gate_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "side_garden_gate_hinge"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_sweep_storage_chest_lid_hinge_motor",
+          "title": "storage_chest_lid_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 1,
+            "actuator_names": [
+              "storage_chest_lid_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35,
+            "require_named_actuator": true,
+            "required_joint": "storage_chest_lid_hinge"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.8
+        },
+        {
+          "id": "CP_D4_articulated_joint_inventory",
+          "title": "At least 6 hinge or slide joints",
+          "critical": false,
+          "source": "code_mujoco",
+          "probe_type": "articulated_joint_inventory",
+          "params": {
+            "minimum": 6
+          },
+          "norm": {
+            "kind": "identity"
+          },
+          "max_points": 1.2000000000000002
+        }
+      ]
+    }
+  ],
+  "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect table slats and supports, brick walls, foliage and the calibrated courtyard layout.",
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1",
+  "inspection_frame": 1,
+  "inspection_cameras": [
+    "0001_view_0001",
+    "0004_view_0004",
+    "0006_view_0006",
+    "0008_view_0008",
+    "0010_view_0010",
+    "0018_view_0018",
+    "0003_view_0003",
+    "0011_view_0011",
+    "0016_view_0016",
+    "0005_view_0005",
+    "0013_view_0013"
+  ],
+  "static_evidence_revision": "static-evidence-v3"
+}

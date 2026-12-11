@@ -237,16 +237,23 @@
               "scoring_mode": "anchored_0_4",
               "frames": [
                 1,
+                2,
                 3,
-                5,
-                7,
-                8,
-                9
+                6,
+                9,
+                12
               ],
               "clip_pad_frames": 18,
               "ref_video": "inputs/opening.mp4",
               "question": "Compare Frames 1-9 of inputs/opening.mp4 against the opening seam of submission/output.mp4 on 0-4: does output Frame 1 match source Frame 9 1-to-1 in high-oblique tabletop perspective, 8-rod Blue/Red order (Blue goalie & 2-defenders at top, Red 3-forwards sliding westward, tilted Blue 5-midfielders, upright Red 5-midfielders, upright near Blue 3-forwards, near Red 2-defenders & goalie at bottom), left/right gripping hand placements, and o01_yellow_ball continuing its slow eastward roll (~0.20 m/s) just west of the center Red forward on rod_3_red_forwards before rod_3_red_forwards intercepts and redirects it southward across the pitch without prepending source frames or teleporting?",
-              "pass_criteria": "Exact 1-to-1 rod order, team colors, figure orientations, gripping hand positions, and smooth continuation of o01_yellow_ball's slow eastward roll (~0.20 m/s) intercepted southward by rod_3_red_forwards immediately after opening.mp4 Frame 9, with zero prepended frames, zero telekinetic rotation of ungripped o02_near_blue_forward_rod, and zero protruding exterior attachments inside Frame 1's crop."
+              "pass_criteria": "Exact 1-to-1 rod order, team colors, figure orientations, gripping hand positions, and smooth continuation of o01_yellow_ball's slow eastward roll (~0.20 m/s) intercepted southward by rod_3_red_forwards immediately after opening.mp4 Frame 9, with zero prepended frames, zero telekinetic rotation of ungripped o02_near_blue_forward_rod, and zero protruding exterior attachments inside Frame 1's crop.",
+              "ref_frames": [
+                1,
+                4,
+                7,
+                8,
+                9
+              ]
             },
             "max_points": 4.666666666666667
           }
@@ -940,9 +947,9 @@
         "checkpoints": [
           {
             "id": "CP_D5_shot1_seam_hold_and_oblique_track_code",
-            "title": "Shot 1 (Frames 1-108) seam-locked high-oblique tabletop camera executes smooth tracking pull-back (>=0.35m) while framing o01_yellow_ball and o02_near_blue_forward_rod",
+            "title": "Shot 1 active camera and framing of o01_yellow_ball, o02_near_blue_forward_rod with 0.35 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_1_seam_oblique_track",
@@ -952,7 +959,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 0.35,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                1,
+                108
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -963,9 +974,9 @@
           },
           {
             "id": "CP_D5_shot2_low_flank_goal_track_code",
-            "title": "Shot 2 (Frames 109-204) low-oblique table-flank arc tracking executes >=1.40m 3D travel while keeping ball, o02_near_blue_forward_rod, red_goal_pocket, P01, and P02 framed",
+            "title": "Shot 2 active camera and framing of o01_yellow_ball, o02_near_blue_forward_rod, red_goal_pocket, p01_blue_player, p02_red_player with 1.4 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_2_flank_goal_track",
@@ -978,7 +989,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.4,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                109,
+                204
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -989,9 +1004,9 @@
           },
           {
             "id": "CP_D5_shot3_apron_to_return_tray_dolly_code",
-            "title": "Shot 3 (Frames 205-300) diagonal apron-to-return-tray dolly executes >=1.20m 3D travel while framing ball, ball_return_tray, side_serve_cup, blue_score_bead, P02, and P03",
+            "title": "Shot 3 active camera and framing of o01_yellow_ball, ball_return_tray, side_serve_cup, blue_score_bead, p02_red_player, p03_scorekeeper with 1.2 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_3_return_and_score_dolly",
@@ -1005,7 +1020,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.2,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                205,
+                300
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1016,9 +1035,9 @@
           },
           {
             "id": "CP_D5_shot4_panoramic_game_room_crane_code",
-            "title": "Shot 4 (Frames 301-384) elevated panoramic game-room crane executes >=1.50m 3D travel while framing ball, rod_1_blue_goalie, all four actors (P01-P04), and drink_tumbler",
+            "title": "Shot 4 active camera and framing of o01_yellow_ball, rod_1_blue_goalie, p01_blue_player, p02_red_player, p03_scorekeeper, p04_lounge_bystander, drink_tumbler with 1.5 m camera travel",
             "source": "code_blender",
-            "probe_type": "camera_shot_and_frustum",
+            "probe_type": "storyboard_camera",
             "critical": false,
             "params": {
               "shot_id": "shot_4_panoramic_counter_crane",
@@ -1033,7 +1052,11 @@
               ],
               "ndc_margin": 0.02,
               "min_camera_travel_m": 1.5,
-              "stride": 3
+              "stride": 3,
+              "expected_frames": [
+                301,
+                384
+              ]
             },
             "norm": {
               "kind": "higher_better",
@@ -1050,15 +1073,101 @@
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
-                76,
-                380
+                1,
+                384
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-108, 109-204, 205-300, 301-384): (1) does Shot 1 hold steady at the opening seam before smoothly widening; (2) do all 4 shots stay strictly on the Table-South 180-degree hemisphere so Blue handles/P01/P03 remain screen-left and Red handles/P02/return-tray/serve-cup remain screen-right across every cut; (3) are the rail rebound, hollow goal-pocket drop, side tray emergence, score-bead slide, cup re-serve, and final Blue goalie pin clearly legible without unintended body/wall occlusion?",
-              "pass_criteria": "Exact cut timing at Frames 109, 205, and 301; unwavering screen-left Blue / screen-right Red spatial axis; smooth damped camera travel; and unobstructed sightlines onto every decisive contact site."
+              "pass_criteria": "Exact cut timing at Frames 109, 205, and 301; unwavering screen-left Blue / screen-right Red spatial axis; smooth damped camera travel; and unobstructed sightlines onto every decisive contact site.",
+              "frames": [
+                1,
+                108,
+                109,
+                204,
+                205,
+                300,
+                301,
+                384
+              ]
             },
-            "max_points": 2.4
+            "max_points": 1.2
+          },
+          {
+            "id": "CP_D5_shot_1_seam_oblique_track_view",
+            "title": "Shot 1 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                108
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_1_seam_oblique_track, Frames 1 – 108): Opens on Frame 1 at the exact camera pose and focal projection of inputs/opening.mp4 Frame 9, holds rock-steady through Frame 18 (0.75 s) for clean seam continuity, and then executes a smooth, damped high-oblique pull-back and slight tracking framing adjustment (3D camera travel >= 0.35 m) over Frames 19 – 108, keeping o01_yellow_ball, o02_near_blue_forward_rod, west_inner_rail, and active operating hands cleanly framed inside safe margins throughout.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_1_seam_oblique_track"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_2_flank_goal_track_view",
+            "title": "Shot 2 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                109,
+                204
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_2_flank_goal_track, Frames 109 – 204): Hard cut at Frame 109 to a medium-wide low-oblique diagonal flank tracking camera on the Table-South-West / Table-South hemisphere (height ~1.45–1.58 m, 3D arcing dolly travel >= 1.40 m, keeping Table-West screen-left and Table-East screen-right). Frame o01_yellow_ball, o02_near_blue_forward_rod, red_goal_pocket, and the full bodies and heads of p01_blue_player and p02_red_player inside safe margins throughout Frames 109 – 204, while revealing p03_scorekeeper at the Table-Near-West corner and p04_lounge_bystander behind lounge_counter in the north background. Maintain a clear elevated sightline over the near-west rim straight into the mouth of red_goal_pocket.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_2_flank_goal_track"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_3_return_and_score_dolly_view",
+            "title": "Shot 3 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                205,
+                300
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_3_return_and_score_dolly, Frames 205 – 300): Hard cut at Frame 205 to a medium diagonal dolly camera on the Table-South / Table-South-East hemisphere (height ~1.30–1.44 m, 3D dolly travel >= 1.20 m, keeping Table-West screen-left and Table-East screen-right) that frames o01_yellow_ball, ball_return_tray, side_serve_cup, abacus_score_rail with blue_score_bead, and the full bodies and heads of p02_red_player and p03_scorekeeper inside safe margins throughout Frames 205 – 300, with background lounge_counter visible beyond the table.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_3_return_and_score_dolly"
+            },
+            "max_points": 0.3
+          },
+          {
+            "id": "CP_D5_shot_4_panoramic_counter_crane_view",
+            "title": "Shot 4 storyboard and screen direction",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                301,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 8,
+              "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (shot_4_panoramic_counter_crane, Frames 301 – 384): Hard cut at Frame 301 to an elevated wide panoramic game-room crane on the Table-South hemisphere (height rising ~2.05 m -> 2.45 m, 3D crane sweep >= 1.50 m, keeping Table-West screen-left and Table-East screen-right). Frame the entire foosball pitch (o01_yellow_ball and rod_1_blue_goalie), the updated blue_score_bead, the placed drink_tumbler on lounge_counter, and the full bodies and heads of all four characters (p01_blue_player, p02_red_player, p03_scorekeeper, p04_lounge_bystander) cleanly inside safe margins throughout Frames 301 – 384.",
+              "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+              "shot_id": "shot_4_panoramic_counter_crane"
+            },
+            "max_points": 0.3
           }
         ]
       },
@@ -1102,7 +1211,7 @@
                 1,
                 380
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Rod wrist snap and torso follow-through. Cite the relevant camera view or frame range.",
               "pass_criteria": "Rod turns follow wrist and elbow action with visible anticipation and torso follow-through.",
@@ -1116,9 +1225,25 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                19,
+                37,
+                54,
+                72,
+                90,
+                108,
+                109,
+                119,
+                129,
+                138,
+                148,
+                158,
+                168
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 4.0
           },
           {
             "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part2",
@@ -1131,7 +1256,7 @@
                 1,
                 380
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Bead slide, clapping and cup placement. Cite the relevant camera view or frame range.",
               "pass_criteria": "The hand drives the score bead, clapping shows successive approach and release, and the cup settles after placement.",
@@ -1145,9 +1270,25 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                168,
+                190,
+                212,
+                234,
+                256,
+                278,
+                300,
+                301,
+                315,
+                329,
+                342,
+                356,
+                370,
+                384
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 2.0
           },
           {
             "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part3",
@@ -1160,7 +1301,7 @@
                 1,
                 380
               ],
-              "clip_pad_frames": 4,
+              "clip_pad_frames": 0,
               "num_frames": 12,
               "question": "Using the supplied evidence, assess Ball rolling and damping. Cite the relevant camera view or frame range.",
               "pass_criteria": "Observe the yellow ball after impacts and during free roll for momentum transfer and gradual slowing.",
@@ -1174,15 +1315,31 @@
                 "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
                 "1": "Only isolated elements are recognizable; the main requirement fails.",
                 "0": "The required feature or action is absent or contradicted."
-              }
+              },
+              "frames": [
+                1,
+                19,
+                37,
+                54,
+                72,
+                90,
+                108,
+                109,
+                129,
+                149,
+                168,
+                188,
+                208,
+                228
+              ]
             },
-            "max_points": 3.3333333333333335
+            "max_points": 4.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read rod control, bead movement and clapping from the block hands and joint motion.",
-    "judge_revision": "task-components-v2",
+    "judge_revision": "final35-20261212",
     "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
@@ -1283,16 +1440,16 @@
       "title": "四阶段完整物理因果链：接缝拦截回敲斜垫左墙反弹停球 -> 横拨抖腕射入镂空门袋 -> 滑道滚出托盘 + 拨珠记分鼓掌 + 吧台放杯 + 发球杯重发 -> 斜传反击与蓝门将横移封堵停球（0–4 锚定）"
     },
     "CP_D5_shot1_seam_hold_and_oblique_track_code": {
-      "title": "分镜 1（1–108 帧）接缝锁定高斜俯机位平滑拉宽跟拍 >=0.35m 且全程安全框入黄球与近端蓝三前锋杆"
+      "title": "分镜 1 实际机位与主体入镜检查，运镜距离 0.35 米"
     },
     "CP_D5_shot2_low_flank_goal_track_code": {
-      "title": "分镜 2（109–204 帧）球台侧翼低斜向弧线跟拍真实移动 >=1.40m 且全程框入黄球、蓝三前锋杆、红门袋及 P01/P02 全身"
+      "title": "分镜 2 实际机位与主体入镜检查，运镜距离 1.4 米"
     },
     "CP_D5_shot3_apron_to_return_tray_dolly_code": {
-      "title": "分镜 3（205–300 帧）记分裙边至东侧出球盘斜向滑轨真实移动 >=1.20m 且全程框入黄球、出球盘、发球杯、蓝记分珠及 P02/P03 全身"
+      "title": "分镜 3 实际机位与主体入镜检查，运镜距离 1.2 米"
     },
     "CP_D5_shot4_panoramic_game_room_crane_code": {
-      "title": "分镜 4（301–384 帧）活动室高机位全景摇臂真实移动 >=1.50m 且全程框入黄球、蓝门将杆、四名角色（P01–P04）全身与水杯"
+      "title": "分镜 4 实际机位与主体入镜检查，运镜距离 1.5 米"
     },
     "CP_D5_four_shot_cuts_hemisphere_axis_and_sightlines_vlm": {
       "title": "四分镜多尺度剪辑调度（@109/@205/@301 硬切）、严格球台南侧半球蓝左红右 180° 轴线保持及关键触球点无遮挡视线（0–4 锚定）"
@@ -1304,13 +1461,25 @@
       "title": "P01/P02 手腕手肘与上身重心联动的桌上足球操控运动学、P03 拨珠鼓掌与 P04 步行放杯自然度及黄球滚动摩擦减速曲线（0–4 锚定）"
     },
     "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part1": {
-      "title": "Rod wrist snap and torso follow-through"
+      "title": "操杆时的手腕发力与躯干随动"
     },
     "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part2": {
-      "title": "Bead slide, clapping and cup placement"
+      "title": "记分珠滑动、拍手与放杯"
     },
     "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part3": {
-      "title": "Ball rolling and damping"
+      "title": "球体滚动与衰减"
+    },
+    "CP_D5_shot_1_seam_oblique_track_view": {
+      "title": "分镜 1 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_2_flank_goal_track_view": {
+      "title": "分镜 2 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_3_return_and_score_dolly_view": {
+      "title": "分镜 3 景别、拍摄角度、运镜方向与视线遮挡"
+    },
+    "CP_D5_shot_4_panoramic_counter_crane_view": {
+      "title": "分镜 4 景别、拍摄角度、运镜方向与视线遮挡"
     }
   },
   "generation_results": [
@@ -1332,7 +1501,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 81.35,
+      "total_score": 86.08,
       "dimensions": [
         {
           "id": "D1",
@@ -1351,8 +1520,8 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.9562,
-          "score": 22.95,
+          "normalized": 0.9688,
+          "score": 23.25,
           "max_score": 24.0
         },
         {
@@ -1365,15 +1534,15 @@
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.95,
-          "score": 11.4,
+          "normalized": 0.9437,
+          "score": 11.32,
           "max_score": 12.0
         },
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.25,
-          "score": 3.0,
+          "normalized": 0.625,
+          "score": 7.5,
           "max_score": 12.0
         }
       ],
@@ -1413,10 +1582,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..372] The scene reproduces the target block-proxy geometry, fully modeled foosball table with hollow recesses and scoring beads, and enclosed architectural environment with minor geometric simplifications. | Observed Defects: Frame 125..372: Minor spatial scale and proportion simplification across background furniture relative to the reference aesthetic.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..372] The 3D assets match the target reference with clean block figures, complete table geometry including hollow cavities and scoring beads, and an enclosed environment. | Observed Defects: Frame 125..372: Minor spatial clipping between player proxies and foosball table rods during close engagement.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 125..372: Minor spatial scale and proportion simplification across background furniture relative to the reference aesthetic."
+            "Frame 125..372: Minor spatial clipping between player proxies and foosball table rods during close engagement."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1456,10 +1625,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..9] The layout, rod ordering, player colors, and overall perspective match the reference scene well, with minor seam alignment variances in ball trajectory. | Observed Defects: Frame 1..3: Minor discrepancy in precise ball position and rod translation velocity alignment compared to source reference Frame 9 seam.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..12] The opening seam aligns adequately with the reference clip's layout, rod order, and initial ball trajectory, showing only minor discrepancies in initial alignment. | Observed Defects: Frame 1: Slight spatial misalignment in ball positioning relative to the red forward rod compared to source Frame 9.; Frame 1..3: Minor variation in initial grip geometry and rod rotation seam continuity.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..3: Minor discrepancy in precise ball position and rod translation velocity alignment compared to source reference Frame 9 seam."
+            "Frame 1: Slight spatial misalignment in ball positioning relative to the red forward rod compared to source Frame 9.",
+            "Frame 1..3: Minor variation in initial grip geometry and rod rotation seam continuity."
           ],
           "max_points": 4.666666666666667,
           "earned_points": 3.5
@@ -1709,7 +1879,7 @@
           "passed": true,
           "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 17 pair(s) over [1,384] = 0.0256 (worst: p04_lounge_bystander<->lounge_counter @ frame 208) -> norm=0.63",
           "max_points": 1.2,
-          "earned_points": 0.75
+          "earned_points": 0.7502
         },
         {
           "id": "CP_D3_contact_closure_and_rigid_rod_coupling_vlm",
@@ -1718,16 +1888,16 @@
           "item": "[D3] Visual contact closure, rigid single-assembly rod coupling (zero independent figure twist/lift), closed handle grasps, and grounded props/actors (0-4 anchored)",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..380] Physical contact closure is partially maintained with noticeable mechanical simplifications and minor hand-to-handle detachment. | Observed Defects: Frame 1..104: Block hands hover near handles without full contact closure during active rod movement.; Frame 139..277: Player characters show slight ground-contact sliding and loose hand placement on handles during table play.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..380] Rod coupling remains rigid and grounded supports are maintained, though minor hand contact and figure clipping flaws exist. | Observed Defects: Frames 1..104: Block hands hover near handles with imperfect contact closure during certain rod manipulations.; Frames 208..277: Slight mesh interpenetration occurs between character figures during transition and celebration movements.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 1..104: Block hands hover near handles without full contact closure during active rod movement.",
-            "Frame 139..277: Player characters show slight ground-contact sliding and loose hand placement on handles during table play."
+            "Frames 1..104: Block hands hover near handles with imperfect contact closure during certain rod manipulations.",
+            "Frames 208..277: Slight mesh interpenetration occurs between character figures during transition and celebration movements."
           ],
           "max_points": 1.2,
-          "earned_points": 0.6
+          "earned_points": 0.9
         },
         {
           "id": "CP_D4_ball_and_active_rods_rally_displacement",
@@ -1803,11 +1973,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..384] The full multi-phase rally, scoring, and serve sequence is physically coherent and follows the intended causal order, though minor keyframing stiffness is present in agent and ball interactions. | Observed Defects: Frame 1..130: Ball trajectory and contact timing show slightly mechanical impulse transfer and simplified rebound dynamics.; Frame 140..384: Secondary agent movements and bead/cup interactions exhibit stiff keyframing with minor timing offsets.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..384] The primary causal sequence across all phases executes with coherent collision and transfer logic, showing only minor keyframing simplifications. | Observed Defects: Frame 71..105: Simplified ball rebound physics with slightly uniform keyframed rolling velocity off rails and player feet.; Frame 210..280: Player hand interactions and ball handling exhibit minor rigid alignment shortcuts during reset.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..130: Ball trajectory and contact timing show slightly mechanical impulse transfer and simplified rebound dynamics.",
-            "Frame 140..384: Secondary agent movements and bead/cup interactions exhibit stiff keyframing with minor timing offsets."
+            "Frame 71..105: Simplified ball rebound physics with slightly uniform keyframed rolling velocity off rails and player feet.",
+            "Frame 210..280: Player hand interactions and ball handling exhibit minor rigid alignment shortcuts during reset."
           ],
           "max_points": 4.0,
           "earned_points": 3.0
@@ -1816,12 +1986,12 @@
           "id": "CP_D5_shot1_seam_hold_and_oblique_track_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_game_room_cinematography",
-          "item": "[D5] Shot 1 (Frames 1-108) seam-locked high-oblique tabletop camera executes smooth tracking pull-back (>=0.35m) while framing o01_yellow_ball and o02_near_blue_forward_rod",
+          "item": "[D5] Shot 1 active camera and framing of o01_yellow_ball, o02_near_blue_forward_rod with 0.35 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_seam_oblique_track [1,108] cam=shot_1_seam_oblique_track: framing_rate=100.00%, cam_travel=0.58m (req>=0.35m) -> norm=1.00",
+          "evidence": "shot_1_seam_oblique_track [1,108] shot_1_seam_oblique_track: framing=1.000, path=0.58m, credited travel=0.58/0.35m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1829,12 +1999,12 @@
           "id": "CP_D5_shot2_low_flank_goal_track_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_game_room_cinematography",
-          "item": "[D5] Shot 2 (Frames 109-204) low-oblique table-flank arc tracking executes >=1.40m 3D travel while keeping ball, o02_near_blue_forward_rod, red_goal_pocket, P01, and P02 framed",
+          "item": "[D5] Shot 2 active camera and framing of o01_yellow_ball, o02_near_blue_forward_rod, red_goal_pocket, p01_blue_player, p02_red_player with 1.4 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_flank_goal_track [109,204] cam=shot_2_flank_goal_track: framing_rate=100.00%, cam_travel=1.47m (req>=1.40m) -> norm=1.00",
+          "evidence": "shot_2_flank_goal_track [109,204] shot_2_flank_goal_track: framing=1.000, path=1.49m, credited travel=1.49/1.4m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1842,12 +2012,12 @@
           "id": "CP_D5_shot3_apron_to_return_tray_dolly_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_game_room_cinematography",
-          "item": "[D5] Shot 3 (Frames 205-300) diagonal apron-to-return-tray dolly executes >=1.20m 3D travel while framing ball, ball_return_tray, side_serve_cup, blue_score_bead, P02, and P03",
+          "item": "[D5] Shot 3 active camera and framing of o01_yellow_ball, ball_return_tray, side_serve_cup, blue_score_bead, p02_red_player, p03_scorekeeper with 1.2 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_return_and_score_dolly [205,300] cam=shot_3_return_and_score_dolly: framing_rate=100.00%, cam_travel=1.32m (req>=1.20m) -> norm=1.00",
+          "evidence": "shot_3_return_and_score_dolly [205,300] shot_3_return_and_score_dolly: framing=1.000, path=1.34m, credited travel=1.34/1.2m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1855,12 +2025,12 @@
           "id": "CP_D5_shot4_panoramic_game_room_crane_code",
           "dimension": "D5",
           "rubric_id": "R5_four_shot_game_room_cinematography",
-          "item": "[D5] Shot 4 (Frames 301-384) elevated panoramic game-room crane executes >=1.50m 3D travel while framing ball, rod_1_blue_goalie, all four actors (P01-P04), and drink_tumbler",
+          "item": "[D5] Shot 4 active camera and framing of o01_yellow_ball, rod_1_blue_goalie, p01_blue_player, p02_red_player, p03_scorekeeper, p04_lounge_bystander, drink_tumbler with 1.5 m camera travel",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_panoramic_counter_crane [301,384] cam=shot_4_panoramic_counter_crane: framing_rate=100.00%, cam_travel=1.68m (req>=1.50m) -> norm=1.00",
+          "evidence": "shot_4_panoramic_counter_crane [301,384] shot_4_panoramic_counter_crane: framing=1.000, path=1.71m, credited travel=1.71/1.5m, viewing direction=1.000, race direction=1.000 -> norm=1.00",
           "max_points": 2.4,
           "earned_points": 2.4
         },
@@ -1873,14 +2043,81 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 72..384] The camera maintains 180-degree axis continuity with Blue on the left and Red on the right across shot transitions, with minor sightline occlusion on certain table interactions. | Observed Defects: Frame 109..204: Cut transition to Shot 2 shows slightly abrupt reframing and minor perspective compression on the table surface.; Frame 205..300: Key interaction at the side tray and ball contacts are partially occluded by character arm positioning relative to camera angle.",
+          "evidence": "[Level 3/4 (0.75) | Frames 1..384] Shot cuts and the 180-degree axis are well preserved throughout, though minor framing drift slightly reduces compositional clarity. | Observed Defects: Frames 205-300: Minor framing drift during the wide shot causing slight focal imbalance on the table action.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 109..204: Cut transition to Shot 2 shows slightly abrupt reframing and minor perspective compression on the table surface.",
-            "Frame 205..300: Key interaction at the side tray and ball contacts are partially occluded by character arm positioning relative to camera angle."
+            "Frames 205-300: Minor framing drift during the wide shot causing slight focal imbalance on the table action."
           ],
-          "max_points": 2.4,
-          "earned_points": 1.8
+          "max_points": 1.2,
+          "earned_points": 0.9
+        },
+        {
+          "id": "CP_D5_shot_1_seam_oblique_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_game_room_cinematography",
+          "item": "[D5] Shot 1 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 1..108] The camera maintains proper alignment and seam continuity at the opening, executing a smooth high-oblique pull-back and tracking adjustment while keeping key elements framed within safe margins. | Observed Defects: Frames 19..35: Camera transition from hold to pull-back initiates slightly abruptly before settling into smooth dampening.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 19..35: Camera transition from hold to pull-back initiates slightly abruptly before settling into smooth dampening."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_2_flank_goal_track_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_game_room_cinematography",
+          "item": "[D5] Shot 2 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 109..204] The camera sets up at the correct low-oblique flank perspective and frames all required subjects within frustum, but the dolly travel is noticeably simplified and lacks the full dynamic arcing range specified. | Observed Defects: Frame 109..204: Camera motion remains largely stationary to minimal drift instead of executing the full requested dynamic >= 1.40 m arcing dolly path around the table.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 109..204: Camera motion remains largely stationary to minimal drift instead of executing the full requested dynamic >= 1.40 m arcing dolly path around the table."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.15
+        },
+        {
+          "id": "CP_D5_shot_3_return_and_score_dolly_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_game_room_cinematography",
+          "item": "[D5] Shot 3 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frames 205..300] The shot establishes the required diagonal perspective, keeping the table and primary actors in frame without line breaks, though camera dolly motion is noticeably subtle. | Observed Defects: Frames 205..300: Camera dolly translation across the interval appears minimal or largely static rather than demonstrating substantial dynamic travel >= 1.20 m.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 205..300: Camera dolly translation across the interval appears minimal or largely static rather than demonstrating substantial dynamic travel >= 1.20 m."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
+        },
+        {
+          "id": "CP_D5_shot_4_panoramic_counter_crane_view",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_game_room_cinematography",
+          "item": "[D5] Shot 4 storyboard and screen direction",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 301..384] The camera executes the required elevated panoramic wide shot, successfully framing all four characters, the foosball table, and the counter area within safe margins without axis violations. | Observed Defects: Frames 301..384: The crane trajectory height change and translation are relatively subtle and slightly constrained, though maintaining clear framing of the scene.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frames 301..384: The crane trajectory height change and translation are relatively subtle and slightly constrained, though maintaining clear framing of the scene."
+          ],
+          "max_points": 0.3,
+          "earned_points": 0.225
         },
         {
           "id": "CP_D6_active_walk_planted_foot_anti_skating_code",
@@ -1892,33 +2129,81 @@
           "score": 0.0,
           "passed": false,
           "evidence": "p75 planted-foot horizontal slip speed over [124,212] = 1.121 m/s (44 stance samples) -> norm=0.00",
-          "max_points": 6.0,
+          "max_points": 2.0,
           "earned_points": 0.0
         },
         {
-          "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm",
+          "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part1",
           "dimension": "D6",
           "rubric_id": "R6_player_wrist_torso_kinematics_and_anti_skating",
-          "item": "[D6] Coupled wrist/elbow/torso foosball biomechanics for P01 & P02, natural score-slide & applause by P03, grounded walk & set-down by P04, and realistic rolling ball spin/friction deceleration (0-4 anchored)",
+          "item": "[D6] Rod wrist snap and torso follow-through",
           "probe_source": "vlm_api",
           "scoring_mode": "anchored_0_4",
-          "score": 0.5,
+          "score": 0.75,
           "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..384] While character actions and foosball interactions take place sequentially, character locomotion and torso dynamics rely on visibly stiff, robotic keyframing with foot sliding and limited weight transfer. | Observed Defects: Frame 139..242: P01 and P02 exhibit noticeable mannequin-like rigidity in their torsos and spines, lacking organic weight shifting during intense handle play.; Frame 208..277: P03 exhibits sliding/skating of the planted feet during the approach to the table instead of fully grounded footfalls.; Frame 242..311: P03's score-keeping interaction and clapping motion use simplified, stiff linear interpolation lacking fluid follow-through.",
-          "raw_level": 2,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..168] Rod turns generally track arm movement with visible intent, though minor stiffness and subdued torso follow-through are present. | Observed Defects: Frame 37..108: Arm and wrist rotations show slightly rigid keyframe transitions when manipulating rods, with reduced torso weight transfer follow-through.",
+          "raw_level": 3,
           "observed_defects": [
-            "Frame 139..242: P01 and P02 exhibit noticeable mannequin-like rigidity in their torsos and spines, lacking organic weight shifting during intense handle play.",
-            "Frame 208..277: P03 exhibits sliding/skating of the planted feet during the approach to the table instead of fully grounded footfalls.",
-            "Frame 242..311: P03's score-keeping interaction and clapping motion use simplified, stiff linear interpolation lacking fluid follow-through."
+            "Frame 37..108: Arm and wrist rotations show slightly rigid keyframe transitions when manipulating rods, with reduced torso weight transfer follow-through."
           ],
-          "max_points": 6.0,
+          "max_points": 4.0,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part2",
+          "dimension": "D6",
+          "rubric_id": "R6_player_wrist_torso_kinematics_and_anti_skating",
+          "item": "[D6] Bead slide, clapping and cup placement",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 168..384] The bead sliding and character hand interactions are recognizable, but motion shows minor stiffness and limited follow-through across the sequence. | Observed Defects: Frame 301..384: Clapping and bead sliding interactions exhibit linear keyframe motion with limited biomechanical follow-through and stiffness.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 301..384: Clapping and bead sliding interactions exhibit linear keyframe motion with limited biomechanical follow-through and stiffness."
+          ],
+          "max_points": 2.0,
+          "earned_points": 1.5
+        },
+        {
+          "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm_part3",
+          "dimension": "D6",
+          "rubric_id": "R6_player_wrist_torso_kinematics_and_anti_skating",
+          "item": "[D6] Ball rolling and damping",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..108] Ball rolling and momentum transfer are evident following rod strikes across the first half, though damping shows minor linear interpolation. | Observed Defects: Frame 37..90: Ball deceleration displays somewhat linear velocity transitions rather than smooth natural rolling resistance and friction damping.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 37..90: Ball deceleration displays somewhat linear velocity transitions rather than smooth natural rolling resistance and friction damping."
+          ],
+          "max_points": 4.0,
           "earned_points": 3.0
         }
       ],
+      "aggregation_revision": "independent-v1",
+      "judge_revision": "final35-20261212",
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 passed. Independently weighted checkpoint scores: 81.35 / 100. Reaggregated from recorded observations.",
-      "aggregation_revision": "independent-v1"
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 86.08 / 100.",
+      "provenance": {
+        "task_id": "4d_047_cont_vid",
+        "release": "final35-b62725c9bd53",
+        "source_run": "codex_gpt62_sol_max_golden35",
+        "submission_sha256": {
+          "output.mp4": "30fef06c236beef95e25dea6956892dab2e2c3c53e685f514f0433e672353a6d",
+          "scene.blend": "e758de35ed17c510e96d920a1bc14e4c96dc33c900f6717c3357e70ad3fa0c40",
+          "scene_manifest.json": "f41f39ca439d914d8608d1e7196aeecc2ec7d73e2ebb8fa00d2560b54588669a"
+        },
+        "spec_sha256": "cd378515d480b709be260134eea2729aff34b7cd40bd7f652b22bba654ebd8c1",
+        "engine_sha256": "b2ffb584a194c1c06ef34257e8b9defd292425d789ef145fab7d92e22f6f751d",
+        "executed_release": "final35-753b2d73fb1f",
+        "executed_engine_sha256": "65b6919f68491fb86a8235d3abc972b09f14f6d95196d992cff870a9bc175c8b",
+        "release_note": "The only evaluator change adds a probe type used exclusively by 4d_028_rec_vid. The executed spec, helpers and all reachable scoring branches for this submission match this release."
+      }
     }
   ]
 }

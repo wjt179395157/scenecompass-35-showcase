@@ -1,0 +1,971 @@
+{
+  "task_id": "4d_064_edit",
+  "track": "4D_Track",
+  "category": "editing",
+  "require_video": true,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "events"
+  ],
+  "dimension_weights": {
+    "D1": 12.0,
+    "D2": 14.0,
+    "D3": 24.0,
+    "D4": 24.0,
+    "D5": 14.0,
+    "D6": 12.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_clay_blockout_granularity_and_360_courtyard",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_18_entities_decoupled",
+          "title": "All 18 required actors (P01-P08), contact hand/foot blocks, cross-scale instruments (berimbau_bow, pandeiro_tambourine), shoulder_crate, and courtyard landmarks present and decoupled",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "p01_fighter_a",
+              "p02_fighter_b",
+              "p03_challenger",
+              "p03_hands",
+              "p03_sweep_foot",
+              "p04_berimbau_player",
+              "p05_tambourine_player",
+              "p06_ring_clapper_west",
+              "p06_hands",
+              "p07_ring_clapper_se",
+              "p08_walkway_passerby",
+              "berimbau_bow",
+              "pandeiro_tambourine",
+              "shoulder_crate",
+              "musician_bench",
+              "courtyard_floor",
+              "stone_retaining_wall",
+              "braced_metal_fence"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.7,
+            "tau_ceil": 1.0
+          },
+          "max_points": 6.0
+        },
+        {
+          "id": "CP_D1_clay_block_figure_and_360_courtyard_vlm",
+          "title": "All 8 humans, cross-scale instruments, and full 360-deg courtyard architecture faithfully match inputs/granularity_reference.png articulated neutral-clay white-model tier (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              460
+            ],
+            "num_frames": 8,
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "question": "Evaluate on 0-4 ONLY 3D geometric completeness and adherence to the Articulated Block-Figure Neutral-Clay white-model tier of inputs/granularity_reference.png across all 8 characters (P01-P08), the cross-scale instruments/props (berimbau_bow with curved stave, gourd resonator, and striker stick; circular pandeiro_tambourine; shoulder_crate), and the full 360-degree courtyard enclosure (asphalt plaza, newly staged Roda-North musician bench, raised rear walkway, stone retaining wall with doorway recess, open-bar braced metal fence, and completed Roda-South courtyard benches/planters/foliage).",
+            "pass_criteria": "Monochrome matte neutral light-gray/off-white plaster-clay shading across 100% of characters, props, and architecture matching inputs/granularity_reference.png (zero photo textures, zero multi-color paint); all 8 humans have spherical/rounded heads with horizontal front visor orientation bands, two-part chest/pelvis block torsos, two-segment prism limbs, and rectangular block hands/feet; berimbau_bow, pandeiro_tambourine, shoulder_crate, musician_bench, open-bar braced fence, stone retaining wall, and Roda-South courtyard enclosure are cleanly modeled with zero empty void in reverse views.",
+            "deduction_focus": "Audit D1 geometry and white-model shading ONLY (do NOT penalize block hands for lacking 5 fingers, and do NOT deduct for animation stiffness or camera cuts): deduct if multi-color or photo-textured materials are used instead of neutral plaster-clay; if human rigs lack two-part torsos, visor orientation bands, or two-segment limbs (e.g., single-capsule stick figures or over-detailed sculpted human meshes); if berimbau_bow lacks its curved stave/gourd resonator or pandeiro_tambourine/shoulder_crate are missing; if the metal fence is a solid flat slab without open bar gaps; or if Roda-South reverse views expose an empty sky/void.",
+            "anchors": {
+              "4": "Studio-grade neutral-clay blockout (1.00): 100% monochrome matte clay aesthetic matching granularity_reference.png, all 8 articulated visor-head two-part-torso block-figures, clearly recognizable curved berimbau_bow + gourd + striker, pandeiro_tambourine, shoulder_crate, musician_bench, open-bar braced fence, stone wall, and complete 360-degree courtyard enclosure with zero empty void.",
+              "3": "Good with 1-2 minor geometric simplifications (0.75): Neutral-clay aesthetic, 8 articulated block-figures, and 360-degree courtyard hold well, with only minor simplification on secondary architectural trim or instrument striker/wire thickness.",
+              "2": "Noticeably simplified or style-mismatched (0.50): Partially colored materials instead of pure neutral clay, crude unsegmented limb/torso primitives lacking visor bands, solid-wall fence without open bar gaps, or sparse Roda-South background.",
+              "1": "Severely incomplete geometry or wrong representation (0.25): Missing multiple characters or instruments, photorealistic/textured meshes violating the clay blockout brief, or wide empty void behind the reverse orbit.",
+              "0": "Failed or contradicted (0.00): Scene fails to depict the 8-person clay-blockout Capoeira courtyard."
+            }
+          },
+          "max_points": 6.0
+        }
+      ]
+    },
+    {
+      "id": "R2_source_exchange_transfer_and_world_lock",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_courtyard_landmarks_world_lock_code",
+          "title": "Static courtyard landmarks (courtyard_floor, musician_bench, stone_retaining_wall, braced_metal_fence) remain rigidly locked in world space across Frames 1-480 (banning fake turntable rotation)",
+          "source": "code_blender",
+          "probe_type": "static_landmark_world_lock",
+          "critical": false,
+          "params": {
+            "entity_ids": [
+              "courtyard_floor",
+              "musician_bench",
+              "stone_retaining_wall",
+              "braced_metal_fence"
+            ],
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 12
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.05
+          },
+          "max_points": 7.0
+        },
+        {
+          "id": "CP_D2_phase1_reference_motion_and_roda_staging_vlm",
+          "title": "Frames 1-120 faithfully transfer the coupled P01-P02 spinning-kick, four-point crouch, and hand-planted cartwheel exchange from inputs/reference.mp4 while staging the 8-person Roda (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              120
+            ],
+            "clip_pad_frames": 6,
+            "num_frames": 8,
+            "ref_video": "inputs/reference.mp4",
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "question": "Evaluate on 0-4 ONLY reference alignment and requested scene-edit staging over Frames 1-120 compared against inputs/reference.mp4: (1) do central fighters P01 and P02 faithfully reproduce the source 5-second coupled Capoeira sequence (P01 low hand-planted sweeping kick -> P02 high hand-planted spinning kick counter -> P01 inverted cartwheel alongside P02 four-point crouched evasion -> P01 standing spin into two-hand inverted handstand kick evaded by P02 -> ready crouch) without the Frame-1 foreground passerby occlusion, and (2) are the 6 newly requested participants (P03 on Roda-East, P04 & P05 with berimbau_bow & pandeiro_tambourine at the newly staged Roda-North bench, P06 on Roda-West-North-West, P07 on Roda-South-East, and P08 carrying shoulder_crate along the rear concrete walkway) properly staged around the ~3.8-4.0 m radius ring?",
+            "pass_criteria": "Opening P01-P02 5-second choreography over Frames 1-120 preserves the sequence, relative spacing, hand-planted kicks, crouched four-point evasion, and two-handed inverted handstand kick of inputs/reference.mp4 (accounting for the continuous 360-degree camera orbit); Frame-1 foreground bag-carrying occluder is removed; all 6 added Roda/walkway characters (P03-P08), the Roda-North musician bench, and their instruments/crate are staged in their specified world-compass positions.",
+            "deduction_focus": "Audit D2 reference motion alignment and edit staging ONLY (do NOT penalize neutral-clay block-figure styling): deduct if P01 and P02 replace the source kick-and-cartwheel sequence with generic standing punches/loops; if P01 omits the hand-planted inverted cartwheel/handstand kicks or P02 omits the hand-planted counter kick and four-point crouched evasion; or if the 6 added Roda participants, instruments, bench, or rear-walkway crate walker P08 are missing or misplaced.",
+            "anchors": {
+              "4": "Faithful 3D motion transfer & complete Roda staging (1.00): P01 and P02 preserve every beat of inputs/reference.mp4 over Frames 1-120 (opening low hand-supported sweep, P02 high spinning counter, coupled cartwheel + four-point crouch, closing two-hand inverted handstand kick + evasion) while all 6 added Roda/walkway members (P03-P08), bench, and props are accurately staged.",
+              "3": "Good alignment with minor timing/pose drift (0.75): Core 4-beat coupled kick-and-cartwheel exchange from reference.mp4 and full 8-person Roda staging clearly match, with minor timing or limb-angle simplification on 1 beat.",
+              "2": "Partial transfer (0.50): Recognizable Capoeira sparring and partial Roda circle, but omits at least half of the specific coupled beats from reference.mp4 (e.g., missing the inverted cartwheel/handstand or four-point crouch) or omits 1-2 staged peripheral roles.",
+              "1": "Weak alignment (0.25): Central fighters perform generic unrelated movements bearing little resemblance to inputs/reference.mp4, or most of the requested 8-person Roda expansion is absent.",
+              "0": "Absent or contradicted (0.00): Reference exchange and Roda staging are completely missing."
+            }
+          },
+          "max_points": 7.0
+        }
+      ]
+    },
+    {
+      "id": "R3_acrobatic_ground_plants_sweep_contact_and_bvh_clearance",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_p01_phase1_handstand_ground_plant_code",
+          "title": "P01 Phase-1 inverted handstand support: p01_fighter_a plants flush onto courtyard_floor (Z=0) during the transferred source handstand kick (min gap <= 15 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "p01_fighter_a",
+            "entity_b": "courtyard_floor",
+            "event_id": "phase1_reference_capoeira_exchange",
+            "use_contact_frame": true,
+            "contact_pad_frames": 4,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.08
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_p03_cartwheel_hand_ground_plant_code",
+          "title": "P03 cartwheel ground support: p03_hands plant flush onto courtyard_floor (Z=0) during the Phase-2 inverted cartwheel tag-in (min gap <= 15 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "p03_hands",
+            "entity_b": "courtyard_floor",
+            "event_id": "p03_cartwheel_tag_in",
+            "use_contact_frame": true,
+            "contact_pad_frames": 5,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.015,
+            "eps_max": 0.08
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_crescent_kick_duck_clearance_bvh_code",
+          "title": "Every-frame crescent-kick vs. esquiva-duck clearance: zero BVH interpenetration between P03 kicking leg/body and ducking P02 during p03_crescent_kick_and_p02_duck (stride 1)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "event_id": "p03_crescent_kick_and_p02_duck",
+            "stride": 1,
+            "contact_skin_m": 0.0025,
+            "pairs": [
+              [
+                "p02_fighter_b",
+                "p03_challenger"
+              ],
+              [
+                "p02_fighter_b",
+                "p03_sweep_foot"
+              ]
+            ]
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.002,
+            "eps_max": 0.035
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_rasteira_ankle_hook_contact_code",
+          "title": "Zero-gap rasteira ankle sweep: p03_sweep_foot makes physical contact with p02_fighter_b planted ankle/leg at sweep trigger (min gap <= 25 mm, zero air-trip)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "p03_sweep_foot",
+            "entity_b": "p02_fighter_b",
+            "event_id": "p03_rasteira_ankle_sweep",
+            "use_contact_frame": true,
+            "contact_pad_frames": 4,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.095
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_dual_hand_pull_p02_rescue_contact_code",
+          "title": "Simultaneous two-person hand-pull rescue: both p03_hands and p06_hands maintain sustained physical contact (<= 32 mm for >= 16 frames) with p02_fighter_b during pull-up recovery",
+          "source": "code_blender",
+          "probe_type": "sustained_contact_frames",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "p03_hands",
+              "p06_hands"
+            ],
+            "entity_b": "p02_fighter_b",
+            "event_id": "dual_hand_pull_p02_recovery",
+            "contact_thresh_m": 0.032,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 5.0,
+            "tau_ceil": 16.0
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_center_handshake_salute_contact_code",
+          "title": "Phase-4 center-ring Cumprimento handshake contact: p03_hands make physical hand-clasp contact with p02_fighter_b during center_handshake_and_full_roda_finale (min gap <= 25 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "p03_hands",
+            "entity_b": "p02_fighter_b",
+            "event_id": "center_handshake_and_full_roda_finale",
+            "use_contact_frame": true,
+            "contact_pad_frames": 5,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.09
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_berimbau_bow_grip_code",
+          "title": "Cross-scale berimbau grip persistence: berimbau_bow stays continuously held in contact with p04_berimbau_player across all 480 frames (p75 gap <= 25 mm, zero floating bow)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "berimbau_bow",
+            "entity_b": "p04_berimbau_player",
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 16,
+            "agg": "p75"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.09
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_musician_tambourine_grip_code",
+          "title": "Cross-scale tambourine grip persistence: pandeiro_tambourine stays continuously held by p05_tambourine_player across all 480 frames including the Phase-3 backward leap (p75 gap <= 25 mm)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "pandeiro_tambourine",
+            "entity_b": "p05_tambourine_player",
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 16,
+            "agg": "p75"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.09
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_walkway_crate_carry_grip_code",
+          "title": "Walkway crate carry contact persistence: shoulder_crate remains physically supported on p08_walkway_passerby across all 480 frames (p75 gap <= 25 mm, zero detached hovering crate)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "shoulder_crate",
+            "entity_b": "p08_walkway_passerby",
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 16,
+            "agg": "p75"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.025,
+            "eps_max": 0.09
+          },
+          "max_points": 2.4
+        },
+        {
+          "id": "CP_D3_multi_pair_roda_non_penetration_code",
+          "title": "Full-timeline 10-pair BVH non-penetration across acrobatic fighters, sweep foot, floor roll, retreating P05 & P06, bench, and shoulder crate (2.5 mm normal-inset BVH check)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": false,
+          "params": {
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 4,
+            "pairs": [
+              [
+                "p01_fighter_a",
+                "courtyard_floor"
+              ],
+              [
+                "p02_fighter_b",
+                "courtyard_floor"
+              ],
+              [
+                "p03_challenger",
+                "courtyard_floor"
+              ],
+              [
+                "p03_sweep_foot",
+                "courtyard_floor"
+              ],
+              [
+                "p01_fighter_a",
+                "p02_fighter_b"
+              ],
+              [
+                "p02_fighter_b",
+                "p03_challenger"
+              ],
+              [
+                "p02_fighter_b",
+                "p05_tambourine_player"
+              ],
+              [
+                "p02_fighter_b",
+                "p06_ring_clapper_west"
+              ],
+              [
+                "p02_fighter_b",
+                "musician_bench"
+              ],
+              [
+                "p08_walkway_passerby",
+                "shoulder_crate"
+              ]
+            ]
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.004,
+            "eps_max": 0.045
+          },
+          "max_points": 2.4
+        }
+      ]
+    },
+    {
+      "id": "R4_living_roda_trajectories_and_multi_agent_causality",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_eight_person_living_roda_trajectories_code",
+          "title": "Active 3D world trajectories verified across all 8 humans (P01-P08) and carried shoulder_crate (confirming ~6m P06 clockwise rotation, musician back-step, and >=9.5m rear-walkway traversal)",
+          "source": "code_blender",
+          "probe_type": "entity_displacement_range",
+          "critical": false,
+          "params": {
+            "frame_range": [
+              1,
+              480
+            ],
+            "stride": 4,
+            "targets": [
+              {
+                "entity_id": "p01_fighter_a",
+                "min_travel_m": 4.2,
+                "min_net_displacement_m": 1.8
+              },
+              {
+                "entity_id": "p02_fighter_b",
+                "min_travel_m": 5.5,
+                "min_net_displacement_m": 0.25
+              },
+              {
+                "entity_id": "p03_challenger",
+                "min_travel_m": 5.8,
+                "min_net_displacement_m": 2.0
+              },
+              {
+                "entity_id": "p04_berimbau_player",
+                "min_travel_m": 0.4,
+                "min_net_displacement_m": 0.04
+              },
+              {
+                "entity_id": "p05_tambourine_player",
+                "min_travel_m": 1.4,
+                "min_net_displacement_m": 0.18
+              },
+              {
+                "entity_id": "p06_ring_clapper_west",
+                "min_travel_m": 5.0,
+                "min_net_displacement_m": 3.2
+              },
+              {
+                "entity_id": "p07_ring_clapper_se",
+                "min_travel_m": 1.5,
+                "min_net_displacement_m": 0.8
+              },
+              {
+                "entity_id": "p08_walkway_passerby",
+                "min_travel_m": 9.5,
+                "min_net_displacement_m": 8.0
+              },
+              {
+                "entity_id": "shoulder_crate",
+                "min_travel_m": 9.5,
+                "min_net_displacement_m": 8.0
+              }
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.55,
+            "tau_ceil": 0.95
+          },
+          "max_points": 8.0
+        },
+        {
+          "id": "CP_D4_phase2_cartwheel_tag_in_and_ring_rotation_vlm",
+          "title": "Phase 2 multi-agent Compra de Jogo causality: P03 cartwheels two-handed between P01 & P02 -> P01 yields to Roda-West & P06 walks clockwise (~1.4-1.5 m/s) to Roda-North-East -> P03 crescent kick clears ducking P02 (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              145,
+              264
+            ],
+            "clip_pad_frames": 16,
+            "num_frames": 8,
+            "question": "Evaluate on 0-4 ONLY multi-agent physical and social causality during Phase 2 (Frames 145-264): (1) does P03 spring from Roda-East and execute a grounded two-handed inverted cartwheel directly between P01 and P02 to buy the game; (2) does P01 causally yield the ring by retreating to the Roda-West clapping perimeter while P06 walks briskly clockwise behind the Roda-North bench from Roda-West-North-West to rebalance Roda-North-East and P08 pauses behind the bench to watch; and (3) upon landing, does P03 immediately sweep a high crescent kick cleanly over P02's timed one-handed low esquiva duck without clipping P02?",
+            "pass_criteria": "P03 cartwheels on both planted hands from Roda-East into center between P01 and P02; P01 retreats out to Roda-West and joins clapping; P06 rotates clockwise behind the North bench to Roda-North-East while P08 pauses on the walkway; P03's immediate high crescent kick passes cleanly above P02's low duck.",
+            "deduction_focus": "Audit D4 event ordering and physical causality ONLY: deduct if P03 simply walks in without an inverted two-handed cartwheel (hands floating or legs never inverting overhead); if P01 disappears, teleports, or exits before P03 enters; if P06 fails to rotate clockwise to Roda-North-East; or if P03's crescent kick clips through P02's head/torso or P02 ducks at the wrong time.",
+            "anchors": {
+              "4": "Complete multi-agent tag-in & ring-rebalancing causality (1.00): Grounded two-handed inverted cartwheel by P03 between P01 & P02 causally triggers P01's retreat to Roda-West, P06's clockwise rotation to Roda-North-East, P08's walkway pause, and a cleanly timed crescent-kick-over-esquiva-duck exchange.",
+              "3": "Solid causal chain with 1 minor peripheral timing slip (0.75): P03's inverted cartwheel tag-in, P01's retreat, P06's rotation, and the kick/duck exchange all succeed cleanly, with minor timing looseness on P07/P08's peripheral reaction.",
+              "2": "Partial causality (0.50): P03 enters and exchanges a kick with P02 while P01 exits, but the cartwheel lacks true hand-planted inversion or peripheral ring rebalancing (P06/P08) is missing.",
+              "1": "Broken causal order or severe collision (0.25): Non-inverted walk-in, kick passes straight through P02 without ducking, or fighters pop/teleport positions.",
+              "0": "Absent or contradicted (0.00): Challenger tag-in and three-way rotation fail to occur."
+            }
+          },
+          "max_points": 8.0
+        },
+        {
+          "id": "CP_D4_phase3_4_rasteira_roll_evasion_rescue_and_salute_vlm",
+          "title": "Phases 3-4 five-link causal chain: zero-gap rasteira ankle hook -> P02 sideways-backward roll -> P05 (tambourine aloft) & P06 leap-back + P08 wide-step -> P03+P06 dual hand-pull rescue -> center handshake & P08 eastward walk (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              265,
+              480
+            ],
+            "clip_pad_frames": 12,
+            "num_frames": 10,
+            "question": "Evaluate on 0-4 ONLY the five-link physical cause-and-effect chain across Phases 3 and 4 (Frames 265-480): (1) does P03's low pivoting rasteira sweep physically hook P02's planted ankle; (2) does that sweep pull P02's support out so P02 tumbles sideways-backward in a floor slide-roll toward Roda-North-East; (3) as P02 rolls toward Roda-North-East, do P05 and P06 immediately leap/step briskly backward (with P05 raising pandeiro_tambourine high aloft) while P08 steps wide on the rear walkway so zero collision occurs; (4) do P03 and P06 then step in from both sides, physically grasp P02's hands/forearms, and pull P02 back onto both feet (with P06 settling back onto Roda-North-East by ~Frame 403); and (5) do P02 and P03 return to center ring to clasp right hands in respect while the ring claps/plays and P08 resumes walking eastward past the braced fence inside the wide frame?",
+            "pass_criteria": "Zero-gap ankle sweep triggers directional sideways-backward floor roll toward Roda-North-East; P05 raises tambourine high while both P05 and P06 briskly step back (>=0.7 m) and P08 steps wide; P03 and P06 physically grasp P02 from both sides to haul P02 upright; P02 and P03 clasp hands at center ring before closing ginga while P08 continues walking eastward past the braced fence visibly inside the closing wide shot.",
+            "deduction_focus": "Audit D4 multi-entity physical causality ONLY: deduct strictly if P02 falls without ankle contact (air-trip) or falls in the wrong direction; if P05 and P06 stand frozen or get clipped by rolling P02 instead of leaping back with pandeiro_tambourine raised aloft; if P02 stands up unassisted or with floating non-contact hands instead of a simultaneous P03+P06 dual pull-up; or if the closing center-ring handshake and P08's eastward walkway continuation are omitted.",
+            "anchors": {
+              "4": "Flawless 5-link multi-agent causality (1.00): Zero-gap rasteira ankle hook -> directional floor roll -> immediate P05 (tambourine raised high) & P06 backward leap + P08 wide-step -> grounded P03+P06 two-person hand-pull rescue -> center handshake & living-roda finale with P08 walking eastward in view.",
+              "3": "Complete causal sequence with 1 minor local flaw (0.75): All 5 causal links occur in the exact physical order with real contacts and tambourine-aloft evasion, with only slight timing stiffness on P08's wide-step or the closing hand tap.",
+              "2": "Partial / shortcut causality (0.50): Sweep, fall, and recovery occur, but at least one key causal link uses an obvious shortcut (e.g., noticeable air gap on sweep or rescue grip, P05 fails to raise tambourine while backing up, or single-person instead of two-person pull-up).",
+              "1": "Severely broken causality (0.25): Non-contact fall, rolling P02 collides through frozen P05/P06/bench, or P02 pops upright without hand-pull assistance.",
+              "0": "Absent or contradicted (0.00): Sweep, roll, musician evasion, and rescue chain are missing."
+            }
+          },
+          "max_points": 8.0
+        }
+      ]
+    },
+    {
+      "id": "R5_360_orbit_and_four_shot_camera_grammar",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_shot1_full_360_orbit_travel_and_framing_code",
+          "title": "Shot 1 active camera and framing of p01_fighter_a, p02_fighter_b with 18 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_1_full_360_low_orbit",
+            "must_frame_entities": [
+              "p01_fighter_a",
+              "p02_fighter_b"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 18,
+            "stride": 3,
+            "expected_frames": [
+              1,
+              144
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.8
+        },
+        {
+          "id": "CP_D5_shot2_elevated_crane_travel_and_framing_code",
+          "title": "Shot 2 active camera and framing of p02_fighter_b, p03_challenger with 2.2 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_2_elevated_tag_in_crane",
+            "must_frame_entities": [
+              "p02_fighter_b",
+              "p03_challenger"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 2.2,
+            "stride": 4,
+            "expected_frames": [
+              145,
+              264
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.8
+        },
+        {
+          "id": "CP_D5_shot3_low_lateral_track_travel_and_framing_code",
+          "title": "Shot 3 active camera and framing of p02_fighter_b, p03_challenger, p05_tambourine_player with 2.4 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_3_low_lateral_sweep_rescue_track",
+            "must_frame_entities": [
+              "p02_fighter_b",
+              "p03_challenger",
+              "p05_tambourine_player"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 2.4,
+            "stride": 4,
+            "expected_frames": [
+              265,
+              372
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.8
+        },
+        {
+          "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
+          "title": "Shot 4 active camera and framing of p02_fighter_b, p03_challenger, p04_berimbau_player with 3.8 m camera travel",
+          "source": "code_blender",
+          "probe_type": "storyboard_camera",
+          "critical": false,
+          "params": {
+            "shot_id": "shot_4_musician_pov_to_wide_finale_crane",
+            "must_frame_entities": [
+              "p02_fighter_b",
+              "p03_challenger",
+              "p04_berimbau_player"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 3.8,
+            "stride": 4,
+            "expected_frames": [
+              373,
+              480
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 0.92
+          },
+          "max_points": 2.8
+        },
+        {
+          "id": "CP_D5_four_shot_cinematography_orbit_and_180_axis_vlm",
+          "title": "Four-shot multi-scale camera choreography (360-deg ultra-wide internal low orbit -> @145 elevated crane -> @265 fast low lateral track -> @373 >=3.8m crane pull-back framing all 8 people) preserves unobstructed sightlines and Roda-South 180-deg axis across Shots 2-4 (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Evaluate on 0-4 ONLY camera cinematography, shot transitions, sightline clarity, and spatial axis continuity across all 480 frames: (1) Shot 1 (Frames 1-144): smooth unbroken 360-degree clockwise low-angle internal orbit around P01 and P02 returning to Roda-South with zero outer-spectator back occlusion and zero head/foot clipping; (2) Shot 2 (Frames 145-264): elevated diagonal crane sweep on Roda-South framing P03's cartwheel tag-in, P01's exit, and P06's clockwise rotation; (3) Shot 3 (Frames 265-372): fast low-angle lateral tracking shot on Roda-South clearly showing the ankle hook, roll, musician leap-back, and dual pull-up; (4) Shot 4 (Frames 373-480): smooth >=3.8 m pull-back crane on Roda-South from close ring-level framing of P04's berimbau_bow and the P02-P03 handshake out to an elevated full-courtyard panoramic wide framing all 8 people (including P08 walking eastward along the rear walkway through Frame 480), with Roda-West consistently on screen-left and Roda-East on screen-right across Shots 2, 3, and 4.",
+            "pass_criteria": "Four distinct moving camera shots cutting cleanly near Frames 145, 265, and 373; Shot 1 completes a smooth 360-deg clockwise revolution without spectator back-blocking or clipping airborne feet; Shots 2-4 strictly maintain the Roda-South 180-deg hemisphere (Roda-West left, Roda-East right); Shot 4 pulls back wide enough to keep all 8 characters (P01-P08) clearly visible inside the closing panoramic frame through Frame 480.",
+            "deduction_focus": "Audit D5 camera motion, cuts, framing, and 180-deg axis ONLY (do NOT deduct for character joint stiffness): deduct if Shot 1 falls short of a full 360-deg revolution, clips inverted legs out of frame, or passes outside outer spectators so their backs block the fighters; if any of Shots 2-4 is a static locked camera or crosses onto Roda-North flipping left/right orientation; or if Shot 4 fails to pull out wide enough to frame all 8 characters (including P08 on the rear-east walkway) in the finale.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "frames": [
+              1,
+              144,
+              145,
+              264,
+              265,
+              372,
+              373,
+              480
+            ]
+          },
+          "max_points": 1.4
+        },
+        {
+          "id": "CP_D5_shot_1_full_360_low_orbit_view",
+          "title": "Shot 1 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              144
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 1): Start on Frame 1 in the Roda-South front quadrant looking Roda-North (matching the front-side relative bearing of P01 and P02 in inputs/reference.mp4, without the foreground passerby occlusion). Execute one smooth, unbroken 360° clockwise revolution as seen from above (Roda-South -> Roda-West at ~1.5 s -> Roda-North at ~3.0 s -> Roda-East at ~4.5 s -> returning to Roda-South at 6.0 s, Frame 144) at a low camera height (~0.75 m, rising gently to ~1.05 m mid-orbit and returning to ~0.80 m) along a ~3.0 – 3.3 m radius internal orbit inside the ~3.8 – 4.0 m Roda perimeter (3D camera travel >= 18.0 m) using an ultra-wide lens (~16 – 18 mm full-frame equivalent). Because the camera orbits *inside* the outer spectator ring with an ultra-wide vertical field of view (~2.4 – 2.8 m vertical span even for the nearer fighter), no outer participant's back ever blocks P01 and P02, both fighters' complete silhouettes (from planted palms/feet at Z = 0.0 m to highest inverted airborne toes) stay continuously inside the 16:9 frame with generous margin, and the opposite side of the Roda (P03–P07), instruments, P08, and 360° courtyard landmarks sweep across the background in full 3D parallax.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_1_full_360_low_orbit"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_2_elevated_tag_in_crane_view",
+          "title": "Shot 2 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              145,
+              264
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 2): Hard cut at Frame 145 (6.0 s) to an elevated diagonal crane camera on the Roda-South / South-East hemisphere (height ~2.8 m sweeping diagonally westward and slightly downward to ~2.1 m, 3D camera travel >= 2.2 m, looking toward Roda-North-West / North so Roda-West is screen-left and Roda-East is screen-right).",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_2_elevated_tag_in_crane"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_3_low_lateral_sweep_rescue_track_view",
+          "title": "Shot 3 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              265,
+              372
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 3): Hard cut at Frame 265 (11.0 s) to a fast low-angle (~0.75 m height) lateral-arc tracking camera on the Roda-South / South-East hemisphere (3D camera travel >= 2.4 m tracking eastward while looking toward Roda-North / North-East, preserving the 180° axis), keeping an unobstructed close-to-medium sightline on the sweep contact, floor roll, musician evasion, and two-person pull-up rescue.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_3_low_lateral_sweep_rescue_track"
+          },
+          "max_points": 0.35
+        },
+        {
+          "id": "CP_D5_shot_4_musician_pov_to_wide_finale_crane_view",
+          "title": "Shot 4 storyboard and screen direction",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              373,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 8,
+            "question": "Inspect only the camera work in this shot. Cite visible framing, angle, trajectory, screen direction and any missed reveal or obstruction. Camera (Shot 4): Hard cut at Frame 373 (15.5 s) on the Roda-South hemisphere looking Roda-North (~20 – 22 mm wide-angle full-frame equivalent lens): start at an immersive ring-level viewpoint just inside the Roda-South arc (~2.0 m south of center, height ~1.35 m) closely framing P02 and P03 returning to center ring in front of P04's rapid closing berimbau_bow strikes and P05's pandeiro_tambourine, then pull smoothly backward and crane upward (>= 3.8 m 3D pull-back and rise out to ~6.5 – 7.5 m south of center at ~3.2 – 3.6 m height on Roda-South) over 16.2 – 20.0 s (Frames 389 – 480) into an elevated full-courtyard panoramic finale framing all 8 characters (P01–P08), both instruments, musician_bench, the rear walkway, stone retaining wall, and braced fence cleanly inside the 16:9 frame.",
+            "pass_criteria": "The requested camera setup and visible movement hold over the specified interval.",
+            "anchors": {
+              "4": "Exemplary 4-shot cinematography (1.00): Unbroken occlusion-free 360-deg clockwise low orbit in Shot 1, crisp cuts at ~145/265/373 into genuinely moving elevated crane, low lateral track, and >=3.8m ring-to-panoramic crane shots, strict Roda-South 180-deg axis preservation across Shots 2-4, and all 8 characters (P01-P08) framed cleanly in the finale.",
+              "3": "Strong 4-shot execution with 1 minor framing flaw (0.75): Full 360-deg orbit, all 4 distinct moving shots, and 180-deg axis across Shots 2-4 succeed, with brief edge proximity on a high kick toe or peripheral walker.",
+              "2": "Partial cinematography (0.50): Four shots exist, but Shot 1 orbits <270 degrees or suffers transient spectator back-occlusion, 1-2 shots have minimal camera movement, or finale framing crops several outer ring members.",
+              "1": "Major camera defects (0.25): Broken/jerky orbit losing central fighters, 180-deg axis flips across Shots 2-4, or missing shot cuts.",
+              "0": "Failed camera grammar (0.00): Static single camera or unreadable framing throughout."
+            },
+            "shot_id": "shot_4_musician_pov_to_wide_finale_crane"
+          },
+          "max_points": 0.35
+        }
+      ]
+    },
+    {
+      "id": "R6_acrobatic_and_living_crowd_biomechanics",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_planted_foot_skating_roda_code",
+          "title": "Settled Phase-4 perimeter footwork anti-skating probe across planted Roda ring participants (P01, P05, P06, P07) over Frames 408-480 on Z=0 courtyard_floor (p75 horizontal slip <= 0.08 m/s)",
+          "source": "code_blender",
+          "probe_type": "foot_skating_speed",
+          "critical": false,
+          "params": {
+            "actor_ids": [
+              "p01_fighter_a",
+              "p05_tambourine_player",
+              "p06_ring_clapper_west",
+              "p07_ring_clapper_se"
+            ],
+            "floor_entity": "courtyard_floor",
+            "stance_margin_m": 0.035,
+            "frame_range": [
+              408,
+              480
+            ],
+            "stride": 2
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.08,
+            "eps_max": 0.38
+          },
+          "max_points": 2.0
+        },
+        {
+          "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part1",
+          "title": "Hand-supported kicks and inverted cartwheels",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Using the supplied evidence, assess Hand-supported kicks and inverted cartwheels. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Hand-planted kicks and inverted cartwheels show a continuous transfer of load through the supporting arms.",
+            "deduction_focus": "Score only Hand-supported kicks and inverted cartwheels. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Hand-planted kicks and inverted cartwheels show a continuous transfer of load through the supporting arms.",
+              "3": "The required Hand-supported kicks and inverted cartwheels is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              25,
+              49,
+              72,
+              96,
+              120,
+              144,
+              145,
+              165,
+              185,
+              204,
+              224,
+              244,
+              264
+            ]
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part2",
+          "title": "Floor roll and assisted recovery",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              269,
+              372
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Using the supplied evidence, assess Floor roll and assisted recovery. Cite the relevant camera view or frame range.",
+            "pass_criteria": "The floor roll slows progressively and the assisted pull-up visibly loads the knees.",
+            "deduction_focus": "Score only Floor roll and assisted recovery. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "The floor roll slows progressively and the assisted pull-up visibly loads the knees.",
+              "3": "The required Floor roll and assisted recovery is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              265,
+              283,
+              301,
+              318,
+              336,
+              354,
+              372
+            ]
+          },
+          "max_points": 4.0
+        },
+        {
+          "id": "CP_D6_capoeira_acrobatics_roll_and_crowd_kinematics_vlm_part3",
+          "title": "Ginga, instrument playing and ensemble timing",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "default_window": [
+              1,
+              480
+            ],
+            "clip_pad_frames": 0,
+            "num_frames": 12,
+            "question": "Using the supplied evidence, assess Ginga, instrument playing and ensemble timing. Cite the relevant camera view or frame range.",
+            "pass_criteria": "Ginga, clapping and instrument players maintain legible coordinated motion around the roda.",
+            "deduction_focus": "Score only Ginga, instrument playing and ensemble timing. Cite the observable deviation and frame or camera. Other components are scored independently.",
+            "anchors": {
+              "4": "Ginga, clapping and instrument players maintain legible coordinated motion around the roda.",
+              "3": "The required Ginga, instrument playing and ensemble timing is clear with a minor localized deviation.",
+              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
+              "1": "Only isolated elements are recognizable; the main requirement fails.",
+              "0": "The required feature or action is absent or contradicted."
+            },
+            "reference_images": [
+              "inputs/granularity_reference.png"
+            ],
+            "frames": [
+              1,
+              25,
+              49,
+              72,
+              96,
+              120,
+              144,
+              373,
+              391,
+              409,
+              426,
+              444,
+              462,
+              480
+            ]
+          },
+          "max_points": 2.0
+        }
+      ]
+    }
+  ],
+  "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use clay figures with segmented limbs for the roda and solid instrument silhouettes.",
+  "judge_revision": "final35-20261212",
+  "aggregation_revision": "independent-v1"
+}
