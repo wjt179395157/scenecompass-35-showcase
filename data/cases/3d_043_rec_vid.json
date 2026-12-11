@@ -871,6 +871,415 @@
       "title": "MuJoCo 直线滑轨抽屉分尺度运动学探针（单位 m）：全场景包含 >=7 个铰接关节，且单独驱动冰箱上层冷冻抽屉、东侧备餐顶排抽屉与灶旁顶层抽屉 3 组执行器均在 600 步内避开木凳与购物袋无碰撞水平拉出 >=0.14 m"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "53.6 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 Blender 4.5 三维场景（submission/scene.blend）、MuJoCo 物理仿真场景与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering Blender 4.5 3D scene (submission/scene.blend), MuJoCo physics XML, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_frame_0066.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_frame_0066.png",
+          "path": "media/3d_043_rec_vid/gen_cam_frame_0066.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_frame_0901.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_frame_0901.png",
+          "path": "media/3d_043_rec_vid/gen_cam_frame_0901.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_frame_1399.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_frame_1399.png",
+          "path": "media/3d_043_rec_vid/gen_cam_frame_1399.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_frame_1933.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_frame_1933.png",
+          "path": "media/3d_043_rec_vid/gen_cam_frame_1933.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_frame_3620.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_frame_3620.png",
+          "path": "media/3d_043_rec_vid/gen_cam_frame_3620.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_frame_3872.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_frame_3872.png",
+          "path": "media/3d_043_rec_vid/gen_cam_frame_3872.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_NE.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_NE.png",
+          "path": "media/3d_043_rec_vid/gen_quad_NE.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_NW.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_NW.png",
+          "path": "media/3d_043_rec_vid/gen_quad_NW.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_SE.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_SE.png",
+          "path": "media/3d_043_rec_vid/gen_quad_SE.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_SW.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_SW.png",
+          "path": "media/3d_043_rec_vid/gen_quad_SW.png",
+          "kind": "image"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 82.72,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.9375,
+          "score": 18.75,
+          "max_score": 20.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.75,
+          "score": 12.0,
+          "max_score": 16.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 0.9154,
+          "score": 21.97,
+          "max_score": 24.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 1.0,
+          "score": 18.0,
+          "max_score": 18.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.0,
+          "score": 0.0,
+          "max_score": 10.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 1.0,
+          "score": 12.0,
+          "max_score": 12.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_22_kitchen_and_dining_entities_present_and_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_multizone_kitchen_topology_and_hollow_cavities",
+          "item": "[D1] All 22 multi-zone kitchen and window-dining entities (tile floor, backface-culled walls/ceiling, east prep & hutch run, L-turn cabinets, recessed sink & faucet, dishwasher, gas range, overhead microwave, French-door refrigerator, southwest pantry, hinged room door, 2 stools, totes, laundry sorter, pantry bookcase, air cooler, mirrored dresser, dining table, 4 chairs, fruit bowl, stockpot & tableware) present as distinct non-merged meshes",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 22/22 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_overhead_microwave_elevation_and_cooktop_clearance",
+          "dimension": "D1",
+          "rubric_id": "R1_multizone_kitchen_topology_and_hollow_cavities",
+          "item": "[D1] Open over-range cooking clearance: overhead_microwave maintains >=0.20m vertical separation above gas_range_oven backguard (never fused into a monolithic block)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(overhead_microwave <-> gas_range_oven) over frames [1,1] = 308.0 mm (min=308.0mm, max=308.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_dining_fruit_bowl_tabletop_elevation_above_floor",
+          "dimension": "D1",
+          "rubric_id": "R1_multizone_kitchen_topology_and_hollow_cavities",
+          "item": "[D1] Elevated pedestal dining tabletop geometry: dining_fruit_bowl maintains >=0.65m vertical height clearance above kitchen_tile_floor",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(dining_fruit_bowl <-> kitchen_tile_floor) over frames [1,1] = 760.0 mm (min=760.0mm, max=760.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_open_cavities_doorways_and_backface_shell_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_multizone_kitchen_topology_and_hollow_cavities",
+          "item": "[D1] Multi-zone 3D structural topology, backface-culled room shell & true open hollow cavities: unobstructed exterior quad_NE/NW/SE/SW inspection, open north hallway & southwest office doorways, depressed corner sink basin, open hutch & pantry bookcase shelves, and open under-furniture leg clearances (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_frame_0066..3872, quad_NE..SW] The 3D reconstruction successfully implements backface culling, open negative-space topology across furniture and shelving, and functional doorway openings with high overall scene completeness. | Observed Defects: cam_frame_1933: Minor geometric simplification and slight mesh coarseness on small tabletop clutter and chair wireframes relative to full studio baseline fidelity.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_frame_1933: Minor geometric simplification and slight mesh coarseness on small tabletop clutter and chair wireframes relative to full studio baseline fidelity."
+          ]
+        },
+        {
+          "id": "CP_D2_multizone_prop_identities_and_pbr_materials_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_walkthrough_reference_pbr_and_relighting_alignment",
+          "item": "[D2] Cross-zone object identity, color coding, and Principled BSDF / PBR material fidelity against 40777060.mov walkthrough anchors (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_frame_0066..cam_frame_3872] Cabinetry, appliances, dining set, and major floor props align well with the reference scene with minor detail simplifications. | Observed Defects: cam_frame_0066..cam_frame_3872: Heavy render noise and simplified micro-textures across cabinet fronts and smaller countertop props relative to reference footage.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_frame_0066..cam_frame_3872: Heavy render noise and simplified micro-textures across cabinet fronts and smaller countertop props relative to reference footage."
+          ]
+        },
+        {
+          "id": "CP_D2_interior_skylight_luminaire_and_window_relighting_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_walkthrough_reference_pbr_and_relighting_alignment",
+          "item": "[D2] Physically plausible 3D interior relighting from recessed kitchen skylight well, ceiling downlights, dining dome fixture, and daylight windows without unlit/emissive cheats (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | cam_frame_0066..3872, quad_NE..SW] The reconstruction exhibits physically plausible interior illumination matching overhead and window sources, though lighting shows minor flatness and diffuse contact shadows. | Observed Defects: cam_frame_0066..3872: Noticeable render noise and slightly flat, uniform ambient illumination across cabinetry surfaces.; cam_frame_1933: Shadow grounding beneath the dining chairs and table is somewhat soft and diffuse compared to reference.",
+          "raw_level": 3,
+          "observed_defects": [
+            "cam_frame_0066..3872: Noticeable render noise and slightly flat, uniform ambient illumination across cabinetry surfaces.",
+            "cam_frame_1933: Shadow grounding beneath the dining chairs and table is somewhat soft and diffuse compared to reference."
+          ]
+        },
+        {
+          "id": "CP_D3_built_in_cabinets_and_major_appliances_floor_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+          "item": "[D3] Grounded cabinetry & major appliance floor contact: east_prep_cabinet_and_hutch_run, sink_and_l_counter_cabinets, stainless_dishwasher, gas_range_oven, french_door_refrigerator, and southwest_fridge_pantry contact kitchen_tile_floor within <=20mm",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "max surface gap(east_prep_cabinet_and_hutch_run+sink_and_l_counter_cabinets+stainless_dishwasher+gas_range_oven+french_door_refrigerator+southwest_fridge_pantry <-> kitchen_tile_floor) over frames [1,1] = 0.5 mm (min=0.5mm, max=0.5mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_dining_and_movable_furniture_floor_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+          "item": "[D3] Grounded furniture, stools, cart & floor clutter contact: dining_pedestal_table, wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, rolling_laundry_sorter, wooden_pantry_bookcase, portable_air_cooler, antique_mirrored_dresser, and floor_shopping_totes rest on kitchen_tile_floor within <=20mm",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.984,
+          "passed": true,
+          "evidence": "max surface gap(dining_pedestal_table+wrought_iron_dining_chairs+wooden_bar_stool+two_step_wooden_stool+rolling_laundry_sorter+wooden_pantry_bookcase+portable_air_cooler+antique_mirrored_dresser+floor_shopping_totes <-> kitchen_tile_floor) over frames [1,1] = 21.6 mm (min=21.6mm, max=21.6mm) -> norm=0.98"
+        },
+        {
+          "id": "CP_D3_multizone_12pair_bvh_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+          "item": "[D3] Zero volumetric mesh interpenetration across 12 tight stool/floor, stool/refrigerator, bar-stool/floor, sorter/bookcase, totes/cabinet, dining-table/floor, chairs/table, and vessel/tabletop pairs (2.5mm normal-inset BVH)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.927,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 12 pair(s) over [1,1] = 0.0094 (worst: dining_tableware_and_stockpot<->dining_pedestal_table @ frame 1) -> norm=0.93"
+        },
+        {
+          "id": "CP_D3_visual_grounding_and_tabletop_contact_closure_vlm",
+          "dimension": "D3",
+          "rubric_id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+          "item": "[D3] Visual support equilibrium across kitchen & dining zones: flush chair/stool legs, caster wheels, pedestal base, shopping totes, and tabletop vessels without hovering or sinking (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 67..3873] Major furniture, appliances, and fixtures are stably grounded to the floor and walls, with only minor contact simplifications on tabletop vessels and chair legs. | Observed Defects: Frame 1933: Minor contact seating ambiguity around the dining chair legs and small tabletop items on the dining pedestal table.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1933: Minor contact seating ambiguity around the dining chair legs and small tabletop items on the dining pedestal table."
+          ]
+        },
+        {
+          "id": "CP_D4_dining_vessels_to_pedestal_table_load_contact",
+          "dimension": "D4",
+          "rubric_id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium",
+          "item": "[D4] Dining tabletop load path closure: dining_fruit_bowl and dining_tableware_and_stockpot maintain direct bearing contact (<=15mm) atop dining_pedestal_table",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "max surface gap(dining_fruit_bowl+dining_tableware_and_stockpot <-> dining_pedestal_table) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_recessed_sink_to_l_counter_mounting_contact",
+          "dimension": "D4",
+          "rubric_id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium",
+          "item": "[D4] Countertop sink mounting closure: recessed_sink_basin_and_faucet mounts flush into sink_and_l_counter_cabinets within <=15mm",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(recessed_sink_basin_and_faucet <-> sink_and_l_counter_cabinets) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_overhead_microwave_to_upper_cabinet_mounting_contact",
+          "dimension": "D4",
+          "rubric_id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium",
+          "item": "[D4] Suspended appliance load path closure: overhead_microwave mounts directly to upper wall cabinetry of sink_and_l_counter_cabinets within <=20mm",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(overhead_microwave <-> sink_and_l_counter_cabinets) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_hinged_room_door_to_wall_jamb_mounting_contact",
+          "dimension": "D4",
+          "rubric_id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium",
+          "item": "[D4] Doorway hinge mounting closure: southwest_hinged_room_door connects directly to southwest_office_doorway jamb on kitchen_walls_and_ceiling within <=25mm",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(southwest_hinged_room_door <-> kitchen_walls_and_ceiling) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_mujoco_14body_passive_gravity_settling",
+          "dimension": "D4",
+          "rubric_id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium",
+          "item": "[D4] MuJoCo passive gravity equilibrium: >=14 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo gravity settle (3.0s across 24 DOF bodies): max_drift=0.01mm, max_init_pen=0.00mm -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_frame0066_east_prep_frustum_registration_code",
+          "dimension": "D5",
+          "rubric_id": "R5_calibrated_camera_projection_and_multizone_framing",
+          "item": "[D5] Calibrated East Prep & Hutch camera frame_0066 (frame_index=66, pts=18473) projects floor_shopping_totes cleanly within valid NDC frustum bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_frame_0066_east_prep_and_hutch [1,1] cam=frame_0066: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_frame0901_range_and_microwave_frustum_registration_code",
+          "dimension": "D5",
+          "rubric_id": "R5_calibrated_camera_projection_and_multizone_framing",
+          "item": "[D5] Calibrated West Cooking camera frame_0901 (frame_index=901, pts=252178) projects overhead_microwave and gas_range_oven cleanly within valid NDC frustum bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_frame_0901_range_and_microwave [1,1] cam=frame_0901: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_frame1399_fridge_stool_door_frustum_registration_code",
+          "dimension": "D5",
+          "rubric_id": "R5_calibrated_camera_projection_and_multizone_framing",
+          "item": "[D5] Calibrated West Refrigeration camera frame_1399 (frame_index=1399, pts=391562) projects french_door_refrigerator and southwest_hinged_room_door cleanly within valid NDC frustum bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "Shot shot_frame_1399_refrigerator_stool_and_door [1,1] cam=frame_1399: framing_rate=50.00%, cam_travel=0.00m (req>=0.00m) -> norm=0.00"
+        },
+        {
+          "id": "CP_D5_frame1933_window_dining_frustum_registration_code",
+          "dimension": "D5",
+          "rubric_id": "R5_calibrated_camera_projection_and_multizone_framing",
+          "item": "[D5] Calibrated South Window Dining camera frame_1933 (frame_index=1933, pts=541022) projects wooden_pantry_bookcase, dining_pedestal_table, wrought_iron_dining_chairs, dining_fruit_bowl, dining_tableware_and_stockpot, and portable_air_cooler within valid NDC frustum bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_frame_1933_window_dining_and_bookcase [1,1] cam=frame_1933: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_frame3620_southwest_pantry_doorway_frustum_registration_code",
+          "dimension": "D5",
+          "rubric_id": "R5_calibrated_camera_projection_and_multizone_framing",
+          "item": "[D5] Calibrated Southwest Office Doorway camera frame_3620 (frame_index=3620, pts=1013191) projects southwest_fridge_pantry cleanly alongside the open office doorway sightline",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_frame_3620_southwest_pantry_and_office_doorway [1,1] cam=frame_3620: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_frame3872_north_doorway_sink_dishwasher_frustum_code",
+          "dimension": "D5",
+          "rubric_id": "R5_calibrated_camera_projection_and_multizone_framing",
+          "item": "[D5] Calibrated North Hallway Doorway & L-Turn Sink camera frame_3872 (frame_index=3872, pts=1083722) projects stainless_dishwasher and recessed_sink_basin_and_faucet cleanly within valid NDC frustum bounds",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_frame_3872_north_doorway_sink_and_dishwasher [1,1] cam=frame_3872: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_multiview_projection_and_doorway_sightlines_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_calibrated_camera_projection_and_multizone_framing",
+          "item": "[D5] Calibrated 6-camera frustum registration, foreground-to-background occlusion order, and open north/southwest doorway sightlines against 40777060.mov without per-frame pose tampering (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 67..3873] All calibrated camera views match the target perspectives and maintain clear sightlines through the key doorways, exhibiting only minor decimeter framing shifts. | Observed Defects: Frame 1400: Minor perspective translation offset observed in cam_frame_1399 relative to the refrigerator and doorway.; Frame 3873: Slight framing boundary discrepancy near the north hallway opening in cam_frame_3872.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 1400: Minor perspective translation offset observed in cam_frame_1399 relative to the refrigerator and doorway.",
+            "Frame 3873: Slight framing boundary discrepancy near the north hallway opening in cam_frame_3872."
+          ]
+        },
+        {
+          "id": "CP_D6_mujoco_rotational_doors_hinge_sweep",
+          "dimension": "D6",
+          "rubric_id": "R6_mujoco_unit_separated_hinge_and_drawer_kinematics",
+          "item": "[D6] MuJoCo rotational door kinematics (rad): >=7 total articulated joints present and all 4 hinged doors (dishwasher_door_hinge_motor, microwave_door_hinge_motor, under_sink_door_hinge_motor, office_room_door_hinge_motor) sweep >=0.35 rad individually within 600 steps without collision or NaNs",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo sweep: dishwasher_door_hinge_motor:travel=1.442(ok), microwave_door_hinge_motor:travel=1.130(ok), under_sink_door_hinge_motor:travel=1.080(ok), office_room_door_hinge_motor:travel=0.683(ok) -> norm=1.00"
+        },
+        {
+          "id": "CP_D6_mujoco_linear_drawers_slide_sweep",
+          "dimension": "D6",
+          "rubric_id": "R6_mujoco_unit_separated_hinge_and_drawer_kinematics",
+          "item": "[D6] MuJoCo linear drawer kinematics (m): >=7 total articulated joints present and all 3 pull-out drawers (fridge_upper_freezer_slide_motor, east_prep_top_drawer_slide_motor, range_side_top_drawer_slide_motor) slide >=0.14 m individually within 600 steps without colliding with stools, totes, or adjacent cabinets",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo sweep: fridge_upper_freezer_slide_motor:travel=0.264(ok), east_prep_top_drawer_slide_motor:travel=0.227(ok), range_side_top_drawer_slide_motor:travel=0.227(ok) -> norm=1.00"
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 82.72 / 100."
+    }
+  ]
 }
