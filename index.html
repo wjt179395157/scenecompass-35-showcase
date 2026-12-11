@@ -556,7 +556,7 @@
     </div>
   </div>
 
-  <script src="data/cases_bundle.js"></script>
+  <script src="data/cases_bundle.js?v=4bbf94c05745"></script>
   <script>
     (function () {
       let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
@@ -1340,23 +1340,6 @@
       });
 
       renderAll();
-
-      // Live JSON refresh on HTTP(S): read straight from Git main branch first so pushes appear instantaneously without Pages CDN lag
-      if (location.protocol.startsWith("http")) {
-        const rawBundleUrl = `https://raw.githubusercontent.com/wjt179395157/scenecompass-35-showcase/main/data/cases_bundle.json?t=${Date.now()}`;
-        fetch(rawBundleUrl, { cache: "no-store" })
-          .then(r => r.ok ? r.json() : fetch(`data/cases_bundle.json?t=${Date.now()}`, { cache: "no-store" }).then(r2 => r2.ok ? r2.json() : null))
-          .catch(() => fetch(`data/cases_bundle.json?t=${Date.now()}`, { cache: "no-store" }).then(r2 => r2.ok ? r2.json() : null))
-          .then(fresh => {
-            if (fresh && fresh.index) {
-              bundle = fresh;
-              renderAll();
-              const m = (location.hash || "").match(/case=([a-zA-Z0-9_]+)/);
-              if (m && (bundle.cases || {})[m[1]]) openCaseDetail(m[1]);
-            }
-          })
-          .catch(() => {});
-      }
 
       const m = (location.hash || "").match(/case=([a-zA-Z0-9_]+)/);
       if (m && (bundle.cases || {})[m[1]]) openCaseDetail(m[1]);

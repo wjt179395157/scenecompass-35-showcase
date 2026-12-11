@@ -4,6 +4,8 @@ SceneCompass Professor-Facing Bilingual (ZH / EN) Benchmark Showcase — Increme
 """
 import argparse
 import datetime as dt
+import re
+import hashlib
 import json
 import shutil
 import subprocess
@@ -104,6 +106,12 @@ def rebuild_bundle() -> dict:
         encoding="utf-8",
     )
     print(f"[OK] Rebuilt {BUNDLE_JS.name} & {BUNDLE_JSON.name} ({published_count}/{index_data['total_cases']} cases published)")
+    # Keep the page and its cached data on the same release.
+    version = hashlib.sha256(BUNDLE_JS.read_bytes()).hexdigest()[:12]
+    page = SITE_ROOT / "index.html"
+    html = re.sub(r'src="data/cases_bundle\.js(?:\?v=[a-f0-9]+)?"',
+                  f'src="data/cases_bundle.js?v={version}"', page.read_text(encoding="utf-8"))
+    page.write_text(html, encoding="utf-8")
     return index_data
 
 
