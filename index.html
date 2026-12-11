@@ -531,6 +531,14 @@
         <div class="taxonomy-grid" id="taxonomy-grid"></div>
       </section>
 
+      <details class="hero" id="score-summary" open>
+        <summary id="score-summary-heading"></summary>
+        <p id="score-summary-status"></p>
+        <div style="max-height: 24rem; overflow: auto">
+          <table id="score-summary-table"></table>
+        </div>
+      </details>
+
       <div class="toolbar">
         <div class="filter-row" id="track-filters"></div>
         <div class="filter-row" id="cat-filters"></div>
@@ -556,6 +564,7 @@
     </div>
   </div>
 
+  <script id="score-snapshot" type="application/json">{"updated_at": "2026-12-12 00:00:31", "scores": {"3d_059_edit": 93.54, "3d_044_rec_vid": 93.28, "4d_112_gen_txt": 81.74, "4d_122_gen_txt": 82.23, "4d_064_edit": 64.23, "4d_066_edit": 89.77, "4d_132_gen_img": 81.01, "4d_083_edit": 77.47, "4d_096_edit": 79.87, "4d_056_edit": 80.0, "4d_147_gen_img": 69.19, "4d_116_gen_txt": 83.0, "4d_028_rec_vid": 70.13, "3d_057_edit": 93.48, "4d_159_gen_img": 87.12, "4d_051_cont_vid": 77.32, "4d_080_edit": 81.17, "4d_052_edit": 77.25, "4d_085_edit": 78.97, "3d_003_rec_img": 91.65, "4d_160_gen_img": 81.84, "3d_043_rec_vid": 82.72, "4d_070_edit": 75.64, "3d_001_rec_img": 58.71, "4d_137_gen_img": 59.65, "4d_023_rec_vid": 83.52, "4d_047_cont_vid": 78.35, "3d_097_gen_txt": 91.06, "4d_145_gen_img": 78.47, "3d_098_gen_txt": 91.12, "3d_002_rec_img": 69.58, "4d_033_rec_vid": 89.67, "4d_045_cont_vid": 78.26, "4d_153_gen_img": 83.49}, "active": ["4d_157_gen_img"], "pending": []}</script>
   <script src="data/cases_bundle.js?v=96cc74281bf2"></script>
   <script>
     (function () {
@@ -1329,10 +1338,38 @@
         `;
       }
 
+      function renderScoreSummary() {
+        const chinese = lang === "zh";
+        const snapshot = JSON.parse(document.getElementById("score-snapshot").textContent);
+        const cases = bundle.index.cases;
+        const completed = cases.filter(item => Object.hasOwn(snapshot.scores, item.task_id)).length;
+        document.getElementById("score-summary-heading").textContent = chinese ? "成绩总览" : "Score overview";
+        document.getElementById("score-summary-status").textContent = chinese
+          ? `${completed} / ${cases.length} 道已出分 · 北京时间 ${snapshot.updated_at}`
+          : `${completed} of ${cases.length} scored · ${snapshot.updated_at} (UTC+8)`;
+        const rows = cases.map(item => {
+          const id = item.task_id;
+          const title = (chinese ? item.title_zh : item.title_en) || id;
+          const score = snapshot.scores[id];
+          const status = score != null ? score.toFixed(2)
+            : snapshot.active.includes(id) ? (chinese ? "运行中" : "Running")
+            : snapshot.pending.includes(id) ? (chinese ? "排队中" : "Queued")
+            : (chinese ? "待出分" : "Awaiting score");
+          return `<tr><td><a href="#case=${escapeHtml(id)}" data-task="${escapeHtml(id)}">${escapeHtml(title)}</a></td><td>${status}</td></tr>`;
+        }).join("");
+        const table = document.getElementById("score-summary-table");
+        table.innerHTML = `<thead><tr><th scope="col">${chinese ? "题目" : "Task"}</th><th scope="col">${chinese ? "成绩 / 100" : "Score / 100"}</th></tr></thead><tbody>${rows}</tbody>`;
+        table.querySelectorAll("a[data-task]").forEach(link => link.addEventListener("click", event => {
+          event.preventDefault();
+          openCaseDetail(link.dataset.task);
+        }));
+      }
+
       function renderAll() {
         document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
         renderStaticChrome();
         renderTaxonomyCards();
+        renderScoreSummary();
         renderGallery();
         if (activeCaseId) renderCaseDetail();
       }
