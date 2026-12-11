@@ -867,7 +867,7 @@ def build_static_views_mosaic(image_paths: list[Path], title: str) -> str:
 
 
 BLENDER_3D_MULTIVIEW_HARNESS = r'''
-import bpy, math, sys
+import bpy, math, os, sys
 from pathlib import Path
 from mathutils import Vector
 
@@ -876,13 +876,39 @@ out_dir.mkdir(parents=True, exist_ok=True)
 scene = bpy.context.scene
 scene.frame_set(scene.frame_start)
 
-# Prefer EEVEE Next / EEVEE for fast deterministic PBR inspection; fallback to Workbench
-for eng in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE", "BLENDER_WORKBENCH"):
+def configure_cycles_cpu():
+    scene.render.engine = "CYCLES"
+    if hasattr(scene, "cycles"):
+        scene.cycles.device = "CPU"
+        scene.cycles.samples = 12
+        scene.cycles.use_denoising = False
+        scene.cycles.max_bounces = 3
+        scene.cycles.transparent_max_bounces = 6
+
+# Headless Linux without X11/Wayland cannot initialize OpenGL for EEVEE/Workbench; use Cycles CPU directly
+if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
+    configure_cycles_cpu()
+else:
+    for eng in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE", "CYCLES"):
+        try:
+            if eng == "CYCLES":
+                configure_cycles_cpu()
+            else:
+                scene.render.engine = eng
+            break
+        except Exception:
+            continue
+
+def render_still(out_path: Path):
+    scene.render.filepath = str(out_path)
     try:
-        scene.render.engine = eng
-        break
+        bpy.ops.render.render(write_still=True)
     except Exception:
-        continue
+        pass
+    if not out_path.is_file() and scene.render.engine != "CYCLES":
+        configure_cycles_cpu()
+        scene.render.filepath = str(out_path)
+        bpy.ops.render.render(write_still=True)
 
 scene.render.resolution_x = 1280
 scene.render.resolution_y = 720
@@ -902,8 +928,7 @@ else:
 for c in cams:
     scene.camera = c
     safe = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in c.name)
-    scene.render.filepath = str(out_dir / f"cam_{safe}.png")
-    bpy.ops.render.render(write_still=True)
+    render_still(out_dir / f"cam_{safe}.png")
 
 # 2) Render 4 diagnostic quadrant oblique views covering the scene bounding box
 dg = bpy.context.evaluated_depsgraph_get()
@@ -926,8 +951,7 @@ if pts:
         direction = center - cam_obj.location
         cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
         scene.camera = cam_obj
-        scene.render.filepath = str(out_dir / f"{tag}.png")
-        bpy.ops.render.render(write_still=True)
+        render_still(out_dir / f"{tag}.png")
 '''
 
 
@@ -947,7 +971,7 @@ def ensure_3d_inspection_renders(blend_path: Path, submission_dir: Path) -> list
             ["blender", "-b", str(blend_path), "--python", str(script_p), "--", str(render_dir)],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
-            timeout=300,
+            timeout=900,
             check=False,
         )
     except Exception:
@@ -1006,11 +1030,15 @@ def run_mujoco_probes(submission_dir: Path, mujoco_probes: list[dict[str, Any]])
             elif ptype == "mujoco_actuator_sweep":
                 req_acts = p.get("actuator_names") or []
                 min_joints = int(p.get("min_articulated_joints", max(1, len(req_acts))))
-                hinge_slide_jnts = [j for j in range(model.njnt) if model.jnt_type[j] in (mujoco.mjtJoint.mjJNT_HINGE, mujoco.mjtJoint.mjJNT_SLIDE)]
+                hinge_slide_jnts = [
+                    j for j in range(model.njnt)
+                    if int(model.jnt_type[j]) in (int(mujoco.mjtJoint.mjJNT_HINGE), int(mujoco.mjtJoint.mjJNT_SLIDE))
+                ]
                 if len(hinge_slide_jnts) < min_joints:
                     out[pid] = {"raw_value": 0.0, "evidence": f"Found {len(hinge_slide_jnts)} hinge/slide joints (req>={min_joints})"}
                     continue
                 passed_sweeps, notes = 0, []
+                sweep_steps = max(600, min(4000, int(round(2.0 / max(1e-4, model.opt.timestep)))))
                 targets = req_acts if req_acts else [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, j) or f"jnt_{j}" for j in hinge_slide_jnts[:4]]
                 for tgt in targets:
                     data = mujoco.MjData(model)
@@ -1024,7 +1052,7 @@ def run_mujoco_probes(submission_dir: Path, mujoco_probes: list[dict[str, Any]])
                         cr = model.actuator_ctrlrange[aid]
                         hi = float(cr[1]) if abs(cr[1] - q0) >= abs(cr[0] - q0) else float(cr[0])
                         data.ctrl[aid] = hi
-                        for _ in range(600):
+                        for _ in range(sweep_steps):
                             mujoco.mj_step(model, data)
                         travel = abs(float(data.qpos[qadr]) - q0)
                     elif jid >= 0:
