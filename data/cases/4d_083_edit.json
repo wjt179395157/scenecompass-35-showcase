@@ -927,6 +927,391 @@
       "criteria": "4分要求全部运动车轮按行驶距离纯滚动无锁死无倒转、加减速曲线平滑且俯仰克制、变道具备真实前轮转向与车身偏航弧线（零无偏航螃蟹横移），且 P01–P03 迈步交替、挥牌及负重折髋屈膝抬放设备箱自然鲜活零滑步。"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "62.9 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4 与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4, and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1920 × 1080 · 24 fps · 480 frames (20.0 s)）",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1920 × 1080 · 24 fps · 480 frames (20.0 s))",
+          "path": "media/4d_083_edit/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 77.47,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.875,
+          "score": 10.5,
+          "max_score": 12.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.8333,
+          "score": 11.67,
+          "max_score": 14.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 1.0,
+          "score": 24.0,
+          "max_score": 24.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.75,
+          "score": 18.0,
+          "max_score": 24.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.95,
+          "score": 13.3,
+          "max_score": 14.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.0,
+          "score": 0.0,
+          "max_score": 12.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_18_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_coarse_object_color_white_model_granularity_and_cast",
+          "item": "[D1] All 18 required entities (4 vehicles, decoupled v02_brake_lamps, 3 roadside workers, explicit grasp hand blocks, safety_cone_taper, warning_paddle, equipment_crate, and 4 highway landmarks) present and decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 18/18 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_coarse_solid_color_granularity_and_workzone_geometry_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_coarse_object_color_white_model_granularity_and_cast",
+          "item": "[D1] All 4 vehicles, 3 coarse block-figure roadside workers, cross-scale work-zone props, and 360-deg wooded mountain highway corridor maintain consistent untextured coarse volumetric object-color white-model geometry (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..460] The scene maintains unified coarse volumetric geometry, solid matte shading, and all required assets (vehicles, workers, cones, paddle) across the corridor with minimal prop simplification. | Observed Defects: Frame 263..329: Minor geometric simplification observed on the equipment crate handles and pickup tailgate latch details relative to the vehicle primitives.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 263..329: Minor geometric simplification observed on the equipment crate handles and pickup tailgate latch details relative to the vehicle primitives."
+          ]
+        },
+        {
+          "id": "CP_D2_highway_and_parked_workzone_world_lock_code",
+          "dimension": "D2",
+          "rubric_id": "R2_baseline_frame1_continuity_and_world_locked_corridor",
+          "item": "[D2] Static highway corridor landmarks, parked V04_service_pickup, and 4-cone safety_cone_taper remain rigidly world-locked across Frames 1-480 (banning scrolling conveyor-belt roads and cone knockdowns)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['highway_roadbed', 'dashed_center_divider', 'east_emergency_turnout_apron', 'wooded_mountain_corridor', 'v04_service_pickup', 'safety_cone_taper'] over [1,480] = 0.0 mm (worst: safety_cone_taper) -> norm=1.00"
+        },
+        {
+          "id": "CP_D2_frame1_baseline_continuity_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_baseline_frame1_continuity_and_world_locked_corridor",
+          "item": "[D2] Frames 1-144 baseline preservation against inputs/baseline.mp4 (preserved East-lane V01/V02 identities, roadbed, dashed divider, guardrails, and wooded mountain corridor) plus southbound West-lane V03_oncoming_van approach (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..144] Highway assets, vehicle identities, and the oncoming van addition match reference requirements well, though an abrupt perspective change occurs toward the end of the interval. | Observed Defects: Frame 132..144: Premature camera cut to an elevated side angle deviates from the continuous corridor tracking perspective established in the baseline reference.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 132..144: Premature camera cut to an elevated side angle deviates from the continuous corridor tracking perspective established in the baseline reference."
+          ]
+        },
+        {
+          "id": "CP_D2_turnout_workzone_and_compass_staging_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_baseline_frame1_continuity_and_world_locked_corridor",
+          "item": "[D2] Fixed-compass spatial staging of the East-turnout maintenance work zone (V04_service_pickup with open tailgate, 4-cone safety_cone_taper, P01_flagger + warning_paddle, P02/P03 + equipment_crate on east_emergency_turnout_apron) and multi-lane compass layout (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 160..420] The turnout work zone and vehicles adhere well to directional and spatial staging requirements on the East shoulder, but there is a slight defect with the cone buffer count. | Observed Defects: Frame 235..315: The longitudinal taper contains only 3 visible traffic cones buffering the turnout area rather than the specified 4-cone taper setup.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 235..315: The longitudinal taper contains only 3 visible traffic cones buffering the turnout area rather than the specified 4-cone taper setup."
+          ]
+        },
+        {
+          "id": "CP_D3_v01_v02_full_timeline_roadbed_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Continuous tire-to-roadbed grounding (p90 gap <= 15 mm) for both V01_gray_sedan and V02_purple_coupe on highway_roadbed across Frames 1-480",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p90 surface gap(v01_gray_sedan+v02_purple_coupe <-> highway_roadbed) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_v02_braking_pitch_tire_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Grounded tire support during active braking nose pitch-down: V02_purple_coupe maintains flush roadbed contact (max gap <= 15 mm) across v02_active_braking_and_speed_match",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "max surface gap(v02_purple_coupe <-> highway_roadbed) over frames [90,134] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_v03_oncoming_and_turnout_assets_grounding_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Grounded tire contact for V03_oncoming_van on highway_roadbed during v03_oncoming_van_west_lane_pass (p90 gap <= 15 mm)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p90 surface gap(v03_oncoming_van <-> highway_roadbed) over frames [165,185] = 11.6 mm (min=0.0mm, max=12.6mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_v04_pickup_and_cones_turnout_seating_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Parked V04_service_pickup tires and all 4 safety_cone_taper bases sit flush on east_emergency_turnout_apron (p90 gap <= 15 mm)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p90 surface gap(v04_service_pickup+safety_cone_taper <-> east_emergency_turnout_apron) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p01_flagger_warning_paddle_grasp_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Closed handheld paddle grasp: p01_paddle_hand maintains continuous physical grasp contact (p75 gap <= 25 mm) with warning_paddle across Frames 1-480",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "p75 surface gap(p01_paddle_hand <-> warning_paddle) over frames [1,480] = 0.2 mm (min=0.1mm, max=0.2mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p02_p03_dual_hands_crate_carry_grasp_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Synchronized two-person crate carry grasp: BOTH p02_hands and p03_hands simultaneously maintain closed contact (<= 32 mm for >= 48 frames) with equipment_crate during crew_dual_lift_and_crate_carry",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=32mm) for (p02_hands+p03_hands <-> equipment_crate) over [222,302]: held=81 frames (longest_streak=81f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_equipment_crate_apron_setdown_contact_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Persistent post-unload crate grounding: equipment_crate seats flush onto east_emergency_turnout_apron (<= 18 mm for >= 60 frames) across equipment_crate_apron_setdown",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=18mm) for (equipment_crate <-> east_emergency_turnout_apron) over [325,480]: held=156 frames (longest_streak=156f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_overtake_swept_clearance_bvh_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Dense frame-by-frame (stride=1) swept-envelope BVH non-penetration across non-contact vehicle and cone pairs (V01<->V02, V01<->cones, V02<->cones) during v02_progressive_pullout_and_side_by_side_overtake",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 3 pair(s) over [190,350] = 0.0000 (worst: v02_purple_coupe<->safety_cone_taper @ frame 350) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_multi_vehicle_and_crew_non_penetration_bvh_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Full-timeline (Frames 1-480, stride=2) 8-pair strict non-contact BVH clearance across moving vehicles, oncoming van, safety_cone_taper, crew workers, and V04_service_pickup (2.5 mm normal-inset BVH)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 8 pair(s) over [1,480] = 0.0000 (worst: p03_crew_helper<->v04_service_pickup @ frame 479) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_support_deck_anti_sinking_bvh_code",
+          "dimension": "D3",
+          "rubric_id": "R3_tire_grounding_dual_crate_grasp_and_swept_bvh_clearance",
+          "item": "[D3] Support-surface anti-sinking BVH check (8.0 mm normal inset) across V01/V02/V03 vs highway_roadbed and equipment_crate vs V04_service_pickup & east_emergency_turnout_apron",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (8.0mm) BVH triangle-overlap fraction across 5 pair(s) over [1,480] = 0.0000 (worst: equipment_crate<->east_emergency_turnout_apron @ frame 477) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_seven_dynamic_entities_3d_trajectories_code",
+          "dimension": "D4",
+          "rubric_id": "R4_oncoming_yield_overtake_and_turnout_crew_causality",
+          "item": "[D4] Active 3D world trajectory displacement verified across V01 (>=180m), overtaking V02 (>=225m), southbound V03 (>=95m), patrolling P01 (>=3.2m), carrying P02 & P03 (>=2.2m), and unloaded equipment_crate (>=2.2m)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,480]: v01_gray_sedan:path=218.17m/net=218.17m(req>=180.0m), v02_purple_coupe:path=274.92m/net=274.41m(req>=225.0m), v03_oncoming_van:path=267.75m/net=267.75m(req>=95.0m), p01_flagger:path=19.25m/net=19.07m(req>=3.2m), p02_crew_lead:path=3.96m/net=2.73m(req>=2.2m), p03_crew_helper:path=3.95m/net=2.73m(req>=2.2m), equipment_crate:path=3.92m/net=2.87m(req>=2.2m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_braking_yield_oncoming_clearance_and_overtake_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_oncoming_yield_overtake_and_turnout_crew_causality",
+          "item": "[D4] Four-phase highway traffic causality: V02 closing & active braking (pitch-down + bright-red v02_brake_lamps) -> lamps extinguish during steady ~5.5-6.5m speed-matched yield while V03_oncoming_van clears southbound -> progressive West-lane pull-out & ~15.5 m/s overtake beside V01's ~0.35m work-zone shift -> sustained West-lane pull-away lead (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] The multi-vehicle causal chain follows the correct sequence with active braking, waiting for the oncoming van to clear, smooth overtaking past the work zone, and sustained West-lane lead. | Observed Defects: Frame 107..161: V02 brake lamp deactivation timing is slightly abrupt relative to vehicle deceleration settling.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 107..161: V02 brake lamp deactivation timing is slightly abrupt relative to vehicle deceleration settling."
+          ]
+        },
+        {
+          "id": "CP_D4_turnout_flagger_warning_and_dual_crate_unload_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_oncoming_yield_overtake_and_turnout_crew_causality",
+          "item": "[D4] Roadside turnout work-zone causality: P01_flagger patrolling behind safety_cone_taper waving warning_paddle + synchronized P02/P03 two-person lift of equipment_crate off V04_service_pickup's open tailgate, >=2.2m carry, and grounded set-down (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 168..420] Roadside workers and props are present with basic coordinated poses, but the full multi-stage lift, extended carry, and grounded placement causality is simplified and partially realized. | Observed Defects: Frame 240..312: P02 and P03 remain mostly static holding the crate behind the truck without a full 2.2 m walking carry or grounded set-down sequence onto the pavement.; Frame 240..312: P01 flagger performs minimal walking patrol along the safety cone taper while holding the paddle.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 240..312: P02 and P03 remain mostly static holding the crate behind the truck without a full 2.2 m walking carry or grounded set-down sequence onto the pavement.",
+            "Frame 240..312: P01 flagger performs minimal walking patrol along the safety cone taper while holding the paddle."
+          ]
+        },
+        {
+          "id": "CP_D5_shot1_low_pursuit_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Shot 1 (Frames 1-120): Low rear-quarter pursuit camera translates >= 45.0 m while keeping V02_purple_coupe and V01_gray_sedan framed inside safe [0.02, 0.98] NDC margins",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_1_low_pursuit_closing_and_brake [1,120] cam=CAM_01 · Low pursuit: framing_rate=100.00%, cam_travel=68.99m (req>=45.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot2_elevated_flank_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Shot 2 (Frames 121-228): Elevated lateral-front flank tracking camera translates >= 40.0 m while keeping V02_purple_coupe and V01_gray_sedan cleanly framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_elevated_flank_oncoming_pass_and_pullout [121,228] cam=CAM_02 · Oncoming flank: framing_rate=100.00%, cam_travel=42.68m (req>=40.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot3_turnout_dolly_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Shot 3 (Frames 229-360): Roadside turnout work-zone parallax dolly translates >= 8.0 m while framing V01_gray_sedan and overtaking V02_purple_coupe",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_3_turnout_workzone_parallax_dolly [229,360] cam=CAM_03 · Turnout dolly: framing_rate=100.00%, cam_travel=9.56m (req>=8.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot4_ascending_crane_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Shot 4 (Frames 361-480): High ascending crane follow camera translates >= 18.0 m while framing V02_purple_coupe's growing West-lane lead ahead of V01_gray_sedan",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_4_ascending_crane_overtake_lead [361,480] cam=CAM_04 · Rising crane: framing_rate=100.00%, cam_travel=48.24m (req>=18.00m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_four_shot_cinematography_parallax_and_axis_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_scale_cinematography_and_hemisphere",
+          "item": "[D5] Four-shot multi-scale camera choreography (low pursuit -> @121 elevated lateral-front oncoming/pull-out track -> @229 turnout work-zone parallax dolly -> @361 ascending >=2.5m crane follow) and strict Highway-East/South-East 180-deg hemisphere continuity (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..480] All four shots cut accurately at the designated keyframes, maintain 180-degree axis discipline on the east side, and execute the required crane and tracking camera movements with only minor framing edge timing defects. | Observed Defects: Frame 340..360: In Shot 3, the camera movement rapidly dollies past the turnout crew, causing P01 and the road work elements to exit framing slightly early during the climax of the overtake.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 340..360: In Shot 3, the camera movement rapidly dollies past the turnout crew, causing P01 and the road work elements to exit framing slightly early during the climax of the overtake."
+          ]
+        },
+        {
+          "id": "CP_D6_crate_carry_crew_planted_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_wheel_rolling_steering_dynamics_and_crew_kinematics",
+          "item": "[D6] Active crate-carry worker gait anti-skating probe: p75 planted-foot horizontal slip speed <= 0.075 m/s across P02_crew_lead and P03_crew_helper during crew_dual_lift_and_crate_carry",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [222,302] = 1.933 m/s (80 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_flagger_shot3_planted_foot_skating_code",
+          "dimension": "D6",
+          "rubric_id": "R6_wheel_rolling_steering_dynamics_and_crew_kinematics",
+          "item": "[D6] Active Shot-3 flagger patrol gait anti-skating probe: p75 planted-foot horizontal slip speed <= 0.075 m/s for P01_flagger over Frames 229-360 on east_emergency_turnout_apron",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [229,360] = 2.469 m/s (65 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_vehicle_suspension_steering_and_crew_kinematics_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_wheel_rolling_steering_dynamics_and_crew_kinematics",
+          "item": "[D6] Vehicle rolling/steering/pitch dynamics (slip-free wheel spin, driven S-curve yaw & front-wheel steering unwind, differentiable velocity ramps) and natural articulated biomechanics across P01-P03 (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..480] Vehicle maneuvers and character motions show noticeable mechanical stiffness, including limited steering yaw during lane shifts and simplified limb articulation without proper foot planting. | Observed Defects: Frame 120..180: Purple coupe exhibits simplified lateral translation during lane transition with minimal body yaw and steering angle.; Frame 240..340: Workers display mechanical limb motion and sliding foot contact with minimal weight transfer during crate manipulation.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 120..180: Purple coupe exhibits simplified lateral translation during lane transition with minimal body yaw and steering angle.",
+            "Frame 240..340: Workers display mechanical limb motion and sliding foot contact with minimal weight transfer during crate manipulation."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 77.47 / 100."
+    }
+  ]
 }
