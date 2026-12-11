@@ -1,0 +1,733 @@
+{
+  "task_id": "3d_057_edit",
+  "track": "3D_Track",
+  "category": "editing",
+  "require_video": false,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots"
+  ],
+  "dimension_weights": {
+    "D1": 18.0,
+    "D2": 18.0,
+    "D3": 26.0,
+    "D4": 24.0,
+    "D5": 14.0,
+    "D6": 0.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_cross_scale_station_topology_and_hollow_cavities",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_25_station_and_landmark_entities_decoupled",
+          "title": "All 19 renovated station/mechanism/payload entities and 6 preserved native kitchen landmarks are present as decoupled non-empty 3D meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": true,
+          "params": {
+            "entity_ids": [
+              "worktop_slab",
+              "pastry_cabinet",
+              "hinged_cabinet_door",
+              "spare_pastry_boxes",
+              "sliding_utility_drawer",
+              "pastry_knife",
+              "twine_spool",
+              "scale_housing",
+              "scale_platter",
+              "scale_dial_pointer",
+              "plated_main_cake",
+              "dispenser_frame",
+              "paper_roll_dowel",
+              "cutter_tear_bar",
+              "continuous_paper_sheet",
+              "open_pastry_carrier",
+              "carrier_hinged_lid",
+              "mini_cake_left",
+              "mini_cake_right",
+              "upper_mixer_shelf",
+              "stand_mixer",
+              "tiered_pastry_stand",
+              "television",
+              "breakfast_table",
+              "cat_on_stool"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.76,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D1_worktop_to_cabinet_and_tiered_stand_anchoring",
+          "title": "Structural worktop anchoring: renovated worktop_slab seats flush atop pastry_cabinet and directly supports preserved tiered_pastry_stand (<=5.0mm surface contact)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "tiered_pastry_stand",
+              "pastry_cabinet"
+            ],
+            "entity_b": "worktop_slab",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.025
+          }
+        },
+        {
+          "id": "CP_D1_stand_mixer_to_upper_shelf_anchoring",
+          "title": "Upper landmark structural anchoring: preserved stand_mixer remains seated flush (<=5.0mm) atop upper_mixer_shelf without shelf/mug displacement",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "stand_mixer",
+            "entity_b": "upper_mixer_shelf",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.025
+          }
+        },
+        {
+          "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm",
+          "title": "Cross-scale 3D structural topology: curved R1 corbels & flush brass-bezel inset, genuine 5-wall hollow pull-out drawer with knife/twine, hollow lower cabinet cavity behind 28-35 deg ajar door, cat-side through-handhold, and hollow carrier & paper-dispenser construction (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "inputs/baseline_splash_render.png",
+              "references/R1_worktop.png",
+              "references/R4_carrier.png",
+              "references/R5_dispenser.png"
+            ],
+            "question": "Evaluate on 0-4 the 3D structural topology and genuine hollow-cavity construction across all multi-view inspection renders: (1) forward-extended bullnose worktop_slab with shallow rounded-rectangle recessed wrapping inset bordered by a fine flush/recessed champagne-brass inner bevel trim bezel (without protruding raised fences above the timber plane) and paired curved under-counter corbels matching R1_worktop.png; (2) sliding_utility_drawer constructed as a genuinely hollow 5-wall open-top tray (not a solid block) holding decoupled pastry_knife and twine_spool inside its recessed floor; (3) genuinely hollow lower Counter-Left cabinet storage cavity behind the 28-35 deg ajar hinged_cabinet_door containing stacked spare_pastry_boxes, alongside the rounded horizontal through-handhold cut completely through the cat-side end panel; and (4) hollow two-seat open_pastry_carrier with separate raised carrier_hinged_lid and dispenser_frame with elevated cutter_tear_bar and unbroken continuous_paper_sheet.",
+            "pass_criteria": "Every container and architectural recess (5-wall pull-out utility drawer, enclosed lower-left cabinet bay, cat-side through-handhold, milled R1 worktop inset with flush brass inner bevel bezel, hollow 2-seat pastry carrier, and elevated cutter slot) exhibits genuine 3D thickness, recessed cavities, and complete decoupled sub-assemblies with zero solid-block shortcuts.",
+            "deduction_focus": "Inspect ONLY 3D geometric completeness and hollow structural topology (D1): deduct for solid-block fake drawers lacking a recessed interior cavity, protruding high inset fences above the timber top, missing or non-penetrating cat-side handhold, missing curved R1 corbels, fused single-mesh carrier/dispenser blocks, or broken/disconnected paper-sheet pieces.",
+            "anchors": {
+              "4": "Studio-grade 3D topology (1.00): Milled R1 worktop inset with fine flush brass inner bezel and curved corbels, true 5-wall hollow sliding_utility_drawer exposing pastry_knife and twine_spool inside, hollow lower-left cabinet bay behind ajar hinged_cabinet_door with spare_pastry_boxes, clean cat-side through-handhold with eased return, and hollow 2-seat carrier + unbroken paper sheet are all cleanly modeled.",
+              "3": "Strong 3D geometry with 1-2 minor local simplifications (0.75): All hollow cavities, corbels, handhold, and decoupled payloads exist as real 3D geometry, with only minor bevel/hardware simplification on secondary fasteners or collars.",
+              "2": "Partial / simplified topology (0.50): Main counter equipment is recognizable, but at least one hollow structure is noticeably simplified (e.g., shallow fake groove instead of a true 5-wall drawer or cabinet cavity, protruding raised lip snagging paper, missing cat-side through-handhold, or simplified hinge/corbel blocks).",
+              "1": "Major topological omission (0.25): Multiple required assemblies (such as sliding_utility_drawer, hinged_cabinet_door cavity, continuous_paper_sheet, or open_pastry_carrier) are solid blocks, flat planes, or missing.",
+              "0": "Absent or corrupted geometry (0.00): Scene fails to renovate the counter topology or destroys the kitchen geometry."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2_reference_design_fidelity_and_native_scene_hygiene",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_retired_cloche_and_prep_clutter_removed",
+          "title": "All 8 uniquely named retired counter clutter meshes (Board.002, Board.003, Bowl.002, Egg.001, Egg.002, Egg.009, Flour, Hand mixer) cleanly removed with zero substring collision against retained breakfast-table or upper-shelf props",
+          "source": "code_blender",
+          "probe_type": "object_removed_check",
+          "critical": true,
+          "params": {
+            "forbidden_name_substrings": [
+              "board.002",
+              "board.003",
+              "bowl.002",
+              "egg.001",
+              "egg.002",
+              "egg.009",
+              "flour",
+              "hand mixer"
+            ]
+          },
+          "norm": {
+            "kind": "identity"
+          }
+        },
+        {
+          "id": "CP_D2_scale_dial_carrier_and_dispenser_reference_fidelity_vlm",
+          "title": "Industrial design & PBR material fidelity to R2-R5 (compact sage scale housing, fluted side knob, brass bezel, 0-5kg dial graduations, twin brass carrier hinges & front latch, serrated tear bar) and exact unresized native pastry reuse (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "references/R2_scale.png",
+              "references/R3_dial.png",
+              "references/R4_carrier.png",
+              "references/R5_dispenser.png"
+            ],
+            "question": "Compare the rendered counter equipment against R2_scale.png, R3_dial.png, R4_carrier.png, and R5_dispenser.png on 0-4: (1) does the scale match R2/R3 (compact low-profile sage curved body seated on the Counter-Front-right timber zone, dark feet, right fluted brass knob, ivory rimmed tray, stepped brass bezel with two screw heads, legible 0-5 kg radial tick marks, and distinct pointer)? (2) does the carrier match R4 (ivory rounded shells, warm kraft liners with two circular seats, front U-shaped brass latch tongue, and twin multi-knuckle rear brass hinges with screw heads)? (3) does the dispenser match R5 (timber base, curved sage cheeks, brass spindle collars on kraft roll, and serrated stainless cutter bar on sage blocks)? (4) are the original ring cake + plate (Cake.003) and both original strawberry mini cakes + loose front berry reused at their exact unresized native appearance?",
+            "pass_criteria": "High-fidelity geometric and Principled-BSDF material alignment to R2-R5 (distinct sage enamel, warm kraft, ivory, stainless teeth, and champagne brass hardware without unlit emission) paired with 100% faithful unresized reuse of the native ring cake, two strawberry mini cakes, and loose front berry.",
+            "deduction_focus": "Inspect ONLY reference design fidelity, material finishes, and native pastry identity (D2): deduct for missing dial graduations/screws/side knob, unlit glowing emission faces, missing carrier latch tongue or hinge knuckles, non-serrated cutter bar, or substituted/resized cakes.",
+            "anchors": {
+              "4": "Exact reference and pastry fidelity (1.00): Scale (R2/R3), hinged carrier (R4), and paper dispenser (R5) match every specified structural and PBR material detail while preserving the exact native ring cake, two strawberry mini cakes, and loose front berry.",
+              "3": "High fidelity with 1-2 subtle cosmetic deviations (0.75): All R2-R5 assemblies and native pastries are accurately represented, with at most minor cosmetic differences (e.g., pointer tint, minor screw-slot or collar detail).",
+              "2": "Recognizable but noticeably simplified designs (0.50): Core R2-R5 shapes are present, but key reference details (such as readable radial dial ticks, fluted side knob, twin multi-knuckle brass hinges, front latch tongue, or serrated cutter teeth) are missing or crudely approximated.",
+              "1": "Poor reference alignment or substituted pastries (0.25): Equipment strongly diverges from R2-R5 or native pastries are replaced, duplicated, or distorted.",
+              "0": "Missing or contradicted reference equipment (0.00): Requested R2-R5 stations are absent."
+            }
+          }
+        },
+        {
+          "id": "CP_D2_cabinet_finish_division_and_kitchen_preservation_vlm",
+          "title": "Selective R6 cabinet finish division (sage exterior vs warm timber interior/shelves), R1 recessed sage inset with fine flush brass inner trim bezel, complete 12-item counter clutter removal (including Glass, Egg, Jam, Spoon), and zero shared-material leakage onto breakfast_table or hanging mugs (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "inputs/baseline_splash_render.png",
+              "references/R1_worktop.png",
+              "references/R6_finish.png"
+            ],
+            "question": "Compare the renovated scene against inputs/baseline_splash_render.png, R1_worktop.png, and R6_finish.png on 0-4: (1) does pastry_cabinet exhibit satin sage enamel strictly on its outward end panels, front stiles/rails, hinged_cabinet_door outer face, and sliding_utility_drawer front fascia while keeping inner cabinet walls, shelves, and the cat-side handhold return in warm natural timber (R6)? (2) does worktop_slab match R1's shallow rounded-rectangle sage inset bordered by a fine flush/recessed champagne-brass inner trim bezel (with no protruding raised fence above the timber plane)? (3) are all 12 retired counter clutter items—specifically including the glass cloche (Glass), counter jam jar (Jam), counter spoon (Spoon), counter eggs (Egg, Egg.001/.002/.009), paddle boards, flour bowl, and hand mixer—completely removed from the counter while preserving retained breakfast-table and upper-shelf props (Egg.003-Egg.008, Glass.001-Glass.002, Jam.001-Jam.002, Spoon.001, Furniture.005 breakfast table, and Mug.004-Mug.006 hanging mugs) with zero shared-material color leakage?",
+            "pass_criteria": "Clean R6 sage-exterior / timber-interior finish split, faithful R1 timber worktop with fine flush champagne-brass inner inset bezel, complete visual removal of all 12 retired counter clutter objects, and 100% visual/material preservation of the breakfast table, hanging mugs, upper-left croissant basket, right-side canisters/pumpkins, and surrounding Cozy Kitchen.",
+            "deduction_focus": "Inspect ONLY R6/R1 finish rules, full 12-item counter clutter removal, and native kitchen preservation (D2): deduct if cabinet interior shelves turn green, if breakfast_table or hanging mugs change color due to unisolated Material.132/Material.162, if any retired counter clutter (Glass, Egg, Jam, Spoon, Bowl.002, Flour, Hand mixer) remains on the counter, if retained table/upper-shelf eggs/glasses/jams/spoons were mistakenly deleted, or if the R1 inset lacks its flush inner bezel or adds a protruding high fence.",
+            "anchors": {
+              "4": "Flawless finish isolation, R1 bezel match & kitchen preservation (1.00): Exact R6 exterior-sage / interior-timber division, accurate R1 sage inset with fine flush champagne-brass inner bezel, 100% removal of all 12 counter clutter items, and zero material or geometric disturbance to breakfast_table, hanging mugs, table/shelf props, or room lighting.",
+              "3": "Clean preservation with 1 minor finish detail flaw (0.75): All native props and shared materials are 100% preserved and all 12 counter clutter items are removed, with at most one minor bezel/roughness discrepancy on edited worktop/cabinet edges.",
+              "2": "Noticeable finish bleed or incomplete cleanup (0.50): Either cabinet interior/exterior finish boundary is blurred, an unedited prop suffers shared-material tinting or accidental deletion, or 1-2 retired counter clutter items (such as Glass, Jam, Spoon, or Egg) remain visible.",
+              "1": "Severe preservation or finish failure (0.25): Multiple unedited kitchen props are altered/deleted, shared materials corrupt the room, or cabinet finishes ignore R6.",
+              "0": "Broken scene preservation (0.00): Native kitchen architecture, lighting, or retained furnishings are missing or heavily corrupted."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3_multistation_seating_contacts_and_non_penetration",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_station_bases_and_paper_to_worktop_seating",
+          "title": "All countertop station bases and draped paper web (scale_housing, dispenser_frame, continuous_paper_sheet, tiered_pastry_stand) seat flush (<=5.0mm) on worktop_slab",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "scale_housing",
+              "dispenser_frame",
+              "continuous_paper_sheet",
+              "tiered_pastry_stand"
+            ],
+            "entity_b": "worktop_slab",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.025
+          }
+        },
+        {
+          "id": "CP_D3_plated_cake_to_scale_platter_seating",
+          "title": "Closed load-bearing surface contact (<=5.0mm) between preserved plated_main_cake and scale_platter",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "plated_main_cake",
+            "entity_b": "scale_platter",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.025
+          }
+        },
+        {
+          "id": "CP_D3_mini_cakes_to_open_carrier_seating",
+          "title": "Both preserved strawberry mini cakes (mini_cake_left and mini_cake_right) rest flush (<=6.0mm) inside open_pastry_carrier's dished seats",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "mini_cake_left",
+              "mini_cake_right"
+            ],
+            "entity_b": "open_pastry_carrier",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.006,
+            "eps_max": 0.025
+          }
+        },
+        {
+          "id": "CP_D3_carrier_to_continuous_paper_sheet_seating",
+          "title": "Open pastry carrier rests directly atop the flat draped continuous_paper_sheet (<=4.0mm gap) inside the recessed worktop inset",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "open_pastry_carrier",
+            "entity_b": "continuous_paper_sheet",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.004,
+            "eps_max": 0.02
+          }
+        },
+        {
+          "id": "CP_D3_utensils_to_hollow_utility_drawer_seating",
+          "title": "Both pastry_knife and twine_spool sit flush (<=5.0mm) on the recessed inner floor of the hollow sliding_utility_drawer",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "multi_entity_a": [
+              "pastry_knife",
+              "twine_spool"
+            ],
+            "entity_b": "sliding_utility_drawer",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.025
+          }
+        },
+        {
+          "id": "CP_D3_spare_boxes_to_hollow_cabinet_cavity_seating",
+          "title": "Stacked spare_pastry_boxes sit flush (<=5.0mm) on the recessed timber floor inside pastry_cabinet's lower-left hollow storage cavity",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "spare_pastry_boxes",
+            "entity_b": "pastry_cabinet",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.025
+          }
+        },
+        {
+          "id": "CP_D3_sixteen_pair_cross_scale_non_penetration_bvh",
+          "title": "Zero volumetric mesh interpenetration across 16 critical cross-scale pairs (paper web & roll vs cutter tear bar & dispenser, scale & cake & raised lid vs upper shelf/mugs & dispenser/roll/cutter & mini cakes, mini cakes vs each other, drawer/door vs television, knife vs twine; 2.0mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": true,
+          "params": {
+            "pairs": [
+              [
+                "continuous_paper_sheet",
+                "cutter_tear_bar"
+              ],
+              [
+                "continuous_paper_sheet",
+                "dispenser_frame"
+              ],
+              [
+                "paper_roll_dowel",
+                "cutter_tear_bar"
+              ],
+              [
+                "scale_housing",
+                "upper_mixer_shelf"
+              ],
+              [
+                "plated_main_cake",
+                "upper_mixer_shelf"
+              ],
+              [
+                "carrier_hinged_lid",
+                "upper_mixer_shelf"
+              ],
+              [
+                "carrier_hinged_lid",
+                "dispenser_frame"
+              ],
+              [
+                "carrier_hinged_lid",
+                "cutter_tear_bar"
+              ],
+              [
+                "carrier_hinged_lid",
+                "paper_roll_dowel"
+              ],
+              [
+                "mini_cake_left",
+                "carrier_hinged_lid"
+              ],
+              [
+                "mini_cake_right",
+                "carrier_hinged_lid"
+              ],
+              [
+                "mini_cake_left",
+                "mini_cake_right"
+              ],
+              [
+                "plated_main_cake",
+                "scale_housing"
+              ],
+              [
+                "hinged_cabinet_door",
+                "television"
+              ],
+              [
+                "sliding_utility_drawer",
+                "television"
+              ],
+              [
+                "pastry_knife",
+                "twine_spool"
+              ]
+            ],
+            "contact_skin_m": 0.002,
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.003,
+            "eps_max": 0.045
+          }
+        }
+      ]
+    },
+    {
+      "id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_mujoco_9body_passive_gravity_settling",
+          "title": "MuJoCo 4.x passive gravity equilibrium (submission/simulation/scene.xml): >=9 decoupled free/articulated DOF bodies settle for 2.5s at ctrl=0 with <=5.0mm drift and zero initial overlap (proving decomposed hollow cavities and spring-scale preload)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_gravity_settling",
+          "critical": true,
+          "params": {
+            "min_movable_bodies": 9,
+            "settle_seconds": 2.5
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.035
+          }
+        },
+        {
+          "id": "CP_D4_mujoco_3hinges_rotational_sweep",
+          "title": "MuJoCo 4.x rotational hinge actuation sweep: paper_roll_actuator, carrier_lid_actuator, and cabinet_door_actuator each execute >=0.35 rad collision-free angular travel across their explicit ctrlrange",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 5,
+            "actuator_names": [
+              "paper_roll_actuator",
+              "carrier_lid_actuator",
+              "cabinet_door_actuator"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.33,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D4_mujoco_utility_drawer_slide_sweep",
+          "title": "MuJoCo 4.x horizontal drawer actuation sweep: utility_drawer_actuator executes >=0.10 m smooth prismatic runner travel carrying its hollow tray payload without jamming",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 5,
+            "actuator_names": [
+              "utility_drawer_actuator"
+            ],
+            "min_travel_rad_or_m": 0.1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.0,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D4_mujoco_scale_platter_spring_sweep",
+          "title": "MuJoCo 4.x vertical spring-scale actuation sweep: scale_platter_actuator executes >=0.015 m (15mm) smooth vertical plunger travel across its explicit ctrlrange without bottoming out",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 5,
+            "actuator_names": [
+              "scale_platter_actuator"
+            ],
+            "min_travel_rad_or_m": 0.015
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.0,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D4_loaded_scale_deflection_and_paper_feed_causality_vlm",
+          "title": "Loaded mechanical causality: non-zero clockwise dial pointer deflection under plated_main_cake, tangent-to-flat continuous paper routing underneath cutter_tear_bar into the carrier inset, and credible corbel/hinge/drawer load paths (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "references/R2_scale.png",
+              "references/R3_dial.png",
+              "references/R5_dispenser.png"
+            ],
+            "question": "Audit on 0-4 the physical cause-and-effect consistency of the assembled station: (1) under the weight of unresized plated_main_cake seated inside scale_platter on the Counter-Front-right worktop zone (clear of the hanging mugs), does scale_dial_pointer show a plausible non-zero clockwise reading (roughly 1-2.5 kg rather than sitting dead at 0 or pegged beyond 5 kg) with continuous column support to worktop_slab? (2) does continuous_paper_sheet depart tangentially from paper_roll_dowel, pass cleanly through a visible open feed gap underneath cutter_tear_bar without clipping, bend smoothly across the flush R1 inset bezel without hovering, and lie flat beneath open_pastry_carrier? (3) do the curved R1 corbels, raised carrier_hinged_lid hinges, pulled-out sliding_utility_drawer, and 28-35 deg ajar hinged_cabinet_door exhibit physically credible bearing and clearance relationships?",
+            "pass_criteria": "Coherent static-mechanical causality across all four stations: plausible non-zero scale pointer deflection under the plated cake, unbroken tangent-to-flat paper threading through a real under-cutter gap, flush corbel bearing under the overhang, and collision-free open poses on the carrier lid, utility drawer, and cabinet door.",
+            "deduction_focus": "Inspect ONLY physical load paths and coupled mechanism causality (D4): deduct if the scale pointer remains at 0 kg under the cake load, if the paper sheet hovers stiffly above the inset or clips through the cutter bar, if the carrier rocks on the inset rim, or if the lid/door/drawer floats without credible hinge/runner support.",
+            "anchors": {
+              "4": "Complete mechanical causality (1.00): Non-zero loaded dial reading matches the seated cake, unbroken paper sheet threads cleanly under the serrated tear bar and lies flat beneath the carrier, curved corbels bear flush against the cabinet and overhang, and all hinged/sliding mechanisms sit in credible collision-free poses.",
+              "3": "Sound mechanical logic with 1 minor physical imperfection (0.75): Loaded pointer deflection, under-cutter paper threading, and corbel/hinge load paths all hold, with at most minor stiffness in paper bend curvature or hinge backstop detail.",
+              "2": "Partial mechanical causality (0.50): Either the dial pointer stays at 0 despite the cake load, the paper sheet hovers slightly or kinks unnaturally over the inset lip, or one open mechanism lacks a convincing support/clearance path.",
+              "1": "Broken mechanical causality (0.25): Multiple causal failures such as disconnected/clipping paper segments, unsupported floating tray or lid, or jammed door/drawer collision.",
+              "0": "No functional mechanical coupling (0.00): Mechanisms are non-functional, severely interpenetrating, or absent."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5_native_camera_preservation_and_five_shot_sightlines",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_native_wide_camera_station_and_landmarks_framing",
+          "title": "Shot 1 (native_wide_view / CAM-wide): preserved native wide camera cleanly frames all renovated counter stations and all 6 untouched kitchen landmarks inside safe [0.02, 0.98] NDC margins",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "native_wide_view",
+            "must_frame_entities": [
+              "worktop_slab",
+              "pastry_cabinet",
+              "scale_housing",
+              "plated_main_cake",
+              "open_pastry_carrier",
+              "dispenser_frame",
+              "sliding_utility_drawer",
+              "hinged_cabinet_door",
+              "upper_mixer_shelf",
+              "stand_mixer",
+              "tiered_pastry_stand",
+              "television",
+              "breakfast_table",
+              "cat_on_stool"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "default_start": 1,
+            "default_end": 1,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.7,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_native_closeup_camera_counter_framing",
+          "title": "Shot 2 (native_closeup_view / CAM-closeup): preserved native closeup camera cleanly frames the renovated worktop, open carrier with mini cakes, dispenser, loaded scale, and tiered stand inside [0.02, 0.98] NDC",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "native_closeup_view",
+            "must_frame_entities": [
+              "worktop_slab",
+              "open_pastry_carrier",
+              "mini_cake_left",
+              "mini_cake_right",
+              "dispenser_frame",
+              "scale_housing",
+              "plated_main_cake",
+              "tiered_pastry_stand"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "default_start": 1,
+            "default_end": 1,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.65,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_inspect_dial_and_scale_camera_framing",
+          "title": "Shot 3 (inspect_dial_and_scale / CAM_inspect_dial_and_scale): dedicated dial & scale inspection camera frames scale_housing, scale_dial_pointer, scale_platter, and plated_main_cake inside [0.02, 0.98] NDC",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "inspect_dial_and_scale",
+            "must_frame_entities": [
+              "scale_housing",
+              "scale_dial_pointer",
+              "scale_platter",
+              "plated_main_cake"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "default_start": 1,
+            "default_end": 1,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_inspect_wrapping_and_cutter_camera_framing",
+          "title": "Shot 4 (inspect_wrapping_and_cutter / CAM_inspect_wrapping_and_cutter): elevated lateral-front oblique camera frames open_pastry_carrier, both mini cakes, carrier_hinged_lid, cutter_tear_bar, and paper_roll_dowel inside [0.02, 0.98] NDC",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "inspect_wrapping_and_cutter",
+            "must_frame_entities": [
+              "open_pastry_carrier",
+              "mini_cake_left",
+              "mini_cake_right",
+              "carrier_hinged_lid",
+              "cutter_tear_bar",
+              "paper_roll_dowel"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "default_start": 1,
+            "default_end": 1,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_inspect_drawer_and_cabinet_camera_framing",
+          "title": "Shot 5 (inspect_drawer_and_cabinet / CAM_inspect_drawer_and_cabinet): low front-oblique inspection camera frames sliding_utility_drawer, pastry_knife, twine_spool, hinged_cabinet_door, and spare_pastry_boxes inside [0.02, 0.98] NDC",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": false,
+          "params": {
+            "shot_id": "inspect_drawer_and_cabinet",
+            "must_frame_entities": [
+              "sliding_utility_drawer",
+              "pastry_knife",
+              "twine_spool",
+              "hinged_cabinet_door",
+              "spare_pastry_boxes"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "default_start": 1,
+            "default_end": 1,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_multiview_sightlines_dial_cutter_and_cavities_vlm",
+          "title": "Preserved native viewpoints (CAM-wide, CAM-closeup) plus unobstructed diagonal sightlines onto the scale dial face, serrated cutter_tear_bar & paper feed slot (looking diagonally past carrier_hinged_lid), and hollow drawer/cabinet cavities (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "inputs/baseline_splash_render.png",
+              "references/R3_dial.png",
+              "references/R5_dispenser.png"
+            ],
+            "question": "Evaluate on 0-4 the camera preservation and functional inspection sightlines across the rendered 5-camera + quadrant mosaic: (1) does cam_CAM-wide match the exact framing and room perspective of inputs/baseline_splash_render.png without wall occlusion or camera displacement? (2) in cam_CAM_inspect_dial_and_scale, is the front scale dial face (graduations and pointer) clearly readable with an unobstructed sightline and visible headroom under the hanging mugs? (3) in cam_CAM_inspect_wrapping_and_cutter, does the elevated lateral-front oblique angle look diagonally past the side of carrier_hinged_lid so BOTH the open carrier interior/hinges AND the rear serrated cutter_tear_bar + under-cutter paper feed passage are simultaneously unobstructed? (4) in cam_CAM_inspect_drawer_and_cabinet, are the open hollow interior of sliding_utility_drawer (knife and twine spool), the 28-35 deg ajar hinged_cabinet_door cavity (spare boxes), and curved corbels clearly exposed?",
+            "pass_criteria": "Exact native CAM-wide perspective preservation paired with unobstructed, well-framed diagnostic views resolving the scale dial reading, the serrated cutter bar and under-cutter paper route (unblocked via diagonal lateral-front framing past the raised carrier lid), and both hollow storage cavities.",
+            "deduction_focus": "Inspect ONLY camera framing and line-of-sight legibility (D5): deduct if CAM-wide framing shifts from baseline_splash_render.png, if CAM_inspect_wrapping_and_cutter looks straight-on through the back of carrier_hinged_lid hiding cutter_tear_bar instead of using an unobstructed diagonal lateral-front azimuth, if the dial face is blocked, or if diagnostic cameras clip into walls or fail to expose the drawer/cabinet interiors.",
+            "anchors": {
+              "4": "Crystal-clear native & diagnostic sightlines (1.00): Native CAM-wide matches baseline_splash_render.png, and all three diagnostic views provide unobstructed sightlines onto the dial face, both carrier hinges, the serrated cutter_tear_bar + paper slot (via diagonal lateral-front framing), and the hollow drawer/cabinet interiors.",
+              "3": "Clear sightlines with minor framing tightness (0.75): Native camera is preserved and all key features (dial, cutter bar, hinges, drawer/cabinet cavities) are inspectable, with only minor margin tightness on one secondary detail.",
+              "2": "Partial sightline occlusion (0.50): Native room view holds, but at least one key functional zone (commonly cutter_tear_bar hidden behind the raised carrier lid due to frontal rather than diagonal camera placement, or deep drawer/cabinet interior) is partially occluded.",
+              "1": "Major camera or sightline defect (0.25): Native camera transform is altered/corrupted, or multiple diagnostic views are blocked by walls/furniture.",
+              "0": "Unusable framing (0.00): Cameras are missing, trapped behind opaque room walls, or fail to show the renovated station."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

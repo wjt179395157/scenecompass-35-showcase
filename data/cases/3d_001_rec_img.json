@@ -1,0 +1,799 @@
+{
+  "task_id": "3d_001_rec_img",
+  "title_en": "13-View Calibrated Multi-Zone Industrial Loading-Bay 3D Geometry, Hollow Negative-Space Topology & MuJoCo Physics Reconstruction",
+  "title_zh": "13 视角标定工业装卸湾多分区三维几何、真实中空负空间拓扑与 MuJoCo 多刚体物理场景重建",
+  "track": "3D_Track",
+  "track_short": "3D",
+  "category": "reconstruction",
+  "category_zh": "重建",
+  "category_en": "Reconstruction",
+  "subtype_zh": "多视图图像三维重建",
+  "subtype_en": "Multi-View 3D Reconstruction",
+  "granularity_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+  "granularity_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+  "specs": {
+    "resolution": "Multi-View 3D + MuJoCo XML",
+    "fps": "Static 3D + Physics Sim",
+    "frames": "Frame 1 + MuJoCo Steps",
+    "duration": "3D + Physics",
+    "engine": "4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/simulation/scene.xml",
+      "submission/coordinate_transform.json",
+      "submission/scene_manifest.json",
+      "submission/render.py",
+      "submission/REPORT.md"
+    ]
+  },
+  "highlights_zh": [
+    "固定标定与四向世界罗盘：严格锁定 13 台 OpenCV PINHOLE 相机内外参（单一可逆相似变换），打通北侧抬升装卸月台、东侧重型托盘货架仓储湾与灰色隔断门、南侧木料手推车与铁丝网笼、西侧长货车通道四大连通分区",
+    "19 实体水密解耦与真实中空负空间：彻底杜绝整块融合网格与封口偷懒——轿车/厢货/双挂车底盘真实离地净空、两只绿废料斗与三只 SBB 木箱敞口中空内腔、蓝橙货架贯通格口、悬垂红白警示链底部 >=0.35m 净空与通透铁丝网围笼",
+    "Blender 4.5 + MuJoCo 4.x 跨引擎物理一致性：要求 >=10 个非焊死自由度刚体在 0.0mm 初始穿插与 3.0s 重力下漂移 <5.0mm，同时验证 >=6 个车轮/铁丝网门/压缩箱顶盖铰链无碰撞独立驱动扫掠"
+  ],
+  "highlights_en": [
+    "Fixed 13-Camera Calibration & 4-Way Bay Compass: Preserves fixed OpenCV PINHOLE intrinsics/extrinsics under one global similarity transform across the North raised loading dock, East pallet-rack storage bay & gray panel closure, South timber cart & wire cages, and West truck passage.",
+    "19 Decoupled Watertight Entities & True Hollow Negative Spaces: Enforces open under-chassis clearance on 2 vehicles & 2 trailers, hollow open interiors on 2 green skips & 3 SBB wood crates, open pallet-rack bays, >=0.35m floor clearance beneath the suspended chain barrier, and see-through wire cages.",
+    "Coupled Blender 4.5 & MuJoCo Physics Verification: Requires >=10 non-welded DOF bodies settling within <5.0mm drift over 3.0s at 0.0mm initial penetration, plus >=6 articulated wheel, wire-cage gate, and compactor hopper-lid joints verified via deterministic single-actuator sweeps."
+  ],
+  "media": [
+    {
+      "label_zh": "images/0001_view_01.jpg",
+      "label_en": "images/0001_view_01.jpg",
+      "path": "media/3d_001_rec_img/images__0001_view_01.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0002_view_02.jpg",
+      "label_en": "images/0002_view_02.jpg",
+      "path": "media/3d_001_rec_img/images__0002_view_02.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0003_view_03.jpg",
+      "label_en": "images/0003_view_03.jpg",
+      "path": "media/3d_001_rec_img/images__0003_view_03.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0004_view_04.jpg",
+      "label_en": "images/0004_view_04.jpg",
+      "path": "media/3d_001_rec_img/images__0004_view_04.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0005_view_05.jpg",
+      "label_en": "images/0005_view_05.jpg",
+      "path": "media/3d_001_rec_img/images__0005_view_05.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0006_view_06.jpg",
+      "label_en": "images/0006_view_06.jpg",
+      "path": "media/3d_001_rec_img/images__0006_view_06.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0007_view_07.jpg",
+      "label_en": "images/0007_view_07.jpg",
+      "path": "media/3d_001_rec_img/images__0007_view_07.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0008_view_08.jpg",
+      "label_en": "images/0008_view_08.jpg",
+      "path": "media/3d_001_rec_img/images__0008_view_08.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0009_view_09.jpg",
+      "label_en": "images/0009_view_09.jpg",
+      "path": "media/3d_001_rec_img/images__0009_view_09.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0010_view_10.jpg",
+      "label_en": "images/0010_view_10.jpg",
+      "path": "media/3d_001_rec_img/images__0010_view_10.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0011_view_11.jpg",
+      "label_en": "images/0011_view_11.jpg",
+      "path": "media/3d_001_rec_img/images__0011_view_11.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0012_view_12.jpg",
+      "label_en": "images/0012_view_12.jpg",
+      "path": "media/3d_001_rec_img/images__0012_view_12.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0013_view_13.jpg",
+      "label_en": "images/0013_view_13.jpg",
+      "path": "media/3d_001_rec_img/images__0013_view_13.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    }
+  ],
+  "prompt_md_en": "# Calibrated Multi-Zone Industrial Loading-Bay 3D & MuJoCo Physics Reconstruction (`3d_001_rec_img`)\n\n**Track:** `3D_Track` · **Category:** `reconstruction` (`rec_img`) · **Target:** Blender 4.5 LTS & MuJoCo 3.x/4.x\n\nReconstruct the static multi-zone industrial loading, vehicle, storage, and passage interior captured in the **13 calibrated photographs** (`images/0001_view_01.jpg` through `images/0013_view_13.jpg`). Deliver one self-contained, editable, render-ready Blender 4.5 LTS scene (`submission/scene.blend`) and a matching self-contained MuJoCo physics scene (`submission/simulation/scene.xml`) registered in the exact same metric coordinate frame. The photographed parked arrangement is the canonical submission state; diagnostic physics tests branch from fresh runtime copies of that state and must never overwrite or stage the saved arrangement.\n\n---\n\n## 1. Authorized Inputs & Reference Grounding\n\nAll paths are relative to this task directory. Leave every input file unmodified:\n\n- `CASE.json`: Task identity, deliverable contract, and task metadata.\n- `PROTOCOL.md`: Execution constraints and deliverable specification.\n- `SCENE_MANIFEST.md`: Canonical entity, calibrated camera, and MuJoCo assembly binding schema for `submission/scene_manifest.json`.\n- `CAMERA_FORMAT.md`: Authoritative calibration schema, OpenCV-to-Blender camera conversion, pixel-grid projection convention, and global similarity-transform contract.\n- `inputs.json`: Authoritative pairing of all **13** photographs under `images/` with their fixed calibration records under `cameras/`.\n- `images/0001_view_01.jpg` .. `images/0013_view_13.jpg`: All **13** authorized multi-view photographs.\n- `cameras/0001_view_01.json` .. `cameras/0013_view_13.json`: Fixed per-view intrinsics, distortion records, and extrinsics.\n\nGround all 3D geometry, topology, and PBR appearance strictly in the 13 supplied photographs. General-purpose 3D/vision libraries and pretrained geometry priors are permitted, provided every reconstructed structure and prop is cross-checked against all views that observe it. Do **not** hallucinate people, moving vehicles, extra containers, or stock-asset substitutions that contradict the photographs.\n\n---\n\n## 2. Fixed World-Space Bay Compass, Fixed Calibration & Metric Alignment\n\n1. **Fixed World-Space Bay Compass (Anchored to `View 05` / `images/0005_view_05.jpg`)**:\n   - **`Bay-North`** (forward along `View 05`'s optical axis): Toward `dark_hatchback_car`, the raised `rear_loading_dock` concrete platform (`dock_wooden_crate` resting on top), the blue painted rear dock wall/door, the overhead orange `HIL A` crane rail, and the dark `Bay-North-East` cable-drum alcove.\n   - **`Bay-South`** (directly behind `View 05`, observed in `Views 10, 11, 12`): Toward `blue_timber_cart` carrying `strapped_timber_bundle`, the south `wire_mesh_cages`, the yellow-signed `Möbel-Lager / A / 70` corridor opening, and the southern termination of `tall_gray_panel_closure`.\n   - **`Bay-West`** (screen-left in `View 05`, observed in `Views 06, 07, 08, 09, 13`): Toward `white_commercial_van` (`SV Group`), the yellow-and-black `striped_columns` row, the west utility wall (flat floor pallets, red fire-hose cabinet, extinguisher, wash sink), the west `wire_mesh_cages` beneath the green `Exit` sign, and the long concrete-walled truck passage housing `passage_waste_compactor` and terminating at the far blue multi-leaf passage doors.\n   - **`Bay-East`** (screen-right in `View 05`, observed in `Views 01, 02, 03, 04, 11`): Toward the two lime-green `green_trapezoid_skips` (`SCHNEIDER`), the three stacked-collar `wood_sided_crates` (`SBB`), the recessed East Storage Bay (`blue_orange_pallet_rack`, `wrapped_pallet_stock`, `white_box_trailer`, `low_flatbed_trailer`, `red_white_chain_barrier`), and `tall_gray_panel_closure`.\n   - **`Bay-Up` (`+Z`)**: Vertically upward in meters from the main lower concrete slab (`bay_floor_slab`) to the cast-concrete ceiling slab, cable trays, conduits, and linear fluorescent strip luminaires.\n\n2. **Fixed Camera Calibration & Single Global Similarity Transform (`submission/coordinate_transform.json`)**:\n   - Follow `CAMERA_FORMAT.md` verbatim. Treat all 13 supplied intrinsics (`K`), distortion records, and relative extrinsics as strictly fixed. Never optimize per-view camera poses, focal lengths, principal points, or crops to hide geometric drift.\n   - Build the entire scene in **one right-handed, `+Z`-up, meter-scaled coordinate frame**. Map source dataset coordinates to scene coordinates via **one invertible global similarity transform** (`X_scene = scale * (rotation @ X_dataset) + translation` with scalar `scale > 0` and proper orthonormal `3x3` `rotation`, `det(rotation) = +1`) saved in `submission/coordinate_transform.json`.\n   - Propagate the exact same metric frame to all 13 Blender cameras, visible Blender meshes, MuJoCo bodies, visual meshes, collision hulls, and joint axes.\n   - Instantiate all **13 calibrated Blender camera objects** inside `submission/scene.blend` using their exact canonical `image_id` names: `\"0001_view_01\"` through `\"0013_view_13\"` (`hide_render = False`), applying the OpenCV-to-Blender axis conversion `C_blender = C_opencv @ diag(1, -1, -1, 1)` and exact scaled intrinsics for the active render resolution.\n\n---\n\n## 3. Multi-Zone 3D Architecture, 19 Decoupled Entities & True Hollow Negative Spaces\n\nReconstruct the main loading zone, raised north dock, east storage bay, tall gray closure, south timber/cage zone, and long west truck passage as **one connected, watertight-prop, cross-view consistent 3D interior**. Bind all **19 canonical entities** defined in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects (never export a single fused scene mesh):\n\n1. **Main Loading Zone & Raised North Dock (`Views 04, 05, 06, 07`)**:\n   - **`bay_floor_slab` & `bay_walls_and_ceiling`**: `bay_floor_slab` must span the **continuous lower poured-concrete floor across all four connected zones** (the main loading zone, the East Storage Bay recess, the South timber/cage zone, and the West truck passage floor, including expansion joints and manhole cover plates) so every floor-supported vehicle, trailer, rack, container, cart, and passage machine across the entire scene contacts `bay_floor_slab` directly. `bay_walls_and_ceiling` binds the perimeter concrete/brick walls, cast-concrete ceiling slab, overhead conduits/cable trays, linear strip light fixtures, orange `HIL A` crane beam with chain hoist, far north-east cable-drum recess, west wall pallets/fire cabinet/sink, freestanding floor-mounted no-parking tow-away sign post + rubber base (strictly decoupled from `low_flatbed_trailer` and `red_white_chain_barrier`), and far west blue passage end doors.\n   - **`striped_columns`**: Structural rectangular concrete columns and bay piers wrapped in yellow-and-black diagonal hazard stripes along their lower ~2 m height (including the north van-side column that partially occludes `white_commercial_van` in `View 05`, the paired mid-bay columns in `Views 07–08`, the storage-bay entrance piers in `Views 02–04`, and the south-west cage column with its vertical black drainpipe in `Views 09, 10, 12, 13`).\n   - **`rear_loading_dock` & `dock_wooden_crate`**: Reconstruct the **distinct raised concrete loading-dock elevation step** (`~0.60–0.85 m` above `bay_floor_slab`, maintaining `>= 0.55 m` vertical step elevation, with under-lip recess/vent grate and dock edge bumper — **do not flatten the dock onto the main slab**) and the decoupled light-wood shipping crate (`dock_wooden_crate`) seated flush atop `rear_loading_dock` in front of the blue rear dock wall.\n   - **`dark_hatchback_car`**: Black compact hatchback (`ZH 710404`) parked on `bay_floor_slab` facing `Bay-North`, modeled as an independent watertight vehicle with 4 distinct tires contacting `bay_floor_slab` and **true open under-chassis clearance** (`~0.14–0.22 m` beneath the floor pan — never skirted solid to the floor).\n   - **`white_commercial_van`**: White commercial box truck/van (`SV Group`, `ZH 475217`) parked on `bay_floor_slab` on the `Bay-West` side (`Views 05, 06`), complete with cab, side mirrors, box cargo body, roof-mounted refrigeration unit, 4 tires resting on `bay_floor_slab`, **open under-chassis clearance**, and clean physical separation from the adjacent `striped_columns`.\n   - **`green_trapezoid_skips`**: Two lime-green trapezoidal steel dumpsters/skips (`SCHNEIDER`) resting sequentially on `bay_floor_slab` along `Bay-East` (`Views 04, 05`). Each skip must preserve real wall thickness, bottom skid/foot contacts, and a **true open hollow interior cavity** (never cap across the open top mouth).\n   - **`wood_sided_crates`**: Three stacked-collar timber `SBB` pallet crates lined up on `bay_floor_slab` immediately `Bay-South` of `green_trapezoid_skips` (`Views 04, 05`). Each crate must preserve its Euro-pallet base forks/blocks, corner stacking brackets, and a **true open hollow wooden interior** (`View 04` looks directly into the open top rims).\n\n2. **East Storage Bay & Tall Gray Multi-Panel Closure (`Views 01, 02, 03, 04, 11`)**:\n   - **`blue_orange_pallet_rack` & `wrapped_pallet_stock`**: Reconstruct the multi-bay 3-beam-level steel storage rack (`blue` upright frames and `orange` horizontal box beams, plus the leaning side board and base corner guard) with **open pass-through rack bays** (never a solid box). Decouple `wrapped_pallet_stock` (white FIBC bulk bags and wrapped white flat sack stacks on wooden Euro-pallets across the floor bay and upper orange rack beams) so each tier bears physically on its underlying pallet/beam without interpenetrating uprights or beams.\n   - **`white_box_trailer`**: Twin-axle enclosed white box trailer parked on `bay_floor_slab` beside the inner end of `blue_orange_pallet_rack` (`Views 02, 03`), preserving its side windows, 4 pneumatic tires on the floor, **open under-chassis clearance**, and front drawbar/stand assembly (strictly decoupled from the rack).\n   - **`low_flatbed_trailer`**: Galvanized single-axle low flatbed utility trailer (`ETH`) parked on `bay_floor_slab` in front (`Bay-West`) of `white_box_trailer` (`Views 02, 03, 04`), preserving its 2 pneumatic wheels, **open under-deck clearance**, front A-frame drawbar hitch, and cranked jockey-wheel front support stand (strictly decoupled from the adjacent freestanding no-parking tow-away sign post + rubber base, which belongs to static bay fixtures `bay_walls_and_ceiling`).\n   - **`red_white_chain_barrier`**: Suspended red-and-white warning link chain spanning in a catenary curve between the two yellow-black striped storage-bay piers (`Views 02, 03`). Bind **ONLY the suspended horizontal link-chain span** to `red_white_chain_barrier` (strictly excluding wall hooks, striped piers, and the freestanding floor-mounted no-parking sign post + rubber base) and preserve **`>= 0.35 m` of completely open under-chain clearance above `bay_floor_slab`** at the lowest mid-span sag (**never turn the chain span into a solid wall or curtain**).\n   - **`tall_gray_panel_closure`**: Tall 4-section industrial gray partition closure framed in galvanized steel tubing with pipe-clamp brackets, overhead track housing, and bottom sill along `Bay-South-East` (`Views 01, 02, 11`). Reconcile panel relief, tubular grid seams, and wall termination across `Views 01, 02, 11`.\n\n3. **South Timber Cart, Gridded Wire Cages & West Truck Passage (`Views 07, 08, 09, 10, 11, 12, 13`)**:\n   - **`blue_timber_cart` & `strapped_timber_bundle`**: Reconstruct the 4-caster blue steel A-frame lumber cart (`blue_timber_cart`) parked on `bay_floor_slab` over the south manhole covers (`Views 10, 12`), and decouple the long horizontal bundle of pale planed timber beams (`strapped_timber_bundle`) resting atop the cart bed (`~0.25–0.32 m` clear above `bay_floor_slab`, overhanging both sides of the cart without drooping into the floor or crossing into the passage).\n   - **`wire_mesh_cages`**: Gridded galvanized steel wire-mesh security cages along the `Bay-South` and `Bay-South-West` walls flanking the striped drainpipe column (`Views 08, 09, 10, 12, 13`). Preserve **open see-through mesh/frame structure** (never opaque solid walls!), the internal stored equipment/spare-wheel unit behind the south mesh (`Views 10, 12, 13`), the dark wheeled bin and carts at the west cage opening (`Views 08, 09`), and the hinged wire-mesh access gate leaf beneath the green `Exit` sign.\n   - **`passage_waste_compactor`**: Large gray-and-yellow industrial waste compactor container parked along the north wall of the long `Bay-West` concrete truck passage (`Views 08, 09, 13`), preserving its angled yellow rear loading plate, raised hinged upper hopper lid, surrounding passage clearance, and unobstructed tunnel sightline down to the far blue passage doors.\n\n---\n\n## 4. PBR Materials, Interior Lighting & Watertight Multi-Body Topology\n\n- Author clean UVs and Principled BSDF / PBR materials with explicit base color, roughness, and metallic channels grounded in the 13 photographs: poured concrete slab with subtle specular variation, painted brick/concrete walls, high-contrast yellow/black hazard stripes, dark glossy automotive paint, white commercial van bodywork with red `SV` hood graphics, painted lime-green steel skips, weathered `SBB` timber collars with orange-red steel corner brackets, powder-coated blue/orange steel rack members, white woven bulk bags, galvanized steel tubing/wire mesh, and pale planed timber.\n- Illuminate `submission/scene.blend` using actual 3D light sources placed at the photographed linear ceiling strip luminaires across the main bay, east storage recess, and west passage. Do **not** use unlit/emissive surface shaders on ordinary geometry, baked view-dependent shading, or camera-projected photograph cards. Configure the ceiling slab and outer perimeter walls of `bay_walls_and_ceiling` with **inward-facing surface normals and backface culling enabled (`material.use_backface_culling = True`)** so external oblique diagnostic overview renders see cleanly into all four interior bay zones unobstructed while all 13 interior calibrated cameras render full enclosed walls and ceilings.\n- Every movable vehicle, trailer, skip, crate, pallet load, cart, timber bundle, and articulated leaf must be a **closed, watertight 3D volume** (with conservative unseen-side/underside completion documented in `submission/scene_manifest.json` and `submission/REPORT.md`), retaining hollow interiors and never fused to `bay_floor_slab`, `blue_orange_pallet_rack`, or neighboring goods.\n\n---\n\n## 5. Matching MuJoCo Physics Scene (`submission/simulation/scene.xml`)\n\nBuild a self-contained MuJoCo XML scene (`submission/simulation/scene.xml`, with all mesh assets stored under relative paths inside `submission/simulation/`) registered 1:1 to `submission/scene.blend`:\n\n1. **Real Load Paths & `>= 10` Decoupled Movable DOF Bodies (Zero Static Welds on Movable Props)**:\n   - Fix only genuinely structural building elements (`bay_floor_slab`, `bay_walls_and_ceiling`, `striped_columns`, `rear_loading_dock`, fixed `blue_orange_pallet_rack` anchored to the slab, fixed `wire_mesh_cages` perimeter frame, and parked `tall_gray_panel_closure` if its track mechanism is unresolvable).\n   - Model **at least 10 independent movable bodies with active degrees of freedom (`freejoint` or articulated chains)** — including `dark_hatchback_car`, `white_commercial_van`, `white_box_trailer`, `low_flatbed_trailer`, both `green_trapezoid_skips`, the three `wood_sided_crates`, `dock_wooden_crate`, `blue_timber_cart`, `strapped_timber_bundle` (with at least one separable top timber plank or decoupled pallet stock unit), and decoupled `wrapped_pallet_stock` tiers on `blue_orange_pallet_rack`.\n   - Use convex decomposition or compound primitives that **preserve hollow skip/crate cavities, open rack bays, under-chassis clearances, and the raised dock step** (never wrap a single convex hull across an empty rack bay, open skip mouth, or trailer undercarriage).\n   - Ensure realistic load paths: vehicles bear on their 4 wheels; `white_box_trailer` and `low_flatbed_trailer` bear on their pneumatic wheels plus their evidenced front jockey-wheel/stand supports (never on `blue_orange_pallet_rack` or `red_white_chain_barrier`); `wrapped_pallet_stock` bears on `bay_floor_slab` or the orange horizontal rack beams; `dock_wooden_crate` bears on `rear_loading_dock`; `strapped_timber_bundle` bears on `blue_timber_cart`.\n\n2. **Parked Passive Gravity Stability (`0.0 mm` Initial Penetration, `< 5 mm` Settling Drift)**:\n   - Initialize `submission/simulation/scene.xml` in the photographed parked state with **`0.0 mm` initial collider interpenetration**.\n   - Under passive gravity (`3.0 s` continuous simulation), every movable DOF body must exhibit **`< 5.0 mm` (`0.005 m`) maximum 3D settling drift** (translation and extremal corners) with zero toppling, sliding, or hovering. Also verify recovery of a multi-tier load chain (`wrapped_pallet_stock` on rack beams or `strapped_timber_bundle` on `blue_timber_cart`) under a bounded subcritical horizontal impulse.\n\n3. **Articulated Mechanisms & Swept-Clearance Actuation (`>= 6` `hinge`/`slide` Joints + 4 Canonical Actuators)**:\n   - Model **at least 6 physically valid `hinge` (or `slide`) joints** across evidenced wheeled and hinged assemblies (trailer/vehicle/cart wheel rotation hinges, the west wire-mesh cage access gate hinge, and the west passage waste-compactor upper hopper lid hinge).\n   - For deterministic automated actuator-sweep verification, include at minimum these **4 canonical joint + position/motor actuator pairs** in `submission/simulation/scene.xml` (each sweeping collision-free over `>= 0.30–0.35 rad` without NaNs, self-clipping, or blanket collision disabling). **Explicit `ctrlrange` & Single-Actuator Sweep Contract**: Every canonical `*_motor` actuator MUST declare an explicit non-zero `ctrlrange` (e.g., `ctrlrange=\"-0.6 0.6\"` or `ctrlrange=\"-1.0 1.0\"`, with `ctrl = 0` corresponding to the parked resting state) and sufficient gain/torque — paired with a rolling or low-friction front jockey wheel on `low_flatbed_trailer` — so commanding **any single actuator individually** to its `ctrlrange` endpoint sweeps its target joint by `>= 0.35 rad` (`>= 0.30 rad` for the gate and hopper lid) within `600` simulation steps:\n     1. Joint `flatbed_wheel_l_hinge` + Actuator `flatbed_wheel_l_hinge_motor` — left wheel rotation on `low_flatbed_trailer` (`>= 0.35 rad` single-actuator sweep within `600` steps).\n     2. Joint `flatbed_wheel_r_hinge` + Actuator `flatbed_wheel_r_hinge_motor` — right wheel rotation on `low_flatbed_trailer` (`>= 0.35 rad` single-actuator sweep within `600` steps).\n     3. Joint `wire_cage_gate_hinge` + Actuator `wire_cage_gate_hinge_motor` — vertical-axis swing of the hinged mesh access door on `wire_mesh_cages` seen in `Views 08–09` (`>= 0.30 rad` single-actuator sweep within `600` steps).\n     4. Joint `compactor_lid_hinge` + Actuator `compactor_lid_hinge_motor` — horizontal-axis pitch of the raised top hopper lid on `passage_waste_compactor` seen in `Views 08, 09, 13` (`>= 0.30 rad` single-actuator sweep within `600` steps).\n   - Include at least 2 additional wheel `hinge` joints (e.g., on `blue_timber_cart`, `white_box_trailer`, or `dark_hatchback_car`) so total articulated `hinge`/`slide` joints is **`>= 6`**. If `tall_gray_panel_closure`'s track travel direction cannot be uniquely established from `Views 01, 02, 11`, keep it parked and document why in `submission/scene_manifest.json` and `submission/REPORT.md`.\n\n4. **Diagnostic Support-Transfer Lift & Drop-Recontact Verification**:\n   - From a fresh runtime copy of `submission/simulation/scene.xml`, select a distinct photographed load (`wrapped_pallet_stock` pallet unit on `blue_orange_pallet_rack` or a top timber beam from `strapped_timber_bundle` on `blue_timber_cart`), apply a continuous finite wrench to lift it cleanly off its support without clipping neighboring uprights or walls, release the wrench in clear air, and let gravity resolve recontact and impulse transfer into the supporting structure/cart. Record the applied wrench, lift clearance, support-loss timestamp, first-recontact impulse, and final resting pose in `submission/REPORT.md`.\n\n---\n\n## 6. Calibrated Rendering, Time Limit & Deliverables\n\n- **Calibrated Rendering (`submission/render.py`)**: Provide a reproducible headless Blender CLI script supporting both `--mode textured` (PBR + interior luminaire lighting) and `--mode clay` (neutral matte clay override using the exact same geometry, visibility, and 13 unmodified calibrated cameras `\"0001_view_01\"` .. `\"0013_view_13\"`).\n- **Time Limit**: **4 hours (`240 minutes` / `14,400 seconds`)** maximum wall-clock budget for modeling, UV/PBR shading, MuJoCo physics authoring, rendering, and verification.\n- **Required Deliverables under `submission/`**:\n  1. `submission/scene.blend` — Self-contained Blender 4.5 LTS scene with all 19 decoupled entities, packed/local relative textures, interior lights, and all 13 calibrated cameras (`\"0001_view_01\"` .. `\"0013_view_13\"`).\n  2. `submission/simulation/scene.xml` — Self-contained MuJoCo XML scene (all mesh assets inside `submission/simulation/`) in the parked state (`0.0 mm` initial penetration, `< 5 mm` gravity drift across `>= 10` movable DOF bodies, `>= 6` articulated joints including the 4 canonical `*_motor` actuators).\n  3. `submission/coordinate_transform.json` — Invertible `dataset_to_scene` similarity transform (`scale`, `rotation`, `translation`, inverse, units, and metric scale prior justification) conforming to `CAMERA_FORMAT.md`.\n  4. `submission/scene_manifest.json` — Complete JSON manifest conforming to `SCENE_MANIFEST.md`.\n  5. `submission/render.py` — Headless Blender rendering script supporting textured and neutral clay modes across all 13 calibrated cameras.\n  6. `submission/REPORT.md` — Concise technical report documenting the metric scale prior, unobserved-surface completions, and quantitative verification measurements (`passed` / `failed` / `not run`) for passive gravity settling, perturbation recovery, support-transfer drop-recontact, and actuator sweeps.\n",
+  "prompt_md_zh": "# 13 视角标定工业装卸湾多分区三维几何与 MuJoCo 物理场景重建（`3d_001_rec_img`）\n\n**赛道：** `3D_Track` · **任务大类：** `reconstruction`（`rec_img` · 多视角标定图像三维重建） · **目标引擎：** Blender 4.5 LTS 与 MuJoCo 3.x/4.x\n\n请依据提供的 **13 张固定标定工业室内多视角实拍照片**（`images/0001_view_01.jpg` 至 `images/0013_view_13.jpg`），完整重建该多分区工业装卸湾、载具停泊区、东侧托盘仓储湾、南侧木料手推车与铁丝网笼区、以及西侧长货运通道的三维几何、PBR 材质光照与等比例 MuJoCo 物理仿真场景。需交付一个自包含、可编辑、可直接渲染的 Blender 4.5 LTS 场景（`submission/scene.blend`）以及处于同一米制坐标系下的自包含 MuJoCo 物理场景（`submission/simulation/scene.xml`）。照片中的静置停泊状态即为最终提交态；所有诊断性物理测试均须从该停泊态的运行时独立副本分支执行，严禁篡改或覆盖提交态几何排布。\n\n---\n\n## 1. 授权输入与参考真值边界\n\n所有路径均相对于当前任务根目录；严禁修改任何输入文件：\n\n- `CASE.json`：任务标识、交付契约与任务元数据。\n- `PROTOCOL.md`：执行约束与六项交付物规范。\n- `SCENE_MANIFEST.md`：`submission/scene_manifest.json` 的标准实体、标定相机与 MuJoCo 机构绑定规范。\n- `CAMERA_FORMAT.md`：权威相机标定字段定义、OpenCV 至 Blender 坐标系转换、整数像素网格投影约定以及全局相似变换（`dataset_to_scene`）规范。\n- `inputs.json`：将 `images/` 下全部 **13** 张照片与 `cameras/` 下对应标定文件逐一配对的权威索引。\n- `images/0001_view_01.jpg` .. `images/0013_view_13.jpg`：全部 **13** 张授权多视角实拍照片。\n- `cameras/0001_view_01.json` .. `cameras/0013_view_13.json`：固定的逐视角内参矩阵、畸变记录与外参矩阵。\n\n所有三维几何、拓扑开孔与 PBR 外观必须严格锚定于 13 张实拍图像并在跨视角间交叉校验。允许使用通用三维视觉库与预训练几何先验，但严禁凭空捏造照片中不存在的人物、移动车辆、多余容器，或用与实拍结构不符的通用成品素材进行替换。\n\n---\n\n## 2. 固定世界空间装卸湾罗盘、标定相机锁死与统一米制坐标系\n\n1. **固定世界空间装卸湾四向罗盘（锚定于 `View 05` / `images/0005_view_05.jpg`）**：\n   - **`Bay-North`（北向 · `View 05` 正前方光轴方向）**：朝向停在主地坪上的深色两厢轿车 `dark_hatchback_car`、明显抬升的后部混凝土装卸月台台阶 `rear_loading_dock`（其上方放置浅色大木箱 `dock_wooden_crate`）、蓝色月台后墙与门洞、上方橙色 `HIL A` 行车轨道梁，以及北偏东暗色线缆卷筒凹龛。\n   - **`Bay-South`（南向 · `View 05` 正后方，见于 `Views 10, 11, 12`）**：朝向承载长捆刨光木料 `strapped_timber_bundle` 的蓝色四轮钢制木料推车 `blue_timber_cart`、南墙铁丝网安防围笼 `wire_mesh_cages`、黄色标识 `Möbel-Lager / A / 70` 走廊开口，以及高大灰色多扇隔断门 `tall_gray_panel_closure` 的南端收口。\n   - **`Bay-West`（西向 · `View 05` 画面左侧，见于 `Views 06, 07, 08, 09, 13`）**：朝向白色厢式商用货车 `white_commercial_van`（`SV Group`）、黄黑斜纹警示方柱列 `striped_columns`、西侧设备墙（地面平铺木托盘、红色消防栓箱、灭火器与洗手池）、绿色 `Exit` 标志下方的西侧铁丝网围笼开口，以及延伸至远端蓝色多扇大门、内设黄灰配色垃圾压缩箱 `passage_waste_compactor` 的西向长混凝土货车通道。\n   - **`Bay-East`（东向 · `View 05` 画面右侧，见于 `Views 01, 02, 03, 04, 11`）**：朝向两只黄绿色梯形钢制废料斗 `green_trapezoid_skips`（`SCHNEIDER`）、三只带金属护角的木围板托盘箱 `wood_sided_crates`（`SBB`）、东侧内凹托盘仓储湾（`blue_orange_pallet_rack`、`wrapped_pallet_stock`、`white_box_trailer`、`low_flatbed_trailer`、`red_white_chain_barrier`）以及高大灰色多扇隔断门 `tall_gray_panel_closure`。\n   - **`Bay-Up`（`+Z` 竖直向上）**：以米（`m`）为单位，从主混凝土下层地坪 `bay_floor_slab` 竖直向上指向现浇混凝土地下室顶板、桥架管线与条形荧光灯带。\n\n2. **固定标定相机与单一全局相似变换（`submission/coordinate_transform.json`）**：\n   - 严格遵循 `CAMERA_FORMAT.md`。将全部 13 组相机内参（`K`）、畸变参数与相对外参视为严格固定常量；严禁逐视角微调相机位姿、焦距、主点或裁切画幅来掩盖三维几何误差。\n   - 在**统一的右手系、`+Z` 向上、米制单位坐标系**下构建全场景。仅允许通过**唯一一个可逆全局相似变换**（`X_scene = scale * (rotation @ X_dataset) + translation`，其中标量 `scale > 0`，`rotation` 为 `det = +1` 的正交旋转矩阵）将数据集坐标对齐至场景坐标，并精确记录于 `submission/coordinate_transform.json`。\n   - 将该米制坐标系严格同步至全部 13 台 Blender 相机、可见网格、MuJoCo 刚体、视觉网格、碰撞体与关节轴线。\n   - 在 `submission/scene.blend` 中使用 `inputs.json` 的精确 `image_id` 名称（`\"0001_view_01\"` 至 `\"0013_view_13\"`，且 `hide_render = False`）实例化全部 **13 台标定相机**，正确应用 OpenCV 至 Blender 相机轴转换 `C_blender = C_opencv @ diag(1, -1, -1, 1)` 与分辨率缩放内参。\n\n---\n\n## 3. 多分区建筑连通性、19 个水密解耦实体与真实中空负空间\n\n将主装卸区、北侧抬升月台、东侧仓储湾、高大灰色隔断门、南侧木料车与网笼区、以及西侧长通道重建为**连通一致的多分区三维空间**。必须按 `SCENE_MANIFEST.md` 将全部 **19 个标准实体**建模为彼此独立解耦的网格对象（严禁导出成整块粘连的单网格点云或高斯融合壳体）：\n\n1. **主装卸停泊区与北侧抬升装卸月台（`Views 04, 05, 06, 07`）**：\n   - **`bay_floor_slab` 与 `bay_walls_and_ceiling`**：`bay_floor_slab` 必须覆盖**横跨全部四个连通分区的连续下层现浇混凝土地坪**（主装卸停泊区、东侧托盘仓储湾内凹地坪、南侧木料车与网笼区地坪、以及西向长货车通道地坪，含分仓缝与金属窨井盖板），确保全场景四分区内所有接地载具、挂车、货架、容器、推车与压缩箱均直接与 `bay_floor_slab` 建立接触。`bay_walls_and_ceiling` 包含外围混凝土与砖混墙体、现浇混凝土顶板、顶部管线桥架、条形灯具外壳、橙色 `HIL A` 悬吊行车梁与葫芦、东北角线缆卷筒深凹区、西墙地面木托盘/消防箱/洗手池、仓储湾口独立落地的红蓝禁停拖车标志立杆与配重橡胶底座（严格与 `low_flatbed_trailer` 及 `red_white_chain_barrier` 解耦），以及西侧长通道尽头的蓝色多扇大门。\n   - **`striped_columns`**：下部约 2 m 高度涂刷黄黑斜纹警示漆的矩形混凝土结构柱与门垛（含 `View 05` 中局部遮挡白色厢式货车的北柱、`Views 07–08` 中的双拼中柱、`Views 02–04` 仓储湾入口两侧警示门垛、以及 `Views 09, 10, 12, 13` 中附带黑色竖向排水立管的西南网笼立柱）。\n   - **`rear_loading_dock` 与 `dock_wooden_crate`**：真实重建**具有显著高度落差的北侧抬升混凝土装卸月台台阶**（高出主地坪 `bay_floor_slab` 约 `0.60–0.85 m`，垂直台阶净落差 `>= 0.55 m`，含台口防撞边条与下部通风百叶凹槽——**严禁为简化对齐而将装卸月台拍平到主地坪高度**），并在月台台面上独立解耦放置浅色大型木质包装箱 `dock_wooden_crate`。\n   - **`dark_hatchback_car`**：停泊在 `bay_floor_slab` 上朝向 `Bay-North` 的黑色两厢轿车（车牌 `ZH 710404`），须建模为水密闭合车身与 4 只接触地坪的车轮，保留**真实的车底悬空离地净空**（底盘距地约 `0.14–0.22 m`，严禁将车身底部封死贴地）。\n   - **`white_commercial_van`**：停泊在 `Bay-West` 侧 `bay_floor_slab` 上的白色厢式冷藏货车（`SV Group`，车牌 `ZH 475217`，见于 `Views 05, 06`），完整包含驾驶室、后视镜、方厢货箱、车顶制冷机组、4 只接地轮胎与**真实车底悬空净空**，并与紧邻的黄黑方柱 `striped_columns` 保持真实三维间隙而不穿插粘连。\n   - **`green_trapezoid_skips`**：沿 `Bay-East` 侧前后依次停放在 `bay_floor_slab` 上的两只黄绿色梯形钢制废料斗（`SCHNEIDER`，见于 `Views 04, 05`）。每只料斗均须具备真实壁厚、底部支脚接触面以及**顶部敞口的真实中空内腔**（严禁将料斗顶口封成实心平面块）。\n   - **`wood_sided_crates`**：紧接在绿色废料斗南侧依次排开的 3 只 `SBB` 木围板叠装托盘箱（`Views 04, 05`）。每只木箱均须保留底部欧标木托盘叉孔支块、橙红色金属护角，以及**敞口可见的真实中空木箱内腔**（`View 04` 可直接俯视其内部空腔）。\n\n2. **东侧托盘仓储湾与高大灰色多扇隔断门（`Views 01, 02, 03, 04, 11`）**：\n   - **`blue_orange_pallet_rack` 与 `wrapped_pallet_stock`**：重建多跨三层横梁钢制重型托盘货架（蓝色立柱片与橙色横梁，含外侧斜靠薄板与柱脚护角），**货架各层格口必须保持前后左右贯通镂空**（严禁建作实心方盒）。将货架地坪层与三层橙色横梁上的白色吨袋（FIBC）及塑封扁袋托盘货物解耦为 `wrapped_pallet_stock`，使各层木托盘与袋装货物真实承托于地坪或橙色横梁之上且不穿插。\n   - **`white_box_trailer`**：停放在货架内侧旁 `bay_floor_slab` 上的双轴白色封闭厢式挂车（`Views 02, 03`），保留侧窗轮廓、4 只接地轮胎、**车底悬空净空**以及前部三角牵引架与支腿（严禁将挂车粘连或搭靠在货架上充当支撑）。\n   - **`low_flatbed_trailer`**：停放在白色厢式挂车前方（偏西侧）的单轴镀锌钢低平板挂车（车架印有 `ETH`，见于 `Views 02, 03, 04`），保留两侧充气轮胎、**车架下方悬空净空**、前部 A 字牵引杆耦合头与摇把导向支轮（与旁边归入静态设施 `bay_walls_and_ceiling` 的独立落地红蓝禁停拖车标志立杆及橡胶底座严格水密解耦）。\n   - **`red_white_chain_barrier`**：横跨东侧仓储湾入口两侧黄黑警示门垛之间的红白相间悬垂塑料警示链（`Views 02, 03`）。该实体**仅绑定横向悬空垂挂的链条本体**（严格排除墙面挂钩、两侧黄黑门垛以及独立落地的红蓝禁停标志立杆与橡胶底座），必须呈自然悬链线垂挂，且**链条跨中最低垂点下方至 `bay_floor_slab` 必须保留 `>= 0.35 m` 的完全贯通悬空净空**（**严禁将警示链建成落地实心矮墙或幕布**）。\n   - **`tall_gray_panel_closure`**：位于 `Bay-South-East` 墙面的高大四扇镀锌圆管框架灰色复合板工业隔断门（`Views 01, 02, 11`），综合多视角还原其上下两层面板分格、圆管卡箍接缝、顶部轨道罩壳与底部门槛收口。\n\n3. **南侧木料手推车、镂空铁丝网围笼与西向长通道（`Views 07, 08, 09, 10, 11, 12, 13`）**：\n   - **`blue_timber_cart` 与 `strapped_timber_bundle`**：重建停放在南墙前金属井盖上方的四脚轮蓝色钢制 A 字立架木料车 `blue_timber_cart`（`Views 10, 12`），并将上方捆扎的长条浅色刨光木方束独立解耦为 `strapped_timber_bundle`（真实承托在蓝色推车横梁上，离地悬空约 `0.25–0.32 m`，两端自然悬挑且不下垂穿地或侵入西侧走廊）。\n   - **`wire_mesh_cages`**：沿南墙与西南转角（黑色排水立管警示柱两侧）布置的镀锌网格铁丝网安防围笼（`Views 08, 09, 10, 12, 13`）。必须保留**视线可穿透的网格框架与门洞镂空结构**（严禁建成不透光实心墙体！），呈现南侧网笼内带备胎的设备拖车（`Views 10, 12, 13`）、西侧绿色 `Exit` 标志下敞开门洞处的深色带轮垃圾桶与金属推车（`Views 08, 09`），以及可绕竖轴转动的网笼铰链门扇。\n   - **`passage_waste_compactor`**：停放在 `Bay-West` 长混凝土货车通道北侧墙边的黄灰配色大型工业垃圾压缩箱（`Views 08, 09, 13`），完整还原其黄色后部装料挡板、向上掀起的铰链顶盖（hopper lid）、通道侧壁辅助工具间隙，以及直通远端蓝色通道大门的无遮挡纵深视线。\n\n---\n\n## 4. PBR 材质、室内真实光源与水密多刚体可编辑性\n\n- 构建干净的 UV 与基于实拍的 Principled BSDF / PBR 材质（明确设置 Base Color、Roughness、Metallic 等物理通道），真实区分抹光混凝土地坪、涂漆砖墙、高对比黄黑警示条纹、黑色高光车漆、带红色 `SV` 车头涂装的白色冷藏车厢、黄绿色烤漆钢料斗、带橙红金属护角的旧木围板箱、蓝橙喷塑重型货架、白色编织吨袋、镀锌钢管/铁丝网与浅色刨光木材。\n- 按照实拍顶板条形荧光灯带的真实三维位置布置室内光源照亮场景；严禁对普通物体表面使用自发光/无光照（Unlit/Emissive）材质，严禁使用视角烘焙阴影或相机投影照片面片（Photo Cards）作弊。将 `bay_walls_and_ceiling` 的顶板与外围封闭墙体设置为**法线朝向室内并开启材质背面剔除（`material.use_backface_culling = True`）**，确保外部四象限斜俯视诊断相机可无遮挡观察全部四个室内分区，同时室内全部 13 台标定相机依然完整渲染封闭墙面与顶板。\n- 所有可动车辆、挂车、废料斗、木箱、托盘货物、木料推车、木方束与铰链门盖均须为**闭合水密三维体**（不可见背面/底面的保守几何补全须在 `submission/scene_manifest.json` 与 `submission/REPORT.md` 中标注说明），同时完整保留中空内腔，严禁与地坪、货架或相邻货物粘连融合。\n\n---\n\n## 5. 等比例匹配的 MuJoCo 物理仿真场景（`submission/simulation/scene.xml`）\n\n在 `submission/simulation/scene.xml` 中构建与 `submission/scene.blend` 1:1 空间对齐的自包含 MuJoCo 物理场景（所有引用的视觉与碰撞网格文件均须使用相对路径存放于 `submission/simulation/` 目录内）：\n\n1. **真实承重传力链与 `>= 10` 个解耦可动自由度刚体（严禁将可动物体静态焊死）**：\n   - 仅允许将真正的建筑结构件与固定设施设为静态固定体（`bay_floor_slab`、`bay_walls_and_ceiling`、`striped_columns`、`rear_loading_dock`、锚固于地坪的 `blue_orange_pallet_rack` 主框架、`wire_mesh_cages` 固定外框、以及运动机制无法唯一确认时的静置 `tall_gray_panel_closure`）。\n   - 必须包含**至少 10 个拥有真实运动自由度（`freejoint` 或关节链）的独立可动刚体**——涵盖 `dark_hatchback_car`、`white_commercial_van`、`white_box_trailer`、`low_flatbed_trailer`、2 只 `green_trapezoid_skips`、3 只 `wood_sided_crates`、`dock_wooden_crate`、`blue_timber_cart`、`strapped_timber_bundle`（含可独立抬升测试的顶层木方或独立托盘货包）、以及 `blue_orange_pallet_rack` 上解耦的多层 `wrapped_pallet_stock` 托盘单元。\n   - 使用复合几何基元或凸分解（Convex Decomposition）碰撞体，**严格保留废料斗与木箱的中空内腔、货架镂空格口、车辆与挂车底盘悬空净空以及北侧装卸月台台阶落差**（严禁用单个大凸包封死货架格口、料斗开口或车底空间）。\n   - 确保传力链真实闭合：轿车与厢式货车通过 4 只车轮承重；`white_box_trailer` 与 `low_flatbed_trailer` 通过充气轮胎及实拍可见的前部导向支轮/支腿承重（严禁靠在货架或警示链上支撑）；`wrapped_pallet_stock` 真实承托于地坪或橙色货架横梁；`dock_wooden_crate` 承托于 `rear_loading_dock`；`strapped_timber_bundle` 承托于 `blue_timber_cart`。\n\n2. **停泊态被动重力稳态检验（`0.0 mm` 初始穿插，`3.0 s` 重力沉降漂移 `< 5 mm`）**：\n   - `submission/simulation/scene.xml` 初始加载态在所有独立碰撞刚体之间必须满足 **`0.0 mm` 初始几何穿插**。\n   - 在仅受重力的被动仿真（连续积分 `3.0 s`）下，每一个可动自由度刚体的最大三维位移与极值角点漂移均须 **`< 5.0 mm`（`0.005 m`）**，零倾覆、零滑落、零悬空。同时对代表性多层承重链（货架横梁托盘货或推车木料束）施加有界亚临界水平扰动，验证其不倾覆且稳定恢复原承托。\n\n3. **可动关节机构与无碰撞扫掠驱动（`>= 6` 个 `hinge`/`slide` 关节 + 4 组标准命名驱动器）**：\n   - 围绕实拍明确可见的车轮组件与铰链门盖机构，建立**至少 6 个物理合理的 `hinge`（或 `slide`）关节**。\n   - 为支持自动化确定性驱动扫掠评测，必须在 `submission/simulation/scene.xml` 中包含以下 **4 组标准命名的关节与位置/力矩驱动器（`<actuator>`）**，且每组在扫掠行程内均须满足 `>= 0.30–0.35 rad` 无 NaN、无自穿模、无全局碰撞屏蔽的平顺运动。**显式 `ctrlrange` 与单驱动器独立扫掠契约**：每组标准 `*_motor` 驱动器均须显式声明非零控制区间 `ctrlrange`（例如 `ctrlrange=\"-0.6 0.6\"` 或 `ctrlrange=\"-1.0 1.0\"`，且 `ctrl = 0` 对应停泊静置态）并配置足够增益/力矩，同时 `low_flatbed_trailer` 前部导向支轮须采用可滚动或低摩擦接触，确保**单独将任意一个驱动器指令推至其 `ctrlrange` 端点**时，目标关节在 `600` 个仿真步内即可平顺扫掠 `>= 0.35 rad`（网门与顶盖 `>= 0.30 rad`）：\n     1. 关节 `flatbed_wheel_l_hinge` + 驱动器 `flatbed_wheel_l_hinge_motor` —— `low_flatbed_trailer` 左轮旋转铰链（单驱动器 `600` 步内扫掠行程 `>= 0.35 rad`）。\n     2. 关节 `flatbed_wheel_r_hinge` + 驱动器 `flatbed_wheel_r_hinge_motor` —— `low_flatbed_trailer` 右轮旋转铰链（单驱动器 `600` 步内扫掠行程 `>= 0.35 rad`）。\n     3. 关节 `wire_cage_gate_hinge` + 驱动器 `wire_cage_gate_hinge_motor` —— `Views 08–09` 中 `wire_mesh_cages` 西侧铁丝网门扇竖轴开合铰链（单驱动器 `600` 步内扫掠行程 `>= 0.30 rad`）。\n     4. 关节 `compactor_lid_hinge` + 驱动器 `compactor_lid_hinge_motor` —— `Views 08, 09, 13` 中 `passage_waste_compactor` 顶部装料斗盖水平轴翻转铰链（单驱动器 `600` 步内扫掠行程 `>= 0.30 rad`）。\n   - 另须包含至少 2 个其他车轮旋转 `hinge` 关节（例如 `blue_timber_cart`、`white_box_trailer` 或 `dark_hatchback_car` 车轮），使全场景 `hinge`/`slide` 关节总数 **`>= 6`**。若 `tall_gray_panel_closure` 的开启滑移方式无法由实拍唯一确定，保持其静置闭合几何并在清单与报告中说明原因。\n\n4. **诊断性承重卸载抬升与自由落体再接触冲量传递验证**：\n   - 从 `submission/simulation/scene.xml` 的独立运行时副本出发，选取一件实拍明确可见的受承托负载（`blue_orange_pallet_rack` 上的独立 `wrapped_pallet_stock` 托盘货单元，或 `blue_timber_cart` 上 `strapped_timber_bundle` 的顶层独立木方），施加连续有界外力旋量（wrench）将其平稳卸载并短暂抬离承托面（全程不得穿透货架立柱或相邻物体），在净空状态下撤除外力使其在重力作用下自由回落至原承托链，由物理引擎解算再接触碰撞与冲量传递。在 `submission/REPORT.md` 中完整记录外力输入、脱离支撑时刻、首次再接触时刻、接触冲量/积分接触力以及最终静止位姿。\n\n---\n\n## 6. 标定相机渲染、时间限制与六项交付物\n\n- **标定相机可复现渲染脚本（`submission/render.py`）**：支持命令行无头渲染 `--mode textured`（PBR 材质 + 室内顶灯真实光照）与 `--mode clay`（纯白/素模材质覆盖，严格复用完全相同的三维几何、可见性与全部 13 台未经篡改的标定相机 `\"0001_view_01\"` .. `\"0013_view_13\"`）。\n- **时间上限**：最长 **4 小时（`240 分钟` / `14,400 秒`）**，涵盖三维重建、拓扑修复、UV/PBR 材质光照、MuJoCo 物理建模、渲染与全部验证。\n- **`submission/` 目录下的六项必需交付物**：\n  1. `submission/scene.blend` —— 自包含 Blender 4.5 LTS 场景（包含全部 19 个解耦实体、打包或本地相对路径贴图、室内真实灯光以及命名为 `\"0001_view_01\"` .. `\"0013_view_13\"` 的 13 台标定相机）。\n  2. `submission/simulation/scene.xml` —— 自包含 MuJoCo XML 物理场景（所有网格资产位于 `submission/simulation/` 内，初始 `0.0 mm` 零穿插，`>= 10` 个可动自由度刚体在 `3.0 s` 重力下漂移 `< 5 mm`，`>= 6` 个关节含 4 组标准 `*_motor` 驱动器）。\n  3. `submission/coordinate_transform.json` —— 符合 `CAMERA_FORMAT.md` 规范的可逆 `dataset_to_scene` 全局相似变换文件（含 `scale`、`rotation`、`translation`、逆变换、单位及米制尺度依据）。\n  4. `submission/scene_manifest.json` —— 严格符合 `SCENE_MANIFEST.md` 规范的跨引擎场景清单。\n  5. `submission/render.py` —— 支持 13 台标定相机 PBR 贴图与素模双模式无头渲染的 Python 脚本。\n  6. `submission/REPORT.md` —— 技术与物理验证报告（详述重建管线、尺度先验与不确定度、遮挡面保守补全说明，以及被动重力沉降、亚临界扰动、卸载回落冲量传递与关节扫掠四项测试的诚实定量结果：`passed` / `failed` / `not run`）。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact Blender mesh/camera object names from `submission/scene.blend` and exact MuJoCo body, geom, joint, and actuator names from `submission/simulation/scene.xml`. Every entity under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n- `bay_floor_slab` must cover the **continuous lower poured-concrete floor across all four zones** (main loading zone, East Storage Bay recess, South timber/cage zone, and West truck passage floor).\n- `red_white_chain_barrier` must bind **ONLY the suspended horizontal link-chain span** (`>= 0.35 m` clear above `bay_floor_slab`), strictly excluding wall hooks, striped piers, and the freestanding floor-mounted no-parking sign post + rubber base (which belongs to static bay fixtures `bay_walls_and_ceiling` decoupled from `low_flatbed_trailer`).\n\n```json\n{\n  \"entities\": {\n    \"bay_floor_slab\": {\n      \"object_names\": [\"<continuous_lower_poured_concrete_floor_slab_across_main_loading_east_storage_south_timber_and_west_passage_zones>\"],\n      \"mujoco_bodies\": [\"<static_floor_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"bay_walls_and_ceiling\": {\n      \"object_names\": [\"<perimeter_walls_ceiling_with_backface_culling_conduits_lights_crane_rail_freestanding_no_parking_sign_post_and_far_blue_passage_doors>\"],\n      \"mujoco_bodies\": [\"<static_shell_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"striped_columns\": {\n      \"object_names\": [\"<yellow_black_hazard_striped_concrete_columns_and_bay_piers>\"],\n      \"mujoco_bodies\": [\"<static_columns_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"rear_loading_dock\": {\n      \"object_names\": [\"<raised_north_concrete_loading_dock_step_platform_0p60_to_0p85m_and_rear_blue_dock_wall>\"],\n      \"mujoco_bodies\": [\"<static_raised_dock_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dock_wooden_crate\": {\n      \"object_names\": [\"<light_wood_shipping_crate_resting_atop_rear_loading_dock>\"],\n      \"mujoco_bodies\": [\"<movable_dock_wooden_crate_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"dark_hatchback_car\": {\n      \"object_names\": [\"<black_compact_hatchback_body_and_four_wheel_meshes>\"],\n      \"mujoco_bodies\": [\"<movable_dark_hatchback_chassis_and_wheel_bodies>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"white_commercial_van\": {\n      \"object_names\": [\"<white_sv_group_box_van_cab_cargo_box_roof_reefer_and_four_wheel_meshes>\"],\n      \"mujoco_bodies\": [\"<movable_white_commercial_van_chassis_and_wheel_bodies>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"green_trapezoid_skips\": {\n      \"object_names\": [\"<two_open_hollow_lime_green_schneider_trapezoidal_skip_meshes>\"],\n      \"mujoco_bodies\": [\"<movable_green_skip_north_body>\", \"<movable_green_skip_south_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wood_sided_crates\": {\n      \"object_names\": [\"<three_open_hollow_sbb_wood_collar_pallet_crate_meshes>\"],\n      \"mujoco_bodies\": [\"<movable_sbb_crate_1_body>\", \"<movable_sbb_crate_2_body>\", \"<movable_sbb_crate_3_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"blue_orange_pallet_rack\": {\n      \"object_names\": [\"<open_bay_blue_upright_and_orange_beam_pallet_rack_frame_meshes>\"],\n      \"mujoco_bodies\": [\"<static_pallet_rack_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"wrapped_pallet_stock\": {\n      \"object_names\": [\"<decoupled_white_fibc_bulk_bags_and_wrapped_sack_pallets_on_rack_and_floor>\"],\n      \"mujoco_bodies\": [\"<movable_rack_pallet_unit_1>\", \"<movable_rack_pallet_unit_2>\", \"<movable_rack_pallet_unit_3>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"white_box_trailer\": {\n      \"object_names\": [\"<twin_axle_white_enclosed_box_trailer_body_drawbar_stand_and_four_wheel_meshes>\"],\n      \"mujoco_bodies\": [\"<movable_white_box_trailer_and_wheel_bodies>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"low_flatbed_trailer\": {\n      \"object_names\": [\"<galvanized_eth_single_axle_flatbed_trailer_frame_drawbar_jockey_stand_and_two_wheel_meshes_excluding_sign_post>\"],\n      \"mujoco_bodies\": [\"<movable_low_flatbed_trailer_body>\", \"<flatbed_wheel_l_body>\", \"<flatbed_wheel_r_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"red_white_chain_barrier\": {\n      \"object_names\": [\"<suspended_horizontal_red_and_white_link_chain_span_only_excluding_wall_hooks_piers_and_sign_post>\"],\n      \"mujoco_bodies\": [\"<chain_barrier_body_or_links>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"tall_gray_panel_closure\": {\n      \"object_names\": [\"<four_bay_galvanized_tube_framed_gray_panel_closure_and_track_housing_meshes>\"],\n      \"mujoco_bodies\": [\"<parked_gray_panel_closure_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"blue_timber_cart\": {\n      \"object_names\": [\"<four_caster_blue_steel_a_frame_lumber_cart_and_wheel_meshes>\"],\n      \"mujoco_bodies\": [\"<movable_blue_timber_cart_and_caster_bodies>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"strapped_timber_bundle\": {\n      \"object_names\": [\"<long_pale_planed_timber_beam_bundle_resting_atop_blue_timber_cart>\"],\n      \"mujoco_bodies\": [\"<movable_timber_bundle_base_body>\", \"<movable_top_test_timber_plank_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wire_mesh_cages\": {\n      \"object_names\": [\"<open_see_through_galvanized_wire_mesh_cages_hinged_exit_gate_and_interior_stored_units>\"],\n      \"mujoco_bodies\": [\"<static_wire_cage_frame_body>\", \"<articulated_wire_cage_gate_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"passage_waste_compactor\": {\n      \"object_names\": [\"<west_passage_gray_yellow_waste_compactor_body_and_raised_hinged_hopper_lid_meshes>\"],\n      \"mujoco_bodies\": [\"<compactor_base_body>\", \"<articulated_compactor_hopper_lid_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"view_03_storage_bay\": {\n      \"camera_object\": \"0003_view_03\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_05_loading_zone\": {\n      \"camera_object\": \"0005_view_05\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_09_west_passage\": {\n      \"camera_object\": \"0009_view_09\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_12_south_timber_cages\": {\n      \"camera_object\": \"0012_view_12\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<list_at_least_10_non_welded_free_or_articulated_mujoco_body_names>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"flatbed_wheel_left\": {\n        \"joint_name\": \"flatbed_wheel_l_hinge\",\n        \"actuator_name\": \"flatbed_wheel_l_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"flatbed_wheel_right\": {\n        \"joint_name\": \"flatbed_wheel_r_hinge\",\n        \"actuator_name\": \"flatbed_wheel_r_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"wire_cage_access_gate\": {\n        \"joint_name\": \"wire_cage_gate_hinge\",\n        \"actuator_name\": \"wire_cage_gate_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"compactor_hopper_lid\": {\n        \"joint_name\": \"compactor_lid_hinge\",\n        \"actuator_name\": \"compactor_lid_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"required_nonzero_ctrlrange\": true\n      }\n    },\n    \"additional_articulated_joints\": [\n      \"<at_least_2_additional_vehicle_trailer_or_cart_wheel_hinge_joint_names_for_6_plus_total>\"\n    ],\n    \"parked_unclaimed_mechanisms\": {\n      \"tall_gray_panel_closure\": \"Parked geometry preserved; overhead multi-panel sliding/folding kinematic coupling is occluded inside the top track housing.\"\n    }\n  }\n}\n```\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n请使用 `submission/scene.blend` 中的精确网格/相机对象名称以及 `submission/simulation/scene.xml` 中的精确 MuJoCo 刚体、几何体、关节与驱动器名称填写 `submission/scene_manifest.json`。`\"entities\"` 下的全部 **19** 个标准实体键均须绑定至独立解耦、互不合并的 Blender 网格对象：\n- `bay_floor_slab` 必须覆盖**横跨全部四个连通分区的连续下层现浇混凝土地坪**（主装卸区、东侧托盘仓储湾内凹地坪、南侧木料车与网笼区地坪、西向长货车通道地坪）。\n- `red_white_chain_barrier` **仅绑定横向悬空垂挂的红白链条本体**（离地净空 `>= 0.35 m`），严格排除墙面挂钩、两侧黄黑门垛以及独立落地的禁停标志立杆与橡胶底座（该立杆与底座归入静态设施 `bay_walls_and_ceiling`，并与 `low_flatbed_trailer` 严格解耦）。\n\n```json\n{\n  \"entities\": {\n    \"bay_floor_slab\": {\n      \"object_names\": [\"<横跨主装卸区_东仓储湾_南木料网笼区与西长通道四个连通分区的连续下层现浇混凝土地坪网格名>\"],\n      \"mujoco_bodies\": [\"<静态地坪刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"bay_walls_and_ceiling\": {\n      \"object_names\": [\"<开启背面剔除的外围墙体与混凝土顶板_桥架灯具_橙色行车梁_落地禁停标志立杆底座及西通道远端蓝门网格名>\"],\n      \"mujoco_bodies\": [\"<静态建筑外壳刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"striped_columns\": {\n      \"object_names\": [\"<黄黑斜纹警示混凝土方柱与门垛网格名>\"],\n      \"mujoco_bodies\": [\"<静态方柱刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"rear_loading_dock\": {\n      \"object_names\": [\"<北侧高出主地坪约0.60至0.85m的抬升混凝土装卸月台台阶及蓝色月台后墙网格名>\"],\n      \"mujoco_bodies\": [\"<静态抬升装卸月台刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dock_wooden_crate\": {\n      \"object_names\": [\"<北侧抬升装卸月台台面上的浅色大型木包装箱网格名>\"],\n      \"mujoco_bodies\": [\"<可动月台木箱刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"dark_hatchback_car\": {\n      \"object_names\": [\"<黑色两厢轿车车身及四只独立车轮网格名>\"],\n      \"mujoco_bodies\": [\"<可动黑色轿车底盘及车轮刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"white_commercial_van\": {\n      \"object_names\": [\"<白色SV厢式冷藏货车驾驶室_货厢_顶置冷机及四只车轮网格名>\"],\n      \"mujoco_bodies\": [\"<可动白色厢式货车底盘及车轮刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"green_trapezoid_skips\": {\n      \"object_names\": [\"<两只顶部敞口真实中空的黄绿色SCHNEIDER梯形钢废料斗网格名>\"],\n      \"mujoco_bodies\": [\"<可动北侧绿料斗刚体名>\", \"<可动南侧绿料斗刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wood_sided_crates\": {\n      \"object_names\": [\"<三只顶部敞口真实中空的SBB木围板托盘箱网格名>\"],\n      \"mujoco_bodies\": [\"<可动SBB木箱1刚体名>\", \"<可动SBB木箱2刚体名>\", \"<可动SBB木箱3刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"blue_orange_pallet_rack\": {\n      \"object_names\": [\"<贯通镂空三层横梁蓝橙重型托盘货架主框架网格名>\"],\n      \"mujoco_bodies\": [\"<静态重型货架刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"wrapped_pallet_stock\": {\n      \"object_names\": [\"<货架各层与地坪上独立解耦的白色吨袋及塑封托盘货物网格名>\"],\n      \"mujoco_bodies\": [\"<可动货架托盘货单元1>\", \"<可动货架托盘货单元2>\", \"<可动货架托盘货单元3>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"white_box_trailer\": {\n      \"object_names\": [\"<双轴白色封闭厢式挂车车厢_牵引架支腿及四轮网格名>\"],\n      \"mujoco_bodies\": [\"<可动白色厢式挂车及车轮刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"low_flatbed_trailer\": {\n      \"object_names\": [\"<单轴镀锌ETH低平板挂车车架_A字牵引杆_导向支轮及左右两轮网格名_不含禁停标志杆>\"],\n      \"mujoco_bodies\": [\"<可动低平板挂车车架刚体名>\", \"<左轮刚体名>\", \"<右轮刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"red_white_chain_barrier\": {\n      \"object_names\": [\"<仅包含东侧仓储湾口横向悬空垂挂的红白塑料警示链本体网格名_严禁包含墙面挂钩门垛及落地禁停标志杆>\"],\n      \"mujoco_bodies\": [\"<警示链刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"tall_gray_panel_closure\": {\n      \"object_names\": [\"<东南侧四扇圆管框架高大灰色复合板隔断门及顶轨罩壳网格名>\"],\n      \"mujoco_bodies\": [\"<静置灰色多扇隔断门刚体名>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"blue_timber_cart\": {\n      \"object_names\": [\"<南墙前四脚轮蓝色钢制A字木料手推车车架及脚轮网格名>\"],\n      \"mujoco_bodies\": [\"<可动蓝色木料推车及脚轮刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"strapped_timber_bundle\": {\n      \"object_names\": [\"<蓝色木料推车上独立解耦的长条浅色刨光木方束网格名>\"],\n      \"mujoco_bodies\": [\"<可动木方束主体刚体名>\", \"<可动顶层测试独立木方刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wire_mesh_cages\": {\n      \"object_names\": [\"<南侧与西南侧视线通透的镀锌铁丝网围笼_Exit铰链网门及笼内设备网格名>\"],\n      \"mujoco_bodies\": [\"<静态铁丝网笼外框刚体名>\", \"<可开合网笼铰链门刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"passage_waste_compactor\": {\n      \"object_names\": [\"<西侧长通道内黄灰配色垃圾压缩箱箱体及掀起铰链顶盖网格名>\"],\n      \"mujoco_bodies\": [\"<压缩箱箱体刚体名>\", \"<可翻转压缩箱装料斗顶盖刚体名>\"],\n      \"completion_status\": \"partially_inferred\"\n    }\n  },\n  \"shots\": {\n    \"view_03_storage_bay\": {\n      \"camera_object\": \"0003_view_03\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_05_loading_zone\": {\n      \"camera_object\": \"0005_view_05\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_09_west_passage\": {\n      \"camera_object\": \"0009_view_09\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_12_south_timber_cages\": {\n      \"camera_object\": \"0012_view_12\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<列出至少10个非静态焊死的自由刚体或关节可动MuJoCo刚体名称>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"flatbed_wheel_left\": {\n        \"joint_name\": \"flatbed_wheel_l_hinge\",\n        \"actuator_name\": \"flatbed_wheel_l_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"flatbed_wheel_right\": {\n        \"joint_name\": \"flatbed_wheel_r_hinge\",\n        \"actuator_name\": \"flatbed_wheel_r_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"wire_cage_access_gate\": {\n        \"joint_name\": \"wire_cage_gate_hinge\",\n        \"actuator_name\": \"wire_cage_gate_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"compactor_hopper_lid\": {\n        \"joint_name\": \"compactor_lid_hinge\",\n        \"actuator_name\": \"compactor_lid_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"required_nonzero_ctrlrange\": true\n      }\n    },\n    \"additional_articulated_joints\": [\n      \"<至少2个额外的车辆_挂车或木料推车车轮hinge关节名以满足总关节数>=6>\"\n    ],\n    \"parked_unclaimed_mechanisms\": {\n      \"tall_gray_panel_closure\": \"保留静置闭合三维几何；顶部轨道罩壳内部滑移/折叠导轨耦合方式被遮挡，不妄断其开启方向。\"\n    }\n  }\n}\n```\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — 13-View Calibrated Industrial Loading-Bay Reconstruction)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`, `CAMERA_FORMAT.md`, `inputs.json`.\n   - `images/0001_view_01.jpg` through `images/0013_view_13.jpg` (`13` multi-view industrial loading-bay photographs).\n   - `cameras/0001_view_01.json` through `cameras/0013_view_13.json` (`13` fixed OpenCV `PINHOLE` camera calibration records).\n\n2. **Coordinate, Camera & Decoupled Geometry Constraints**:\n   - Use one right-handed, `+Z`-up, meter-scaled scene frame related to the dataset frame by **one invertible global similarity transform** recorded in `submission/coordinate_transform.json` (`CAMERA_FORMAT.md`).\n   - Keep all 13 camera intrinsics and relative extrinsics strictly fixed. Instantiate all 13 Blender camera objects inside `submission/scene.blend` using exact canonical names `\"0001_view_01\"` through `\"0013_view_13\"`.\n   - Decouple all **19 canonical entities** specified in `SCENE_MANIFEST.md` as distinct mesh objects in `submission/scene.blend`:\n     * `bay_floor_slab` spans the **continuous lower poured-concrete floor across all four connected zones** (main loading zone, East Storage Bay recess, South timber/cage zone, and West truck passage floor).\n     * Configure ceiling and outer perimeter walls of `bay_walls_and_ceiling` with inward-facing normals and `material.use_backface_culling = True` so external oblique diagnostic renders view all interior bays unobstructed.\n     * Preserve true hollow cavities (`green_trapezoid_skips`, `wood_sided_crates`), open rack bays (`blue_orange_pallet_rack`), see-through wire cages (`wire_mesh_cages`), under-chassis clearances, the `~0.60–0.85 m` raised `rear_loading_dock` step (`>= 0.55 m` elevation), and `>= 0.35 m` floor clearance beneath `red_white_chain_barrier` (binding ONLY the suspended horizontal link-chain span; wall hooks and the freestanding no-parking sign post + rubber base belong to `bay_walls_and_ceiling` decoupled from `low_flatbed_trailer`).\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS scene with Principled BSDF / PBR materials, packed or local relative textures, interior ceiling lighting, all 19 decoupled entities, and all 13 calibrated cameras (`\"0001_view_01\"` .. `\"0013_view_13\"`).\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo XML scene (all referenced meshes stored inside `submission/simulation/`) initialized at `0.0 mm` penetration in the parked state, containing **`>= 10` movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s`) and **`>= 6` articulated `hinge`/`slide` joints** including the 4 canonical `*_motor` actuators (`flatbed_wheel_l_hinge_motor`, `flatbed_wheel_r_hinge_motor`, `wire_cage_gate_hinge_motor`, `compactor_lid_hinge_motor`). Each canonical actuator MUST declare an explicit non-zero `ctrlrange` (e.g., `ctrlrange=\"-0.6 0.6\"` or `ctrlrange=\"-1.0 1.0\"`, with `ctrl = 0` at the parked resting state) and sufficient gain/torque — paired with a rolling or low-friction front jockey wheel on `low_flatbed_trailer` — so commanding **any single actuator individually** to its `ctrlrange` endpoint sweeps its target joint by `>= 0.35 rad` (`>= 0.30 rad` for gate/lid) within `600` simulation steps.\n   - `submission/coordinate_transform.json`: Global `dataset_to_scene` similarity transform JSON matching `CAMERA_FORMAT.md`.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n   - `submission/render.py`: Reproducible headless Blender rendering script supporting `--mode textured` and `--mode clay` across all 13 calibrated cameras.\n   - `submission/REPORT.md`: Technical report documenting the metric scale prior, unobserved-region completions, and quantitative MuJoCo verification measurements (`passed` / `failed` / `not run`).\n",
+  "protocol_md_zh": "# 执行与交付协议（`3D_Track` —— 13 视角标定工业装卸湾三维几何与 MuJoCo 物理重建）\n\n1. **授权只读输入**：\n   - `CASE.json`、`PROMPT.md`、`PROTOCOL.md`、`SCENE_MANIFEST.md`、`CAMERA_FORMAT.md`、`inputs.json`。\n   - `images/0001_view_01.jpg` 至 `images/0013_view_13.jpg`（`13` 张多视角工业装卸湾实拍图像）。\n   - `cameras/0001_view_01.json` 至 `cameras/0013_view_13.json`（`13` 组固定 OpenCV `PINHOLE` 相机内外参标定文件）。\n\n2. **坐标系、标定相机与多刚体水密解耦硬性约束**：\n   - 全场景采用统一的右手系、`+Z` 向上、米制单位坐标系，仅通过**单一可逆全局相似变换**与源数据集坐标系对齐，并按 `CAMERA_FORMAT.md` 记录于 `submission/coordinate_transform.json`。\n   - 严格锁定全部 13 台相机的内参与相对外参；在 `submission/scene.blend` 中以 `\"0001_view_01\"` 至 `\"0013_view_13\"` 精确命名全部 13 台标定相机对象。\n   - 严格按 `SCENE_MANIFEST.md` 将全部 **19 个标准实体**解耦为独立网格对象：\n     * `bay_floor_slab` 覆盖**横跨全部四个连通分区的连续下层现浇混凝土地坪**（主装卸区、东侧托盘仓储湾内凹地坪、南侧木料车与网笼区地坪、西向长货车通道地坪）。\n     * `bay_walls_and_ceiling` 的顶板与外围封闭墙体须设置法线朝向室内并开启背面剔除（`material.use_backface_culling = True`），保证外部斜俯视诊断渲染无遮挡观察全室内分区。\n     * 真实保留车底悬空净空、料斗与木箱敞口中空内腔、货架贯通格口、铁丝网笼通透结构、北侧约 `0.60–0.85 m` 抬升装卸月台台阶（净落差 `>= 0.55 m`），以及红白警示链 `red_white_chain_barrier` 底部 `>= 0.35 m` 悬空净空（该实体仅绑定横向悬空链条本体；墙面挂钩及独立落地的禁停标志立杆与橡胶底座归入 `bay_walls_and_ceiling`，并与 `low_flatbed_trailer` 严格解耦）。\n\n3. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：自包含 Blender 4.5 LTS 场景（含 PBR 材质、打包或相对路径贴图、室内顶灯真实照明、19 个独立解耦实体以及 `\"0001_view_01\"` .. `\"0013_view_13\"` 共 13 台标定相机）。\n   - `submission/simulation/scene.xml`：自包含 MuJoCo XML 物理场景（所有引用网格均存放于 `submission/simulation/` 内），初始 `0.0 mm` 零穿插，包含 **`>= 10` 个拥有真实自由度的可动刚体**（`3.0 s` 被动重力沉降漂移 `< 5.0 mm`）及 **`>= 6` 个 `hinge`/`slide` 关节**（含 `flatbed_wheel_l_hinge_motor`、`flatbed_wheel_r_hinge_motor`、`wire_cage_gate_hinge_motor`、`compactor_lid_hinge_motor` 四组标准驱动器）。每组标准驱动器均须显式声明非零 `ctrlrange`（如 `ctrlrange=\"-0.6 0.6\"` 或 `ctrlrange=\"-1.0 1.0\"`，且 `ctrl = 0` 对应停泊静置态）并配置足够增益/力矩，配合 `low_flatbed_trailer` 可滚动或低摩擦前导向支轮，确保**单独驱动任意一个驱动器至 `ctrlrange` 端点**即可在 `600` 步内平顺扫掠目标关节 `>= 0.35 rad`（网门与顶盖 `>= 0.30 rad`）。\n   - `submission/coordinate_transform.json`：符合 `CAMERA_FORMAT.md` 的全局相似变换文件。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 规范的场景清单 JSON。\n   - `submission/render.py`：支持 `--mode textured` 与 `--mode clay` 的 13 视角无头可复现渲染脚本。\n   - `submission/REPORT.md`：记录尺度先验依据、遮挡区保守补全及四项 MuJoCo 物理检验定量数据的技术报告。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_001_rec_img\",\n  \"original_task_id\": \"3d_001_rec_img\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"reconstruction\",\n  \"subtype\": \"3d_multi_view_rec\",\n  \"modality\": \"multiview_image\",\n  \"title\": \"13-View Calibrated Multi-Zone Industrial Loading-Bay 3D Geometry, Hollow Negative-Space Topology & MuJoCo Physics Reconstruction\",\n  \"status\": \"active\",\n  \"num_input_views\": 13,\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": \"inputs.json\",\n  \"camera_format\": \"CAMERA_FORMAT.md\",\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"coordinate_transform\": \"submission/coordinate_transform.json\",\n    \"scene_manifest\": \"submission/scene_manifest.json\",\n    \"render_script\": \"submission/render.py\",\n    \"report\": \"submission/REPORT.md\"\n  },\n  \"blender_version\": \"4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 6.6,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"industrial_workshop\",\n    \"spatial_complexity\": \"multi_zone\",\n    \"capabilities\": [\n      \"multiview_geometry_reconstruction\",\n      \"mesh_topology_repair\",\n      \"watertight_multibody_decoupling\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_export\",\n      \"articulated_mechanisms\",\n      \"multi_zone_architecture\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 29,\n      \"edit_or_interaction_count\": null,\n      \"shot_count\": 4,\n      \"duration_seconds\": null,\n      \"frames\": null,\n      \"deliverable_count\": 6\n    }\n  },\n  \"plausibility_score\": 89\n}",
+  "eval_spec": {
+    "task_id": "3d_001_rec_img",
+    "track": "3D_Track",
+    "category": "reconstruction",
+    "require_video": false,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "mujoco_assemblies"
+    ],
+    "dimension_weights": {
+      "D1": 20.0,
+      "D2": 18.0,
+      "D3": 24.0,
+      "D4": 18.0,
+      "D5": 10.0,
+      "D6": 10.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_multizone_bay_topology_and_hollow_clearances",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_19_multizone_bay_entities_present_and_decoupled",
+            "title": "All 19 multi-zone industrial bay entities (architecture, raised dock, 2 vehicles, 2 trailers, skips, crates, pallet rack & stock, chain barrier, gray closure, timber cart & bundle, wire cages, passage compactor) present as distinct non-merged meshes",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "bay_floor_slab",
+                "bay_walls_and_ceiling",
+                "striped_columns",
+                "rear_loading_dock",
+                "dock_wooden_crate",
+                "dark_hatchback_car",
+                "white_commercial_van",
+                "green_trapezoid_skips",
+                "wood_sided_crates",
+                "blue_orange_pallet_rack",
+                "wrapped_pallet_stock",
+                "white_box_trailer",
+                "low_flatbed_trailer",
+                "red_white_chain_barrier",
+                "tall_gray_panel_closure",
+                "blue_timber_cart",
+                "strapped_timber_bundle",
+                "wire_mesh_cages",
+                "passage_waste_compactor"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.7,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_raised_dock_elevation_above_main_slab",
+            "title": "True raised loading-dock step geometry: dock_wooden_crate atop rear_loading_dock maintains >=0.55m vertical elevation gap above bay_floor_slab (zero flattened dock)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "dock_wooden_crate",
+              "entity_b": "bay_floor_slab",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.25,
+              "tau_ceil": 0.55
+            }
+          },
+          {
+            "id": "CP_D1_suspended_chain_open_under_span_clearance",
+            "title": "Open negative space beneath red_white_chain_barrier: suspended horizontal link-chain span maintains >=0.35m open floor clearance above bay_floor_slab (never a solid wall or curtain)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "red_white_chain_barrier",
+              "entity_b": "bay_floor_slab",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.15,
+              "tau_ceil": 0.35
+            }
+          },
+          {
+            "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm",
+            "title": "Multi-zone 3D structural topology & hollow negative spaces: open under-chassis clearances, hollow green skips & SBB wood crates, open pallet-rack bays, see-through wire-mesh cages, and raised north dock step (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0003_view_03.jpg",
+                "images/0004_view_04.jpg",
+                "images/0005_view_05.jpg",
+                "images/0009_view_09.jpg",
+                "images/0012_view_12.jpg"
+              ],
+              "question": "Inspect the candidate 3D multi-view renders (calibrated cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do dark_hatchback_car, white_commercial_van, white_box_trailer, and low_flatbed_trailer have clean 3D bodies with separated wheels and open under-chassis ground clearance rather than solid floor-fused skirts? (2) do both green_trapezoid_skips and all three wood_sided_crates preserve open hollow interior cavities with real wall thickness rather than flat capped blocks? (3) do blue_orange_pallet_rack, wire_mesh_cages, and red_white_chain_barrier preserve open pass-through bays, see-through mesh framing, and suspended chain clearance rather than solid walls? (4) are rear_loading_dock, blue_timber_cart + strapped_timber_bundle, and the long west truck passage with passage_waste_compactor all present in connected 3D proportion?",
+              "pass_criteria": "Complete 4-zone connected 3D architecture with decoupled watertight vehicles/trailers, open under-chassis gaps, hollow skip and crate interiors, open rack bays, see-through wire cages, suspended chain span, and raised north loading dock step.",
+              "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone connectivity, object proportions, and preservation of hollow cavities and open clearances. Deduct for missing bay zones, capped solid skips/crates, solid-box racks or opaque wire cages, solid-wall chain barriers, vehicle bodies fused to the floor slab, or floaters/melted mesh spikes.",
+              "anchors": {
+                "4": "Studio-grade 3D multi-zone geometry (1.00): All four bay zones and 19 entities are cleanly reconstructed with crisp architectural edges, separated tires and open under-chassis clearances, genuinely hollow green skips and SBB wood crates, open pass-through pallet rack bays, see-through wire-mesh cages, and a distinct raised loading-dock step.",
+                "3": "Strong 3D reconstruction with minor geometric simplifications (0.75): All four zones and major hollow clearances (under-chassis gaps, rack bays, raised dock, hollow skips/crates) are clearly present, with 1-2 minor local simplifications on small fittings (such as simplified trailer hitch hardware or minor wire-cage interior detail).",
+                "2": "Partial / blocky 3D reconstruction with lost negative spaces (0.50): Macro bay layout is recognizable, but several hollow structures are capped or fused (e.g., skips/crates capped as solid blocks, wire cages rendered as opaque walls, coarse blobby vehicles with weak under-chassis separation, or missing passage/south-wall props).",
+                "1": "Severely incomplete or melted 3D geometry (0.25): Major bay zones or vehicles/trailers are missing, severely distorted, fused into a noisy single shell, or flattened across the dock and storage bay.",
+                "0": "Absent or unrecognizable (0.00): Fails to reconstruct the multi-zone industrial loading bay in 3D."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_calibrated_reference_and_pbr_material_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_view05_loading_zone_structural_edge_ssim",
+            "title": "Calibrated View 05 structural boundary alignment against images/0005_view_05.jpg (Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "images/0005_view_05.jpg",
+              "cand_render_substr": "view_05",
+              "roi_xywh_norm": [
+                0.04,
+                0.18,
+                0.92,
+                0.64
+              ]
+            },
+            "norm": {
+              "tau_floor": 0.2,
+              "tau_ceil": 0.48
+            }
+          },
+          {
+            "id": "CP_D2_multiview_spatial_and_pbr_fidelity_vlm",
+            "title": "Cross-view object identity, PBR material response, and interior luminaire lighting alignment against calibrated photographs Views 01, 03, 05, 06, 09, and 12 (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_01.jpg",
+                "images/0003_view_03.jpg",
+                "images/0005_view_05.jpg",
+                "images/0006_view_06.jpg",
+                "images/0009_view_09.jpg",
+                "images/0012_view_12.jpg"
+              ],
+              "question": "Compare the candidate 3D renders against the 6 reference photographs (Views 01, 03, 05, 06, 09, 12) on 0-4 strictly for reference alignment, object identity fidelity, PBR materials, and interior lighting: do the reconstructed surfaces and props faithfully reproduce the poured concrete slab, yellow-and-black diagonal hazard stripes on columns, black glossy hatchback car, white SV Group commercial box van with roof refrigeration unit, lime-green trapezoidal skips, weathered timber SBB crates with red-orange corner brackets, blue-and-orange pallet rack with white wrapped bulk bags, 4-bay galvanized-tube gray panel closure, blue lumber cart with pale timber stack, wire-mesh cages, and yellow-gray passage compactor under realistic overhead ceiling strip lighting (with zero hallucinated objects or flat photo-projection cards)?",
+              "pass_criteria": "Faithful cross-view prop identities, accurate spatial placement across all zones, differentiated PBR materials (concrete, painted metal, hazard stripes, automotive paint/glass/rubber, timber, woven bulk bags, galvanized steel), and physically plausible interior ceiling strip illumination.",
+              "deduction_focus": "Audit ONLY alignment of object identities, relative placement, PBR material differentiation, and interior lighting against the reference photographs. Deduct for untextured monochrome clay appearance in textured renders, mismatched colors/markings, missing zone equipment, unlit emissive shading, projected 2D photo cards, or hallucinated props.",
+              "anchors": {
+                "4": "High-fidelity reference & PBR alignment (1.00): Every zone matches the photographed object identities, colors, hazard-stripe patterns, vehicle/trailer/container details, and realistic PBR material responses under interior overhead strip lighting with zero photo-card artifacts.",
+                "3": "Good reference & PBR alignment with minor texture simplifications (0.75): All key identities, color coding (yellow-black columns, green skips, wood crates, blue-orange rack, white wrapped bags, SV van, black car, gray panel closure, blue cart + pale timber), and interior lighting match well, with only minor decal or fine surface-grain simplification.",
+                "2": "Noticeably simplified flat shading or partial reference mismatches (0.50): Basic color blocks match most objects, but textures/PBR roughness lack realistic material separation, lighting is overly flat/ambient, or 1-2 secondary zone details diverge from the photographs.",
+                "1": "Major reference or material breakdown (0.25): Untextured clay/wireframe look, wrong asset types, severe baked projection smearing, or multiple contradicted zone layouts.",
+                "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed industrial loading bay."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_vehicles_and_trailers_wheel_to_slab_contact",
+            "title": "Grounded tire contact closure: all 5 wheeled assemblies (dark_hatchback_car, white_commercial_van, white_box_trailer, low_flatbed_trailer, blue_timber_cart) contact bay_floor_slab within <=20mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "dark_hatchback_car",
+                "white_commercial_van",
+                "white_box_trailer",
+                "low_flatbed_trailer",
+                "blue_timber_cart"
+              ],
+              "entity_b": "bay_floor_slab",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_skips_crates_and_rack_uprights_slab_contact",
+            "title": "Grounded container & rack base contact: green_trapezoid_skips, wood_sided_crates, blue_orange_pallet_rack, and passage_waste_compactor rest on bay_floor_slab within <=20mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "green_trapezoid_skips",
+                "wood_sided_crates",
+                "blue_orange_pallet_rack",
+                "passage_waste_compactor"
+              ],
+              "entity_b": "bay_floor_slab",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_multizone_10pair_bvh_non_penetration",
+            "title": "Zero volumetric mesh interpenetration across 10 tight vehicle/slab, van/column, trailer/rack, pallet/beam, skip/crate, crate/dock, and timber/cart pairs (2.5mm normal-inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "dark_hatchback_car",
+                  "bay_floor_slab"
+                ],
+                [
+                  "white_commercial_van",
+                  "bay_floor_slab"
+                ],
+                [
+                  "white_commercial_van",
+                  "striped_columns"
+                ],
+                [
+                  "white_box_trailer",
+                  "bay_floor_slab"
+                ],
+                [
+                  "white_box_trailer",
+                  "blue_orange_pallet_rack"
+                ],
+                [
+                  "low_flatbed_trailer",
+                  "bay_floor_slab"
+                ],
+                [
+                  "wrapped_pallet_stock",
+                  "blue_orange_pallet_rack"
+                ],
+                [
+                  "green_trapezoid_skips",
+                  "wood_sided_crates"
+                ],
+                [
+                  "dock_wooden_crate",
+                  "rear_loading_dock"
+                ],
+                [
+                  "strapped_timber_bundle",
+                  "blue_timber_cart"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_grounded_seating_and_support_closure_vlm",
+            "title": "Visual support equilibrium across bay zones: flush tire contact patches, trailer front jockey stands, pallet-on-beam seating, dock crate support, and timber-on-cart balance without floating or sinking (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0003_view_03.jpg",
+                "images/0004_view_04.jpg",
+                "images/0005_view_05.jpg",
+                "images/0012_view_12.jpg"
+              ],
+              "question": "Audit the candidate 3D renders on 0-4 strictly for physical support closure and non-penetration: do all vehicle and trailer tires, trailer front jockey-wheel stands, green skips, SBB pallet crates, rack uprights, wrapped pallet bags on orange rack beams, the wooden crate on the raised rear loading dock, and the long timber bundle on the blue wheeled cart sit flush on their physical supporting surfaces with realistic contact shadows and zero mid-air hovering, tire sinking, or mesh clipping into columns/walls?",
+              "pass_criteria": "Every vehicle, trailer (including front drawbar stand), container, rack tier, dock crate, and cart-borne timber bundle rests flush on real physical supports with zero hovering, floor sinking, or wall/column interpenetration.",
+              "deduction_focus": "Audit ONLY physical contact seating, support equilibrium, and absence of floating or interpenetration. Deduct for hovering tires/containers, tires buried inside the concrete slab, unsupported mid-air trailer drawbars lacking front stand contact, floating rack bags, or props clipping into columns/racks.",
+              "anchors": {
+                "4": "Flawless grounded contact & support equilibrium (1.00): Every tire, trailer front stand, skip skid, Euro-pallet base, layered rack bag, raised-dock crate, and cart timber stack sits flush on its support with zero hovering and zero mesh clipping.",
+                "3": "Clean physical grounding with minor local contact imperfections (0.75): All major vehicles, trailers, skips, crates, and rack tiers sit stably on their supports, with at most 1-2 minor contact-gap or missing small jockey-foot details.",
+                "2": "Noticeable floating or clipping defects (0.50): Several props or trailer drawbars visibly hover above their supports, or tires/pallets noticeably sink into the slab or clip into rack beams.",
+                "1": "Severe physical grounding failure (0.25): Widespread floating objects, deep floor/wall interpenetration, or unsupported mid-air loads across multiple zones.",
+                "0": "Broken spatial grounding (0.00): Objects lack coherent floor or shelf support."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_multitier_load_chains_and_mujoco_equilibrium",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_rack_pallet_stock_to_beam_load_contact",
+            "title": "Multi-tier storage load path closure: wrapped_pallet_stock maintains closed bearing contact (<=20mm) with blue_orange_pallet_rack beams",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "wrapped_pallet_stock",
+              "entity_b": "blue_orange_pallet_rack",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D4_dock_wooden_crate_to_raised_dock_contact",
+            "title": "Raised loading-dock load path closure: dock_wooden_crate rests flush on rear_loading_dock within <=20mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "dock_wooden_crate",
+              "entity_b": "rear_loading_dock",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D4_strapped_timber_bundle_to_cart_contact",
+            "title": "Wheeled cart load path closure: strapped_timber_bundle rests directly on blue_timber_cart within <=20mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "strapped_timber_bundle",
+              "entity_b": "blue_timber_cart",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D4_mujoco_10body_passive_gravity_settling",
+            "title": "MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_gravity_settling",
+            "critical": true,
+            "params": {
+              "min_movable_bodies": 10,
+              "settle_seconds": 3.0
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_calibrated_camera_projection_and_occlusion",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_view03_storage_bay_frustum_registration_code",
+            "title": "Calibrated East Storage Bay camera 0003_view_03 projects blue_orange_pallet_rack, wrapped_pallet_stock, white_box_trailer, and low_flatbed_trailer within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_03_storage_bay",
+              "must_frame_entities": [
+                "blue_orange_pallet_rack",
+                "wrapped_pallet_stock",
+                "white_box_trailer",
+                "low_flatbed_trailer"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view05_loading_zone_frustum_registration_code",
+            "title": "Calibrated North Loading Zone camera 0005_view_05 projects dark_hatchback_car, dock_wooden_crate, and green_trapezoid_skips within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_05_loading_zone",
+              "must_frame_entities": [
+                "dark_hatchback_car",
+                "dock_wooden_crate",
+                "green_trapezoid_skips"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view09_west_passage_frustum_registration_code",
+            "title": "Calibrated West Truck Passage camera 0009_view_09 projects passage_waste_compactor cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_09_west_passage",
+              "must_frame_entities": [
+                "passage_waste_compactor"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view12_south_timber_frustum_registration_code",
+            "title": "Calibrated South Timber & Cage camera 0012_view_12 projects blue_timber_cart and strapped_timber_bundle cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_12_south_timber_cages",
+              "must_frame_entities": [
+                "blue_timber_cart",
+                "strapped_timber_bundle"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_multiview_projection_and_occlusion_order_vlm",
+            "title": "Calibrated multi-camera frustum registration, foreground column-to-van occlusion order (View 05), and trailer-to-rack depth ordering (View 03) without per-view camera tampering (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_01.jpg",
+                "images/0003_view_03.jpg",
+                "images/0005_view_05.jpg",
+                "images/0006_view_06.jpg"
+              ],
+              "question": "Compare the candidate calibrated-camera renders (cam_0001_view_01 through cam_0006_view_06) against images/0001_view_01.jpg, images/0003_view_03.jpg, images/0005_view_05.jpg, and images/0006_view_06.jpg on 0-4 strictly for 3D camera projection alignment and depth occlusion ordering: (1) in View 01, does tall_gray_panel_closure fill the frame with aligned vertical tubular seams and left striped column edge? (2) in View 03, do red_white_chain_barrier, low_flatbed_trailer, white_box_trailer, and blue_orange_pallet_rack align in perspective and depth occlusion? (3) in View 05 and View 06, does the foreground yellow-black striped column partially occlude white_commercial_van on the left in View 05 while View 06 cleanly frames the van front and west utility wall?",
+              "pass_criteria": "Accurate 3D projection alignment, horizon/focal framing, and authentic foreground-to-background occlusion order across calibrated views 01, 03, 05, and 06.",
+              "deduction_focus": "Audit ONLY calibrated camera framing, perspective alignment, and 3D depth occlusion ordering against the reference views. Deduct for flipped/inverted camera axes, severe focal-length or translation misregistration, wrong column-to-van occlusion in View 05, or missing calibrated cameras.",
+              "anchors": {
+                "4": "Exact calibrated projection & occlusion registration (1.00): Views 01, 03, 05, and 06 match the reference camera perspectives, boundary cropping, column-to-van occlusion, and trailer-to-rack depth layering seamlessly.",
+                "3": "Accurate calibrated framing with slight perspective offset (0.75): All calibrated views match the correct viewing directions, focal framing, and key occlusion orderings, with only slight centimeter-to-decimeter boundary shift.",
+                "2": "Noticeable camera misregistration or FOV mismatch (0.50): General viewing directions are recognizable, but focal length, roll/pitch, or foreground occlusion alignment (such as the striped column against the white van in View 05) is visibly shifted.",
+                "1": "Severe camera pose or conversion error (0.25): Calibrated cameras point at wrong bay walls, exhibit broken OpenCV-to-Blender axis flips, or miss most target entities.",
+                "0": "Missing or completely broken calibrated cameras (0.00): Calibrated views fail to render the reconstructed scene."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_mujoco_articulated_wheel_and_hinge_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_mujoco_trailer_and_cart_wheel_hinge_sweep",
+            "title": "MuJoCo wheeled mechanism kinematics: >=6 articulated hinge/slide joints present and low_flatbed_trailer left/right wheel actuators sweep >=0.35 rad individually within 600 steps without NaNs or jamming",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "flatbed_wheel_l_hinge_motor",
+                "flatbed_wheel_r_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D6_mujoco_wire_cage_gate_and_compactor_lid_sweep",
+            "title": "MuJoCo hinged gate & hopper-lid kinematics: wire_cage_gate_hinge_motor and compactor_lid_hinge_motor sweep >=0.30 rad individually within 600 steps without self-collision lockup or instability",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "wire_cage_gate_hinge_motor",
+                "compactor_lid_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_19_multizone_bay_entities_present_and_decoupled": {
+      "title": "全场景四分区 19 个标准实体（建筑地坪/抬升月台/双机动车/双挂车/绿料斗/SBB木箱/货架与托盘货/警示链/灰隔断门/木料车与木方束/铁丝网笼/通道压缩箱）齐全且网格独立水密解耦"
+    },
+    "CP_D1_raised_dock_elevation_above_main_slab": {
+      "title": "北侧装卸月台真实台阶高度落差：月台木箱 dock_wooden_crate 距主地坪 bay_floor_slab 保持 >=0.55m 垂直净高（严禁拍平月台）"
+    },
+    "CP_D1_suspended_chain_open_under_span_clearance": {
+      "title": "红白警示链底部真实贯通负空间：仅绑定横向悬垂链条本体的 red_white_chain_barrier 距主地坪保持 >=0.35m 悬空净空（严禁建成落地实心矮墙或幕布）"
+    },
+    "CP_D1_hollow_cavities_and_multizone_geometry_vlm": {
+      "title": "多分区三维结构拓扑与真实中空负空间：车底离地净空、绿色废料斗与 SBB 木箱敞口中空内腔、货架贯通格口、通透铁丝网笼及北侧抬升月台台阶（0-4 五档锚定）",
+      "criteria": "完整连通四大工业湾分区，车辆与挂车具备真实车底悬空净空，绿色废料斗与 SBB 木围板箱保留真实中空内腔，重型货架格口贯通，铁丝网笼视线通透，红白警示链底部悬空，北侧装卸月台具备显著台阶高度。"
+    },
+    "CP_D2_view05_loading_zone_structural_edge_ssim": {
+      "title": "标定相机 View 05 主装卸区渲染图与实拍原图 images/0005_view_05.jpg 结构边缘对齐度（Edge-SSIM）"
+    },
+    "CP_D2_multiview_spatial_and_pbr_fidelity_vlm": {
+      "title": "跨视角物体身份、PBR 物理材质质感响应与室内顶板条形灯光照对齐度（对照 Views 01, 03, 05, 06, 09, 12 实拍原图 · 0-4 五档锚定）",
+      "criteria": "跨视角准确还原混凝土地坪、黄黑警示方柱、黑色轿车、SV 白色冷藏厢货、黄绿钢料斗、SBB 木围板箱、蓝橙货架与白色吨袋、四扇圆管灰隔断门、蓝色木料推车与浅色木方、铁丝网笼及通道垃圾压缩箱的 PBR 材质区分与真实室内顶灯照明。"
+    },
+    "CP_D3_vehicles_and_trailers_wheel_to_slab_contact": {
+      "title": "五组带轮载具接地闭合：黑色轿车、白色厢货、白色厢式挂车、镀锌低平板挂车与蓝色木料手推车全部接触四分区连续地坪（间隙 <=20mm）"
+    },
+    "CP_D3_skips_crates_and_rack_uprights_slab_contact": {
+      "title": "大型容器与重型货架柱脚接地闭合：绿色梯形废料斗、SBB 木箱、蓝橙托盘货架与通道压缩箱稳固接触四分区连续地坪（间隙 <=20mm）"
+    },
+    "CP_D3_multizone_10pair_bvh_non_penetration": {
+      "title": "全场景 10 组紧密接触对（车辆/地坪、厢货/警示柱、挂车/货架、托盘货/横梁、料斗/木箱、月台木箱/月台、木方束/推车）零体积穿模（2.5mm 法向内缩 BVH）"
+    },
+    "CP_D3_grounded_seating_and_support_closure_vlm": {
+      "title": "多分区视觉承托平衡：轮胎接地贴合、挂车前部导向支轮落地、货架横梁承托吨袋、抬升月台承托木箱及推车承托长木方零悬空零陷地（0-4 五档锚定）",
+      "criteria": "所有车辆轮胎、挂车前支轮、废料斗支脚、欧标托盘底块、货架各层吨袋、月台大木箱及推车长木方束均严密贴合真实物理支撑面，零悬空漂浮、零轮胎陷地、零穿柱穿墙。"
+    },
+    "CP_D4_rack_pallet_stock_to_beam_load_contact": {
+      "title": "重型货架多层承重传力链闭合：托盘袋装货物 wrapped_pallet_stock 与蓝橙货架横梁保持真实承托接触（间隙 <=20mm）"
+    },
+    "CP_D4_dock_wooden_crate_to_raised_dock_contact": {
+      "title": "北侧抬升月台承重传力链闭合：月台大木箱 dock_wooden_crate 严密承托于 rear_loading_dock 台面之上（间隙 <=20mm）"
+    },
+    "CP_D4_strapped_timber_bundle_to_cart_contact": {
+      "title": "南侧木料手推车承重传力链闭合：长条刨光木方束 strapped_timber_bundle 严密承托于 blue_timber_cart 之上（间隙 <=20mm）"
+    },
+    "CP_D4_mujoco_10body_passive_gravity_settling": {
+      "title": "MuJoCo 被动重力稳态平衡：submission/simulation/scene.xml 中 >=10 个非焊死自由度刚体在 0.0mm 初始穿插与 3.0s 重力仿真下最大沉降漂移 <5.0mm"
+    },
+    "CP_D5_view03_storage_bay_frustum_registration_code": {
+      "title": "东侧仓储湾标定相机 0003_view_03 视锥投影校验：蓝橙重型货架、托盘袋装货、白色厢式挂车与镀锌低平板挂车精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view05_loading_zone_frustum_registration_code": {
+      "title": "北侧主装卸区标定相机 0005_view_05 视锥投影校验：黑色轿车、月台大木箱与绿色梯形废料斗精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view09_west_passage_frustum_registration_code": {
+      "title": "西向长通道标定相机 0009_view_09 视锥投影校验：通道垃圾压缩箱 passage_waste_compactor 精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view12_south_timber_frustum_registration_code": {
+      "title": "南侧木料与网笼标定相机 0012_view_12 视锥投影校验：蓝色木料手推车与长条木方束精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_multiview_projection_and_occlusion_order_vlm": {
+      "title": "多视角标定相机透视配准、View 05 前景警示方柱对白色厢货局部遮挡顺序及 View 03 挂车与货架前后深度层级（0-4 五档锚定）",
+      "criteria": "标定视角 01、03、05、06 的三维透视构图、画幅边界裁切、前景黄黑警示方柱遮挡白色厢货以及挂车遮挡后方蓝橙货架的前后深度遮挡关系与实拍原图严密一致。"
+    },
+    "CP_D6_mujoco_trailer_and_cart_wheel_hinge_sweep": {
+      "title": "MuJoCo 轮式机构单驱动器运动学：全场景包含 >=6 个铰链/滑移关节，且单独驱动低平板挂车左/右轮驱动器在 600 步内平顺扫掠 >=0.35 rad（零 NaN 零卡死）"
+    },
+    "CP_D6_mujoco_wire_cage_gate_and_compactor_lid_sweep": {
+      "title": "MuJoCo 铰链门盖单驱动器运动学：单独驱动西侧铁丝网笼门与通道压缩箱顶盖驱动器在 600 步内平顺扫掠 >=0.30 rad（零自碰撞锁死）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

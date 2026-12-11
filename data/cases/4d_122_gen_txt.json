@@ -1,0 +1,1048 @@
+{
+  "task_id": "4d_122_gen_txt",
+  "title_en": "Metro Platform Two Rush-Hour Ensemble: High-Speed Train Arrival & Sliding Doors, Narrow-Turnstile Suitcase Snag & Thermos Rescue, Nine-Commuter Bidirectional Counter-Flow, Dual-Person Threshold Boarding, and Pillar-Threading Cinematography",
+  "title_zh": "地铁二号站台早高峰九人全景群像：列车高速进站制动与滑门开启、窄闸机卡箱侧翻滚落保温杯与跨组捡递救援、九人双向客流礼让分流、双人抬箱跨站台间隙登车及穿柱五分镜运镜（五分镜 · 25秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "文本剧本生四维动画",
+  "subtype_en": "Text Script to 4D Animation",
+  "granularity_label_zh": "连通粗体块白模 · 分件纯色",
+  "granularity_label_en": "Coarse Connected Volumetric Blockout · Multi-Part Flat Color",
+  "specs": {
+    "resolution": "1280 × 720",
+    "fps": "24 fps",
+    "frames": 600,
+    "duration": "25.0 s",
+    "engine": "4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "高密度 9 角色 + 多节滑门列车 + 东西对称窄闸口与铰链宽闸门 + 双排结构立柱 + 双拉杆箱 + 0.22m 圆柱保温杯跨尺度并发交互",
+    "窄闸机 0.52m 净宽卡轮侧翻倾倒物理意外、保温杯贴地 0.9m 滚动摩擦减速与跨组蹲身捡起手递手交接",
+    "站台 9 人双向对流（下车乘客东西对称 >=0.35m 净距分流礼让北上携箱纵队并分走东西出站通道，候车乘客同步登东侧次门）",
+    "五阶段五分镜全绑定视听语言：含 >=4.2m 南站厅前景双立柱后侧高速横移视差跟拍、0.85m 低机位闸口跟拍及门槛弧线抬箱特写"
+  ],
+  "highlights_en": [
+    "Dense 9-character cast + multi-car sliding-door metro train + symmetric exit turnstiles & hinged wide service gate + two-row colonnade + 2 suitcases + cross-scale 0.22m rolling thermos",
+    "Narrow-turnstile (0.52m) wheel-snag suitcase topple, grounded rolling thermos deceleration, P03 one-knee righting, and P01->P04 physical handoff rescue",
+    "9-person bidirectional platform counter-flow with >=0.35m symmetrical left/right alighting split into west/east exit chutes and concurrent rear-doorway boarding",
+    "5-phase, 5-shot cinematography featuring a >=4.2m lateral dolly gliding behind two south-concourse foreground pillars for guaranteed dual parallax wipes"
+  ],
+  "media": [
+    {
+      "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png",
+      "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png",
+      "path": "media/4d_122_gen_txt/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Task: Metro Platform Two Rush-Hour Ensemble — High-Speed Train Arrival & Sliding Doors, Narrow-Turnstile Suitcase Snag & Thermos Rescue, Nine-Commuter Bidirectional Counter-Flow, Dual-Person Threshold Boarding, and Pillar-Threading Cinematography\n\nBuild an animated 3D transit station scene from scratch in Blender 4.5 LTS following the **coarse connected volumetric blockout geometry and untextured multi-part flat solid-color shading style** shown in `inputs/granularity_reference.png`. Render a **25.0-second** (`600 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **5-phase, 5-shot multi-camera sequence** set across a connected two-zone metro hall where an arriving multi-car train, nine active human commuters/staff, two wheeled suitcases, a hinged wide accessible service gate, and a spilled cylindrical travel thermos interact across five continuous camera cuts.\n\n---\n\n## 1. Fixed World-Space Station Compass, Connected Multi-Zone Architecture & Blockout Granularity\n\n1. **Fixed World-Space Station Compass & Strict `180°` Camera Hemisphere Rule**:\n   To preserve unambiguous screen direction across all five camera cuts, orient the entire 3D metro hall to a single world-space compass (`+Z` Up):\n   - **`Station-North` (`+Y`)**: Toward the recessed rail track bed and the arriving/departing transit train.\n   - **`Station-South` (`-Y`)**: Toward the entry concourse hall behind the ticket turnstile gate array.\n   - **`Station-West` (`-X` / Screen-Left)**: Train departure heading; remains consistently on **screen-left** in every shot.\n   - **`Station-East` (`+X` / Screen-Right)**: Train approach heading; remains consistently on **screen-right** in every shot.\n   - **Strict `180°` `Station-South` Camera Hemisphere**: Every camera across Shots 1–5 must stay on the `Station-South` (`-Y`) side looking generally toward `Station-North` (`+Y`, or slightly `North-West` / `North-East`), so `Station-West` never flips from screen-left and `Station-East` never flips from screen-right.\n\n2. **Connected Two-Zone 3D Metro Hall Architecture (Strictly Static Across All Cuts)**:\n   Construct one continuous, enclosed metro station hall (`~26 m` East-West × `~16 m` North-South × `~5.4 m` roof height; never shift walls, pillars, or gates between shots):\n   - **`Concourse South` (`Y ≈ -7.2 m` to `-1.8 m`, flat walking surface at `Z = 0.00 m`)**: Broad south entry concourse feeding commuters from both `Station-West` and `Station-East`, with a compact attendant service booth on the far `Station-West` flank (`X ≈ -4.2 m, Y ≈ -2.4 m`) leaving the west turnstile exit lane unobstructed.\n   - **Ticket Turnstile Gate Array (along `Y ≈ -1.6 m`)**: Waist-high rectangular turnstile pedestals (`~1.00 m` tall, separate from the floor slab) forming symmetric outer exit lanes, central-east narrow chutes, and one wide luggage gate:\n     * **West Standard Exit Turnstile Chute (`~0.52 m` clear lane width at `X ≈ -2.25 m`)**: Open standard pedestrian exit lane on the `Station-West` side of the wide gate, providing an explicit symmetric southbound exit route into `Concourse South` for west-splitting alighting passenger `P06`;\n     * **Central-East Narrow Standard Turnstile Chutes (`~0.52 m` clear lane width at `X ≈ +0.45 m`, `+1.25 m`, `+2.05 m`)**: Wide enough for individual walking commuters without wide luggage (including east-splitting alighting passenger `P07` exiting via `X ≈ +2.05 m`), **but physically too tight for an obliquely towed wide wheeled suitcase**;\n     * **Hinged Wide Accessible Service Gate (`wide_luggage_gate`, `~1.00 m` clear pass-through width at `X ≈ -1.45 m` to `-0.45 m`)**: West-hinged barrier leaf (`hinged at X ≈ -1.45 m`) with a contrasting latch-status band, initially **closed and latched (`0°`)**, capable of swinging **`90°` `Station-North`ward** into a clear swing pocket without obstructing the `1.00 m` lane.\n   - **Two-Row Structural Station Colonnade (`platform_pillars`) & Colonnaded `Platform Two` (`Y ≈ -1.2 m` to `+4.80 m`, continuous flat walking surface `station_floor` at `Z = 0.00 m`)**:\n     * Keep `station_floor` as the single flat horizontal walking slab (`top surface at Z = 0.00 m`) spanning `Concourse South` and `Platform Two` and **terminating cleanly at the `Platform Two` north curb (`Y = +4.80 m`)**, marked by a high-contrast yellow tactile safety strip (`~0.35 m` south of the north curb).\n     * **`platform_pillars` (Two-Row Structural Concrete Station Colonnade)**: Construct two parallel rows of rectangular structural concrete pillars (`~0.40 m × 0.40 m` cross-section rising to the overhead roof beams, all bound under `platform_pillars`):\n       1. **South Concourse Foreground Pillar Row along `Y ≈ -3.6 m`**: featuring two central bay pillars aligned with the solid turnstile pedestals at **`X ≈ -1.65 m` and `X ≈ +0.85 m`** (`2.50 m` apart, leaving all five turnstile lanes unobstructed straight south) plus outer bay columns — positioned directly in the foreground parallax plane `~1.2 m` north of Shot 3's lateral dolly track;\n       2. **Platform Two Colonnade Row along `Y ≈ -0.35 m`**: featuring two central bay pillars at **`X ≈ -1.85 m` and `X ≈ +1.85 m`** (plus outer bays) supporting an **overhead suspended departure board** above `Platform Two`, flanked by two passenger waiting benches on the west (`X ≈ -4.4 m, Y ≈ +2.4 m`) and east (`X ≈ +6.2 m, Y ≈ +2.4 m`) sides of `Platform Two`.\n   - **Recessed North Rail Track (`Y ≈ +4.80 m` to `+8.20 m`, track bed recessed to `Z ≈ -0.95 m` with twin rails)**: Positioned immediately `Station-North` of the `Platform Two` curb (`Y = +4.80 m`) so the stopped train's interior cabin floor (`Z ≈ +0.10 m`) sits across a realistic **`~0.12 m` horizontal platform-to-train threshold gap** (`Y = +4.80 m .. +4.92 m`) with a slight **`~0.10 m` vertical sill step-up**.\n\n3. **Coarse Connected Volumetric Blockout & Multi-Part Flat Color Style (`inputs/granularity_reference.png`)**:\n   - Match the geometric abstraction and matte flat-color shading of `inputs/granularity_reference.png`: zero UV image textures, zero procedural noise grain, and zero glossy photorealistic shaders.\n   - **Nine Decoupled Human Characters (`P01`–`P09`)**: Build each person as a **connected rectangular volumetric block-figure proxy** matching `inputs/granularity_reference.png` — rectangular block head with contrasting top hair-cap block and front horizontal eye/visor strip (making gaze heading unmistakable), boxy rectangular torso with a contrasting front chest-orientation bar, **articulated rectangular arm and leg blocks ending in solid rectangular block/mitten contact ends (no five-finger geometry, no spherical capsule joints) and flat rectangular shoe-base blocks** for grounded bipedal gait, kneeling, crouching, and lifting. Give each character distinct multi-part flat garment colors so all 9 individuals remain visually distinguishable across cuts:\n     * **Foreground West Luggage Pair (`P01` & `P02`) + `west_suitcase`**: `P01` (lead traveler) and `P02` (towing wheeled `west_suitcase`, `~0.50 m` wide × `0.32 m` deep × `0.74 m` case body with telescoping handle to `~0.98 m` and 4 bottom wheels) start on `Concourse South` toward `Station-West` (`X ≈ -5.6 m .. -6.3 m, Y ≈ -4.9 m`).\n     * **Foreground East Luggage Pair (`P03` & `P04`) + `east_suitcase` + `travel_thermos`**: `P03` (towing wheeled `east_suitcase`, same wide travel dimensions, carrying a small cylindrical **`travel_thermos` `~0.22 m` long × `~0.075 m` diameter** perched in its outer top-side pocket) and `P04` (companion jogging close beside/behind) start on `Concourse South` toward `Station-East` (`X ≈ +6.6 m .. +7.4 m, Y ≈ -5.1 m`).\n     * **Station Attendant (`P05`)**: Uniformed attendant starting beside the west concourse service booth (`X ≈ -3.8 m, Y ≈ -2.4 m`) holding a flat contrasting keycard/dispatch paddle in hand.\n     * **Alighting Train Passengers (`P06` & `P07`)**: Start **inside** the arriving `transit_train` cabin vestibule behind the central twin sliding doors, riding at the train's exact velocity until it stops.\n     * **Waiting Platform Commuters (`P08` & `P09`)**: Start seated on the west (`P08` at `X ≈ -4.4 m, Y ≈ +2.4 m`) and east (`P09` at `X ≈ +6.2 m, Y ≈ +2.4 m`) benches on `Platform Two`.\n   - **Multi-Car `transit_train` & Sliding Twin Doors (`train_door_left`, `train_door_right`)**: Two-car connected volumetric blockout metro train (`~22 m` total length, distinct exterior livery bands, windows, bogies, and hollow recessed interior cabin floor at `Z ≈ +0.10 m`) equipped with at least two boarding doorways on its `Station-South` wall:\n     * **Primary Central Doorway** (stopping at `X ≈ -0.40 m, Y = +4.92 m`, `~1.40 m` clear opening width) sealed by two decoupled sliding door leaves — **`train_door_left`** (`Station-West` leaf) and **`train_door_right`** (`Station-East` leaf) — that each slide `~0.70 m` laterally parallel to the car wall;\n     * **Secondary East Doorway** (stopping at `X ≈ +4.20 m, Y = +4.92 m`) whose sliding doors open and close in sync with the primary doorway for background commuters `P08` and `P09`.\n\n---\n\n## 2. Five-Phase Narrative & Five-Shot Camera Choreography (`25.0 s` / `600 Frames` @ `24 fps`)\n\nRun all five camera shots on **one continuous 600-frame world timeline** (`24 fps`). Cuts strictly advance time without teleporting actors or resetting prop states:\n\n1. **Phase 1 · Shot 1 (`Frames 1 – 120`, `0.00 s – 5.00 s`) — Elevated Concourse-to-Track Establishing Crane (`>= 2.2 m` Sweep)**:\n   - **Camera (`shot_1_establishing_crane`)**: Elevated wide crane camera on the `Station-South` concourse side (`Y ≈ -7.4 m -> -6.4 m`, `~3.8 m -> 2.7 m` height, **`>= 2.2 m` smooth lateral-forward crane sweep** looking `Station-North`), keeping `wide_luggage_gate`, attendant `P05`, `Concourse South`, colonnaded `Platform Two`, the overhead departure board, and the recessed north rail track clearly framed in one sweeping vista.\n   - **High-Speed Train Entry Under Smooth Braking**: `transit_train` (carrying `P06` and `P07` visible inside its central vestibule) enters rapidly from `Station-East` (`+X`, screen-right) heading `Station-West` (`-X`, screen-left) along the recessed north track at **`~7.5 m/s`**, decelerating smoothly under continuous service braking (`~1.07 m/s²`, covering `~24.1 m` across Frames `1–120` down to `~2.1 m/s` at `5.0 s`).\n   - **Multi-Zone Commuter Convergence**: On `Concourse South`, `P01` and `P02` walk briskly (`~1.35 m/s`) northeastward from `Station-West` towing `west_suitcase` toward the central gate apron, while `P03` and `P04` hurry/jog (`~1.95 m/s`) northwestward from `Station-East` towing `east_suitcase` to catch the slowing train. Attendant `P05` steps out from the west service booth monitoring the gates, while on `Platform Two`, `P08` (from the west bench) and `P09` (from the east bench) stand up and walk behind the yellow tactile safety strip (`~0.9 – 1.1 m/s`) toward the secondary east doorway stopping zone (`X ≈ +4.2 m`).\n\n2. **Phase 2 · Shot 2 (`Frames 121 – 240`, `5.00 s – 10.00 s`) — Low-Angle Gate-Level Tracking Shot (`~0.85 m` Height, `>= 2.0 m` Travel): Narrow-Chute Suitcase Snag, Topple & Small-Prop Spill Rescue**:\n   - **Camera (`shot_2_low_gate_mishap_track`)**: Hard cut at `Frame 121` (`5.00 s`) to a **low-angle (`~0.85 m` lens height) lateral-diagonal tracking camera** on `Concourse South` (`Y ≈ -4.5 m -> -3.9 m`, **`>= 2.0 m` travel** moving westward toward center while looking `Station-North`), keeping `east_suitcase`, the spilled `travel_thermos`, `wide_luggage_gate`, the narrow turnstile curbs, and the stopping background train unobstructed inside the frame.\n   - **Narrow-Chute Wheel Snag, Suitcase Topple & `travel_thermos` Floor Roll (`5.0 – 7.0 s`, `Frames 121 – 168`)**: Rushing directly toward the narrow central-east turnstile chute (`~0.52 m` wide at `X ≈ +0.45 m`), `P03` pulls `east_suitcase` obliquely into the lane entry (`~5.6 s`, `Frame 135`). **`east_suitcase`'s lower corner/wheel snags squarely against the inner turnstile curb (`zero-penetration contact`), tipping `east_suitcase` `90°` onto its side on `station_floor` and dislodging the small cylindrical `travel_thermos` (`~0.22 m`), which drops flush onto `station_floor` (`~5.9 s`, `Frame 142`) and rolls continuously along the floor (`<= 25 mm` floor contact for `>= 18 frames`) `~0.9 m` westward** under decelerating rolling friction!\n   - **One-Knee Stumble Recovery & Cross-Pair Thermos Handoff (`5.8 – 9.8 s`, `Frames 139 – 235`)**:\n     * Jerked by the snag, **`P03` stumbles down onto one knee**, grasps `east_suitcase` with both block hands, **pivots `east_suitcase` `90°` back upright onto its wheels** (`6.8 – 8.3 s`), stands back up, and wheels `east_suitcase` `~1.1 m` westward clear of the narrow chute to queue behind `P01+P02` at `wide_luggage_gate`.\n     * Simultaneously, `P02` brakes `west_suitcase` upright while **`P01` steps over, crouches down (`6.6 – 7.4 s`), physically picks up the rolled `travel_thermos` off `station_floor` (`~7.1 s`, `Frame 170`), rises, and hands `travel_thermos` directly into `P04`'s block hand (`8.5 – 9.4 s`, `Frames 204 – 226`, clear simultaneous two-person handoff contact!)** before returning beside `P02`.\n   - **Train Dead-Stop, Attendant Jog-In & `90°` Wide-Gate + Twin Sliding Doors Opening**:\n     * In the background, `transit_train` glides the final `~2.1 m` to a **smooth dead stop aligned with the platform door markers at `Frame 168` (`7.0 s`)** (remaining `100%` stationary at `0.0 m/s` from `Frame 168` through `Frame 540`).\n     * Alerted by the snag, **`P05` jogs briskly (`~2.4 m/s`)** from the booth side to `wide_luggage_gate` (`5.3 – 6.8 s`), **taps the pedestal reader with his keycard paddle, and pushes `wide_luggage_gate` `90°` open `Station-North`ward (`7.2 – 8.5 s`, `Frames 173 – 204`)**, holding the `1.00 m` luggage lane clear while the stationary `transit_train` **slides `train_door_left` (`~0.70 m` West) and `train_door_right` (`~0.70 m` East) laterally open over `Frames 180 – 221` (`7.5 – 9.2 s`)** (along with the secondary east doorway).\n\n3. **Phase 3 · Shot 3 (`Frames 241 – 372`, `10.00 s – 15.50 s`) — High-Speed Lateral Pillar-Threading Tracking Cut (`>= 4.2 m` Lateral Dolly): Wide-Gate Passage & 9-Person Bidirectional Counter-Flow**:\n   - **Camera (`shot_3_pillar_threading_dolly`)**: Hard cut at `Frame 241` (`10.00 s`) to an eye-level (`~1.45 m` height) **high-speed lateral dolly tracking shot along `Concourse South` at `Y ≈ -4.8 m`** looking `Station-North` (`3D camera travel >= 4.2 m`, specifically **`~5.2 m` lateral sweep from `X ≈ -2.8 m` to `X ≈ +2.4 m`**) — gliding `~1.2 m` `Station-South` of (`behind`) the two `Y ≈ -3.6 m` south-concourse foreground pillars (`X ≈ -1.65 m` and `X ≈ +0.85 m`), producing **two guaranteed foreground pillar parallax wipes with zero camera-pillar geometry clipping** while keeping `P01`, `P03`, `P06`, `P07`, `west_suitcase`, and `east_suitcase` `2.4 – 9.6 m` in front of the lens inside the camera frustum!\n   - **Single-File Gate Passage & Symmetrical 9-Person Counter-Flow (`>= 0.35 m` Clearance, Zero Collision)**:\n     * **`P01` + `P02` (with upright `west_suitcase`)** followed single-file by **`P03` + `P04` (with upright `east_suitcase` and recovered `travel_thermos`)** wheel smoothly `Station-North`ward (`~1.0 – 1.15 m/s`, covering `~5.3 – 5.8 m`) through the opened `1.00 m` `wide_luggage_gate` onto `Platform Two` toward the open central train doorway (`X ≈ -0.40 m`).\n     * Simultaneously, **alighting commuters `P06` and `P07` step out of the open central train doorway onto `Platform Two` and split symmetrically left (`P06` curving around the `Station-West` flank toward the west exit turnstile chute at `X ≈ -2.25 m`) and right (`P07` curving around the `Station-East` flank toward the outer east exit turnstile chute at `X ≈ +2.05 m`) around the oncoming northbound luggage column**, maintaining **`>= 0.35 m` interpersonal and suitcase clearance with zero collision** as they walk `Station-South`ward (`~1.2 m/s`, covering `~6.4 m`) toward their symmetric exit chutes!\n     * Concurrently on the `Station-East` platform bay, waiting commuters **`P08` and `P09` converge on the open secondary east doorway (`X ≈ +4.20 m`) and step cleanly aboard `transit_train`**, while `P05` steps onto the south-west apron of `Platform Two` monitoring the flow.\n\n4. **Phase 4 · Shot 4 (`Frames 373 – 492`, `15.50 s – 20.50 s`) — Doorway Threshold Medium-Close Orbital Arc (`>= 1.6 m` Arc): Dual-Person Suitcase Lifts Over Platform-Train Gap**:\n   - **Camera (`shot_4_threshold_lift_arc`)**: Hard cut at `Frame 373` (`15.50 s`) to a **medium-close orbital arc camera** on `Platform Two` (`Y ≈ +1.8 m .. +2.2 m`, `~1.35 m` height, **`>= 1.6 m` 3D orbital arc travel** on the `Station-South` side looking `Station-North` into the open central doorway), keeping both `west_suitcase` and `east_suitcase` framed while clearly exposing the **`~0.12 m` horizontal platform-to-train threshold gap**, `~0.10 m` cabin sill step-up, `train_door_left`, `train_door_right`, and the cabin interior floor.\n   - **Sequential Dual-Person Threshold Lifts & Symmetric Alighting Exit**:\n     * **First Lift (`15.6 – 17.8 s`, `Frames 375 – 427`)**: Reaching the platform curb, **`P01` and `P02` squat slightly and jointly grasp `west_suitcase` in simultaneous two-person physical contact, lifting `west_suitcase` cleanly off `station_floor` across the `~0.12 m` gap and `~0.10 m` sill step onto the `transit_train` interior floor** (zero curb/sill clipping, zero dragging wheels through the open track gap!) before both step inside and shift slightly `Station-West`ward inside the cabin vestibule.\n     * **Second Lift (`17.9 – 20.3 s`, `Frames 430 – 487`)**: Stepping immediately up to the threshold, **`P03` and `P04` likewise jointly grasp `east_suitcase` in simultaneous two-person physical contact and lift `east_suitcase` cleanly over the platform-to-train gap onto the `transit_train` interior floor**, stepping aboard (`Y >= +5.20 m`) while in the rear `P06` (via the `X ≈ -2.25 m` west exit chute) and `P07` (via the `X ≈ +2.05 m` east exit chute) pass unobstructed into `Concourse South`.\n\n5. **Phase 5 · Shot 5 (`Frames 493 – 600`, `20.50 s – 25.00 s`) — Platform-Length Diagonal Pull-Back Crane (`>= 2.0 m` Sweep): Gate Re-Latch, Twin Doors Seal Flush & Synchronized Westbound Departure**:\n   - **Camera (`shot_5_departure_pullback_crane`)**: Hard cut at `Frame 493` (`20.50 s`) to a **diagonal pull-back and rising crane shot** on the `Station-South-East` concourse side (`Y ≈ -3.6 m -> -5.2 m`, `Z ≈ 2.1 m -> 3.1 m`, **`>= 2.0 m` 3D pull-back travel** looking `Station-North-West`), keeping `wide_luggage_gate`, attendant `P05`, `Platform Two`, and `transit_train` framed together through frame `600`.\n   - **Gate Closure, Dispatch Signal, Flush Door Seal & Westbound Acceleration**:\n     * Over `20.5 – 22.0 s` (`Frames 493 – 528`), attendant **`P05` swings `wide_luggage_gate` `90°` southward back to its closed-and-latched position**, then steps onto `Platform Two` (`Y ≈ +1.2 m`) facing the train and **raises his paddle arm in an overhead all-clear dispatch signal**.\n     * Over **`21.0 – 22.4 s` (`Frames 504 – 538`)**, while `transit_train` is still stationary, **`train_door_left` (`+0.70 m` East) and `train_door_right` (`-0.70 m` West)** (plus the secondary east doorway) **slide smoothly shut until their inner meeting edges contact flush and stay sealed (`<= 35 mm` seam gap across Frames `540 – 600`)** with zero passenger or luggage clipping.\n     * Over **`22.6 – 25.0 s` (`Frames 542 – 600`)**, **`transit_train` accelerates smoothly `Station-West`ward (`-X`, screen-right to screen-left, covering `~4.5 – 5.0 m` under smooth traction acceleration)** — carrying **`P01`, `P02`, `P03`, `P04`, `P08`, `P09`, `west_suitcase`, `east_suitcase`, and `travel_thermos` inside the sealed cabin at exact matching velocity** (zero lagging behind, zero wall clipping, zero mid-air floating!).\n\n---\n\n## 3. Physical, Kinematic & Deliverable Requirements\n\n- **Zero Interpenetration & Grounded Contact Closure**: Enforce zero volumetric mesh interpenetration across all 9 characters, suitcases, `travel_thermos`, turnstile curbs, `wide_luggage_gate`, `platform_pillars`, `train_door_left`/`train_door_right`, and `station_floor`. Every walking/jogging stride must plant feet cleanly on `station_floor` without horizontal foot skating; `travel_thermos` must maintain true rolling floor contact (`<= 25 mm`) before pickup; `train_door_left` and `train_door_right` must remain sealed flush (`<= 35 mm`) throughout departure; and all multi-person handoffs and dual-person suitcase lifts must maintain true geometric contact (`<= 35 mm`) throughout load transfer.\n- **Required Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `600 frames`, `25.0 s`), and `submission/scene_manifest.json` conforming strictly to `SCENE_MANIFEST.md`.\n",
+  "prompt_md_zh": "# 任务：地铁二号站台早高峰九人全景群像 —— 列车高速进站制动与双滑门开启、窄闸机卡箱侧翻滚落保温杯与跨组捡递救援、九人双向客流礼让分流、双人抬箱跨站台间隙登车及穿柱五分镜运镜\n\n请严格遵循 `inputs/granularity_reference.png` 所示的**连通粗体块白模几何建模粒度与无贴图分件纯色哑光着色风格**，在 Blender 4.5 LTS 中从零构建完整三维动态地铁站场景，渲染输出一段 **25.0 秒**（`24 fps` 共 `600 帧`，分辨率 `1280 × 720`，H.264 编码 `.mp4`，无音频）的 **五阶段、五分镜多机位序列**：在连通的双分区三维地铁站厅与站台空间中，完整呈现多节列车高速进站平滑制动与滑动开门、9 名动态旅客/站务员协同交互、窄闸机卡轮翻箱掉出小型保温杯滚动及跨组捡起递还、站台双向客流对称礼让分流、双人合力抬箱跨越站台—车厢门槛间隙登车，以及前景双排结构立柱视差横移等五种差异化专业运镜。\n\n---\n\n## 1. 固定世界空间站台罗盘、双分区连通建筑结构与白模粒度规范\n\n1. **全片统一世界空间站台罗盘与严格 `180°` 机位半球规则**：\n   为确保五次切镜全过程屏幕左右方向与空间运动逻辑绝对一致，全场景统一采用以下固定世界坐标方位（`+Z` 垂直向上）：\n   - **`站北方（Station-North / +Y）`**：朝向下沉轨道区与进出站列车一侧。\n   - **`站南方（Station-South / -Y）`**：朝向检票闸机后方的进站南站厅一侧。\n   - **`站西方（Station-West / -X / 屏幕左侧）`**：列车驶离方向；在全部 5 个分镜中始终位于**屏幕左侧**。\n   - **`站东方（Station-East / +X / 屏幕右侧）`**：列车进站来车方向；在全部 5 个分镜中始终位于**屏幕右侧**。\n   - **严格 `180°` `站南方` 机位半球原则**：全部 5 个分镜的相机均必须布置在 **`站南方（-Y）` 半球向 `站北方（+Y，或微偏西北/东北）`** 拍摄，确保 `站西方` 始终在屏幕左、`站东方` 始终在屏幕右，列车进站与驶离始终呈**由右向左**一致运动，严禁越轴翻转。\n\n2. **单世界双分区连通地铁站三维空间（全片严禁挪动建筑伪造视角）**：\n   构建一个尺度充足、封闭完整的双分区地铁大厅（东西长约 `26 m` × 南北深约 `16 m` × 顶棚高约 `5.4 m`）：\n   - **`南站厅（Concourse South，Y ≈ -7.2 m 至 -1.8 m，水平地面 Z = 0.00 m）`**：开阔的进出站集散厅，连通东西两侧进站通道，偏远西翼（`X ≈ -4.2 m, Y ≈ -2.4 m`）设有一座站务服务亭，不遮挡西侧出站闸机通道。\n   - **检票闸机阵列（沿 `Y ≈ -1.6 m` 布置）**：由齐腰高（约 `1.00 m`，与地面板独立解耦）的方体闸机基座组成，包含东西对称出站窄通道、中偏东窄通道与一扇宽大件行李门：\n     * **西侧标准出站闸机通道（净宽约 `0.52 m`，位于 `X ≈ -2.25 m`）**：位于宽通道门西侧的标准徒步出站通道，为阶段三向 `站西方` 对称分流绕行的下车乘客 `P06` 提供明确对称的南向出站路径；\n     * **中偏东标准窄闸机通道群（净宽约 `0.52 m`，位于 `X ≈ +0.45 m, +1.25 m, +2.05 m`）**：仅够单人徒步通行（含向 `站东方` 分流的下车乘客 `P07` 经外侧 `X ≈ +2.05 m` 通道无遮挡出站），**对斜向急拉的宽体拉杆箱而言物理净宽过窄**；\n     * **铰链式宽大件行李无障碍通道门（`wide_luggage_gate`，净通行宽约 `1.00 m`，位于 `X ≈ -1.45 m` 至 `-0.45 m`）**：西侧立轴铰接（铰链位于 `X ≈ -1.45 m`），门扇带高对比状态色带；初始处于**闭合锁止状态（`0°`）**，可向 **`站北方` 旋转开启 `90°`** 进入预留门窝，完全让出 `1.00 m` 宽无遮挡行李通道。\n   - **双排结构混凝土立柱柱廊（`platform_pillars`）与 `二号站台（Platform Two，Y ≈ -1.2 m 至 +4.80 m，连续水平地面 station_floor 顶面 Z = 0.00 m）`**：\n     * 将 `station_floor` 建为覆盖南站厅与二号站台、顶面严格位于 `Z = 0.00 m` 且**北侧精确止于二号站台月台北边缘（`Y = +4.80 m`）**的水平步行地面板，距月台北边缘约 `0.35 m` 处铺设醒目的黄色安全盲道警示带。\n     * **`双排车站结构立柱（platform_pillars）`**：构建前后平行的两排矩形结构混凝土方柱（截面约 `0.40 m × 0.40 m`，直通顶棚横梁，统一绑定于 `platform_pillars`）：\n       1. **南站厅前景柱列（沿 `Y ≈ -3.6 m`）**：中央跨间对齐闸机实体基座在 **`X ≈ -1.65 m` 与 `X ≈ +0.85 m`** 处各设一根结构立柱（间距 `2.50 m`，确保全部五条闸机通道正南方完全畅通无阻），外侧按跨延展——恰好位于分镜 3 横移轨道（`Y ≈ -4.8 m`）正前方约 `1.2 m` 的近景视差平面上；\n       2. **二号站台柱列（沿 `Y ≈ -0.35 m`）**：中央跨间在 **`X ≈ -1.85 m` 与 `X ≈ +1.85 m`** 处各设一根立柱（外侧按跨延展），上方承托悬挂式**列车发车信息屏**；二号站台东西两侧（`X ≈ -4.4 m` 与 `X ≈ +6.2 m, Y ≈ +2.4 m`）各设一张候车长椅。\n   - **北侧下沉轨道区（`Y ≈ +4.80 m` 至 `+8.20 m`，道床下沉至 `Z ≈ -0.95 m` 并铺设双轨）**：紧邻站台北侧边缘下方，使停靠列车的车厢内地板（`Z ≈ +0.10 m`）与二号站台月台边缘之间形成真实的 **`~0.12 m` 水平门槛间隙**（`Y = +4.80 m .. +4.92 m`）及 **`~0.10 m` 轻微垂直踏步高差**。\n\n3. **连通粗体块白模与分件纯色材质规范（严格对齐 `inputs/granularity_reference.png`）**：\n   - 严格复现 `inputs/granularity_reference.png` 的连通粗体块几何抽象度与无贴图分件纯色哑光质感（零图像贴图、零噪波纹理、零高光写实材质）。\n   - **9 名独立解耦角色（`P01`–`P09`）**：均须建为与 `inputs/granularity_reference.png` 匹配的**连通方盒体块白模人物**——带顶层发块与正面横向朝向眼罩条的方盒头部（清晰标示视线朝向）、带胸前横向朝向色带的方盒躯干、**可屈伸分段矩形方柱手臂与腿部体块、末端为实心矩形方盒/连指接触手块（严禁五指细节、严禁球形胶囊关节）以及平底矩形方盒鞋底座**，支持扎实的步行、小跑、单膝跪地、蹲身与抬箱动作。为 9 名角色赋予区分鲜明的分件纯色服装，确保切镜前后身份一眼可辨：\n     * **西侧前景携箱双人组（`P01` 与 `P02`）+ `west_suitcase`**：`P01`（前导同伴）与 `P02`（拉动带 4 只底轮与伸缩拉杆的宽体行李箱 `west_suitcase`，箱体约 `0.50 m` 宽 × `0.32 m` 厚 × `0.74 m` 高，拉杆顶高约 `0.98 m`），第 1 帧位于南站厅偏 `站西方`（`X ≈ -5.6 m .. -6.3 m, Y ≈ -4.9 m`）。\n     * **东侧前景赶车双人组（`P03` 与 `P04`）+ `east_suitcase` + `travel_thermos`**：`P03`（拉动同规格宽体带轮行李箱 `east_suitcase`，箱体外侧袋口插放一只跨尺度小型圆柱随行保温杯 **`travel_thermos`，长约 `0.22 m`、直径约 `0.075 m`**）与紧随其后的同伴 `P04`，第 1 帧位于南站厅偏 `站东方`（`X ≈ +6.6 m .. +7.4 m, Y ≈ -5.1 m`）。\n     * **站务员（`P05`）**：身着制服色块，第 1 帧站在西侧站务亭旁（`X ≈ -3.8 m, Y ≈ -2.4 m`），手持扁平高对比刷卡/发车指示牌。\n     * **车内待下车乘客（`P06` 与 `P07`）**：第 1 帧站在进站列车 `transit_train` 中央双扇滑动门内侧门厅处，随列车同步减速进站。\n     * **站台长椅候车乘客（`P08` 与 `P09`）**：第 1 帧分别坐于二号站台西侧长椅（`P08`，`X ≈ -4.4 m, Y ≈ +2.4 m`）与东侧长椅（`P09`，`X ≈ +6.2 m, Y ≈ +2.4 m`）。\n   - **多节地铁列车 `transit_train` 与左右滑动双扇车门（`train_door_left`、`train_door_right`）**：总长约 `22 m` 的双节连通体块白模列车（具分色车身腰线、车窗凹槽、底部转向架及真实内凹的车厢内部地板 `Z ≈ +0.10 m`），朝向站台的南侧车壁至少开设两组车门：\n     * **中央主车门**（停靠后对准 `X ≈ -0.40 m, Y = +4.92 m`，净开度约 `1.40 m`），由两扇独立解耦的滑动门扇——西扇 **`train_door_left`** 与东扇 **`train_door_right`**——沿车壁向左右两侧各平移滑开约 `0.70 m`；\n     * **东侧次车门**（停靠后位于 `X ≈ +4.20 m, Y = +4.92 m`），与主车门同步滑开与闭合，供站台候车乘客 `P08`、`P09` 登车。\n\n---\n\n## 2. 五阶段叙事物理因果与五分镜运镜时间表（`25.0 s` / `600 帧` @ `24 fps`）\n\n全部 5 个镜头必须在**同一条连续演进的 600 帧三维世界时间轴**上无缝切换（严禁借切镜瞬移角色或重置道具状态）：\n\n1. **阶段一 · 分镜 1（`Frames 1 – 120`，`0.00 s – 5.00 s`）—— 高机位站厅至轨道全景建立摇臂（摇移 `>= 2.2 m`）**：\n   - **机位与运镜（`shot_1_establishing_crane`）**：布置在南站厅 `站南方` 高处的广角全景摇臂相机（`Y ≈ -7.4 m -> -6.4 m`，机位高约 `3.8 m -> 2.7 m`，向内兼横向平滑摇移 **`>= 2.2 m`**，朝 `站北方` 俯瞰），全程稳定将 `wide_luggage_gate`、站务员 `P05`、南站厅、柱廊式二号站台、悬挂发车屏与北侧下沉轨道同框建立。\n   - **列车高速进站平滑制动**：`transit_train`（车门内可见 `P06`、`P07`）自 `站东方`（`+X`，屏幕右侧）沿北侧下沉轨道以 **`~7.5 m/s`** 高速驶入并向 `站西方`（`-X`，屏幕左侧）均匀制动减速（减速度约 `1.07 m/s²`，前 5 秒行驶约 `24.1 m` 降至约 `2.1 m/s`）。\n   - **多区旅客同步向闸机与登车点汇聚**：南站厅内，`P01` 与拉着 `west_suitcase` 的 `P02` 自 `站西方` 以快步速度（约 `1.35 m/s`）向中央闸机前区推进；`P03` 拉着插有保温杯的 `east_suitcase` 与同伴 `P04` 因见列车进站，自 `站东方` 以小跑急行速度（约 `1.95 m/s`）冲向中偏东闸机口；站务员 `P05` 从服务亭迈出巡视；二号站台上，`P08` 与 `P09` 分别从东西两侧候车长椅起身，沿黄色安全线内侧（约 `0.9 – 1.1 m/s`）走向东侧次车门停靠点（`X ≈ +4.2 m`）。\n\n2. **阶段二 · 分镜 2（`Frames 121 – 240`，`5.00 s – 10.00 s`）—— 低机位闸机高度近景跟拍（机位高 `~0.85 m`，横移 `>= 2.0 m`）：窄闸机卡轮翻箱、保温杯落地滚动与跨组捡递救援**：\n   - **机位与运镜（`shot_2_low_gate_mishap_track`）**：第 `121` 帧（`5.00 s`）硬切至南站厅**低机位（`Y ≈ -4.5 m -> -3.9 m`，离地高约 `0.85 m`）横向微推进跟拍镜头**（向西跟移 **`>= 2.0 m`**，朝 `站北方` 拍摄），全程清晰框住 `east_suitcase`、滚落的 `travel_thermos`、`wide_luggage_gate`、窄闸机底槛与背景停靠列车。\n   - **窄通道卡轮侧翻与跨尺度 `travel_thermos` 贴地滚动（`5.0 – 7.0 s`，`Frames 121 – 168`）**：匆忙赶车的 `P03` 试图直接将 `east_suitcase` 斜拉拽入仅 `~0.52 m` 宽的中偏东标准窄闸机通道（`X ≈ +0.45 m`，约 `5.6 s`，`Frame 135`）——**`east_suitcase` 底轮与侧下角硬生生卡撞在窄闸机内侧边槛上（零穿模刚性阻挡），导致箱体向侧面倾倒 `90°` 平摔在站厅地面上，外侧袋中的小型圆柱保温杯 `travel_thermos`（长约 `0.22 m`）随之脱出掉落地面（约 `5.9 s`，`Frame 142`），紧贴 `station_floor`（表面间隙 `<= 25 mm` 持续至少 `18` 帧）沿地面向西滚动约 `~0.9 m` 后在滚动摩擦下减速停缓**！\n   - **单膝跪地扶箱与跨组蹲捡递还保温杯（`5.8 – 9.8 s`，`Frames 139 – 235`）**：\n     * 被卡住的拉杆拽得失去平衡，**`P03` 向前踉跄单膝跪地**，随即双手扶住 `east_suitcase` **发力将箱体翻转 `90°` 重新扶正回四轮立姿**（`6.8 – 8.3 s`），起身将箱体向西退移约 `1.1 m` 撤出窄闸口，排到 `wide_luggage_gate` 前 `P01+P02` 身后；\n     * 与此同时，`P02` 刹停稳住 `west_suitcase`，**`P01` 主动上前屈膝蹲下（`6.6 – 7.4 s`），伸手真实抓起地面上的 `travel_thermos`（约 `7.1 s`，`Frame 170`）并起身递向 `P04`，由迎上前的 `P04` 伸手直接从 `P01` 手中接过收妥（`8.5 – 9.4 s`，`Frames 204 – 226`，清晰的两人手部同时接触交接！）**，随后 `P01` 回到 `P02` 旁。\n   - **背景列车停稳、站务员小跑刷卡推开宽门与双扇滑门开启**：\n     * 背景轨道上，`transit_train` 平滑滑行最后约 `2.1 m`，于 **`Frame 168`（`7.0 s`）完全刹停并对准站台车门标线**（在 `Frames 168 – 540` 期间保持 `100%` 静止停靠）；\n     * 见窄闸口卡箱，站务员 **`P05` 以 `~2.4 m/s` 快速小跑**赶至 `wide_luggage_gate` 旁（`5.3 – 6.8 s`），**用手持刷卡牌轻触立柱读卡区并推动 `wide_luggage_gate` 向 `站北方` 旋转开启 `90°`（`7.2 – 8.5 s`，`Frames 173 – 204`）**，侧身护持 `1.00 m` 宽大件通道；与此同时，已静止停稳的 `transit_train` 于 **`Frames 180 – 221`（`7.5 – 9.2 s`）将中央双扇车门 `train_door_left`（向西滑开 `~0.70 m`）与 `train_door_right`（向东滑开 `~0.70 m`）及东侧次车门平滑向两侧敞开**。\n\n3. **阶段三 · 分镜 3（`Frames 241 – 372`，`10.00 s – 15.50 s`）—— 高速穿柱视差横移跟拍（横向轨道移动 `>= 4.2 m`）：宽闸门通行与九人双向客流对称礼让分流**：\n   - **机位与运镜（`shot_3_pillar_threading_dolly`）**：第 `241` 帧（`10.00 s`）硬切至**沿南站厅 `Y ≈ -4.8 m` 布置的平视（高约 `1.45 m`）高速横向轨道跟拍镜头**（相机三维横移行程 **`>= 4.2 m`**，具体由 **`X ≈ -2.8 m` 向东平滑横移约 `5.2 m` 至 `X ≈ +2.4 m`** 并朝向 `站北方`）——镜头从 `Y ≈ -3.6 m` 处两根南站厅前景立柱（`X ≈ -1.65 m` 与 `X ≈ +0.85 m`）**南侧约 `1.2 m` 后方平滑掠过**，确保产生**两次清晰的前景立柱视差划过效果且全程相机绝不穿模立柱几何体**，同时将前方 `2.4 – 9.6 m` 处的 `P01`、`P03`、`P06`、`P07`、`west_suitcase` 与 `east_suitcase` 全程稳稳框入视锥之内！\n   - **宽闸门纵队通行与站台九人双向客流对称分流（人际与箱体净距 `>= 0.35 m`，零碰撞）**：\n     * **`P01` + `P02`（推拉直立的 `west_suitcase`）**在前、**`P03` + `P04`（推拉直立的 `east_suitcase` 并携回 `travel_thermos`）**紧随其后，呈单列纵队以稳健步速（约 `1.0 – 1.15 m/s`，推进约 `5.3 – 5.8 m`）穿过敞开的 `1.00 m` 宽 `wide_luggage_gate` 步入二号站台，径直朝敞开的中央主车门（`X ≈ -0.40 m`）推进；\n     * 与此同时，**下车乘客 `P06` 与 `P07` 从敞开的中央车门迈步走出车厢踏上二号站台，面对迎面北上的四名携箱旅客，主动向左右两侧对称弧线分流礼让（`P06` 向 `站西方` 外侧绕行对准 `X ≈ -2.25 m` 西侧出站窄闸口、`P07` 向 `站东方` 外侧绕行对准 `X ≈ +2.05 m` 东侧外道出站窄闸口）**，双方交会全程保持 **`>= 0.35 m` 身体与行李箱安全净距（零擦碰、零穿模）**，以自然步速（约 `1.2 m/s`，行进约 `6.4 m`）向 `站南方` 对称出站；\n     * 背景东侧站台区，候车乘客 **`P08` 与 `P09` 汇合至敞开的东侧次车门（`X ≈ +4.20 m`）并有序迈步登车进入车厢**；站务员 `P05` 步入站台南西侧前区监护客流。\n\n4. **阶段四 · 分镜 4（`Frames 373 – 492`，`15.50 s – 20.50 s`）—— 车门门槛中近景环绕弧线运镜（弧线位移 `>= 1.6 m`）：双人合力抬箱跨越站台—列车门槛间隙**：\n   - **机位与运镜（`shot_4_threshold_lift_arc`）**：第 `373` 帧（`15.50 s`）硬切至二号站台上的**中近景环绕弧线相机**（`Y ≈ +1.8 m .. +2.2 m`，高约 `1.35 m`，在 `站南方` 半球绕中央车门作 **`>= 1.6 m` 三维弧线运镜**并朝向 `站北方` 车门内部），全程框住 `west_suitcase` 与 `east_suitcase`，无遮挡拍清 **`~0.12 m` 站台—列车水平间隙**、`~0.10 m` 车厢门槛高差、敞开的 `train_door_left`/`train_door_right` 及车厢内地板。\n   - **两只重箱先后双人协同抬跨门槛登车与东西对称出站**：\n     * **第一组双人抬箱（`15.6 – 17.8 s`，`Frames 375 – 427`）**：抵达月台北缘后，**`P01` 与 `P02` 同步微蹲、双手同时握持 `west_suitcase` 本体提手与拉杆建立真实双人接触，合力将 `west_suitcase` 稳稳提离站台地面跨越 `~0.12 m` 水平缝隙与 `~0.10 m` 门槛踏步，平放落入 `transit_train` 车厢内地板**（零磕碰穿模门槛、严禁让箱轮悬空碾过轨道缝隙！），随后两人迈步登车并向车厢内西侧微移让出门口；\n     * **第二组双人抬箱（`17.9 – 20.3 s`，`Frames 430 – 487`）**：紧跟抵达门槛的 **`P03` 与 `P04` 同样双人同时握持 `east_suitcase`，合力将其干净利落地抬跨过站台—列车间隙稳放于车厢内地板上**，两人随即迈入车厢内部（`Y >= +5.20 m`）；与此同时，后方 `P06`（经 `X ≈ -2.25 m` 西侧出站闸机通道）与 `P07`（经 `X ≈ +2.05 m` 东侧出站闸机通道）无遮挡对称穿出闸机步入南站厅。\n\n5. **阶段五 · 分镜 5（`Frames 493 – 600`，`20.50 s – 25.00 s`）—— 站台纵深对角拉远升镜摇臂（位移 `>= 2.0 m`）：锁闭宽闸门、双滑门严密合拢贴合与列车同步载客西行驶离**：\n   - **机位与运镜（`shot_5_departure_pullback_crane`）**：第 `493` 帧（`20.50 s`）硬切至南站厅 `站东南方` 的**纵深对角向后拉远兼上升摇臂镜头**（`Y ≈ -3.6 m -> -5.2 m`，`Z ≈ 2.1 m -> 3.1 m`，三维拉升位移 **`>= 2.0 m`**，朝 `站西北方` 拍摄），全程将 `wide_luggage_gate`、站务员 `P05`、二号站台与整列 `transit_train` 同框收入画面直至第 `600` 帧。\n   - **关锁宽门、挥牌发车、双门滑闭严密贴合与载客同步向西加速驶离**：\n     * `20.5 – 22.0 s`（`Frames 493 – 528`），站务员 **`P05` 将 `wide_luggage_gate` 向南旋转 `90°` 推回闭合锁止位置**，随后步入二号站台（`Y ≈ +1.2 m`）面向列车**高举手持指示牌发出清晰的安全发车手势**；\n     * **`21.0 – 22.4 s`（`Frames 504 – 538`）**，在列车仍保持静止状态下，**`train_door_left`（向东滑回 `+0.70 m`）与 `train_door_right`（向西滑回 `-0.70 m`）**（连同东侧次车门）**沿车壁向中间平滑对向滑拢直至两门中缝严密贴合锁闭（`Frames 540 – 600` 全程两扇门中缝间距 `<= 35 mm`，零夹碰穿模车内乘客或行李箱）**；\n     * **`22.6 – 25.0 s`（`Frames 542 – 600`）**，**`transit_train` 松闸沿北侧轨道向 `站西方`（`-X`，屏幕由右向左）平滑牵引加速驶离（`2.4 s` 内加速行驶约 `4.5 – 5.0 m`）**——密闭车厢内的 **`P01`、`P02`、`P03`、`P04`、`P08`、`P09` 以及 `west_suitcase`、`east_suitcase` 与 `travel_thermos` 必须以与列车完全一致的速度稳稳随车同步西移**（严禁滞留原地、穿出车壁或悬空漂浮！）。\n\n---\n\n## 3. 物理接触、运动学与交付物硬性约束\n\n- **零穿模、贴地滚动、车门密闭与接地防滑步**：全部 9 名角色、两只拉杆箱、`travel_thermos`、闸机边槛、`wide_luggage_gate`、双排 `platform_pillars`、`train_door_left`/`train_door_right` 与 `station_floor` 之间全程严禁发生三维网格体积穿模；所有步行与小跑落脚支撑期必须扎实贴合 `station_floor`（零水平溜冰滑步）；滚落的 `travel_thermos` 被捡起前必须真实贴地滚动（与 `station_floor` 间距 `<= 25 mm`）；驶离阶段 `train_door_left` 与 `train_door_right` 必须保持严密闭合贴合（中缝间距 `<= 35 mm`）；保温杯捡起交接及两次双人抬箱跨门槛全程须保持真实几何接触（表面间距 `<= 35 mm`）。\n- **交付物要求**：输出 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`24 fps`，`600 帧`，`25.0 s`）以及严格遵循 `SCENE_MANIFEST.md` 的 `submission/scene_manifest.json`。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric, 9-character crowd trajectory, physical contact, non-penetration, and 5-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `600`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"P01\": { \"object_names\": [\"<mesh_or_armature_of_west_lead_luggage_commuter_P01>\"] },\n    \"P02\": { \"object_names\": [\"<mesh_or_armature_of_west_suitcase_handler_P02>\"] },\n    \"P03\": { \"object_names\": [\"<mesh_or_armature_of_east_suitcase_handler_P03>\"] },\n    \"P04\": { \"object_names\": [\"<mesh_or_armature_of_east_partner_receiving_thermos_P04>\"] },\n    \"P05\": { \"object_names\": [\"<mesh_or_armature_of_station_attendant_with_paddle_P05>\"] },\n    \"P06\": { \"object_names\": [\"<mesh_or_armature_of_west_splitting_alighting_passenger_P06>\"] },\n    \"P07\": { \"object_names\": [\"<mesh_or_armature_of_east_splitting_alighting_passenger_P07>\"] },\n    \"P08\": { \"object_names\": [\"<mesh_or_armature_of_west_bench_boarding_commuter_P08>\"] },\n    \"P09\": { \"object_names\": [\"<mesh_or_armature_of_east_bench_boarding_commuter_P09>\"] },\n    \"transit_train\": { \"object_names\": [\"<multi_car_train_body_cabin_floor_and_chassis_meshes_excluding_central_sliding_doors>\"] },\n    \"train_door_left\": { \"object_names\": [\"<central_doorway_west_sliding_door_leaf_mesh>\"] },\n    \"train_door_right\": { \"object_names\": [\"<central_doorway_east_sliding_door_leaf_mesh>\"] },\n    \"west_suitcase\": { \"object_names\": [\"<wheeled_west_suitcase_body_handle_and_wheel_meshes>\"] },\n    \"east_suitcase\": { \"object_names\": [\"<wheeled_east_suitcase_body_handle_and_wheel_meshes>\"] },\n    \"travel_thermos\": { \"object_names\": [\"<small_cylindrical_travel_thermos_mesh>\"] },\n    \"wide_luggage_gate\": { \"object_names\": [\"<hinged_wide_accessible_service_gate_leaf_mesh>\"] },\n    \"platform_pillars\": { \"object_names\": [\"<two_row_structural_concrete_concourse_and_platform_colonnade_pillar_meshes>\"] },\n    \"station_floor\": { \"object_names\": [\"<flat_concourse_and_platform_two_walking_slab_mesh_ending_at_platform_north_curb>\"] }\n  },\n  \"shots\": {\n    \"shot_1_establishing_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_low_gate_mishap_track\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_pillar_threading_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 241,\n      \"end_frame\": 372\n    },\n    \"shot_4_threshold_lift_arc\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 373,\n      \"end_frame\": 492\n    },\n    \"shot_5_departure_pullback_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_5>\",\n      \"start_frame\": 493,\n      \"end_frame\": 600\n    }\n  },\n  \"events\": {\n    \"east_suitcase_snag_and_thermos_spill\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"thermos_pickup_and_handoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"wide_gate_and_train_doors_open\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"platform_bidirectional_counterflow\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"west_suitcase_threshold_lift\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"east_suitcase_threshold_lift\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Strict Multi-Entity Decoupling**: Keep all 18 entities strictly decoupled as distinct object sets (`P01` through `P09`, `transit_train`, `train_door_left`, `train_door_right`, `west_suitcase`, `east_suitcase`, `travel_thermos`, `wide_luggage_gate`, `platform_pillars`, and `station_floor`). Bind all pillars from both rows of the two-row structural station colonnade (`Y ≈ -3.6 m` south concourse foreground pillar row and `Y ≈ -0.35 m` Platform Two colonnade row) under `platform_pillars`. Do not merge sliding door leaves, boarded passengers, or boarded suitcases into `transit_train`, and keep `station_floor` as the flat horizontal Concourse South and Platform Two walking slab (`top surface at Z = 0.00 m`) terminating at the Platform Two north curb edge (keep turnstile pedestals, benches, pillars, walls, and the lower recessed rail track bed as separate objects).\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `600`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `east_suitcase_snag_and_thermos_spill`: narrow-chute approach (`start_frame`), inner gate curb wheel snag, suitcase tip, and `travel_thermos` rolling flush on `station_floor` (`contact_frame`), through `P03` righting `east_suitcase` upright (`end_frame`).\n  - `thermos_pickup_and_handoff`: `P01` crouching to grasp the rolled `travel_thermos` (`start_frame`), simultaneous two-person handoff contact between `P01` and `P04` on `travel_thermos` (`contact_frame`), through `P04` securing it (`end_frame`).\n  - `wide_gate_and_train_doors_open`: after `transit_train` comes to its full stop (`Frame 168`), `P05` initiating `wide_luggage_gate` `90°` swing (`start_frame`), stationary `transit_train` initiating lateral door slide (`contact_frame`), through full wide-gate and twin-door opening (`end_frame`).\n  - `platform_bidirectional_counterflow`: wide-gate entry & `P06`/`P07` train exit (`start_frame`), symmetrical left/right mid-platform passing toward the west and east exit chutes (`contact_frame`), through doorway arrival & `P08`/`P09` rear boarding (`end_frame`).\n  - `west_suitcase_threshold_lift`: `P01` and `P02` establishing dual-person grip on `west_suitcase` (`start_frame`), mid-air clearance over the `~0.12 m` platform-to-train gap (`contact_frame`), through cabin-floor set-down (`end_frame`).\n  - `east_suitcase_threshold_lift`: `P03` and `P04` establishing dual-person grip on `east_suitcase` (`start_frame`), mid-air clearance over the `~0.12 m` platform-to-train gap (`contact_frame`), through cabin-floor set-down (`end_frame`).\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何、9 角色客流轨迹、物理接触、网格零穿模及 5 分镜运镜评测，请严格按以下 JSON 键结构保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名与 1 起始整数帧号（`1` 至 `600`）：\n\n```json\n{\n  \"entities\": {\n    \"P01\": { \"object_names\": [\"<西侧前导携行旅客P01网格或骨骼对象名>\"] },\n    \"P02\": { \"object_names\": [\"<西侧拉箱旅客P02网格或骨骼对象名>\"] },\n    \"P03\": { \"object_names\": [\"<东侧拉箱旅客P03网格或骨骼对象名>\"] },\n    \"P04\": { \"object_names\": [\"<东侧同伴兼接保温杯旅客P04网格或骨骼对象名>\"] },\n    \"P05\": { \"object_names\": [\"<持刷卡牌站务员P05网格或骨骼对象名>\"] },\n    \"P06\": { \"object_names\": [\"<下车后向西侧分流经西出站闸口离站乘客P06网格或骨骼对象名>\"] },\n    \"P07\": { \"object_names\": [\"<下车后向东侧分流经东出站闸口离站乘客P07网格或骨骼对象名>\"] },\n    \"P08\": { \"object_names\": [\"<站台西长椅起身登后门乘客P08网格或骨骼对象名>\"] },\n    \"P09\": { \"object_names\": [\"<站台东长椅起身登后门乘客P09网格或骨骼对象名>\"] },\n    \"transit_train\": { \"object_names\": [\"<多节地铁列车车体车厢地板与转向架网格名（不含中央左右滑动门扇）>\"] },\n    \"train_door_left\": { \"object_names\": [\"<中央车门西侧（左）滑动门扇网格名>\"] },\n    \"train_door_right\": { \"object_names\": [\"<中央车门东侧（右）滑动门扇网格名>\"] },\n    \"west_suitcase\": { \"object_names\": [\"<西侧带轮拉杆箱箱体拉杆与滚轮网格名>\"] },\n    \"east_suitcase\": { \"object_names\": [\"<东侧带轮拉杆箱箱体拉杆与滚轮网格名>\"] },\n    \"travel_thermos\": { \"object_names\": [\"<小型圆柱随行保温杯网格名>\"] },\n    \"wide_luggage_gate\": { \"object_names\": [\"<铰链式宽大件行李通道门扇网格名>\"] },\n    \"platform_pillars\": { \"object_names\": [\"<南站厅前景柱列与二号站台柱列双排结构混凝土立柱网格名>\"] },\n    \"station_floor\": { \"object_names\": [\"<南站厅与二号站台平齐水平步行地面板网格名（止于站台北侧边缘）>\"] }\n  },\n  \"shots\": {\n    \"shot_1_establishing_crane\": {\n      \"camera_object\": \"<分镜1全景建立摇臂相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_low_gate_mishap_track\": {\n      \"camera_object\": \"<分镜2低机位闸机意外跟拍相机对象名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_pillar_threading_dolly\": {\n      \"camera_object\": \"<分镜3穿柱高速横移跟拍相机对象名>\",\n      \"start_frame\": 241,\n      \"end_frame\": 372\n    },\n    \"shot_4_threshold_lift_arc\": {\n      \"camera_object\": \"<分镜4车门门槛抬箱弧线相机对象名>\",\n      \"start_frame\": 373,\n      \"end_frame\": 492\n    },\n    \"shot_5_departure_pullback_crane\": {\n      \"camera_object\": \"<分镜5站台对角拉远摇臂相机对象名>\",\n      \"start_frame\": 493,\n      \"end_frame\": 600\n    }\n  },\n  \"events\": {\n    \"east_suitcase_snag_and_thermos_spill\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"thermos_pickup_and_handoff\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"wide_gate_and_train_doors_open\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"platform_bidirectional_counterflow\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"west_suitcase_threshold_lift\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"east_suitcase_threshold_lift\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段与解耦规范\n- 将所有 `\"<...>\"` 替换为 `submission/scene.blend` 中 `bpy.data.objects` 内真实存在的对象名。\n- **18 项实体严格解耦**：`P01` 至 `P09`、`transit_train`、`train_door_left`、`train_door_right`、`west_suitcase`、`east_suitcase`、`travel_thermos`、`wide_luggage_gate`、`platform_pillars` 与 `station_floor` 必须保持为彼此独立的网格/对象集合；将双排车站结构立柱（`Y ≈ -3.6 m` 南站厅前景柱列与 `Y ≈ -0.35 m` 二号站台柱列）统一绑定于 `platform_pillars`；严禁将滑动车门、登车乘客或行李箱合并进 `transit_train` 网格，且 `station_floor` 仅绑定南站厅与二号站台平齐水平步行地面板（顶面 `Z = 0.00 m`，北侧止于二号站台月台边缘；闸机底座、长椅、立柱、墙体与下沉轨道坑须作为独立对象分开）。\n- 将 `\"events\"` 下所有 `0` 替换为与实际动画关键帧一致的 1 起始整数帧号（`1` 至 `600`，满足 `start_frame <= contact_frame <= end_frame`）：\n  - `east_suitcase_snag_and_thermos_spill`：`east_suitcase` 冲向窄闸机通道（`start_frame`）、箱轮卡撞闸机内侧边槛侧翻且 `travel_thermos` 贴地滚动（`contact_frame`）、直至 `P03` 单膝跪撑将箱体重新扶正立稳（`end_frame`）。\n  - `thermos_pickup_and_handoff`：`P01` 蹲身抓起地面滚动的 `travel_thermos`（`start_frame`）、`P01` 与 `P04` 双手同时接触交接 `travel_thermos`（`contact_frame`）、直至 `P04` 接稳收妥且 `P01` 松手（`end_frame`）。\n  - `wide_gate_and_train_doors_open`：在 `transit_train` 已完全刹停（`Frame 168`）后，`P05` 刷卡推开 `wide_luggage_gate` 起始（`start_frame`）、静止停稳的 `transit_train` 开始向两侧滑开双扇车门（`contact_frame`）、直至宽通道门与双扇车门完全开启到位（`end_frame`）。\n  - `platform_bidirectional_counterflow`：行李组进入宽通道门且 `P06`/`P07` 迈出车门（`start_frame`）、站台中部双向对流向东西对称出站闸口分流交会（`contact_frame`）、直至 `P01`–`P04` 抵达中央车门前且 `P08`/`P09` 登上东侧后车门（`end_frame`）。\n  - `west_suitcase_threshold_lift`：`P01` 与 `P02` 在月台边缘同时握持 `west_suitcase`（`start_frame`）、抬离地面跨越 `~0.12 m` 站台—列车门槛间隙最高点（`contact_frame`）、直至平稳落入列车车厢内地板（`end_frame`）。\n  - `east_suitcase_threshold_lift`：`P03` 与 `P04` 在月台边缘同时握持 `east_suitcase`（`start_frame`）、抬离地面跨越 `~0.12 m` 站台—列车门槛间隙最高点（`contact_frame`）、直至平稳落入列车车厢内地板（`end_frame`）。\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — Text-Script to 4D Dynamic World Generation)\n\n1. **Workspace & Allowed Inputs**:\n   - Inspect `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, and `inputs/granularity_reference.png` in the current workspace.\n   - Offline sandbox execution only; construct all geometry, materials, character rigs, vehicle mechanisms, and multi-camera animations procedurally or natively in Blender 4.5 LTS without external asset downloads or image textures.\n2. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..600` at `24 fps`) containing the connected two-zone metro station hall (`Concourse South`, turnstile gate array with hinged `wide_luggage_gate`, colonnaded `Platform Two` with `platform_pillars`, and recessed north rail track), all 9 decoupled human characters (`P01`–`P09`), `transit_train` with sliding twin doors (`train_door_left`, `train_door_right`), wheeled `west_suitcase` and `east_suitcase`, cylindrical `travel_thermos`, and the 5-shot camera timeline saved cleanly.\n   - `submission/output.mp4`: Rendered `1280 × 720`, `24 fps`, `600 frames` (`25.0 s`), H.264 (`yuv420p`) video matching `submission/scene.blend`.\n   - `submission/scene_manifest.json`: Valid JSON conforming strictly to `SCENE_MANIFEST.md`.\n3. **Self-Verification Before Completion**:\n   - Render and visually inspect multi-frame contact sheets across all 5 shots (`Frames 1..120`, `121..240`, `241..372`, `373..492`, `493..600`) to verify connected coarse volumetric blockout styling in multi-part flat colors matching `inputs/granularity_reference.png`, strict `180°` `Station-South` camera axis consistency, smooth `transit_train` braking and re-acceleration, narrow-chute wheel snag and `travel_thermos` spill/handoff, `>= 0.35 m` 9-person bidirectional counter-flow clearance, Shot 3's `>= 4.2 m` lateral pillar-threading camera sweep without geometry clipping, dual-person suitcase lifts across the `~0.12 m` platform-to-train threshold gap, and synchronized cabin transport of all boarded passengers and suitcases during westbound departure.\n",
+  "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 文本剧本生 4D 动态世界生成）\n\n1. **工作区与允许输入**：\n   - 请读取当前工作区中的 `CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md` 与 `inputs/granularity_reference.png`。\n   - 全程在离线沙盒内通过代码与 Blender 4.5 LTS 原生构建几何体、材质、角色绑定、列车门闸机构与五分镜相机动画，禁止外部联网下载资产，禁止使用任何图像纹理贴图。\n2. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：完整包含双分区连通地铁站厅（南侧站厅 `Concourse South`、含铰链宽通道门 `wide_luggage_gate` 的检票闸机阵列、带结构立柱 `platform_pillars` 的二号站台 `Platform Two` 与北侧下沉轨道区）、全部 9 名独立解耦角色（`P01`–`P09`）、带左右滑动双扇车门（`train_door_left`、`train_door_right`）的多节列车 `transit_train`、带轮行李箱 `west_suitcase` 与 `east_suitcase`、圆柱保温杯 `travel_thermos` 以及 5 分镜相机时间轴的 Blender 4.5 LTS 动态场景（`24 fps`，`1..600` 帧）。\n   - `submission/output.mp4`：由 `submission/scene.blend` 直接渲染输出的 `1280 × 720`、`24 fps`、`600 帧`（`25.0 s`）H.264（`yuv420p`）无音频视频。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名规范的 18 项实体、5 分镜与 6 阶段事件清单。\n3. **交付前自检要求**：\n   - 请对全部 5 个分镜区间（`1..120`、`121..240`、`241..372`、`373..492`、`493..600`）抽帧渲染自检，核实与 `inputs/granularity_reference.png` 一致的连通粗体块分件纯色白模风格、严格 `180°` 站南侧机位轴线、列车高速进站平滑制动与离站加速、窄闸机卡轮侧翻掉出保温杯与蹲身捡起递还物理接触、9 人双向客流 `>= 0.35 m` 礼让分流零穿模、分镜 3 `>= 4.2 m` 前景立柱后侧高速横移跟拍零穿模、双人合力抬箱跨越 `~0.12 m` 站台—车厢门槛间隙，以及最终关门后车内 6 名乘客与两只行李箱随车同步向西驶离。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_122_gen_txt\",\n  \"original_task_id\": \"4d_079_gen_txt\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_to_video\",\n  \"subtype\": \"text_script\",\n  \"modality\": \"text\",\n  \"title\": \"Metro Platform Two Rush-Hour Ensemble: High-Speed Train Arrival & Sliding Doors, Narrow-Turnstile Suitcase Snag & Thermos Rescue, Nine-Commuter Bidirectional Counter-Flow, Dual-Person Threshold Boarding, and Pillar-Threading Cinematography\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 959680,\n      \"sha256\": \"d22bc84433a7c9acf185f20faec6c20d7c9ee181384938af9500d104dfc4ebd3\"\n    }\n  ],\n  \"output_specification\": {\n    \"frames\": 600,\n    \"fps\": 24,\n    \"duration_seconds\": 25.0,\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"rendered_video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"4.5 LTS\"\n}",
+  "eval_spec": {
+    "task_id": "4d_122_gen_txt",
+    "track": "4D_Track",
+    "category": "generation",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 14.0,
+      "D2": 10.0,
+      "D3": 24.0,
+      "D4": 26.0,
+      "D5": 14.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_two_zone_metro_architecture_and_blockout_granularity",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_18_station_entities_decoupled",
+            "title": "All 18 required entities (9 actors P01-P09, transit_train, train_door_left, train_door_right, west_suitcase, east_suitcase, travel_thermos, wide_luggage_gate, platform_pillars, station_floor) present and decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "P05",
+                "P06",
+                "P07",
+                "P08",
+                "P09",
+                "transit_train",
+                "train_door_left",
+                "train_door_right",
+                "west_suitcase",
+                "east_suitcase",
+                "travel_thermos",
+                "wide_luggage_gate",
+                "platform_pillars",
+                "station_floor"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.7,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_static_station_architecture_world_lock",
+            "title": "Static station architecture (two-row platform_pillars and station_floor) remains strictly world-locked across all 5 camera cuts (<=2mm drift over frames 1-600)",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "platform_pillars",
+                "station_floor"
+              ],
+              "frame_range": [
+                1,
+                600
+              ],
+              "stride": 12
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.002,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D1_two_zone_metro_hall_and_blockout_geometry_vlm",
+            "title": "Connected two-zone metro hall (concourse, symmetric west & east standard turnstiles, hinged wide_luggage_gate, two-row structural colonnade, Platform Two, recessed track, departure board), hollow interior train with sliding twin doors, suitcases, thermos, and 9 connected rectangular blockout actors match granularity_reference.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                492
+              ],
+              "num_frames": 10,
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 how faithfully the 3D scene constructs the connected two-zone metro hall (Concourse South, symmetric west and east narrow standard turnstile chutes plus wide_luggage_gate, two-row structural concrete colonnade across Concourse South and Platform Two, yellow tactile strip, benches, overhead departure board, and recessed north rail track), the multi-car transit_train with hollow cabin interior and sliding twin doors, wheeled west_suitcase and east_suitcase, small cylindrical travel_thermos, and all 9 commuters/attendant in the coarse connected rectangular volumetric blockout and multi-part flat solid-color style of inputs/granularity_reference.png.",
+              "pass_criteria": "Complete enclosed two-zone station hall (never an empty void), distinct symmetric west and central-east narrow turnstile chutes vs. wider hinged wide_luggage_gate, two-row structural concrete colonnade (south concourse foreground pillars and Platform Two pillars), overhead departure board, yellow safety line, and recessed rail pit creating a visible ~0.12m threshold gap to the hollow interior train cabin; all 9 actors built as clean rectangular connected block-figure proxies with top hair-cap blocks, front eye-visor strips, chest orientation bands, articulated rectangular arm and leg blocks ending in solid rectangular block/mitten contact ends (no five-finger geometry, no spherical capsule joints) and flat rectangular shoe-base blocks, in distinct multi-part flat matte colors matching inputs/granularity_reference.png.",
+              "deduction_focus": "Deduct strictly from 4 within D1 geometric scope if: station lacks enclosed walls/roof/two-row pillars/overhead departure board or recessed rail pit; train is a solid sealed box without a real hollow cabin interior or distinct sliding door leaves; suitcases lack wheels/handles or travel_thermos is missing; or characters use five-finger hands, spherical capsule joints, or textures instead of the untextured connected rectangular blockout aesthetic of inputs/granularity_reference.png."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_station_compass_and_multi_zone_staging_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_station_compass_and_initial_cast_staging_vlm",
+            "title": "Opening spatial staging & Fixed World-Space Station Compass alignment: East-to-West arriving train on North track, West & East luggage pairs converging across South concourse, attendant at booth, P06-P07 inside train, and P08-P09 on opposite Platform Two benches (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                118
+              ],
+              "clip_pad_frames": 4,
+              "num_frames": 6,
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 how accurately Shot 1 (Frames 1-118) aligns with the instructed Fixed World-Space Station Compass and initial 9-actor + train spatial layout: (1) transit_train entering from Station-East (screen-right) heading Station-West (screen-left) along the recessed Station-North rail track with P06 and P07 inside; (2) P01+P02 pulling west_suitcase from Station-West concourse and P03+P04 pulling east_suitcase from Station-East concourse toward the central turnstile barrier; (3) attendant P05 with paddle beside the west service booth and wide_luggage_gate initially closed; and (4) P08 and P09 rising from opposite west and east benches on Platform Two.",
+              "pass_criteria": "Exact compass orientation (North track in background, South concourse in foreground, West on screen-left, East on screen-right), train approaching right-to-left on the north track, symmetric West/East luggage pair convergence on Concourse South, closed wide_luggage_gate with attendant P05 near west booth, and P08/P09 rising from opposite Platform Two benches.",
+              "deduction_focus": "Deduct strictly from 4 if: train travels left-to-right instead of Station-East to Station-West (right-to-left); luggage pairs start on the platform instead of Concourse South; wide_luggage_gate starts already open; or secondary cast members (P05, P06-P07, P08-P09) are omitted from their instructed starting zones."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_thermos_roll_handoff_dual_lifts_door_seal_and_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_spilled_thermos_floor_roll_contact",
+            "title": "Grounded spilled thermos floor-roll contact (travel_thermos <=25mm on station_floor sustained for >=14 frames during east_suitcase_snag_and_thermos_spill, banning mid-air hovering)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "travel_thermos",
+              "entity_b": "station_floor",
+              "event_id": "east_suitcase_snag_and_thermos_spill",
+              "contact_thresh_m": 0.025,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 4.0,
+              "tau_ceil": 14.0
+            }
+          },
+          {
+            "id": "CP_D3_thermos_two_person_handoff_contact",
+            "title": "True simultaneous two-person physical handoff contact (P01 and P04 both <=35mm on travel_thermos) during spilled thermos rescue (zero telekinetic transfer)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "P01",
+                "P04"
+              ],
+              "entity_b": "travel_thermos",
+              "event_id": "thermos_pickup_and_handoff",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.035,
+              "eps_max": 0.14
+            }
+          },
+          {
+            "id": "CP_D3_dual_person_west_suitcase_boarding_lift",
+            "title": "Simultaneous dual-person boarding contact (P01 and P02 both <=35mm on west_suitcase) sustained for >=20 frames while lifting west_suitcase over the platform-to-train threshold gap",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "P01",
+                "P02"
+              ],
+              "entity_b": "west_suitcase",
+              "event_id": "west_suitcase_threshold_lift",
+              "contact_thresh_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 5.0,
+              "tau_ceil": 20.0
+            }
+          },
+          {
+            "id": "CP_D3_dual_person_east_suitcase_boarding_lift",
+            "title": "Simultaneous dual-person boarding contact (P03 and P04 both <=35mm on east_suitcase) sustained for >=20 frames while lifting east_suitcase over the platform-to-train threshold gap",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "P03",
+                "P04"
+              ],
+              "entity_b": "east_suitcase",
+              "event_id": "east_suitcase_threshold_lift",
+              "contact_thresh_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 5.0,
+              "tau_ceil": 20.0
+            }
+          },
+          {
+            "id": "CP_D3_boarded_suitcases_supported_inside_train",
+            "title": "Both west_suitcase and east_suitcase rest physically supported on transit_train interior floor (<=25mm mean gap) across door closure and departure frames 492-598",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "west_suitcase",
+                "east_suitcase"
+              ],
+              "entity_b": "transit_train",
+              "frame_range": [
+                492,
+                598
+              ],
+              "stride": 4,
+              "agg": "mean"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_departure_twin_doors_sealed_flush",
+            "title": "Twin central sliding doors (train_door_left and train_door_right) remain sealed flush (<=35mm mean seam gap) throughout westbound train departure frames 540-600",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "train_door_left",
+              "entity_b": "train_door_right",
+              "frame_range": [
+                540,
+                600
+              ],
+              "stride": 4,
+              "agg": "mean"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.035,
+              "eps_max": 0.25
+            }
+          },
+          {
+            "id": "CP_D3_multi_pair_crowd_pillar_door_non_penetration",
+            "title": "Zero volumetric mesh interpenetration across counter-flowing commuters, suitcases, wide_luggage_gate, sliding train doors, platform_pillars, travel_thermos, and station_floor across frames 1-600 (2.5mm normal-inset BVH check)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "P01",
+                  "P06"
+                ],
+                [
+                  "P02",
+                  "P06"
+                ],
+                [
+                  "P03",
+                  "P07"
+                ],
+                [
+                  "P04",
+                  "P07"
+                ],
+                [
+                  "west_suitcase",
+                  "P06"
+                ],
+                [
+                  "east_suitcase",
+                  "P07"
+                ],
+                [
+                  "P01",
+                  "platform_pillars"
+                ],
+                [
+                  "P06",
+                  "platform_pillars"
+                ],
+                [
+                  "P07",
+                  "platform_pillars"
+                ],
+                [
+                  "west_suitcase",
+                  "wide_luggage_gate"
+                ],
+                [
+                  "east_suitcase",
+                  "wide_luggage_gate"
+                ],
+                [
+                  "west_suitcase",
+                  "train_door_left"
+                ],
+                [
+                  "west_suitcase",
+                  "train_door_right"
+                ],
+                [
+                  "east_suitcase",
+                  "train_door_left"
+                ],
+                [
+                  "east_suitcase",
+                  "train_door_right"
+                ],
+                [
+                  "east_suitcase",
+                  "station_floor"
+                ],
+                [
+                  "travel_thermos",
+                  "station_floor"
+                ],
+                [
+                  "P03",
+                  "station_floor"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                600
+              ],
+              "stride": 4
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.08
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_nine_actor_counterflow_mishap_rescue_and_train_causality",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_concourse_bench_and_train_arrival_displacements",
+            "title": "3D arrival & boarding trajectories over frames 1-490: transit_train (>=18m), luggage pairs P01-P04 (>=7.5-8.0m), attendant P05 (>=2.6m), bench commuters P08 (>=4.5m) & P09 (>=2.5m), both suitcases (>=7.5m), and wide_luggage_gate 90-deg swing (>=0.42m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                490
+              ],
+              "stride": 6,
+              "targets": [
+                {
+                  "entity_id": "transit_train",
+                  "min_travel_m": 18.0,
+                  "min_net_displacement_m": 16.0
+                },
+                {
+                  "entity_id": "P01",
+                  "min_travel_m": 7.5,
+                  "min_net_displacement_m": 5.5
+                },
+                {
+                  "entity_id": "P02",
+                  "min_travel_m": 7.5,
+                  "min_net_displacement_m": 5.5
+                },
+                {
+                  "entity_id": "P03",
+                  "min_travel_m": 8.0,
+                  "min_net_displacement_m": 6.0
+                },
+                {
+                  "entity_id": "P04",
+                  "min_travel_m": 8.0,
+                  "min_net_displacement_m": 6.0
+                },
+                {
+                  "entity_id": "P05",
+                  "min_travel_m": 2.6,
+                  "min_net_displacement_m": 1.8
+                },
+                {
+                  "entity_id": "P08",
+                  "min_travel_m": 4.5,
+                  "min_net_displacement_m": 3.5
+                },
+                {
+                  "entity_id": "P09",
+                  "min_travel_m": 2.5,
+                  "min_net_displacement_m": 1.8
+                },
+                {
+                  "entity_id": "west_suitcase",
+                  "min_travel_m": 7.5,
+                  "min_net_displacement_m": 5.5
+                },
+                {
+                  "entity_id": "east_suitcase",
+                  "min_travel_m": 7.5,
+                  "min_net_displacement_m": 5.5
+                },
+                {
+                  "entity_id": "wide_luggage_gate",
+                  "min_travel_m": 0.42,
+                  "min_net_displacement_m": 0.36
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.96
+            }
+          },
+          {
+            "id": "CP_D4_wide_gate_and_train_doors_open_displacements",
+            "title": "Event-bound mechanism opening during wide_gate_and_train_doors_open: wide_luggage_gate swings 90-deg open (>=0.42m) while stopped train slides train_door_left and train_door_right open (>=0.45m each)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "event_id": "wide_gate_and_train_doors_open",
+              "stride": 2,
+              "targets": [
+                {
+                  "entity_id": "wide_luggage_gate",
+                  "min_travel_m": 0.42,
+                  "min_net_displacement_m": 0.36
+                },
+                {
+                  "entity_id": "train_door_left",
+                  "min_travel_m": 0.45,
+                  "min_net_displacement_m": 0.4
+                },
+                {
+                  "entity_id": "train_door_right",
+                  "min_travel_m": 0.45,
+                  "min_net_displacement_m": 0.4
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.96
+            }
+          },
+          {
+            "id": "CP_D4_platform_bidirectional_counterflow_displacements",
+            "title": "Event-bound bidirectional counter-flow travel during platform_bidirectional_counterflow across P01-P04, alighting P06-P07, west_suitcase, and east_suitcase (>=3.0m path, >=2.4m net each)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "event_id": "platform_bidirectional_counterflow",
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "P01",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "P02",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "P03",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "P04",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "P06",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "P07",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "west_suitcase",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "east_suitcase",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.96
+            }
+          },
+          {
+            "id": "CP_D4_stationary_doors_alighting_and_thermos_displacements",
+            "title": "Stationary-dwell relative 3D displacements (frames 175-490 while train is stopped): train_door_left & train_door_right slide open (>=0.45m each), alighting P06 & P07 exit across Platform Two into concourse (>=6.0m each), and travel_thermos boards with P04 (>=5.0m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                175,
+                490
+              ],
+              "stride": 5,
+              "targets": [
+                {
+                  "entity_id": "train_door_left",
+                  "min_travel_m": 0.45,
+                  "min_net_displacement_m": 0.4
+                },
+                {
+                  "entity_id": "train_door_right",
+                  "min_travel_m": 0.45,
+                  "min_net_displacement_m": 0.4
+                },
+                {
+                  "entity_id": "P06",
+                  "min_travel_m": 6.0,
+                  "min_net_displacement_m": 5.0
+                },
+                {
+                  "entity_id": "P07",
+                  "min_travel_m": 6.0,
+                  "min_net_displacement_m": 5.0
+                },
+                {
+                  "entity_id": "travel_thermos",
+                  "min_travel_m": 5.0,
+                  "min_net_displacement_m": 4.2
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.96
+            }
+          },
+          {
+            "id": "CP_D4_pre_departure_gate_and_doors_close_displacements",
+            "title": "Pre-departure closure over frames 490-539 (while train is still stationary): wide_luggage_gate swings 90-deg shut (>=0.42m) and train_door_left & train_door_right slide shut (>=0.45m each)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                490,
+                539
+              ],
+              "stride": 2,
+              "targets": [
+                {
+                  "entity_id": "wide_luggage_gate",
+                  "min_travel_m": 0.42,
+                  "min_net_displacement_m": 0.36
+                },
+                {
+                  "entity_id": "train_door_left",
+                  "min_travel_m": 0.45,
+                  "min_net_displacement_m": 0.4
+                },
+                {
+                  "entity_id": "train_door_right",
+                  "min_travel_m": 0.45,
+                  "min_net_displacement_m": 0.4
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.96
+            }
+          },
+          {
+            "id": "CP_D4_synchronized_westbound_train_departure_displacements",
+            "title": "Synchronized westbound train departure over frames 540-600: transit_train, closed twin doors, all 6 boarded commuters (P01-P04, P08-P09), both suitcases, and travel_thermos accelerate Station-Westward together (>=2.8m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                540,
+                600
+              ],
+              "stride": 3,
+              "targets": [
+                {
+                  "entity_id": "transit_train",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "train_door_left",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "train_door_right",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "P01",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "P02",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "P03",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "P04",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "P08",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "P09",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "west_suitcase",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "east_suitcase",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                },
+                {
+                  "entity_id": "travel_thermos",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 2.6
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.96
+            }
+          },
+          {
+            "id": "CP_D4_gate_snag_thermos_rescue_and_counterflow_causality_vlm",
+            "title": "Multi-entity causal chain across Shots 2-5: narrow-chute wheel snag tipping east_suitcase -> travel_thermos floor roll & P01 crouch-handoff to P04 -> P05 pushing open wide_luggage_gate + stopped train sliding twin doors open -> symmetrical 9-person counter-flow -> dual-person threshold lifts -> gate re-latch, flush door seal & departure (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                121,
+                600
+              ],
+              "clip_pad_frames": 6,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the full multi-entity physical cause-and-effect chain across Shots 2-5 (Frames 121-600): (1) In Shot 2, does P03 pull east_suitcase into a narrow turnstile chute where its wheel/base physically snags the inner curb, tipping east_suitcase 90 degrees onto its side and dislodging the small cylindrical travel_thermos to roll ~0.9m across the floor, followed by P03 stumbling to one knee to right east_suitcase while P01 crouches to pick up travel_thermos and hands it to P04, transit_train stops before sliding train_door_left and train_door_right open, and P05 jogs over to tap the reader and push wide_luggage_gate 90 degrees open? (2) In Shot 3, do P01-P04 wheel both upright suitcases single-file through wide_luggage_gate while alighting P06 and P07 split symmetrically left (toward the west exit chute) and right (toward the east exit chute) around them with >=0.35m clearance and P08-P09 board the east doorway? (3) In Shot 4, do P01+P02 and then P03+P04 jointly lift each suitcase cleanly over the ~0.12m platform-to-train threshold gap into the cabin? (4) In Shot 5, does P05 re-latch wide_luggage_gate and raise an all-clear signal as the twin doors slide flush shut and transit_train accelerates Station-Westward carrying all boarded passengers and suitcases inside?",
+              "pass_criteria": "Every link in the causal sequence holds cleanly: contact-driven curb snag and 90-degree suitcase tip; ~0.22m thermos spill, grounded floor roll, P01 crouch pickup, and handoff to P04; train full stop prior to lateral twin-door opening and P05 keycard tap + 90-degree wide_luggage_gate push; collision-free symmetrical left/right counter-flow split into symmetric west and east exit lanes plus P08/P09 east-doorway boarding; genuine two-person mid-air threshold lifts over the platform-train gap; and P05 gate re-latch + dispatch signal prior to flush door seal and synchronized westbound train departure.",
+              "deduction_focus": "Deduct strictly from 4 within D4 causal scope if: east_suitcase tips without contacting the turnstile curb or thermos hovers/teleports without grounded rolling and handoff; train doors open while the train is still moving fast; P06/P07 clip through oncoming luggage pairs instead of splitting symmetrically; suitcases roll across mid-air gap without a dual-person lift; or doors stay open / boarded actors fail to travel seamlessly inside the departing train."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_five_shot_pillar_threading_cinematography",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_establishing_crane_code",
+            "title": "Shot 1 elevated establishing crane executes >=2.0m 3D camera sweep while keeping wide_luggage_gate and attendant P05 framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_establishing_crane",
+              "must_frame_entities": [
+                "wide_luggage_gate",
+                "P05"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.0,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot2_low_gate_mishap_track_code",
+            "title": "Shot 2 low-angle gate-mishap tracking camera executes >=1.8m 3D travel while keeping east_suitcase, spilled travel_thermos, and wide_luggage_gate framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_low_gate_mishap_track",
+              "must_frame_entities": [
+                "east_suitcase",
+                "travel_thermos",
+                "wide_luggage_gate"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.8,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot3_pillar_threading_lateral_dolly_code",
+            "title": "Shot 3 lateral pillar-threading tracking camera executes >=4.0m genuine 3D dolly travel while keeping counter-flowing cast (P01, P03, P06, P07) and both suitcases framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_pillar_threading_dolly",
+              "must_frame_entities": [
+                "P01",
+                "P03",
+                "P06",
+                "P07",
+                "west_suitcase",
+                "east_suitcase"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 4.0,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot4_threshold_lift_arc_code",
+            "title": "Shot 4 doorway-threshold orbital arc executes >=1.4m 3D camera arc travel while keeping both west_suitcase and east_suitcase framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_4_threshold_lift_arc",
+              "must_frame_entities": [
+                "west_suitcase",
+                "east_suitcase"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.4,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot5_departure_pullback_crane_code",
+            "title": "Shot 5 diagonal platform-length pull-back crane executes >=1.8m 3D pull-back travel while keeping wide_luggage_gate and attendant P05 framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_5_departure_pullback_crane",
+              "must_frame_entities": [
+                "wide_luggage_gate",
+                "P05"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.8,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_five_shot_cinematography_pillar_parallax_and_axis_vlm",
+            "title": "Five-shot directorial grammar (establishing crane @1-120 -> low-angle gate track @121-240 -> lateral pillar-threading dolly behind two south-concourse foreground pillars @241-372 -> threshold orbital arc @373-492 -> diagonal pull-back crane @493-600), strict 180-deg Station-South axis, and zero camera-pillar clipping (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                600
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the 5-shot camera cinematography across Frames 1-600: (1) Do cuts occur cleanly at Frames 121 (5.0s), 241 (10.0s), 373 (15.5s), and 493 (20.5s) across five distinct camera setups (Shot 1 elevated concourse-to-track crane; Shot 2 ~0.85m low-angle gate-level tracking; Shot 3 brisk >=4.2m lateral tracking along Concourse South gliding smoothly behind two foreground structural pillars for two crisp parallax wipes without clipping pillar geometry; Shot 4 medium-close doorway threshold orbital arc exposing the platform-train gap; Shot 5 diagonal platform-length pull-back crane)? (2) Do all 5 shots strictly obey the 180-degree Station-South hemisphere rule so Station-West remains screen-left and Station-East remains screen-right across every cut with unobstructed sightlines onto the decisive interactions?",
+              "pass_criteria": "Exact 5-shot edit boundaries, distinct camera heights and 3D trajectories matching each shot's directorial role, two clean foreground parallax pillar wipes in Shot 3 with zero mesh clipping or prolonged total occlusion, strict 180-degree Station-South axis consistency across all cuts, and match-on-action continuity.",
+              "deduction_focus": "Deduct strictly from 4 within D5 camera scope if: camera cuts are missing or mistimed; Shot 3 misses the two foreground pillar parallax wipes or clips inside pillar/wall meshes; any cut crosses the 180-degree axis flipping East/West screen direction; or decisive interactions (snag/thermos handoff, counter-flow, threshold lifts) are cropped out of frame."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_crowd_gait_speed_contrast_and_train_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_nine_actor_planted_foot_anti_skating_code",
+            "title": "Grounded bipedal gait across all 9 characters (P01-P09) on station_floor during stationary-train platform operations (p75 planted-foot slip speed <=0.12 m/s over frames 175-535)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": true,
+            "params": {
+              "actor_ids": [
+                "P01",
+                "P02",
+                "P03",
+                "P04",
+                "P05",
+                "P06",
+                "P07",
+                "P08",
+                "P09"
+              ],
+              "floor_entity": "station_floor",
+              "stance_margin_m": 0.035,
+              "frame_range": [
+                175,
+                535
+              ],
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.12,
+              "eps_max": 0.45
+            }
+          },
+          {
+            "id": "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm",
+            "title": "Motion & action naturalness: smooth train service braking (~7.5->0 m/s) & re-acceleration vs. attendant jog (~2.4 m/s) and commuter walk cycles, natural weight transfer during P03 one-knee stumble, P01 crouch pickup, and dual-person suitcase lifts (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                600
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the biomechanical and mechanical motion naturalness across Frames 1-600: (1) Does transit_train exhibit smooth physical deceleration from ~7.5 m/s to a gentle stop at ~7.0s and smooth progressive traction acceleration from ~22.6-25.0s (rather than robotic constant-speed translation with instant linear stops)? (2) Is there clear, realistic speed contrast between attendant P05's brisk ~2.4 m/s jog, P03+P04's hurried concourse approach, and steady ~1.0-1.35 m/s walking strides across all 9 commuters with alternating leg swings and planted footsteps? (3) Do P03's one-knee stumble and suitcase righting, P01's crouch-and-reach thermos pickup, and both dual-person threshold suitcase lifts display convincing knee flexion, torso lean, and load-bearing weight transfer while rolling suitcases and the spilled thermos decelerate naturally?",
+              "pass_criteria": "Smooth second-order braking and acceleration curves on transit_train and sliding doors; readable speed hierarchy across train, jogging attendant, rushing east pair, and steady walking commuters; grounded non-skating footsteps across all 9 characters; and natural torso/knee weight transfer during stumble, crouch pickup, and dual-person suitcase boarding lifts.",
+              "deduction_focus": "Deduct strictly from 4 within D6 motion scope if: characters glide/ice-skate across station_floor with stiff unbent legs; train or doors snap to abrupt linear keyframe stops without deceleration easing; crouch, stumble, or dual-person lifts appear weightless/robotic without knee flexion or torso lean; or spilled travel_thermos translates linearly without rolling deceleration."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_18_station_entities_decoupled": {
+      "title": "全部 18 项场景实体（9 名角色 P01–P09、列车、左右滑动车门、双行李箱、保温杯、宽通道门、双排站台立柱与地面）齐全且独立解耦"
+    },
+    "CP_D1_static_station_architecture_world_lock": {
+      "title": "静态建筑基准（双排结构混凝土立柱与站厅/站台地面）跨五次切镜全片世界坐标零漂移锁定（<=2mm）"
+    },
+    "CP_D1_two_zone_metro_hall_and_blockout_geometry_vlm": {
+      "title": "双分区连通地铁大厅（东西对称窄闸口、宽通道门、双排结构立柱）、内凹车厢滑门列车、拉杆箱与保温杯及 9 名矩形方柱粗体块分件纯色人物严格匹配粒度参考图（0–4 锚定）"
+    },
+    "CP_D2_station_compass_and_initial_cast_staging_vlm": {
+      "title": "开场固定站台世界罗盘（东右西左进站列车、南北站厅站台分区）及 9 角色初始多区站位严格遵循剧本指令（0–4 锚定）"
+    },
+    "CP_D3_spilled_thermos_floor_roll_contact": {
+      "title": "滚落保温杯真实贴地滚动接触（卡轮翻箱事件期内 travel_thermos 与 station_floor 保持 <=25mm 接触持续 >=14 帧，杜绝半空悬浮）"
+    },
+    "CP_D3_thermos_two_person_handoff_contact": {
+      "title": "跨尺度保温杯双人真实接触交接（P01 与 P04 在交接期同时与 travel_thermos 保持 <=35mm 物理接触，零隔空瞬移）"
+    },
+    "CP_D3_dual_person_west_suitcase_boarding_lift": {
+      "title": "第一组双人合力抬箱跨门槛登车（P01 与 P02 同时紧握 west_suitcase <=35mm 持续 >=20 帧跨越站台—列车间隙）"
+    },
+    "CP_D3_dual_person_east_suitcase_boarding_lift": {
+      "title": "第二组双人合力抬箱跨门槛登车（P03 与 P04 同时紧握 east_suitcase <=35mm 持续 >=20 帧跨越站台—列车间隙）"
+    },
+    "CP_D3_boarded_suitcases_supported_inside_train": {
+      "title": "登车后两只行李箱均稳固承托于列车车厢内地板（492–598 帧关门及驶离全程平均间距 <=25mm）"
+    },
+    "CP_D3_departure_twin_doors_sealed_flush": {
+      "title": "列车向西驶离全程中央双扇滑动门严密闭合贴合（540–600 帧左右车门中缝平均间距 <=35mm，杜绝开门发车）"
+    },
+    "CP_D3_multi_pair_crowd_pillar_door_non_penetration": {
+      "title": "双向对流乘客、行李箱、宽通道门、滑动车门、双排立柱、保温杯与地面 18 组关键配对全片 600 帧零体积穿模（BVH 检测）"
+    },
+    "CP_D4_concourse_bench_and_train_arrival_displacements": {
+      "title": "进站与登车期三维位移核验（列车 >=18m、携箱组 P01–P04 >=7.5–8.0m、站务员 P05 >=2.6m、候车登车 P08/P09、双箱与宽门 90° 开启）"
+    },
+    "CP_D4_wide_gate_and_train_doors_open_displacements": {
+      "title": "开门事件绑定核验（wide_gate_and_train_doors_open 期间宽通道门旋转开启 >=0.42m 且静止列车左右滑门各开启 >=0.45m）"
+    },
+    "CP_D4_platform_bidirectional_counterflow_displacements": {
+      "title": "双向对流事件绑定核验（platform_bidirectional_counterflow 期间北上 P01–P04、双行李箱与南下分流 P06–P07 均真实行进 >=3.0m）"
+    },
+    "CP_D4_stationary_doors_alighting_and_thermos_displacements": {
+      "title": "列车静止停靠期真实相对位移核验（175–490 帧左右车门各滑开 >=0.45m、下车乘客 P06/P07 穿站台出站 >=6.0m、保温杯随 P04 登车 >=5.0m）"
+    },
+    "CP_D4_pre_departure_gate_and_doors_close_displacements": {
+      "title": "发车前关闸闭门位移核验（490–539 帧静止期内宽通道门旋转回关 >=0.42m 且左右车门滑拢闭合各 >=0.45m）"
+    },
+    "CP_D4_synchronized_westbound_train_departure_displacements": {
+      "title": "关门后同步向西加速驶离核验（540–600 帧列车、闭合双车门、车内 6 名登车乘客、双行李箱及保温杯同步西移 >=2.8m）"
+    },
+    "CP_D4_gate_snag_thermos_rescue_and_counterflow_causality_vlm": {
+      "title": "窄闸卡轮翻箱掉杯贴地滚 -> 蹲捡递还与推开宽门 -> 列车停稳滑门 -> 九人东西对称分流 -> 双人抬箱跨缝登车 -> 锁门密闭发车完整因果链（0–4 锚定）"
+    },
+    "CP_D5_shot1_establishing_crane_code": {
+      "title": "分镜 1 高空全景建立摇臂真实三维运镜 >=2.0m 且全程稳定框住宽通道门与站务员 P05"
+    },
+    "CP_D5_shot2_low_gate_mishap_track_code": {
+      "title": "分镜 2 低机位闸口跟拍相机真实三维位移 >=1.8m 且全程稳定框住东侧行李箱、滚落保温杯与宽通道门"
+    },
+    "CP_D5_shot3_pillar_threading_lateral_dolly_code": {
+      "title": "分镜 3 南站厅前景双立柱后侧高速横移相机真实三维位移 >=4.0m 且全程稳定框住双向交会核心人物与两只行李箱"
+    },
+    "CP_D5_shot4_threshold_lift_arc_code": {
+      "title": "分镜 4 车门门槛中近景环绕弧线相机真实三维位移 >=1.4m 且全程稳定框住两只跨缝登车行李箱"
+    },
+    "CP_D5_shot5_departure_pullback_crane_code": {
+      "title": "分镜 5 站台纵深对角拉远升镜摇臂真实三维位移 >=1.8m 且全程稳定框住宽通道门与发车站务员 P05"
+    },
+    "CP_D5_five_shot_cinematography_pillar_parallax_and_axis_vlm": {
+      "title": "五分镜导演视听语法（高空摇臂 -> 0.85m 低机位跟拍 -> 南站厅前景双立柱后侧视差横移零穿模 -> 门槛环绕弧线 -> 站台对角拉升）与严格 180° 轴线（0–4 锚定）"
+    },
+    "CP_D6_nine_actor_planted_foot_anti_skating_code": {
+      "title": "站台停靠交互期全部 9 名角色（P01–P09）接地支撑脚抗溜冰滑步检测（175–535 帧 p75 水平滑移速度 <=0.12 m/s）"
+    },
+    "CP_D6_speed_contrast_gait_and_train_braking_naturalness_vlm": {
+      "title": "列车高速平滑制动与牵引加速曲线、站务员小跑与旅客快慢步态速度对比、单膝跪扶/蹲捡/双人抬箱重心转移与滚动减速自然度（0–4 锚定）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

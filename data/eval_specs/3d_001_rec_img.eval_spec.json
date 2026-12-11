@@ -1,0 +1,589 @@
+{
+  "task_id": "3d_001_rec_img",
+  "track": "3D_Track",
+  "category": "reconstruction",
+  "require_video": false,
+  "required_manifest_top_keys": [
+    "entities",
+    "shots",
+    "mujoco_assemblies"
+  ],
+  "dimension_weights": {
+    "D1": 20.0,
+    "D2": 18.0,
+    "D3": 24.0,
+    "D4": 18.0,
+    "D5": 10.0,
+    "D6": 10.0
+  },
+  "rubrics": [
+    {
+      "id": "R1_multizone_bay_topology_and_hollow_clearances",
+      "dimension": "D1",
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_19_multizone_bay_entities_present_and_decoupled",
+          "title": "All 19 multi-zone industrial bay entities (architecture, raised dock, 2 vehicles, 2 trailers, skips, crates, pallet rack & stock, chain barrier, gray closure, timber cart & bundle, wire cages, passage compactor) present as distinct non-merged meshes",
+          "source": "code_blender",
+          "probe_type": "entity_presence_and_bounds",
+          "critical": true,
+          "params": {
+            "entity_ids": [
+              "bay_floor_slab",
+              "bay_walls_and_ceiling",
+              "striped_columns",
+              "rear_loading_dock",
+              "dock_wooden_crate",
+              "dark_hatchback_car",
+              "white_commercial_van",
+              "green_trapezoid_skips",
+              "wood_sided_crates",
+              "blue_orange_pallet_rack",
+              "wrapped_pallet_stock",
+              "white_box_trailer",
+              "low_flatbed_trailer",
+              "red_white_chain_barrier",
+              "tall_gray_panel_closure",
+              "blue_timber_cart",
+              "strapped_timber_bundle",
+              "wire_mesh_cages",
+              "passage_waste_compactor"
+            ]
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.7,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D1_raised_dock_elevation_above_main_slab",
+          "title": "True raised loading-dock step geometry: dock_wooden_crate atop rear_loading_dock maintains >=0.55m vertical elevation gap above bay_floor_slab (zero flattened dock)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "dock_wooden_crate",
+            "entity_b": "bay_floor_slab",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.25,
+            "tau_ceil": 0.55
+          }
+        },
+        {
+          "id": "CP_D1_suspended_chain_open_under_span_clearance",
+          "title": "Open negative space beneath red_white_chain_barrier: suspended horizontal link-chain span maintains >=0.35m open floor clearance above bay_floor_slab (never a solid wall or curtain)",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": false,
+          "params": {
+            "entity_a": "red_white_chain_barrier",
+            "entity_b": "bay_floor_slab",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.15,
+            "tau_ceil": 0.35
+          }
+        },
+        {
+          "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm",
+          "title": "Multi-zone 3D structural topology & hollow negative spaces: open under-chassis clearances, hollow green skips & SBB wood crates, open pallet-rack bays, see-through wire-mesh cages, and raised north dock step (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0003_view_03.jpg",
+              "images/0004_view_04.jpg",
+              "images/0005_view_05.jpg",
+              "images/0009_view_09.jpg",
+              "images/0012_view_12.jpg"
+            ],
+            "question": "Inspect the candidate 3D multi-view renders (calibrated cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) do dark_hatchback_car, white_commercial_van, white_box_trailer, and low_flatbed_trailer have clean 3D bodies with separated wheels and open under-chassis ground clearance rather than solid floor-fused skirts? (2) do both green_trapezoid_skips and all three wood_sided_crates preserve open hollow interior cavities with real wall thickness rather than flat capped blocks? (3) do blue_orange_pallet_rack, wire_mesh_cages, and red_white_chain_barrier preserve open pass-through bays, see-through mesh framing, and suspended chain clearance rather than solid walls? (4) are rear_loading_dock, blue_timber_cart + strapped_timber_bundle, and the long west truck passage with passage_waste_compactor all present in connected 3D proportion?",
+            "pass_criteria": "Complete 4-zone connected 3D architecture with decoupled watertight vehicles/trailers, open under-chassis gaps, hollow skip and crate interiors, open rack bays, see-through wire cages, suspended chain span, and raised north loading dock step.",
+            "deduction_focus": "Audit ONLY 3D geometric completeness, multi-zone connectivity, object proportions, and preservation of hollow cavities and open clearances. Deduct for missing bay zones, capped solid skips/crates, solid-box racks or opaque wire cages, solid-wall chain barriers, vehicle bodies fused to the floor slab, or floaters/melted mesh spikes.",
+            "anchors": {
+              "4": "Studio-grade 3D multi-zone geometry (1.00): All four bay zones and 19 entities are cleanly reconstructed with crisp architectural edges, separated tires and open under-chassis clearances, genuinely hollow green skips and SBB wood crates, open pass-through pallet rack bays, see-through wire-mesh cages, and a distinct raised loading-dock step.",
+              "3": "Strong 3D reconstruction with minor geometric simplifications (0.75): All four zones and major hollow clearances (under-chassis gaps, rack bays, raised dock, hollow skips/crates) are clearly present, with 1-2 minor local simplifications on small fittings (such as simplified trailer hitch hardware or minor wire-cage interior detail).",
+              "2": "Partial / blocky 3D reconstruction with lost negative spaces (0.50): Macro bay layout is recognizable, but several hollow structures are capped or fused (e.g., skips/crates capped as solid blocks, wire cages rendered as opaque walls, coarse blobby vehicles with weak under-chassis separation, or missing passage/south-wall props).",
+              "1": "Severely incomplete or melted 3D geometry (0.25): Major bay zones or vehicles/trailers are missing, severely distorted, fused into a noisy single shell, or flattened across the dock and storage bay.",
+              "0": "Absent or unrecognizable (0.00): Fails to reconstruct the multi-zone industrial loading bay in 3D."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R2_calibrated_reference_and_pbr_material_alignment",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_view05_loading_zone_structural_edge_ssim",
+          "title": "Calibrated View 05 structural boundary alignment against images/0005_view_05.jpg (Edge-SSIM)",
+          "source": "code_image",
+          "critical": false,
+          "params": {
+            "metric": "edge_ssim",
+            "ref_image": "images/0005_view_05.jpg",
+            "cand_render_substr": "view_05",
+            "roi_xywh_norm": [
+              0.04,
+              0.18,
+              0.92,
+              0.64
+            ]
+          },
+          "norm": {
+            "tau_floor": 0.2,
+            "tau_ceil": 0.48
+          }
+        },
+        {
+          "id": "CP_D2_multiview_spatial_and_pbr_fidelity_vlm",
+          "title": "Cross-view object identity, PBR material response, and interior luminaire lighting alignment against calibrated photographs Views 01, 03, 05, 06, 09, and 12 (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": true,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_01.jpg",
+              "images/0003_view_03.jpg",
+              "images/0005_view_05.jpg",
+              "images/0006_view_06.jpg",
+              "images/0009_view_09.jpg",
+              "images/0012_view_12.jpg"
+            ],
+            "question": "Compare the candidate 3D renders against the 6 reference photographs (Views 01, 03, 05, 06, 09, 12) on 0-4 strictly for reference alignment, object identity fidelity, PBR materials, and interior lighting: do the reconstructed surfaces and props faithfully reproduce the poured concrete slab, yellow-and-black diagonal hazard stripes on columns, black glossy hatchback car, white SV Group commercial box van with roof refrigeration unit, lime-green trapezoidal skips, weathered timber SBB crates with red-orange corner brackets, blue-and-orange pallet rack with white wrapped bulk bags, 4-bay galvanized-tube gray panel closure, blue lumber cart with pale timber stack, wire-mesh cages, and yellow-gray passage compactor under realistic overhead ceiling strip lighting (with zero hallucinated objects or flat photo-projection cards)?",
+            "pass_criteria": "Faithful cross-view prop identities, accurate spatial placement across all zones, differentiated PBR materials (concrete, painted metal, hazard stripes, automotive paint/glass/rubber, timber, woven bulk bags, galvanized steel), and physically plausible interior ceiling strip illumination.",
+            "deduction_focus": "Audit ONLY alignment of object identities, relative placement, PBR material differentiation, and interior lighting against the reference photographs. Deduct for untextured monochrome clay appearance in textured renders, mismatched colors/markings, missing zone equipment, unlit emissive shading, projected 2D photo cards, or hallucinated props.",
+            "anchors": {
+              "4": "High-fidelity reference & PBR alignment (1.00): Every zone matches the photographed object identities, colors, hazard-stripe patterns, vehicle/trailer/container details, and realistic PBR material responses under interior overhead strip lighting with zero photo-card artifacts.",
+              "3": "Good reference & PBR alignment with minor texture simplifications (0.75): All key identities, color coding (yellow-black columns, green skips, wood crates, blue-orange rack, white wrapped bags, SV van, black car, gray panel closure, blue cart + pale timber), and interior lighting match well, with only minor decal or fine surface-grain simplification.",
+              "2": "Noticeably simplified flat shading or partial reference mismatches (0.50): Basic color blocks match most objects, but textures/PBR roughness lack realistic material separation, lighting is overly flat/ambient, or 1-2 secondary zone details diverge from the photographs.",
+              "1": "Major reference or material breakdown (0.25): Untextured clay/wireframe look, wrong asset types, severe baked projection smearing, or multiple contradicted zone layouts.",
+              "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed industrial loading bay."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R3_grounded_support_contacts_and_bvh_non_penetration",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_vehicles_and_trailers_wheel_to_slab_contact",
+          "title": "Grounded tire contact closure: all 5 wheeled assemblies (dark_hatchback_car, white_commercial_van, white_box_trailer, low_flatbed_trailer, blue_timber_cart) contact bay_floor_slab within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "dark_hatchback_car",
+              "white_commercial_van",
+              "white_box_trailer",
+              "low_flatbed_trailer",
+              "blue_timber_cart"
+            ],
+            "entity_b": "bay_floor_slab",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D3_skips_crates_and_rack_uprights_slab_contact",
+          "title": "Grounded container & rack base contact: green_trapezoid_skips, wood_sided_crates, blue_orange_pallet_rack, and passage_waste_compactor rest on bay_floor_slab within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "multi_entity_a": [
+              "green_trapezoid_skips",
+              "wood_sided_crates",
+              "blue_orange_pallet_rack",
+              "passage_waste_compactor"
+            ],
+            "entity_b": "bay_floor_slab",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "max"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D3_multizone_10pair_bvh_non_penetration",
+          "title": "Zero volumetric mesh interpenetration across 10 tight vehicle/slab, van/column, trailer/rack, pallet/beam, skip/crate, crate/dock, and timber/cart pairs (2.5mm normal-inset BVH)",
+          "source": "code_blender",
+          "probe_type": "bvh_interpenetration",
+          "critical": true,
+          "params": {
+            "pairs": [
+              [
+                "dark_hatchback_car",
+                "bay_floor_slab"
+              ],
+              [
+                "white_commercial_van",
+                "bay_floor_slab"
+              ],
+              [
+                "white_commercial_van",
+                "striped_columns"
+              ],
+              [
+                "white_box_trailer",
+                "bay_floor_slab"
+              ],
+              [
+                "white_box_trailer",
+                "blue_orange_pallet_rack"
+              ],
+              [
+                "low_flatbed_trailer",
+                "bay_floor_slab"
+              ],
+              [
+                "wrapped_pallet_stock",
+                "blue_orange_pallet_rack"
+              ],
+              [
+                "green_trapezoid_skips",
+                "wood_sided_crates"
+              ],
+              [
+                "dock_wooden_crate",
+                "rear_loading_dock"
+              ],
+              [
+                "strapped_timber_bundle",
+                "blue_timber_cart"
+              ]
+            ],
+            "contact_skin_m": 0.0025,
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.065
+          }
+        },
+        {
+          "id": "CP_D3_grounded_seating_and_support_closure_vlm",
+          "title": "Visual support equilibrium across bay zones: flush tire contact patches, trailer front jockey stands, pallet-on-beam seating, dock crate support, and timber-on-cart balance without floating or sinking (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0003_view_03.jpg",
+              "images/0004_view_04.jpg",
+              "images/0005_view_05.jpg",
+              "images/0012_view_12.jpg"
+            ],
+            "question": "Audit the candidate 3D renders on 0-4 strictly for physical support closure and non-penetration: do all vehicle and trailer tires, trailer front jockey-wheel stands, green skips, SBB pallet crates, rack uprights, wrapped pallet bags on orange rack beams, the wooden crate on the raised rear loading dock, and the long timber bundle on the blue wheeled cart sit flush on their physical supporting surfaces with realistic contact shadows and zero mid-air hovering, tire sinking, or mesh clipping into columns/walls?",
+            "pass_criteria": "Every vehicle, trailer (including front drawbar stand), container, rack tier, dock crate, and cart-borne timber bundle rests flush on real physical supports with zero hovering, floor sinking, or wall/column interpenetration.",
+            "deduction_focus": "Audit ONLY physical contact seating, support equilibrium, and absence of floating or interpenetration. Deduct for hovering tires/containers, tires buried inside the concrete slab, unsupported mid-air trailer drawbars lacking front stand contact, floating rack bags, or props clipping into columns/racks.",
+            "anchors": {
+              "4": "Flawless grounded contact & support equilibrium (1.00): Every tire, trailer front stand, skip skid, Euro-pallet base, layered rack bag, raised-dock crate, and cart timber stack sits flush on its support with zero hovering and zero mesh clipping.",
+              "3": "Clean physical grounding with minor local contact imperfections (0.75): All major vehicles, trailers, skips, crates, and rack tiers sit stably on their supports, with at most 1-2 minor contact-gap or missing small jockey-foot details.",
+              "2": "Noticeable floating or clipping defects (0.50): Several props or trailer drawbars visibly hover above their supports, or tires/pallets noticeably sink into the slab or clip into rack beams.",
+              "1": "Severe physical grounding failure (0.25): Widespread floating objects, deep floor/wall interpenetration, or unsupported mid-air loads across multiple zones.",
+              "0": "Broken spatial grounding (0.00): Objects lack coherent floor or shelf support."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R4_multitier_load_chains_and_mujoco_equilibrium",
+      "dimension": "D4",
+      "checkpoints": [
+        {
+          "id": "CP_D4_rack_pallet_stock_to_beam_load_contact",
+          "title": "Multi-tier storage load path closure: wrapped_pallet_stock maintains closed bearing contact (<=20mm) with blue_orange_pallet_rack beams",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "wrapped_pallet_stock",
+            "entity_b": "blue_orange_pallet_rack",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D4_dock_wooden_crate_to_raised_dock_contact",
+          "title": "Raised loading-dock load path closure: dock_wooden_crate rests flush on rear_loading_dock within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "dock_wooden_crate",
+            "entity_b": "rear_loading_dock",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D4_strapped_timber_bundle_to_cart_contact",
+          "title": "Wheeled cart load path closure: strapped_timber_bundle rests directly on blue_timber_cart within <=20mm",
+          "source": "code_blender",
+          "probe_type": "surface_contact_distance",
+          "critical": true,
+          "params": {
+            "entity_a": "strapped_timber_bundle",
+            "entity_b": "blue_timber_cart",
+            "frame_range": [
+              1,
+              1
+            ],
+            "stride": 1,
+            "agg": "min"
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.02,
+            "eps_max": 0.12
+          }
+        },
+        {
+          "id": "CP_D4_mujoco_10body_passive_gravity_settling",
+          "title": "MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_gravity_settling",
+          "critical": true,
+          "params": {
+            "min_movable_bodies": 10,
+            "settle_seconds": 3.0
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.005,
+            "eps_max": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "id": "R5_calibrated_camera_projection_and_occlusion",
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_view03_storage_bay_frustum_registration_code",
+          "title": "Calibrated East Storage Bay camera 0003_view_03 projects blue_orange_pallet_rack, wrapped_pallet_stock, white_box_trailer, and low_flatbed_trailer within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_03_storage_bay",
+            "must_frame_entities": [
+              "blue_orange_pallet_rack",
+              "wrapped_pallet_stock",
+              "white_box_trailer",
+              "low_flatbed_trailer"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_view05_loading_zone_frustum_registration_code",
+          "title": "Calibrated North Loading Zone camera 0005_view_05 projects dark_hatchback_car, dock_wooden_crate, and green_trapezoid_skips within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_05_loading_zone",
+            "must_frame_entities": [
+              "dark_hatchback_car",
+              "dock_wooden_crate",
+              "green_trapezoid_skips"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_view09_west_passage_frustum_registration_code",
+          "title": "Calibrated West Truck Passage camera 0009_view_09 projects passage_waste_compactor cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_09_west_passage",
+            "must_frame_entities": [
+              "passage_waste_compactor"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_view12_south_timber_frustum_registration_code",
+          "title": "Calibrated South Timber & Cage camera 0012_view_12 projects blue_timber_cart and strapped_timber_bundle cleanly within valid NDC frustum bounds",
+          "source": "code_blender",
+          "probe_type": "camera_shot_and_frustum",
+          "critical": true,
+          "params": {
+            "shot_id": "view_12_south_timber_cages",
+            "must_frame_entities": [
+              "blue_timber_cart",
+              "strapped_timber_bundle"
+            ],
+            "ndc_margin": 0.02,
+            "min_camera_travel_m": 0.0,
+            "stride": 1
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.5,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D5_multiview_projection_and_occlusion_order_vlm",
+          "title": "Calibrated multi-camera frustum registration, foreground column-to-van occlusion order (View 05), and trailer-to-rack depth ordering (View 03) without per-view camera tampering (0-4 anchored)",
+          "source": "vlm_api",
+          "critical": false,
+          "params": {
+            "scoring_mode": "anchored_0_4",
+            "reference_images": [
+              "images/0001_view_01.jpg",
+              "images/0003_view_03.jpg",
+              "images/0005_view_05.jpg",
+              "images/0006_view_06.jpg"
+            ],
+            "question": "Compare the candidate calibrated-camera renders (cam_0001_view_01 through cam_0006_view_06) against images/0001_view_01.jpg, images/0003_view_03.jpg, images/0005_view_05.jpg, and images/0006_view_06.jpg on 0-4 strictly for 3D camera projection alignment and depth occlusion ordering: (1) in View 01, does tall_gray_panel_closure fill the frame with aligned vertical tubular seams and left striped column edge? (2) in View 03, do red_white_chain_barrier, low_flatbed_trailer, white_box_trailer, and blue_orange_pallet_rack align in perspective and depth occlusion? (3) in View 05 and View 06, does the foreground yellow-black striped column partially occlude white_commercial_van on the left in View 05 while View 06 cleanly frames the van front and west utility wall?",
+            "pass_criteria": "Accurate 3D projection alignment, horizon/focal framing, and authentic foreground-to-background occlusion order across calibrated views 01, 03, 05, and 06.",
+            "deduction_focus": "Audit ONLY calibrated camera framing, perspective alignment, and 3D depth occlusion ordering against the reference views. Deduct for flipped/inverted camera axes, severe focal-length or translation misregistration, wrong column-to-van occlusion in View 05, or missing calibrated cameras.",
+            "anchors": {
+              "4": "Exact calibrated projection & occlusion registration (1.00): Views 01, 03, 05, and 06 match the reference camera perspectives, boundary cropping, column-to-van occlusion, and trailer-to-rack depth layering seamlessly.",
+              "3": "Accurate calibrated framing with slight perspective offset (0.75): All calibrated views match the correct viewing directions, focal framing, and key occlusion orderings, with only slight centimeter-to-decimeter boundary shift.",
+              "2": "Noticeable camera misregistration or FOV mismatch (0.50): General viewing directions are recognizable, but focal length, roll/pitch, or foreground occlusion alignment (such as the striped column against the white van in View 05) is visibly shifted.",
+              "1": "Severe camera pose or conversion error (0.25): Calibrated cameras point at wrong bay walls, exhibit broken OpenCV-to-Blender axis flips, or miss most target entities.",
+              "0": "Missing or completely broken calibrated cameras (0.00): Calibrated views fail to render the reconstructed scene."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "R6_mujoco_articulated_wheel_and_hinge_kinematics",
+      "dimension": "D6",
+      "checkpoints": [
+        {
+          "id": "CP_D6_mujoco_trailer_and_cart_wheel_hinge_sweep",
+          "title": "MuJoCo wheeled mechanism kinematics: >=6 articulated hinge/slide joints present and low_flatbed_trailer left/right wheel actuators sweep >=0.35 rad individually within 600 steps without NaNs or jamming",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 6,
+            "actuator_names": [
+              "flatbed_wheel_l_hinge_motor",
+              "flatbed_wheel_r_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          }
+        },
+        {
+          "id": "CP_D6_mujoco_wire_cage_gate_and_compactor_lid_sweep",
+          "title": "MuJoCo hinged gate & hopper-lid kinematics: wire_cage_gate_hinge_motor and compactor_lid_hinge_motor sweep >=0.30 rad individually within 600 steps without self-collision lockup or instability",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": true,
+          "params": {
+            "min_articulated_joints": 6,
+            "actuator_names": [
+              "wire_cage_gate_hinge_motor",
+              "compactor_lid_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.3
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

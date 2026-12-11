@@ -889,8 +889,16 @@ scene.render.resolution_y = 720
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"
 
-# 1) Render up to 6 native/calibrated cameras already in scene.blend
-cams = sorted([o for o in scene.objects if o.type == "CAMERA" and not o.hide_render], key=lambda o: o.name)[:6]
+# 1) Render up to 8 native/calibrated cameras evenly distributed across all scene cameras
+all_cams = sorted([o for o in scene.objects if o.type == "CAMERA" and not o.hide_render], key=lambda o: o.name)
+if len(all_cams) <= 8:
+    cams = all_cams
+else:
+    pick = sorted(set(
+        [int(round(i * (len(all_cams) - 1) / 7.0)) for i in range(8)]
+        + [i for i, o in enumerate(all_cams) if "0005" in o.name or "wide" in o.name.lower()]
+    ))[:8]
+    cams = [all_cams[i] for i in pick]
 for c in cams:
     scene.camera = c
     safe = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in c.name)
@@ -1105,9 +1113,9 @@ def run_vlm_checkpoint(
             {"type": "image_url", "image_url": {"url": mosaic_url}},
         ]
     elif static_renders:
-        mosaic_url = build_static_views_mosaic(static_renders[:8], f"{cp_spec['id']} - 3D Multi-View Inspection Renders")
+        mosaic_url = build_static_views_mosaic(static_renders[:10], f"{cp_spec['id']} - 3D Multi-View Inspection Renders")
         mosaic_part = [
-            {"type": "text", "text": f"Candidate 3D scene multi-view renders (`submission/scene.blend`, {[r.stem for r in static_renders[:8]]}):"},
+            {"type": "text", "text": f"Candidate 3D scene multi-view renders (`submission/scene.blend`, {[r.stem for r in static_renders[:10]]}):"},
             {"type": "image_url", "image_url": {"url": mosaic_url}},
         ]
 
