@@ -598,6 +598,325 @@
       "criteria": "4分要求摔倒缓冲与拉拽重心转移自然、三人快跑交替迈步充满力量感无滑步、三辆皮卡具备真实阿克曼倒车/前进转向半径与匹配车速的车轮旋转（零横移蟹行或死轮滑行）。"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "123.5 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4（1280×720 · 24 fps · 576 帧（24.0 s · 四分镜））与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4 (1280×720 · 24 fps · 576 frames (24.0 s · 4 Shots)), and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280×720 · 24 fps · 576 帧（24.0 s · 四分镜））",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280×720 · 24 fps · 576 frames (24.0 s · 4 Shots))",
+          "path": "media/4d_147_gen_img/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 70.5,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.875,
+          "score": 10.5,
+          "max_score": 12.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.25,
+          "score": 2.5,
+          "max_score": 10.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 1.0,
+          "score": 25.0,
+          "max_score": 25.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.6875,
+          "score": 19.25,
+          "max_score": 28.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.8333,
+          "score": 10.0,
+          "max_score": 12.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.25,
+          "score": 3.25,
+          "max_score": 13.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_13_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_granularity_and_full_yard_conservation",
+          "item": "[D1] All 13 required actors (P01-P04), hand pairs, open-rung ladder, chainsaw, 3 pickup trucks, and asphalt lot present and decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 13/13 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_white_model_granularity_and_vehicles_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_granularity_and_full_yard_conservation",
+          "item": "[D1] Articulated block-figure anatomy on 4 firefighters, open-rung twin-rail ladder, and 3 functional open-bed pickup trucks with wheels & hinged tailgate match granularity_reference.png (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..360] The scene models the required entities, trucks, and ladder structure with appropriate granularity, but exhibits minor mechanical stiffness in character articulation and hand contacts. | Observed Defects: Frame 104..155: Hand grips on the ladder display rigid programmatic attachment rather than natural physical wrapping.; Frame 206..257: Firefighter movement and crawling mechanics exhibit noticeable keyframe stiffness and rigid torso/limb articulation.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 104..155: Hand grips on the ladder display rigid programmatic attachment rather than natural physical wrapping.",
+            "Frame 206..257: Firefighter movement and crawling mechanics exhibit noticeable keyframe stiffness and rigid torso/limb articulation."
+          ]
+        },
+        {
+          "id": "CP_D2_frame1_edge_ssim",
+          "dimension": "D2",
+          "rubric_id": "R2_first_frame_spatial_alignment",
+          "item": "[D2] Frame 1 structural silhouette & camera horizon alignment against inputs/start.png (Edge-SSIM)",
+          "probe_source": "code_image",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "EDGE_SSIM=0.0098 (floor=0.3, ceil=0.6 -> norm=0.00)"
+        },
+        {
+          "id": "CP_D2_frame1_pose_and_3truck_layout_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_first_frame_spatial_alignment",
+          "item": "[D2] Frame 1 accurately reproduces start.png camera perspective, P01/P02/P03 stances, tilted edge-on ladder, chainsaw behind P02 heels, and silver/charcoal/open-tailgate-red pickup layout (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..8] The initial setup broadly matches the reference layout and prop placement, but relies on noticeably simplified, mechanical character models and rigid hand grips. | Observed Defects: Frame 1..8: Stiff mannequin geometry and rigid mitten-style hands lacking realistic contact wrapping on the ladder.; Frame 1..8: Background layout deviates slightly in perspective and scale compared to inputs/start.png, including simplified vehicle placement and extra background character.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 1..8: Stiff mannequin geometry and rigid mitten-style hands lacking realistic contact wrapping on the ladder.",
+            "Frame 1..8: Background layout deviates slightly in perspective and scale compared to inputs/start.png, including simplified vehicle placement and extra background character."
+          ]
+        },
+        {
+          "id": "CP_D3_emergency_ladder_grounded_before_rescue",
+          "dimension": "D3",
+          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+          "item": "[D3] Emergency ladder grounding: aluminum_ladder rests flush on ground_asphalt (<=25mm mean gap) during rescue interval before P01 assists P02 (zero floating drop)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(aluminum_ladder <-> ground_asphalt) over frames [212,276] = 1.5 mm (min=1.5mm, max=1.5mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p01_p02_hand_pull_rescue_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+          "item": "[D3] True physical hand-pull rescue contact (<=25mm) between p01_hands and p02_scba held for >=14 frames during assist recovery (zero telekinetic self-stand)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=25mm) for (p01_hands <-> p02_scba) over [212,276]: held=22 frames (longest_streak=22f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_three_person_sprint_synchronized_grip",
+          "dimension": "D3",
+          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+          "item": "[D3] Simultaneous 3-person physical carry contact (p01_hands + p03_hands + p02_hands all <=30mm on aluminum_ladder) sustained for >=36 frames during diagonal lot sprint",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=30mm) for (p01_hands+p03_hands+p02_hands <-> aluminum_ladder) over [277,420]: held=106 frames (longest_streak=106f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_finale_ladder_and_chainsaw_supported_in_truck_bed",
+          "dimension": "D3",
+          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+          "item": "[D3] Both aluminum_ladder and foreground_chainsaw rest physically supported inside charcoal_pickup_truck cargo bed at finale frames 545-576 (<=25mm gap, off asphalt)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(aluminum_ladder+foreground_chainsaw <-> charcoal_pickup_truck) over frames [545,576] = 10.5 mm (min=4.0mm, max=56.1mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_finale_equipment_off_asphalt_clearance",
+          "dimension": "D3",
+          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+          "item": "[D3] Loaded aluminum_ladder and foreground_chainsaw are completely elevated off ground_asphalt (>=0.60m clearance) inside truck bed at frames 545-576",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(aluminum_ladder <-> ground_asphalt) over frames [545,576] = 891.0 mm (min=891.0mm, max=891.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_multi_pair_yard_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
+          "item": "[D3] Zero volumetric mesh interpenetration across ladder, falling P02, chainsaw, 3 moving pickup trucks, and asphalt across all 576 frames (2.5mm thickness-clamped BVH check)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 5 pair(s) over [1,576] = 0.0000 (worst: charcoal_pickup_truck<->silver_pickup_truck @ frame 573) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_three_truck_convoy_displacement_code",
+          "dimension": "D4",
+          "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
+          "item": "[D4] 3D vehicle dispatch trajectories: red_pickup_truck reverses & departs (>=9.0m), charcoal_pickup_truck reverses into loading bay (>=5.5m), and silver_pickup_truck queues rightward (>=3.0m)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,430]: red_pickup_truck:path=19.61m/net=12.91m(req>=9.0m), charcoal_pickup_truck:path=25.18m/net=12.23m(req>=5.5m), silver_pickup_truck:path=14.68m/net=2.95m(req>=3.0m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_phase1_roll_and_red_truck_reverse_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
+          "item": "[D4] Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 closes red pickup tailgate and waves its curved reversal out (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..120] Both core actions are present—the ladder is rotated upright and the truck completes its reverse maneuver—but the animation exhibits noticeable keyframe stiffness, rigid hand-prop interactions, and mechanical vehicle dynamics. | Observed Defects: Frame 1..86: The ladder roll action shows stiff, linear keyframing without realistic physical weight dynamics.; Frame 35..120: Contact points between hands and ladder rails lack articulated gripping, appearing rigid.; Frame 69..120: The red truck's reverse movement exhibits sliding and mechanical steering rotation without natural suspension response.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 1..86: The ladder roll action shows stiff, linear keyframing without realistic physical weight dynamics.",
+            "Frame 35..120: Contact points between hands and ladder rails lack articulated gripping, appearing rigid.",
+            "Frame 69..120: The red truck's reverse movement exhibits sliding and mechanical steering rotation without natural suspension response."
+          ]
+        },
+        {
+          "id": "CP_D4_phase2_chainsaw_trip_setdown_and_rescue_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
+          "item": "[D4] Shot 2 mishap & rescue causal order: P02 turns & forward boot-toe trips on chainsaw -> hands-and-knee forward fall -> P01+P03 set ladder flat on asphalt FIRST -> P01 pulls P02 up + P03 clears chainsaw + 3-truck bay swap (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 121..276] The required narrative sequence of tripping, setting down the ladder, and assisting occurs; however, programmatic keyframe stiffness, interpenetration, and rigid limb contacts are noticeable throughout. | Observed Defects: Frame 143..165: Mechanical limb interpolation and stiff torso pitch during P02's stumble over the chainsaw without natural anticipation or follow-through.; Frame 187..232: Ladder placement lacks tactile ground impact settling; characters display rigid blocky bending without weight shifting.; Frame 232..254: Character assist shows paddle hand contact and mesh interpenetration between P01 and P02 during the pull to standing.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 143..165: Mechanical limb interpolation and stiff torso pitch during P02's stumble over the chainsaw without natural anticipation or follow-through.",
+            "Frame 187..232: Ladder placement lacks tactile ground impact settling; characters display rigid blocky bending without weight shifting.",
+            "Frame 232..254: Character assist shows paddle hand contact and mesh interpenetration between P01 and P02 during the pull to standing."
+          ]
+        },
+        {
+          "id": "CP_D4_phase3_4_convoy_dock_sprint_and_bed_load_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
+          "item": "[D4] Shots 3-4 nose-in docking, tailgate drop, curved 3-person shoulder sprint & bulkhead-stopped 4.2m ladder slide: charcoal truck parks cab-to-fence & drops tailgate toward yard, 3 crew curve-jog aligned, and 4 crew slide unshrunk ladder + chainsaw into bed (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 271..576] The required sequence of docking, approach, and ladder loading into the truck bed is successfully carried out, but character locomotion and contact handling show minor programmatic rigidity. | Observed Defects: Frame 331..413: Robotic linear running cycles with notable foot sliding during the approach to the truck.; Frame 440..576: Hand grips on the ladder and bed lack natural finger wrapping, exhibiting stiff paddle contacts and slight penetration.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 331..413: Robotic linear running cycles with notable foot sliding during the approach to the truck.",
+            "Frame 440..576: Hand grips on the ladder and bed lack natural finger wrapping, exhibiting stiff paddle contacts and slight penetration."
+          ]
+        },
+        {
+          "id": "CP_D5_panoramic_and_tracking_camera_travel_code",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_speed_cinematography",
+          "item": "[D5] Shot 2 fast low-angle tracking (>=2.2m) and Shot 3 elevated panoramic crane (>=2.5m) execute genuine 3D camera motion while keeping crew and ladder framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_3_elevated_panoramic_crane [277,420] cam=03 | Bay swap · panoramic crane: framing_rate=100.00%, cam_travel=3.24m (req>=2.50m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_shot4_tailgate_arc_travel_and_frustum_code",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_speed_cinematography",
+          "item": "[D5] Shot 4 tailgate loading camera executes genuine 3D orbital arc travel (>=1.6m) keeping docked charcoal pickup, ladder, chainsaw, and crew framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_4_tailgate_loading_arc [421,576] cam=04 | Loading · tailgate arc: framing_rate=100.00%, cam_travel=2.36m (req>=1.60m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_four_shot_editorial_grammar_and_axis_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_four_shot_multi_speed_cinematography",
+          "item": "[D5] Four-shot directorial grammar (opening track -> low-angle fast track @121 -> elevated full-yard panorama @277 -> tailgate arc @421), 180-deg axis, and match-on-action cuts (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 80..530] The four-shot structure and perspective shifts are implemented, but significant mechanical keyframing, character clipping, and awkward transitions persist throughout. | Observed Defects: Frame 120..140: Awkward camera framing and character collision during the transition between low-angle tracking and ground interaction.; Frame 168..246: Unnatural crawling and sliding locomotion with characters clipping through each other and equipment.; Frame 285..403: Dramatic jump cut to elevated panorama shows stiff, non-wrapping mitten hands and foot sliding across the yard.; Frame 442..520: Mechanical limb motions and interpenetration between character meshes, ladder geometry, and truck tailgate.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 120..140: Awkward camera framing and character collision during the transition between low-angle tracking and ground interaction.",
+            "Frame 168..246: Unnatural crawling and sliding locomotion with characters clipping through each other and equipment.",
+            "Frame 285..403: Dramatic jump cut to elevated panorama shows stiff, non-wrapping mitten hands and foot sliding across the yard.",
+            "Frame 442..520: Mechanical limb motions and interpenetration between character meshes, ladder geometry, and truck tailgate."
+          ]
+        },
+        {
+          "id": "CP_D6_planted_foot_skating_sprint_code",
+          "dimension": "D6",
+          "rubric_id": "R6_high_dynamics_human_and_vehicle_kinematics",
+          "item": "[D6] Planted-foot stance stability probe across 3-person sprint & carry: horizontal foot-skating slip speed of P01, P02, and P03 on asphalt (p75 <= 0.06 m/s)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.0,
+          "passed": false,
+          "evidence": "p75 planted-foot horizontal slip speed over [290,440] = 1.736 m/s (225 stance samples) -> norm=0.00"
+        },
+        {
+          "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_high_dynamics_human_and_vehicle_kinematics",
+          "item": "[D6] Biomechanical stumble/assist dynamics, 3-person jogging cadence under load, and Ackermann vehicle steering + rolling-wheel kinematics (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 32..568] The sequence depicts the planned actions including the stumble and ladder transport, but motion displays noticeable mechanical stiffness, foot sliding, and simplified prop interactions. | Observed Defects: Frame 40..135: Rigid keyframe interpolation on ladder carriers with minimal natural torso counterbalance and stiff foot plants.; Frame 135..229: Firefighter stumble displays robotic linear keyframing without organic impact absorption or realistic momentum transfer upon hitting the ground.; Frame 276..418: Characters exhibit slight foot sliding during the jog across the wide shot.; Frame 465..560: Hands clamp onto the ladder and truck tailgate with rigid block grips lacking proper articulation and subtle interpenetration.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 40..135: Rigid keyframe interpolation on ladder carriers with minimal natural torso counterbalance and stiff foot plants.",
+            "Frame 135..229: Firefighter stumble displays robotic linear keyframing without organic impact absorption or realistic momentum transfer upon hitting the ground.",
+            "Frame 276..418: Characters exhibit slight foot sliding during the jog across the wide shot.",
+            "Frame 465..560: Hands clamp onto the ladder and truck tailgate with rigid block grips lacking proper articulation and subtle interpenetration."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 70.5 / 100."
+    }
+  ]
 }

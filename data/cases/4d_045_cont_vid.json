@@ -1,0 +1,765 @@
+{
+  "task_id": "4d_045_cont_vid",
+  "title_en": "Curling Sweeper Ice-Slip Near-Foul, Three-Stone Double-Takeout Chain, Skip Hurdle Evasion, and Backboard Rebound",
+  "title_zh": "冰壶擦冰员滑跪收刷避犯规、三壶连环双飞碰撞、队长跃起躲壶与后挡板反弹续写（三分镜 · 16秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "视频物理因果续写",
+  "subtype_en": "Causal Video Continuation",
+  "granularity_label_zh": "中等构件与关节白模 · 分件纯色",
+  "granularity_label_en": "Structured Articulated Proxy · Object Solid",
+  "specs": {
+    "resolution": "1280 × 720",
+    "fps": "24 fps",
+    "frames": 384,
+    "duration": "16.0 s (3 Shots)",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "media": [
+    {
+      "label_zh": "inputs/opening.mp4（前序起始视频 · 960×540 · 24 fps · 18 帧：双擦冰员护送红壶滑向大本营）",
+      "label_en": "inputs/opening.mp4 (Opening Video Prefix · 960x540 · 24 fps · 18 frames)",
+      "path": "media/4d_045_cont_vid/opening.mp4",
+      "kind": "video",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/granularity_reference.png（无文字关节体块白模几何粒度参考图）",
+      "label_en": "inputs/granularity_reference.png (Text-Free Articulated White-Model Reference)",
+      "path": "media/4d_045_cont_vid/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Task: Causal Video Continuation — Curling Sweeper Ice-Slip Near-Foul, Three-Stone Double-Takeout Chain, Skip Hurdle Evasion & Backboard Rebound\n\nContinue the curling sequence from the exact terminal state of `inputs/opening.mp4` (`18 frames`, `0.75 s` at `24 fps`)—where Frame `1` of your output represents one `24 fps` step immediately after source Frame `18` (continuation only; do not prepend or replay the opening clip). Build the animated 3D scene in Blender following the **articulated block-figure white-model granularity and untextured object-level solid-color style** shown in `inputs/granularity_reference.png`, and render a **16.0-second** (`384 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **3-shot multi-camera continuation**.\n\n## 1. Fixed World-Space Rink Compass, Cast Conservation & White-Model Granularity\n\n1. **Fixed World-Space Rink Directions (Anchored to `inputs/opening.mp4` Frame 18)**:\n   - **`Rink-Rear` (North / Far House End)**: Away from the opening camera, toward the concentric house rings, low padded backboard bumper, and `\"BERN\"` scoreboard wall.\n   - **`Rink-Front` (South / Delivery End)**: Toward the opening down-sheet camera position.\n   - **`Rink-Left` (West)**: Screen-left in `inputs/opening.mp4` (left sweeper `P01`'s side).\n   - **`Rink-Right` (East)**: Screen-right in `inputs/opening.mp4` (right sweeper `P02`'s side).\n   - **180-Degree Camera Rule**: All 3 shots must remain on the `Rink-Front` / `Rink-Front-Right` hemisphere looking generally `Rink-Rear`ward so `Rink-Left` always stays on **screen-left** and `Rink-Right` always stays on **screen-right**.\n\n2. **White-Model Granularity (`inputs/granularity_reference.png`) & Terminal Seam Conservation**:\n   - Construct all four players as **articulated block-figure proxies** matching `inputs/granularity_reference.png`: rounded block heads with front directional visor bands showing gaze direction, two-part upper/lower torsos, segmented upper/lower arms and legs with clear knee/elbow/hip articulation, distinct hand blocks, and untextured matte solid colors per object/garment role (zero UV photo projection).\n   - Frame `1` must seamlessly carry forward the positions, postures, broom placements, and incoming velocity of `inputs/opening.mp4` Frame `18` across **100% of the rink entities**:\n     - **`P01` (`left_sweeper`) & `p01_broom`**: Blue-clad sweeper bent low on `Rink-Left` of the gliding stone, gripping `p01_broom` with its head on the ice just ahead of the stone.\n     - **`P02` (`right_sweeper`) & `p02_broom`**: Blue-clad sweeper bent low on `Rink-Right` of the gliding stone, gripping `p02_broom` with its head on the ice just ahead of the stone.\n      - **`P03` (`house_skip`) & `p03_broom`**: Blue-clad teammate crouched low directly toward `Rink-Rear` of the central house stones facing `Rink-Front` to call the line, with horizontal broom `p03_broom` resting beside him toward `Rink-Right`.\n      - **`P04` (`opposing_vice`) & `p04_broom`**: White-jacketed opposing player standing upright just toward `Rink-Rear` behind `P03`, holding vertical broom `p04_broom`.\n      - **Four Interactive House/Delivery Curling Stones (cylindrical granite bodies with distinct collision bands and top handles matching `inputs/opening.mp4`)**:\n        - **`active_red_stone`**: The delivered red-handled stone already gliding `Rink-Rear`ward toward the house on Frame `1` (carrying forward its incoming linear velocity `~1.7 m/s` and handle spin from `inputs/opening.mp4`).\n        - **`front_yellow_stone`**: Stationary yellow-handled stone resting in the `Rink-Front-Left` sector of the inner house ring (visible just beyond `P01`'s left arm in `inputs/opening.mp4`).\n        - **`inner_back_stone`**: Stationary house stone resting deeper near the central tee/button directly ahead of crouched `P03`.\n        - **`right_wing_stone`**: Stationary stone resting on the `Rink-Right` wing of the house ring (visible behind `P02`'s right hip in `inputs/opening.mp4`, outside the collision lane; must remain completely undisturbed throughout!).\n      - **Rink Architecture**: Flat `ice_sheet` with concentric house ring markings and hog line, `backboard_bumper` (low padded perimeter curb along `Rink-Rear`, together with the four resting out-of-play bumper stones visible in `inputs/opening.mp4`), and the `Rink-Rear` `\"BERN\"` scoreboard wall blockout.\n\n## 2. Four-Phase Narrative & Explicit Three-Shot Camera Schedule (`16.0 s` / `384 Frames` @ `24 fps`)\n\n1. **Phase 1 · Shot 1 (`0.0 s – 5.0 s`, `Frames 1 – 120`) — Down-Sheet Push-In, Furious Dual-Broom Scrubbing & Right-Sweeper Ice-Slip Near-Foul**:\n   - **Camera (`Shot 1`)**: Starts at the exact elevated down-sheet perspective of `inputs/opening.mp4` Frame `18` and executes a smooth `~2.4 m` forward push-in toward `Rink-Rear`.\n   - **Coordinated Sweeping (`0.0 – 3.4 s`, `Frames 1 – 82`)**: `active_red_stone` glides `Rink-Rear`ward toward the `Rink-Front-Left` strike face of `front_yellow_stone`. `P01` (`Rink-Left`) and `P02` (`Rink-Right`) travel alongside in low lunges, scrubbing rapid alternating crosswise broom strokes directly ahead of the stone (leaving a subtle flat-color swept trace fixed on the ice) without crossing or clashing broom heads.\n   - **Over-Reach Knee-Slide Mishap & Broom Snatch (`3.4 – 5.0 s`, `Frames 82 – 120`)**: Near `~3.5 s`, `P02` over-reaches a hard inward scrub, **loses trailing-foot traction on the slick ice, and drops forward-sideways onto a sliding knee and braced free hand toward `Rink-Right`**—desperately **snatching `p02_broom` upward and toward `Rink-Right` just before `active_red_stone` passes** so the broom never fouls or touches the gliding stone! Simultaneously at `~4.4 s`, `P01` lifts `p01_broom` cleanly and peels off toward `Rink-Left` to clear the house sightline.\n\n2. **Phase 2 · Shot 2 (`5.0 s – 10.5 s`, `Frames 121 – 252`) — Diagonal House-Side Tracking Cut: Three-Stone Double-Takeout Momentum Chain, Skip Split-Hop Evasion & Sweeper Assist**:\n   - **Camera (`Shot 2`)**: Hard cut at `Frame 121` (`5.0 s`) to a **medium-close diagonal tracking crane (`~1.8 m` height, `3D arcing push-in travel >= 1.8 m`)** on the `Rink-Front-Right` side looking `Rink-Rear-Left` across the house rings, keeping all four house/active stones and players unobstructed.\n   - **Impact 1 — Angled Raise/Split (`~5.7 s`, `Frame 137`)**: `active_red_stone` strikes the `Rink-Front-Left` collision band of `front_yellow_stone` with zero air-gap and zero overlap: `active_red_stone` deflects along the tangent toward `Rink-Rear-Left` at reduced speed and glides under ice friction to a clean stop inside the `Rink-Left` scoring ring (`~8.6 s`), while **`front_yellow_stone` is driven along the contact normal toward `Rink-Rear-Right` straight toward `inner_back_stone`**!\n   - **Impact 2 — Secondary Takeout (`~6.5 s`, `Frame 156`)**: The driven `front_yellow_stone` collides squarely into `inner_back_stone` near the tee—transferring momentum so `front_yellow_stone` decelerates to rest near the central button (`~9.2 s`) while **ejecting `inner_back_stone` briskly toward `Rink-Rear` straight toward crouched `P03`**!\n   - **Skip Hurdle Evasion & Sweeper Hand-Up (`6.4 – 10.5 s`, `Frames 154 – 252`)**:\n     - Seeing `inner_back_stone` shooting directly toward his crouched boots, **`P03` lifts `p03_broom` clear of the ice and springs upward into a brisk straddle-hop (`lifting his boots clear >= 0.20 m`) so the fast-sliding `inner_back_stone` passes cleanly beneath/past him without boot or broom contact**, while `P04` raises `p04_broom` off the ice and steps `~1.0 m` toward `Rink-Left` out of the stone's exit lane!\n     - Meanwhile on `Rink-Right` outside the ring, `P02` slides to a gentle stop on one knee (staying well clear of `right_wing_stone`); `P01` glides around the `Rink-Front` arc of the house, **extends a hand to grasp `P02`'s forearm (`8.4 – 10.2 s`), and helps pull `P02` smoothly back up onto both feet**.\n\n3. **Phases 3 & 4 · Shot 3 (`10.5 s – 16.0 s`, `Frames 253 – 384`) — Elevated Full-House Tactical Crane Cut: Backboard Cushion Rebound & Four-Player Score Confirmation**:\n   - **Camera (`Shot 3`)**: Hard cut at `Frame 253` (`10.5 s`) to an **elevated wide tactical crane shot (`~3.4 m` height, `3D crane travel >= 1.3 m`)** on the `Rink-Front` side framing the entire house rings, `backboard_bumper`, scoreboard wall, all stones, and all four players.\n   - **Backboard Bumper Rebound (`10.5 – 13.0 s`, `Frames 253 – 312`)**: The ejected `inner_back_stone` crosses out the rear of the rings, **strikes `backboard_bumper` along `Rink-Rear` at `~11.0 s` (`Frame 264`), rebounds gently `~0.35 m` back toward `Rink-Front`**, and decelerates smoothly to rest in the rear dead-stone zone by `~12.8 s`. Throughout all `384` frames, the unhit `right_wing_stone` on `Rink-Right` remains **100% stationary** (`0.0 mm` drift).\n   - **Four-Player Tactical Closure (`12.2 – 16.0 s`, `Frames 293 – 384`)**: Now standing side-by-side at the `Rink-Front` top of the house, `P01` and `P02` acknowledge the recovery with a **raised broom-head / glove tap** (`12.4 – 13.8 s`); `P03` steps in to crouch beside the central button pointing toward the new house stone arrangement (`active_red_stone` and `front_yellow_stone`), while `P04` steps up beside the back ring leaning on `p04_broom` and nodding in a stable four-player hold through `16.0 s` (`Frame 384`).\n\n## 3. Physical & Kinematic Constraints\n\n- **True 2D Ice-Plane Rigid-Body Conservation**: All stones must stay flush on `ice_sheet` (zero hopping or sinking), move strictly via realistic ice-friction deceleration and zero-gap band-to-band impulse transfer (no scripted mid-glide turns, no air-gap rebounds, and zero motion of unhit `right_wing_stone`).\n- **Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `384 frames`, `16.0 s`), and `submission/scene_manifest.json` conforming to `SCENE_MANIFEST.md`.\n",
+  "prompt_md_zh": "# 任务：四维视频物理因果续写 —— 冰壶擦冰员滑跪险犯规收刷、三壶连环双飞碰撞、大本营队长跃起躲壶与后挡板反弹闭环\n\n从输入片段 `inputs/opening.mp4`（`24 fps` 共 `18 帧`，`0.75 s`）最后一帧的精确三维终态无缝续写（你的输出第 `1` 帧对应原片第 `18` 帧往后推 `1/24 秒`，**仅提交续写部分**，切勿拼接或重播原片）。在 Blender 中按 `inputs/granularity_reference.png` 所示的**关节体块白模几何粒度与无贴图物体级纯色风格**构建动态三维场景，渲染输出一段 **16.0 秒**（`24 fps` 共 `384 帧`，`1280 × 720`，H.264 `.mp4`，无音频）的 **三分镜多机位物理因果序列**。\n\n## 1. 固定世界空间冰道四向基准、终态无缝衔接与白模粒度规范\n\n1. **全片统一世界空间冰道方位（以 `inputs/opening.mp4` 第 `18` 帧为基准）**：\n   - **`冰道远端（Rink-Rear / 北）`**：背离原片相机，朝向大本营同心圆环、远端低矮防撞软挡板（Backboard）及 `\"BERN\"` 记分牌背墙一侧。\n   - **`冰道近端（Rink-Front / 南）`**：朝向原片俯拍相机所在投壶来向一侧。\n   - **`冰道左侧（Rink-Left / 西）`**：原片画面左侧（左擦冰员 `P01` 所在侧）。\n   - **`冰道右侧（Rink-Right / 东）`**：原片画面右侧（右擦冰员 `P02` 所在侧）。\n   - **严格 `180°` 机位轴线原则**：全部 3 个分镜相机均布置在 `冰道近端 / 右近端` 半球朝 `冰道远端` 拍摄，确保每次切镜前后 **`冰道左侧` 始终在屏幕左、`冰道右侧` 始终在屏幕右**。\n\n2. **白模几何粒度（参照 `inputs/granularity_reference.png`）与原片末帧 100% 要素守恒**：\n   - 四名运动员均建为与 `inputs/granularity_reference.png` 一致的**关节化体块白模**：带正面深色朝向眼罩条的圆角体块头（清晰表达视线方向）、上下分体躯干、分段式可动四肢与独立手部体块，采用无贴图纯色哑光着色（严禁将原视频帧投射为 UV 贴图）。\n   - 输出第 `1` 帧必须无缝承接 `inputs/opening.mp4` 第 `18` 帧的全部角色姿态、冰刷位置与滑行速度矢量，100% 保留场上实体：\n     - **`P01`（`left_sweeper`）与 `p01_broom`**：`冰道左侧` 蓝黑队服擦冰员，俯身弓步握刷，刷头紧贴主壶前侧冰面。\n     - **`P02`（`right_sweeper`）与 `p02_broom`**：`冰道右侧` 蓝黑队服擦冰员，俯身弓步握刷，刷头紧贴主壶前侧冰面。\n     - **`P03`（`house_skip`）与 `p03_broom`**：蹲在大本营中心石壶正后方（`冰道远端` 侧）、面朝 `冰道近端` 指挥线路的蓝衣队长，身旁冰面横放着朝向 `冰道右侧` 的冰刷 `p03_broom`。\n     - **`P04`（`opposing_vice`）与 `p04_broom`**：站在 `P03` 正后方（`冰道远端` 侧）的白衣深色裤对手队员，双手拄着竖立冰刷 `p04_broom`。\n     - **四颗核心交互冰壶（带独立环形撞击带与顶部把手的圆柱体几何，精确匹配原片位置与手柄颜色）**：\n       - **`active_red_stone`**：第 `1` 帧正沿中线偏左向 `冰道远端` 滑行而来的红柄主投壶（无缝延续原片约 `1.7 m/s` 滑行速度矢量与把手自旋）。\n       - **`front_yellow_stone`**：静置在大本营内白环 `冰道左近端` 区域（原片中 `P01` 左臂后方清晰可见）的黄柄前卫壶。\n       - **`inner_back_stone`**：静置在大本营圆心（Tee）深处、`P03` 蹲姿正前方的中心目标壶。\n       - **`right_wing_stone`**：静置在大本营 `冰道右侧` 环翼（原片中 `P02` 右臀后方可见）的侧翼对照石壶（不在碰撞链上，全片必须保持绝对静止以构成动静对照！）。\n     - **冰场建筑结构**：带同心圆环标线与前掷线的平整冰面 `ice_sheet`、`冰道远端` 低矮软包防撞后挡板 `backboard_bumper`（含原片可见的挡板边角四颗静置出界死壶）及后方 `\"BERN\"` 记分牌墙体粗体块。\n\n## 2. 四阶段叙事剧本与明确三分镜运镜时间表（`16.0 s` / `384 帧` @ `24 fps`）\n\n1. **阶段一 · 分镜 1（`0.0 s – 5.0 s`，`Frames 1 – 120`）—— 俯视纵深推进、双刷交替高频擦冰与右侧队员滑跪急收冰刷险防犯规**：\n   - **机位与运镜（`Shot 1`）**：第 `1` 帧精确对齐 `inputs/opening.mp4` 第 `18` 帧俯视视角，随后沿冰道向 `冰道远端` 平滑推进跟拍约 `2.4 m`。\n   - **双人协同擦冰（`0.0 – 3.4 s`，`Frames 1 – 82`）**：`active_red_stone` 向 `front_yellow_stone` 的 `左近端` 撞击面滑去；`P01` 与 `P02` 在冰壶左右两侧弓步滑行伴随，在壶前高频交替横向刷冰（在冰面留下贴地哑光刷痕条带），双刷刷头与刷杆全程错位避让零穿模。\n   - **过度探身脚底打滑跪滑与极限收刷避壶（`3.4 – 5.0 s`，`Frames 82 – 120`）**：逼近大本营外环时（约 `3.5 s`），`P02` 发力过猛探身过深，**后支撑脚在光滑冰面上打滑失衡，向 `冰道右侧` 单膝跪落滑行、空手撑冰缓冲**，同时在 `active_red_stone` 掠过前的毫厘瞬间**猛地将 `p02_broom` 向上及向 `冰道右侧` 抽离**，惊险避免碰触运动中的主壶（严禁发生冰刷碰壶犯规！）；与此同时，`P01` 在 `~4.4 s` 干净提刷向 `冰道左侧` 撤出撞击视线。\n\n2. **阶段二 · 分镜 2（`5.0 s – 10.5 s`，`Frames 121 – 252`）—— 大本营右前侧斜向动态跟拍：三壶连环双飞碰撞、队长提刷分腿跃起躲壶与队友拉扶起身**：\n   - **机位与运镜（`Shot 2`）**：第 `121` 帧（`5.0 s`）硬切至布置在 `冰道右近端` 的**中近景斜向动态摇臂跟拍镜头（机位高约 `1.8 m`，三维弧线推进位移 `>= 1.8 m`，朝 `冰道左远端` 斜视大本营）**，无遮挡拍清三次接触间隙与队员脚下闪避。\n   - **第一撞 —— 斜向分壶传力（约 `5.7 s`，`Frame 137`）**：`active_red_stone` 零间隙撞击 `front_yellow_stone` 的 `左近端` 撞击带（严禁隔空反弹或几何重叠）：`active_red_stone` 沿切向朝 `冰道左远端` 折转减速，最终于 `~8.6 s` 滑停在左环得分圆内；**`front_yellow_stone` 则沿法向获动量朝 `冰道右远端` 直冲 `inner_back_stone`**！\n   - **第二撞 —— 二次传力击飞深处壶（约 `6.5 s`，`Frame 156`）**：冲向圆心的 `front_yellow_stone` 正面撞上圆心处的 `inner_back_stone`——`front_yellow_stone` 动量转移后减速于 `~9.2 s` 停在圆心（Button）旁，而 **`inner_back_stone` 被高速击飞，径直朝蹲在后方的队长 `P03` 双脚激射而去**！\n   - **队长提刷跃起分腿躲壶与双擦冰员互助起身（`6.4 – 10.5 s`，`Frames 154 – 252`）**：\n     - 眼看 `inner_back_stone` 贴冰急速冲向脚下，**`P03` 一把抓起横放的 `p03_broom` 并从蹲姿瞬间向上跃起分腿闪避（双靴离冰净空 `>= 0.20 m`）**，让高速滑出的 `inner_back_stone` 从脚下毫发无伤穿出大本营（零靴底或刷杆碰撞），同时后方白衣对手 `P04` 提起 `p04_broom` 向 `冰道左侧` 横移约 `1.0 m` 让出出界通道！\n     - 与此同时在 `冰道右侧` 外环外，单膝滑停的 `P02` 避开 `right_wing_stone` 稳住重心，`P01` 绕过大本营前缘滑至 `P02` 身旁，**伸手紧握 `P02` 前臂（`8.4 – 10.2 s` 真实接触）协助将 `P02` 拉扶回双脚站姿**。\n\n3. **阶段三至四 · 分镜 3（`10.5 s – 16.0 s`，`Frames 253 – 384`）—— 高机位战术全景摇升：后防撞挡板回弹停稳、侧翼静壶守恒与四人复盘致意**：\n   - **机位与运镜（`Shot 3`）**：第 `253` 帧（`10.5 s`）硬切至 `冰道近端` 高处的**大本营战术全景摇升镜头（机位高约 `3.4 m`，三维摇升横移 `>= 1.3 m`）**，将整个同心圆环、后方软包挡板、记分牌墙、全部冰壶落点与四名队员完整收入画中。\n   - **后挡板弹性阻尼回弹（`10.5 – 13.0 s`，`Frames 253 – 312`）**：被击出大本营的 `inner_back_stone` 于 `~11.0 s`（`Frame 264`）**撞上 `冰道远端` 低矮软包防撞挡板 `backboard_bumper`，向 `冰道近端` 柔和回弹约 `0.35 m`** 后在冰面摩擦阻力下于 `~12.8 s` 自然滑停在后方死壶区；全片 `384` 帧内，右侧翼未被触碰的 `right_wing_stone` 始终保持**绝对静止（`0.0 mm` 漂移）**。\n   - **四人战术复盘与碰刷致意收尾（`12.2 – 16.0 s`，`Frames 293 – 384`）**：并肩站在大本营近端外缘的 `P01` 与 `P02` 举刷/伸手**轻碰刷头或手套致意**（`12.4 – 13.8 s`）；`P03` 走回圆心旁半蹲伸手指向营内新落点格局（`active_red_stone` 与 `front_yellow_stone`），对手 `P04` 走近后环拄刷点头确认，定格保持至 `16.0 s`（第 `384` 帧）。\n\n## 3. 物理规律与交付硬性约束\n\n- **冰面二维刚体动量与摩擦规律**：所有石壶必须全程贴合 `ice_sheet`（零腾空、零陷冰），碰撞必须严格发生在两壶撞击带零间隙接触帧且出射方向符合偏心/对心碰撞几何，停壶必须呈现平滑冰面摩擦减速（严禁无接触隔空反弹或突然急停冻结）。\n- **交付物要求**：输出 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`24 fps`，`384 帧`，`16.0 s`）以及符合 `SCENE_MANIFEST.md` 规范的 `submission/scene_manifest.json`。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact object names in `submission/scene.blend` and 1-based frame indices (`1` to `384`):\n\n```json\n{\n  \"entities\": {\n    \"p01_left_sweeper\": { \"object_names\": [\"<mesh_or_armature_of_left_sweeper_P01>\"] },\n    \"p01_hands\": { \"object_names\": [\"<hand_meshes_of_P01>\"] },\n    \"p01_broom\": { \"object_names\": [\"<broom_meshes_of_P01>\"] },\n    \"p02_right_sweeper\": { \"object_names\": [\"<mesh_or_armature_of_right_sweeper_P02>\"] },\n    \"p02_broom\": { \"object_names\": [\"<broom_meshes_of_P02>\"] },\n    \"p03_house_skip\": { \"object_names\": [\"<mesh_or_armature_of_crouched_house_skip_P03>\"] },\n    \"p03_broom\": { \"object_names\": [\"<broom_meshes_of_P03>\"] },\n    \"p04_opposing_vice\": { \"object_names\": [\"<mesh_or_armature_of_white_jacket_player_P04>\"] },\n    \"p04_broom\": { \"object_names\": [\"<broom_meshes_of_P04>\"] },\n    \"active_red_stone\": { \"object_names\": [\"<incoming_red_handled_curling_stone_meshes>\"] },\n    \"front_yellow_stone\": { \"object_names\": [\"<front_left_yellow_handled_house_stone_meshes>\"] },\n    \"inner_back_stone\": { \"object_names\": [\"<inner_tee_house_stone_ejected_rearward_meshes>\"] },\n    \"right_wing_stone\": { \"object_names\": [\"<untouched_right_wing_house_stone_meshes>\"] },\n    \"backboard_bumper\": { \"object_names\": [\"<far_padded_backboard_bumper_mesh>\"] },\n    \"ice_sheet\": { \"object_names\": [\"<curling_rink_ice_surface_mesh>\"] }\n  },\n  \"shots\": {\n    \"shot_1_downsheet_push_in\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_house_diagonal_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 121,\n      \"end_frame\": 252\n    },\n    \"shot_3_tactical_elevated_wide\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 253,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"p02_ice_slip_and_broom_snatch\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"first_stone_angled_split_impact\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"second_stone_takeout_and_p03_hop\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_hand_assist_p02_standup\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"backboard_rebound_and_celebration\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n请将以下占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名与 1 起始整数帧号（`1` 至 `384`）并保存为 `submission/scene_manifest.json`：\n\n```json\n{\n  \"entities\": {\n    \"p01_left_sweeper\": { \"object_names\": [\"<左侧擦冰员P01网格或骨骼对象名>\"] },\n    \"p01_hands\": { \"object_names\": [\"<P01双手网格名>\"] },\n    \"p01_broom\": { \"object_names\": [\"<P01冰刷网格名>\"] },\n    \"p02_right_sweeper\": { \"object_names\": [\"<右侧擦冰员P02网格或骨骼对象名>\"] },\n    \"p02_broom\": { \"object_names\": [\"<P02冰刷网格名>\"] },\n    \"p03_house_skip\": { \"object_names\": [\"<大本营蹲姿队长P03网格或骨骼对象名>\"] },\n    \"p03_broom\": { \"object_names\": [\"<P03冰刷网格名>\"] },\n    \"p04_opposing_vice\": { \"object_names\": [\"<后方白衣对手队员P04网格或骨骼对象名>\"] },\n    \"p04_broom\": { \"object_names\": [\"<P04冰刷网格名>\"] },\n    \"active_red_stone\": { \"object_names\": [\"<滑行入营主投红柄冰壶网格名>\"] },\n    \"front_yellow_stone\": { \"object_names\": [\"<大本营左前侧黄柄前卫壶网格名>\"] },\n    \"inner_back_stone\": { \"object_names\": [\"<圆心深处被二次击出石壶网格名>\"] },\n    \"right_wing_stone\": { \"object_names\": [\"<右侧翼全程静止对照石壶网格名>\"] },\n    \"backboard_bumper\": { \"object_names\": [\"<远端软包防撞后挡板网格名>\"] },\n    \"ice_sheet\": { \"object_names\": [\"<冰道冰面网格名>\"] }\n  },\n  \"shots\": {\n    \"shot_1_downsheet_push_in\": {\n      \"camera_object\": \"<分镜1俯视推进相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_house_diagonal_crane\": {\n      \"camera_object\": \"<分镜2斜向跟拍摇臂相机对象名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 252\n    },\n    \"shot_3_tactical_elevated_wide\": {\n      \"camera_object\": \"<分镜3高机位战术全景相机对象名>\",\n      \"start_frame\": 253,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"p02_ice_slip_and_broom_snatch\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"first_stone_angled_split_impact\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"second_stone_takeout_and_p03_hop\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_hand_assist_p02_standup\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"backboard_rebound_and_celebration\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — Causal Video Continuation)\n\n1. **Authorized Inputs**: `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, `inputs/opening.mp4` (`18 frames` at `24 fps`), and `inputs/granularity_reference.png`.\n2. **Continuation Seam Rule**: Submit **only the continuation** (`Frames 1..384`, `16.0 s` at `24 fps`), where Frame `1` is immediately after Frame `18` of `inputs/opening.mp4` (do not prepend `inputs/opening.mp4`).\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..384` at `24 fps`).\n   - `submission/output.mp4`: Rendered `1280 × 720`, `24 fps`, `384 frames` (`16.0 s`), H.264 (`yuv420p`) video without audio.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n",
+  "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 视频物理因果续写）\n\n1. **允许读取输入**：`CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md`、`inputs/opening.mp4`（`24 fps` 共 `18 帧`）与 `inputs/granularity_reference.png`。\n2. **续写无缝接缝规则**：**仅渲染提交续写片段**（`1..384` 帧，共 `16.0 s`），输出第 `1` 帧紧接 `inputs/opening.mp4` 第 `18` 帧之后一步，切勿把 `opening.mp4` 拼在开头。\n3. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：完整 4 名队员、3 把冰刷、4 颗冰壶、冰道后挡板及三分镜时间轴的 Blender 4.5 LTS 动态场景。\n   - `submission/output.mp4`：`1280 × 720`、`24 fps`、`384 帧`（`16.0 s`）无音频 H.264 视频。\n   - `submission/scene_manifest.json`：符合 `SCENE_MANIFEST.md` 规范的场景清单。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_045_cont_vid\",\n  \"original_task_id\": \"4d_045_cont_vid\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"video_continuation\",\n  \"subtype\": \"continuation\",\n  \"modality\": \"video_prefix_and_text\",\n  \"title\": \"Curling Sweeper Ice-Slip Near-Foul, Three-Stone Double-Takeout Chain, Skip Hurdle Evasion, and Backboard Rebound\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/opening.mp4\",\n      \"role\": \"opening_video\",\n      \"bytes\": 102598,\n      \"sha256\": \"3b54ed6a6ee1451a55f9d97a230884613004db01f28219fdbe51cec44eb5ae9a\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 985839,\n      \"sha256\": \"91ff524b80d1da6d478dd337278124786201cd6015a8845e5caddb1c9dcfa0d1\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 384,\n    \"duration_seconds\": 16.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"rendered_video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"4.5 LTS\"\n}",
+  "eval_spec": {
+    "task_id": "4d_045_cont_vid",
+    "track": "4D_Track",
+    "category": "generation",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 12.0,
+      "D2": 13.0,
+      "D3": 25.0,
+      "D4": 25.0,
+      "D5": 12.0,
+      "D6": 13.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_granularity_and_rink_cast_conservation",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_15_curling_entities_decoupled",
+            "title": "All 15 required players (P01-P04), P01 hands, 4 brooms (P01-P04), 4 curling stones, backboard bumper, and ice sheet present and decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "p01_left_sweeper",
+                "p01_hands",
+                "p01_broom",
+                "p02_right_sweeper",
+                "p02_broom",
+                "p03_house_skip",
+                "p03_broom",
+                "p04_opposing_vice",
+                "p04_broom",
+                "active_red_stone",
+                "front_yellow_stone",
+                "inner_back_stone",
+                "right_wing_stone",
+                "backboard_bumper",
+                "ice_sheet"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.7,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_articulated_proxy_style_and_stone_craft_vlm",
+            "title": "Articulated block-figure players, cylindrical stones with handles & collision bands, brooms, house rings, and scoreboard wall match granularity_reference.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                260
+              ],
+              "num_frames": 8,
+              "ref_video": "inputs/opening.mp4",
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 whether all 4 players, 4 brooms, 4 house/delivery curling stones (with handles & strike bands), concentric house rings, backboard bumper with out-of-play stones, and far scoreboard wall match the untextured articulated block-figure proxy style of inputs/granularity_reference.png while conserving every scene element from inputs/opening.mp4.",
+              "pass_criteria": "Clean untextured solid-color articulated block-figures with directional visor bands, two-part torsos, and segmented limbs matching granularity_reference.png; dimensional curling stones with distinct red/yellow handles; concentric house rings, far bumper, corner dead stones, and scoreboard wall conserved."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_opening_terminal_seam_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_frame1_seam_edge_ssim",
+            "title": "Frame 1 structural silhouette & camera projection seam continuity from inputs/opening.mp4 terminal frame (Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_video": "inputs/opening.mp4",
+              "frames": [
+                18
+              ]
+            },
+            "norm": {
+              "tau_floor": 0.24,
+              "tau_ceil": 0.54
+            }
+          },
+          {
+            "id": "CP_D2_seam_pose_and_velocity_continuity_vlm",
+            "title": "Seamless Frame 1 continuation of inputs/opening.mp4 Frame 18 across camera framing, P01-P04 postures, broom contacts, and incoming stone trajectory (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                48
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 6,
+              "ref_video": "inputs/opening.mp4",
+              "question": "Compare the opening frames of the continuation against inputs/opening.mp4 (Frames 1-18) on 0-4: does Frame 1 seamlessly continue from source Frame 18 in camera perspective, house-stone positions, P01/P02 bent sweeping postures flanking active_red_stone, P03 crouched behind the house, and P04 standing behind P03 without replaying or jumping?",
+              "pass_criteria": "Exact spatial and kinematic seam match to source Frame 18 with smooth forward glide continuation and zero replay or pose teleportation."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_zero_gap_stone_impacts_non_foul_and_ice_support",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_impact1_zero_gap_band_contact",
+            "title": "Impact 1 zero-gap band contact between active_red_stone and front_yellow_stone at collision instant (zero phantom air-rebound)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "active_red_stone",
+              "entity_b": "front_yellow_stone",
+              "event_id": "first_stone_angled_split_impact",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_impact2_zero_gap_band_contact",
+            "title": "Impact 2 zero-gap band contact between driven front_yellow_stone and inner_back_stone at secondary takeout instant",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "front_yellow_stone",
+              "entity_b": "inner_back_stone",
+              "event_id": "second_stone_takeout_and_p03_hop",
+              "use_contact_frame": true,
+              "contact_pad_frames": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.012,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_backboard_bumper_rebound_contact",
+            "title": "Ejected inner_back_stone makes true physical contact with backboard_bumper before rebounding",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "inner_back_stone",
+              "entity_b": "backboard_bumper",
+              "event_id": "backboard_rebound_and_celebration",
+              "use_contact_frame": true,
+              "contact_pad_frames": 3,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.08
+            }
+          },
+          {
+            "id": "CP_D3_p01_p02_hand_assist_sustained_contact",
+            "title": "True physical hand-assist contact (<=25mm) between p01_hands and p02_right_sweeper held for >=12 frames during ice-slip recovery",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_hands",
+              "entity_b": "p02_right_sweeper",
+              "event_id": "p01_hand_assist_p02_standup",
+              "contact_thresh_m": 0.025,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 3.0,
+              "tau_ceil": 14.0
+            }
+          },
+          {
+            "id": "CP_D3_zero_broom_foul_and_zero_stone_overlap_bvh",
+            "title": "Zero broom-to-stone foul overlap, zero P03-boot-to-ejected-stone collision, and zero stone-to-stone/ice volumetric BVH interpenetration across 384 frames",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "p02_broom",
+                  "active_red_stone"
+                ],
+                [
+                  "p01_broom",
+                  "active_red_stone"
+                ],
+                [
+                  "p03_house_skip",
+                  "inner_back_stone"
+                ],
+                [
+                  "p03_broom",
+                  "inner_back_stone"
+                ],
+                [
+                  "active_red_stone",
+                  "front_yellow_stone"
+                ],
+                [
+                  "front_yellow_stone",
+                  "inner_back_stone"
+                ],
+                [
+                  "active_red_stone",
+                  "ice_sheet"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 3
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.004,
+              "eps_max": 0.06
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_three_stone_momentum_chain_and_untouched_wing_invariance",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_three_stone_displacement_chain_code",
+            "title": "3D momentum-chain travel probe: active_red_stone (>=5.5m), driven front_yellow_stone (>=1.2m), and ejected inner_back_stone (>=2.8m) all execute physical travel",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                340
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "active_red_stone",
+                  "min_travel_m": 5.5,
+                  "min_net_displacement_m": 4.5
+                },
+                {
+                  "entity_id": "front_yellow_stone",
+                  "min_travel_m": 1.2,
+                  "min_net_displacement_m": 0.9
+                },
+                {
+                  "entity_id": "inner_back_stone",
+                  "min_travel_m": 2.8,
+                  "min_net_displacement_m": 1.8
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_untouched_wing_stone_stationary_lock_code",
+            "title": "Causal selectivity lock: unhit right_wing_stone on Rink-Right remains 100% stationary (<=10mm drift across all 384 frames)",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "right_wing_stone"
+              ],
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 8
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.01,
+              "eps_max": 0.15
+            }
+          },
+          {
+            "id": "CP_D4_sweeper_slip_and_double_takeout_causality_vlm",
+            "title": "Multi-event causal fidelity: P02 ice-slip knee slide with last-instant broom snatch, angled 3-stone split/takeout momentum chain, P03 straddle-hop evasion, and backboard rebound (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                60,
+                350
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the full causal chain: (1) P02 slipping onto a sliding knee around Frame 82-120 while snatching p02_broom clear of active_red_stone; (2) active_red_stone splitting off front_yellow_stone into the left ring while driving front_yellow_stone into inner_back_stone; (3) crouched skip P03 lifting p03_broom and hopping/straddling cleanly over the ejected inner_back_stone while P04 steps aside and P01 helps P02 stand up; (4) inner_back_stone rebounding ~0.35m off backboard_bumper before settling under friction while P01/P02 tap brooms and P03 points to the new stone arrangement.",
+              "pass_criteria": "Realistic 2D angular collision vectors, convincing friction deceleration on all three moving stones, clear non-fouling broom snatch on P02's knee slide, crisp timed evasion hop by P03, authentic damped backboard rebound, and natural 4-player post-shot interaction."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_three_shot_rink_cinematography",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot2_diagonal_crane_travel_and_framing_code",
+            "title": "Shot 2 house diagonal tracking crane executes genuine 3D travel (>=1.8m) while keeping all three colliding stones and skip P03 framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_house_diagonal_crane",
+              "must_frame_entities": [
+                "active_red_stone",
+                "front_yellow_stone",
+                "inner_back_stone",
+                "p03_house_skip"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.8,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_three_shot_cuts_and_unobstructed_impacts_vlm",
+            "title": "Three-shot editorial pacing (down-sheet push @1-120 -> diagonal crane @121-252 -> elevated tactical wide @253-384), 180-deg axis, and unobstructed impact sightlines (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                85,
+                340
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 10,
+              "question": "Evaluate on 0-4 the 3-shot multi-camera cinematography across exact cut boundaries (Frames 1-120, 121-252, 253-384): 180-degree Rink-Front hemisphere axis preservation, match-on-action stone velocity continuity across cuts, and completely unobstructed sightlines onto both stone-to-stone collisions and the backboard rebound.",
+              "pass_criteria": "Seamless match-on-action cuts at Frames 121 and 253, consistent left/right rink orientation, damped crane motion, and zero player/broom occlusion blocking the stone collision instants."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_ice_gliding_sweeping_and_evasion_biomechanics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm",
+            "title": "Athletic sweeping cadence, knee-slide inertia on ice, explosive skip straddle-hop reflex, and smooth asymptotic stone deceleration without abrupt freezes (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                360
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the biomechanical and physical motion quality: (1) athletic bent-torso sweeping rhythm and weight transfer of P01/P02; (2) natural momentum carry during P02's knee-slide on slick ice and assisted stand-up; (3) P03's reactive crouch-to-hop evasion over the fast ejected stone; (4) realistic stone curl, spin transfer, and smooth ice-friction deceleration without abrupt linear keyframe stops.",
+              "pass_criteria": "Fluid, grounded ice-sport biomechanics across all 4 players and physically credible quadratic/asymptotic friction deceleration on every curling stone."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_15_curling_entities_decoupled": {
+      "title": "全部 15 个核心实体（P01–P04 四名队员、P01手部、4把冰刷、4颗石壶、后防撞软挡板与冰面）完整存在且独立解耦"
+    },
+    "CP_D1_articulated_proxy_style_and_stone_craft_vlm": {
+      "title": "四名关节体块队员、带手柄与撞击带的四颗圆柱冰壶、大本营同心圆环、后挡板与记分牌背墙严格契合 granularity_reference.png（0–4 五档锚定）"
+    },
+    "CP_D2_frame1_seam_edge_ssim": {
+      "title": "续写第 1 帧相对 inputs/opening.mp4 末帧（Frame 18）的结构轮廓与机位透视无缝衔接度（Edge-SSIM）"
+    },
+    "CP_D2_seam_pose_and_velocity_continuity_vlm": {
+      "title": "续写起始帧对原片末帧的四人姿态、双刷贴冰位置与主壶滑行速度矢量无缝承接（零重播、零跳帧，0–4 五档锚定）"
+    },
+    "CP_D3_impact1_zero_gap_band_contact": {
+      "title": "第一撞零间隙接触：主投红壶与前占位壶在碰撞帧发生真实撞击带贴合（杜绝隔空反弹）"
+    },
+    "CP_D3_impact2_zero_gap_band_contact": {
+      "title": "第二撞零间隙接触：被推占位壶与圆心黄柄目标壶发生真实二次撞击贴合"
+    },
+    "CP_D3_backboard_bumper_rebound_contact": {
+      "title": "后挡板碰撞接触：被击出的黄柄壶与远端防撞后挡板发生真实物理接触后回弹"
+    },
+    "CP_D3_p01_p02_hand_assist_sustained_contact": {
+      "title": "冰面拉扶真实接触：P01 双手与滑跪停下的 P02 保持持续闭合接触（<= 25 mm 持续 >= 14 帧）"
+    },
+    "CP_D3_zero_broom_foul_and_zero_stone_overlap_bvh": {
+      "title": "全片 384 帧零冰刷碰壶犯规、零队长靴底碰飞壶及零石壶/冰面体积穿模（2.5 mm BVH 检测）"
+    },
+    "CP_D4_three_stone_displacement_chain_code": {
+      "title": "三壶连环动量传递三维位移探针：主投壶（>=5.5m）、占位壶（>=1.2m）与被击飞黄壶（>=2.8m）均完成真实物理滑行"
+    },
+    "CP_D4_untouched_wing_stone_stationary_lock_code": {
+      "title": "因果选择性静壶锁定探针：右侧翼未被撞击的 wing_house_stone 全程保持绝对静止（漂移 <= 10 mm）"
+    },
+    "CP_D4_sweeper_slip_and_double_takeout_causality_vlm": {
+      "title": "全链路多主体因果：P02 滑跪急抽刷避犯规 → 三壶斜分双飞连环碰撞 → 队长 P03 分腿跃起躲飞壶 + P01 拉起 P02 → 黄壶撞后挡板回弹与碰刷庆祝（0–4 五档锚定）"
+    },
+    "CP_D5_shot2_diagonal_crane_travel_and_framing_code": {
+      "title": "分镜 2 大本营斜向摇臂跟拍真实三维移动（>= 1.80 m）且全程将三颗碰撞冰壶与队长 P03 安全框入视锥"
+    },
+    "CP_D5_three_shot_cuts_and_unobstructed_impacts_vlm": {
+      "title": "三分镜剪辑调度（@1-120 俯视推进 → @121-252 斜向摇臂特写 → @253-384 战术全景摇升）、180° 轴线与碰撞点零遮挡（0–4 五档锚定）"
+    },
+    "CP_D6_curling_biomechanics_and_ice_friction_vlm": {
+      "title": "冰上运动生物力学与渐进摩擦减速：俯身高频刷冰节奏、冰面滑跪惯性、队长应激跃起闪避及石壶平滑摩擦停稳（0–4 五档锚定）"
+    }
+  },
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "103.6 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4（1280×720 · 24 fps · 384 帧（16.0 s · 三分镜续写））与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4 (1280×720 · 24 fps · 384 frames (16.0 s · 3-Shot Continuation)), and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280×720 · 24 fps · 384 帧（16.0 s · 三分镜续写））",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280×720 · 24 fps · 384 frames (16.0 s · 3-Shot Continuation))",
+          "path": "media/4d_045_cont_vid/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 77.25,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.875,
+          "score": 10.5,
+          "max_score": 12.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 0.4168,
+          "score": 5.42,
+          "max_score": 13.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 1.0,
+          "score": 25.0,
+          "max_score": 25.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.8333,
+          "score": 20.83,
+          "max_score": 25.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.75,
+          "score": 9.0,
+          "max_score": 12.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.5,
+          "score": 6.5,
+          "max_score": 13.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_all_15_curling_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_granularity_and_rink_cast_conservation",
+          "item": "[D1] All 15 required players (P01-P04), P01 hands, 4 brooms (P01-P04), 4 curling stones, backboard bumper, and ice sheet present and decoupled",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 15/15 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_articulated_proxy_style_and_stone_craft_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_granularity_and_rink_cast_conservation",
+          "item": "[D1] Articulated block-figure players, cylindrical stones with handles & collision bands, brooms, house rings, and scoreboard wall match granularity_reference.png (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 1..260] The untextured block-figure aesthetic, curling stones, scoreboard, and rink elements match the reference well, with moderate keyframing stiffness and foot sliding. | Observed Defects: Frame 75..149: Mechanical linear sliding and foot skating during player transitions.; Frame 186..260: Rigid broom attachment to hands without articulation or dynamic grip wrapping.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 75..149: Mechanical linear sliding and foot skating during player transitions.",
+            "Frame 186..260: Rigid broom attachment to hands without articulation or dynamic grip wrapping."
+          ]
+        },
+        {
+          "id": "CP_D2_frame1_seam_edge_ssim",
+          "dimension": "D2",
+          "rubric_id": "R2_opening_terminal_seam_alignment",
+          "item": "[D2] Frame 1 structural silhouette & camera projection seam continuity from inputs/opening.mp4 terminal frame (Edge-SSIM)",
+          "probe_source": "code_image",
+          "scoring_mode": "continuous_ramp",
+          "score": 0.334,
+          "passed": false,
+          "evidence": "EDGE_SSIM=0.3401 (floor=0.24, ceil=0.54 -> norm=0.33)"
+        },
+        {
+          "id": "CP_D2_seam_pose_and_velocity_continuity_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_opening_terminal_seam_alignment",
+          "item": "[D2] Seamless Frame 1 continuation of inputs/opening.mp4 Frame 18 across camera framing, P01-P04 postures, broom contacts, and incoming stone trajectory (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..48] The continuation replicates the general layout and roles from the source reference, but the character motion shows noticeable keyframe stiffness and lacks realistic biomechanical weight transfer. | Observed Defects: Frame 1..10: Noticeable jump in character positions and stylization change from video reference to low-poly stylized models.; Frame 1..48: Stiff, robotic sweeping motions with mechanical arm cycling and unnatural foot gliding without organic weight transfer.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 1..10: Noticeable jump in character positions and stylization change from video reference to low-poly stylized models.",
+            "Frame 1..48: Stiff, robotic sweeping motions with mechanical arm cycling and unnatural foot gliding without organic weight transfer."
+          ]
+        },
+        {
+          "id": "CP_D3_impact1_zero_gap_band_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_zero_gap_stone_impacts_non_foul_and_ice_support",
+          "item": "[D3] Impact 1 zero-gap band contact between active_red_stone and front_yellow_stone at collision instant (zero phantom air-rebound)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(active_red_stone <-> front_yellow_stone) over frames [135,139] = 2.0 mm (min=2.0mm, max=106.3mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_impact2_zero_gap_band_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_zero_gap_stone_impacts_non_foul_and_ice_support",
+          "item": "[D3] Impact 2 zero-gap band contact between driven front_yellow_stone and inner_back_stone at secondary takeout instant",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(front_yellow_stone <-> inner_back_stone) over frames [154,158] = 0.1 mm (min=0.1mm, max=88.9mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_backboard_bumper_rebound_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_zero_gap_stone_impacts_non_foul_and_ice_support",
+          "item": "[D3] Ejected inner_back_stone makes true physical contact with backboard_bumper before rebounding",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "min surface gap(inner_back_stone <-> backboard_bumper) over frames [261,267] = 2.8 mm (min=2.8mm, max=95.2mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_p01_p02_hand_assist_sustained_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_zero_gap_stone_impacts_non_foul_and_ice_support",
+          "item": "[D3] True physical hand-assist contact (<=25mm) between p01_hands and p02_right_sweeper held for >=12 frames during ice-slip recovery",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=25mm) for (p01_hands <-> p02_right_sweeper) over [202,245]: held=42 frames (longest_streak=42f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_zero_broom_foul_and_zero_stone_overlap_bvh",
+          "dimension": "D3",
+          "rubric_id": "R3_zero_gap_stone_impacts_non_foul_and_ice_support",
+          "item": "[D3] Zero broom-to-stone foul overlap, zero P03-boot-to-ejected-stone collision, and zero stone-to-stone/ice volumetric BVH interpenetration across 384 frames",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 7 pair(s) over [1,384] = 0.0000 (worst: active_red_stone<->ice_sheet @ frame 382) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_three_stone_displacement_chain_code",
+          "dimension": "D4",
+          "rubric_id": "R4_three_stone_momentum_chain_and_untouched_wing_invariance",
+          "item": "[D4] 3D momentum-chain travel probe: active_red_stone (>=5.5m), driven front_yellow_stone (>=1.2m), and ejected inner_back_stone (>=2.8m) all execute physical travel",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [1,340]: active_red_stone:path=9.30m/net=8.94m(req>=5.5m), front_yellow_stone:path=1.34m/net=1.18m(req>=1.2m), inner_back_stone:path=4.21m/net=3.54m(req>=2.8m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_untouched_wing_stone_stationary_lock_code",
+          "dimension": "D4",
+          "rubric_id": "R4_three_stone_momentum_chain_and_untouched_wing_invariance",
+          "item": "[D4] Causal selectivity lock: unhit right_wing_stone on Rink-Right remains 100% stationary (<=10mm drift across all 384 frames)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Max 3D world drift across static landmarks ['right_wing_stone'] over [1,384] = 0.0 mm (worst: right_wing_stone) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_sweeper_slip_and_double_takeout_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_three_stone_momentum_chain_and_untouched_wing_invariance",
+          "item": "[D4] Multi-event causal fidelity: P02 ice-slip knee slide with last-instant broom snatch, angled 3-stone split/takeout momentum chain, P03 straddle-hop evasion, and backboard rebound (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 52..358] The required causal sequence plays out comprehensively, but the character motions rely heavily on stiff keyframed interpolation, blocky non-wrapping hands, and noticeable foot sliding. | Observed Defects: Frame 86..120: P02 slip transition exhibits mechanical interpolation with rigid sliding kinematics lacking realistic torso weight shift.; Frame 139..192: Stone collision and evasion hop show linear velocity curves with minimal dynamic physics damping.; Frame 218..271: Blocky hand meshes hold brooms without articulated digit wrapping, accompanied by minor foot sliding during player repositions.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 86..120: P02 slip transition exhibits mechanical interpolation with rigid sliding kinematics lacking realistic torso weight shift.",
+            "Frame 139..192: Stone collision and evasion hop show linear velocity curves with minimal dynamic physics damping.",
+            "Frame 218..271: Blocky hand meshes hold brooms without articulated digit wrapping, accompanied by minor foot sliding during player repositions."
+          ]
+        },
+        {
+          "id": "CP_D5_shot2_diagonal_crane_travel_and_framing_code",
+          "dimension": "D5",
+          "rubric_id": "R5_three_shot_rink_cinematography",
+          "item": "[D5] Shot 2 house diagonal tracking crane executes genuine 3D travel (>=1.8m) while keeping all three colliding stones and skip P03 framed",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_house_diagonal_crane [121,252] cam=CAM_02_Diagonal_House_Crane: framing_rate=100.00%, cam_travel=2.60m (req>=1.80m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_three_shot_cuts_and_unobstructed_impacts_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_three_shot_rink_cinematography",
+          "item": "[D5] Three-shot editorial pacing (down-sheet push @1-120 -> diagonal crane @121-252 -> elevated tactical wide @253-384), 180-deg axis, and unobstructed impact sightlines (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 77..348] Camera cuts are present and roughly maintain front-hemisphere orientation, but sightlines are partially obstructed and transitions exhibit minor continuity jumps. | Observed Defects: Frame 120..122: Noticeable jump in character positions and slight axis shift across the first camera cut.; Frame 170..227: Character bodies partially obstruct stone paths and view angles during critical movement.; Frame 252..254: Match-on-action transition at the second cut exhibits slight spatial discontinuity in player postures.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 120..122: Noticeable jump in character positions and slight axis shift across the first camera cut.",
+            "Frame 170..227: Character bodies partially obstruct stone paths and view angles during critical movement.",
+            "Frame 252..254: Match-on-action transition at the second cut exhibits slight spatial discontinuity in player postures."
+          ]
+        },
+        {
+          "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_ice_gliding_sweeping_and_evasion_biomechanics",
+          "item": "[D6] Athletic sweeping cadence, knee-slide inertia on ice, explosive skip straddle-hop reflex, and smooth asymptotic stone deceleration without abrupt freezes (0-4 anchored)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 1..360] While the curling sequence and core actions are completed coherently, the character animation displays noticeable keyframe stiffness, robotic weight shifts, and simplified prop grips. | Observed Defects: Frame 1..99: Sweeping motions exhibit mechanical, stiff keyframing with limited dynamic weight transfer between legs.; Frame 100..164: Knee-slide and stand-up motion lacks fluid organic follow-through, appearing somewhat robotic.; Frame 200..260: Hands maintain rigid, mitten-like attachments to brooms without natural grip articulation.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 1..99: Sweeping motions exhibit mechanical, stiff keyframing with limited dynamic weight transfer between legs.",
+            "Frame 100..164: Knee-slide and stand-up motion lacks fluid organic follow-through, appearing somewhat robotic.",
+            "Frame 200..260: Hands maintain rigid, mitten-like attachments to brooms without natural grip articulation."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 77.25 / 100."
+    }
+  ]
+}

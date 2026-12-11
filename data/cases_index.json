@@ -6,34 +6,34 @@
     "granularity": {
       "G1": {
         "code": "Pr0",
-        "name": "Pr0 · Blockout（连通粗体块占位档）",
+        "name": "连通粗体块白模档",
         "desc": "实心连通几何体块（方块头+眼罩/胸前朝向条+单根接触臂+脚底座），全要素 100% 守恒（16 个场景实体一件不删），桌底闭合导轨箱承托抽屉，零悬空。"
       },
       "G2": {
         "code": "Pr1",
-        "name": "Pr1 · Figure（标准球头眼罩+方柱关节块人档）",
+        "name": "关节体块白模档",
         "desc": "圆球头+正面横向眼罩朝向条、上下分体方盒躯干（带胸前朝向条）、两段式方柱四肢与方盒手脚；功能道具部件独立可动，视线与关节转角一眼可读。"
       },
       "G3": {
         "code": "Pr2",
-        "name": "Pr2 · Detail（精细轮廓无贴图素模上限档）",
+        "name": "高精细无贴图白模档",
         "desc": "连续曲面放样（loft + ring_sweep）+ Armature 保体积骨骼蒙皮人体（五官/发髻/服饰轮廓），五面体中空抽屉与多层精细功能道具，100% 纯哑光零贴图。"
       }
     },
     "color": {
       "C1": {
         "code": "C1",
-        "name": "C1 · Clay（纯灰白石膏素模）",
+        "name": "纯灰白石膏素模",
         "desc": "全场景统一哑光中性灰白材质，完全依靠三维几何体块、朝向结构与接触阴影表达空间层次与动作。"
       },
       "C2": {
         "code": "C2",
-        "name": "C2 · Object Solid（物体级语义纯色）",
+        "name": "物体级语义纯色",
         "desc": "每个独立语义实体（整个人物、整张书桌、整把椅子、整株盆栽）绑定 1 种稳定均匀纯色，实体内部不做面片分色。"
       },
       "C3": {
         "code": "C3",
-        "name": "C3 · Multi-Part Flat（部件/面片纯色）",
+        "name": "多部件纯色",
         "desc": "按子部件或多边形面片赋无贴图纯哑光颜色（发色/肤色/衣裤/鞋底、桌面/拉手/液面/书封），全矩阵零纹理贴图。"
       }
     }
@@ -248,7 +248,7 @@
       "cell": "G2_C2",
       "cell_label": "关节体块素模 · 物体单色",
       "mave_prebuilt": false,
-      "status": "planned",
+      "status": "published",
       "focus": "冰壶滑行双刷冰员同步伴随擦冰、大本营多壶连环碰撞动量传递与推镜跟拍",
       "category": "generation",
       "category_zh": "生成",
@@ -257,12 +257,16 @@
       "subtype_zh": "视频物理因果续写",
       "summary": "冰壶滑行双刷冰员同步伴随擦冰、大本营多壶连环碰撞动量传递与推镜跟拍",
       "subtype_en": "Causal Video Continuation",
-      "cell_label_zh": "关节体块素模 · 物体单色",
-      "cell_label_en": "Articulated Figure · Object Solid",
-      "summary_zh": "冰壶滑行双刷冰员同步伴随擦冰、大本营多壶连环碰撞动量传递与推镜跟拍",
-      "summary_en": "Dual-sweeper coordinated pacing beside gliding curling stone, multi-stone house collision momentum chain, and push-in tracking.",
-      "has_generation": false,
-      "has_evaluation": false
+      "cell_label_zh": "中等构件与关节白模 · 分件纯色",
+      "cell_label_en": "Structured Articulated Proxy · Object Solid",
+      "summary_zh": "无缝续写：双人高频擦冰 + 右侧队员冰面打滑跪滑极限抽刷避犯规 + 三壶偏心连环双飞碰撞 + 蹲姿队长跃起分腿躲飞壶与队友拉扶 + 后挡板回弹停稳（三分镜 · 16秒）",
+      "summary_en": "16s 3-shot causal continuation: dual-sweeper pacing, ice-slip knee slide with non-fouling broom snatch, 3-stone double-takeout momentum chain, skip hurdle evasion, and backboard rebound.",
+      "has_generation": true,
+      "has_evaluation": true,
+      "thumb": "media/4d_045_cont_vid/thumb.jpg",
+      "title_zh": "冰壶擦冰员滑跪收刷避犯规、三壶连环双飞碰撞、队长跃起躲壶与后挡板反弹续写（三分镜 · 16秒）",
+      "title_en": "Curling Sweeper Ice-Slip Near-Foul, Three-Stone Double-Takeout Chain, Skip Hurdle Evasion, and Backboard Rebound",
+      "top_score": 77.25
     },
     {
       "index": 10,
@@ -415,11 +419,12 @@
       "cell_label_en": "Match Baseline White-Model",
       "summary_zh": "右台面清场与木托盘双杯布设、壶内液位同步下降的双杯等量分倒、收壶余液滴落托盘与抹布擦净及三镜头动态跟拍顺接",
       "summary_en": "Right-counter clearing, volume-conserved dual smoothie pour on wooden tray, spout drip & cloth wipe cleanup, and 3-shot dynamic tracking insert.",
-      "has_generation": false,
-      "has_evaluation": false,
+      "has_generation": true,
+      "has_evaluation": true,
       "thumb": "media/4d_056_edit/thumb.jpg",
       "title_en": "Volume-Conserved Dual Smoothie Pour, Spout Drip Wipe, and Tracking Insert in Kitchen",
-      "title_zh": "厨房双杯体积守恒分倒果昔、壶嘴滴落擦拭与动态跟拍切镜组合编辑"
+      "title_zh": "厨房双杯体积守恒分倒果昔、壶嘴滴落擦拭与动态跟拍切镜组合编辑",
+      "top_score": 80.0
     },
     {
       "index": 16,
@@ -531,18 +536,18 @@
       "cell_label": "延续原白模粒度",
       "mave_prebuilt": true,
       "status": "planned",
-      "focus": "基于预制 Pr0×C2 山路底座：新增对向来车迫使紫车减速让行后再借道超车+三机位切镜",
+      "focus": "基于预制 粗体块纯色白模 山路底座：新增对向来车迫使紫车减速让行后再借道超车+三机位切镜",
       "category": "editing",
       "category_zh": "编辑",
       "category_en": "Editing",
       "track_short": "4D",
       "subtype_zh": "预制白模底座组合编辑",
-      "summary": "基于预制 Pr0×C2 山路底座：新增对向来车迫使紫车减速让行后再借道超车+三机位切镜",
+      "summary": "基于预制 粗体块纯色白模 山路底座：新增对向来车迫使紫车减速让行后再借道超车+三机位切镜",
       "subtype_en": "Prebuilt Proxy Scene Editing",
       "cell_label_zh": "延续原白模粒度",
       "cell_label_en": "Match Baseline White-Model",
-      "summary_zh": "基于预制 Pr0×C2 山路底座：新增对向来车迫使紫车减速让行后再借道超车+三机位切镜",
-      "summary_en": "Prebuilt Pr0×C2 mountain highway scene edit: oncoming traffic forces purple car to brake and yield before slingshot overtake across 3 shots.",
+      "summary_zh": "基于预制 粗体块纯色白模 山路底座：新增对向来车迫使紫车减速让行后再借道超车+三机位切镜",
+      "summary_en": "Prebuilt 粗体块纯色白模 mountain highway scene edit: oncoming traffic forces purple car to brake and yield before slingshot overtake across 3 shots.",
       "has_generation": false,
       "has_evaluation": false
     },
@@ -556,18 +561,18 @@
       "cell_label": "延续原白模粒度",
       "mave_prebuilt": true,
       "status": "planned",
-      "focus": "基于预制 Pr1×C2 拱廊双人舞底座：反向弓步压低、钻臂旋转交叉换道+穿柱升降环绕运镜",
+      "focus": "基于预制 关节体块纯色白模 拱廊双人舞底座：反向弓步压低、钻臂旋转交叉换道+穿柱升降环绕运镜",
       "category": "editing",
       "category_zh": "编辑",
       "category_en": "Editing",
       "track_short": "4D",
       "subtype_zh": "预制白模底座组合编辑",
-      "summary": "基于预制 Pr1×C2 拱廊双人舞底座：反向弓步压低、钻臂旋转交叉换道+穿柱升降环绕运镜",
+      "summary": "基于预制 关节体块纯色白模 拱廊双人舞底座：反向弓步压低、钻臂旋转交叉换道+穿柱升降环绕运镜",
       "subtype_en": "Prebuilt Proxy Scene Editing",
       "cell_label_zh": "延续原白模粒度",
       "cell_label_en": "Match Baseline White-Model",
-      "summary_zh": "基于预制 Pr1×C2 拱廊双人舞底座：反向弓步压低、钻臂旋转交叉换道+穿柱升降环绕运镜",
-      "summary_en": "Prebuilt Pr1×C2 vaulted arcade duet edit: opposed lunges, duck-and-spin cross-lane swap, and column-weaving crane orbit.",
+      "summary_zh": "基于预制 关节体块纯色白模 拱廊双人舞底座：反向弓步压低、钻臂旋转交叉换道+穿柱升降环绕运镜",
+      "summary_en": "Prebuilt 关节体块纯色白模 vaulted arcade duet edit: opposed lunges, duck-and-spin cross-lane swap, and column-weaving crane orbit.",
       "has_generation": false,
       "has_evaluation": false
     },
@@ -581,18 +586,18 @@
       "cell_label": "延续原白模粒度",
       "mave_prebuilt": true,
       "status": "planned",
-      "focus": "基于预制 Pr2×C3 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
+      "focus": "基于预制 高精细分件纯色白模 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
       "category": "editing",
       "category_zh": "编辑",
       "category_en": "Editing",
       "track_short": "4D",
       "subtype_zh": "预制白模底座组合编辑",
-      "summary": "基于预制 Pr2×C3 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
+      "summary": "基于预制 高精细分件纯色白模 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
       "subtype_en": "Prebuilt Proxy Scene Editing",
       "cell_label_zh": "延续原白模粒度",
       "cell_label_en": "Match Baseline White-Model",
-      "summary_zh": "基于预制 Pr2×C3 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
-      "summary_en": "Prebuilt Pr2×C3 two-tier scaffold edit: stepping over lower plank obstacle, overhead toss into tipping cradle, upper latch lock, and crane rise.",
+      "summary_zh": "基于预制 高精细分件纯色白模 双层脚手架底座：跨木板障碍、高抛入翻转料斗、上层工友插销锁止+摇臂升镜",
+      "summary_en": "Prebuilt 高精细分件纯色白模 two-tier scaffold edit: stepping over lower plank obstacle, overhead toss into tipping cradle, upper latch lock, and crane rise.",
       "has_generation": false,
       "has_evaluation": false
     },
@@ -793,11 +798,12 @@
       "cell_label_en": "Articulated Figure · Object Solid",
       "summary_zh": "24秒四分镜全场联动：双人90°翻梯 + P02后退绊油锯单膝摔倒 + 先稳放长梯落地再拉拽搀扶排障 + 后方红/深灰/银三皮卡倒车驶离与排队入库落尾门 + 三人扛梯快跑冲刺与四人推梯装入车斗",
       "summary_en": "24s 4-shot full-lot choreography: 90-deg ladder roll, P02 chainsaw heel-trip fall, grounded-ladder hand-pull rescue, 3-pickup reverse/queue/dock convoy shift, 3-person shoulder sprint, and 4-person cargo-bed loading.",
-      "has_generation": false,
-      "has_evaluation": false,
+      "has_generation": true,
+      "has_evaluation": true,
       "thumb": "media/4d_147_gen_img/start.png",
       "title_en": "Multi-Crew Firehouse Lot Dispatch: 90-Deg Ladder Roll, Chainsaw Toe-Trip & Grounded-Ladder Rescue, Three-Pickup Convoy Bay Swap, and Cargo-Bed Loading",
-      "title_zh": "消防训练场多车多员协同调度：长梯 90° 平转立翻、迈步绊油锯前扑摔倒与放梯救援、三皮卡两段式倒车换位入库及车斗装梯闭环（四分镜 · 24秒）"
+      "title_zh": "消防训练场多车多员协同调度：长梯 90° 平转立翻、迈步绊油锯前扑摔倒与放梯救援、三皮卡两段式倒车换位入库及车斗装梯闭环（四分镜 · 24秒）",
+      "top_score": 70.5
     },
     {
       "index": 31,
@@ -926,6 +932,6 @@
     }
   ],
   "renovated_count": 1,
-  "updated_at": "2026-12-10 18:38 UTC",
-  "published_count": 3
+  "updated_at": "2026-12-11 03:03 UTC",
+  "published_count": 4
 }

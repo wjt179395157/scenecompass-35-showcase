@@ -565,6 +565,298 @@
       "criteria": "提壶、倾倒、擦拭与盖盖全过程肩肘腕与躯干协调连续自然，无反关节翻转、肢体冻结或姿态跳变。"
     }
   },
-  "generation_results": [],
-  "evaluation_results": []
+  "generation_results": [
+    {
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "duration": "128.1 min (8 CPUs)",
+      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4（1280×720 · 30 fps · 900 帧（30.0 s · 三分镜））与 submission/scene_manifest.json。",
+      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4 (1280×720 · 30 fps · 900 frames (30.0 s · 3 Shots)), and submission/scene_manifest.json.",
+      "media": [
+        {
+          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280×720 · 30 fps · 900 帧（30.0 s · 三分镜））",
+          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280×720 · 30 fps · 900 frames (30.0 s · 3 Shots))",
+          "path": "media/4d_056_edit/output_codex_gpt62.mp4",
+          "kind": "video"
+        }
+      ]
+    }
+  ],
+  "evaluation_results": [
+    {
+      "g0_passed": true,
+      "total_score": 80.0,
+      "dimensions": [
+        {
+          "id": "D1",
+          "name": "D1 - Spatial Layout & Geometry",
+          "normalized": 0.875,
+          "score": 8.75,
+          "max_score": 10.0
+        },
+        {
+          "id": "D2",
+          "name": "D2 - Instruction & Reference Alignment",
+          "normalized": 1.0,
+          "score": 15.0,
+          "max_score": 15.0
+        },
+        {
+          "id": "D3",
+          "name": "D3 - Physical Plausibility & Contact",
+          "normalized": 1.0,
+          "score": 20.0,
+          "max_score": 20.0
+        },
+        {
+          "id": "D4",
+          "name": "D4 - Causal Interaction",
+          "normalized": 0.625,
+          "score": 15.62,
+          "max_score": 25.0
+        },
+        {
+          "id": "D5",
+          "name": "D5 - Camera & Shot Framing",
+          "normalized": 0.875,
+          "score": 13.12,
+          "max_score": 15.0
+        },
+        {
+          "id": "D6",
+          "name": "D6 - Motion & Action Naturalness",
+          "normalized": 0.5,
+          "score": 7.5,
+          "max_score": 15.0
+        }
+      ],
+      "checkpoints": [
+        {
+          "id": "CP_D1_entities_decoupled",
+          "dimension": "D1",
+          "rubric_id": "R1_geometry_and_baseline_style",
+          "item": "[D1] All 15 required actor, vessel, liquid, tray, and cloth entities present and decoupled as editable meshes",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Resolved 15/15 required entities; merged_pairs=[] -> norm=1.00"
+        },
+        {
+          "id": "CP_D1_baseline_granularity_vlm",
+          "dimension": "D1",
+          "rubric_id": "R1_geometry_and_baseline_style",
+          "item": "[D1] Newly modeled second tumbler glass, wooden serving tray, liquid columns, and folded kitchen cloth match baseline geometric granularity and untextured shading",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 430..532] The added tumbler, tray, and liquid elements match the baseline geometric granularity and untextured solid shading well, exhibiting only standard minor programmatic keyframe and liquid scaling simplifications. | Observed Defects: Frame 430..532: Liquid stream and internal container levels use simplified linear scaling rather than fluid dynamics.; Frame 512..532: Character hands maintain rigid posing on the blender handle without dynamic finger readjustment or natural weight compensation.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 430..532: Liquid stream and internal container levels use simplified linear scaling rather than fluid dynamics.",
+            "Frame 512..532: Character hands maintain rigid posing on the blender handle without dynamic finger readjustment or natural weight compensation."
+          ]
+        },
+        {
+          "id": "CP_D2_hob_and_carrots_removed_code",
+          "dimension": "D2",
+          "rubric_id": "R2_right_counter_clearing_and_left_preservation",
+          "item": "[D2] Right-foreground Black ceramic hob, three loose carrots, and right-side apple removed from renderable scene objects",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Remaining forbidden visible objects: [] -> norm=1.00"
+        },
+        {
+          "id": "CP_D2_counter_layout_vlm",
+          "dimension": "D2",
+          "rubric_id": "R2_right_counter_clearing_and_left_preservation",
+          "item": "[D2] Right-foreground ceramic hob and carrots cleared and replaced by newly modeled wooden serving tray with two side-by-side empty glasses and adjacent folded cloth",
+          "probe_source": "vlm_api",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "[Binary | Frame 1..120] Hob, carrots, and right apple are gone; a wooden tray with two empty glasses and an adjacent folded cloth is present; left platter and fridge remain intact."
+        },
+        {
+          "id": "CP_D2_left_kitchen_preservation_ssim",
+          "dimension": "D2",
+          "rubric_id": "R2_right_counter_clearing_and_left_preservation",
+          "item": "[D2] Non-edited left refrigerator, bottle, and fruit platter region preserved in Shot 1 (RGB-SSIM vs. baseline.mp4 over frames 1-120)",
+          "probe_source": "code_image",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "RGB_SSIM=0.9722 (floor=0.74, ceil=0.95 -> norm=1.00)"
+        },
+        {
+          "id": "CP_D3_glasses_on_tray_support",
+          "dimension": "D3",
+          "rubric_id": "R3_mechanical_seating_and_contact_precision",
+          "item": "[D3] Both tumbler glasses rest flush on the wooden serving tray across the 840-frame timeline (zero floating)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(glass_2 <-> serving_tray) over frames [1,840] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_hand_pitcher_pour_grip",
+          "dimension": "D3",
+          "rubric_id": "R3_mechanical_seating_and_contact_precision",
+          "item": "[D3] Character pouring forearm/wrist-hand maintains closed physical contact with blender pitcher during pours (zero telekinetic floating pitcher)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(chef_pouring_hand <-> blender_pitcher) over frames [312,322] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_cloth_tray_wipe_contact",
+          "dimension": "D3",
+          "rubric_id": "R3_mechanical_seating_and_contact_precision",
+          "item": "[D3] Folded kitchen cloth makes true physical surface contact with serving tray during drip wipe cleanup (zero air wiping)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Sustained contact (<=15mm) for (kitchen_cloth <-> serving_tray) over [616,722]: held=31 frames (longest_streak=31f, min_gap=0.0mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_pitcher_and_lid_final_seating",
+          "dimension": "D3",
+          "rubric_id": "R3_mechanical_seating_and_contact_precision",
+          "item": "[D3] Blender lid and pitcher sit flush and seated at finale frames 800-840 without floating",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "mean surface gap(blender_lid <-> blender_pitcher) over frames [800,840] = 0.3 mm (min=0.3mm, max=0.3mm) -> norm=1.00"
+        },
+        {
+          "id": "CP_D3_tray_counter_non_penetration",
+          "dimension": "D3",
+          "rubric_id": "R3_mechanical_seating_and_contact_precision",
+          "item": "[D3] Zero volumetric mesh interpenetration between blender pitcher and serving tray (2.5mm normal-inset BVH check)",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 4 pair(s) over [240,720] = 0.0000 (worst: kitchen_cloth<->glass_2 @ frame 720) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_vessel_fill_and_depletion_code",
+          "dimension": "D4",
+          "rubric_id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+          "item": "[D4] 3D fluid volume transfer: both glasses start empty, finish evenly filled without overflowing (0.35-0.85 height, |diff|<=0.12), and pitcher liquid height drops >=30%",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Glass1 0.00->0.73, Glass2 0.00->0.73 (|diff|=0.00), Pitcher 0.44->0.26 (drop=39.9%) -> norm=1.00"
+        },
+        {
+          "id": "CP_D4_dual_pour_stream_continuity_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+          "item": "[D4] Sequential pour & stream cutoff: smoothie pours cleanly from spout into Glass 1, stops completely during transit, and pours into Glass 2 as pitcher level drops",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 280..682] The sequential pouring sequence completes correctly, but motions and fluid behaviors exhibit noticeably mechanical and simplified keyframing shortcuts. | Observed Defects: Frame 300..500: Liquid level inside glasses and pitcher relies on simplified cylindrical mesh scaling rather than dynamic fluid simulation.; Frame 430..510: Hand grip on the pitcher handle is rigid with minimal finger wrapping dynamics.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 300..500: Liquid level inside glasses and pitcher relies on simplified cylindrical mesh scaling rather than dynamic fluid simulation.",
+            "Frame 430..510: Hand grip on the pitcher handle is rigid with minimal finger wrapping dynamics."
+          ]
+        },
+        {
+          "id": "CP_D4_spout_drip_and_cloth_wipe_causality_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+          "item": "[D4] Object-scene drip & cloth wipe causality: spout drip lands on wooden tray at end of Pour 2 and disappears only when wiped by the kitchen cloth (leaving stain on cloth)",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 541..797] The core sequence of pouring, drip generation, and wiping occurs, but execution exhibits pronounced mechanical keyframing, rigid non-deforming cloth interaction, and simplified fluid shortcuts. | Observed Defects: Frame 541..616: Pitcher liquid surface tilts rigidly with the container geometry.; Frame 631..692: The cloth acts as an entirely rigid box without fabric deformation during pickup and wipe.; Frame 661..677: Flat orange puddle disappears instantly beneath the rigid wiping cloth rather than dynamic fluid absorption.; Frame 616..722: Character hand exhibits rigid paddle/mitten contact without individual finger articulation.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 541..616: Pitcher liquid surface tilts rigidly with the container geometry.",
+            "Frame 631..692: The cloth acts as an entirely rigid box without fabric deformation during pickup and wipe.",
+            "Frame 661..677: Flat orange puddle disappears instantly beneath the rigid wiping cloth rather than dynamic fluid absorption.",
+            "Frame 616..722: Character hand exhibits rigid paddle/mitten contact without individual finger articulation."
+          ]
+        },
+        {
+          "id": "CP_D4_finale_recap_and_state_persistence_vlm",
+          "dimension": "D4",
+          "rubric_id": "R4_volume_conserved_dual_pour_and_drip_wipe_causality",
+          "item": "[D4] End-state persistence: pitcher returned to motor base with low residual smoothie and capped evenly with black lid while both filled glasses rest on clean tray through frame 840",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 696..840] The required state persistence goals are met, but motion displays evident programmatic stiffness and simplified hand-object contact. | Observed Defects: Frame 744..768: Rigid non-wrapping mitten hand attaches to the lid.; Frame 768..800: Robotic arm motion placing the lid onto the pitcher.; Frame 800..840: Character shifts mechanically with limited spine or weight articulation.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 744..768: Rigid non-wrapping mitten hand attaches to the lid.",
+            "Frame 768..800: Robotic arm motion placing the lid onto the pitcher.",
+            "Frame 800..840: Character shifts mechanically with limited spine or weight articulation."
+          ]
+        },
+        {
+          "id": "CP_D5_shot2_tracking_travel_and_frustum",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+          "item": "[D5] Shot 2 oblique close-up camera executes genuine lateral tracking travel (>=0.35m) while keeping pitcher, both glasses, and serving tray inside frustum",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "Shot shot_2_tracking_pour_and_wipe [220,706] cam=CAM 02 | Oblique counter tracking: framing_rate=100.00%, cam_travel=0.93m (req>=0.35m) -> norm=1.00"
+        },
+        {
+          "id": "CP_D5_three_shot_180_axis_continuity_vlm",
+          "dimension": "D5",
+          "rubric_id": "R5_dynamic_tracking_camera_and_match_cuts",
+          "item": "[D5] Three-shot edit (wide -> tracking close-up -> wide) maintains 180-deg spatial axis, smooth match-on-action timing, and unobstructed view of pours and wipe",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.75,
+          "passed": true,
+          "evidence": "[Level 3/4 (0.75) | Frame 200..820] The camera transitions maintain clean 180-degree axis continuity across the wide and tracking shots, capturing the pouring and wiping actions clearly despite minor mechanical animation and simplified liquid physics. | Observed Defects: Frame 303..469: Liquid stream and filling levels exhibit simplified, uniform geometric scaling rather than dynamic fluid simulation.; Frame 634..717: Arm reaches for the cleaning block and wipes the spill with mechanical linear keyframe motion lacking realistic weight shift and torso deformation.; Frame 634..800: The wiping block remains a rigid geometric shape with minimal organic surface contact or deformation during the wipe action.",
+          "raw_level": 3,
+          "observed_defects": [
+            "Frame 303..469: Liquid stream and filling levels exhibit simplified, uniform geometric scaling rather than dynamic fluid simulation.",
+            "Frame 634..717: Arm reaches for the cleaning block and wipes the spill with mechanical linear keyframe motion lacking realistic weight shift and torso deformation.",
+            "Frame 634..800: The wiping block remains a rigid geometric shape with minimal organic surface contact or deformation during the wipe action."
+          ]
+        },
+        {
+          "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm",
+          "dimension": "D6",
+          "rubric_id": "R6_pouring_and_wiping_motion_naturalness",
+          "item": "[D6] Smooth two-hand lifting, wrist tilt/uprighting, wiping motion, and lid capping without inverted joints, frozen limbs, or sudden pose pops",
+          "probe_source": "vlm_api",
+          "scoring_mode": "anchored_0_4",
+          "score": 0.5,
+          "passed": true,
+          "evidence": "[Level 2/4 (0.50) | Frame 200..840] The animation sequence achieves all macro actions but exhibits noticeable mechanical keyframe stiffness, simplified fluid scaling, and rigid prop handling. | Observed Defects: Frame 220..563: Upper body, arms, and wrists exhibit noticeable programmatic linear interpolation and stiff coordination during pouring.; Frame 477..563: Spilled droplet appears instantaneously and static fluid discs scale linearly in glasses.; Frame 649..670: The cloth wipe uses a rigid non-deforming block sliding across the tray surface.; Frame 734..820: Lid placement lacks subtle finger contact articulation, appearing rigid and mechanical.",
+          "raw_level": 2,
+          "observed_defects": [
+            "Frame 220..563: Upper body, arms, and wrists exhibit noticeable programmatic linear interpolation and stiff coordination during pouring.",
+            "Frame 477..563: Spilled droplet appears instantaneously and static fluid discs scale linearly in glasses.",
+            "Frame 649..670: The cloth wipe uses a rigid non-deforming block sliding across the tray surface.",
+            "Frame 734..820: Lid placement lacks subtle finger contact articulation, appearing rigid and mechanical."
+          ]
+        }
+      ],
+      "model_name": "Codex · gpt-6.2-sol (max)",
+      "g0_reasons": [],
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 80.0 / 100."
+    }
+  ]
 }

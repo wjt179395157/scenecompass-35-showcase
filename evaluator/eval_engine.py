@@ -599,6 +599,34 @@ for probe in cfg.get("blender_probes", []):
                 ),
             }
 
+        elif ptype == "static_landmark_world_lock":
+            sf, ef = resolve_window(p)
+            stride = max(1, int(p.get("stride", 8)))
+            eids = p.get("entity_ids") or [p["entity_a"]]
+            worst_drift = 0.0
+            worst_id = ""
+            for eid in eids:
+                centers = []
+                for f in range(sf, ef + 1, stride):
+                    scene.frame_set(f)
+                    dg = bpy.context.evaluated_depsgraph_get()
+                    _, av, _, _ = build_world_bvh(resolve_objs(eid), dg)
+                    if av:
+                        centers.append(sum(av, Vector((0, 0, 0))) / len(av))
+                if len(centers) < 2:
+                    worst_drift = max(worst_drift, 9.99)
+                    worst_id = f"{eid}:missing"
+                else:
+                    c0 = centers[0]
+                    d = max((c - c0).length for c in centers)
+                    if d >= worst_drift:
+                        worst_drift = float(d)
+                        worst_id = eid
+            results[pid] = {
+                "raw_value": worst_drift,
+                "evidence": f"Max 3D world drift across static landmarks {eids} over [{sf},{ef}] = {worst_drift*1000:.1f} mm (worst: {worst_id})",
+            }
+
         elif ptype == "entity_displacement_range":
             sf, ef = resolve_window(p)
             stride = max(1, int(p.get("stride", 4)))
@@ -783,6 +811,200 @@ def build_timestamped_mosaic(video_path: Path, frame_indices: list[int], title: 
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
+def build_static_views_mosaic(image_paths: list[Path], title: str) -> str:
+    """Arrange rendered 3D multi-view inspection PNGs into a labeled 2xN mosaic for VLM evaluation."""
+    cols = min(3, max(1, len(image_paths)))
+    rows = (len(image_paths) + cols - 1) // cols
+    tw, th = 480, 270
+    canvas = np.zeros((rows * th + 32, cols * tw, 3), dtype=np.uint8)
+    canvas[:] = (22, 22, 26)
+    cv2.putText(canvas, title[:96], (10, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 225, 255), 1, cv2.LINE_AA)
+    for idx, pth in enumerate(image_paths):
+        im = cv2.imread(str(pth))
+        tile = cv2.resize(im, (tw, th)) if im is not None else np.zeros((th, tw, 3), dtype=np.uint8)
+        cv2.rectangle(tile, (0, 0), (260, 24), (12, 12, 16), -1)
+        cv2.putText(tile, pth.stem[:32], (6, 17), cv2.FONT_HERSHEY_SIMPLEX, 0.48, (255, 235, 130), 1, cv2.LINE_AA)
+        r, c = divmod(idx, cols)
+        canvas[32 + r * th : 32 + (r + 1) * th, c * tw : (c + 1) * tw] = tile
+    pil_im = Image.fromarray(cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB))
+    buf = io.BytesIO()
+    pil_im.save(buf, format="JPEG", quality=86)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+BLENDER_3D_MULTIVIEW_HARNESS = r'''
+import bpy, math, sys
+from pathlib import Path
+from mathutils import Vector
+
+out_dir = Path(sys.argv[sys.argv.index("--") + 1])
+out_dir.mkdir(parents=True, exist_ok=True)
+scene = bpy.context.scene
+scene.frame_set(scene.frame_start)
+
+# Prefer EEVEE Next / EEVEE for fast deterministic PBR inspection; fallback to Workbench
+for eng in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE", "BLENDER_WORKBENCH"):
+    try:
+        scene.render.engine = eng
+        break
+    except Exception:
+        continue
+
+scene.render.resolution_x = 1280
+scene.render.resolution_y = 720
+scene.render.resolution_percentage = 100
+scene.render.image_settings.file_format = "PNG"
+
+# 1) Render up to 6 native/calibrated cameras already in scene.blend
+cams = sorted([o for o in scene.objects if o.type == "CAMERA" and not o.hide_render], key=lambda o: o.name)[:6]
+for c in cams:
+    scene.camera = c
+    safe = "".join(ch if ch.isalnum() or ch in ("_", "-") else "_" for ch in c.name)
+    scene.render.filepath = str(out_dir / f"cam_{safe}.png")
+    bpy.ops.render.render(write_still=True)
+
+# 2) Render 4 diagnostic quadrant oblique views covering the scene bounding box
+dg = bpy.context.evaluated_depsgraph_get()
+pts = []
+for o in scene.objects:
+    if o.type == "MESH" and not o.hide_render:
+        eo = o.evaluated_get(dg)
+        for corner in eo.bound_box:
+            pts.append(eo.matrix_world @ Vector(corner))
+if pts:
+    xs, ys, zs = [p.x for p in pts], [p.y for p in pts], [p.z for p in pts]
+    center = Vector((0.5 * (min(xs) + max(xs)), 0.5 * (min(ys) + max(ys)), 0.45 * (min(zs) + max(zs))))
+    span = max(2.5, min(35.0, math.hypot(max(xs) - min(xs), max(ys) - min(ys))))
+    cam_data = bpy.data.cameras.new("_EvalDiagCam")
+    cam_data.lens = 30.0
+    cam_obj = bpy.data.objects.new("_EvalDiagCam", cam_data)
+    scene.collection.objects.link(cam_obj)
+    for tag, (dx, dy, dz) in [("quad_SE", (0.85, -0.85, 0.52)), ("quad_SW", (-0.85, -0.85, 0.52)), ("quad_NE", (0.85, 0.85, 0.52)), ("quad_NW", (-0.85, 0.85, 0.52))]:
+        cam_obj.location = center + Vector((dx * span, dy * span, dz * span))
+        direction = center - cam_obj.location
+        cam_obj.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+        scene.camera = cam_obj
+        scene.render.filepath = str(out_dir / f"{tag}.png")
+        bpy.ops.render.render(write_still=True)
+'''
+
+
+def ensure_3d_inspection_renders(blend_path: Path, submission_dir: Path) -> list[Path]:
+    """Render deterministic native-camera + 4-quadrant inspection PNGs for 3D_Track submissions."""
+    render_dir = submission_dir / "_eval_renders"
+    existing = sorted(render_dir.glob("*.png")) if render_dir.is_dir() else []
+    if len(existing) >= 4:
+        return existing
+    if not blend_path.is_file():
+        return []
+    with tempfile.NamedTemporaryFile(suffix=".py", mode="w", encoding="utf-8", delete=False) as tf:
+        tf.write(BLENDER_3D_MULTIVIEW_HARNESS)
+        script_p = Path(tf.name)
+    try:
+        subprocess.run(
+            ["blender", "-b", str(blend_path), "--python", str(script_p), "--", str(render_dir)],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=300,
+            check=False,
+        )
+    except Exception:
+        pass
+    finally:
+        script_p.unlink(missing_ok=True)
+    return sorted(render_dir.glob("*.png")) if render_dir.is_dir() else []
+
+
+def run_mujoco_probes(submission_dir: Path, mujoco_probes: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Deterministic MuJoCo 4.x passive gravity-settling & actuator-sweep physics probes for 3D_Track."""
+    out: dict[str, dict[str, Any]] = {}
+    xml_path = submission_dir / "simulation" / "scene.xml"
+    if not xml_path.is_file():
+        for cp in mujoco_probes:
+            out[cp["id"]] = {"raw_value": 9.99 if (cp.get("norm", {}).get("kind") == "lower_better") else 0.0, "evidence": "Missing submission/simulation/scene.xml"}
+        return out
+    try:
+        import mujoco
+        model = mujoco.MjModel.from_xml_path(str(xml_path))
+    except Exception as exc:
+        for cp in mujoco_probes:
+            out[cp["id"]] = {"raw_value": 9.99 if (cp.get("norm", {}).get("kind") == "lower_better") else 0.0, "evidence": f"MuJoCo XML load error: {exc}"}
+        return out
+
+    for cp in mujoco_probes:
+        pid = cp["id"]
+        ptype = cp.get("probe_type", "mujoco_gravity_settling")
+        p = cp.get("params") or {}
+        try:
+            if ptype == "mujoco_gravity_settling":
+                data = mujoco.MjData(model)
+                mujoco.mj_forward(model, data)
+                # Identify non-world bodies that possess degrees of freedom (free or articulated)
+                movable_bids = [b for b in range(1, model.nbody) if model.body_dofnum[b] > 0]
+                min_movable = int(p.get("min_movable_bodies", 3))
+                if len(movable_bids) < min_movable:
+                    out[pid] = {
+                        "raw_value": 9.99,
+                        "evidence": f"Only {len(movable_bids)} movable MuJoCo bodies with DOFs found (req>={min_movable}; movable props must not be welded static)",
+                    }
+                    continue
+                init_pos = {b: data.xpos[b].copy() for b in movable_bids}
+                init_pen = max([0.0] + [max(0.0, -float(data.contact[i].dist)) for i in range(data.ncon)])
+                sim_sec = float(p.get("settle_seconds", 2.5))
+                n_steps = max(100, min(5000, int(round(sim_sec / max(1e-4, model.opt.timestep)))))
+                for _ in range(n_steps):
+                    mujoco.mj_step(model, data)
+                drifts = [float(np.linalg.norm(data.xpos[b] - init_pos[b])) for b in movable_bids]
+                max_drift = max(drifts) if drifts else 0.0
+                worst_err = max(max_drift, init_pen * 2.0)
+                out[pid] = {
+                    "raw_value": worst_err,
+                    "evidence": f"MuJoCo gravity settle ({sim_sec:.1f}s across {len(movable_bids)} DOF bodies): max_drift={max_drift*1000:.2f}mm, max_init_pen={init_pen*1000:.2f}mm",
+                }
+            elif ptype == "mujoco_actuator_sweep":
+                req_acts = p.get("actuator_names") or []
+                min_joints = int(p.get("min_articulated_joints", max(1, len(req_acts))))
+                hinge_slide_jnts = [j for j in range(model.njnt) if model.jnt_type[j] in (mujoco.mjtJoint.mjJNT_HINGE, mujoco.mjtJoint.mjJNT_SLIDE)]
+                if len(hinge_slide_jnts) < min_joints:
+                    out[pid] = {"raw_value": 0.0, "evidence": f"Found {len(hinge_slide_jnts)} hinge/slide joints (req>={min_joints})"}
+                    continue
+                passed_sweeps, notes = 0, []
+                targets = req_acts if req_acts else [mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, j) or f"jnt_{j}" for j in hinge_slide_jnts[:4]]
+                for tgt in targets:
+                    data = mujoco.MjData(model)
+                    mujoco.mj_forward(model, data)
+                    aid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_ACTUATOR, tgt)
+                    jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, tgt.replace("_motor", ""))
+                    if aid >= 0:
+                        jid = int(model.actuator_trnid[aid, 0]) if jid < 0 else jid
+                        qadr = int(model.jnt_qposadr[jid])
+                        q0 = float(data.qpos[qadr])
+                        cr = model.actuator_ctrlrange[aid]
+                        hi = float(cr[1]) if abs(cr[1] - q0) >= abs(cr[0] - q0) else float(cr[0])
+                        data.ctrl[aid] = hi
+                        for _ in range(600):
+                            mujoco.mj_step(model, data)
+                        travel = abs(float(data.qpos[qadr]) - q0)
+                    elif jid >= 0:
+                        qadr, dadr = int(model.jnt_qposadr[jid]), int(model.jnt_dofadr[jid])
+                        q0 = float(data.qpos[qadr])
+                        data.qfrc_applied[dadr] = 15.0
+                        for _ in range(400):
+                            mujoco.mj_step(model, data)
+                        travel = abs(float(data.qpos[qadr]) - q0)
+                    else:
+                        notes.append(f"{tgt}:missing")
+                        continue
+                    ok = (not np.any(np.isnan(data.qpos))) and travel >= float(p.get("min_travel_rad_or_m", 0.25))
+                    passed_sweeps += int(ok)
+                    notes.append(f"{tgt}:travel={travel:.3f}({'ok' if ok else 'short'})")
+                ratio = passed_sweeps / max(1, len(targets))
+                out[pid] = {"raw_value": float(ratio), "evidence": "MuJoCo sweep: " + ", ".join(notes)}
+        except Exception as exc:
+            out[pid] = {"raw_value": 0.0, "evidence": f"MuJoCo probe error: {exc}"}
+    return out
+
+
 def run_vlm_checkpoint(
     client: OpenAI,
     vlm_model: str,
@@ -790,6 +1012,7 @@ def run_vlm_checkpoint(
     video_path: Path | None,
     task_dir: Path,
     manifest: dict[str, Any],
+    static_renders: list[Path] | None = None,
 ) -> dict[str, Any]:
     """
     Query internal KLink VLM API (`gemini-3.8-flash`) at temperature=0 using continuous MP4 video clip
@@ -845,6 +1068,12 @@ def run_vlm_checkpoint(
         mosaic_url = build_timestamped_mosaic(video_path, frames, f"{cp_spec['id']} - Frames {frames[0]}..{frames[-1]}")
         mosaic_part = [
             {"type": "text", "text": f"Timestamped frame-index anchor strip ({frames}):"},
+            {"type": "image_url", "image_url": {"url": mosaic_url}},
+        ]
+    elif static_renders:
+        mosaic_url = build_static_views_mosaic(static_renders[:8], f"{cp_spec['id']} - 3D Multi-View Inspection Renders")
+        mosaic_part = [
+            {"type": "text", "text": f"Candidate 3D scene multi-view renders (`submission/scene.blend`, {[r.stem for r in static_renders[:8]]}):"},
             {"type": "image_url", "image_url": {"url": mosaic_url}},
         ]
 
@@ -1045,15 +1274,21 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
         if req_key not in manifest:
             g0_reasons.append(f"scene_manifest.json missing required top key '{req_key}'")
 
-    blender_probes, vlm_probes, image_probes = [], [], []
+    blender_probes, mujoco_probes, vlm_probes, image_probes = [], [], [], []
     for rub in eval_spec["rubrics"]:
         for cp in rub["checkpoints"]:
             if cp["source"] == "code_blender":
                 blender_probes.append(cp)
+            elif cp["source"] == "code_mujoco":
+                mujoco_probes.append(cp)
             elif cp["source"] == "code_image":
                 image_probes.append(cp)
             elif cp["source"] == "vlm_api":
                 vlm_probes.append(cp)
+
+    static_renders: list[Path] = []
+    if not eval_spec.get("require_video", True) and blend_path.is_file():
+        static_renders = ensure_3d_inspection_renders(blend_path, submission_dir)
 
     cp_outcomes: dict[str, dict[str, Any]] = {}
 
@@ -1097,14 +1332,48 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
 
     g0_passed = len(g0_reasons) == 0
 
-    # 2) Run deterministic visual similarity probes (RGB-SSIM / Edge-SSIM on unedited / boundary frames)
+    # 1b) Run deterministic MuJoCo 4.x physics probes when present (3D_Track)
+    if mujoco_probes:
+        raw_mj = run_mujoco_probes(submission_dir, mujoco_probes)
+        for cp in mujoco_probes:
+            ro = raw_mj.get(cp["id"], {"raw_value": 0.0, "evidence": "Not evaluated"})
+            rv = float(ro.get("raw_value", 0.0))
+            norm = cp.get("norm") or {"kind": "identity"}
+            if norm["kind"] == "higher_better":
+                s = ramp_higher_better(rv, norm["tau_floor"], norm["tau_ceil"])
+            elif norm["kind"] == "lower_better":
+                s = ramp_lower_better(rv, norm["eps_tol"], norm["eps_max"])
+            else:
+                s = max(0.0, min(1.0, rv))
+            cp_outcomes[cp["id"]] = {
+                "score": s,
+                "scoring_mode": "continuous_ramp",
+                "evidence": ro.get("evidence", f"raw={rv:.4f}") + f" -> norm={s:.2f}",
+            }
+
+    # 2) Run deterministic visual similarity probes (RGB-SSIM / Edge-SSIM on unedited / boundary / calibrated views)
     for cp in image_probes:
         p = cp.get("params") or {}
         mode = p.get("metric", "rgb_ssim")
         ref_video = task_dir / p["ref_video"] if "ref_video" in p else None
         ref_image = task_dir / p["ref_image"] if "ref_image" in p else None
+        cand_image_glob = p.get("cand_render_substr")
         score_vals = []
-        if ref_image and ref_image.is_file() and video_path.is_file():
+        if ref_image and ref_image.is_file() and cand_image_glob and static_renders:
+            im_r = cv2.imread(str(ref_image))
+            matched = [r for r in static_renders if cand_image_glob.lower() in r.stem.lower()]
+            if matched and im_r is not None:
+                im_c = cv2.imread(str(matched[0]))
+                if im_c is not None:
+                    mask = None
+                    if "roi_xywh_norm" in p:
+                        h, w = im_r.shape[:2]
+                        rx, ry, rw, rh = p["roi_xywh_norm"]
+                        mask = np.zeros((h, w), dtype=np.uint8)
+                        mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255
+                    v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == "edge_ssim" else compute_rgb_ssim(im_r, im_c, mask=mask)
+                    score_vals.append(v)
+        elif ref_image and ref_image.is_file() and video_path.is_file():
             im_r = cv2.imread(str(ref_image))
             cap_c = cv2.VideoCapture(str(video_path))
             target_frame = int(p.get("frame", 1))
@@ -1139,11 +1408,11 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
         ev = f"{mode.upper()}={raw_sim:.4f} (floor={norm['tau_floor']}, ceil={norm['tau_ceil']} -> norm={s:.2f})"
         cp_outcomes[cp["id"]] = {"score": s, "scoring_mode": "continuous_ramp", "evidence": ev}
 
-    # 3) Run Internal KLink API VLM probes (continuous MP4 video clip + timestamped frame anchors)
+    # 3) Run Internal KLink API VLM probes (continuous MP4 video clip or 3D multi-view renders)
     if vlm_probes and g0_passed:
         client, vlm_model = load_internal_klink_client()
         for cp in vlm_probes:
-            cp_outcomes[cp["id"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest)
+            cp_outcomes[cp["id"]] = run_vlm_checkpoint(client, vlm_model, cp, video_path, task_dir, manifest, static_renders=static_renders)
     else:
         for cp in vlm_probes:
             cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "skipped", "evidence": "Skipped due to G0 gate failure"}

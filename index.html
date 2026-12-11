@@ -1132,11 +1132,15 @@
             if (cp.source === "code_blender") {
               const pt = cp.probe_type || "";
               const m = evalSrc.match(new RegExp(`((?:if|elif)\\s+ptype\\s*==\\s*"${pt}"[\\s\\S]*?)(?=\\n\\s*elif\\s+ptype|\\n\\s*except\\s+Exception)`));
-              const needsBvh = ["surface_contact_distance", "sustained_contact_frames", "bvh_interpenetration", "vessel_fill_and_depletion", "fluid_puddle_dynamics", "entity_displacement_range", "foot_skating_speed"].includes(pt);
+              const needsBvh = ["surface_contact_distance", "sustained_contact_frames", "bvh_interpenetration", "vessel_fill_and_depletion", "fluid_puddle_dynamics", "entity_displacement_range", "static_landmark_world_lock", "foot_skating_speed"].includes(pt);
               const helper = needsBvh
                 ? (evalSrc.match(/(def build_world_bvh[\s\S]*?def resolve_window)/) || ["", ""])[1].replace(/\ndef resolve_window$/, "") + "\n\n"
                 : "";
               return (helper + (m ? m[1] : "") + (normFns ? `\n\n# Score Normalization -> [0, 1]\n${normFns}` : "")).trim();
+            }
+            if (cp.source === "code_mujoco") {
+              const m = evalSrc.match(/(def run_mujoco_probes[\s\S]*?)(?=\ndef run_vlm_checkpoint)/);
+              return ((m ? m[1] : "") + (normFns ? `\n\n# Score Normalization -> [0, 1]\n${normFns}` : "")).trim();
             }
             if (cp.source === "code_image") {
               const m = evalSrc.match(/(def _channel_ssim[\s\S]*?)(?=\nBLENDER_PROBE_HARNESS)/);
@@ -1207,7 +1211,7 @@
                   : (lang === "zh" ? "VLM · 0-4 五档锚定" : "VLM · 0-4 Anchored");
                 const srcTag = cp.source === "vlm_api"
                   ? vlmMode
-                  : (cp.source === "code_image" ? "Code · SSIM" : "Code · Blender 3D/BVH");
+                  : (cp.source === "code_image" ? "Code · SSIM" : (cp.source === "code_mujoco" ? "Code · MuJoCo 4.1 Physics" : "Code · Blender 3D/BVH"));
                 const critTag = cp.critical ? (lang === "zh" ? " · 关键门控" : " · Critical Gate") : "";
                 let ruleTxt = "";
                 if (cp.norm && cp.norm.tau_floor !== undefined) {
