@@ -556,10 +556,13 @@
     </div>
   </div>
 
+  <script id="run-timings" type="application/json">{"3d_001_rec_img": [7068, 211], "3d_043_rec_vid": [2544, 671], "3d_044_rec_vid": [6984, 379], "4d_028_rec_vid": [14012, 206], "4d_033_rec_vid": [10479, 1129], "4d_047_cont_vid": [5496, 175], "4d_051_cont_vid": [3865, 2325], "3d_057_edit": [3970, 1557], "3d_059_edit": [2237, 1120], "4d_070_edit": [14401, 1491], "4d_064_edit": [6197, 143], "3d_097_gen_txt": [3574, 595], "4d_122_gen_txt": [13575, 1535], "4d_153_gen_img": [8361, 1295], "4d_147_gen_img": [5827, 908]}</script>
   <script src="data/cases_bundle.js?v=96cc74281bf2"></script>
   <script>
     (function () {
       let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
+      const runTimings = JSON.parse(document.getElementById("run-timings").textContent);
+      const formatTime = seconds => `${(seconds / 60).toFixed(1)} ${lang === "zh" ? "分钟" : "min"}`;
 
       const params = new URLSearchParams(location.search);
       let lang = params.get("lang") || localStorage.getItem("sc_lang") || "zh";
@@ -1070,6 +1073,7 @@
             </div>`;
           } else {
             tabBody = runs.map(r => {
+              const timing = r.model_name === "Codex · gpt-6.2-sol (max)" ? runTimings[activeCaseId] : undefined;
               const mediaCards = (r.media || []).map(m => {
                 const lbl = lang === "zh" ? (m.label_zh || m.label) : (m.label_en || m.label);
                 const rawUrl = `https://raw.githubusercontent.com/wjt179395157/scenecompass-35-showcase/main/${m.path}`;
@@ -1082,7 +1086,9 @@
               return `<div class="result-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
                   <h3 style="margin:0;font-size:17px;">${t.genModel}: ${escapeHtml(r.model_name)}</h3>
-                  <span class="stat-chip">${t.genTime}: <b>${escapeHtml(r.duration || "—")}</b></span>
+                  ${timing ? `<span class="stat-chip">${lang === "zh" ? "作答用时" : "Generation time"} <b>${formatTime(timing[0])}</b></span>
+                    <span class="stat-chip">${lang === "zh" ? "交卷至出分" : "Submission to score"} <b>${formatTime(timing[1])}</b></span>`
+                    : `<span class="stat-chip">${lang === "zh" ? "历史记录耗时" : "Recorded runtime"} <b>${escapeHtml(r.duration || "—")}</b></span>`}
                 </div>
                 ${sumTxt ? `<p style="font-size:13.5px;color:var(--muted);margin:0 0 14px;">${escapeHtml(sumTxt)}</p>` : ""}
                 <div class="media-gallery">${mediaCards}</div>
