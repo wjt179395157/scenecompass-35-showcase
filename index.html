@@ -917,7 +917,7 @@
           return `<article class="case-card ${isPub ? "" : "planned"}" data-tid="${c.task_id}" data-pub="${isPub}">
             <div class="card-thumb">
               ${thumb
-                ? `<img src="${thumb}" alt="${escapeHtml(c.task_id)}" loading="lazy" />`
+                ? `<img src="${thumb}" alt="${escapeHtml(publicId(c.task_id))}" loading="lazy" />`
                 : `<div class="card-thumb-placeholder">${lang === "zh" ? "等待结果渲染图" : "Result render pending"}</div>`
               }
               <div class="card-overlay-badges">
@@ -930,7 +930,7 @@
                 <span class="cat-badge">${escapeHtml(subName)}</span>
               </div>
               <h3 class="card-title">${escapeHtml(titleDisplay)}</h3>
-              <div class="card-id">${escapeHtml(c.task_id)}</div>
+              <div class="card-id">${escapeHtml(publicId(c.task_id))}</div>
               <p class="card-summary">${escapeHtml(summaryDisplay)}</p>
               <div class="card-footer">
                 <span>${isPub ? t.viewCaseCta : t.plannedCta}</span>
@@ -950,13 +950,24 @@
       window.switchModuleTab = function (tab) { activeModuleTab = tab; renderCaseDetail(); };
       window.setPromptMode = function (mode) { promptDisplayMode = mode; renderCaseDetail(); };
 
+      const referenceVideoIds = new Map([
+        ["4d_064_edit", "4d_064_gen_vid"],
+        ["4d_066_edit", "4d_066_gen_vid"],
+        ["4d_070_edit", "4d_070_gen_vid"],
+        ["4d_080_edit", "4d_080_gen_vid"],
+      ]);
+
+      function publicId(tid) {
+        return referenceVideoIds.get(tid) || tid;
+      }
+
       function openCaseDetail(tid) {
         activeCaseId = tid;
         activeModuleTab = "task";
         document.getElementById("view-gallery").classList.add("hidden");
         document.getElementById("view-detail").classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
-        location.hash = `case=${tid}`;
+        location.hash = `case=${publicId(tid)}`;
         renderCaseDetail();
       }
 
@@ -1314,7 +1325,7 @@
               <span class="track-pill ${cdata.track_short === "3D" ? "t3d" : "t4d"}">${cdata.track_short} Track · ${escapeHtml(catName)}</span>
               <span class="cat-badge">${escapeHtml(subName)}</span>
               <span class="cat-badge">${escapeHtml(granName)}</span>
-              <span class="cat-badge" style="font-family:ui-monospace,monospace;">${escapeHtml(cdata.task_id)}</span>
+              <span class="cat-badge" style="font-family:ui-monospace,monospace;">${escapeHtml(publicId(cdata.task_id))}</span>
             </div>
             <h1 class="detail-title">${escapeHtml(mainTitle)}</h1>
             ${subTitle && subTitle !== mainTitle ? `<p class="detail-subtitle">${escapeHtml(subTitle)}</p>` : ""}
@@ -1356,7 +1367,10 @@
       renderAll();
 
       const m = (location.hash || "").match(/case=([a-zA-Z0-9_]+)/);
-      if (m && (bundle.cases || {})[m[1]]) openCaseDetail(m[1]);
+      if (m) {
+        const tid = Object.keys(bundle.cases).find(id => id === m[1] || publicId(id) === m[1]);
+        if (tid) openCaseDetail(tid);
+      }
     })();
   </script>
 </body>
