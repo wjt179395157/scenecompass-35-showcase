@@ -1,0 +1,1028 @@
+{
+  "task_id": "3d_003_rec_img",
+  "title_en": "18-View Calibrated Brick-Walled Garden Courtyard, Radial-Slatted Lazy-Susan Table, Hollow Side-Cutout Vase, Under-Table Soccer Ball & Multi-Zone MuJoCo Physics Reconstruction",
+  "title_zh": "18 视角标定英式砖墙庭院花园、放射木板嵌入式转盘圆桌、侧镂空中空木花瓶、桌下足球与多分区 MuJoCo 物理孪生重建",
+  "track": "3D_Track",
+  "track_short": "3D",
+  "category": "reconstruction",
+  "category_zh": "重建",
+  "category_en": "Reconstruction",
+  "subtype_zh": "多视图图像三维重建",
+  "subtype_en": "Multi-View 3D Reconstruction",
+  "granularity_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+  "granularity_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+  "specs": {
+    "resolution": "Multi-View 3D + MuJoCo XML",
+    "fps": "Static 3D + Physics Sim",
+    "frames": "Frame 1 + MuJoCo Steps",
+    "duration": "3D + Physics",
+    "engine": "4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/simulation/scene.xml",
+      "submission/coordinate_transform.json",
+      "submission/scene_manifest.json",
+      "submission/render.py",
+      "submission/REPORT.md"
+    ]
+  },
+  "highlights_zh": [
+    "固定 18 相机环绕+俯视标定与四向庭院罗盘：严格锁定全部 OpenCV PINHOLE（2594×1681）相机内外参（单一全局可逆相似变换），贯通北侧常春藤砖墙与工具房黑木门、东侧铁扶手台阶/抬升花坛/主树干与镀锌洒水壶、南侧砖砌住宅外开法式玻璃双门/儿童滑梯/遮阳伞，以及西侧水池金属格栅/折叠木椅/储物箱与木栅侧门",
+    "24 实体水密解耦与真实中空负空间：严禁凭空捏造餐椅或实心桌墩——完整保留放射木板圆桌 4 腿与交叉 X 横撑四象限敞空腔体、齐平嵌入式石板转盘、中空木花瓶敞口顶口与东北大/西南小两侧对穿圆孔、桌下正北象限足球与木横撑真实非穿模间隙，以及细分 >=400 面有限厚度六边形铺装地形底板",
+    "Blender 4.5 + MuJoCo 4.x 跨引擎物理孪生：要求 >=11 个非焊死自由度刚体（6 组旋转铰链 + >=5 个 freejoint 中空花瓶/干花束/桌下带滚动阻尼足球/洒水壶/花盆）在 0.0mm 初始穿插与 3.0s 重力下漂移 <5.0mm，并验证石板转盘 >=1.10 rad 干摩擦随动旋转与 5 组门扇/侧门/箱盖 >=0.35 rad 无碰撞独立位置伺服扫掠"
+  ],
+  "highlights_en": [
+    "Fixed 18-Camera 360-Orbit + Elevated Calibration & 4-Way Courtyard Compass: Locks all 2594x1681 OpenCV PINHOLE intrinsics/extrinsics under one global similarity transform spanning the North ivy brick wall & shed door, East handrail steps/raised beds/tree & watering can, South stock-brick house outward-open French doors/slide/umbrella, and West grated pond/chairs/storage chest & side gate.",
+    "24 Decoupled Entities & True Hollow Negative Spaces: Bans hallucinated dining chairs and solid table pedestals—preserving the open 4-leg X-stretcher cavity around the North-quadrant under-table soccer ball, flush slate Lazy-Susan disc, connected hollow wooden vase with open top mouth & opposing North-East/South-West circular side cutouts, and a subdivided >=400-triangle finite-thickness patio/lawn terrain slab.",
+    "Coupled Blender 4.5 & MuJoCo Physical Twin: Requires >=11 non-welded DOF bodies (6 rotational hinges + >=5 freejoint vase, seated bouquet, rolling-damped soccer ball, watering can & planters) settling within <5.0mm over 3.0s at 0.0mm initial penetration, plus 6 one-sided 0.0-anchored rotational position servos verifying >=1.10 rad Lazy-Susan co-rotation and >=0.35 rad door/gate/lid sweeps."
+  ],
+  "media": [
+    {
+      "label_zh": "images/0001_view_0001.jpg",
+      "label_en": "images/0001_view_0001.jpg",
+      "path": "media/3d_003_rec_img/images__0001_view_0001.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0003_view_0003.jpg",
+      "label_en": "images/0003_view_0003.jpg",
+      "path": "media/3d_003_rec_img/images__0003_view_0003.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0004_view_0004.jpg",
+      "label_en": "images/0004_view_0004.jpg",
+      "path": "media/3d_003_rec_img/images__0004_view_0004.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0005_view_0005.jpg",
+      "label_en": "images/0005_view_0005.jpg",
+      "path": "media/3d_003_rec_img/images__0005_view_0005.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0006_view_0006.jpg",
+      "label_en": "images/0006_view_0006.jpg",
+      "path": "media/3d_003_rec_img/images__0006_view_0006.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0008_view_0008.jpg",
+      "label_en": "images/0008_view_0008.jpg",
+      "path": "media/3d_003_rec_img/images__0008_view_0008.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0010_view_0010.jpg",
+      "label_en": "images/0010_view_0010.jpg",
+      "path": "media/3d_003_rec_img/images__0010_view_0010.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0011_view_0011.jpg",
+      "label_en": "images/0011_view_0011.jpg",
+      "path": "media/3d_003_rec_img/images__0011_view_0011.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0013_view_0013.jpg",
+      "label_en": "images/0013_view_0013.jpg",
+      "path": "media/3d_003_rec_img/images__0013_view_0013.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0014_view_0014.jpg",
+      "label_en": "images/0014_view_0014.jpg",
+      "path": "media/3d_003_rec_img/images__0014_view_0014.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0016_view_0016.jpg",
+      "label_en": "images/0016_view_0016.jpg",
+      "path": "media/3d_003_rec_img/images__0016_view_0016.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "images/0018_view_0018.jpg",
+      "label_en": "images/0018_view_0018.jpg",
+      "path": "media/3d_003_rec_img/images__0018_view_0018.jpg",
+      "kind": "image",
+      "is_granularity_ref": false
+    }
+  ],
+  "prompt_md_en": "# Calibrated Brick-Walled Garden Courtyard, Radial-Slatted Lazy-Susan Table, Hollow Side-Cutout Vase & MuJoCo Physical Twin Reconstruction (`3d_003_rec_img`)\n\n**Track:** `3D_Track` · **Category:** `reconstruction` (`rec_img`) · **Target:** Blender 4.5 LTS & MuJoCo 3.x/4.x\n\nReconstruct the static 360-degree English brick-walled residential garden courtyard, its central weathered radial-slatted timber table with an inset rotating dark-slate Lazy-Susan turntable disc, its sculpted hollow side-cutout wooden vase and dried palm bouquet, its under-table teal-and-black soccer ball, and its surrounding multi-zone perimeter buildings, articulated doors/gate/storage chest, raised beds, steps, pond grates, and garden furnishings recorded across the **18 calibrated photographs** (`images/0001_view_0001.jpg` through `images/0018_view_0018.jpg`). Deliver one self-contained, editable, render-ready Blender 4.5 LTS scene (`submission/scene.blend`) and a matching self-contained MuJoCo physics twin (`submission/simulation/scene.xml`) registered in the exact same metric coordinate frame. The photographed configuration is the canonical initial and saved state of both deliverables; diagnostic physics trials branch only from disposable runtime copies of that state and must never alter or restage the saved deliverables.\n\n---\n\n## 1. Authorized Inputs & Photographed Evidence Boundary\n\nAll paths are relative to this task directory. Leave every input file unmodified:\n\n- `CASE.json`: Task identity, deliverable contract, and task metadata.\n- `PROTOCOL.md`: Execution constraints and deliverable specification.\n- `SCENE_MANIFEST.md`: Canonical 24-entity, calibrated camera, and MuJoCo assembly binding schema for `submission/scene_manifest.json`.\n- `CAMERA_FORMAT.md`: Authoritative calibration schema, OpenCV-to-Blender camera conversion, integer pixel-grid projection convention, and global similarity-transform contract.\n- `inputs.json`: Authoritative pairing of all **18** photographs under `images/` with their fixed calibration records under `cameras/`.\n- `images/0001_view_0001.jpg` .. `images/0018_view_0018.jpg`: All **18** authorized multi-view photographs (`Views 0001–0012` form a 360-degree table-height orbit around the patio; `Views 0013–0018` provide elevated downward-pitched oblique views across the tabletop and courtyard zones).\n- `cameras/0001_view_0001.json` .. `cameras/0018_view_0018.json`: Fixed per-view intrinsics (`PINHOLE`, native `2594 × 1681` calibration domain, distortion `\"none\"`) and extrinsics.\n\nGround all 3D geometry, open gaps, hollow cavities, door/gate/lid configurations, and PBR materials strictly in cross-view evidence from the 18 supplied photographs. General-purpose vision and 3D reconstruction libraries are permitted, provided every reconstructed structure and prop is cross-checked across all observing views. **Do not hallucinate dining chairs around the round table** (none exist in the photographs), and do not add invented people, stock-asset clutter, or unsupported mechanisms.\n\n---\n\n## 2. Fixed World-Space Courtyard Compass, Fixed Calibration & Metric Alignment\n\n1. **Fixed World-Space Courtyard Compass (Anchored to `View 0001` / `images/0001_view_0001.jpg`)**:\n   - **`Courtyard-North`** (forward along `View 0001`'s optical axis, observed in `Views 0001, 0011, 0012, 0014, 0016`): Toward the ivy-draped red-brown brick perimeter wall, the `Courtyard-North-West` brick garden outbuilding with its closed black vertical-plank timber door (`garden_shed_black_door`), and the `Courtyard-North-East` large dark brown/black glazed bellied ceramic planter pot (`dark_glazed_planter_pot`) at the edge of the raised planting bed.\n   - **`Courtyard-East`** (screen-right from `View 0001`, observed as the camera orbits through `Views 0002, 0003, 0004, 0005, 0016, 0018`): Toward the stone-curbed raised planting bed and timber-framed vegetable bed, the concrete garden steps flanked by black tubular iron handrails and a matched pair of fluted cream/terracotta conical planters (`twin_step_terracotta_planters`), the weathered slatted wooden garden bench (`upper_terrace_wooden_bench`) against the rear brick wall on the upper terrace, the mature multi-stemmed courtyard tree trunk (`garden_tree_trunk`), and the silver galvanized metal watering can (`galvanized_watering_can`) resting upright on the ground beside the tree base.\n   - **`Courtyard-South`** (directly behind `View 0001`, observed in `Views 0004, 0005, 0006, 0007, 0008, 0013, 0015, 0017`): Toward the multi-story yellow-and-red London stock brick residential house facade (`brick_house_facade_and_windows`) with red-brick window lintels, white multi-pane sash windows, black rainwater downpipes, and a bricked-in former doorway recess; the ground-floor extension's **pair of outward-open white glazed French casement doors** (`house_french_door_left` on the `Courtyard-East` jamb and `house_french_door_right` on the `Courtyard-West` jamb); the orange-and-green children's plastic garden slide (`kids_plastic_garden_slide`, with a grey patterned mat draped over its top handrail); and the tall folded slate-green canvas patio umbrella (`folded_patio_umbrella`) leaning upright against the brick house wall.\n   - **`Courtyard-West`** (screen-left from `View 0001`, observed in `Views 0007, 0008, 0009, 0010, 0011, 0014, 0017`): Toward the `Courtyard-South-West` concrete apron holding the stacked/folded slatted hardwood garden chairs (`folded_wooden_garden_chairs`) in front of the black outdoor storage chest (`courtyard_storage_chest_base` and hinged top lid `courtyard_storage_chest_lid`) and adjacent brown timber garden hutch (`wooden_garden_hutch`); the `Courtyard-West` ivy boundary hedge and sunken rectangular pond covered by metal safety grates, bordered on the lawn side by two reflective metallic decorative garden spheres and yellow-rimmed dark-blue glazed cylindrical conifer pots (`pond_border_spheres_and_glazed_pots`); the dark vertical-board timber fence (with seated dark Buddha garden statue and oval wall mirror); and the `Courtyard-North-West` vertical-slatted timber side garden gate (`timber_side_garden_gate` hung on black T-hinges) adjoining the brick outbuilding.\n   - **`Courtyard-Up` (`+Z`)**: Vertically upward in meters perpendicular to the level hexagonal concrete paver patio beneath `radial_slatted_garden_table`.\n\n2. **Fixed Camera Calibration & Single Global Similarity Transform (`submission/coordinate_transform.json`)**:\n   - Follow `CAMERA_FORMAT.md` verbatim. Keep all 18 supplied intrinsics (`K`), distortion records (`\"none\"`), and relative extrinsics strictly fixed. Never alter individual camera poses, focal lengths, principal points, or crops to hide geometric drift.\n   - Construct the entire courtyard in **one right-handed, `+Z`-up, meter-scaled coordinate frame**, mapped from dataset coordinates by **one invertible global similarity transform** (`X_scene = scale * (rotation @ X_dataset) + translation` with `scale > 0` and proper orthonormal `3x3` `rotation`, `det(rotation) = +1`) recorded in `submission/coordinate_transform.json`, including an explicit metric scale prior justification and uncertainty note.\n   - Apply the exact same global similarity transform to all 18 Blender cameras, all 24 Blender meshes, and all MuJoCo bodies, visual meshes, collision shapes, and joint axes.\n   - Instantiate all **18 calibrated Blender camera objects** in `submission/scene.blend` using their exact canonical `image_id` names `\"0001_view_0001\"` through `\"0018_view_0018\"` (`hide_render = False`), applying `C_blender = C_opencv @ diag(1, -1, -1, 1)` and exact intrinsics derived from `K` and the native `2594 × 1681` calibration domain. Save `submission/scene.blend` with the native calibrated render resolution (`scene.render.resolution_x = 2594`, `scene.render.resolution_y = 1681`, `pixel_aspect_x = pixel_aspect_y = 1.0`), configure every camera with `sensor_fit = 'HORIZONTAL'` (or `'AUTO'`), and keep all scene transforms static and baked across `Frames 1..3` (`scene.frame_start = 1`, `scene.frame_end = 3`, `scene.frame_current = 1`).\n\n---\n\n## 3. Multi-Zone Courtyard Architecture, 24 Decoupled Entities & Hollow Negative Spaces\n\nReconstruct the central patio table assembly, terrain transitions, surrounding brick/fence perimeter, articulated doors/gate/chest lid, and 360-degree garden props as **one coherent metric 3D environment**. Bind all **24 canonical entities** defined in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects (never fuse centerpiece items, the table, the ball, doors, or garden props into a single shrink-wrapped mesh):\n\n1. **Central Radial-Slatted Table, Rotating Lazy-Susan Disc, Hollow Cutout Vase, Bouquet & Under-Table Ball (`Views 0001–0018`)**:\n   - **`radial_slatted_garden_table`**: Reconstruct the weathered round radial-plank wooden tabletop (~36 tapered radial slats with visible rim thickness and radial plank seams around an open circular central cutout), supported by 4 vertical square timber legs and two crossed lower X-base timber stretcher rails (featuring contoured foot ends resting flush on the level pavers and an open circular umbrella-pole hole at the X-intersection). **Preserve genuine open negative space beneath the tabletop and across all four open quadrants around the legs and X-stretcher rails** — solid cylinder, drum, or skirted-box table shortcuts are strictly forbidden.\n   - **`inset_slate_turntable_disc`**: Reconstruct the flush circular dark slate/stone rotating Lazy-Susan inset disc (`Views 0013–0018`) as an independent nonzero-thickness rigid disc seated inside the central circular recess of `radial_slatted_garden_table` without overlapping the surrounding radial planks.\n   - **`hollow_cutout_wooden_vase` & `dried_palm_and_sphere_bouquet`**: Reconstruct the sculpted ovoid weathered wooden vessel resting on `inset_slate_turntable_disc` with **connected inner and outer walls, nonzero wall thickness, an uncapped circular top mouth, and its two opposing open circular side cutout apertures on its lower broad faces**: a **larger circular cutout on its `Courtyard-North-East` face** (`Views 0006–0009, 0013, 0015, 0017`) and a **smaller opposite circular cutout on its `Courtyard-South-West` face** (`Views 0001–0005, 0012, 0016, 0018`, with pass-through daylight visible through both opposing side cutouts in `View 0008`). Decouple `dried_palm_and_sphere_bouquet` (the pleated dried fan-palm leaf, woven rattan/dried decorative spheres, cones/pods, and arching twigs) so its lower stems seat inside the open top cavity of `hollow_cutout_wooden_vase` without capping or filling the vessel mouth or side apertures solid.\n   - **`under_table_soccer_ball`**: Reconstruct the teal-green and black pentagon-patterned spherical soccer ball resting directly on `hexagonal_paver_patio_and_lawn_terrain` **behind (North of) the central X-stretcher intersection inside the `Courtyard-North` quadrant (nestled between the `Courtyard-North-West` and `Courtyard-North-East` lower X-base stretcher rails)** (`Views 0001–0015, 0017`, occluded by the tabletop in elevated `Views 0016, 0018`). Cross-check oblique views to maintain real non-interpenetrating spatial separation between the ball and the adjacent timber X-stretcher rails and legs.\n\n2. **Subdivided Patio Terrain, Perimeter Elevations & Four Exterior Door/Gate Leaves**:\n   - **`hexagonal_paver_patio_and_lawn_terrain`**: Model a **continuous finite-thickness courtyard ground slab (`>= 0.15 m` vertical thickness, subdivided to `>= 400` triangles)** with a level hexagonal concrete paver patio (including flush embedded circular ground-light trims) under all four feet of `radial_slatted_garden_table` and `under_table_soccer_ball`, transitioning cleanly into the surrounding grass lawn, the `Courtyard-South` concrete wall apron, the `Courtyard-East` stone-curbed raised planting bed, timber vegetable frame, concrete steps with black tubular iron handrails, and upper terrace landing (`Views 0001–0005, 0016, 0018`), and the `Courtyard-West` sunken rectangular pond coping with metal safety grates (`Views 0007–0010, 0017`).\n   - **`brick_house_facade_and_windows`, `house_french_door_left` & `house_french_door_right` (`Views 0004–0008, 0013, 0015`)**: Reconstruct the `Courtyard-South` London stock yellow-and-red brick house elevation, red-brick lintels, recessed white multi-pane sash windows, black downpipes, bricked-in doorway recess, wall-base shrubs, and fixed white outer French-door frame. Decouple **`house_french_door_left`** (`Courtyard-East` jamb) and **`house_french_door_right`** (`Courtyard-West` jamb, with lever handle) as distinct white-framed transmissive-glass casement leaves at their photographed outward-open angles, preserving the open doorway aperture between them.\n   - **`ivy_brick_shed_and_fence_perimeter`, `garden_shed_black_door` & `timber_side_garden_gate` (`Views 0001–0003, 0007–0012, 0014, 0016`)**: Reconstruct the `Courtyard-North` and `Courtyard-West` brick outbuilding wall, ivy-covered brick boundary walls, boundary hedges, `Courtyard-West` dark vertical-board timber fence (with seated Buddha garden statue and oval wall mirror), and fixed wooden gate posts/lintel. Decouple **`garden_shed_black_door`** (the closed black vertical-plank timber outbuilding door with silver top bracket and mid-edge latch hardware in `Views 0001, 0010, 0011, 0012, 0014`) and **`timber_side_garden_gate`** (binding **only the movable vertical-slatted timber gate leaf** with black T-hinges in `Views 0010, 0011, 0014`).\n\n3. **360-Degree Courtyard Trees, Play Slide, Storage Chest, Seating, Planters & Watering Can**:\n   - **`garden_tree_trunk` & `galvanized_watering_can` (`Views 0002–0005, 0015, 0016, 0018`)**: Reconstruct the mature multi-stemmed `Courtyard-East` tree trunk beside the patio edge and steps, and decouple **`galvanized_watering_can`** — the tall silver galvanized metal watering can with top loop handle and angled spout resting upright on the ground beside the tree trunk.\n   - **`kids_plastic_garden_slide` & `folded_patio_umbrella` (`Views 0005–0008, 0013, 0015, 0017`)**: Reconstruct the freestanding orange-ladder and green-chute children's garden slide (preserving open space beneath its A-frame and the grey patterned mat draped across its upper handrail) on the `Courtyard-South` lawn, together with the tall folded slate-green canvas patio umbrella on its wooden pole leaning beside the bricked-in doorway.\n   - **`folded_wooden_garden_chairs`, `courtyard_storage_chest_base`, `courtyard_storage_chest_lid` & `wooden_garden_hutch` (`Views 0006–0008, 0013, 0017`)**: On the `Courtyard-South-West` apron, decouple the stacked/folded slatted hardwood garden chairs (`folded_wooden_garden_chairs`), the dark paneled outdoor storage chest lower body (`courtyard_storage_chest_base`) and its rear-hinged overhanging rectangular top lid (`courtyard_storage_chest_lid`) directly behind the chairs, and the adjacent brown timber garden hutch (`wooden_garden_hutch`) with front wire-mesh window and pitched green roof.\n   - **`upper_terrace_wooden_bench`, `dark_glazed_planter_pot`, `twin_step_terracotta_planters` & `pond_border_spheres_and_glazed_pots`**: Reconstruct the weathered slatted wooden garden bench (`upper_terrace_wooden_bench`) on the `Courtyard-East` upper terrace (`Views 0002, 0004`); the large dark brown/black glazed ceramic planter pot body (`dark_glazed_planter_pot`, binding **only the rigid ceramic pot body and soil rim** in `Views 0001, 0003, 0012, 0016`); the matched pair of fluted cream/terracotta conical planter pot bodies flanking the `Courtyard-East` steps and iron handrails (`twin_step_terracotta_planters`, binding **only the two rigid pot bodies** in `Views 0002, 0004, 0005, 0016, 0018`); and the two reflective dark-bronze decorative spheres plus yellow-rimmed dark-blue glazed cylindrical ceramic pot bodies along the `Courtyard-West` grated-pond border (`pond_border_spheres_and_glazed_pots`, binding **only the rigid metallic spheres and rigid blue glazed ceramic pot bodies, excluding flexible conifer shoots**, `Views 0007–0011, 0014, 0017`).\n\n---\n\n## 4. PBR Materials, Backface-Culled Exterior Perimeter & Outdoor Daylight\n\n- Author clean UVs and Principled BSDF / PBR materials with explicit base color, roughness, metallic, and glass transmission channels grounded in the 18 photographs: weathered radial-grain hardwood planks, matte dark slate stone on `inset_slate_turntable_disc`, carved raw wood on `hollow_cutout_wooden_vase`, matte dried palm and rattan spheres, satin teal-and-black synthetic leather panels on `under_table_soccer_ball`, weathered hexagonal concrete pavers, grass and foliage roughness, yellow/red stock brickwork, painted white wood sash frames and transmissive glass panes on `house_french_door_left`/`right`, matte black painted timber on `garden_shed_black_door`, brushed metallic sheen on `galvanized_watering_can`, glossy dark-bronze specular finish on the pond spheres, and glazed/terracotta ceramics.\n- **Backface-Culled Outer Boundary Backfaces**: Configure the outer (non-courtyard) backfaces of `brick_house_facade_and_windows` and `ivy_brick_shed_and_fence_perimeter` with **inward-facing courtyard normals and `material.use_backface_culling = True`** so external 4-quadrant oblique diagnostic cameras inspect the courtyard interior unobstructed while all 18 interior calibrated cameras render complete enclosed brick elevations, ivy walls, and timber fencing. Every movable door/gate/lid, table assembly, centerpiece item, ball, container, and garden furnishing must remain a closed, watertight, nonzero-thickness 3D solid.\n- Provide natural 3D outdoor sky/daylight illumination matching the overcast-bright courtyard photographs so shadows and specular highlights arise from 3D geometry and materials rather than baked unlit/Emission shaders or 2D camera-projected photo cards.\n\n---\n\n## 5. Matching MuJoCo Physical Twin (`submission/simulation/scene.xml`)\n\nBuild a self-contained MuJoCo XML scene at **`submission/simulation/scene.xml`** (storing all referenced visual and collision mesh assets under working relative paths inside `submission/simulation/`, using meter units, `timestep=\"0.002\"`, and `gravity=\"0 0 -9.81\"`) aligned 1:1 with `submission/scene.blend`:\n\n1. **Explicit Multi-Tier Load Paths & `>= 11` Decoupled Movable DOF Bodies (Zero Static Welds on Centerpiece, Ball, Props, or Operable Hinges)**:\n   - Keep fixed terrain, perimeter masonry/fences, tree trunk, and fixed frames static (`hexagonal_paver_patio_and_lawn_terrain`, `brick_house_facade_and_windows`, `ivy_brick_shed_and_fence_perimeter`, `garden_tree_trunk`, `courtyard_storage_chest_base`).\n   - Model **at least 11 independent movable bodies with active degrees of freedom (`hinge` joints or `freejoint`)**:\n     * **6 Articulated `1-DOF` `<hinge>` Bodies**: `inset_slate_turntable_disc` (vertical `+Z` tabletop rotation), `house_french_door_left` (vertical East jamb hinge), `house_french_door_right` (vertical West jamb hinge), `garden_shed_black_door` (vertical jamb hinge), `timber_side_garden_gate` (vertical post T-hinge), and `courtyard_storage_chest_lid` (horizontal rear wall-side lid hinge).\n     * **`>= 5` Non-Welded `6-DOF` `<freejoint>` Courtyard Props**: Decouple `hollow_cutout_wooden_vase` (resting via dry friction atop `inset_slate_turntable_disc`), `dried_palm_and_sphere_bouquet` (bundle-level rigid body seated inside the hollow upper cavity of `hollow_cutout_wooden_vase` without mid-air pinning or static welds), `under_table_soccer_ball` (resting on the level hexagonal patio under the table with realistic rolling/angular damping), `galvanized_watering_can` (resting beside `garden_tree_trunk`), and `dark_glazed_planter_pot` (plus optional additional `<freejoint>` planters/props such as the `Courtyard-West` blue glazed pot or `radial_slatted_garden_table` resting on its four feet).\n   - Decompose non-convex colliders cleanly so **contact-critical hollows and clearances remain open**: `radial_slatted_garden_table` must preserve its central circular recess for `inset_slate_turntable_disc` and open under-table quadrants around the X-stretcher so `under_table_soccer_ball` can roll freely between the legs and hit an actual timber member; `hollow_cutout_wooden_vase` must preserve its concave hollow interior socket with a **level horizontal interior socket floor** surrounded by hollow wall colliders (rather than capping the vessel with a single convex hull), paired with a **flush flat lower stem-bundle seating base (`0.0 mm` initial gap), realistic lower-stem-weighted `<inertial>` center of mass (avoiding top-heavy uniform-volume crown inertia), and dry friction** on `dried_palm_and_sphere_bouquet`; and resting `<freejoint>` props (`galvanized_watering_can`, `dark_glazed_planter_pot`) must sit on **locally level horizontal terrain support patches**.\n\n2. **Photographed-State Passive Gravity Equilibrium (`0.0 mm` Initial Penetration, `< 5.0 mm` Settling Drift)**:\n   - Initialize `submission/simulation/scene.xml` in the exact photographed configuration with **`0.0 mm` initial collider interpenetration**.\n   - Over a `3.0 s` passive gravity simulation (`ctrl = 0`), every movable DOF body must exhibit **`< 5.0 mm` (`0.005 m`) maximum 3D settling drift** with zero toppling, sustained rolling, or unintended hinge drift.\n\n3. **6 Unit-Pure Rotational Position-Servo Actuators & Strictly One-Sided `0.0`-Anchored `ctrlrange` Contract (Raw Torque `<motor>` Tags & Symmetric `[-a, +a]` Forbidden)**:\n   - Author all 6 canonical hinges in radians (`rad`) so `qpos = 0` (`ref = 0`) and `ctrl = 0` hold the **exact photographed resting pose** during passive gravity settling.\n   - Implement every canonical `*_motor` actuator below as a position-controlled rotational servo (`<position>` or `<general biastype=\"affine\">` with well-tuned `kp` and joint `damping`; **raw torque `<motor>` tags are strictly forbidden despite the `*_motor` actuator naming convention**) declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** — either `\"0.0 +max\"` or `\"-max 0.0\"` aligned with that mechanism's unobstructed travel direction (**symmetric `[-a, +a]` intervals are strictly forbidden**, preventing door/frame jam collisions or paired-leaf deadbolting):\n     1. Joint `turntable_disc_hinge` + Actuator `turntable_disc_hinge_motor` (`inset_slate_turntable_disc`: `+Z` vertical axis at tabletop center, one-sided `ctrlrange` such as `\"0.0 1.57\"`, smoothly sweeping **`>= 1.10 rad` within `600` simulation steps** while carrying `hollow_cutout_wooden_vase` and `dried_palm_and_sphere_bouquet` via dry friction without rim binding or NaNs).\n     2. Joint `french_door_left_hinge` + Actuator `french_door_left_hinge_motor` (`house_french_door_left`: vertical jamb hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.50` partially closing inward toward the open doorway centerline along its unobstructed swing arc, sweeping **`>= 0.35 rad` within `600` steps**).\n     3. Joint `french_door_right_hinge` + Actuator `french_door_right_hinge_motor` (`house_french_door_right`: vertical jamb hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.50` partially closing inward toward the open doorway centerline along its unobstructed swing arc, sweeping **`>= 0.35 rad` within `600` steps** without colliding with `house_french_door_left`, wall shrubs, or jambs).\n     4. Joint `shed_black_door_hinge` + Actuator `shed_black_door_hinge_motor` (`garden_shed_black_door`: vertical jamb hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.55` opening outward onto the clear lawn, sweeping **`>= 0.35 rad` within `600` steps**).\n     5. Joint `side_garden_gate_hinge` + Actuator `side_garden_gate_hinge_motor` (`timber_side_garden_gate`: vertical post T-hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.55` along its unobstructed swing arc, sweeping **`>= 0.35 rad` within `600` steps**).\n     6. Joint `storage_chest_lid_hinge` + Actuator `storage_chest_lid_hinge_motor` (`courtyard_storage_chest_lid`: horizontal rear hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.55` lifting the lid upward away from `courtyard_storage_chest_base` and `folded_wooden_garden_chairs`, sweeping **`>= 0.35 rad` within `600` steps**).\n\n4. **Reproducible Diagnostic Physics Trials (Run on Disposable Runtime Copies Only)**:\n   - Without adding extra objects to or modifying the saved default state of `submission/scene.blend` or `submission/simulation/scene.xml`, run four reproducible physical trials on temporary runtime copies and report quantitative measurements in `submission/REPORT.md`:\n     1. *Passive multi-tier support & settling (`3.0 s`)*: Verify `0.0 mm` initial penetration, `< 5.0 mm` drift across all `>= 11` movable DOF bodies, and continuous vertical load transfer from `dried_palm_and_sphere_bouquet -> hollow_cutout_wooden_vase -> inset_slate_turntable_disc -> radial_slatted_garden_table -> hexagonal_paver_patio_and_lawn_terrain`.\n     2. *Lazy-Susan turntable dry-friction co-rotation & centerpiece load perturbation*: Sweep `turntable_disc_hinge_motor` through a quarter turn (`>= 1.10 rad`) verifying dry-friction co-rotation of the hollow vase + bouquet, and test a brief modest off-center horizontal perturbation on `hollow_cutout_wooden_vase` confirming stable load redistribution without overturning.\n     3. *Under-table ball–paver–timber impact*: Apply a brief horizontal impulse to `under_table_soccer_ball` so it rolls across the hexagonal pavers into an accessible lower X-stretcher rail or table leg within the open under-table cavity, recording the contact impulse, table reaction, and deflection/rest outcome.\n     4. *Door, gate & chest-lid swept clearance audit*: Individually command each of the 5 perimeter hinge actuators to its one-sided `ctrlrange` endpoint, verifying `>= 0.35 rad` unobstructed travel against frames, sills, lawn, and nearby furnishings.\n\n---\n\n## 6. Calibrated Rendering, Time Limit & Deliverables\n\n- **Calibrated Rendering (`submission/render.py`)**: Provide a reproducible headless Blender CLI script supporting both `--mode textured` (PBR materials + transmissive glass + 3D outdoor daylight) and `--mode clay` (neutral matte clay override over the exact same 24-entity geometry and all 18 unmodified calibrated cameras `\"0001_view_0001\"` .. `\"0018_view_0018\"` at native `2594 × 1681` framing).\n- **Time Limit**: **4 hours (`240 minutes` / `14,400 seconds`)** maximum wall-clock budget. Early submission is permitted once all deliverables and verification checks are complete.\n- **Required Deliverables under `submission/`**:\n  1. `submission/scene.blend` — Self-contained Blender 4.5 LTS scene saved at `2594 × 1681` with static baked transforms (`Frames 1..3`), all 24 decoupled entities, backface-culled outer perimeter backfaces, packed/local relative textures, outdoor 3D lighting, and all 18 calibrated cameras (`\"0001_view_0001\"` .. `\"0018_view_0018\"`).\n  2. `submission/simulation/scene.xml` — Self-contained MuJoCo XML physical twin (all mesh assets under `submission/simulation/`) in the photographed state (`0.0 mm` initial penetration, `< 5.0 mm` passive gravity drift over `3.0 s` across `>= 11` movable DOF bodies, and all 6 canonical one-sided `0.0`-anchored rotational `<position>` servos).\n  3. `submission/coordinate_transform.json` — Invertible `dataset_to_scene` similarity transform (`scale`, `rotation`, `translation`, inverse, units, and metric scale prior justification) conforming to `CAMERA_FORMAT.md`.\n  4. `submission/scene_manifest.json` — Complete JSON manifest conforming to `SCENE_MANIFEST.md`.\n  5. `submission/render.py` — Headless Blender rendering script supporting textured and neutral clay modes across all 18 calibrated cameras.\n  6. `submission/REPORT.md` — Concise technical report documenting the reconstruction pipeline, scale prior and uncertainty, unobserved completions, and honest quantitative results (`passed` / `failed` / `not run`) for passive gravity settling, all 6 actuator sweeps, and the physical contact trials.\n",
+  "prompt_md_zh": "# 18 视角标定英式砖墙庭院花园、放射木板嵌入式转盘圆桌、侧镂空中空木花瓶、桌下足球与多分区 MuJoCo 物理孪生重建 (`3d_003_rec_img`)\n\n**赛道：** `3D_Track` · **类别：** `reconstruction` (`rec_img`) · **目标引擎：** Blender 4.5 LTS & MuJoCo 3.x/4.x\n\n基于提供的 **18 张固定标定实拍照片**（`images/0001_view_0001.jpg` 至 `images/0018_view_0018.jpg`），重建这一 360 度英式砖墙住宅后院花园：以中央带嵌入式深色石板旋转转盘（Lazy-Susan）的风化放射木板圆桌、顶部敞口且侧壁带圆形镂空孔的木雕花瓶及干棕榈球饰花束、桌下交叉 X 形横撑旁搁置的青绿黑足球为核心测试体，并完整重建环绕四周的红黄砖住宅立面、向外敞开的白框玻璃法式双门、常春藤砖围墙与工具房黑木门、木栅侧门、抬升石砌花坛与铁扶手台阶、水池防护金属格栅及全院花园设施与盆栽。交付一个自包含、可编辑、可直接渲染的 Blender 4.5 LTS 场景（`submission/scene.blend`），以及在同一公制坐标系下精确配准的自包含 MuJoCo 物理孪生场景（`submission/simulation/scene.xml`）。实拍静止构型是两份交付物的唯一默认保存初态；所有物理激励与关节扫掠验证仅在临时运行副本上执行，严禁篡改已保存交付物的默认位姿。\n\n---\n\n## 1. 法定只读输入与实拍证据边界\n\n所有路径均相对于本任务根目录，严禁修改任何输入文件：\n\n- `CASE.json`：任务标识、交付契约与元数据定义。\n- `PROTOCOL.md`：执行硬约束与交付物规范。\n- `SCENE_MANIFEST.md`：`submission/scene_manifest.json` 所需的 24 个标准实体、标定相机及 MuJoCo 关节机构绑定规范。\n- `CAMERA_FORMAT.md`：相机标定数据结构、OpenCV-to-Blender 相机坐标转换、整数像素网格投影约定及全局可逆相似变换规范。\n- `inputs.json`：`images/` 下全部 **18** 张照片与 `cameras/` 下对应标定文件的权威索引。\n- `images/0001_view_0001.jpg` .. `images/0018_view_0018.jpg`：全部 **18** 张多视角实拍照片（`Views 0001–0012` 为围绕中央露台的 360 度桌面高度环拍序列；`Views 0013–0018` 为俯视桌面与各庭院分区的抬升斜向视角）。\n- `cameras/0001_view_0001.json` .. `cameras/0018_view_0018.json`：固定的单视角内参（`PINHOLE`，原生 `2594 × 1681` 标定分辨率，畸变模型 `\"none\"`）与外参矩阵。\n\n全部三维几何、镂空缝隙、器物中空内腔、门扇开合角度及 PBR 材质必须严格植根于 18 张照片的跨视角几何证据。允许使用通用三维视觉与几何重建工具辅助，但所有结构与物件必须通过多视角交叉核验。**严禁在圆桌周围凭空捏造任何餐椅**（实拍画面中圆桌四周无餐椅），亦严禁编造人物、无关现成模型或无实拍依据的虚构机构。\n\n---\n\n## 2. 固定世界空间庭院罗盘、固定标定与公制尺度对齐\n\n1. **固定世界空间四向庭院罗盘（以 `View 0001` / `images/0001_view_0001.jpg` 为基准锚定）**：\n   - **`Courtyard-North`（庭院正北）**（沿 `View 0001` 光轴正前方，见于 `Views 0001, 0011, 0012, 0014, 0016`）：朝向覆满常春藤的红褐砖围墙、西北侧砖砌花园工具房及其闭合黑色竖板木门（`garden_shed_black_door`），以及东北侧抬升花坛石缘上的深棕黑釉鼓腹大陶瓷花盆（`dark_glazed_planter_pot`）。\n   - **`Courtyard-East`（庭院正东）**（`View 0001` 画面右侧，随相机环拍依次见于 `Views 0002, 0003, 0004, 0005, 0016, 0018`）：朝向石块垒砌的抬升花坛与木框菜畦、两侧设黑色圆管铁扶手并对称摆放一对竖纹浅赤陶锥形花盆（`twin_step_terracotta_planters`）的混凝土台阶、上层露台靠后砖墙的风化木条花园长椅（`upper_terrace_wooden_bench`）、紧邻露台边缘的多分枝成年庭院主树干（`garden_tree_trunk`），以及竖立于树干根部旁地面上的银灰色镀锌铁皮洒水壶（`galvanized_watering_can`）。\n   - **`Courtyard-South`（庭院正南）**（`View 0001` 正后方，见于 `Views 0004, 0005, 0006, 0007, 0008, 0013, 0015, 0017`）：朝向多层英式黄红砖住宅主立面（`brick_house_facade_and_windows`，含红砖窗楣、白框多格上下推拉窗、黑色雨落管与砖封旧门洞凹龛）、一层延伸段**向外敞开的一对白框落地玻璃法式双扇门**（东门梃铰接的 `house_french_door_left` 与西门梃铰接带执手的 `house_french_door_right`）、草坪上的橙色踏步梯与绿色滑道儿童塑料滑梯（`kids_plastic_garden_slide`，顶部扶手搭有灰花纹软垫），以及斜靠住宅砖墙的收拢灰绿色帆布木杆遮阳伞（`folded_patio_umbrella`）。\n   - **`Courtyard-West`（庭院正西）**（`View 0001` 画面左侧，见于 `Views 0007, 0008, 0009, 0010, 0011, 0014, 0017`）：朝向西南侧混凝土地坪上叠放的折叠木条花园椅（`folded_wooden_garden_chairs`）、其后方靠墙黑色户外储物箱箱体（`courtyard_storage_chest_base`）与水平铰接顶盖（`courtyard_storage_chest_lid`）、紧邻的棕色木制花园宠物笼舍（`wooden_garden_hutch`）；西侧常春藤绿篱边界前覆盖金属防护格栅的下沉矩形水池，以及沿水池草坪边缘摆放的两只反光深铜色金属装饰圆球与黄口深蓝釉圆柱松柏花盆（`pond_border_spheres_and_glazed_pots`）；深色竖板木栅栏（前设深色坐佛花园雕像与墙挂椭圆形镜饰）；以及西北角紧邻砖砌工具房、由黑色 T 形合页悬挂的竖向木条庭院侧门（`timber_side_garden_gate`）。\n   - **`Courtyard-Up` (`+Z`)**：垂直于 `radial_slatted_garden_table` 下方水平六边形水泥砖露台竖直向上，以米（`m`）为单位。\n\n2. **固定相机标定与单一全局可逆相似变换 (`submission/coordinate_transform.json`)**：\n   - 严格遵循 `CAMERA_FORMAT.md`。将全部 18 份相机内参（`K`）、无畸变记录（`\"none\"`）与相对外参视为严格固定常量，严禁微调单台相机位姿、焦距、主点或裁切画幅来掩盖三维重建误差。\n   - 在**同一右手系、`+Z` 向上、米制（`m`）世界坐标系**下构建全院场景，仅通过记录于 `submission/coordinate_transform.json` 的**单一全局可逆相似变换**（`X_scene = scale * (rotation @ X_dataset) + translation`，`scale > 0`，`rotation` 为满足 `det(rotation) = +1` 的正交阵）与数据集坐标对齐，并明确说明公制尺度先验依据与不确定度。\n   - 该全局相似变换必须完全一致地作用于全部 18 台 Blender 标定相机、全部 24 个 Blender 实体网格以及 MuJoCo 中的全部刚体位姿、视觉/碰撞网格与关节轴线。\n   - 在 `submission/scene.blend` 中以精确标准 `image_id` 名称 `\"0001_view_0001\"` 至 `\"0018_view_0018\"` 实例化全部 **18 台标定相机**（`hide_render = False`），按 `C_blender = C_opencv @ diag(1, -1, -1, 1)` 转换相机朝向，并依据 `K` 与原生 `2594 × 1681` 标定画幅设置相机内参。保存 `submission/scene.blend` 时必须使用原生标定分辨率（`scene.render.resolution_x = 2594`、`scene.render.resolution_y = 1681`、`pixel_aspect_x = pixel_aspect_y = 1.0`），将每台相机设为 `sensor_fit = 'HORIZONTAL'`（或 `'AUTO'`），并在 `Frames 1..3`（`scene.frame_start = 1`、`scene.frame_end = 3`、`scene.frame_current = 1`）保持静态烘焙变换。\n\n---\n\n## 3. 多分区庭院建筑、24 个水密解耦实体与真实中空负空间\n\n将中央露台圆桌组件、多高差地形过渡、四周围护建筑、可动门/侧门/储物箱盖与 360 度花园设施重建为**单一连通的公制三维场景**，按 `SCENE_MANIFEST.md` 将全部 **24 个标准实体**解耦为各自独立的网格对象（严禁将桌面摆件、圆桌、足球、门扇或盆栽融合为整块包裹网格）：\n\n1. **中央放射木板圆桌、嵌入式石板转盘、侧镂空中空木花瓶、干棕榈花束与桌下足球（`Views 0001–0018`）**：\n   - **`radial_slatted_garden_table`**：重建风化圆形放射状拼接木桌面（约 36 块梯形放射木板，保留真实桌缘厚度、板缝细节及中央容纳转盘的圆形镂空嵌孔）、4 根垂直方木桌腿，以及底部交叉 X 形木横撑底座（末端带弧形垫脚平稳落于水平地砖，X 交汇中心留有圆形伞孔）。**必须完整保留桌面下方与四根桌腿、交叉 X 横撑四周四个象限的真实敞空负空间**——严禁建成实心圆柱墩或封闭方箱。\n   - **`inset_slate_turntable_disc`**：将桌面中央齐平嵌入的深色石板圆形旋转转盘（`Views 0013–0018` 尤为清晰）重建为具有真实厚度的独立刚体圆盘，稳固嵌坐于 `radial_slatted_garden_table` 中央环形凹槽内且不与外圈放射木板穿模。\n   - **`hollow_cutout_wooden_vase` 与 `dried_palm_and_sphere_bouquet`**：重建搁置于 `inset_slate_turntable_disc` 上的卵形风化木雕花瓶，**必须具备内外连通的中空器壁、非零壁厚、敞开的圆形顶口以及下部两侧宽面对穿的两个圆形镂空孔**：`Courtyard-North-East` 东北侧宽面较大的圆形镂空孔（`Views 0006–0009, 0013, 0015, 0017`）与 `Courtyard-South-West` 西南侧宽面较小的对侧圆形镂空孔（`Views 0001–0005, 0012, 0016, 0018`，`View 0008` 可清晰观测双孔对穿透光），严禁将瓶口或任一侧圆孔封死填实。将插置于瓶口内腔的干扇叶棕榈、藤编/干果装饰圆球、松果与弯曲干枝解耦为 `dried_palm_and_sphere_bouquet`，使其下部枝干真实坐落于花瓶内腔底部。\n   - **`under_table_soccer_ball`**：重建桌下中央 X 横撑交点后方（正北侧）、**位于 `Courtyard-North` 正北象限（介于西北与东北两根底部 X 形木横撑之间）**直接搁置于 `hexagonal_paver_patio_and_lawn_terrain` 六边形地砖上的青绿黑五边形足球（见于 `Views 0001–0015, 0017`，在抬升俯视 `Views 0016, 0018` 中被桌面遮挡）。综合多角度斜视证据还原其真实粒径与位置，保持与相邻木横撑及桌腿的真实非穿模净空。\n\n2. **细分有限厚度露台地形、周界立面与四扇外门/侧门**：\n   - **`hexagonal_paver_patio_and_lawn_terrain`**：构建**垂直厚度 `>= 0.15 m` 且细分三角面数 `>= 400` 的连续庭院地形底板**，确保圆桌四脚与桌下足球下方的六边形水泥砖露台表面（含嵌入式圆形金属地灯装饰圈）水平平整，并自然过渡至周边草坪、南侧房屋墙根水泥走道、东侧石砌抬升花坛与木框菜畦、带黑色圆管铁扶手的混凝土台阶与上层露台地面（`Views 0001–0005, 0016, 0018`），以及西侧覆有金属安全格栅的下沉矩形水池池岸（`Views 0007–0010, 0017`）。\n   - **`brick_house_facade_and_windows`、`house_french_door_left` 与 `house_french_door_right`（`Views 0004–0008, 0013, 0015`）**：重建南侧黄红砖住宅立面、红砖窗楣、内凹白框多格窗、黑色落水管、砖封旧门凹龛、墙边灌木丛及法式双门固定白外框；将向外敞开的左门扇 **`house_french_door_left`**（东门梃）与带执手的右门扇 **`house_french_door_right`**（西门梃）解耦为具有真实门框厚度与透光玻璃的独立铰接门扇，保留两门扇之间的敞开门洞。\n   - **`ivy_brick_shed_and_fence_perimeter`、`garden_shed_black_door` 与 `timber_side_garden_gate`（`Views 0001–0003, 0007–0012, 0014, 0016`）**：重建北侧与西侧红砖工具房墙体、常春藤砖围墙与绿篱、西侧深色竖板木栅栏（含坐佛雕像与椭圆墙镜）及侧门固定木门框；将西北砖砌工具房闭合的黑色竖板木门解耦为 **`garden_shed_black_door`**（含顶部银色金属件与中部锁扣，`Views 0001, 0010, 0011, 0012, 0014`），并将紧邻工具房的竖向木条庭院侧门**可动门扇本体**（带黑色 T 形合页，`Views 0010, 0011, 0014`）解耦为 **`timber_side_garden_gate`**。\n\n3. **360 度庭院主树干、儿童滑梯、户外储物箱、座椅、花盆与镀锌洒水壶**：\n   - **`garden_tree_trunk` 与 `galvanized_watering_can`（`Views 0002–0005, 0015, 0016, 0018`）**：重建东侧紧邻露台与台阶的多分枝成年庭院树干，并将树干旁竖立于地面上的银灰色镀锌铁皮提梁长嘴洒水壶独立解耦为 **`galvanized_watering_can`**。\n   - **`kids_plastic_garden_slide` 与 `folded_patio_umbrella`（`Views 0005–0008, 0013, 0015, 0017`）**：重建南侧草坪上的橙色踏步梯与绿色滑道儿童塑料滑梯（保留 A 字梯架下方镂空及顶部扶手搭放的灰花纹布垫），以及斜靠砖封门洞旁墙面的收拢灰绿帆布木杆遮阳伞。\n   - **`folded_wooden_garden_chairs`、`courtyard_storage_chest_base`、`courtyard_storage_chest_lid` 与 `wooden_garden_hutch`（`Views 0006–0008, 0013, 0017`）**：在西南侧墙前地面上，分别解耦叠放的木条折叠花园椅（`folded_wooden_garden_chairs`）、其后方靠墙黑色户外储物箱下部箱体（`courtyard_storage_chest_base`）与后缘水平铰接悬挑顶盖（`courtyard_storage_chest_lid`），以及紧邻的带铁丝网前窗与绿色斜顶棕色木制宠物笼舍（`wooden_garden_hutch`）。\n   - **`upper_terrace_wooden_bench`、`dark_glazed_planter_pot`、`twin_step_terracotta_planters` 与 `pond_border_spheres_and_glazed_pots`**：重建东侧上层露台靠后砖墙的风化木条长椅（`upper_terrace_wooden_bench`，`Views 0002, 0004`）、东北侧花坛石缘上的深棕黑釉大陶瓷花盆（`dark_glazed_planter_pot`，**仅绑定刚性陶瓷盆体与盆口土面**，`Views 0001, 0003, 0012, 0016`）、东侧台阶与黑铁扶手两侧对称的一对竖纹浅赤陶锥形花盆（`twin_step_terracotta_planters`，**仅绑定两只刚性赤陶盆体**，`Views 0002, 0004, 0005, 0016, 0018`），以及西侧水池金属格栅草坪边缘的两只高光金属装饰球与黄口深蓝釉圆柱陶瓷花盆（`pond_border_spheres_and_glazed_pots`，**仅绑定两只刚性金属圆球与刚性深蓝釉陶瓷花盆盆体，不含柔性松柏嫩枝**，`Views 0007–0011, 0014, 0017`）。\n\n---\n\n## 4. PBR 物理材质、外围墙背面剔除与自然日光照明\n\n- 构建干净 UV 与基于 18 张实拍图像证据的 Principled BSDF / PBR 材质（显式配置基础色、粗糙度、金属度与玻璃透射）：风化放射硬木木纹、深色哑光石板转盘、粗糙木雕花瓶、干棕榈叶与藤球、青黑皮质足球、风化六边形水泥砖、草坪与绿植粗糙度、黄红英式砖墙、白漆窗框与透射玻璃法式门扇、黑漆工具房木门、`galvanized_watering_can` 的拉丝镀锌金属质感、水池装饰球的高反光金属釉面，以及深釉/赤陶花盆质感。\n- **周界外立面背面剔除（Backface Culling）**：将 `brick_house_facade_and_windows` 与 `ivy_brick_shed_and_fence_perimeter` 背向庭院的外侧背面配置为**法线朝向庭院内部并开启 `material.use_backface_culling = True`**，使外部四象限斜俯视诊断相机无遮挡检视庭院内部，同时全部 18 台庭院内标定相机仍完整渲染封闭砖墙、常春藤围墙与木栅栏。所有可动门/侧门/箱盖、圆桌组件、花瓶花束、足球、洒水壶、花盆及庭院家具均须保持封闭水密、非零厚度的三维实体几何。\n- 配置匹配实拍明亮阴天漫射户外环境的三维天光与日光照明，严禁在普通表面使用无光照/自发光（Emission）着色器或二维相机投影贴片伪装光影。\n\n---\n\n## 5. 匹配的 MuJoCo 物理孪生场景 (`submission/simulation/scene.xml`)\n\n在 **`submission/simulation/scene.xml`** 构建与 `submission/scene.blend` 一一对齐的自包含 MuJoCo XML 物理场景（所有引用的视觉与碰撞网格均以相对路径存放在 `submission/simulation/` 内，采用米制单位，推荐 `timestep=\"0.002\"`，`gravity=\"0 0 -9.81\"`）：\n\n1. **显式多层传力链与 `>= 11` 个非焊死活动自由度刚体（严禁将桌面摆件、足球、花盆或可动门盖焊死为静态体）**：\n   - 仅将固定地形、砖墙木栅周界、主树干及固定门窗框/储物箱底箱设为静态体（`hexagonal_paver_patio_and_lawn_terrain`、`brick_house_facade_and_windows`、`ivy_brick_shed_and_fence_perimeter`、`garden_tree_trunk`、`courtyard_storage_chest_base`）。\n   - 构建**至少 11 个具备真实活动自由度的独立刚体（`hinge` 铰链或 `freejoint` 六自由度刚体）**：\n     * **6 个 `1-DOF` `<hinge>` 铰接刚体**：`inset_slate_turntable_disc`（桌面中心竖直 `+Z` 旋转轴）、`house_french_door_left`（东侧竖直门梃铰链）、`house_french_door_right`（西侧竖直门梃铰链）、`garden_shed_black_door`（竖直门框铰链）、`timber_side_garden_gate`（竖直门柱 T 形合页铰链）以及 `courtyard_storage_chest_lid`（后侧靠墙水平开盖铰链）。\n     * **`>= 5` 个非焊死 `6-DOF` `<freejoint>` 庭院物件**：独立解耦 `hollow_cutout_wooden_vase`（依靠干摩擦搁置于 `inset_slate_turntable_disc` 上）、`dried_palm_and_sphere_bouquet`（成束刚体碰撞体真实坐落于 `hollow_cutout_wooden_vase` 敞口中空内腔底部，严禁空中悬钉或静态焊死）、`under_table_soccer_ball`（搁置于桌下水平六边形地砖上并配置合理滚动阻尼）、`galvanized_watering_can`（竖立于树干旁地面）及 `dark_glazed_planter_pot`（另可为可选附加的西侧黄口蓝釉花盆或四脚落地的 `radial_slatted_garden_table` 配置 `<freejoint>`）。\n   - 对非凸几何采用精细凸分解或组合基本体，**严密保留接触关键中空腔体与通行净空**：`radial_slatted_garden_table` 必须保留容纳 `inset_slate_turntable_disc` 的中央凹槽及桌下四象限镂空通道，使 `under_table_soccer_ball` 可在桌下水平地砖上自由滚向桌腿或底部 X 形木横撑；`hollow_cutout_wooden_vase` 必须构建**水平平整的内腔底面**并配合环绕中空侧壁碰撞体（严禁用单一实心凸包封堵瓶口），同时为 `dried_palm_and_sphere_bouquet` 配置**齐平贴合的平底下部枝束底座（`0.0 mm` 初始间隙）、真实下沉至下部枝茎的 `<inertial>` 质心（避免按均匀体积计算冠部惯量导致头重脚轻倾倒）及干摩擦接触**；并确保 `galvanized_watering_can` 与 `dark_glazed_planter_pot` 等静态搁置 `<freejoint>` 物件底面下方具备**局部水平平整的地形支撑接触面**。\n\n2. **实拍初态被动重力稳态平衡（`0.0 mm` 初始穿插，`< 5.0 mm` 沉降漂移）**：\n   - `submission/simulation/scene.xml` 默认初始状态必须精确对应实拍姿态，且所有碰撞接触面满足 **`0.0 mm` 初始体积穿插**。\n   - 在 `ctrl = 0` 下执行 `3.0 s` 被动重力仿真，全部活动自由度刚体的最大三维位置沉降漂移必须 **`< 5.0 mm`（`0.005 m`）**，零倾覆、零持续滚动、零异常摆动。\n\n3. **6 组纯角度单位（`rad`）旋转位置伺服执行器与以 `0.0` 为锚点的严格单侧 `ctrlrange` 契约（严禁原始力矩 `<motor>` 标签与对称 `[-a, +a]` 区间）**：\n   - 全部 6 组标准铰链统一以弧度（`rad`）建模，使 `qpos = 0`（`ref = 0`）与 `ctrl = 0` 在被动重力稳态期间精确保持**实拍静止角度**。\n   - 将下列 6 个标准 `*_motor` 执行器全部实现为旋转位置伺服（`<position>` 或具有合理 `kp` 与关节 `damping` 的 `<general biastype=\"affine\">`；**尽管执行器名称带有 `*_motor` 后缀，严禁使用原始力矩 `<motor>` 标签**），并声明**以 `0.0` 为锚点的严格单侧 `ctrlrange`**——沿该机构无遮挡运动方向设为 `\"0.0 +max\"` 或 `\"-max 0.0\"`（**严禁使用对称 `[-a, +a]` 区间**，杜绝门扇反撞门框或双门互锁）：\n     1. 关节 `turntable_disc_hinge` + 执行器 `turntable_disc_hinge_motor`（`inset_slate_turntable_disc`：桌面中心 `+Z` 竖直旋转轴，单侧 `ctrlrange` 如 `\"0.0 1.57\"`，单独指令驱动时在 **`600` 步内平顺旋转 `>= 1.10 rad`**，通过干摩擦平稳带动 `hollow_cutout_wooden_vase` 与 `dried_palm_and_sphere_bouquet` 同步转动且零卡滞零 NaN）。\n     2. 关节 `french_door_left_hinge` + 执行器 `french_door_left_hinge_motor`（`house_french_door_left`：东门梃竖直铰链，沿朝向敞开门洞中线小幅内收的无遮挡摆动方向设 `|max| >= 0.50` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺扫掠 `>= 0.35 rad`**）。\n     3. 关节 `french_door_right_hinge` + 执行器 `french_door_right_hinge_motor`（`house_french_door_right`：西门梃竖直铰链，沿朝向敞开门洞中线小幅内收的无遮挡摆动方向设 `|max| >= 0.50` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺扫掠 `>= 0.35 rad`**，不与对侧左门扇、墙边灌木或门框干涉）。\n     4. 关节 `shed_black_door_hinge` + 执行器 `shed_black_door_hinge_motor`（`garden_shed_black_door`：竖直门框铰链，朝向门前开阔草坪外开方向设 `|max| >= 0.55` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺扫掠 `>= 0.35 rad`**）。\n     5. 关节 `side_garden_gate_hinge` + 执行器 `side_garden_gate_hinge_motor`（`timber_side_garden_gate`：竖直门柱 T 形合页铰链，沿无遮挡摆动方向设 `|max| >= 0.55` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺扫掠 `>= 0.35 rad`**）。\n     6. 关节 `storage_chest_lid_hinge` + 执行器 `storage_chest_lid_hinge_motor`（`courtyard_storage_chest_lid`：后侧水平铰链，沿向上掀开远离箱体与前侧折叠木椅方向设 `|max| >= 0.55` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺上掀 `>= 0.35 rad`**）。\n\n4. **可复现诊断物理试验（仅在一次性运行副本上执行）**：\n   - 在不向 `submission/scene.blend` 或 `submission/simulation/scene.xml` 添加测试工具、不修改默认保存位姿的前提下，于临时运行副本上完成四项可复现物理试验并在 `submission/REPORT.md` 中如实汇报定量测量结果：\n     1. *多层支撑链与被动重力稳态（`3.0 s`）*：验证 `0.0 mm` 初始穿插、全部 `>= 11` 个活动刚体 `< 5.0 mm` 漂移，以及从 `dried_palm_and_sphere_bouquet -> hollow_cutout_wooden_vase -> inset_slate_turntable_disc -> radial_slatted_garden_table -> hexagonal_paver_patio_and_lawn_terrain` 的连续竖向传力接触。\n     2. *嵌入式石板转盘干摩擦随动旋转与花瓶偏心微扰*：驱动 `turntable_disc_hinge_motor` 旋转约四分之一圈（`>= 1.10 rad`）验证中空花瓶与花束的干摩擦随动稳定性，并对花瓶施加温和短暂偏心水平力验证支反力重分布与抗倾覆恢复。\n     3. *桌下足球滚动撞击木横撑/桌腿*：在桌下敞空净空内对 `under_table_soccer_ball` 施加短暂水平冲量，使其沿六边形地砖滚向邻近可触达的底部 X 形木横撑或桌腿，记录真实碰撞冲量、桌面底座反力及反弹/静止轨迹。\n     4. *门扇、侧门与储物箱盖扫掠净空核查*：分别单独驱动 5 组周界铰链执行器至单侧 `ctrlrange` 端点，核验 `>= 0.35 rad` 无碰撞扫掠行程。\n\n---\n\n## 6. 标定相机渲染、时间限制与交付清单\n\n- **标定相机可复现渲染 (`submission/render.py`)**：提供无头 Blender CLI 渲染脚本，支持 `--mode textured`（PBR 材质 + 透射玻璃 + 三维户外日光）与 `--mode clay`（完全相同 24 实体几何与全部 18 台未篡改标定相机 `\"0001_view_0001\"` .. `\"0018_view_0018\"` 在原生 `2594 × 1681` 画幅下的中性灰白素模渲染）。\n- **时间限制**：最长 **4 小时（`240 分钟` / `14,400 秒`）**。完成全部交付物与验证检查后允许提前提交。\n- **`submission/` 下六项法定交付物**：\n  1. `submission/scene.blend` — 以 `2594 × 1681` 保存并具备 `Frames 1..3` 静态烘焙变换的自包含 Blender 4.5 LTS 场景，含全部 24 个解耦实体、外围背面剔除围墙、打包/相对路径纹理、三维户外照明及全部 18 台标定相机（`\"0001_view_0001\"` .. `\"0018_view_0018\"`）。\n  2. `submission/simulation/scene.xml` — 实拍初态自包含 MuJoCo XML 物理孪生场景（网格资源均位于 `submission/simulation/` 内，`0.0 mm` 初始穿插、`>= 11` 个活动自由度刚体 `3.0 s` 被动重力漂移 `< 5.0 mm`、全部 6 组以 `0.0` 为锚点的单侧旋转 `<position>` 伺服执行器）。\n  3. `submission/coordinate_transform.json` — 符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 全局相似变换文件（含尺度、旋转、平移、逆变换、单位与尺度先验依据）。\n  4. `submission/scene_manifest.json` — 符合 `SCENE_MANIFEST.md` 的完整对象与物理组件映射清单。\n  5. `submission/render.py` — 支持全纹理与中性素模两种模式的 18 标定相机无头 Blender 渲染脚本。\n  6. `submission/REPORT.md` — 简明技术报告，如实记录重建流程、尺度先验与不确定度、未观测补全假设，以及被动重力稳态、6 组执行器扫掠与四项物理接触试验的定量结果（`passed` / `failed` / `not run`）。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact Blender mesh/camera object names from `submission/scene.blend` and exact MuJoCo body, geom, joint, and actuator names from `submission/simulation/scene.xml`. Every entity under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n- `hexagonal_paver_patio_and_lawn_terrain` must be a **continuous finite-thickness ground slab (`>= 0.15 m` vertical thickness, subdivided to `>= 400` triangles)** spanning the level central hexagonal concrete paver patio beneath `radial_slatted_garden_table`, the surrounding grass lawn and house-side concrete apron, the `Courtyard-East` raised stone-curbed planting bed, timber vegetable frame, concrete steps with black tubular iron handrails, and upper terrace landing, plus the `Courtyard-West` sunken pond coping and metal safety grates.\n- `radial_slatted_garden_table` binds **only the circular radial-plank timber tabletop (with an open central circular cutout for `inset_slate_turntable_disc`), its 4 vertical square timber legs, and its crossed lower X-base timber stretcher rails** (preserving full open under-table headroom and open quadrant clearances around `under_table_soccer_ball`; solid cylinder/box table shortcuts and hallucinated dining chairs are strictly forbidden).\n- `dark_glazed_planter_pot` and `twin_step_terracotta_planters` bind **only the rigid ceramic/terracotta planter pot bodies (and soil rim)** so their bounding boxes represent the rigid containers rather than tall sapling branches; `pond_border_spheres_and_glazed_pots` binds **only the two rigid reflective metallic spheres and the rigid yellow-rimmed dark-blue glazed ceramic pot bodies (excluding flexible conifer shoots)**; `timber_side_garden_gate` binds **only the movable vertical-slatted gate leaf** inside the fixed gate posts/lintel of `ivy_brick_shed_and_fence_perimeter`.\n- Configure the **outer (non-courtyard) backfaces** of `brick_house_facade_and_windows` and `ivy_brick_shed_and_fence_perimeter` with inward-facing courtyard normals and `material.use_backface_culling = True` so external 4-quadrant oblique diagnostic cameras inspect the courtyard interior unobstructed while all 18 calibrated cameras render solid brick elevations, ivy walls, and timber fencing.\n- Every canonical `*_motor` actuator in `submission/simulation/scene.xml` must be a position-controlled rotational servo (`<position>` or `<general biastype=\"affine\">`; **raw torque `<motor>` tags are strictly forbidden despite the `*_motor` actuator naming convention**) holding the photographed resting angle at `qpos = 0` / `ctrl = 0` and declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** (`\"0.0 +max\"` or `\"-max 0.0\"` aligned with that joint's unobstructed travel direction; symmetric `[-a, +a]` ranges are strictly forbidden).\n\n```json\n{\n  \"entities\": {\n    \"hexagonal_paver_patio_and_lawn_terrain\": {\n      \"object_names\": [\"<subdivided_finite_thickness_hexagonal_paver_patio_grass_lawn_east_steps_handrails_raised_beds_and_west_pond_grates>\"],\n      \"mujoco_bodies\": [\"<static_courtyard_terrain_and_steps_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"radial_slatted_garden_table\": {\n      \"object_names\": [\"<weathered_radial_plank_round_timber_tabletop_with_central_aperture_four_square_legs_and_crossed_x_stretcher_base>\"],\n      \"mujoco_bodies\": [\"<radial_slatted_garden_table_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"inset_slate_turntable_disc\": {\n      \"object_names\": [\"<flush_circular_dark_slate_lazy_susan_turntable_inset_disc>\"],\n      \"mujoco_bodies\": [\"<articulated_inset_slate_turntable_disc_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"hollow_cutout_wooden_vase\": {\n      \"object_names\": [\"<sculpted_ovoid_hollow_wooden_vase_with_open_top_mouth_and_opposing_northeast_larger_and_southwest_smaller_circular_side_cutout_apertures>\"],\n      \"mujoco_bodies\": [\"<freejoint_hollow_cutout_wooden_vase_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dried_palm_and_sphere_bouquet\": {\n      \"object_names\": [\"<dried_fan_palm_leaf_woven_spheres_seed_pods_and_twigs_bouquet_seated_in_vase_cavity>\"],\n      \"mujoco_bodies\": [\"<freejoint_dried_palm_and_sphere_bouquet_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"under_table_soccer_ball\": {\n      \"object_names\": [\"<teal_green_and_black_pentagon_soccer_ball_on_patio_in_courtyard_north_x_stretcher_quadrant>\"],\n      \"mujoco_bodies\": [\"<freejoint_under_table_soccer_ball_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"brick_house_facade_and_windows\": {\n      \"object_names\": [\"<courtyard_south_stock_brick_house_facade_sash_windows_downpipes_fixed_french_door_frame_and_wall_shrubs>\"],\n      \"mujoco_bodies\": [\"<static_brick_house_facade_and_frames_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"house_french_door_left\": {\n      \"object_names\": [\"<outward_open_white_framed_glazed_french_casement_door_left_east_leaf>\"],\n      \"mujoco_bodies\": [\"<articulated_house_french_door_left_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"house_french_door_right\": {\n      \"object_names\": [\"<outward_open_white_framed_glazed_french_casement_door_right_west_leaf_with_handle>\"],\n      \"mujoco_bodies\": [\"<articulated_house_french_door_right_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"ivy_brick_shed_and_fence_perimeter\": {\n      \"object_names\": [\"<courtyard_north_and_west_brick_shed_wall_ivy_brick_perimeter_hedges_west_timber_fence_buddha_statue_and_gate_frame>\"],\n      \"mujoco_bodies\": [\"<static_ivy_brick_shed_and_fence_perimeter_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"garden_shed_black_door\": {\n      \"object_names\": [\"<northwest_brick_outbuilding_black_vertical_plank_timber_door_leaf_and_hardware>\"],\n      \"mujoco_bodies\": [\"<articulated_garden_shed_black_door_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"timber_side_garden_gate\": {\n      \"object_names\": [\"<northwest_vertical_slatted_timber_side_garden_gate_leaf_with_black_t_hinges_only>\"],\n      \"mujoco_bodies\": [\"<articulated_timber_side_garden_gate_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"garden_tree_trunk\": {\n      \"object_names\": [\"<mature_multi_stemmed_courtyard_east_tree_trunk_beside_patio_and_steps>\"],\n      \"mujoco_bodies\": [\"<static_garden_tree_trunk_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"galvanized_watering_can\": {\n      \"object_names\": [\"<silver_galvanized_metal_watering_can_with_top_handle_and_spout_beside_tree_trunk>\"],\n      \"mujoco_bodies\": [\"<freejoint_galvanized_watering_can_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"kids_plastic_garden_slide\": {\n      \"object_names\": [\"<orange_ladder_and_green_chute_kids_garden_slide_with_draped_grey_top_mat>\"],\n      \"mujoco_bodies\": [\"<static_or_freejoint_kids_plastic_garden_slide_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folded_patio_umbrella\": {\n      \"object_names\": [\"<folded_slate_green_canvas_patio_umbrella_with_wooden_pole_leaning_by_house_wall>\"],\n      \"mujoco_bodies\": [\"<static_or_supported_folded_patio_umbrella_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folded_wooden_garden_chairs\": {\n      \"object_names\": [\"<folded_slatted_hardwood_garden_chairs_on_southwest_apron_in_front_of_storage_chest>\"],\n      \"mujoco_bodies\": [\"<static_or_freejoint_folded_wooden_garden_chairs_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"courtyard_storage_chest_base\": {\n      \"object_names\": [\"<southwest_black_paneled_outdoor_storage_chest_lower_housing_body>\"],\n      \"mujoco_bodies\": [\"<static_courtyard_storage_chest_base_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"courtyard_storage_chest_lid\": {\n      \"object_names\": [\"<southwest_black_outdoor_storage_chest_hinged_overhanging_top_lid>\"],\n      \"mujoco_bodies\": [\"<articulated_courtyard_storage_chest_lid_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wooden_garden_hutch\": {\n      \"object_names\": [\"<southwest_brown_timber_garden_hutch_with_mesh_front_and_pitched_green_roof>\"],\n      \"mujoco_bodies\": [\"<static_or_freejoint_wooden_garden_hutch_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"upper_terrace_wooden_bench\": {\n      \"object_names\": [\"<courtyard_east_upper_terrace_weathered_slatted_wooden_garden_bench>\"],\n      \"mujoco_bodies\": [\"<static_or_freejoint_upper_terrace_wooden_bench_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dark_glazed_planter_pot\": {\n      \"object_names\": [\"<northeast_dark_brown_glazed_bellied_ceramic_planter_pot_body_only>\"],\n      \"mujoco_bodies\": [\"<freejoint_dark_glazed_planter_pot_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"twin_step_terracotta_planters\": {\n      \"object_names\": [\"<pair_of_fluted_cream_terracotta_conical_planter_pot_bodies_flanking_east_steps_only>\"],\n      \"mujoco_bodies\": [\"<freejoint_or_supported_step_terracotta_planter_left_body>\", \"<freejoint_or_supported_step_terracotta_planter_right_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"pond_border_spheres_and_glazed_pots\": {\n      \"object_names\": [\"<west_pond_border_two_rigid_reflective_metallic_garden_spheres_and_rigid_yellow_rimmed_blue_glazed_ceramic_pot_bodies_only>\"],\n      \"mujoco_bodies\": [\"<freejoint_west_blue_glazed_planter_pot_body>\", \"<static_or_freejoint_pond_metallic_spheres_body>\"],\n      \"completion_status\": \"observed\"\n    }\n  },\n  \"shots\": {\n    \"view_0001_north_shed_and_centerpiece\": {\n      \"camera_object\": \"0001_view_0001\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0004_east_terrace_steps_and_bench\": {\n      \"camera_object\": \"0004_view_0004\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0006_south_house_french_doors_and_slide\": {\n      \"camera_object\": \"0006_view_0006\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0008_southwest_chairs_hutch_and_pond\": {\n      \"camera_object\": \"0008_view_0008\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0010_northwest_gate_shed_and_pond\": {\n      \"camera_object\": \"0010_view_0010\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0018_elevated_turntable_and_watering_can\": {\n      \"camera_object\": \"0018_view_0018\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<list_at_least_11_non_welded_articulated_hinge_or_freejoint_courtyard_mujoco_body_names>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"inset_slate_turntable_disc\": {\n        \"joint_name\": \"turntable_disc_hinge\",\n        \"actuator_name\": \"turntable_disc_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"house_french_door_left\": {\n        \"joint_name\": \"french_door_left_hinge\",\n        \"actuator_name\": \"french_door_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"house_french_door_right\": {\n        \"joint_name\": \"french_door_right_hinge\",\n        \"actuator_name\": \"french_door_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"garden_shed_black_door\": {\n        \"joint_name\": \"shed_black_door_hinge\",\n        \"actuator_name\": \"shed_black_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"timber_side_garden_gate\": {\n        \"joint_name\": \"side_garden_gate_hinge\",\n        \"actuator_name\": \"side_garden_gate_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"courtyard_storage_chest_lid\": {\n        \"joint_name\": \"storage_chest_lid_hinge\",\n        \"actuator_name\": \"storage_chest_lid_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      }\n    },\n    \"freejoint_garden_props\": [\n      \"<hollow_cutout_wooden_vase_body>\",\n      \"<dried_palm_and_sphere_bouquet_body>\",\n      \"<under_table_soccer_ball_body>\",\n      \"<galvanized_watering_can_body>\",\n      \"<dark_glazed_planter_pot_body>\",\n      \"<optional_additional_non_welded_planter_or_table_freejoint_bodies>\"\n    ]\n  }\n}\n```\n",
+  "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n在 `submission/scene_manifest.json` 中准确填写 `submission/scene.blend` 内的真实 Blender 网格与标定相机对象名，以及 `submission/simulation/scene.xml` 内的真实 MuJoCo 刚体（body）、碰撞体（geom）、关节（joint）与执行器（actuator）名称。`\"entities\"` 下的每个标准实体必须绑定至独立、未合并的 Blender 网格对象：\n- `hexagonal_paver_patio_and_lawn_terrain` 必须构建为**具有真实有限厚度（垂直厚度 `>= 0.15 m`）且细分三角面数 `>= 400` 的连续庭院地形底板**，完整涵盖圆桌下方的水平六边形水泥砖露台、周边草坪与南侧房屋混凝土地坪、庭院东侧石砌抬升花坛与木框菜畦、带黑色圆管铁扶手的混凝土台阶及上层露台地面，以及庭院西侧带金属防护格栅的下沉水池边框。\n- `radial_slatted_garden_table` **仅绑定放射状拼接圆形木桌面（中央留出容纳 `inset_slate_turntable_disc` 的圆形嵌孔）、4 根垂直方木桌腿与底部交叉 X 形木横撑底座**（必须完整保留桌下镂空负空间与围绕 `under_table_soccer_ball` 的四象限通透净空；严禁简化为实心圆柱/方盒墩座，亦严禁凭空捏造餐椅）。\n- `dark_glazed_planter_pot` 与 `twin_step_terracotta_planters` **仅绑定刚性陶瓷/赤陶花盆盆体本身（及盆口土面）**，勿将高挑幼树枝叶并入花盆网格以免抬高包围盒顶面；`pond_border_spheres_and_glazed_pots` **仅绑定两只刚性反光金属装饰球与刚性黄口深蓝釉陶瓷花盆盆体本身（不含柔性松柏嫩枝）**；`timber_side_garden_gate` **仅绑定可转动竖向木栅侧门门扇本体**（外侧固定门柱与上横梁归入 `ivy_brick_shed_and_fence_perimeter`）。\n- 将 `brick_house_facade_and_windows` 与 `ivy_brick_shed_and_fence_perimeter` 的**外围背向庭院外壳配置为法线朝向庭院内侧并开启 `material.use_backface_culling = True`**，使外部四象限斜俯视诊断相机可无遮挡检视庭院内部，同时全部 18 台庭院内标定相机仍完整渲染砖墙立面、常春藤围墙与木栅栏。\n- `submission/simulation/scene.xml` 中的全部 6 个标准 `*_motor` 执行器必须采用位置伺服控制（`<position>` 或 `<general biastype=\"affine\">`；**尽管执行器名称带有 `*_motor` 后缀，严禁使用原始力矩 `<motor>` 标签**），在 `qpos = 0` / `ctrl = 0` 时精确保持实拍静止姿态，并声明**以 `0.0` 为锚点的严格单侧 `ctrlrange`**（沿无遮挡运动方向设为 `\"0.0 +max\"` 或 `\"-max 0.0\"`，严禁使用对称 `[-a, +a]` 区间）。\n\n```json\n{\n  \"entities\": {\n    \"hexagonal_paver_patio_and_lawn_terrain\": {\n      \"object_names\": [\"<细分400面以上且厚度不小于0.15m的六边形铺装露台_草坪_东侧台阶铁扶手抬升花坛_西侧水池金属格栅连续地形>\"],\n      \"mujoco_bodies\": [\"<静态庭院地形与台阶刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"radial_slatted_garden_table\": {\n      \"object_names\": [\"<放射状木板圆形桌面_中央嵌孔_四根垂直方木腿与底部交叉X形木横撑底座>\"],\n      \"mujoco_bodies\": [\"<放射木板圆桌刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"inset_slate_turntable_disc\": {\n      \"object_names\": [\"<桌面中央齐平嵌入式深色石板圆形旋转转盘>\"],\n      \"mujoco_bodies\": [\"<铰接嵌入式石板转盘刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"hollow_cutout_wooden_vase\": {\n      \"object_names\": [\"<顶部敞口且下部两侧宽面带东北大圆孔与西南小圆孔对穿镂空的卵形中空木雕花瓶>\"],\n      \"mujoco_bodies\": [\"<六自由度中空镂空木花瓶刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dried_palm_and_sphere_bouquet\": {\n      \"object_names\": [\"<插置于木花瓶内腔的干扇叶棕榈_藤编圆球_松果与干枝花束>\"],\n      \"mujoco_bodies\": [\"<六自由度干棕榈球饰花束刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"under_table_soccer_ball\": {\n      \"object_names\": [\"<桌下正北X横撑象限内搁置于六边形地砖上的青绿黑五边形足球>\"],\n      \"mujoco_bodies\": [\"<六自由度桌下足球刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"brick_house_facade_and_windows\": {\n      \"object_names\": [\"<庭院南侧黄红砖住宅立面_白框多格推拉窗_落水管_法式双门固定外框与墙边灌木>\"],\n      \"mujoco_bodies\": [\"<静态砖砌住宅立面与门窗框刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"house_french_door_left\": {\n      \"object_names\": [\"<向外敞开的白框落地玻璃法式左门扇_东侧门梃铰接>\"],\n      \"mujoco_bodies\": [\"<铰接住宅法式左门扇刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"house_french_door_right\": {\n      \"object_names\": [\"<向外敞开带执手的白框落地玻璃法式右门扇_西侧门梃铰接>\"],\n      \"mujoco_bodies\": [\"<铰接住宅法式右门扇刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"ivy_brick_shed_and_fence_perimeter\": {\n      \"object_names\": [\"<庭院北侧与西侧红砖工具房墙体_常春藤砖围墙绿篱_西侧深色竖板木栅栏_坐佛雕像与侧门固定门框>\"],\n      \"mujoco_bodies\": [\"<静态常春藤砖墙工具房与木栅栏围护刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"garden_shed_black_door\": {\n      \"object_names\": [\"<西北砖砌工具房黑色竖板木门扇及五金锁扣>\"],\n      \"mujoco_bodies\": [\"<铰接工具房黑色木门扇刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"timber_side_garden_gate\": {\n      \"object_names\": [\"<西北角带黑色T形合页的竖向木条庭院侧门门扇本体>\"],\n      \"mujoco_bodies\": [\"<铰接木条庭院侧门刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"garden_tree_trunk\": {\n      \"object_names\": [\"<庭院东侧紧邻露台与台阶的多分枝成年庭院树干>\"],\n      \"mujoco_bodies\": [\"<静态庭院主树干刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"galvanized_watering_can\": {\n      \"object_names\": [\"<树干旁竖立放置的银灰色镀锌铁皮长嘴洒水壶>\"],\n      \"mujoco_bodies\": [\"<六自由度镀锌洒水壶刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"kids_plastic_garden_slide\": {\n      \"object_names\": [\"<南侧草坪上的橙色踏步梯绿色滑道儿童塑料滑梯及顶部搭放灰布垫>\"],\n      \"mujoco_bodies\": [\"<静态或自由度儿童塑料滑梯刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folded_patio_umbrella\": {\n      \"object_names\": [\"<斜靠南侧砖墙立面的收拢灰绿色帆布木杆遮阳伞>\"],\n      \"mujoco_bodies\": [\"<静态或受支撑收拢遮阳伞刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folded_wooden_garden_chairs\": {\n      \"object_names\": [\"<西南侧储物箱前方地面叠放的木条折叠花园椅>\"],\n      \"mujoco_bodies\": [\"<静态或自由度折叠木花园椅刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"courtyard_storage_chest_base\": {\n      \"object_names\": [\"<西南侧靠墙黑色户外储物箱下部箱体>\"],\n      \"mujoco_bodies\": [\"<静态户外储物箱箱体刚体>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"courtyard_storage_chest_lid\": {\n      \"object_names\": [\"<西南侧黑色户外储物箱后侧水平铰接顶盖>\"],\n      \"mujoco_bodies\": [\"<铰接户外储物箱顶盖刚体>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wooden_garden_hutch\": {\n      \"object_names\": [\"<西南角带铁丝网前窗与绿色斜顶的棕色木制花园宠物笼舍>\"],\n      \"mujoco_bodies\": [\"<静态或自由度木制宠物笼舍刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"upper_terrace_wooden_bench\": {\n      \"object_names\": [\"<庭院东侧上层露台靠后砖墙的风化木条花园长椅>\"],\n      \"mujoco_bodies\": [\"<静态或自由度上层露台木长椅刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dark_glazed_planter_pot\": {\n      \"object_names\": [\"<东北侧石砌花坛边沿的深棕黑釉鼓腹陶瓷大花盆盆体>\"],\n      \"mujoco_bodies\": [\"<六自由度深色釉面大花盆刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"twin_step_terracotta_planters\": {\n      \"object_names\": [\"<东侧台阶与黑铁扶手两侧对称摆放的一对竖纹浅赤陶锥形花盆盆体>\"],\n      \"mujoco_bodies\": [\"<台阶左侧赤陶花盆刚体>\", \"<台阶右侧赤陶花盆刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"pond_border_spheres_and_glazed_pots\": {\n      \"object_names\": [\"<西侧水池金属格栅边缘的两只刚性反光金属装饰圆球与刚性黄口深蓝釉圆柱陶瓷花盆盆体>\"],\n      \"mujoco_bodies\": [\"<六自由度西侧黄口蓝釉花盆刚体>\", \"<西侧水池金属装饰球刚体>\"],\n      \"completion_status\": \"observed\"\n    }\n  },\n  \"shots\": {\n    \"view_0001_north_shed_and_centerpiece\": {\n      \"camera_object\": \"0001_view_0001\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0004_east_terrace_steps_and_bench\": {\n      \"camera_object\": \"0004_view_0004\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0006_south_house_french_doors_and_slide\": {\n      \"camera_object\": \"0006_view_0006\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0008_southwest_chairs_hutch_and_pond\": {\n      \"camera_object\": \"0008_view_0008\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0010_northwest_gate_shed_and_pond\": {\n      \"camera_object\": \"0010_view_0010\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0018_elevated_turntable_and_watering_can\": {\n      \"camera_object\": \"0018_view_0018\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<列出至少11个非焊死的铰链关节或freejoint庭院活动刚体名称>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"inset_slate_turntable_disc\": {\n        \"joint_name\": \"turntable_disc_hinge\",\n        \"actuator_name\": \"turntable_disc_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"house_french_door_left\": {\n        \"joint_name\": \"french_door_left_hinge\",\n        \"actuator_name\": \"french_door_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"house_french_door_right\": {\n        \"joint_name\": \"french_door_right_hinge\",\n        \"actuator_name\": \"french_door_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"garden_shed_black_door\": {\n        \"joint_name\": \"shed_black_door_hinge\",\n        \"actuator_name\": \"shed_black_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"timber_side_garden_gate\": {\n        \"joint_name\": \"side_garden_gate_hinge\",\n        \"actuator_name\": \"side_garden_gate_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"courtyard_storage_chest_lid\": {\n        \"joint_name\": \"storage_chest_lid_hinge\",\n        \"actuator_name\": \"storage_chest_lid_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      }\n    },\n    \"freejoint_garden_props\": [\n      \"<hollow_cutout_wooden_vase_刚体名>\",\n      \"<dried_palm_and_sphere_bouquet_刚体名>\",\n      \"<under_table_soccer_ball_刚体名>\",\n      \"<galvanized_watering_can_刚体名>\",\n      \"<dark_glazed_planter_pot_刚体名>\",\n      \"<可选附加非焊死花盆或圆桌freejoint刚体名>\"\n    ]\n  }\n}\n```\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — 18-View Calibrated Brick-Walled Garden Courtyard & MuJoCo Twin)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`, `CAMERA_FORMAT.md`, `inputs.json`.\n   - `images/0001_view_0001.jpg` through `images/0018_view_0018.jpg` (`18` calibrated 360-degree garden courtyard photographs).\n   - `cameras/0001_view_0001.json` through `cameras/0018_view_0018.json` (`18` fixed OpenCV `PINHOLE` camera calibration records at native `2594 × 1681` resolution, distortion `\"none\"`).\n\n2. **Coordinate, Camera & Decoupled Geometry Constraints**:\n   - Use one right-handed, `+Z`-up, meter-scaled scene frame related to the dataset frame by **one invertible global similarity transform** recorded in `submission/coordinate_transform.json` (`CAMERA_FORMAT.md`).\n   - Keep all 18 camera intrinsics and relative extrinsics strictly fixed. Instantiate all 18 Blender camera objects inside `submission/scene.blend` using exact canonical `image_id` names `\"0001_view_0001\"` through `\"0018_view_0018\"` (`hide_render = False`), configuring each camera with `sensor_fit = 'HORIZONTAL'` (or `'AUTO'`) derived from `K` and `2594 × 1681`. Save `submission/scene.blend` with the native calibrated render resolution (`scene.render.resolution_x = 2594`, `scene.render.resolution_y = 1681`, `pixel_aspect_x = pixel_aspect_y = 1.0`) and static baked transforms across `Frames 1..3` (`scene.frame_start = 1`, `scene.frame_end = 3`, `scene.frame_current = 1`).\n   - Decouple all **24 canonical entities** specified in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects in `submission/scene.blend` (**never hallucinate dining chairs around the round table**):\n     * `hexagonal_paver_patio_and_lawn_terrain` must be a **subdivided finite-thickness courtyard ground slab (`>= 0.15 m` vertical thickness, `>= 400` triangles)** with a level hexagonal concrete paver surface under `radial_slatted_garden_table` transitioning into the surrounding grass lawn, `Courtyard-East` stone-curbed raised beds, concrete steps with black iron handrails, and upper terrace, plus `Courtyard-West` metal-grated pond coping.\n     * Configure the outer (non-courtyard) backfaces of `brick_house_facade_and_windows` and `ivy_brick_shed_and_fence_perimeter` with inward-facing courtyard normals and **`material.use_backface_culling = True`** so external 4-quadrant oblique diagnostic cameras inspect the courtyard interior unobstructed while all 18 calibrated cameras render solid brick elevations, ivy walls, and timber fencing.\n     * Preserve true hollow negative spaces: open under-table cavity and four open X-stretcher quadrants beneath `radial_slatted_garden_table` (never a solid cylinder/box pedestal), flush rotating `inset_slate_turntable_disc` inside the central tabletop recess, connected hollow interior cavity of `hollow_cutout_wooden_vase` with both its open top mouth (seating `dried_palm_and_sphere_bouquet`) and its **two opposing circular side cutout apertures** (a larger circular cutout on its `Courtyard-North-East` broad face and a smaller opposite circular cutout on its `Courtyard-South-West` broad face, pass-through visible in `View 0008`) uncapped, genuine non-interpenetrating separation between `under_table_soccer_ball` (resting in the `Courtyard-North` X-stretcher quadrant) and the lower timber X-stretcher rails, open doorway aperture between `house_french_door_left` and `house_french_door_right`, and open A-frame space under `kids_plastic_garden_slide`.\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS scene with Principled BSDF / PBR materials (weathered radial timber, dark slate turntable, carved hollow wood, dried botanicals, teal-and-black soccer ball, masonry, transmissive French-door glass, galvanized metal, glazed/terracotta ceramics, foliage), packed or local relative textures, outdoor 3D sky/sun lighting, all 24 decoupled entities, and all 18 calibrated cameras (`\"0001_view_0001\"` .. `\"0018_view_0018\"`).\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo XML scene (all referenced meshes stored inside `submission/simulation/`, `timestep=\"0.002\"`, `gravity=\"0 0 -9.81\"`) initialized at `0.0 mm` penetration in the photographed state, containing **`>= 11` movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s` with `ctrl = 0`) and **`>= 6` articulated `hinge` joints** driven by the 6 canonical rotational position servos (`<position>` or `<general biastype=\"affine\">`; **raw torque `<motor>` tags are strictly forbidden despite the `*_motor` actuator naming convention**: `turntable_disc_hinge_motor`, `french_door_left_hinge_motor`, `french_door_right_hinge_motor`, `shed_black_door_hinge_motor`, `side_garden_gate_hinge_motor`, `storage_chest_lid_hinge_motor`) alongside `>= 5` non-welded `6-DOF <freejoint>` garden props (`hollow_cutout_wooden_vase`, `dried_palm_and_sphere_bouquet`, `under_table_soccer_ball` with realistic rolling damping, `galvanized_watering_can`, `dark_glazed_planter_pot`, plus optional additional `<freejoint>` planters/table). For `< 5.0 mm` equilibrium, model `hollow_cutout_wooden_vase` with a level horizontal interior socket floor surrounded by hollow wall colliders paired with a flush flat lower stem-bundle seating base (`0.0 mm` initial gap), realistic lower-stem-weighted `<inertial>` center of mass (avoiding top-heavy uniform-volume crown inertia), and dry friction on `dried_palm_and_sphere_bouquet`, and provide locally level horizontal terrain support patches beneath resting `<freejoint>` bases (`galvanized_watering_can`, `dark_glazed_planter_pot`). Every canonical `*_motor` actuator MUST hold the exact photographed resting angle at `qpos = 0` / `ctrl = 0` and declare a **strictly one-sided `ctrlrange` anchored at `0.0`** (`\"0.0 +max\"` or `\"-max 0.0\"`, **symmetric `[-a, +a]` ranges strictly forbidden**; note that outward-open `house_french_door_left`/`right` achieve unobstructed `>= 0.35 rad` travel by partially closing inward toward the open doorway centerline) so commanding `turntable_disc_hinge_motor` sweeps `>= 1.10 rad` and commanding each of the 5 door/gate/lid actuators individually sweeps `>= 0.35 rad` within `600` steps collision-free and NaN-free.\n   - `submission/coordinate_transform.json`: Global `dataset_to_scene` similarity transform JSON matching `CAMERA_FORMAT.md`.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n   - `submission/render.py`: Reproducible headless Blender rendering script supporting `--mode textured` and `--mode clay` across all 18 calibrated cameras.\n   - `submission/REPORT.md`: Technical report documenting the metric scale prior, unobserved-region completions, and quantitative MuJoCo verification measurements (`passed` / `failed` / `not run`).\n",
+  "protocol_md_zh": "# 执行与交付规约 (`3D_Track` — 18 视角标定英式砖墙庭院花园与 MuJoCo 物理孪生重建)\n\n1. **法定只读输入（严禁修改）**：\n   - `CASE.json`、`PROMPT.md`、`PROTOCOL.md`、`SCENE_MANIFEST.md`、`CAMERA_FORMAT.md`、`inputs.json`。\n   - `images/0001_view_0001.jpg` 至 `images/0018_view_0018.jpg`（`18` 张 360 度环绕英式砖墙庭院花园实拍图像）。\n   - `cameras/0001_view_0001.json` 至 `cameras/0018_view_0018.json`（`18` 份固定 OpenCV `PINHOLE` 相机标定文件，原生标定分辨率 `2594 × 1681`，畸变模型 `\"none\"`）。\n\n2. **坐标系、标定相机与 24 实体几何解耦硬约束**：\n   - 全场景统一采用右手系、`+Z` 竖直向上、以米（`m`）为单位的三维世界坐标系，仅允许通过记录于 `submission/coordinate_transform.json` 的**单一全局可逆相似变换**与数据集坐标系对齐（严格遵循 `CAMERA_FORMAT.md`）。\n   - 严格锁定全部 18 台相机内参矩阵 `K` 与相对外参。在 `submission/scene.blend` 中以标准 `image_id` 名称 `\"0001_view_0001\"` 至 `\"0018_view_0018\"` 实例化全部 18 个相机对象（`hide_render = False`），基于 `K` 与 `2594 × 1681` 配置 `sensor_fit = 'HORIZONTAL'`（或 `'AUTO'`）。保存 `submission/scene.blend` 时必须保留原生标定渲染分辨率（`scene.render.resolution_x = 2594`、`scene.render.resolution_y = 1681`、`pixel_aspect_x = pixel_aspect_y = 1.0`），并在 `Frames 1..3`（`scene.frame_start = 1`、`scene.frame_end = 3`、`scene.frame_current = 1`）保持静态烘焙变换零漂移。\n   - 按 `SCENE_MANIFEST.md` 将全部 **24 个标准实体**解耦为独立、未合并的 Blender 网格对象（**圆桌周围实拍无任何餐椅，严禁凭空捏造餐椅**）：\n     * `hexagonal_paver_patio_and_lawn_terrain` 必须构建为**细分三角面数 `>= 400` 且具备真实有限垂直厚度（`>= 0.15 m`）的连续庭院地形底板**，确保圆桌下方六边形水泥地砖铺装水平平整，并自然衔接周边草坪、庭院东侧石砌抬升花坛与带黑铁扶手的混凝土台阶及上层露台、以及庭院西侧带金属防护格栅的下沉水池边框。\n     * 将 `brick_house_facade_and_windows` 与 `ivy_brick_shed_and_fence_perimeter` 背向庭院的外围背面设为法线朝向庭院内侧并开启 **`material.use_backface_culling = True`**，确保外部四象限斜俯视诊断渲染无遮挡看清庭院内部，同时全部 18 台标定相机仍渲染完整砖墙立面、常春藤围墙与木栅栏。\n     * 完整保留真实中空负空间：`radial_slatted_garden_table` 桌下敞口腔体与底部交叉 X 形木横撑四周四个通透象限（严禁建成实心圆柱/方墩）、嵌于桌面圆孔内的旋转石板圆盘 `inset_slate_turntable_disc`、`hollow_cutout_wooden_vase` 内外连通的中空器壁及其敞开顶口（承插 `dried_palm_and_sphere_bouquet`）与**下部两侧宽面对穿的圆形镂空孔**（`Courtyard-North-East` 东北侧宽面较大圆孔与 `Courtyard-South-West` 西南侧宽面较小对侧圆孔，`View 0008` 可见双孔对穿透光，严禁封口填实）、桌下 `Courtyard-North` 正北 X 横撑象限内 `under_table_soccer_ball` 与底部 X 形木横撑之间的真实无穿模间隙、`house_french_door_left` 与 `house_french_door_right` 之间的贯通门洞，以及 `kids_plastic_garden_slide` 梯架下方的镂空空间。\n\n3. **六项法定交付物 (`submission/`)**：\n   - `submission/scene.blend`：自包含 Blender 4.5 LTS 场景，包含全部 24 个解耦实体、Principled BSDF / PBR 材质（风化放射木纹、深色石板转盘、中空木雕、干棕榈花束、青黑足球、黄红砖墙、透射玻璃法式门、镀锌铁皮洒水壶、釉面与赤陶花盆、庭院植被）、打包或相对路径纹理、真实户外天光/日光照明，以及全部 18 台标定相机（`\"0001_view_0001\"` .. `\"0018_view_0018\"`）。\n   - `submission/simulation/scene.xml`：自包含 MuJoCo XML 物理场景（所有引用网格均存于 `submission/simulation/` 相对路径下，推荐 `timestep=\"0.002\"`，`gravity=\"0 0 -9.81\"`），默认实拍初始姿态 `0.0 mm` 初始穿插，包含 **`>= 11` 个非焊死活动自由度刚体**（在 `ctrl = 0` 下经 `3.0 s` 被动重力仿真最大三维漂移 `< 5.0 mm`）及 **`>= 6` 个铰链关节（`hinge`）**——由 6 个标准旋转位置伺服执行器（`<position>` 或 `<general biastype=\"affine\">`；**尽管执行器名称带有 `*_motor` 后缀，严禁使用原始力矩 `<motor>` 标签**：`turntable_disc_hinge_motor`、`french_door_left_hinge_motor`、`french_door_right_hinge_motor`、`shed_black_door_hinge_motor`、`side_garden_gate_hinge_motor`、`storage_chest_lid_hinge_motor`）驱动，并配合 `>= 5` 个非焊死 `6-DOF <freejoint>` 庭院物件（`hollow_cutout_wooden_vase`、`dried_palm_and_sphere_bouquet`、具备真实滚动阻尼的 `under_table_soccer_ball`、`galvanized_watering_can`、`dark_glazed_planter_pot` 及可选附加 `<freejoint>` 花盆/圆桌）。为稳定满足 `< 5.0 mm` 重力稳态，应将 `hollow_cutout_wooden_vase` 内腔建为水平平整的内底面配合环绕中空壁碰撞体，并为 `dried_palm_and_sphere_bouquet` 配置齐平贴合的平底枝束底座（`0.0 mm` 初始间隙）、真实下沉至下部枝茎的 `<inertial>` 质心（避免按均匀体积计算导致头重脚轻）及干摩擦接触，同时确保 `galvanized_watering_can` 与 `dark_glazed_planter_pot` 等 `<freejoint>` 物件底面下方具备局部水平平整的地形支撑面。每个 `*_motor` 执行器必须在 `qpos = 0` / `ctrl = 0` 时保持实拍静止角度，并声明**以 `0.0` 为锚点的严格单侧 `ctrlrange`**（`\"0.0 +max\"` 或 `\"-max 0.0\"`，**严禁对称 `[-a, +a]` 区间**；实拍已向外敞开的 `house_french_door_left`/`right` 通过朝敞开门洞中线方向小幅内收即可获得无遮挡 `>= 0.35 rad` 单侧行程），使单独驱动 `turntable_disc_hinge_motor` 在 `600` 步内平顺旋转 `>= 1.10 rad`，单独驱动其余 5 个门/侧门/箱盖执行器在 `600` 步内各无碰撞扫掠 `>= 0.35 rad` 且零 NaN。\n   - `submission/coordinate_transform.json`：符合 `CAMERA_FORMAT.md` 的 `dataset_to_scene` 全局可逆相似变换文件。\n   - `submission/scene_manifest.json`：符合 `SCENE_MANIFEST.md` 的完整对象与物理绑定清单。\n   - `submission/render.py`：支持 `--mode textured` 与 `--mode clay` 的无头可复现 Blender 18 标定相机渲染脚本。\n   - `submission/REPORT.md`：记录尺度先验与不确定度、未观测区域补全说明，以及被动重力稳态、单执行器扫掠与物理因果试验真实定量指标（`passed` / `failed` / `not run`）的技术报告。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_003_rec_img\",\n  \"original_task_id\": \"3d_006_rec_img\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"reconstruction\",\n  \"subtype\": \"3d_multi_view_rec\",\n  \"modality\": \"multiview_image\",\n  \"title\": \"18-View Calibrated Brick-Walled Garden Courtyard, Radial-Slatted Lazy-Susan Table, Hollow Side-Cutout Vase, Under-Table Soccer Ball & Multi-Zone MuJoCo Physics Reconstruction\",\n  \"status\": \"active\",\n  \"num_input_views\": 18,\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": \"inputs.json\",\n  \"camera_format\": \"CAMERA_FORMAT.md\",\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"coordinate_transform\": \"submission/coordinate_transform.json\",\n    \"scene_manifest\": \"submission/scene_manifest.json\",\n    \"render_script\": \"submission/render.py\",\n    \"report\": \"submission/REPORT.md\"\n  },\n  \"blender_version\": \"4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 7.2,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"residential_garden_courtyard\",\n    \"spatial_complexity\": \"multi_zone\",\n    \"capabilities\": [\n      \"multiview_geometry_reconstruction\",\n      \"mesh_topology_repair\",\n      \"watertight_multibody_decoupling\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_export\",\n      \"articulated_mechanisms\",\n      \"multi_zone_architecture\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 39,\n      \"edit_or_interaction_count\": null,\n      \"shot_count\": 6,\n      \"duration_seconds\": null,\n      \"frames\": null,\n      \"deliverable_count\": 6\n    }\n  },\n  \"plausibility_score\": 93\n}",
+  "eval_spec": {
+    "task_id": "3d_003_rec_img",
+    "track": "3D_Track",
+    "category": "reconstruction",
+    "require_video": false,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "mujoco_assemblies"
+    ],
+    "dimension_weights": {
+      "D1": 20.0,
+      "D2": 16.0,
+      "D3": 22.0,
+      "D4": 20.0,
+      "D5": 10.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_courtyard_multizone_topology_and_hollow_clearances",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_24_courtyard_entities_present_and_decoupled",
+            "title": "All 24 brick-walled garden courtyard entities (subdivided paver-and-lawn terrain, radial-slatted table, inset slate turntable disc, hollow cutout vase, dried palm bouquet, under-table soccer ball, brick house facade, left/right French doors, ivy brick shed & fence perimeter, shed black door, timber side gate, tree trunk, galvanized watering can, kids slide, folded umbrella, folded wooden chairs, storage chest base & hinged lid, wooden hutch, upper terrace bench, dark glazed pot, twin step terracotta planters, and pond spheres/blue pots) present as distinct non-merged meshes",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "hexagonal_paver_patio_and_lawn_terrain",
+                "radial_slatted_garden_table",
+                "inset_slate_turntable_disc",
+                "hollow_cutout_wooden_vase",
+                "dried_palm_and_sphere_bouquet",
+                "under_table_soccer_ball",
+                "brick_house_facade_and_windows",
+                "house_french_door_left",
+                "house_french_door_right",
+                "ivy_brick_shed_and_fence_perimeter",
+                "garden_shed_black_door",
+                "timber_side_garden_gate",
+                "garden_tree_trunk",
+                "galvanized_watering_can",
+                "kids_plastic_garden_slide",
+                "folded_patio_umbrella",
+                "folded_wooden_garden_chairs",
+                "courtyard_storage_chest_base",
+                "courtyard_storage_chest_lid",
+                "wooden_garden_hutch",
+                "upper_terrace_wooden_bench",
+                "dark_glazed_planter_pot",
+                "twin_step_terracotta_planters",
+                "pond_border_spheres_and_glazed_pots"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.7,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_turntable_disc_elevated_above_patio_clearance",
+            "title": "Open under-table negative-space headroom: flush tabletop inset_slate_turntable_disc sits >=0.68m clear above hexagonal_paver_patio_and_lawn_terrain (never collapsed or fused into a floor pedestal)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "inset_slate_turntable_disc",
+              "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.68
+            }
+          },
+          {
+            "id": "CP_D1_tabletop_turntable_clear_of_under_table_ball",
+            "title": "Open vertical cavity between tabletop centerpiece and under-table ball: inset_slate_turntable_disc maintains >=0.45m open vertical separation above under_table_soccer_ball",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "inset_slate_turntable_disc",
+              "entity_b": "under_table_soccer_ball",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.25,
+              "tau_ceil": 0.45
+            }
+          },
+          {
+            "id": "CP_D1_storage_chest_lid_elevated_above_ground_clearance",
+            "title": "Decoupled upper lid elevation: courtyard_storage_chest_lid maintains >=0.65m vertical clearance above hexagonal_paver_patio_and_lawn_terrain atop courtyard_storage_chest_base",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "courtyard_storage_chest_lid",
+              "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.65
+            }
+          },
+          {
+            "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm",
+            "title": "360-degree garden courtyard 3D structural topology & hollow negative spaces: radial-slatted table with open 4-leg X-stretcher cavity (zero hallucinated dining chairs), flush slate turntable disc, hollow wooden vase with open top mouth & two opposing circular side cutouts (larger North-East and smaller South-West), under-table soccer ball in North X-quadrant, outward-open French doors, shed door & side gate, East steps/handrails/raised beds, and West grated pond (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_0001.jpg",
+                "images/0003_view_0003.jpg",
+                "images/0006_view_0006.jpg",
+                "images/0008_view_0008.jpg",
+                "images/0011_view_0011.jpg",
+                "images/0016_view_0016.jpg"
+              ],
+              "question": "Inspect the candidate 3D multi-view renders (calibrated courtyard cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) is radial_slatted_garden_table reconstructed with radial tabletop planks, a distinct central circular inset_slate_turntable_disc, 4 separate vertical square timber legs, and crossed lower X-base stretcher rails preserving full open under-table negative space across all four quadrants around under_table_soccer_ball (with ZERO solid cylinder/drum shortcut and ZERO hallucinated dining chairs)? (2) does hollow_cutout_wooden_vase exhibit an open top mouth seating dried_palm_and_sphere_bouquet AND two uncapped opposing circular side cutout apertures on its lower broad faces (a larger North-East circular cutout visible in Views 0006/0008 and a smaller opposite South-West circular cutout visible in Views 0001/0003/0016, opening into a genuine pass-through hollow interior)? (3) are all four surrounding courtyard zones present in coherent 3D proportion: South brick house facade with outward-open glazed French doors, kids slide, folded umbrella, folded wooden chairs, storage chest & hutch; North/West brick shed with black door, timber side gate, fence & grated pond spheres/pots; and East raised beds, concrete steps with black iron handrails, twin terracotta planters, tree trunk & galvanized watering can?",
+              "pass_criteria": "Complete 360-degree textured PBR 3D courtyard reconstruction with open under-table 4-leg X-stretcher geometry (zero hallucinated chairs), distinct inset slate turntable disc, genuinely hollow wooden vase with open top mouth and two opposing circular side cutouts (larger North-East and smaller South-West) seating the dried palm/sphere bouquet, decoupled under-table soccer ball, outward-open house French doors, brick shed door & side gate, raised East terrace steps/handrails, and full perimeter garden furnishings.",
+              "deduction_focus": "This is a textured Principled BSDF / PBR 3D reconstruction task (never penalize textured PBR surfaces for not being untextured white/clay models). Note two rendering harness conventions that are NOT defects and must NEVER be penalized: (a) cam_* inspection previews are rendered at 16:9 (1280x720) whereas native reference photographs are 2594x1681 (~1.54:1), naturally trimming ~6.6% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical; (b) quad_NE/quad_NW/quad_SE/quad_SW tiles are external diagnostic overview cameras placed outside the courtyard walls where outer perimeter backfaces use backface culling for unobstructed interior visibility -- never deduct for exterior wall backfaces or single-sided outer boundary shells in quad_* tiles. Deduct ONLY for genuine 3D geometric defects: solid drum/box under-table blockage, hallucinated dining chairs around the table, sealed/missing opposing circular side cutouts or top mouth on the wooden vase, fused/missing soccer ball, sealed French doors, missing courtyard zones/props, or severe mesh floaters.",
+              "anchors": {
+                "4": "Studio-grade 360-degree courtyard & hollow-topology 3D reconstruction (1.00): Crisp radial-plank table with open 4-leg X-stretcher cavity, flush slate turntable, hollow vase with open top & opposing North-East/South-West side circular cutouts, dried palm/sphere bouquet, decoupled under-table ball, outward-open glazed French doors, shed door, side gate, East steps/handrails/beds/tree/watering can, South slide/umbrella/chairs/chest/hutch, and West pond grates/spheres/pots all cleanly reconstructed.",
+                "3": "Strong 3D reconstruction with minor local geometric simplifications (0.75): Open under-table X-base topology, inset turntable, hollow dual-side-cutout vase, bouquet, under-table ball, outward-open French doors, and all four perimeter courtyard zones are cleanly reconstructed, with at most 1-2 minor geometric simplifications on distant background trim (such as fine shrub twigs or small fence hardware).",
+                "2": "Partial or blocky 3D geometry with lost negative spaces (0.50): Central table and main walls are recognizable, but one or both vase side cutouts or top mouth are capped solid, under-table X-base clearances are partially webbed/blocky, or multiple perimeter garden props/zones are missing or simplified into crude boxes.",
+                "1": "Severely incomplete or shrink-wrapped 3D geometry (0.25): Table understructure is filled solid or fused with the ball/pavers, hallucinated chairs contradict the photos, or most perimeter courtyard architecture and props are missing/melted.",
+                "0": "Absent or unrecognizable (0.00): Fails to reconstruct the photographed brick-walled garden courtyard and central radial table assembly in 3D."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_calibrated_reference_and_pbr_daylight_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_view0001_north_table_and_shed_edge_ssim",
+            "title": "Calibrated View 0001 Courtyard-North radial table, hollow vase, X-base & brick shed structural boundary alignment against images/0001_view_0001.jpg (Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "images/0001_view_0001.jpg",
+              "cand_render_substr": "0001_view_0001",
+              "roi_xywh_norm": [
+                0.16,
+                0.24,
+                0.68,
+                0.52
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.16,
+              "tau_ceil": 0.4
+            }
+          },
+          {
+            "id": "CP_D2_view0006_south_house_and_centerpiece_edge_ssim",
+            "title": "Calibrated View 0006 Courtyard-South brick house facade, outward-open French doors, slide & centerpiece structural boundary alignment against images/0006_view_0006.jpg (Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "images/0006_view_0006.jpg",
+              "cand_render_substr": "0006_view_0006",
+              "roi_xywh_norm": [
+                0.12,
+                0.24,
+                0.76,
+                0.54
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.16,
+              "tau_ceil": 0.4
+            }
+          },
+          {
+            "id": "CP_D2_multiview_identity_pbr_and_daylight_vlm",
+            "title": "Cross-view prop identity, PBR material differentiation (weathered radial wood, dark slate disc, carved wood vase, dried palm/spheres, teal-black ball, hexagonal pavers, stock brick, transmissive French-door glass, galvanized metal, glazed/terracotta ceramics), and natural 3D daylight alignment against Views 0001, 0003, 0005, 0006, 0008, and 0016 (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_0001.jpg",
+                "images/0003_view_0003.jpg",
+                "images/0005_view_0005.jpg",
+                "images/0006_view_0006.jpg",
+                "images/0008_view_0008.jpg",
+                "images/0016_view_0016.jpg"
+              ],
+              "question": "Compare the candidate 3D renders against the 6 calibrated reference photographs (Views 0001, 0003, 0005, 0006, 0008, 0016) on 0-4 strictly for reference fidelity, object identity, PBR material response, glazing transparency, and outdoor 3D lighting: do the reconstructed surfaces faithfully reproduce the weathered brown-gray radial wooden tabletop planks, matte dark-gray circular slate turntable disc, rough carved wood hollow vase, tan fan-palm leaf and decorative dried spheres, teal-green soccer ball with black pentagons, interlocking hexagonal concrete pavers transitioning into green grass lawn, yellow-and-red London stock brick house wall with red lintels and white multi-pane windows, outward-open white glazed French doors with transmissive glass panes, black timber shed door, orange-and-green kids slide with draped grey top mat, slate-green folded umbrella, folded wooden chairs, black storage chest, brown wooden hutch, silver galvanized watering can, glossy metallic pond spheres, glazed/terracotta planters, and natural overcast-bright outdoor illumination?",
+              "pass_criteria": "Faithful cross-view identities, door open/closed states, differentiated PBR materials across wood, slate, masonry, concrete pavers, foliage, transmissive glass, galvanized metal, reflective spheres, and ceramics, plus coherent 3D outdoor daylight.",
+              "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for backface-culled outer perimeter walls in external quad_* diagnostic tiles. Audit ONLY alignment of object identities, door states, PBR material differentiation, glass transparency, and 3D daylight against the reference photographs. Deduct for untextured monochrome clay appearance, missing radial plank seams or soccer-ball pentagons, opaque solid slabs replacing French-door glass, wrong colors/identities on the slide/umbrella/shed door/watering can/spheres, unlit flat Emission shading, 2D projected photo billboards, or hallucinated dining chairs.",
+              "anchors": {
+                "4": "High-fidelity reference, PBR material & daylight alignment (1.00): All foreground and perimeter objects match photographed colors, textures, door states, transmissive French-door glass, radial plank grain, slate disc sheen, teal-black ball markings, hexagonal pavers, metallic spheres/watering can, and natural 3D outdoor lighting.",
+                "3": "Good reference & PBR alignment with minor texture simplifications (0.75): All major material contrasts, object colors, door angles, radial table planks, slate turntable, teal-black ball, hexagonal pavers, brickwork, and outdoor lighting match well, with only minor simplification of fine foliage/brick micro-grain.",
+                "2": "Simplified flat shading or partial reference mismatches (0.50): Basic color blocks match the table, lawn, brick house, and props, but surfaces look overly uniform/plastic, hexagonal paver pattern or radial plank seams are weak, French-door glass is opaque, or 1-2 secondary prop appearances mismatch.",
+                "1": "Major reference or material breakdown (0.25): Untextured clay geometry, severe baked-projection smearing, contradicted door/prop identities, or hallucinated furniture.",
+                "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed garden courtyard."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_grounded_support_contacts_and_split_bvh_clearances",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_table_ball_can_and_furnishings_ground_contact",
+            "title": "Grounded terrain-bearing closure: radial_slatted_garden_table, under_table_soccer_ball, garden_tree_trunk, galvanized_watering_can, kids_plastic_garden_slide, folded_wooden_garden_chairs, courtyard_storage_chest_base, wooden_garden_hutch, upper_terrace_wooden_bench, dark_glazed_planter_pot, twin_step_terracotta_planters, and pond_border_spheres_and_glazed_pots contact hexagonal_paver_patio_and_lawn_terrain within <=25mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "radial_slatted_garden_table",
+                "under_table_soccer_ball",
+                "garden_tree_trunk",
+                "galvanized_watering_can",
+                "kids_plastic_garden_slide",
+                "folded_wooden_garden_chairs",
+                "courtyard_storage_chest_base",
+                "wooden_garden_hutch",
+                "upper_terrace_wooden_bench",
+                "dark_glazed_planter_pot",
+                "twin_step_terracotta_planters",
+                "pond_border_spheres_and_glazed_pots"
+              ],
+              "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.14
+            }
+          },
+          {
+            "id": "CP_D3_house_french_doors_frame_attachment_contact",
+            "title": "Outward-open French casement jamb attachment: house_french_door_left and house_french_door_right attach cleanly to brick_house_facade_and_windows within <=35mm without mid-air detachment",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "house_french_door_left",
+                "house_french_door_right"
+              ],
+              "entity_b": "brick_house_facade_and_windows",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.035,
+              "eps_max": 0.15
+            }
+          },
+          {
+            "id": "CP_D3_strict_non_contact_clearance_bvh",
+            "title": "Zero volumetric mesh interpenetration across 10 strict non-contact clearance pairs (under_table_soccer_ball vs radial_slatted_garden_table X-base, paired open French doors, adjacent South lawn/apron furnishings, tree trunk, watering can & pond spheres/pots vs table, and shed door vs side gate; 2.5mm normal-inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "under_table_soccer_ball",
+                  "radial_slatted_garden_table"
+                ],
+                [
+                  "house_french_door_left",
+                  "house_french_door_right"
+                ],
+                [
+                  "kids_plastic_garden_slide",
+                  "folded_patio_umbrella"
+                ],
+                [
+                  "folded_patio_umbrella",
+                  "folded_wooden_garden_chairs"
+                ],
+                [
+                  "folded_wooden_garden_chairs",
+                  "courtyard_storage_chest_lid"
+                ],
+                [
+                  "courtyard_storage_chest_base",
+                  "wooden_garden_hutch"
+                ],
+                [
+                  "galvanized_watering_can",
+                  "radial_slatted_garden_table"
+                ],
+                [
+                  "garden_tree_trunk",
+                  "radial_slatted_garden_table"
+                ],
+                [
+                  "pond_border_spheres_and_glazed_pots",
+                  "radial_slatted_garden_table"
+                ],
+                [
+                  "garden_shed_black_door",
+                  "timber_side_garden_gate"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_resting_support_anti_sinking_bvh",
+            "title": "Anti-sinking support interface check across 8 resting load-bearing pairs (table feet, soccer ball, watering can, slide, planters, and folded chairs on subdivided terrain slab, plus hollow vase on slate turntable disc; 6.0mm normal-inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "radial_slatted_garden_table",
+                  "hexagonal_paver_patio_and_lawn_terrain"
+                ],
+                [
+                  "under_table_soccer_ball",
+                  "hexagonal_paver_patio_and_lawn_terrain"
+                ],
+                [
+                  "hollow_cutout_wooden_vase",
+                  "inset_slate_turntable_disc"
+                ],
+                [
+                  "galvanized_watering_can",
+                  "hexagonal_paver_patio_and_lawn_terrain"
+                ],
+                [
+                  "kids_plastic_garden_slide",
+                  "hexagonal_paver_patio_and_lawn_terrain"
+                ],
+                [
+                  "dark_glazed_planter_pot",
+                  "hexagonal_paver_patio_and_lawn_terrain"
+                ],
+                [
+                  "twin_step_terracotta_planters",
+                  "hexagonal_paver_patio_and_lawn_terrain"
+                ],
+                [
+                  "folded_wooden_garden_chairs",
+                  "hexagonal_paver_patio_and_lawn_terrain"
+                ]
+              ],
+              "contact_skin_m": 0.006,
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.2
+            }
+          },
+          {
+            "id": "CP_D3_grounded_paver_seating_and_xbase_ball_clearance_vlm",
+            "title": "Visual support & clearance equilibrium: flush 4-foot X-base seating on hexagonal pavers, flush slate turntable inset, clean vase-to-turntable seating, grounded soccer ball with clear non-clipping separation from X-stretcher rails, and grounded perimeter props (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_0001.jpg",
+                "images/0006_view_0006.jpg",
+                "images/0008_view_0008.jpg",
+                "images/0013_view_0013.jpg"
+              ],
+              "question": "Audit the candidate 3D renders on 0-4 strictly for physical support closure, flush inset seating, and absence of hovering or interpenetration: (1) do all four contoured foot ends of radial_slatted_garden_table's crossed X-stretcher sit flush on the level hexagonal pavers without hovering or plunging beneath the slab? (2) does inset_slate_turntable_disc sit flush inside the central circular tabletop recess, with hollow_cutout_wooden_vase resting cleanly atop the slate disc and dried_palm_and_sphere_bouquet seated inside the open vase mouth? (3) does under_table_soccer_ball rest directly on the hexagonal pavers inside the X-base quadrant without sinking into the stone or clipping into the timber X-rails, and do perimeter props (slide, planters, chairs, hutch, watering can) sit grounded on their respective terrain surfaces?",
+              "pass_criteria": "Flush four-foot table seating on level hexagonal pavers, flush slate turntable disc inset, grounded hollow vase and seated bouquet, non-sinking non-clipping under-table soccer ball, hinge-aligned outward-open French doors, and grounded perimeter garden props.",
+              "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for backface-culled outer perimeter walls in external quad_* diagnostic tiles. Audit ONLY physical contact closure, flush inset alignment, and absence of mid-air floating or mesh interpenetration. Deduct for table legs/X-base hovering above or buried inside the pavers, soccer ball clipping through the X-stretcher timber or sinking half-buried into the patio, floating vase or mid-air bouquet stems, detached doors, or hovering planters/slide/chairs.",
+              "anchors": {
+                "4": "Flawless physical grounding & clearance separation (1.00): Table X-base feet, soccer ball, planters, slide, chairs, hutch, and watering can sit flush on their terrain surfaces; slate disc sits flush in the tabletop; hollow vase and bouquet seat cleanly; zero clipping between the ball and X-stretcher rails.",
+                "3": "Clean physical grounding with minor local contact imperfections (0.75): Centerpiece stack, table feet, soccer ball, doors, and major garden props are properly grounded without interpenetration, with at most 1-2 minor contact-shadow or distant-prop seating imperfections.",
+                "2": "Noticeable floating or clipping defects (0.50): Visible air gaps beneath table feet, vase, ball, or multiple props, or noticeable clipping between the under-table ball and X-stretcher rail.",
+                "1": "Severe physical grounding failure (0.25): Multiple hovering props, table legs or soccer ball deeply buried in the ground slab, or detached mid-air doors/bouquet.",
+                "0": "Broken spatial grounding (0.00): Scene lacks coherent support and contact relationships."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_turntable_disc_to_radial_table_seat_contact",
+            "title": "Centerpiece tier-1 load interface closure: inset_slate_turntable_disc seats directly in radial_slatted_garden_table central recess within <=20mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "inset_slate_turntable_disc",
+              "entity_b": "radial_slatted_garden_table",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D4_hollow_vase_to_turntable_disc_load_contact",
+            "title": "Centerpiece tier-2 dry-friction load interface closure: hollow_cutout_wooden_vase rests directly atop inset_slate_turntable_disc within <=18mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "hollow_cutout_wooden_vase",
+              "entity_b": "inset_slate_turntable_disc",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.018,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D4_dried_bouquet_to_hollow_vase_seating_contact",
+            "title": "Centerpiece tier-3 hollow-vessel load interface closure: dried_palm_and_sphere_bouquet seats directly inside hollow_cutout_wooden_vase within <=20mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "dried_palm_and_sphere_bouquet",
+              "entity_b": "hollow_cutout_wooden_vase",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.02,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D4_storage_chest_lid_to_chest_base_seat_contact",
+            "title": "Hinged storage chest closure: courtyard_storage_chest_lid seats directly atop courtyard_storage_chest_base within <=25mm in the photographed closed state",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "courtyard_storage_chest_lid",
+              "entity_b": "courtyard_storage_chest_base",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D4_shed_door_and_side_gate_frame_mount_contact",
+            "title": "North-West perimeter hinge-mount closure: garden_shed_black_door and timber_side_garden_gate attach cleanly to ivy_brick_shed_and_fence_perimeter frames within <=35mm",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "multi_entity_a": [
+                "garden_shed_black_door",
+                "timber_side_garden_gate"
+              ],
+              "entity_b": "ivy_brick_shed_and_fence_perimeter",
+              "frame_range": [
+                1,
+                1
+              ],
+              "stride": 1,
+              "agg": "max"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.035,
+              "eps_max": 0.15
+            }
+          },
+          {
+            "id": "CP_D4_mujoco_11body_passive_gravity_settling",
+            "title": "MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies (6 articulated turntable/door/gate/chest-lid hinges + >=5 freejoint hollow vase, seated bouquet, under-table soccer ball, galvanized watering can & planters) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_gravity_settling",
+            "critical": true,
+            "params": {
+              "min_movable_bodies": 11,
+              "settle_seconds": 3.0
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_calibrated_18view_camera_projection_and_occlusion",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_view0001_north_shed_and_centerpiece_frustum_code",
+            "title": "Calibrated Courtyard-North camera 0001_view_0001 projects inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, and dark_glazed_planter_pot cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_0001_north_shed_and_centerpiece",
+              "must_frame_entities": [
+                "inset_slate_turntable_disc",
+                "hollow_cutout_wooden_vase",
+                "under_table_soccer_ball",
+                "dark_glazed_planter_pot"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view0004_east_steps_and_terrace_bench_frustum_code",
+            "title": "Calibrated Courtyard-East camera 0004_view_0004 projects inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, and upper_terrace_wooden_bench cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_0004_east_terrace_steps_and_bench",
+              "must_frame_entities": [
+                "inset_slate_turntable_disc",
+                "under_table_soccer_ball",
+                "twin_step_terracotta_planters",
+                "upper_terrace_wooden_bench"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view0006_south_french_doors_and_slide_frustum_code",
+            "title": "Calibrated Courtyard-South camera 0006_view_0006 projects house_french_door_left, house_french_door_right, kids_plastic_garden_slide, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_0006_south_house_french_doors_and_slide",
+              "must_frame_entities": [
+                "house_french_door_left",
+                "house_french_door_right",
+                "kids_plastic_garden_slide",
+                "hollow_cutout_wooden_vase"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view0008_southwest_chairs_chest_and_hutch_frustum_code",
+            "title": "Calibrated Courtyard-South-West camera 0008_view_0008 projects folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_0008_southwest_chairs_hutch_and_pond",
+              "must_frame_entities": [
+                "folded_wooden_garden_chairs",
+                "courtyard_storage_chest_lid",
+                "wooden_garden_hutch",
+                "hollow_cutout_wooden_vase"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view0010_northwest_gate_and_shed_door_frustum_code",
+            "title": "Calibrated Courtyard-North-West camera 0010_view_0010 projects timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_0010_northwest_gate_shed_and_pond",
+              "must_frame_entities": [
+                "timber_side_garden_gate",
+                "garden_shed_black_door",
+                "under_table_soccer_ball",
+                "hollow_cutout_wooden_vase"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_view0018_elevated_turntable_and_watering_can_frustum_code",
+            "title": "Calibrated elevated Courtyard-East camera 0018_view_0018 projects radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, and galvanized_watering_can cleanly within valid NDC frustum bounds",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "view_0018_elevated_turntable_and_watering_can",
+              "must_frame_entities": [
+                "radial_slatted_garden_table",
+                "inset_slate_turntable_disc",
+                "hollow_cutout_wooden_vase",
+                "galvanized_watering_can"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.0,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D5_multiview_projection_and_table_occlusion_vlm",
+            "title": "Calibrated 360-degree orbit & elevated oblique perspective registration, opposing North-East/South-West vase side-cutout azimuths, table-leg/X-stretcher depth occlusion over under_table_soccer_ball in the North X-quadrant, and foreground-centerpiece vs background-architecture parallax across Views 0001, 0003, 0006, 0008, 0013, and 0016 (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "reference_images": [
+                "images/0001_view_0001.jpg",
+                "images/0003_view_0003.jpg",
+                "images/0006_view_0006.jpg",
+                "images/0008_view_0008.jpg",
+                "images/0013_view_0013.jpg",
+                "images/0016_view_0016.jpg"
+              ],
+              "question": "Compare the candidate calibrated-camera renders (cam_0001_view_0001, cam_0003_view_0003, cam_0006_view_0006, cam_0008_view_0008, cam_0013_view_0013, cam_0016_view_0016) against their matching reference photographs on 0-4 strictly for 3D camera projection registration and depth occlusion ordering: (1) across the 360-degree table-height orbit (Views 0001, 0003, 0006, 0008), do the radial tabletop ellipse, the orientation of the hollow vase's two opposing circular side cutouts (smaller South-West cutout in Views 0001/0003/0016 vs larger North-East cutout in Views 0006/0008/0013 with pass-through sightline in View 0008), the partial leg/X-stretcher occlusions of under_table_soccer_ball in the Courtyard-North X-base quadrant, and the aligned background landmarks (shed black door & dark glazed pot in View 0001, tree & watering can peek in View 0003, outward-open French doors & slide/umbrella in View 0006, folded chairs/chest/hutch & pond spheres in View 0008) match the photographed perspective? (2) in elevated downward-pitched Views 0013 and 0016, do the steeper tabletop ellipse, flush slate turntable disc, and tabletop-rim occlusion (including tabletop occlusion of the soccer ball in View 0016) align cleanly?",
+              "pass_criteria": "Accurate 3D perspective registration, horizontal FOV framing, opposing North-East/South-West vase side-cutout orientation, table-leg/rim occlusion ordering over the North-quadrant soccer ball, and foreground-to-background parallax alignment across orbit Views 0001, 0003, 0006, 0008 and elevated Views 0013, 0016.",
+              "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for external diagnostic quad_* tiles. Audit ONLY calibrated camera perspective alignment, horizontal FOV registration, and 3D depth occlusion ordering against the reference photographs. Deduct for OpenCV-to-Blender axis flips, wrong camera pitch/yaw, rotated vase side cutouts facing wrong compass azimuths, soccer ball placed in the wrong X-base quadrant, or shifted foreground-to-background parallax.",
+              "anchors": {
+                "4": "Exact calibrated projection & multi-layer occlusion registration (1.00): Orbit Views 0001, 0003, 0006, 0008 and elevated Views 0013, 0016 match reference camera perspectives, tabletop ellipses, opposing vase side-cutout azimuths, North-quadrant ball/leg occlusions, and background landmark parallax seamlessly.",
+                "3": "Accurate calibrated framing with minor perspective offset (0.75): All calibrated views match reference viewing directions, elevated pitch in Views 0013/0016, and foreground table-to-ball/background occlusions, with only slight centimeter-to-decimeter projection shift.",
+                "2": "Noticeable camera misregistration or quadrant/azimuth mismatch (0.50): Viewing directions are broadly recognizable, but focal length, tabletop pitch, ball quadrant occlusion, or background landmark alignment is visibly shifted across multiple views.",
+                "1": "Severe camera pose or axis conversion error (0.25): Calibrated cameras point at wrong courtyard walls, suffer broken OpenCV-to-Blender axis conversion, or miss the central table.",
+                "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed courtyard."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_mujoco_turntable_lazy_susan_rotation_sweep",
+            "title": "MuJoCo Lazy-Susan turntable rotational kinematics: >=6 articulated hinge joints present and turntable_disc_hinge_motor smoothly rotates inset_slate_turntable_disc by >=1.10 rad around +Z within 600 steps while carrying hollow_cutout_wooden_vase & dried_palm_and_sphere_bouquet without rim binding or NaNs",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "turntable_disc_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 1.1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D6_mujoco_courtyard_doors_gate_and_chest_lid_sweep",
+            "title": "MuJoCo perimeter doors, side gate & storage-chest lid kinematics: french_door_left_hinge_motor, french_door_right_hinge_motor, shed_black_door_hinge_motor, side_garden_gate_hinge_motor, and storage_chest_lid_hinge_motor each sweep >=0.35 rad individually from their photographed resting poses within 600 steps without deadbolting, frame collision, or NaNs",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": true,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "french_door_left_hinge_motor",
+                "french_door_right_hinge_motor",
+                "shed_black_door_hinge_motor",
+                "side_garden_gate_hinge_motor",
+                "storage_chest_lid_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_24_courtyard_entities_present_and_decoupled": {
+      "title": "全场景 24 个标准实体（细分铺装与草坪地形/放射木圆桌/嵌入式石板转盘/侧镂空中空木花瓶/干棕榈球饰花束/桌下足球/南侧砖墙住宅立面/外开左右法式玻璃门/北西常春藤砖墙工具房与木栅栏/工具房黑木门/木栅侧门/主树干/镀锌洒水壶/儿童滑梯/收拢遮阳伞/折叠木花园椅/储物箱底箱与铰接顶盖/木宠物笼舍/上层露台木长椅/深釉大花盆/台阶双赤陶花盆/水池金属球与蓝釉盆）齐全且独立解耦"
+    },
+    "CP_D1_turntable_disc_elevated_above_patio_clearance": {
+      "title": "圆桌下部真实镂空腔体净高：桌面齐平转盘 inset_slate_turntable_disc 距露台地面保持 >=0.68m 开放净空（严禁塌陷或融合为落地实心墩）"
+    },
+    "CP_D1_tabletop_turntable_clear_of_under_table_ball": {
+      "title": "桌面中心转盘与桌下足球竖向镂空分离：inset_slate_turntable_disc 距 under_table_soccer_ball 保持 >=0.45m 垂直开放空间"
+    },
+    "CP_D1_storage_chest_lid_elevated_above_ground_clearance": {
+      "title": "户外储物箱顶盖真实上部解耦高度：courtyard_storage_chest_lid 位于箱体顶部，距地面保持 >=0.65m 净高（严禁与落地箱壁混并）"
+    },
+    "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm": {
+      "title": "360° 花园庭院三维结构拓扑与中空负空间：四腿交叉 X 横撑镂空放射木圆桌（严禁捏造餐椅）、齐平石板转盘、顶口与东北/西南两侧对穿圆孔中空木花瓶、桌下正北象限足球、外开法式玻璃双门、工具房门与侧门、东侧铁扶手台阶及西侧格栅水池（0-4 五档锚定）",
+      "criteria": "完整重建放射拼接木桌面、嵌入式石板圆盘、四根方腿与交叉 X 横撑间的开放桌下空间（零虚构餐椅），木雕花瓶保留真实中空顶口与东北大/西南小两侧对穿圆孔，桌下足球独立不粘连，四周砖墙住宅法式双门、工具房门、侧门、台阶花坛与全院设施比例准确。"
+    },
+    "CP_D2_view0001_north_table_and_shed_edge_ssim": {
+      "title": "标定相机 View 0001 北向放射圆桌、中空花瓶、X 底座与工具房结构边缘对齐度（对照 images/0001_view_0001.jpg · Edge-SSIM）"
+    },
+    "CP_D2_view0006_south_house_and_centerpiece_edge_ssim": {
+      "title": "标定相机 View 0006 南向砖墙住宅立面、外开法式双门、滑梯与桌面中心摆件结构边缘对齐度（对照 images/0006_view_0006.jpg · Edge-SSIM）"
+    },
+    "CP_D2_multiview_identity_pbr_and_daylight_vlm": {
+      "title": "跨视角物件身份、PBR 材质响应（风化放射硬木、哑光石板转盘、木雕花瓶、干棕榈与球饰、青黑足球、六边形地砖、黄红砖墙、透射法式门玻璃、镀锌洒水壶、金属球与陶瓷花盆）及三维自然日光对齐度（对照 Views 0001, 0003, 0005, 0006, 0008, 0016 · 0-4 五档锚定）",
+      "criteria": "跨视角精准还原风化放射木桌面、深灰石板转盘、中空木花瓶、浅黄干棕榈扇叶与装饰球、青黑五边形足球、六边形水泥地砖与绿草坪、黄红砖立面与透光白框法式双门、黑木门、橙绿儿童滑梯、灰绿收拢遮阳伞、镀锌洒水壶、高光金属水池球及自然阴天漫射三维照明。"
+    },
+    "CP_D3_table_ball_can_and_furnishings_ground_contact": {
+      "title": "全院 12 组落地结构与器物接地闭合：放射木圆桌、桌下足球、主树干、镀锌洒水壶、儿童滑梯、折叠木椅、储物箱底箱、木笼舍、上层木长椅、深釉花盆、台阶双赤陶花盆与水池金属球/蓝釉盆全部贴合连续地形（间隙 <=25mm）"
+    },
+    "CP_D3_house_french_doors_frame_attachment_contact": {
+      "title": "南侧向外敞开法式双门门梃铰接闭合：house_french_door_left 与 house_french_door_right 稳固连接于住宅门框立面（间隙 <=35mm 且零悬空脱落）"
+    },
+    "CP_D3_strict_non_contact_clearance_bvh": {
+      "title": "10 组严格非接触邻近对（桌下足球/圆桌 X 底座、外开左右法式双门、滑梯/遮阳伞/折叠木椅/储物箱盖/木笼舍、主树干/洒水壶/水池球盆与圆桌、工具房黑门/木栅侧门）零体积穿模（2.5mm 法向内缩 BVH）"
+    },
+    "CP_D3_resting_support_anti_sinking_bvh": {
+      "title": "8 组静态承托接触对防陷地核查（圆桌四脚、足球、洒水壶、滑梯、花盆、折叠木椅与细分有限厚度地形底板，以及中空花瓶与石板转盘；6.0mm 法向内缩 BVH）"
+    },
+    "CP_D3_grounded_paver_seating_and_xbase_ball_clearance_vlm": {
+      "title": "视觉承托与净空平衡：圆桌 X 底座四垫脚贴合六边形地砖、石板转盘齐平嵌坐、中空花瓶与花束稳固承托、桌下足球贴地且与 X 横撑保持真实无穿模分离（0-4 五档锚定）",
+      "criteria": "圆桌底部交叉 X 横撑四角垫脚严密贴合水平六边形地砖；石板转盘与桌面齐平；中空花瓶稳坐转盘、干花束自然插于瓶口；青黑足球稳搁地砖且不穿透相邻木横撑；外开法式门及全院盆栽滑梯均无悬空漂浮或陷地。"
+    },
+    "CP_D4_turntable_disc_to_radial_table_seat_contact": {
+      "title": "中心摆件第一层传力闭合：嵌入式石板转盘 inset_slate_turntable_disc 严密嵌坐于 radial_slatted_garden_table 中央凹口（间隙 <=20mm）"
+    },
+    "CP_D4_hollow_vase_to_turntable_disc_load_contact": {
+      "title": "中心摆件第二层干摩擦传力闭合：侧镂空中空木花瓶 hollow_cutout_wooden_vase 严密承托于 inset_slate_turntable_disc 顶面（间隙 <=18mm）"
+    },
+    "CP_D4_dried_bouquet_to_hollow_vase_seating_contact": {
+      "title": "中心摆件第三层器腔承插传力闭合：干棕榈球饰花束 dried_palm_and_sphere_bouquet 真实坐落于 hollow_cutout_wooden_vase 内腔（间隙 <=20mm）"
+    },
+    "CP_D4_storage_chest_lid_to_chest_base_seat_contact": {
+      "title": "户外储物箱翻盖闭合承托：courtyard_storage_chest_lid 在实拍闭合初态下严密贴合 courtyard_storage_chest_base 箱口（间隙 <=25mm）"
+    },
+    "CP_D4_shed_door_and_side_gate_frame_mount_contact": {
+      "title": "西北周界门扇铰接支座传力闭合：garden_shed_black_door 与 timber_side_garden_gate 稳固连接于砖墙工具房与木门框结构（间隙 <=35mm）"
+    },
+    "CP_D4_mujoco_11body_passive_gravity_settling": {
+      "title": "MuJoCo 被动重力稳态平衡：submission/simulation/scene.xml 中 >=11 个非焊死自由度刚体（6 组铰链机构 + >=5 个 freejoint 中空花瓶/花束/桌下足球/洒水壶/花盆）在 ctrl=0、0.0mm 初始穿插及 3.0s 重力仿真下沉降漂移 <5.0mm"
+    },
+    "CP_D5_view0001_north_shed_and_centerpiece_frustum_code": {
+      "title": "北向标定相机 0001_view_0001 视锥投影校验：嵌入式石板转盘、中空木花瓶、桌下足球与深色釉面大花盆精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view0004_east_steps_and_terrace_bench_frustum_code": {
+      "title": "东向标定相机 0004_view_0004 视锥投影校验：石板旋转转盘、桌下足球、台阶双赤陶花盆与上层露台木长椅精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view0006_south_french_doors_and_slide_frustum_code": {
+      "title": "南向标定相机 0006_view_0006 视锥投影校验：外开法式左右玻璃双门、儿童塑料滑梯与中空木花瓶精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view0008_southwest_chairs_chest_and_hutch_frustum_code": {
+      "title": "西南向标定相机 0008_view_0008 视锥投影校验：折叠木花园椅、储物箱铰接顶盖、木宠物笼舍与中空木花瓶精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view0010_northwest_gate_and_shed_door_frustum_code": {
+      "title": "西北向标定相机 0010_view_0010 视锥投影校验：竖向木条庭院侧门、工具房黑木门、桌下足球与中空木花瓶精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_view0018_elevated_turntable_and_watering_can_frustum_code": {
+      "title": "东侧抬升俯视标定相机 0018_view_0018 视锥投影校验：放射木圆桌、嵌入式石板转盘、中空木花瓶与树后镀锌洒水壶精确落入有效 NDC 视锥边界"
+    },
+    "CP_D5_multiview_projection_and_table_occlusion_vlm": {
+      "title": "360° 环拍与抬升俯视标定相机透视配准、花瓶东北/西南对穿圆孔方位、桌腿与 X 横撑对正北象限桌下足球局部遮挡层级及前景圆桌与背景建筑视差对齐（对照 Views 0001, 0003, 0006, 0008, 0013, 0016 · 0-4 五档锚定）",
+      "criteria": "环拍视角 0001、0003、0006、0008 与抬升俯视视角 0013、0016 的桌面椭圆透视、木花瓶两侧对穿圆孔朝向、桌腿与桌面边缘对正北象限足球的前后遮挡关系及背景门窗/滑梯/洒水壶/水池球视差与实拍原图严密一致。"
+    },
+    "CP_D6_mujoco_turntable_lazy_susan_rotation_sweep": {
+      "title": "MuJoCo 嵌入式石板转盘旋转运动学：全场景含 >=6 个铰链关节，且单独驱动 turntable_disc_hinge_motor 在 600 步内绕 +Z 平顺旋转 >=1.10 rad 并干摩擦带动中空花瓶与花束无卡滞零 NaN"
+    },
+    "CP_D6_mujoco_courtyard_doors_gate_and_chest_lid_sweep": {
+      "title": "MuJoCo 庭院周界门扇、侧门与储物箱盖单驱动器运动学：单独驱动法式左右双门、工具房黑木门、木栅侧门及储物箱顶盖 5 组执行器在 600 步内各无碰撞平顺扫掠 >=0.35 rad（零互锁零 NaN）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

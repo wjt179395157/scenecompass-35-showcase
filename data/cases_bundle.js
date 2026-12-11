@@ -105,23 +105,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "rec_img",
         "fine_subtype": "3d_multi_view_rec",
         "cell": "Detailed 3D Geometry & Materials",
-        "cell_label": "精细三维几何与材质",
+        "cell_label": "精细三维几何与 PBR 材质 · MuJoCo 物理",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "庭院桌椅底部真实镂空净空、桌面嵌套器皿盛放与斜坡地面稳态支撑",
         "category": "reconstruction",
         "category_zh": "重建",
         "category_en": "Reconstruction",
         "track_short": "3D",
         "subtype_zh": "多视图图像三维重建",
-        "summary": "庭院桌椅底部真实镂空净空、桌面嵌套器皿盛放与斜坡地面稳态支撑",
+        "summary": "18 视角固定标定 360° 英式砖墙花园庭院重建：放射拼接木圆桌与嵌入式石板旋转转盘、两侧对穿圆孔中空木花瓶与干棕榈花束、桌下正北 X 横撑象限足球、外开玻璃法式双门、工具房黑木门、木栅侧门、户外储物箱翻盖、铁扶手台阶与镀锌洒水壶等 24 实体水密解耦，以及 >=11 自由度刚体 MuJoCo <5mm 重力稳态与 6 组转盘/门盖单侧位置伺服扫掠",
         "subtype_en": "Multi-View 3D Reconstruction",
-        "cell_label_zh": "精细三维几何与材质",
-        "cell_label_en": "Detailed 3D Geometry & Materials",
-        "summary_zh": "庭院桌椅底部真实镂空净空、桌面嵌套器皿盛放与斜坡地面稳态支撑",
-        "summary_en": "Garden furniture with open under-table/chair cavities, nested tabletop vessels, and sloped terrain stability.",
+        "cell_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+        "cell_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+        "summary_zh": "18 视角固定标定 360° 英式砖墙花园庭院重建：放射拼接木圆桌与嵌入式石板旋转转盘、两侧对穿圆孔中空木花瓶与干棕榈花束、桌下正北 X 横撑象限足球、外开玻璃法式双门、工具房黑木门、木栅侧门、户外储物箱翻盖、铁扶手台阶与镀锌洒水壶等 24 实体水密解耦，以及 >=11 自由度刚体 MuJoCo <5mm 重力稳态与 6 组转盘/门盖单侧位置伺服扫掠",
+        "summary_en": "18-view calibrated 360-degree English brick-walled garden courtyard reconstruction with 24 decoupled entities—radial-slatted timber table with inset slate Lazy-Susan turntable, hollow opposing-side-cutout wooden vase & dried palm bouquet, under-table North-quadrant soccer ball, outward-open glazed French doors, brick-shed black door, timber side gate, hinged storage chest, raised terrace steps, and galvanized watering can—coupled with >=11-DOF MuJoCo <5mm gravity settling and 6 rotational position-servo sweeps.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "18-View Calibrated Brick-Walled Garden Courtyard, Radial-Slatted Lazy-Susan Table, Hollow Side-Cutout Vase, Under-Table Soccer Ball & Multi-Zone MuJoCo Physics Reconstruction",
+        "title_zh": "18 视角标定英式砖墙庭院花园、放射木板嵌入式转盘圆桌、侧镂空中空木花瓶、桌下足球与多分区 MuJoCo 物理孪生重建",
+        "thumb": "media/3d_003_rec_img/images__0001_view_0001.jpg"
       },
       {
         "index": 4,
@@ -556,23 +559,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "edit",
         "fine_subtype": "4d_video_reshoot",
         "cell": "Match Baseline White-Model",
-        "cell_label": "延续原白模粒度",
+        "cell_label": "关节体块白模 · 纯灰白石膏素模",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "BMX 碗池飞坡腾空收车白模化+高速低追相机从腾空车底穿出并急摇抓拍落地",
         "category": "editing",
         "category_zh": "编辑",
         "category_en": "Editing",
         "track_short": "4D",
         "subtype_zh": "动态视频白模重运镜",
-        "summary": "BMX 碗池飞坡腾空收车白模化+高速低追相机从腾空车底穿出并急摇抓拍落地",
+        "summary": "18秒四分镜真实视频转纯灰白石膏关节体块白模与五人三车公园土坡 BMX 专场扩编：完整重建原片 6.5 秒（1–156帧）弧形坡俯冲、土唇起跳飞越前景水平步道（g=9.81 m/s²）、草丘土道后轮先触地缓冲留痕与 S 弯爬坡越顶 + 分镜 1 广角低空追拍从最高点腾空车底正下方干净穿出（距地面>=0.25m、距车底>=0.30m）并仰拍急摇接落地 + 安全员 P04 举臂控场待 P01 爬离落区后挥臂放行东北坡顶候场挑战者 P02 + @157 高机位弧线摇臂呈现双车 >=2.0m 分流、跟拍师 P03 持机步行与 P04 走向长凳水箱 + @265 近景低机位横移抓拍 P02 斜向土脊飞坡与 ~25°–35° 空中侧倾压车 + @349 广角全景后拉同框五人三车错位滑停及机务员 P05 将备用 BMX 推入立式停放架卡槽",
         "subtype_en": "4D Video Proxy Reshooting",
-        "cell_label_zh": "延续原白模粒度",
-        "cell_label_en": "Match Baseline White-Model",
-        "summary_zh": "BMX 碗池飞坡腾空收车白模化+高速低追相机从腾空车底穿出并急摇抓拍落地",
-        "summary_en": "BMX bowl ramp launch and airborne tuck with a high-speed low-chase camera diving underneath the airborne bike to catch landing.",
+        "cell_label_zh": "关节体块白模 · 纯灰白石膏素模",
+        "cell_label_en": "Articulated Block-Figure · Neutral Clay",
+        "summary_zh": "18秒四分镜真实视频转纯灰白石膏关节体块白模与五人三车公园土坡 BMX 专场扩编：完整重建原片 6.5 秒（1–156帧）弧形坡俯冲、土唇起跳飞越前景水平步道（g=9.81 m/s²）、草丘土道后轮先触地缓冲留痕与 S 弯爬坡越顶 + 分镜 1 广角低空追拍从最高点腾空车底正下方干净穿出（距地面>=0.25m、距车底>=0.30m）并仰拍急摇接落地 + 安全员 P04 举臂控场待 P01 爬离落区后挥臂放行东北坡顶候场挑战者 P02 + @157 高机位弧线摇臂呈现双车 >=2.0m 分流、跟拍师 P03 持机步行与 P04 走向长凳水箱 + @265 近景低机位横移抓拍 P02 斜向土脊飞坡与 ~25°–35° 空中侧倾压车 + @349 广角全景后拉同框五人三车错位滑停及机务员 P05 将备用 BMX 推入立式停放架卡槽",
+        "summary_en": "18.0s (432-frame @ 24 fps) 4-shot real-video-to-neutral-clay articulated blockout conversion and 5-actor, 3-BMX outdoor park dirt-jump session expansion: faithfully reconstructs P01's 6.5s (Frames 1-156) curved approach, dirt-trough load, g=9.81 m/s^2 ballistic jump across the flat paved crossing, rear-to-front dirt-bank touchdown with persistent compaction trace, and S-curve climb while Shot 1 dives cleanly beneath airborne bmx_bike_01 at apex (>=0.25m above walkway, >=0.30m below bike) and whips smoothly to catch landing -> spotter P04 lowers raised hold arm (~Frames 130-142) once P01 clears the pocket to cue challenger P02's steep Park-North-East drop-in and >=2.0m-separated S-curve pump in Shot 2 (@157) alongside P03/P04 grounded deck walks -> Shot 3 (@265) close low-angle cross-hip jump with ~25-35 deg mid-air tabletop bike bank -> Shot 4 (@349) wide 3/4 park master pullback framing staggered P01/P02 rollouts, P04 cooler check, and P05 docking spare bmx_bike_03 into bike_rack_stand.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Neutral-Clay Blockout Conversion & Five-Actor Multi-BMX Park Dirt-Jump Session Reshoot: Under-Chassis Fly-Through Whip-Pan, Spotter-Cued Drop-In, Cross-Hip Tabletop Air & Spare-Bike Rack Docking",
+        "title_zh": "真实视频转纯灰白石膏关节体块白模与五人三车公园土坡 BMX 腾跃专场重运镜：腾空车底俯冲穿出急摇、安全员挥臂放行切入、斜向土脊空中压车与备用车推入停放架（四分镜 · 18秒）",
+        "thumb": "media/4d_066_edit/granularity_reference.png"
       },
       {
         "index": 20,
@@ -905,23 +911,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_img",
         "fine_subtype": "4d_storyboard",
         "cell": "Articulated Figure · Clay",
-        "cell_label": "关节体块素模 · 纯灰白",
+        "cell_label": "关节体块 · 纯灰白",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "四格分镜：泳池混合接力到边触壁瞬间触发出发台爆发跳水入水+多机位顺接切镜",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "4D",
         "subtype_zh": "多格分镜四维生成",
-        "summary": "四格分镜：泳池混合接力到边触壁瞬间触发出发台爆发跳水入水+多机位顺接切镜",
+        "summary": "基于三张多视角泳池接力分镜照片（panel_1/2/3.jpg）构建 16 秒（384 帧 · 1920×1080）纯灰白关节体块素模（配合半透明可读水面）四分镜动态三维游泳馆：2–5 道四条活跃泳道共 8 名接力泳者按 3 道（~112 帧）→ 5 道（~136 帧）→ 4 道（~166 帧）→ 2 道（~192 帧）错峰冲刺到边拍击立式触壁板，屈肘缓冲偏侧收身（距壁 <0.8m），严格门控触发台上队友零抢跳爆发蹬台、以 >=0.30m 净空沿地球重力抛物线水平流线型飞跃入水潜泳破水冲刺，耦合池畔出发裁判连续交替踏步巡视 >=3.4m、3 道计时裁判前跨俯身按表核验以及东墙圆形步速钟单侧指针连续顺时针扫秒。",
         "subtype_en": "Storyboard to 4D",
-        "cell_label_zh": "关节体块素模 · 纯灰白",
-        "cell_label_en": "Articulated Figure · Clay",
-        "summary_zh": "四格分镜：泳池混合接力到边触壁瞬间触发出发台爆发跳水入水+多机位顺接切镜",
-        "summary_en": "4-panel competitive pool relay: incoming swimmer wall touch triggers explosive block dive across synchronized multi-angle cuts.",
+        "cell_label_zh": "关节体块 · 纯灰白",
+        "cell_label_en": "Articulated Volumetric Blockout · Neutral Clay-White",
+        "summary_zh": "基于三张多视角泳池接力分镜照片（panel_1/2/3.jpg）构建 16 秒（384 帧 · 1920×1080）纯灰白关节体块素模（配合半透明可读水面）四分镜动态三维游泳馆：2–5 道四条活跃泳道共 8 名接力泳者按 3 道（~112 帧）→ 5 道（~136 帧）→ 4 道（~166 帧）→ 2 道（~192 帧）错峰冲刺到边拍击立式触壁板，屈肘缓冲偏侧收身（距壁 <0.8m），严格门控触发台上队友零抢跳爆发蹬台、以 >=0.30m 净空沿地球重力抛物线水平流线型飞跃入水潜泳破水冲刺，耦合池畔出发裁判连续交替踏步巡视 >=3.4m、3 道计时裁判前跨俯身按表核验以及东墙圆形步速钟单侧指针连续顺时针扫秒。",
+        "summary_en": "16.0s (384-frame, 1920x1080) 4-shot multi-camera indoor natatorium relay generation grounded in panel_1/2/3.jpg at the Neutral Clay-White Articulated Volumetric Blockout tier with a translucent water surface for underwater legibility: 8 articulated swimmers across 4 active lanes (Lanes 2-5) execute staggered freestyle finishes (Lane 3 ~Frame 112 -> Lane 5 ~136 -> Lane 4 ~166 -> Lane 2 ~192) onto vertical bulkhead touch-pads, tucking safely at the wall (<0.8m) while gating zero-false-start explosive block dives (>=0.30m 3D crossover clearance, g=9.81 m/s^2 parabolic flight, ~3m entry, underwater glide & staggered breakout), coupled with an actively patrolling takeoff judge (>=3.4m grounded walk), a leaning Lane 3 timer official with clipboard/stopwatch, and a continuously rotating East wall pace-clock sweep hand.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Multi-Lane Indoor Pool Competitive Relay Exchange: Staggered Wall-Touch Causality, Airborne Block-Dive Crossover & Poolside Officiating",
+        "title_zh": "室内多泳道混合接力到边交接：四泳道错峰触壁零抢跳物理因果、出发台水平腾空飞跃交越与双裁判步速钟执裁系统（四分镜 · 16秒）",
+        "thumb": "media/4d_145_gen_img/panel_1.jpg"
       },
       {
         "index": 33,
@@ -1000,8 +1009,8 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-11 09:04 UTC",
-    "published_count": 24
+    "updated_at": "2026-12-11 09:15 UTC",
+    "published_count": 27
   },
   "cases": {
     "3d_001_rec_img": {
@@ -3062,6 +3071,1034 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_mujoco_asymmetric_south_and_corridor_doors_sweep": {
           "title": "MuJoCo 南侧不对称门廊与东走廊白侧门单驱动器运动学：单独驱动南门左敞开扇、南门右闭合扇及东走廊白侧门驱动器在 600 步内各平顺扫掠 >=0.35 rad（零自锁零 NaN）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
+    "3d_003_rec_img": {
+      "task_id": "3d_003_rec_img",
+      "title_en": "18-View Calibrated Brick-Walled Garden Courtyard, Radial-Slatted Lazy-Susan Table, Hollow Side-Cutout Vase, Under-Table Soccer Ball & Multi-Zone MuJoCo Physics Reconstruction",
+      "title_zh": "18 视角标定英式砖墙庭院花园、放射木板嵌入式转盘圆桌、侧镂空中空木花瓶、桌下足球与多分区 MuJoCo 物理孪生重建",
+      "track": "3D_Track",
+      "track_short": "3D",
+      "category": "reconstruction",
+      "category_zh": "重建",
+      "category_en": "Reconstruction",
+      "subtype_zh": "多视图图像三维重建",
+      "subtype_en": "Multi-View 3D Reconstruction",
+      "granularity_label_zh": "精细三维几何与 PBR 材质 · MuJoCo 物理",
+      "granularity_label_en": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics",
+      "specs": {
+        "resolution": "Multi-View 3D + MuJoCo XML",
+        "fps": "Static 3D + Physics Sim",
+        "frames": "Frame 1 + MuJoCo Steps",
+        "duration": "3D + Physics",
+        "engine": "4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/simulation/scene.xml",
+          "submission/coordinate_transform.json",
+          "submission/scene_manifest.json",
+          "submission/render.py",
+          "submission/REPORT.md"
+        ]
+      },
+      "highlights_zh": [
+        "固定 18 相机环绕+俯视标定与四向庭院罗盘：严格锁定全部 OpenCV PINHOLE（2594×1681）相机内外参（单一全局可逆相似变换），贯通北侧常春藤砖墙与工具房黑木门、东侧铁扶手台阶/抬升花坛/主树干与镀锌洒水壶、南侧砖砌住宅外开法式玻璃双门/儿童滑梯/遮阳伞，以及西侧水池金属格栅/折叠木椅/储物箱与木栅侧门",
+        "24 实体水密解耦与真实中空负空间：严禁凭空捏造餐椅或实心桌墩——完整保留放射木板圆桌 4 腿与交叉 X 横撑四象限敞空腔体、齐平嵌入式石板转盘、中空木花瓶敞口顶口与东北大/西南小两侧对穿圆孔、桌下正北象限足球与木横撑真实非穿模间隙，以及细分 >=400 面有限厚度六边形铺装地形底板",
+        "Blender 4.5 + MuJoCo 4.x 跨引擎物理孪生：要求 >=11 个非焊死自由度刚体（6 组旋转铰链 + >=5 个 freejoint 中空花瓶/干花束/桌下带滚动阻尼足球/洒水壶/花盆）在 0.0mm 初始穿插与 3.0s 重力下漂移 <5.0mm，并验证石板转盘 >=1.10 rad 干摩擦随动旋转与 5 组门扇/侧门/箱盖 >=0.35 rad 无碰撞独立位置伺服扫掠"
+      ],
+      "highlights_en": [
+        "Fixed 18-Camera 360-Orbit + Elevated Calibration & 4-Way Courtyard Compass: Locks all 2594x1681 OpenCV PINHOLE intrinsics/extrinsics under one global similarity transform spanning the North ivy brick wall & shed door, East handrail steps/raised beds/tree & watering can, South stock-brick house outward-open French doors/slide/umbrella, and West grated pond/chairs/storage chest & side gate.",
+        "24 Decoupled Entities & True Hollow Negative Spaces: Bans hallucinated dining chairs and solid table pedestals—preserving the open 4-leg X-stretcher cavity around the North-quadrant under-table soccer ball, flush slate Lazy-Susan disc, connected hollow wooden vase with open top mouth & opposing North-East/South-West circular side cutouts, and a subdivided >=400-triangle finite-thickness patio/lawn terrain slab.",
+        "Coupled Blender 4.5 & MuJoCo Physical Twin: Requires >=11 non-welded DOF bodies (6 rotational hinges + >=5 freejoint vase, seated bouquet, rolling-damped soccer ball, watering can & planters) settling within <5.0mm over 3.0s at 0.0mm initial penetration, plus 6 one-sided 0.0-anchored rotational position servos verifying >=1.10 rad Lazy-Susan co-rotation and >=0.35 rad door/gate/lid sweeps."
+      ],
+      "media": [
+        {
+          "label_zh": "images/0001_view_0001.jpg",
+          "label_en": "images/0001_view_0001.jpg",
+          "path": "media/3d_003_rec_img/images__0001_view_0001.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0003_view_0003.jpg",
+          "label_en": "images/0003_view_0003.jpg",
+          "path": "media/3d_003_rec_img/images__0003_view_0003.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0004_view_0004.jpg",
+          "label_en": "images/0004_view_0004.jpg",
+          "path": "media/3d_003_rec_img/images__0004_view_0004.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0005_view_0005.jpg",
+          "label_en": "images/0005_view_0005.jpg",
+          "path": "media/3d_003_rec_img/images__0005_view_0005.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0006_view_0006.jpg",
+          "label_en": "images/0006_view_0006.jpg",
+          "path": "media/3d_003_rec_img/images__0006_view_0006.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0008_view_0008.jpg",
+          "label_en": "images/0008_view_0008.jpg",
+          "path": "media/3d_003_rec_img/images__0008_view_0008.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0010_view_0010.jpg",
+          "label_en": "images/0010_view_0010.jpg",
+          "path": "media/3d_003_rec_img/images__0010_view_0010.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0011_view_0011.jpg",
+          "label_en": "images/0011_view_0011.jpg",
+          "path": "media/3d_003_rec_img/images__0011_view_0011.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0013_view_0013.jpg",
+          "label_en": "images/0013_view_0013.jpg",
+          "path": "media/3d_003_rec_img/images__0013_view_0013.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0014_view_0014.jpg",
+          "label_en": "images/0014_view_0014.jpg",
+          "path": "media/3d_003_rec_img/images__0014_view_0014.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0016_view_0016.jpg",
+          "label_en": "images/0016_view_0016.jpg",
+          "path": "media/3d_003_rec_img/images__0016_view_0016.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "images/0018_view_0018.jpg",
+          "label_en": "images/0018_view_0018.jpg",
+          "path": "media/3d_003_rec_img/images__0018_view_0018.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        }
+      ],
+      "prompt_md_en": "# Calibrated Brick-Walled Garden Courtyard, Radial-Slatted Lazy-Susan Table, Hollow Side-Cutout Vase & MuJoCo Physical Twin Reconstruction (`3d_003_rec_img`)\n\n**Track:** `3D_Track` · **Category:** `reconstruction` (`rec_img`) · **Target:** Blender 4.5 LTS & MuJoCo 3.x/4.x\n\nReconstruct the static 360-degree English brick-walled residential garden courtyard, its central weathered radial-slatted timber table with an inset rotating dark-slate Lazy-Susan turntable disc, its sculpted hollow side-cutout wooden vase and dried palm bouquet, its under-table teal-and-black soccer ball, and its surrounding multi-zone perimeter buildings, articulated doors/gate/storage chest, raised beds, steps, pond grates, and garden furnishings recorded across the **18 calibrated photographs** (`images/0001_view_0001.jpg` through `images/0018_view_0018.jpg`). Deliver one self-contained, editable, render-ready Blender 4.5 LTS scene (`submission/scene.blend`) and a matching self-contained MuJoCo physics twin (`submission/simulation/scene.xml`) registered in the exact same metric coordinate frame. The photographed configuration is the canonical initial and saved state of both deliverables; diagnostic physics trials branch only from disposable runtime copies of that state and must never alter or restage the saved deliverables.\n\n---\n\n## 1. Authorized Inputs & Photographed Evidence Boundary\n\nAll paths are relative to this task directory. Leave every input file unmodified:\n\n- `CASE.json`: Task identity, deliverable contract, and task metadata.\n- `PROTOCOL.md`: Execution constraints and deliverable specification.\n- `SCENE_MANIFEST.md`: Canonical 24-entity, calibrated camera, and MuJoCo assembly binding schema for `submission/scene_manifest.json`.\n- `CAMERA_FORMAT.md`: Authoritative calibration schema, OpenCV-to-Blender camera conversion, integer pixel-grid projection convention, and global similarity-transform contract.\n- `inputs.json`: Authoritative pairing of all **18** photographs under `images/` with their fixed calibration records under `cameras/`.\n- `images/0001_view_0001.jpg` .. `images/0018_view_0018.jpg`: All **18** authorized multi-view photographs (`Views 0001–0012` form a 360-degree table-height orbit around the patio; `Views 0013–0018` provide elevated downward-pitched oblique views across the tabletop and courtyard zones).\n- `cameras/0001_view_0001.json` .. `cameras/0018_view_0018.json`: Fixed per-view intrinsics (`PINHOLE`, native `2594 × 1681` calibration domain, distortion `\"none\"`) and extrinsics.\n\nGround all 3D geometry, open gaps, hollow cavities, door/gate/lid configurations, and PBR materials strictly in cross-view evidence from the 18 supplied photographs. General-purpose vision and 3D reconstruction libraries are permitted, provided every reconstructed structure and prop is cross-checked across all observing views. **Do not hallucinate dining chairs around the round table** (none exist in the photographs), and do not add invented people, stock-asset clutter, or unsupported mechanisms.\n\n---\n\n## 2. Fixed World-Space Courtyard Compass, Fixed Calibration & Metric Alignment\n\n1. **Fixed World-Space Courtyard Compass (Anchored to `View 0001` / `images/0001_view_0001.jpg`)**:\n   - **`Courtyard-North`** (forward along `View 0001`'s optical axis, observed in `Views 0001, 0011, 0012, 0014, 0016`): Toward the ivy-draped red-brown brick perimeter wall, the `Courtyard-North-West` brick garden outbuilding with its closed black vertical-plank timber door (`garden_shed_black_door`), and the `Courtyard-North-East` large dark brown/black glazed bellied ceramic planter pot (`dark_glazed_planter_pot`) at the edge of the raised planting bed.\n   - **`Courtyard-East`** (screen-right from `View 0001`, observed as the camera orbits through `Views 0002, 0003, 0004, 0005, 0016, 0018`): Toward the stone-curbed raised planting bed and timber-framed vegetable bed, the concrete garden steps flanked by black tubular iron handrails and a matched pair of fluted cream/terracotta conical planters (`twin_step_terracotta_planters`), the weathered slatted wooden garden bench (`upper_terrace_wooden_bench`) against the rear brick wall on the upper terrace, the mature multi-stemmed courtyard tree trunk (`garden_tree_trunk`), and the silver galvanized metal watering can (`galvanized_watering_can`) resting upright on the ground beside the tree base.\n   - **`Courtyard-South`** (directly behind `View 0001`, observed in `Views 0004, 0005, 0006, 0007, 0008, 0013, 0015, 0017`): Toward the multi-story yellow-and-red London stock brick residential house facade (`brick_house_facade_and_windows`) with red-brick window lintels, white multi-pane sash windows, black rainwater downpipes, and a bricked-in former doorway recess; the ground-floor extension's **pair of outward-open white glazed French casement doors** (`house_french_door_left` on the `Courtyard-East` jamb and `house_french_door_right` on the `Courtyard-West` jamb); the orange-and-green children's plastic garden slide (`kids_plastic_garden_slide`, with a grey patterned mat draped over its top handrail); and the tall folded slate-green canvas patio umbrella (`folded_patio_umbrella`) leaning upright against the brick house wall.\n   - **`Courtyard-West`** (screen-left from `View 0001`, observed in `Views 0007, 0008, 0009, 0010, 0011, 0014, 0017`): Toward the `Courtyard-South-West` concrete apron holding the stacked/folded slatted hardwood garden chairs (`folded_wooden_garden_chairs`) in front of the black outdoor storage chest (`courtyard_storage_chest_base` and hinged top lid `courtyard_storage_chest_lid`) and adjacent brown timber garden hutch (`wooden_garden_hutch`); the `Courtyard-West` ivy boundary hedge and sunken rectangular pond covered by metal safety grates, bordered on the lawn side by two reflective metallic decorative garden spheres and yellow-rimmed dark-blue glazed cylindrical conifer pots (`pond_border_spheres_and_glazed_pots`); the dark vertical-board timber fence (with seated dark Buddha garden statue and oval wall mirror); and the `Courtyard-North-West` vertical-slatted timber side garden gate (`timber_side_garden_gate` hung on black T-hinges) adjoining the brick outbuilding.\n   - **`Courtyard-Up` (`+Z`)**: Vertically upward in meters perpendicular to the level hexagonal concrete paver patio beneath `radial_slatted_garden_table`.\n\n2. **Fixed Camera Calibration & Single Global Similarity Transform (`submission/coordinate_transform.json`)**:\n   - Follow `CAMERA_FORMAT.md` verbatim. Keep all 18 supplied intrinsics (`K`), distortion records (`\"none\"`), and relative extrinsics strictly fixed. Never alter individual camera poses, focal lengths, principal points, or crops to hide geometric drift.\n   - Construct the entire courtyard in **one right-handed, `+Z`-up, meter-scaled coordinate frame**, mapped from dataset coordinates by **one invertible global similarity transform** (`X_scene = scale * (rotation @ X_dataset) + translation` with `scale > 0` and proper orthonormal `3x3` `rotation`, `det(rotation) = +1`) recorded in `submission/coordinate_transform.json`, including an explicit metric scale prior justification and uncertainty note.\n   - Apply the exact same global similarity transform to all 18 Blender cameras, all 24 Blender meshes, and all MuJoCo bodies, visual meshes, collision shapes, and joint axes.\n   - Instantiate all **18 calibrated Blender camera objects** in `submission/scene.blend` using their exact canonical `image_id` names `\"0001_view_0001\"` through `\"0018_view_0018\"` (`hide_render = False`), applying `C_blender = C_opencv @ diag(1, -1, -1, 1)` and exact intrinsics derived from `K` and the native `2594 × 1681` calibration domain. Save `submission/scene.blend` with the native calibrated render resolution (`scene.render.resolution_x = 2594`, `scene.render.resolution_y = 1681`, `pixel_aspect_x = pixel_aspect_y = 1.0`), configure every camera with `sensor_fit = 'HORIZONTAL'` (or `'AUTO'`), and keep all scene transforms static and baked across `Frames 1..3` (`scene.frame_start = 1`, `scene.frame_end = 3`, `scene.frame_current = 1`).\n\n---\n\n## 3. Multi-Zone Courtyard Architecture, 24 Decoupled Entities & Hollow Negative Spaces\n\nReconstruct the central patio table assembly, terrain transitions, surrounding brick/fence perimeter, articulated doors/gate/chest lid, and 360-degree garden props as **one coherent metric 3D environment**. Bind all **24 canonical entities** defined in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects (never fuse centerpiece items, the table, the ball, doors, or garden props into a single shrink-wrapped mesh):\n\n1. **Central Radial-Slatted Table, Rotating Lazy-Susan Disc, Hollow Cutout Vase, Bouquet & Under-Table Ball (`Views 0001–0018`)**:\n   - **`radial_slatted_garden_table`**: Reconstruct the weathered round radial-plank wooden tabletop (~36 tapered radial slats with visible rim thickness and radial plank seams around an open circular central cutout), supported by 4 vertical square timber legs and two crossed lower X-base timber stretcher rails (featuring contoured foot ends resting flush on the level pavers and an open circular umbrella-pole hole at the X-intersection). **Preserve genuine open negative space beneath the tabletop and across all four open quadrants around the legs and X-stretcher rails** — solid cylinder, drum, or skirted-box table shortcuts are strictly forbidden.\n   - **`inset_slate_turntable_disc`**: Reconstruct the flush circular dark slate/stone rotating Lazy-Susan inset disc (`Views 0013–0018`) as an independent nonzero-thickness rigid disc seated inside the central circular recess of `radial_slatted_garden_table` without overlapping the surrounding radial planks.\n   - **`hollow_cutout_wooden_vase` & `dried_palm_and_sphere_bouquet`**: Reconstruct the sculpted ovoid weathered wooden vessel resting on `inset_slate_turntable_disc` with **connected inner and outer walls, nonzero wall thickness, an uncapped circular top mouth, and its two opposing open circular side cutout apertures on its lower broad faces**: a **larger circular cutout on its `Courtyard-North-East` face** (`Views 0006–0009, 0013, 0015, 0017`) and a **smaller opposite circular cutout on its `Courtyard-South-West` face** (`Views 0001–0005, 0012, 0016, 0018`, with pass-through daylight visible through both opposing side cutouts in `View 0008`). Decouple `dried_palm_and_sphere_bouquet` (the pleated dried fan-palm leaf, woven rattan/dried decorative spheres, cones/pods, and arching twigs) so its lower stems seat inside the open top cavity of `hollow_cutout_wooden_vase` without capping or filling the vessel mouth or side apertures solid.\n   - **`under_table_soccer_ball`**: Reconstruct the teal-green and black pentagon-patterned spherical soccer ball resting directly on `hexagonal_paver_patio_and_lawn_terrain` **behind (North of) the central X-stretcher intersection inside the `Courtyard-North` quadrant (nestled between the `Courtyard-North-West` and `Courtyard-North-East` lower X-base stretcher rails)** (`Views 0001–0015, 0017`, occluded by the tabletop in elevated `Views 0016, 0018`). Cross-check oblique views to maintain real non-interpenetrating spatial separation between the ball and the adjacent timber X-stretcher rails and legs.\n\n2. **Subdivided Patio Terrain, Perimeter Elevations & Four Exterior Door/Gate Leaves**:\n   - **`hexagonal_paver_patio_and_lawn_terrain`**: Model a **continuous finite-thickness courtyard ground slab (`>= 0.15 m` vertical thickness, subdivided to `>= 400` triangles)** with a level hexagonal concrete paver patio (including flush embedded circular ground-light trims) under all four feet of `radial_slatted_garden_table` and `under_table_soccer_ball`, transitioning cleanly into the surrounding grass lawn, the `Courtyard-South` concrete wall apron, the `Courtyard-East` stone-curbed raised planting bed, timber vegetable frame, concrete steps with black tubular iron handrails, and upper terrace landing (`Views 0001–0005, 0016, 0018`), and the `Courtyard-West` sunken rectangular pond coping with metal safety grates (`Views 0007–0010, 0017`).\n   - **`brick_house_facade_and_windows`, `house_french_door_left` & `house_french_door_right` (`Views 0004–0008, 0013, 0015`)**: Reconstruct the `Courtyard-South` London stock yellow-and-red brick house elevation, red-brick lintels, recessed white multi-pane sash windows, black downpipes, bricked-in doorway recess, wall-base shrubs, and fixed white outer French-door frame. Decouple **`house_french_door_left`** (`Courtyard-East` jamb) and **`house_french_door_right`** (`Courtyard-West` jamb, with lever handle) as distinct white-framed transmissive-glass casement leaves at their photographed outward-open angles, preserving the open doorway aperture between them.\n   - **`ivy_brick_shed_and_fence_perimeter`, `garden_shed_black_door` & `timber_side_garden_gate` (`Views 0001–0003, 0007–0012, 0014, 0016`)**: Reconstruct the `Courtyard-North` and `Courtyard-West` brick outbuilding wall, ivy-covered brick boundary walls, boundary hedges, `Courtyard-West` dark vertical-board timber fence (with seated Buddha garden statue and oval wall mirror), and fixed wooden gate posts/lintel. Decouple **`garden_shed_black_door`** (the closed black vertical-plank timber outbuilding door with silver top bracket and mid-edge latch hardware in `Views 0001, 0010, 0011, 0012, 0014`) and **`timber_side_garden_gate`** (binding **only the movable vertical-slatted timber gate leaf** with black T-hinges in `Views 0010, 0011, 0014`).\n\n3. **360-Degree Courtyard Trees, Play Slide, Storage Chest, Seating, Planters & Watering Can**:\n   - **`garden_tree_trunk` & `galvanized_watering_can` (`Views 0002–0005, 0015, 0016, 0018`)**: Reconstruct the mature multi-stemmed `Courtyard-East` tree trunk beside the patio edge and steps, and decouple **`galvanized_watering_can`** — the tall silver galvanized metal watering can with top loop handle and angled spout resting upright on the ground beside the tree trunk.\n   - **`kids_plastic_garden_slide` & `folded_patio_umbrella` (`Views 0005–0008, 0013, 0015, 0017`)**: Reconstruct the freestanding orange-ladder and green-chute children's garden slide (preserving open space beneath its A-frame and the grey patterned mat draped across its upper handrail) on the `Courtyard-South` lawn, together with the tall folded slate-green canvas patio umbrella on its wooden pole leaning beside the bricked-in doorway.\n   - **`folded_wooden_garden_chairs`, `courtyard_storage_chest_base`, `courtyard_storage_chest_lid` & `wooden_garden_hutch` (`Views 0006–0008, 0013, 0017`)**: On the `Courtyard-South-West` apron, decouple the stacked/folded slatted hardwood garden chairs (`folded_wooden_garden_chairs`), the dark paneled outdoor storage chest lower body (`courtyard_storage_chest_base`) and its rear-hinged overhanging rectangular top lid (`courtyard_storage_chest_lid`) directly behind the chairs, and the adjacent brown timber garden hutch (`wooden_garden_hutch`) with front wire-mesh window and pitched green roof.\n   - **`upper_terrace_wooden_bench`, `dark_glazed_planter_pot`, `twin_step_terracotta_planters` & `pond_border_spheres_and_glazed_pots`**: Reconstruct the weathered slatted wooden garden bench (`upper_terrace_wooden_bench`) on the `Courtyard-East` upper terrace (`Views 0002, 0004`); the large dark brown/black glazed ceramic planter pot body (`dark_glazed_planter_pot`, binding **only the rigid ceramic pot body and soil rim** in `Views 0001, 0003, 0012, 0016`); the matched pair of fluted cream/terracotta conical planter pot bodies flanking the `Courtyard-East` steps and iron handrails (`twin_step_terracotta_planters`, binding **only the two rigid pot bodies** in `Views 0002, 0004, 0005, 0016, 0018`); and the two reflective dark-bronze decorative spheres plus yellow-rimmed dark-blue glazed cylindrical ceramic pot bodies along the `Courtyard-West` grated-pond border (`pond_border_spheres_and_glazed_pots`, binding **only the rigid metallic spheres and rigid blue glazed ceramic pot bodies, excluding flexible conifer shoots**, `Views 0007–0011, 0014, 0017`).\n\n---\n\n## 4. PBR Materials, Backface-Culled Exterior Perimeter & Outdoor Daylight\n\n- Author clean UVs and Principled BSDF / PBR materials with explicit base color, roughness, metallic, and glass transmission channels grounded in the 18 photographs: weathered radial-grain hardwood planks, matte dark slate stone on `inset_slate_turntable_disc`, carved raw wood on `hollow_cutout_wooden_vase`, matte dried palm and rattan spheres, satin teal-and-black synthetic leather panels on `under_table_soccer_ball`, weathered hexagonal concrete pavers, grass and foliage roughness, yellow/red stock brickwork, painted white wood sash frames and transmissive glass panes on `house_french_door_left`/`right`, matte black painted timber on `garden_shed_black_door`, brushed metallic sheen on `galvanized_watering_can`, glossy dark-bronze specular finish on the pond spheres, and glazed/terracotta ceramics.\n- **Backface-Culled Outer Boundary Backfaces**: Configure the outer (non-courtyard) backfaces of `brick_house_facade_and_windows` and `ivy_brick_shed_and_fence_perimeter` with **inward-facing courtyard normals and `material.use_backface_culling = True`** so external 4-quadrant oblique diagnostic cameras inspect the courtyard interior unobstructed while all 18 interior calibrated cameras render complete enclosed brick elevations, ivy walls, and timber fencing. Every movable door/gate/lid, table assembly, centerpiece item, ball, container, and garden furnishing must remain a closed, watertight, nonzero-thickness 3D solid.\n- Provide natural 3D outdoor sky/daylight illumination matching the overcast-bright courtyard photographs so shadows and specular highlights arise from 3D geometry and materials rather than baked unlit/Emission shaders or 2D camera-projected photo cards.\n\n---\n\n## 5. Matching MuJoCo Physical Twin (`submission/simulation/scene.xml`)\n\nBuild a self-contained MuJoCo XML scene at **`submission/simulation/scene.xml`** (storing all referenced visual and collision mesh assets under working relative paths inside `submission/simulation/`, using meter units, `timestep=\"0.002\"`, and `gravity=\"0 0 -9.81\"`) aligned 1:1 with `submission/scene.blend`:\n\n1. **Explicit Multi-Tier Load Paths & `>= 11` Decoupled Movable DOF Bodies (Zero Static Welds on Centerpiece, Ball, Props, or Operable Hinges)**:\n   - Keep fixed terrain, perimeter masonry/fences, tree trunk, and fixed frames static (`hexagonal_paver_patio_and_lawn_terrain`, `brick_house_facade_and_windows`, `ivy_brick_shed_and_fence_perimeter`, `garden_tree_trunk`, `courtyard_storage_chest_base`).\n   - Model **at least 11 independent movable bodies with active degrees of freedom (`hinge` joints or `freejoint`)**:\n     * **6 Articulated `1-DOF` `<hinge>` Bodies**: `inset_slate_turntable_disc` (vertical `+Z` tabletop rotation), `house_french_door_left` (vertical East jamb hinge), `house_french_door_right` (vertical West jamb hinge), `garden_shed_black_door` (vertical jamb hinge), `timber_side_garden_gate` (vertical post T-hinge), and `courtyard_storage_chest_lid` (horizontal rear wall-side lid hinge).\n     * **`>= 5` Non-Welded `6-DOF` `<freejoint>` Courtyard Props**: Decouple `hollow_cutout_wooden_vase` (resting via dry friction atop `inset_slate_turntable_disc`), `dried_palm_and_sphere_bouquet` (bundle-level rigid body seated inside the hollow upper cavity of `hollow_cutout_wooden_vase` without mid-air pinning or static welds), `under_table_soccer_ball` (resting on the level hexagonal patio under the table with realistic rolling/angular damping), `galvanized_watering_can` (resting beside `garden_tree_trunk`), and `dark_glazed_planter_pot` (plus optional additional `<freejoint>` planters/props such as the `Courtyard-West` blue glazed pot or `radial_slatted_garden_table` resting on its four feet).\n   - Decompose non-convex colliders cleanly so **contact-critical hollows and clearances remain open**: `radial_slatted_garden_table` must preserve its central circular recess for `inset_slate_turntable_disc` and open under-table quadrants around the X-stretcher so `under_table_soccer_ball` can roll freely between the legs and hit an actual timber member; `hollow_cutout_wooden_vase` must preserve its concave hollow interior socket with a **level horizontal interior socket floor** surrounded by hollow wall colliders (rather than capping the vessel with a single convex hull), paired with a **flush flat lower stem-bundle seating base (`0.0 mm` initial gap), realistic lower-stem-weighted `<inertial>` center of mass (avoiding top-heavy uniform-volume crown inertia), and dry friction** on `dried_palm_and_sphere_bouquet`; and resting `<freejoint>` props (`galvanized_watering_can`, `dark_glazed_planter_pot`) must sit on **locally level horizontal terrain support patches**.\n\n2. **Photographed-State Passive Gravity Equilibrium (`0.0 mm` Initial Penetration, `< 5.0 mm` Settling Drift)**:\n   - Initialize `submission/simulation/scene.xml` in the exact photographed configuration with **`0.0 mm` initial collider interpenetration**.\n   - Over a `3.0 s` passive gravity simulation (`ctrl = 0`), every movable DOF body must exhibit **`< 5.0 mm` (`0.005 m`) maximum 3D settling drift** with zero toppling, sustained rolling, or unintended hinge drift.\n\n3. **6 Unit-Pure Rotational Position-Servo Actuators & Strictly One-Sided `0.0`-Anchored `ctrlrange` Contract (Raw Torque `<motor>` Tags & Symmetric `[-a, +a]` Forbidden)**:\n   - Author all 6 canonical hinges in radians (`rad`) so `qpos = 0` (`ref = 0`) and `ctrl = 0` hold the **exact photographed resting pose** during passive gravity settling.\n   - Implement every canonical `*_motor` actuator below as a position-controlled rotational servo (`<position>` or `<general biastype=\"affine\">` with well-tuned `kp` and joint `damping`; **raw torque `<motor>` tags are strictly forbidden despite the `*_motor` actuator naming convention**) declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** — either `\"0.0 +max\"` or `\"-max 0.0\"` aligned with that mechanism's unobstructed travel direction (**symmetric `[-a, +a]` intervals are strictly forbidden**, preventing door/frame jam collisions or paired-leaf deadbolting):\n     1. Joint `turntable_disc_hinge` + Actuator `turntable_disc_hinge_motor` (`inset_slate_turntable_disc`: `+Z` vertical axis at tabletop center, one-sided `ctrlrange` such as `\"0.0 1.57\"`, smoothly sweeping **`>= 1.10 rad` within `600` simulation steps** while carrying `hollow_cutout_wooden_vase` and `dried_palm_and_sphere_bouquet` via dry friction without rim binding or NaNs).\n     2. Joint `french_door_left_hinge` + Actuator `french_door_left_hinge_motor` (`house_french_door_left`: vertical jamb hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.50` partially closing inward toward the open doorway centerline along its unobstructed swing arc, sweeping **`>= 0.35 rad` within `600` steps**).\n     3. Joint `french_door_right_hinge` + Actuator `french_door_right_hinge_motor` (`house_french_door_right`: vertical jamb hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.50` partially closing inward toward the open doorway centerline along its unobstructed swing arc, sweeping **`>= 0.35 rad` within `600` steps** without colliding with `house_french_door_left`, wall shrubs, or jambs).\n     4. Joint `shed_black_door_hinge` + Actuator `shed_black_door_hinge_motor` (`garden_shed_black_door`: vertical jamb hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.55` opening outward onto the clear lawn, sweeping **`>= 0.35 rad` within `600` steps**).\n     5. Joint `side_garden_gate_hinge` + Actuator `side_garden_gate_hinge_motor` (`timber_side_garden_gate`: vertical post T-hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.55` along its unobstructed swing arc, sweeping **`>= 0.35 rad` within `600` steps**).\n     6. Joint `storage_chest_lid_hinge` + Actuator `storage_chest_lid_hinge_motor` (`courtyard_storage_chest_lid`: horizontal rear hinge, one-sided `0.0`-anchored `ctrlrange` with `|max| >= 0.55` lifting the lid upward away from `courtyard_storage_chest_base` and `folded_wooden_garden_chairs`, sweeping **`>= 0.35 rad` within `600` steps**).\n\n4. **Reproducible Diagnostic Physics Trials (Run on Disposable Runtime Copies Only)**:\n   - Without adding extra objects to or modifying the saved default state of `submission/scene.blend` or `submission/simulation/scene.xml`, run four reproducible physical trials on temporary runtime copies and report quantitative measurements in `submission/REPORT.md`:\n     1. *Passive multi-tier support & settling (`3.0 s`)*: Verify `0.0 mm` initial penetration, `< 5.0 mm` drift across all `>= 11` movable DOF bodies, and continuous vertical load transfer from `dried_palm_and_sphere_bouquet -> hollow_cutout_wooden_vase -> inset_slate_turntable_disc -> radial_slatted_garden_table -> hexagonal_paver_patio_and_lawn_terrain`.\n     2. *Lazy-Susan turntable dry-friction co-rotation & centerpiece load perturbation*: Sweep `turntable_disc_hinge_motor` through a quarter turn (`>= 1.10 rad`) verifying dry-friction co-rotation of the hollow vase + bouquet, and test a brief modest off-center horizontal perturbation on `hollow_cutout_wooden_vase` confirming stable load redistribution without overturning.\n     3. *Under-table ball–paver–timber impact*: Apply a brief horizontal impulse to `under_table_soccer_ball` so it rolls across the hexagonal pavers into an accessible lower X-stretcher rail or table leg within the open under-table cavity, recording the contact impulse, table reaction, and deflection/rest outcome.\n     4. *Door, gate & chest-lid swept clearance audit*: Individually command each of the 5 perimeter hinge actuators to its one-sided `ctrlrange` endpoint, verifying `>= 0.35 rad` unobstructed travel against frames, sills, lawn, and nearby furnishings.\n\n---\n\n## 6. Calibrated Rendering, Time Limit & Deliverables\n\n- **Calibrated Rendering (`submission/render.py`)**: Provide a reproducible headless Blender CLI script supporting both `--mode textured` (PBR materials + transmissive glass + 3D outdoor daylight) and `--mode clay` (neutral matte clay override over the exact same 24-entity geometry and all 18 unmodified calibrated cameras `\"0001_view_0001\"` .. `\"0018_view_0018\"` at native `2594 × 1681` framing).\n- **Time Limit**: **4 hours (`240 minutes` / `14,400 seconds`)** maximum wall-clock budget. Early submission is permitted once all deliverables and verification checks are complete.\n- **Required Deliverables under `submission/`**:\n  1. `submission/scene.blend` — Self-contained Blender 4.5 LTS scene saved at `2594 × 1681` with static baked transforms (`Frames 1..3`), all 24 decoupled entities, backface-culled outer perimeter backfaces, packed/local relative textures, outdoor 3D lighting, and all 18 calibrated cameras (`\"0001_view_0001\"` .. `\"0018_view_0018\"`).\n  2. `submission/simulation/scene.xml` — Self-contained MuJoCo XML physical twin (all mesh assets under `submission/simulation/`) in the photographed state (`0.0 mm` initial penetration, `< 5.0 mm` passive gravity drift over `3.0 s` across `>= 11` movable DOF bodies, and all 6 canonical one-sided `0.0`-anchored rotational `<position>` servos).\n  3. `submission/coordinate_transform.json` — Invertible `dataset_to_scene` similarity transform (`scale`, `rotation`, `translation`, inverse, units, and metric scale prior justification) conforming to `CAMERA_FORMAT.md`.\n  4. `submission/scene_manifest.json` — Complete JSON manifest conforming to `SCENE_MANIFEST.md`.\n  5. `submission/render.py` — Headless Blender rendering script supporting textured and neutral clay modes across all 18 calibrated cameras.\n  6. `submission/REPORT.md` — Concise technical report documenting the reconstruction pipeline, scale prior and uncertainty, unobserved completions, and honest quantitative results (`passed` / `failed` / `not run`) for passive gravity settling, all 6 actuator sweeps, and the physical contact trials.\n",
+      "prompt_md_zh": "# 18 视角标定英式砖墙庭院花园、放射木板嵌入式转盘圆桌、侧镂空中空木花瓶、桌下足球与多分区 MuJoCo 物理孪生重建 (`3d_003_rec_img`)\n\n**赛道：** `3D_Track` · **类别：** `reconstruction` (`rec_img`) · **目标引擎：** Blender 4.5 LTS & MuJoCo 3.x/4.x\n\n基于提供的 **18 张固定标定实拍照片**（`images/0001_view_0001.jpg` 至 `images/0018_view_0018.jpg`），重建这一 360 度英式砖墙住宅后院花园：以中央带嵌入式深色石板旋转转盘（Lazy-Susan）的风化放射木板圆桌、顶部敞口且侧壁带圆形镂空孔的木雕花瓶及干棕榈球饰花束、桌下交叉 X 形横撑旁搁置的青绿黑足球为核心测试体，并完整重建环绕四周的红黄砖住宅立面、向外敞开的白框玻璃法式双门、常春藤砖围墙与工具房黑木门、木栅侧门、抬升石砌花坛与铁扶手台阶、水池防护金属格栅及全院花园设施与盆栽。交付一个自包含、可编辑、可直接渲染的 Blender 4.5 LTS 场景（`submission/scene.blend`），以及在同一公制坐标系下精确配准的自包含 MuJoCo 物理孪生场景（`submission/simulation/scene.xml`）。实拍静止构型是两份交付物的唯一默认保存初态；所有物理激励与关节扫掠验证仅在临时运行副本上执行，严禁篡改已保存交付物的默认位姿。\n\n---\n\n## 1. 法定只读输入与实拍证据边界\n\n所有路径均相对于本任务根目录，严禁修改任何输入文件：\n\n- `CASE.json`：任务标识、交付契约与元数据定义。\n- `PROTOCOL.md`：执行硬约束与交付物规范。\n- `SCENE_MANIFEST.md`：`submission/scene_manifest.json` 所需的 24 个标准实体、标定相机及 MuJoCo 关节机构绑定规范。\n- `CAMERA_FORMAT.md`：相机标定数据结构、OpenCV-to-Blender 相机坐标转换、整数像素网格投影约定及全局可逆相似变换规范。\n- `inputs.json`：`images/` 下全部 **18** 张照片与 `cameras/` 下对应标定文件的权威索引。\n- `images/0001_view_0001.jpg` .. `images/0018_view_0018.jpg`：全部 **18** 张多视角实拍照片（`Views 0001–0012` 为围绕中央露台的 360 度桌面高度环拍序列；`Views 0013–0018` 为俯视桌面与各庭院分区的抬升斜向视角）。\n- `cameras/0001_view_0001.json` .. `cameras/0018_view_0018.json`：固定的单视角内参（`PINHOLE`，原生 `2594 × 1681` 标定分辨率，畸变模型 `\"none\"`）与外参矩阵。\n\n全部三维几何、镂空缝隙、器物中空内腔、门扇开合角度及 PBR 材质必须严格植根于 18 张照片的跨视角几何证据。允许使用通用三维视觉与几何重建工具辅助，但所有结构与物件必须通过多视角交叉核验。**严禁在圆桌周围凭空捏造任何餐椅**（实拍画面中圆桌四周无餐椅），亦严禁编造人物、无关现成模型或无实拍依据的虚构机构。\n\n---\n\n## 2. 固定世界空间庭院罗盘、固定标定与公制尺度对齐\n\n1. **固定世界空间四向庭院罗盘（以 `View 0001` / `images/0001_view_0001.jpg` 为基准锚定）**：\n   - **`Courtyard-North`（庭院正北）**（沿 `View 0001` 光轴正前方，见于 `Views 0001, 0011, 0012, 0014, 0016`）：朝向覆满常春藤的红褐砖围墙、西北侧砖砌花园工具房及其闭合黑色竖板木门（`garden_shed_black_door`），以及东北侧抬升花坛石缘上的深棕黑釉鼓腹大陶瓷花盆（`dark_glazed_planter_pot`）。\n   - **`Courtyard-East`（庭院正东）**（`View 0001` 画面右侧，随相机环拍依次见于 `Views 0002, 0003, 0004, 0005, 0016, 0018`）：朝向石块垒砌的抬升花坛与木框菜畦、两侧设黑色圆管铁扶手并对称摆放一对竖纹浅赤陶锥形花盆（`twin_step_terracotta_planters`）的混凝土台阶、上层露台靠后砖墙的风化木条花园长椅（`upper_terrace_wooden_bench`）、紧邻露台边缘的多分枝成年庭院主树干（`garden_tree_trunk`），以及竖立于树干根部旁地面上的银灰色镀锌铁皮洒水壶（`galvanized_watering_can`）。\n   - **`Courtyard-South`（庭院正南）**（`View 0001` 正后方，见于 `Views 0004, 0005, 0006, 0007, 0008, 0013, 0015, 0017`）：朝向多层英式黄红砖住宅主立面（`brick_house_facade_and_windows`，含红砖窗楣、白框多格上下推拉窗、黑色雨落管与砖封旧门洞凹龛）、一层延伸段**向外敞开的一对白框落地玻璃法式双扇门**（东门梃铰接的 `house_french_door_left` 与西门梃铰接带执手的 `house_french_door_right`）、草坪上的橙色踏步梯与绿色滑道儿童塑料滑梯（`kids_plastic_garden_slide`，顶部扶手搭有灰花纹软垫），以及斜靠住宅砖墙的收拢灰绿色帆布木杆遮阳伞（`folded_patio_umbrella`）。\n   - **`Courtyard-West`（庭院正西）**（`View 0001` 画面左侧，见于 `Views 0007, 0008, 0009, 0010, 0011, 0014, 0017`）：朝向西南侧混凝土地坪上叠放的折叠木条花园椅（`folded_wooden_garden_chairs`）、其后方靠墙黑色户外储物箱箱体（`courtyard_storage_chest_base`）与水平铰接顶盖（`courtyard_storage_chest_lid`）、紧邻的棕色木制花园宠物笼舍（`wooden_garden_hutch`）；西侧常春藤绿篱边界前覆盖金属防护格栅的下沉矩形水池，以及沿水池草坪边缘摆放的两只反光深铜色金属装饰圆球与黄口深蓝釉圆柱松柏花盆（`pond_border_spheres_and_glazed_pots`）；深色竖板木栅栏（前设深色坐佛花园雕像与墙挂椭圆形镜饰）；以及西北角紧邻砖砌工具房、由黑色 T 形合页悬挂的竖向木条庭院侧门（`timber_side_garden_gate`）。\n   - **`Courtyard-Up` (`+Z`)**：垂直于 `radial_slatted_garden_table` 下方水平六边形水泥砖露台竖直向上，以米（`m`）为单位。\n\n2. **固定相机标定与单一全局可逆相似变换 (`submission/coordinate_transform.json`)**：\n   - 严格遵循 `CAMERA_FORMAT.md`。将全部 18 份相机内参（`K`）、无畸变记录（`\"none\"`）与相对外参视为严格固定常量，严禁微调单台相机位姿、焦距、主点或裁切画幅来掩盖三维重建误差。\n   - 在**同一右手系、`+Z` 向上、米制（`m`）世界坐标系**下构建全院场景，仅通过记录于 `submission/coordinate_transform.json` 的**单一全局可逆相似变换**（`X_scene = scale * (rotation @ X_dataset) + translation`，`scale > 0`，`rotation` 为满足 `det(rotation) = +1` 的正交阵）与数据集坐标对齐，并明确说明公制尺度先验依据与不确定度。\n   - 该全局相似变换必须完全一致地作用于全部 18 台 Blender 标定相机、全部 24 个 Blender 实体网格以及 MuJoCo 中的全部刚体位姿、视觉/碰撞网格与关节轴线。\n   - 在 `submission/scene.blend` 中以精确标准 `image_id` 名称 `\"0001_view_0001\"` 至 `\"0018_view_0018\"` 实例化全部 **18 台标定相机**（`hide_render = False`），按 `C_blender = C_opencv @ diag(1, -1, -1, 1)` 转换相机朝向，并依据 `K` 与原生 `2594 × 1681` 标定画幅设置相机内参。保存 `submission/scene.blend` 时必须使用原生标定分辨率（`scene.render.resolution_x = 2594`、`scene.render.resolution_y = 1681`、`pixel_aspect_x = pixel_aspect_y = 1.0`），将每台相机设为 `sensor_fit = 'HORIZONTAL'`（或 `'AUTO'`），并在 `Frames 1..3`（`scene.frame_start = 1`、`scene.frame_end = 3`、`scene.frame_current = 1`）保持静态烘焙变换。\n\n---\n\n## 3. 多分区庭院建筑、24 个水密解耦实体与真实中空负空间\n\n将中央露台圆桌组件、多高差地形过渡、四周围护建筑、可动门/侧门/储物箱盖与 360 度花园设施重建为**单一连通的公制三维场景**，按 `SCENE_MANIFEST.md` 将全部 **24 个标准实体**解耦为各自独立的网格对象（严禁将桌面摆件、圆桌、足球、门扇或盆栽融合为整块包裹网格）：\n\n1. **中央放射木板圆桌、嵌入式石板转盘、侧镂空中空木花瓶、干棕榈花束与桌下足球（`Views 0001–0018`）**：\n   - **`radial_slatted_garden_table`**：重建风化圆形放射状拼接木桌面（约 36 块梯形放射木板，保留真实桌缘厚度、板缝细节及中央容纳转盘的圆形镂空嵌孔）、4 根垂直方木桌腿，以及底部交叉 X 形木横撑底座（末端带弧形垫脚平稳落于水平地砖，X 交汇中心留有圆形伞孔）。**必须完整保留桌面下方与四根桌腿、交叉 X 横撑四周四个象限的真实敞空负空间**——严禁建成实心圆柱墩或封闭方箱。\n   - **`inset_slate_turntable_disc`**：将桌面中央齐平嵌入的深色石板圆形旋转转盘（`Views 0013–0018` 尤为清晰）重建为具有真实厚度的独立刚体圆盘，稳固嵌坐于 `radial_slatted_garden_table` 中央环形凹槽内且不与外圈放射木板穿模。\n   - **`hollow_cutout_wooden_vase` 与 `dried_palm_and_sphere_bouquet`**：重建搁置于 `inset_slate_turntable_disc` 上的卵形风化木雕花瓶，**必须具备内外连通的中空器壁、非零壁厚、敞开的圆形顶口以及下部两侧宽面对穿的两个圆形镂空孔**：`Courtyard-North-East` 东北侧宽面较大的圆形镂空孔（`Views 0006–0009, 0013, 0015, 0017`）与 `Courtyard-South-West` 西南侧宽面较小的对侧圆形镂空孔（`Views 0001–0005, 0012, 0016, 0018`，`View 0008` 可清晰观测双孔对穿透光），严禁将瓶口或任一侧圆孔封死填实。将插置于瓶口内腔的干扇叶棕榈、藤编/干果装饰圆球、松果与弯曲干枝解耦为 `dried_palm_and_sphere_bouquet`，使其下部枝干真实坐落于花瓶内腔底部。\n   - **`under_table_soccer_ball`**：重建桌下中央 X 横撑交点后方（正北侧）、**位于 `Courtyard-North` 正北象限（介于西北与东北两根底部 X 形木横撑之间）**直接搁置于 `hexagonal_paver_patio_and_lawn_terrain` 六边形地砖上的青绿黑五边形足球（见于 `Views 0001–0015, 0017`，在抬升俯视 `Views 0016, 0018` 中被桌面遮挡）。综合多角度斜视证据还原其真实粒径与位置，保持与相邻木横撑及桌腿的真实非穿模净空。\n\n2. **细分有限厚度露台地形、周界立面与四扇外门/侧门**：\n   - **`hexagonal_paver_patio_and_lawn_terrain`**：构建**垂直厚度 `>= 0.15 m` 且细分三角面数 `>= 400` 的连续庭院地形底板**，确保圆桌四脚与桌下足球下方的六边形水泥砖露台表面（含嵌入式圆形金属地灯装饰圈）水平平整，并自然过渡至周边草坪、南侧房屋墙根水泥走道、东侧石砌抬升花坛与木框菜畦、带黑色圆管铁扶手的混凝土台阶与上层露台地面（`Views 0001–0005, 0016, 0018`），以及西侧覆有金属安全格栅的下沉矩形水池池岸（`Views 0007–0010, 0017`）。\n   - **`brick_house_facade_and_windows`、`house_french_door_left` 与 `house_french_door_right`（`Views 0004–0008, 0013, 0015`）**：重建南侧黄红砖住宅立面、红砖窗楣、内凹白框多格窗、黑色落水管、砖封旧门凹龛、墙边灌木丛及法式双门固定白外框；将向外敞开的左门扇 **`house_french_door_left`**（东门梃）与带执手的右门扇 **`house_french_door_right`**（西门梃）解耦为具有真实门框厚度与透光玻璃的独立铰接门扇，保留两门扇之间的敞开门洞。\n   - **`ivy_brick_shed_and_fence_perimeter`、`garden_shed_black_door` 与 `timber_side_garden_gate`（`Views 0001–0003, 0007–0012, 0014, 0016`）**：重建北侧与西侧红砖工具房墙体、常春藤砖围墙与绿篱、西侧深色竖板木栅栏（含坐佛雕像与椭圆墙镜）及侧门固定木门框；将西北砖砌工具房闭合的黑色竖板木门解耦为 **`garden_shed_black_door`**（含顶部银色金属件与中部锁扣，`Views 0001, 0010, 0011, 0012, 0014`），并将紧邻工具房的竖向木条庭院侧门**可动门扇本体**（带黑色 T 形合页，`Views 0010, 0011, 0014`）解耦为 **`timber_side_garden_gate`**。\n\n3. **360 度庭院主树干、儿童滑梯、户外储物箱、座椅、花盆与镀锌洒水壶**：\n   - **`garden_tree_trunk` 与 `galvanized_watering_can`（`Views 0002–0005, 0015, 0016, 0018`）**：重建东侧紧邻露台与台阶的多分枝成年庭院树干，并将树干旁竖立于地面上的银灰色镀锌铁皮提梁长嘴洒水壶独立解耦为 **`galvanized_watering_can`**。\n   - **`kids_plastic_garden_slide` 与 `folded_patio_umbrella`（`Views 0005–0008, 0013, 0015, 0017`）**：重建南侧草坪上的橙色踏步梯与绿色滑道儿童塑料滑梯（保留 A 字梯架下方镂空及顶部扶手搭放的灰花纹布垫），以及斜靠砖封门洞旁墙面的收拢灰绿帆布木杆遮阳伞。\n   - **`folded_wooden_garden_chairs`、`courtyard_storage_chest_base`、`courtyard_storage_chest_lid` 与 `wooden_garden_hutch`（`Views 0006–0008, 0013, 0017`）**：在西南侧墙前地面上，分别解耦叠放的木条折叠花园椅（`folded_wooden_garden_chairs`）、其后方靠墙黑色户外储物箱下部箱体（`courtyard_storage_chest_base`）与后缘水平铰接悬挑顶盖（`courtyard_storage_chest_lid`），以及紧邻的带铁丝网前窗与绿色斜顶棕色木制宠物笼舍（`wooden_garden_hutch`）。\n   - **`upper_terrace_wooden_bench`、`dark_glazed_planter_pot`、`twin_step_terracotta_planters` 与 `pond_border_spheres_and_glazed_pots`**：重建东侧上层露台靠后砖墙的风化木条长椅（`upper_terrace_wooden_bench`，`Views 0002, 0004`）、东北侧花坛石缘上的深棕黑釉大陶瓷花盆（`dark_glazed_planter_pot`，**仅绑定刚性陶瓷盆体与盆口土面**，`Views 0001, 0003, 0012, 0016`）、东侧台阶与黑铁扶手两侧对称的一对竖纹浅赤陶锥形花盆（`twin_step_terracotta_planters`，**仅绑定两只刚性赤陶盆体**，`Views 0002, 0004, 0005, 0016, 0018`），以及西侧水池金属格栅草坪边缘的两只高光金属装饰球与黄口深蓝釉圆柱陶瓷花盆（`pond_border_spheres_and_glazed_pots`，**仅绑定两只刚性金属圆球与刚性深蓝釉陶瓷花盆盆体，不含柔性松柏嫩枝**，`Views 0007–0011, 0014, 0017`）。\n\n---\n\n## 4. PBR 物理材质、外围墙背面剔除与自然日光照明\n\n- 构建干净 UV 与基于 18 张实拍图像证据的 Principled BSDF / PBR 材质（显式配置基础色、粗糙度、金属度与玻璃透射）：风化放射硬木木纹、深色哑光石板转盘、粗糙木雕花瓶、干棕榈叶与藤球、青黑皮质足球、风化六边形水泥砖、草坪与绿植粗糙度、黄红英式砖墙、白漆窗框与透射玻璃法式门扇、黑漆工具房木门、`galvanized_watering_can` 的拉丝镀锌金属质感、水池装饰球的高反光金属釉面，以及深釉/赤陶花盆质感。\n- **周界外立面背面剔除（Backface Culling）**：将 `brick_house_facade_and_windows` 与 `ivy_brick_shed_and_fence_perimeter` 背向庭院的外侧背面配置为**法线朝向庭院内部并开启 `material.use_backface_culling = True`**，使外部四象限斜俯视诊断相机无遮挡检视庭院内部，同时全部 18 台庭院内标定相机仍完整渲染封闭砖墙、常春藤围墙与木栅栏。所有可动门/侧门/箱盖、圆桌组件、花瓶花束、足球、洒水壶、花盆及庭院家具均须保持封闭水密、非零厚度的三维实体几何。\n- 配置匹配实拍明亮阴天漫射户外环境的三维天光与日光照明，严禁在普通表面使用无光照/自发光（Emission）着色器或二维相机投影贴片伪装光影。\n\n---\n\n## 5. 匹配的 MuJoCo 物理孪生场景 (`submission/simulation/scene.xml`)\n\n在 **`submission/simulation/scene.xml`** 构建与 `submission/scene.blend` 一一对齐的自包含 MuJoCo XML 物理场景（所有引用的视觉与碰撞网格均以相对路径存放在 `submission/simulation/` 内，采用米制单位，推荐 `timestep=\"0.002\"`，`gravity=\"0 0 -9.81\"`）：\n\n1. **显式多层传力链与 `>= 11` 个非焊死活动自由度刚体（严禁将桌面摆件、足球、花盆或可动门盖焊死为静态体）**：\n   - 仅将固定地形、砖墙木栅周界、主树干及固定门窗框/储物箱底箱设为静态体（`hexagonal_paver_patio_and_lawn_terrain`、`brick_house_facade_and_windows`、`ivy_brick_shed_and_fence_perimeter`、`garden_tree_trunk`、`courtyard_storage_chest_base`）。\n   - 构建**至少 11 个具备真实活动自由度的独立刚体（`hinge` 铰链或 `freejoint` 六自由度刚体）**：\n     * **6 个 `1-DOF` `<hinge>` 铰接刚体**：`inset_slate_turntable_disc`（桌面中心竖直 `+Z` 旋转轴）、`house_french_door_left`（东侧竖直门梃铰链）、`house_french_door_right`（西侧竖直门梃铰链）、`garden_shed_black_door`（竖直门框铰链）、`timber_side_garden_gate`（竖直门柱 T 形合页铰链）以及 `courtyard_storage_chest_lid`（后侧靠墙水平开盖铰链）。\n     * **`>= 5` 个非焊死 `6-DOF` `<freejoint>` 庭院物件**：独立解耦 `hollow_cutout_wooden_vase`（依靠干摩擦搁置于 `inset_slate_turntable_disc` 上）、`dried_palm_and_sphere_bouquet`（成束刚体碰撞体真实坐落于 `hollow_cutout_wooden_vase` 敞口中空内腔底部，严禁空中悬钉或静态焊死）、`under_table_soccer_ball`（搁置于桌下水平六边形地砖上并配置合理滚动阻尼）、`galvanized_watering_can`（竖立于树干旁地面）及 `dark_glazed_planter_pot`（另可为可选附加的西侧黄口蓝釉花盆或四脚落地的 `radial_slatted_garden_table` 配置 `<freejoint>`）。\n   - 对非凸几何采用精细凸分解或组合基本体，**严密保留接触关键中空腔体与通行净空**：`radial_slatted_garden_table` 必须保留容纳 `inset_slate_turntable_disc` 的中央凹槽及桌下四象限镂空通道，使 `under_table_soccer_ball` 可在桌下水平地砖上自由滚向桌腿或底部 X 形木横撑；`hollow_cutout_wooden_vase` 必须构建**水平平整的内腔底面**并配合环绕中空侧壁碰撞体（严禁用单一实心凸包封堵瓶口），同时为 `dried_palm_and_sphere_bouquet` 配置**齐平贴合的平底下部枝束底座（`0.0 mm` 初始间隙）、真实下沉至下部枝茎的 `<inertial>` 质心（避免按均匀体积计算冠部惯量导致头重脚轻倾倒）及干摩擦接触**；并确保 `galvanized_watering_can` 与 `dark_glazed_planter_pot` 等静态搁置 `<freejoint>` 物件底面下方具备**局部水平平整的地形支撑接触面**。\n\n2. **实拍初态被动重力稳态平衡（`0.0 mm` 初始穿插，`< 5.0 mm` 沉降漂移）**：\n   - `submission/simulation/scene.xml` 默认初始状态必须精确对应实拍姿态，且所有碰撞接触面满足 **`0.0 mm` 初始体积穿插**。\n   - 在 `ctrl = 0` 下执行 `3.0 s` 被动重力仿真，全部活动自由度刚体的最大三维位置沉降漂移必须 **`< 5.0 mm`（`0.005 m`）**，零倾覆、零持续滚动、零异常摆动。\n\n3. **6 组纯角度单位（`rad`）旋转位置伺服执行器与以 `0.0` 为锚点的严格单侧 `ctrlrange` 契约（严禁原始力矩 `<motor>` 标签与对称 `[-a, +a]` 区间）**：\n   - 全部 6 组标准铰链统一以弧度（`rad`）建模，使 `qpos = 0`（`ref = 0`）与 `ctrl = 0` 在被动重力稳态期间精确保持**实拍静止角度**。\n   - 将下列 6 个标准 `*_motor` 执行器全部实现为旋转位置伺服（`<position>` 或具有合理 `kp` 与关节 `damping` 的 `<general biastype=\"affine\">`；**尽管执行器名称带有 `*_motor` 后缀，严禁使用原始力矩 `<motor>` 标签**），并声明**以 `0.0` 为锚点的严格单侧 `ctrlrange`**——沿该机构无遮挡运动方向设为 `\"0.0 +max\"` 或 `\"-max 0.0\"`（**严禁使用对称 `[-a, +a]` 区间**，杜绝门扇反撞门框或双门互锁）：\n     1. 关节 `turntable_disc_hinge` + 执行器 `turntable_disc_hinge_motor`（`inset_slate_turntable_disc`：桌面中心 `+Z` 竖直旋转轴，单侧 `ctrlrange` 如 `\"0.0 1.57\"`，单独指令驱动时在 **`600` 步内平顺旋转 `>= 1.10 rad`**，通过干摩擦平稳带动 `hollow_cutout_wooden_vase` 与 `dried_palm_and_sphere_bouquet` 同步转动且零卡滞零 NaN）。\n     2. 关节 `french_door_left_hinge` + 执行器 `french_door_left_hinge_motor`（`house_french_door_left`：东门梃竖直铰链，沿朝向敞开门洞中线小幅内收的无遮挡摆动方向设 `|max| >= 0.50` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺扫掠 `>= 0.35 rad`**）。\n     3. 关节 `french_door_right_hinge` + 执行器 `french_door_right_hinge_motor`（`house_french_door_right`：西门梃竖直铰链，沿朝向敞开门洞中线小幅内收的无遮挡摆动方向设 `|max| >= 0.50` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺扫掠 `>= 0.35 rad`**，不与对侧左门扇、墙边灌木或门框干涉）。\n     4. 关节 `shed_black_door_hinge` + 执行器 `shed_black_door_hinge_motor`（`garden_shed_black_door`：竖直门框铰链，朝向门前开阔草坪外开方向设 `|max| >= 0.55` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺扫掠 `>= 0.35 rad`**）。\n     5. 关节 `side_garden_gate_hinge` + 执行器 `side_garden_gate_hinge_motor`（`timber_side_garden_gate`：竖直门柱 T 形合页铰链，沿无遮挡摆动方向设 `|max| >= 0.55` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺扫掠 `>= 0.35 rad`**）。\n     6. 关节 `storage_chest_lid_hinge` + 执行器 `storage_chest_lid_hinge_motor`（`courtyard_storage_chest_lid`：后侧水平铰链，沿向上掀开远离箱体与前侧折叠木椅方向设 `|max| >= 0.55` 单侧 `0.0` 锚定 `ctrlrange`，在 **`600` 步内平顺上掀 `>= 0.35 rad`**）。\n\n4. **可复现诊断物理试验（仅在一次性运行副本上执行）**：\n   - 在不向 `submission/scene.blend` 或 `submission/simulation/scene.xml` 添加测试工具、不修改默认保存位姿的前提下，于临时运行副本上完成四项可复现物理试验并在 `submission/REPORT.md` 中如实汇报定量测量结果：\n     1. *多层支撑链与被动重力稳态（`3.0 s`）*：验证 `0.0 mm` 初始穿插、全部 `>= 11` 个活动刚体 `< 5.0 mm` 漂移，以及从 `dried_palm_and_sphere_bouquet -> hollow_cutout_wooden_vase -> inset_slate_turntable_disc -> radial_slatted_garden_table -> hexagonal_paver_patio_and_lawn_terrain` 的连续竖向传力接触。\n     2. *嵌入式石板转盘干摩擦随动旋转与花瓶偏心微扰*：驱动 `turntable_disc_hinge_motor` 旋转约四分之一圈（`>= 1.10 rad`）验证中空花瓶与花束的干摩擦随动稳定性，并对花瓶施加温和短暂偏心水平力验证支反力重分布与抗倾覆恢复。\n     3. *桌下足球滚动撞击木横撑/桌腿*：在桌下敞空净空内对 `under_table_soccer_ball` 施加短暂水平冲量，使其沿六边形地砖滚向邻近可触达的底部 X 形木横撑或桌腿，记录真实碰撞冲量、桌面底座反力及反弹/静止轨迹。\n     4. *门扇、侧门与储物箱盖扫掠净空核查*：分别单独驱动 5 组周界铰链执行器至单侧 `ctrlrange` 端点，核验 `>= 0.35 rad` 无碰撞扫掠行程。\n\n---\n\n## 6. 标定相机渲染、时间限制与交付清单\n\n- **标定相机可复现渲染 (`submission/render.py`)**：提供无头 Blender CLI 渲染脚本，支持 `--mode textured`（PBR 材质 + 透射玻璃 + 三维户外日光）与 `--mode clay`（完全相同 24 实体几何与全部 18 台未篡改标定相机 `\"0001_view_0001\"` .. `\"0018_view_0018\"` 在原生 `2594 × 1681` 画幅下的中性灰白素模渲染）。\n- **时间限制**：最长 **4 小时（`240 分钟` / `14,400 秒`）**。完成全部交付物与验证检查后允许提前提交。\n- **`submission/` 下六项法定交付物**：\n  1. `submission/scene.blend` — 以 `2594 × 1681` 保存并具备 `Frames 1..3` 静态烘焙变换的自包含 Blender 4.5 LTS 场景，含全部 24 个解耦实体、外围背面剔除围墙、打包/相对路径纹理、三维户外照明及全部 18 台标定相机（`\"0001_view_0001\"` .. `\"0018_view_0018\"`）。\n  2. `submission/simulation/scene.xml` — 实拍初态自包含 MuJoCo XML 物理孪生场景（网格资源均位于 `submission/simulation/` 内，`0.0 mm` 初始穿插、`>= 11` 个活动自由度刚体 `3.0 s` 被动重力漂移 `< 5.0 mm`、全部 6 组以 `0.0` 为锚点的单侧旋转 `<position>` 伺服执行器）。\n  3. `submission/coordinate_transform.json` — 符合 `CAMERA_FORMAT.md` 的可逆 `dataset_to_scene` 全局相似变换文件（含尺度、旋转、平移、逆变换、单位与尺度先验依据）。\n  4. `submission/scene_manifest.json` — 符合 `SCENE_MANIFEST.md` 的完整对象与物理组件映射清单。\n  5. `submission/render.py` — 支持全纹理与中性素模两种模式的 18 标定相机无头 Blender 渲染脚本。\n  6. `submission/REPORT.md` — 简明技术报告，如实记录重建流程、尺度先验与不确定度、未观测补全假设，以及被动重力稳态、6 组执行器扫掠与四项物理接触试验的定量结果（`passed` / `failed` / `not run`）。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact Blender mesh/camera object names from `submission/scene.blend` and exact MuJoCo body, geom, joint, and actuator names from `submission/simulation/scene.xml`. Every entity under `\"entities\"` must resolve to its own distinct, non-merged Blender mesh object(s):\n- `hexagonal_paver_patio_and_lawn_terrain` must be a **continuous finite-thickness ground slab (`>= 0.15 m` vertical thickness, subdivided to `>= 400` triangles)** spanning the level central hexagonal concrete paver patio beneath `radial_slatted_garden_table`, the surrounding grass lawn and house-side concrete apron, the `Courtyard-East` raised stone-curbed planting bed, timber vegetable frame, concrete steps with black tubular iron handrails, and upper terrace landing, plus the `Courtyard-West` sunken pond coping and metal safety grates.\n- `radial_slatted_garden_table` binds **only the circular radial-plank timber tabletop (with an open central circular cutout for `inset_slate_turntable_disc`), its 4 vertical square timber legs, and its crossed lower X-base timber stretcher rails** (preserving full open under-table headroom and open quadrant clearances around `under_table_soccer_ball`; solid cylinder/box table shortcuts and hallucinated dining chairs are strictly forbidden).\n- `dark_glazed_planter_pot` and `twin_step_terracotta_planters` bind **only the rigid ceramic/terracotta planter pot bodies (and soil rim)** so their bounding boxes represent the rigid containers rather than tall sapling branches; `pond_border_spheres_and_glazed_pots` binds **only the two rigid reflective metallic spheres and the rigid yellow-rimmed dark-blue glazed ceramic pot bodies (excluding flexible conifer shoots)**; `timber_side_garden_gate` binds **only the movable vertical-slatted gate leaf** inside the fixed gate posts/lintel of `ivy_brick_shed_and_fence_perimeter`.\n- Configure the **outer (non-courtyard) backfaces** of `brick_house_facade_and_windows` and `ivy_brick_shed_and_fence_perimeter` with inward-facing courtyard normals and `material.use_backface_culling = True` so external 4-quadrant oblique diagnostic cameras inspect the courtyard interior unobstructed while all 18 calibrated cameras render solid brick elevations, ivy walls, and timber fencing.\n- Every canonical `*_motor` actuator in `submission/simulation/scene.xml` must be a position-controlled rotational servo (`<position>` or `<general biastype=\"affine\">`; **raw torque `<motor>` tags are strictly forbidden despite the `*_motor` actuator naming convention**) holding the photographed resting angle at `qpos = 0` / `ctrl = 0` and declaring a **strictly one-sided `ctrlrange` anchored at `0.0`** (`\"0.0 +max\"` or `\"-max 0.0\"` aligned with that joint's unobstructed travel direction; symmetric `[-a, +a]` ranges are strictly forbidden).\n\n```json\n{\n  \"entities\": {\n    \"hexagonal_paver_patio_and_lawn_terrain\": {\n      \"object_names\": [\"<subdivided_finite_thickness_hexagonal_paver_patio_grass_lawn_east_steps_handrails_raised_beds_and_west_pond_grates>\"],\n      \"mujoco_bodies\": [\"<static_courtyard_terrain_and_steps_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"radial_slatted_garden_table\": {\n      \"object_names\": [\"<weathered_radial_plank_round_timber_tabletop_with_central_aperture_four_square_legs_and_crossed_x_stretcher_base>\"],\n      \"mujoco_bodies\": [\"<radial_slatted_garden_table_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"inset_slate_turntable_disc\": {\n      \"object_names\": [\"<flush_circular_dark_slate_lazy_susan_turntable_inset_disc>\"],\n      \"mujoco_bodies\": [\"<articulated_inset_slate_turntable_disc_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"hollow_cutout_wooden_vase\": {\n      \"object_names\": [\"<sculpted_ovoid_hollow_wooden_vase_with_open_top_mouth_and_opposing_northeast_larger_and_southwest_smaller_circular_side_cutout_apertures>\"],\n      \"mujoco_bodies\": [\"<freejoint_hollow_cutout_wooden_vase_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dried_palm_and_sphere_bouquet\": {\n      \"object_names\": [\"<dried_fan_palm_leaf_woven_spheres_seed_pods_and_twigs_bouquet_seated_in_vase_cavity>\"],\n      \"mujoco_bodies\": [\"<freejoint_dried_palm_and_sphere_bouquet_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"under_table_soccer_ball\": {\n      \"object_names\": [\"<teal_green_and_black_pentagon_soccer_ball_on_patio_in_courtyard_north_x_stretcher_quadrant>\"],\n      \"mujoco_bodies\": [\"<freejoint_under_table_soccer_ball_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"brick_house_facade_and_windows\": {\n      \"object_names\": [\"<courtyard_south_stock_brick_house_facade_sash_windows_downpipes_fixed_french_door_frame_and_wall_shrubs>\"],\n      \"mujoco_bodies\": [\"<static_brick_house_facade_and_frames_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"house_french_door_left\": {\n      \"object_names\": [\"<outward_open_white_framed_glazed_french_casement_door_left_east_leaf>\"],\n      \"mujoco_bodies\": [\"<articulated_house_french_door_left_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"house_french_door_right\": {\n      \"object_names\": [\"<outward_open_white_framed_glazed_french_casement_door_right_west_leaf_with_handle>\"],\n      \"mujoco_bodies\": [\"<articulated_house_french_door_right_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"ivy_brick_shed_and_fence_perimeter\": {\n      \"object_names\": [\"<courtyard_north_and_west_brick_shed_wall_ivy_brick_perimeter_hedges_west_timber_fence_buddha_statue_and_gate_frame>\"],\n      \"mujoco_bodies\": [\"<static_ivy_brick_shed_and_fence_perimeter_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"garden_shed_black_door\": {\n      \"object_names\": [\"<northwest_brick_outbuilding_black_vertical_plank_timber_door_leaf_and_hardware>\"],\n      \"mujoco_bodies\": [\"<articulated_garden_shed_black_door_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"timber_side_garden_gate\": {\n      \"object_names\": [\"<northwest_vertical_slatted_timber_side_garden_gate_leaf_with_black_t_hinges_only>\"],\n      \"mujoco_bodies\": [\"<articulated_timber_side_garden_gate_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"garden_tree_trunk\": {\n      \"object_names\": [\"<mature_multi_stemmed_courtyard_east_tree_trunk_beside_patio_and_steps>\"],\n      \"mujoco_bodies\": [\"<static_garden_tree_trunk_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"galvanized_watering_can\": {\n      \"object_names\": [\"<silver_galvanized_metal_watering_can_with_top_handle_and_spout_beside_tree_trunk>\"],\n      \"mujoco_bodies\": [\"<freejoint_galvanized_watering_can_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"kids_plastic_garden_slide\": {\n      \"object_names\": [\"<orange_ladder_and_green_chute_kids_garden_slide_with_draped_grey_top_mat>\"],\n      \"mujoco_bodies\": [\"<static_or_freejoint_kids_plastic_garden_slide_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folded_patio_umbrella\": {\n      \"object_names\": [\"<folded_slate_green_canvas_patio_umbrella_with_wooden_pole_leaning_by_house_wall>\"],\n      \"mujoco_bodies\": [\"<static_or_supported_folded_patio_umbrella_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folded_wooden_garden_chairs\": {\n      \"object_names\": [\"<folded_slatted_hardwood_garden_chairs_on_southwest_apron_in_front_of_storage_chest>\"],\n      \"mujoco_bodies\": [\"<static_or_freejoint_folded_wooden_garden_chairs_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"courtyard_storage_chest_base\": {\n      \"object_names\": [\"<southwest_black_paneled_outdoor_storage_chest_lower_housing_body>\"],\n      \"mujoco_bodies\": [\"<static_courtyard_storage_chest_base_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"courtyard_storage_chest_lid\": {\n      \"object_names\": [\"<southwest_black_outdoor_storage_chest_hinged_overhanging_top_lid>\"],\n      \"mujoco_bodies\": [\"<articulated_courtyard_storage_chest_lid_body>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wooden_garden_hutch\": {\n      \"object_names\": [\"<southwest_brown_timber_garden_hutch_with_mesh_front_and_pitched_green_roof>\"],\n      \"mujoco_bodies\": [\"<static_or_freejoint_wooden_garden_hutch_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"upper_terrace_wooden_bench\": {\n      \"object_names\": [\"<courtyard_east_upper_terrace_weathered_slatted_wooden_garden_bench>\"],\n      \"mujoco_bodies\": [\"<static_or_freejoint_upper_terrace_wooden_bench_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dark_glazed_planter_pot\": {\n      \"object_names\": [\"<northeast_dark_brown_glazed_bellied_ceramic_planter_pot_body_only>\"],\n      \"mujoco_bodies\": [\"<freejoint_dark_glazed_planter_pot_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"twin_step_terracotta_planters\": {\n      \"object_names\": [\"<pair_of_fluted_cream_terracotta_conical_planter_pot_bodies_flanking_east_steps_only>\"],\n      \"mujoco_bodies\": [\"<freejoint_or_supported_step_terracotta_planter_left_body>\", \"<freejoint_or_supported_step_terracotta_planter_right_body>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"pond_border_spheres_and_glazed_pots\": {\n      \"object_names\": [\"<west_pond_border_two_rigid_reflective_metallic_garden_spheres_and_rigid_yellow_rimmed_blue_glazed_ceramic_pot_bodies_only>\"],\n      \"mujoco_bodies\": [\"<freejoint_west_blue_glazed_planter_pot_body>\", \"<static_or_freejoint_pond_metallic_spheres_body>\"],\n      \"completion_status\": \"observed\"\n    }\n  },\n  \"shots\": {\n    \"view_0001_north_shed_and_centerpiece\": {\n      \"camera_object\": \"0001_view_0001\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0004_east_terrace_steps_and_bench\": {\n      \"camera_object\": \"0004_view_0004\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0006_south_house_french_doors_and_slide\": {\n      \"camera_object\": \"0006_view_0006\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0008_southwest_chairs_hutch_and_pond\": {\n      \"camera_object\": \"0008_view_0008\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0010_northwest_gate_shed_and_pond\": {\n      \"camera_object\": \"0010_view_0010\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0018_elevated_turntable_and_watering_can\": {\n      \"camera_object\": \"0018_view_0018\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<list_at_least_11_non_welded_articulated_hinge_or_freejoint_courtyard_mujoco_body_names>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"inset_slate_turntable_disc\": {\n        \"joint_name\": \"turntable_disc_hinge\",\n        \"actuator_name\": \"turntable_disc_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"house_french_door_left\": {\n        \"joint_name\": \"french_door_left_hinge\",\n        \"actuator_name\": \"french_door_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"house_french_door_right\": {\n        \"joint_name\": \"french_door_right_hinge\",\n        \"actuator_name\": \"french_door_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"garden_shed_black_door\": {\n        \"joint_name\": \"shed_black_door_hinge\",\n        \"actuator_name\": \"shed_black_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"timber_side_garden_gate\": {\n        \"joint_name\": \"side_garden_gate_hinge\",\n        \"actuator_name\": \"side_garden_gate_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"courtyard_storage_chest_lid\": {\n        \"joint_name\": \"storage_chest_lid_hinge\",\n        \"actuator_name\": \"storage_chest_lid_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      }\n    },\n    \"freejoint_garden_props\": [\n      \"<hollow_cutout_wooden_vase_body>\",\n      \"<dried_palm_and_sphere_bouquet_body>\",\n      \"<under_table_soccer_ball_body>\",\n      \"<galvanized_watering_can_body>\",\n      \"<dark_glazed_planter_pot_body>\",\n      \"<optional_additional_non_welded_planter_or_table_freejoint_bodies>\"\n    ]\n  }\n}\n```\n",
+      "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n在 `submission/scene_manifest.json` 中准确填写 `submission/scene.blend` 内的真实 Blender 网格与标定相机对象名，以及 `submission/simulation/scene.xml` 内的真实 MuJoCo 刚体（body）、碰撞体（geom）、关节（joint）与执行器（actuator）名称。`\"entities\"` 下的每个标准实体必须绑定至独立、未合并的 Blender 网格对象：\n- `hexagonal_paver_patio_and_lawn_terrain` 必须构建为**具有真实有限厚度（垂直厚度 `>= 0.15 m`）且细分三角面数 `>= 400` 的连续庭院地形底板**，完整涵盖圆桌下方的水平六边形水泥砖露台、周边草坪与南侧房屋混凝土地坪、庭院东侧石砌抬升花坛与木框菜畦、带黑色圆管铁扶手的混凝土台阶及上层露台地面，以及庭院西侧带金属防护格栅的下沉水池边框。\n- `radial_slatted_garden_table` **仅绑定放射状拼接圆形木桌面（中央留出容纳 `inset_slate_turntable_disc` 的圆形嵌孔）、4 根垂直方木桌腿与底部交叉 X 形木横撑底座**（必须完整保留桌下镂空负空间与围绕 `under_table_soccer_ball` 的四象限通透净空；严禁简化为实心圆柱/方盒墩座，亦严禁凭空捏造餐椅）。\n- `dark_glazed_planter_pot` 与 `twin_step_terracotta_planters` **仅绑定刚性陶瓷/赤陶花盆盆体本身（及盆口土面）**，勿将高挑幼树枝叶并入花盆网格以免抬高包围盒顶面；`pond_border_spheres_and_glazed_pots` **仅绑定两只刚性反光金属装饰球与刚性黄口深蓝釉陶瓷花盆盆体本身（不含柔性松柏嫩枝）**；`timber_side_garden_gate` **仅绑定可转动竖向木栅侧门门扇本体**（外侧固定门柱与上横梁归入 `ivy_brick_shed_and_fence_perimeter`）。\n- 将 `brick_house_facade_and_windows` 与 `ivy_brick_shed_and_fence_perimeter` 的**外围背向庭院外壳配置为法线朝向庭院内侧并开启 `material.use_backface_culling = True`**，使外部四象限斜俯视诊断相机可无遮挡检视庭院内部，同时全部 18 台庭院内标定相机仍完整渲染砖墙立面、常春藤围墙与木栅栏。\n- `submission/simulation/scene.xml` 中的全部 6 个标准 `*_motor` 执行器必须采用位置伺服控制（`<position>` 或 `<general biastype=\"affine\">`；**尽管执行器名称带有 `*_motor` 后缀，严禁使用原始力矩 `<motor>` 标签**），在 `qpos = 0` / `ctrl = 0` 时精确保持实拍静止姿态，并声明**以 `0.0` 为锚点的严格单侧 `ctrlrange`**（沿无遮挡运动方向设为 `\"0.0 +max\"` 或 `\"-max 0.0\"`，严禁使用对称 `[-a, +a]` 区间）。\n\n```json\n{\n  \"entities\": {\n    \"hexagonal_paver_patio_and_lawn_terrain\": {\n      \"object_names\": [\"<细分400面以上且厚度不小于0.15m的六边形铺装露台_草坪_东侧台阶铁扶手抬升花坛_西侧水池金属格栅连续地形>\"],\n      \"mujoco_bodies\": [\"<静态庭院地形与台阶刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"radial_slatted_garden_table\": {\n      \"object_names\": [\"<放射状木板圆形桌面_中央嵌孔_四根垂直方木腿与底部交叉X形木横撑底座>\"],\n      \"mujoco_bodies\": [\"<放射木板圆桌刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"inset_slate_turntable_disc\": {\n      \"object_names\": [\"<桌面中央齐平嵌入式深色石板圆形旋转转盘>\"],\n      \"mujoco_bodies\": [\"<铰接嵌入式石板转盘刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"hollow_cutout_wooden_vase\": {\n      \"object_names\": [\"<顶部敞口且下部两侧宽面带东北大圆孔与西南小圆孔对穿镂空的卵形中空木雕花瓶>\"],\n      \"mujoco_bodies\": [\"<六自由度中空镂空木花瓶刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dried_palm_and_sphere_bouquet\": {\n      \"object_names\": [\"<插置于木花瓶内腔的干扇叶棕榈_藤编圆球_松果与干枝花束>\"],\n      \"mujoco_bodies\": [\"<六自由度干棕榈球饰花束刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"under_table_soccer_ball\": {\n      \"object_names\": [\"<桌下正北X横撑象限内搁置于六边形地砖上的青绿黑五边形足球>\"],\n      \"mujoco_bodies\": [\"<六自由度桌下足球刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"brick_house_facade_and_windows\": {\n      \"object_names\": [\"<庭院南侧黄红砖住宅立面_白框多格推拉窗_落水管_法式双门固定外框与墙边灌木>\"],\n      \"mujoco_bodies\": [\"<静态砖砌住宅立面与门窗框刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"house_french_door_left\": {\n      \"object_names\": [\"<向外敞开的白框落地玻璃法式左门扇_东侧门梃铰接>\"],\n      \"mujoco_bodies\": [\"<铰接住宅法式左门扇刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"house_french_door_right\": {\n      \"object_names\": [\"<向外敞开带执手的白框落地玻璃法式右门扇_西侧门梃铰接>\"],\n      \"mujoco_bodies\": [\"<铰接住宅法式右门扇刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"ivy_brick_shed_and_fence_perimeter\": {\n      \"object_names\": [\"<庭院北侧与西侧红砖工具房墙体_常春藤砖围墙绿篱_西侧深色竖板木栅栏_坐佛雕像与侧门固定门框>\"],\n      \"mujoco_bodies\": [\"<静态常春藤砖墙工具房与木栅栏围护刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"garden_shed_black_door\": {\n      \"object_names\": [\"<西北砖砌工具房黑色竖板木门扇及五金锁扣>\"],\n      \"mujoco_bodies\": [\"<铰接工具房黑色木门扇刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"timber_side_garden_gate\": {\n      \"object_names\": [\"<西北角带黑色T形合页的竖向木条庭院侧门门扇本体>\"],\n      \"mujoco_bodies\": [\"<铰接木条庭院侧门刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"garden_tree_trunk\": {\n      \"object_names\": [\"<庭院东侧紧邻露台与台阶的多分枝成年庭院树干>\"],\n      \"mujoco_bodies\": [\"<静态庭院主树干刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"galvanized_watering_can\": {\n      \"object_names\": [\"<树干旁竖立放置的银灰色镀锌铁皮长嘴洒水壶>\"],\n      \"mujoco_bodies\": [\"<六自由度镀锌洒水壶刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"kids_plastic_garden_slide\": {\n      \"object_names\": [\"<南侧草坪上的橙色踏步梯绿色滑道儿童塑料滑梯及顶部搭放灰布垫>\"],\n      \"mujoco_bodies\": [\"<静态或自由度儿童塑料滑梯刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folded_patio_umbrella\": {\n      \"object_names\": [\"<斜靠南侧砖墙立面的收拢灰绿色帆布木杆遮阳伞>\"],\n      \"mujoco_bodies\": [\"<静态或受支撑收拢遮阳伞刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"folded_wooden_garden_chairs\": {\n      \"object_names\": [\"<西南侧储物箱前方地面叠放的木条折叠花园椅>\"],\n      \"mujoco_bodies\": [\"<静态或自由度折叠木花园椅刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"courtyard_storage_chest_base\": {\n      \"object_names\": [\"<西南侧靠墙黑色户外储物箱下部箱体>\"],\n      \"mujoco_bodies\": [\"<静态户外储物箱箱体刚体>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"courtyard_storage_chest_lid\": {\n      \"object_names\": [\"<西南侧黑色户外储物箱后侧水平铰接顶盖>\"],\n      \"mujoco_bodies\": [\"<铰接户外储物箱顶盖刚体>\"],\n      \"completion_status\": \"partially_inferred\"\n    },\n    \"wooden_garden_hutch\": {\n      \"object_names\": [\"<西南角带铁丝网前窗与绿色斜顶的棕色木制花园宠物笼舍>\"],\n      \"mujoco_bodies\": [\"<静态或自由度木制宠物笼舍刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"upper_terrace_wooden_bench\": {\n      \"object_names\": [\"<庭院东侧上层露台靠后砖墙的风化木条花园长椅>\"],\n      \"mujoco_bodies\": [\"<静态或自由度上层露台木长椅刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"dark_glazed_planter_pot\": {\n      \"object_names\": [\"<东北侧石砌花坛边沿的深棕黑釉鼓腹陶瓷大花盆盆体>\"],\n      \"mujoco_bodies\": [\"<六自由度深色釉面大花盆刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"twin_step_terracotta_planters\": {\n      \"object_names\": [\"<东侧台阶与黑铁扶手两侧对称摆放的一对竖纹浅赤陶锥形花盆盆体>\"],\n      \"mujoco_bodies\": [\"<台阶左侧赤陶花盆刚体>\", \"<台阶右侧赤陶花盆刚体>\"],\n      \"completion_status\": \"observed\"\n    },\n    \"pond_border_spheres_and_glazed_pots\": {\n      \"object_names\": [\"<西侧水池金属格栅边缘的两只刚性反光金属装饰圆球与刚性黄口深蓝釉圆柱陶瓷花盆盆体>\"],\n      \"mujoco_bodies\": [\"<六自由度西侧黄口蓝釉花盆刚体>\", \"<西侧水池金属装饰球刚体>\"],\n      \"completion_status\": \"observed\"\n    }\n  },\n  \"shots\": {\n    \"view_0001_north_shed_and_centerpiece\": {\n      \"camera_object\": \"0001_view_0001\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0004_east_terrace_steps_and_bench\": {\n      \"camera_object\": \"0004_view_0004\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0006_south_house_french_doors_and_slide\": {\n      \"camera_object\": \"0006_view_0006\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0008_southwest_chairs_hutch_and_pond\": {\n      \"camera_object\": \"0008_view_0008\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0010_northwest_gate_shed_and_pond\": {\n      \"camera_object\": \"0010_view_0010\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    },\n    \"view_0018_elevated_turntable_and_watering_can\": {\n      \"camera_object\": \"0018_view_0018\",\n      \"start_frame\": 1,\n      \"end_frame\": 1\n    }\n  },\n  \"mujoco_assemblies\": {\n    \"movable_dof_bodies\": [\n      \"<列出至少11个非焊死的铰链关节或freejoint庭院活动刚体名称>\"\n    ],\n    \"canonical_actuated_mechanisms\": {\n      \"inset_slate_turntable_disc\": {\n        \"joint_name\": \"turntable_disc_hinge\",\n        \"actuator_name\": \"turntable_disc_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"house_french_door_left\": {\n        \"joint_name\": \"french_door_left_hinge\",\n        \"actuator_name\": \"french_door_left_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"house_french_door_right\": {\n        \"joint_name\": \"french_door_right_hinge\",\n        \"actuator_name\": \"french_door_right_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"garden_shed_black_door\": {\n        \"joint_name\": \"shed_black_door_hinge\",\n        \"actuator_name\": \"shed_black_door_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"timber_side_garden_gate\": {\n        \"joint_name\": \"side_garden_gate_hinge\",\n        \"actuator_name\": \"side_garden_gate_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      },\n      \"courtyard_storage_chest_lid\": {\n        \"joint_name\": \"storage_chest_lid_hinge\",\n        \"actuator_name\": \"storage_chest_lid_hinge_motor\",\n        \"joint_type\": \"hinge\",\n        \"photographed_state_at_ctrl_zero\": true,\n        \"one_sided_ctrlrange_anchored_at_zero\": true,\n        \"required_nonzero_ctrlrange\": true\n      }\n    },\n    \"freejoint_garden_props\": [\n      \"<hollow_cutout_wooden_vase_刚体名>\",\n      \"<dried_palm_and_sphere_bouquet_刚体名>\",\n      \"<under_table_soccer_ball_刚体名>\",\n      \"<galvanized_watering_can_刚体名>\",\n      \"<dark_glazed_planter_pot_刚体名>\",\n      \"<可选附加非焊死花盆或圆桌freejoint刚体名>\"\n    ]\n  }\n}\n```\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (`3D_Track` — 18-View Calibrated Brick-Walled Garden Courtyard & MuJoCo Twin)\n\n1. **Authorized Inputs (Read-Only)**:\n   - `CASE.json`, `PROMPT.md`, `PROTOCOL.md`, `SCENE_MANIFEST.md`, `CAMERA_FORMAT.md`, `inputs.json`.\n   - `images/0001_view_0001.jpg` through `images/0018_view_0018.jpg` (`18` calibrated 360-degree garden courtyard photographs).\n   - `cameras/0001_view_0001.json` through `cameras/0018_view_0018.json` (`18` fixed OpenCV `PINHOLE` camera calibration records at native `2594 × 1681` resolution, distortion `\"none\"`).\n\n2. **Coordinate, Camera & Decoupled Geometry Constraints**:\n   - Use one right-handed, `+Z`-up, meter-scaled scene frame related to the dataset frame by **one invertible global similarity transform** recorded in `submission/coordinate_transform.json` (`CAMERA_FORMAT.md`).\n   - Keep all 18 camera intrinsics and relative extrinsics strictly fixed. Instantiate all 18 Blender camera objects inside `submission/scene.blend` using exact canonical `image_id` names `\"0001_view_0001\"` through `\"0018_view_0018\"` (`hide_render = False`), configuring each camera with `sensor_fit = 'HORIZONTAL'` (or `'AUTO'`) derived from `K` and `2594 × 1681`. Save `submission/scene.blend` with the native calibrated render resolution (`scene.render.resolution_x = 2594`, `scene.render.resolution_y = 1681`, `pixel_aspect_x = pixel_aspect_y = 1.0`) and static baked transforms across `Frames 1..3` (`scene.frame_start = 1`, `scene.frame_end = 3`, `scene.frame_current = 1`).\n   - Decouple all **24 canonical entities** specified in `SCENE_MANIFEST.md` as distinct, non-merged mesh objects in `submission/scene.blend` (**never hallucinate dining chairs around the round table**):\n     * `hexagonal_paver_patio_and_lawn_terrain` must be a **subdivided finite-thickness courtyard ground slab (`>= 0.15 m` vertical thickness, `>= 400` triangles)** with a level hexagonal concrete paver surface under `radial_slatted_garden_table` transitioning into the surrounding grass lawn, `Courtyard-East` stone-curbed raised beds, concrete steps with black iron handrails, and upper terrace, plus `Courtyard-West` metal-grated pond coping.\n     * Configure the outer (non-courtyard) backfaces of `brick_house_facade_and_windows` and `ivy_brick_shed_and_fence_perimeter` with inward-facing courtyard normals and **`material.use_backface_culling = True`** so external 4-quadrant oblique diagnostic cameras inspect the courtyard interior unobstructed while all 18 calibrated cameras render solid brick elevations, ivy walls, and timber fencing.\n     * Preserve true hollow negative spaces: open under-table cavity and four open X-stretcher quadrants beneath `radial_slatted_garden_table` (never a solid cylinder/box pedestal), flush rotating `inset_slate_turntable_disc` inside the central tabletop recess, connected hollow interior cavity of `hollow_cutout_wooden_vase` with both its open top mouth (seating `dried_palm_and_sphere_bouquet`) and its **two opposing circular side cutout apertures** (a larger circular cutout on its `Courtyard-North-East` broad face and a smaller opposite circular cutout on its `Courtyard-South-West` broad face, pass-through visible in `View 0008`) uncapped, genuine non-interpenetrating separation between `under_table_soccer_ball` (resting in the `Courtyard-North` X-stretcher quadrant) and the lower timber X-stretcher rails, open doorway aperture between `house_french_door_left` and `house_french_door_right`, and open A-frame space under `kids_plastic_garden_slide`.\n\n3. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Self-contained Blender 4.5 LTS scene with Principled BSDF / PBR materials (weathered radial timber, dark slate turntable, carved hollow wood, dried botanicals, teal-and-black soccer ball, masonry, transmissive French-door glass, galvanized metal, glazed/terracotta ceramics, foliage), packed or local relative textures, outdoor 3D sky/sun lighting, all 24 decoupled entities, and all 18 calibrated cameras (`\"0001_view_0001\"` .. `\"0018_view_0018\"`).\n   - `submission/simulation/scene.xml`: Self-contained MuJoCo XML scene (all referenced meshes stored inside `submission/simulation/`, `timestep=\"0.002\"`, `gravity=\"0 0 -9.81\"`) initialized at `0.0 mm` penetration in the photographed state, containing **`>= 11` movable DOF bodies** (`< 5.0 mm` passive gravity drift over `3.0 s` with `ctrl = 0`) and **`>= 6` articulated `hinge` joints** driven by the 6 canonical rotational position servos (`<position>` or `<general biastype=\"affine\">`; **raw torque `<motor>` tags are strictly forbidden despite the `*_motor` actuator naming convention**: `turntable_disc_hinge_motor`, `french_door_left_hinge_motor`, `french_door_right_hinge_motor`, `shed_black_door_hinge_motor`, `side_garden_gate_hinge_motor`, `storage_chest_lid_hinge_motor`) alongside `>= 5` non-welded `6-DOF <freejoint>` garden props (`hollow_cutout_wooden_vase`, `dried_palm_and_sphere_bouquet`, `under_table_soccer_ball` with realistic rolling damping, `galvanized_watering_can`, `dark_glazed_planter_pot`, plus optional additional `<freejoint>` planters/table). For `< 5.0 mm` equilibrium, model `hollow_cutout_wooden_vase` with a level horizontal interior socket floor surrounded by hollow wall colliders paired with a flush flat lower stem-bundle seating base (`0.0 mm` initial gap), realistic lower-stem-weighted `<inertial>` center of mass (avoiding top-heavy uniform-volume crown inertia), and dry friction on `dried_palm_and_sphere_bouquet`, and provide locally level horizontal terrain support patches beneath resting `<freejoint>` bases (`galvanized_watering_can`, `dark_glazed_planter_pot`). Every canonical `*_motor` actuator MUST hold the exact photographed resting angle at `qpos = 0` / `ctrl = 0` and declare a **strictly one-sided `ctrlrange` anchored at `0.0`** (`\"0.0 +max\"` or `\"-max 0.0\"`, **symmetric `[-a, +a]` ranges strictly forbidden**; note that outward-open `house_french_door_left`/`right` achieve unobstructed `>= 0.35 rad` travel by partially closing inward toward the open doorway centerline) so commanding `turntable_disc_hinge_motor` sweeps `>= 1.10 rad` and commanding each of the 5 door/gate/lid actuators individually sweeps `>= 0.35 rad` within `600` steps collision-free and NaN-free.\n   - `submission/coordinate_transform.json`: Global `dataset_to_scene` similarity transform JSON matching `CAMERA_FORMAT.md`.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n   - `submission/render.py`: Reproducible headless Blender rendering script supporting `--mode textured` and `--mode clay` across all 18 calibrated cameras.\n   - `submission/REPORT.md`: Technical report documenting the metric scale prior, unobserved-region completions, and quantitative MuJoCo verification measurements (`passed` / `failed` / `not run`).\n",
+      "protocol_md_zh": "# 执行与交付规约 (`3D_Track` — 18 视角标定英式砖墙庭院花园与 MuJoCo 物理孪生重建)\n\n1. **法定只读输入（严禁修改）**：\n   - `CASE.json`、`PROMPT.md`、`PROTOCOL.md`、`SCENE_MANIFEST.md`、`CAMERA_FORMAT.md`、`inputs.json`。\n   - `images/0001_view_0001.jpg` 至 `images/0018_view_0018.jpg`（`18` 张 360 度环绕英式砖墙庭院花园实拍图像）。\n   - `cameras/0001_view_0001.json` 至 `cameras/0018_view_0018.json`（`18` 份固定 OpenCV `PINHOLE` 相机标定文件，原生标定分辨率 `2594 × 1681`，畸变模型 `\"none\"`）。\n\n2. **坐标系、标定相机与 24 实体几何解耦硬约束**：\n   - 全场景统一采用右手系、`+Z` 竖直向上、以米（`m`）为单位的三维世界坐标系，仅允许通过记录于 `submission/coordinate_transform.json` 的**单一全局可逆相似变换**与数据集坐标系对齐（严格遵循 `CAMERA_FORMAT.md`）。\n   - 严格锁定全部 18 台相机内参矩阵 `K` 与相对外参。在 `submission/scene.blend` 中以标准 `image_id` 名称 `\"0001_view_0001\"` 至 `\"0018_view_0018\"` 实例化全部 18 个相机对象（`hide_render = False`），基于 `K` 与 `2594 × 1681` 配置 `sensor_fit = 'HORIZONTAL'`（或 `'AUTO'`）。保存 `submission/scene.blend` 时必须保留原生标定渲染分辨率（`scene.render.resolution_x = 2594`、`scene.render.resolution_y = 1681`、`pixel_aspect_x = pixel_aspect_y = 1.0`），并在 `Frames 1..3`（`scene.frame_start = 1`、`scene.frame_end = 3`、`scene.frame_current = 1`）保持静态烘焙变换零漂移。\n   - 按 `SCENE_MANIFEST.md` 将全部 **24 个标准实体**解耦为独立、未合并的 Blender 网格对象（**圆桌周围实拍无任何餐椅，严禁凭空捏造餐椅**）：\n     * `hexagonal_paver_patio_and_lawn_terrain` 必须构建为**细分三角面数 `>= 400` 且具备真实有限垂直厚度（`>= 0.15 m`）的连续庭院地形底板**，确保圆桌下方六边形水泥地砖铺装水平平整，并自然衔接周边草坪、庭院东侧石砌抬升花坛与带黑铁扶手的混凝土台阶及上层露台、以及庭院西侧带金属防护格栅的下沉水池边框。\n     * 将 `brick_house_facade_and_windows` 与 `ivy_brick_shed_and_fence_perimeter` 背向庭院的外围背面设为法线朝向庭院内侧并开启 **`material.use_backface_culling = True`**，确保外部四象限斜俯视诊断渲染无遮挡看清庭院内部，同时全部 18 台标定相机仍渲染完整砖墙立面、常春藤围墙与木栅栏。\n     * 完整保留真实中空负空间：`radial_slatted_garden_table` 桌下敞口腔体与底部交叉 X 形木横撑四周四个通透象限（严禁建成实心圆柱/方墩）、嵌于桌面圆孔内的旋转石板圆盘 `inset_slate_turntable_disc`、`hollow_cutout_wooden_vase` 内外连通的中空器壁及其敞开顶口（承插 `dried_palm_and_sphere_bouquet`）与**下部两侧宽面对穿的圆形镂空孔**（`Courtyard-North-East` 东北侧宽面较大圆孔与 `Courtyard-South-West` 西南侧宽面较小对侧圆孔，`View 0008` 可见双孔对穿透光，严禁封口填实）、桌下 `Courtyard-North` 正北 X 横撑象限内 `under_table_soccer_ball` 与底部 X 形木横撑之间的真实无穿模间隙、`house_french_door_left` 与 `house_french_door_right` 之间的贯通门洞，以及 `kids_plastic_garden_slide` 梯架下方的镂空空间。\n\n3. **六项法定交付物 (`submission/`)**：\n   - `submission/scene.blend`：自包含 Blender 4.5 LTS 场景，包含全部 24 个解耦实体、Principled BSDF / PBR 材质（风化放射木纹、深色石板转盘、中空木雕、干棕榈花束、青黑足球、黄红砖墙、透射玻璃法式门、镀锌铁皮洒水壶、釉面与赤陶花盆、庭院植被）、打包或相对路径纹理、真实户外天光/日光照明，以及全部 18 台标定相机（`\"0001_view_0001\"` .. `\"0018_view_0018\"`）。\n   - `submission/simulation/scene.xml`：自包含 MuJoCo XML 物理场景（所有引用网格均存于 `submission/simulation/` 相对路径下，推荐 `timestep=\"0.002\"`，`gravity=\"0 0 -9.81\"`），默认实拍初始姿态 `0.0 mm` 初始穿插，包含 **`>= 11` 个非焊死活动自由度刚体**（在 `ctrl = 0` 下经 `3.0 s` 被动重力仿真最大三维漂移 `< 5.0 mm`）及 **`>= 6` 个铰链关节（`hinge`）**——由 6 个标准旋转位置伺服执行器（`<position>` 或 `<general biastype=\"affine\">`；**尽管执行器名称带有 `*_motor` 后缀，严禁使用原始力矩 `<motor>` 标签**：`turntable_disc_hinge_motor`、`french_door_left_hinge_motor`、`french_door_right_hinge_motor`、`shed_black_door_hinge_motor`、`side_garden_gate_hinge_motor`、`storage_chest_lid_hinge_motor`）驱动，并配合 `>= 5` 个非焊死 `6-DOF <freejoint>` 庭院物件（`hollow_cutout_wooden_vase`、`dried_palm_and_sphere_bouquet`、具备真实滚动阻尼的 `under_table_soccer_ball`、`galvanized_watering_can`、`dark_glazed_planter_pot` 及可选附加 `<freejoint>` 花盆/圆桌）。为稳定满足 `< 5.0 mm` 重力稳态，应将 `hollow_cutout_wooden_vase` 内腔建为水平平整的内底面配合环绕中空壁碰撞体，并为 `dried_palm_and_sphere_bouquet` 配置齐平贴合的平底枝束底座（`0.0 mm` 初始间隙）、真实下沉至下部枝茎的 `<inertial>` 质心（避免按均匀体积计算导致头重脚轻）及干摩擦接触，同时确保 `galvanized_watering_can` 与 `dark_glazed_planter_pot` 等 `<freejoint>` 物件底面下方具备局部水平平整的地形支撑面。每个 `*_motor` 执行器必须在 `qpos = 0` / `ctrl = 0` 时保持实拍静止角度，并声明**以 `0.0` 为锚点的严格单侧 `ctrlrange`**（`\"0.0 +max\"` 或 `\"-max 0.0\"`，**严禁对称 `[-a, +a]` 区间**；实拍已向外敞开的 `house_french_door_left`/`right` 通过朝敞开门洞中线方向小幅内收即可获得无遮挡 `>= 0.35 rad` 单侧行程），使单独驱动 `turntable_disc_hinge_motor` 在 `600` 步内平顺旋转 `>= 1.10 rad`，单独驱动其余 5 个门/侧门/箱盖执行器在 `600` 步内各无碰撞扫掠 `>= 0.35 rad` 且零 NaN。\n   - `submission/coordinate_transform.json`：符合 `CAMERA_FORMAT.md` 的 `dataset_to_scene` 全局可逆相似变换文件。\n   - `submission/scene_manifest.json`：符合 `SCENE_MANIFEST.md` 的完整对象与物理绑定清单。\n   - `submission/render.py`：支持 `--mode textured` 与 `--mode clay` 的无头可复现 Blender 18 标定相机渲染脚本。\n   - `submission/REPORT.md`：记录尺度先验与不确定度、未观测区域补全说明，以及被动重力稳态、单执行器扫掠与物理因果试验真实定量指标（`passed` / `failed` / `not run`）的技术报告。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.3d.v1\",\n  \"task_id\": \"3d_003_rec_img\",\n  \"original_task_id\": \"3d_006_rec_img\",\n  \"track\": \"3D_Track\",\n  \"task_type\": \"reconstruction\",\n  \"subtype\": \"3d_multi_view_rec\",\n  \"modality\": \"multiview_image\",\n  \"title\": \"18-View Calibrated Brick-Walled Garden Courtyard, Radial-Slatted Lazy-Susan Table, Hollow Side-Cutout Vase, Under-Table Soccer Ball & Multi-Zone MuJoCo Physics Reconstruction\",\n  \"status\": \"active\",\n  \"num_input_views\": 18,\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": \"inputs.json\",\n  \"camera_format\": \"CAMERA_FORMAT.md\",\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"mujoco_scene\": \"submission/simulation/scene.xml\",\n    \"coordinate_transform\": \"submission/coordinate_transform.json\",\n    \"scene_manifest\": \"submission/scene_manifest.json\",\n    \"render_script\": \"submission/render.py\",\n    \"report\": \"submission/REPORT.md\"\n  },\n  \"blender_version\": \"4.5 LTS\",\n  \"mujoco_version\": \"3.x / 4.x\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 7.2,\n  \"difficulty_tier\": \"hard\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"residential_garden_courtyard\",\n    \"spatial_complexity\": \"multi_zone\",\n    \"capabilities\": [\n      \"multiview_geometry_reconstruction\",\n      \"mesh_topology_repair\",\n      \"watertight_multibody_decoupling\",\n      \"hollow_negative_space_topology\",\n      \"pbr_material_relighting\",\n      \"mujoco_physics_export\",\n      \"articulated_mechanisms\",\n      \"multi_zone_architecture\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 39,\n      \"edit_or_interaction_count\": null,\n      \"shot_count\": 6,\n      \"duration_seconds\": null,\n      \"frames\": null,\n      \"deliverable_count\": 6\n    }\n  },\n  \"plausibility_score\": 93\n}",
+      "eval_spec": {
+        "task_id": "3d_003_rec_img",
+        "track": "3D_Track",
+        "category": "reconstruction",
+        "require_video": false,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "mujoco_assemblies"
+        ],
+        "dimension_weights": {
+          "D1": 20.0,
+          "D2": 16.0,
+          "D3": 22.0,
+          "D4": 20.0,
+          "D5": 10.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_courtyard_multizone_topology_and_hollow_clearances",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_24_courtyard_entities_present_and_decoupled",
+                "title": "All 24 brick-walled garden courtyard entities (subdivided paver-and-lawn terrain, radial-slatted table, inset slate turntable disc, hollow cutout vase, dried palm bouquet, under-table soccer ball, brick house facade, left/right French doors, ivy brick shed & fence perimeter, shed black door, timber side gate, tree trunk, galvanized watering can, kids slide, folded umbrella, folded wooden chairs, storage chest base & hinged lid, wooden hutch, upper terrace bench, dark glazed pot, twin step terracotta planters, and pond spheres/blue pots) present as distinct non-merged meshes",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "hexagonal_paver_patio_and_lawn_terrain",
+                    "radial_slatted_garden_table",
+                    "inset_slate_turntable_disc",
+                    "hollow_cutout_wooden_vase",
+                    "dried_palm_and_sphere_bouquet",
+                    "under_table_soccer_ball",
+                    "brick_house_facade_and_windows",
+                    "house_french_door_left",
+                    "house_french_door_right",
+                    "ivy_brick_shed_and_fence_perimeter",
+                    "garden_shed_black_door",
+                    "timber_side_garden_gate",
+                    "garden_tree_trunk",
+                    "galvanized_watering_can",
+                    "kids_plastic_garden_slide",
+                    "folded_patio_umbrella",
+                    "folded_wooden_garden_chairs",
+                    "courtyard_storage_chest_base",
+                    "courtyard_storage_chest_lid",
+                    "wooden_garden_hutch",
+                    "upper_terrace_wooden_bench",
+                    "dark_glazed_planter_pot",
+                    "twin_step_terracotta_planters",
+                    "pond_border_spheres_and_glazed_pots"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.7,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_turntable_disc_elevated_above_patio_clearance",
+                "title": "Open under-table negative-space headroom: flush tabletop inset_slate_turntable_disc sits >=0.68m clear above hexagonal_paver_patio_and_lawn_terrain (never collapsed or fused into a floor pedestal)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "inset_slate_turntable_disc",
+                  "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.68
+                }
+              },
+              {
+                "id": "CP_D1_tabletop_turntable_clear_of_under_table_ball",
+                "title": "Open vertical cavity between tabletop centerpiece and under-table ball: inset_slate_turntable_disc maintains >=0.45m open vertical separation above under_table_soccer_ball",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "inset_slate_turntable_disc",
+                  "entity_b": "under_table_soccer_ball",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.25,
+                  "tau_ceil": 0.45
+                }
+              },
+              {
+                "id": "CP_D1_storage_chest_lid_elevated_above_ground_clearance",
+                "title": "Decoupled upper lid elevation: courtyard_storage_chest_lid maintains >=0.65m vertical clearance above hexagonal_paver_patio_and_lawn_terrain atop courtyard_storage_chest_base",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "courtyard_storage_chest_lid",
+                  "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.65
+                }
+              },
+              {
+                "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm",
+                "title": "360-degree garden courtyard 3D structural topology & hollow negative spaces: radial-slatted table with open 4-leg X-stretcher cavity (zero hallucinated dining chairs), flush slate turntable disc, hollow wooden vase with open top mouth & two opposing circular side cutouts (larger North-East and smaller South-West), under-table soccer ball in North X-quadrant, outward-open French doors, shed door & side gate, East steps/handrails/raised beds, and West grated pond (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "images/0001_view_0001.jpg",
+                    "images/0003_view_0003.jpg",
+                    "images/0006_view_0006.jpg",
+                    "images/0008_view_0008.jpg",
+                    "images/0011_view_0011.jpg",
+                    "images/0016_view_0016.jpg"
+                  ],
+                  "question": "Inspect the candidate 3D multi-view renders (calibrated courtyard cameras and 4-quadrant oblique overviews) against the reference photographs on 0-4 strictly for 3D structural completeness and hollow negative-space topology: (1) is radial_slatted_garden_table reconstructed with radial tabletop planks, a distinct central circular inset_slate_turntable_disc, 4 separate vertical square timber legs, and crossed lower X-base stretcher rails preserving full open under-table negative space across all four quadrants around under_table_soccer_ball (with ZERO solid cylinder/drum shortcut and ZERO hallucinated dining chairs)? (2) does hollow_cutout_wooden_vase exhibit an open top mouth seating dried_palm_and_sphere_bouquet AND two uncapped opposing circular side cutout apertures on its lower broad faces (a larger North-East circular cutout visible in Views 0006/0008 and a smaller opposite South-West circular cutout visible in Views 0001/0003/0016, opening into a genuine pass-through hollow interior)? (3) are all four surrounding courtyard zones present in coherent 3D proportion: South brick house facade with outward-open glazed French doors, kids slide, folded umbrella, folded wooden chairs, storage chest & hutch; North/West brick shed with black door, timber side gate, fence & grated pond spheres/pots; and East raised beds, concrete steps with black iron handrails, twin terracotta planters, tree trunk & galvanized watering can?",
+                  "pass_criteria": "Complete 360-degree textured PBR 3D courtyard reconstruction with open under-table 4-leg X-stretcher geometry (zero hallucinated chairs), distinct inset slate turntable disc, genuinely hollow wooden vase with open top mouth and two opposing circular side cutouts (larger North-East and smaller South-West) seating the dried palm/sphere bouquet, decoupled under-table soccer ball, outward-open house French doors, brick shed door & side gate, raised East terrace steps/handrails, and full perimeter garden furnishings.",
+                  "deduction_focus": "This is a textured Principled BSDF / PBR 3D reconstruction task (never penalize textured PBR surfaces for not being untextured white/clay models). Note two rendering harness conventions that are NOT defects and must NEVER be penalized: (a) cam_* inspection previews are rendered at 16:9 (1280x720) whereas native reference photographs are 2594x1681 (~1.54:1), naturally trimming ~6.6% top/bottom vertical margins while keeping horizontal FOV and 3D perspective identical; (b) quad_NE/quad_NW/quad_SE/quad_SW tiles are external diagnostic overview cameras placed outside the courtyard walls where outer perimeter backfaces use backface culling for unobstructed interior visibility -- never deduct for exterior wall backfaces or single-sided outer boundary shells in quad_* tiles. Deduct ONLY for genuine 3D geometric defects: solid drum/box under-table blockage, hallucinated dining chairs around the table, sealed/missing opposing circular side cutouts or top mouth on the wooden vase, fused/missing soccer ball, sealed French doors, missing courtyard zones/props, or severe mesh floaters.",
+                  "anchors": {
+                    "4": "Studio-grade 360-degree courtyard & hollow-topology 3D reconstruction (1.00): Crisp radial-plank table with open 4-leg X-stretcher cavity, flush slate turntable, hollow vase with open top & opposing North-East/South-West side circular cutouts, dried palm/sphere bouquet, decoupled under-table ball, outward-open glazed French doors, shed door, side gate, East steps/handrails/beds/tree/watering can, South slide/umbrella/chairs/chest/hutch, and West pond grates/spheres/pots all cleanly reconstructed.",
+                    "3": "Strong 3D reconstruction with minor local geometric simplifications (0.75): Open under-table X-base topology, inset turntable, hollow dual-side-cutout vase, bouquet, under-table ball, outward-open French doors, and all four perimeter courtyard zones are cleanly reconstructed, with at most 1-2 minor geometric simplifications on distant background trim (such as fine shrub twigs or small fence hardware).",
+                    "2": "Partial or blocky 3D geometry with lost negative spaces (0.50): Central table and main walls are recognizable, but one or both vase side cutouts or top mouth are capped solid, under-table X-base clearances are partially webbed/blocky, or multiple perimeter garden props/zones are missing or simplified into crude boxes.",
+                    "1": "Severely incomplete or shrink-wrapped 3D geometry (0.25): Table understructure is filled solid or fused with the ball/pavers, hallucinated chairs contradict the photos, or most perimeter courtyard architecture and props are missing/melted.",
+                    "0": "Absent or unrecognizable (0.00): Fails to reconstruct the photographed brick-walled garden courtyard and central radial table assembly in 3D."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_calibrated_reference_and_pbr_daylight_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_view0001_north_table_and_shed_edge_ssim",
+                "title": "Calibrated View 0001 Courtyard-North radial table, hollow vase, X-base & brick shed structural boundary alignment against images/0001_view_0001.jpg (Edge-SSIM)",
+                "source": "code_image",
+                "critical": false,
+                "params": {
+                  "metric": "edge_ssim",
+                  "ref_image": "images/0001_view_0001.jpg",
+                  "cand_render_substr": "0001_view_0001",
+                  "roi_xywh_norm": [
+                    0.16,
+                    0.24,
+                    0.68,
+                    0.52
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.16,
+                  "tau_ceil": 0.4
+                }
+              },
+              {
+                "id": "CP_D2_view0006_south_house_and_centerpiece_edge_ssim",
+                "title": "Calibrated View 0006 Courtyard-South brick house facade, outward-open French doors, slide & centerpiece structural boundary alignment against images/0006_view_0006.jpg (Edge-SSIM)",
+                "source": "code_image",
+                "critical": false,
+                "params": {
+                  "metric": "edge_ssim",
+                  "ref_image": "images/0006_view_0006.jpg",
+                  "cand_render_substr": "0006_view_0006",
+                  "roi_xywh_norm": [
+                    0.12,
+                    0.24,
+                    0.76,
+                    0.54
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.16,
+                  "tau_ceil": 0.4
+                }
+              },
+              {
+                "id": "CP_D2_multiview_identity_pbr_and_daylight_vlm",
+                "title": "Cross-view prop identity, PBR material differentiation (weathered radial wood, dark slate disc, carved wood vase, dried palm/spheres, teal-black ball, hexagonal pavers, stock brick, transmissive French-door glass, galvanized metal, glazed/terracotta ceramics), and natural 3D daylight alignment against Views 0001, 0003, 0005, 0006, 0008, and 0016 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "images/0001_view_0001.jpg",
+                    "images/0003_view_0003.jpg",
+                    "images/0005_view_0005.jpg",
+                    "images/0006_view_0006.jpg",
+                    "images/0008_view_0008.jpg",
+                    "images/0016_view_0016.jpg"
+                  ],
+                  "question": "Compare the candidate 3D renders against the 6 calibrated reference photographs (Views 0001, 0003, 0005, 0006, 0008, 0016) on 0-4 strictly for reference fidelity, object identity, PBR material response, glazing transparency, and outdoor 3D lighting: do the reconstructed surfaces faithfully reproduce the weathered brown-gray radial wooden tabletop planks, matte dark-gray circular slate turntable disc, rough carved wood hollow vase, tan fan-palm leaf and decorative dried spheres, teal-green soccer ball with black pentagons, interlocking hexagonal concrete pavers transitioning into green grass lawn, yellow-and-red London stock brick house wall with red lintels and white multi-pane windows, outward-open white glazed French doors with transmissive glass panes, black timber shed door, orange-and-green kids slide with draped grey top mat, slate-green folded umbrella, folded wooden chairs, black storage chest, brown wooden hutch, silver galvanized watering can, glossy metallic pond spheres, glazed/terracotta planters, and natural overcast-bright outdoor illumination?",
+                  "pass_criteria": "Faithful cross-view identities, door open/closed states, differentiated PBR materials across wood, slate, masonry, concrete pavers, foliage, transmissive glass, galvanized metal, reflective spheres, and ceramics, plus coherent 3D outdoor daylight.",
+                  "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for backface-culled outer perimeter walls in external quad_* diagnostic tiles. Audit ONLY alignment of object identities, door states, PBR material differentiation, glass transparency, and 3D daylight against the reference photographs. Deduct for untextured monochrome clay appearance, missing radial plank seams or soccer-ball pentagons, opaque solid slabs replacing French-door glass, wrong colors/identities on the slide/umbrella/shed door/watering can/spheres, unlit flat Emission shading, 2D projected photo billboards, or hallucinated dining chairs.",
+                  "anchors": {
+                    "4": "High-fidelity reference, PBR material & daylight alignment (1.00): All foreground and perimeter objects match photographed colors, textures, door states, transmissive French-door glass, radial plank grain, slate disc sheen, teal-black ball markings, hexagonal pavers, metallic spheres/watering can, and natural 3D outdoor lighting.",
+                    "3": "Good reference & PBR alignment with minor texture simplifications (0.75): All major material contrasts, object colors, door angles, radial table planks, slate turntable, teal-black ball, hexagonal pavers, brickwork, and outdoor lighting match well, with only minor simplification of fine foliage/brick micro-grain.",
+                    "2": "Simplified flat shading or partial reference mismatches (0.50): Basic color blocks match the table, lawn, brick house, and props, but surfaces look overly uniform/plastic, hexagonal paver pattern or radial plank seams are weak, French-door glass is opaque, or 1-2 secondary prop appearances mismatch.",
+                    "1": "Major reference or material breakdown (0.25): Untextured clay geometry, severe baked-projection smearing, contradicted door/prop identities, or hallucinated furniture.",
+                    "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed garden courtyard."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_grounded_support_contacts_and_split_bvh_clearances",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_table_ball_can_and_furnishings_ground_contact",
+                "title": "Grounded terrain-bearing closure: radial_slatted_garden_table, under_table_soccer_ball, garden_tree_trunk, galvanized_watering_can, kids_plastic_garden_slide, folded_wooden_garden_chairs, courtyard_storage_chest_base, wooden_garden_hutch, upper_terrace_wooden_bench, dark_glazed_planter_pot, twin_step_terracotta_planters, and pond_border_spheres_and_glazed_pots contact hexagonal_paver_patio_and_lawn_terrain within <=25mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "radial_slatted_garden_table",
+                    "under_table_soccer_ball",
+                    "garden_tree_trunk",
+                    "galvanized_watering_can",
+                    "kids_plastic_garden_slide",
+                    "folded_wooden_garden_chairs",
+                    "courtyard_storage_chest_base",
+                    "wooden_garden_hutch",
+                    "upper_terrace_wooden_bench",
+                    "dark_glazed_planter_pot",
+                    "twin_step_terracotta_planters",
+                    "pond_border_spheres_and_glazed_pots"
+                  ],
+                  "entity_b": "hexagonal_paver_patio_and_lawn_terrain",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D3_house_french_doors_frame_attachment_contact",
+                "title": "Outward-open French casement jamb attachment: house_french_door_left and house_french_door_right attach cleanly to brick_house_facade_and_windows within <=35mm without mid-air detachment",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "house_french_door_left",
+                    "house_french_door_right"
+                  ],
+                  "entity_b": "brick_house_facade_and_windows",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.15
+                }
+              },
+              {
+                "id": "CP_D3_strict_non_contact_clearance_bvh",
+                "title": "Zero volumetric mesh interpenetration across 10 strict non-contact clearance pairs (under_table_soccer_ball vs radial_slatted_garden_table X-base, paired open French doors, adjacent South lawn/apron furnishings, tree trunk, watering can & pond spheres/pots vs table, and shed door vs side gate; 2.5mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "under_table_soccer_ball",
+                      "radial_slatted_garden_table"
+                    ],
+                    [
+                      "house_french_door_left",
+                      "house_french_door_right"
+                    ],
+                    [
+                      "kids_plastic_garden_slide",
+                      "folded_patio_umbrella"
+                    ],
+                    [
+                      "folded_patio_umbrella",
+                      "folded_wooden_garden_chairs"
+                    ],
+                    [
+                      "folded_wooden_garden_chairs",
+                      "courtyard_storage_chest_lid"
+                    ],
+                    [
+                      "courtyard_storage_chest_base",
+                      "wooden_garden_hutch"
+                    ],
+                    [
+                      "galvanized_watering_can",
+                      "radial_slatted_garden_table"
+                    ],
+                    [
+                      "garden_tree_trunk",
+                      "radial_slatted_garden_table"
+                    ],
+                    [
+                      "pond_border_spheres_and_glazed_pots",
+                      "radial_slatted_garden_table"
+                    ],
+                    [
+                      "garden_shed_black_door",
+                      "timber_side_garden_gate"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.065
+                }
+              },
+              {
+                "id": "CP_D3_resting_support_anti_sinking_bvh",
+                "title": "Anti-sinking support interface check across 8 resting load-bearing pairs (table feet, soccer ball, watering can, slide, planters, and folded chairs on subdivided terrain slab, plus hollow vase on slate turntable disc; 6.0mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "radial_slatted_garden_table",
+                      "hexagonal_paver_patio_and_lawn_terrain"
+                    ],
+                    [
+                      "under_table_soccer_ball",
+                      "hexagonal_paver_patio_and_lawn_terrain"
+                    ],
+                    [
+                      "hollow_cutout_wooden_vase",
+                      "inset_slate_turntable_disc"
+                    ],
+                    [
+                      "galvanized_watering_can",
+                      "hexagonal_paver_patio_and_lawn_terrain"
+                    ],
+                    [
+                      "kids_plastic_garden_slide",
+                      "hexagonal_paver_patio_and_lawn_terrain"
+                    ],
+                    [
+                      "dark_glazed_planter_pot",
+                      "hexagonal_paver_patio_and_lawn_terrain"
+                    ],
+                    [
+                      "twin_step_terracotta_planters",
+                      "hexagonal_paver_patio_and_lawn_terrain"
+                    ],
+                    [
+                      "folded_wooden_garden_chairs",
+                      "hexagonal_paver_patio_and_lawn_terrain"
+                    ]
+                  ],
+                  "contact_skin_m": 0.006,
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.2
+                }
+              },
+              {
+                "id": "CP_D3_grounded_paver_seating_and_xbase_ball_clearance_vlm",
+                "title": "Visual support & clearance equilibrium: flush 4-foot X-base seating on hexagonal pavers, flush slate turntable inset, clean vase-to-turntable seating, grounded soccer ball with clear non-clipping separation from X-stretcher rails, and grounded perimeter props (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "images/0001_view_0001.jpg",
+                    "images/0006_view_0006.jpg",
+                    "images/0008_view_0008.jpg",
+                    "images/0013_view_0013.jpg"
+                  ],
+                  "question": "Audit the candidate 3D renders on 0-4 strictly for physical support closure, flush inset seating, and absence of hovering or interpenetration: (1) do all four contoured foot ends of radial_slatted_garden_table's crossed X-stretcher sit flush on the level hexagonal pavers without hovering or plunging beneath the slab? (2) does inset_slate_turntable_disc sit flush inside the central circular tabletop recess, with hollow_cutout_wooden_vase resting cleanly atop the slate disc and dried_palm_and_sphere_bouquet seated inside the open vase mouth? (3) does under_table_soccer_ball rest directly on the hexagonal pavers inside the X-base quadrant without sinking into the stone or clipping into the timber X-rails, and do perimeter props (slide, planters, chairs, hutch, watering can) sit grounded on their respective terrain surfaces?",
+                  "pass_criteria": "Flush four-foot table seating on level hexagonal pavers, flush slate turntable disc inset, grounded hollow vase and seated bouquet, non-sinking non-clipping under-table soccer ball, hinge-aligned outward-open French doors, and grounded perimeter garden props.",
+                  "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for backface-culled outer perimeter walls in external quad_* diagnostic tiles. Audit ONLY physical contact closure, flush inset alignment, and absence of mid-air floating or mesh interpenetration. Deduct for table legs/X-base hovering above or buried inside the pavers, soccer ball clipping through the X-stretcher timber or sinking half-buried into the patio, floating vase or mid-air bouquet stems, detached doors, or hovering planters/slide/chairs.",
+                  "anchors": {
+                    "4": "Flawless physical grounding & clearance separation (1.00): Table X-base feet, soccer ball, planters, slide, chairs, hutch, and watering can sit flush on their terrain surfaces; slate disc sits flush in the tabletop; hollow vase and bouquet seat cleanly; zero clipping between the ball and X-stretcher rails.",
+                    "3": "Clean physical grounding with minor local contact imperfections (0.75): Centerpiece stack, table feet, soccer ball, doors, and major garden props are properly grounded without interpenetration, with at most 1-2 minor contact-shadow or distant-prop seating imperfections.",
+                    "2": "Noticeable floating or clipping defects (0.50): Visible air gaps beneath table feet, vase, ball, or multiple props, or noticeable clipping between the under-table ball and X-stretcher rail.",
+                    "1": "Severe physical grounding failure (0.25): Multiple hovering props, table legs or soccer ball deeply buried in the ground slab, or detached mid-air doors/bouquet.",
+                    "0": "Broken spatial grounding (0.00): Scene lacks coherent support and contact relationships."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_turntable_disc_to_radial_table_seat_contact",
+                "title": "Centerpiece tier-1 load interface closure: inset_slate_turntable_disc seats directly in radial_slatted_garden_table central recess within <=20mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "inset_slate_turntable_disc",
+                  "entity_b": "radial_slatted_garden_table",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_hollow_vase_to_turntable_disc_load_contact",
+                "title": "Centerpiece tier-2 dry-friction load interface closure: hollow_cutout_wooden_vase rests directly atop inset_slate_turntable_disc within <=18mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "hollow_cutout_wooden_vase",
+                  "entity_b": "inset_slate_turntable_disc",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.018,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_dried_bouquet_to_hollow_vase_seating_contact",
+                "title": "Centerpiece tier-3 hollow-vessel load interface closure: dried_palm_and_sphere_bouquet seats directly inside hollow_cutout_wooden_vase within <=20mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "dried_palm_and_sphere_bouquet",
+                  "entity_b": "hollow_cutout_wooden_vase",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_storage_chest_lid_to_chest_base_seat_contact",
+                "title": "Hinged storage chest closure: courtyard_storage_chest_lid seats directly atop courtyard_storage_chest_base within <=25mm in the photographed closed state",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "courtyard_storage_chest_lid",
+                  "entity_b": "courtyard_storage_chest_base",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D4_shed_door_and_side_gate_frame_mount_contact",
+                "title": "North-West perimeter hinge-mount closure: garden_shed_black_door and timber_side_garden_gate attach cleanly to ivy_brick_shed_and_fence_perimeter frames within <=35mm",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "garden_shed_black_door",
+                    "timber_side_garden_gate"
+                  ],
+                  "entity_b": "ivy_brick_shed_and_fence_perimeter",
+                  "frame_range": [
+                    1,
+                    1
+                  ],
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.15
+                }
+              },
+              {
+                "id": "CP_D4_mujoco_11body_passive_gravity_settling",
+                "title": "MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies (6 articulated turntable/door/gate/chest-lid hinges + >=5 freejoint hollow vase, seated bouquet, under-table soccer ball, galvanized watering can & planters) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_gravity_settling",
+                "critical": true,
+                "params": {
+                  "min_movable_bodies": 11,
+                  "settle_seconds": 3.0
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.05
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_calibrated_18view_camera_projection_and_occlusion",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_view0001_north_shed_and_centerpiece_frustum_code",
+                "title": "Calibrated Courtyard-North camera 0001_view_0001 projects inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, and dark_glazed_planter_pot cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "view_0001_north_shed_and_centerpiece",
+                  "must_frame_entities": [
+                    "inset_slate_turntable_disc",
+                    "hollow_cutout_wooden_vase",
+                    "under_table_soccer_ball",
+                    "dark_glazed_planter_pot"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_view0004_east_steps_and_terrace_bench_frustum_code",
+                "title": "Calibrated Courtyard-East camera 0004_view_0004 projects inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, and upper_terrace_wooden_bench cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "view_0004_east_terrace_steps_and_bench",
+                  "must_frame_entities": [
+                    "inset_slate_turntable_disc",
+                    "under_table_soccer_ball",
+                    "twin_step_terracotta_planters",
+                    "upper_terrace_wooden_bench"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_view0006_south_french_doors_and_slide_frustum_code",
+                "title": "Calibrated Courtyard-South camera 0006_view_0006 projects house_french_door_left, house_french_door_right, kids_plastic_garden_slide, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "view_0006_south_house_french_doors_and_slide",
+                  "must_frame_entities": [
+                    "house_french_door_left",
+                    "house_french_door_right",
+                    "kids_plastic_garden_slide",
+                    "hollow_cutout_wooden_vase"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_view0008_southwest_chairs_chest_and_hutch_frustum_code",
+                "title": "Calibrated Courtyard-South-West camera 0008_view_0008 projects folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "view_0008_southwest_chairs_hutch_and_pond",
+                  "must_frame_entities": [
+                    "folded_wooden_garden_chairs",
+                    "courtyard_storage_chest_lid",
+                    "wooden_garden_hutch",
+                    "hollow_cutout_wooden_vase"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_view0010_northwest_gate_and_shed_door_frustum_code",
+                "title": "Calibrated Courtyard-North-West camera 0010_view_0010 projects timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "view_0010_northwest_gate_shed_and_pond",
+                  "must_frame_entities": [
+                    "timber_side_garden_gate",
+                    "garden_shed_black_door",
+                    "under_table_soccer_ball",
+                    "hollow_cutout_wooden_vase"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_view0018_elevated_turntable_and_watering_can_frustum_code",
+                "title": "Calibrated elevated Courtyard-East camera 0018_view_0018 projects radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, and galvanized_watering_can cleanly within valid NDC frustum bounds",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "view_0018_elevated_turntable_and_watering_can",
+                  "must_frame_entities": [
+                    "radial_slatted_garden_table",
+                    "inset_slate_turntable_disc",
+                    "hollow_cutout_wooden_vase",
+                    "galvanized_watering_can"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D5_multiview_projection_and_table_occlusion_vlm",
+                "title": "Calibrated 360-degree orbit & elevated oblique perspective registration, opposing North-East/South-West vase side-cutout azimuths, table-leg/X-stretcher depth occlusion over under_table_soccer_ball in the North X-quadrant, and foreground-centerpiece vs background-architecture parallax across Views 0001, 0003, 0006, 0008, 0013, and 0016 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "reference_images": [
+                    "images/0001_view_0001.jpg",
+                    "images/0003_view_0003.jpg",
+                    "images/0006_view_0006.jpg",
+                    "images/0008_view_0008.jpg",
+                    "images/0013_view_0013.jpg",
+                    "images/0016_view_0016.jpg"
+                  ],
+                  "question": "Compare the candidate calibrated-camera renders (cam_0001_view_0001, cam_0003_view_0003, cam_0006_view_0006, cam_0008_view_0008, cam_0013_view_0013, cam_0016_view_0016) against their matching reference photographs on 0-4 strictly for 3D camera projection registration and depth occlusion ordering: (1) across the 360-degree table-height orbit (Views 0001, 0003, 0006, 0008), do the radial tabletop ellipse, the orientation of the hollow vase's two opposing circular side cutouts (smaller South-West cutout in Views 0001/0003/0016 vs larger North-East cutout in Views 0006/0008/0013 with pass-through sightline in View 0008), the partial leg/X-stretcher occlusions of under_table_soccer_ball in the Courtyard-North X-base quadrant, and the aligned background landmarks (shed black door & dark glazed pot in View 0001, tree & watering can peek in View 0003, outward-open French doors & slide/umbrella in View 0006, folded chairs/chest/hutch & pond spheres in View 0008) match the photographed perspective? (2) in elevated downward-pitched Views 0013 and 0016, do the steeper tabletop ellipse, flush slate turntable disc, and tabletop-rim occlusion (including tabletop occlusion of the soccer ball in View 0016) align cleanly?",
+                  "pass_criteria": "Accurate 3D perspective registration, horizontal FOV framing, opposing North-East/South-West vase side-cutout orientation, table-leg/rim occlusion ordering over the North-quadrant soccer ball, and foreground-to-background parallax alignment across orbit Views 0001, 0003, 0006, 0008 and elevated Views 0013, 0016.",
+                  "deduction_focus": "Never deduct for the 16:9 (1280x720) vs native 2594x1681 (~6.6% top/bottom vertical trim) difference on cam_* previews or for external diagnostic quad_* tiles. Audit ONLY calibrated camera perspective alignment, horizontal FOV registration, and 3D depth occlusion ordering against the reference photographs. Deduct for OpenCV-to-Blender axis flips, wrong camera pitch/yaw, rotated vase side cutouts facing wrong compass azimuths, soccer ball placed in the wrong X-base quadrant, or shifted foreground-to-background parallax.",
+                  "anchors": {
+                    "4": "Exact calibrated projection & multi-layer occlusion registration (1.00): Orbit Views 0001, 0003, 0006, 0008 and elevated Views 0013, 0016 match reference camera perspectives, tabletop ellipses, opposing vase side-cutout azimuths, North-quadrant ball/leg occlusions, and background landmark parallax seamlessly.",
+                    "3": "Accurate calibrated framing with minor perspective offset (0.75): All calibrated views match reference viewing directions, elevated pitch in Views 0013/0016, and foreground table-to-ball/background occlusions, with only slight centimeter-to-decimeter projection shift.",
+                    "2": "Noticeable camera misregistration or quadrant/azimuth mismatch (0.50): Viewing directions are broadly recognizable, but focal length, tabletop pitch, ball quadrant occlusion, or background landmark alignment is visibly shifted across multiple views.",
+                    "1": "Severe camera pose or axis conversion error (0.25): Calibrated cameras point at wrong courtyard walls, suffer broken OpenCV-to-Blender axis conversion, or miss the central table.",
+                    "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed courtyard."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_mujoco_turntable_lazy_susan_rotation_sweep",
+                "title": "MuJoCo Lazy-Susan turntable rotational kinematics: >=6 articulated hinge joints present and turntable_disc_hinge_motor smoothly rotates inset_slate_turntable_disc by >=1.10 rad around +Z within 600 steps while carrying hollow_cutout_wooden_vase & dried_palm_and_sphere_bouquet without rim binding or NaNs",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 6,
+                  "actuator_names": [
+                    "turntable_disc_hinge_motor"
+                  ],
+                  "min_travel_rad_or_m": 1.1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D6_mujoco_courtyard_doors_gate_and_chest_lid_sweep",
+                "title": "MuJoCo perimeter doors, side gate & storage-chest lid kinematics: french_door_left_hinge_motor, french_door_right_hinge_motor, shed_black_door_hinge_motor, side_garden_gate_hinge_motor, and storage_chest_lid_hinge_motor each sweep >=0.35 rad individually from their photographed resting poses within 600 steps without deadbolting, frame collision, or NaNs",
+                "source": "code_mujoco",
+                "probe_type": "mujoco_actuator_sweep",
+                "critical": true,
+                "params": {
+                  "min_articulated_joints": 6,
+                  "actuator_names": [
+                    "french_door_left_hinge_motor",
+                    "french_door_right_hinge_motor",
+                    "shed_black_door_hinge_motor",
+                    "side_garden_gate_hinge_motor",
+                    "storage_chest_lid_hinge_motor"
+                  ],
+                  "min_travel_rad_or_m": 0.35
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 1.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_24_courtyard_entities_present_and_decoupled": {
+          "title": "全场景 24 个标准实体（细分铺装与草坪地形/放射木圆桌/嵌入式石板转盘/侧镂空中空木花瓶/干棕榈球饰花束/桌下足球/南侧砖墙住宅立面/外开左右法式玻璃门/北西常春藤砖墙工具房与木栅栏/工具房黑木门/木栅侧门/主树干/镀锌洒水壶/儿童滑梯/收拢遮阳伞/折叠木花园椅/储物箱底箱与铰接顶盖/木宠物笼舍/上层露台木长椅/深釉大花盆/台阶双赤陶花盆/水池金属球与蓝釉盆）齐全且独立解耦"
+        },
+        "CP_D1_turntable_disc_elevated_above_patio_clearance": {
+          "title": "圆桌下部真实镂空腔体净高：桌面齐平转盘 inset_slate_turntable_disc 距露台地面保持 >=0.68m 开放净空（严禁塌陷或融合为落地实心墩）"
+        },
+        "CP_D1_tabletop_turntable_clear_of_under_table_ball": {
+          "title": "桌面中心转盘与桌下足球竖向镂空分离：inset_slate_turntable_disc 距 under_table_soccer_ball 保持 >=0.45m 垂直开放空间"
+        },
+        "CP_D1_storage_chest_lid_elevated_above_ground_clearance": {
+          "title": "户外储物箱顶盖真实上部解耦高度：courtyard_storage_chest_lid 位于箱体顶部，距地面保持 >=0.65m 净高（严禁与落地箱壁混并）"
+        },
+        "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm": {
+          "title": "360° 花园庭院三维结构拓扑与中空负空间：四腿交叉 X 横撑镂空放射木圆桌（严禁捏造餐椅）、齐平石板转盘、顶口与东北/西南两侧对穿圆孔中空木花瓶、桌下正北象限足球、外开法式玻璃双门、工具房门与侧门、东侧铁扶手台阶及西侧格栅水池（0-4 五档锚定）",
+          "criteria": "完整重建放射拼接木桌面、嵌入式石板圆盘、四根方腿与交叉 X 横撑间的开放桌下空间（零虚构餐椅），木雕花瓶保留真实中空顶口与东北大/西南小两侧对穿圆孔，桌下足球独立不粘连，四周砖墙住宅法式双门、工具房门、侧门、台阶花坛与全院设施比例准确。"
+        },
+        "CP_D2_view0001_north_table_and_shed_edge_ssim": {
+          "title": "标定相机 View 0001 北向放射圆桌、中空花瓶、X 底座与工具房结构边缘对齐度（对照 images/0001_view_0001.jpg · Edge-SSIM）"
+        },
+        "CP_D2_view0006_south_house_and_centerpiece_edge_ssim": {
+          "title": "标定相机 View 0006 南向砖墙住宅立面、外开法式双门、滑梯与桌面中心摆件结构边缘对齐度（对照 images/0006_view_0006.jpg · Edge-SSIM）"
+        },
+        "CP_D2_multiview_identity_pbr_and_daylight_vlm": {
+          "title": "跨视角物件身份、PBR 材质响应（风化放射硬木、哑光石板转盘、木雕花瓶、干棕榈与球饰、青黑足球、六边形地砖、黄红砖墙、透射法式门玻璃、镀锌洒水壶、金属球与陶瓷花盆）及三维自然日光对齐度（对照 Views 0001, 0003, 0005, 0006, 0008, 0016 · 0-4 五档锚定）",
+          "criteria": "跨视角精准还原风化放射木桌面、深灰石板转盘、中空木花瓶、浅黄干棕榈扇叶与装饰球、青黑五边形足球、六边形水泥地砖与绿草坪、黄红砖立面与透光白框法式双门、黑木门、橙绿儿童滑梯、灰绿收拢遮阳伞、镀锌洒水壶、高光金属水池球及自然阴天漫射三维照明。"
+        },
+        "CP_D3_table_ball_can_and_furnishings_ground_contact": {
+          "title": "全院 12 组落地结构与器物接地闭合：放射木圆桌、桌下足球、主树干、镀锌洒水壶、儿童滑梯、折叠木椅、储物箱底箱、木笼舍、上层木长椅、深釉花盆、台阶双赤陶花盆与水池金属球/蓝釉盆全部贴合连续地形（间隙 <=25mm）"
+        },
+        "CP_D3_house_french_doors_frame_attachment_contact": {
+          "title": "南侧向外敞开法式双门门梃铰接闭合：house_french_door_left 与 house_french_door_right 稳固连接于住宅门框立面（间隙 <=35mm 且零悬空脱落）"
+        },
+        "CP_D3_strict_non_contact_clearance_bvh": {
+          "title": "10 组严格非接触邻近对（桌下足球/圆桌 X 底座、外开左右法式双门、滑梯/遮阳伞/折叠木椅/储物箱盖/木笼舍、主树干/洒水壶/水池球盆与圆桌、工具房黑门/木栅侧门）零体积穿模（2.5mm 法向内缩 BVH）"
+        },
+        "CP_D3_resting_support_anti_sinking_bvh": {
+          "title": "8 组静态承托接触对防陷地核查（圆桌四脚、足球、洒水壶、滑梯、花盆、折叠木椅与细分有限厚度地形底板，以及中空花瓶与石板转盘；6.0mm 法向内缩 BVH）"
+        },
+        "CP_D3_grounded_paver_seating_and_xbase_ball_clearance_vlm": {
+          "title": "视觉承托与净空平衡：圆桌 X 底座四垫脚贴合六边形地砖、石板转盘齐平嵌坐、中空花瓶与花束稳固承托、桌下足球贴地且与 X 横撑保持真实无穿模分离（0-4 五档锚定）",
+          "criteria": "圆桌底部交叉 X 横撑四角垫脚严密贴合水平六边形地砖；石板转盘与桌面齐平；中空花瓶稳坐转盘、干花束自然插于瓶口；青黑足球稳搁地砖且不穿透相邻木横撑；外开法式门及全院盆栽滑梯均无悬空漂浮或陷地。"
+        },
+        "CP_D4_turntable_disc_to_radial_table_seat_contact": {
+          "title": "中心摆件第一层传力闭合：嵌入式石板转盘 inset_slate_turntable_disc 严密嵌坐于 radial_slatted_garden_table 中央凹口（间隙 <=20mm）"
+        },
+        "CP_D4_hollow_vase_to_turntable_disc_load_contact": {
+          "title": "中心摆件第二层干摩擦传力闭合：侧镂空中空木花瓶 hollow_cutout_wooden_vase 严密承托于 inset_slate_turntable_disc 顶面（间隙 <=18mm）"
+        },
+        "CP_D4_dried_bouquet_to_hollow_vase_seating_contact": {
+          "title": "中心摆件第三层器腔承插传力闭合：干棕榈球饰花束 dried_palm_and_sphere_bouquet 真实坐落于 hollow_cutout_wooden_vase 内腔（间隙 <=20mm）"
+        },
+        "CP_D4_storage_chest_lid_to_chest_base_seat_contact": {
+          "title": "户外储物箱翻盖闭合承托：courtyard_storage_chest_lid 在实拍闭合初态下严密贴合 courtyard_storage_chest_base 箱口（间隙 <=25mm）"
+        },
+        "CP_D4_shed_door_and_side_gate_frame_mount_contact": {
+          "title": "西北周界门扇铰接支座传力闭合：garden_shed_black_door 与 timber_side_garden_gate 稳固连接于砖墙工具房与木门框结构（间隙 <=35mm）"
+        },
+        "CP_D4_mujoco_11body_passive_gravity_settling": {
+          "title": "MuJoCo 被动重力稳态平衡：submission/simulation/scene.xml 中 >=11 个非焊死自由度刚体（6 组铰链机构 + >=5 个 freejoint 中空花瓶/花束/桌下足球/洒水壶/花盆）在 ctrl=0、0.0mm 初始穿插及 3.0s 重力仿真下沉降漂移 <5.0mm"
+        },
+        "CP_D5_view0001_north_shed_and_centerpiece_frustum_code": {
+          "title": "北向标定相机 0001_view_0001 视锥投影校验：嵌入式石板转盘、中空木花瓶、桌下足球与深色釉面大花盆精确落入有效 NDC 视锥边界"
+        },
+        "CP_D5_view0004_east_steps_and_terrace_bench_frustum_code": {
+          "title": "东向标定相机 0004_view_0004 视锥投影校验：石板旋转转盘、桌下足球、台阶双赤陶花盆与上层露台木长椅精确落入有效 NDC 视锥边界"
+        },
+        "CP_D5_view0006_south_french_doors_and_slide_frustum_code": {
+          "title": "南向标定相机 0006_view_0006 视锥投影校验：外开法式左右玻璃双门、儿童塑料滑梯与中空木花瓶精确落入有效 NDC 视锥边界"
+        },
+        "CP_D5_view0008_southwest_chairs_chest_and_hutch_frustum_code": {
+          "title": "西南向标定相机 0008_view_0008 视锥投影校验：折叠木花园椅、储物箱铰接顶盖、木宠物笼舍与中空木花瓶精确落入有效 NDC 视锥边界"
+        },
+        "CP_D5_view0010_northwest_gate_and_shed_door_frustum_code": {
+          "title": "西北向标定相机 0010_view_0010 视锥投影校验：竖向木条庭院侧门、工具房黑木门、桌下足球与中空木花瓶精确落入有效 NDC 视锥边界"
+        },
+        "CP_D5_view0018_elevated_turntable_and_watering_can_frustum_code": {
+          "title": "东侧抬升俯视标定相机 0018_view_0018 视锥投影校验：放射木圆桌、嵌入式石板转盘、中空木花瓶与树后镀锌洒水壶精确落入有效 NDC 视锥边界"
+        },
+        "CP_D5_multiview_projection_and_table_occlusion_vlm": {
+          "title": "360° 环拍与抬升俯视标定相机透视配准、花瓶东北/西南对穿圆孔方位、桌腿与 X 横撑对正北象限桌下足球局部遮挡层级及前景圆桌与背景建筑视差对齐（对照 Views 0001, 0003, 0006, 0008, 0013, 0016 · 0-4 五档锚定）",
+          "criteria": "环拍视角 0001、0003、0006、0008 与抬升俯视视角 0013、0016 的桌面椭圆透视、木花瓶两侧对穿圆孔朝向、桌腿与桌面边缘对正北象限足球的前后遮挡关系及背景门窗/滑梯/洒水壶/水池球视差与实拍原图严密一致。"
+        },
+        "CP_D6_mujoco_turntable_lazy_susan_rotation_sweep": {
+          "title": "MuJoCo 嵌入式石板转盘旋转运动学：全场景含 >=6 个铰链关节，且单独驱动 turntable_disc_hinge_motor 在 600 步内绕 +Z 平顺旋转 >=1.10 rad 并干摩擦带动中空花瓶与花束无卡滞零 NaN"
+        },
+        "CP_D6_mujoco_courtyard_doors_gate_and_chest_lid_sweep": {
+          "title": "MuJoCo 庭院周界门扇、侧门与储物箱盖单驱动器运动学：单独驱动法式左右双门、工具房黑木门、木栅侧门及储物箱顶盖 5 组执行器在 600 步内各无碰撞平顺扫掠 >=0.35 rad（零互锁零 NaN）"
         }
       },
       "generation_results": [],
@@ -19151,6 +20188,1011 @@ window.SCENECOMPASS_BUNDLE = {
         }
       ]
     },
+    "4d_066_edit": {
+      "task_id": "4d_066_edit",
+      "title_en": "Neutral-Clay Blockout Conversion & Five-Actor Multi-BMX Park Dirt-Jump Session Reshoot: Under-Chassis Fly-Through Whip-Pan, Spotter-Cued Drop-In, Cross-Hip Tabletop Air & Spare-Bike Rack Docking",
+      "title_zh": "真实视频转纯灰白石膏关节体块白模与五人三车公园土坡 BMX 腾跃专场重运镜：腾空车底俯冲穿出急摇、安全员挥臂放行切入、斜向土脊空中压车与备用车推入停放架（四分镜 · 18秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "editing",
+      "category_zh": "编辑",
+      "category_en": "Editing",
+      "subtype_zh": "动态视频白模重运镜",
+      "subtype_en": "4D Video Proxy Reshooting",
+      "granularity_label_zh": "关节体块白模 · 纯灰白石膏素模",
+      "granularity_label_en": "Articulated Block-Figure · Neutral Clay",
+      "specs": {
+        "resolution": "1280 × 720",
+        "fps": "24 fps",
+        "frames": 432,
+        "duration": "18.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "像素级忠实原片地形与纯灰白关节体块转换：完整保留 reference.mp4（1–156帧）西北弧形下坡道、水平横穿步道、主起跳土唇、东侧草丘 S 形泥土接收道与林地砖墙塔楼拓扑，统一转换为无贴图哑光纯灰白眼罩头块关节体块人物与可动管式辐条轮 BMX",
+        "分镜 1 腾空车底极限穿镜与急摇接落地：利用 g=9.81 m/s² 抛物线最高点（车轮底距水平步道 >=0.75m）的三维净空，低追广角相机以离地 >=0.25m、距车底 >=0.30m 零碰撞穿过腾空 bmx_bike_01 正下方，并平滑仰拍急摇无缝衔接泥土斜坡后轮先着地缓冲",
+        "五人三车交通放行门控与多区并发物理交互：P02 在东北坡顶原地驻车等候直至 P01 爬离落区并由 P04 挥臂放行（~130–142帧），双车 >=2.0m 安全分流；P03（1–192帧持摄影机连续跟拍步行 >=4.5m）、P04（145–300帧连续步行 >=4.2m 扶触保温箱）与 P05（推备用车 >=2.8m 卡入立式停放架）全程并发联动",
+        "严守公园南侧 180° 半球的四分镜运镜与有厚度平顶厚板工程探针：@157 高机位弧线调度摇臂 → @265 近景低仰角斜向土脊飞坡跟拍 → @349 五人三车全景后拉；严格拆分非接触防碰撞与轮胎防陷地双 BVH 探针，并在绝对平顶水平步道厚板上对单人活跃步态窗口独立测算防滑步"
+      ],
+      "highlights_en": [
+        "Pixel-Grounded Park Topology & Neutral-Clay Articulated Blockout: Faithfully transfers the curved NW paved approach, flat paved crossing, dirt launch lip, rising East grassy/dirt S-curve mound, tree grove, lamppost, and brick-wall tower of inputs/reference.mp4 (Frames 1-156) into monochrome neutral-clay visor-head block-figures and tubular spoked-wheel 20-inch BMX rigs",
+        "Shot 1 Under-Chassis Fly-Through & Smooth Whip-Pan: Exploits P01's g=9.81 m/s^2 ballistic apex (>=0.75m wheel clearance above the flat walkway) to dive the wide chase camera directly beneath airborne bmx_bike_01 (>=0.25m above walkway, >=0.30m below bike) and whip smoothly in yaw/pitch to catch rear-to-front dirt touchdown",
+        "Spotter-Gated Two-Rider Traffic & 5-Actor Concurrent Interactions: Challenger P02 holds perched on the NE ridge until P01 climbs clear and Spotter P04 drops his raised arm (~Frames 130-142), dropping into a >=2.0m-separated S-curve and ~25-35 deg banked cross-hip jump while Filmer P03 walks >=4.5m tracking, P04 walks >=4.2m to check hydration_gear_cooler, and Mechanic P05 rolls bmx_bike_03 >=2.8m into bike_rack_stand",
+        "Strict Park-South 180-Deg 4-Shot Grammar & Zero-Artifact Evaluator Engineering: Cuts cleanly at @157, @265, and @349 across 4 moving cameras; enforces <=156 ref_video frame ceiling, subdivided >=0.15m finite-thickness shells, split non-contact vs tire-compliance BVH probes, and single-walker active-window anti-skating probes on flat_walkway_staging_deck"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/reference.mp4（6.50 秒 156 帧公园步道与草丘土坡 BMX 腾跃原始参考视频 · 24 fps）",
+          "label_en": "inputs/reference.mp4 (6.50s 156-Frame Source Park Walkway & Dirt-Bank BMX Jump Reference Video · 24 fps)",
+          "path": "media/4d_066_edit/reference.mp4",
+          "kind": "video",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png",
+          "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png",
+          "path": "media/4d_066_edit/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Task: Neutral-Clay Blockout Conversion & Five-Actor Multi-BMX Park Dirt-Jump Session Reshoot — Under-Chassis Fly-Through Whip-Pan, Spotter-Cued Drop-In, Cross-Hip Tabletop Air & Spare-Bike Rack Docking\n\nReconstruct the park BMX approach, dirt-lip launch across the paved walkway, rising grassy/dirt bank landing, and uphill S-curve climb from `inputs/reference.mp4` (`156 frames`, `6.50 s` at `24 fps`) into the **Articulated Block-Figure · Neutral Clay** white-model representation shown in `inputs/granularity_reference.png`, expand the clip into a **5-actor, 3-BMX living outdoor park session**, and render an **18.0-second** (`432 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **4-phase, 4-shot multi-camera sequence** in **Blender 4.5 LTS**.\n\n---\n\n## 1. Fixed World-Space Compass, White-Model Granularity & Subdivided Shell Rules\n\n1. **Fixed World-Space Park Compass (Anchored to `inputs/reference.mp4` Frame 1)**:\n   To keep spatial directions and multi-rider traffic flow unambiguous across all four camera shots, all directions refer to four fixed world-space headings anchored to the opening view of `inputs/reference.mp4`:\n   - **`Park-North` (Up-stage / Upper Grove & Brick Wall Side)**: Away from the `inputs/reference.mp4` opening camera, toward the upper descending curved paved path, the wooded park slope, the walkway lamppost, and the background historic perimeter wall and conical-roof tower.\n   - **`Park-South` (Down-stage / Foreground Paved Crossing & Staging Deck Side)**: Toward the `inputs/reference.mp4` opening camera side, comprising the flat east-west foreground paved crossing walkway jumped by the lead BMX rider and a flush adjoining south concrete staging apron completed with perimeter park trees and turf verges so side, crane, and wide angles exhibit complete 3D park enclosure with zero empty background void.\n   - **`Park-West` (Frame-1 Screen-Left — Curved Approach & West Apron Side)**: Toward the upper-left retaining-wall terrace and curved descending paved approach path where Lead Rider `P01` begins on `Frame 1`, as well as the western end of the flat south walkway apron where Mechanic `P05` and `bike_rack_stand` are staged.\n   - **`Park-East` (Frame-1 Screen-Right — Twin-Mound Dirt Receiving Bank & Upper Ridge Side)**: Toward the rising grassy bank sculpted with the S-curving worn dirt receiving trail that climbs between twin grassy mounds up to the `Park-East / North-East` upper ridge saddle and opposing drop-in pad.\n   - **Strict `Park-South` `180°` Camera Hemisphere Rule**: Across all four shots (`Frames 1 – 432`), keep every camera strictly on the **`Park-South` (`South-West` through `South` to `South-East`) `180°` hemisphere** looking generally northward (`North-East` / `North` / `North-West`) across the paved crossing and park slopes. Even during Shot 1's low chase, under-chassis fly-through, and landing whip-pan, never cross onto the `Park-North` side of the riding line, so **`Park-West` consistently reads toward screen-left and `Park-East` consistently reads toward screen-right** across every hard cut (`@157`, `@265`, `@349`).\n\n2. **Articulated Block-Figure · Neutral Clay Representation (`inputs/granularity_reference.png`)**:\n   - **Monochrome Neutral-Clay Shading**: Shade 100% of the 3D scene—all five human actors, all three BMX bicycles, handheld camera rig, safety cones, bench, cooler, bike rack stand, paved walkway deck, dirt/grass jump terrain, tree grove, lamppost, and perimeter wall/tower—in **untextured matte neutral clay-white / light-gray plaster materials** matching `inputs/granularity_reference.png`. Rely purely on clean 3D geometric form, joint articulation gaps, ambient occlusion, and crisp directional sunlight/contact shadows (never project video frames as UV textures, never paint multi-color materials, and omit glossy PBR shaders).\n   - **Articulated Block-Figure Human Anatomy (`P01`–`P05`)**: Match the exact human abstraction of `inputs/granularity_reference.png`: a rounded/spherical head block with a **raised horizontal front visor band** encoding head yaw/pitch and gaze direction, a cylindrical neck, a **two-part articulated rectangular torso** (separate chest block with subtle front orientation bar + separate pelvis block), **two-segment rectangular-prism arms and legs** (upper arm, forearm, thigh, shin) with clean shoulder/elbow/wrist/hip/knee/ankle pivots, and **rectangular block hands and block feet** (do not sculpt individual finger phalanges, facial features, or cloth wrinkles).\n   - **Articulated Tubular BMX Bicycles (`bmx_bike_01`, `bmx_bike_02`, `bmx_bike_03`)**: Model each 20-inch park BMX bicycle (`wheel diameter ~0.50 m`, `wheelbase ~0.92 – 0.98 m`) in matching untextured neutral clay-white geometry with a clean **tubular main triangle & rear stays frame**, a **steerable front fork + riser handlebars with cylindrical grips**, a **rotating crankset with left/right pedal blocks**, a compact angled saddle, and **separately rotating front and rear spoked/hub wheels with torus tires** so wheel spin, crank rotation, and steering articulation remain unmistakably legible.\n\n3. **Subdivided Finite-Thickness Terrain & Flat-Top Walkway Deck Rules**:\n   - **`park_jump_terrain_shell` (Subdivided Finite-Thickness 3D Terrain Shell)**: Model the undulating park jump terrain—including the `Park-North-West` curved descending approach ramp, middle east-west walkway crossing, dirt compression trough and primary dirt launch lip, `Park-East` rising grassy mounds and S-curving dirt receiving trail up to the upper ridge plateau, outer `Park-North -> Park-West` return loop, `Park-North-East` challenger drop-in chute, central **cross-line dirt hip jump**, and `Park-West-Central` rollout bank—as a continuous **subdivided finite-thickness 3D shell (`>= 400` triangles, `>= 0.15 m` vertical shell thickness; never a zero-thickness sheet)**.\n   - **`flat_walkway_staging_deck` (Strictly Flat-Top Subdivided Concrete Slab)**: Model the foreground east-west paved crossing walkway (jumped by `P01`) together with its flush `Park-South` staging apron as a dedicated **subdivided finite-thickness 3D slab (`>= 400` triangles, `>= 0.15 m` slab thickness)** whose **entire upper walking and rolling surface lies strictly flat and horizontal on a single uniform elevation plane**. Keep raised dirt lips, grassy banks, curbs, `park_safety_cones`, `park_gear_bench`, `hydration_gear_cooler`, and `bike_rack_stand` as **separate decoupled objects** (never merged into `flat_walkway_staging_deck`) so grounded foot-contact and anti-skating probes measure accurately on the flat deck plane.\n\n---\n\n## 2. Reconstructed Source Entities vs. Newly Staged Park Session Cast (`5` Actors + `3` BMX Bikes + Props)\n\nRemove the two distant casual upper-left ridge passersby visible in the early frames of `inputs/reference.mp4`, and strictly organize the living park session into reconstructed reference entities and newly coordinated session actors:\n\n### A. `[Reference-Clip Reconstructed Entities]`\n- **`P01` (`p01_lead_bmx_rider`) + `bmx_bike_01`**:\n  - Across `Frames 1 – 156` (`0.00 – 6.50 s`), faithfully reconstruct the real-world BMX trajectory, body mechanics, and timing of `inputs/reference.mp4`: standing downhill approach along the `Park-North-West` curved path (`Frames 1 – 32`), middle-path crossing into deep knee/hip/elbow pre-load compression in the dirt trough (`Frames 33 – 50`), upward load extension off the primary dirt launch lip (`Frames 51 – 57`), **high gravity-driven ballistic flight (`g = 9.81 m/s²`) clearing the flat foreground paved crossing (`Frames 58 – 73`, peak wheel-bottom height `>= 0.75 m` above `flat_walkway_staging_deck` around `Frames 64 – 67` with a crisp mid-air handlebar/pitch alignment tweak)**, **rear-tire-first touchdown (`~Frame 74`) followed immediately by front-tire touchdown (`~Frames 76 – 78`)** on the rising `Park-East` dirt receiving bank with deep leg/arm absorption and a persistent flat clay-relief **tire compaction trace** along the loaded dirt landing path, and standing uphill pedaling along the S-curving dirt trail to crest the `Park-East` twin-mound saddle at `Frame 156`.\n  - Across `Frames 157 – 432` (`6.54 – 18.00 s`), `P01` carves smoothly over the `Park-East` upper ridge plateau onto the outer `Park-North-East -> Park-North -> Park-West` return path (`staying >= 2.2 m clear of P02's drop-in and cross-hip jump corridor`), coasts down onto the central-west portion of `flat_walkway_staging_deck`, and brakes smoothly to a controlled rollout finish inside Shot 4's wide master frame (`total 3D path travel >= 36.0 m`).\n- **Park Terrain & Perimeter Enclosure**: `park_jump_terrain_shell`, `flat_walkway_staging_deck`, `park_tree_grove` (simplified tree trunks/canopy masses and the right-side walkway lamppost positioned clear of riding lines and camera frustums), and `perimeter_brick_wall_and_tower` (`Park-North` perimeter wall, conical-roof tower, and background park-edge building blocks).\n\n### B. `[Newly Edited / Staggered Park Session Entities]`\n- **`P02` (`p02_challenger_bmx_rider`) + `bmx_bike_02`**:\n  - **Traffic Clearance Hold (`Frames 1 – 132`)**: Waits perched stationary in a straddle/pedal-ready stance atop the **`Park-North-East` upper ridge drop-in pad** (just east of `P01`'s twin-mound climb crest), holding position while `P01` completes his jump, lands on the `Park-East` dirt bank, and climbs clear of the central landing pocket.\n  - **Cued Drop-In, Orthogonal S-Curve Pump & Cross-Hip Jump (`Frames 137 – 432`)**: Once Spotter `P04` lowers his raised hold arm (`Frames 130 – 142`), `P02` leans in and rolls onto the drop-in lip (`Frames 140 – 156`), plunges down the steep `Park-North-East` dirt drop-in transition (`Frames 157 – 204`), pumps across the central depression on an orthogonal S-curve line (`Frames 205 – 266`, **maintaining `>= 2.0 m` lateral separation from `P01`**), launches a **ballistic cross-hip dirt jump (`Frames 268 – 290`, `g = 9.81 m/s²`, peak tire clearance `>= 0.65 m` above the hip spine with a `~25° – 35°` mid-air tabletop/lateral bike bank around `Frames 277 – 282`)**, lands rear-to-front on the `Park-West-Central` receiving bank (`Frames 287 – 292`), and carves out smoothly onto the **inner/north-side `Park-South-West` rollout lane** of `flat_walkway_staging_deck` (**staying `>= 1.5 m` clear of `P05`, `bmx_bike_03`, and `bike_rack_stand` on the outer `Park-South-West` staging apron** across `Frames 293 – 432`, `total 3D path travel >= 26.0 m`).\n- **`P03` (`p03_deck_filmer`) + `handheld_cam_rig`**:\n  - Positioned along the **southern outer edge** of `flat_walkway_staging_deck` (south of the `park_safety_cones` jump corridor and **staying `>= 1.2 m` south/clear of `P04`'s cone-side spotter post and eastward bench walk lane**), gripping a decoupled two-handle cinema block rig (`handheld_cam_rig`) with both block hands throughout `Frames 1 – 432`.\n  - Executes a **continuous grounded eastward tracking walk (`>= 4.5 m` path travel across uninterrupted alternating footsteps from `Frame 1` through `Frame 192` at `~0.75 – 0.95 m/s`)** strictly along the southern outer edge of the flat top surface of `flat_walkway_staging_deck` (`>= 1.2 m` south of `P04`'s lane) while panning his visor-head and `handheld_cam_rig` to film `P01`'s launch, landing, and climb, before planting his feet (`Frames 193 – 432`) on the `Park-South-East` southern outer deck margin to pan after `P02`'s drop-in and cross-hip jump.\n- **`P04` (`p04_deck_spotter`) + `park_safety_cones`, `park_gear_bench` & `hydration_gear_cooler`**:\n  - Stands on `flat_walkway_staging_deck` just outside the `Park-South-East` edge of the `park_safety_cones` crossing corridor during `Frames 1 – 130` with his right arm raised overhead in a clear **\"Hold / Wait\"** signal toward `P02`.\n  - Once `P01` climbs safely past the mid-slope (`~Frame 128`), `P04` swings his raised arm decisively down-and-forward (`Frames 130 – 142`) to cue `P02`'s drop-in, then immediately turns and executes a **continuous brisk grounded walk (`>= 4.2 m` path travel across active alternating footsteps during `Frames 145 – 300` at `~1.05 – 1.25 m/s`)** along `flat_walkway_staging_deck` to `park_gear_bench`, where he places and rests his hand on `hydration_gear_cooler` (`Frames 305 – 432`) while watching `P02`'s cross-hip jump and rollout.\n- **`P05` (`p05_deck_mechanic`) + `bmx_bike_03` + `bike_rack_stand`**:\n  - Staged on the `Park-South-West` flat staging apron of `flat_walkway_staging_deck`. During `Frames 1 – 215`, `P05` crouches beside spare `bmx_bike_03` (`~3.2 – 3.8 m` from `bike_rack_stand`) inspecting/aligning its front handlebar and fork.\n  - During `Frames 216 – 376`, `P05` stands, grips `bmx_bike_03`'s handlebars with both block hands, **walks `bmx_bike_03` forward `>= 2.8 m` across `flat_walkway_staging_deck` (rolling both wheels proportionally to ground travel)**, and **slots `bmx_bike_03`'s front wheel cleanly into the vertical wheel cradle of `bike_rack_stand`** (`docked by ~Frame 374`), stepping half a pace back (`Frames 390 – 432`) as `bmx_bike_03` stays parked upright in `bike_rack_stand`.\n\n---\n\n## 3. Four-Phase Choreography & Four-Shot Multi-Camera Grammar (`18.0 s` / `432 Frames` @ `24 fps`)\n\n### Shot 1 (`Frames 1 – 156`, `0.00 s – 6.50 s`) — Dynamic Low-Chase, Under-Chassis Fly-Through & Landing Whip-Pan\n- **Camera (`shot_1_low_chase_under_bike_dive_whip`)**: Use a wide-angle lens (`~16 – 20 mm` full-frame equivalent) on the `Park-South-West -> Park-South` `180°` hemisphere (`3D camera travel >= 10.5 m` with zero cuts):\n  1. **Low Park-South-West Flank / Rear-Right Approach Chase (`Frames 1 – 54`)**: Track from the **`Park-South-West` side** of `P01`'s descending line looking **`North-East / East`** (`Park-West` screen-left, `Park-East` screen-right) at low altitude (`~0.85 -> 0.50 m` above local ground), following `P01` + `bmx_bike_01` down the `Park-North-West` curved path and into the dirt trough pre-load and primary dirt launch lip.\n  2. **Under-Chassis Fly-Through at Ballistic Apex (`Frames 55 – 71`)**: As `P01` launches high over `flat_walkway_staging_deck` (`peak wheel-bottom height >= 0.75 m` around `Frames 64 – 67`), **dive the camera cleanly across `flat_walkway_staging_deck` directly beneath the airborne `bmx_bike_01` chassis while maintaining `>= 0.25 m` camera clearance above `flat_walkway_staging_deck` AND `>= 0.30 m` 3D clearance below `bmx_bike_01`'s tires, pedals, and frame**, pitching smoothly upward and executing a fluid continuous **yaw-and-pitch whip-pan** eastward so `bmx_bike_01` and `P01`'s full articulated silhouette remain continuously inside the `16:9` frame without clipping!\n  3. **Dirt-Bank Touchdown & Crest Catch (`Frames 72 – 156`)**: Emerge on the `Park-South` side of the receiving slope (`rising smoothly to ~1.10 m`), framing `P01`'s rear-to-front dirt touchdown (`Frames 74 – 78`), `P03` walking eastward along `flat_walkway_staging_deck` with `handheld_cam_rig`, `P04` lowering his signal arm (`Frames 130 – 142`) beside `park_safety_cones`, and `P01` cresting the `Park-East` twin-mound saddle as `P02` leans into his drop-in on the `Park-North-East` ridge pad (`Frames 142 – 156`).\n\n### Shot 2 (`Frames 157 – 264`, `6.50 s – 11.00 s`) — Elevated Park-Terrace Coordination Crane\n- **Camera (`shot_2_elevated_terrace_coordination_crane`)**: Hard cut at `Frame 157` (`6.50 s`) to an **elevated lateral crane/arc shot** on the `Park-South / South-East` hemisphere (`height ~2.8 – 3.5 m`, sweeping westward `>= 2.6 m` 3D travel looking North / North-West across the walkway deck and central jump pocket).\n- **Action**: Frames `P01` carving clear onto the outer `Park-North` return loop while `P02` plunges down the steep `Park-North-East` drop-in chute and pumps an orthogonal S-curve across the central pocket (`>= 2.0 m` clear of `P01`) toward the cross-hip launch, simultaneously showing `P03` completing his active tracking walk (`through Frame 192`) and `P04` walking briskly eastward along `flat_walkway_staging_deck` (`Frames 145 – 300`) toward `park_gear_bench` and `hydration_gear_cooler`.\n\n### Shot 3 (`Frames 265 – 348`, `11.00 s – 14.50 s`) — Close Low-Angle Cross-Hip Jump Tracking Shot\n- **Camera (`shot_3_low_hip_jump_tracking`)**: Hard cut at `Frame 265` (`11.00 s`) to a **close low-angle lateral tracking dolly** on the `Park-South / South-West` hemisphere (`height ~0.75 – 1.10 m`, tracking westward `>= 2.4 m` 3D travel looking North / North-East across the cross-hip dirt spine).\n- **Action**: Captures `P02` + `bmx_bike_02` compressing up the cross-hip lip, launching into a high `g = 9.81 m/s²` parabolic arc (`liftoff ~Frame 268`, **apex and `~25° – 35°` mid-air tabletop bike bank around `Frames 277 – 282`**, rear-to-front landing compression around `Frames 287 – 292`), and carving down the `Park-West-Central` receiving slope while `P01` coasts along the outer `Park-North-West` return path in mid-ground and `P05` wheels `bmx_bike_03` across the `Park-South-West` apron.\n\n### Shot 4 (`Frames 349 – 432`, `14.50 s – 18.00 s`) — Wide Elevated 3/4 Park Master Pullback\n- **Camera (`shot_4_wide_park_master_pullback`)**: Hard cut at `Frame 349` (`14.50 s`) to a **wide elevated 3/4 park master crane pullback** on the `Park-South` hemisphere (`height rising ~3.2 -> 4.6 m`, pulling backward and upward `>= 2.4 m` 3D travel with a wide `~20 – 24 mm` lens looking North so `Park-West` is screen-left and `Park-East` is screen-right).\n- **Action**: Frames the entire park complex and all 5 actors + 3 BMX bikes together: `P01` and `P02` completing their staggered, non-intersecting rollouts onto distinct zones of `flat_walkway_staging_deck`; `P05` slotting `bmx_bike_03`'s front wheel cleanly into `bike_rack_stand` (`~Frame 374`) and stepping back cleanly on the `Park-South-West` apron; and `P03` (holding `handheld_cam_rig`) plus `P04` (resting a hand on `hydration_gear_cooler` at `park_gear_bench`) along the `Park-South-East` deck.\n\n---\n\n## 4. Physical, Kinematic & Deliverable Constraints\n\n- **Newtonian Flight, Coupled Bicycle Mechanics & Zero Interpenetration**: Keep hands seated on grips and feet on pedals throughout riding, jumps, and landings; rotate all spoked BMX wheels in strict proportion to ground travel (carrying wheel spin smoothly through airborne flight); obey `g = 9.81 m/s²` parabolic trajectories without mid-air speed boosts or hovering pauses; maintain zero interpenetration across riders, bikes, walkers, cones, trees, terrain, and walkway deck; and lock all static park landmarks (`park_jump_terrain_shell`, `flat_walkway_staging_deck`, `park_tree_grove`, `perimeter_brick_wall_and_tower`, `park_gear_bench`, `bike_rack_stand`, `park_safety_cones`) rigidly in world space across all `432 frames`.\n- **Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `432 frames`, `18.0 s`), and `submission/scene_manifest.json` adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md) and [PROTOCOL.md](PROTOCOL.md).\n",
+      "prompt_md_zh": "# 任务：真实视频转纯灰白石膏关节体块白模与五人三车公园土坡 BMX 腾跃专场重运镜编辑 —— 腾空车底俯冲穿出急摇、安全员挥臂放行切入、斜向脊坡空中压车与备用车推入停放架\n\n将 `inputs/reference.mp4`（`24 fps` 共 `156 帧`，`6.50 s`）中的公园弧形步道俯冲助跑、横跨前景步道的土坡起跳腾空、草坡土道后轮先着地缓冲与 S 弯爬坡越顶全过程三维重建并转换为 `inputs/granularity_reference.png` 所示的**关节体块白模 · 纯灰白石膏素模**表达层级，将单人骑行片段扩编为多主体因果协同的**五人三车鲜活户外公园 BMX 专场**，并在 **Blender 4.5 LTS** 中完成一段 **18.0 秒**（`24 fps` 共 `432 帧`，分辨率 `1280 × 720`，H.264 编码 `.mp4`，无音频）的**四阶段、四分镜多机位动态序列**。\n\n---\n\n## 1. 固定世界坐标方向约定、纯灰白关节体块粒度与有厚度细分壳体规范\n\n1. **全片统一世界空间方向约定（以 `inputs/reference.mp4` 第 `1` 帧朝向为固定基准）**：\n   为确保四分镜重运镜与双骑手交叉动线完全无空间歧义，下文所有方向均指代以 `inputs/reference.mp4` 开场视角标定的**固定四向世界罗盘**：\n   - **`公园北侧（Park-North / 后景树林与古城砖墙侧）`**：背离原视频开场相机、朝向后上方弧形下坡助跑步道、林地斜坡、步道街灯以及远景砖砌围墙与锥顶砖塔一侧。\n   - **`公园南侧（Park-South / 前景横穿步道与平整调度坪侧）`**：朝向原视频开场相机一侧，包含主骑手腾空飞越的东西向水平前景铺装步道及其南侧齐平延展的混凝土调度平台，并在外围补齐简化公园树丛与草坪边界，确保侧拍、摇臂与大远景镜头具备完整三维空间围合感（严禁暴露虚空背景）。\n   - **`公园西侧（Park-West / 原视频首帧画面左侧 —— 助跑坡与西侧整备区）`**：朝向原视频左上方挡土台地与主骑手 `P01` 第 `1` 帧出发的弧形下坡铺装助跑道一侧，以及南侧平整平台西端机务员 `P05` 与立式停放架 `bike_rack_stand` 所在区域。\n   - **`公园东侧（Park-East / 原视频首帧画面右侧 —— 双土丘接收坡与高坡顶脊侧）`**：朝向原视频右侧隆起的草坡与 S 形磨损泥土接收道、双草丘鞍部坡顶，以及东北高坡处挑战者 `P02` 候场俯冲台所在一侧。\n   - **严守 `公园南侧` `180°` 机位半球与轴线纪律**：全片四个分镜（`Frames 1 – 432`）的所有相机必须严格驻留于 **`公园南侧`（西南经正南至东南）`180°` 半球**朝北侧（东北 / 正北 / 西北）取景；即便在分镜 1 的低空追拍、腾空车底穿出与急摇接落地过程中也绝不越过骑行主轴翻入北侧，确保每次硬切（`@157`、`@265`、`@349`）前后 **`公园西侧` 始终对应画面偏左、`公园东侧` 始终对应画面偏右**，绝不发生左右翻轴。\n\n2. **关节体块白模 · 纯灰白石膏素模规范（参照 `inputs/granularity_reference.png`）**：\n   - **全场景统一哑光纯灰白石膏素模材质**：场景内全部 5 名人物、3 辆 BMX 小轮车、手持摄影机套件、安全锥、长凳、保温工具箱、单车停放架、水平步道厚板、起伏土坡地形、树林街灯及砖墙塔楼，均须统一赋予与 `inputs/granularity_reference.png` 一致的**无贴图哑光中性浅灰/灰白石膏素模材质**；完全依靠清晰的三维几何分件、关节活动间隙、环境光遮蔽（AO）与干净的定向日光接触阴影塑造层次（严禁投射原视频照片纹理、禁止多色分涂、无需复杂反射 PBR 材质）。\n   - **关节体块人物解剖结构（`P01`–`P05`）**：严格匹配 `inputs/granularity_reference.png` 的人物几何抽象层级：带**正面凸起横向眼罩朝向条**的圆球/圆角头块（清晰标示头部偏航、俯仰与视线朝向）与圆柱颈部；**上下分体式矩形体块躯干**（独立胸腔体块配正面微凸横向朝向条 + 独立骨盆体块）；**两段式方柱上下肢**（大臂、前臂、大腿、小腿独立分段，肩、肘、腕、髋、膝、踝枢轴运动清晰）；以及**独立方盒手块与方盒脚块**（禁止雕刻五指指节、面部五官或衣物褶皱）。\n   - **可动管式 BMX 小轮车结构（`bmx_bike_01`、`bmx_bike_02`、`bmx_bike_03`）**：每辆 20 英寸 BMX 小轮车（车轮直径约 `0.50 m`，轴距约 `0.92 – 0.98 m`）均采用统一哑光纯灰白几何构建：**管式主三角与后叉刚性车架**、**可转向联动的前叉与高燕把（含圆柱握把）**、**可旋转曲柄牙盘与左右脚踏块**、紧凑倾斜座垫，以及**前后独立自转的辐条/花鼓车轮与圆环轮胎**，使车轮滚动自转、曲柄踩踏与车把转向在全片清晰可辨。\n\n3. **有厚度细分地形壳体与顶面绝对平整步道厚板硬性规范**：\n   - **`park_jump_terrain_shell`（有厚度细分三维起伏地形壳体）**：将公园起伏骑行地形——包括 `公园西北侧` 弧形下坡助跑道、中段步道交汇口、泥土压弯凹槽与主起跳土唇、`公园东侧` 隆起草丘与攀上双丘坡顶的 S 形泥土接收道、外圈 `东北 -> 正北 -> 西北` 回环道、`公园东北侧` 挑战者陡降切入坡、场地中北部的**斜向土脊飞坡（cross-hip jump）**及 `中偏西侧` 泄力接收坡——构建为连续的**有厚度细分三维实体壳体（三角面数 `>= 400`，竖向壳体厚度 `>= 0.15 m`，严禁使用零厚度单层平面）**。\n   - **`flat_walkway_staging_deck`（顶面严格水平齐平的细分步道与调度平台厚板）**：将主骑手飞越的前景东西向铺装横穿步道及其南侧齐平衔接的混凝土调度坪构建为独立的**有厚度细分三维实体厚板（三角面数 `>= 400`，厚板厚度 `>= 0.15 m`）**，且其**整个上表面（行人行走与单车滑停面）必须严格平坦并处于同一水平高度平面上**。凸起的泥土起跳唇、草坡、路缘、安全锥 `park_safety_cones`、长凳 `park_gear_bench`、保温箱 `hydration_gear_cooler` 与停放架 `bike_rack_stand` 必须作为**独立解耦对象分开建模**（严禁合并进 `flat_walkway_staging_deck`），以确保落脚接触与防滑步探针在水平顶面上精准采样。\n\n---\n\n## 2. 原片重建实体与新增专场协同角色编制（`5` 名角色 + `3` 辆 BMX + 独立解耦道具）\n\n移除 `inputs/reference.mp4` 前几帧左上方远景高台处零散的微小路人，将场景严格划分为**`[原片重建核心实体]`**与**`[新增专场协同实体]`**：\n\n### A. `[原片重建核心实体]`\n- **`P01`（`p01_lead_bmx_rider`）+ `bmx_bike_01`**：\n  - 在 `Frames 1 – 156`（`0.00 – 6.50 s`）完整忠实重建 `inputs/reference.mp4` 中骑手与 BMX 的真实路线、发力节奏与物理弧线：沿 `公园西北侧` 弧形铺装坡道站立踩踏加速俯冲（`Frames 1 – 32`）→ 越过中段步道压入泥土凹槽屈膝屈肘深幅蓄力（`Frames 33 – 50`）→ 在前景步道北缘土唇蹬伸拉车起跳（`Frames 51 – 57`）→ **遵循重力加速度 `g = 9.81 m/s²` 的高抛物线腾空飞越水平前景步道（`Frames 58 – 73`，在 `Frames 64 – 67` 顶点处轮胎底缘距 `flat_walkway_staging_deck` 净高 `>= 0.75 m`，并完成空中推把微调俯仰角以匹配落坡斜率）** → **在 `公园东侧` 泥土接收坡实现清晰的后轮先触地（约 `Frame 74`）、前轮紧随触地（约 `Frames 76 – 78`）及腿臂深蹲缓冲，同时在后轮受载处生成并持久保留贴合土坡的浅浮雕轮胎压痕** → 站立摇车踩踏沿 S 形泥土小径爬升并于第 `156` 帧越过 `公园东侧` 双草丘鞍部坡顶。\n  - 在 `Frames 157 – 432`（`6.54 – 18.00 s`），`P01` 越过东侧高坡台地顺畅切入外圈 `东北 -> 正北 -> 西北` 回环步道（**全程与 `P02` 的俯冲及斜向飞坡动线保持 `>= 2.2 m` 横向安全净距**），随后滑下至 `flat_walkway_staging_deck` 中偏西区域平顺刹车减速收尾（全片三维累计行程 `>= 36.0 m`）。\n- **公园骑行地形与外围三维围合地标**：`park_jump_terrain_shell`、`flat_walkway_staging_deck`、`park_tree_grove`（分布于坡道与步道两侧但不遮挡骑行线与相机视线的纯灰白简化树干/树冠体量及右侧步道街灯）以及 `perimeter_brick_wall_and_tower`（`公园北侧` 远景砖砌围墙、锥顶砖塔与周边建筑体块）。\n\n### B. `[新增专场协同实体]`\n- **`P02`（`p02_challenger_bmx_rider`）+ `bmx_bike_02`**：\n  - **坡顶让行候场（`Frames 1 – 132`）**：跨车驻停在 **`公园东北侧` 高坡俯冲出发台**（位于 `P01` 爬坡鞍部东侧高点），在 `P01` 完成主飞坡着陆并爬离下方落区前严格保持原地稳态等候，绝不抢行。\n  - **受令俯冲切入、正交 S 弯压坡与斜向土脊飞坡（`Frames 137 – 432`）**：待安全员 `P04` 挥臂落下发出放行信号（`Frames 130 – 142`）后，`P02` 前倾压把滚上坡口（`Frames 140 – 156`），顺着 `公园东北侧` 陡坡高速俯冲而下（`Frames 157 – 204`），在中央低谷沿正交 S 弯压坡加速（`Frames 205 – 266`，**与外圈回环的 `P01` 保持 `>= 2.0 m` 横向净空**），随即冲上中央**斜向土脊飞坡（cross-hip jump）完成重力抛物线腾空（`Frames 268 – 290`，`g = 9.81 m/s²`，车轮距坡脊峰值净空 `>= 0.65 m`，并在 `Frames 277 – 282` 顶点处做出约 `25° – 35°` 空中侧倾压车姿态）**，后轮至前轮依次落入 `中偏西侧` 接收坡（`Frames 287 – 292`），最终顺畅滑出至 `flat_walkway_staging_deck` **内侧（偏北侧）的 `公园西南侧` 滑行道**减速巡航（**与外圈西南整备坪上的 `P05`、`bmx_bike_03` 及 `bike_rack_stand` 全程保持 `>= 1.5 m` 安全净距**，`Frames 293 – 432`，全片三维累计行程 `>= 26.0 m`）。\n- **`P03`（`p03_deck_filmer`）+ `handheld_cam_rig`**：\n  - 位于 `flat_walkway_staging_deck` **最南侧外缘**（处于 `park_safety_cones` 安全走廊南侧外，且**全程保持在 `P04` 路锥旁执勤点及向东长凳步行道以南 `>= 1.2 m` 的无交叉外侧通道上**），全程（`Frames 1 – 432`）双手稳固握持独立解耦的双握把摄影机套件 `handheld_cam_rig`。\n  - 在 **`Frames 1 – 192` 执行不间断的连续向东跟拍步行（步速约 `0.75 – 0.95 m/s`，全程连续交替迈步，累计三维步行距离 `>= 4.5 m`）**，严格沿 `flat_walkway_staging_deck` 水平顶面最南侧外缘行走（距 `P04` 步行线以南 `>= 1.2 m` 且绝不踏入飞坡起落走廊），同时平滑转动眼罩头块与 `handheld_cam_rig` 追拍 `P01` 的起跳、落地与爬坡；`Frames 193 – 432` 在东南侧平台最南侧外缘站定并转体跟拍 `P02` 的斜向飞坡。\n- **`P04`（`p04_deck_spotter`）+ `park_safety_cones`、`park_gear_bench` 与 `hydration_gear_cooler`**：\n  - `Frames 1 – 130` 站立在 `flat_walkway_staging_deck` 东南侧 `park_safety_cones` 安全走廊外侧，面朝东北高坡**高举右臂保持“禁入等候”手势**，监护 `P01` 腾跃与爬坡净空。\n  - 待 `P01` 爬离中下段坡道（约 `Frame 128`），`P04` 在 `Frames 130 – 142` 果断向前下方挥落右臂向 `P02` 发出放行指令，随即转身在 **`Frames 145 – 300` 沿水平 `flat_walkway_staging_deck` 执行连续协调步行（步速约 `1.05 – 1.25 m/s`，连续交替迈步累计步行距离 `>= 4.2 m`）** 走向东南侧器材长凳 `park_gear_bench`，并于 `Frames 305 – 432` 伸手扶触长凳旁的保温装备箱 `hydration_gear_cooler` 驻足观看 `P02` 完赛。\n- **`P05`（`p05_deck_mechanic`）+ `bmx_bike_03` + `bike_rack_stand`**：\n  - 布置于 `flat_walkway_staging_deck` 西南侧平整整备坪：`Frames 1 – 215` 蹲在备用车 `bmx_bike_03` 旁（距立式单车停放架 `bike_rack_stand` 约 `3.2 – 3.8 m`）双手调校车把与前叉。\n  - `Frames 216 – 376` 起身双手握住 `bmx_bike_03` 车把，**推车沿水平 `flat_walkway_staging_deck` 向前行走 `>= 2.8 m`（前后车轮随推行距离成比例真实滚动）**，将 **`bmx_bike_03` 的前轮精准推入 `bike_rack_stand` 的竖向卡槽支架内稳固停妥**（约 `Frame 374` 完成入槽卡位），随后在 `Frames 390 – 432` 后退半步松手检视，使 `bmx_bike_03` 持续竖直稳固停驻于 `bike_rack_stand` 中。\n\n---\n\n## 3. 四阶段动作编排与四分镜多机位运镜时间表（`18.0 s` / `432 帧` @ `24 fps`）\n\n### 分镜 1（`Frames 1 – 156`，`0.00 s – 6.50 s`）—— 低空高速追拍、腾空车底俯冲穿出与急摇抓拍落地爬坡\n- **机位与运镜（`shot_1_low_chase_under_bike_dive_whip`）**：采用广角焦段（等效全画幅约 `16 – 20 mm`），全程驻留 `公园西南 -> 正南` `180°` 半球一镜到底（**三维累计运镜位移 `>= 10.5 m`**）：\n  1. **园区西南侧翼 / 右后方低位追拍（`Frames 1 – 54`）**：相机从 `P01` 下坡骑行线的 **`公园西南侧`（右后方侧翼）朝 `东北 / 正东` 方向取景**（严格保持 `公园西侧` 在画面偏左、`公园东侧` 在画面偏右），以离地约 `0.85 -> 0.50 m` 的低仰角跟追 `P01` + `bmx_bike_01` 冲下弧形铺装坡道、压入泥土凹槽蓄力并蹬上主起跳土唇。\n  2. **最高点腾空车底俯冲穿出与仰拍急摇（`Frames 55 – 71`）**：当 `P01` 腾空高飞越过 `flat_walkway_staging_deck` 达抛物线顶点（`Frames 64 – 67` 轮胎底缘净高 `>= 0.75 m`）时，**相机贴近水平步道从腾空的 `bmx_bike_01` 车底正下方干净穿出——穿行期间相机中心距 `flat_walkway_staging_deck` 顶面高度须 `>= 0.25 m`，且距上方 `bmx_bike_01` 轮胎、脚踏与车架的三维净空须 `>= 0.30 m`（零穿模碰撞！）**——同时平顺上仰俯仰角并连续向右执行**偏航+俯仰急摇（whip-pan）**，使飞掠头顶的 `bmx_bike_01` 与 `P01` 完整轮廓全程保留在 `16:9` 画框内零切头切轮！\n  3. **泥土斜坡着陆与高坡候场同框（`Frames 72 – 156`）**：相机在接收坡南侧顺势回升至约 `1.10 m` 高度，清晰捕捉 `P01` 后轮至前轮泥土着陆缓冲（`Frames 74 – 78`）、前景步道南缘持 `handheld_cam_rig` 向东跟拍行走的 `P03`、`park_safety_cones` 旁挥臂放行的 `P04`（`Frames 130 – 142`），以及 `P01` 登顶东侧双丘鞍部时远景 `公园东北侧` 高坡台上前倾起动的挑战者 `P02`（`Frames 142 – 156`）。\n\n### 分镜 2（`Frames 157 – 264`，`6.50 s – 11.00 s`）—— 坡顶高机位横向弧线调度摇臂\n- **机位与运镜（`shot_2_elevated_terrace_coordination_crane`）**：第 `157` 帧（`6.50 s`）硬切至布置在 `公园南侧 / 东南侧` 半球的**中高机位横向弧线摇臂镜头**（离地高约 `2.8 – 3.5 m`，向西侧平滑横移摇拍 **`>= 2.6 m`**，朝北 / 西北俯瞰步道平台与中央谷地）。\n- **画面内容**：清晰同框呈现双车分流与平台协同：`P01` 沿北侧外圈高坡回环道安全撤离落区，`P02` 顺东北陡坡高速俯冲切入并在中央谷地走出正交 S 弯压坡冲向斜向土脊（双车横向间距 `>= 2.0 m`），同时前景水平平台上 `P03` 完成向东跟拍步行站定（至 `Frame 192`）、`P04` 正迈步走向东南侧 `park_gear_bench` 与 `hydration_gear_cooler`（`Frames 145 – 300`）。\n\n### 分镜 3（`Frames 265 – 348`，`11.00 s – 14.50 s`）—— 斜向土脊飞坡近景低仰角横向跟拍\n- **机位与运镜（`shot_3_low_hip_jump_tracking`）**：第 `265` 帧（`11.00 s`）硬切至 `公园南侧 / 西南侧` 半球的**近景低机位横向跟拍推轨镜头**（离地高约 `0.75 – 1.10 m`，向西横向跟移 **`>= 2.4 m`**，朝北 / 东北仰拍斜向土脊飞坡）。\n- **画面内容**：近距离抓拍 `P02` + `bmx_bike_02` 压唇起跳（约 `Frame 268`）、遵循 `g = 9.81 m/s²` 抛物线达最高点并做出 **`~25° – 35°` 空中侧倾压车（tabletop bank，`Frames 277 – 282`）**、后轮至前轮斜坡着陆缓冲（`Frames 287 – 292`）与滑向西南平台的完整技术细节；中后景可见沿西北外圈回环道滑行的 `P01`，左前景整备坪可见正推着 `bmx_bike_03` 前行的 `P05`。\n\n### 分镜 4（`Frames 349 – 432`，`14.50 s – 18.00 s`）—— 全景高机位四分之三公园总览后拉摇臂\n- **机位与运镜（`shot_4_wide_park_master_pullback`）**：第 `349` 帧（`14.50 s`）硬切至 `公园南侧` 半球的**高机位广角全景后拉摇臂镜头**（等效约 `20 – 24 mm`，高度由约 `3.2 m` 升至 `4.6 m`，向南后方兼上方平滑拉升 **`>= 2.4 m`**，朝北总览全场，保持 `公园西侧` 在左、`公园东侧` 在右）。\n- **画面内容**：完整囊括整座公园土坡场地与全部 5 名角色、3 辆 BMX：`P01` 与 `P02` 在 `flat_walkway_staging_deck` 的不同区域错位平顺滑行收尾；西南整备坪上 `P05` 将 `bmx_bike_03` 前轮精准推入 `bike_rack_stand` 卡槽（约 `Frame 374`）并退步检视；东南步道侧 `P03` 持 `handheld_cam_rig` 驻拍、`P04` 在 `park_gear_bench` 旁手扶 `hydration_gear_cooler` 收束全场。\n\n---\n\n## 4. 物理规律、运动学与交付物硬性约束\n\n- **牛顿抛体弧线、人车耦合联动与零穿模锁定**：骑行、腾空与着陆全程保持双手握把、双脚踏板闭合连接；三辆 BMX 车轮必须按地面真实行进距离成比例自转（腾空阶段延续惯性旋转）；两次腾跃严格服从 `g = 9.81 m/s²` 重力抛物线（严禁空中二次加速或悬停顿挫）；骑手间、单车间、单车与行人/安全锥/树木/地形厚板间严格零体积穿模；所有静态公园地标（`park_jump_terrain_shell`、`flat_walkway_staging_deck`、`park_tree_grove`、`perimeter_brick_wall_and_tower`、`park_gear_bench`、`bike_rack_stand`、`park_safety_cones`）在全部 `432 帧` 内严格锁定于世界坐标系中零漂移。\n- **交付物要求**：输出 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`24 fps`，`432 帧`，`18.0 s`）以及严格遵循 [SCENE_MANIFEST.md](SCENE_MANIFEST.md) 与 [PROTOCOL.md](PROTOCOL.md) 规范的 `submission/scene_manifest.json`。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric/BVH contact and clearance probes, 5-actor & 3-BMX trajectory verification, static park world-lock checks, single-walker deck anti-skating probes, and 4-shot camera frustum audits, save `submission/scene_manifest.json` adhering strictly to the top-level schema and semantic keys below.\n\n## 1. Schema Template\n\nReplace every `\"<...>\"` string placeholder and `0` integer frame placeholder with the **exact Blender object/camera names** and **exact 1-based integer frame indices (`1..432`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_066_edit\",\n  \"entities\": {\n    \"p01_lead_bmx_rider\": {\n      \"object_names\": [\"<armature_or_body_block_meshes_of_P01_lead_bmx_rider>\"]\n    },\n    \"bmx_bike_01\": {\n      \"object_names\": [\"<frame_fork_handlebars_cranks_and_spoked_wheel_meshes_of_bmx_bike_01>\"]\n    },\n    \"p02_challenger_bmx_rider\": {\n      \"object_names\": [\"<armature_or_body_block_meshes_of_P02_challenger_bmx_rider>\"]\n    },\n    \"bmx_bike_02\": {\n      \"object_names\": [\"<frame_fork_handlebars_cranks_and_spoked_wheel_meshes_of_bmx_bike_02>\"]\n    },\n    \"p03_deck_filmer\": {\n      \"object_names\": [\"<armature_or_body_block_meshes_of_P03_walkway_deck_filmer>\"]\n    },\n    \"handheld_cam_rig\": {\n      \"object_names\": [\"<decoupled_handheld_camera_rig_meshes_carried_by_P03>\"]\n    },\n    \"p04_deck_spotter\": {\n      \"object_names\": [\"<armature_or_body_block_meshes_of_P04_crossing_spotter>\"]\n    },\n    \"p05_deck_mechanic\": {\n      \"object_names\": [\"<armature_or_body_block_meshes_of_P05_apron_mechanic>\"]\n    },\n    \"bmx_bike_03\": {\n      \"object_names\": [\"<frame_fork_handlebars_cranks_and_spoked_wheel_meshes_of_spare_bmx_bike_03>\"]\n    },\n    \"bike_rack_stand\": {\n      \"object_names\": [\"<floor_bike_rack_wheel_cradle_stand_meshes_on_south_west_apron>\"]\n    },\n    \"park_safety_cones\": {\n      \"object_names\": [\"<jump_crossing_corridor_safety_cone_meshes>\"]\n    },\n    \"park_gear_bench\": {\n      \"object_names\": [\"<south_east_staging_deck_park_bench_meshes>\"]\n    },\n    \"hydration_gear_cooler\": {\n      \"object_names\": [\"<decoupled_hydration_cooler_or_gear_crate_mesh_by_park_gear_bench>\"]\n    },\n    \"park_jump_terrain_shell\": {\n      \"object_names\": [\"<subdivided_finite_thickness_3d_park_slopes_dirt_lips_and_hip_terrain_shell_meshes>\"]\n    },\n    \"flat_walkway_staging_deck\": {\n      \"object_names\": [\"<strictly_flat_top_subdivided_finite_thickness_walkway_and_staging_deck_slab_mesh_only>\"]\n    },\n    \"park_tree_grove\": {\n      \"object_names\": [\"<simplified_neutral_clay_park_tree_trunks_canopies_and_lamppost_meshes>\"]\n    },\n    \"perimeter_brick_wall_and_tower\": {\n      \"object_names\": [\"<park_north_perimeter_wall_conical_tower_and_background_building_blockout_meshes>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_low_chase_under_bike_dive_whip\": {\n      \"camera_object\": \"<camera_name_for_shot_1_low_chase_under_chassis_dive_and_whip_pan>\",\n      \"start_frame\": 1,\n      \"end_frame\": 156\n    },\n    \"shot_2_elevated_terrace_coordination_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_2_elevated_terrace_crane>\",\n      \"start_frame\": 157,\n      \"end_frame\": 264\n    },\n    \"shot_3_low_hip_jump_tracking\": {\n      \"camera_object\": \"<camera_name_for_shot_3_low_angle_cross_hip_tracking>\",\n      \"start_frame\": 265,\n      \"end_frame\": 348\n    },\n    \"shot_4_wide_park_master_pullback\": {\n      \"camera_object\": \"<camera_name_for_shot_4_wide_park_master_pullback>\",\n      \"start_frame\": 349,\n      \"end_frame\": 432\n    }\n  },\n  \"events\": {\n    \"p01_primary_walkway_jump\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p04_signal_and_p02_drop_in\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_cross_hip_jump\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p04_spotter_cooler_check\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p05_bike03_rack_docking\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Field & Geometry Binding Rules\n\n1. **`entities`**:\n   - Every semantic key must resolve to one or more existing `MESH` (or parent `ARMATURE` / `EMPTY` owning `MESH` children) objects in `bpy.data.objects` inside `submission/scene.blend`.\n   - Keep all 5 human actors (`p01`–`p05`), all 3 BMX bicycles (`bmx_bike_01`–`03`), all 5 cross-scale props (`handheld_cam_rig`, `bike_rack_stand`, `park_safety_cones`, `park_gear_bench`, `hydration_gear_cooler`), and all 4 park/deck structures (`park_jump_terrain_shell`, `flat_walkway_staging_deck`, `park_tree_grove`, `perimeter_brick_wall_and_tower`) strictly decoupled (never bind two distinct keys to the same merged mesh set, and never merge a rider into a bicycle mesh).\n   - **Subdivided Finite-Thickness Shell & Flat-Top `flat_walkway_staging_deck` Rule**: Both `\"park_jump_terrain_shell\"` and `\"flat_walkway_staging_deck\"` must be subdivided finite-thickness 3D meshes (`>= 400` triangles, `>= 0.15 m` vertical thickness). Bind `\"flat_walkway_staging_deck\"` **exclusively** to the horizontal flat-top paved crossing walkway and south staging apron slab whose entire upper surface lies strictly flat on a single uniform horizontal plane—do **not** merge raised dirt lips, grassy slopes, curbs, safety cones, benches, coolers, or bike racks into `\"flat_walkway_staging_deck\"`.\n2. **`shots`**:\n   - The four shot intervals (`1..156`, `157..264`, `265..348`, `349..432`) partition `1..432` contiguously and must match the active camera cuts rendered into `submission/output.mp4`.\n3. **`events`** (`1 <= start_frame <= contact_frame <= end_frame <= 432`):\n   - `p01_primary_walkway_jump`: interval from `P01`'s primary dirt-lip liftoff across `flat_walkway_staging_deck` through airborne apex (under-chassis camera fly-through) and landing absorption on the `Park-East` dirt receiving bank (`contact_frame` at `bmx_bike_01` rear-tire touchdown on `park_jump_terrain_shell`).\n   - `p04_signal_and_p02_drop_in`: traffic handoff interval starting when `P04` swings his raised clearance arm downward once `P01` climbs clear of the landing pocket (`contact_frame` when `P02` rolls across the `Park-North-East` drop-in lip) through `P02`'s steep drop-in and central S-curve pump.\n   - `p02_cross_hip_jump`: interval from `P02`'s cross-hip dirt-lip liftoff through mid-air tabletop bike bank and landing absorption (`contact_frame` at `bmx_bike_02` rear-tire touchdown on `park_jump_terrain_shell`).\n   - `p04_spotter_cooler_check`: closing interval (`after Frame 300`) where `P04` arrives at `park_gear_bench` and maintains physical hand contact with `hydration_gear_cooler` (`contact_frame` at initial hand touch on `hydration_gear_cooler`).\n   - `p05_bike03_rack_docking`: interval where `P05` wheels `bmx_bike_03` across `flat_walkway_staging_deck` and parks its front wheel inside `bike_rack_stand` through `Frame 432` (`contact_frame` when `bmx_bike_03`'s front wheel seats into `bike_rack_stand`).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何/BVH 接触与腾空净空探针、五人三车三维运动轨迹核验、静态公园地标世界坐标锁定检测、水平平台单人步行防滑步探针以及四分镜相机视锥评测，请严格按照下方固定顶层结构与语义键名保存 `submission/scene_manifest.json`。\n\n## 1. JSON 结构模板\n\n请将模板中所有 `\"<...>\"` 字符串占位符与 `0` 整数帧占位符替换为 `submission/scene.blend` 中**真实存在的 Blender 对象/相机名称**以及**准确的 1 起始整数帧号（`1..432`）**：\n\n```json\n{\n  \"task_id\": \"4d_066_edit\",\n  \"entities\": {\n    \"p01_lead_bmx_rider\": {\n      \"object_names\": [\"<P01主BMX骑手的骨骼或关节体块网格对象名>\"]\n    },\n    \"bmx_bike_01\": {\n      \"object_names\": [\"<bmx_bike_01的车架、前叉车把、曲柄踏板与前后辐条车轮网格名>\"]\n    },\n    \"p02_challenger_bmx_rider\": {\n      \"object_names\": [\"<P02东北坡候场切入BMX挑战者的骨骼或关节体块网格对象名>\"]\n    },\n    \"bmx_bike_02\": {\n      \"object_names\": [\"<bmx_bike_02的车架、前叉车把、曲柄踏板与前后辐条车轮网格名>\"]\n    },\n    \"p03_deck_filmer\": {\n      \"object_names\": [\"<P03步道南缘跟拍师的骨骼或关节体块网格对象名>\"]\n    },\n    \"handheld_cam_rig\": {\n      \"object_names\": [\"<P03双手握持的独立解耦手持摄影机套件网格名>\"]\n    },\n    \"p04_deck_spotter\": {\n      \"object_names\": [\"<P04横穿走廊安全指挥员的骨骼或关节体块网格对象名>\"]\n    },\n    \"p05_deck_mechanic\": {\n      \"object_names\": [\"<P05西南整备坪单车机务员的骨骼或关节体块网格对象名>\"]\n    },\n    \"bmx_bike_03\": {\n      \"object_names\": [\"<备用车bmx_bike_03的车架、前叉车把、曲柄踏板与前后车轮网格名>\"]\n    },\n    \"bike_rack_stand\": {\n      \"object_names\": [\"<西南整备坪立式单车停放卡槽支架网格名>\"]\n    },\n    \"park_safety_cones\": {\n      \"object_names\": [\"<飞坡横穿走廊两侧安全路锥网格名>\"]\n    },\n    \"park_gear_bench\": {\n      \"object_names\": [\"<东南调度坪公园器材长凳网格名>\"]\n    },\n    \"hydration_gear_cooler\": {\n      \"object_names\": [\"<器材长凳旁独立解耦保温水箱/装备箱网格名>\"]\n    },\n    \"park_jump_terrain_shell\": {\n      \"object_names\": [\"<有厚度细分三维公园起伏坡道、主起跳土唇、草丘接收道与斜向土脊飞坡地形壳体网格名>\"]\n    },\n    \"flat_walkway_staging_deck\": {\n      \"object_names\": [\"<仅绑定顶面严格水平平坦的有厚度细分前景横穿步道及南侧调度坪厚板网格名>\"]\n    },\n    \"park_tree_grove\": {\n      \"object_names\": [\"<纯灰白简化公园树干树冠及步道街灯网格名>\"]\n    },\n    \"perimeter_brick_wall_and_tower\": {\n      \"object_names\": [\"<公园北侧远景砖砌围墙、锥顶砖塔及周边建筑体块网格名>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_low_chase_under_bike_dive_whip\": {\n      \"camera_object\": \"<分镜1低空追拍、腾空车底穿出与急摇落地相机名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 156\n    },\n    \"shot_2_elevated_terrace_coordination_crane\": {\n      \"camera_object\": \"<分镜2中高机位横向弧线调度摇臂相机名>\",\n      \"start_frame\": 157,\n      \"end_frame\": 264\n    },\n    \"shot_3_low_hip_jump_tracking\": {\n      \"camera_object\": \"<分镜3近景低仰角斜向土脊飞坡横向跟拍相机名>\",\n      \"start_frame\": 265,\n      \"end_frame\": 348\n    },\n    \"shot_4_wide_park_master_pullback\": {\n      \"camera_object\": \"<分镜4高机位广角公园总览后拉摇臂相机名>\",\n      \"start_frame\": 349,\n      \"end_frame\": 432\n    }\n  },\n  \"events\": {\n    \"p01_primary_walkway_jump\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p04_signal_and_p02_drop_in\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_cross_hip_jump\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p04_spotter_cooler_check\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p05_bike03_rack_docking\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 字段与几何绑定规则\n\n1. **`entities`**：\n   - 每个语义键必须解析到 `submission/scene.blend` 的 `bpy.data.objects` 中一个或多个真实存在的 `MESH`（或拥有 `MESH` 子对象的 `ARMATURE` / `EMPTY`）对象。\n   - 全部 5 名人物（`p01`–`p05`）、3 辆 BMX（`bmx_bike_01`–`03`）、5 件道具（`handheld_cam_rig`、`bike_rack_stand`、`park_safety_cones`、`park_gear_bench`、`hydration_gear_cooler`）及 4 类公园地形/围合结构（`park_jump_terrain_shell`、`flat_walkway_staging_deck`、`park_tree_grove`、`perimeter_brick_wall_and_tower`）必须严格独立解耦（禁止将不同实体键绑定到同一合并网格集合，禁止将骑手与单车合并为静态网格）。\n   - **有厚度细分壳体与 `flat_walkway_staging_deck` 严格平顶约束**：`\"park_jump_terrain_shell\"` 与 `\"flat_walkway_staging_deck\"` 均须为有厚度细分三维网格（三角面数 `>= 400`，竖向厚度 `>= 0.15 m`）。`\"flat_walkway_staging_deck\"` **仅可绑定整个上表面严格水平平坦的前景横穿步道与南侧调度平台实体厚板**——严禁将凸起的泥土起跳唇、草丘斜坡、路缘、安全锥、长凳、保温箱或单车架合并进 `\"flat_walkway_staging_deck\"`。\n2. **`shots`**：\n   - 四个分镜区间（`1..156`、`157..264`、`265..348`、`349..432`）连续无缝覆盖 `1..432` 帧，并与渲染输出 `submission/output.mp4` 的实际机位切换严格一致。\n3. **`events`**（满足 `1 <= start_frame <= contact_frame <= end_frame <= 432`）：\n   - `p01_primary_walkway_jump`：`P01` 自北缘主土唇起跳飞越 `flat_walkway_staging_deck`（含分镜 1 车底俯冲穿出顶点）至东侧泥土接收坡缓冲落地完成区间（`contact_frame` 填 `bmx_bike_01` 后轮在 `park_jump_terrain_shell` 上的着陆触地帧）。\n   - `p04_signal_and_p02_drop_in`：`P01` 爬离下方落区后 `P04` 挥臂落下放行、`P02` 从东北坡顶俯冲切入并在中央谷地走出正交 S 弯压坡区间（`contact_frame` 填 `P02` 滚过东北坡顶俯冲口时刻）。\n   - `p02_cross_hip_jump`：`P02` 冲上中央斜向土脊飞坡腾空、空中侧倾压车至接收坡缓冲落地区间（`contact_frame` 填 `bmx_bike_02` 后轮在 `park_jump_terrain_shell` 上的着陆触地帧）。\n   - `p04_spotter_cooler_check`：`Frame 300` 之后 `P04` 走抵 `park_gear_bench` 并伸手持续接触 `hydration_gear_cooler` 的收尾区间（`contact_frame` 填手部首次触碰 `hydration_gear_cooler` 的帧号）。\n   - `p05_bike03_rack_docking`：`P05` 推 `bmx_bike_03` 穿过 `flat_walkway_staging_deck` 将前轮推入 `bike_rack_stand` 并稳固停驻至第 `432` 帧区间（`contact_frame` 填 `bmx_bike_03` 前轮卡入 `bike_rack_stand` 到位帧）。\n",
+      "protocol_md_en": "# 4D Video Blockout Conversion, Multi-Rider Park Expansion & Reshoot Protocol\n\nAll relative paths refer to this task directory. Authorized input assets and their SHA-256 checksums are recorded in `CASE.json`. Keep every file under `inputs/` unmodified.\n\n## 1. Environment & Offline Reproducibility\n\nBuild, rig, animate, and render the complete scene offline using **Blender 4.5 LTS**. Do not download external 3D assets, motion-capture files, or texture maps; `submission/scene.blend` must reopen and evaluate cleanly headless without missing dependencies.\n\n## 2. Required Deliverables (`submission/`)\n\nWrite all deliverables strictly into `submission/`:\n\n- `submission/scene.blend`: Complete animated Blender 4.5 LTS project (`frames 1..432` at `24 fps`) containing all 5 articulated block-figure actors (`P01`–`P05`), 3 articulated 20-inch BMX bicycles (`bmx_bike_01`–`03`), decoupled park props (`handheld_cam_rig`, `bike_rack_stand`, `park_safety_cones`, `park_gear_bench`, `hydration_gear_cooler`), subdivided finite-thickness terrain and walkway deck shells, park enclosure landmarks, and the 4-shot camera timeline.\n- `submission/output.mp4`: Full animation rendered directly from `submission/scene.blend` (`1280 × 720`, constant `24 fps`, `432 frames`, `18.0 s`, H.264 `yuv420p`, no audio, zero text overlays or watermarks).\n- `submission/scene_manifest.json`: Machine-readable entity, shot, and event binding manifest adhering strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Target White-Model Granularity & Subdivided Shell Rules\n\n- **Articulated Block-Figure · Neutral Clay Tier (`inputs/granularity_reference.png`)**: Shade 100% of actors, BMX bicycles, props, terrain, walkway deck, tree grove, lamppost, and perimeter architecture in untextured matte neutral clay-white / light-gray plaster materials matching `inputs/granularity_reference.png` (visor-band rounded heads, two-part chest/pelvis block torsos, two-segment prism limbs, rectangular block hands/feet, and tubular BMX triangle frames with steered forks/handlebars, rotating cranks, and spoked/hub wheels). Never project `inputs/reference.mp4` frames as UV textures, never use multi-color paint, and do not sculpt individual finger phalanges or facial features.\n- **Subdivided Finite-Thickness Terrain & Flat-Top Walkway Deck**: Model both `park_jump_terrain_shell` and `flat_walkway_staging_deck` as closed, subdivided finite-thickness 3D shells/slabs (`>= 400` triangles, `>= 0.15 m` vertical thickness). Keep the entire upper walking/rolling surface of `flat_walkway_staging_deck` strictly flat on a single horizontal elevation plane, keeping all raised dirt lips, grassy mounds, safety cones, benches, coolers, and bike stands decoupled as separate objects.\n- **World-Locked Park Landmarks**: Keep all static terrain, deck, tree, perimeter wall/tower, bench, cone, and bike-stand meshes rigidly fixed in world space across `Frames 1..432`.\n\n## 4. Physical Contact, Camera Clearance & Time Budget\n\n- Before submission, render multi-frame contact sheets across all 4 shots (`1..156`, `157..264`, `265..348`, `349..432`) and inspect from orthographic/alternate views in Blender to verify: (1) Shot 1's camera passes cleanly beneath airborne `bmx_bike_01` at apex (`>= 0.25 m` above `flat_walkway_staging_deck` and `>= 0.30 m` below `bmx_bike_01`) while keeping `P01` and `bmx_bike_01` fully framed through the whip-pan; (2) `g = 9.81 m/s²` parabolic jump arcs, distance-proportional wheel spin, closed grip/pedal contact, and rear-to-front touchdowns on both `P01` and `P02`; (3) `P02`'s stationary hold until `P04`'s arm-drop cue (`~Frames 130–142`) and `>= 2.0 m` 3D separation from `P01`; (4) slip-free grounded footsteps for `P03` (`Frames 1–192`) and `P04` (`Frames 145–300`) on `flat_walkway_staging_deck`, plus `P05` docking `bmx_bike_03` into `bike_rack_stand`; and (5) strict `Park-South` `180°` hemisphere continuity across all cuts.\n- Complete modeling, animation, rendering, and self-verification within **4 hours (240 minutes; 14,400 seconds)**.\n",
+      "protocol_md_zh": "# 4D 动态视频白模转换、多人多车公园专场扩编与多机位重运镜执行协议\n\n所有相对路径均以本任务目录为基准。授权输入文件及其 SHA-256 校验值记录于 `CASE.json`，请勿修改 `inputs/` 目录下的任何原始文件。\n\n## 1. 运行环境与离线可复现性\n\n请全程在离线沙盒环境内使用 **Blender 4.5 LTS** 完成建模、骨骼与车轮绑定、关键帧动画与渲染。禁止联网下载外部三维资产、动作捕捉文件或贴图；提交的 `submission/scene.blend` 必须支持无头（headless）模式直接打开与复验，无任何缺失外部依赖。\n\n## 2. 必需交付物（`submission/`）\n\n请将以下全部交付物写入 `submission/` 目录：\n\n- `submission/scene.blend`：完整保存全部 5 名关节体块人物（`P01`–`P05`）、3 辆可动 20 英寸 BMX 小轮车（`bmx_bike_01`–`03`）、独立解耦专场道具（`handheld_cam_rig`、`bike_rack_stand`、`park_safety_cones`、`park_gear_bench`、`hydration_gear_cooler`）、有厚度细分地形与水平步道厚板、外围公园围合地标以及四分镜相机时间轴（`24 fps`，`Frames 1..432`）的 Blender 4.5 LTS 工程文件。\n- `submission/output.mp4`：由 `submission/scene.blend` 直接渲染输出的完整视频（`1280 × 720`，恒定 `24 fps`，`432 帧`，`18.0 s`，H.264 `yuv420p` 编码，无音频，严禁叠加原片画面、文字标签或水印）。\n- `submission/scene_manifest.json`：严格符合 [SCENE_MANIFEST.md](SCENE_MANIFEST.md) 规范的机器可读实体、分镜与事件绑定清单。\n\n## 3. 目标白模粒度与有厚度细分壳体硬性规范\n\n- **关节体块白模 · 纯灰白石膏素模（参照 `inputs/granularity_reference.png`）**：全场景所有人物、BMX 小轮车、随身/场地道具、起伏地形、水平步道厚板、树丛街灯与远景围墙塔楼均须转换为与 `inputs/granularity_reference.png` 一致的无贴图哑光中性浅灰/灰白石膏素模（带正面凸起横向眼罩条的圆角头块、上下分体胸腹体块躯干、两段式方柱四肢、方盒手脚，以及管式三角车架、可转向车把前叉、旋转曲柄踏板与辐条/花鼓车轮）。严禁投射 `inputs/reference.mp4` 视频帧作为 UV 贴图，禁止多色分涂，亦禁止雕刻五指指节或面部五官。\n- **有厚度细分地形壳体与顶面绝对平整步道厚板**：`park_jump_terrain_shell` 与 `flat_walkway_staging_deck` 均须建模为封闭的有厚度细分三维实体壳体/厚板（三角面数 `>= 400`，竖向厚度 `>= 0.15 m`）。`flat_walkway_staging_deck` 的整个上表面必须严格平坦并位于单一水平高度平面上，凸起的泥土起跳唇、草丘斜坡、安全锥、长凳、保温箱与停放架必须作为独立对象解耦保存。\n- **静态公园地标世界坐标锁定**：所有静态地形、水平步道厚板、树林、围墙塔楼、长凳、路锥与单车停放架在 `Frames 1..432` 全程严格固定于世界坐标系中零漂移。\n\n## 4. 物理接触、车底穿镜净空自检与时间预算\n\n- 提交前请对全部 4 个分镜区间（`1..156`、`157..264`、`265..348`、`349..432`）抽帧渲染联系表并在 Blender 多视角自检，逐项确认：（1）分镜 1 相机在抛物线最高点干净穿过腾空 `bmx_bike_01` 车底（距 `flat_walkway_staging_deck` 高度 `>= 0.25 m` 且距 `bmx_bike_01` 底部净空 `>= 0.30 m`），并在仰拍急摇全过程保持 `P01` 与 `bmx_bike_01` 完整在画；（2）`P01` 与 `P02` 两次飞跃均服从 `g = 9.81 m/s²` 重力弧线、车轮按里程自转、手把脚踏紧扣且后轮先触地缓冲；（3）`P02` 原地候场直至 `P04` 挥臂放行（约 `Frames 130–142`）且双车保持 `>= 2.0 m` 安全净距；（4）`P03`（`Frames 1–192`）与 `P04`（`Frames 145–300`）在水平 `flat_walkway_staging_deck` 上交替迈步零滑步，且 `P05` 将 `bmx_bike_03` 前轮稳固推入 `bike_rack_stand`；（5）全片严守 `公园南侧` `180°` 半球不翻轴。\n- 请在 **4 小时（240 分钟；14,400 秒）** 内完成构建、动画、渲染与自检。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_066_edit\",\n  \"original_task_id\": \"4d_147_edit\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"editing\",\n  \"subtype\": \"video_edit\",\n  \"modality\": \"reference_video\",\n  \"title\": \"Neutral-Clay Blockout Conversion & Five-Actor Multi-BMX Park Dirt-Jump Session Reshoot: Under-Chassis Fly-Through Whip-Pan, Spotter-Cued Drop-In, Cross-Hip Tabletop Air & Spare-Bike Rack Docking\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/reference.mp4\",\n      \"role\": \"reference_video\",\n      \"bytes\": 10965803,\n      \"sha256\": \"6bbf68524c735e5cbeac73d95f060caee89b795e08e7944f120e7f528a1221a4\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 961811,\n      \"sha256\": \"aec5238da30518f77dd021fd8ce1f8d73a962190c9fc6c02884bd7b41ce35cca\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 432,\n    \"duration_seconds\": 18.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.4,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"urban_park_bmx_dirt_jump_session\",\n    \"spatial_complexity\": \"multi_zone_slopes_and_flat_staging_deck\",\n    \"capabilities\": [\n      \"real_video_to_neutral_clay_blockout_conversion\",\n      \"under_chassis_dive_and_whip_pan_camera_retargeting\",\n      \"ballistic_bmx_flight_and_wheel_spin_kinematics\",\n      \"multi_rider_traffic_gating_and_cross_hip_choreography\",\n      \"four_shot_cinematography_and_180_axis_continuity\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 2,\n      \"edit_or_interaction_count\": 7,\n      \"shot_count\": 4,\n      \"duration_seconds\": 18.0,\n      \"frames\": 432,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 97\n}",
+      "eval_spec": {
+        "task_id": "4d_066_edit",
+        "track": "4D_Track",
+        "category": "editing",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 12.0,
+          "D2": 14.0,
+          "D3": 24.0,
+          "D4": 24.0,
+          "D5": 14.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_neutral_clay_blockout_granularity_bmx_rigs_and_park_enclosure",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_17_entities_decoupled",
+                "title": "All 17 required actors (P01-P05), three articulated BMX bicycles (bmx_bike_01..03), five park session props (handheld_cam_rig, bike_rack_stand, park_safety_cones, park_gear_bench, hydration_gear_cooler), and four park terrain/deck/enclosure shells present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_lead_bmx_rider",
+                    "bmx_bike_01",
+                    "p02_challenger_bmx_rider",
+                    "bmx_bike_02",
+                    "p03_deck_filmer",
+                    "handheld_cam_rig",
+                    "p04_deck_spotter",
+                    "p05_deck_mechanic",
+                    "bmx_bike_03",
+                    "bike_rack_stand",
+                    "park_safety_cones",
+                    "park_gear_bench",
+                    "hydration_gear_cooler",
+                    "park_jump_terrain_shell",
+                    "flat_walkway_staging_deck",
+                    "park_tree_grove",
+                    "perimeter_brick_wall_and_tower"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.72,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_clay_block_figure_bmx_rigs_and_park_enclosure_vlm",
+                "title": "All 5 human actors, 3 tubular 20-inch BMX bicycles with spoked/hub wheels and cranks, cross-scale session props, and full 3D park slopes/walkway/trees/brick-wall enclosure faithfully match inputs/granularity_reference.png neutral-clay articulated blockout tier (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 10,
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 ONLY 3D geometric completeness and adherence to the Articulated Block-Figure Neutral-Clay white-model tier of inputs/granularity_reference.png across all 5 human actors (P01-P05), all 3 tubular 20-inch BMX bicycles (bmx_bike_01, bmx_bike_02, bmx_bike_03), the 5 cross-scale park props (handheld_cam_rig, park_safety_cones, park_gear_bench, hydration_gear_cooler, bike_rack_stand), and the full 3D outdoor park enclosure (curved approach & dirt-jump slopes, flat paved crossing & south staging deck, simplified tree grove + walkway lamppost, and Park-North perimeter wall + conical tower + background building masses).",
+                  "pass_criteria": "100% of characters, bicycles, props, terrain, walkway deck, trees, and perimeter buildings use untextured monochrome matte neutral clay-white / light-gray plaster shading matching inputs/granularity_reference.png (zero projected video textures, zero multi-color paint); all 5 humans feature rounded heads with raised front visor orientation bands, two-part chest/pelvis rectangular block torsos, two-segment prism arms/legs, and rectangular block hands/feet; all 3 BMX bikes feature clean tubular diamond/triangle frames, riser handlebars + forks, cranksets + pedals, and rotating spoked/hub wheels with torus tires; all 5 session props and surrounding 3D park trees/wall/tower enclosure are complete with zero empty void.",
+                  "deduction_focus": "Audit D1 3D geometry and neutral-clay white-model shading ONLY (do NOT penalize rectangular block hands for lacking 5 fingers, and do NOT deduct for animation timing or camera cuts): deduct strictly if multi-color paint or photographic UV textures appear instead of monochrome neutral clay; if human characters use unsegmented capsule stick figures or sculpted high-poly humans violating inputs/granularity_reference.png; if BMX bikes lack tubular triangle frames, handlebars, cranks, or distinct wheels; if handheld_cam_rig, cones, bench, cooler, or bike_rack_stand are omitted; or if outer park slopes/trees/wall leave empty void backgrounds.",
+                  "anchors": {
+                    "4": "Studio-grade neutral-clay blockout & 17-entity completeness (1.00): 100% monochrome matte clay aesthetic matching inputs/granularity_reference.png, 5 articulated visor-head two-part-torso block-figures, 3 clean tubular BMX bikes with spoked/hub wheels and cranks, all 5 props, and rich 3D park terrain, tree grove, lamppost, and perimeter wall/tower enclosure with zero void.",
+                    "3": "Strong granularity and 3D completeness with 1-2 minor simplifications (0.75): Neutral-clay aesthetic, 5 block-figures, 3 tubular BMX bikes, props, and park enclosure hold cleanly, with minor simplification on spoke count or background tower trim.",
+                    "2": "Noticeably simplified or style-mismatched (0.50): Partially colored materials instead of pure neutral clay, crude unsegmented human limbs lacking visor bands or two-part torsos, blocky non-tubular bikes, or sparse park background.",
+                    "1": "Major geometric omissions or wrong representation (0.25): Missing actors, bikes, or props; textured/photorealistic meshes violating the clay blockout tier; or wide empty background void.",
+                    "0": "Failed scene construction (0.00): Scene fails to depict the 5-actor, 3-BMX neutral-clay park jump environment."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_reference_jump_fidelity_world_lock_and_five_actor_compass_staging",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_static_park_landmarks_world_lock_code",
+                "title": "Static park terrain, flat walkway staging deck, tree grove, perimeter brick wall/tower, bench, bike stand, and safety cones remain rigidly locked in world space across Frames 1-432",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "park_jump_terrain_shell",
+                    "flat_walkway_staging_deck",
+                    "park_tree_grove",
+                    "perimeter_brick_wall_and_tower",
+                    "park_gear_bench",
+                    "bike_rack_stand",
+                    "park_safety_cones"
+                  ],
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "stride": 12
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D2_ref_window_park_jump_fidelity_vlm",
+                "title": "Reference window (Frames 1-156) faithfully reconstructs P01 + bmx_bike_01 curved approach, dirt-trough compression, primary dirt-lip launch across the flat paved walkway, rear-to-front dirt-bank landing, and S-curve climb to the twin-mound crest from inputs/reference.mp4 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    1,
+                    24,
+                    46,
+                    58,
+                    66,
+                    76,
+                    112,
+                    156
+                  ],
+                  "clip_pad_frames": 0,
+                  "ref_video": "inputs/reference.mp4",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Compare Frames 1-156 of submission/output.mp4 directly against inputs/reference.mp4 (Frames 1-156) and evaluate on 0-4 ONLY 3D route topology and P01 BMX jump/climb fidelity (accounting for Shot 1's retargeted low-chase and under-chassis whip-pan camera and neutral-clay white-model conversion): (1) does P01 descend the curved Park-North-West paved approach standing on the pedals (Frames 1-32), cross the middle walkway into a deep pre-load crouch in the dirt trough (~Frames 42-50), launch upward off the dirt lip (~Frame 58), soar in a high parabolic arc clearing the entire width of the flat foreground paved crossing walkway with peak apex around ~Frames 64-67, land rear-tire-first then front-tire onto the rising Park-East dirt receiving bank (~Frames 74-78) leaving a persistent tire compaction trace on the dirt slope, and pedal uphill along the S-curving dirt trail between the grassy mounds to crest the upper ridge saddle around Frame 156; and (2) are the Park-North grove/lamppost/brick-wall topology preserved while casual distant upper-left passersby are replaced by the staged session crew (P02 waiting on Park-North-East ridge, P03 filming along the south walkway edge, P04 signaling by the cones)?",
+                  "pass_criteria": "Across Frames 1-156, P01 + bmx_bike_01 preserve the route topology, timing milestones, standing approach, dirt-trough compression, high ballistic jump over the flat foreground paved crossing (~Frames 58-73), rear-to-front touchdown on the rising Park-East dirt slope (~Frames 74-78) with persistent dirt compaction mark, and uphill S-curve pedal climb to the twin-mound crest (~Frame 156) of inputs/reference.mp4, while staging P02, P03, and P04 cleanly without obstructing P01's line.",
+                  "deduction_focus": "Audit D2 reference route topology and P01 action timing alignment over Frames 1-156 ONLY (do NOT penalize neutral-clay blockout styling or the requested Shot-1 low-chase/under-chassis camera move): deduct strictly if the park walkway crossing and rising grassy/dirt mound topology are replaced by an unrelated indoor room or concrete swimming-pool bowl contradicting inputs/reference.mp4; if P01's jump timing, height over the paved crossing, rear-to-front dirt-bank touchdown, or uphill S-curve climb diverge majorly from inputs/reference.mp4; or if newly staged crew/props block P01's riding corridor.",
+                  "anchors": {
+                    "4": "Exact 3D route & BMX timing reconstruction (1.00): Curved paved descent, dirt-trough load, ~Frame-58 lip liftoff, high ~Frame-66 apex clearing the flat paved crossing, ~Frame-74 rear-to-front dirt-bank touchdown with persistent compaction mark, and ~Frame-156 twin-mound crest match inputs/reference.mp4 faithfully alongside clean session crew staging.",
+                    "3": "Faithful reconstruction with minor timing or slope drift (0.75): Park route topology, jump window across the paved walkway, dirt-bank landing, and uphill climb clearly match inputs/reference.mp4, with minor +/-8 frame timing offset or subtle compaction-trace low contrast.",
+                    "2": "Partial alignment (0.50): Recognizable park BMX jump and uphill rollout, but terrain layout simplifies away the curved approach/paved-crossing geometry or jump/climb timing drifts substantially from inputs/reference.mp4.",
+                    "1": "Weak reference alignment (0.25): Environment topology or P01 trajectory bears little resemblance to inputs/reference.mp4.",
+                    "0": "Absent or contradicted (0.00): Reference BMX jump and park route are missing."
+                  }
+                }
+              },
+              {
+                "id": "CP_D2_extended_session_five_actor_world_staging_vlm",
+                "title": "Extended session window (Frames 160-432, post-reference continuation) accurately stages all 5 actors, 3 BMX bikes, and props across the 4-way Park Compass zones (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    160,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 8,
+                  "question": "Evaluate on 0-4 ONLY spatial zone layout and instruction adherence across the post-reference continuation window (Frames 160-432) relative to the fixed 4-way Park Compass (Park-West screen-left, Park-East screen-right, Park-North up-stage, Park-South foreground deck): (1) does P01 loop smoothly from the Park-East upper ridge along the outer Park-North -> Park-West return path and roll out onto the central-west flat_walkway_staging_deck well clear of P02; (2) does P02 plunge down the Park-North-East drop-in chute, pump an orthogonal S-curve across the central pocket, jump the central cross-line dirt hip toward Park-West-Central, and carve out onto the Park-South-West lane of flat_walkway_staging_deck; (3) do P03 (with handheld_cam_rig) and P04 (walking eastward to park_gear_bench and hydration_gear_cooler) stay strictly on the Park-South flat_walkway_staging_deck outside park_safety_cones; and (4) does P05 wheel spare bmx_bike_03 across the Park-South-West apron into bike_rack_stand?",
+                  "pass_criteria": "All 5 actors, 3 BMX bikes, and 5 session props occupy their specified 4-way Park Compass zones across Frames 160-432: P01 loops outer Park-North -> Park-West to central-west deck; P02 drops from Park-North-East across the central cross-hip jump to Park-South-West rollout lane (>= 2.0 m separated from P01); P03 and P04 operate along the Park-South flat_walkway_staging_deck margin to park_gear_bench/hydration_gear_cooler; P05 wheels bmx_bike_03 into bike_rack_stand on the Park-South-West apron.",
+                  "deduction_focus": "Audit D2 multi-actor spatial staging and instruction compliance across Frames 160-432 ONLY: deduct if P01 vanishes or freezes on the East crest after Frame 156 instead of completing the outer return loop; if P02 drops from the wrong compass quadrant or lacks a distinct central cross-hip jump line; if P03 or P04 wander onto the dirt jump slopes or step inside the safety-cone jump corridor; or if P05, bmx_bike_03, or bike_rack_stand are missing from the Park-South-West apron.",
+                  "anchors": {
+                    "4": "Complete 5-actor, 3-BMX multi-zone staging (1.00): Every rider, walker, bicycle, and prop follows its exact 4-way Park Compass corridor and role across Frames 160-432 with clean spatial separation.",
+                    "3": "Accurate multi-zone staging with 1 minor placement simplification (0.75): All 5 actors and 3 bikes complete their assigned compass routes and prop roles cleanly, with minor distance compression on one apron prop.",
+                    "2": "Partial continuation staging (0.50): P02's run and P01's continuation occur, but 1-2 peripheral roles (P04 bench/cooler walk or P05 bike-rack docking) are incomplete or misplaced.",
+                    "1": "Major staging breakdown (0.25): Multiple actors freeze after Frame 156, collide across zones, or omit the cross-hip and apron zones.",
+                    "0": "Failed continuation (0.00): Post-Frame-156 multi-actor park session is missing."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_rider_bike_coupling_airborne_clearances_prop_contacts_and_split_bvh",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_p01_rider_bike01_coupling_code",
+                "title": "Lead rider-bicycle grip/pedal attachment: p01_lead_bmx_rider maintains sustained physical contact (<= 40 mm for >= 380 frames) with bmx_bike_01 across Frames 1-432",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_bmx_rider",
+                  "entity_b": "bmx_bike_01",
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "contact_thresh_m": 0.04,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 180.0,
+                  "tau_ceil": 380.0
+                }
+              },
+              {
+                "id": "CP_D3_p02_rider_bike02_coupling_code",
+                "title": "Challenger rider-bicycle grip/pedal attachment: p02_challenger_bmx_rider maintains sustained physical contact (<= 40 mm for >= 380 frames) with bmx_bike_02 across Frames 1-432",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p02_challenger_bmx_rider",
+                  "entity_b": "bmx_bike_02",
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "contact_thresh_m": 0.04,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 180.0,
+                  "tau_ceil": 380.0
+                }
+              },
+              {
+                "id": "CP_D3_p01_primary_jump_airborne_clearance_code",
+                "title": "Primary jump airborne apex clearance: bmx_bike_01 achieves >= 0.68 m peak 3D tire clearance above flat_walkway_staging_deck during p01_primary_walkway_jump (enabling safe under-chassis camera fly-through)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "bmx_bike_01",
+                  "entity_b": "flat_walkway_staging_deck",
+                  "event_id": "p01_primary_walkway_jump",
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.68
+                }
+              },
+              {
+                "id": "CP_D3_p01_dirt_bank_touchdown_contact_code",
+                "title": "Primary jump receiving-slope touchdown: bmx_bike_01 tires seat flush onto park_jump_terrain_shell at p01_primary_walkway_jump touchdown (min gap <= 25 mm, zero floating landing)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "bmx_bike_01",
+                  "entity_b": "park_jump_terrain_shell",
+                  "event_id": "p01_primary_walkway_jump",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 5,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_p02_cross_hip_airborne_clearance_code",
+                "title": "Challenger cross-hip airborne apex clearance: bmx_bike_02 achieves >= 0.58 m peak 3D tire clearance above park_jump_terrain_shell during p02_cross_hip_jump",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "bmx_bike_02",
+                  "entity_b": "park_jump_terrain_shell",
+                  "event_id": "p02_cross_hip_jump",
+                  "stride": 1,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.28,
+                  "tau_ceil": 0.58
+                }
+              },
+              {
+                "id": "CP_D3_p02_hip_landing_touchdown_contact_code",
+                "title": "Challenger cross-hip receiving-slope touchdown: bmx_bike_02 tires seat flush onto park_jump_terrain_shell at p02_cross_hip_jump touchdown (min gap <= 25 mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "bmx_bike_02",
+                  "entity_b": "park_jump_terrain_shell",
+                  "event_id": "p02_cross_hip_jump",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 5,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_p03_filmer_cam_rig_grasp_code",
+                "title": "Handheld camera rig grasp persistence: handheld_cam_rig remains continuously held by p03_deck_filmer across Frames 1-432 (p75 surface gap <= 30 mm, zero floating rig)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "handheld_cam_rig",
+                  "entity_b": "p03_deck_filmer",
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "stride": 12,
+                  "agg": "p75"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.03,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D3_p04_spotter_cooler_arrival_contact_code",
+                "title": "Spotter bench arrival contact: p04_deck_spotter places and maintains hand contact (<= 40 mm for >= 48 frames) with hydration_gear_cooler during p04_spotter_cooler_check",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p04_deck_spotter",
+                  "entity_b": "hydration_gear_cooler",
+                  "event_id": "p04_spotter_cooler_check",
+                  "contact_thresh_m": 0.04,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 48.0
+                }
+              },
+              {
+                "id": "CP_D3_p05_bike03_rack_docking_contact_code",
+                "title": "Spare BMX floor-stand docking persistence: bmx_bike_03 wheel seats into bike_rack_stand and stays stably docked (<= 35 mm for >= 48 frames) across Frames 376-432",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "bmx_bike_03",
+                  "entity_b": "bike_rack_stand",
+                  "frame_range": [
+                    376,
+                    432
+                  ],
+                  "contact_thresh_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 48.0
+                }
+              },
+              {
+                "id": "CP_D3_strict_multi_actor_non_collision_bvh_code",
+                "title": "Critical dense 14-pair non-contact collision-avoidance BVH audit across Frames 1-432 (stride 2): zero interpenetration between distinct riders, distinct BMX bikes, deck crew, safety cones, and park trees",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "stride": 2,
+                  "pairs": [
+                    [
+                      "p01_lead_bmx_rider",
+                      "p02_challenger_bmx_rider"
+                    ],
+                    [
+                      "bmx_bike_01",
+                      "bmx_bike_02"
+                    ],
+                    [
+                      "p01_lead_bmx_rider",
+                      "bmx_bike_02"
+                    ],
+                    [
+                      "p02_challenger_bmx_rider",
+                      "bmx_bike_01"
+                    ],
+                    [
+                      "p01_lead_bmx_rider",
+                      "p03_deck_filmer"
+                    ],
+                    [
+                      "bmx_bike_01",
+                      "p03_deck_filmer"
+                    ],
+                    [
+                      "p01_lead_bmx_rider",
+                      "p04_deck_spotter"
+                    ],
+                    [
+                      "p02_challenger_bmx_rider",
+                      "p04_deck_spotter"
+                    ],
+                    [
+                      "bmx_bike_01",
+                      "park_safety_cones"
+                    ],
+                    [
+                      "bmx_bike_02",
+                      "park_safety_cones"
+                    ],
+                    [
+                      "bmx_bike_01",
+                      "park_tree_grove"
+                    ],
+                    [
+                      "bmx_bike_02",
+                      "park_tree_grove"
+                    ],
+                    [
+                      "p03_deck_filmer",
+                      "p04_deck_spotter"
+                    ],
+                    [
+                      "bmx_bike_02",
+                      "bmx_bike_03"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.003,
+                  "eps_max": 0.035
+                }
+              },
+              {
+                "id": "CP_D3_tire_and_walker_terrain_anti_sinking_bvh_code",
+                "title": "Tire-and-foot terrain/deck anti-sinking BVH audit across Frames 1-432 (8.0 mm tire-compliance inset against subdivided finite-thickness park_jump_terrain_shell and flat_walkway_staging_deck)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "contact_skin_m": 0.008,
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "stride": 3,
+                  "pairs": [
+                    [
+                      "bmx_bike_01",
+                      "park_jump_terrain_shell"
+                    ],
+                    [
+                      "bmx_bike_01",
+                      "flat_walkway_staging_deck"
+                    ],
+                    [
+                      "bmx_bike_02",
+                      "park_jump_terrain_shell"
+                    ],
+                    [
+                      "bmx_bike_02",
+                      "flat_walkway_staging_deck"
+                    ],
+                    [
+                      "bmx_bike_03",
+                      "flat_walkway_staging_deck"
+                    ],
+                    [
+                      "p03_deck_filmer",
+                      "flat_walkway_staging_deck"
+                    ],
+                    [
+                      "p04_deck_spotter",
+                      "flat_walkway_staging_deck"
+                    ],
+                    [
+                      "p05_deck_mechanic",
+                      "flat_walkway_staging_deck"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_traffic_gating_ballistic_jumps_and_multi_actor_park_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_all_nine_moving_actors_bikes_and_rig_trajectories_code",
+                "title": "Active 3D world trajectories verified across all 5 humans (P01-P05), all 3 BMX bikes (bmx_bike_01..03), and carried handheld_cam_rig",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    432
+                  ],
+                  "stride": 3,
+                  "targets": [
+                    {
+                      "entity_id": "p01_lead_bmx_rider",
+                      "min_travel_m": 36.0,
+                      "min_net_displacement_m": 6.0
+                    },
+                    {
+                      "entity_id": "bmx_bike_01",
+                      "min_travel_m": 36.0,
+                      "min_net_displacement_m": 6.0
+                    },
+                    {
+                      "entity_id": "p02_challenger_bmx_rider",
+                      "min_travel_m": 26.0,
+                      "min_net_displacement_m": 12.0
+                    },
+                    {
+                      "entity_id": "bmx_bike_02",
+                      "min_travel_m": 26.0,
+                      "min_net_displacement_m": 12.0
+                    },
+                    {
+                      "entity_id": "p03_deck_filmer",
+                      "min_travel_m": 4.5,
+                      "min_net_displacement_m": 3.5
+                    },
+                    {
+                      "entity_id": "handheld_cam_rig",
+                      "min_travel_m": 4.5,
+                      "min_net_displacement_m": 3.5
+                    },
+                    {
+                      "entity_id": "p04_deck_spotter",
+                      "min_travel_m": 4.2,
+                      "min_net_displacement_m": 3.2
+                    },
+                    {
+                      "entity_id": "p05_deck_mechanic",
+                      "min_travel_m": 2.8,
+                      "min_net_displacement_m": 2.0
+                    },
+                    {
+                      "entity_id": "bmx_bike_03",
+                      "min_travel_m": 2.8,
+                      "min_net_displacement_m": 2.2
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_p02_stationary_clearance_hold_before_cue_code",
+                "title": "Causal traffic-clearance hold probe: challenger bmx_bike_02 holds stationary perched on the Park-North-East drop-in pad across Frames 1-128 until P01 clears the landing pocket and P04 signals drop-in",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "bmx_bike_02"
+                  ],
+                  "frame_range": [
+                    1,
+                    128
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.2,
+                  "eps_max": 1.2
+                }
+              },
+              {
+                "id": "CP_D4_p01_ballistic_jump_and_traffic_clearance_handoff_vlm",
+                "title": "Phases 1-2 (Frames 1-264) physical & traffic causality: P01 load-driven g=9.81 m/s^2 walkway jump, rear-to-front dirt touchdown + persistent compaction mark, P04 raised-arm hold -> arm-drop cue (~Frames 130-142) once P01 clears the pocket -> P02 drop-in & orthogonal S-curve pump (>= 2.0 m separation) + P03/P04 deck walks (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    264
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 10,
+                  "question": "Evaluate on 0-4 ONLY Newtonian jump causality and multi-rider traffic coordination across Shots 1 and 2 (Frames 1-264): (1) does P01 generate upward departure from genuine dirt-trough compression and lip extension (~Frames 42-58), follow a gravity-driven g=9.81 m/s^2 parabolic arc across flat_walkway_staging_deck with a mid-air handlebar/pitch alignment tweak, seat the rear tire on the Park-East dirt receiving slope before the front tire (~Frames 74-78) while revealing a persistent tire compaction mark on the dirt slope, and climb over the East ridge onto the outer Park-North return loop; and (2) do P04 (holding a raised signal arm on flat_walkway_staging_deck) and P02 (waiting perched on the Park-North-East drop-in pad) hold clearance until P01 climbs clear of the landing pocket (~Frame 128), followed by P04 swinging his arm down (~Frames 130-142) to cue P02's steep drop-in and orthogonal S-curve pump (>= 2.0 m separated from P01) while P03 walks eastward filming (Frames 1-192) and P04 walks eastward toward park_gear_bench (Frames 145-264)?",
+                  "pass_criteria": "P01's launch derives visibly from dirt-lip load transfer into a smooth g=9.81 m/s^2 parabolic jump, mid-air pitch match, rear-to-front dirt touchdown with persistent compaction mark, and uphill climb onto the outer return loop; P04 holds raised arm and P02 waits stationary until P01 clears the pocket (~Frame 128), then P04 drops his arm to cue P02's drop-in and S-curve pump (>= 2.0 m clear of P01) while P03 and P04 execute their grounded eastward deck walks.",
+                  "deduction_focus": "Audit D4 jump physics and multi-actor traffic causality ONLY: deduct strictly if P01 accelerates upward in mid-air after leaving the lip, lands flat/front-heavy without rear-to-front weight pickup, or lacks a persistent dirt compaction trace; if P02 drops in prematurely before P01 clears the lower dirt slope or lacks P04's arm-drop signal cue; if P01 and P02 pass closer than ~2.0 m or cross paths dangerously; or if P03/P04 stand frozen instead of executing their tracking/bench walks.",
+                  "anchors": {
+                    "4": "Textbook ballistic BMX mechanics & spotter-gated traffic handoff (1.00): Loaded dirt-lip takeoff, g=9.81 m/s^2 arc, rear-to-front dirt landing + persistent compaction trace, crisp P04 arm-drop cue once P01 clears the pocket, P02 steep drop-in + >=2.0 m separated S-curve pump, and active P03/P04 deck walks.",
+                    "3": "Complete causal sequence with 1 minor local softness (0.75): Ballistic jump, rear-to-front touchdown, spotter-gated P02 drop-in, >=2.0 m separation, and P03/P04 deck walks all succeed cleanly, with slight softness on compaction-trace visibility or signal gesture crispness.",
+                    "2": "Partial causality (0.50): Both riders complete their runs without colliding, but jump takeoff/landing lacks clear load compression or spotter-to-challenger signal timing is loose.",
+                    "1": "Broken physics or traffic logic (0.25): Mid-air hovering/telekinetic lift, premature P02 drop-in conflicting with P01, or frozen deck crew.",
+                    "0": "Failed causality (0.00): Jump or challenger handoff fails to occur."
+                  }
+                }
+              },
+              {
+                "id": "CP_D4_p02_cross_hip_jump_and_p05_bike_docking_causality_vlm",
+                "title": "Phases 3-4 (Frames 240-432) multi-zone causality: P02 cross-hip g=9.81 m/s^2 jump with ~25-35 deg mid-air tabletop bike bank & rear-to-front landing -> staggered non-intersecting P01/P02 rollouts + P04 cooler check + P05 wheeling bmx_bike_03 into bike_rack_stand (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    240,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 10,
+                  "question": "Evaluate on 0-4 ONLY multi-actor physical causality across Shots 3 and 4 (Frames 240-432): (1) does P02 compress up the central cross-hip dirt lip (~Frame 268), soar along a smooth g=9.81 m/s^2 parabolic arc while banking bmx_bike_02 ~25-35 degrees laterally in a mid-air tabletop tweak at apex (~Frames 277-282), level back sufficiently to seat rear-tire-first then front-tire onto the Park-West-Central receiving slope (~Frames 287-292), and carve out smoothly onto the Park-South-West lane of flat_walkway_staging_deck well separated from P01's central-west rollout; (2) does P04 arrive at park_gear_bench and place/rest his hand on hydration_gear_cooler (Frames 305-432); and (3) on the Park-South-West apron, does P05 grip bmx_bike_03's handlebars, walk it forward with rolling wheels across flat_walkway_staging_deck, slot its front wheel cleanly into bike_rack_stand (~Frame 374), and step back while bmx_bike_03 remains stably parked upright?",
+                  "pass_criteria": "P02 executes a gravity-consistent cross-hip jump with a clear ~25-35 deg mid-air tabletop bike bank, rear-to-front landing compression, and smooth rollout separated from P01's deceleration lane; P04 reaches park_gear_bench and touches hydration_gear_cooler; P05 wheels bmx_bike_03 forward with spinning wheels and docks its front wheel stably upright inside bike_rack_stand.",
+                  "deduction_focus": "Audit D4 Phase-3/Phase-4 physical causality ONLY: deduct strictly if P02 skips the cross-hip jump, omits the mid-air bike bank, or lands stiffly without joint yield; if P01 and P02 overlap or stop instantaneously without rolling deceleration; if P05 teleports bmx_bike_03 into bike_rack_stand, pushes it with non-spinning frozen wheels, leaves it hovering beside the stand, or lets it tip over; or if P04 never reaches hydration_gear_cooler.",
+                  "anchors": {
+                    "4": "Complete multi-zone physical closure (1.00): Dynamic g=9.81 m/s^2 cross-hip jump + crisp ~25-35 deg tabletop bank + rear-to-front landing on P02, staggered smooth P01/P02 rollouts, P04 hand-on-cooler arrival, and P05 rolling bmx_bike_03 cleanly into upright docked engagement in bike_rack_stand.",
+                    "3": "Coherent multi-zone causality with 1 minor local imperfection (0.75): Cross-hip banked jump, staggered rollouts, P04 cooler check, and P05 bike-rack docking all succeed, with minor stiffness on P05's release step or subtle tabletop bank angle.",
+                    "2": "Partial Phase-3/4 causality (0.50): Cross-hip jump and rollouts occur, but mid-air bike banking is minimal, or P05's bike-rack docking / P04's cooler interaction uses noticeable shortcuts.",
+                    "1": "Broken landing or prop causality (0.25): P02 stays grounded over the hip, bmx_bike_03 slides/teleports without P05 pushing or misses bike_rack_stand, or riders collide on rollout.",
+                    "0": "Missing Phases 3-4 (0.00): Cross-hip jump and apron docking sequence fail to occur."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_four_shot_under_chassis_dive_cinematography_and_180_axis",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_low_chase_dive_whip_travel_and_framing_code",
+                "title": "Shot 1 (Frames 1-156) low-chase, under-chassis fly-through, and whip-pan camera executes >= 10.5 m 3D travel while keeping P01 and bmx_bike_01 cleanly framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_low_chase_under_bike_dive_whip",
+                  "must_frame_entities": [
+                    "p01_lead_bmx_rider",
+                    "bmx_bike_01"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 10.5,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.48,
+                  "tau_ceil": 0.88
+                }
+              },
+              {
+                "id": "CP_D5_shot2_elevated_coordination_crane_travel_and_framing_code",
+                "title": "Shot 2 (Frames 157-264) elevated park-terrace crane executes >= 2.6 m 3D lateral arc travel while framing P01, dropping-in P02, and walking spotter P04",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_elevated_terrace_coordination_crane",
+                  "must_frame_entities": [
+                    "p01_lead_bmx_rider",
+                    "p02_challenger_bmx_rider",
+                    "p04_deck_spotter"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.6,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.9
+                }
+              },
+              {
+                "id": "CP_D5_shot3_low_hip_jump_track_travel_and_framing_code",
+                "title": "Shot 3 (Frames 265-348) close low-angle hip-tracking dolly executes >= 2.4 m 3D lateral travel while keeping airborne P02 and bmx_bike_02 cleanly inside the 16:9 frustum",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_low_hip_jump_tracking",
+                  "must_frame_entities": [
+                    "p02_challenger_bmx_rider",
+                    "bmx_bike_02"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.4,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.9
+                }
+              },
+              {
+                "id": "CP_D5_shot4_wide_park_master_pullback_travel_and_framing_code",
+                "title": "Shot 4 (Frames 349-432) wide elevated 3/4 park master crane executes >= 2.4 m 3D pullback/rise while framing both riders (P01, P02), mechanic P05, and docked bmx_bike_03",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_wide_park_master_pullback",
+                  "must_frame_entities": [
+                    "p01_lead_bmx_rider",
+                    "p02_challenger_bmx_rider",
+                    "p05_deck_mechanic",
+                    "bmx_bike_03"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.4,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.9
+                }
+              },
+              {
+                "id": "CP_D5_four_shot_under_bike_dive_whip_and_180_axis_vlm",
+                "title": "Four-shot camera grammar (Shot 1 low-chase into genuine under-chassis fly-through + smooth landing whip-pan -> @157 elevated coordination crane -> @265 close low cross-hip track -> @349 wide 5-actor park master pullback) maintains safe clearances, unobstructed sightlines, and strict Park-South 180-deg hemisphere continuity (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY 4-shot camera cinematography, under-chassis dive execution, cut timing (@157, @265, @349), sightline clarity, and 180-degree hemisphere continuity across Frames 1-432: (1) Shot 1 (Frames 1-156): smooth low-chase behind P01 that genuinely dives across flat_walkway_staging_deck beneath airborne bmx_bike_01 at jump apex (staying >= 0.25 m above the walkway deck and >= 0.30 m clear below the bike tires/frame with zero near-plane clipping) and whips smoothly in yaw/pitch to catch P01's rear-to-front dirt touchdown, P03/P04 on the deck, and P02 poised on the Park-North-East ridge; (2) Shot 2 (Frames 157-264): elevated terrace crane framing P01's outer ridge exit, P02's drop-in and S-curve pump separation, and P03/P04's deck walks; (3) Shot 3 (Frames 265-348): close low-angle hip-tracking shot making P02's cross-hip air gap, tabletop bike bank, and landing readable with P01 in mid-ground; and (4) Shot 4 (Frames 349-432): wide elevated 3/4 park master pullback framing all 5 actors and 3 BMX bikes (including P05 docking bmx_bike_03 into bike_rack_stand and P03/P04 on the South-East deck), with all 4 shots strictly remaining on the Park-South 180-deg hemisphere (Park-West left, Park-East right) and zero tree-trunk occlusion wipes.",
+                  "pass_criteria": "Four distinct moving camera shots cutting cleanly at Frames 157, 265, and 349; Shot 1 executes a genuine safe under-chassis fly-through beneath airborne bmx_bike_01 and smooth whip-pan catching touchdown without losing P01's silhouette or clipping through ground/tires; Shots 2, 3, and 4 execute smooth crane, low-track, and wide master pullback moves framing all required actors; Park-South 180-deg spatial axis holds unbroken across every cut with zero tree/terrain sightline blockage.",
+                  "deduction_focus": "Audit D5 camera choreography, under-chassis clearance, framing, and 180-deg axis ONLY: deduct strictly if Shot 1 bypasses wide to the side instead of flying under/beneath the airborne BMX jump trajectory, clips through the walkway deck or bike wheels, or snaps jerkily instead of a smooth whip-pan; if any of Shots 2-4 is a static locked camera; if a tree trunk or mound blocks takeoff, landing, or docking; if any cut crosses onto Park-North flipping Park-West/Park-East left-right orientation; or if Shot 4 fails to frame all 5 actors and 3 bikes.",
+                  "anchors": {
+                    "4": "Studio-grade 4-shot action cinematography (1.00): Thrilling collision-free under-chassis fly-through and silky whip-pan in Shot 1, crisp cuts at @157/@265/@349 into dynamic elevated crane, close low hip-track, and full 5-actor/3-BMX master pullback, zero tree occlusion, and rock-solid Park-South 180-deg axis continuity.",
+                    "3": "Strong 4-shot execution with 1 minor framing tightness (0.75): Genuine under-chassis pass + whip-pan, all 4 moving shots, and strict 180-deg axis hold cleanly, with brief frame-edge proximity on P01's helmet visor at zenith or 1 peripheral deck walker.",
+                    "2": "Partial cinematography flaws (0.50): Four shots exist, but Shot 1 avoids diving under the airborne bike or whips abruptly, 1-2 shots have weak camera travel, or Shot 4 crops peripheral crew.",
+                    "1": "Major camera or axis defect (0.25): Camera clips through terrain or bike geometry, flips the 180-deg axis across cuts, or loses primary riders out of frame.",
+                    "0": "Failed camera setup (0.00): Single static/uncut camera ignoring the 4-shot specification."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_bmx_wheel_spin_suspension_flex_and_single_walker_deck_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_p03_filmer_active_walk_foot_skating_code",
+                "title": "Single active-walker anti-skating probe #1: p03_deck_filmer continuous tracking walk across Frames 1-192 on flat-top flat_walkway_staging_deck (p75 planted-foot horizontal slip <= 0.08 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p03_deck_filmer"
+                  ],
+                  "floor_entity": "flat_walkway_staging_deck",
+                  "stance_margin_m": 0.028,
+                  "frame_range": [
+                    1,
+                    192
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_p04_spotter_active_walk_foot_skating_code",
+                "title": "Single active-walker anti-skating probe #2: p04_deck_spotter continuous brisk walk across Frames 145-300 on flat-top flat_walkway_staging_deck (p75 planted-foot horizontal slip <= 0.08 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p04_deck_spotter"
+                  ],
+                  "floor_entity": "flat_walkway_staging_deck",
+                  "stance_margin_m": 0.028,
+                  "frame_range": [
+                    145,
+                    300
+                  ],
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm",
+                "title": "Full-body & bicycle biomechanical naturalness across all 5 actors and 3 BMX bikes: distance-proportional wheel spin & airborne wheel inertia, synchronized crank-leg pedaling, deep knee/hip/elbow pre-load and landing absorption, S-curve lean, and slip-free walking gaits on P03, P04, and bike-pushing P05 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    432
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY bicycle-rider coupling and human biomechanical motion quality across all 432 frames: (1) do all 3 BMX bicycles (bmx_bike_01, bmx_bike_02, and P05's wheeled bmx_bike_03) exhibit continuous distance-proportional wheel rotation on ground (carrying rotational inertia smoothly through P01 and P02's airborne jumps rather than freezing wheels), coordinated handlebar/fork steering into turns, and synchronized crank-pedal-leg revolutions during standing pedaling without shin-frame or foot-wheel clipping; (2) do P01 and P02 show dynamic knee/hip/elbow compression before takeoff, smooth body-to-bike pitch/bank coordination in flight, and deep yielding joint shock absorption upon rear-to-front touchdown (rather than riding like rigid welded statues); and (3) do P03 (gimbal-walking with handheld_cam_rig), P04 (arm-drop signal into brisk bench walk), and P05 (crouched tuning into upright two-handed bike-pushing walk) exhibit natural alternating footsteps and weight transfer without robotic sliding?",
+                  "pass_criteria": "All 3 BMX bikes roll with distance-matched wheel spin (plus continuing airborne spin), steered front forks, and synchronized crank-leg pedaling; P01 and P02 articulate deep compression/extension at launch and yielding joint absorption on rear-to-front touchdowns plus natural S-curve body lean; P03, P04, and P05 walk and manipulate props with fluid weight transfer and grounded alternating steps.",
+                  "deduction_focus": "Audit D6 biomechanical and bicycle kinematics ONLY: deduct strictly if BMX wheels fail to spin or spin backwards/erratically relative to ground travel; if riders sit/stand frozen like rigid statues on the bike without knee/elbow pump, crank-leg coupling, or landing shock absorption; if bikes snap upright or pause unnaturally at landing; or if P03, P04, or P05 glide with stiff knees or ice-skating feet.",
+                  "anchors": {
+                    "4": "Lifelike BMX & 5-person ensemble kinematics (1.00): Crisp distance-matched wheel spin and crank-leg pedaling, athletic takeoff pump and rear-to-front landing shock absorption on P01 & P02, natural banking through S-curves, and fluid grounded walking/prop articulation across P03, P04, and P05.",
+                    "3": "Natural kinematics with 1-2 minor interpolation stiffnesses (0.75): Wheel spin, crank coupling, jump compression/absorption, and deck walks read convincingly, with slight uniform easing on peripheral arm swing or steering micro-input.",
+                    "2": "Noticeably stiff / programmatic animation (0.50): Riders show limited knee/elbow flex during takeoff/landing, crank-pedal-leg coupling is approximate, or deck walkers exhibit mechanical gait.",
+                    "1": "Severely robotic or broken mechanics (0.25): Non-spinning sliding bike wheels, welded statue riders without joint flexion, or severe limb-frame twisting/skating.",
+                    "0": "Broken animation (0.00): Static rigs or corrupted deformations."
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_17_entities_decoupled": {
+          "title": "全部 17 个核心实体（P01–P05 五名关节体块角色、3 辆 BMX 小轮车、摄影机套件/单车停放架/安全锥/长凳/保温箱 5 件道具及起伏地形壳体/水平步道厚板/树林街灯/北侧砖墙塔楼）完整存在且独立解耦"
+        },
+        "CP_D1_clay_block_figure_bmx_rigs_and_park_enclosure_vlm": {
+          "title": "五名关节体块人物、三辆管式辐条轮 BMX 小轮车、五件专场道具及完整三维公园坡道/树林/砖墙塔楼围合环境严格契合 granularity_reference.png 纯灰白石膏素模粒度（0–4 五档锚定）",
+          "criteria": "4分要求全场景100%采用无贴图哑光中性灰白石膏材质，5名角色均具正面眼罩朝向条、分体胸腹体块、两段式方柱四肢与方盒手脚，3辆BMX具备管式三角车架、前叉燕把、曲柄脚踏与独立辐条/花鼓车轮，全部5件道具与外围公园三维围合完整无虚空。"
+        },
+        "CP_D2_static_park_landmarks_world_lock_code": {
+          "title": "静态公园地形与设施世界坐标锁定探针：起伏地形壳体、水平步道厚板、树林、砖墙塔楼、长凳、单车停放架与安全锥在 432 帧内零世界漂移"
+        },
+        "CP_D2_ref_window_park_jump_fidelity_vlm": {
+          "title": "原片对齐窗口（Frames 1–156）精准还原 inputs/reference.mp4 的西北弧形坡助跑、土槽蓄力、飞越前景水平步道、东侧草丘土道后轮先着地留痕与 S 弯爬坡越顶路线与节奏（0–4 五档锚定）",
+          "criteria": "4分要求在1–156帧完整还原原片弧形步道俯冲、~42–50帧土槽蓄力、~58帧土唇起跳、~66帧高抛物线飞越前景步道、~74–78帧东侧土坡后轮先触地缓冲及持久轮胎压痕、~156帧登顶双草丘鞍部，且新增候场/跟拍角色不侵占骑行线。"
+        },
+        "CP_D2_extended_session_five_actor_world_staging_vlm": {
+          "title": "扩编续接窗口（Frames 160–432）五名角色、三辆 BMX 与场地道具严格按固定四向公园世界罗盘分区调度（0–4 五档锚定）",
+          "criteria": "4分要求160–432帧内P01沿北向西外圈回环滑入中偏西平台，P02自东北坡顶俯冲经中央斜向土脊飞坡滑入西南平台（与P01间距>=2.0m），P03与P04在南侧水平平台安全锥外运作至东南长凳水箱，P05在西南整备坪推bmx_bike_03入架。"
+        },
+        "CP_D3_p01_rider_bike01_coupling_code": {
+          "title": "主骑手人车耦合连接探针：全片 432 帧 p01_lead_bmx_rider 与 bmx_bike_01 持续保持握把/脚踏闭合接触（<= 40 mm 持续 >= 380 帧）"
+        },
+        "CP_D3_p02_rider_bike02_coupling_code": {
+          "title": "挑战者骑手人车耦合连接探针：全片 432 帧 p02_challenger_bmx_rider 与 bmx_bike_02 持续保持握把/脚踏闭合接触（<= 40 mm 持续 >= 380 帧）"
+        },
+        "CP_D3_p01_primary_jump_airborne_clearance_code": {
+          "title": "主飞坡腾空顶点车底净高探针：p01_primary_walkway_jump 期间 bmx_bike_01 距水平步道 flat_walkway_staging_deck 峰值三维净空 >= 0.68 m（保障车底穿镜物理空间）"
+        },
+        "CP_D3_p01_dirt_bank_touchdown_contact_code": {
+          "title": "主飞坡泥土接收坡真实触地探针：p01_primary_walkway_jump 着陆时刻 bmx_bike_01 轮胎扎实贴合 park_jump_terrain_shell（最小间隙 <= 25 mm）"
+        },
+        "CP_D3_p02_cross_hip_airborne_clearance_code": {
+          "title": "挑战者斜向土脊飞坡腾空净高探针：p02_cross_hip_jump 期间 bmx_bike_02 距地形壳体 park_jump_terrain_shell 峰值三维净空 >= 0.58 m"
+        },
+        "CP_D3_p02_hip_landing_touchdown_contact_code": {
+          "title": "挑战者斜向飞坡接收坡触地探针：p02_cross_hip_jump 着陆时刻 bmx_bike_02 轮胎扎实贴合 park_jump_terrain_shell（最小间隙 <= 25 mm）"
+        },
+        "CP_D3_p03_filmer_cam_rig_grasp_code": {
+          "title": "手持摄影机持续握持探针：全片 432 帧 handheld_cam_rig 与 p03_deck_filmer 保持稳固双手接触（p75 间隙 <= 30 mm，零脱手悬浮）"
+        },
+        "CP_D3_p04_spotter_cooler_arrival_contact_code": {
+          "title": "安全员抵达长凳扶触装备箱探针：p04_spotter_cooler_check 期间 p04_deck_spotter 与 hydration_gear_cooler 保持真实手部接触（<= 40 mm 持续 >= 48 帧）"
+        },
+        "CP_D3_p05_bike03_rack_docking_contact_code": {
+          "title": "备用 BMX 推入立式停放架稳固卡位探针：Frames 376–432 期间 bmx_bike_03 前轮持续稳固卡合于 bike_rack_stand 内（<= 35 mm 持续 >= 48 帧）"
+        },
+        "CP_D3_strict_multi_actor_non_collision_bvh_code": {
+          "title": "关键非接触碰撞对高密度零穿模探针（Frames 1–432，stride=2）：异车骑手间、不同 BMX 间、单车与跟拍师/安全员/安全锥/树木等 14 组非接触对 2.5 mm 内缩 BVH 零重叠"
+        },
+        "CP_D3_tire_and_walker_terrain_anti_sinking_bvh_code": {
+          "title": "轮胎与行人不陷地 BVH 探针（Frames 1–432）：3 辆 BMX 与 3 名平台行人在有厚度细分地形壳体与水平步道厚板上的 8.0 mm 轮胎形变容差防下陷检测"
+        },
+        "CP_D4_all_nine_moving_actors_bikes_and_rig_trajectories_code": {
+          "title": "全场 9 个运动实体真实三维轨迹探针：验证 P01+车1（>=36m）、P02+车2（>=26m）、P03+摄影机（>=4.5m）、P04（>=4.2m）及 P05+车3（>=2.8m）完整行程"
+        },
+        "CP_D4_p02_stationary_clearance_hold_before_cue_code": {
+          "title": "挑战者放行前坡顶驻车让行探针：Frames 1–128（P01 爬离落区及 P04 挥臂放行前）bmx_bike_02 在东北高坡出发台严格保持原地稳态等候"
+        },
+        "CP_D4_p01_ballistic_jump_and_traffic_clearance_handoff_vlm": {
+          "title": "阶段一至二（Frames 1–264）抛体力学与交通放行因果链：P01 压槽蹬唇 g=9.81 m/s² 腾跃与后轮先着地留痕 → P04 举臂控场待落区净空后挥臂放行（~130–142帧）→ P02 俯冲切入正交 S 弯（间距 >=2.0m）与 P03/P04 平台步行（0–4 五档锚定）",
+          "criteria": "4分要求P01起跳源于真实土槽压缩与蹬伸、服从g=9.81 m/s²抛物线并后轮先触地留下持久轮胎压痕；P02严格等P01爬离落区且P04挥臂落下后才俯冲切入，双车S弯分流间距>=2.0m，同时P03与P04执行连续平台步行。"
+        },
+        "CP_D4_p02_cross_hip_jump_and_p05_bike_docking_causality_vlm": {
+          "title": "阶段三至四（Frames 240–432）多区交互闭环：P02 斜向土脊 g=9.81 m/s² 飞坡与 ~25°–35° 空中侧倾压车及缓冲落地 → 双车错位滑停、P04 扶触保温箱与 P05 推 bmx_bike_03 前轮卡入停放架（0–4 五档锚定）",
+          "criteria": "4分要求P02完成重力一致的斜向土脊腾空、~25°–35°空中侧倾压车与后轮先着地缓冲，P01/P02在不同车道平顺减速滑停，P04抵达长凳手触保温箱，P05双手推车（车轮真实滚动）将bmx_bike_03前轮稳固卡入bike_rack_stand直立停妥。"
+        },
+        "CP_D5_shot1_low_chase_dive_whip_travel_and_framing_code": {
+          "title": "分镜 1（Frames 1–156）低空追拍、车底穿出与急摇视锥探针：相机三维运镜位移 >= 10.5 m，且全程将 P01 与 bmx_bike_01 稳定框入 16:9 视锥"
+        },
+        "CP_D5_shot2_elevated_coordination_crane_travel_and_framing_code": {
+          "title": "分镜 2（Frames 157–264）高机位弧线调度摇臂探针：相机三维横移摇拍 >= 2.6 m，全程同框外圈 P01、俯冲切入 P02 与平台步行 P04"
+        },
+        "CP_D5_shot3_low_hip_jump_track_travel_and_framing_code": {
+          "title": "分镜 3（Frames 265–348）近景低仰角斜向飞坡横向跟拍探针：相机三维横移 >= 2.4 m，全程将腾空压车的 P02 与 bmx_bike_02 稳定框入 16:9 视锥"
+        },
+        "CP_D5_shot4_wide_park_master_pullback_travel_and_framing_code": {
+          "title": "分镜 4（Frames 349–432）广角高机位公园总览后拉摇臂探针：相机拉升位移 >= 2.4 m，全程同框双骑手（P01、P02）、机务员 P05 与入架备用车 bmx_bike_03"
+        },
+        "CP_D5_four_shot_under_bike_dive_whip_and_180_axis_vlm": {
+          "title": "四分镜运镜语法（分镜 1 低追俯冲从腾空车底干净穿出并平顺急摇接落地 → @157 高机位调度摇臂 → @265 低仰角斜向飞坡跟拍 → @349 五人三车全景后拉）净空安全、无遮挡视线与公园南侧 180° 轴线一致性（0–4 五档锚定）",
+          "criteria": "4分要求分镜1真实从腾空bmx_bike_01正下方安全穿出（离地>=0.25m、距车底>=0.30m零碰撞零切边）并丝滑急摇衔接落地与东北坡P02，@157/@265/@349准时切入三段真实运动镜头，无树干遮挡关键触点，且四镜严守南侧180°半球西左东右不翻轴。"
+        },
+        "CP_D6_p03_filmer_active_walk_foot_skating_code": {
+          "title": "单人活跃步态防滑步探针 #1：跟拍师 p03_deck_filmer 在连续行走窗口（Frames 1–192）于绝对平顶 flat_walkway_staging_deck 上的支撑脚水平滑移速度（p75 <= 0.08 m/s）"
+        },
+        "CP_D6_p04_spotter_active_walk_foot_skating_code": {
+          "title": "单人活跃步态防滑步探针 #2：安全员 p04_deck_spotter 在连续行走窗口（Frames 145–300）于绝对平顶 flat_walkway_staging_deck 上的支撑脚水平滑移速度（p75 <= 0.08 m/s）"
+        },
+        "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm": {
+          "title": "全场景五人三车生物力学与单车机械运动自然度：三车按里程自转与腾空惯性转轮、曲柄腿部同步踩踏、起跳压伸与后轮先着地屈膝缓冲、S 弯倾身转向及 P03/P04/P05 交替迈步推车姿态（0–4 五档锚定）",
+          "criteria": "4分要求3辆BMX车轮按行进距离精确自转且腾空延续惯性旋转、前叉随弯道转向、曲柄与双腿踩踏同步零穿模；P01/P02起跳蓄力与后轮先着地屈膝屈肘缓冲富有弹性重量感；P03持机跟拍、P04挥臂转步行与P05推车入架步态自然零滑步。"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
     "4d_083_edit": {
       "task_id": "4d_083_edit",
       "title_en": "Pre-Built Coarse Object-Color White-Model Mountain-Highway Multi-Vehicle Oncoming Yield, Roadside Turnout Crew & Overtake Edit",
@@ -27454,6 +29496,1200 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_full_cast_recoil_kink_wheelbarrow_and_valve_kinematics_vlm": {
           "title": "全员五角色与机构生物力学自然度：P01 受惊急仰踉跄闪避、抹脸与屈膝拾帽，P02 猫腰潜行、踩管、摆臂冲刺与树后探头，P03 前轮等距滚动推车，P04 减速站定旋阀，P05 剪枝侧闪及软管连续弹性形变（0–4 五档锚定）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
+    "4d_145_gen_img": {
+      "task_id": "4d_145_gen_img",
+      "title_en": "Multi-Lane Indoor Pool Competitive Relay Exchange: Staggered Wall-Touch Causality, Airborne Block-Dive Crossover & Poolside Officiating",
+      "title_zh": "室内多泳道混合接力到边交接：四泳道错峰触壁零抢跳物理因果、出发台水平腾空飞跃交越与双裁判步速钟执裁系统（四分镜 · 16秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "多格分镜四维生成",
+      "subtype_en": "Storyboard to 4D",
+      "granularity_label_zh": "关节体块 · 纯灰白",
+      "granularity_label_en": "Articulated Volumetric Blockout · Neutral Clay-White",
+      "specs": {
+        "resolution": "1920 × 1080",
+        "fps": "24 fps",
+        "frames": 384,
+        "duration": "16.0 s",
+        "engine": "4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "关节体块 · 纯灰白素模与半透明光学水体耦合：全场 10 名关节角色与五台泳馆建筑严格采用无贴图哑光纯灰白体块，同时显式允许半透明中性水面（pool_water_surface）以确保水下到边冲刺、立壁手掌触板、贴壁收身避让与潜泳流线滑行清晰可读",
+        "四泳道 8 泳者错峰“先触壁、后离台”零抢跳因果链：3 道 → 5 道 → 4 道 → 2 道梯次拍击独立解耦立式触壁板（<=35mm），严格门控第二棒离台帧 >= 触壁帧，腾空水平伸展飞跃收身队友上方（三维表面净空 >=0.30m）并于 ~2.8–3.4m 处破水潜泳冲刺",
+        "双池畔裁判与旋转步速钟跨尺度执裁闭环：出发裁判 j01 在 97–288 帧沿单一标高平顶细分走道板（>=400 三角面）连续交替踏步巡视 >=3.4m（严控 p75 支撑脚滑移 <=0.08 m/s），计时裁判 j02 紧握夹板秒表前跨俯身核验触壁，东墙单侧径向偏置步速钟指针连续顺时针扫秒",
+        "严守池南/西南偏西 180° 半球的四分镜多机位语法：分镜 1 低水面对称北推全景（panel_1）→ @97 分镜 2 正轴长焦 3 号台折叠下探入水（panel_2）→ @169 分镜 3 西南斜向四分之三水平腾空飞跃与抓台待发同框（panel_3）→ @277 分镜 4 西南高位横向南移摇臂追焦四泳道梯次冲刺"
+      ],
+      "highlights_en": [
+        "Neutral Clay-White Articulated Blockout + Translucent Water Legibility: 10 articulated block-figure actors and 5-block natatorium enclosure in untextured matte neutral clay-white paired with a semi-transparent pool_water_surface keeping submerged wall touches and streamline glides visually legible",
+        "Four-Lane, Eight-Swimmer Staggered Touch-Before-Takeoff Causality: Lanes 3 -> 5 -> 4 -> 2 strike decoupled bulkhead_touch_pads (<=35mm) in staggered race order, strictly gating zero-false-start parabolic block dives (>=0.30m 3D crossover clearance above wall-tucked teammates) into ~3m entries and staggered breakouts",
+        "Poolside Officiating & Rotating Wall Pace-Clock: Takeoff judge j01 executes a continuous >=3.4m grounded alternating-foot walk across Frames 97-288 on a flat-topped subdivided deck slab (p75 slip <=0.08 m/s), timer j02 leans over Block 3's edge with clipboard/stopwatch, and wall_pace_clock_hand sweeps clockwise across Frames 1-384",
+        "Four-Shot Multi-Camera Grammar in Strict South/West-Southwest 180-Deg Hemisphere: Shot 1 low symmetrical waterline dolly (panel_1) -> @97 Shot 2 frontal Block 3 pike launch (panel_2) -> @169 Shot 3 WSW diagonal 3/4 airborne crossover & pace-clock tableau (panel_3) -> @277 Shot 4 elevated WSW lateral crane tracking 2nd-leg sprint order"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/panel_1.jpg（分镜参考 1：北向五泳道跳台桥廊对称低水面全景 · 出发台 1–5、浮标分道线、仰泳三角旗绳与后方双扇玻璃门洞）",
+          "label_en": "inputs/panel_1.jpg (Storyboard Panel 1: Low Water-Line Symmetrical Master Toward North Bulkhead · Blocks 1-5, Buoy Lane Lines, Backstroke Pennants & Rear Double-Door Portal)",
+          "path": "media/4d_145_gen_img/panel_1.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/panel_2.jpg（分镜参考 2：3 号出发台中近景正轴特写 · 折叠下探起跳姿态、3 号立柱字牌与两侧跳台阵列）",
+          "label_en": "inputs/panel_2.jpg (Storyboard Panel 2: Telephoto Frontal Close-Up on Block 3 · Tucked Downward-Reaching Dive Launch, Numeral 3 Pedestal & Flanking Lineup)",
+          "path": "media/4d_145_gen_img/panel_2.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/panel_3.jpg（分镜参考 3：西南偏西斜向四分之三接力交接视角 · 2–5 号出发台、水中到边触壁选手、水平伸展腾空跃入选手、池畔观察员与东墙步速钟）",
+          "label_en": "inputs/panel_3.jpg (Storyboard Panel 3: West-Southwest Diagonal 3/4 Relay Exchange View · Blocks 2-5, Wall-Touching Swimmers, Horizontally Stretched Airborne Diver, Poolside Officials & East Wall Pace-Clock)",
+          "path": "media/4d_145_gen_img/panel_3.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/granularity_reference.png（几何与着色粒度锚点：关节体块 · 纯灰白无贴图哑光素模，允许半透明中性水面以保证水下触壁与潜泳清晰可读）",
+          "label_en": "inputs/granularity_reference.png (Geometric & Shading Granularity Anchor: Articulated Volumetric Blockout · Neutral Clay-White Matte, with Translucent Water Surface Permitted for Underwater Legibility)",
+          "path": "media/4d_145_gen_img/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Task: Multi-Lane Indoor Pool Competitive Relay Exchange — Staggered Wall-Touch Causality, Airborne Block-Dive Crossover & Poolside Officiating\n\nBuild a unified, physically coherent animated 3D indoor competitive swimming arena in **Blender 4.5 LTS** grounded in the three storyboard reference photographs (`inputs/panel_1.jpg`, `inputs/panel_2.jpg`, `inputs/panel_3.jpg`) and adhering strictly to the **articulated volumetric blockout geometry and untextured neutral clay-white matte shading aesthetic** of `inputs/granularity_reference.png`. Render a **16.0-second** (`384 frames` at `24 fps`, `1920 × 1080`, H.264 `.mp4`, no audio) **4-phase, 4-shot multi-camera sequence** staging a high-intensity **4-lane competitive freestyle relay exchange (`Lanes 2, 3, 4, and 5`)** coupled with active poolside officiating and a continuously sweeping wall pace-clock.\n\n---\n\n## 1. Visual Granularity, Optical Water Legibility & Fixed World-Space Pool Compass\n\n1. **Articulated Volumetric Blockout · Neutral Clay-White Aesthetic (`inputs/granularity_reference.png`)**:\n   - Model all **10 human actors** (`8` competitive relay swimmers + `2` poolside officials) and all **solid architectural, mechanical, and officiating structures** in the clean, untextured matte **neutral clay-white / soft light-gray studio clay** style shown in `inputs/granularity_reference.png` (subtle neutral value stepping across off-white and soft clay-gray shades for silhouette separation and contact-shadow depth; **zero UV bitmap textures, zero projected photographs, zero painted swimsuit graphics, and zero multi-hue chromatic color coding**).\n   - **Articulated Block-Figure Anatomy**: Every swimmer and official must feature proper anatomical joint pivots across distinct decoupled/rigged segments matching `inputs/granularity_reference.png`: rounded block/ellipsoid head with a raised horizontal visor/goggle band indicating gaze direction (zero facial features or sculpted hair strands), cylindrical neck, two-part chest-and-pelvis block torso, articulated upper-arm and forearm segments terminating in clean block/paddle hands (zero individual finger phalanges), and articulated thigh, shin, and block-foot segments.\n   - **Optical Water Legibility Clause (`pool_water_surface`)**: Unlike solid clay-white architecture and actors, `pool_water_surface` **must be shaded as a clean, untextured semi-transparent / translucent refractive or alpha-blended neutral water surface and volume** (accompanied by simple untextured neutral-white keyframed or procedural approach wakes, wall-turn turbulence, and diverging entry splash/ripple rings). Water is a penetrable fluid medium—never an opaque solid floor—so submerged incoming swimmer strokes, palm-to-pad vertical wall touches, tucked wall-clearance holds, and post-entry underwater streamline glides remain clearly visible and legible across every camera angle.\n\n2. **Fixed 4-Way World-Space Pool Compass & Strict 180-Degree Camera Hemisphere**:\n   To maintain unwavering spatial orientation across all four camera angles, anchor the entire natatorium to a single world-locked compass:\n   - **`Pool-North` (`North` — Starting Bulkhead End)**: The raised 5-lane bulkhead bridge wall supporting `Blocks 1..5` and their submerged vertical `bulkhead_touch_pads`, backed by the narrow rear water basin, rear tubular `perimeter_guardrails`, centered North double glass/frame portal with upper transom window, and raised rectangular North gable banner plaque (`inputs/panel_1.jpg`, `inputs/panel_2.jpg`).\n   - **`Pool-South` (`South` — Open Competition Course)**: The main competition pool stretching southward away from the starting bulkhead toward mid-pool and the far turn end (`>= 25 m` modeled course length).\n   - **`Pool-West` (`West` — `Lane 1` / `Block 1` Side)**: Screen-left in `inputs/panel_1.jpg` and `inputs/panel_2.jpg`, and foreground-left camera side in `inputs/panel_3.jpg`, bordered by the stepped West concrete pier and West hall enclosure.\n   - **`Pool-East` (`East` — `Lane 5` / `Block 5` & Pace-Clock Side)**: Screen-right in `inputs/panel_1.jpg` and `inputs/panel_2.jpg`, and background wall side in `inputs/panel_3.jpg`, featuring the stepped East pier, poolside walk deck, tubular `perimeter_guardrails`, sloped structural wall columns, high clerestory windows, and the circular **East wall pace-clock** with its rotating `wall_pace_clock_hand`.\n   - **Lane Ordering & 180-Degree Hemisphere Rule**: Lanes `1` through `5` (`~2.3–2.5 m` standard lane width each) are ordered strictly `West-to-East` (`Block 1` Westmost -> `Block 3` centerline -> `Block 5` Eastmost). Keep all four cameras strictly inside the **`Pool-South` / `Pool-West-Southwest` hemisphere** looking `North` (Shots 1 & 2), `Northeast` (Shot 3), or `East / East-Northeast` while craning `South` along the West side (Shot 4), ensuring `West -> East` lane ordering and the `North-bulkhead (left) -> South-course (right)` lateral race vector never invert across cuts.\n\n---\n\n## 2. Storyboard-Grounded Architecture vs. Active Multi-Lane Relay & Officiating Cast (`19` Decoupled Entities)\n\n### A. Panel-Grounded Natatorium Architecture & Functional Structures\nReconstruct a single unified 3D natatorium (`zero moving walls, ropes, or blocks between shots`):\n- **`starting_blocks` (`Blocks 1..5`)**: Five competitive starting blocks anchored along the pool-facing front edge of the North bulkhead deck, centered on `Lanes 1..5`. Following `inputs/panel_1.jpg`, `inputs/panel_2.jpg`, and `inputs/panel_3.jpg`, model each block with a vertical pedestal bearing a **legible raised 3D numeral (`1`, `2`, `3`, `4`, `5`)** on its pool-facing face, a front horizontal U-loop backstroke grab bar beneath the lip, a `~10°` forward-inclined top platform (`~0.55–0.70 m` above water level), and an angled rear track-start kick wedge.\n- **`bulkhead_touch_pads`**: Five vertical rectangular waterline touch-pad panels mounted flush/proud on the vertical `Pool-North` bulkhead end wall directly beneath `Blocks 1..5`—each panel spanning **`~1.6–2.0 m` horizontally across its lane** (`~0.30 m` above to `~0.60 m` below the waterline) so a swimmer shifted `~0.40–0.55 m` laterally toward their lane rope remains squarely in front of their lane's touch-pad—as a dedicated decoupled entity so palm-to-pad wall contacts and post-touch wall holds can be verified unambiguously.\n- **`lane_divider_lines`**: Four longitudinal floating cylindrical-buoy lane-divider lines stretched at water level along the internal lane boundaries (`between Lanes 1/2, 2/3, 3/4, and 4/5`) from the North bulkhead southward down the pool.\n- **`pool_perimeter_walk_deck` (Single-Elevation Flat-Top Subdivided Walk Deck Contract)**: A dedicated, strictly horizontal flat-topped deck slab (`>= 400` triangles, `>= 0.15 m` slab thickness) forming the flat bulkhead officiating/starting walkway behind `Blocks 1..5` and its flush coplanar poolside inspection walk apron at a **single uniform top surface elevation (`max(v.z) == deck_top_z`)**. **Strictly keep `starting_blocks`, `perimeter_guardrails`, raised side pier steps, coping curbs, and walls decoupled and excluded from `pool_perimeter_walk_deck`**.\n- **`perimeter_guardrails`**: Continuous curved-corner tubular matte-clay safety guardrails running behind the narrow rear bulkhead basin and along the East/West perimeter galleries (`inputs/panel_1.jpg`, `inputs/panel_2.jpg`, `inputs/panel_3.jpg`).\n- **`natatorium_enclosure_and_basin`** & **`wall_pace_clock_hand`**: Full 3D indoor pool hall enclosure—main competition pool basin walls and `~2.0 m` floor, narrow rear basin behind the bulkhead bridge, stepped West/East bulkhead piers, overhead backstroke pennant cord spanning `West-to-East` high above the blocks (`>= 2.2 m` above the deck with triangular pennant flags hanging clear of all dive trajectories and sightlines), North gable wall with centered double-leaf portal & raised upper banner plaque, East/West sloped structural columns, high clerestory windows, vaulted ceiling trusses, and the static circular **East wall pace-clock dial housing** (`~0.9–1.0 m` diameter with four radial cross-bar reliefs as in `inputs/panel_3.jpg`). Mount **`wall_pace_clock_hand`** on the clock hub as a decoupled **single radially offset sweep pointer arm** (`~0.40–0.46 m` radial reach from central hub pin to outer rim—never a symmetric balanced cross; **keep any central cylindrical hub pin/cap inside `natatorium_enclosure_and_basin` and never merge a vertex-dense center hub cylinder into `wall_pace_clock_hand`**, so `wall_pace_clock_hand`'s unweighted vertex centroid sits out along the radial pointer arm at `r >= 0.18 m`) rotating continuously clockwise by `~96°–120°` over `Frames 1–384`.\n\n### B. Competitive Multi-Lane Relay & Officiating Cast (`10` Active Articulated Actors + Handheld Prop)\n- **4 Incoming 1st-Leg Freestyle Swimmers (`s2_in`, `s3_in`, `s4_in`, `s5_in` in `Lanes 2, 3, 4, 5`)**:\n  - At `Frame 1`, all four incoming swimmers are already in the water of `Lanes 2..5` (`~9.5 m` to `~14.5 m` South of the North bulkhead, framed inside `Shot 1`'s lower water foreground), sprinting freestyle northward (`Pool-South -> Pool-North`) at realistic competitive speeds (`~1.72–1.90 m/s`) with alternating over-water arm recovery, torso roll, and flutter kick.\n  - **Staggered Race Arrival Order**:\n    1. **`Lane 3` (`s3_in`, 1st place)** touches the `Lane 3` pad on `bulkhead_touch_pads` first around **`Frames 108–116`** (`~4.5–4.8 s`, squarely inside `Shot 2`);\n    2. **`Lane 5` (`s5_in`, 2nd place)** touches the `Lane 5` pad around **`Frames 132–140`** (`~5.5–5.8 s`);\n    3. **`Lane 4` (`s4_in`, 3rd place)** touches the `Lane 4` pad around **`Frames 162–172`** (`~6.75–7.15 s`);\n    4. **`Lane 2` (`s2_in`, 4th place)** touches the `Lane 2` pad around **`Frames 188–198`** (`~7.8–8.25 s`, squarely inside `Shot 3`).\n  - **Shock Absorption & Lateral Wall-Tuck Clearance**: Each incoming swimmer reaches forward so their outstretched block palm physically contacts their vertical `bulkhead_touch_pads` panel (never hovering short in open water). Flexing the loaded elbow and shoulder to absorb forward momentum without striking the head against the wall, each swimmer immediately drops/tucks low against the bulkhead wall (`torso < 0.80 m` from the wall, shifting `~0.40–0.55 m` laterally toward one side of their lane without crossing `lane_divider_lines` or climbing onto the deck) and holds one hand/forearm **in continuous physical wall-hold contact (`<= 0.12 m`) against `bulkhead_touch_pads` through `Frame 384`**, leaving the central overhead dive and breakout corridor completely clear.\n- **4 Outgoing 2nd-Leg Block Divers (`s2_out`, `s3_out`, `s4_out`, `s5_out` on `Blocks 2, 3, 4, 5`)**:\n  - Standing poised grounded on the flat bulkhead deck (`pool_perimeter_walk_deck`) directly behind `Blocks 2..5` across `Frames 1–14` (echoing the deck lineup in `inputs/panel_1.jpg`), all four outgoing swimmers step cleanly up onto `Blocks 2..5` during `Shot 1` (`Frames 18–84`), transferring weight smoothly onto the inclined block platforms and rear kick wedges so all four divers are firmly planted atop `starting_blocks` by `Frame 84`.\n  - **Pre-Touch Coil & Strict Zero-False-Start Causality (`takeoff_frame >= touch_frame`)**: As each lane's incoming swimmer enters the final `~3.0 m`, that lane's outgoing diver folds forward into a coiled relay track-start grab stance (hands gripping the front block lip or executing a controlled arm wind-up while **both feet remain firmly planted on `starting_blocks`**). **Strict Relay Legality**: No outgoing diver may initiate propulsive leg extension or leave the block before their lane's incoming teammate's hand physically touches `bulkhead_touch_pads`! Specifically, `s4_out` and `s2_out` must remain visibly planted/coiled on `Blocks 4` and `2` while `s3_out` and `s5_out` launch earlier.\n  - **Explosive Parabolic Relay Dive, `>= 0.30 m` Airborne Crossover & 2nd-Leg Breakout**: Upon their teammate's wall touch, each outgoing diver drives explosively with both legs (`~10–14 frames` push-off to toe-off), folding through the downward-reaching pike of `inputs/panel_2.jpg` (`s3_out`) and opening into the full **horizontally stretched airborne streamline flight** of `inputs/panel_3.jpg` (`s4_out`, `s2_out`, `s5_out`) along an Earth-gravity parabola (`g = 9.81 m/s²`). Each diver vaults cleanly over their wall-tucked teammate with **`>= 0.30 m` true 3D surface-to-surface clearance**, pierces `pool_water_surface` hands-first `~2.8–3.4 m` South of the bulkhead (`~13–16 frames` airtime), transitions smoothly into a submerged streamline glide (`~0.45–0.65 m` depth, `~3.2 m` out to `~7.5 m` out without abrupt bounce or freeze), and breaks surface into a high-tempo freestyle sprint toward `Pool-South`, preserving the staggered `Lane 3 (1st) > Lane 5 (2nd) > Lane 4 (3rd) > Lane 2 (4th)` race order through `Frame 384`.\n- **2 Active Poolside Officials (`j01_relay_takeoff_judge`, `j02_lane3_timer_official`) & `official_clipboard_stopwatch`**:\n  - **`j01_relay_takeoff_judge` (Continuously Walking Relay Takeoff Judge)**: Patrols along the rear officiating lane / flush East walk corridor of `pool_perimeter_walk_deck` (maintaining `>= 0.45 m` clearance from `starting_blocks`, `perimeter_guardrails`, `j02_lane3_timer_official`, and all swimmers). Across **`Frames 97–288`** (`8.00 s`), `j01_relay_takeoff_judge` must execute a **continuous, non-stop grounded alternating-foot inspection walk covering `>= 3.4 m` (`~4.0–5.2 m` at `~0.55–0.68 m/s` steady officiating gait, actively stepping across `> 75%` of `[97, 288]` without prolonged stationary pauses)**, turning head/visor to monitor the staggered takeoffs across `Blocks 3, 5, 4, and 2`.\n  - **`j02_lane3_timer_official` & `official_clipboard_stopwatch` (Bulkhead `Lane 3` Timer)**: Stationed on `pool_perimeter_walk_deck` beside `Block 3` holding the decoupled `official_clipboard_stopwatch` (`~0.32 m × 0.23 m` clipboard/stopwatch block prop) in closed block-hand contact (`<= 30 mm` throughout). Steps `~0.45–0.60 m` forward to the front bulkhead edge and hinges forward at the hips (`Frames 98–120`, echoing the leaning bulkhead observer beside `Block 3` in `inputs/panel_3.jpg`) to verify `s3_in`'s wall touch and click the stopwatch, then steps `~0.45–0.55 m` back (`>= 0.90 m` total 3D path travel across the clip) as `s3_out` launches into `Lane 3`.\n\n---\n\n## 3. Four-Phase Narrative & Four-Shot Multi-Camera Grammar (`16.0 s` / `384 Frames` @ `24 fps`)\n\nUse **three direct hard cuts** separating four distinct camera setups:\n\n1. **Phase 1 · Shot 1 (`0.00 s – 4.00 s`, `Frames 1 – 96`) — `shot_1_waterline_master_dolly` (Symmetrical Low Water-Line Master Dolly Grounded in `inputs/panel_1.jpg`)**:\n   - **Camera**: Positioned low above the center pool water (**`~0.45–0.75 m` above water level, `~20–24 m` South of the bulkhead at `Frame 1`**, matching `inputs/panel_1.jpg`'s low waterline perspective) aiming straight `Pool-North` to establish the symmetrical 5-lane bulkhead horizon (`Blocks 1..5` reading left-to-right `West -> East`), four receding `lane_divider_lines`, overhead pennant cord, rear guardrail, and centered North double-door portal (`inputs/panel_1.jpg`). Executes a smooth forward dolly-in (`>= 2.8 m` northward 3D camera travel) while keeping `starting_blocks`, `s2_out..s5_out`, and the lead center-lane incoming swimmer `s3_in` cleanly inside safe frame margins.\n   - **Action**: `s3_in`, `s5_in`, `s4_in`, and `s2_in` churn northward up `Lanes 3, 5, 4, and 2` in staggered formation with trailing approach wakes; atop the bulkhead deck, `s3_out`, `s5_out`, `s4_out`, and `s2_out` step decisively onto `Blocks 3, 5, 4, and 2` and settle their feet onto the platforms and kick wedges as `j02_lane3_timer_official` readies `official_clipboard_stopwatch` beside `Block 3` and `j01_relay_takeoff_judge` begins patrolling the deck.\n\n2. **Phase 2 · Shot 2 (`4.00 s – 7.00 s`, `Frames 97 – 168`) — `shot_2_lane3_frontal_exchange` (Telephoto Frontal `Block 3` Exchange Grounded in `inputs/panel_2.jpg`)**:\n   - **Camera**: Hard cut at `Frame 97` (`4.00 s`) to a frontal telephoto medium-close camera on the `Lane 3` centerline looking `Pool-North` at `Block 3` (legible raised numeral `3` and front grab bar, flanked symmetrically by `Blocks 2 & 4` and `j02_lane3_timer_official`, with vertical framing room below `Block 3` for the water touch and dive entry). Executes a restrained backward/pedestal tracking pull (`>= 0.6 m` 3D camera travel) to hold `s3_in`, `s3_out`, and `j02_lane3_timer_official` cleanly framed without bottom-edge clipping.\n   - **Action**: `s3_out` coils on `Block 3` while `j02_lane3_timer_official` steps forward and leans over the bulkhead lip. At `Frames 108–116`, `s3_in`'s outstretched palm strikes the `Lane 3` `bulkhead_touch_pads` panel and `s3_in` flexes/tucks low toward the `Lane 2/3` side. Immediately **after** `s3_in`'s touch, `s3_out` folds through `inputs/panel_2.jpg`'s signature downward-reaching pike and explodes off `Block 3` (`toe-off ~Frames 120–128`), vaulting `>= 0.30 m` clear over `s3_in` into a clean hands-first water entry `~3.1 m` South of the wall (`Frames 134–142`) and underwater streamline glide. Shortly after on the East side (`Frames 132–152`), `s5_in` touches the `Lane 5` pad and triggers `s5_out`'s legal block launch while `s4_out` and `s2_out` remain strictly planted on `Blocks 4` and `2`, and `j01_relay_takeoff_judge` walks steadily eastward along `pool_perimeter_walk_deck`.\n\n3. **Phase 3 · Shot 3 (`7.00 s – 11.50 s`, `Frames 169 – 276`) — `shot_3_diagonal_bulkhead_crossover` (West-Southwest Diagonal 3/4 Bulkhead Crossover Grounded in `inputs/panel_3.jpg`)**:\n   - **Camera**: Hard cut at `Frame 169` (`7.00 s`) to the diagonal 3/4 bulkhead viewpoint on the `Pool-West-Southwest` side near `Block 2` looking `Northeast` across the receding row of `Blocks 2, 3, 4, and 5` along screen-left, open competition lane water across screen-right, and the `Pool-East` guardrail, clerestory columns, and circular **wall pace-clock** (`wall_pace_clock_hand`) in the upper-right background (`inputs/panel_3.jpg`). Executes a smooth controlled lateral/arcing glide (`>= 1.4 m` 3D camera travel) keeping `s2_in`, `s2_out`, `s4_in`, `j01_relay_takeoff_judge`, and `wall_pace_clock_hand` continuously framed with ample right-side lead room for the airborne dives.\n   - **Action**: Captures `s4_in` completing/holding the `Lane 4` wall touch (`~Frames 162–172`) and `s4_out` exploding off `Block 4` into **`inputs/panel_3.jpg`'s iconic horizontally stretched airborne streamline flight** (`~Frames 176–196`, `>= 0.30 m` above tucked `s4_in`) into a crisp splash entry `~3.2 m` out (`s3_out` and `s5_out` breaking surface into freestyle sprint farther right). In the foreground on `Block 2`, `s2_out` holds the deep coiled track-start grab stance of `inputs/panel_3.jpg` until `s2_in`'s palm meets the `Lane 2` touch-pad (`~Frames 188–198`), then drives off `Block 2` (`~Frames 200–210`) over tucked `s2_in` into `Lane 2` (`~Frames 216–226`). Throughout `Shot 3`, `j01_relay_takeoff_judge` walks continuously with grounded alternating footsteps along `pool_perimeter_walk_deck` while `wall_pace_clock_hand` sweeps steadily clockwise on the East wall.\n\n4. **Phase 4 · Shot 4 (`11.50 s – 16.00 s`, `Frames 277 – 384`) — `shot_4_elevated_lateral_sprint_crane` (Elevated West-Southwest Lateral Tracking Crane Down the Pool)**:\n   - **Camera**: Hard cut at `Frame 277` (`11.50 s`) to an elevated lateral crane camera (`~3.2–4.2 m` above water level on the `Pool-West-Southwest` side) tracking smoothly `Pool-South` alongside the competition lanes (`>= 4.5 m` 3D camera travel) while angled `East / East-Northeast` across `Lanes 2..5`—preserving `180°` hemisphere continuity (`North bulkhead` toward screen-left/rear, `South sprint direction` toward screen-right, `Lane 2` near to `Lane 5` far) and keeping all four outgoing 2nd-leg swimmers (`s2_out`, `s3_out`, `s4_out`, `s5_out`) framed inside safe margins through `Frame 384`.\n   - **Action**: Having completed `s2_out`'s surface breakout around the start of `Shot 4`, all four 2nd-leg swimmers (`s3_out` leading in `Lane 3`, `s5_out` 2nd in `Lane 5`, `s4_out` 3rd in `Lane 4`, `s2_out` 4th in `Lane 2`) power southward toward mid-pool (`~15–22 m` from the bulkhead by `Frame 384`) with rhythmic freestyle arm strokes, body roll, and trailing V-wakes, while all four 1st-leg swimmers (`s2_in..s5_in`) remain safely tucked at the North bulkhead wall.\n\n---\n\n## 4. Physical, Kinematic & Deliverable Requirements\n\n- **Causal Persistence & Zero Solid Interpenetration**: Keep all solid actors, `lane_divider_lines`, `starting_blocks`, and `perimeter_guardrails` strictly free of volumetric mesh interpenetration (`water is penetrable; ropes, blocks, rails, deck, and swimmer bodies are not`). Surface wakes and entry ripple rings must evolve continuously across camera cuts rather than resetting on cut frames.\n- **Grounded Deck Gait vs. Aquatic Stroke & Parabolic Flight**: Ensure `j01_relay_takeoff_judge`'s planted stance foot locks cleanly without horizontal ice-skating on `pool_perimeter_walk_deck` across `Frames 97–288`; ensure every dive follows true projectile curvature (`g = 9.81 m/s²`) into hydrodynamic underwater deceleration, and every surface sprint exhibits authentic alternating freestyle limb articulation rather than rigid-body translation.\n- **Deliverables**: Write `submission/scene.blend`, `submission/output.mp4` (`1920 × 1080`, `24 fps`, `384 frames`, `16.0 s`), and `submission/scene_manifest.json` conforming strictly to `SCENE_MANIFEST.md` and `PROTOCOL.md`.\n",
+      "prompt_md_zh": "# 任务：室内多泳道混合接力到边交接 —— 四泳道错峰触壁物理因果、出发台腾空飞跃交越与池畔执裁系统构建\n\n请在 **Blender 4.5 LTS** 中基于三张多视角分镜参考照片（`inputs/panel_1.jpg`、`inputs/panel_2.jpg`、`inputs/panel_3.jpg`），并严格遵循 `inputs/granularity_reference.png` 所示的**关节体块几何粒度与无贴图哑光纯灰白素模（Neutral Clay-White）着色规范**，构建一座空间完全统一、物理高度自洽的室内竞赛游泳馆动态三维世界。渲染输出一段 **16.0 秒**（`24 fps` 共 `384 帧`，分辨率 `1920 × 1080`，H.264 `.mp4`，无音频）的**四阶段、四分镜多机位序列**，完整呈现**四条活跃竞赛泳道（`2 道、3 道、4 道、5 道`）错峰自由泳到边触壁触发第二棒出发台爆发跳水交越**、两名池畔执裁裁判动态巡视与俯身核验触壁、以及东墙圆形步速钟连续扫秒的全景耦合过程。\n\n---\n\n## 1. 白模几何着色粒度、半透明水体可读性条款与固定世界罗盘\n\n1. **关节体块 · 纯灰白无贴图素模规范（`inputs/granularity_reference.png`）**：\n   - 全场 **10 名动态人物角色**（`8` 名竞赛接力泳者 + `2` 名池畔裁判）以及所有**固体建筑结构、出发台与执裁道具**，必须统一采用与 `inputs/granularity_reference.png` 一致的**无贴图哑光中性纯灰白 / 浅陶白素模材质**（仅允许在纯白至浅灰白中性明度阶梯之间做轻微明度区分，配合柔和顶光与接触阴影凸显立体轮廓；**严禁使用任何 UV 位图照片贴图、严禁将参考图直接投射到模型表面、严禁绘制泳衣花纹或采用高饱和多色彩色分件编码**）。\n   - **关节体块人物解剖结构**：每名泳者与裁判均须采用与 `inputs/granularity_reference.png` 一致的分段关节层级绑定：带水平凸起护目镜/遮阳横条的圆润体块头部（标示视线朝向，无五官雕刻、无发丝细节）、圆柱颈部、胸腔与骨盆上下两段式体块躯干、在肩/肘/腕真实枢轴转动的大臂、前臂与扁平体块/划水板手掌（无独立五指指节），以及在髋/膝/踝真实枢轴屈伸的大腿、小腿与体块脚掌。\n   - **半透明水体光学可读性条款（`pool_water_surface`）**：与固体纯灰白建筑和人物不同，主泳池水体与水面 `pool_water_surface` **必须采用干净无贴图的半透明 / 透光折射或 Alpha 混合中性水面材质**（配合简洁的无贴图灰白冲刺尾流、池壁回旋水花与入水扩散涟漪环体块）。水是泳者穿行与排开的流体介质而非不透明刚性地面，必须确保水下第一棒冲刺躯干、前伸手掌触碰水线立式触壁板、触壁后偏侧收身避让以及第二棒入水后的水下流线型潜泳滑行在所有机位下对人眼与多模态视觉评测均清晰可读。\n\n2. **固定四向世界空间泳池罗盘与严格 180° 摄影半球规则**：\n   为确保跨四次分镜切换的空间方位零混淆，全馆严格锚定于单一固定世界罗盘：\n   - **`池北`（`Pool-North` / `North` —— 出发台桥廊端）**：架设 `1–5` 号出发台（`starting_blocks`）及正下方北端垂直池壁水线触壁板（`bulkhead_touch_pads`）的出发桥廊端；桥廊后方依次为窄浅水后廊池、后侧管状护栏（`perimeter_guardrails`）、居中的北端双扇玻璃框门洞（带上方横亮窗）及北山墙高位长方形横幅浮雕匾额（对应 `inputs/panel_1.jpg` 与 `inputs/panel_2.jpg` 正前方）。\n   - **`池南`（`Pool-South` / `South` —— 主竞赛泳道延伸方向）**：自北端出发桥廊向南延伸至池中及远端折返池壁的开阔竞赛水域（建模长度 `>= 25 m`）。\n   - **`池西`（`Pool-West` / `West` —— `1` 道 / `1` 号出发台侧）**：对应 `inputs/panel_1.jpg` 与 `inputs/panel_2.jpg` 画面左侧，以及 `inputs/panel_3.jpg` 左前景机位所在侧，连接西侧阶梯混凝土墩台与西侧馆墙。\n   - **`池东`（`Pool-East` / `East` —— `5` 道 / `5` 号出发台与步速钟侧）**：对应 `inputs/panel_1.jpg` 与 `inputs/panel_2.jpg` 画面右侧，以及 `inputs/panel_3.jpg` 远景侧墙；包含东侧阶梯墩台、池侧走道、管状护栏、倾斜结构壁柱、高位采光带窗以及悬挂于东墙高处的**圆形步速钟**与连续旋转指针 `wall_pace_clock_hand`。\n   - **泳道排序与严格 180° 半球一致性**：`1` 至 `5` 道（单道标准宽度约 `2.3–2.5 m`）严格按 `自西向东` 排列（`1` 号台最西 -> `3` 号台居中 -> `5` 号台最东）。全部四个分镜相机必须严格位于 **`池南 / 西南偏西`（`South / West-Southwest`）180° 半球内**（分镜 1 与 2 朝 `北` 拍摄，分镜 3 朝 `东北` 斜拍，分镜 4 在西/西南高机位朝 `东 / 东北偏东` 俯拍并同步向 `南` 跟移），从而保证 `西 -> 东` 泳道排列以及分镜 3 切入分镜 4 时 `北端桥廊（画面左侧） -> 向南冲刺（画面右侧）` 的运动方向绝不发生 180° 反轴跳切。\n\n---\n\n## 2. 分镜参考建筑结构与多泳道竞赛接力及执裁阵容（`19` 项独立解耦实体）\n\n### A. 基于分镜照片的游泳馆三维结构与功能设施\n全场仅构建一套世界坐标完全锁定的三维游泳馆（严禁在不同分镜间移动池壁、出发台或分道线）：\n- **`starting_blocks`（`1–5` 号竞赛出发台）**：沿北端桥廊临水前缘居中对准 `1–5` 道锚定。严格参照 `inputs/panel_1.jpg`、`inputs/panel_2.jpg` 与 `inputs/panel_3.jpg`，每座出发台均须包含带**清晰立体浮雕编号（`1`、`2`、`3`、`4`、`5`）**的竖直基座、前缘下方水平 U 形仰泳握手横杆、距水面约 `0.55–0.70 m` 且向南微倾约 `10°` 的起跳顶台面，以及台面后缘倾斜蹬离后踢板（Track-Start Kick Wedge）。\n- **`bulkhead_touch_pads`（北壁水线立式触壁板）**：在 `1–5` 号出发台正下方的北端垂直池壁水线处设置五块独立解耦的立式矩形触壁计时板——每块触壁板**沿本泳道水平跨宽约 `1.6–2.0 m`**（竖向横跨水面上方约 `0.30 m` 至水面下方约 `0.60 m`），使触壁后向单侧分道线横移约 `0.40–0.55 m` 的泳者仍完全正对本泳道触壁板——用于精确检验各泳道第一棒手掌到边触壁及触壁后连续扶壁停靠接触。\n- **`lane_divider_lines`（浮标分道线）**：沿 `1/2`、`2/3`、`3/4`、`4/5` 道四条内部泳道分界线纵向铺设于水面的圆柱串珠浮标分道绳。\n- **`pool_perimeter_walk_deck`（单一标高平顶细分巡视走道板契约）**：将 `1–5` 号出发台后方的水平桥廊执裁走道及其齐平相连的池侧巡视走道构建为独立的**单一顶面标高水平平顶厚板网格**（三角面数 `>= 400`，板厚 `>= 0.15 m`，顶面所有顶点最高高度严格统一为 `max(v.z) == deck_top_z`）。**严禁将 `starting_blocks`、`perimeter_guardrails`、高出走道的两侧阶梯墩台、挡水沿或墙体合并进 `pool_perimeter_walk_deck`**。\n- **`perimeter_guardrails`（管状安全护栏）**：沿后侧浅水廊池后缘及东西两侧看台/走道边缘连续布置的圆角管状哑光纯灰白护栏（见三张分镜图）。\n- **`natatorium_enclosure_and_basin` 与 `wall_pace_clock_hand`（建筑围护壳体与东墙旋转步速钟指针）**：完整三维围护空间——主竞赛池池壁与约 `2.0 m` 深池底、桥廊后方窄浅水廊池、东西阶梯混凝土墩台、横跨桥廊上空（距甲板高度 `>= 2.2 m`、不遮挡任何跳水轨迹与触壁视线）的仰泳三角旗横绳、北端居中双扇玻璃门洞与上方长方形横幅匾额、东西倾斜结构壁柱、高位采光窗带、拱形/坡顶屋架，以及东墙高处静态圆形**步速钟表盘外壳**（直径约 `0.9–1.0 m`，带四向十字刻度浮雕，见 `inputs/panel_3.jpg` 右上方）。将 **`wall_pace_clock_hand`** 作为独立解耦的**单侧径向偏置扫秒指针臂**（自中心轴销单侧向表圈外缘延伸约 `0.40–0.46 m`，严禁做成中心对称双端平衡十字杆；**中心圆柱轴销/轴帽须保留在 `natatorium_enclosure_and_basin` 内，严禁将顶点密集的中心轴柱合并进 `wall_pace_clock_hand`**，确保 `wall_pace_clock_hand` 的无权重顶点几何质心位于径向指针臂外侧 `r >= 0.18 m` 处）安装于表盘中心，并在 `1..384` 帧全程连续顺时针匀速扫过约 `96°–120°`。\n\n### B. 四泳道竞赛接力阵容与双池畔裁判（`10` 名动态关节角色 + 手持道具）\n- **4 名第一棒到边自由泳冲刺选手（`2、3、4、5` 道：`s2_in`、`s3_in`、`s4_in`、`s5_in`）**：\n  - 第 `1` 帧时，四名第一棒选手已在 `2..5` 道水中（距北端桥廊池壁约 `9.5 m` 至 `14.5 m`，位于分镜 1 水面前景视锥内），以真实竞赛自由泳速度（约 `1.72–1.90 m/s`）做左右交替水上移臂、躯干侧转与打腿动作向北冲刺。\n  - **错峰梯次到边触壁时序**：\n    1. **`3` 道领游选手（`s3_in`，第 1 名）** 于 **`108–116 帧`** 前后（约 `4.5–4.8 s`，完整处于分镜 2 中心）率先伸掌触碰 `3` 道 `bulkhead_touch_pads`；\n    2. **`5` 道次席选手（`s5_in`，第 2 名）** 于 **`132–140 帧`** 前后（约 `5.5–5.8 s`）触碰 `5` 道触壁板；\n    3. **`4` 道第三名选手（`s4_in`，第 3 名）** 于 **`162–172 帧`** 前后（约 `6.75–7.15 s`）触碰 `4` 道触壁板；\n    4. **`2` 道第四名选手（`s2_in`，第 4 名）** 于 **`188–198 帧`** 前后（约 `7.8–8.25 s`，完整处于分镜 3 内）触碰 `2` 道触壁板。\n  - **屈肘缓冲与偏侧收身避让**：每名到边选手前伸体块手掌必须真实贴合北壁立式 `bulkhead_touch_pads`（严禁悬停在半途水中假触壁），随即通过肩肘弯曲与水阻自然吸收前冲动量（头部绝不撞壁），并在触壁后立即下沉收身贴靠于北壁旁（躯干距北壁 `< 0.80 m`，同时在本泳道内向单侧分道线柔和横移约 `0.40–0.55 m` 以彻底让出正上方跳水与潜泳走廊，严禁翻上池岸或穿越 `lane_divider_lines`），保持单手/前臂**在直至第 `384` 帧的全程中与 `bulkhead_touch_pads` 保持连续物理贴壁扶靠接触（`<= 0.12 m`）**。\n- **4 名第二棒出发台跳水接力选手（`2、3、4、5` 号台：`s2_out`、`s3_out`、`s4_out`、`s5_out`）**：\n  - 在 `1–14 帧` 期间双脚实地站立于 `2..5` 号出发台正后方的水平桥廊走道板（`pool_perimeter_walk_deck`）上待命（呼应 `inputs/panel_1.jpg` 台后列队构图）；在分镜 1（`18–84 帧`）期间依次稳步迈上 `2..5` 号出发台斜台面，清晰展现重心从走道支撑脚转移至台面踏步脚并踏稳后踢板的过程，至第 `84` 帧前四人全部稳固驻立于 `starting_blocks` 之上。\n  - **触壁前抓台蓄力与严格“零抢跳”物理门控（`离台帧 >= 触壁帧`）**：当本道第一棒队友冲入距壁最后 `~3.0 m` 时，台上的第二棒选手俯身屈髋进入蹲踞式抓台蓄力预备姿态（双手扣握台前缘或做接力摆臂蓄力，但**双脚必须稳固踩踏在 `starting_blocks` 台面上**）。**铁律**：在本道第一棒队友手掌真实触碰 `bulkhead_touch_pads` 之前，台上选手严禁提前启动蹬伸离台！尤其在 `s3_out` 与 `s5_out` 先后跃出期间，尚未到边的 `s4_out` 与 `s2_out` 必须依然稳固驻留在 `4` 号与 `2` 号出发台上。\n  - **地球重力抛物线爆发跳水、`>= 0.30 m` 腾空交越与第二棒破水冲刺**：本道触壁瞬间，第二棒选手双腿爆发蹬离台面（约 `10–14 帧` 发力推伸至足尖离台），先后展现 `inputs/panel_2.jpg` 标志性的折叠下探姿态（`s3_out`）与 `inputs/panel_3.jpg` 标志性的**空中水平全力流线型伸展飞跃姿态**（`s4_out`、`s2_out`、`s5_out`），沿符合地球重力（`g = 9.81 m/s²`）的平直抛物线飞跃下方收身队友正上方（**两泳者三维网格表面最小净空 `>= 0.30 m`**），在距北壁以南约 `2.8–3.4 m` 处双手领先破水入池（滞空约 `13–16 帧`），随即顺畅衔接入水阻减速的水下流线型潜泳滑行（水下约 `0.45–0.65 m` 深，滑行至距壁约 `7.5 m` 处，无突兀弹跳或急停），并依次破水转入向南高速自由泳冲刺，保持 `3 道（第 1）> 5 道（第 2）> 4 道（第 3）> 2 道（第 4）` 的梯次领先格局直至第 `384` 帧。\n- **2 名池畔动态执裁裁判（`j01_relay_takeoff_judge`、`j02_lane3_timer_official`）与 `official_clipboard_stopwatch`**：\n  - **`j01_relay_takeoff_judge`（连续步行巡视的接力出发判罚裁判）**：沿 `pool_perimeter_walk_deck` 后侧执裁通道/齐平东侧走道巡视（与 `starting_blocks`、`perimeter_guardrails`、`j02_lane3_timer_official` 及所有泳者保持 `>= 0.45 m` 水平净距）。在 **`97–288 帧`**（`8.00 s`）区间内，必须执行**连续不间断的交替踏步实地步行巡视，累计及净步行位移 `>= 3.4 m`（建议约 `4.0–5.2 m`，步速约 `0.55–0.68 m/s`，活跃迈步帧占比 `> 75%`，严禁长时间原地站立稀释步态）**，配合头部转向依次审视各台交接离台合法性。\n  - **`j02_lane3_timer_official` 与 `official_clipboard_stopwatch`（桥廊 `3` 道计时核验裁判）**：驻立于 `3` 号出发台侧旁的 `pool_perimeter_walk_deck` 上，体块手掌全程紧握独立解耦的 `official_clipboard_stopwatch`（约 `0.32 m × 0.23 m` 计时夹板秒表体块，接触间隙 `<= 30 mm`）。在 `98–120 帧` 向前迈步约 `0.45–0.60 m` 至桥廊临水前缘并屈髋俯身下望（还原 `inputs/panel_3.jpg` 中 `3` 号台旁俯身核验触壁的观察员姿态），在 `s3_in` 触壁瞬间按表确认，随后在 `s3_out` 跃入水中后稳步后撤约 `0.45–0.55 m` 记录分段成绩（全片三维路径总行程 `>= 0.90 m`）。\n\n---\n\n## 3. 四阶段叙事与四分镜多机位运镜语法（`16.0 s` / `384 帧` @ `24 fps`）\n\n全片通过**三次干脆硬切**串联四个空间连续的分镜机位：\n\n1. **阶段 1 · 分镜 1（`0.00 s – 4.00 s`，`Frames 1 – 96`）—— `shot_1_waterline_master_dolly`（锚定 `inputs/panel_1.jpg` 的低水面对称北向全景推进镜头）**：\n   - **机位与运镜**：低悬于泳池中轴水面上方（**距水面高约 `0.45–0.75 m`、第 `1` 帧距北端桥廊以南约 `20–24 m`**，还原 `inputs/panel_1.jpg` 低水面透视视角）正朝 `池北` 对称构图，完整建立五座出发台（`1..5` 号自左向右即 `自西向东` 排列）、四条向镜头延伸的 `lane_divider_lines`、上方仰泳三角旗绳、后侧护栏及北墙居中双扇玻璃门洞（`inputs/panel_1.jpg`）。相机平稳向北推进（三维相机位移 `>= 2.8 m`），全程将 `starting_blocks`、`s2_out..s5_out` 及中轴领游到边选手 `s3_in` 稳固框入安全画幅内。\n   - **画面动作**：水中 `s3_in`、`s5_in`、`s4_in`、`s2_in` 呈错峰梯队携尾流向北高速自由泳冲刺；桥廊走道上 `s3_out`、`s5_out`、`s4_out`、`s2_out` 依次踏上 `3、5、4、2` 号出发台并踩稳起跳楔板，`j02_lane3_timer_official` 在 `3` 号台旁持夹板秒表就位，`j01_relay_takeoff_judge` 开始沿后侧走道迈步巡视。\n\n2. **阶段 2 · 分镜 2（`4.00 s – 7.00 s`，`Frames 97 – 168`）—— `shot_2_lane3_frontal_exchange`（锚定 `inputs/panel_2.jpg` 的 `3` 号出发台正轴长焦交接镜头）**：\n   - **机位与运镜**：第 `97` 帧（`4.00 s`）硬切至 `3` 道中轴线正朝 `池北` 的长焦中近景机位，居中框住带清晰立体编号 `3` 与前握手杆的 `3` 号出发台（左右两侧带出 `2` 号与 `4` 号台及 `j02_lane3_timer_official`，且在 `3` 号台下方预留充足水面画幅以完整呈现水线触壁与跳水入水，避免照搬原图紧裁导致下缘裁切）。相机做克制平滑的后拉/微俯仰跟焦运动（三维相机位移 `>= 0.6 m`），确保 `s3_in`、`s3_out` 与 `j02_lane3_timer_official` 全程完整在框。\n   - **画面动作**：`s3_out` 在 `3` 号台上抓台蓄力，`j02_lane3_timer_official` 上前一步俯身探看池壁水线。`108–116 帧` `s3_in` 前伸手掌扎实拍击 `3` 道 `bulkhead_touch_pads` 并屈肘偏西收身下沉避让；严格在触壁**之后**，`s3_out` 呈现 `inputs/panel_2.jpg` 折叠下探起跳姿态并双腿爆发蹬离 `3` 号台（约 `120–128 帧` 离台），以 `>= 0.30 m` 垂直净空飞跃 `s3_in` 上方，于距壁约 `3.1 m` 处双手破水入池（`134–142 帧`）转入水下流线滑行。紧接着东侧 `5` 道 `s5_in` 触壁（`132–140 帧`）触发 `s5_out` 合法起跳，而 `s4_out` 与 `s2_out` 依然稳固驻台待命，`j01_relay_takeoff_judge` 在台后走道向东匀速步行巡视。\n\n3. **阶段 3 · 分镜 3（`7.00 s – 11.50 s`，`Frames 169 – 276`）—— `shot_3_diagonal_bulkhead_crossover`（锚定 `inputs/panel_3.jpg` 的西南偏西四分之三斜向桥廊交越镜头）**：\n   - **机位与运镜**：第 `169` 帧（`7.00 s`）硬切至 `西南偏西`（`Block 2` 外侧近端）朝 `东北` 斜视的经典接力机位：画面左侧由近及远依次排开 `2、3、4、5` 号出发台，画面中右侧为开阔竞赛水面，右上方远景呈现东侧护栏、采光壁柱及带旋转指针 `wall_pace_clock_hand` 的东墙圆形步速钟（`inputs/panel_3.jpg`）。相机做平滑受控的侧移/微弧线跟拍（三维相机位移 `>= 1.4 m`），全程稳框 `s2_in`、`s2_out`、`s4_in`、`j01_relay_takeoff_judge` 与 `wall_pace_clock_hand`，并为右侧空中跳水预留充足前导空间。\n   - **画面动作**：完整捕捉 `4` 道 `s4_in` 到边触壁（约 `162–172 帧`）后，`s4_out` 从 `4` 号台爆发蹬出，在收身贴壁的 `s4_in` 上方（净空 `>= 0.30 m`）舒展成 **`inputs/panel_3.jpg` 标志性的空中水平流线型飞跃姿态**（约 `176–196 帧`），于距壁约 `3.2 m` 处激起水花入水（右侧更远处 `s3_out` 与 `s5_out` 已先后破水转入自由泳冲刺）。左前景 `2` 号台上，`s2_out` 保持 `inputs/panel_3.jpg` 深蹲抓台预备姿态直至 `s2_in` 触碰 `2` 道触壁板（约 `188–198 帧`），随即爆发蹬离 `2` 号台（约 `200–210 帧`）飞跃 `s2_in` 破水入池（约 `216–226 帧`）。与此同时，后景走道上 `j01_relay_takeoff_judge` 持续迈步巡视，东墙 `wall_pace_clock_hand` 连续顺时针扫秒。\n\n4. **阶段 4 · 分镜 4（`11.50 s – 16.00 s`，`Frames 277 – 384`）—— `shot_4_elevated_lateral_sprint_crane`（西南侧高位横向南移摇臂追焦冲刺镜头）**：\n   - **机位与运镜**：第 `277` 帧（`11.50 s`）硬切至 `池西 / 西南偏西` 侧距水面高约 `3.2–4.2 m` 的高位侧向摇臂相机，镜头朝向 `东 / 东北偏东` 俯瞰横跨 `2..5` 道并同步向 `池南` 平稳跟移（三维相机位移 `>= 4.5 m`）——严守 180° 轴线连续性（北端桥廊位于画面左后侧，向南冲刺方向朝画面右侧，由近及远依次为 `2..5` 道），全程将全部四名第二棒冲刺选手（`s2_out`、`s3_out`、`s4_out`、`s5_out`）稳固纳入安全画幅直至第 `384` 帧。\n   - **画面动作**：随着 `s2_out` 在分镜 4 初段完成破水出水，全部四名第二棒选手按 `3 道 s3_out（第 1）> 5 道 s5_out（第 2）> 4 道 s4_out（第 3）> 2 道 s2_out（第 4）` 的错峰梯队携 V 形尾流向南朝池中全力自由泳竞速冲刺（至第 `384` 帧游至距北壁约 `15–22 m` 处），而北端桥廊池壁处四名第一棒选手（`s2_in..s5_in`）依然安全贴壁停靠。\n\n---\n\n## 4. 物理、运动学与交付硬性约束\n\n- **因果状态持久性与零固体穿模**：所有人物刚体/关节段、`lane_divider_lines`、`starting_blocks` 与 `perimeter_guardrails` 之间严禁发生三维网格体积穿模（水体允许穿行，分道线、出发台、护栏、甲板与泳者身体严禁互穿）。水面尾流与入水扩散涟漪环须跨切镜连续演化消散，不得在切镜帧突然清空重置。\n- **甲板实地步态 vs. 水中划水与重力抛物线飞行**：确保 `j01_relay_takeoff_judge` 在 `97–288 帧` 沿平顶 `pool_perimeter_walk_deck` 行走时支撑脚稳固锁地零滑步；确保每次跳水腾空严格遵循 `g = 9.81 m/s²` 抛物线曲率并自然过渡至水下流体阻力减速滑行，所有水面自由泳须具备真实的双臂交替移臂划水、躯干滚动与打腿关节运动，严禁僵硬平板平移。\n- **标准交付物**：按 `SCENE_MANIFEST.md` 与 `PROTOCOL.md` 规范输出 `submission/scene.blend`、`submission/output.mp4`（`1920 × 1080`，`24 fps`，`384 帧`，`16.0 s`）及 `submission/scene_manifest.json`。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric decoupling, static world-lock, staggered wall-pad contact, airborne relay-crossover clearance, zero-false-start block gating, multi-agent trajectory travel, non-penetration, deck-walker anti-skating, and 4-shot camera frustum evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `384`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"s2_in\": { \"object_names\": [\"<mesh_or_armature_of_lane_2_incoming_1st_leg_freestyle_swimmer>\"] },\n    \"s3_in\": { \"object_names\": [\"<mesh_or_armature_of_lane_3_incoming_1st_leg_freestyle_swimmer>\"] },\n    \"s4_in\": { \"object_names\": [\"<mesh_or_armature_of_lane_4_incoming_1st_leg_freestyle_swimmer>\"] },\n    \"s5_in\": { \"object_names\": [\"<mesh_or_armature_of_lane_5_incoming_1st_leg_freestyle_swimmer>\"] },\n    \"s2_out\": { \"object_names\": [\"<mesh_or_armature_of_lane_2_outgoing_2nd_leg_block_diver>\"] },\n    \"s3_out\": { \"object_names\": [\"<mesh_or_armature_of_lane_3_outgoing_2nd_leg_block_diver>\"] },\n    \"s4_out\": { \"object_names\": [\"<mesh_or_armature_of_lane_4_outgoing_2nd_leg_block_diver>\"] },\n    \"s5_out\": { \"object_names\": [\"<mesh_or_armature_of_lane_5_outgoing_2nd_leg_block_diver>\"] },\n    \"j01_relay_takeoff_judge\": { \"object_names\": [\"<mesh_or_armature_of_actively_walking_relay_takeoff_judge>\"] },\n    \"j02_lane3_timer_official\": { \"object_names\": [\"<mesh_or_armature_of_bulkhead_lane_3_timer_official>\"] },\n    \"official_clipboard_stopwatch\": { \"object_names\": [\"<handheld_timing_clipboard_and_stopwatch_block_prop_meshes>\"] },\n    \"wall_pace_clock_hand\": { \"object_names\": [\"<radially_offset_single_rotating_sweep_hand_mesh_of_east_wall_pace_clock>\"] },\n    \"starting_blocks\": { \"object_names\": [\"<numbered_starting_blocks_1_through_5_pedestals_wedges_numerals_and_grab_bars>\"] },\n    \"bulkhead_touch_pads\": { \"object_names\": [\"<vertical_waterline_wall_touch_pad_panels_mounted_on_north_bulkhead_beneath_blocks_1_to_5>\"] },\n    \"lane_divider_lines\": { \"object_names\": [\"<four_longitudinal_cylindrical_buoy_lane_divider_rope_assemblies>\"] },\n    \"pool_perimeter_walk_deck\": { \"object_names\": [\"<single_elevation_flat_top_subdivided_bulkhead_and_side_walk_deck_slab_mesh>\"] },\n    \"perimeter_guardrails\": { \"object_names\": [\"<tubular_rear_and_side_perimeter_safety_guardrail_meshes>\"] },\n    \"pool_water_surface\": { \"object_names\": [\"<translucent_pool_water_surface_volume_and_keyframed_wake_splash_meshes>\"] },\n    \"natatorium_enclosure_and_basin\": { \"object_names\": [\"<pool_basin_walls_floor_rear_basin_stepped_piers_overhead_pennants_doors_columns_roof_and_clock_dial_housing>\"] }\n  },\n  \"shots\": {\n    \"shot_1_waterline_master_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 96\n    },\n    \"shot_2_lane3_frontal_exchange\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 97,\n      \"end_frame\": 168\n    },\n    \"shot_3_diagonal_bulkhead_crossover\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 169,\n      \"end_frame\": 276\n    },\n    \"shot_4_elevated_lateral_sprint_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 277,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"lane3_wall_touch_and_tuck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane3_block_dive_crossover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane5_wall_touch_and_tuck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane5_block_dive_crossover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane4_wall_touch_and_tuck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane4_block_dive_crossover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane2_wall_touch_and_tuck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane2_block_dive_crossover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Strict 19-Entity Decoupling**: Keep all 19 entities strictly decoupled as distinct object sets:\n  - Never merge any two swimmers or officials, never merge `official_clipboard_stopwatch` into `j02_lane3_timer_official`, and never merge `wall_pace_clock_hand` into the static pace-clock dial housing (`natatorium_enclosure_and_basin`).\n  - **Flat-Top Subdivided Walk Deck Contract (`pool_perimeter_walk_deck`)**: Model `pool_perimeter_walk_deck` as a dedicated, single-elevation flat-topped horizontal deck slab (`>= 400` triangles, `>= 0.15 m` slab thickness) whose highest vertex elevation equals the exact flat walking plane (`max(v.z) == deck_top_z`) shared by `j01_relay_takeoff_judge` and `j02_lane3_timer_official`. **Never merge `starting_blocks`, `perimeter_guardrails`, raised side piers/steps, coping curbs, or walls into `pool_perimeter_walk_deck`**, so planted-foot stance detection resolves the exact flat deck surface.\n  - **Radially Offset Single Sweep Hand (`wall_pace_clock_hand`)**: Model `wall_pace_clock_hand` as a single radially offset pointer arm extending outward from the central clock hub toward the outer dial rim (`~0.40–0.46 m` radial reach, not a symmetric centered cross). **Keep any central cylindrical hub pin/cap inside `natatorium_enclosure_and_basin` — never merge a vertex-dense center hub cylinder into `wall_pace_clock_hand` — so `wall_pace_clock_hand`'s unweighted vertex centroid sits out along the radial pointer arm (`r >= 0.18 m`)** and sweeps smoothly around the dial face across `Frames 1..384`.\n  - **Dedicated Vertical Touch-Pads (`bulkhead_touch_pads`)**: Model the 5 vertical waterline touch-pad panels mounted on the North bulkhead wall centered directly beneath `Blocks 1..5`—each panel spanning **`~1.6–2.0 m` horizontally across its lane** (`~0.30 m` above to `~0.60 m` below the waterline) so laterally tucked swimmers remain directly in front of their lane's touch-pad—as a dedicated entity decoupled from `natatorium_enclosure_and_basin` and `starting_blocks`.\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `384`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `lane3_wall_touch_and_tuck`, `lane5_wall_touch_and_tuck`, `lane4_wall_touch_and_tuck`, `lane2_wall_touch_and_tuck`: Respective incoming swimmer (`s3_in`, `s5_in`, `s4_in`, `s2_in`) entering final `~1.5 m` wall reach (`start_frame`), **exact palm-to-touch-pad physical contact frame** against `bulkhead_touch_pads` (`contact_frame`), through lateral wall-tuck clearance settle (`end_frame`).\n  - `lane3_block_dive_crossover`, `lane5_block_dive_crossover`, `lane4_block_dive_crossover`, `lane2_block_dive_crossover`: Respective outgoing diver (`s3_out`, `s5_out`, `s4_out`, `s2_out`) initiating explosive leg push-off on `starting_blocks` strictly at or after that lane's wall-touch `contact_frame` (`start_frame`), **mid-air horizontal flight crossover frame** passing cleanly above the tucked incoming swimmer with `>= 0.30 m` 3D surface clearance (`contact_frame`), through hands-first water entry completion (`end_frame`).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何解耦核验、静态建筑世界坐标锁定、四泳道错峰触壁接触、出发台腾空交越净空、零抢跳驻台门控、多主体轨迹位移、网格防穿模、巡视裁判支撑脚抗滑步以及四分镜相机视锥评测，请严格按以下 JSON 键名结构保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称与基于 1 的帧号（`1` 至 `384`）：\n\n```json\n{\n  \"entities\": {\n    \"s2_in\": { \"object_names\": [\"<2道第一棒到边自由泳冲刺选手网格或骨架对象>\"] },\n    \"s3_in\": { \"object_names\": [\"<3道第一棒领游到边自由泳冲刺选手网格或骨架对象>\"] },\n    \"s4_in\": { \"object_names\": [\"<4道第一棒到边自由泳冲刺选手网格或骨架对象>\"] },\n    \"s5_in\": { \"object_names\": [\"<5道第一棒到边自由泳冲刺选手网格或骨架对象>\"] },\n    \"s2_out\": { \"object_names\": [\"<2道第二棒出发台跳水接力选手网格或骨架对象>\"] },\n    \"s3_out\": { \"object_names\": [\"<3道第二棒出发台跳水接力选手网格或骨架对象>\"] },\n    \"s4_out\": { \"object_names\": [\"<4道第二棒出发台跳水接力选手网格或骨架对象>\"] },\n    \"s5_out\": { \"object_names\": [\"<5道第二棒出发台跳水接力选手网格或骨架对象>\"] },\n    \"j01_relay_takeoff_judge\": { \"object_names\": [\"<沿池畔平顶走道连续步行巡视的接力出发判罚裁判网格或骨架对象>\"] },\n    \"j02_lane3_timer_official\": { \"object_names\": [\"<北端桥廊3道旁俯身核验触壁的计时裁判网格或骨架对象>\"] },\n    \"official_clipboard_stopwatch\": { \"object_names\": [\"<手持计时夹板与秒表体块道具网格>\"] },\n    \"wall_pace_clock_hand\": { \"object_names\": [\"<东墙步速钟单侧径向偏置连续旋转扫秒指针网格>\"] },\n    \"starting_blocks\": { \"object_names\": [\"<1至5号出发台基座、斜台面、后踢板、立体编号牌与仰泳握手横杆网格>\"] },\n    \"bulkhead_touch_pads\": { \"object_names\": [\"<1至5号出发台正下方北端池壁水线立式触壁计时板网格>\"] },\n    \"lane_divider_lines\": { \"object_names\": [\"<四条纵向圆柱浮标分道线组件网格>\"] },\n    \"pool_perimeter_walk_deck\": { \"object_names\": [\"<单一标高平顶细分桥廊与池侧巡视走道承重厚板网格>\"] },\n    \"perimeter_guardrails\": { \"object_names\": [\"<后侧与池侧管状安全护栏网格>\"] },\n    \"pool_water_surface\": { \"object_names\": [\"<半透明泳池水面水体及关键帧波纹水花网格>\"] },\n    \"natatorium_enclosure_and_basin\": { \"object_names\": [\"<主泳池池盆池底、后侧浅水廊池、两侧阶梯墩台、上方仰泳三角旗绳、北端双扇玻璃门与横幅匾额、立柱高窗屋架及步速钟表盘外壳网格>\"] }\n  },\n  \"shots\": {\n    \"shot_1_waterline_master_dolly\": {\n      \"camera_object\": \"<分镜1相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 96\n    },\n    \"shot_2_lane3_frontal_exchange\": {\n      \"camera_object\": \"<分镜2相机对象名>\",\n      \"start_frame\": 97,\n      \"end_frame\": 168\n    },\n    \"shot_3_diagonal_bulkhead_crossover\": {\n      \"camera_object\": \"<分镜3相机对象名>\",\n      \"start_frame\": 169,\n      \"end_frame\": 276\n    },\n    \"shot_4_elevated_lateral_sprint_crane\": {\n      \"camera_object\": \"<分镜4相机对象名>\",\n      \"start_frame\": 277,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"lane3_wall_touch_and_tuck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane3_block_dive_crossover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane5_wall_touch_and_tuck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane5_block_dive_crossover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane4_wall_touch_and_tuck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane4_block_dive_crossover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane2_wall_touch_and_tuck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"lane2_block_dive_crossover\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段填写与严格解耦规范\n- 将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 的 `bpy.data.objects` 中实际存在的精确对象名。\n- **19 项实体严格独立解耦**：保持全部 19 项实体为互不合并的独立对象集合：\n  - 严禁将任何两名泳者或裁判合并为同一网格，严禁将 `official_clipboard_stopwatch` 合并入 `j02_lane3_timer_official`，严禁将旋转指针 `wall_pace_clock_hand` 合并入静态表盘外壳（`natatorium_enclosure_and_basin`）。\n  - **平顶细分巡视走道板契约（`pool_perimeter_walk_deck`）**：必须将 `pool_perimeter_walk_deck` 构建为单一顶面标高、严格水平平顶的细分厚板网格（三角面数 `>= 400`，板厚 `>= 0.15 m`），其最高顶点高度严格等于 `j01_relay_takeoff_judge` 与 `j02_lane3_timer_official` 共同站立行走的水平甲板顶面（`max(v.z) == deck_top_z`）。**严禁将出发台（`starting_blocks`）、安全护栏（`perimeter_guardrails`）、高出甲板的两侧阶梯墩台、挡水沿或墙体并入 `pool_perimeter_walk_deck`**，确保支撑脚着地抗滑步检测精准解析走道平面。\n  - **单侧径向偏置旋转指针（`wall_pace_clock_hand`）**：必须将 `wall_pace_clock_hand` 构建为自表盘中心轴销向表圈外缘单侧延伸的径向指针臂（径向臂长约 `0.40–0.46 m`，严禁做成中心对称十字杆）。**中心圆柱轴销/轴帽必须保留在 `natatorium_enclosure_and_basin` 内，严禁将顶点密集的中心轴柱合并进 `wall_pace_clock_hand`**，从而保证 `wall_pace_clock_hand` 的无权重顶点几何质心位于径向指针臂外侧（`r >= 0.18 m`），在 `1..384` 帧连续顺时针旋转时沿圆弧平滑扫掠。\n  - **独立北壁立式触壁板（`bulkhead_touch_pads`）**：将 `1–5` 号出发台正下方安装在北端垂直池壁水线处的 5 块立式触壁计时板作为独立实体解耦（**每块触壁板沿本泳道水平跨宽约 `1.6–2.0 m`**，竖向横跨水面上方约 `0.30 m` 至水面下方约 `0.60 m`，确保触壁后向侧方分道线偏移约 `0.40–0.55 m` 收身停靠的泳者仍完全正对本泳道触壁板），不得并入 `natatorium_enclosure_and_basin` 或 `starting_blocks`。\n- 将 `\"events\"` 下所有 `0` 帧号占位符替换为与动画时间轴一致的 `1..384` 整数帧号（满足 `start_frame <= contact_frame <= end_frame`）：\n  - `lane3_wall_touch_and_tuck`、`lane5_wall_touch_and_tuck`、`lane4_wall_touch_and_tuck`、`lane2_wall_touch_and_tuck`：对应泳道第一棒到边选手（`s3_in`、`s5_in`、`s4_in`、`s2_in`）进入距北壁最后 `~1.5 m` 伸臂冲刺阶段（`start_frame`）、**前伸手掌真实触碰 `bulkhead_touch_pads` 的精确触壁帧**（`contact_frame`），至屈肘缓冲并在北壁旁偏侧收身停稳避让阶段结束（`end_frame`）。\n  - `lane3_block_dive_crossover`、`lane5_block_dive_crossover`、`lane4_block_dive_crossover`、`lane2_block_dive_crossover`：对应泳道第二棒跳水选手（`s3_out`、`s5_out`、`s4_out`、`s2_out`）严格在本道触壁 `contact_frame` 当帧或之后于 `starting_blocks` 上启动双腿爆发蹬伸（`start_frame`）、**水平腾空飞跃下方收身队友正上方（三维表面净空 `>= 0.30 m`）的空中交越代表帧**（`contact_frame`），至双手领先破水进入泳道完成入水（`end_frame`）。\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — Multi-Image Storyboard 4D Dynamic World Generation)\n\n1. **Workspace & Allowed Inputs**:\n   - Inspect `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, `inputs/panel_1.jpg` (low water-line symmetrical Northward master view of the 5-lane bulkhead lineup `Blocks 1..5`, lane ropes, backstroke pennants, and rear double-door portal), `inputs/panel_2.jpg` (frontal telephoto medium-close view of `Block 3` flanked by `Blocks 2 & 4` and the downward-tucked dive launch posture), `inputs/panel_3.jpg` (West-Southwest diagonal 3/4 bulkhead view across `Blocks 2..5` showing wall-touching water swimmers, horizontally stretched airborne block diver, coiled grab-start teammates, poolside observers, and the East wall circular pace-clock), and `inputs/granularity_reference.png` (target articulated volumetric blockout geometry and untextured neutral clay-white matte shading anchor).\n   - Offline sandbox execution only; construct all 3D natatorium architecture, starting blocks, touch-pads, lane-divider lines, semi-transparent water surface/wake proxies, articulated human character rigs, officiating props, rotating wall pace-clock hand, and 4-shot camera animations natively or procedurally in **Blender 4.5 LTS** without external asset downloads and without UV-projecting reference photographs onto geometry.\n2. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..384` at `24 fps`) containing the single unified indoor natatorium (`natatorium_enclosure_and_basin`), flat-topped subdivided officiating/bulkhead walk deck (`pool_perimeter_walk_deck`), five numbered starting blocks (`starting_blocks`), vertical water-level touch-pads (`bulkhead_touch_pads`), four cylindrical-buoy lane-divider lines (`lane_divider_lines`), perimeter safety guardrails (`perimeter_guardrails`), semi-transparent water surface (`pool_water_surface`), all 8 articulated competitive relay swimmers (`s2_in`, `s3_in`, `s4_in`, `s5_in`, `s2_out`, `s3_out`, `s4_out`, `s5_out`), 2 articulated poolside officials (`j01_relay_takeoff_judge`, `j02_lane3_timer_official`), handheld `official_clipboard_stopwatch`, continuously rotating single radial `wall_pace_clock_hand`, and the 4-shot camera timeline saved cleanly.\n   - `submission/output.mp4`: Rendered `1920 × 1080`, `24 fps`, `384 frames` (`16.0 s`), H.264 (`yuv420p`, no audio) video exported directly from `submission/scene.blend`.\n   - `submission/scene_manifest.json`: Valid JSON conforming strictly to `SCENE_MANIFEST.md` (`19` decoupled entities, `4` shots, and `8` paired relay wall-touch and block-dive crossover events).\n3. **Self-Verification Before Completion**:\n   - Render and inspect timestamped multi-frame contact sheets across all 4 shots (`Frames 1..96`, `97..168`, `169..276`, `277..384`) against `inputs/panel_1.jpg`, `inputs/panel_2.jpg`, `inputs/panel_3.jpg`, and `inputs/granularity_reference.png`:\n     * Verify untextured matte neutral clay-white articulated block-figure styling on all 10 actors and solid architecture, paired with a clean semi-transparent/translucent `pool_water_surface` that keeps submerged approaches, palm-to-pad wall touches, wall-tucked clearance postures, and underwater streamline glides unmistakably legible.\n     * Verify strict staggered relay touch-before-takeoff causality across all 4 active lanes (`Lane 3` -> `Lane 5` -> `Lane 4` -> `Lane 2`) with zero false starts (`takeoff_frame >= touch_frame`), `>= 0.30 m` 3D airborne dive clearance above each tucked incoming swimmer, zero lane-rope or swimmer-swimmer interpenetration, continuous grounded alternating footsteps (`>= 3.4 m` over `Frames 97..288`) by `j01_relay_takeoff_judge` on the flat-topped `pool_perimeter_walk_deck`, edge-lean timing action by `j02_lane3_timer_official`, continuous clockwise sweep of `wall_pace_clock_hand`, and strict `180°` `South / West-Southwest` camera hemisphere consistency across all 3 hard cuts.\n",
+      "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 多图分镜约束 4D 动态世界生成）\n\n1. **工作区与允许输入**：\n   - 请读取当前工作区中的 `CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md`、`inputs/panel_1.jpg`（朝北对称低水面五泳道跳台桥廊全景：`1–5` 号出发台、浮标分道线、仰泳三角旗绳与后方双扇玻璃门洞）、`inputs/panel_2.jpg`（`3` 号出发台正轴长焦中近景：两侧 `2` 号与 `4` 号出发台夹持及折叠下探入水起跳姿态）、`inputs/panel_3.jpg`（西南偏西斜向四分之三桥廊接力交接视角：`2–5` 号出发台、水中到边触壁选手、水平伸展腾空跃入选手、抓台蓄力队友、池畔观察裁判与东墙圆形步速钟）以及 `inputs/granularity_reference.png`（目标关节体块几何粒度与无贴图哑光纯灰白素模着色锚点）。\n   - 全程在离线沙盒内使用 **Blender 4.5 LTS** 原生或程序化构建室内游泳馆三维空间、出发台、触壁计时板、浮标分道线、半透明水面及波纹水花体块、关节分块人物绑定、裁判计时夹板道具、连续旋转东墙步速钟指针及四分镜多机位时间轴；禁止外部联网下载资产，禁止将分镜参考照片作为 UV 图像贴图投射到模型表面。\n2. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：完整包含统一室内泳池建筑围护壳体与池盆（`natatorium_enclosure_and_basin`）、单一标高平顶细分池畔/桥廊巡视走道板（`pool_perimeter_walk_deck`）、五座编号出发台（`starting_blocks`）、北端池壁水线触壁板（`bulkhead_touch_pads`）、四条圆柱浮标分道线（`lane_divider_lines`）、池周安全护栏（`perimeter_guardrails`）、半透明折射/混合水体表面（`pool_water_surface`）、全部 8 名独立解耦关节体块接力泳者（`s2_in`、`s3_in`、`s4_in`、`s5_in`、`s2_out`、`s3_out`、`s4_out`、`s5_out`）、2 名独立解耦池畔裁判（`j01_relay_takeoff_judge`、`j02_lane3_timer_official`）、手持计时夹板秒表（`official_clipboard_stopwatch`）、单侧径向偏置连续旋转步速钟指针（`wall_pace_clock_hand`）以及 4 分镜相机时间轴的 Blender 4.5 LTS 动态场景（`24 fps`，`1..384` 帧）。\n   - `submission/output.mp4`：由 `submission/scene.blend` 直接渲染导出的 `1920 × 1080`、`24 fps`、`384 帧`（`16.0 s`）H.264（`yuv420p`）无音频视频。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名规范的 `19` 项独立实体、`4` 个分镜区间与 `8` 项配对接力触壁及腾空交越事件清单。\n3. **交付前自检要求**：\n   - 请对全部 4 个分镜区间（`1..96`、`97..168`、`169..276`、`277..384`）抽帧渲染自检，并与 `inputs/panel_1.jpg`、`inputs/panel_2.jpg`、`inputs/panel_3.jpg` 及 `inputs/granularity_reference.png` 逐一核对：\n     * 核实全部 10 名人物与建筑构件均采用无贴图哑光纯灰白关节体块素模风格，同时 `pool_water_surface` 采用干净无贴图的半透明折射/混合中性水面，使水下冲刺逼近、手掌触碰立壁触壁板、触壁后收身避让以及入水后水下流线型滑行全程清晰可读。\n     * 核实四条活跃竞赛泳道（`3 道 -> 5 道 -> 4 道 -> 2 道` 错峰梯次）严格遵守“先触壁、后离台”的零抢跳物理因果（`离台帧 >= 触壁帧`）、腾空跃过触壁收身队友时三维表面最小净空 `>= 0.30 m`、泳者之间及与分道线零体积穿模、出发判罚裁判 `j01_relay_takeoff_judge` 在 `97..288` 帧沿平顶 `pool_perimeter_walk_deck` 连续交替踏步巡视 `>= 3.4 m` 无滑步、`3` 道计时裁判 `j02_lane3_timer_official` 前跨俯身核验触壁并后退记录、`wall_pace_clock_hand` 全程连续顺时针扫秒，以及跨三次硬切全程严守 `池南 / 西南偏西` `180°` 摄影半球轴线。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_145_gen_img\",\n  \"original_task_id\": \"4d_107_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"storyboard\",\n  \"modality\": \"text_and_images\",\n  \"title\": \"Multi-Lane Indoor Pool Competitive Relay Exchange: Staggered Wall-Touch Causality, Airborne Block-Dive Crossover & Poolside Officiating\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/panel_1.jpg\",\n      \"role\": \"storyboard_panel\",\n      \"bytes\": 167089,\n      \"sha256\": \"830732989b7657bc1c84e50b9709abe899658a03eea3aed1c70b45434f4f4d86\"\n    },\n    {\n      \"path\": \"inputs/panel_2.jpg\",\n      \"role\": \"storyboard_panel\",\n      \"bytes\": 152396,\n      \"sha256\": \"111209bfc25e056e26621e6cf169eeacb2970cb65c8766ac4eb0f43172e1c388\"\n    },\n    {\n      \"path\": \"inputs/panel_3.jpg\",\n      \"role\": \"storyboard_panel\",\n      \"bytes\": 158342,\n      \"sha256\": \"a1060022ee4de7575af134866e03b02f987b1bb2e8d63688068978bf18912436\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 961811,\n      \"sha256\": \"aec5238da30518f77dd021fd8ce1f8d73a962190c9fc6c02884bd7b41ce35cca\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1920,\n      1080\n    ],\n    \"fps\": 24,\n    \"frames\": 384,\n    \"duration_seconds\": 16.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"rendered_video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 8.9,\n  \"difficulty_tier\": \"expert\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"sports_arena\",\n    \"spatial_complexity\": \"multi_lane_arena\",\n    \"capabilities\": [\n      \"storyboard_adherence\",\n      \"multi_actor_choreography\",\n      \"causal_relay_gating\",\n      \"parabolic_dive_kinematics\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 4,\n      \"edit_or_interaction_count\": 10,\n      \"shot_count\": 4,\n      \"duration_seconds\": 16.0,\n      \"frames\": 384,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 94\n}",
+      "eval_spec": {
+        "task_id": "4d_145_gen_img",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 12.0,
+          "D2": 14.0,
+          "D3": 24.0,
+          "D4": 25.0,
+          "D5": 12.0,
+          "D6": 13.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_natatorium_topology_and_clay_granularity",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_19_natatorium_entities_decoupled",
+                "title": "All 19 required entities (8 relay swimmers s2_in..s5_in & s2_out..s5_out, 2 poolside officials j01 & j02, timing clipboard/stopwatch, rotating wall pace-clock hand, starting blocks, bulkhead touch-pads, lane divider lines, flat walk deck, guardrails, translucent water surface, and natatorium shell) present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "s2_in",
+                    "s3_in",
+                    "s4_in",
+                    "s5_in",
+                    "s2_out",
+                    "s3_out",
+                    "s4_out",
+                    "s5_out",
+                    "j01_relay_takeoff_judge",
+                    "j02_lane3_timer_official",
+                    "official_clipboard_stopwatch",
+                    "wall_pace_clock_hand",
+                    "starting_blocks",
+                    "bulkhead_touch_pads",
+                    "lane_divider_lines",
+                    "pool_perimeter_walk_deck",
+                    "perimeter_guardrails",
+                    "pool_water_surface",
+                    "natatorium_enclosure_and_basin"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.75,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_static_pool_architecture_world_lock",
+                "title": "Static 3D natatorium landmarks (natatorium_enclosure_and_basin, pool_perimeter_walk_deck, starting_blocks, bulkhead_touch_pads, lane_divider_lines, perimeter_guardrails) remain world-locked with <= 2mm drift across all 4 shots",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "natatorium_enclosure_and_basin",
+                    "pool_perimeter_walk_deck",
+                    "starting_blocks",
+                    "bulkhead_touch_pads",
+                    "lane_divider_lines",
+                    "perimeter_guardrails"
+                  ],
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D1_neutral_clay_articulated_blockout_and_translucent_water_vlm",
+                "title": "Ten untextured neutral clay-white articulated block-figure actors, five numbered starting blocks with grab bars, buoy lane lines, translucent water surface, East pace-clock, and 3D indoor pool enclosure match granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    300
+                  ],
+                  "num_frames": 8,
+                  "reference_images": [
+                    "inputs/panel_1.jpg",
+                    "inputs/panel_2.jpg",
+                    "inputs/panel_3.jpg",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 ONLY the 3D spatial geometry, architectural completeness, and material/shading fidelity against inputs/granularity_reference.png and the three storyboard panels: (1) Are all 10 humans (8 swimmers + 2 officials) and all solid natatorium structures shaded in untextured matte neutral clay-white / light clay-gray matching inputs/granularity_reference.png (zero UV photo textures, zero multi-hue chromatic painting) with proper articulated block-figure anatomy (visor/goggle-band heads without facial features, two-part torsos, segmented upper/lower limbs, block/paddle hands without individual fingers)? (2) Is pool_water_surface rendered as a clean untextured semi-transparent / translucent neutral water surface so underwater swimmer bodies, wall-pad touches, and streamline glides remain visually legible? (3) Does the single 3D natatorium include 5 numbered starting_blocks (Blocks 1..5 with raised 3D numerals, inclined platforms, rear kick wedges, and front U-loop backstroke grab bars), 4 cylindrical-buoy lane_divider_lines, overhead triangular backstroke pennants, narrow rear bulkhead basin, perimeter_guardrails, North double-door portal & upper banner plaque, sloped wall columns with clerestory windows, and the circular East wall pace-clock with a single radial sweep hand?",
+                  "pass_criteria": "All 10 characters and solid architectural structures exhibit clean untextured matte neutral clay-white articulated volumetric blockout styling faithful to inputs/granularity_reference.png; pool_water_surface is semi-transparent/translucent so submerged swimmers and wall touches are clearly legible; and all 5 numbered blocks (1-5), 4 buoy lane lines, overhead pennants, rear basin/portal, guardrails, columns/windows, and East wall pace-clock establish a complete 3D indoor natatorium.",
+                  "deduction_focus": "Deduct strictly from 4 if: actors or walls use multi-color painted materials or UV-projected photo textures instead of neutral clay-white; pool_water_surface is completely opaque hiding submerged swimmers and wall touches; starting blocks lack legible 1-5 numerals, inclined tops, or grab bars; characters are unarticulated capsules; or the surrounding pool hall is left as an empty void."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_three_panel_storyboard_and_cast_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_panel1_initial_deck_lineup_before_block_mount_code",
+                "title": "Panel 1 opening deck-lineup grounding: all 4 outgoing divers (s2_out, s3_out, s4_out, s5_out) start grounded on flat pool_perimeter_walk_deck across Frames 1-14 prior to mounting starting_blocks (min gap <= 45mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "s2_out",
+                    "s3_out",
+                    "s4_out",
+                    "s5_out"
+                  ],
+                  "entity_b": "pool_perimeter_walk_deck",
+                  "frame_range": [
+                    1,
+                    14
+                  ],
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.045,
+                  "eps_max": 0.25
+                }
+              },
+              {
+                "id": "CP_D2_post_touch_incoming_swimmers_wall_clearance_hold_code",
+                "title": "All 4 incoming 1st-leg swimmers (s2_in, s3_in, s4_in, s5_in) remain safely tucked in physical wall-hold contact against bulkhead_touch_pads across Frames 224-384 (p90 gap <= 0.20m, never blocking 2nd-leg sprint lanes)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "s2_in",
+                    "s3_in",
+                    "s4_in",
+                    "s5_in"
+                  ],
+                  "entity_b": "bulkhead_touch_pads",
+                  "frame_range": [
+                    224,
+                    384
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.2,
+                  "eps_max": 0.85
+                }
+              },
+              {
+                "id": "CP_D2_panel1_and_panel2_storyboard_alignment_vlm",
+                "title": "Storyboard alignment of Shot 1 (Frames 1-96) to inputs/panel_1.jpg symmetrical 5-lane bulkhead master and Shot 2 (Frames 97-168) to inputs/panel_2.jpg frontal Block 3 pike-launch composition (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    1,
+                    36,
+                    84,
+                    102,
+                    114,
+                    124,
+                    140,
+                    164
+                  ],
+                  "clip_pad_frames": 6,
+                  "reference_images": [
+                    "inputs/panel_1.jpg",
+                    "inputs/panel_2.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 how faithfully Shot 1 (Frames 1-96) and Shot 2 (Frames 97-168) align with inputs/panel_1.jpg and inputs/panel_2.jpg respectively: (1) In Shot 1, does the low water-line symmetrical camera look straight North across the four receding lane ropes toward Blocks 1..5 (reading 1 to 5 left-to-right), the overhead pennant line, and the centered rear double-door portal while incoming swimmers s2_in..s5_in sprint toward the bulkhead and outgoing teammates s2_out..s5_out step up from the rear deck onto Blocks 2..5? (2) In Shot 2, does the frontal telephoto camera center on Block 3 (numeral 3 and front grab bar legible, flanked by Blocks 2 & 4 and j02_lane3_timer_official) and capture s3_out folding forward over Block 3's front edge in inputs/panel_2.jpg's downward-reaching pike posture while leaving vertical water room below Block 3 to show s3_in's wall touch and s3_out's full water entry into Lane 3?",
+                  "pass_criteria": "Shot 1 reproduces panel_1.jpg's low symmetrical 5-block bulkhead perspective (Blocks 1..5 left-to-right) with all 4 incoming swimmers surging forward and 4 outgoing divers mounting Blocks 2..5; Shot 2 reproduces panel_2.jpg's frontal Block 3 axis and tucked downward dive fold while preserving full framing of the Lane 3 wall touch and water entry below Block 3.",
+                  "deduction_focus": "Deduct strictly if Block 1..5 numbering is reversed or misaligned with lanes; if Shot 1 omits the incoming water swimmers or block-mounting action; if Shot 2 fails to align frontally on Block 3 or omits panel_2.jpg's downward-folded pike launch; or if Shot 2 crops so tightly at the block lip that the Lane 3 wall touch and water entry are cut off."
+                }
+              },
+              {
+                "id": "CP_D2_panel3_diagonal_exchange_and_officiating_alignment_vlm",
+                "title": "Storyboard alignment of Shot 3 (Frames 169-276) to inputs/panel_3.jpg diagonal 3/4 bulkhead crossover: horizontally stretched airborne diver, coiled Block 2 grab-start, deck patrol judge, and East wall pace-clock (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    170,
+                    182,
+                    192,
+                    204,
+                    218,
+                    244,
+                    272
+                  ],
+                  "clip_pad_frames": 6,
+                  "reference_images": [
+                    "inputs/panel_3.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 how faithfully Shot 3 (Frames 169-276) reproduces the multi-lane spatial staging and iconic relay poses of inputs/panel_3.jpg: (1) Does the camera view the North bulkhead obliquely from the West-Southwest side near Block 2 looking Northeast so Blocks 2, 3, 4, and 5 recede along screen-left, open lane water extends to screen-right, and the East perimeter guardrail, sloped columns, and circular wall pace-clock appear in the upper-right background? (2) Does Shot 3 capture s4_out stretched horizontally mid-flight in full streamline extension above s4_in at the bulkhead wall (matching panel_3.jpg's signature airborne diver silhouette) while foreground s2_out waits coiled in a deep track-start grab stance atop Block 2 before launching upon s2_in's wall touch? (3) Are j01_relay_takeoff_judge actively walking along the deck and wall_pace_clock_hand sweeping on the East wall pace-clock clearly staged?",
+                  "pass_criteria": "Exact West-Southwest diagonal 3/4 bulkhead framing matching panel_3.jpg (Blocks 2..5 along screen-left, open pool to screen-right, East guardrail & circular pace-clock upper-right), unmistakable horizontal airborne streamline stretch of s4_out over wall-tucked s4_in, foreground track-start grab coil and subsequent launch of s2_out on Block 2, active deck patrol by j01_relay_takeoff_judge, and visible East wall pace-clock hand.",
+                  "deduction_focus": "Deduct strictly if Shot 3 views from the wrong side of the pool (putting blocks on screen-right instead of screen-left); if no horizontally stretched airborne diver over a wall-touching swimmer appears matching panel_3.jpg; if Block 2 lacks the coiled foreground grab-start and exchange; or if the East wall pace-clock or patrolling judge is missing."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_wall_touches_airborne_clearances_and_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_lane3_wall_pad_hand_touch_contact",
+                "title": "Lane 3 incoming leader s3_in physically contacts bulkhead_touch_pads at wall-touch contact_frame (min surface gap <= 35mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "s3_in",
+                  "entity_b": "bulkhead_touch_pads",
+                  "event_id": "lane3_wall_touch_and_tuck",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 2,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D3_lane5_wall_pad_hand_touch_contact",
+                "title": "Lane 5 incoming 2nd-place swimmer s5_in physically contacts bulkhead_touch_pads at wall-touch contact_frame (min surface gap <= 35mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "s5_in",
+                  "entity_b": "bulkhead_touch_pads",
+                  "event_id": "lane5_wall_touch_and_tuck",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 2,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D3_lane4_wall_pad_hand_touch_contact",
+                "title": "Lane 4 incoming 3rd-place swimmer s4_in physically contacts bulkhead_touch_pads at wall-touch contact_frame (min surface gap <= 35mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "s4_in",
+                  "entity_b": "bulkhead_touch_pads",
+                  "event_id": "lane4_wall_touch_and_tuck",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 2,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D3_lane2_wall_pad_hand_touch_contact",
+                "title": "Lane 2 incoming 4th-place swimmer s2_in physically contacts bulkhead_touch_pads at wall-touch contact_frame (min surface gap <= 35mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "s2_in",
+                  "entity_b": "bulkhead_touch_pads",
+                  "event_id": "lane2_wall_touch_and_tuck",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 2,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D3_pre_launch_block_support_all_four_divers",
+                "title": "All 4 outgoing block divers (s2_out, s3_out, s4_out, s5_out) establish planted foot support (<= 38mm) atop starting_blocks together for >= 22 frames across pre-touch readiness window [80, 108]",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "s2_out",
+                    "s3_out",
+                    "s4_out",
+                    "s5_out"
+                  ],
+                  "entity_b": "starting_blocks",
+                  "frame_range": [
+                    80,
+                    108
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 8.0,
+                  "tau_ceil": 22.0
+                }
+              },
+              {
+                "id": "CP_D3_lane3_airborne_dive_crossover_clearance",
+                "title": "Lane 3 airborne relay crossover clearance: s3_out vaults cleanly over wall-tucked s3_in with >= 0.30m 3D surface-to-surface clearance at crossover contact_frame",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "s3_out",
+                  "entity_b": "s3_in",
+                  "event_id": "lane3_block_dive_crossover",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 1,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.12,
+                  "tau_ceil": 0.3
+                }
+              },
+              {
+                "id": "CP_D3_lane5_airborne_dive_crossover_clearance",
+                "title": "Lane 5 airborne relay crossover clearance: s5_out vaults cleanly over wall-tucked s5_in with >= 0.30m 3D surface-to-surface clearance at crossover contact_frame",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "s5_out",
+                  "entity_b": "s5_in",
+                  "event_id": "lane5_block_dive_crossover",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 1,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.12,
+                  "tau_ceil": 0.3
+                }
+              },
+              {
+                "id": "CP_D3_lane4_airborne_dive_crossover_clearance",
+                "title": "Lane 4 airborne relay crossover clearance: horizontally stretched s4_out vaults cleanly over wall-tucked s4_in with >= 0.30m 3D surface-to-surface clearance at crossover contact_frame",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "s4_out",
+                  "entity_b": "s4_in",
+                  "event_id": "lane4_block_dive_crossover",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 1,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.12,
+                  "tau_ceil": 0.3
+                }
+              },
+              {
+                "id": "CP_D3_lane2_airborne_dive_crossover_clearance",
+                "title": "Lane 2 airborne relay crossover clearance: s2_out vaults cleanly over wall-tucked s2_in with >= 0.30m 3D surface-to-surface clearance at crossover contact_frame",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "s2_out",
+                  "entity_b": "s2_in",
+                  "event_id": "lane2_block_dive_crossover",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 1,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.12,
+                  "tau_ceil": 0.3
+                }
+              },
+              {
+                "id": "CP_D3_officials_deck_grounding",
+                "title": "Both poolside officials (j01_relay_takeoff_judge and j02_lane3_timer_official) maintain grounded foot contact (<= 38mm) on flat pool_perimeter_walk_deck across >= 340 frames of the 384-frame sequence",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "j01_relay_takeoff_judge",
+                    "j02_lane3_timer_official"
+                  ],
+                  "entity_b": "pool_perimeter_walk_deck",
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 220.0,
+                  "tau_ceil": 340.0
+                }
+              },
+              {
+                "id": "CP_D3_timer_official_clipboard_hand_grasp",
+                "title": "Timer official j02_lane3_timer_official maintains continuous closed block-hand contact with official_clipboard_stopwatch across all 384 frames (p90 gap <= 30mm)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "j02_lane3_timer_official",
+                  "entity_b": "official_clipboard_stopwatch",
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.03,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D3_swimmer_lane_and_obstacle_non_penetration_critical",
+                "title": "Zero volumetric mesh interpenetration across 23 non-contact pairs (same-lane crossover pairs, adjacent-lane swimmers, all 8 swimmers vs lane_divider_lines, and officials vs starting_blocks/perimeter_guardrails) over all 384 frames (stride 2, 2.5mm inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "s2_out",
+                      "s2_in"
+                    ],
+                    [
+                      "s3_out",
+                      "s3_in"
+                    ],
+                    [
+                      "s4_out",
+                      "s4_in"
+                    ],
+                    [
+                      "s5_out",
+                      "s5_in"
+                    ],
+                    [
+                      "s2_in",
+                      "s3_in"
+                    ],
+                    [
+                      "s3_in",
+                      "s4_in"
+                    ],
+                    [
+                      "s4_in",
+                      "s5_in"
+                    ],
+                    [
+                      "s2_out",
+                      "s3_out"
+                    ],
+                    [
+                      "s3_out",
+                      "s4_out"
+                    ],
+                    [
+                      "s4_out",
+                      "s5_out"
+                    ],
+                    [
+                      "s2_in",
+                      "lane_divider_lines"
+                    ],
+                    [
+                      "s3_in",
+                      "lane_divider_lines"
+                    ],
+                    [
+                      "s4_in",
+                      "lane_divider_lines"
+                    ],
+                    [
+                      "s5_in",
+                      "lane_divider_lines"
+                    ],
+                    [
+                      "s2_out",
+                      "lane_divider_lines"
+                    ],
+                    [
+                      "s3_out",
+                      "lane_divider_lines"
+                    ],
+                    [
+                      "s4_out",
+                      "lane_divider_lines"
+                    ],
+                    [
+                      "s5_out",
+                      "lane_divider_lines"
+                    ],
+                    [
+                      "j01_relay_takeoff_judge",
+                      "j02_lane3_timer_official"
+                    ],
+                    [
+                      "j01_relay_takeoff_judge",
+                      "starting_blocks"
+                    ],
+                    [
+                      "j01_relay_takeoff_judge",
+                      "perimeter_guardrails"
+                    ],
+                    [
+                      "j02_lane3_timer_official",
+                      "starting_blocks"
+                    ],
+                    [
+                      "j02_lane3_timer_official",
+                      "perimeter_guardrails"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.004,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D3_deck_and_block_support_anti_sinking_bvh",
+                "title": "Support-surface anti-sinking check: officials do not sink through pool_perimeter_walk_deck and outgoing divers do not sink through starting_blocks during stance phases (4.0mm inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "j01_relay_takeoff_judge",
+                      "pool_perimeter_walk_deck"
+                    ],
+                    [
+                      "j02_lane3_timer_official",
+                      "pool_perimeter_walk_deck"
+                    ],
+                    [
+                      "s2_out",
+                      "starting_blocks"
+                    ],
+                    [
+                      "s3_out",
+                      "starting_blocks"
+                    ],
+                    [
+                      "s4_out",
+                      "starting_blocks"
+                    ],
+                    [
+                      "s5_out",
+                      "starting_blocks"
+                    ]
+                  ],
+                  "contact_skin_m": 0.004,
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.006,
+                  "eps_max": 0.08
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_staggered_relay_causality_and_officiating",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_incoming_four_lane_sprint_displacement_code",
+                "title": "Incoming 1st-leg competitive sprint travel into North bulkhead across Lanes 3, 5, 4, and 2 (s3_in >= 6.8m, s5_in >= 7.6m, s4_in >= 8.8m, s2_in >= 9.6m)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "s3_in",
+                      "min_travel_m": 6.8,
+                      "min_net_displacement_m": 5.8
+                    },
+                    {
+                      "entity_id": "s5_in",
+                      "min_travel_m": 7.6,
+                      "min_net_displacement_m": 6.5
+                    },
+                    {
+                      "entity_id": "s4_in",
+                      "min_travel_m": 8.8,
+                      "min_net_displacement_m": 7.5
+                    },
+                    {
+                      "entity_id": "s2_in",
+                      "min_travel_m": 9.6,
+                      "min_net_displacement_m": 8.2
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_outgoing_four_lane_dive_and_sprint_displacement_code",
+                "title": "Outgoing 2nd-leg staggered relay dive, underwater glide & southward freestyle sprint travel preserving race order (s3_out >= 18.0m, s5_out >= 16.0m, s4_out >= 14.0m, s2_out >= 12.0m)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "s3_out",
+                      "min_travel_m": 18.0,
+                      "min_net_displacement_m": 16.0
+                    },
+                    {
+                      "entity_id": "s5_out",
+                      "min_travel_m": 16.0,
+                      "min_net_displacement_m": 14.0
+                    },
+                    {
+                      "entity_id": "s4_out",
+                      "min_travel_m": 14.0,
+                      "min_net_displacement_m": 12.2
+                    },
+                    {
+                      "entity_id": "s2_out",
+                      "min_travel_m": 12.0,
+                      "min_net_displacement_m": 10.4
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_takeoff_judge_active_walk_window_displacement_code",
+                "title": "Continuous active officiating walk by j01_relay_takeoff_judge covering >= 3.4m path and >= 3.0m net displacement specifically across [97, 288]",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    97,
+                    288
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "j01_relay_takeoff_judge",
+                      "min_travel_m": 3.4,
+                      "min_net_displacement_m": 3.0
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_timer_official_and_pace_clock_displacement_code",
+                "title": "Active bulkhead timing step-and-lean by j02_lane3_timer_official (>= 0.90m path) with official_clipboard_stopwatch (>= 1.00m path) and continuous radial sweep of wall_pace_clock_hand (>= 0.18m centroid arc)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "j02_lane3_timer_official",
+                      "min_travel_m": 0.9,
+                      "min_net_displacement_m": 0.2
+                    },
+                    {
+                      "entity_id": "official_clipboard_stopwatch",
+                      "min_travel_m": 1.0,
+                      "min_net_displacement_m": 0.22
+                    },
+                    {
+                      "entity_id": "wall_pace_clock_hand",
+                      "min_travel_m": 0.18,
+                      "min_net_displacement_m": 0.13
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_late_window_block_stand_gating_lane4_and_lane2_code",
+                "title": "Staggered zero-false-start relay gating: later-touching divers s4_out and s2_out remain firmly planted on starting_blocks (<= 40mm for >= 38 frames) throughout Frames 115-158 while earlier Lanes 3 and 5 launch",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "s4_out",
+                    "s2_out"
+                  ],
+                  "entity_b": "starting_blocks",
+                  "frame_range": [
+                    115,
+                    158
+                  ],
+                  "contact_thresh_m": 0.04,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 18.0,
+                  "tau_ceil": 38.0
+                }
+              },
+              {
+                "id": "CP_D4_staggered_touch_before_takeoff_and_clearance_causality_vlm",
+                "title": "Four-lane staggered relay touch-before-takeoff causality (Lane 3 -> Lane 5 -> Lane 4 -> Lane 2), elbow shock absorption & lateral wall-tuck clearance, parabolic dive flight, and active officiating (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    92,
+                    240
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the multi-lane relay physical cause-and-effect chain across Shots 2 and 3 (Frames 92-240): (1) Do the four incoming swimmers touch the North bulkhead vertical touch-pads in staggered competitive order (Lane 3 first around Frame ~112, Lane 5 second around Frame ~136, Lane 4 third around Frame ~166, Lane 2 fourth around Frame ~192), with each palm visibly meeting the wall rather than stopping short in open water? (2) Zero false starts: does EVERY outgoing diver (s3_out, s5_out, s4_out, s2_out) remain supported on their block until their incoming teammate touches the wall, initiating propulsive leg extension and toe-off strictly AFTER wall contact? (3) Does each incoming swimmer absorb momentum via elbow/shoulder flexion without hitting their head on the wall and tuck laterally/low against the bulkhead (< 0.8m from wall, staying inside their lane) while the outgoing diver flies along an Earth-gravity parabola (~2.8-3.4m water entry) cleanly over them without collision? (4) Do j02_lane3_timer_official lean over the bulkhead lip to time s3_in's touch and step back on s3_out's launch while j01_relay_takeoff_judge patrols the deck monitoring the takeoffs?",
+                  "pass_criteria": "Unambiguous staggered 4-lane relay order (3 -> 5 -> 4 -> 2) with strict touch-before-takeoff gating in every visible exchange (zero premature launches or simultaneous mass start), realistic elbow-flexed wall absorption and lateral tuck clearance, clean parabolic airborne crossover into ~3m hands-first water entry, and causally synchronized poolside timing/judging actions.",
+                  "deduction_focus": "Deduct strictly from 4 if: any outgoing diver leaves or extends off the block BEFORE their incoming teammate touches the wall (false start); all 4 lanes dive simultaneously instead of staggered; incoming swimmers stop short without touching the wall, slam heads into the wall, or block/collide with the overhead diver; divers drop straight down or bounce off the water like a solid floor; or officials stand frozen."
+                }
+              },
+              {
+                "id": "CP_D4_water_wake_breakout_order_and_clock_continuity_vlm",
+                "title": "Persistent hydrodynamic wake/splash causality across cuts, underwater streamline glide into staggered 2nd-leg surface breakout (3 > 5 > 4 > 2), safe 1st-leg wall holding, and continuous pace-clock rotation (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    180,
+                    384
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 10,
+                  "question": "Evaluate on 0-4 the post-entry hydrodynamic causality and world-state persistence across Shots 3 and 4 (Frames 180-384): (1) Does each block dive produce a distinct entry splash/diverging ripple ring at its ~2.8-3.4m entry point and carry momentum into an underwater streamline glide that decelerates smoothly before breaking surface into a southward freestyle sprint (with surface wakes and ripples persisting continuously across the Frame 277 cut rather than resetting)? (2) In Shot 4, do all four 2nd-leg swimmers race southward toward mid-pool preserving the exact staggered lead order earned at the wall exchanges (Lane 3 s3_out leading > Lane 5 s5_out 2nd > Lane 4 s4_out 3rd > Lane 2 s2_out 4th) while all four 1st-leg swimmers (s2_in..s5_in) remain safely tucked at the North bulkhead wall? (3) Does wall_pace_clock_hand rotate continuously clockwise when visible without freezing or jumping backward?",
+                  "pass_criteria": "Continuous wake/splash evolution across cuts, smooth entry-to-underwater-glide-to-surface-breakout transitions without abrupt stops, faithful preservation of the 3 > 5 > 4 > 2 staggered lead hierarchy down the pool in Shot 4 while 1st-leg swimmers hold safely at the bulkhead wall, and steady clockwise pace-clock sweep.",
+                  "deduction_focus": "Deduct strictly if: divers instantly pop onto the surface or stop dead upon water entry without an underwater glide; 2nd-leg lead order scrambles or inverts relative to takeoff order; 1st-leg swimmers disappear, climb out, or drift into the sprint lanes; water wakes vanish/reset on cut frames; or wall_pace_clock_hand is static."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_four_shot_natatorium_cinematography",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_waterline_master_dolly_code",
+                "title": "Shot 1 low water-line symmetrical Northward master executes >= 2.8m forward dolly-in while keeping starting_blocks, s2_out..s5_out, and lead center incoming swimmer s3_in cleanly framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_waterline_master_dolly",
+                  "must_frame_entities": [
+                    "starting_blocks",
+                    "s2_out",
+                    "s3_out",
+                    "s4_out",
+                    "s5_out",
+                    "s3_in"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.8,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot2_lane3_frontal_exchange_code",
+                "title": "Shot 2 frontal telephoto Block 3 camera executes >= 0.6m tracking adjustment while keeping s3_in, s3_out, and j02_lane3_timer_official inside safe framing margins",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_lane3_frontal_exchange",
+                  "must_frame_entities": [
+                    "s3_in",
+                    "s3_out",
+                    "j02_lane3_timer_official"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.6,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot3_diagonal_bulkhead_crossover_code",
+                "title": "Shot 3 West-Southwest diagonal 3/4 bulkhead camera executes >= 1.4m controlled glide while keeping s2_in, s2_out, s4_in, j01_relay_takeoff_judge, and wall_pace_clock_hand inside frustum",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_diagonal_bulkhead_crossover",
+                  "must_frame_entities": [
+                    "s2_in",
+                    "s2_out",
+                    "s4_in",
+                    "j01_relay_takeoff_judge",
+                    "wall_pace_clock_hand"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 1.4,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot4_elevated_lateral_sprint_crane_code",
+                "title": "Shot 4 elevated West-Southwest lateral crane tracks >= 4.5m southward down the pool while keeping all 4 outgoing 2nd-leg sprinters (s2_out, s3_out, s4_out, s5_out) framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_elevated_lateral_sprint_crane",
+                  "must_frame_entities": [
+                    "s2_out",
+                    "s3_out",
+                    "s4_out",
+                    "s5_out"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 4.5,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_four_shot_grammar_sightlines_and_180_hemisphere_vlm",
+                "title": "Four-shot multi-camera relay grammar (waterline master @1-96 -> frontal Block 3 telephoto @97-168 -> WSW diagonal 3/4 crossover @169-276 -> elevated WSW lateral crane @277-384), unobstructed touch/dive sightlines, and strict 180-deg hemisphere consistency (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    72,
+                    336
+                  ],
+                  "clip_pad_frames": 10,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY the 4-shot camera cinematography, cut continuity, sightline clarity, and 180-degree pool hemisphere preservation across Frames 1-96, 97-168, 169-276, and 277-384: (1) Do hard cuts occur cleanly at Frames 97, 169, and 277 across four distinct camera setups (low symmetrical Northward dolly -> frontal Block 3 telephoto -> West-Southwest diagonal 3/4 bulkhead view -> elevated West-Southwest lateral southward crane)? (2) Is the South / West-Southwest 180-degree hemisphere strictly respected across all 4 shots so West-to-East lane order (Blocks 1..5 left-to-right in Shots 1-2, near-to-far in Shots 3-4) and the left-to-right (North-bulkhead to South-course) sprint direction across Shot 3 into Shot 4 never flip? (3) Are wall touches, block takeoffs, airborne dive arcs, and water entries kept completely unobstructed by overhead pennants, guardrails, or foreground heads without frame-edge clipping?",
+                  "pass_criteria": "Crisp match-on-action hard cuts at Frames 97, 169, and 277, distinct focal-length/elevation contrast across all 4 shots, zero 180-degree axis violation (left-to-right North-to-South race vector preserved seamlessly from Shot 3 into Shot 4), unobstructed sightlines onto decisive touches and takeoffs, and smooth damped camera movement.",
+                  "deduction_focus": "Deduct if any cut crosses the 180-degree axis (e.g., placing Shot 4 on the East wall so swimmers suddenly swim right-to-left instead of left-to-right after Shot 3); if overhead pennants, blocks, or foreground figures occlude a featured wall touch or dive takeoff; if camera motion is jerky or clips through walls/ropes; or if airborne divers/entries clip off frame edges."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_swimming_dive_and_officiating_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_takeoff_judge_deck_walk_anti_skating_code",
+                "title": "Grounded alternating-foot gait stability of relay takeoff judge j01_relay_takeoff_judge across active inspection walk [97, 288] on flat pool_perimeter_walk_deck (stride 1, 28mm stance margin, p75 planted-foot slip speed <= 0.08 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "j01_relay_takeoff_judge"
+                  ],
+                  "floor_entity": "pool_perimeter_walk_deck",
+                  "frame_range": [
+                    97,
+                    288
+                  ],
+                  "stance_margin_m": 0.028,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm",
+                "title": "Alternating freestyle stroke & body-roll biomechanics, athletic block-mount & explosive pike-to-streamline dive kinematics across 8 swimmers, and natural grounded walking/leaning kinematics across 2 poolside officials (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    12,
+                    372
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 ONLY the biomechanical motion naturalness and joint articulation across all 8 swimmers and 2 poolside officials: (1) Do all incoming (s2_in..s5_in) and surfaced outgoing (s2_out..s5_out) freestyle sprinters exhibit rhythmic alternating over-water arm recovery, underwater pull, torso roll, and flutter-kick leg articulation proportional to their ~1.7-2.0 m/s forward speed (zero rigid torpedo/plank translation without stroke cycles)? (2) Do outgoing divers step onto starting_blocks with convincing single-leg weight transfer in Shot 1, coil with deep hip/knee/ankle flexion, drive explosively through full triple-extension toe-off, transition smoothly from downward pike fold into horizontal airborne streamline extension and clean single-hole hands-first entry, and glide smoothly before breakout? (3) Does j01_relay_takeoff_judge walk with natural alternating stance-and-swing footsteps and arm/head officiating coordination while j02_lane3_timer_official steps and hinges naturally at the hips over the bulkhead edge?",
+                  "pass_criteria": "Authentic alternating freestyle arm/torso/kick cycles on all swimming legs, convincing weight-bearing block mounts and explosive triple-extension parabolic dive arcs opening into full horizontal streamline flight, and grounded non-robotic walking and hip-hinged timing kinematics on both poolside officials.",
+                  "deduction_focus": "Deduct strictly from 4 for rigid mannequin swimmers sliding through water without continuous alternating arm/leg strokes; floating or linear-interpolated block dives lacking leg push-off acceleration or parabolic gravity curvature; ice-skating or stiff-legged root translation on j01_relay_takeoff_judge or j02_lane3_timer_official; or abrupt velocity kinks."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_19_natatorium_entities_decoupled": {
+          "title": "全部 19 项游泳馆核心实体（2–5 道共 8 名接力泳者、2 名池畔裁判、手持计时夹板秒表、东墙旋转步速钟指针、五座出发台、北壁立式触壁板、四条分道线、平顶巡视走道板、安全护栏、半透明水面与泳馆建筑池盆壳体）齐全且独立解耦"
+        },
+        "CP_D1_static_pool_architecture_world_lock": {
+          "title": "静态三维泳馆建筑地标（泳馆围护池盆、平顶巡视走道板、出发台、立式触壁板、浮标分道线与管状安全护栏）跨四分镜全片 384 帧世界坐标零漂移锁定（<=2mm）"
+        },
+        "CP_D1_neutral_clay_articulated_blockout_and_translucent_water_vlm": {
+          "title": "10 名无贴图纯灰白关节体块角色、带立体编号与握手杆的 1–5 号出发台、浮标分道线、半透明可读水面、东墙步速钟及三维泳馆围护空间严格匹配粒度参考图（0–4 锚定）"
+        },
+        "CP_D2_panel1_initial_deck_lineup_before_block_mount_code": {
+          "title": "分镜参考 1 起始台后列队接地探针：全部四名第二棒跳水选手（s2_out..s5_out）在登台前的 1–14 帧区间双脚实地站立于平顶桥廊走道板 pool_perimeter_walk_deck 上（最小间隙 <=45mm）"
+        },
+        "CP_D2_post_touch_incoming_swimmers_wall_clearance_hold_code": {
+          "title": "四名第一棒到边选手（s2_in..s5_in）完成错峰触壁后在 224–384 帧全程安全收身扶靠于宽幅北壁触壁板 bulkhead_touch_pads 上（p90 间隙 <=0.20m，绝不侵占第二棒冲刺泳道）"
+        },
+        "CP_D2_panel1_and_panel2_storyboard_alignment_vlm": {
+          "title": "分镜 1（1–96 帧）对齐 panel_1.jpg 低水面对称五泳道全景登台构图，分镜 2（97–168 帧）对齐 panel_2.jpg 3 号台正轴长焦折叠下探起跳与完整触壁入水构图（0–4 锚定）"
+        },
+        "CP_D2_panel3_diagonal_exchange_and_officiating_alignment_vlm": {
+          "title": "分镜 3（169–276 帧）对齐 panel_3.jpg 西南偏西四分之三斜向交接构图：4 道空中水平流线型飞跃、2 号台深蹲抓台待发、池畔巡视裁判与东墙步速钟同框（0–4 锚定）"
+        },
+        "CP_D3_lane3_wall_pad_hand_touch_contact": {
+          "title": "3 道第一棒领游选手 s3_in 在触壁帧真实接触北壁立式触壁板 bulkhead_touch_pads（最小表面间隙 <=35mm）"
+        },
+        "CP_D3_lane5_wall_pad_hand_touch_contact": {
+          "title": "5 道第一棒次席选手 s5_in 在触壁帧真实接触北壁立式触壁板 bulkhead_touch_pads（最小表面间隙 <=35mm）"
+        },
+        "CP_D3_lane4_wall_pad_hand_touch_contact": {
+          "title": "4 道第一棒选手 s4_in 在触壁帧真实接触北壁立式触壁板 bulkhead_touch_pads（最小表面间隙 <=35mm）"
+        },
+        "CP_D3_lane2_wall_pad_hand_touch_contact": {
+          "title": "2 道第一棒选手 s2_in 在触壁帧真实接触北壁立式触壁板 bulkhead_touch_pads（最小表面间隙 <=35mm）"
+        },
+        "CP_D3_pre_launch_block_support_all_four_divers": {
+          "title": "全部四名第二棒跳水选手（s2_out..s5_out）在首棒触壁前预备窗口 [80, 108] 共同稳固踩踏于 starting_blocks 台面上（<=38mm 接触持续 >=22 帧，零悬空零提前离台）"
+        },
+        "CP_D3_lane3_airborne_dive_crossover_clearance": {
+          "title": "3 道腾空飞跃三维安全净空：s3_out 空中飞跃贴壁收身的 s3_in 正上方时两网格最小三维表面净距 >=0.30m"
+        },
+        "CP_D3_lane5_airborne_dive_crossover_clearance": {
+          "title": "5 道腾空飞跃三维安全净空：s5_out 空中飞跃贴壁收身的 s5_in 正上方时两网格最小三维表面净距 >=0.30m"
+        },
+        "CP_D3_lane4_airborne_dive_crossover_clearance": {
+          "title": "4 道水平流线型腾空飞跃三维安全净空：s4_out 空中水平飞跃贴壁收身的 s4_in 正上方时两网格最小三维表面净距 >=0.30m"
+        },
+        "CP_D3_lane2_airborne_dive_crossover_clearance": {
+          "title": "2 道腾空飞跃三维安全净空：s2_out 空中飞跃贴壁收身的 s2_in 正上方时两网格最小三维表面净距 >=0.30m"
+        },
+        "CP_D3_officials_deck_grounding": {
+          "title": "双池畔裁判（j01_relay_takeoff_judge 与 j02_lane3_timer_official）全片在平顶走道板 pool_perimeter_walk_deck 上保持真实双脚接地支撑（<=38mm 接触累计 >=340 帧）"
+        },
+        "CP_D3_timer_official_clipboard_hand_grasp": {
+          "title": "3 道计时裁判 j02_lane3_timer_official 全程 384 帧手掌闭合紧握 official_clipboard_stopwatch（p90 接触间隙 <=30mm，零脱手悬浮）"
+        },
+        "CP_D3_swimmer_lane_and_obstacle_non_penetration_critical": {
+          "title": "23 组非接触关键配对（同道上下交越泳者、相邻泳道泳者、8 名泳者对浮标分道线、双裁判对出发台/护栏及裁判互避）全片 384 帧零体积穿模（步长 2，2.5mm 内缩 BVH，严格排除水体）"
+        },
+        "CP_D3_deck_and_block_support_anti_sinking_bvh": {
+          "title": "承重支撑面防陷地穿模检测：双裁判与平顶走道板、四名跳水选手与出发台在站立支撑期零深陷穿模（4.0mm 内缩 BVH）"
+        },
+        "CP_D4_incoming_four_lane_sprint_displacement_code": {
+          "title": "四泳道第一棒到边冲刺三维行程核验（s3_in >=6.8m、s5_in >=7.6m、s4_in >=8.8m、s2_in >=9.6m）"
+        },
+        "CP_D4_outgoing_four_lane_dive_and_sprint_displacement_code": {
+          "title": "四泳道第二棒跳水潜泳与南向冲刺错峰梯次三维行程核验（s3_out >=18.0m、s5_out >=16.0m、s4_out >=14.0m、s2_out >=12.0m）"
+        },
+        "CP_D4_takeoff_judge_active_walk_window_displacement_code": {
+          "title": "出发判罚裁判 j01_relay_takeoff_judge 在 [97, 288] 活跃巡视窗口内连续步行三维路程 >=3.4m 且净位移 >=3.0m"
+        },
+        "CP_D4_timer_official_and_pace_clock_displacement_code": {
+          "title": "3 道计时裁判 j02 前跨俯身与后撤核验行程（>=0.90m）、手持夹板秒表联动（>=1.00m）及东墙单侧径向偏置步速钟指针连续扫秒质心弧长（>=0.18m）核验"
+        },
+        "CP_D4_late_window_block_stand_gating_lane4_and_lane2_code": {
+          "title": "错峰零抢跳驻台物理门控探针：在 3 道与 5 道先行起跳区间 [115, 158] 内，后到边的 4 道 s4_out 与 2 道 s2_out 持续稳固踩踏于 starting_blocks 上（<=40mm 持续 >=38 帧）"
+        },
+        "CP_D4_staggered_touch_before_takeoff_and_clearance_causality_vlm": {
+          "title": "四泳道错峰“先触壁、后离台”零抢跳物理因果（3→5→4→2）、屈肘缓冲偏侧收身避让、地球重力抛物线腾空入水与双裁判联动执裁审计（0–4 锚定）"
+        },
+        "CP_D4_water_wake_breakout_order_and_clock_continuity_vlm": {
+          "title": "跨切镜水面尾流涟漪持久性、水下流线减速滑行衔接破水冲刺、第二棒 3>5>4>2 梯次领先格局、第一棒安全贴壁保持与步速钟连续顺时针旋转审计（0–4 锚定）"
+        },
+        "CP_D5_shot1_waterline_master_dolly_code": {
+          "title": "分镜 1 低水面对称北向全景镜头真实推进位移 >=2.8m 且全程稳框出发台、四名台上选手及中轴领游到边选手 s3_in"
+        },
+        "CP_D5_shot2_lane3_frontal_exchange_code": {
+          "title": "分镜 2 正轴长焦 3 号台交接镜头真实跟踪调整位移 >=0.6m 且全程稳框 s3_in、s3_out 与计时裁判 j02"
+        },
+        "CP_D5_shot3_diagonal_bulkhead_crossover_code": {
+          "title": "分镜 3 西南偏西四分之三斜向桥廊交越镜头真实滑移 >=1.4m 且全程稳框 s2_in、s2_out、s4_in、巡视裁判 j01 与东墙步速钟指针"
+        },
+        "CP_D5_shot4_elevated_lateral_sprint_crane_code": {
+          "title": "分镜 4 西南高位横向南移摇臂镜头沿泳池向南跟移 >=4.5m 且全程同时稳框全部四名第二棒冲刺泳者（s2_out..s5_out）"
+        },
+        "CP_D5_four_shot_grammar_sightlines_and_180_hemisphere_vlm": {
+          "title": "四分镜多机位接力视听语法（低水面北推 -> 3 号台正轴长焦 -> 西南斜向交越 -> 西南高位南移摇臂）、无遮挡触壁起跳视线与严格 180° 半球轴线一致性（0–4 锚定）"
+        },
+        "CP_D6_takeoff_judge_deck_walk_anti_skating_code": {
+          "title": "接力出发判罚裁判 j01_relay_takeoff_judge 在 [97, 288] 活跃巡视步行期间于平顶 pool_perimeter_walk_deck 上的逐帧支撑脚抗滑步检测（步长 1，28mm 触地裕度，p75 水平滑移速度 <=0.08 m/s）"
+        },
+        "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm": {
+          "title": "8 名泳者交替自由泳移臂划水滚身打腿、登台重心转移与折叠下探转水平流线抛物线跳水生物力学，以及 2 名池畔裁判实地交替步态与屈髋俯身执裁动作自然度（0–4 锚定）"
         }
       },
       "generation_results": [],
