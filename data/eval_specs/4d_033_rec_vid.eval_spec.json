@@ -26,7 +26,7 @@
           "title": "All 25 required entities (articulated rider body & gloves, 3-part trials bike, decoupled yellow_block_putty_cradle, 5 giant pencils, support & climb blocks, collapsing card house, red & blue balls, kicker ramp, red prism, finish green blocks, 3x3 cube, backdrop wall, and subdivided stage floor slab) present and mutually decoupled",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "rider_body",
@@ -60,14 +60,15 @@
             "kind": "higher_better",
             "tau_floor": 0.75,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 3.75
         },
         {
           "id": "CP_D1_static_stage_and_rigid_obstacles_world_lock",
           "title": "World-space invariance across all 10 shots: continuous stage_floor, stage_backdrop_wall, and all 14 rigid obstacle structures remain fixed over Frames 1-1315 (zero per-shot shifting or rescaling)",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "stage_floor",
@@ -97,7 +98,8 @@
             "kind": "lower_better",
             "eps_tol": 0.008,
             "eps_max": 0.15
-          }
+          },
+          "max_points": 3.75
         },
         {
           "id": "CP_D1_crossbar_locked_after_opening_placement",
@@ -120,13 +122,14 @@
             "kind": "lower_better",
             "eps_tol": 0.015,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 3.75
         },
         {
           "id": "CP_D1_detailed_untextured_proxy_and_toy_arena_vlm",
           "title": "Detailed untextured proxy geometry, object-level matte solid colors, articulated seatless trials bike, oversized toy obstacles, continuous floor, and blue/yellow banded backdrop wall match granularity_reference.png (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -150,7 +153,8 @@
             "question": "Evaluate on 0-4 whether the candidate 3D scene models the helmeted rider, seatless articulated trials bicycle (distinct tubular frame, steerable fork/handlebars, cranks/pedals, round spoked/disc front and rear wheels), all oversized toy obstacles (five sharpened colored pencils, letter/die support blocks, stepped climb blocks, multi-card pitched playing-card house, red and blue spheres, double-curved yellow kicker ramp, red triangular prism, two-tier green finish blocks, 3x3 multicolored cube), continuous stage floor across spotlight pools, and set-back blue-and-yellow banded backdrop wall at the Detailed Untextured Proxy Object-Level Solid Color granularity of inputs/granularity_reference.png.",
             "pass_criteria": "Clean, recognizable detailed untextured 3D proxy geometry for rider, articulated seatless trials bike, and all oversized toy obstacles shaded in uniform matte object-level solid colors matching inputs/granularity_reference.png, backed by a continuous non-void stage floor and blue/ochre-yellow banded rear wall in one coherent 3D U-loop layout.",
             "deduction_focus": "Deduct strictly within D1 scope if: photorealistic UV textures, brand logos, or projected video frames are used; the bike lacks distinct wheels, fork/handlebars, or cranks; major obstacles (pencils, letter blocks, card house, balls, yellow kicker, red prism, 3x3 cube, or rear banded wall) are missing or reduced to unrecognizable boxes; or the floor outside overhead spotlight pools is left as an empty void."
-          }
+          },
+          "max_points": 3.75
         }
       ]
     },
@@ -182,7 +186,8 @@
           "norm": {
             "tau_floor": 0.24,
             "tau_ceil": 0.56
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D2_card_house_upright_before_jump_world_lock",
@@ -204,13 +209,14 @@
             "kind": "lower_better",
             "eps_tol": 0.015,
             "eps_max": 0.15
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D2_spatiotemporal_blocking_and_anchor_cuts_vlm",
           "title": "Spatiotemporal route registration, 10-shot cut timing (@90/@133/@191/@684/@771/@882/@997/@1094/@1160), Frame-882 blue-block match cut, and Frame-1160 backflip replay alignment against inputs/reference.mp4 (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -232,7 +238,8 @@
             "question": "Compare the candidate reconstruction against inputs/reference.mp4 across all sampled frames on 0-4: (1) do all 9 hard cuts occur at the reference frame boundaries (@90, @133, @191, @684, @771, @882, @997, @1094, @1160)? (2) does the outbound run traverse blue -> green deck -> red -> 180-deg pivot -> yellow -> purple pencils in the exact spatial order and travel direction? (3) at Frame 881->882, does the rider remain poised atop high_blue_block across the cut with the upright card house ahead across the gap? (4) at Frame 1160, does Shot 10 restore the pre-kicker approach to replay the exact same 360-deg backflip over red_prism_block from the oblique angle before continuing onto the two green finish blocks?",
             "pass_criteria": "Faithful 1-to-1 spatial route alignment, travel directions, obstacle depth ordering, synchronized 10-shot edit boundaries, exact Frame-882 poised match-on-action support, and exact Frame-1160 multi-angle replay synchronization.",
             "deduction_focus": "Deduct strictly within D2 scope if: camera cuts are missing or mistimed; travel direction flips left-to-right relative to inputs/reference.mp4; the rider skips any pencil beam, the crossbar hippie jump, the card-house collapse, the red-ball frontflip, or the Frame-1160 backflip replay; or Frame 882 prematurely teleports the bike onto the card house."
-          }
+          },
+          "max_points": 5.0
         }
       ]
     },
@@ -257,7 +264,8 @@
             "kind": "higher_better",
             "tau_floor": 12.0,
             "tau_ceil": 45.0
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_crossbar_seated_on_letter_blocks_contact",
@@ -279,14 +287,15 @@
             "kind": "lower_better",
             "eps_tol": 0.025,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_rider_to_bike_coupled_grips_and_pedals",
           "title": "Coupled riding interfaces: both rider_gloves (on handlebars) and rider_body (feet on pedals) simultaneously maintain closed contact (<=48mm) with bike_frame_and_fork across Shot 4 riding",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "rider_gloves",
@@ -304,7 +313,8 @@
             "kind": "higher_better",
             "tau_floor": 160.0,
             "tau_ceil": 400.0
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_blue_pencil_beam_sustained_tire_contact",
@@ -326,7 +336,8 @@
             "kind": "higher_better",
             "tau_floor": 15.0,
             "tau_ceil": 55.0
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_mid_deck_and_red_pencil_climb_contact",
@@ -348,7 +359,8 @@
             "kind": "higher_better",
             "tau_floor": 18.0,
             "tau_ceil": 60.0
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_mid_green_deck_hop_landing_contact",
@@ -367,7 +379,8 @@
             "kind": "lower_better",
             "eps_tol": 0.03,
             "eps_max": 0.14
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_yellow_pencil_beam_sustained_tire_contact",
@@ -389,7 +402,8 @@
             "kind": "higher_better",
             "tau_floor": 12.0,
             "tau_ceil": 42.0
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_purple_pencil_ramp_descent_contact",
@@ -411,7 +425,8 @@
             "kind": "higher_better",
             "tau_floor": 12.0,
             "tau_ceil": 42.0
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_hippie_jump_swept_crossbar_non_penetration",
@@ -453,7 +468,8 @@
             "kind": "lower_better",
             "eps_tol": 0.01,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_lower_climb_steps_tire_contact",
@@ -472,7 +488,8 @@
             "kind": "lower_better",
             "eps_tol": 0.035,
             "eps_max": 0.16
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_high_blue_block_cut882_support_contact",
@@ -494,7 +511,8 @@
             "kind": "lower_better",
             "eps_tol": 0.04,
             "eps_max": 0.16
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_card_house_touchdown_and_ride_contact",
@@ -515,7 +533,8 @@
             "kind": "lower_better",
             "eps_tol": 0.045,
             "eps_max": 0.22
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_red_ball_plant_rebound_contact",
@@ -536,7 +555,8 @@
             "kind": "lower_better",
             "eps_tol": 0.055,
             "eps_max": 0.28
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_blue_ball_untouched_clearance",
@@ -558,7 +578,8 @@
             "kind": "higher_better",
             "tau_floor": 0.08,
             "tau_ceil": 0.25
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_kicker_ramp_dual_angle_takeoff_contact",
@@ -580,7 +601,8 @@
             "kind": "lower_better",
             "eps_tol": 0.04,
             "eps_max": 0.18
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_backflip_apex_clearance_above_red_prism",
@@ -601,7 +623,8 @@
             "kind": "higher_better",
             "tau_floor": 0.15,
             "tau_ceil": 0.4
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_finish_low_step_and_high_green_block_balance",
@@ -623,7 +646,8 @@
             "kind": "higher_better",
             "tau_floor": 6.0,
             "tau_ceil": 18.0
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_finish_low_green_step_transfer_contact",
@@ -645,7 +669,8 @@
             "kind": "lower_better",
             "eps_tol": 0.04,
             "eps_max": 0.18
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_pencil_traverse_swept_non_penetration",
@@ -691,7 +716,8 @@
             "kind": "lower_better",
             "eps_tol": 0.015,
             "eps_max": 0.15
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_full_timeline_stage_and_obstacle_non_penetration",
@@ -749,13 +775,14 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.18
-          }
+          },
+          "max_points": 1.1428571428571428
         },
         {
           "id": "CP_D3_physical_contact_seating_and_non_penetration_vlm",
           "title": "Visual contact closure & swept clearance audit: glove-putty press, narrow-pencil tire seating, handlebar/pedal coupling, crossbar hippie-jump clearance, zero block/card sinking, and front-wheel finish balance (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -780,7 +807,8 @@
             "reference_images": [
               "inputs/granularity_reference.png"
             ]
-          }
+          },
+          "max_points": 1.1428571428571428
         }
       ]
     },
@@ -793,7 +821,7 @@
           "title": "Full 3D U-loop course travel: rider_body, rider_gloves, bike_frame_and_fork, bike_front_wheel, and bike_rear_wheel each execute >=22.0m 3D path travel across Frames 191-1315",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               191,
@@ -832,7 +860,8 @@
             "kind": "higher_better",
             "tau_floor": 0.35,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 3.3333333333333335
         },
         {
           "id": "CP_D4_hippie_jump_rider_bike_decoupling_clearance",
@@ -853,7 +882,8 @@
             "kind": "higher_better",
             "tau_floor": 0.06,
             "tau_ceil": 0.18
-          }
+          },
+          "max_points": 3.3333333333333335
         },
         {
           "id": "CP_D4_hippie_jump_post_vault_recoupling",
@@ -878,7 +908,8 @@
             "kind": "higher_better",
             "tau_floor": 8.0,
             "tau_ceil": 24.0
-          }
+          },
+          "max_points": 3.3333333333333335
         },
         {
           "id": "CP_D4_card_house_dynamic_collapse_displacement",
@@ -904,7 +935,8 @@
             "kind": "higher_better",
             "tau_floor": 0.25,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 3.3333333333333335
         },
         {
           "id": "CP_D4_card_house_collapsed_state_persistence",
@@ -926,13 +958,14 @@
             "kind": "lower_better",
             "eps_tol": 0.015,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 3.3333333333333335
         },
         {
           "id": "CP_D4_multi_stunt_causal_chains_and_replay_vlm",
           "title": "Multi-stunt physical causality: elevated 180-deg hop-pivot, hippie-jump rider-bike decoupling & remount, load-triggered card-house forward collapse, red-ball 360-deg frontflip rebound, and dual-angle kicker backflip replay (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -954,7 +987,8 @@
             "question": "Evaluate physical cause-and-effect fidelity on 0-4 across the five signature causal interactions: (1) elevated 180-degree hop-pivot from red_pencil_beam onto yellow_pencil_beam; (2) Shot 5 hippie jump where the rider pushes off pedals/grips to vault OVER green_pencil_crossbar (with brief left-glove top stabilizer tap) while the unmanned bike rolls UNDERNEATH, landing cleanly back onto pedals and grips; (3) Shot 7 playing_card_house standing upright until tire touchdown (~Frame 926) and folding/collapsing forward flat onto stage_floor under the rolling load; (4) Shot 8 contact-triggered 360-degree frontflip rebound off red_exercise_ball while blue_exercise_ball stays motionless; and (5) consistent ballistic launch and 360-degree backflip clearance over red_prism_block across both Shot 9 overhead and Shot 10 (@1160) oblique replay.",
             "pass_criteria": "Every support transfer, decoupling vault, load-triggered card-house collapse, elastic ball-rebound frontflip, and dual-angle kicker backflip obeys strict contact-before-reaction Newtonian causality with persistent collapsed card state.",
             "deduction_focus": "Deduct strictly within D4 scope if: the rider stays glued to the bike and ducks or ghosts through green_pencil_crossbar instead of executing the hippie-jump decoupling vault; playing_card_house fails to collapse forward upon landing or collapses before contact; the red-ball frontflip initiates across an air gap without ball contact; blue_exercise_ball moves spuriously; or Shot 9 and Shot 10 replay depict inconsistent jump physics."
-          }
+          },
+          "max_points": 3.3333333333333335
         }
       ]
     },
@@ -981,7 +1015,8 @@
             "kind": "higher_better",
             "tau_floor": 0.15,
             "tau_ceil": 0.38
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot02_macro_glove_putty_framing",
@@ -1002,7 +1037,8 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.85
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot03_side_seating_framing",
@@ -1024,14 +1060,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot04_lateral_tracking_dolly_and_framing",
           "title": "Shot 4 (Frames 191-683) lateral side-tracking dolly executes >=4.5m smooth camera travel while framing rider_body and bike_frame_and_fork across the 4-pencil traverse",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_04_side_tracking_pencil_course",
             "must_frame_entities": [
@@ -1046,7 +1083,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.85
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot05_frontal_hippie_jump_framing",
@@ -1069,7 +1107,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.84
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot06_stepped_climb_wide_framing",
@@ -1093,7 +1132,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot07_overhead_card_collapse_framing",
@@ -1116,7 +1156,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.88
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot08_high_oblique_balls_framing",
@@ -1139,7 +1180,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.8
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot09_topdown_kicker_backflip_framing",
@@ -1161,7 +1203,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.84
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_shot10_oblique_replay_and_finish_tracking",
@@ -1183,13 +1226,14 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.88
-          }
+          },
+          "max_points": 1.2727272727272727
         },
         {
           "id": "CP_D5_ten_shot_grammar_spotlight_and_cut_continuity_vlm",
           "title": "Ten-shot multi-scale camera choreography, 180-deg Stage-Front hemisphere consistency, overhead spotlight framing, and smooth tracking parallax against inputs/reference.mp4 (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -1211,7 +1255,8 @@
             "question": "Evaluate on 0-4 the 10-shot camera cinematography and framing continuity against inputs/reference.mp4: do the opening close-ups/macro glove insert (Shots 1-3), smooth lateral tracking dolly (Shot 4), centered frontal crossbar view (Shot 5), side stepped-climb wide (Shot 6), spotlit high-oblique overhead (Shot 7), rear-wall high-oblique ball angle (Shot 8), nadir top-down kicker overhead (Shot 9), and low-oblique replay-to-finish tracking shot (Shot 10) match the reference focal framing, viewing elevations, spotlight pool readability, and 180-degree spatial axis without awkward subject clipping?",
             "pass_criteria": "Accurate 10-shot camera angles, lens focal lengths, smooth lateral tracking in Shots 4 and 10, crisp overhead spotlight-pool framing in Shots 7 and 9, unbroken 180-degree stage axis, and clean visibility of active contact points and airborne flips.",
             "deduction_focus": "Deduct strictly within D5 scope if: camera angles flatten overhead shots into side views or omit the macro glove insert; lateral tracking in Shot 4 or Shot 10 is jerky or static so the rider exits prematurely; camera cuts flip the 180-degree left/right stage axis; or active contact points/wheels are accidentally cropped off-screen during key stunts."
-          }
+          },
+          "max_points": 1.2727272727272727
         }
       ]
     },
@@ -1241,13 +1286,14 @@
             "kind": "lower_better",
             "eps_tol": 0.08,
             "eps_max": 0.45
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D6_wheel_spin_suspension_and_trials_biomechanics_vlm",
           "title": "Trials bike & rider biomechanical naturalness: arc-length-matched rolling wheel spin vs brake-locked hops, handlebar steering, preload/landing joint flexion, hippie-jump tuck, and smooth 360-deg flip dynamics (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -1272,11 +1318,13 @@
             "reference_images": [
               "inputs/granularity_reference.png"
             ]
-          }
+          },
+          "max_points": 6.0
         }
       ]
     }
   ],
   "visual_target": "Detailed Proxy · Object-Level Solid Color. Read the rider, seatless bike and volumetric toy obstacles by geometry and object colors.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

@@ -26,7 +26,7 @@
           "title": "All 17 required actors (P01-P05), three articulated BMX bicycles (bmx_bike_01..03), five park session props (handheld_cam_rig, bike_rack_stand, park_safety_cones, park_gear_bench, hydration_gear_cooler), and four park terrain/deck/enclosure shells present and decoupled",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "p01_lead_bmx_rider",
@@ -52,13 +52,14 @@
             "kind": "higher_better",
             "tau_floor": 0.72,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D1_clay_block_figure_bmx_rigs_and_park_enclosure_vlm",
           "title": "All 5 human actors, 3 tubular 20-inch BMX bicycles with spoked/hub wheels and cranks, cross-scale session props, and full 3D park slopes/walkway/trees/brick-wall enclosure faithfully match inputs/granularity_reference.png neutral-clay articulated blockout tier (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -80,7 +81,8 @@
               "1": "Major geometric omissions or wrong representation (0.25): Missing actors, bikes, or props; textured/photorealistic meshes violating the clay blockout tier; or wide empty background void.",
               "0": "Failed scene construction (0.00): Scene fails to depict the 5-actor, 3-BMX neutral-clay park jump environment."
             }
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
@@ -93,7 +95,7 @@
           "title": "Static park terrain, flat walkway staging deck, tree grove, perimeter brick wall/tower, bench, bike stand, and safety cones remain rigidly locked in world space across Frames 1-432",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "park_jump_terrain_shell",
@@ -114,13 +116,14 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.05
-          }
+          },
+          "max_points": 4.666666666666667
         },
         {
           "id": "CP_D2_ref_window_park_jump_fidelity_vlm",
           "title": "Reference window (Frames 1-156) faithfully reconstructs P01 + bmx_bike_01 curved approach, dirt-trough compression, primary dirt-lip launch across the flat paved walkway, rear-to-front dirt-bank landing, and S-curve climb to the twin-mound crest from inputs/reference.mp4 (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -148,13 +151,14 @@
               "1": "Weak reference alignment (0.25): Environment topology or P01 trajectory bears little resemblance to inputs/reference.mp4.",
               "0": "Absent or contradicted (0.00): Reference BMX jump and park route are missing."
             }
-          }
+          },
+          "max_points": 4.666666666666667
         },
         {
           "id": "CP_D2_extended_session_five_actor_world_staging_vlm",
           "title": "Extended session window (Frames 160-432, post-reference continuation) accurately stages all 5 actors, 3 BMX bikes, and props across the 4-way Park Compass zones (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -173,7 +177,8 @@
               "1": "Major staging breakdown (0.25): Multiple actors freeze after Frame 156, collide across zones, or omit the cross-hip and apron zones.",
               "0": "Failed continuation (0.00): Post-Frame-156 multi-actor park session is missing."
             }
-          }
+          },
+          "max_points": 4.666666666666667
         }
       ]
     },
@@ -186,7 +191,7 @@
           "title": "Lead rider-bicycle grip/pedal attachment: p01_lead_bmx_rider maintains sustained physical contact (<= 40 mm for >= 380 frames) with bmx_bike_01 across Frames 1-432",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "p01_lead_bmx_rider",
             "entity_b": "bmx_bike_01",
@@ -201,14 +206,15 @@
             "kind": "higher_better",
             "tau_floor": 180.0,
             "tau_ceil": 380.0
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_p02_rider_bike02_coupling_code",
           "title": "Challenger rider-bicycle grip/pedal attachment: p02_challenger_bmx_rider maintains sustained physical contact (<= 40 mm for >= 380 frames) with bmx_bike_02 across Frames 1-432",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "p02_challenger_bmx_rider",
             "entity_b": "bmx_bike_02",
@@ -223,14 +229,15 @@
             "kind": "higher_better",
             "tau_floor": 180.0,
             "tau_ceil": 380.0
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_p01_primary_jump_airborne_clearance_code",
           "title": "Primary jump airborne apex clearance: bmx_bike_01 achieves >= 0.68 m peak 3D tire clearance above flat_walkway_staging_deck during p01_primary_walkway_jump (enabling safe under-chassis camera fly-through)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "bmx_bike_01",
             "entity_b": "flat_walkway_staging_deck",
@@ -242,14 +249,15 @@
             "kind": "higher_better",
             "tau_floor": 0.35,
             "tau_ceil": 0.68
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_p01_dirt_bank_touchdown_contact_code",
           "title": "Primary jump receiving-slope touchdown: bmx_bike_01 tires seat flush onto park_jump_terrain_shell at p01_primary_walkway_jump touchdown (min gap <= 25 mm, zero floating landing)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "bmx_bike_01",
             "entity_b": "park_jump_terrain_shell",
@@ -262,14 +270,15 @@
             "kind": "lower_better",
             "eps_tol": 0.025,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_p02_cross_hip_airborne_clearance_code",
           "title": "Challenger cross-hip airborne apex clearance: bmx_bike_02 achieves >= 0.58 m peak 3D tire clearance above park_jump_terrain_shell during p02_cross_hip_jump",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "bmx_bike_02",
             "entity_b": "park_jump_terrain_shell",
@@ -281,14 +290,15 @@
             "kind": "higher_better",
             "tau_floor": 0.28,
             "tau_ceil": 0.58
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_p02_hip_landing_touchdown_contact_code",
           "title": "Challenger cross-hip receiving-slope touchdown: bmx_bike_02 tires seat flush onto park_jump_terrain_shell at p02_cross_hip_jump touchdown (min gap <= 25 mm)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "bmx_bike_02",
             "entity_b": "park_jump_terrain_shell",
@@ -301,7 +311,8 @@
             "kind": "lower_better",
             "eps_tol": 0.025,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_p03_filmer_cam_rig_grasp_code",
@@ -323,7 +334,8 @@
             "kind": "lower_better",
             "eps_tol": 0.03,
             "eps_max": 0.1
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_p04_spotter_cooler_arrival_contact_code",
@@ -342,14 +354,15 @@
             "kind": "higher_better",
             "tau_floor": 16.0,
             "tau_ceil": 48.0
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_p05_bike03_rack_docking_contact_code",
           "title": "Spare BMX floor-stand docking persistence: bmx_bike_03 wheel seats into bike_rack_stand and stays stably docked (<= 35 mm for >= 48 frames) across Frames 376-432",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "bmx_bike_03",
             "entity_b": "bike_rack_stand",
@@ -364,14 +377,15 @@
             "kind": "higher_better",
             "tau_floor": 16.0,
             "tau_ceil": 48.0
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_strict_multi_actor_non_collision_bvh_code",
           "title": "Critical dense 14-pair non-contact collision-avoidance BVH audit across Frames 1-432 (stride 2): zero interpenetration between distinct riders, distinct BMX bikes, deck crew, safety cones, and park trees",
           "source": "code_blender",
           "probe_type": "bvh_interpenetration",
-          "critical": true,
+          "critical": false,
           "params": {
             "contact_skin_m": 0.0025,
             "frame_range": [
@@ -442,7 +456,8 @@
             "kind": "lower_better",
             "eps_tol": 0.003,
             "eps_max": 0.035
-          }
+          },
+          "max_points": 2.1818181818181817
         },
         {
           "id": "CP_D3_tire_and_walker_terrain_anti_sinking_bvh_code",
@@ -496,7 +511,8 @@
             "kind": "lower_better",
             "eps_tol": 0.025,
             "eps_max": 0.25
-          }
+          },
+          "max_points": 2.1818181818181817
         }
       ]
     },
@@ -509,7 +525,7 @@
           "title": "Active 3D world trajectories verified across all 5 humans (P01-P05), all 3 BMX bikes (bmx_bike_01..03), and carried handheld_cam_rig",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               1,
@@ -568,14 +584,15 @@
             "kind": "higher_better",
             "tau_floor": 0.55,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D4_p02_stationary_clearance_hold_before_cue_code",
           "title": "Causal traffic-clearance hold probe: challenger bmx_bike_02 holds stationary perched on the Park-North-East drop-in pad across Frames 1-128 until P01 clears the landing pocket and P04 signals drop-in",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "bmx_bike_02"
@@ -590,13 +607,14 @@
             "kind": "lower_better",
             "eps_tol": 0.2,
             "eps_max": 1.2
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D4_p01_ballistic_jump_and_traffic_clearance_handoff_vlm",
           "title": "Phases 1-2 (Frames 1-264) physical & traffic causality: P01 load-driven g=9.81 m/s^2 walkway jump, rear-to-front dirt touchdown + persistent compaction mark, P04 raised-arm hold -> arm-drop cue (~Frames 130-142) once P01 clears the pocket -> P02 drop-in & orthogonal S-curve pump (>= 2.0 m separation) + P03/P04 deck walks (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -615,13 +633,14 @@
               "1": "Broken physics or traffic logic (0.25): Mid-air hovering/telekinetic lift, premature P02 drop-in conflicting with P01, or frozen deck crew.",
               "0": "Failed causality (0.00): Jump or challenger handoff fails to occur."
             }
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D4_p02_cross_hip_jump_and_p05_bike_docking_causality_vlm",
           "title": "Phases 3-4 (Frames 240-432) multi-zone causality: P02 cross-hip g=9.81 m/s^2 jump with ~25-35 deg mid-air tabletop bike bank & rear-to-front landing -> staggered non-intersecting P01/P02 rollouts + P04 cooler check + P05 wheeling bmx_bike_03 into bike_rack_stand (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -640,7 +659,8 @@
               "1": "Broken landing or prop causality (0.25): P02 stays grounded over the hip, bmx_bike_03 slides/teleports without P05 pushing or misses bike_rack_stand, or riders collide on rollout.",
               "0": "Missing Phases 3-4 (0.00): Cross-hip jump and apron docking sequence fail to occur."
             }
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
@@ -653,7 +673,7 @@
           "title": "Shot 1 (Frames 1-156) low-chase, under-chassis fly-through, and whip-pan camera executes >= 10.5 m 3D travel while keeping P01 and bmx_bike_01 cleanly framed",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_1_low_chase_under_bike_dive_whip",
             "must_frame_entities": [
@@ -668,14 +688,15 @@
             "kind": "higher_better",
             "tau_floor": 0.48,
             "tau_ceil": 0.88
-          }
+          },
+          "max_points": 2.8
         },
         {
           "id": "CP_D5_shot2_elevated_coordination_crane_travel_and_framing_code",
           "title": "Shot 2 (Frames 157-264) elevated park-terrace crane executes >= 2.6 m 3D lateral arc travel while framing P01, dropping-in P02, and walking spotter P04",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_2_elevated_terrace_coordination_crane",
             "must_frame_entities": [
@@ -691,14 +712,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 2.8
         },
         {
           "id": "CP_D5_shot3_low_hip_jump_track_travel_and_framing_code",
           "title": "Shot 3 (Frames 265-348) close low-angle hip-tracking dolly executes >= 2.4 m 3D lateral travel while keeping airborne P02 and bmx_bike_02 cleanly inside the 16:9 frustum",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_3_low_hip_jump_tracking",
             "must_frame_entities": [
@@ -713,14 +735,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 2.8
         },
         {
           "id": "CP_D5_shot4_wide_park_master_pullback_travel_and_framing_code",
           "title": "Shot 4 (Frames 349-432) wide elevated 3/4 park master crane executes >= 2.4 m 3D pullback/rise while framing both riders (P01, P02), mechanic P05, and docked bmx_bike_03",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_4_wide_park_master_pullback",
             "must_frame_entities": [
@@ -737,13 +760,14 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 2.8
         },
         {
           "id": "CP_D5_four_shot_under_bike_dive_whip_and_180_axis_vlm",
           "title": "Four-shot camera grammar (Shot 1 low-chase into genuine under-chassis fly-through + smooth landing whip-pan -> @157 elevated coordination crane -> @265 close low cross-hip track -> @349 wide 5-actor park master pullback) maintains safe clearances, unobstructed sightlines, and strict Park-South 180-deg hemisphere continuity (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -762,7 +786,8 @@
               "1": "Major camera or axis defect (0.25): Camera clips through terrain or bike geometry, flips the 180-deg axis across cuts, or loses primary riders out of frame.",
               "0": "Failed camera setup (0.00): Single static/uncut camera ignoring the 4-shot specification."
             }
-          }
+          },
+          "max_points": 2.8
         }
       ]
     },
@@ -775,7 +800,7 @@
           "title": "Single active-walker anti-skating probe #1: p03_deck_filmer continuous tracking walk across Frames 1-192 on flat-top flat_walkway_staging_deck (p75 planted-foot horizontal slip <= 0.08 m/s)",
           "source": "code_blender",
           "probe_type": "foot_skating_speed",
-          "critical": true,
+          "critical": false,
           "params": {
             "actor_ids": [
               "p03_deck_filmer"
@@ -792,14 +817,15 @@
             "kind": "lower_better",
             "eps_tol": 0.08,
             "eps_max": 0.35
-          }
+          },
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_p04_spotter_active_walk_foot_skating_code",
           "title": "Single active-walker anti-skating probe #2: p04_deck_spotter continuous brisk walk across Frames 145-300 on flat-top flat_walkway_staging_deck (p75 planted-foot horizontal slip <= 0.08 m/s)",
           "source": "code_blender",
           "probe_type": "foot_skating_speed",
-          "critical": true,
+          "critical": false,
           "params": {
             "actor_ids": [
               "p04_deck_spotter"
@@ -816,13 +842,14 @@
             "kind": "lower_better",
             "eps_tol": 0.08,
             "eps_max": 0.35
-          }
+          },
+          "max_points": 4.0
         },
         {
           "id": "CP_D6_bmx_wheel_spin_suspension_flex_and_walker_kinematics_vlm",
           "title": "Full-body & bicycle biomechanical naturalness across all 5 actors and 3 BMX bikes: distance-proportional wheel spin & airborne wheel inertia, synchronized crank-leg pedaling, deep knee/hip/elbow pre-load and landing absorption, S-curve lean, and slip-free walking gaits on P03, P04, and bike-pushing P05 (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -844,11 +871,13 @@
             "reference_images": [
               "inputs/granularity_reference.png"
             ]
-          }
+          },
+          "max_points": 4.0
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Read BMX riders, bicycle frames and course through neutral-clay geometry.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

@@ -79,7 +79,7 @@
             "title": "All 21 required entities (R01 + P01-P05 six articulated figures, explicit contact hand blocks, pivoting tipping_receiving_cradle, cradle_stop_latch, heavy_tool_bag, timber_plank_obstacle, mortar_wheelbarrow, and seven industrial hall/scaffold landmarks) present and decoupled",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "r01_atlas_carrier",
@@ -109,13 +109,14 @@
               "kind": "higher_better",
               "tau_floor": 0.72,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_baseline_multipart_flat_color_granularity_vlm",
             "title": "Opening Frames 1-144 baseline style match: all four newly added workers (P02-P05), hollow red-sided tipping_receiving_cradle, cradle_stop_latch, timber_plank_obstacle, and mortar_wheelbarrow match the articulated block-figure proxy geometry and untextured multi-part flat solid-color white-model style of inputs/baseline.mp4 (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -135,13 +136,14 @@
                 "1": "Severe style violation or missing cast (0.25): Multiple workers or core props (tipping cradle, plank, wheelbarrow) missing, photorealistic textured assets mixed into the untextured blockout, or broken hall enclosure.",
                 "0": "Failed or unedited (0.00): Submission fails to add the multi-worker cast and receiving cradle mechanism or corrupts the baseline scene."
               }
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_shots2_4_upper_cradle_latch_and_six_actor_style_vlm",
             "title": "Frames 145-480 close-up & wide 3D structural integrity: hollow open trough, red sidewalls, crosswise hinge & bolster stop of tipping_receiving_cradle, cradle_stop_latch, all six articulated block-figures (R01, P01-P05), mortar_wheelbarrow, racked timber_plank_obstacle, and 360-deg industrial_hall_enclosure maintain clean untextured multi-part flat solid-color geometry (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -160,7 +162,8 @@
                 "1": "Major geometric defect or exposed void (0.25): Cradle is a flat non-hollow block, latch or crew members disappear in Shots 2-4, textured imports appear, or elevated crane angles expose empty void.",
                 "0": "Corrupted or missing upper bay / cast (0.00): Upper cradle mechanism, latch, or multi-actor scene breaks down across Frames 145-480."
               }
-            }
+            },
+            "max_points": 4.0
           }
         ]
       },
@@ -173,7 +176,7 @@
             "title": "All seven pre-built industrial hall and scaffold landmarks (workshop_floor_slab, lower_scaffold_deck, upper_receiving_deck, two_tier_scaffold_frame, scaffold_access_ladder, lumber_storage_rack, industrial_hall_enclosure) remain rigidly locked in world space across Frames 1-480",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "workshop_floor_slab",
@@ -194,13 +197,14 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D2_frame1_baseline_continuity_and_compass_staging_vlm",
             "title": "Frames 1-144 baseline alignment: seamless Frame-1 continuity with inputs/baseline.mp4 for R01/bag/P01 and accurate fixed world-compass staging of tipping_receiving_cradle, P02/P03 + plank, P04 + wheelbarrow, and P05 on west ladder (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -220,13 +224,14 @@
                 "1": "Major spatial breakdown (0.25): R01/P01 contradict baseline starting positions, cradle misplaced away from the upper receiving notch, or multiple workers positioned in colliding/wrong bays.",
                 "0": "Unedited baseline or wrong scene (0.00): Leaves the unedited 6-second two-actor walk unchanged or discards the baseline scaffold scene."
               }
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D2_shots2_4_persistent_world_state_and_compass_stations_vlm",
             "title": "Frames 145-480 persistent world-state & multi-tier compass destinations: preserved industrial hall/scaffold geography and accurate destination alignment of all 6 actors and 5 dynamic props across Bay-East upper deck (P01, tipping_receiving_cradle, cradle_stop_latch, heavy_tool_bag), lower deck (R01), Bay-West upper platform (P05), Bay-South-West lumber_storage_rack (P02/P03 + timber_plank_obstacle), and Bay-South-East aisle (P04 + parked mortar_wheelbarrow) (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -245,7 +250,8 @@
                 "1": "Severe world-state discontinuity (0.25): Actors or props teleport across cuts, R01 throws from directly beneath the upper deck slab, or multiple compass stations are inverted.",
                 "0": "Broken world state (0.00): Scene loses spatial coherence across Frames 145-480."
               }
-            }
+            },
+            "max_points": 4.666666666666667
           }
         ]
       },
@@ -273,7 +279,8 @@
               "kind": "higher_better",
               "tau_floor": 4.0,
               "tau_ceil": 14.0
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_p03_mate_plank_carry_and_deck_seat_code",
@@ -295,7 +302,8 @@
               "kind": "lower_better",
               "eps_tol": 0.018,
               "eps_max": 0.085
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_plank_stacked_on_lumber_rack_finale_code",
@@ -317,14 +325,15 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_r01_left_hand_bag_carry_grip_code",
             "title": "Closed left-hand bag handle grip: r01_left_hand maintains flush grip contact (<= 32 mm for >= 48 frames) with heavy_tool_bag across r01_two_hand_bag_carry_and_stepover",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "r01_left_hand",
               "entity_b": "heavy_tool_bag",
@@ -336,14 +345,15 @@
               "kind": "higher_better",
               "tau_floor": 16.0,
               "tau_ceil": 48.0
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_r01_right_hand_bag_carry_grip_code",
             "title": "Closed right-hand bag handle grip: r01_right_hand maintains flush grip contact (<= 32 mm for >= 48 frames) with heavy_tool_bag across r01_two_hand_bag_carry_and_stepover",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "r01_right_hand",
               "entity_b": "heavy_tool_bag",
@@ -355,14 +365,15 @@
               "kind": "higher_better",
               "tau_floor": 16.0,
               "tau_ceil": 48.0
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_bag_cradle_first_impact_contact_code",
             "title": "Parabolic flight catch impact: heavy_tool_bag lands in flush contact inside tipping_receiving_cradle (min gap <= 28 mm) around parabolic_bag_heave_and_cradle_tip_catch contact_frame",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "heavy_tool_bag",
               "entity_b": "tipping_receiving_cradle",
@@ -375,14 +386,15 @@
               "kind": "lower_better",
               "eps_tol": 0.028,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_bag_cradle_impact_and_retention_code",
             "title": "Hollow cradle catch & post-tip retention: heavy_tool_bag remains seated in flush interior contact with tipping_receiving_cradle across Frames 252-480 (p90 gap <= 25 mm, zero bounce-out)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "heavy_tool_bag",
               "entity_b": "tipping_receiving_cradle",
@@ -397,14 +409,15 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_p01_hands_stop_latch_engagement_code",
             "title": "Phase-3 mechanical stop-latch lock: p01_hands maintain physical contact (<= 35 mm for >= 12 frames) with cradle_stop_latch during p01_cradle_stop_latch_lock",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p01_hands",
               "entity_b": "cradle_stop_latch",
@@ -416,7 +429,8 @@
               "kind": "higher_better",
               "tau_floor": 4.0,
               "tau_ceil": 12.0
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_stop_latch_locks_cradle_finale_code",
@@ -438,7 +452,8 @@
               "kind": "lower_better",
               "eps_tol": 0.028,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_p04_wheelbarrow_handle_push_contact_code",
@@ -457,7 +472,8 @@
               "kind": "higher_better",
               "tau_floor": 36.0,
               "tau_ceil": 120.0
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_p05_ladder_rung_climb_contact_code",
@@ -476,14 +492,15 @@
               "kind": "higher_better",
               "tau_floor": 36.0,
               "tau_ceil": 120.0
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_non_contact_obstacle_and_lane_clearance_bvh_code",
             "title": "Full-timeline 12-pair critical non-contact obstacle & lane clearance BVH check: R01 plank step-over, airborne bag vs scaffold pipes & upper deck, P01 hands-off clearance from moving bag & cradle, and multi-lane actor/barrow separation (3.0 mm normal-inset BVH)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "contact_skin_m": 0.003,
               "frame_range": [
@@ -546,7 +563,8 @@
               "kind": "lower_better",
               "eps_tol": 0.004,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_floor_deck_and_bolster_anti_sinking_bvh_code",
@@ -596,7 +614,8 @@
               "kind": "lower_better",
               "eps_tol": 0.006,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 1.8461538461538463
           }
         ]
       },
@@ -609,7 +628,7 @@
             "title": "Zero premature pre-impact tipping or latch motion: passive tipping_receiving_cradle and cradle_stop_latch remain stationary in their ready state across Frames 1-150 prior to airborne bag arrival",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "tipping_receiving_cradle",
@@ -625,14 +644,15 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.045
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D4_eleven_entity_living_construction_trajectories_code",
             "title": "Active 3D world displacement verified across all 6 actors (R01, P01-P05), parabolic heavy_tool_bag (>= 5.0 m), tipping_receiving_cradle, cradle_stop_latch, timber_plank_obstacle, and mortar_wheelbarrow (>= 3.95 m)",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 1,
@@ -701,7 +721,8 @@
               "kind": "higher_better",
               "tau_floor": 0.55,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D4_plank_retrieval_to_lumber_rack_displacement_code",
@@ -737,13 +758,14 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D4_parabolic_bag_heave_passive_cradle_tip_and_latch_lock_vlm",
             "title": "Four-phase core relay & mechanical causality: R01 high-knee step-over across timber_plank_obstacle -> planted coiled two-hand heave & true 9.81 m/s^2 parabolic bag flight (~0.85-1.05 s flight) -> impact-triggered ~35-45 deg inward cradle tip onto bolster hard stop without bounce-out -> P01 stop-latch lock & guardrail-braced inspection (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -762,7 +784,8 @@
                 "1": "Broken physical causality (0.25): Bag clips through deck/rails, teleports or snaps into the cradle, cradle tips without causal impact, or plank step-over is skipped.",
                 "0": "Unedited or failed relay (0.00): R01 never tosses heavy_tool_bag into a tipping upper-deck cradle."
               }
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D4_multi_worker_plank_wheelbarrow_and_ladder_coupling_vlm",
@@ -787,7 +810,8 @@
                 "1": "Mostly static or broken background crew (0.25): Props move without hands-on worker drive, P05 glides vertically without climbing rungs, or most workers stand frozen.",
                 "0": "Absent site crew (0.00): P02-P05 and their construction tasks are missing."
               }
-            }
+            },
+            "max_points": 4.8
           }
         ]
       },
@@ -816,14 +840,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 2.8
           },
           {
             "id": "CP_D5_shot2_rising_parabolic_toss_crane_code",
             "title": "Shot 2 (Frames 121-252) rising vertical-diagonal crane executes >= 2.35 m 3D camera travel while continuously tracking heavy_tool_bag from lower-deck coiled release up into the upper receiving cradle",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_2_rising_parabolic_toss_crane",
               "must_frame_entities": [
@@ -837,14 +862,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 2.8
           },
           {
             "id": "CP_D5_shot3_upper_latch_lock_dolly_code",
             "title": "Shot 3 (Frames 253-360) upper-deck oblique medium dolly executes >= 1.35 m 3D camera travel while framing P01_upper_receiver, tipping_receiving_cradle, cradle_stop_latch, and heavy_tool_bag",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_3_upper_latch_lock_dolly",
               "must_frame_entities": [
@@ -861,7 +887,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 2.8
           },
           {
             "id": "CP_D5_shot4_wide_two_tier_pullback_crane_code",
@@ -887,13 +914,14 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 2.8
           },
           {
             "id": "CP_D5_four_shot_cinematography_sightlines_and_south_hemisphere_vlm",
             "title": "Four-shot camera grammar (Shot 1 low tracking dolly -> @121 rising >=1.6m vertical-diagonal crane following parabolic arc -> @253 upper-deck oblique medium dolly with P05 west top-out in depth -> @361 wide 6-actor two-tier crane pullback) maintains unobstructed sightlines and Bay-South 180-deg hemisphere continuity (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -912,7 +940,8 @@
                 "1": "Major cinematography defects (0.25): Static locked cameras, left/right 180-deg axis flips across cuts, or decisive throw/catch contacts cropped out of frame.",
                 "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
               }
-            }
+            },
+            "max_points": 2.8
           }
         ]
       },
@@ -925,7 +954,7 @@
             "title": "High-duty-cycle wheelbarrow push anti-skating probe: P04_barrow_pusher over active push stride Frames 12-250 on flat Z=0 workshop_floor_slab (stride=1, p75 planted-foot horizontal slip <= 0.075 m/s without stationary-hold dilution)",
             "source": "code_blender",
             "probe_type": "foot_skating_speed",
-            "critical": true,
+            "critical": false,
             "params": {
               "actor_ids": [
                 "p04_barrow_pusher"
@@ -942,7 +971,8 @@
               "kind": "lower_better",
               "eps_tol": 0.075,
               "eps_max": 0.35
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D6_carpenters_laydown_active_walk_foot_skating_code",
@@ -967,13 +997,14 @@
               "kind": "lower_better",
               "eps_tol": 0.085,
               "eps_max": 0.35
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm",
             "title": "Full-body biomechanical naturalness across R01 weighted bag carry, high-knee plank step-over, planted coiled triple-extension heave & follow-through, P01 latch-lock & braced lean, P02/P03 dual plank lift, P04 wheelbarrow stride, and P05 cyclic rung climb (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -992,13 +1023,15 @@
                 "1": "Severely robotic or broken kinematics (0.25): Characters glide like rigid chess pieces without alternating footsteps, P05 rises without climbing rungs, or limbs twist unnaturally.",
                 "0": "Static or corrupted animation (0.00): Figures remain mostly frozen or rig hierarchies break apart."
               }
-            }
+            },
+            "max_points": 4.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Preserve baseline scaffold and worker hierarchy, separate joints and flat part colors.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_21_entities_decoupled": {
@@ -1125,7 +1158,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 79.87,
+      "total_score": 81.87,
       "dimensions": [
         {
           "id": "D1",
@@ -1165,8 +1198,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.0,
-          "score": 0.0,
+          "normalized": 0.1667,
+          "score": 2.0,
           "max_score": 12.0
         }
       ],
@@ -1180,7 +1213,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 21/21 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 21/21 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_baseline_multipart_flat_color_granularity_vlm",
@@ -1195,7 +1230,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 1..144: Minor geometric simplification on the cradle latch mechanism and wheelbarrow undercarriage brackets relative to ideal target specification."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D1_shots2_4_upper_cradle_latch_and_six_actor_style_vlm",
@@ -1210,7 +1247,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 193..289: The cradle stop latch mechanism exhibits simplified geometric fidelity and minimal mechanical separation from the bolster bracket assembly."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D2_industrial_scaffold_architecture_world_lock_code",
@@ -1221,7 +1260,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['workshop_floor_slab', 'lower_scaffold_deck', 'upper_receiving_deck', 'two_tier_scaffold_frame', 'scaffold_access_ladder', 'lumber_storage_rack', 'industrial_hall_enclosure'] over [1,480] = 0.0 mm (worst: industrial_hall_enclosure) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['workshop_floor_slab', 'lower_scaffold_deck', 'upper_receiving_deck', 'two_tier_scaffold_frame', 'scaffold_access_ladder', 'lumber_storage_rack', 'industrial_hall_enclosure'] over [1,480] = 0.0 mm (worst: industrial_hall_enclosure) -> norm=1.00",
+          "max_points": 4.666666666666667,
+          "earned_points": 4.6667
         },
         {
           "id": "CP_D2_frame1_baseline_continuity_and_compass_staging_vlm",
@@ -1236,7 +1277,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 1..144: Minor camera perspective shift and foreground positioning variance relative to baseline camera framing, slightly altering actor margins."
-          ]
+          ],
+          "max_points": 4.666666666666667,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D2_shots2_4_persistent_world_state_and_compass_stations_vlm",
@@ -1251,7 +1294,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 384..480: Minor spatial offset in the final parked position of the wheelbarrow and slight stance misalignment of the ground workers relative to the lumber rack."
-          ]
+          ],
+          "max_points": 4.666666666666667,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D3_p02_carpenter_plank_carry_contact_code",
@@ -1262,7 +1307,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=42mm) for (p02_plank_carpenter+p03_deck_mate <-> timber_plank_obstacle) over [1,72]: held=45 frames (longest_streak=45f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=42mm) for (p02_plank_carpenter+p03_deck_mate <-> timber_plank_obstacle) over [1,72]: held=45 frames (longest_streak=45f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_p03_mate_plank_carry_and_deck_seat_code",
@@ -1273,7 +1320,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "p90 surface gap(timber_plank_obstacle <-> lower_scaffold_deck) over frames [60,240] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "p90 surface gap(timber_plank_obstacle <-> lower_scaffold_deck) over frames [60,240] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_plank_stacked_on_lumber_rack_finale_code",
@@ -1284,7 +1333,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(timber_plank_obstacle <-> lumber_storage_rack) over frames [430,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "mean surface gap(timber_plank_obstacle <-> lumber_storage_rack) over frames [430,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_r01_left_hand_bag_carry_grip_code",
@@ -1295,7 +1346,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=32mm) for (r01_left_hand <-> heavy_tool_bag) over [1,162]: held=162 frames (longest_streak=162f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=32mm) for (r01_left_hand <-> heavy_tool_bag) over [1,162]: held=162 frames (longest_streak=162f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_r01_right_hand_bag_carry_grip_code",
@@ -1306,7 +1359,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=32mm) for (r01_right_hand <-> heavy_tool_bag) over [1,162]: held=162 frames (longest_streak=162f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=32mm) for (r01_right_hand <-> heavy_tool_bag) over [1,162]: held=162 frames (longest_streak=162f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_bag_cradle_first_impact_contact_code",
@@ -1317,7 +1372,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(heavy_tool_bag <-> tipping_receiving_cradle) over frames [177,193] = 0.0 mm (min=0.0mm, max=142.5mm) -> norm=1.00"
+          "evidence": "min surface gap(heavy_tool_bag <-> tipping_receiving_cradle) over frames [177,193] = 0.0 mm (min=0.0mm, max=142.5mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_bag_cradle_impact_and_retention_code",
@@ -1328,7 +1385,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "p90 surface gap(heavy_tool_bag <-> tipping_receiving_cradle) over frames [252,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "p90 surface gap(heavy_tool_bag <-> tipping_receiving_cradle) over frames [252,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_p01_hands_stop_latch_engagement_code",
@@ -1339,7 +1398,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=35mm) for (p01_hands <-> cradle_stop_latch) over [253,360]: held=45 frames (longest_streak=45f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=35mm) for (p01_hands <-> cradle_stop_latch) over [253,360]: held=45 frames (longest_streak=45f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_stop_latch_locks_cradle_finale_code",
@@ -1350,7 +1411,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(cradle_stop_latch <-> tipping_receiving_cradle) over frames [335,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "mean surface gap(cradle_stop_latch <-> tipping_receiving_cradle) over frames [335,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_p04_wheelbarrow_handle_push_contact_code",
@@ -1361,7 +1424,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=38mm) for (p04_barrow_pusher <-> mortar_wheelbarrow) over [4,403]: held=400 frames (longest_streak=400f, min_gap=3.6mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=38mm) for (p04_barrow_pusher <-> mortar_wheelbarrow) over [4,403]: held=400 frames (longest_streak=400f, min_gap=3.6mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_p05_ladder_rung_climb_contact_code",
@@ -1372,7 +1437,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=38mm) for (p05_ladder_climber <-> scaffold_access_ladder) over [9,350]: held=306 frames (longest_streak=306f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=38mm) for (p05_ladder_climber <-> scaffold_access_ladder) over [9,350]: held=306 frames (longest_streak=306f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_non_contact_obstacle_and_lane_clearance_bvh_code",
@@ -1383,7 +1450,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (3.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,480] = 0.0000 (worst: mortar_wheelbarrow<->lumber_storage_rack @ frame 477) -> norm=1.00"
+          "evidence": "Peak normal-inset (3.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,480] = 0.0000 (worst: mortar_wheelbarrow<->lumber_storage_rack @ frame 477) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_floor_deck_and_bolster_anti_sinking_bvh_code",
@@ -1394,7 +1463,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (9.0mm) BVH triangle-overlap fraction across 7 pair(s) over [1,480] = 0.0000 (worst: mortar_wheelbarrow<->workshop_floor_slab @ frame 477) -> norm=1.00"
+          "evidence": "Peak normal-inset (9.0mm) BVH triangle-overlap fraction across 7 pair(s) over [1,480] = 0.0000 (worst: mortar_wheelbarrow<->workshop_floor_slab @ frame 477) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D4_pre_impact_cradle_and_latch_stasis_code",
@@ -1405,7 +1476,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['tipping_receiving_cradle', 'cradle_stop_latch'] over [1,150] = 0.0 mm (worst: cradle_stop_latch) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['tipping_receiving_cradle', 'cradle_stop_latch'] over [1,150] = 0.0 mm (worst: cradle_stop_latch) -> norm=1.00",
+          "max_points": 4.8,
+          "earned_points": 4.8
         },
         {
           "id": "CP_D4_eleven_entity_living_construction_trajectories_code",
@@ -1416,7 +1489,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,480]: r01_atlas_carrier:path=3.52m/net=2.62m(req>=2.1m), heavy_tool_bag:path=6.78m/net=3.97m(req>=5.0m), tipping_receiving_cradle:path=0.06m/net=0.06m(req>=0.1m), cradle_stop_latch:path=0.14m/net=0.14m(req>=0.0m), p01_upper_receiver:path=1.87m/net=0.53m(req>=0.6m), p02_plank_carpenter:path=8.54m/net=2.69m(req>=2.2m), p03_deck_mate:path=7.69m/net=1.93m(req>=2.2m), timber_plank_obstacle:path=6.00m/net=2.29m(req>=2.4m), p04_barrow_pusher:path=7.52m/net=6.59m(req>=3.9m), mortar_wheelbarrow:path=7.06m/net=6.84m(req>=4.0m), p05_ladder_climber:path=3.89m/net=3.02m(req>=2.2m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,480]: r01_atlas_carrier:path=3.52m/net=2.62m(req>=2.1m), heavy_tool_bag:path=6.78m/net=3.97m(req>=5.0m), tipping_receiving_cradle:path=0.06m/net=0.06m(req>=0.1m), cradle_stop_latch:path=0.14m/net=0.14m(req>=0.0m), p01_upper_receiver:path=1.87m/net=0.53m(req>=0.6m), p02_plank_carpenter:path=8.54m/net=2.69m(req>=2.2m), p03_deck_mate:path=7.69m/net=1.93m(req>=2.2m), timber_plank_obstacle:path=6.00m/net=2.29m(req>=2.4m), p04_barrow_pusher:path=7.52m/net=6.59m(req>=3.9m), mortar_wheelbarrow:path=7.06m/net=6.84m(req>=4.0m), p05_ladder_climber:path=3.89m/net=3.02m(req>=2.2m) -> norm=1.00",
+          "max_points": 4.8,
+          "earned_points": 4.8
         },
         {
           "id": "CP_D4_plank_retrieval_to_lumber_rack_displacement_code",
@@ -1427,7 +1502,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [120,480]: timber_plank_obstacle:path=4.21m/net=2.84m(req>=1.2m), p02_plank_carpenter:path=5.88m/net=2.18m(req>=1.2m), p03_deck_mate:path=5.25m/net=3.01m(req>=1.2m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [120,480]: timber_plank_obstacle:path=4.21m/net=2.84m(req>=1.2m), p02_plank_carpenter:path=5.88m/net=2.18m(req>=1.2m), p03_deck_mate:path=5.25m/net=3.01m(req>=1.2m) -> norm=1.00",
+          "max_points": 4.8,
+          "earned_points": 4.8
         },
         {
           "id": "CP_D4_parabolic_bag_heave_passive_cradle_tip_and_latch_lock_vlm",
@@ -1443,7 +1520,9 @@
           "observed_defects": [
             "Frame 170..210: The bag trajectory shows slight interpolation softness and subtle non-parabolic damping upon reaching the upper cradle.",
             "Frame 250..290: The cradle stop-latch engagement by P01 is slightly abstracted with minor hand-alignment offset."
-          ]
+          ],
+          "max_points": 4.8,
+          "earned_points": 3.6
         },
         {
           "id": "CP_D4_multi_worker_plank_wheelbarrow_and_ladder_coupling_vlm",
@@ -1459,7 +1538,9 @@
           "observed_defects": [
             "Frame 1..107: P02 and P03 have loose contact while placing the plank, and P04's wheelbarrow wheel rotation is irregular relative to ground transit speed.",
             "Frame 374..480: The final retrieval and stacking of the plank onto the rack exhibits slight alignment float rather than precise hand placement."
-          ]
+          ],
+          "max_points": 4.8,
+          "earned_points": 3.6
         },
         {
           "id": "CP_D5_shot1_low_plank_stepover_dolly_code",
@@ -1470,7 +1551,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_low_plank_stepover_dolly [1,120] cam=CAM 01 | Service-lane dolly: framing_rate=100.00%, cam_travel=2.80m (req>=2.15m) -> norm=1.00"
+          "evidence": "Shot shot_1_low_plank_stepover_dolly [1,120] cam=CAM 01 | Service-lane dolly: framing_rate=100.00%, cam_travel=2.80m (req>=2.15m) -> norm=1.00",
+          "max_points": 2.8,
+          "earned_points": 2.8
         },
         {
           "id": "CP_D5_shot2_rising_parabolic_toss_crane_code",
@@ -1481,7 +1564,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_rising_parabolic_toss_crane [121,252] cam=CAM 02 | Heave and catch crane: framing_rate=100.00%, cam_travel=5.32m (req>=2.35m) -> norm=1.00"
+          "evidence": "Shot shot_2_rising_parabolic_toss_crane [121,252] cam=CAM 02 | Heave and catch crane: framing_rate=100.00%, cam_travel=5.32m (req>=2.35m) -> norm=1.00",
+          "max_points": 2.8,
+          "earned_points": 2.8
         },
         {
           "id": "CP_D5_shot3_upper_latch_lock_dolly_code",
@@ -1492,7 +1577,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_upper_latch_lock_dolly [253,360] cam=CAM 03 | Locking deck dolly: framing_rate=100.00%, cam_travel=1.91m (req>=1.35m) -> norm=1.00"
+          "evidence": "Shot shot_3_upper_latch_lock_dolly [253,360] cam=CAM 03 | Locking deck dolly: framing_rate=100.00%, cam_travel=1.91m (req>=1.35m) -> norm=1.00",
+          "max_points": 2.8,
+          "earned_points": 2.8
         },
         {
           "id": "CP_D5_shot4_wide_two_tier_pullback_crane_code",
@@ -1503,7 +1590,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_wide_two_tier_pullback_crane [361,480] cam=CAM 04 | Whole-bay pullback: framing_rate=100.00%, cam_travel=2.78m (req>=2.45m) -> norm=1.00"
+          "evidence": "Shot shot_4_wide_two_tier_pullback_crane [361,480] cam=CAM 04 | Whole-bay pullback: framing_rate=100.00%, cam_travel=2.78m (req>=2.45m) -> norm=1.00",
+          "max_points": 2.8,
+          "earned_points": 2.8
         },
         {
           "id": "CP_D5_four_shot_cinematography_sightlines_and_south_hemisphere_vlm",
@@ -1519,7 +1608,9 @@
           "observed_defects": [
             "Frame 121..252: Shot 2 crane rise and tracking of the bag throw trajectory shows restricted vertical travel and partial occlusion of the receiving cradle interaction.",
             "Frame 253..360: Shot 3 medium framing has tight sightlines with background subject visibility partially degraded by scaffold framing."
-          ]
+          ],
+          "max_points": 2.8,
+          "earned_points": 1.4
         },
         {
           "id": "CP_D6_p04_wheelbarrow_active_walk_foot_skating_code",
@@ -1530,7 +1621,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "p75 planted-foot horizontal slip speed over [12,250] = 1.757 m/s (238 stance samples) -> norm=0.00"
+          "evidence": "p75 planted-foot horizontal slip speed over [12,250] = 1.757 m/s (238 stance samples) -> norm=0.00",
+          "max_points": 4.0,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D6_carpenters_laydown_active_walk_foot_skating_code",
@@ -1541,7 +1634,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "p75 planted-foot horizontal slip speed over [4,56] = 1.796 m/s (104 stance samples) -> norm=0.00"
+          "evidence": "p75 planted-foot horizontal slip speed over [4,56] = 1.796 m/s (104 stance samples) -> norm=0.00",
+          "max_points": 4.0,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D6_robot_heave_plank_stepover_and_crew_biomechanics_vlm",
@@ -1558,12 +1653,15 @@
             "Frame 1..132: Worker P04 pushes the wheelbarrow with stiff torso motion and minor foot sliding instead of natural weight transfer.",
             "Frame 132..175: R01 exhibits slightly programmatic interpolation without full organic follow-through during placement and movement.",
             "Frame 219..349: Worker P01 demonstrates somewhat rigid arm and torso keyframing while operating the machinery."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 2.0
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 79.87 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 81.87 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

@@ -26,7 +26,7 @@
           "title": "All 10 required interactive and architectural entities present and decoupled as editable meshes",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "visitor_actor",
@@ -45,7 +45,8 @@
             "kind": "higher_better",
             "tau_floor": 0.65,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D1_baseline_granularity_vlm",
@@ -67,7 +68,8 @@
               "1": "Missing key visual design elements (missing '106' text, solid non-hollow cylinder mug, or mismatched textured/glossy material).",
               "0": "Props missing, unrecognizable, or violate the untextured white-model style."
             }
-          }
+          },
+          "max_points": 5.0
         }
       ]
     },
@@ -79,7 +81,7 @@
           "id": "CP_D2_map_removed_vlm",
           "title": "Corridor wall map outside Office 106 completely removed and wall flush-restored while preserving plaque and black wall box (atomic binary check)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "binary",
             "default_window": [
@@ -90,7 +92,8 @@
             "ref_video": "inputs/baseline.mp4",
             "question": "Outside Office 106, has the multi-part wall map next to the room plaque and dark wall box been completely removed leaving a clean matching ivory wall surface, while keeping the room plaque and dark box intact?",
             "pass_criteria": "No map panels, colored districts, or map lines remain on the Office 106 corridor wall; exposed wall matches surrounding plaster; room plaque and dark box below it are still intact."
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D2_unedited_lobby_ssim",
@@ -117,7 +120,8 @@
           "norm": {
             "tau_floor": 0.78,
             "tau_ceil": 0.96
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D2_unedited_finale_ssim",
@@ -138,7 +142,8 @@
           "norm": {
             "tau_floor": 0.78,
             "tau_ceil": 0.96
-          }
+          },
+          "max_points": 5.0
         }
       ]
     },
@@ -151,7 +156,7 @@
           "title": "Water mug rests flush on Office 106 desktop prior to contact and after upright recovery (zero floating)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "desk_mug",
             "entity_b": "office_desk",
@@ -166,14 +171,15 @@
             "kind": "lower_better",
             "eps_tol": 0.004,
             "eps_max": 0.025
-          }
+          },
+          "max_points": 4.0
         },
         {
           "id": "CP_D3_forearm_mug_impact_contact",
           "title": "True physical contact between visitor reaching hand/forearm and desk mug at tip onset (zero phantom air tip)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "visitor_reaching_hand",
             "entity_b": "desk_mug",
@@ -186,14 +192,15 @@
             "kind": "lower_better",
             "eps_tol": 0.008,
             "eps_max": 0.045
-          }
+          },
+          "max_points": 4.0
         },
         {
           "id": "CP_D3_dual_grip_sustained_contact",
           "title": "Sustained simultaneous two-person physical grip (<=15mm on both hands) on folder_106 for >=12 frames (0.40s) during handoff overlap",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "visitor_reaching_hand",
@@ -208,7 +215,8 @@
             "kind": "higher_better",
             "tau_floor": 2.0,
             "tau_ceil": 14.0
-          }
+          },
+          "max_points": 4.0
         },
         {
           "id": "CP_D3_employee_mug_recovery_grip",
@@ -227,7 +235,8 @@
             "kind": "higher_better",
             "tau_floor": 3.0,
             "tau_ceil": 18.0
-          }
+          },
+          "max_points": 4.0
         },
         {
           "id": "CP_D3_multi_pair_non_penetration",
@@ -269,7 +278,8 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.08
-          }
+          },
+          "max_points": 4.0
         }
       ]
     },
@@ -294,13 +304,14 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.94
-          }
+          },
+          "max_points": 6.25
         },
         {
           "id": "CP_D4_mug_tip_and_spill_causality",
           "title": "Object-scene spill physics & fluid dynamics: contact-driven rotational tipping inertia and asymmetric directional liquid flow from mug mouth (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "event_id": "mug_brush_and_tip",
@@ -316,13 +327,14 @@
               "1": "Severe causal/physical flaw: puddle appears before mug tips, mug tips without plausible arm contact, or mug/puddle clips heavily into the desktop.",
               "0": "No mug tip or no water spill occurs."
             }
-          }
+          },
+          "max_points": 6.25
         },
         {
           "id": "CP_D4_dual_hand_recovery_and_dry_folder",
           "title": "Coupled two-person folder handoff and dry-zone mug recovery",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "event_id": "mug_upright_recovery",
@@ -338,7 +350,8 @@
               "1": "Only one action completes or the folder touches the puddle.",
               "0": "Neither the handoff nor the mug recovery completes."
             }
-          }
+          },
+          "max_points": 6.25
         },
         {
           "id": "CP_D4_departure_state_persistence",
@@ -355,7 +368,8 @@
             "num_frames": 6,
             "question": "Watch the departure video clip: as the visitor turns back into the corridor and walks away toward the second office, are both of the visitor's hands empty (no folder reappearing in their hand), confirming persistent transfer of the '106' folder to the Office 106 employee?",
             "pass_criteria": "Departing visitor's hands are empty throughout the corridor departure; folder never snaps back to the visitor."
-          }
+          },
+          "max_points": 6.25
         }
       ]
     },
@@ -368,7 +382,7 @@
           "title": "Shot 2 desk camera executes genuine dynamic arc travel (>=0.45m) while keeping both actors' heads, folder, and mug safely inside frustum",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_2_desk_dynamic_arc",
             "must_frame_entities": [
@@ -385,7 +399,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 7.5
         },
         {
           "id": "CP_D5_match_on_action_cuts_vlm",
@@ -410,7 +425,8 @@
               "1": "Axis confusion, noticeable jump-cut pose mismatch, wall/doorframe clipping, or severe occlusion of the desktop interaction.",
               "0": "Missing multi-shot insert or completely broken camera framing."
             }
-          }
+          },
+          "max_points": 7.5
         }
       ]
     },
@@ -422,7 +438,7 @@
           "id": "CP_D6_whole_body_coordination_vlm",
           "title": "Biomechanical human motion naturalness: weight shift, spine/shoulder counter-balance, startle reflex timing, and pivot gait without robotic interpolation (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -441,11 +457,13 @@
               "1": "Jerky pose pops, unnatural joint angles, frozen statue segments during active interaction, or severe ice-skating translation.",
               "0": "Broken rig, severe limb inversion, or static characters."
             }
-          }
+          },
+          "max_points": 15.0
         }
       ]
     }
   ],
   "visual_target": "Match Baseline Granularity and Palette. Use the supplied office baseline for hand shape and palette. Inspect folder thickness, raised 106, hollow mug and hand-prop coupling.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

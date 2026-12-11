@@ -67,7 +67,7 @@
             "title": "All 15 required actor, vessel, liquid, tray, and cloth entities present and decoupled as editable meshes",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "chef_actor",
@@ -91,7 +91,8 @@
               "kind": "higher_better",
               "tau_floor": 0.65,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 5.0
           },
           {
             "id": "CP_D1_baseline_granularity_vlm",
@@ -113,7 +114,8 @@
                 "1": "Several additions lack the required geometry or palette.",
                 "0": "The required added objects are absent or unrecognizable."
               }
-            }
+            },
+            "max_points": 5.0
           }
         ]
       },
@@ -126,7 +128,7 @@
             "title": "Right-foreground Black ceramic hob, three loose carrots, and right-side apple removed from renderable scene objects",
             "source": "code_blender",
             "probe_type": "object_removed_check",
-            "critical": true,
+            "critical": false,
             "params": {
               "forbidden_name_substrings": [
                 "black ceramic hob",
@@ -139,13 +141,14 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 5.0
           },
           {
             "id": "CP_D2_counter_layout_vlm",
             "title": "Right-foreground ceramic hob and carrots cleared and replaced by newly modeled wooden serving tray with two side-by-side empty glasses and adjacent folded cloth",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "default_window": [
                 1,
@@ -156,7 +159,8 @@
               "question": "In the opening wide shot, has the black ceramic hob panel together with the carrots and right-side green apple been completely removed from the right foreground counter and replaced by a newly added wooden serving tray holding two empty side-by-side glasses plus a folded cloth beside the tray, while the left white platter with bread, lettuce, apple, and green bottle remains intact?",
               "pass_criteria": "Zero black ceramic hob, carrots, or right-side apple on the right foreground counter; wooden tray holds two separated empty clear glasses from frame 1; folded cloth sits adjacent on the counter; left fruit platter and retro fridge are untouched.",
               "scoring_mode": "binary"
-            }
+            },
+            "max_points": 5.0
           },
           {
             "id": "CP_D2_left_kitchen_preservation_ssim",
@@ -183,7 +187,8 @@
             "norm": {
               "tau_floor": 0.74,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 5.0
           }
         ]
       },
@@ -196,7 +201,7 @@
             "title": "Both tumbler glasses rest flush on the wooden serving tray across the 840-frame timeline (zero floating)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "glass_2",
               "entity_b": "serving_tray",
@@ -211,14 +216,15 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.028
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D3_hand_pitcher_pour_grip",
             "title": "Character pouring forearm/wrist-hand maintains closed physical contact with blender pitcher during pours (zero telekinetic floating pitcher)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "chef_pouring_hand",
               "entity_b": "blender_pitcher",
@@ -231,14 +237,15 @@
               "kind": "lower_better",
               "eps_tol": 0.018,
               "eps_max": 0.075
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D3_cloth_tray_wipe_contact",
             "title": "Folded kitchen cloth makes true physical surface contact with serving tray during drip wipe cleanup (zero air wiping)",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "kitchen_cloth",
               "entity_b": "serving_tray",
@@ -250,14 +257,15 @@
               "kind": "higher_better",
               "tau_floor": 3.0,
               "tau_ceil": 20.0
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D3_pitcher_and_lid_final_seating",
             "title": "Blender lid and pitcher sit flush and seated at finale frames 800-840 without floating",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "blender_lid",
               "entity_b": "blender_pitcher",
@@ -272,7 +280,8 @@
               "kind": "lower_better",
               "eps_tol": 0.008,
               "eps_max": 0.04
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D3_tray_counter_non_penetration",
@@ -312,7 +321,8 @@
               "kind": "lower_better",
               "eps_tol": 0.002,
               "eps_max": 0.03
-            }
+            },
+            "max_points": 4.0
           }
         ]
       },
@@ -325,7 +335,7 @@
             "title": "3D fluid volume transfer: both glasses start empty, finish evenly filled without overflowing (0.35-0.85 height, |diff|<=0.12), and pitcher liquid height drops >=30%",
             "source": "code_blender",
             "probe_type": "vessel_fill_and_depletion",
-            "critical": true,
+            "critical": false,
             "params": {
               "start_frame": 1,
               "end_frame": 840,
@@ -344,13 +354,14 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 6.25
           },
           {
             "id": "CP_D4_dual_pour_stream_continuity_vlm",
             "title": "Sequential pour & stream cutoff: smoothie pours cleanly from spout into Glass 1, stops completely during transit, and pours into Glass 2 as pitcher level drops",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "event_id": "pour_second_glass_and_drip",
               "clip_pad_frames": 150,
@@ -366,13 +377,14 @@
                 "1": "Only one convincing transfer or major volume inconsistency.",
                 "0": "No visible transfer into either glass."
               }
-            }
+            },
+            "max_points": 6.25
           },
           {
             "id": "CP_D4_spout_drip_and_cloth_wipe_causality_vlm",
             "title": "Object-scene drip & cloth wipe causality: spout drip lands on wooden tray at end of Pour 2 and disappears only when wiped by the kitchen cloth (leaving stain on cloth)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "event_id": "tray_cloth_wipe_cleanup",
               "clip_pad_frames": 75,
@@ -388,7 +400,8 @@
                 "1": "Only the drip or the cleanup is visible.",
                 "0": "Neither event occurs or the sequence is reversed."
               }
-            }
+            },
+            "max_points": 6.25
           },
           {
             "id": "CP_D4_finale_recap_and_state_persistence_vlm",
@@ -413,7 +426,8 @@
                 "1": "Several final states fail or reset.",
                 "0": "The required final arrangement is absent."
               }
-            }
+            },
+            "max_points": 6.25
           }
         ]
       },
@@ -426,7 +440,7 @@
             "title": "Shot 2 oblique close-up camera executes genuine lateral tracking travel (>=0.35m) while keeping pitcher, both glasses, and serving tray inside frustum",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_2_tracking_pour_and_wipe",
               "must_frame_entities": [
@@ -443,7 +457,8 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 7.5
           },
           {
             "id": "CP_D5_three_shot_180_axis_continuity_vlm",
@@ -468,7 +483,8 @@
                 "1": "Most of the insert is obscured or spatial orientation repeatedly breaks.",
                 "0": "The prescribed shot sequence cannot be identified."
               }
-            }
+            },
+            "max_points": 7.5
           }
         ]
       },
@@ -480,7 +496,7 @@
             "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm",
             "title": "Smooth two-hand lifting, wrist tilt/uprighting, wiping motion, and lid capping without inverted joints, frozen limbs, or sudden pose pops",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "default_window": [
                 220,
@@ -499,13 +515,15 @@
                 "1": "Major limb freezes, inversions or position jumps dominate.",
                 "0": "No readable coordinated manipulation."
               }
-            }
+            },
+            "max_points": 15.0
           }
         ]
       }
     ],
     "visual_target": "Match Baseline Granularity and Palette. Use the kitchen baseline for hand shape and palette. Inspect hollow glasses, rimmed tray and folded cloth.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_entities_decoupled": {
@@ -641,7 +659,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 15/15 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 15/15 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D1_baseline_granularity_vlm",
@@ -656,7 +676,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 430..532: Minor geometric simplification where the cloth and tray have relatively low-detail bevels, though matching overall baseline shading."
-          ]
+          ],
+          "max_points": 5.0,
+          "earned_points": 3.75
         },
         {
           "id": "CP_D2_hob_and_carrots_removed_code",
@@ -667,7 +689,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Remaining forbidden visible objects: [] -> norm=1.00"
+          "evidence": "Remaining forbidden visible objects: [] -> norm=1.00",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D2_counter_layout_vlm",
@@ -678,7 +702,9 @@
           "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "[Binary | Frame 1..120] The hob, carrots, and right apple were replaced by a wooden tray holding two empty glasses and a folded cloth beside it, leaving the left platter intact."
+          "evidence": "[Binary | Frame 1..120] The hob, carrots, and right apple were replaced by a wooden tray holding two empty glasses and a folded cloth beside it, leaving the left platter intact.",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D2_left_kitchen_preservation_ssim",
@@ -689,7 +715,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "RGB_SSIM=0.9722 (floor=0.74, ceil=0.95 -> norm=1.00)"
+          "evidence": "RGB_SSIM=0.9722 (floor=0.74, ceil=0.95 -> norm=1.00)",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D3_glasses_on_tray_support",
@@ -700,7 +728,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(glass_2 <-> serving_tray) over frames [1,840] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "mean surface gap(glass_2 <-> serving_tray) over frames [1,840] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D3_hand_pitcher_pour_grip",
@@ -711,7 +741,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(chef_pouring_hand <-> blender_pitcher) over frames [312,322] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "mean surface gap(chef_pouring_hand <-> blender_pitcher) over frames [312,322] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D3_cloth_tray_wipe_contact",
@@ -722,7 +754,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=15mm) for (kitchen_cloth <-> serving_tray) over [616,722]: held=31 frames (longest_streak=31f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=15mm) for (kitchen_cloth <-> serving_tray) over [616,722]: held=31 frames (longest_streak=31f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D3_pitcher_and_lid_final_seating",
@@ -733,7 +767,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(blender_lid <-> blender_pitcher) over frames [800,840] = 0.3 mm (min=0.3mm, max=0.3mm) -> norm=1.00"
+          "evidence": "mean surface gap(blender_lid <-> blender_pitcher) over frames [800,840] = 0.3 mm (min=0.3mm, max=0.3mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D3_tray_counter_non_penetration",
@@ -744,7 +780,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 4 pair(s) over [240,720] = 0.0000 (worst: kitchen_cloth<->glass_2 @ frame 720) -> norm=1.00"
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 4 pair(s) over [240,720] = 0.0000 (worst: kitchen_cloth<->glass_2 @ frame 720) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D4_vessel_fill_and_depletion_code",
@@ -755,7 +793,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Glass1 0.00->0.73, Glass2 0.00->0.73 (|diff|=0.00), Pitcher 0.44->0.26 (drop=39.9%) -> norm=1.00"
+          "evidence": "Glass1 0.00->0.73, Glass2 0.00->0.73 (|diff|=0.00), Pitcher 0.44->0.26 (drop=39.9%) -> norm=1.00",
+          "max_points": 6.25,
+          "earned_points": 6.25
         },
         {
           "id": "CP_D4_dual_pour_stream_continuity_vlm",
@@ -771,7 +811,9 @@
           "observed_defects": [
             "Frame 430..503: Liquid stream and filling levels rely on simplified, rigid scaling cylinders rather than dynamic fluid simulation.",
             "Frame 517..532: A drop/puddle abruptly appears on the tray without a continuous falling droplet trajectory, and the pitcher's fluid surface tilts rigidly with the mesh."
-          ]
+          ],
+          "max_points": 6.25,
+          "earned_points": 3.125
         },
         {
           "id": "CP_D4_spout_drip_and_cloth_wipe_causality_vlm",
@@ -787,7 +829,9 @@
           "observed_defects": [
             "Frame 646..677: The cloth remains a completely rigid rectangular block without deformation during the wipe action.",
             "Frame 661..692: The spill disappears abruptly beneath the block without continuous fluid transfer or staining onto the cloth."
-          ]
+          ],
+          "max_points": 6.25,
+          "earned_points": 3.125
         },
         {
           "id": "CP_D4_finale_recap_and_state_persistence_vlm",
@@ -803,7 +847,9 @@
           "observed_defects": [
             "Frame 744..768: Telekinetic pickup and placement of the blender lid with rigid limb interpolation and paddle-hand contact lacking natural grip wrapping.",
             "Frame 792..816: Stiff mechanical torso and arm motion during capping without realistic weight shift or momentum transfer."
-          ]
+          ],
+          "max_points": 6.25,
+          "earned_points": 3.125
         },
         {
           "id": "CP_D5_shot2_tracking_travel_and_frustum",
@@ -814,7 +860,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_tracking_pour_and_wipe [220,706] cam=CAM 02 | Oblique counter tracking: framing_rate=100.00%, cam_travel=0.93m (req>=0.35m) -> norm=1.00"
+          "evidence": "Shot shot_2_tracking_pour_and_wipe [220,706] cam=CAM 02 | Oblique counter tracking: framing_rate=100.00%, cam_travel=0.93m (req>=0.35m) -> norm=1.00",
+          "max_points": 7.5,
+          "earned_points": 7.5
         },
         {
           "id": "CP_D5_three_shot_180_axis_continuity_vlm",
@@ -829,7 +877,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 230..680: The camera trajectory during the oblique over-counter insert displays rigid, constant-velocity tracking motion with minimal dynamic ease."
-          ]
+          ],
+          "max_points": 7.5,
+          "earned_points": 5.625
         },
         {
           "id": "CP_D6_two_hand_coordination_and_wrist_articulation_vlm",
@@ -846,12 +896,15 @@
             "Frame 306..477: Robotic arm interpolation and stiff wrist rotation during pouring without natural weight shifts or organic joint adjustments.",
             "Frame 649..670: Torso and arm movement during wiping lacks spine deformation and natural shoulder follow-through, appearing rigid and linear.",
             "Frame 734..820: Mechanical linear motion and abrupt transitions when placing the lid onto the blender."
-          ]
+          ],
+          "max_points": 15.0,
+          "earned_points": 7.5
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 80.0 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 80.0 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

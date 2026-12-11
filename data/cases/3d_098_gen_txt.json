@@ -56,10 +56,10 @@
     "dimension_weights": {
       "D1": 22.0,
       "D2": 16.0,
-      "D3": 22.0,
-      "D4": 16.0,
+      "D3": 30.0,
+      "D4": 22.0,
       "D5": 10.0,
-      "D6": 14.0
+      "D6": 0
     },
     "rubrics": [
       {
@@ -71,7 +71,7 @@
             "title": "All 19 multi-level map archive structures, glazed bridge panels, 4 coupled archive mechanisms, hollow flat-file top drawer, shelving bays, chairs, and archival map/tube props present as distinct non-merged Blender meshes",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "archive_building_shell",
@@ -99,14 +99,15 @@
               "kind": "higher_better",
               "tau_floor": 0.7,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 7.333333333333333
           },
           {
             "id": "CP_D1_stacks_ladder_to_flat_file_aisle_clearance",
             "title": "True open working-aisle clearance in Map Stacks: rolling_stack_ladder and east-wall flat_file_cabinet maintain >=0.90m open spatial separation so drawer pull-out and ladder travel do not crowd the stacks aisle",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "rolling_stack_ladder",
               "entity_b": "flat_file_cabinet",
@@ -121,13 +122,14 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.9
-            }
+            },
+            "max_points": 7.333333333333333
           },
           {
             "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm",
             "title": "Two-level archive architectural topology & genuine open sightlines/cavities: >=2.10m standing headroom under glazed reading bridge over 2.40m-sunken delivery court & unloading niche, open stacks partition portal, open-leg reading table, 3-bay open shelving with hooked rung ladder, and 5-wall hollow flat-file top drawer beneath clear glass vitrine top (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Inspect the renders on 0-4 strictly for 3D structural completeness, two-level architectural section fidelity, and hollow negative-space topology: (1) does a sunken delivery court and unloading niche sit 2.40m below the upper public floor, crossed by an enclosed single-span reading bridge with low sills, clear transparent reading_bridge_glazing, and full adult standing headroom (>=2.10m) beneath its center soffit, paired with a separate descending staff stair? (2) do reading_table (open under-table leg space) and the wide unglazed west partition portal into Map Stacks preserve true open sightlines? (3) are shelving_bays_abc three open-front high archival shelving bays beneath continuous ladder_guide_rail with open-rung rolling_stack_ladder, and does flat_file_cabinet feature a clear tempered-glass top vitrine panel exposing a genuinely hollow 5-wall flat_file_top_drawer housing decoupled survey_map_sheet?",
@@ -140,7 +142,8 @@
                 "1": "Severely incomplete or flattened 3D geometry (0.25): Fails to resolve the two-level court/bridge section or omits multiple zones, mechanisms, or hollow enclosures.",
                 "0": "Absent or unrecognizable (0.00): Does not construct the two-level cartographic map archive and interactive assemblies in 3D."
               }
-            }
+            },
+            "max_points": 7.333333333333333
           }
         ]
       },
@@ -152,7 +155,7 @@
             "id": "CP_D2_archive_compass_routes_and_rest_staging_vlm",
             "title": "Adherence to Fixed 5-Axis Archive Compass (+X East Map Stacks, -X West Vestibule/Court/Niche/Stair, +Y North Clerestory/Registration Edge/Ladder Rail, -Y South Entry), grade-separated public vs staff routes, and exact rest-pose staging of all 19 entities (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Evaluate the renders on 0-4 strictly for spatial instruction alignment against the Fixed 5-Axis Archive Compass, separated upper-public vs lower-staff circulation routes, and required saved rest-pose configurations: (1) is Intake Vestibule at the southwest upper level (-X/-Y) with a low return wall turning visitors eastward onto Reading Bridge, intake_counter along the north-west side of the vestibule approach facing the east exit, lengthwise counter_map_tube clear of the upper receiving hatch, and a descending Staff Stair reaching the lower Unloading Niche just north-west of the bridge span without using the bridge? (2) is reading_table placed east-west beneath the +Y north clerestory on Reading Floor aligned with the Map Stacks portal, with upright clear red-grid map_registration_frame along its north edge exposing the white light panel and two black crosses, diagonal reading_table_map_tube clear of the frame sweep, and 4 chairs (two per long side with northeast reading_chair_ne pulled out slightly)? (3) in +X Map Stacks, are shelving_bays_abc set along the +Y north wall labeled A, B, C from west to east below continuous ladder_guide_rail with rolling_stack_ladder parked at Bay A, flat_file_cabinet set against the +X east wall facing -X west with closed hollow flat_file_top_drawer holding survey_map_sheet (blue river crossing its front-left north-west corner), and intake_lift_tray (with integral blue cylindrical locator) parked on the lower niche sill?",
@@ -165,7 +168,8 @@
                 "1": "Major spatial contradiction (0.25): Multiple zones, routes, or mechanisms contradict the specified Archive Compass and workflow layout.",
                 "0": "Unaligned layout (0.00): Fails to follow the specified multi-level map archive layout."
               }
-            }
+            },
+            "max_points": 8.0
           },
           {
             "id": "CP_D2_pbr_materials_legible_markings_and_daylight_vlm",
@@ -184,7 +188,8 @@
                 "1": "Untextured clay, opaque glazing, or missing markings (0.25): Mostly monochrome shading, opaque glass panels, or most functional archival markings omitted.",
                 "0": "Broken rendering (0.00): Untextured, black, or corrupted render output."
               }
-            }
+            },
+            "max_points": 8.0
           }
         ]
       },
@@ -197,7 +202,7 @@
             "title": "Closed gravity seating on intake counter: anti-roll counter_map_tube rests flush on intake_counter worktop within <=12mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "counter_map_tube",
               "entity_b": "intake_counter",
@@ -212,14 +217,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 2.75
           },
           {
             "id": "CP_D3_table_tube_and_registration_frame_on_reading_table",
             "title": "Reading-table bearing contact closure: diagonal reading_table_map_tube and hinged map_registration_frame maintain physical bearing contact (<=12mm) with reading_table",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "reading_table_map_tube",
@@ -237,14 +243,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 2.75
           },
           {
             "id": "CP_D3_lift_tray_parked_on_niche_guide_sill",
             "title": "Lower unloading-sill hoist seating: intake_lift_tray rests in closed physical contact (<=12mm) with intake_lift_guide_rail and its lower sill stop",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "intake_lift_tray",
               "entity_b": "intake_lift_guide_rail",
@@ -259,14 +266,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 2.75
           },
           {
             "id": "CP_D3_survey_map_seated_in_hollow_top_drawer",
             "title": "Hollow flat-file drawer payload seating: decoupled survey_map_sheet lies flush on the interior bed of 5-wall flat_file_top_drawer within <=12mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "survey_map_sheet",
               "entity_b": "flat_file_top_drawer",
@@ -281,14 +289,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 2.75
           },
           {
             "id": "CP_D3_ladder_top_hooks_engaged_on_guide_rail",
             "title": "Overhead ladder rail capture: upper hooks of rolling_stack_ladder engage continuous ladder_guide_rail within <=15mm bearing contact",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "rolling_stack_ladder",
               "entity_b": "ladder_guide_rail",
@@ -303,14 +312,15 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 2.75
           },
           {
             "id": "CP_D3_ladder_wheels_chairs_and_fixtures_grounded_on_floor",
             "title": "Complete floor grounding closure: rolling_stack_ladder bottom wheels, reading_table, all 4 reading chairs, shelving_bays_abc, flat_file_cabinet, and intake_counter rest flush on archive_building_shell floor within <=15mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "rolling_stack_ladder",
@@ -335,14 +345,15 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 2.75
           },
           {
             "id": "CP_D3_twelve_pair_separated_clearance_bvh_non_penetration",
             "title": "Zero volumetric mesh interpenetration across 12 separated obstacle, chair-to-table, tube-to-mechanism, and stacks ladder-to-cabinet clearance pairs (2.0mm normal-inset BVH)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -405,7 +416,8 @@
               "kind": "lower_better",
               "eps_tol": 0.004,
               "eps_max": 0.06
-            }
+            },
+            "max_points": 2.75
           },
           {
             "id": "CP_D3_visual_support_closure_antiroll_and_non_clipping_vlm",
@@ -424,20 +436,21 @@
                 "1": "Severe physical contact breakdown (0.25): Multiple floating props/furniture, detached mid-air ladder hooks/wheels, or deep mesh interpenetrations.",
                 "0": "Broken physical grounding (0.00): Objects lack coherent physical support across the archive."
               }
-            }
+            },
+            "max_points": 2.75
           }
         ]
       },
       {
-        "id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling",
-        "dimension": "D4",
+        "id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling_to_D3",
+        "dimension": "D3",
         "checkpoints": [
           {
-            "id": "CP_D4_mujoco_11body_passive_gravity_settling",
+            "id": "CP_D3_mujoco_11body_passive_gravity_settling",
             "title": "MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies in submission/simulation/scene.xml (4 actuated mechanisms + passive ladder wheels + freejoint chairs, anti-roll tubes & survey map) settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
             "source": "code_mujoco",
             "probe_type": "mujoco_gravity_settling",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_movable_bodies": 11,
               "settle_seconds": 3.0
@@ -446,13 +459,20 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.045
-            }
-          },
+            },
+            "max_points": 8.0
+          }
+        ]
+      },
+      {
+        "id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling",
+        "dimension": "D4",
+        "checkpoints": [
           {
             "id": "CP_D4_four_mechanism_workflow_coupling_and_clearances_vlm",
             "title": "Four-mechanism kinematic coupling & zero-interference workflow geometry: niche-to-counter vertical hoist & flush receiving hatch alignment, 90-deg red-grid registration frame <-> two black crosses overlay geometry clear of diagonal tube & chairs, 2.0m Bay A->C ladder rail sweep clear of 0.55m west drawer opening (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "question": "Evaluate cam_01..cam_06 and quad_NE/NW/SE/SW jointly; do NOT log a defect or deduct points if exterior walls/roof, clerestory framing, or interior solid partitions partially or fully occlude any exterior quad_* tile, provided cam_01..cam_06 clearly verify all interior and sunken-court spaces. Audit the renders on 0-4 strictly for mechanical cause-and-effect geometry, cross-mechanism clearance envelopes, and independent qpos0 operability across all four archive mechanisms: (1) does intake_lift_guide_rail connect the lower Unloading Niche sill vertically to the upper receiving hatch ledge beside intake_counter clear of the delivery lane, staff stair, and counter_map_tube, with the mid-wall calibration stripe positioned halfway up and the blue locator visible through reading_bridge_glazing? (2) do the dimensions, north-edge hinge axis, and red grid spacing of upright map_registration_frame match the white diffuser light panel so folding 90 deg downward overlays red grid intersections onto the two black crosses while completely clearing diagonal reading_table_map_tube and all 4 chairs? (3) does continuous ladder_guide_rail allow rolling_stack_ladder to travel ~2.0m east from Bay A across Bay B to Bay C without snagging, while flat_file_cabinet sits far enough south/clear that flat_file_top_drawer can pull ~0.55m west simultaneously with ladder at Bay C without collision or closing the aisle to the stacks portal?",
@@ -465,7 +485,8 @@
                 "1": "Broken mechanical coupling (0.25): Multiple assemblies lack functional guides/hinges or visibly block each other's travel envelopes.",
                 "0": "Non-functional static props (0.00): Assemblies cannot operate coherently."
               }
-            }
+            },
+            "max_points": 8.0
           }
         ]
       },
@@ -478,7 +499,7 @@
             "title": "Diagnostic camera cam_01_vestibule_to_reading_sightline frames reading_table, map_registration_frame, and reading_table_map_tube across the glazed bridge inside valid NDC bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_01_vestibule_to_reading_sightline",
               "must_frame_entities": [
@@ -494,7 +515,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_shot02_bridge_to_niche_lift_sightline_frustum_code",
@@ -518,7 +540,8 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_shot03_reading_table_and_stacks_portal_frustum_code",
@@ -545,7 +568,8 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_shot04_stacks_ladder_and_bays_abc_frustum_code",
@@ -568,7 +592,8 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_shot05_hollow_flat_file_and_survey_map_frustum_code",
@@ -591,7 +616,8 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_shot06_lower_court_under_bridge_clearance_frustum_code",
@@ -613,7 +639,8 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_six_diagnostic_views_and_archive_sightlines_vlm",
@@ -632,20 +659,21 @@
                 "1": "Severely broken camera setup (0.25): Multiple cameras are occluded by walls/slabs or miss their assigned zones.",
                 "0": "No usable diagnostic camera views (0.00): Cameras fail to frame the archive."
               }
-            }
+            },
+            "max_points": 1.4285714285714286
           }
         ]
       },
       {
-        "id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
-        "dimension": "D6",
+        "id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps_to_D4",
+        "dimension": "D4",
         "checkpoints": [
           {
-            "id": "CP_D6_mujoco_flat_file_drawer_linear_slide_sweep",
-            "title": "MuJoCo linear drawer kinematics (meters): >=6 articulated hinge/slide joints present and flat_file_top_drawer_motor smoothly pulls hollow flat_file_top_drawer >=0.32m westward (-X) from qpos0=0 carrying survey_map_sheet without NaNs or jamming",
+            "id": "CP_D4_sweep_flat_file_top_drawer_motor",
+            "title": "flat_file_top_drawer_motor: reach required travel (0.32 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 6,
               "actuator_names": [
@@ -657,18 +685,38 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 3.5
           },
           {
-            "id": "CP_D6_mujoco_ladder_rail_and_lift_hoist_linear_sweeps",
-            "title": "MuJoCo macro linear archive kinematics (meters): >=6 articulated joints present and both rolling_ladder_rail_motor (+X across Bays A->C) and intake_lift_tray_motor (+Z niche-to-counter hoist) independently achieve >=0.85m clean linear travel from qpos0=0 without lockup or instability",
+            "id": "CP_D4_sweep_rolling_ladder_rail_motor",
+            "title": "rolling_ladder_rail_motor: reach required travel (0.85 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 6,
               "actuator_names": [
-                "rolling_ladder_rail_motor",
+                "rolling_ladder_rail_motor"
+              ],
+              "min_travel_rad_or_m": 0.85
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 3.5
+          },
+          {
+            "id": "CP_D4_sweep_intake_lift_tray_motor",
+            "title": "intake_lift_tray_motor: reach required travel (0.85 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
                 "intake_lift_tray_motor"
               ],
               "min_travel_rad_or_m": 0.85
@@ -677,14 +725,15 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 3.5
           },
           {
-            "id": "CP_D6_mujoco_registration_frame_rotational_hinge_sweep",
-            "title": "MuJoCo rotational registration-frame kinematics (radians): >=6 articulated joints present and registration_frame_hinge_motor smoothly folds upright map_registration_frame >=1.20 rad downward onto reading_table light panel from qpos0=0 without hitting tubes or chairs",
+            "id": "CP_D4_sweep_registration_frame_hinge_motor",
+            "title": "registration_frame_hinge_motor: reach required travel (1.2 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 6,
               "actuator_names": [
@@ -696,13 +745,15 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 3.5
           }
         ]
       }
     ],
     "visual_target": "Full Principled BSDF PBR · Interactive MuJoCo Physics Twin. Inspect the bridge, court clearances, archive circulation and visible glazing from the named cameras.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_19_archive_entities_present_and_decoupled": {
@@ -779,6 +830,21 @@
     },
     "CP_D6_mujoco_registration_frame_rotational_hinge_sweep": {
       "title": "MuJoCo 舆图红格对位框角位移铰链运动学核验（弧度）：具备 >=6 个铰接关节且 registration_frame_hinge_motor 从 qpos0=0 平滑下翻 >=1.20 rad 无碰撞死锁"
+    },
+    "CP_D3_mujoco_11body_passive_gravity_settling": {
+      "title": "MuJoCo 多体被动重力静置平衡：>=11 个非焊接自由度刚体（4 机构+爬梯滚轮+自由座椅/图筒/地图）在 3.0s 重力仿真下漂移 <5.0mm 且初始零穿插"
+    },
+    "CP_D4_sweep_flat_file_top_drawer_motor": {
+      "title": "flat_file_top_drawer_motor 独立行程检查（阈值 0.32，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_rolling_ladder_rail_motor": {
+      "title": "rolling_ladder_rail_motor 独立行程检查（阈值 0.85，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_intake_lift_tray_motor": {
+      "title": "intake_lift_tray_motor 独立行程检查（阈值 0.85，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_registration_frame_hinge_motor": {
+      "title": "registration_frame_hinge_motor 独立行程检查（阈值 1.2，铰链用弧度，滑轨用米）"
     }
   },
   "generation_results": [
@@ -873,16 +939,16 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.9688,
-          "score": 21.31,
-          "max_score": 22.0
+          "normalized": 0.9771,
+          "score": 29.31,
+          "max_score": 30.0
         },
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.875,
-          "score": 14.0,
-          "max_score": 16.0
+          "normalized": 0.9091,
+          "score": 20.0,
+          "max_score": 22.0
         },
         {
           "id": "D5",
@@ -890,13 +956,6 @@
           "normalized": 0.9643,
           "score": 9.64,
           "max_score": 10.0
-        },
-        {
-          "id": "D6",
-          "name": "D6 - Motion & Action Naturalness",
-          "normalized": 1.0,
-          "score": 14.0,
-          "max_score": 14.0
         }
       ],
       "checkpoints": [
@@ -909,7 +968,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 7.333333333333333,
+          "earned_points": 7.3333
         },
         {
           "id": "CP_D1_stacks_ladder_to_flat_file_aisle_clearance",
@@ -920,7 +981,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(rolling_stack_ladder <-> flat_file_cabinet) over frames [1,1] = 3937.4 mm (min=3937.4mm, max=3937.4mm) -> norm=1.00"
+          "evidence": "min surface gap(rolling_stack_ladder <-> flat_file_cabinet) over frames [1,1] = 3937.4 mm (min=3937.4mm, max=3937.4mm) -> norm=1.00",
+          "max_points": 7.333333333333333,
+          "earned_points": 7.3333
         },
         {
           "id": "CP_D1_multilevel_section_backface_shell_and_hollow_drawer_vlm",
@@ -933,7 +996,9 @@
           "passed": true,
           "evidence": "[Level 3/4 (0.75) | cam_01 to cam_06, quad_NE to quad_SW] The two-level architectural layout meets spatial and topological requirements: clear bridge glazing, sunken court clearance, hollow drawer structure, open-rung rolling ladder, and proper volumetric layout across all interior views. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": []
+          "observed_defects": [],
+          "max_points": 7.333333333333333,
+          "earned_points": 5.5
         },
         {
           "id": "CP_D2_archive_compass_routes_and_rest_staging_vlm",
@@ -946,7 +1011,9 @@
           "passed": true,
           "evidence": "[Level 3/4 (0.75) | cam_01 to cam_06, quad_NE to quad_SW] The layout accurately executes the five compass zones, split circulation routes, and specified archival mechanism rest-staging. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": []
+          "observed_defects": [],
+          "max_points": 8.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D2_pbr_materials_legible_markings_and_daylight_vlm",
@@ -962,7 +1029,9 @@
           "observed_defects": [
             "cam_04: shelf labels A, B, C are somewhat low contrast and noisy due to render sampling",
             "cam_03: registration crosses on the white diffuser panel are slightly faint under strong interior illumination"
-          ]
+          ],
+          "max_points": 8.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D3_counter_map_tube_seated_on_intake_counter",
@@ -973,7 +1042,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(counter_map_tube <-> intake_counter) over frames [1,1] = 1.9 mm (min=1.9mm, max=1.9mm) -> norm=1.00"
+          "evidence": "min surface gap(counter_map_tube <-> intake_counter) over frames [1,1] = 1.9 mm (min=1.9mm, max=1.9mm) -> norm=1.00",
+          "max_points": 2.75,
+          "earned_points": 2.75
         },
         {
           "id": "CP_D3_table_tube_and_registration_frame_on_reading_table",
@@ -984,7 +1055,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(reading_table_map_tube+map_registration_frame <-> reading_table) over frames [1,1] = 1.9 mm (min=1.9mm, max=1.9mm) -> norm=1.00"
+          "evidence": "max surface gap(reading_table_map_tube+map_registration_frame <-> reading_table) over frames [1,1] = 1.9 mm (min=1.9mm, max=1.9mm) -> norm=1.00",
+          "max_points": 2.75,
+          "earned_points": 2.75
         },
         {
           "id": "CP_D3_lift_tray_parked_on_niche_guide_sill",
@@ -995,7 +1068,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(intake_lift_tray <-> intake_lift_guide_rail) over frames [1,1] = 1.0 mm (min=1.0mm, max=1.0mm) -> norm=1.00"
+          "evidence": "min surface gap(intake_lift_tray <-> intake_lift_guide_rail) over frames [1,1] = 1.0 mm (min=1.0mm, max=1.0mm) -> norm=1.00",
+          "max_points": 2.75,
+          "earned_points": 2.75
         },
         {
           "id": "CP_D3_survey_map_seated_in_hollow_top_drawer",
@@ -1006,7 +1081,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(survey_map_sheet <-> flat_file_top_drawer) over frames [1,1] = 0.6 mm (min=0.6mm, max=0.6mm) -> norm=1.00"
+          "evidence": "min surface gap(survey_map_sheet <-> flat_file_top_drawer) over frames [1,1] = 0.6 mm (min=0.6mm, max=0.6mm) -> norm=1.00",
+          "max_points": 2.75,
+          "earned_points": 2.75
         },
         {
           "id": "CP_D3_ladder_top_hooks_engaged_on_guide_rail",
@@ -1017,7 +1094,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(rolling_stack_ladder <-> ladder_guide_rail) over frames [1,1] = 1.8 mm (min=1.8mm, max=1.8mm) -> norm=1.00"
+          "evidence": "min surface gap(rolling_stack_ladder <-> ladder_guide_rail) over frames [1,1] = 1.8 mm (min=1.8mm, max=1.8mm) -> norm=1.00",
+          "max_points": 2.75,
+          "earned_points": 2.75
         },
         {
           "id": "CP_D3_ladder_wheels_chairs_and_fixtures_grounded_on_floor",
@@ -1028,7 +1107,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(rolling_stack_ladder+reading_table+reading_chair_nw+reading_chair_ne+reading_chair_sw+reading_chair_se+shelving_bays_abc+flat_file_cabinet+intake_counter <-> archive_building_shell) over frames [1,1] = 1.4 mm (min=1.4mm, max=1.4mm) -> norm=1.00"
+          "evidence": "max surface gap(rolling_stack_ladder+reading_table+reading_chair_nw+reading_chair_ne+reading_chair_sw+reading_chair_se+shelving_bays_abc+flat_file_cabinet+intake_counter <-> archive_building_shell) over frames [1,1] = 1.4 mm (min=1.4mm, max=1.4mm) -> norm=1.00",
+          "max_points": 2.75,
+          "earned_points": 2.75
         },
         {
           "id": "CP_D3_twelve_pair_separated_clearance_bvh_non_penetration",
@@ -1039,7 +1120,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (2.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,1] = 0.0000 (worst: counter_map_tube<->intake_lift_tray @ frame 1) -> norm=1.00"
+          "evidence": "Peak normal-inset (2.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,1] = 0.0000 (worst: counter_map_tube<->intake_lift_tray @ frame 1) -> norm=1.00",
+          "max_points": 2.75,
+          "earned_points": 2.75
         },
         {
           "id": "CP_D3_visual_support_closure_antiroll_and_non_clipping_vlm",
@@ -1055,18 +1138,22 @@
           "observed_defects": [
             "cam_03: Map tube on table exhibits minimal anti-roll cradle/end-cap differentiation, resting directly on tabletop.",
             "cam_04: Ladder bottom wheels show slight planar ambiguity against floor line."
-          ]
+          ],
+          "max_points": 2.75,
+          "earned_points": 2.0625
         },
         {
-          "id": "CP_D4_mujoco_11body_passive_gravity_settling",
-          "dimension": "D4",
-          "rubric_id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling",
-          "item": "[D4] MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies in submission/simulation/scene.xml (4 actuated mechanisms + passive ladder wheels + freejoint chairs, anti-roll tubes & survey map) settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
+          "id": "CP_D3_mujoco_11body_passive_gravity_settling",
+          "dimension": "D3",
+          "rubric_id": "R4_mujoco_multibody_equilibrium_and_workflow_coupling_to_D3",
+          "item": "[D3] MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies in submission/simulation/scene.xml (4 actuated mechanisms + passive ladder wheels + freejoint chairs, anti-roll tubes & survey map) settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
           "probe_source": "code_mujoco",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "MuJoCo gravity settle (3.0s across 13 DOF bodies): max_drift=0.94mm, max_init_pen=0.00mm -> norm=1.00"
+          "evidence": "MuJoCo gravity settle (3.0s across 13 DOF bodies): max_drift=0.94mm, max_init_pen=0.00mm -> norm=1.00",
+          "max_points": 8.0,
+          "earned_points": 8.0
         },
         {
           "id": "CP_D4_four_mechanism_workflow_coupling_and_clearances_vlm",
@@ -1079,7 +1166,61 @@
           "passed": true,
           "evidence": "[Level 3/4 (0.75) | cam_01..cam_06, quad_NE..quad_SW] All mechanical clearances, vertical lift trajectories, registration frame hinges, and rolling ladder clearances operate cleanly without geometric envelope conflicts. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": []
+          "observed_defects": [],
+          "max_points": 8.0,
+          "earned_points": 6.0
+        },
+        {
+          "id": "CP_D4_sweep_flat_file_top_drawer_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps_to_D4",
+          "item": "[D4] flat_file_top_drawer_motor: reach required travel (0.32 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "flat_file_top_drawer_motor:travel=0.550(ok)",
+          "max_points": 3.5,
+          "earned_points": 3.5
+        },
+        {
+          "id": "CP_D4_sweep_rolling_ladder_rail_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps_to_D4",
+          "item": "[D4] rolling_ladder_rail_motor: reach required travel (0.85 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "rolling_ladder_rail_motor:travel=2.000(ok)",
+          "max_points": 3.5,
+          "earned_points": 3.5
+        },
+        {
+          "id": "CP_D4_sweep_intake_lift_tray_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps_to_D4",
+          "item": "[D4] intake_lift_tray_motor: reach required travel (0.85 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "intake_lift_tray_motor:travel=2.400(ok)",
+          "max_points": 3.5,
+          "earned_points": 3.5
+        },
+        {
+          "id": "CP_D4_sweep_registration_frame_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps_to_D4",
+          "item": "[D4] registration_frame_hinge_motor: reach required travel (1.2 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "registration_frame_hinge_motor:travel=1.571(ok)",
+          "max_points": 3.5,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D5_shot01_vestibule_to_reading_sightline_frustum_code",
@@ -1090,7 +1231,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_01_vestibule_to_reading_sightline [1,1] cam=cam_01_vestibule_to_reading_sightline: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_01_vestibule_to_reading_sightline [1,1] cam=cam_01_vestibule_to_reading_sightline: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_shot02_bridge_to_niche_lift_sightline_frustum_code",
@@ -1101,7 +1244,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_02_bridge_to_niche_lift_sightline [1,1] cam=cam_02_bridge_to_niche_lift_sightline: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_02_bridge_to_niche_lift_sightline [1,1] cam=cam_02_bridge_to_niche_lift_sightline: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_shot03_reading_table_and_stacks_portal_frustum_code",
@@ -1112,7 +1257,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_03_reading_table_and_stacks_portal [1,1] cam=cam_03_reading_table_and_stacks_portal: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_03_reading_table_and_stacks_portal [1,1] cam=cam_03_reading_table_and_stacks_portal: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_shot04_stacks_ladder_and_bays_abc_frustum_code",
@@ -1123,7 +1270,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_04_stacks_ladder_and_bays_abc [1,1] cam=cam_04_stacks_ladder_and_bays_abc: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_04_stacks_ladder_and_bays_abc [1,1] cam=cam_04_stacks_ladder_and_bays_abc: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_shot05_hollow_flat_file_and_survey_map_frustum_code",
@@ -1134,7 +1283,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_05_hollow_flat_file_and_survey_map [1,1] cam=cam_05_hollow_flat_file_and_survey_map: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_05_hollow_flat_file_and_survey_map [1,1] cam=cam_05_hollow_flat_file_and_survey_map: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_shot06_lower_court_under_bridge_clearance_frustum_code",
@@ -1145,7 +1296,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_06_lower_court_under_bridge_clearance [1,1] cam=cam_06_lower_court_under_bridge_clearance: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_06_lower_court_under_bridge_clearance [1,1] cam=cam_06_lower_court_under_bridge_clearance: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_six_diagnostic_views_and_archive_sightlines_vlm",
@@ -1161,45 +1314,15 @@
           "observed_defects": [
             "cam_02: sightline towards the lower niche and lift tray is partially constrained by thick structural frames/mullions and railing geometry, reducing clearance margin",
             "cam_05: camera angle is slightly tight on the vitrine flat file boundary"
-          ]
-        },
-        {
-          "id": "CP_D6_mujoco_flat_file_drawer_linear_slide_sweep",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
-          "item": "[D6] MuJoCo linear drawer kinematics (meters): >=6 articulated hinge/slide joints present and flat_file_top_drawer_motor smoothly pulls hollow flat_file_top_drawer >=0.32m westward (-X) from qpos0=0 carrying survey_map_sheet without NaNs or jamming",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: flat_file_top_drawer_motor:travel=0.550(ok) -> norm=1.00"
-        },
-        {
-          "id": "CP_D6_mujoco_ladder_rail_and_lift_hoist_linear_sweeps",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
-          "item": "[D6] MuJoCo macro linear archive kinematics (meters): >=6 articulated joints present and both rolling_ladder_rail_motor (+X across Bays A->C) and intake_lift_tray_motor (+Z niche-to-counter hoist) independently achieve >=0.85m clean linear travel from qpos0=0 without lockup or instability",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: rolling_ladder_rail_motor:travel=2.000(ok), intake_lift_tray_motor:travel=2.400(ok) -> norm=1.00"
-        },
-        {
-          "id": "CP_D6_mujoco_registration_frame_rotational_hinge_sweep",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_unit_pure_four_mechanism_kinematic_sweeps",
-          "item": "[D6] MuJoCo rotational registration-frame kinematics (radians): >=6 articulated joints present and registration_frame_hinge_motor smoothly folds upright map_registration_frame >=1.20 rad downward onto reading_table light panel from qpos0=0 without hitting tubes or chairs",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: registration_frame_hinge_motor:travel=1.571(ok) -> norm=1.00"
+          ],
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.0714
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 91.12 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 91.12 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

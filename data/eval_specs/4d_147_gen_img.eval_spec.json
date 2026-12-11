@@ -26,7 +26,7 @@
           "title": "All 13 required actors (P01-P04), hand pairs, open-rung ladder, chainsaw, 3 pickup trucks, and asphalt lot present and decoupled",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "p01_lead",
@@ -48,13 +48,14 @@
             "kind": "higher_better",
             "tau_floor": 0.7,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D1_white_model_granularity_and_vehicles_vlm",
           "title": "Articulated block-figure anatomy on 4 firefighters, open-rung twin-rail ladder, and 3 functional open-bed pickup trucks with wheels & hinged tailgate match granularity_reference.png (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -69,7 +70,8 @@
             "question": "Evaluate on 0-4 how faithfully the 3D scene models all 4 firefighters, the twin-rail open-rung ladder, the foreground chainsaw, all 3 pickup trucks (red, charcoal crew-cab, silver), and the perimeter yard at the articulated white-model granularity of inputs/granularity_reference.png.",
             "pass_criteria": "All 4 firefighters feature articulated block-figure anatomy (helmet brims, directional visor bands, two-part torsos, SCBA cylinders on P01/P02, segmented limbs and hands) in untextured matte solid colors; ladder has genuine open air gaps between discrete rungs; all 3 pickup trucks have distinct cabs, open cargo beds, wheel arches, rotatable wheels, and functional hinged tailgate on the charcoal pickup; fence, spare tires, and winter tree line are conserved.",
             "deduction_focus": "Deduct strictly from 4 if: trucks are crude featureless rectangular boxes without recessed cargo beds, distinct wheels, or working tailgate hinge; ladder rungs are painted lines on a solid plank; SCBA tanks, chainsaw details, spare tires, fence, or trees are omitted; or character limbs lack segmented block-figure articulation matching granularity_reference.png."
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
@@ -82,7 +84,7 @@
           "title": "Frame 1 strict cast fidelity: P04 starts completely outside Shot 1 camera frustum on Frame 1 (matching start.png's 3-person cast)",
           "source": "code_blender",
           "probe_type": "entity_off_camera_at_frame",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame": 1,
             "shot_id": "shot_1_calibrated_opening_track",
@@ -94,7 +96,8 @@
             "kind": "lower_better",
             "eps_tol": 0.0,
             "eps_max": 0.1
-          }
+          },
+          "max_points": 3.3333333333333335
         },
         {
           "id": "CP_D2_frame1_edge_ssim",
@@ -115,13 +118,14 @@
           "norm": {
             "tau_floor": 0.14,
             "tau_ceil": 0.44
-          }
+          },
+          "max_points": 3.3333333333333335
         },
         {
           "id": "CP_D2_frame1_pose_and_3truck_layout_vlm",
           "title": "Frame 1 strictly reproduces start.png (ONLY 3 visible firefighters P01/P02/P03, zero extra person on Frame 1, flat-plane tilted ladder, chainsaw, and 3-pickup layout; 0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -135,7 +139,8 @@
             ],
             "question": "Compare Frames 1-12 against inputs/start.png on 0-4: Does Frame 1 match inputs/start.png in camera perspective, horizon, ONLY 3 visible firefighters (P01 holding left end of ladder, P02 in left foreground with chainsaw ahead-right of boots, P03 behind mid-span — with ZERO extra P04 person visible on Frame 1!), flat-plane tilted ladder casting rung shadows, and the silver, charcoal, and open-tailgate red pickup trucks along the rear fence?",
             "pass_criteria": "Exact 3-person Frame-1 cast fidelity (zero extra visible character on Frame 1), accurate P01/P02/P03 postures, flat-plane tilted ladder, foreground chainsaw, and faithful 3-pickup background layout."
-          }
+          },
+          "max_points": 3.3333333333333335
         }
       ]
     },
@@ -148,7 +153,7 @@
           "title": "Emergency ladder grounding: aluminum_ladder rests flush on ground_asphalt (<=25mm mean gap) during rescue interval before P01 assists P02 (zero floating drop)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "aluminum_ladder",
             "entity_b": "ground_asphalt",
@@ -160,14 +165,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.1
-          }
+          },
+          "max_points": 4.166666666666667
         },
         {
           "id": "CP_D3_p01_p02_hand_pull_rescue_contact",
           "title": "True physical hand-pull rescue contact (<=25mm) between p01_hands and p02_scba held for >=14 frames during assist recovery (zero telekinetic self-stand)",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "p01_hands",
             "entity_b": "p02_scba",
@@ -179,14 +185,15 @@
             "kind": "higher_better",
             "tau_floor": 3.0,
             "tau_ceil": 15.0
-          }
+          },
+          "max_points": 4.166666666666667
         },
         {
           "id": "CP_D3_three_person_sprint_synchronized_grip",
           "title": "Simultaneous 3-person physical carry contact (p01_hands + p03_hands + p02_hands all <=30mm on aluminum_ladder) sustained for >=36 frames during diagonal lot sprint",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "p01_hands",
@@ -202,14 +209,15 @@
             "kind": "higher_better",
             "tau_floor": 8.0,
             "tau_ceil": 38.0
-          }
+          },
+          "max_points": 4.166666666666667
         },
         {
           "id": "CP_D3_finale_ladder_and_chainsaw_supported_in_truck_bed",
           "title": "Both aluminum_ladder and foreground_chainsaw rest physically supported inside charcoal_pickup_truck cargo bed at finale frames 545-576 (<=25mm gap, off asphalt)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "aluminum_ladder",
@@ -227,14 +235,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.11
-          }
+          },
+          "max_points": 4.166666666666667
         },
         {
           "id": "CP_D3_finale_equipment_off_asphalt_clearance",
           "title": "Loaded aluminum_ladder and foreground_chainsaw are completely elevated off ground_asphalt (>=0.60m clearance) inside truck bed at frames 545-576",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "aluminum_ladder",
             "entity_b": "ground_asphalt",
@@ -249,7 +258,8 @@
             "kind": "higher_better",
             "tau_floor": 0.35,
             "tau_ceil": 0.68
-          }
+          },
+          "max_points": 4.166666666666667
         },
         {
           "id": "CP_D3_multi_pair_yard_non_penetration",
@@ -291,7 +301,8 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.08
-          }
+          },
+          "max_points": 4.166666666666667
         }
       ]
     },
@@ -304,7 +315,7 @@
           "title": "3D vehicle dispatch trajectories: red_pickup_truck reverses & departs (>=9.0m), charcoal_pickup_truck reverses into loading bay (>=5.5m), and silver_pickup_truck queues rightward (>=3.0m)",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               1,
@@ -333,13 +344,14 @@
             "kind": "higher_better",
             "tau_floor": 0.35,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 7.0
         },
         {
           "id": "CP_D4_phase1_roll_and_red_truck_reverse_vlm",
           "title": "Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 jogs in from off-camera Yard-Right to close red pickup tailgate and wave its curved reversal out (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -350,13 +362,14 @@
             "num_frames": 8,
             "question": "Evaluate on 0-4 both concurrent action threads in Shot 1 (Frames 1-120): (1) Starting from the flat-horizontal rung plane matching start.png's ground shadow, do P01 and P03 lift the far rail over the near rail to roll the twin-rail ladder 90 degrees into vertical-beam orientation (exposing open rung gaps toward camera) and lift the right foot clear off the asphalt? (2) Starting off-camera on Frame 1, does P04 jog smoothly into view from Yard-Right as Shot 1 tracks right (~1.0-2.3s), rotate the red pickup's open black tailgate 90 degrees upward to close it (~2.3-3.2s), and wave clearance as red_pickup_truck reverses along a curved steering arc into the rear lane (swinging its nose rightward with visibly rolling wheels)?",
             "pass_criteria": "Accurate flat-to-vertical 90-degree axial roll exposing open rungs toward Yard-Front and lifting right foot off asphalt, paired with P04 jogging in naturally from off-camera Yard-Right after Frame 1 to close red_pickup_truck's tailgate and signal a realistic curved reverse-out maneuver."
-          }
+          },
+          "max_points": 7.0
         },
         {
           "id": "CP_D4_phase2_chainsaw_trip_setdown_and_rescue_vlm",
           "title": "Shot 2 mishap & rescue causal order: P02 turns & forward boot-toe trips on chainsaw -> hands-and-knee forward fall -> P01+P03 set ladder flat on asphalt FIRST -> P01 pulls P02 up + P03 clears chainsaw + 3-truck bay swap (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -367,13 +380,14 @@
             "num_frames": 8,
             "question": "Evaluate on 0-4 the multi-agent physical causality in Shot 2 (Frames 121-276): (1) After pivoting to face Yard-Front, does P02 step forward and catch a front boot toe on foreground_chainsaw (sliding it slightly forward) and pitch forward under back-SCBA momentum onto one knee and outstretched hands ahead of the chainsaw? (2) Do P01 and P03 immediately halt and squat to set aluminum_ladder flat on the asphalt BEFORE releasing it? (3) Does P01 grasp and pull P02 back to standing while P03 lifts the chainsaw clear by its top handle? (4) In the background lane, does red_pickup_truck drive off toward Yard-Right while charcoal_pickup_truck and silver_pickup_truck reverse out of their nose-in fence spots (never driving forward through the fence) to shift bays?",
             "pass_criteria": "Physically consistent forward toe-trip over chainsaw into hands-and-knee fall, controlled two-person ladder grounding prior to rescue, genuine hand-pull assist by P01, handle-grip chainsaw clearance by P03, and realistic reverse-out-then-drive-forward three-truck bay transition."
-          }
+          },
+          "max_points": 7.0
         },
         {
           "id": "CP_D4_phase3_4_convoy_dock_sprint_and_bed_load_vlm",
           "title": "Shots 3-4 nose-in docking, tailgate drop, curved 3-person shoulder sprint & bulkhead-stopped 4.2m ladder slide: charcoal truck parks cab-to-fence & drops tailgate toward yard, 3 crew curve-jog aligned, and 4 crew slide unshrunk ladder + chainsaw into bed (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -384,7 +398,8 @@
             "num_frames": 12,
             "question": "Evaluate on 0-4 the full-yard convergence and size-consistent loading closure across Shots 3 and 4 (Frames 277-576): (1) Does charcoal_pickup_truck pull forward nose-in (cab facing the rear fence, rear cargo bed facing Yard-Front toward the open yard) into the central bay so P04 can lower its tailgate 90 degrees horizontal toward Yard-Front, while silver_pickup_truck parks nose-in in the mid-left bay? (2) Do P01, P03, and recovered P02 hoist the unshrunk ~4.2m ladder onto their right shoulders and jog along a smooth curved path turning toward Yard-Rear so the ladder arrives longitudinally aligned with the open bed? (3) Do all 4 firefighters slide the full-length ladder forward along the horizontal tailgate shelf until its front end stops against the cargo-bed bulkhead behind the cab (ZERO cab penetration and ZERO artificial shrinking of the ladder, leaving a natural supported rear overhang on the open tailgate) while P03 places the chainsaw in the rear bed corner?",
             "pass_criteria": "Nose-in docking with rear tailgate facing Yard-Front and hinged 90-degree horizontal drop; curved 3-person shoulder jog aligning the full-length 4.2m ladder longitudinally with the bed; bulkhead-stopped bed slide with natural tailgate-supported rear overhang (zero cab penetration, zero ladder shrinking, tailgate kept horizontal rather than clipping through the overhang) and chainsaw stowed in rear bed corner through Frame 576."
-          }
+          },
+          "max_points": 7.0
         }
       ]
     },
@@ -397,7 +412,7 @@
           "title": "Shot 2 fast low-angle tracking (>=2.2m) and Shot 3 elevated panoramic crane (>=2.5m) execute genuine 3D camera motion while keeping crew and ladder framed",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_3_elevated_panoramic_crane",
             "must_frame_entities": [
@@ -415,14 +430,15 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.94
-          }
+          },
+          "max_points": 4.0
         },
         {
           "id": "CP_D5_shot4_tailgate_arc_travel_and_frustum_code",
           "title": "Shot 4 tailgate loading camera executes genuine 3D orbital arc travel (>=1.6m) keeping docked charcoal pickup, ladder, chainsaw, and crew framed",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_4_tailgate_loading_arc",
             "must_frame_entities": [
@@ -439,7 +455,8 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.94
-          }
+          },
+          "max_points": 4.0
         },
         {
           "id": "CP_D5_four_shot_editorial_grammar_and_axis_vlm",
@@ -456,7 +473,8 @@
             "num_frames": 12,
             "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-120, 121-276, 277-420, 421-576): camera elevation/scale contrast (especially the transition from low-angle mishap tracking into the elevated panoramic full-yard crane shot and down into the tailgate loading arc), damped camera easing, unobstructed action staging, and 180-degree spatial axis & velocity continuity across all three cuts.",
             "pass_criteria": "Distinct 4-shot visual storytelling at exact specified time cuts, dramatic yet spatially coherent high-angle panoramic reveal in Shot 3 showing all trucks and crew simultaneously, smooth camera damping, zero cab/fence camera clipping, and seamless match-on-action across every cut."
-          }
+          },
+          "max_points": 4.0
         }
       ]
     },
@@ -488,13 +506,14 @@
             "kind": "lower_better",
             "eps_tol": 0.06,
             "eps_max": 0.4
-          }
+          },
+          "max_points": 6.5
         },
         {
           "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm",
           "title": "Biomechanical stumble/assist dynamics, 3-person jogging cadence under load, and Ackermann vehicle steering + rolling-wheel kinematics (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -508,11 +527,13 @@
             "reference_images": [
               "inputs/granularity_reference.png"
             ]
-          }
+          },
+          "max_points": 6.5
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read firefighters by helmet/visor, SCBA and segmented object-color geometry.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

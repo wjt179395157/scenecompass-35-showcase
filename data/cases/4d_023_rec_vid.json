@@ -72,9 +72,9 @@
       "D1": 15.0,
       "D2": 15.0,
       "D3": 22.0,
-      "D4": 20.0,
+      "D4": 24.666666667,
       "D5": 14.0,
-      "D6": 14.0
+      "D6": 9.333333333
     },
     "rubrics": [
       {
@@ -86,7 +86,7 @@
             "title": "All 25 manifest entities (4 skaters, 4 articulated skateboards, cyclist, moving SUV, parked vehicles, spectators, pedestrians, bystanders, and 11 multi-site structures) present and decoupled",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "skater_1_black_jacket",
@@ -120,14 +120,15 @@
               "kind": "higher_better",
               "tau_floor": 0.72,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 3.75
           },
           {
             "id": "CP_D1_shared_retaining_wall_plaza_world_lock",
             "title": "Shared Site A architectural invariance: upper street/deck, retaining wall, lower plaza, dining kiosks/glass buildings, and parked vehicles remain world-locked across all 832 frames (zero per-shot shifting across Shots 1-4 and 9-11)",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "upper_street_and_deck",
@@ -146,7 +147,8 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.25
-            }
+            },
+            "max_points": 3.75
           },
           {
             "id": "CP_D1_secondary_montage_sites_world_lock",
@@ -174,13 +176,14 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.25
-            }
+            },
+            "max_points": 3.75
           },
           {
             "id": "CP_D1_neutral_clay_proxy_silhouettes_and_sites_vlm",
             "title": "Detailed untextured neutral-clay shading, 4 distinct skater garment/body silhouettes, 7-part skateboards (deck/trucks/wheels), spectators/vehicles, and 5 volumetric plaza sites match inputs/granularity_reference.png (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "frames": [
@@ -203,7 +206,8 @@
               "question": "Evaluate on 0-4 strictly within D1 (3D proxy geometry, silhouette differentiation, and neutral-clay shading style): do all 4 skaters (beanie + open boxy jacket + baggy pants Skater 1; cap + tee + knee-length shorts + crew-sock cuffs Skater 2; cap + loose tee + wide trousers Skater 3; backwards cap + bare shirtless torso + athletic shorts/trousers Skater 4), their 4 articulated skateboards (concave deck, front/rear trucks, 4 wheels), opening cyclist & SUV, parked vehicles, spectators, and all 5 plaza environments (retaining wall + dining kiosks + hotel tower + curved glass dome, granite tree planter, low stone ledge + market stall, night curb, and battered stone wall + 9-step stair set) match the uniform untextured matte neutral-clay detailed proxy granularity of inputs/granularity_reference.png?",
               "pass_criteria": "Uniform untextured matte neutral-clay/plaster shading matching granularity_reference.png (zero photo textures, zero bright polychrome paint), unmistakable 3D silhouette/garment volume separation across all 4 skaters, articulated deck+trucks+wheels skateboards, and complete 3D architectural volumes across all 5 sites without empty background voids.",
               "deduction_focus": "Deduct strictly for D1 geometry/style defects: (1) bright polychrome flat paint or photographic textures contradicting granularity_reference.png; (2) skateboards modeled as wheel-less/truck-less flat planks; (3) identical cloned rider silhouettes lacking jacket/shorts/shirtless volume differentiation; (4) missing Tier-2 architectural landmarks (kiosks, curved dome/tower, granite tree planter, market stall, 9-step stone stairs, spectators, or vehicles) leaving empty void backgrounds."
-            }
+            },
+            "max_points": 3.75
           }
         ]
       },
@@ -238,13 +242,14 @@
             "norm": {
               "tau_floor": 0.2,
               "tau_ceil": 0.5
-            }
+            },
+            "max_points": 7.5
           },
           {
             "id": "CP_D2_montage_timeline_blocking_and_visual_rhyme_vlm",
             "title": "Synchronization of all 10 hard cuts, visual-rhyme match cut (@402->403), spatial depth ordering, and shared-wall multi-angle registration against inputs/reference.mp4 (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "frames": [
@@ -266,7 +271,8 @@
               "question": "Compare the candidate video against inputs/reference.mp4 on 0-4 strictly within D2 (reference & instruction alignment): (1) are all 10 hard cuts (@18, @36, @80, @111, @403, @488, @535, @623, @741, @804) synchronized to the reference montage? (2) does the Frame 402 -> 403 cut execute a true visual-rhyme match cut from Skater 2's descending planter-side corner launch into Skater 3 already airborne at the open low-ledge site? (3) do Shots 9 and 10 reuse the exact same Site A retaining-wall and kiosk layout from two distinct angles before finishing with the Shot 11 upright skateboard cruise beside the dining kiosks?",
               "pass_criteria": "Exact 11-shot cut synchronization across all 832 frames, faithful screen-space position/direction registration including the skyward tree opening and planter-side corner launch in Shot 5, the Frame 402->403 visual-rhyme airborne handoff, the night curb insert, the 9-stair leap, consistent shared Site A architecture across Attempt 1, Attempt 2 follow-cam, and Attempt 2 lower-angle replay, and the Shot 11 upright skateboard cruise beside the kiosks.",
               "deduction_focus": "Deduct strictly for D2 alignment errors: (1) mistimed or missing camera cuts (e.g. omitting the street opening, skyward tree tilt, night insert, Shot 10 replay, or Shot 11 upright kiosk skateboard cruise); (2) carrying the same rider/site across Frame 403 or starting Shot 6 grounded instead of airborne; (3) riding atop the raised granite planter rim instead of the adjacent travel lane or adding a standing start at Frame 623; (4) inconsistent retaining-wall/kiosk placement between Shots 2-4 and Shots 9-11."
-            }
+            },
+            "max_points": 7.5
           }
         ]
       },
@@ -293,14 +299,15 @@
               "kind": "lower_better",
               "eps_tol": 0.035,
               "eps_max": 0.22
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_planter_run_shoe_to_deck_contact",
             "title": "Shot 5 planter-side run: Skater 2 maintains registered shoe-to-deck/hand-to-board contact (<=48mm) with board_2_planter_rider across planter_push_and_lip_launch",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "skater_2_shorts_crew_socks",
               "entity_b": "board_2_planter_rider",
@@ -312,14 +319,15 @@
               "kind": "higher_better",
               "tau_floor": 30.0,
               "tau_ceil": 95.0
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_ledge_match_cut_landing_rollaway_contact",
             "title": "Shot 6 low-ledge landing: board_3_ledge_rider maintains grounded wheel-to-pavement contact (<=38mm) on low_ledge_plaza_ground after touchdown",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "board_3_ledge_rider",
               "entity_b": "low_ledge_plaza_ground",
@@ -331,7 +339,8 @@
               "kind": "higher_better",
               "tau_floor": 14.0,
               "tau_ceil": 46.0
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_night_curb_landing_contact",
@@ -350,14 +359,15 @@
               "kind": "higher_better",
               "tau_floor": 8.0,
               "tau_ceil": 18.0
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_stair_leap_rider_board_contact",
             "title": "Shot 8 stair leap: Skater 4 maintains continuous shoe/grab contact (<=55mm) with board_4_shirtless_rider across approach, airborne grab, and landing",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "skater_4_shirtless_rider",
               "entity_b": "board_4_shirtless_rider",
@@ -369,14 +379,15 @@
               "kind": "higher_better",
               "tau_floor": 18.0,
               "tau_ceil": 50.0
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_stair_flight_swept_airborne_clearance",
             "title": "Shot 8 swept stair clearance: board_4_shirtless_rider maintains positive 3D airborne clearance (>=0.14m min gap) above stone_stair_flight across Frames 564-586 (zero stair-tread grazing)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "board_4_shirtless_rider",
               "entity_b": "stone_stair_flight",
@@ -391,7 +402,8 @@
               "kind": "higher_better",
               "tau_floor": 0.02,
               "tau_ceil": 0.14
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_stair_lower_landing_rollaway_contact",
@@ -413,14 +425,15 @@
               "kind": "higher_better",
               "tau_floor": 8.0,
               "tau_ceil": 20.0
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_attempt2_landed_board_rider_retention",
             "title": "Attempt 2 landed retaining-wall drop & replay: Skater 1 maintains continuous shoe/grab retention (<=55mm) with board_1_black_jacket across wall_attempt2_landed_drop_and_replay",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "skater_1_black_jacket",
               "entity_b": "board_1_black_jacket",
@@ -432,14 +445,15 @@
               "kind": "higher_better",
               "tau_floor": 28.0,
               "tau_ceil": 88.0
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_multisite_skaters_boards_and_surfaces_non_penetration",
             "title": "Zero volumetric mesh interpenetration across 12 skater/board/spectator-to-architecture pairs over all 832 frames (3.5mm normal-inset BVH on finite-thickness slabs)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -502,13 +516,14 @@
               "kind": "lower_better",
               "eps_tol": 0.008,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 2.2
           },
           {
             "id": "CP_D3_contact_seating_grabs_and_surface_clearance_vlm",
             "title": "Visual physical contact audit: planted shoes on decks, closed hand-to-nose grabs, four-wheel ground seating, grounded spectators/vehicles, and zero surface clipping across all 5 sites (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -524,7 +539,8 @@
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
-            }
+            },
+            "max_points": 2.2
           }
         ]
       },
@@ -537,7 +553,7 @@
             "title": "Attempt 1 failed-drop causality: Skater 1 and board_1_black_jacket genuinely separate (>=0.55m peak separation) after the mid-air bail over Frames 58-108",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "skater_1_black_jacket",
               "entity_b": "board_1_black_jacket",
@@ -552,14 +568,15 @@
               "kind": "higher_better",
               "tau_floor": 0.15,
               "tau_ceil": 0.55
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_attempt2_follow_and_replay_ground_rollaway",
             "title": "Attempt 2 successful-drop outcome: board_1_black_jacket achieves sustained four-wheel rollaway contact on lower_plaza_ground across Shot 9 and Shot 10 replay (Frames 708-803)",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "board_1_black_jacket",
               "entity_b": "lower_plaza_ground",
@@ -574,7 +591,8 @@
               "kind": "higher_better",
               "tau_floor": 14.0,
               "tau_ceil": 38.0
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_match_cut_incoming_airborne_state",
@@ -596,7 +614,8 @@
               "kind": "higher_better",
               "tau_floor": 0.025,
               "tau_ceil": 0.09
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_opening_traffic_and_cyclist_3d_trajectories",
@@ -627,7 +646,8 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_attempt1_drop_and_bail_3d_trajectory",
@@ -658,14 +678,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_planter_run_3d_trajectory",
             "title": "Shot 5 sunny planter-side run 3D travel: Skater 2 and board_2_planter_rider execute >=8.5m downhill planter-side run and corner launch over Frames 130-402",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 130,
@@ -689,14 +710,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_ledge_match_cut_3d_trajectory",
             "title": "Shot 6 low-ledge landing & rollaway 3D travel: Skater 3 and board_3_ledge_rider traverse >=4.5m across low_ledge_plaza_ground over Frames 403-487",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 403,
@@ -720,7 +742,8 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_night_curb_drop_3d_trajectory",
@@ -751,14 +774,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_stair_leap_3d_trajectory",
             "title": "Shot 8 nine-stair leap 3D travel: Skater 4 and board_4_shirtless_rider traverse >=6.0m from upper deck across stone_stair_flight into lower rollaway over Frames 535-622",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 535,
@@ -782,14 +806,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_retaining_wall_make_3d_trajectory",
             "title": "Shot 9 successful retaining-wall drop 3D travel: Skater 1 and board_1_black_jacket traverse >=6.5m from upper asphalt over retaining_wall_structure into lower rollaway (Frames 623-740)",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 623,
@@ -813,7 +838,8 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_lower_kiosk_pedestrians_on_camera_travel",
@@ -839,7 +865,8 @@
               "kind": "higher_better",
               "tau_floor": 0.3,
               "tau_ceil": 0.9
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_planter_bystanders_on_camera_travel",
@@ -865,13 +892,14 @@
               "kind": "higher_better",
               "tau_floor": 0.3,
               "tau_ceil": 0.9
-            }
+            },
+            "max_points": 1.5384615384615385
           },
           {
             "id": "CP_D4_pop_vs_drop_and_outcome_causality_vlm",
             "title": "Physical event causality across all 6 stunts: pop vs lip/corner launch mechanics, Attempt 1 mid-air bail & tumble vs Attempt 2 landed grab drop & replay consistency, and 9-stair leap landing transfer (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -884,7 +912,8 @@
               "question": "Evaluate on 0-4 strictly within D4 (physical cause-and-effect chains and outcome logic): (1) does Attempt 1 (Shots 2-4) show a genuine mid-air bail where Skater 1 pulls and releases the board from his feet before his off-balance touchdown, forward tumble, and separated walk-off? (2) do tail-pop launches (Shot 7 night curb & Shot 8 9-stair leap) show clear tail-strike loading and upward pitch distinct from lip/corner grab launches? (3) do Shots 9 and 10 both depict a physically coherent successful four-wheel retaining-wall landing feeding directly into forward rollaway momentum without board snapping, air-gap rebounds, or velocity resets?",
               "pass_criteria": "Clear physical differentiation between tail pops and lip/corner launches, authentic rider-board separation and forward momentum dissipation in Attempt 1's fall, clean 9-stair airborne arc into weighted rollaway, and consistent landed four-wheel impact-to-rollaway causality across both angles of Attempt 2.",
               "deduction_focus": "Deduct strictly for D4 causal defects: (1) Attempt 1 board remaining glued to feet or snapping back to rider after separation; (2) phantom mid-air rebounds or upward kicks without surface contact; (3) sudden speed/orientation resets at touchdown instead of continuous landing-to-rollaway momentum; (4) frozen static background traffic or kiosk pedestrians."
-            }
+            },
+            "max_points": 1.5384615384615385
           }
         ]
       },
@@ -912,7 +941,8 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.72
-            }
+            },
+            "max_points": 1.0
           },
           {
             "id": "CP_D5_shot02_wall_upper_launch_framing",
@@ -934,14 +964,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.88
-            }
+            },
+            "max_points": 1.0
           },
           {
             "id": "CP_D5_shot03_wall_lower_bail_framing",
             "title": "Shot 3 (Frames 36-79) lower plaza camera frames Skater 1 cleanly throughout mid-air bail and hands-and-knees tumble",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_03_wall_lower_bail_fall",
               "must_frame_entities": [
@@ -955,7 +986,8 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 0.75
-            }
+            },
+            "max_points": 1.0
           },
           {
             "id": "CP_D5_shot04_wall_lower_walkoff_framing",
@@ -976,14 +1008,15 @@
               "kind": "higher_better",
               "tau_floor": 0.42,
               "tau_ceil": 0.8
-            }
+            },
+            "max_points": 1.0
           },
           {
             "id": "CP_D5_shot09_wall_follow_drop_make_framing",
             "title": "Shot 9 (Frames 623-740) continuous over-the-wall follow camera (>=4.5m 3D travel) keeps board_1_black_jacket framed across approach, airborne drop, touchdown, and rollaway",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_09_wall_follow_drop_make",
               "must_frame_entities": [
@@ -997,14 +1030,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.84
-            }
+            },
+            "max_points": 1.0
           },
           {
             "id": "CP_D5_shot10_wall_lower_replay_make_framing",
             "title": "Shot 10 (Frames 741-803) lower retaining-wall replay camera frames Skater 1 and board_1_black_jacket across launch, landed crouch, and kiosk rollaway",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_10_wall_lower_replay_make",
               "must_frame_entities": [
@@ -1019,7 +1053,8 @@
               "kind": "higher_better",
               "tau_floor": 0.42,
               "tau_ceil": 0.76
-            }
+            },
+            "max_points": 1.0
           },
           {
             "id": "CP_D5_shot11_kiosk_finale_cruise_framing",
@@ -1040,7 +1075,8 @@
               "kind": "higher_better",
               "tau_floor": 0.22,
               "tau_ceil": 0.48
-            }
+            },
+            "max_points": 1.0
           }
         ]
       },
@@ -1053,7 +1089,7 @@
             "title": "Shot 5 (Frames 111-402) skyward-tilt to low planter-side tracking camera (>=5.0m travel) frames board_2_planter_rider across close push run and planter-corner launch",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_05_planter_run_descent",
               "must_frame_entities": [
@@ -1067,14 +1103,15 @@
               "kind": "higher_better",
               "tau_floor": 0.28,
               "tau_ceil": 0.58
-            }
+            },
+            "max_points": 1.4
           },
           {
             "id": "CP_D5_shot06_low_ledge_match_landing_framing",
             "title": "Shot 6 (Frames 403-487) visual-rhyme low wide follow camera (>=1.8m travel) frames Skater 3 and board_3_ledge_rider from airborne entry through rollaway",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_06_low_ledge_match_landing",
               "must_frame_entities": [
@@ -1089,7 +1126,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 1.4
           },
           {
             "id": "CP_D5_shot07_night_ledge_insert_framing",
@@ -1110,14 +1148,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.88
-            }
+            },
+            "max_points": 1.4
           },
           {
             "id": "CP_D5_shot08_stone_stairs_leap_framing",
             "title": "Shot 8 (Frames 535-622) elevated stair-set pan-and-tilt camera frames Skater 4 and board_4_shirtless_rider across upper approach, 9-stair flight, and lower rollaway",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_08_stone_stairs_leap",
               "must_frame_entities": [
@@ -1132,13 +1171,14 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.84
-            }
+            },
+            "max_points": 1.4
           },
           {
             "id": "CP_D5_eleven_shot_camera_choreography_and_axis_vlm",
             "title": "Eleven-shot skate-film camera grammar: Dutch whip-pan, ultra-low wide follow-cams (including over-the-wall plunge), skyward tilt-down to shoe-and-deck detail, visual-rhyme match cut, night spotlight, telephoto stair pan, and 180-deg Site A axis preservation (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -1151,16 +1191,17 @@
               "question": "Evaluate on 0-4 strictly within D5 (camera cinematography, perspective, and shot framing): (1) does the montage reproduce the distinctive skate-video lens & motion contrast—opening Dutch street whip-pan, ultra-low wide fisheye tracking (including flying right off the retaining-wall drop behind Skater 1 in Shot 9), skyward canopy tilt-down into close foot-and-deck tracking in Shot 5, night spotlight vignette in Shot 7, and elevated telephoto pan on the stone stairs in Shot 8? (2) does Site A strictly preserve the 180-degree viewing hemisphere (retaining wall screen-left, kiosks/dome background, left-to-right drop and cruise travel) across all lower-plaza views while keeping active boards and landings cleanly readable?",
               "pass_criteria": "Authentic skate-cinematography focal-length variety, smooth dynamic tracking parallax (especially the Shot 5 tilt-to-deck sweep and Shot 9 over-the-wall plunge), seamless Frame 402->403 visual-rhyme framing handoff, strict 180-degree Site A axis consistency, and unobstructed sightlines onto every launch and touchdown.",
               "deduction_focus": "Deduct strictly for D5 camera defects: (1) static distant centered wide cameras replacing dynamic low follow-cams or over-the-wall tracking; (2) 180-degree left/right screen-direction flips on Site A's retaining wall; (3) severe unintended out-of-frame clipping of active skateboards or landing touchpoints; (4) missing night spotlight falloff in Shot 7."
-            }
+            },
+            "max_points": 1.4
           }
         ]
       },
       {
-        "id": "R6_skateboarding_wheel_push_and_landing_biomechanics",
-        "dimension": "D6",
+        "id": "R6_skateboarding_wheel_push_and_landing_biomechanics_to_D4",
+        "dimension": "D4",
         "checkpoints": [
           {
-            "id": "CP_D6_finale_kiosk_cruise_coupled_travel",
+            "id": "CP_D4_finale_kiosk_cruise_coupled_travel",
             "title": "Shot 11 upright kiosk skateboard cruise: Skater 1 and board_1_black_jacket travel coupled eastward (>=1.8m path, >=1.3m net) beside the dining pavilions over Frames 804-832",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
@@ -1188,8 +1229,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
-          },
+            },
+            "max_points": 4.666666666666667
+          }
+        ]
+      },
+      {
+        "id": "R6_skateboarding_wheel_push_and_landing_biomechanics",
+        "dimension": "D6",
+        "checkpoints": [
           {
             "id": "CP_D6_attempt1_walkoff_planted_foot_anti_skating",
             "title": "Shot 4 recovery walk anti-skating: Skater 1 plants stance feet without horizontal slip on flat lower_plaza_ground (Frames 80-110)",
@@ -1212,13 +1260,14 @@
               "kind": "lower_better",
               "eps_tol": 0.22,
               "eps_max": 0.85
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm",
             "title": "Skateboarding & full-body biomechanics: rear-foot pavement pushes, distance-matched wheel rotation & truck lean, high-tuck nose grabs, deep knee/hip landing shock absorption, hands-and-knees tumble, recovery walk, and upright cruise balance (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -1234,13 +1283,15 @@
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
-            }
+            },
+            "max_points": 4.666666666666667
           }
         ]
       }
     ],
     "visual_target": "Detailed Proxy · Neutral Clay. Read the skaters and clothing by sculpted silhouette in neutral clay.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_25_skaters_boards_traffic_and_sites_decoupled": {
@@ -1374,6 +1425,9 @@
     },
     "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm": {
       "title": "滑板与全身动作生物力学自然度：后脚蹬地发力零滑步、弧长匹配滚轮自转与桥架倾转、高收腿空中抓板、高落差落地深蹲缓冲、弃板手膝翻滚、徒步恢复及站板巡航平衡（0–4 五档锚定）"
+    },
+    "CP_D4_finale_kiosk_cruise_coupled_travel": {
+      "title": "分镜 11 餐饮亭旁站立踏板滑行耦合巡航探针：Frames 804–832 期间滑手 1 与 board_1_black_jacket 同步向东协同滑行（行程 >= 1.8 m，净位移 >= 1.3 m）"
     }
   },
   "generation_results": [
@@ -1421,9 +1475,9 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.9808,
-          "score": 19.62,
-          "max_score": 20.0
+          "normalized": 0.9844,
+          "score": 24.28,
+          "max_score": 24.666666667
         },
         {
           "id": "D5",
@@ -1435,9 +1489,9 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.6905,
-          "score": 9.67,
-          "max_score": 14.0
+          "normalized": 0.536,
+          "score": 5.0,
+          "max_score": 9.333333333
         }
       ],
       "checkpoints": [
@@ -1450,7 +1504,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 25/25 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 25/25 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 3.75,
+          "earned_points": 3.75
         },
         {
           "id": "CP_D1_shared_retaining_wall_plaza_world_lock",
@@ -1461,7 +1517,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['upper_street_and_deck', 'retaining_wall_structure', 'lower_plaza_ground', 'plaza_kiosks_and_glass_buildings', 'parked_plaza_vehicles'] over [1,832] = 0.0 mm (worst: parked_plaza_vehicles) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['upper_street_and_deck', 'retaining_wall_structure', 'lower_plaza_ground', 'plaza_kiosks_and_glass_buildings', 'parked_plaza_vehicles'] over [1,832] = 0.0 mm (worst: parked_plaza_vehicles) -> norm=1.00",
+          "max_points": 3.75,
+          "earned_points": 3.75
         },
         {
           "id": "CP_D1_secondary_montage_sites_world_lock",
@@ -1472,7 +1530,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['planter_plaza_ground', 'granite_tree_planter', 'low_ledge_plaza_ground', 'low_ledge_and_market_structures', 'night_enclosure_curb_and_ground', 'stone_stair_flight', 'stair_plaza_decks_and_wall'] over [1,832] = 0.0 mm (worst: stair_plaza_decks_and_wall) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['planter_plaza_ground', 'granite_tree_planter', 'low_ledge_plaza_ground', 'low_ledge_and_market_structures', 'night_enclosure_curb_and_ground', 'stone_stair_flight', 'stair_plaza_decks_and_wall'] over [1,832] = 0.0 mm (worst: stair_plaza_decks_and_wall) -> norm=1.00",
+          "max_points": 3.75,
+          "earned_points": 3.75
         },
         {
           "id": "CP_D1_neutral_clay_proxy_silhouettes_and_sites_vlm",
@@ -1488,7 +1548,9 @@
           "observed_defects": [
             "Frame 504: The night-time scene environment features a stark circular vignette void rather than a fully realized continuous 3D enclosure.",
             "Frame 573..600: The architectural stone wall and plaza ground planes appear slightly simplified with minimal structural relief relative to the reference scene."
-          ]
+          ],
+          "max_points": 3.75,
+          "earned_points": 2.8125
         },
         {
           "id": "CP_D2_eleven_shot_keyframe_macro_edge_ssim",
@@ -1499,7 +1561,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "EDGE_SSIM=0.1296 (floor=0.2, ceil=0.5 -> norm=0.00)"
+          "evidence": "EDGE_SSIM=0.1296 (floor=0.2, ceil=0.5 -> norm=0.00)",
+          "max_points": 7.5,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D2_montage_timeline_blocking_and_visual_rhyme_vlm",
@@ -1515,7 +1579,9 @@
           "observed_defects": [
             "Frame 403..405: The visual-rhyme transition at the cut has slight spatial misalignment in skater trajectory and ledge positioning compared to the reference cut framing.",
             "Frame 573..623: The stair set and jump trajectory show minor discrepancies in scale and camera pitch relative to the reference anchor."
-          ]
+          ],
+          "max_points": 7.5,
+          "earned_points": 5.625
         },
         {
           "id": "CP_D3_attempt1_tumble_ground_contact",
@@ -1526,7 +1592,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(skater_1_black_jacket <-> lower_plaza_ground) over frames [46,66] = 2.1 mm (min=2.1mm, max=1447.6mm) -> norm=1.00"
+          "evidence": "min surface gap(skater_1_black_jacket <-> lower_plaza_ground) over frames [46,66] = 2.1 mm (min=2.1mm, max=1447.6mm) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_planter_run_shoe_to_deck_contact",
@@ -1537,7 +1605,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=48mm) for (skater_2_shorts_crew_socks <-> board_2_planter_rider) over [155,402]: held=248 frames (longest_streak=248f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=48mm) for (skater_2_shorts_crew_socks <-> board_2_planter_rider) over [155,402]: held=248 frames (longest_streak=248f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_ledge_match_cut_landing_rollaway_contact",
@@ -1548,7 +1618,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=38mm) for (board_3_ledge_rider <-> low_ledge_plaza_ground) over [403,487]: held=73 frames (longest_streak=73f, min_gap=0.3mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=38mm) for (board_3_ledge_rider <-> low_ledge_plaza_ground) over [403,487]: held=73 frames (longest_streak=73f, min_gap=0.3mm) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_night_curb_landing_contact",
@@ -1559,7 +1631,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=42mm) for (board_4_shirtless_rider <-> night_enclosure_curb_and_ground) over [495,534]: held=27 frames (longest_streak=23f, min_gap=0.3mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=42mm) for (board_4_shirtless_rider <-> night_enclosure_curb_and_ground) over [495,534]: held=27 frames (longest_streak=23f, min_gap=0.3mm) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_stair_leap_rider_board_contact",
@@ -1570,7 +1644,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=55mm) for (skater_4_shirtless_rider <-> board_4_shirtless_rider) over [535,622]: held=88 frames (longest_streak=88f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=55mm) for (skater_4_shirtless_rider <-> board_4_shirtless_rider) over [535,622]: held=88 frames (longest_streak=88f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_stair_flight_swept_airborne_clearance",
@@ -1581,7 +1657,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(board_4_shirtless_rider <-> stone_stair_flight) over frames [564,586] = 588.0 mm (min=588.0mm, max=1945.0mm) -> norm=1.00"
+          "evidence": "min surface gap(board_4_shirtless_rider <-> stone_stair_flight) over frames [564,586] = 588.0 mm (min=588.0mm, max=1945.0mm) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_stair_lower_landing_rollaway_contact",
@@ -1592,7 +1670,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=40mm) for (board_4_shirtless_rider <-> stair_plaza_decks_and_wall) over [592,622]: held=31 frames (longest_streak=31f, min_gap=0.3mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=40mm) for (board_4_shirtless_rider <-> stair_plaza_decks_and_wall) over [592,622]: held=31 frames (longest_streak=31f, min_gap=0.3mm) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_attempt2_landed_board_rider_retention",
@@ -1603,7 +1683,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=55mm) for (skater_1_black_jacket <-> board_1_black_jacket) over [623,803]: held=182 frames (longest_streak=182f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=55mm) for (skater_1_black_jacket <-> board_1_black_jacket) over [623,803]: held=182 frames (longest_streak=182f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_multisite_skaters_boards_and_surfaces_non_penetration",
@@ -1614,7 +1696,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (3.5mm) BVH triangle-overlap fraction across 12 pair(s) over [1,832] = 0.0000 (worst: upper_wall_spectators<->upper_street_and_deck @ frame 829) -> norm=1.00"
+          "evidence": "Peak normal-inset (3.5mm) BVH triangle-overlap fraction across 12 pair(s) over [1,832] = 0.0000 (worst: upper_wall_spectators<->upper_street_and_deck @ frame 829) -> norm=1.00",
+          "max_points": 2.2,
+          "earned_points": 2.2
         },
         {
           "id": "CP_D3_contact_seating_grabs_and_surface_clearance_vlm",
@@ -1630,7 +1714,9 @@
           "observed_defects": [
             "Frame 92..166: Skater feet and hands show noticeable detachment and floating relative to the skateboard during flight and tumbling phases.",
             "Frame 684..758: Hand contact on the deck during the grab maneuver shows minor gaps and lack of secure seating."
-          ]
+          ],
+          "max_points": 2.2,
+          "earned_points": 1.1
         },
         {
           "id": "CP_D4_attempt1_bail_board_rider_separation",
@@ -1641,7 +1727,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(skater_1_black_jacket <-> board_1_black_jacket) over frames [58,108] = 10485.8 mm (min=3570.5mm, max=10485.8mm) -> norm=1.00"
+          "evidence": "max surface gap(skater_1_black_jacket <-> board_1_black_jacket) over frames [58,108] = 10485.8 mm (min=3570.5mm, max=10485.8mm) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_attempt2_follow_and_replay_ground_rollaway",
@@ -1652,7 +1740,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=40mm) for (board_1_black_jacket <-> lower_plaza_ground) over [708,803]: held=61 frames (longest_streak=33f, min_gap=0.3mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=40mm) for (board_1_black_jacket <-> lower_plaza_ground) over [708,803]: held=61 frames (longest_streak=33f, min_gap=0.3mm) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_match_cut_incoming_airborne_state",
@@ -1663,7 +1753,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(board_3_ledge_rider <-> low_ledge_plaza_ground) over frames [403,408] = 246.3 mm (min=181.9mm, max=246.3mm) -> norm=1.00"
+          "evidence": "max surface gap(board_3_ledge_rider <-> low_ledge_plaza_ground) over frames [403,408] = 246.3 mm (min=181.9mm, max=246.3mm) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_opening_traffic_and_cyclist_3d_trajectories",
@@ -1674,7 +1766,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,17]: street_cyclist:path=4.74m/net=4.74m(req>=1.5m), entrance_suv:path=5.19m/net=5.16m(req>=1.7m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,17]: street_cyclist:path=4.74m/net=4.74m(req>=1.5m), entrance_suv:path=5.19m/net=5.16m(req>=1.7m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_attempt1_drop_and_bail_3d_trajectory",
@@ -1685,7 +1779,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [18,79]: skater_1_black_jacket:path=11.38m/net=10.70m(req>=4.5m), board_1_black_jacket:path=10.90m/net=6.46m(req>=4.5m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [18,79]: skater_1_black_jacket:path=11.38m/net=10.70m(req>=4.5m), board_1_black_jacket:path=10.90m/net=6.46m(req>=4.5m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_planter_run_3d_trajectory",
@@ -1696,7 +1792,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [130,402]: skater_2_shorts_crew_socks:path=61.28m/net=60.86m(req>=8.5m), board_2_planter_rider:path=61.10m/net=60.79m(req>=8.5m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [130,402]: skater_2_shorts_crew_socks:path=61.28m/net=60.86m(req>=8.5m), board_2_planter_rider:path=61.10m/net=60.79m(req>=8.5m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_ledge_match_cut_3d_trajectory",
@@ -1707,7 +1805,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [403,487]: skater_3_loose_tee_jeans:path=10.23m/net=10.09m(req>=4.5m), board_3_ledge_rider:path=10.17m/net=10.09m(req>=4.5m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [403,487]: skater_3_loose_tee_jeans:path=10.23m/net=10.09m(req>=4.5m), board_3_ledge_rider:path=10.17m/net=10.09m(req>=4.5m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_night_curb_drop_3d_trajectory",
@@ -1718,7 +1818,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [488,534]: skater_4_shirtless_rider:path=8.79m/net=8.53m(req>=2.0m), board_4_shirtless_rider:path=8.79m/net=8.60m(req>=2.0m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [488,534]: skater_4_shirtless_rider:path=8.79m/net=8.53m(req>=2.0m), board_4_shirtless_rider:path=8.79m/net=8.60m(req>=2.0m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_stair_leap_3d_trajectory",
@@ -1729,7 +1831,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [535,622]: skater_4_shirtless_rider:path=19.88m/net=18.68m(req>=6.0m), board_4_shirtless_rider:path=19.92m/net=18.68m(req>=6.0m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [535,622]: skater_4_shirtless_rider:path=19.88m/net=18.68m(req>=6.0m), board_4_shirtless_rider:path=19.92m/net=18.68m(req>=6.0m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_retaining_wall_make_3d_trajectory",
@@ -1740,7 +1844,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [623,740]: skater_1_black_jacket:path=20.08m/net=19.39m(req>=6.5m), board_1_black_jacket:path=20.01m/net=19.31m(req>=6.5m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [623,740]: skater_1_black_jacket:path=20.08m/net=19.39m(req>=6.5m), board_1_black_jacket:path=20.01m/net=19.31m(req>=6.5m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_lower_kiosk_pedestrians_on_camera_travel",
@@ -1751,7 +1857,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [36,110]: lower_kiosk_pedestrians:path=4.00m/net=4.00m(req>=1.2m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [36,110]: lower_kiosk_pedestrians:path=4.00m/net=4.00m(req>=1.2m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_planter_bystanders_on_camera_travel",
@@ -1762,7 +1870,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [140,398]: planter_and_ledge_bystanders:path=2.82m/net=1.89m(req>=0.7m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [140,398]: planter_and_ledge_bystanders:path=2.82m/net=1.89m(req>=0.7m) -> norm=1.00",
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.5385
         },
         {
           "id": "CP_D4_pop_vs_drop_and_outcome_causality_vlm",
@@ -1778,7 +1888,22 @@
           "observed_defects": [
             "Frame 89..161: Skater bail lacks realistic physical momentum transfer, appearing slightly floaty and disconnected during ground tumble.",
             "Frame 589..660: Flight arc over stairs displays simplified constant-velocity descent rather than natural parabolic gravity acceleration."
-          ]
+          ],
+          "max_points": 1.5384615384615385,
+          "earned_points": 1.1538
+        },
+        {
+          "id": "CP_D4_finale_kiosk_cruise_coupled_travel",
+          "dimension": "D4",
+          "rubric_id": "R6_skateboarding_wheel_push_and_landing_biomechanics_to_D4",
+          "item": "[D4] Shot 11 upright kiosk skateboard cruise: Skater 1 and board_1_black_jacket travel coupled eastward (>=1.8m path, >=1.3m net) beside the dining pavilions over Frames 804-832",
+          "probe_source": "code_blender",
+          "scoring_mode": "continuous_ramp",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "3D trajectory travel over [804,832]: skater_1_black_jacket:path=4.45m/net=4.44m(req>=1.8m), board_1_black_jacket:path=4.49m/net=4.48m(req>=1.8m) -> norm=1.00",
+          "max_points": 4.666666666666667,
+          "earned_points": 4.6667
         },
         {
           "id": "CP_D5_shot01_street_entrance_framing",
@@ -1789,7 +1914,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_01_street_entrance [1,17] cam=shot_01_street_entrance: framing_rate=100.00%, cam_travel=1.61m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_01_street_entrance [1,17] cam=shot_01_street_entrance: framing_rate=100.00%, cam_travel=1.61m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.0,
+          "earned_points": 1.0
         },
         {
           "id": "CP_D5_shot02_wall_upper_launch_framing",
@@ -1800,7 +1927,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_02_wall_upper_launch_fail [18,35] cam=shot_02_wall_upper_launch_fail: framing_rate=100.00%, cam_travel=3.20m (req>=0.40m) -> norm=1.00"
+          "evidence": "Shot shot_02_wall_upper_launch_fail [18,35] cam=shot_02_wall_upper_launch_fail: framing_rate=100.00%, cam_travel=3.20m (req>=0.40m) -> norm=1.00",
+          "max_points": 1.0,
+          "earned_points": 1.0
         },
         {
           "id": "CP_D5_shot03_wall_lower_bail_framing",
@@ -1811,7 +1940,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_03_wall_lower_bail_fall [36,79] cam=shot_03_wall_lower_bail_fall: framing_rate=100.00%, cam_travel=3.51m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_03_wall_lower_bail_fall [36,79] cam=shot_03_wall_lower_bail_fall: framing_rate=100.00%, cam_travel=3.51m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.0,
+          "earned_points": 1.0
         },
         {
           "id": "CP_D5_shot04_wall_lower_walkoff_framing",
@@ -1822,7 +1953,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_04_wall_lower_walkoff [80,110] cam=shot_04_wall_lower_walkoff: framing_rate=100.00%, cam_travel=8.92m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_04_wall_lower_walkoff [80,110] cam=shot_04_wall_lower_walkoff: framing_rate=100.00%, cam_travel=8.92m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.0,
+          "earned_points": 1.0
         },
         {
           "id": "CP_D5_shot09_wall_follow_drop_make_framing",
@@ -1833,7 +1966,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_09_wall_follow_drop_make [623,740] cam=shot_09_wall_follow_drop_make: framing_rate=100.00%, cam_travel=15.43m (req>=4.50m) -> norm=1.00"
+          "evidence": "Shot shot_09_wall_follow_drop_make [623,740] cam=shot_09_wall_follow_drop_make: framing_rate=100.00%, cam_travel=15.43m (req>=4.50m) -> norm=1.00",
+          "max_points": 1.0,
+          "earned_points": 1.0
         },
         {
           "id": "CP_D5_shot10_wall_lower_replay_make_framing",
@@ -1844,7 +1979,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_10_wall_lower_replay_make [741,803] cam=shot_10_wall_lower_replay_make: framing_rate=100.00%, cam_travel=5.91m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_10_wall_lower_replay_make [741,803] cam=shot_10_wall_lower_replay_make: framing_rate=100.00%, cam_travel=5.91m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.0,
+          "earned_points": 1.0
         },
         {
           "id": "CP_D5_shot11_kiosk_finale_cruise_framing",
@@ -1855,7 +1992,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_11_kiosk_finale_cruise [804,832] cam=shot_11_kiosk_finale_cruise: framing_rate=100.00%, cam_travel=4.65m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_11_kiosk_finale_cruise [804,832] cam=shot_11_kiosk_finale_cruise: framing_rate=100.00%, cam_travel=4.65m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.0,
+          "earned_points": 1.0
         },
         {
           "id": "CP_D5_shot05_planter_run_tracking_framing",
@@ -1866,7 +2005,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_05_planter_run_descent [111,402] cam=shot_05_planter_run_descent: framing_rate=80.82%, cam_travel=63.46m (req>=5.00m) -> norm=1.00"
+          "evidence": "Shot shot_05_planter_run_descent [111,402] cam=shot_05_planter_run_descent: framing_rate=80.82%, cam_travel=63.46m (req>=5.00m) -> norm=1.00",
+          "max_points": 1.4,
+          "earned_points": 1.4
         },
         {
           "id": "CP_D5_shot06_low_ledge_match_landing_framing",
@@ -1877,7 +2018,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_06_low_ledge_match_landing [403,487] cam=shot_06_low_ledge_match_landing: framing_rate=100.00%, cam_travel=8.43m (req>=1.80m) -> norm=1.00"
+          "evidence": "Shot shot_06_low_ledge_match_landing [403,487] cam=shot_06_low_ledge_match_landing: framing_rate=100.00%, cam_travel=8.43m (req>=1.80m) -> norm=1.00",
+          "max_points": 1.4,
+          "earned_points": 1.4
         },
         {
           "id": "CP_D5_shot07_night_ledge_insert_framing",
@@ -1888,7 +2031,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_07_night_ledge_insert [488,534] cam=shot_07_night_ledge_insert: framing_rate=100.00%, cam_travel=9.73m (req>=0.70m) -> norm=1.00"
+          "evidence": "Shot shot_07_night_ledge_insert [488,534] cam=shot_07_night_ledge_insert: framing_rate=100.00%, cam_travel=9.73m (req>=0.70m) -> norm=1.00",
+          "max_points": 1.4,
+          "earned_points": 1.4
         },
         {
           "id": "CP_D5_shot08_stone_stairs_leap_framing",
@@ -1899,7 +2044,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_08_stone_stairs_leap [535,622] cam=shot_08_stone_stairs_leap: framing_rate=100.00%, cam_travel=1.24m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_08_stone_stairs_leap [535,622] cam=shot_08_stone_stairs_leap: framing_rate=100.00%, cam_travel=1.24m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4,
+          "earned_points": 1.4
         },
         {
           "id": "CP_D5_eleven_shot_camera_choreography_and_axis_vlm",
@@ -1915,18 +2062,9 @@
           "observed_defects": [
             "Frame 152..228: Shot 5 close foot/deck framing partially cuts off the upper body and board interaction relative to reference composition.",
             "Frame 605..630: Shot 8 high-angle perspective is somewhat distant and lacks smooth tracking responsiveness on the stair descent."
-          ]
-        },
-        {
-          "id": "CP_D6_finale_kiosk_cruise_coupled_travel",
-          "dimension": "D6",
-          "rubric_id": "R6_skateboarding_wheel_push_and_landing_biomechanics",
-          "item": "[D6] Shot 11 upright kiosk skateboard cruise: Skater 1 and board_1_black_jacket travel coupled eastward (>=1.8m path, >=1.3m net) beside the dining pavilions over Frames 804-832",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "3D trajectory travel over [804,832]: skater_1_black_jacket:path=4.45m/net=4.44m(req>=1.8m), board_1_black_jacket:path=4.49m/net=4.48m(req>=1.8m) -> norm=1.00"
+          ],
+          "max_points": 1.4,
+          "earned_points": 1.05
         },
         {
           "id": "CP_D6_attempt1_walkoff_planted_foot_anti_skating",
@@ -1937,7 +2075,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.572,
           "passed": true,
-          "evidence": "p75 planted-foot horizontal slip speed over [80,110] = 0.490 m/s (30 stance samples) -> norm=0.57"
+          "evidence": "p75 planted-foot horizontal slip speed over [80,110] = 0.490 m/s (30 stance samples) -> norm=0.57",
+          "max_points": 4.666666666666667,
+          "earned_points": 2.6693
         },
         {
           "id": "CP_D6_skateboarding_pushes_grabs_and_landing_biomechanics_vlm",
@@ -1954,12 +2094,15 @@
             "Frame 18..92: Character jumps and board behaves unnaturally without realistic weight and momentum transfer.",
             "Frame 92..166: Walking pedestrians show stiff limb movement and slight sliding on pavement.",
             "Frame 536..610: Skater landing down the stairs exhibits rigid joint behavior with limited shock-absorbing flexion."
-          ]
+          ],
+          "max_points": 4.666666666666667,
+          "earned_points": 2.3333
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 83.52 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 83.52 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

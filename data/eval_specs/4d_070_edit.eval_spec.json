@@ -26,7 +26,7 @@
           "title": "All 19 required figures (A01 + P01-P05), contact hand blocks, cross-scale tools (T_winding_wrench, tool_service_cart, brass_oil_can), coupled gear-pendulum mechanisms, and belfry landmarks present and decoupled",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "a01_clockwork_automaton",
@@ -54,13 +54,14 @@
             "kind": "higher_better",
             "tau_floor": 0.7,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D1_block_figure_solid_color_granularity_and_360_belfry_vlm",
           "title": "All 6 figures (A01 + P01-P05), cross-scale tools, flush concentric floor_gear_medallion with recessed Belfry-West pressure_pawl_plate, and full 360-deg belfry hall faithfully match inputs/granularity_reference.png Articulated Block-Figure Object-Level Solid Color tier (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -84,7 +85,8 @@
               "1": "Severely incomplete geometry or wrong representation (0.25): Missing multiple artisans, tools, or wall mechanisms, photorealistic textured imports violating the solid-color blockout tier, or open void behind reverse orbital views.",
               "0": "Failed or contradicted (0.00): Scene fails to construct the 6-figure clocktower belfry blockout."
             }
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
@@ -97,7 +99,7 @@
           "title": "Static belfry landmarks (belfry_floor and clock_arch_wall) remain rigidly locked in world space across Frames 1-480 (banning fake room turntable rotation during the 240-deg orbit)",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "belfry_floor",
@@ -113,13 +115,14 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.05
-          }
+          },
+          "max_points": 7.0
         },
         {
           "id": "CP_D2_flare_motion_retargeting_and_role_decoupling_vlm",
           "title": "A01 faithfully retargets the step-in, wind-up, right-palm drop, and alternating wide-V Thomas flare sequence from inputs/reference.mp4 over Frames 56-216 with clean reference-role decoupling and 6-figure belfry staging (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -144,7 +147,8 @@
               "1": "Weak alignment (0.25): A01 performs unrelated movements bearing little resemblance to the Thomas flares in inputs/reference.mp4, or major reference-role confusion/missing ensemble occurs.",
               "0": "Absent or contradicted (0.00): Flare retargeting and belfry workshop staging fail completely."
             }
-          }
+          },
+          "max_points": 7.0
         }
       ]
     },
@@ -157,7 +161,7 @@
           "title": "Phase-1 dorsal winding engagement: T_winding_wrench maintains physical contact (<= 32 mm for >= 24 frames) with a01_clockwork_automaton dorsal key during winding",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "T_winding_wrench",
             "entity_b": "a01_clockwork_automaton",
@@ -169,14 +173,15 @@
             "kind": "higher_better",
             "tau_floor": 6.0,
             "tau_ceil": 24.0
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_a01_right_palm_pawl_plate_plants_code",
           "title": "Recurring right-palm ratchet plants: a01_right_hand plants flush onto Belfry-West pressure_pawl_plate (<= 25 mm for >= 44 cumulative frames during a01_continuous_thomas_flares)",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "a01_right_hand",
             "entity_b": "pressure_pawl_plate",
@@ -188,14 +193,15 @@
             "kind": "higher_better",
             "tau_floor": 14.0,
             "tau_ceil": 44.0
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_a01_left_palm_medallion_plants_code",
           "title": "Alternating left-palm support plants: a01_left_hand plants flush onto Belfry-East floor_gear_medallion sector (<= 25 mm for >= 44 cumulative frames during a01_continuous_thomas_flares)",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "a01_left_hand",
             "entity_b": "floor_gear_medallion",
@@ -207,7 +213,8 @@
             "kind": "higher_better",
             "tau_floor": 14.0,
             "tau_ceil": 44.0
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_oil_can_floor_impact_contact_code",
@@ -227,14 +234,15 @@
             "kind": "lower_better",
             "eps_tol": 0.018,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_p04_hands_oil_can_rescue_grasp_code",
           "title": "Phase-3 oil-can rescue grasp: p04_hands maintain sustained physical grasp contact (<= 28 mm for >= 22 frames) with brass_oil_can during crouch retrieval and restow",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "p04_hands",
             "entity_b": "brass_oil_can",
@@ -246,7 +254,8 @@
             "kind": "higher_better",
             "tau_floor": 6.0,
             "tau_ceil": 22.0
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_p05_brake_lever_pull_contact_code",
@@ -265,14 +274,15 @@
             "kind": "higher_better",
             "tau_floor": 4.0,
             "tau_ceil": 16.0
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_multi_pair_belfry_non_penetration_code",
           "title": "Full-timeline 8-pair BVH non-penetration across A01 flares, floor/medallion, tool_service_cart near-miss, artisans, and fallen brass_oil_can (2.5 mm normal-inset BVH check)",
           "source": "code_blender",
           "probe_type": "bvh_interpenetration",
-          "critical": true,
+          "critical": false,
           "params": {
             "contact_skin_m": 0.0025,
             "frame_range": [
@@ -319,7 +329,8 @@
             "kind": "lower_better",
             "eps_tol": 0.004,
             "eps_max": 0.045
-          }
+          },
+          "max_points": 3.4285714285714284
         }
       ]
     },
@@ -332,7 +343,7 @@
           "title": "Active 3D world displacement verified across all 6 figures (A01 + P01-P05), tool_service_cart, brass_oil_can, and swinging/arrested belfry_pendulum",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               1,
@@ -391,13 +402,14 @@
             "kind": "higher_better",
             "tau_floor": 0.55,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 8.0
         },
         {
           "id": "CP_D4_winding_and_ratchet_gear_pendulum_coupling_vlm",
           "title": "Mechanical causal chain across Phases 1, 2, and 4: 3-turn dorsal key winding & >=2.2m retreat to r>=3.35m -> selective Belfry-West right-palm pressure_pawl_plate ratcheting floor_gear_medallion (~22.5-30 deg/step across 8 cycles), wall_great_gear, and belfry_pendulum -> P05 brake-lever lock at ~17.2s (>=0.35m pendulum offset) & A01 freeze-to-held-bow (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -416,13 +428,14 @@
               "1": "Severely broken causality (0.25): Detached/non-contact winding, static or randomly spinning gears uncorrelated with A01's palm plants, or missing P05 brake-lever arrest.",
               "0": "Absent or contradicted (0.00): Mechanical winding, palm-driven gear train, and brake-lever finale fail to occur."
             }
-          }
+          },
+          "max_points": 8.0
         },
         {
           "id": "CP_D4_oversweep_cart_yank_and_oil_can_rescue_causality_vlm",
           "title": "Phase-3 hazard-and-rescue causal chain (Frames 253-372): A01 wide westward boot sweep ~10-15 cm near-miss outside 2.0 m rim -> P03 abrupt brake & ~0.85 m westward cart yank -> inertial brass_oil_can tip & ~0.41 s Newtonian fall outside medallion -> P04 crouch-grasp-restow & cart-side station (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -441,7 +454,8 @@
               "1": "Severely broken causality (0.25): Oil can teleports or hovers, A01 sweeps straight through the cart or P04, or P04 fails to retrieve and restow brass_oil_can.",
               "0": "Absent or contradicted (0.00): Tool-cart near-miss, westward yank, oil-can tumble, and P04 rescue are missing."
             }
-          }
+          },
+          "max_points": 8.0
         }
       ]
     },
@@ -468,14 +482,15 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.92
-          }
+          },
+          "max_points": 2.8
         },
         {
           "id": "CP_D5_shot2_low_240_orbit_travel_and_framing_code",
           "title": "Shot 2 (Frames 109-252) camera executes genuine continuous 240-deg low-angle orbital travel (>= 9.0 m) while keeping central performer a01_clockwork_automaton (center and highest top) inside the 16:9 frustum",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_2_low_240_clockwise_orbit",
             "must_frame_entities": [
@@ -489,7 +504,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.92
-          }
+          },
+          "max_points": 2.8
         },
         {
           "id": "CP_D5_shot3_hazard_rescue_track_travel_and_framing_code",
@@ -511,7 +527,8 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 2.8
         },
         {
           "id": "CP_D5_shot4_finale_crane_travel_and_framing_code",
@@ -533,13 +550,14 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.92
-          }
+          },
+          "max_points": 2.8
         },
         {
           "id": "CP_D5_four_shot_belfry_cinematography_and_axis_vlm",
           "title": "Four-shot camera grammar (Shot 1 southwest-to-northeast setup crane -> @109 unbroken 240-deg low-angle clockwise orbit SE-to-NE -> @253 fast low diagonal hazard/rescue track -> @373 elevated 6-figure belfry crane) preserves sightlines and Belfry-South 180-deg axis on Shots 1, 3, and 4 (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -558,7 +576,8 @@
               "1": "Major camera defects (0.25): Jerky/broken orbit losing A01, 180-deg axis flips between Shots 1/3/4, or Shot 3 misses the cart yank and oil-can rescue.",
               "0": "Failed camera grammar (0.00): Single static camera or unreadable framing throughout."
             }
-          }
+          },
+          "max_points": 2.8
         }
       ]
     },
@@ -571,7 +590,7 @@
           "title": "Active-locomotion grounded footwork anti-skating probe across floor-level artisans (P01, P02, P03, P04) over Frames 50-370 on Z=0 belfry_floor (p75 planted-foot horizontal slip <= 0.07 m/s)",
           "source": "code_blender",
           "probe_type": "foot_skating_speed",
-          "critical": true,
+          "critical": false,
           "params": {
             "actor_ids": [
               "p01_master_clockmaker",
@@ -591,13 +610,14 @@
             "kind": "lower_better",
             "eps_tol": 0.07,
             "eps_max": 0.35
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D6_flare_momentum_and_artisan_kinematics_vlm",
           "title": "Full-body biomechanical naturalness across A01's 8 centrifugal wide-V Thomas flare cycles, shoulder/wrist weight transfers, handstand freeze-to-bow recovery, and P01-P05's rotary wrenching, cart yank, deep crouch rescue, and stair climb (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -619,11 +639,13 @@
             "reference_images": [
               "inputs/granularity_reference.png"
             ]
-          }
+          },
+          "max_points": 6.0
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read the retargeted automaton and gears by jointed solid geometry and object colors.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

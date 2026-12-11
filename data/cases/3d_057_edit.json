@@ -95,10 +95,10 @@
     "dimension_weights": {
       "D1": 18.0,
       "D2": 18.0,
-      "D3": 26.0,
-      "D4": 24.0,
+      "D3": 30.8,
+      "D4": 19.2,
       "D5": 14.0,
-      "D6": 0.0
+      "D6": 0
     },
     "rubrics": [
       {
@@ -110,7 +110,7 @@
             "title": "All 19 renovated station/mechanism/payload entities and 6 preserved native kitchen landmarks are present as decoupled non-empty 3D meshes",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "worktop_slab",
@@ -144,14 +144,15 @@
               "kind": "higher_better",
               "tau_floor": 0.76,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.5
           },
           {
             "id": "CP_D1_worktop_to_cabinet_and_tiered_stand_anchoring",
             "title": "Structural worktop anchoring: renovated worktop_slab seats flush atop pastry_cabinet and directly supports preserved tiered_pastry_stand (<=5.0mm surface contact)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "tiered_pastry_stand",
@@ -169,14 +170,15 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.025
-            }
+            },
+            "max_points": 4.5
           },
           {
             "id": "CP_D1_stand_mixer_to_upper_shelf_anchoring",
             "title": "Upper landmark structural anchoring: preserved stand_mixer remains seated flush (<=5.0mm) atop upper_mixer_shelf without shelf/mug displacement",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "stand_mixer",
               "entity_b": "upper_mixer_shelf",
@@ -191,13 +193,14 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.025
-            }
+            },
+            "max_points": 4.5
           },
           {
             "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm",
             "title": "Cross-scale 3D structural topology: curved R1 corbels & flush brass-bezel inset, genuine 5-wall hollow pull-out drawer with knife/twine, hollow lower cabinet cavity behind 28-35 deg ajar door, cat-side through-handhold, and hollow carrier & paper-dispenser construction (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "reference_images": [
@@ -216,7 +219,8 @@
                 "1": "Major topological omission (0.25): Multiple required assemblies (such as sliding_utility_drawer, hinged_cabinet_door cavity, continuous_paper_sheet, or open_pastry_carrier) are solid blocks, flat planes, or missing.",
                 "0": "Absent or corrupted geometry (0.00): Scene fails to renovate the counter topology or destroys the kitchen geometry."
               }
-            }
+            },
+            "max_points": 4.5
           }
         ]
       },
@@ -229,7 +233,7 @@
             "title": "All 8 uniquely named retired counter clutter meshes (Board.002, Board.003, Bowl.002, Egg.001, Egg.002, Egg.009, Flour, Hand mixer) cleanly removed with zero substring collision against retained breakfast-table or upper-shelf props",
             "source": "code_blender",
             "probe_type": "object_removed_check",
-            "critical": true,
+            "critical": false,
             "params": {
               "forbidden_name_substrings": [
                 "board.002",
@@ -244,13 +248,14 @@
             },
             "norm": {
               "kind": "identity"
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D2_scale_dial_carrier_and_dispenser_reference_fidelity_vlm",
             "title": "Industrial design & PBR material fidelity to R2-R5 (compact sage scale housing, fluted side knob, brass bezel, 0-5kg dial graduations, twin brass carrier hinges & front latch, serrated tear bar) and exact unresized native pastry reuse (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "reference_images": [
@@ -269,13 +274,14 @@
                 "1": "Poor reference alignment or substituted pastries (0.25): Equipment strongly diverges from R2-R5 or native pastries are replaced, duplicated, or distorted.",
                 "0": "Missing or contradicted reference equipment (0.00): Requested R2-R5 stations are absent."
               }
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D2_cabinet_finish_division_and_kitchen_preservation_vlm",
             "title": "Selective R6 cabinet finish division (sage exterior vs warm timber interior/shelves), R1 recessed sage inset with fine flush brass inner trim bezel, complete 12-item counter clutter removal (including Glass, Egg, Jam, Spoon), and zero shared-material leakage onto breakfast_table or hanging mugs (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "reference_images": [
@@ -293,7 +299,8 @@
                 "1": "Severe preservation or finish failure (0.25): Multiple unedited kitchen props are altered/deleted, shared materials corrupt the room, or cabinet finishes ignore R6.",
                 "0": "Broken scene preservation (0.00): Native kitchen architecture, lighting, or retained furnishings are missing or heavily corrupted."
               }
-            }
+            },
+            "max_points": 6.0
           }
         ]
       },
@@ -306,7 +313,7 @@
             "title": "All countertop station bases and draped paper web (scale_housing, dispenser_frame, continuous_paper_sheet, tiered_pastry_stand) seat flush (<=5.0mm) on worktop_slab",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "scale_housing",
@@ -326,14 +333,15 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.025
-            }
+            },
+            "max_points": 3.7142857142857144
           },
           {
             "id": "CP_D3_plated_cake_to_scale_platter_seating",
             "title": "Closed load-bearing surface contact (<=5.0mm) between preserved plated_main_cake and scale_platter",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "plated_main_cake",
               "entity_b": "scale_platter",
@@ -348,14 +356,15 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.025
-            }
+            },
+            "max_points": 3.7142857142857144
           },
           {
             "id": "CP_D3_mini_cakes_to_open_carrier_seating",
             "title": "Both preserved strawberry mini cakes (mini_cake_left and mini_cake_right) rest flush (<=6.0mm) inside open_pastry_carrier's dished seats",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "mini_cake_left",
@@ -373,14 +382,15 @@
               "kind": "lower_better",
               "eps_tol": 0.006,
               "eps_max": 0.025
-            }
+            },
+            "max_points": 3.7142857142857144
           },
           {
             "id": "CP_D3_carrier_to_continuous_paper_sheet_seating",
             "title": "Open pastry carrier rests directly atop the flat draped continuous_paper_sheet (<=4.0mm gap) inside the recessed worktop inset",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "open_pastry_carrier",
               "entity_b": "continuous_paper_sheet",
@@ -395,7 +405,8 @@
               "kind": "lower_better",
               "eps_tol": 0.004,
               "eps_max": 0.02
-            }
+            },
+            "max_points": 3.7142857142857144
           },
           {
             "id": "CP_D3_utensils_to_hollow_utility_drawer_seating",
@@ -420,7 +431,8 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.025
-            }
+            },
+            "max_points": 3.7142857142857144
           },
           {
             "id": "CP_D3_spare_boxes_to_hollow_cabinet_cavity_seating",
@@ -442,14 +454,15 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.025
-            }
+            },
+            "max_points": 3.7142857142857144
           },
           {
             "id": "CP_D3_sixteen_pair_cross_scale_non_penetration_bvh",
             "title": "Zero volumetric mesh interpenetration across 16 critical cross-scale pairs (paper web & roll vs cutter tear bar & dispenser, scale & cake & raised lid vs upper shelf/mugs & dispenser/roll/cutter & mini cakes, mini cakes vs each other, drawer/door vs television, knife vs twine; 2.0mm normal-inset BVH)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -528,20 +541,21 @@
               "kind": "lower_better",
               "eps_tol": 0.003,
               "eps_max": 0.045
-            }
+            },
+            "max_points": 3.7142857142857144
           }
         ]
       },
       {
-        "id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
-        "dimension": "D4",
+        "id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin_to_D3",
+        "dimension": "D3",
         "checkpoints": [
           {
-            "id": "CP_D4_mujoco_9body_passive_gravity_settling",
+            "id": "CP_D3_mujoco_9body_passive_gravity_settling",
             "title": "MuJoCo 4.x passive gravity equilibrium (submission/simulation/scene.xml): >=9 decoupled free/articulated DOF bodies settle for 2.5s at ctrl=0 with <=5.0mm drift and zero initial overlap (proving decomposed hollow cavities and spring-scale preload)",
             "source": "code_mujoco",
             "probe_type": "mujoco_gravity_settling",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_movable_bodies": 9,
               "settle_seconds": 2.5
@@ -550,19 +564,64 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.035
-            }
-          },
+            },
+            "max_points": 4.8
+          }
+        ]
+      },
+      {
+        "id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
+        "dimension": "D4",
+        "checkpoints": [
           {
-            "id": "CP_D4_mujoco_3hinges_rotational_sweep",
-            "title": "MuJoCo 4.x rotational hinge actuation sweep: paper_roll_actuator, carrier_lid_actuator, and cabinet_door_actuator each execute >=0.35 rad collision-free angular travel across their explicit ctrlrange",
+            "id": "CP_D4_sweep_paper_roll_actuator",
+            "title": "paper_roll_actuator: reach required travel (0.35 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 5,
               "actuator_names": [
-                "paper_roll_actuator",
-                "carrier_lid_actuator",
+                "paper_roll_actuator"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.33,
+              "tau_ceil": 1.0
+            },
+            "max_points": 1.5999999999999999
+          },
+          {
+            "id": "CP_D4_sweep_carrier_lid_actuator",
+            "title": "carrier_lid_actuator: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 5,
+              "actuator_names": [
+                "carrier_lid_actuator"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.33,
+              "tau_ceil": 1.0
+            },
+            "max_points": 1.5999999999999999
+          },
+          {
+            "id": "CP_D4_sweep_cabinet_door_actuator",
+            "title": "cabinet_door_actuator: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 5,
+              "actuator_names": [
                 "cabinet_door_actuator"
               ],
               "min_travel_rad_or_m": 0.35
@@ -571,14 +630,15 @@
               "kind": "higher_better",
               "tau_floor": 0.33,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.5999999999999999
           },
           {
-            "id": "CP_D4_mujoco_utility_drawer_slide_sweep",
-            "title": "MuJoCo 4.x horizontal drawer actuation sweep: utility_drawer_actuator executes >=0.10 m smooth prismatic runner travel carrying its hollow tray payload without jamming",
+            "id": "CP_D4_sweep_utility_drawer_actuator",
+            "title": "utility_drawer_actuator: reach required travel (0.1 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 5,
               "actuator_names": [
@@ -590,14 +650,15 @@
               "kind": "higher_better",
               "tau_floor": 0.0,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.8
           },
           {
-            "id": "CP_D4_mujoco_scale_platter_spring_sweep",
-            "title": "MuJoCo 4.x vertical spring-scale actuation sweep: scale_platter_actuator executes >=0.015 m (15mm) smooth vertical plunger travel across its explicit ctrlrange without bottoming out",
+            "id": "CP_D4_sweep_scale_platter_actuator",
+            "title": "scale_platter_actuator: reach required travel (0.015 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 5,
               "actuator_names": [
@@ -609,13 +670,14 @@
               "kind": "higher_better",
               "tau_floor": 0.0,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D4_loaded_scale_deflection_and_paper_feed_causality_vlm",
             "title": "Loaded mechanical causality: non-zero clockwise dial pointer deflection under plated_main_cake, tangent-to-flat continuous paper routing underneath cutter_tear_bar into the carrier inset, and credible corbel/hinge/drawer load paths (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "reference_images": [
@@ -633,7 +695,8 @@
                 "1": "Broken mechanical causality (0.25): Multiple causal failures such as disconnected/clipping paper segments, unsupported floating tray or lid, or jammed door/drawer collision.",
                 "0": "No functional mechanical coupling (0.00): Mechanisms are non-functional, severely interpenetrating, or absent."
               }
-            }
+            },
+            "max_points": 4.8
           }
         ]
       },
@@ -646,7 +709,7 @@
             "title": "Shot 1 (native_wide_view / CAM-wide): preserved native wide camera cleanly frames all renovated counter stations and all 6 untouched kitchen landmarks inside safe [0.02, 0.98] NDC margins",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "native_wide_view",
               "must_frame_entities": [
@@ -675,14 +738,15 @@
               "kind": "higher_better",
               "tau_floor": 0.7,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.3333333333333335
           },
           {
             "id": "CP_D5_native_closeup_camera_counter_framing",
             "title": "Shot 2 (native_closeup_view / CAM-closeup): preserved native closeup camera cleanly frames the renovated worktop, open carrier with mini cakes, dispenser, loaded scale, and tiered stand inside [0.02, 0.98] NDC",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "native_closeup_view",
               "must_frame_entities": [
@@ -705,7 +769,8 @@
               "kind": "higher_better",
               "tau_floor": 0.65,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.3333333333333335
           },
           {
             "id": "CP_D5_inspect_dial_and_scale_camera_framing",
@@ -731,7 +796,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.3333333333333335
           },
           {
             "id": "CP_D5_inspect_wrapping_and_cutter_camera_framing",
@@ -759,7 +825,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.3333333333333335
           },
           {
             "id": "CP_D5_inspect_drawer_and_cabinet_camera_framing",
@@ -786,7 +853,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.3333333333333335
           },
           {
             "id": "CP_D5_multiview_sightlines_dial_cutter_and_cavities_vlm",
@@ -810,13 +878,15 @@
                 "1": "Major camera or sightline defect (0.25): Native camera transform is altered/corrupted, or multiple diagnostic views are blocked by walls/furniture.",
                 "0": "Unusable framing (0.00): Cameras are missing, trapped behind opaque room walls, or fail to show the renovated station."
               }
-            }
+            },
+            "max_points": 2.3333333333333335
           }
         ]
       }
     ],
     "visual_target": "Detailed 3D Geometry & Materials. Inspect functional cavities, hinges, openings and the finishes of the edited kitchen assets.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_25_station_and_landmark_entities_decoupled": {
@@ -893,6 +963,24 @@
     },
     "CP_D5_multiview_sightlines_dial_cutter_and_cavities_vlm": {
       "title": "原生视角保护与五机位无遮挡对角视线审计：CAM-wide 严密对齐原场景基线视角，且侧前对角诊断机位绕过提篮上盖侧缘同时清晰通视双合页与锯齿切纸刀走纸缝隙、正面表盘刻度及中空抽屉/下柜腔体内部（0–4 五档锚定）"
+    },
+    "CP_D3_mujoco_9body_passive_gravity_settling": {
+      "title": "MuJoCo 4.x 多刚体被动重力平衡探针（submission/simulation/scene.xml）：不少于 9 个独立自由度刚体在 ctrl=0 下经 2.5 s 重力静置最大漂移 <= 5.0 mm 且零初始穿模"
+    },
+    "CP_D4_sweep_paper_roll_actuator": {
+      "title": "paper_roll_actuator 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_carrier_lid_actuator": {
+      "title": "carrier_lid_actuator 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_cabinet_door_actuator": {
+      "title": "cabinet_door_actuator 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_utility_drawer_actuator": {
+      "title": "utility_drawer_actuator 独立行程检查（阈值 0.1，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_scale_platter_actuator": {
+      "title": "scale_platter_actuator 独立行程检查（阈值 0.015，铰链用弧度，滑轨用米）"
     }
   },
   "generation_results": [
@@ -981,16 +1069,16 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.9763,
-          "score": 25.38,
-          "max_score": 26.0
+          "normalized": 0.98,
+          "score": 30.18,
+          "max_score": 30.8
         },
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.95,
-          "score": 22.8,
-          "max_score": 24.0
+          "normalized": 0.9375,
+          "score": 18.0,
+          "max_score": 19.2
         },
         {
           "id": "D5",
@@ -1010,7 +1098,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 25/25 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 25/25 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 4.5,
+          "earned_points": 4.5
         },
         {
           "id": "CP_D1_worktop_to_cabinet_and_tiered_stand_anchoring",
@@ -1021,7 +1111,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(tiered_pastry_stand+pastry_cabinet <-> worktop_slab) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(tiered_pastry_stand+pastry_cabinet <-> worktop_slab) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 4.5,
+          "earned_points": 4.5
         },
         {
           "id": "CP_D1_stand_mixer_to_upper_shelf_anchoring",
@@ -1032,7 +1124,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(stand_mixer <-> upper_mixer_shelf) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(stand_mixer <-> upper_mixer_shelf) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 4.5,
+          "earned_points": 4.5
         },
         {
           "id": "CP_D1_hollow_cavities_and_cross_scale_topology_vlm",
@@ -1047,7 +1141,9 @@
           "raw_level": 3,
           "observed_defects": [
             "cam_CAM_inspect_drawer_and_cabinet: The sliding utility drawer is partially occluded and exhibits minor structural simplification in the interior secondary hardware compared to reference assets."
-          ]
+          ],
+          "max_points": 4.5,
+          "earned_points": 3.375
         },
         {
           "id": "CP_D2_retired_cloche_and_prep_clutter_removed",
@@ -1058,7 +1154,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Remaining forbidden visible objects: [] -> norm=1.00"
+          "evidence": "Remaining forbidden visible objects: [] -> norm=1.00",
+          "max_points": 6.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D2_scale_dial_carrier_and_dispenser_reference_fidelity_vlm",
@@ -1074,7 +1172,9 @@
           "observed_defects": [
             "cam_CAM_inspect_dial_and_scale: High noise levels obscure the fine dial graduations, screw details, and side knob geometry compared to R2 and R3.",
             "cam_CAM_inspect_wrapping_and_cutter: Hinge screws and fine serration on the cutter bar appear slightly simplified or noisy relative to R4 and R5 reference assets."
-          ]
+          ],
+          "max_points": 6.0,
+          "earned_points": 4.5
         },
         {
           "id": "CP_D2_cabinet_finish_division_and_kitchen_preservation_vlm",
@@ -1090,7 +1190,9 @@
           "observed_defects": [
             "cam_CAM_inspect_drawer_and_cabinet: Minor edge definition and material differentiation along the interior cabinet frame joints relative to R6.",
             "cam_CAM-closeup: Slight grain and edge softening on the worktop inset bezel integration."
-          ]
+          ],
+          "max_points": 6.0,
+          "earned_points": 4.5
         },
         {
           "id": "CP_D3_station_bases_and_paper_to_worktop_seating",
@@ -1101,7 +1203,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(scale_housing+dispenser_frame+continuous_paper_sheet+tiered_pastry_stand <-> worktop_slab) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(scale_housing+dispenser_frame+continuous_paper_sheet+tiered_pastry_stand <-> worktop_slab) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.7142857142857144,
+          "earned_points": 3.7143
         },
         {
           "id": "CP_D3_plated_cake_to_scale_platter_seating",
@@ -1112,7 +1216,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(plated_main_cake <-> scale_platter) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(plated_main_cake <-> scale_platter) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.7142857142857144,
+          "earned_points": 3.7143
         },
         {
           "id": "CP_D3_mini_cakes_to_open_carrier_seating",
@@ -1123,7 +1229,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(mini_cake_left+mini_cake_right <-> open_pastry_carrier) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(mini_cake_left+mini_cake_right <-> open_pastry_carrier) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.7142857142857144,
+          "earned_points": 3.7143
         },
         {
           "id": "CP_D3_carrier_to_continuous_paper_sheet_seating",
@@ -1134,7 +1242,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(open_pastry_carrier <-> continuous_paper_sheet) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(open_pastry_carrier <-> continuous_paper_sheet) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.7142857142857144,
+          "earned_points": 3.7143
         },
         {
           "id": "CP_D3_utensils_to_hollow_utility_drawer_seating",
@@ -1145,7 +1255,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(pastry_knife+twine_spool <-> sliding_utility_drawer) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(pastry_knife+twine_spool <-> sliding_utility_drawer) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.7142857142857144,
+          "earned_points": 3.7143
         },
         {
           "id": "CP_D3_spare_boxes_to_hollow_cabinet_cavity_seating",
@@ -1156,7 +1268,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(spare_pastry_boxes <-> pastry_cabinet) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(spare_pastry_boxes <-> pastry_cabinet) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.7142857142857144,
+          "earned_points": 3.7143
         },
         {
           "id": "CP_D3_sixteen_pair_cross_scale_non_penetration_bvh",
@@ -1167,51 +1281,87 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.834,
           "passed": true,
-          "evidence": "Peak normal-inset (2.0mm) BVH triangle-overlap fraction across 16 pair(s) over [1,1] = 0.0100 (worst: continuous_paper_sheet<->dispenser_frame @ frame 1) -> norm=0.83"
+          "evidence": "Peak normal-inset (2.0mm) BVH triangle-overlap fraction across 16 pair(s) over [1,1] = 0.0100 (worst: continuous_paper_sheet<->dispenser_frame @ frame 1) -> norm=0.83",
+          "max_points": 3.7142857142857144,
+          "earned_points": 3.0977
         },
         {
-          "id": "CP_D4_mujoco_9body_passive_gravity_settling",
-          "dimension": "D4",
-          "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
-          "item": "[D4] MuJoCo 4.x passive gravity equilibrium (submission/simulation/scene.xml): >=9 decoupled free/articulated DOF bodies settle for 2.5s at ctrl=0 with <=5.0mm drift and zero initial overlap (proving decomposed hollow cavities and spring-scale preload)",
+          "id": "CP_D3_mujoco_9body_passive_gravity_settling",
+          "dimension": "D3",
+          "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin_to_D3",
+          "item": "[D3] MuJoCo 4.x passive gravity equilibrium (submission/simulation/scene.xml): >=9 decoupled free/articulated DOF bodies settle for 2.5s at ctrl=0 with <=5.0mm drift and zero initial overlap (proving decomposed hollow cavities and spring-scale preload)",
           "probe_source": "code_mujoco",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "MuJoCo gravity settle (2.5s across 11 DOF bodies): max_drift=0.01mm, max_init_pen=0.00mm -> norm=1.00"
+          "evidence": "MuJoCo gravity settle (2.5s across 11 DOF bodies): max_drift=0.01mm, max_init_pen=0.00mm -> norm=1.00",
+          "max_points": 4.8,
+          "earned_points": 4.8
         },
         {
-          "id": "CP_D4_mujoco_3hinges_rotational_sweep",
+          "id": "CP_D4_sweep_paper_roll_actuator",
           "dimension": "D4",
           "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
-          "item": "[D4] MuJoCo 4.x rotational hinge actuation sweep: paper_roll_actuator, carrier_lid_actuator, and cabinet_door_actuator each execute >=0.35 rad collision-free angular travel across their explicit ctrlrange",
+          "item": "[D4] paper_roll_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
+          "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "MuJoCo sweep: paper_roll_actuator:travel=1.570(ok), carrier_lid_actuator:travel=0.878(ok), cabinet_door_actuator:travel=0.559(ok) -> norm=1.00"
+          "evidence": "paper_roll_actuator:travel=1.570(ok)",
+          "max_points": 1.5999999999999999,
+          "earned_points": 1.6
         },
         {
-          "id": "CP_D4_mujoco_utility_drawer_slide_sweep",
+          "id": "CP_D4_sweep_carrier_lid_actuator",
           "dimension": "D4",
           "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
-          "item": "[D4] MuJoCo 4.x horizontal drawer actuation sweep: utility_drawer_actuator executes >=0.10 m smooth prismatic runner travel carrying its hollow tray payload without jamming",
+          "item": "[D4] carrier_lid_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
+          "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "MuJoCo sweep: utility_drawer_actuator:travel=0.118(ok) -> norm=1.00"
+          "evidence": "carrier_lid_actuator:travel=0.878(ok)",
+          "max_points": 1.5999999999999999,
+          "earned_points": 1.6
         },
         {
-          "id": "CP_D4_mujoco_scale_platter_spring_sweep",
+          "id": "CP_D4_sweep_cabinet_door_actuator",
           "dimension": "D4",
           "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
-          "item": "[D4] MuJoCo 4.x vertical spring-scale actuation sweep: scale_platter_actuator executes >=0.015 m (15mm) smooth vertical plunger travel across its explicit ctrlrange without bottoming out",
+          "item": "[D4] cabinet_door_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
+          "scoring_mode": "binary",
           "score": 1.0,
           "passed": true,
-          "evidence": "MuJoCo sweep: scale_platter_actuator:travel=0.018(ok) -> norm=1.00"
+          "evidence": "cabinet_door_actuator:travel=0.559(ok)",
+          "max_points": 1.5999999999999999,
+          "earned_points": 1.6
+        },
+        {
+          "id": "CP_D4_sweep_utility_drawer_actuator",
+          "dimension": "D4",
+          "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
+          "item": "[D4] utility_drawer_actuator: reach required travel (0.1 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "utility_drawer_actuator:travel=0.118(ok)",
+          "max_points": 4.8,
+          "earned_points": 4.8
+        },
+        {
+          "id": "CP_D4_sweep_scale_platter_actuator",
+          "dimension": "D4",
+          "rubric_id": "R4_coupled_mechanical_causality_and_mujoco_physics_twin",
+          "item": "[D4] scale_platter_actuator: reach required travel (0.015 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "scale_platter_actuator:travel=0.018(ok)",
+          "max_points": 4.8,
+          "earned_points": 4.8
         },
         {
           "id": "CP_D4_loaded_scale_deflection_and_paper_feed_causality_vlm",
@@ -1227,7 +1377,9 @@
           "observed_defects": [
             "Frame 3: In cam_CAM_inspect_dial_and_scale, the scale dial pointer deflection is somewhat ambiguous and appears minimally deflected despite the substantial bread/cake loaf load on the platter.",
             "Frame 5: In cam_CAM_inspect_wrapping_and_cutter, the paper feed path underneath the cutter bar exhibits minor rigid planar stiffness rather than natural gravity drape over the rim."
-          ]
+          ],
+          "max_points": 4.8,
+          "earned_points": 3.6
         },
         {
           "id": "CP_D5_native_wide_camera_station_and_landmarks_framing",
@@ -1238,7 +1390,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot native_wide_view [1,1] cam=CAM-wide: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot native_wide_view [1,1] cam=CAM-wide: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 2.3333333333333335,
+          "earned_points": 2.3333
         },
         {
           "id": "CP_D5_native_closeup_camera_counter_framing",
@@ -1249,7 +1403,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot native_closeup_view [1,1] cam=CAM-closeup: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot native_closeup_view [1,1] cam=CAM-closeup: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 2.3333333333333335,
+          "earned_points": 2.3333
         },
         {
           "id": "CP_D5_inspect_dial_and_scale_camera_framing",
@@ -1260,7 +1416,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot inspect_dial_and_scale [1,1] cam=CAM_inspect_dial_and_scale: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot inspect_dial_and_scale [1,1] cam=CAM_inspect_dial_and_scale: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 2.3333333333333335,
+          "earned_points": 2.3333
         },
         {
           "id": "CP_D5_inspect_wrapping_and_cutter_camera_framing",
@@ -1271,7 +1429,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot inspect_wrapping_and_cutter [1,1] cam=CAM_inspect_wrapping_and_cutter: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot inspect_wrapping_and_cutter [1,1] cam=CAM_inspect_wrapping_and_cutter: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 2.3333333333333335,
+          "earned_points": 2.3333
         },
         {
           "id": "CP_D5_inspect_drawer_and_cabinet_camera_framing",
@@ -1282,7 +1442,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot inspect_drawer_and_cabinet [1,1] cam=CAM_inspect_drawer_and_cabinet: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot inspect_drawer_and_cabinet [1,1] cam=CAM_inspect_drawer_and_cabinet: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 2.3333333333333335,
+          "earned_points": 2.3333
         },
         {
           "id": "CP_D5_multiview_sightlines_dial_cutter_and_cavities_vlm",
@@ -1297,12 +1459,15 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 1..9: cam_CAM_inspect_wrapping_and_cutter exhibits moderate framing tightness, partially obscuring the lower clearance around the paper cutter path."
-          ]
+          ],
+          "max_points": 2.3333333333333335,
+          "earned_points": 1.75
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 93.48 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 93.48 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

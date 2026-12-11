@@ -10,10 +10,10 @@
   "dimension_weights": {
     "D1": 18.0,
     "D2": 20.0,
-    "D3": 24.0,
-    "D4": 24.0,
+    "D3": 30.0,
+    "D4": 18.0,
     "D5": 14.0,
-    "D6": 0.0
+    "D6": 0
   },
   "rubrics": [
     {
@@ -25,7 +25,7 @@
           "title": "All 18 renovated acoustic-threshold/raft/triptych/sofa/rug/lamp/glazing entities and 7 preserved native Italian Flat landmarks are present as decoupled non-empty 3D meshes",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "acoustic_portal_frame",
@@ -59,14 +59,15 @@
             "kind": "higher_better",
             "tau_floor": 0.76,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 4.5
         },
         {
           "id": "CP_D1_portal_to_floor_walls_and_ceiling_anchoring",
           "title": "Structural portal seating: acoustic_portal_frame bears flush (<=6.0mm) against both preserved_floor_and_walls and preserved_ceiling_slab without cutting native masonry",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "preserved_floor_and_walls",
@@ -84,14 +85,15 @@
             "kind": "lower_better",
             "eps_tol": 0.006,
             "eps_max": 0.03
-          }
+          },
+          "max_points": 4.5
         },
         {
           "id": "CP_D1_raft_cables_to_ceiling_and_raft_anchoring",
           "title": "Independent raft suspension continuity: raft_suspension_cables physically connect at both ends (<=5.0mm) to preserved_ceiling_slab and suspended_felt_raft",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "preserved_ceiling_slab",
@@ -109,13 +111,14 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.025
-          }
+          },
+          "max_points": 4.5
         },
         {
           "id": "CP_D1_hollow_track_raft_and_cross_zone_topology_vlm",
           "title": "Cross-zone 3D structural topology: genuinely hollow recessed portal header track, operable hinged portal_transom_flap, top-hung open-slat + vertically-channeled padded leaves with side-only floor guides, multi-baffle sculpted felt raft, three distinct-curvature relief panels, and articulated stone-base pleated floor lamp (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "reference_images": [
@@ -135,7 +138,8 @@
               "1": "Major topological omission (0.25): Multiple required assemblies (such as top-hung portal hardware, suspended felt raft baffles, triptych reliefs, or pleated lamp sub-parts) are solid blocks, flat planes, or missing.",
               "0": "Absent or corrupted geometry (0.00): Threshold and living-room assemblies fail to build or corrupt the native flat enclosure."
             }
-          }
+          },
+          "max_points": 4.5
         }
       ]
     },
@@ -148,7 +152,7 @@
           "title": "All 15 uniquely named retired threshold glass/pull, tripod-lamp, canvas, and rug objects (NurbsPath, NurbsPath.001, Cylinder.004-.009, Base l_008/_011/_013, Circle007.001, Frame.001/.002, Chocofur_Rug_12) cleanly removed with zero substring collision against preserved hallway doors",
           "source": "code_blender",
           "probe_type": "object_removed_check",
-          "critical": true,
+          "critical": false,
           "params": {
             "forbidden_name_substrings": [
               "nurbspath",
@@ -169,13 +173,14 @@
           },
           "norm": {
             "kind": "identity"
-          }
+          },
+          "max_points": 6.666666666666667
         },
         {
           "id": "CP_D2_portal_raft_triptych_and_lamp_reference_fidelity_vlm",
           "title": "Industrial design & Principled-BSDF material fidelity to R1, R2, R3 (terracotta -> lightest ivory -> muted sage left-to-right order & varied vertical rib curves), and R6 (pale stone plinth, brass collar, curved wood stem, bound-rim pleated shade & warm lit diffuser without unlit Emission shortcut) (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "reference_images": [
@@ -194,13 +199,14 @@
               "1": "Poor reference alignment (0.25): Multiple assemblies diverge strongly from R1/R2/R3/R6 or old divider/canvas fragments remain visible.",
               "0": "Missing or contradicted reference assemblies (0.00): Requested R1/R2/R3/R6 installations are absent."
             }
-          }
+          },
+          "max_points": 6.666666666666667
         },
         {
           "id": "CP_D2_sofa_rug_sink_frosting_and_material_isolation_vlm",
           "title": "R4 woven ivory sofa reupholstery + 2 piped back cushions + 2 capped terracotta bolsters, R5 rounded ivory-and-sage bound rug, selective lower-quarter sink-pane frosting with two parallel clear strokes rising toward the faucet, and zero shared-material bleed onto dining chairs, other windows, kitchen jars, or ceiling (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "reference_images": [
@@ -218,7 +224,8 @@
               "1": "Severe preservation or specification failure (0.25): Native sofa body is replaced, multiple untouched flat objects/doors are altered or deleted, or sink-window frosting is missing.",
               "0": "Broken scene hygiene (0.00): Native flat architecture or retained furnishings are heavily corrupted."
             }
-          }
+          },
+          "max_points": 6.666666666666667
         }
       ]
     },
@@ -231,7 +238,7 @@
           "title": "Mechanical hardware engagement: divider_leaf_window_side, divider_leaf_wall_side, and portal_transom_flap maintain closed physical contact/bearing (<=5.0mm) with acoustic_portal_frame's overhead track, side guides, and hinges",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "divider_leaf_window_side",
@@ -250,14 +257,15 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.025
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_triptych_panels_flush_to_far_wall",
           "title": "All three textile relief triptych panels (textile_relief_left, textile_relief_center, textile_relief_right) seat flush (<=5.0mm) against preserved_floor_and_walls without floating off the masonry wall",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "textile_relief_left",
@@ -276,14 +284,15 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.025
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_sofa_cushions_and_bolsters_to_seats",
           "title": "Gravity seating on sofa cushions: both loose_throw_pillows and terracotta_bolsters rest in direct bearing contact (<=6.0mm) atop woven_seat_cushions",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "loose_throw_pillows",
@@ -301,7 +310,8 @@
             "kind": "lower_better",
             "eps_tol": 0.006,
             "eps_max": 0.025
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_sofa_cushions_and_bolsters_to_back_and_arms",
@@ -326,14 +336,15 @@
             "kind": "lower_better",
             "eps_tol": 0.008,
             "eps_max": 0.03
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_rug_and_lamp_stone_base_floor_grounding",
           "title": "Floor grounding: both rounded_bound_rug and pleated_lamp_stone_base sit flat (<=4.0mm) on preserved_floor_and_walls with zero mid-air hover",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "rounded_bound_rug",
@@ -351,14 +362,15 @@
             "kind": "lower_better",
             "eps_tol": 0.004,
             "eps_max": 0.02
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_lamp_stem_to_base_and_shade_connectivity",
           "title": "Continuous floor-lamp structural chain: lamp_stem_and_arm physically seats into pleated_lamp_stone_base's brass collar and connects directly to pleated_lamp_shade (<=4.0mm)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "pleated_lamp_stone_base",
@@ -376,14 +388,15 @@
             "kind": "lower_better",
             "eps_tol": 0.004,
             "eps_max": 0.02
-          }
+          },
+          "max_points": 3.4285714285714284
         },
         {
           "id": "CP_D3_eighteen_pair_cross_zone_non_penetration_bvh",
           "title": "Zero volumetric mesh interpenetration across 18 critical cross-zone pairs (top-hung leaves vs floor/walls & each other, suspended raft vs portal/transom/leaves/track-lights, pleated lamp base/stem/shade vs nearest leaf/raft/rug, rug vs leaves, triptych panels vs neighbors, cushions vs bolsters; 2.0mm normal-inset BVH)",
           "source": "code_blender",
           "probe_type": "bvh_interpenetration",
-          "critical": true,
+          "critical": false,
           "params": {
             "pairs": [
               [
@@ -470,20 +483,21 @@
             "kind": "lower_better",
             "eps_tol": 0.003,
             "eps_max": 0.045
-          }
+          },
+          "max_points": 3.4285714285714284
         }
       ]
     },
     {
-      "id": "R4_coupled_architectural_causality_and_mujoco_physics_twin",
-      "dimension": "D4",
+      "id": "R4_coupled_architectural_causality_and_mujoco_physics_twin_to_D3",
+      "dimension": "D3",
       "checkpoints": [
         {
-          "id": "CP_D4_mujoco_10body_passive_gravity_settling",
+          "id": "CP_D3_mujoco_10body_passive_gravity_settling",
           "title": "MuJoCo 4.x passive gravity equilibrium (submission/simulation/scene.xml): >=10 decoupled free/articulated DOF bodies (4 mechanisms + 4 free sofa cushions/bolsters + free stone lamp plinth + free tabletop props) settle for 2.5s at ctrl=0 with <=5.0mm drift and zero initial overlap",
           "source": "code_mujoco",
           "probe_type": "mujoco_gravity_settling",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_movable_bodies": 10,
             "settle_seconds": 2.5
@@ -492,18 +506,44 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.035
-          }
-        },
+          },
+          "max_points": 6.0
+        }
+      ]
+    },
+    {
+      "id": "R4_coupled_architectural_causality_and_mujoco_physics_twin",
+      "dimension": "D4",
+      "checkpoints": [
         {
-          "id": "CP_D4_mujoco_dual_sliding_leaves_prismatic_sweep",
-          "title": "MuJoCo 4.x top-hung sliding divider position-servo sweep: divider_leaf_window_actuator and divider_leaf_wall_actuator each execute >=0.30 m smooth non-colliding lateral travel across their one-sided 0.0-anchored ctrlrange",
+          "id": "CP_D4_sweep_divider_leaf_window_actuator",
+          "title": "divider_leaf_window_actuator: reach required travel (0.3 rad for hinge, m for slide)",
           "source": "code_mujoco",
           "probe_type": "mujoco_actuator_sweep",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_articulated_joints": 4,
             "actuator_names": [
-              "divider_leaf_window_actuator",
+              "divider_leaf_window_actuator"
+            ],
+            "min_travel_rad_or_m": 0.3
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D4_sweep_divider_leaf_wall_actuator",
+          "title": "divider_leaf_wall_actuator: reach required travel (0.3 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 4,
+            "actuator_names": [
               "divider_leaf_wall_actuator"
             ],
             "min_travel_rad_or_m": 0.3
@@ -512,18 +552,38 @@
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 3.0
         },
         {
-          "id": "CP_D4_mujoco_transom_and_lamp_rotational_sweep",
-          "title": "MuJoCo 4.x rotational position-servo sweep: portal_transom_actuator and lamp_boom_swivel_actuator each execute >=0.35 rad unobstructed angular travel across their one-sided 0.0-anchored ctrlrange",
+          "id": "CP_D4_sweep_portal_transom_actuator",
+          "title": "portal_transom_actuator: reach required travel (0.35 rad for hinge, m for slide)",
           "source": "code_mujoco",
           "probe_type": "mujoco_actuator_sweep",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_articulated_joints": 4,
             "actuator_names": [
-              "portal_transom_actuator",
+              "portal_transom_actuator"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 3.0
+        },
+        {
+          "id": "CP_D4_sweep_lamp_boom_swivel_actuator",
+          "title": "lamp_boom_swivel_actuator: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 4,
+            "actuator_names": [
               "lamp_boom_swivel_actuator"
             ],
             "min_travel_rad_or_m": 0.35
@@ -532,13 +592,14 @@
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 3.0
         },
         {
           "id": "CP_D4_threshold_load_paths_clearances_and_optical_causality_vlm",
           "title": "Coupled architectural & optical causality: >=1.20m rail-free walk-through passage, >=2.20m living-side raft headroom clear of kitchen track lights, statically balanced offset lamp with visible air gaps and real transmitted diffuser illumination, non-perching rug foot bearing, and sharp-vs-frosted sink-pane optical transmission (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "reference_images": [
@@ -557,7 +618,8 @@
               "1": "Broken architectural causality (0.25): Multiple causal failures such as blocked central passage, floating/unsupported raft or leaves, lamp obstructing sliding travel, or opaque painted sink window.",
               "0": "No credible physical coupling (0.00): Assemblies severely obstruct one another, float without load paths, or fail functional clearances."
             }
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
@@ -570,7 +632,7 @@
           "title": "Shot 1 (native_pouf_baseline_view / Cam Pouf Details ): active native baseline camera preserves exact perspective framing of preserved_armchair_and_poufs, preserved_dining_table, and sink_window_pane inside [0.02, 0.98] NDC at frame 3",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "native_pouf_baseline_view",
             "must_frame_entities": [
@@ -588,7 +650,8 @@
             "kind": "higher_better",
             "tau_floor": 0.66,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_native_living_threshold_camera_framing",
@@ -619,7 +682,8 @@
             "kind": "higher_better",
             "tau_floor": 0.65,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_native_sofa_back_triptych_camera_framing",
@@ -646,7 +710,8 @@
             "kind": "higher_better",
             "tau_floor": 0.65,
             "tau_ceil": 0.9
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_inspect_portal_and_raft_camera_framing",
@@ -675,7 +740,8 @@
             "kind": "higher_better",
             "tau_floor": 0.55,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_inspect_sofa_rug_and_lamp_camera_framing",
@@ -705,7 +771,8 @@
             "kind": "higher_better",
             "tau_floor": 0.55,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_inspect_sink_window_camera_framing",
@@ -728,7 +795,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_multiview_sightlines_and_native_camera_integrity_vlm",
@@ -752,11 +820,13 @@
               "1": "Major camera or sightline defect (0.25): Native cam_Cam_* transform or clip_start is altered, interior room enclosure is hidden, or multiple diagnostic cam_* cameras are blocked by walls.",
               "0": "Unusable interior camera framing (0.00): Required interior cam_* cameras are missing, blocked by walls, or fail to show the interior retrofit."
             }
-          }
+          },
+          "max_points": 2.0
         }
       ]
     }
   ],
   "visual_target": "Detailed 3D Geometry & Materials. Inspect portal depth, suspended felt, wall relief and the isolated furnishing finishes.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

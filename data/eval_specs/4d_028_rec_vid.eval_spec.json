@@ -26,7 +26,7 @@
           "title": "All 7 performers (P01-P07) and 5 hall structures (lattice tower, X-staircases, floor light strip, columns/pit, floor) present and decoupled",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "p01_soloist",
@@ -47,14 +47,15 @@
             "kind": "higher_better",
             "tau_floor": 0.72,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 4.666666666666667
         },
         {
           "id": "CP_D1_static_hall_landmarks_world_locked",
           "title": "Architectural world-space invariance: central_lattice_tower, paired_x_staircases, and floor_light_strip remain fixed across all 964 frames (zero per-shot shifting)",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "central_lattice_tower",
@@ -71,13 +72,14 @@
             "kind": "lower_better",
             "eps_tol": 0.015,
             "eps_max": 0.25
-          }
+          },
+          "max_points": 4.666666666666667
         },
         {
           "id": "CP_D1_block_figure_and_industrial_hall_geometry_vlm",
           "title": "All 7 articulated block-figure dancers (white-top vs skin-torso roles) and multi-story hall geometry (X-staircases, lattice tower, 4 columns, light strip, rear pit) match granularity_reference.png (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -96,7 +98,8 @@
             ],
             "question": "Evaluate on 0-4 whether all 7 dancers (white-top soloist P01, 3 skin-torso male lifters P02-P04, 3 white-top female dancers P05-P07) and the multi-level industrial hall (central lattice tower, criss-crossing X-staircases, 4 columns, foreground horizontal light strip, rear curved pit, window bays) match the articulated block-figure multi-part flat-color granularity of inputs/granularity_reference.png while preserving the 3D architectural proportions of inputs/reference.mp4.",
             "pass_criteria": "Complete 7-dancer cast in untextured multi-part flat colors matching granularity_reference.png, paired with an accurate 3D volumetric industrial hall featuring the open lattice tower, symmetrical X-staircases, four flanking columns, and fixed foreground light strip."
-          }
+          },
+          "max_points": 4.666666666666667
         }
       ]
     },
@@ -126,13 +129,14 @@
           "norm": {
             "tau_floor": 0.22,
             "tau_ceil": 0.52
-          }
+          },
+          "max_points": 8.0
         },
         {
           "id": "CP_D2_full_7dancer_blocking_and_cut_timing_vlm",
           "title": "Frame-aligned 7-dancer spatial blocking, cut timing, and ordinal depth ordering against inputs/reference.mp4 across all 4 choreography phases (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -150,7 +154,8 @@
             "ref_video": "inputs/reference.mp4",
             "question": "Compare the candidate reconstruction against inputs/reference.mp4 across the sampled frames on 0-4: do all 7 dancers match the reference spatial positions, depth ordering relative to central_lattice_tower and floor_light_strip, shot cut boundaries (@176, @331, @421, @692), overhead lift timing, outer dancer floor positions, and final 7-person cluster layout?",
             "pass_criteria": "Accurate 7-dancer spatial blocking, background-to-foreground depth registration against the tower and light strip, and faithful shot-cut synchronization across all 964 frames."
-          }
+          },
+          "max_points": 8.0
         }
       ]
     },
@@ -163,7 +168,7 @@
           "title": "Phase 1 overhead lift: all 3 male lifters (P02, P03, P04) simultaneously maintain closed load-bearing contact (<=55mm) with soloist P01 for >=35 frames",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "p02_lifter_a",
@@ -179,14 +184,15 @@
             "kind": "higher_better",
             "tau_floor": 8.0,
             "tau_ceil": 36.0
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_horizontal_arm_bridge_multi_supporter_contact",
           "title": "Phase 4 horizontal suspension: at least 4 core bridge supporters (P03, P04, P05, P06) simultaneously maintain closed arm/hand contact (<=60mm) with suspended soloist P01 for >=50 frames",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "p03_lifter_b",
@@ -203,7 +209,8 @@
             "kind": "higher_better",
             "tau_floor": 10.0,
             "tau_ceil": 50.0
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_soloist_clear_of_tower_no_hidden_rigging",
@@ -225,14 +232,15 @@
             "kind": "higher_better",
             "tau_floor": 0.1,
             "tau_ceil": 0.35
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_seven_dancer_and_floor_non_penetration_bvh",
           "title": "Zero volumetric mesh interpenetration across densely interacting dancer pairs and hall_floor across all 964 frames (2.5mm normal-inset BVH)",
           "source": "code_blender",
           "probe_type": "bvh_interpenetration",
-          "critical": true,
+          "critical": false,
           "params": {
             "pairs": [
               [
@@ -279,7 +287,8 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.07
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
@@ -292,7 +301,7 @@
           "title": "Full-cast 3D motion coverage: all 7 performers (P01 soloist + P02-P07 ensemble) execute substantial 3D spatial travel across the 38.56s performance (zero static background mannequins)",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               1,
@@ -341,13 +350,14 @@
             "kind": "higher_better",
             "tau_floor": 0.35,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 11.0
         },
         {
           "id": "CP_D4_load_transfer_and_arm_bridge_causality_vlm",
           "title": "Multi-person load-bearing causality: 3-lifter overhead hoist, inverted 2-lifter lowering onto P01's feet, outer dancer floor rolls, and 6-supporter horizontal arm-bridge suspension & dual rise (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -359,7 +369,8 @@
             "ref_video": "inputs/reference.mp4",
             "question": "Evaluate on 0-4 the physical weight-transfer causality across the 7-person ensemble: (1) do P02-P04 establish closed contact before hoisting P01 overhead and tilting her inverted? (2) do two central lifters control P01's inverted descent onto her feet while outer dancers execute floor lunges/rolls? (3) in Shot 7 (Frames 692-964), do P02-P07 form a closed 6-person interlocked arm bridge supporting P01's horizontal face-down pitches and pushing her smoothly back upright twice?",
             "pass_criteria": "Readable, closed load-bearing grips before every lift and pitch; convincing momentum absorption by lifters' knees/trunks; zero mid-air levitation or unsupported holds; and coordinated 7-person convergence into the horizontal arm-bridge finale."
-          }
+          },
+          "max_points": 11.0
         }
       ]
     },
@@ -372,7 +383,7 @@
           "title": "Shot 2 symmetric wide frames all 7 dancers + tower + light strip, and Shot 5 close bridge frames soloist P01 + core supporters inside safe NDC margins",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_2_symmetric_hall_wide_a",
             "must_frame_entities": [
@@ -391,7 +402,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D5_multishot_match_on_action_and_parallax_vlm",
@@ -409,7 +421,8 @@
             "ref_video": "inputs/reference.mp4",
             "question": "Evaluate on 0-4 the multi-camera direction and cross-cut continuity: do the low medium lift shot, symmetric floor-level hall wides (with foreground floor depth and fixed light strip), and final close group bridge view match inputs/reference.mp4's viewing axes, camera heights, and cut continuity without pose snaps across cuts?",
             "pass_criteria": "Faithful camera heights, focal framing, foreground floor-reflection/light-strip depth cue, 180-degree Hall-Front axis preservation, and seamless match-on-action pose/velocity continuity across every cut."
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
@@ -440,13 +453,14 @@
             "kind": "lower_better",
             "eps_tol": 0.16,
             "eps_max": 0.7
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm",
           "title": "Ensemble contemporary dance & acrobatic biomechanics: leg-drive during hoist, inverted spine/hip articulation, floor rolls, and fluid rise-and-pitch dynamics (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "default_window": [
@@ -461,11 +475,13 @@
             "reference_images": [
               "inputs/granularity_reference.png"
             ]
-          }
+          },
+          "max_points": 6.0
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read the seven dancers through articulated body segments and part colors during the supported lift.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

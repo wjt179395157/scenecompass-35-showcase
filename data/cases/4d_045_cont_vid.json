@@ -74,7 +74,7 @@
             "title": "All 15 required players (P01-P04), P01 hands, 4 brooms (P01-P04), 4 curling stones, backboard bumper, and ice sheet present and decoupled",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "p01_left_sweeper",
@@ -98,13 +98,14 @@
               "kind": "higher_better",
               "tau_floor": 0.7,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D1_articulated_proxy_style_and_stone_craft_vlm",
             "title": "Articulated block-figure players, cylindrical stones with handles & collision bands, brooms, house rings, and scoreboard wall match granularity_reference.png (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -118,7 +119,8 @@
               ],
               "question": "Evaluate on 0-4 whether all 4 players, 4 brooms, 4 house/delivery curling stones (with handles & strike bands), concentric house rings, backboard bumper with out-of-play stones, and far scoreboard wall match the untextured articulated block-figure proxy style of inputs/granularity_reference.png while conserving every scene element from inputs/opening.mp4.",
               "pass_criteria": "Clean untextured solid-color articulated block-figures with directional visor bands, two-part torsos, and segmented limbs matching granularity_reference.png; dimensional curling stones with distinct red/yellow handles; concentric house rings, far bumper, corner dead stones, and scoreboard wall conserved."
-            }
+            },
+            "max_points": 6.0
           }
         ]
       },
@@ -144,13 +146,14 @@
             "norm": {
               "tau_floor": 0.24,
               "tau_ceil": 0.54
-            }
+            },
+            "max_points": 6.5
           },
           {
             "id": "CP_D2_seam_pose_and_velocity_continuity_vlm",
             "title": "Seamless Frame 1 continuation of inputs/opening.mp4 Frame 18 across camera framing, P01-P04 postures, broom contacts, and incoming stone trajectory (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -162,7 +165,8 @@
               "ref_video": "inputs/opening.mp4",
               "question": "Compare the opening frames of the continuation against inputs/opening.mp4 (Frames 1-18) on 0-4: does Frame 1 seamlessly continue from source Frame 18 in camera perspective, house-stone positions, P01/P02 bent sweeping postures flanking active_red_stone, P03 crouched behind the house, and P04 standing behind P03 without replaying or jumping?",
               "pass_criteria": "Exact spatial and kinematic seam match to source Frame 18 with smooth forward glide continuation and zero replay or pose teleportation."
-            }
+            },
+            "max_points": 6.5
           }
         ]
       },
@@ -175,7 +179,7 @@
             "title": "Impact 1 zero-gap band contact between active_red_stone and front_yellow_stone at collision instant (zero phantom air-rebound)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "active_red_stone",
               "entity_b": "front_yellow_stone",
@@ -188,14 +192,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.065
-            }
+            },
+            "max_points": 5.0
           },
           {
             "id": "CP_D3_impact2_zero_gap_band_contact",
             "title": "Impact 2 zero-gap band contact between driven front_yellow_stone and inner_back_stone at secondary takeout instant",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "front_yellow_stone",
               "entity_b": "inner_back_stone",
@@ -208,14 +213,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.065
-            }
+            },
+            "max_points": 5.0
           },
           {
             "id": "CP_D3_backboard_bumper_rebound_contact",
             "title": "Ejected inner_back_stone makes true physical contact with backboard_bumper before rebounding",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "inner_back_stone",
               "entity_b": "backboard_bumper",
@@ -228,14 +234,15 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 5.0
           },
           {
             "id": "CP_D3_p01_p02_hand_assist_sustained_contact",
             "title": "True physical hand-assist contact (<=25mm) between p01_hands and p02_right_sweeper held for >=12 frames during ice-slip recovery",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p01_hands",
               "entity_b": "p02_right_sweeper",
@@ -247,14 +254,15 @@
               "kind": "higher_better",
               "tau_floor": 3.0,
               "tau_ceil": 14.0
-            }
+            },
+            "max_points": 5.0
           },
           {
             "id": "CP_D3_zero_broom_foul_and_zero_stone_overlap_bvh",
             "title": "Zero broom-to-stone foul overlap, zero P03-boot-to-ejected-stone collision, and zero stone-to-stone/ice volumetric BVH interpenetration across 384 frames",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -297,7 +305,8 @@
               "kind": "lower_better",
               "eps_tol": 0.004,
               "eps_max": 0.06
-            }
+            },
+            "max_points": 5.0
           }
         ]
       },
@@ -310,7 +319,7 @@
             "title": "3D momentum-chain travel probe: active_red_stone (>=5.5m), driven front_yellow_stone (>=1.2m), and ejected inner_back_stone (>=2.8m) all execute physical travel",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 1,
@@ -339,14 +348,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 8.333333333333334
           },
           {
             "id": "CP_D4_untouched_wing_stone_stationary_lock_code",
             "title": "Causal selectivity lock: unhit right_wing_stone on Rink-Right remains 100% stationary (<=10mm drift across all 384 frames)",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "right_wing_stone"
@@ -361,13 +371,14 @@
               "kind": "lower_better",
               "eps_tol": 0.01,
               "eps_max": 0.15
-            }
+            },
+            "max_points": 8.333333333333334
           },
           {
             "id": "CP_D4_sweeper_slip_and_double_takeout_causality_vlm",
             "title": "Multi-event causal fidelity: P02 ice-slip knee slide with last-instant broom snatch, angled 3-stone split/takeout momentum chain, P03 straddle-hop evasion, and backboard rebound (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -378,7 +389,8 @@
               "num_frames": 12,
               "question": "Evaluate on 0-4 the full causal chain: (1) P02 slipping onto a sliding knee around Frame 82-120 while snatching p02_broom clear of active_red_stone; (2) active_red_stone splitting off front_yellow_stone into the left ring while driving front_yellow_stone into inner_back_stone; (3) crouched skip P03 lifting p03_broom and hopping/straddling cleanly over the ejected inner_back_stone while P04 steps aside and P01 helps P02 stand up; (4) inner_back_stone rebounding ~0.35m off backboard_bumper before settling under friction while P01/P02 tap brooms and P03 points to the new stone arrangement.",
               "pass_criteria": "Realistic 2D angular collision vectors, convincing friction deceleration on all three moving stones, clear non-fouling broom snatch on P02's knee slide, crisp timed evasion hop by P03, authentic damped backboard rebound, and natural 4-player post-shot interaction."
-            }
+            },
+            "max_points": 8.333333333333334
           }
         ]
       },
@@ -391,7 +403,7 @@
             "title": "Shot 2 house diagonal tracking crane executes genuine 3D travel (>=1.8m) while keeping all three colliding stones and skip P03 framed",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_2_house_diagonal_crane",
               "must_frame_entities": [
@@ -408,7 +420,8 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D5_three_shot_cuts_and_unobstructed_impacts_vlm",
@@ -425,7 +438,8 @@
               "num_frames": 10,
               "question": "Evaluate on 0-4 the 3-shot multi-camera cinematography across exact cut boundaries (Frames 1-120, 121-252, 253-384): 180-degree Rink-Front hemisphere axis preservation, match-on-action stone velocity continuity across cuts, and completely unobstructed sightlines onto both stone-to-stone collisions and the backboard rebound.",
               "pass_criteria": "Seamless match-on-action cuts at Frames 121 and 253, consistent left/right rink orientation, damped crane motion, and zero player/broom occlusion blocking the stone collision instants."
-            }
+            },
+            "max_points": 6.0
           }
         ]
       },
@@ -437,7 +451,7 @@
             "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm",
             "title": "Athletic sweeping cadence, knee-slide inertia on ice, explosive skip straddle-hop reflex, and smooth asymptotic stone deceleration without abrupt freezes (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -451,13 +465,15 @@
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
-            }
+            },
+            "max_points": 13.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Preserve curling cast, segmented limbs and object colors at the continuation seam.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_15_curling_entities_decoupled": {
@@ -537,8 +553,8 @@
         {
           "id": "D2",
           "name": "D2 - Instruction & Reference Alignment",
-          "normalized": 0.3788,
-          "score": 4.92,
+          "normalized": 0.379,
+          "score": 4.93,
           "max_score": 13.0
         },
         {
@@ -580,7 +596,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 15/15 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 15/15 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 6.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D1_articulated_proxy_style_and_stone_craft_vlm",
@@ -595,7 +613,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 1..260: Minor geometric simplifications in proxy joints and stone strike bands relative to the reference standard."
-          ]
+          ],
+          "max_points": 6.0,
+          "earned_points": 4.5
         },
         {
           "id": "CP_D2_frame1_seam_edge_ssim",
@@ -606,7 +626,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.008,
           "passed": false,
-          "evidence": "EDGE_SSIM=0.2423 (floor=0.24, ceil=0.54 -> norm=0.01)"
+          "evidence": "EDGE_SSIM=0.2423 (floor=0.24, ceil=0.54 -> norm=0.01)",
+          "max_points": 6.5,
+          "earned_points": 0.052
         },
         {
           "id": "CP_D2_seam_pose_and_velocity_continuity_vlm",
@@ -621,7 +643,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 1..10: Slight mismatch in the exact forward slide speed and subtle position offset of the active stone relative to the baseline seam transition point."
-          ]
+          ],
+          "max_points": 6.5,
+          "earned_points": 4.875
         },
         {
           "id": "CP_D3_impact1_zero_gap_band_contact",
@@ -632,7 +656,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(active_red_stone <-> front_yellow_stone) over frames [135,139] = 2.0 mm (min=2.0mm, max=106.3mm) -> norm=1.00"
+          "evidence": "min surface gap(active_red_stone <-> front_yellow_stone) over frames [135,139] = 2.0 mm (min=2.0mm, max=106.3mm) -> norm=1.00",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D3_impact2_zero_gap_band_contact",
@@ -643,7 +669,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(front_yellow_stone <-> inner_back_stone) over frames [154,158] = 0.1 mm (min=0.1mm, max=88.9mm) -> norm=1.00"
+          "evidence": "min surface gap(front_yellow_stone <-> inner_back_stone) over frames [154,158] = 0.1 mm (min=0.1mm, max=88.9mm) -> norm=1.00",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D3_backboard_bumper_rebound_contact",
@@ -654,7 +682,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(inner_back_stone <-> backboard_bumper) over frames [261,267] = 2.8 mm (min=2.8mm, max=95.2mm) -> norm=1.00"
+          "evidence": "min surface gap(inner_back_stone <-> backboard_bumper) over frames [261,267] = 2.8 mm (min=2.8mm, max=95.2mm) -> norm=1.00",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D3_p01_p02_hand_assist_sustained_contact",
@@ -665,7 +695,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=25mm) for (p01_hands <-> p02_right_sweeper) over [202,245]: held=42 frames (longest_streak=42f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=25mm) for (p01_hands <-> p02_right_sweeper) over [202,245]: held=42 frames (longest_streak=42f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D3_zero_broom_foul_and_zero_stone_overlap_bvh",
@@ -676,7 +708,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 7 pair(s) over [1,384] = 0.0000 (worst: active_red_stone<->ice_sheet @ frame 382) -> norm=1.00"
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 7 pair(s) over [1,384] = 0.0000 (worst: active_red_stone<->ice_sheet @ frame 382) -> norm=1.00",
+          "max_points": 5.0,
+          "earned_points": 5.0
         },
         {
           "id": "CP_D4_three_stone_displacement_chain_code",
@@ -687,7 +721,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,340]: active_red_stone:path=9.30m/net=8.94m(req>=5.5m), front_yellow_stone:path=1.34m/net=1.18m(req>=1.2m), inner_back_stone:path=4.21m/net=3.54m(req>=2.8m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,340]: active_red_stone:path=9.30m/net=8.94m(req>=5.5m), front_yellow_stone:path=1.34m/net=1.18m(req>=1.2m), inner_back_stone:path=4.21m/net=3.54m(req>=2.8m) -> norm=1.00",
+          "max_points": 8.333333333333334,
+          "earned_points": 8.3333
         },
         {
           "id": "CP_D4_untouched_wing_stone_stationary_lock_code",
@@ -698,7 +734,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['right_wing_stone'] over [1,384] = 0.0 mm (worst: right_wing_stone) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['right_wing_stone'] over [1,384] = 0.0 mm (worst: right_wing_stone) -> norm=1.00",
+          "max_points": 8.333333333333334,
+          "earned_points": 8.3333
         },
         {
           "id": "CP_D4_sweeper_slip_and_double_takeout_causality_vlm",
@@ -715,7 +753,9 @@
             "Frame 86..139: Sweeper slip and recovery exhibits stiff weight transfer and rigid mechanical limb transitions.",
             "Frame 113..192: Stone collision impulse transfer and friction deceleration appear slightly uniform without convincing angular deflection.",
             "Frame 218..271: Agent evasion and post-event interactions show slight keyframe stiffness during the hop and recovery."
-          ]
+          ],
+          "max_points": 8.333333333333334,
+          "earned_points": 4.1667
         },
         {
           "id": "CP_D5_shot2_diagonal_crane_travel_and_framing_code",
@@ -726,7 +766,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_house_diagonal_crane [121,252] cam=CAM_02_Diagonal_House_Crane: framing_rate=100.00%, cam_travel=2.60m (req>=1.80m) -> norm=1.00"
+          "evidence": "Shot shot_2_house_diagonal_crane [121,252] cam=CAM_02_Diagonal_House_Crane: framing_rate=100.00%, cam_travel=2.60m (req>=1.80m) -> norm=1.00",
+          "max_points": 6.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D5_three_shot_cuts_and_unobstructed_impacts_vlm",
@@ -742,7 +784,9 @@
           "observed_defects": [
             "Frame 121..142: Cut boundary exhibits minor framing jump and partial occlusion of the central stone area by players.",
             "Frame 227..255: Player positioning creates slight sightline obstruction toward the stones during the transition."
-          ]
+          ],
+          "max_points": 6.0,
+          "earned_points": 4.5
         },
         {
           "id": "CP_D6_curling_biomechanics_and_ice_friction_vlm",
@@ -759,12 +803,15 @@
             "Frame 1..99: Linear keyframe cycling during sweeping with limited torso weight shift.",
             "Frame 132..197: Mechanical knee-slide and abrupt stand-up lacking natural momentum damping.",
             "Frame 229..295: Stiff limb movement and minor foot skating during player repositioning."
-          ]
+          ],
+          "max_points": 13.0,
+          "earned_points": 6.5
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 78.26 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 78.26 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

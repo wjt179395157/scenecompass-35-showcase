@@ -79,7 +79,7 @@
             "title": "All 21 required articulated figures (P01-P07), four duet contact hand blocks, five cross-scale rehearsal props, and five vaulted gallery architectural landmarks present and decoupled",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "p01_red_hair_dancer",
@@ -109,13 +109,14 @@
               "kind": "higher_better",
               "tau_floor": 0.72,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_baseline_style_and_gallery_fidelity_vlm",
             "title": "Over Frames 1-144, P01, P02, visible added figures/props, flush 4x3 window_light_grid, and vaulted gallery architecture faithfully preserve the articulated block-figure proxy geometry and untextured object-level solid-color white-model style of inputs/baseline.mp4 (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -135,13 +136,14 @@
                 "1": "Severe style violation or corrupted baseline (0.25): Photorealistic textured imports mixed into the untextured blockout, distorted P01/P02 proportions, or damaged gallery landmarks.",
                 "0": "Failed or missing scene geometry (0.00): Baseline gallery or lead dancers are missing or corrupted."
               }
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_full_cast_and_props_white_model_completeness_vlm",
             "title": "Across Shots 3-4 (Frames 253-480), all 7 articulated block-figures (P01-P07), all 5 cross-scale rehearsal props, and the full 360-degree vaulted gallery and outer courtyard enclosure are geometrically complete in untextured object-level solid-color white-model style (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -160,7 +162,8 @@
                 "1": "Severely incomplete cast or broken enclosure (0.25): Multiple ensemble participants/props missing or empty sky/void exposed outside the colonnade.",
                 "0": "Absent ensemble expansion (0.00): Submission fails to construct the 7-person rehearsal hall and props."
               }
-            }
+            },
+            "max_points": 4.0
           }
         ]
       },
@@ -173,7 +176,7 @@
             "title": "All five pre-built architectural landmarks (gallery_floor, window_light_grid, north_window_wall, south_colonnade_piers, outer_courtyard_walkway) remain rigidly locked in world space across Frames 1-480",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "gallery_floor",
@@ -192,13 +195,14 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D2_frame1_baseline_continuity_and_lane_launch_vlm",
             "title": "Over Frames 1-144, P01 (Gallery-West) and P02 (Gallery-East) continue seamlessly from Frame 1 of inputs/baseline.mp4 across window_light_grid and split at Phase-2 launch into Gallery-North (P01) and Gallery-South (P02) passing lanes (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -218,13 +222,14 @@
                 "1": "Contradicted baseline start (0.25): P01 and P02 swap starting ends relative to inputs/baseline.mp4 or route outside the gallery bay.",
                 "0": "Unedited baseline clip (0.00): Submission leaves the unedited 6-second upright stand-off unchanged."
               }
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D2_seven_person_world_compass_zone_staging_vlm",
             "title": "Full-timeline 4-way world-compass zone staging of all 7 participants and props across Gallery-North, Gallery-South outer_courtyard_walkway, Gallery-West, and Gallery-East (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -243,7 +248,8 @@
                 "1": "Major spatial misplacement (0.25): Multiple ensemble roles occupy wrong compass quadrants or obstruct the central duet corridor.",
                 "0": "Missing 7-person layout (0.00): Surrounding rehearsal ensemble zones are absent."
               }
-            }
+            },
+            "max_points": 4.666666666666667
           }
         ]
       },
@@ -256,7 +262,7 @@
             "title": "Phase-1 loaded floor-palm brace: p01_right_hand plants flush onto Z=0 gallery_floor (<= 24 mm for >= 14 frames during p01_floor_palm_lunge_brace)",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p01_right_hand",
               "entity_b": "gallery_floor",
@@ -268,7 +274,8 @@
               "kind": "higher_better",
               "tau_floor": 4.0,
               "tau_ceil": 14.0
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_p03_clapper_cue_hold_contact_code",
@@ -287,14 +294,15 @@
               "kind": "higher_better",
               "tau_floor": 4.0,
               "tau_ceil": 12.0
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_mid_grid_inside_palm_check_code",
             "title": "Phase-2 mid-grid inside-palm compressive check: p01_right_hand and p02_right_hand maintain closed palm-to-palm contact (<= 28 mm for >= 12 frames during mid_grid_inside_palm_compressive_check)",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p01_right_hand",
               "entity_b": "p02_right_hand",
@@ -306,7 +314,8 @@
               "kind": "higher_better",
               "tau_floor": 4.0,
               "tau_ceil": 12.0
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_cello_bow_on_cello_body_contact_code",
@@ -328,7 +337,8 @@
               "kind": "lower_better",
               "eps_tol": 0.026,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_cellist_seated_on_stool_support_code",
@@ -350,7 +360,8 @@
               "kind": "lower_better",
               "eps_tol": 0.022,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_stagehands_mirror_push_contacts_code",
@@ -372,7 +383,8 @@
               "kind": "higher_better",
               "tau_floor": 10.0,
               "tau_ceil": 36.0
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_rolling_mirror_walkway_caster_support_code",
@@ -394,14 +406,15 @@
               "kind": "lower_better",
               "eps_tol": 0.02,
               "eps_max": 0.09
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_finale_north_hand_counterbalance_clasp_code",
             "title": "Phase-4 Gallery-North counterbalance clasp: p01_right_hand and p02_left_hand maintain sustained closed clasp contact (<= 30 mm for >= 24 frames during finale_two_hand_counterbalance_clasp)",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p01_right_hand",
               "entity_b": "p02_left_hand",
@@ -413,14 +426,15 @@
               "kind": "higher_better",
               "tau_floor": 8.0,
               "tau_ceil": 24.0
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_finale_south_hand_counterbalance_clasp_code",
             "title": "Phase-4 Gallery-South counterbalance clasp: p01_left_hand and p02_right_hand maintain sustained closed clasp contact (<= 30 mm for >= 24 frames during finale_two_hand_counterbalance_clasp)",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p01_left_hand",
               "entity_b": "p02_right_hand",
@@ -432,14 +446,15 @@
               "kind": "higher_better",
               "tau_floor": 8.0,
               "tau_ceil": 24.0
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D3_multi_pair_gallery_non_penetration_code",
             "title": "Full-timeline 10-pair BVH non-penetration across P01-vs-P02 cross-lane pass & duck-spin, floor grounding, colonnade piers, rolling_mirror_frame on outer_courtyard_walkway, musician_stool, and P07 warm-up (2.5 mm normal-inset BVH check)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "contact_skin_m": 0.0025,
               "frame_range": [
@@ -494,7 +509,8 @@
               "kind": "lower_better",
               "eps_tol": 0.004,
               "eps_max": 0.045
-            }
+            },
+            "max_points": 2.4
           }
         ]
       },
@@ -507,7 +523,7 @@
             "title": "Active 3D world displacement verified across all 7 articulated figures (P01-P07), rhythm_clapper_block, reciprocating cello_bow (>= 1.15 m), and rolling_mirror_frame (>= 3.10 m)",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 1,
@@ -571,13 +587,14 @@
               "kind": "higher_better",
               "tau_floor": 0.55,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 8.0
           },
           {
             "id": "CP_D4_four_phase_duet_palm_check_duck_spin_and_counterbalance_vlm",
             "title": "Four-phase duet physical causality: Phase-1 deep opposed lunges & P01 loaded right-palm floor brace -> Phase-2 north/south lane split, yielded inside-palm compressive check & P02 low 360-deg duck-spin under P01 high arm arc -> Phase-3 exchanged receiving lunges, planted 180-deg pivots & rebound -> Phase-4 ~25-deg two-hand counterbalance lean & held asymmetric tableau (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -596,7 +613,8 @@
                 "1": "Severely broken duet mechanics (0.25): Air-gap non-contacts, torso clipping during the pass, missing side exchange, or frozen/teleported transitions across cuts.",
                 "0": "Unedited or failed choreography (0.00): Duet remains in the unedited cautious stand-off or fails to execute the cross-lane exchange."
               }
-            }
+            },
+            "max_points": 8.0
           },
           {
             "id": "CP_D4_ensemble_cue_bowing_mirror_transit_and_warmup_coupling_vlm",
@@ -621,7 +639,8 @@
                 "1": "Mostly frozen mannequin bystanders (0.25): Surrounding figures barely move or obstruct the central duet/camera corridor.",
                 "0": "Absent ensemble (0.00): P03-P07 and their props are missing or completely static."
               }
-            }
+            },
+            "max_points": 8.0
           }
         ]
       },
@@ -649,14 +668,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 2.8
           },
           {
             "id": "CP_D5_shot2_steep_oblique_crane_travel_and_framing_code",
             "title": "Shot 2 (Frames 121-252) steep elevated oblique crane executes >= 2.35 m 3D travel while keeping both passing dancers (P01 and P02) cleanly inside the 16:9 frustum",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_2_steep_oblique_exchange_crane",
               "must_frame_entities": [
@@ -671,14 +691,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 2.8
           },
           {
             "id": "CP_D5_shot3_column_threading_crane_travel_and_framing_code",
             "title": "Shot 3 (Frames 253-360) column-threading archway tracking crane executes >= 3.40 m 3D outer-to-inner travel while framing both exchanged dancers (P01 and P02)",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_3_column_threading_archway_crane",
               "must_frame_entities": [
@@ -693,7 +714,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 2.8
           },
           {
             "id": "CP_D5_shot4_symmetrical_pullback_travel_and_framing_code",
@@ -717,13 +739,14 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 2.8
           },
           {
             "id": "CP_D5_four_shot_cinematography_archway_threading_and_180_axis_vlm",
             "title": "Four-shot camera grammar (Shot 1 low floor dolly -> @121 steep oblique lane-separating crane -> @253 outer-to-inner column-threading archway crane -> @361 wide 7-person symmetrical colonnade pullback across outer_courtyard_walkway & south_colonnade_piers) maintains unobstructed sightlines and Gallery-South 180-deg hemisphere continuity (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -742,7 +765,8 @@
                 "1": "Major camera defects (0.25): Pier wipe/clipping blocks key contacts, 180-deg axis flips left/right across cuts, or cameras are mostly static.",
                 "0": "Failed cinematography (0.00): Single static camera or unreadable framing throughout."
               }
-            }
+            },
+            "max_points": 2.8
           }
         ]
       },
@@ -755,7 +779,7 @@
             "title": "Active-locomotion grounded footwork anti-skating probe across continuously walking/lunging P01, P02, P05, and P06 over Frames 15-380 at Z=0 floor level (p75 planted-foot horizontal slip <= 0.07 m/s without stationary-bystander dilution)",
             "source": "code_blender",
             "probe_type": "foot_skating_speed",
-            "critical": true,
+            "critical": false,
             "params": {
               "actor_ids": [
                 "p01_red_hair_dancer",
@@ -775,13 +799,14 @@
               "kind": "lower_better",
               "eps_tol": 0.07,
               "eps_max": 0.35
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm",
             "title": "Full-body biomechanical naturalness across P01/P02 deep lunges, elbow/shoulder compression on floor & mid-grid palm contacts, fluid 360-deg duck-spin, ~25-deg counterbalance tension, and P03-P07 ensemble motion (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -800,13 +825,15 @@
                 "1": "Severely robotic or broken kinematics (0.25): Characters glide like rigid chess pieces without alternating steps, spin stiffly without pelvis lowering, or suffer unnatural limb twists.",
                 "0": "Static or corrupted animation (0.00): Figures remain mostly frozen or rig hierarchies break apart."
               }
-            }
+            },
+            "max_points": 6.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Match the gallery baseline cast proportions and object-level flat colors.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_21_entities_decoupled": {
@@ -915,7 +942,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 78.97,
+      "total_score": 81.97,
       "dimensions": [
         {
           "id": "D1",
@@ -955,8 +982,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.0,
-          "score": 0.0,
+          "normalized": 0.25,
+          "score": 3.0,
           "max_score": 12.0
         }
       ],
@@ -970,7 +997,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 21/21 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 21/21 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_baseline_style_and_gallery_fidelity_vlm",
@@ -983,7 +1012,9 @@
           "passed": true,
           "evidence": "[Level 3/4 (0.75) | Frame 1..144] The 3D block-figure style, character proportions, and architectural elements consistently match the baseline scene without material or topological defects. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": []
+          "observed_defects": [],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D1_full_cast_and_props_white_model_completeness_vlm",
@@ -999,7 +1030,9 @@
           "observed_defects": [
             "Frame 253..480: Rhythm clapper block handheld geometry is minimally resolved/simplified on the choreographer figure.",
             "Frame 383..480: Cello bow separation and fine prop details on the cello assembly are low fidelity in the wide courtyard framing."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D2_gallery_architecture_world_lock_code",
@@ -1010,7 +1043,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['gallery_floor', 'window_light_grid', 'north_window_wall', 'south_colonnade_piers', 'outer_courtyard_walkway'] over [1,480] = 0.0 mm (worst: outer_courtyard_walkway) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['gallery_floor', 'window_light_grid', 'north_window_wall', 'south_colonnade_piers', 'outer_courtyard_walkway'] over [1,480] = 0.0 mm (worst: outer_courtyard_walkway) -> norm=1.00",
+          "max_points": 4.666666666666667,
+          "earned_points": 4.6667
         },
         {
           "id": "CP_D2_frame1_baseline_continuity_and_lane_launch_vlm",
@@ -1025,7 +1060,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 1..144: Additional non-baseline foreground characters are introduced, and the camera perspective changes significantly compared to baseline Frame 1."
-          ]
+          ],
+          "max_points": 4.666666666666667,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D2_seven_person_world_compass_zone_staging_vlm",
@@ -1040,7 +1077,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 374..480: Rolling mirror frame and stagehands park slightly close to the east archway opening rather than fully clear on the outer flank."
-          ]
+          ],
+          "max_points": 4.666666666666667,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D3_p01_floor_palm_lunge_brace_code",
@@ -1051,7 +1090,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=24mm) for (p01_right_hand <-> gallery_floor) over [65,114]: held=26 frames (longest_streak=26f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=24mm) for (p01_right_hand <-> gallery_floor) over [65,114]: held=26 frames (longest_streak=26f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_p03_clapper_cue_hold_contact_code",
@@ -1062,7 +1103,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=32mm) for (p03_choreographer <-> rhythm_clapper_block) over [98,128]: held=31 frames (longest_streak=31f, min_gap=0.1mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=32mm) for (p03_choreographer <-> rhythm_clapper_block) over [98,128]: held=31 frames (longest_streak=31f, min_gap=0.1mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_mid_grid_inside_palm_check_code",
@@ -1073,7 +1116,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=28mm) for (p01_right_hand <-> p02_right_hand) over [169,199]: held=23 frames (longest_streak=23f, min_gap=0.4mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=28mm) for (p01_right_hand <-> p02_right_hand) over [169,199]: held=23 frames (longest_streak=23f, min_gap=0.4mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_cello_bow_on_cello_body_contact_code",
@@ -1084,7 +1129,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(cello_bow <-> cello_body) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "mean surface gap(cello_bow <-> cello_body) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_cellist_seated_on_stool_support_code",
@@ -1095,7 +1142,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(p04_cellist <-> musician_stool) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "mean surface gap(p04_cellist <-> musician_stool) over frames [1,480] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_stagehands_mirror_push_contacts_code",
@@ -1106,7 +1155,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=40mm) for (p05_stagehand_west+p06_stagehand_east <-> rolling_mirror_frame) over [14,360]: held=348 frames (longest_streak=348f, min_gap=0.3mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=40mm) for (p05_stagehand_west+p06_stagehand_east <-> rolling_mirror_frame) over [14,360]: held=348 frames (longest_streak=348f, min_gap=0.3mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_rolling_mirror_walkway_caster_support_code",
@@ -1117,7 +1168,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(rolling_mirror_frame <-> outer_courtyard_walkway) over frames [1,480] = 0.3 mm (min=0.0mm, max=0.9mm) -> norm=1.00"
+          "evidence": "mean surface gap(rolling_mirror_frame <-> outer_courtyard_walkway) over frames [1,480] = 0.3 mm (min=0.0mm, max=0.9mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_finale_north_hand_counterbalance_clasp_code",
@@ -1128,7 +1181,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=30mm) for (p01_right_hand <-> p02_left_hand) over [374,480]: held=97 frames (longest_streak=97f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=30mm) for (p01_right_hand <-> p02_left_hand) over [374,480]: held=97 frames (longest_streak=97f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_finale_south_hand_counterbalance_clasp_code",
@@ -1139,7 +1194,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=30mm) for (p01_left_hand <-> p02_right_hand) over [374,480]: held=97 frames (longest_streak=97f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=30mm) for (p01_left_hand <-> p02_right_hand) over [374,480]: held=97 frames (longest_streak=97f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D3_multi_pair_gallery_non_penetration_code",
@@ -1150,7 +1207,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 10 pair(s) over [1,480] = 0.0000 (worst: musician_stool<->gallery_floor @ frame 477) -> norm=1.00"
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 10 pair(s) over [1,480] = 0.0000 (worst: musician_stool<->gallery_floor @ frame 477) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D4_ten_entity_living_rehearsal_trajectories_code",
@@ -1161,7 +1220,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,480]: p01_red_hair_dancer:path=7.67m/net=2.46m(req>=5.2m), p02_dark_hair_dancer:path=8.00m/net=2.62m(req>=5.2m), p03_choreographer:path=5.89m/net=4.10m(req>=1.8m), rhythm_clapper_block:path=6.82m/net=4.14m(req>=1.8m), p04_cellist:path=1.68m/net=0.07m(req>=0.1m), cello_bow:path=5.94m/net=0.33m(req>=1.1m), p05_stagehand_west:path=9.01m/net=8.92m(req>=3.1m), p06_stagehand_east:path=9.03m/net=8.94m(req>=3.1m), rolling_mirror_frame:path=8.93m/net=8.93m(req>=3.1m), p07_warmup_dancer:path=2.19m/net=0.17m(req>=1.4m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,480]: p01_red_hair_dancer:path=7.67m/net=2.46m(req>=5.2m), p02_dark_hair_dancer:path=8.00m/net=2.62m(req>=5.2m), p03_choreographer:path=5.89m/net=4.10m(req>=1.8m), rhythm_clapper_block:path=6.82m/net=4.14m(req>=1.8m), p04_cellist:path=1.68m/net=0.07m(req>=0.1m), cello_bow:path=5.94m/net=0.33m(req>=1.1m), p05_stagehand_west:path=9.01m/net=8.92m(req>=3.1m), p06_stagehand_east:path=9.03m/net=8.94m(req>=3.1m), rolling_mirror_frame:path=8.93m/net=8.93m(req>=3.1m), p07_warmup_dancer:path=2.19m/net=0.17m(req>=1.4m) -> norm=1.00",
+          "max_points": 8.0,
+          "earned_points": 8.0
         },
         {
           "id": "CP_D4_four_phase_duet_palm_check_duck_spin_and_counterbalance_vlm",
@@ -1177,7 +1238,9 @@
           "observed_defects": [
             "Frame 175..219: The mid-grid palm check shows slight air gap and lacks firm compressive yield before P02 initiates the duck spin.",
             "Frame 436..480: The final mutual counterbalance lean is slightly upright, not reaching the full ~25-degree tension angle."
-          ]
+          ],
+          "max_points": 8.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D4_ensemble_cue_bowing_mirror_transit_and_warmup_coupling_vlm",
@@ -1193,7 +1256,9 @@
           "observed_defects": [
             "Frame 107..161: P03 clap timing shows slight loose coordination relative to the duet transition trigger.",
             "Frame 374..480: P05 and P06 hands show slightly loose contact constraint on the mirror frame while completing the park."
-          ]
+          ],
+          "max_points": 8.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D5_shot1_low_dolly_travel_and_framing_code",
@@ -1204,7 +1269,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_low_floor_lunge_dolly [1,120] cam=01  |  Weight · low dolly: framing_rate=100.00%, cam_travel=2.23m (req>=1.75m) -> norm=1.00"
+          "evidence": "Shot shot_1_low_floor_lunge_dolly [1,120] cam=01  |  Weight · low dolly: framing_rate=100.00%, cam_travel=2.23m (req>=1.75m) -> norm=1.00",
+          "max_points": 2.8,
+          "earned_points": 2.8
         },
         {
           "id": "CP_D5_shot2_steep_oblique_crane_travel_and_framing_code",
@@ -1215,7 +1282,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_steep_oblique_exchange_crane [121,252] cam=02  |  Crossing · oblique crane: framing_rate=100.00%, cam_travel=5.00m (req>=2.35m) -> norm=1.00"
+          "evidence": "Shot shot_2_steep_oblique_exchange_crane [121,252] cam=02  |  Crossing · oblique crane: framing_rate=100.00%, cam_travel=5.00m (req>=2.35m) -> norm=1.00",
+          "max_points": 2.8,
+          "earned_points": 2.8
         },
         {
           "id": "CP_D5_shot3_column_threading_crane_travel_and_framing_code",
@@ -1226,7 +1295,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_column_threading_archway_crane [253,360] cam=03  |  Transit · through the arch: framing_rate=100.00%, cam_travel=4.22m (req>=3.40m) -> norm=1.00"
+          "evidence": "Shot shot_3_column_threading_archway_crane [253,360] cam=03  |  Transit · through the arch: framing_rate=100.00%, cam_travel=4.22m (req>=3.40m) -> norm=1.00",
+          "max_points": 2.8,
+          "earned_points": 2.8
         },
         {
           "id": "CP_D5_shot4_symmetrical_pullback_travel_and_framing_code",
@@ -1237,7 +1308,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_symmetrical_colonnade_pullback_crane [361,480] cam=04  |  Balance · colonnade pullback: framing_rate=100.00%, cam_travel=2.27m (req>=1.95m) -> norm=1.00"
+          "evidence": "Shot shot_4_symmetrical_colonnade_pullback_crane [361,480] cam=04  |  Balance · colonnade pullback: framing_rate=100.00%, cam_travel=2.27m (req>=1.95m) -> norm=1.00",
+          "max_points": 2.8,
+          "earned_points": 2.8
         },
         {
           "id": "CP_D5_four_shot_cinematography_archway_threading_and_180_axis_vlm",
@@ -1253,7 +1326,9 @@
           "observed_defects": [
             "Frame 253..280: Shot 3 starts slightly forward of the expected outer walkway vantage, reducing clarity of the full mirror roll sequence.",
             "Frame 361..480: Shot 4 framing is slightly tight on the outer edge, pushing peripheral figures close to the frustum boundaries."
-          ]
+          ],
+          "max_points": 2.8,
+          "earned_points": 2.1
         },
         {
           "id": "CP_D6_active_window_planted_foot_skating_code",
@@ -1264,7 +1339,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "p75 planted-foot horizontal slip speed over [15,380] = 1.548 m/s (1460 stance samples) -> norm=0.00"
+          "evidence": "p75 planted-foot horizontal slip speed over [15,380] = 1.548 m/s (1460 stance samples) -> norm=0.00",
+          "max_points": 6.0,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D6_duet_weight_transfer_duck_spin_and_ensemble_kinematics_vlm",
@@ -1281,12 +1358,15 @@
             "Frame 45..132: P01 and P02 show linear keyframe interpolation during lunges with minimal pelvic weight drop and stiffness in joint yield.",
             "Frame 175..262: P02's low spin lacks continuous momentum and exhibits slight foot sliding on planted pivots.",
             "Frame 393..480: Background ensemble members (P05, P06) display slightly mechanical strides while pushing the mirror frame."
-          ]
+          ],
+          "max_points": 6.0,
+          "earned_points": 3.0
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 78.97 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 81.97 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

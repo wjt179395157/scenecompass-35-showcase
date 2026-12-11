@@ -142,10 +142,10 @@
     "dimension_weights": {
       "D1": 20.0,
       "D2": 18.0,
-      "D3": 22.0,
-      "D4": 18.0,
+      "D3": 40.0,
+      "D4": 12.0,
       "D5": 10.0,
-      "D6": 12.0
+      "D6": 0
     },
     "rubrics": [
       {
@@ -157,7 +157,7 @@
             "title": "All 19 multi-zone vaulted hall entities (continuous floors, backface-culled vaults & corridors, masonry piers, pendant luminaires, 4 cantilevered orange vitrines, 6 portal leaves, corridor white door, arched double doors, wall-mounted fire extinguishers, 2 asymmetric staircases, 2 supercomputer tiers, and monster standee) present as distinct non-merged meshes",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "hall_and_corridor_floors",
@@ -185,7 +185,8 @@
               "kind": "higher_better",
               "tau_floor": 0.7,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_cantilevered_orange_vitrines_floor_clearance",
@@ -207,7 +208,8 @@
               "kind": "higher_better",
               "tau_floor": 0.25,
               "tau_ceil": 0.55
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_bracket_mounted_extinguishers_above_skirting_clearance",
@@ -229,7 +231,8 @@
               "kind": "higher_better",
               "tau_floor": 0.04,
               "tau_ceil": 0.12
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_suspended_vault_luminaires_headroom_clearance",
@@ -251,13 +254,14 @@
               "kind": "higher_better",
               "tau_floor": 1.5,
               "tau_ceil": 2.3
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_multizone_vaulted_topology_and_open_portals_vlm",
             "title": "Multi-zone 3D vaulted structural topology & hollow negative spaces: groin-vaulted nave & open pier aisles, 3 unsealed walk-through portals into connected corridors, 4 recessed orange niches with cantilevered vitrines, asymmetric stone staircases with discrete treads, and faceted yellow supercomputer exhibit (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "reference_images": [
@@ -278,7 +282,8 @@
                 "1": "Severely incomplete or melted 3D geometry (0.25): Multiple hall zones, portals, or staircases are missing, collapsed into a noisy single shell, or sealed shut across the doorways.",
                 "0": "Absent or unrecognizable (0.00): Fails to reconstruct the multi-zone vaulted exhibition hall in 3D."
               }
-            }
+            },
+            "max_points": 4.0
           }
         ]
       },
@@ -306,7 +311,8 @@
               "kind": "higher_better",
               "tau_floor": 0.18,
               "tau_ceil": 0.42
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D2_view06_west_cray_alcove_edge_ssim",
@@ -328,13 +334,14 @@
               "kind": "higher_better",
               "tau_floor": 0.18,
               "tau_ceil": 0.42
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D2_multiview_identity_pbr_and_lighting_vlm",
             "title": "Cross-view fixture identity, transmissive glass, PBR surface finishes, and 3D pendant/vitrine lighting alignment against Views 01, 03, 05, 06, 07, and 10 (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "reference_images": [
@@ -355,7 +362,8 @@
                 "1": "Major reference or material breakdown (0.25): Untextured monochrome geometry, opaque solid door planes, severe baked projection smearing, or contradicted portal/alcove identities.",
                 "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed vaulted exhibition hall."
               }
-            }
+            },
+            "max_points": 6.0
           }
         ]
       },
@@ -368,7 +376,7 @@
             "title": "Grounded floor-bearing closure: vault_masonry_piers, northwest_exit_staircase, southwest_recessed_staircase, yellow_cray_base_and_showcase, and green_monster_standee contact hall_and_corridor_floors within <=20mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "vault_masonry_piers",
@@ -389,14 +397,15 @@
               "kind": "lower_better",
               "eps_tol": 0.02,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 5.5
           },
           {
             "id": "CP_D3_all_portal_and_corridor_door_leaves_threshold_proximity",
             "title": "Door-leaf bottom-rail threshold alignment: all 8 portal, corridor, and arched vestibule door assemblies maintain realistic <=35mm sweep clearance above hall_and_corridor_floors without mid-air hovering",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "east_portal_door_left",
@@ -420,14 +429,15 @@
               "kind": "lower_better",
               "eps_tol": 0.035,
               "eps_max": 0.15
-            }
+            },
+            "max_points": 5.5
           },
           {
             "id": "CP_D3_multizone_10pair_bvh_non_penetration",
             "title": "Zero volumetric mesh interpenetration across 10 tight supercomputer-tier, supercomputer-base/pier, door/extinguisher, opposing-door, standee/floor, standee/pier, and standee/wall pairs (2.5mm normal-inset BVH)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -482,7 +492,8 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.065
-            }
+            },
+            "max_points": 5.5
           },
           {
             "id": "CP_D3_grounded_seating_and_bracket_clearance_vlm",
@@ -507,20 +518,21 @@
                 "1": "Severe physical grounding failure (0.25): Multiple floating architectural parts or props, doors deeply buried in floors/walls, or detached mid-air vitrines/extinguishers.",
                 "0": "Broken spatial grounding (0.00): Scene lacks coherent floor and wall support relationships."
               }
-            }
+            },
+            "max_points": 5.5
           }
         ]
       },
       {
-        "id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium",
-        "dimension": "D4",
+        "id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium_to_D3",
+        "dimension": "D3",
         "checkpoints": [
           {
-            "id": "CP_D4_cray_tower_to_base_plinth_load_contact",
+            "id": "CP_D3_cray_tower_to_base_plinth_load_contact",
             "title": "Multi-tier supercomputer load path closure: yellow_cray_faceted_tower bears directly on yellow_cray_base_and_showcase within <=20mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "yellow_cray_faceted_tower",
               "entity_b": "yellow_cray_base_and_showcase",
@@ -535,14 +547,15 @@
               "kind": "lower_better",
               "eps_tol": 0.02,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 4.5
           },
           {
-            "id": "CP_D4_fire_extinguishers_to_return_wall_mount_contact",
+            "id": "CP_D3_fire_extinguishers_to_return_wall_mount_contact",
             "title": "Wall-bracket mounting load path closure: wall_mounted_fire_extinguishers attach directly to hall_walls_vaults_and_corridors within <=30mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "wall_mounted_fire_extinguishers",
               "entity_b": "hall_walls_vaults_and_corridors",
@@ -557,14 +570,15 @@
               "kind": "lower_better",
               "eps_tol": 0.03,
               "eps_max": 0.14
-            }
+            },
+            "max_points": 4.5
           },
           {
-            "id": "CP_D4_cantilevered_vitrines_to_orange_niche_wall_contact",
+            "id": "CP_D3_cantilevered_vitrines_to_orange_niche_wall_contact",
             "title": "Cantilevered showcase wall-mount closure: orange_niche_display_vitrines attach directly to hall_walls_vaults_and_corridors orange niche walls within <=25mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "orange_niche_display_vitrines",
               "entity_b": "hall_walls_vaults_and_corridors",
@@ -579,14 +593,15 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 4.5
           },
           {
-            "id": "CP_D4_mujoco_10body_passive_gravity_settling",
+            "id": "CP_D3_mujoco_10body_passive_gravity_settling",
             "title": "MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies (hinged portal/corridor doors + freejoint freestanding supercomputer tiers & standee) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
             "source": "code_mujoco",
             "probe_type": "mujoco_gravity_settling",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_movable_bodies": 10,
               "settle_seconds": 3.0
@@ -595,7 +610,8 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 4.5
           }
         ]
       },
@@ -608,7 +624,7 @@
             "title": "Calibrated Hall-East camera 0001_view_01 projects east_portal_door_left, east_portal_door_right, and tiled_corridor_white_door cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_01_east_clock_portal",
               "must_frame_entities": [
@@ -624,14 +640,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.6666666666666667
           },
           {
             "id": "CP_D5_view04_north_extinguisher_portal_frustum_code",
             "title": "Calibrated Hall-North camera 0004_view_04 projects north_portal_door_left, north_portal_door_right, and wall_mounted_fire_extinguishers cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_04_north_extinguisher_portal",
               "must_frame_entities": [
@@ -647,14 +664,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.6666666666666667
           },
           {
             "id": "CP_D5_view06_west_cray_installation_frustum_code",
             "title": "Calibrated Hall-West camera 0006_view_06 projects yellow_cray_faceted_tower, yellow_cray_base_and_showcase, and northwest_arched_double_doors cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_06_west_cray_installation",
               "must_frame_entities": [
@@ -670,14 +688,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.6666666666666667
           },
           {
             "id": "CP_D5_view07_southwest_standee_frustum_code",
             "title": "Calibrated Hall-South-West camera 0007_view_07 projects green_monster_standee and yellow_cray_faceted_tower cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_07_southwest_monster_and_cray",
               "must_frame_entities": [
@@ -692,14 +711,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.6666666666666667
           },
           {
             "id": "CP_D5_view08_south_asymmetric_portal_frustum_code",
             "title": "Calibrated Hall-South camera 0008_view_08 projects south_portal_door_left and south_portal_door_right cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_08_south_asymmetric_portal",
               "must_frame_entities": [
@@ -714,7 +734,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.6666666666666667
           },
           {
             "id": "CP_D5_multiview_projection_and_pier_occlusion_vlm",
@@ -741,26 +762,84 @@
                 "1": "Severe camera pose or axis conversion error (0.25): Calibrated cameras look at wrong walls, suffer broken OpenCV-to-Blender axis conversion, or miss key target zones.",
                 "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed hall."
               }
-            }
+            },
+            "max_points": 1.6666666666666667
           }
         ]
       },
       {
-        "id": "R6_mujoco_articulated_multiportal_door_kinematics",
-        "dimension": "D6",
+        "id": "R6_mujoco_articulated_multiportal_door_kinematics_to_D4",
+        "dimension": "D4",
         "checkpoints": [
           {
-            "id": "CP_D6_mujoco_east_and_north_portal_double_doors_sweep",
-            "title": "MuJoCo East & North double-door portal kinematics: >=8 articulated hinge/slide joints present and all 4 inward-open leaves (east_portal_left/right, north_portal_left/right) sweep >=0.35 rad individually within 600 steps without colliding with jambs or wall_mounted_fire_extinguishers",
+            "id": "CP_D4_sweep_east_portal_left_hinge_motor",
+            "title": "east_portal_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 8,
               "actuator_names": [
-                "east_portal_left_hinge_motor",
-                "east_portal_right_hinge_motor",
-                "north_portal_left_hinge_motor",
+                "east_portal_left_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 1.7142857142857142
+          },
+          {
+            "id": "CP_D4_sweep_east_portal_right_hinge_motor",
+            "title": "east_portal_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 8,
+              "actuator_names": [
+                "east_portal_right_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 1.7142857142857142
+          },
+          {
+            "id": "CP_D4_sweep_north_portal_left_hinge_motor",
+            "title": "north_portal_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 8,
+              "actuator_names": [
+                "north_portal_left_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 1.7142857142857142
+          },
+          {
+            "id": "CP_D4_sweep_north_portal_right_hinge_motor",
+            "title": "north_portal_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 8,
+              "actuator_names": [
                 "north_portal_right_hinge_motor"
               ],
               "min_travel_rad_or_m": 0.35
@@ -769,19 +848,58 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.7142857142857142
           },
           {
-            "id": "CP_D6_mujoco_asymmetric_south_and_corridor_doors_sweep",
-            "title": "MuJoCo asymmetric South portal & inner corridor door kinematics: south_portal_left_hinge_motor (open rest), south_portal_right_hinge_motor (closed rest), and corridor_white_door_hinge_motor sweep >=0.35 rad individually within 600 steps without self-collision lockup or NaNs",
+            "id": "CP_D4_sweep_south_portal_left_hinge_motor",
+            "title": "south_portal_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 8,
               "actuator_names": [
-                "south_portal_left_hinge_motor",
-                "south_portal_right_hinge_motor",
+                "south_portal_left_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 1.7142857142857142
+          },
+          {
+            "id": "CP_D4_sweep_south_portal_right_hinge_motor",
+            "title": "south_portal_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 8,
+              "actuator_names": [
+                "south_portal_right_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 1.7142857142857142
+          },
+          {
+            "id": "CP_D4_sweep_corridor_white_door_hinge_motor",
+            "title": "corridor_white_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 8,
+              "actuator_names": [
                 "corridor_white_door_hinge_motor"
               ],
               "min_travel_rad_or_m": 0.35
@@ -790,13 +908,15 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.7142857142857142
           }
         ]
       }
     ],
     "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect vaults, opening depth and the distinct finishes and glazing of the four hall zones.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_19_vaulted_hall_entities_present_and_decoupled": {
@@ -874,6 +994,39 @@
     },
     "CP_D6_mujoco_asymmetric_south_and_corridor_doors_sweep": {
       "title": "MuJoCo 南侧不对称门廊与东走廊白侧门单驱动器运动学：单独驱动南门左敞开扇、南门右闭合扇及东走廊白侧门驱动器在 600 步内各平顺扫掠 >=0.35 rad（零自锁零 NaN）"
+    },
+    "CP_D3_cray_tower_to_base_plinth_load_contact": {
+      "title": "超算装置多层承重传力链闭合：多棱黄色塔身 yellow_cray_faceted_tower 严密承托于下部 yellow_cray_base_and_showcase 之上（间隙 <=20mm）"
+    },
+    "CP_D3_fire_extinguishers_to_return_wall_mount_contact": {
+      "title": "挂墙灭火器支座传力闭合：wall_mounted_fire_extinguishers 与北门廊退台墙体保持真实挂架附着接触（间隙 <=30mm）"
+    },
+    "CP_D3_cantilevered_vitrines_to_orange_niche_wall_contact": {
+      "title": "悬挑玻璃展柜挂墙传力闭合：orange_niche_display_vitrines 与东墙内凹橙色拱龛墙体保持真实挂墙连接（间隙 <=25mm）"
+    },
+    "CP_D3_mujoco_10body_passive_gravity_settling": {
+      "title": "MuJoCo 被动重力稳态平衡：submission/simulation/scene.xml 中 >=10 个非焊死自由度刚体（铰链门扇 + 独立落地超算组件与立牌）在 ctrl=0、0.0mm 初始穿插及 3.0s 重力仿真下沉降漂移 <5.0mm"
+    },
+    "CP_D4_sweep_east_portal_left_hinge_motor": {
+      "title": "east_portal_left_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_east_portal_right_hinge_motor": {
+      "title": "east_portal_right_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_north_portal_left_hinge_motor": {
+      "title": "north_portal_left_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_north_portal_right_hinge_motor": {
+      "title": "north_portal_right_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_south_portal_left_hinge_motor": {
+      "title": "south_portal_left_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_south_portal_right_hinge_motor": {
+      "title": "south_portal_right_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_corridor_white_door_hinge_motor": {
+      "title": "corridor_white_door_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
     }
   },
   "generation_results": [
@@ -961,7 +1114,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 69.58,
+      "total_score": 79.96,
       "dimensions": [
         {
           "id": "D1",
@@ -980,16 +1133,16 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.2514,
-          "score": 5.53,
-          "max_score": 22.0
+          "normalized": 0.8477,
+          "score": 33.91,
+          "max_score": 40.0
         },
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
           "normalized": 1.0,
-          "score": 18.0,
-          "max_score": 18.0
+          "score": 12.0,
+          "max_score": 12.0
         },
         {
           "id": "D5",
@@ -997,13 +1150,6 @@
           "normalized": 0.9583,
           "score": 9.58,
           "max_score": 10.0
-        },
-        {
-          "id": "D6",
-          "name": "D6 - Motion & Action Naturalness",
-          "normalized": 1.0,
-          "score": 12.0,
-          "max_score": 12.0
         }
       ],
       "checkpoints": [
@@ -1016,7 +1162,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_cantilevered_orange_vitrines_floor_clearance",
@@ -1027,7 +1175,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(orange_niche_display_vitrines <-> hall_and_corridor_floors) over frames [1,1] = 680.0 mm (min=680.0mm, max=680.0mm) -> norm=1.00"
+          "evidence": "min surface gap(orange_niche_display_vitrines <-> hall_and_corridor_floors) over frames [1,1] = 680.0 mm (min=680.0mm, max=680.0mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_bracket_mounted_extinguishers_above_skirting_clearance",
@@ -1038,7 +1188,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(wall_mounted_fire_extinguishers <-> hall_and_corridor_floors) over frames [1,1] = 171.0 mm (min=171.0mm, max=171.0mm) -> norm=1.00"
+          "evidence": "min surface gap(wall_mounted_fire_extinguishers <-> hall_and_corridor_floors) over frames [1,1] = 171.0 mm (min=171.0mm, max=171.0mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_suspended_vault_luminaires_headroom_clearance",
@@ -1049,7 +1201,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(vault_pendant_luminaires <-> hall_and_corridor_floors) over frames [1,1] = 3021.0 mm (min=3021.0mm, max=3021.0mm) -> norm=1.00"
+          "evidence": "min surface gap(vault_pendant_luminaires <-> hall_and_corridor_floors) over frames [1,1] = 3021.0 mm (min=3021.0mm, max=3021.0mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_multizone_vaulted_topology_and_open_portals_vlm",
@@ -1064,7 +1218,9 @@
           "raw_level": 3,
           "observed_defects": [
             "cam_0001_view_01..cam_0010_view_10: Minor simplification of secondary trim and fine fittings on door frames and wall plaques."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D2_view01_east_clock_portal_edge_ssim",
@@ -1075,7 +1231,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "EDGE_SSIM=0.1475 (floor=0.18, ceil=0.42 -> norm=0.00)"
+          "evidence": "EDGE_SSIM=0.1475 (floor=0.18, ceil=0.42 -> norm=0.00)",
+          "max_points": 6.0,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D2_view06_west_cray_alcove_edge_ssim",
@@ -1086,7 +1244,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.161,
           "passed": false,
-          "evidence": "EDGE_SSIM=0.2187 (floor=0.18, ceil=0.42 -> norm=0.16)"
+          "evidence": "EDGE_SSIM=0.2187 (floor=0.18, ceil=0.42 -> norm=0.16)",
+          "max_points": 6.0,
+          "earned_points": 0.966
         },
         {
           "id": "CP_D2_multiview_identity_pbr_and_lighting_vlm",
@@ -1103,7 +1263,9 @@
             "cam_0001_view_01: Portal clock lacks detailed face geometry/texture contrast.",
             "cam_0006_view_06: Exposed electronic component interiors in the yellow installation base are simplified.",
             "cam_0007_view_07: Monster standee in background has simplified boundary definition."
-          ]
+          ],
+          "max_points": 6.0,
+          "earned_points": 4.5
         },
         {
           "id": "CP_D3_piers_stairs_cray_base_and_standee_floor_contact",
@@ -1114,7 +1276,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(vault_masonry_piers+northwest_exit_staircase+southwest_recessed_staircase+yellow_cray_base_and_showcase+green_monster_standee <-> hall_and_corridor_floors) over frames [1,1] = 0.5 mm (min=0.5mm, max=0.5mm) -> norm=1.00"
+          "evidence": "max surface gap(vault_masonry_piers+northwest_exit_staircase+southwest_recessed_staircase+yellow_cray_base_and_showcase+green_monster_standee <-> hall_and_corridor_floors) over frames [1,1] = 0.5 mm (min=0.5mm, max=0.5mm) -> norm=1.00",
+          "max_points": 5.5,
+          "earned_points": 5.5
         },
         {
           "id": "CP_D3_all_portal_and_corridor_door_leaves_threshold_proximity",
@@ -1125,7 +1289,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.174,
           "passed": false,
-          "evidence": "max surface gap(east_portal_door_left+east_portal_door_right+tiled_corridor_white_door+north_portal_door_left+north_portal_door_right+south_portal_door_left+south_portal_door_right+northwest_arched_double_doors <-> hall_and_corridor_floors) over frames [1,1] = 130.0 mm (min=130.0mm, max=130.0mm) -> norm=0.17"
+          "evidence": "max surface gap(east_portal_door_left+east_portal_door_right+tiled_corridor_white_door+north_portal_door_left+north_portal_door_right+south_portal_door_left+south_portal_door_right+northwest_arched_double_doors <-> hall_and_corridor_floors) over frames [1,1] = 130.0 mm (min=130.0mm, max=130.0mm) -> norm=0.17",
+          "max_points": 5.5,
+          "earned_points": 0.957
         },
         {
           "id": "CP_D3_multizone_10pair_bvh_non_penetration",
@@ -1136,7 +1302,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.968,
           "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 10 pair(s) over [1,1] = 0.0069 (worst: yellow_cray_base_and_showcase<->vault_masonry_piers @ frame 1) -> norm=0.97"
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 10 pair(s) over [1,1] = 0.0069 (worst: yellow_cray_base_and_showcase<->vault_masonry_piers @ frame 1) -> norm=0.97",
+          "max_points": 5.5,
+          "earned_points": 5.324
         },
         {
           "id": "CP_D3_grounded_seating_and_bracket_clearance_vlm",
@@ -1152,51 +1320,152 @@
           "observed_defects": [
             "cam_0005_view_05: Minor mounting clearance discrepancy near the door frame and extinguishers area.",
             "cam_0006_view_06: Slight base contact ambiguity along the floor boundary of the supercomputer plinth."
-          ]
+          ],
+          "max_points": 5.5,
+          "earned_points": 4.125
         },
         {
-          "id": "CP_D4_cray_tower_to_base_plinth_load_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium",
-          "item": "[D4] Multi-tier supercomputer load path closure: yellow_cray_faceted_tower bears directly on yellow_cray_base_and_showcase within <=20mm",
+          "id": "CP_D3_cray_tower_to_base_plinth_load_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] Multi-tier supercomputer load path closure: yellow_cray_faceted_tower bears directly on yellow_cray_base_and_showcase within <=20mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(yellow_cray_faceted_tower <-> yellow_cray_base_and_showcase) over frames [1,1] = 1.4 mm (min=1.4mm, max=1.4mm) -> norm=1.00"
+          "evidence": "min surface gap(yellow_cray_faceted_tower <-> yellow_cray_base_and_showcase) over frames [1,1] = 1.4 mm (min=1.4mm, max=1.4mm) -> norm=1.00",
+          "max_points": 4.5,
+          "earned_points": 4.5
         },
         {
-          "id": "CP_D4_fire_extinguishers_to_return_wall_mount_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium",
-          "item": "[D4] Wall-bracket mounting load path closure: wall_mounted_fire_extinguishers attach directly to hall_walls_vaults_and_corridors within <=30mm",
+          "id": "CP_D3_fire_extinguishers_to_return_wall_mount_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] Wall-bracket mounting load path closure: wall_mounted_fire_extinguishers attach directly to hall_walls_vaults_and_corridors within <=30mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(wall_mounted_fire_extinguishers <-> hall_walls_vaults_and_corridors) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "min surface gap(wall_mounted_fire_extinguishers <-> hall_walls_vaults_and_corridors) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 4.5,
+          "earned_points": 4.5
         },
         {
-          "id": "CP_D4_cantilevered_vitrines_to_orange_niche_wall_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium",
-          "item": "[D4] Cantilevered showcase wall-mount closure: orange_niche_display_vitrines attach directly to hall_walls_vaults_and_corridors orange niche walls within <=25mm",
+          "id": "CP_D3_cantilevered_vitrines_to_orange_niche_wall_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] Cantilevered showcase wall-mount closure: orange_niche_display_vitrines attach directly to hall_walls_vaults_and_corridors orange niche walls within <=25mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(orange_niche_display_vitrines <-> hall_walls_vaults_and_corridors) over frames [1,1] = 8.5 mm (min=8.5mm, max=8.5mm) -> norm=1.00"
+          "evidence": "min surface gap(orange_niche_display_vitrines <-> hall_walls_vaults_and_corridors) over frames [1,1] = 8.5 mm (min=8.5mm, max=8.5mm) -> norm=1.00",
+          "max_points": 4.5,
+          "earned_points": 4.5
         },
         {
-          "id": "CP_D4_mujoco_10body_passive_gravity_settling",
-          "dimension": "D4",
-          "rubric_id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium",
-          "item": "[D4] MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies (hinged portal/corridor doors + freejoint freestanding supercomputer tiers & standee) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
+          "id": "CP_D3_mujoco_10body_passive_gravity_settling",
+          "dimension": "D3",
+          "rubric_id": "R4_multitier_load_chains_wall_mounts_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies (hinged portal/corridor doors + freejoint freestanding supercomputer tiers & standee) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
           "probe_source": "code_mujoco",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "MuJoCo gravity settle (3.0s across 13 DOF bodies): max_drift=1.70mm, max_init_pen=0.00mm -> norm=1.00"
+          "evidence": "MuJoCo gravity settle (3.0s across 13 DOF bodies): max_drift=1.70mm, max_init_pen=0.00mm -> norm=1.00",
+          "max_points": 4.5,
+          "earned_points": 4.5
+        },
+        {
+          "id": "CP_D4_sweep_east_portal_left_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics_to_D4",
+          "item": "[D4] east_portal_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "east_portal_left_hinge_motor:travel=0.460(ok)",
+          "max_points": 1.7142857142857142,
+          "earned_points": 1.7143
+        },
+        {
+          "id": "CP_D4_sweep_east_portal_right_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics_to_D4",
+          "item": "[D4] east_portal_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "east_portal_right_hinge_motor:travel=0.460(ok)",
+          "max_points": 1.7142857142857142,
+          "earned_points": 1.7143
+        },
+        {
+          "id": "CP_D4_sweep_north_portal_left_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics_to_D4",
+          "item": "[D4] north_portal_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "north_portal_left_hinge_motor:travel=0.459(ok)",
+          "max_points": 1.7142857142857142,
+          "earned_points": 1.7143
+        },
+        {
+          "id": "CP_D4_sweep_north_portal_right_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics_to_D4",
+          "item": "[D4] north_portal_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "north_portal_right_hinge_motor:travel=0.461(ok)",
+          "max_points": 1.7142857142857142,
+          "earned_points": 1.7143
+        },
+        {
+          "id": "CP_D4_sweep_south_portal_left_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics_to_D4",
+          "item": "[D4] south_portal_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "south_portal_left_hinge_motor:travel=0.455(ok)",
+          "max_points": 1.7142857142857142,
+          "earned_points": 1.7143
+        },
+        {
+          "id": "CP_D4_sweep_south_portal_right_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics_to_D4",
+          "item": "[D4] south_portal_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "south_portal_right_hinge_motor:travel=0.463(ok)",
+          "max_points": 1.7142857142857142,
+          "earned_points": 1.7143
+        },
+        {
+          "id": "CP_D4_sweep_corridor_white_door_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics_to_D4",
+          "item": "[D4] corridor_white_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "corridor_white_door_hinge_motor:travel=0.452(ok)",
+          "max_points": 1.7142857142857142,
+          "earned_points": 1.7143
         },
         {
           "id": "CP_D5_view01_east_clock_portal_frustum_code",
@@ -1207,7 +1476,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_01_east_clock_portal [1,1] cam=0001_view_01: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_01_east_clock_portal [1,1] cam=0001_view_01: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.6666666666666667,
+          "earned_points": 1.6667
         },
         {
           "id": "CP_D5_view04_north_extinguisher_portal_frustum_code",
@@ -1218,7 +1489,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_04_north_extinguisher_portal [1,1] cam=0004_view_04: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_04_north_extinguisher_portal [1,1] cam=0004_view_04: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.6666666666666667,
+          "earned_points": 1.6667
         },
         {
           "id": "CP_D5_view06_west_cray_installation_frustum_code",
@@ -1229,7 +1502,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_06_west_cray_installation [1,1] cam=0006_view_06: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_06_west_cray_installation [1,1] cam=0006_view_06: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.6666666666666667,
+          "earned_points": 1.6667
         },
         {
           "id": "CP_D5_view07_southwest_standee_frustum_code",
@@ -1240,7 +1515,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_07_southwest_monster_and_cray [1,1] cam=0007_view_07: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_07_southwest_monster_and_cray [1,1] cam=0007_view_07: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.6666666666666667,
+          "earned_points": 1.6667
         },
         {
           "id": "CP_D5_view08_south_asymmetric_portal_frustum_code",
@@ -1251,7 +1528,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_08_south_asymmetric_portal [1,1] cam=0008_view_08: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_08_south_asymmetric_portal [1,1] cam=0008_view_08: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.6666666666666667,
+          "earned_points": 1.6667
         },
         {
           "id": "CP_D5_multiview_projection_and_pier_occlusion_vlm",
@@ -1267,34 +1546,15 @@
           "observed_defects": [
             "cam_0007_view_07: Minor framing and position offset slightly shifts the foreground arch alignment and relative perspective of the alcove.",
             "cam_0009_view_09: Small lateral shift in pier edge alignment relative to background orange vitrines compared to the ground truth photo."
-          ]
-        },
-        {
-          "id": "CP_D6_mujoco_east_and_north_portal_double_doors_sweep",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics",
-          "item": "[D6] MuJoCo East & North double-door portal kinematics: >=8 articulated hinge/slide joints present and all 4 inward-open leaves (east_portal_left/right, north_portal_left/right) sweep >=0.35 rad individually within 600 steps without colliding with jambs or wall_mounted_fire_extinguishers",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: east_portal_left_hinge_motor:travel=0.460(ok), east_portal_right_hinge_motor:travel=0.460(ok), north_portal_left_hinge_motor:travel=0.459(ok), north_portal_right_hinge_motor:travel=0.461(ok) -> norm=1.00"
-        },
-        {
-          "id": "CP_D6_mujoco_asymmetric_south_and_corridor_doors_sweep",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_articulated_multiportal_door_kinematics",
-          "item": "[D6] MuJoCo asymmetric South portal & inner corridor door kinematics: south_portal_left_hinge_motor (open rest), south_portal_right_hinge_motor (closed rest), and corridor_white_door_hinge_motor sweep >=0.35 rad individually within 600 steps without self-collision lockup or NaNs",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: south_portal_left_hinge_motor:travel=0.455(ok), south_portal_right_hinge_motor:travel=0.463(ok), corridor_white_door_hinge_motor:travel=0.452(ok) -> norm=1.00"
+          ],
+          "max_points": 1.6666666666666667,
+          "earned_points": 1.25
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 69.58 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 79.96 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

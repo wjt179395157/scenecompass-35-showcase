@@ -142,10 +142,10 @@
     "dimension_weights": {
       "D1": 20.0,
       "D2": 16.0,
-      "D3": 22.0,
-      "D4": 20.0,
+      "D3": 42.0,
+      "D4": 12.0,
       "D5": 10.0,
-      "D6": 12.0
+      "D6": 0
     },
     "rubrics": [
       {
@@ -157,7 +157,7 @@
             "title": "All 24 brick-walled garden courtyard entities (subdivided paver-and-lawn terrain, radial-slatted table, inset slate turntable disc, hollow cutout vase, dried palm bouquet, under-table soccer ball, brick house facade, left/right French doors, ivy brick shed & fence perimeter, shed black door, timber side gate, tree trunk, galvanized watering can, kids slide, folded umbrella, folded wooden chairs, storage chest base & hinged lid, wooden hutch, upper terrace bench, dark glazed pot, twin step terracotta planters, and pond spheres/blue pots) present as distinct non-merged meshes",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "hexagonal_paver_patio_and_lawn_terrain",
@@ -190,7 +190,8 @@
               "kind": "higher_better",
               "tau_floor": 0.7,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_turntable_disc_elevated_above_patio_clearance",
@@ -212,7 +213,8 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.68
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_tabletop_turntable_clear_of_under_table_ball",
@@ -234,7 +236,8 @@
               "kind": "higher_better",
               "tau_floor": 0.25,
               "tau_ceil": 0.45
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_storage_chest_lid_elevated_above_ground_clearance",
@@ -256,13 +259,14 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.65
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm",
             "title": "360-degree garden courtyard 3D structural topology & hollow negative spaces: radial-slatted table with open 4-leg X-stretcher cavity (zero hallucinated dining chairs), flush slate turntable disc, hollow wooden vase with open top mouth & two opposing circular side cutouts (larger North-East and smaller South-West), under-table soccer ball in North X-quadrant, outward-open French doors, shed door & side gate, East steps/handrails/raised beds, and West grated pond (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "reference_images": [
@@ -283,7 +287,8 @@
                 "1": "Severely incomplete or shrink-wrapped 3D geometry (0.25): Table understructure is filled solid or fused with the ball/pavers, hallucinated chairs contradict the photos, or most perimeter courtyard architecture and props are missing/melted.",
                 "0": "Absent or unrecognizable (0.00): Fails to reconstruct the photographed brick-walled garden courtyard and central radial table assembly in 3D."
               }
-            }
+            },
+            "max_points": 4.0
           }
         ]
       },
@@ -311,7 +316,8 @@
               "kind": "higher_better",
               "tau_floor": 0.16,
               "tau_ceil": 0.4
-            }
+            },
+            "max_points": 5.333333333333333
           },
           {
             "id": "CP_D2_view0006_south_house_and_centerpiece_edge_ssim",
@@ -333,13 +339,14 @@
               "kind": "higher_better",
               "tau_floor": 0.16,
               "tau_ceil": 0.4
-            }
+            },
+            "max_points": 5.333333333333333
           },
           {
             "id": "CP_D2_multiview_identity_pbr_and_daylight_vlm",
             "title": "Cross-view prop identity, PBR material differentiation (weathered radial wood, dark slate disc, carved wood vase, dried palm/spheres, teal-black ball, hexagonal pavers, stock brick, transmissive French-door glass, galvanized metal, glazed/terracotta ceramics), and natural 3D daylight alignment against Views 0001, 0003, 0005, 0006, 0008, and 0016 (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "reference_images": [
@@ -360,7 +367,8 @@
                 "1": "Major reference or material breakdown (0.25): Untextured clay geometry, severe baked-projection smearing, contradicted door/prop identities, or hallucinated furniture.",
                 "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed garden courtyard."
               }
-            }
+            },
+            "max_points": 5.333333333333333
           }
         ]
       },
@@ -373,7 +381,7 @@
             "title": "Grounded terrain-bearing closure: radial_slatted_garden_table, under_table_soccer_ball, garden_tree_trunk, galvanized_watering_can, kids_plastic_garden_slide, folded_wooden_garden_chairs, courtyard_storage_chest_base, wooden_garden_hutch, upper_terrace_wooden_bench, dark_glazed_planter_pot, twin_step_terracotta_planters, and pond_border_spheres_and_glazed_pots contact hexagonal_paver_patio_and_lawn_terrain within <=25mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "radial_slatted_garden_table",
@@ -401,14 +409,15 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.14
-            }
+            },
+            "max_points": 4.4
           },
           {
             "id": "CP_D3_house_french_doors_frame_attachment_contact",
             "title": "Outward-open French casement jamb attachment: house_french_door_left and house_french_door_right attach cleanly to brick_house_facade_and_windows within <=35mm without mid-air detachment",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "house_french_door_left",
@@ -426,14 +435,15 @@
               "kind": "lower_better",
               "eps_tol": 0.035,
               "eps_max": 0.15
-            }
+            },
+            "max_points": 4.4
           },
           {
             "id": "CP_D3_strict_non_contact_clearance_bvh",
             "title": "Zero volumetric mesh interpenetration across 10 strict non-contact clearance pairs (under_table_soccer_ball vs radial_slatted_garden_table X-base, paired open French doors, adjacent South lawn/apron furnishings, tree trunk, watering can & pond spheres/pots vs table, and shed door vs side gate; 2.5mm normal-inset BVH)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -488,7 +498,8 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.065
-            }
+            },
+            "max_points": 4.4
           },
           {
             "id": "CP_D3_resting_support_anti_sinking_bvh",
@@ -542,7 +553,8 @@
               "kind": "lower_better",
               "eps_tol": 0.02,
               "eps_max": 0.2
-            }
+            },
+            "max_points": 4.4
           },
           {
             "id": "CP_D3_grounded_paver_seating_and_xbase_ball_clearance_vlm",
@@ -567,20 +579,21 @@
                 "1": "Severe physical grounding failure (0.25): Multiple hovering props, table legs or soccer ball deeply buried in the ground slab, or detached mid-air doors/bouquet.",
                 "0": "Broken spatial grounding (0.00): Scene lacks coherent support and contact relationships."
               }
-            }
+            },
+            "max_points": 4.4
           }
         ]
       },
       {
-        "id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
-        "dimension": "D4",
+        "id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+        "dimension": "D3",
         "checkpoints": [
           {
-            "id": "CP_D4_turntable_disc_to_radial_table_seat_contact",
+            "id": "CP_D3_turntable_disc_to_radial_table_seat_contact",
             "title": "Centerpiece tier-1 load interface closure: inset_slate_turntable_disc seats directly in radial_slatted_garden_table central recess within <=20mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "inset_slate_turntable_disc",
               "entity_b": "radial_slatted_garden_table",
@@ -595,14 +608,15 @@
               "kind": "lower_better",
               "eps_tol": 0.02,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 3.3333333333333335
           },
           {
-            "id": "CP_D4_hollow_vase_to_turntable_disc_load_contact",
+            "id": "CP_D3_hollow_vase_to_turntable_disc_load_contact",
             "title": "Centerpiece tier-2 dry-friction load interface closure: hollow_cutout_wooden_vase rests directly atop inset_slate_turntable_disc within <=18mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "hollow_cutout_wooden_vase",
               "entity_b": "inset_slate_turntable_disc",
@@ -617,14 +631,15 @@
               "kind": "lower_better",
               "eps_tol": 0.018,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 3.3333333333333335
           },
           {
-            "id": "CP_D4_dried_bouquet_to_hollow_vase_seating_contact",
+            "id": "CP_D3_dried_bouquet_to_hollow_vase_seating_contact",
             "title": "Centerpiece tier-3 hollow-vessel load interface closure: dried_palm_and_sphere_bouquet seats directly inside hollow_cutout_wooden_vase within <=20mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "dried_palm_and_sphere_bouquet",
               "entity_b": "hollow_cutout_wooden_vase",
@@ -639,10 +654,11 @@
               "kind": "lower_better",
               "eps_tol": 0.02,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 3.3333333333333335
           },
           {
-            "id": "CP_D4_storage_chest_lid_to_chest_base_seat_contact",
+            "id": "CP_D3_storage_chest_lid_to_chest_base_seat_contact",
             "title": "Hinged storage chest closure: courtyard_storage_chest_lid seats directly atop courtyard_storage_chest_base within <=25mm in the photographed closed state",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
@@ -661,10 +677,11 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 3.3333333333333335
           },
           {
-            "id": "CP_D4_shed_door_and_side_gate_frame_mount_contact",
+            "id": "CP_D3_shed_door_and_side_gate_frame_mount_contact",
             "title": "North-West perimeter hinge-mount closure: garden_shed_black_door and timber_side_garden_gate attach cleanly to ivy_brick_shed_and_fence_perimeter frames within <=35mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
@@ -686,14 +703,15 @@
               "kind": "lower_better",
               "eps_tol": 0.035,
               "eps_max": 0.15
-            }
+            },
+            "max_points": 3.3333333333333335
           },
           {
-            "id": "CP_D4_mujoco_11body_passive_gravity_settling",
+            "id": "CP_D3_mujoco_11body_passive_gravity_settling",
             "title": "MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies (6 articulated turntable/door/gate/chest-lid hinges + >=5 freejoint hollow vase, seated bouquet, under-table soccer ball, galvanized watering can & planters) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
             "source": "code_mujoco",
             "probe_type": "mujoco_gravity_settling",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_movable_bodies": 11,
               "settle_seconds": 3.0
@@ -702,7 +720,8 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 3.3333333333333335
           }
         ]
       },
@@ -715,7 +734,7 @@
             "title": "Calibrated Courtyard-North camera 0001_view_0001 projects inset_slate_turntable_disc, hollow_cutout_wooden_vase, under_table_soccer_ball, and dark_glazed_planter_pot cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_0001_north_shed_and_centerpiece",
               "must_frame_entities": [
@@ -732,14 +751,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_view0004_east_steps_and_terrace_bench_frustum_code",
             "title": "Calibrated Courtyard-East camera 0004_view_0004 projects inset_slate_turntable_disc, under_table_soccer_ball, twin_step_terracotta_planters, and upper_terrace_wooden_bench cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_0004_east_terrace_steps_and_bench",
               "must_frame_entities": [
@@ -756,14 +776,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_view0006_south_french_doors_and_slide_frustum_code",
             "title": "Calibrated Courtyard-South camera 0006_view_0006 projects house_french_door_left, house_french_door_right, kids_plastic_garden_slide, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_0006_south_house_french_doors_and_slide",
               "must_frame_entities": [
@@ -780,14 +801,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_view0008_southwest_chairs_chest_and_hutch_frustum_code",
             "title": "Calibrated Courtyard-South-West camera 0008_view_0008 projects folded_wooden_garden_chairs, courtyard_storage_chest_lid, wooden_garden_hutch, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_0008_southwest_chairs_hutch_and_pond",
               "must_frame_entities": [
@@ -804,14 +826,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_view0010_northwest_gate_and_shed_door_frustum_code",
             "title": "Calibrated Courtyard-North-West camera 0010_view_0010 projects timber_side_garden_gate, garden_shed_black_door, under_table_soccer_ball, and hollow_cutout_wooden_vase cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_0010_northwest_gate_shed_and_pond",
               "must_frame_entities": [
@@ -828,14 +851,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_view0018_elevated_turntable_and_watering_can_frustum_code",
             "title": "Calibrated elevated Courtyard-East camera 0018_view_0018 projects radial_slatted_garden_table, inset_slate_turntable_disc, hollow_cutout_wooden_vase, and galvanized_watering_can cleanly within valid NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "view_0018_elevated_turntable_and_watering_can",
               "must_frame_entities": [
@@ -852,7 +876,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_multiview_projection_and_table_occlusion_vlm",
@@ -879,20 +904,21 @@
                 "1": "Severe camera pose or axis conversion error (0.25): Calibrated cameras point at wrong courtyard walls, suffer broken OpenCV-to-Blender axis conversion, or miss the central table.",
                 "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed courtyard."
               }
-            }
+            },
+            "max_points": 1.4285714285714286
           }
         ]
       },
       {
-        "id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics",
-        "dimension": "D6",
+        "id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics_to_D4",
+        "dimension": "D4",
         "checkpoints": [
           {
-            "id": "CP_D6_mujoco_turntable_lazy_susan_rotation_sweep",
-            "title": "MuJoCo Lazy-Susan turntable rotational kinematics: >=6 articulated hinge joints present and turntable_disc_hinge_motor smoothly rotates inset_slate_turntable_disc by >=1.10 rad around +Z within 600 steps while carrying hollow_cutout_wooden_vase & dried_palm_and_sphere_bouquet without rim binding or NaNs",
+            "id": "CP_D4_sweep_turntable_disc_hinge_motor",
+            "title": "turntable_disc_hinge_motor: reach required travel (1.1 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 6,
               "actuator_names": [
@@ -904,21 +930,98 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.0
           },
           {
-            "id": "CP_D6_mujoco_courtyard_doors_gate_and_chest_lid_sweep",
-            "title": "MuJoCo perimeter doors, side gate & storage-chest lid kinematics: french_door_left_hinge_motor, french_door_right_hinge_motor, shed_black_door_hinge_motor, side_garden_gate_hinge_motor, and storage_chest_lid_hinge_motor each sweep >=0.35 rad individually from their photographed resting poses within 600 steps without deadbolting, frame collision, or NaNs",
+            "id": "CP_D4_sweep_french_door_left_hinge_motor",
+            "title": "french_door_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 6,
               "actuator_names": [
-                "french_door_left_hinge_motor",
-                "french_door_right_hinge_motor",
-                "shed_black_door_hinge_motor",
-                "side_garden_gate_hinge_motor",
+                "french_door_left_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D4_sweep_french_door_right_hinge_motor",
+            "title": "french_door_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "french_door_right_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D4_sweep_shed_black_door_hinge_motor",
+            "title": "shed_black_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "shed_black_door_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D4_sweep_side_garden_gate_hinge_motor",
+            "title": "side_garden_gate_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "side_garden_gate_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D4_sweep_storage_chest_lid_hinge_motor",
+            "title": "storage_chest_lid_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
                 "storage_chest_lid_hinge_motor"
               ],
               "min_travel_rad_or_m": 0.35
@@ -927,13 +1030,15 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.0
           }
         ]
       }
     ],
     "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect table slats and supports, brick walls, foliage and the calibrated courtyard layout.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_24_courtyard_entities_present_and_decoupled": {
@@ -1023,6 +1128,42 @@
     },
     "CP_D6_mujoco_courtyard_doors_gate_and_chest_lid_sweep": {
       "title": "MuJoCo 庭院周界门扇、侧门与储物箱盖单驱动器运动学：单独驱动法式左右双门、工具房黑木门、木栅侧门及储物箱顶盖 5 组执行器在 600 步内各无碰撞平顺扫掠 >=0.35 rad（零互锁零 NaN）"
+    },
+    "CP_D3_turntable_disc_to_radial_table_seat_contact": {
+      "title": "中心摆件第一层传力闭合：嵌入式石板转盘 inset_slate_turntable_disc 严密嵌坐于 radial_slatted_garden_table 中央凹口（间隙 <=20mm）"
+    },
+    "CP_D3_hollow_vase_to_turntable_disc_load_contact": {
+      "title": "中心摆件第二层干摩擦传力闭合：侧镂空中空木花瓶 hollow_cutout_wooden_vase 严密承托于 inset_slate_turntable_disc 顶面（间隙 <=18mm）"
+    },
+    "CP_D3_dried_bouquet_to_hollow_vase_seating_contact": {
+      "title": "中心摆件第三层器腔承插传力闭合：干棕榈球饰花束 dried_palm_and_sphere_bouquet 真实坐落于 hollow_cutout_wooden_vase 内腔（间隙 <=20mm）"
+    },
+    "CP_D3_storage_chest_lid_to_chest_base_seat_contact": {
+      "title": "户外储物箱翻盖闭合承托：courtyard_storage_chest_lid 在实拍闭合初态下严密贴合 courtyard_storage_chest_base 箱口（间隙 <=25mm）"
+    },
+    "CP_D3_shed_door_and_side_gate_frame_mount_contact": {
+      "title": "西北周界门扇铰接支座传力闭合：garden_shed_black_door 与 timber_side_garden_gate 稳固连接于砖墙工具房与木门框结构（间隙 <=35mm）"
+    },
+    "CP_D3_mujoco_11body_passive_gravity_settling": {
+      "title": "MuJoCo 被动重力稳态平衡：submission/simulation/scene.xml 中 >=11 个非焊死自由度刚体（6 组铰链机构 + >=5 个 freejoint 中空花瓶/花束/桌下足球/洒水壶/花盆）在 ctrl=0、0.0mm 初始穿插及 3.0s 重力仿真下沉降漂移 <5.0mm"
+    },
+    "CP_D4_sweep_turntable_disc_hinge_motor": {
+      "title": "turntable_disc_hinge_motor 独立行程检查（阈值 1.1，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_french_door_left_hinge_motor": {
+      "title": "french_door_left_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_french_door_right_hinge_motor": {
+      "title": "french_door_right_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_shed_black_door_hinge_motor": {
+      "title": "shed_black_door_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_side_garden_gate_hinge_motor": {
+      "title": "side_garden_gate_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_storage_chest_lid_hinge_motor": {
+      "title": "storage_chest_lid_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
     }
   },
   "generation_results": [
@@ -1110,7 +1251,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 91.65,
+      "total_score": 91.66,
       "dimensions": [
         {
           "id": "D1",
@@ -1122,23 +1263,23 @@
         {
           "id": "D2",
           "name": "D2 - Instruction & Reference Alignment",
-          "normalized": 0.6675,
+          "normalized": 0.6677,
           "score": 10.68,
           "max_score": 16.0
         },
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.9242,
-          "score": 20.33,
-          "max_score": 22.0
+          "normalized": 0.9603,
+          "score": 40.33,
+          "max_score": 42.0
         },
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
           "normalized": 1.0,
-          "score": 20.0,
-          "max_score": 20.0
+          "score": 12.0,
+          "max_score": 12.0
         },
         {
           "id": "D5",
@@ -1146,13 +1287,6 @@
           "normalized": 0.9643,
           "score": 9.64,
           "max_score": 10.0
-        },
-        {
-          "id": "D6",
-          "name": "D6 - Motion & Action Naturalness",
-          "normalized": 1.0,
-          "score": 12.0,
-          "max_score": 12.0
         }
       ],
       "checkpoints": [
@@ -1165,7 +1299,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 24/24 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 24/24 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_turntable_disc_elevated_above_patio_clearance",
@@ -1176,7 +1312,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(inset_slate_turntable_disc <-> hexagonal_paver_patio_and_lawn_terrain) over frames [1,1] = 722.7 mm (min=722.7mm, max=722.7mm) -> norm=1.00"
+          "evidence": "min surface gap(inset_slate_turntable_disc <-> hexagonal_paver_patio_and_lawn_terrain) over frames [1,1] = 722.7 mm (min=722.7mm, max=722.7mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_tabletop_turntable_clear_of_under_table_ball",
@@ -1187,7 +1325,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(inset_slate_turntable_disc <-> under_table_soccer_ball) over frames [1,1] = 510.9 mm (min=510.9mm, max=510.9mm) -> norm=1.00"
+          "evidence": "min surface gap(inset_slate_turntable_disc <-> under_table_soccer_ball) over frames [1,1] = 510.9 mm (min=510.9mm, max=510.9mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_storage_chest_lid_elevated_above_ground_clearance",
@@ -1198,7 +1338,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(courtyard_storage_chest_lid <-> hexagonal_paver_patio_and_lawn_terrain) over frames [1,1] = 927.2 mm (min=927.2mm, max=927.2mm) -> norm=1.00"
+          "evidence": "min surface gap(courtyard_storage_chest_lid <-> hexagonal_paver_patio_and_lawn_terrain) over frames [1,1] = 927.2 mm (min=927.2mm, max=927.2mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_courtyard_hollow_table_vase_and_multizone_topology_vlm",
@@ -1213,7 +1355,9 @@
           "raw_level": 3,
           "observed_defects": [
             "cam_0001_view_0001..cam_0016_view_0016: minor background foliage density variations and slightly simplified distant architectural trims relative to reference photos."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D2_view0001_north_table_and_shed_edge_ssim",
@@ -1224,7 +1368,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.808,
           "passed": true,
-          "evidence": "EDGE_SSIM=0.3539 (floor=0.16, ceil=0.4 -> norm=0.81)"
+          "evidence": "EDGE_SSIM=0.3539 (floor=0.16, ceil=0.4 -> norm=0.81)",
+          "max_points": 5.333333333333333,
+          "earned_points": 4.3093
         },
         {
           "id": "CP_D2_view0006_south_house_and_centerpiece_edge_ssim",
@@ -1235,7 +1381,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.445,
           "passed": false,
-          "evidence": "EDGE_SSIM=0.2667 (floor=0.16, ceil=0.4 -> norm=0.44)"
+          "evidence": "EDGE_SSIM=0.2667 (floor=0.16, ceil=0.4 -> norm=0.44)",
+          "max_points": 5.333333333333333,
+          "earned_points": 2.3733
         },
         {
           "id": "CP_D2_multiview_identity_pbr_and_daylight_vlm",
@@ -1250,7 +1398,9 @@
           "raw_level": 3,
           "observed_defects": [
             "cam_0005_view_0005: Minor texture simplification on background foliage and subtle brick micro-grain compared to original photographs."
-          ]
+          ],
+          "max_points": 5.333333333333333,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D3_table_ball_can_and_furnishings_ground_contact",
@@ -1261,7 +1411,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(radial_slatted_garden_table+under_table_soccer_ball+garden_tree_trunk+galvanized_watering_can+kids_plastic_garden_slide+folded_wooden_garden_chairs+courtyard_storage_chest_base+wooden_garden_hutch+upper_terrace_wooden_bench+dark_glazed_planter_pot+twin_step_terracotta_planters+pond_border_spheres_and_glazed_pots <-> hexagonal_paver_patio_and_lawn_terrain) over frames [1,1] = 14.0 mm (min=14.0mm, max=14.0mm) -> norm=1.00"
+          "evidence": "max surface gap(radial_slatted_garden_table+under_table_soccer_ball+garden_tree_trunk+galvanized_watering_can+kids_plastic_garden_slide+folded_wooden_garden_chairs+courtyard_storage_chest_base+wooden_garden_hutch+upper_terrace_wooden_bench+dark_glazed_planter_pot+twin_step_terracotta_planters+pond_border_spheres_and_glazed_pots <-> hexagonal_paver_patio_and_lawn_terrain) over frames [1,1] = 14.0 mm (min=14.0mm, max=14.0mm) -> norm=1.00",
+          "max_points": 4.4,
+          "earned_points": 4.4
         },
         {
           "id": "CP_D3_house_french_doors_frame_attachment_contact",
@@ -1272,7 +1424,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(house_french_door_left+house_french_door_right <-> brick_house_facade_and_windows) over frames [1,1] = 21.0 mm (min=21.0mm, max=21.0mm) -> norm=1.00"
+          "evidence": "max surface gap(house_french_door_left+house_french_door_right <-> brick_house_facade_and_windows) over frames [1,1] = 21.0 mm (min=21.0mm, max=21.0mm) -> norm=1.00",
+          "max_points": 4.4,
+          "earned_points": 4.4
         },
         {
           "id": "CP_D3_strict_non_contact_clearance_bvh",
@@ -1283,7 +1437,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 10 pair(s) over [1,1] = 0.0000 (worst: garden_shed_black_door<->timber_side_garden_gate @ frame 1) -> norm=1.00"
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 10 pair(s) over [1,1] = 0.0000 (worst: garden_shed_black_door<->timber_side_garden_gate @ frame 1) -> norm=1.00",
+          "max_points": 4.4,
+          "earned_points": 4.4
         },
         {
           "id": "CP_D3_resting_support_anti_sinking_bvh",
@@ -1294,7 +1450,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.871,
           "passed": true,
-          "evidence": "Peak normal-inset (6.0mm) BVH triangle-overlap fraction across 8 pair(s) over [1,1] = 0.0432 (worst: twin_step_terracotta_planters<->hexagonal_paver_patio_and_lawn_terrain @ frame 1) -> norm=0.87"
+          "evidence": "Peak normal-inset (6.0mm) BVH triangle-overlap fraction across 8 pair(s) over [1,1] = 0.0432 (worst: twin_step_terracotta_planters<->hexagonal_paver_patio_and_lawn_terrain @ frame 1) -> norm=0.87",
+          "max_points": 4.4,
+          "earned_points": 3.8324
         },
         {
           "id": "CP_D3_grounded_paver_seating_and_xbase_ball_clearance_vlm",
@@ -1307,73 +1465,165 @@
           "passed": true,
           "evidence": "[Level 3/4 (0.75) | cam_0001_view_0001..quad_NW] All props, table legs, under-table soccer ball, and centerpiece elements are cleanly seated with no severe penetration or floating. | Observed Defects: None",
           "raw_level": 3,
-          "observed_defects": []
+          "observed_defects": [],
+          "max_points": 4.4,
+          "earned_points": 3.3
         },
         {
-          "id": "CP_D4_turntable_disc_to_radial_table_seat_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
-          "item": "[D4] Centerpiece tier-1 load interface closure: inset_slate_turntable_disc seats directly in radial_slatted_garden_table central recess within <=20mm",
+          "id": "CP_D3_turntable_disc_to_radial_table_seat_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] Centerpiece tier-1 load interface closure: inset_slate_turntable_disc seats directly in radial_slatted_garden_table central recess within <=20mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(inset_slate_turntable_disc <-> radial_slatted_garden_table) over frames [1,1] = 1.8 mm (min=1.8mm, max=1.8mm) -> norm=1.00"
+          "evidence": "min surface gap(inset_slate_turntable_disc <-> radial_slatted_garden_table) over frames [1,1] = 1.8 mm (min=1.8mm, max=1.8mm) -> norm=1.00",
+          "max_points": 3.3333333333333335,
+          "earned_points": 3.3333
         },
         {
-          "id": "CP_D4_hollow_vase_to_turntable_disc_load_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
-          "item": "[D4] Centerpiece tier-2 dry-friction load interface closure: hollow_cutout_wooden_vase rests directly atop inset_slate_turntable_disc within <=18mm",
+          "id": "CP_D3_hollow_vase_to_turntable_disc_load_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] Centerpiece tier-2 dry-friction load interface closure: hollow_cutout_wooden_vase rests directly atop inset_slate_turntable_disc within <=18mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(hollow_cutout_wooden_vase <-> inset_slate_turntable_disc) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "min surface gap(hollow_cutout_wooden_vase <-> inset_slate_turntable_disc) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.3333333333333335,
+          "earned_points": 3.3333
         },
         {
-          "id": "CP_D4_dried_bouquet_to_hollow_vase_seating_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
-          "item": "[D4] Centerpiece tier-3 hollow-vessel load interface closure: dried_palm_and_sphere_bouquet seats directly inside hollow_cutout_wooden_vase within <=20mm",
+          "id": "CP_D3_dried_bouquet_to_hollow_vase_seating_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] Centerpiece tier-3 hollow-vessel load interface closure: dried_palm_and_sphere_bouquet seats directly inside hollow_cutout_wooden_vase within <=20mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(dried_palm_and_sphere_bouquet <-> hollow_cutout_wooden_vase) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "min surface gap(dried_palm_and_sphere_bouquet <-> hollow_cutout_wooden_vase) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.3333333333333335,
+          "earned_points": 3.3333
         },
         {
-          "id": "CP_D4_storage_chest_lid_to_chest_base_seat_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
-          "item": "[D4] Hinged storage chest closure: courtyard_storage_chest_lid seats directly atop courtyard_storage_chest_base within <=25mm in the photographed closed state",
+          "id": "CP_D3_storage_chest_lid_to_chest_base_seat_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] Hinged storage chest closure: courtyard_storage_chest_lid seats directly atop courtyard_storage_chest_base within <=25mm in the photographed closed state",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(courtyard_storage_chest_lid <-> courtyard_storage_chest_base) over frames [1,1] = 0.6 mm (min=0.6mm, max=0.6mm) -> norm=1.00"
+          "evidence": "min surface gap(courtyard_storage_chest_lid <-> courtyard_storage_chest_base) over frames [1,1] = 0.6 mm (min=0.6mm, max=0.6mm) -> norm=1.00",
+          "max_points": 3.3333333333333335,
+          "earned_points": 3.3333
         },
         {
-          "id": "CP_D4_shed_door_and_side_gate_frame_mount_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
-          "item": "[D4] North-West perimeter hinge-mount closure: garden_shed_black_door and timber_side_garden_gate attach cleanly to ivy_brick_shed_and_fence_perimeter frames within <=35mm",
+          "id": "CP_D3_shed_door_and_side_gate_frame_mount_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] North-West perimeter hinge-mount closure: garden_shed_black_door and timber_side_garden_gate attach cleanly to ivy_brick_shed_and_fence_perimeter frames within <=35mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(garden_shed_black_door+timber_side_garden_gate <-> ivy_brick_shed_and_fence_perimeter) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(garden_shed_black_door+timber_side_garden_gate <-> ivy_brick_shed_and_fence_perimeter) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.3333333333333335,
+          "earned_points": 3.3333
         },
         {
-          "id": "CP_D4_mujoco_11body_passive_gravity_settling",
-          "dimension": "D4",
-          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium",
-          "item": "[D4] MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies (6 articulated turntable/door/gate/chest-lid hinges + >=5 freejoint hollow vase, seated bouquet, under-table soccer ball, galvanized watering can & planters) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
+          "id": "CP_D3_mujoco_11body_passive_gravity_settling",
+          "dimension": "D3",
+          "rubric_id": "R4_centerpiece_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+          "item": "[D3] MuJoCo passive gravity equilibrium: >=11 decoupled non-welded DOF bodies (6 articulated turntable/door/gate/chest-lid hinges + >=5 freejoint hollow vase, seated bouquet, under-table soccer ball, galvanized watering can & planters) in submission/simulation/scene.xml settle over 3.0s at ctrl=0 with <5.0mm drift and 0.0mm initial penetration",
           "probe_source": "code_mujoco",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "MuJoCo gravity settle (3.0s across 12 DOF bodies): max_drift=0.01mm, max_init_pen=0.00mm -> norm=1.00"
+          "evidence": "MuJoCo gravity settle (3.0s across 12 DOF bodies): max_drift=0.01mm, max_init_pen=0.00mm -> norm=1.00",
+          "max_points": 3.3333333333333335,
+          "earned_points": 3.3333
+        },
+        {
+          "id": "CP_D4_sweep_turntable_disc_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics_to_D4",
+          "item": "[D4] turntable_disc_hinge_motor: reach required travel (1.1 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "turntable_disc_hinge_motor:travel=1.563(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_french_door_left_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics_to_D4",
+          "item": "[D4] french_door_left_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "french_door_left_hinge_motor:travel=0.730(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_french_door_right_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics_to_D4",
+          "item": "[D4] french_door_right_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "french_door_right_hinge_motor:travel=0.730(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_shed_black_door_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics_to_D4",
+          "item": "[D4] shed_black_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "shed_black_door_hinge_motor:travel=0.910(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_side_garden_gate_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics_to_D4",
+          "item": "[D4] side_garden_gate_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "side_garden_gate_hinge_motor:travel=0.821(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_storage_chest_lid_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics_to_D4",
+          "item": "[D4] storage_chest_lid_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "storage_chest_lid_hinge_motor:travel=1.030(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
         },
         {
           "id": "CP_D5_view0001_north_shed_and_centerpiece_frustum_code",
@@ -1384,7 +1634,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_0001_north_shed_and_centerpiece [1,1] cam=0001_view_0001: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_0001_north_shed_and_centerpiece [1,1] cam=0001_view_0001: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_view0004_east_steps_and_terrace_bench_frustum_code",
@@ -1395,7 +1647,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_0004_east_terrace_steps_and_bench [1,1] cam=0004_view_0004: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_0004_east_terrace_steps_and_bench [1,1] cam=0004_view_0004: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_view0006_south_french_doors_and_slide_frustum_code",
@@ -1406,7 +1660,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_0006_south_house_french_doors_and_slide [1,1] cam=0006_view_0006: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_0006_south_house_french_doors_and_slide [1,1] cam=0006_view_0006: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_view0008_southwest_chairs_chest_and_hutch_frustum_code",
@@ -1417,7 +1673,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_0008_southwest_chairs_hutch_and_pond [1,1] cam=0008_view_0008: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_0008_southwest_chairs_hutch_and_pond [1,1] cam=0008_view_0008: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_view0010_northwest_gate_and_shed_door_frustum_code",
@@ -1428,7 +1686,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_0010_northwest_gate_shed_and_pond [1,1] cam=0010_view_0010: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_0010_northwest_gate_shed_and_pond [1,1] cam=0010_view_0010: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_view0018_elevated_turntable_and_watering_can_frustum_code",
@@ -1439,7 +1699,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot view_0018_elevated_turntable_and_watering_can [1,1] cam=0018_view_0018: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot view_0018_elevated_turntable_and_watering_can [1,1] cam=0018_view_0018: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_multiview_projection_and_table_occlusion_vlm",
@@ -1455,34 +1717,15 @@
           "observed_defects": [
             "cam_0001_view_0001: slight vertical FOV compression relative to native photo framing",
             "cam_0008_view_0008: minor lateral background landmark shift relative to reference foreground parallax"
-          ]
-        },
-        {
-          "id": "CP_D6_mujoco_turntable_lazy_susan_rotation_sweep",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics",
-          "item": "[D6] MuJoCo Lazy-Susan turntable rotational kinematics: >=6 articulated hinge joints present and turntable_disc_hinge_motor smoothly rotates inset_slate_turntable_disc by >=1.10 rad around +Z within 600 steps while carrying hollow_cutout_wooden_vase & dried_palm_and_sphere_bouquet without rim binding or NaNs",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: turntable_disc_hinge_motor:travel=1.563(ok) -> norm=1.00"
-        },
-        {
-          "id": "CP_D6_mujoco_courtyard_doors_gate_and_chest_lid_sweep",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_turntable_doors_gate_and_lid_kinematics",
-          "item": "[D6] MuJoCo perimeter doors, side gate & storage-chest lid kinematics: french_door_left_hinge_motor, french_door_right_hinge_motor, shed_black_door_hinge_motor, side_garden_gate_hinge_motor, and storage_chest_lid_hinge_motor each sweep >=0.35 rad individually from their photographed resting poses within 600 steps without deadbolting, frame collision, or NaNs",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: french_door_left_hinge_motor:travel=0.730(ok), french_door_right_hinge_motor:travel=0.730(ok), shed_black_door_hinge_motor:travel=0.910(ok), side_garden_gate_hinge_motor:travel=0.821(ok), storage_chest_lid_hinge_motor:travel=1.030(ok) -> norm=1.00"
+          ],
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.0714
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 91.65 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 91.66 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

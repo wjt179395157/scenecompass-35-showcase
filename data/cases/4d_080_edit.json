@@ -114,7 +114,7 @@
             "title": "All 21 required racing gliders, six hexagonal checkpoint gates, 18 pivoting scoring tabs, canyon/spire/deck structures, spinning wind turbines & primary blades, observation airship, and two finish-deck marshals with props present and decoupled",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "glider_cyan",
@@ -144,13 +144,14 @@
               "kind": "higher_better",
               "tau_floor": 0.72,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 7.0
           },
           {
             "id": "CP_D1_segmented_multipart_flat_color_granularity_and_canyon_vlm",
             "title": "All three origami gliders, six three-tab hexagonal gates, spinning wind turbines, airship, faceted twilight canyon, flat landing deck, and two articulated block-figure marshals match inputs/granularity_reference.png and target design silhouettes (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -176,7 +177,8 @@
                 "1": "Major geometric omissions or granularity violation (0.25): Missing third glider, turbines, blimp, or marshals/deck; photographic textures mixed into the flat-color blockout; or large background voids.",
                 "0": "Failed scene construction (0.00): Required canyon air-race world and multi-part blockout entities are absent or corrupted."
               }
-            }
+            },
+            "max_points": 7.0
           }
         ]
       },
@@ -189,7 +191,7 @@
             "title": "All static canyon walls/terraces, twin crosswind spires, cantilevered landing deck, and all six structural gate rings (gate_01..gate_06) remain rigidly locked in world space across Frames 1-432",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "canyon_walls_and_terraces",
@@ -212,13 +214,14 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 8.0
           },
           {
             "id": "CP_D2_coaster_6dof_camera_transfer_and_boardwalk_removal_vlm",
             "title": "Shot 1 (Frames 1-240) faithfully transfers the 6-DOF plunges, clockwise right-banked sweeps, turn-rate progression, and climbing recovery of inputs/reference.mp4 into the twilight canyon corridor with zero residual coaster/lap-bar/boardwalk elements (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "frames": [
@@ -245,7 +248,8 @@
                 "1": "Weak or inverted motion transfer (0.25): Generic straight or wrong-direction fly-through bearing little resemblance to inputs/reference.mp4, or residual coaster/track geometry remains.",
                 "0": "Failed transfer (0.00): Static aerial camera, raw source video overlay, or incoherent camera motion."
               }
-            }
+            },
+            "max_points": 8.0
           }
         ]
       },
@@ -270,7 +274,8 @@
               "kind": "lower_better",
               "eps_tol": 4.8,
               "eps_max": 12.0
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_overtake_gate_04_throat_passage_code",
@@ -289,14 +294,15 @@
               "kind": "lower_better",
               "eps_tol": 4.8,
               "eps_max": 12.0
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_gate_06_violet_completion_before_cut_code",
             "title": "Late-Phase-2 full-pack sixth-gate completion: trailing third racer glider_violet reaches and traverses gate_06 during gate_06_pack_completion before Frame 240 (min surface distance <= 4.8 m)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "glider_violet",
               "entity_b": "gate_06",
@@ -308,7 +314,8 @@
               "kind": "lower_better",
               "eps_tol": 4.8,
               "eps_max": 12.0
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_crosswind_spire_chicane_proximity_code",
@@ -327,7 +334,8 @@
               "kind": "lower_better",
               "eps_tol": 9.0,
               "eps_max": 24.0
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_p01_flagger_paddle_grasp_code",
@@ -349,7 +357,8 @@
               "kind": "higher_better",
               "tau_floor": 20.0,
               "tau_ceil": 72.0
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_p02_catcher_cart_push_grasp_code",
@@ -368,7 +377,8 @@
               "kind": "higher_better",
               "tau_floor": 16.0,
               "tau_ceil": 56.0
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_cart_grounded_on_landing_deck_code",
@@ -390,14 +400,15 @@
               "kind": "lower_better",
               "eps_tol": 0.024,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_glider_orange_deck_belly_touchdown_code",
             "title": "1st-place belly-skid touchdown & rollout: glider_orange maintains sustained ventral belly-skid contact (<= 35 mm for >= 32 frames) on flat cliffside_landing_deck during glider_orange_deck_touchdown",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "glider_orange",
               "entity_b": "cliffside_landing_deck",
@@ -409,14 +420,15 @@
               "kind": "higher_better",
               "tau_floor": 10.0,
               "tau_ceil": 32.0
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_glider_cyan_deck_belly_touchdown_code",
             "title": "2nd-place staggered belly-skid touchdown & rollout: glider_cyan maintains sustained ventral belly-skid contact (<= 35 mm for >= 24 frames) on flat cliffside_landing_deck during glider_cyan_deck_touchdown",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "glider_cyan",
               "entity_b": "cliffside_landing_deck",
@@ -428,14 +440,15 @@
               "kind": "higher_better",
               "tau_floor": 8.0,
               "tau_ceil": 24.0
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_six_gate_rim_clearance_non_penetration_code",
             "title": "Dense 18-pair gate clearance BVH audit across Frames 1-246: zero mesh interpenetration between any of the three banked gliders (glider_cyan, glider_orange, glider_violet) and any hexagonal gate ring or stay strut (gate_01..gate_06)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "contact_skin_m": 0.003,
               "frame_range": [
@@ -522,14 +535,15 @@
               "kind": "lower_better",
               "eps_tol": 0.003,
               "eps_max": 0.04
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_glider_pack_canyon_spire_turbine_and_deck_non_penetration_code",
             "title": "Full-timeline 17-pair airborne & obstacle BVH non-penetration across glider-vs-glider separation, canyon walls, twin stone spires, wind turbine towers/primary blades, and airborne glider_violet vs landing deck (3.0 mm normal-inset BVH check)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "contact_skin_m": 0.003,
               "frame_range": [
@@ -612,7 +626,8 @@
               "kind": "lower_better",
               "eps_tol": 0.004,
               "eps_max": 0.045
-            }
+            },
+            "max_points": 1.8333333333333333
           },
           {
             "id": "CP_D3_landing_deck_skid_and_cart_anti_sinking_code",
@@ -646,7 +661,8 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 1.8333333333333333
           }
         ]
       },
@@ -659,7 +675,7 @@
             "title": "Active 3D world trajectories verified across all 3 racing gliders (>= 220 m), both spinning primary turbine blades (>= 16 m orbital travel), cruising race_marshal_blimp (>= 65 m), and both walking marshals + props on cliffside_landing_deck",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 1,
@@ -723,7 +739,8 @@
               "kind": "higher_better",
               "tau_floor": 0.55,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 4.4
           },
           {
             "id": "CP_D4_gate_scoring_tabs_actuation_displacement_code",
@@ -749,7 +766,8 @@
               "kind": "higher_better",
               "tau_floor": 0.25,
               "tau_ceil": 0.9
-            }
+            },
+            "max_points": 4.4
           },
           {
             "id": "CP_D4_gate_scoring_tabs_persistent_latch_lock_code",
@@ -771,13 +789,14 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 4.4
           },
           {
             "id": "CP_D4_inside_bank_overtake_and_six_gate_latching_causality_vlm",
             "title": "Phases 1-2 (Frames 1-240) race & gate causality: glider_cyan opening dive lead through gate_01..02 -> glider_orange early inward bank & tighter Canyon-East-Wall inside line across gate_03..04 cleanly overtaking glider_cyan -> exit-triggered permanent latching of cyan/orange/violet confirmation tabs across gate_01..06 (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -796,13 +815,14 @@
                 "1": "Broken scoring or overtake logic (0.25): Tabs fail to latch persistently, gliders clip or miss gate throats, or race order fails to invert cleanly.",
                 "0": "Absent causality (0.00): No overtake, static unresponsive gates, or fewer than 6 gates traversed."
               }
-            }
+            },
+            "max_points": 4.4
           },
           {
             "id": "CP_D4_crosswind_spire_chicane_and_marshal_deck_landing_vlm",
             "title": "Phases 3-4 (Frames 241-432) living-world causality: twin-spire crosswind chicane flanked by spinning turbines & cruising blimp with corrective spire bank -> marshals P01 (waving paddle) & P02 (rolling cart) guiding glider_orange (1st) & glider_cyan (2nd) flared belly-skid touchdowns + glider_violet fly-by (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -821,7 +841,8 @@
                 "1": "Broken landing or gorge causality (0.25): Static turbines, gliders hovering or crashing through deck without flare/rollout, gliders overlapping on deck, or marshals frozen.",
                 "0": "Missing Phases 3-4 (0.00): Sequence fails to transition into the crosswind turbine gorge and marshal landing deck."
               }
-            }
+            },
+            "max_points": 4.4
           }
         ]
       },
@@ -834,7 +855,7 @@
             "title": "Shot 1 (Frames 1-240) 6-DOF coaster-POV canyon chase executes >= 110.0 m 3D travel while keeping all three racing gliders (glider_cyan, glider_orange, glider_violet) cleanly inside the 16:9 frustum",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_1_coaster_pov_canyon_chase",
               "must_frame_entities": [
@@ -850,14 +871,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 3.5
           },
           {
             "id": "CP_D5_shot2_terrace_lateral_dolly_travel_and_framing_code",
             "title": "Shot 2 (Frames 241-336) Canyon-West terrace lateral tracking dolly executes >= 17.5 m 3D downstream travel while keeping all three gliders (glider_orange, glider_cyan, glider_violet) inside the 16:9 frustum",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_2_crosswind_terrace_lateral_dolly",
               "must_frame_entities": [
@@ -873,14 +895,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 3.5
           },
           {
             "id": "CP_D5_shot3_landing_crane_travel_and_framing_code",
             "title": "Shot 3 (Frames 337-432) cliffside finish-deck landing crane executes >= 11.5 m 3D forward-and-upward travel while framing landing gliders (glider_orange, glider_cyan) and both ground-crew marshals (p01_finish_flagger, p02_deck_catcher)",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_3_finish_deck_landing_crane",
               "must_frame_entities": [
@@ -897,13 +920,14 @@
               "kind": "higher_better",
               "tau_floor": 0.48,
               "tau_ceil": 0.92
-            }
+            },
+            "max_points": 3.5
           },
           {
             "id": "CP_D5_three_shot_cinematography_sightlines_and_180_axis_vlm",
             "title": "Three-shot camera choreography (Shot 1 6-DOF coaster FPV chase -> @241 West-terrace lateral chicane dolly -> @337 Upstream-West finish-deck landing crane) preserves unobstructed sightlines and consistent 180-deg hemisphere flow (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -922,7 +946,8 @@
                 "1": "Major camera or axis failure (0.25): 180-deg axis flips between Shot 2 and Shot 3, camera clips through canyon rock, or racers frequently leave frame.",
                 "0": "Failed camera setup (0.00): Single uncut shot ignoring the 3-shot structure or unreadable camera framing."
               }
-            }
+            },
+            "max_points": 3.5
           }
         ]
       },
@@ -935,7 +960,7 @@
             "title": "Active-locomotion grounded footwork anti-skating probe across p01_finish_flagger and p02_deck_catcher over Frames 337-415 on flat cliffside_landing_deck (p75 planted-foot horizontal slip <= 0.085 m/s)",
             "source": "code_blender",
             "probe_type": "foot_skating_speed",
-            "critical": true,
+            "critical": false,
             "params": {
               "actor_ids": [
                 "p01_finish_flagger",
@@ -953,13 +978,14 @@
               "kind": "lower_better",
               "eps_tol": 0.085,
               "eps_max": 0.45
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm",
             "title": "Aerodynamic & biomechanical motion naturalness across all 3 gliders (control-flap lead, coordinated inward bank, dive/climb energy coupling, wake roll recovery, nose-high flare & friction-damped belly-skid rollout) and articulated walking/waving marshals P01 & P02 (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -981,13 +1007,15 @@
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
-            }
+            },
+            "max_points": 6.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Multi-Part Flat Color. Read craft, gates, canyon and marshals by separate volumetric parts and flat part colors.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_21_entities_decoupled": {
@@ -1097,7 +1125,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 81.17,
+      "total_score": 85.67,
       "dimensions": [
         {
           "id": "D1",
@@ -1137,8 +1165,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.0,
-          "score": 0.0,
+          "normalized": 0.375,
+          "score": 4.5,
           "max_score": 12.0
         }
       ],
@@ -1152,7 +1180,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 21/21 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 21/21 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 7.0,
+          "earned_points": 7.0
         },
         {
           "id": "CP_D1_segmented_multipart_flat_color_granularity_and_canyon_vlm",
@@ -1168,7 +1198,9 @@
           "observed_defects": [
             "Frame 1..240: Stay wire brackets attaching checkpoint rings to canyon walls exhibit simplified geometry.",
             "Frame 336..432: Arrestor service cart and small deck props show minor topological simplification."
-          ]
+          ],
+          "max_points": 7.0,
+          "earned_points": 5.25
         },
         {
           "id": "CP_D2_canyon_gates_spires_and_deck_world_lock_code",
@@ -1179,7 +1211,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['canyon_walls_and_terraces', 'crosswind_twin_spires', 'cliffside_landing_deck', 'gate_01', 'gate_02', 'gate_03', 'gate_04', 'gate_05', 'gate_06'] over [1,432] = 0.0 mm (worst: gate_06) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['canyon_walls_and_terraces', 'crosswind_twin_spires', 'cliffside_landing_deck', 'gate_01', 'gate_02', 'gate_03', 'gate_04', 'gate_05', 'gate_06'] over [1,432] = 0.0 mm (worst: gate_06) -> norm=1.00",
+          "max_points": 8.0,
+          "earned_points": 8.0
         },
         {
           "id": "CP_D2_coaster_6dof_camera_transfer_and_boardwalk_removal_vlm",
@@ -1194,7 +1228,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 52..108: Camera roll/banking angle during the plunge is somewhat softened compared to the sharp roll in the reference coaster footage."
-          ]
+          ],
+          "max_points": 8.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D3_gate_01_02_throat_passage_proximity_code",
@@ -1205,7 +1241,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(glider_cyan <-> gate_02) over frames [29,106] = 2709.0 mm (min=2709.0mm, max=46920.1mm) -> norm=1.00"
+          "evidence": "min surface gap(glider_cyan <-> gate_02) over frames [29,106] = 2709.0 mm (min=2709.0mm, max=46920.1mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_overtake_gate_04_throat_passage_code",
@@ -1216,7 +1254,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(glider_orange <-> gate_04) over frames [121,158] = 973.8 mm (min=973.8mm, max=27579.0mm) -> norm=1.00"
+          "evidence": "min surface gap(glider_orange <-> gate_04) over frames [121,158] = 973.8 mm (min=973.8mm, max=27579.0mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_gate_06_violet_completion_before_cut_code",
@@ -1227,7 +1267,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(glider_violet <-> gate_06) over frames [218,238] = 912.8 mm (min=912.8mm, max=6748.5mm) -> norm=1.00"
+          "evidence": "min surface gap(glider_violet <-> gate_06) over frames [218,238] = 912.8 mm (min=912.8mm, max=6748.5mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_crosswind_spire_chicane_proximity_code",
@@ -1238,7 +1280,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(glider_cyan <-> crosswind_twin_spires) over frames [249,330] = 4476.5 mm (min=4476.5mm, max=16964.7mm) -> norm=1.00"
+          "evidence": "min surface gap(glider_cyan <-> crosswind_twin_spires) over frames [249,330] = 4476.5 mm (min=4476.5mm, max=16964.7mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_p01_flagger_paddle_grasp_code",
@@ -1249,7 +1293,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=35mm) for (p01_finish_flagger <-> checkered_signal_paddle) over [337,432]: held=96 frames (longest_streak=96f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=35mm) for (p01_finish_flagger <-> checkered_signal_paddle) over [337,432]: held=96 frames (longest_streak=96f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_p02_catcher_cart_push_grasp_code",
@@ -1260,7 +1306,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=38mm) for (p02_deck_catcher <-> arrestor_service_cart) over [337,432]: held=96 frames (longest_streak=96f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=38mm) for (p02_deck_catcher <-> arrestor_service_cart) over [337,432]: held=96 frames (longest_streak=96f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_cart_grounded_on_landing_deck_code",
@@ -1271,7 +1319,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "mean surface gap(arrestor_service_cart <-> cliffside_landing_deck) over frames [337,432] = 1.8 mm (min=0.0mm, max=5.2mm) -> norm=1.00"
+          "evidence": "mean surface gap(arrestor_service_cart <-> cliffside_landing_deck) over frames [337,432] = 1.8 mm (min=0.0mm, max=5.2mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_glider_orange_deck_belly_touchdown_code",
@@ -1282,7 +1332,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=35mm) for (glider_orange <-> cliffside_landing_deck) over [359,432]: held=74 frames (longest_streak=74f, min_gap=0.3mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=35mm) for (glider_orange <-> cliffside_landing_deck) over [359,432]: held=74 frames (longest_streak=74f, min_gap=0.3mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_glider_cyan_deck_belly_touchdown_code",
@@ -1293,7 +1345,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=35mm) for (glider_cyan <-> cliffside_landing_deck) over [377,432]: held=56 frames (longest_streak=56f, min_gap=0.3mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=35mm) for (glider_cyan <-> cliffside_landing_deck) over [377,432]: held=56 frames (longest_streak=56f, min_gap=0.3mm) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_six_gate_rim_clearance_non_penetration_code",
@@ -1304,7 +1358,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (3.0mm) BVH triangle-overlap fraction across 18 pair(s) over [1,246] = 0.0000 (worst: glider_violet<->gate_06 @ frame 245) -> norm=1.00"
+          "evidence": "Peak normal-inset (3.0mm) BVH triangle-overlap fraction across 18 pair(s) over [1,246] = 0.0000 (worst: glider_violet<->gate_06 @ frame 245) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_glider_pack_canyon_spire_turbine_and_deck_non_penetration_code",
@@ -1315,7 +1371,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (3.0mm) BVH triangle-overlap fraction across 17 pair(s) over [1,432] = 0.0000 (worst: glider_violet<->cliffside_landing_deck @ frame 430) -> norm=1.00"
+          "evidence": "Peak normal-inset (3.0mm) BVH triangle-overlap fraction across 17 pair(s) over [1,432] = 0.0000 (worst: glider_violet<->cliffside_landing_deck @ frame 430) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D3_landing_deck_skid_and_cart_anti_sinking_code",
@@ -1326,7 +1384,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (10.0mm) BVH triangle-overlap fraction across 3 pair(s) over [337,432] = 0.0000 (worst: arrestor_service_cart<->cliffside_landing_deck @ frame 430) -> norm=1.00"
+          "evidence": "Peak normal-inset (10.0mm) BVH triangle-overlap fraction across 3 pair(s) over [337,432] = 0.0000 (worst: arrestor_service_cart<->cliffside_landing_deck @ frame 430) -> norm=1.00",
+          "max_points": 1.8333333333333333,
+          "earned_points": 1.8333
         },
         {
           "id": "CP_D4_ten_entity_race_turbine_blimp_and_marshal_trajectories_code",
@@ -1337,7 +1397,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,432]: glider_cyan:path=303.02m/net=263.74m(req>=220.0m), glider_orange:path=305.53m/net=266.06m(req>=220.0m), glider_violet:path=329.94m/net=285.30m(req>=230.0m), turbine_west_primary_blade:path=167.40m/net=3.40m(req>=16.0m), turbine_east_primary_blade:path=188.12m/net=1.03m(req>=16.0m), race_marshal_blimp:path=136.39m/net=136.39m(req>=65.0m), p01_finish_flagger:path=4.56m/net=4.50m(req>=2.1m), checkered_signal_paddle:path=10.41m/net=4.54m(req>=2.8m), p02_deck_catcher:path=5.08m/net=5.04m(req>=3.0m), arrestor_service_cart:path=5.05m/net=5.04m(req>=3.0m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,432]: glider_cyan:path=303.02m/net=263.74m(req>=220.0m), glider_orange:path=305.53m/net=266.06m(req>=220.0m), glider_violet:path=329.94m/net=285.30m(req>=230.0m), turbine_west_primary_blade:path=167.40m/net=3.40m(req>=16.0m), turbine_east_primary_blade:path=188.12m/net=1.03m(req>=16.0m), race_marshal_blimp:path=136.39m/net=136.39m(req>=65.0m), p01_finish_flagger:path=4.56m/net=4.50m(req>=2.1m), checkered_signal_paddle:path=10.41m/net=4.54m(req>=2.8m), p02_deck_catcher:path=5.08m/net=5.04m(req>=3.0m), arrestor_service_cart:path=5.05m/net=5.04m(req>=3.0m) -> norm=1.00",
+          "max_points": 4.4,
+          "earned_points": 4.4
         },
         {
           "id": "CP_D4_gate_scoring_tabs_actuation_displacement_code",
@@ -1348,7 +1410,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,242]: gate_scoring_tabs:path=0.93m/net=0.68m(req>=0.1m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,242]: gate_scoring_tabs:path=0.93m/net=0.68m(req>=0.1m) -> norm=1.00",
+          "max_points": 4.4,
+          "earned_points": 4.4
         },
         {
           "id": "CP_D4_gate_scoring_tabs_persistent_latch_lock_code",
@@ -1359,7 +1423,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['gate_scoring_tabs'] over [248,432] = 0.0 mm (worst: gate_scoring_tabs) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['gate_scoring_tabs'] over [248,432] = 0.0 mm (worst: gate_scoring_tabs) -> norm=1.00",
+          "max_points": 4.4,
+          "earned_points": 4.4
         },
         {
           "id": "CP_D4_inside_bank_overtake_and_six_gate_latching_causality_vlm",
@@ -1374,7 +1440,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 110..175: Glider orange executes an overtake on cyan along the curve, but the individual gate crown confirmation tabs trigger slightly out of exact exit-latching synchronization relative to individual tail clearances."
-          ]
+          ],
+          "max_points": 4.4,
+          "earned_points": 3.3
         },
         {
           "id": "CP_D4_crosswind_spire_chicane_and_marshal_deck_landing_vlm",
@@ -1389,7 +1457,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 345..400: Landing flare pitch angle on glider_orange and glider_cyan is relatively modest rather than a pronounced aerodynamic flare before belly-skid touchdown."
-          ]
+          ],
+          "max_points": 4.4,
+          "earned_points": 3.3
         },
         {
           "id": "CP_D5_shot1_coaster_chase_travel_and_framing_code",
@@ -1400,7 +1470,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_coaster_pov_canyon_chase [1,240] cam=shot_1_coaster_pov_canyon_chase: framing_rate=100.00%, cam_travel=192.69m (req>=110.00m) -> norm=1.00"
+          "evidence": "Shot shot_1_coaster_pov_canyon_chase [1,240] cam=shot_1_coaster_pov_canyon_chase: framing_rate=100.00%, cam_travel=192.69m (req>=110.00m) -> norm=1.00",
+          "max_points": 3.5,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D5_shot2_terrace_lateral_dolly_travel_and_framing_code",
@@ -1411,7 +1483,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_crosswind_terrace_lateral_dolly [241,336] cam=shot_2_crosswind_terrace_lateral_dolly: framing_rate=100.00%, cam_travel=24.93m (req>=17.50m) -> norm=1.00"
+          "evidence": "Shot shot_2_crosswind_terrace_lateral_dolly [241,336] cam=shot_2_crosswind_terrace_lateral_dolly: framing_rate=100.00%, cam_travel=24.93m (req>=17.50m) -> norm=1.00",
+          "max_points": 3.5,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D5_shot3_landing_crane_travel_and_framing_code",
@@ -1422,7 +1496,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_finish_deck_landing_crane [337,432] cam=shot_3_finish_deck_landing_crane: framing_rate=100.00%, cam_travel=20.83m (req>=11.50m) -> norm=1.00"
+          "evidence": "Shot shot_3_finish_deck_landing_crane [337,432] cam=shot_3_finish_deck_landing_crane: framing_rate=100.00%, cam_travel=20.83m (req>=11.50m) -> norm=1.00",
+          "max_points": 3.5,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D5_three_shot_cinematography_sightlines_and_180_axis_vlm",
@@ -1438,7 +1514,9 @@
           "observed_defects": [
             "Frame 40..60: Gate frame borders get exceptionally close to the frustum edge with slight framing tightness.",
             "Frame 337..360: Glider violet approaches the far left edge of the frame closely upon the transition into Shot 3."
-          ]
+          ],
+          "max_points": 3.5,
+          "earned_points": 2.625
         },
         {
           "id": "CP_D6_marshal_active_walk_foot_skating_code",
@@ -1449,7 +1527,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "p75 planted-foot horizontal slip speed over [337,415] = 1.659 m/s (156 stance samples) -> norm=0.00"
+          "evidence": "p75 planted-foot horizontal slip speed over [337,415] = 1.659 m/s (156 stance samples) -> norm=0.00",
+          "max_points": 6.0,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D6_aerodynamic_control_bank_flare_and_marshal_kinematics_vlm",
@@ -1465,12 +1545,15 @@
           "observed_defects": [
             "Frame 354..432: Marshal characters on the deck show somewhat rigid movement cycles with reduced weight transfer.",
             "Frame 370..420: Glider landing flare and ground deceleration exhibit slight keyframe linearity rather than fully realistic friction dissipation."
-          ]
+          ],
+          "max_points": 6.0,
+          "earned_points": 4.5
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 81.17 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 85.67 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

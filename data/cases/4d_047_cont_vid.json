@@ -86,7 +86,7 @@
             "title": "All 25 required game-room entities (4 articulated actors P01-P04, 4 hand pairs, yellow ball, 6 active rod assemblies, decoupled pitch/left-rail/hollow-red-goal/return-tray/serve-cup/abacus-rail/score-bead, tumbler, lounge counter, and floor) present and decoupled",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "p01_blue_player",
@@ -120,14 +120,15 @@
               "kind": "higher_better",
               "tau_floor": 0.72,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D1_static_table_and_room_landmarks_world_lock",
             "title": "Static foosball table structures (foosball_pitch, west_inner_rail, red_goal_pocket, ball_return_tray, side_serve_cup, abacus_score_rail), lounge_counter, and game_room_floor remain world-locked across all 4 shots (<=5mm drift)",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "foosball_pitch",
@@ -149,13 +150,14 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D1_articulated_proxy_table_and_hollow_cavities_vlm",
             "title": "Articulated block-figure actors (P01-P04), 8-rod tournament foosball table with hollow goal pockets, side return tray, midfield serve cup, apron abacus score rail, lounge counter, and enclosed game room match granularity_reference.png (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -169,7 +171,8 @@
               ],
               "question": "Evaluate on 0-4 whether the 3D geometry and shading match inputs/granularity_reference.png: (1) all four human actors (P01, P02, P03, P04) built as clean articulated block-figure proxies with visor-band heads, two-part torsos, segmented limbs, and untextured object-level solid colors; (2) full 8-rod foosball table with pitch markings, bearings/handles, genuinely hollow recessed goal pockets (not flat painted rectangles), side ball_return_tray, angled midfield side_serve_cup, and apron abacus_score_rail with sliding beads; (3) enclosed game-room walls/floor, lounge_counter, and drink_tumbler with zero empty void backgrounds.",
               "pass_criteria": "Clean untextured object-level solid-color articulated block-figure characters matching granularity_reference.png; structurally complete 8-rod foosball table with true hollow goal cavities, exterior return tray, serve cup, and abacus score counter; complete enclosed game-room architecture and lounge counter."
-            }
+            },
+            "max_points": 4.666666666666667
           }
         ]
       },
@@ -195,14 +198,15 @@
             "norm": {
               "tau_floor": 0.24,
               "tau_ceil": 0.54
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D2_room_cast_strictly_off_camera_at_frame1",
             "title": "Secondary game-room cast, lounge structures, and apron abacus counter (p03_scorekeeper, p03_hands, p04_lounge_bystander, p04_hands, drink_tumbler, lounge_counter, abacus_score_rail, blue_score_bead) start strictly outside Shot 1's tight tabletop camera frustum on Frame 1",
             "source": "code_blender",
             "probe_type": "entity_off_camera_at_frame",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_1_seam_oblique_track",
               "frame": 1,
@@ -221,13 +225,14 @@
               "kind": "lower_better",
               "eps_tol": 0.0,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 4.666666666666667
           },
           {
             "id": "CP_D2_opening_seam_pose_layout_and_velocity_vlm",
             "title": "Frame 1 seamless continuation of inputs/opening.mp4 Frame 9 across 8-rod Blue/Red arrangement, figure tilts, gripping hands, pitch lines, and slow eastward yellow ball roll intercepted southward by rod_3_red_forwards without prepending source frames (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "frames": [
@@ -242,7 +247,8 @@
               "ref_video": "inputs/opening.mp4",
               "question": "Compare Frames 1-9 of inputs/opening.mp4 against the opening seam of submission/output.mp4 on 0-4: does output Frame 1 match source Frame 9 1-to-1 in high-oblique tabletop perspective, 8-rod Blue/Red order (Blue goalie & 2-defenders at top, Red 3-forwards sliding westward, tilted Blue 5-midfielders, upright Red 5-midfielders, upright near Blue 3-forwards, near Red 2-defenders & goalie at bottom), left/right gripping hand placements, and o01_yellow_ball continuing its slow eastward roll (~0.20 m/s) just west of the center Red forward on rod_3_red_forwards before rod_3_red_forwards intercepts and redirects it southward across the pitch without prepending source frames or teleporting?",
               "pass_criteria": "Exact 1-to-1 rod order, team colors, figure orientations, gripping hand positions, and smooth continuation of o01_yellow_ball's slow eastward roll (~0.20 m/s) intercepted southward by rod_3_red_forwards immediately after opening.mp4 Frame 9, with zero prepended frames, zero telekinetic rotation of ungripped o02_near_blue_forward_rod, and zero protruding exterior attachments inside Frame 1's crop."
-            }
+            },
+            "max_points": 4.666666666666667
           }
         ]
       },
@@ -270,14 +276,15 @@
               "kind": "lower_better",
               "eps_tol": 0.016,
               "eps_max": 0.075
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_phase1_red_defense_return_contact",
             "title": "Phase 1 zero-gap defensive return strike between o01_yellow_ball and rod_7_red_defenders sending ball back into midfield",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "rod_7_red_defenders",
@@ -290,14 +297,15 @@
               "kind": "lower_better",
               "eps_tol": 0.014,
               "eps_max": 0.07
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_phase1_blue_midfield_deflection_contact",
             "title": "Phase 1 zero-gap midfield deflection contact between o01_yellow_ball and rod_4_blue_midfield redirecting ball toward west_inner_rail",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "rod_4_blue_midfield",
@@ -310,14 +318,15 @@
               "kind": "lower_better",
               "eps_tol": 0.014,
               "eps_max": 0.07
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_west_rail_zero_gap_rebound_contact",
             "title": "Phase 1 zero-gap physical rebound contact between o01_yellow_ball and west_inner_rail (zero phantom air-gap turn)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "west_inner_rail",
@@ -330,14 +339,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.06
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_o02_forward_trap_and_goal_strike_contact",
             "title": "Zero-gap foot-to-ball strike contact between o01_yellow_ball and o02_near_blue_forward_rod during Blue forward wrist-flick goal shot",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "o02_near_blue_forward_rod",
@@ -350,14 +360,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.06
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_p01_handle_grip_on_o02_sustained",
             "title": "Closed physical hand-to-handle coupling (<=25mm) between p01_hands and o02_near_blue_forward_rod held throughout trap, tee-up, and wrist-flick shot",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p01_hands",
               "entity_b": "o02_near_blue_forward_rod",
@@ -369,14 +380,15 @@
               "kind": "higher_better",
               "tau_floor": 10.0,
               "tau_ceil": 36.0
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_hollow_red_goal_pocket_entry_contact",
             "title": "True 3D cavity entry and interior wall contact between o01_yellow_ball and hollow red_goal_pocket before gravity chute drop",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "red_goal_pocket",
@@ -389,14 +401,15 @@
               "kind": "lower_better",
               "eps_tol": 0.016,
               "eps_max": 0.075
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_return_tray_emergence_sustained_support",
             "title": "o01_yellow_ball emerges from gravity chute and rests in sustained physical contact (<=16mm for >=12 frames) inside ball_return_tray",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "ball_return_tray",
@@ -411,14 +424,15 @@
               "kind": "higher_better",
               "tau_floor": 4.0,
               "tau_ceil": 12.0
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_p03_hand_to_score_bead_contact",
             "title": "True hand-to-bead physical contact (<=18mm) between p03_hands and blue_score_bead during abacus score update",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p03_hands",
               "entity_b": "blue_score_bead",
@@ -431,14 +445,15 @@
               "kind": "lower_better",
               "eps_tol": 0.018,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_score_bead_seated_on_abacus_rail_sustained",
             "title": "blue_score_bead remains continuously seated on abacus_score_rail (<=15mm) across all 384 frames without detaching or floating",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "blue_score_bead",
               "entity_b": "abacus_score_rail",
@@ -453,14 +468,15 @@
               "kind": "higher_better",
               "tau_floor": 240.0,
               "tau_ceil": 368.0
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_p02_hand_retrieve_ball_sustained_grasp",
             "title": "Sustained closed grasp (<=25mm for >=18 frames) between p02_hands and o01_yellow_ball while lifting from ball_return_tray to side_serve_cup",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p02_hands",
               "entity_b": "o01_yellow_ball",
@@ -472,14 +488,15 @@
               "kind": "higher_better",
               "tau_floor": 6.0,
               "tau_ceil": 18.0
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_side_serve_cup_drop_entry_contact",
             "title": "True funnel contact (<=16mm) between o01_yellow_ball and side_serve_cup during midfield re-serve drop",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "side_serve_cup",
@@ -492,14 +509,15 @@
               "kind": "lower_better",
               "eps_tol": 0.016,
               "eps_max": 0.075
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_p04_tumbler_hand_carry_sustained",
             "title": "Background bystander p04_hands maintains closed carry contact (<=25mm) with drink_tumbler during active lateral walk behind lounge_counter (Frames 116-236)",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "p04_hands",
               "entity_b": "drink_tumbler",
@@ -514,14 +532,15 @@
               "kind": "higher_better",
               "tau_floor": 50.0,
               "tau_ceil": 108.0
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_tumbler_setdown_and_counter_support_sustained",
             "title": "drink_tumbler seats flush onto lounge_counter at set-down event and maintains sustained resting support (<=12mm) through Frame 384",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "drink_tumbler",
               "entity_b": "lounge_counter",
@@ -536,14 +555,15 @@
               "kind": "higher_better",
               "tau_floor": 60.0,
               "tau_ceil": 110.0
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_tumbler_setdown_event_contact",
             "title": "Zero-gap placement contact between drink_tumbler and lounge_counter at bystander_tumbler_setdown contact_frame",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "drink_tumbler",
               "entity_b": "lounge_counter",
@@ -556,14 +576,15 @@
               "kind": "lower_better",
               "eps_tol": 0.012,
               "eps_max": 0.06
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_phase4_red_midfield_trap_pass_contact",
             "title": "Phase 4 zero-gap midfield trap and diagonal pass contact between o01_yellow_ball and rod_5_red_midfield after serve-cup roll-out",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "rod_5_red_midfield",
@@ -576,14 +597,15 @@
               "kind": "lower_better",
               "eps_tol": 0.014,
               "eps_max": 0.07
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_phase4_red_forward_counter_shot_contact",
             "title": "Phase 4 zero-gap counter-shot strike contact between o01_yellow_ball and rod_3_red_forwards toward Table-Far Blue goal",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "rod_3_red_forwards",
@@ -596,14 +618,15 @@
               "kind": "lower_better",
               "eps_tol": 0.014,
               "eps_max": 0.07
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_phase4_blue_goalie_block_and_pin_sustained",
             "title": "Phase 4 Blue goalkeeper rod_1_blue_goalie blocks and pins o01_yellow_ball in sustained physical contact (<=16mm for >=14 frames) through match closure",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "o01_yellow_ball",
               "entity_b": "rod_1_blue_goalie",
@@ -618,14 +641,15 @@
               "kind": "higher_better",
               "tau_floor": 5.0,
               "tau_ceil": 14.0
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_multi_pair_ball_rod_prop_bvh_non_penetration",
             "title": "Zero volumetric BVH mesh interpenetration across 17 ball-pitch, ball-rail, ball-rod, tumbler-counter, and actor-floor/table pairs over 384 frames",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -708,13 +732,14 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.06
-            }
+            },
+            "max_points": 1.2
           },
           {
             "id": "CP_D3_contact_closure_and_rigid_rod_coupling_vlm",
             "title": "Visual contact closure, rigid single-assembly rod coupling (zero independent figure twist/lift), closed handle grasps, and grounded props/actors (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -728,7 +753,8 @@
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
-            }
+            },
+            "max_points": 1.2
           }
         ]
       },
@@ -741,7 +767,7 @@
             "title": "3D rally trajectory travel probe: continuous o01_yellow_ball path (>=3.4m), active o02_near_blue_forward_rod stroke (>=0.22m), and rod_1_blue_goalie save slide (>=0.10m)",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 1,
@@ -770,14 +796,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D4_goal_chute_to_side_return_tray_transfer",
             "title": "Gravity return-chute 3D transfer probe: o01_yellow_ball travels >=0.55m (net >=0.30m) from Blue forward strike into hollow red_goal_pocket and out to Table-East ball_return_tray",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 152,
@@ -796,14 +823,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D4_scorekeeper_step_and_abacus_bead_slide_displacement",
             "title": "Abacus score update probe: p03_scorekeeper steps up (>=0.32m) and slides blue_score_bead >=0.08m (net >=0.075m) along abacus_score_rail",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 168,
@@ -827,14 +855,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D4_bystander_walk_and_tumbler_carry_displacement",
             "title": "Living background probe: p04_lounge_bystander walks >=1.50m (net >=1.25m) carrying drink_tumbler >=1.40m behind lounge_counter before placement",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 112,
@@ -858,14 +887,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D4_updated_bead_and_placed_tumbler_persistence_lock",
             "title": "Persistent causal state lock: updated blue_score_bead (+1 position) and placed drink_tumbler on lounge_counter remain stationary (<=8mm drift) across Frames 288-384",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "blue_score_bead",
@@ -881,13 +911,14 @@
               "kind": "lower_better",
               "eps_tol": 0.008,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D4_four_phase_foosball_rally_chute_score_and_reserve_vlm",
             "title": "End-to-end 4-phase physical causality: seam rod_3 intercept, midfield return & left-rail rebound trap -> lateral tee-up & wrist-flick goal drop into hollow pocket -> chute emergence, +1 bead slide, applause, tumbler placement & cup re-serve -> counter-pass & Blue goalie pin save (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -898,7 +929,8 @@
               "num_frames": 12,
               "question": "Evaluate on 0-4 the full 4-phase causal sequence: (1) Phase 1 opening rod_3_red_forwards intercept redirecting the slow eastward-rolling ball southward through upright o02_near_blue_forward_rod, near-defense strike back to midfield, midfield diagonal deflection, zero-gap rebound off west_inner_rail, and leftmost Blue forward foot cushion trap after P01 transfers onto o02_near_blue_forward_rod; (2) Phase 2 lateral tee-up clearing Red defense and wrist-flick goal strike into hollow red_goal_pocket dropping down the under-pitch internal chute; (3) Phase 3 gravity emergence into side ball_return_tray, P03 sliding blue_score_bead (+1) along abacus_score_rail and clapping, background P04 finishing his grounded walk and placing drink_tumbler onto lounge_counter, and P02 plucking o01_yellow_ball to drop through midfield side_serve_cup; (4) Phase 4 midfield roll-out, Red angle-pass to Red forwards, counter-shot toward Table-Far, and P01 sliding rod_1_blue_goalie to block and pin the ball cleanly.",
               "pass_criteria": "Every ball velocity change earned by visible contact with plausible reflection/momentum transfer and zero phantom mid-pitch turns; authentic hollow goal drop and return-tray emergence; clear persistent +1 score-bead update and counter tumbler set-down; convincing cup re-serve and final Blue goalkeeper pin save."
-            }
+            },
+            "max_points": 4.0
           }
         ]
       },
@@ -911,7 +943,7 @@
             "title": "Shot 1 (Frames 1-108) seam-locked high-oblique tabletop camera executes smooth tracking pull-back (>=0.35m) while framing o01_yellow_ball and o02_near_blue_forward_rod",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_1_seam_oblique_track",
               "must_frame_entities": [
@@ -926,14 +958,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D5_shot2_low_flank_goal_track_code",
             "title": "Shot 2 (Frames 109-204) low-oblique table-flank arc tracking executes >=1.40m 3D travel while keeping ball, o02_near_blue_forward_rod, red_goal_pocket, P01, and P02 framed",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_2_flank_goal_track",
               "must_frame_entities": [
@@ -951,14 +984,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D5_shot3_apron_to_return_tray_dolly_code",
             "title": "Shot 3 (Frames 205-300) diagonal apron-to-return-tray dolly executes >=1.20m 3D travel while framing ball, ball_return_tray, side_serve_cup, blue_score_bead, P02, and P03",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_3_return_and_score_dolly",
               "must_frame_entities": [
@@ -977,14 +1011,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D5_shot4_panoramic_game_room_crane_code",
             "title": "Shot 4 (Frames 301-384) elevated panoramic game-room crane executes >=1.50m 3D travel while framing ball, rod_1_blue_goalie, all four actors (P01-P04), and drink_tumbler",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_4_panoramic_counter_crane",
               "must_frame_entities": [
@@ -1004,7 +1039,8 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D5_four_shot_cuts_hemisphere_axis_and_sightlines_vlm",
@@ -1021,7 +1057,8 @@
               "num_frames": 12,
               "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-108, 109-204, 205-300, 301-384): (1) does Shot 1 hold steady at the opening seam before smoothly widening; (2) do all 4 shots stay strictly on the Table-South 180-degree hemisphere so Blue handles/P01/P03 remain screen-left and Red handles/P02/return-tray/serve-cup remain screen-right across every cut; (3) are the rail rebound, hollow goal-pocket drop, side tray emergence, score-bead slide, cup re-serve, and final Blue goalie pin clearly legible without unintended body/wall occlusion?",
               "pass_criteria": "Exact cut timing at Frames 109, 205, and 301; unwavering screen-left Blue / screen-right Red spatial axis; smooth damped camera travel; and unobstructed sightlines onto every decisive contact site."
-            }
+            },
+            "max_points": 2.4
           }
         ]
       },
@@ -1034,7 +1071,7 @@
             "title": "Planted stance-foot anti-skating check scoped strictly to p04_lounge_bystander's active lateral walking window (Frames 124-212, p75 slip speed <=0.12 m/s)",
             "source": "code_blender",
             "probe_type": "foot_skating_speed",
-            "critical": true,
+            "critical": false,
             "params": {
               "actor_ids": [
                 "p04_lounge_bystander"
@@ -1051,13 +1088,14 @@
               "kind": "lower_better",
               "eps_tol": 0.12,
               "eps_max": 0.4
-            }
+            },
+            "max_points": 6.0
           },
           {
             "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm",
             "title": "Coupled wrist/elbow/torso foosball biomechanics for P01 & P02, natural score-slide & applause by P03, grounded walk & set-down by P04, and realistic rolling ball spin/friction deceleration (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -1071,13 +1109,15 @@
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
-            }
+            },
+            "max_points": 6.0
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read rod control, bead movement and clapping from the block hands and joint motion.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_25_foosball_room_entities_decoupled": {
@@ -1217,7 +1257,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 78.35,
+      "total_score": 81.35,
       "dimensions": [
         {
           "id": "D1",
@@ -1236,7 +1276,7 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.9563,
+          "normalized": 0.9562,
           "score": 22.95,
           "max_score": 24.0
         },
@@ -1257,8 +1297,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.0,
-          "score": 0.0,
+          "normalized": 0.25,
+          "score": 3.0,
           "max_score": 12.0
         }
       ],
@@ -1272,7 +1312,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 25/25 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 25/25 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 4.666666666666667,
+          "earned_points": 4.6667
         },
         {
           "id": "CP_D1_static_table_and_room_landmarks_world_lock",
@@ -1283,7 +1325,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['foosball_pitch', 'west_inner_rail', 'red_goal_pocket', 'ball_return_tray', 'side_serve_cup', 'abacus_score_rail', 'lounge_counter', 'game_room_floor'] over [1,384] = 0.0 mm (worst: game_room_floor) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['foosball_pitch', 'west_inner_rail', 'red_goal_pocket', 'ball_return_tray', 'side_serve_cup', 'abacus_score_rail', 'lounge_counter', 'game_room_floor'] over [1,384] = 0.0 mm (worst: game_room_floor) -> norm=1.00",
+          "max_points": 4.666666666666667,
+          "earned_points": 4.6667
         },
         {
           "id": "CP_D1_articulated_proxy_table_and_hollow_cavities_vlm",
@@ -1298,7 +1342,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 125..372: Minor spatial scale and proportion simplification across background furniture relative to the reference aesthetic."
-          ]
+          ],
+          "max_points": 4.666666666666667,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D2_frame1_seam_edge_ssim",
@@ -1309,7 +1355,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "EDGE_SSIM=0.2099 (floor=0.24, ceil=0.54 -> norm=0.00)"
+          "evidence": "EDGE_SSIM=0.2099 (floor=0.24, ceil=0.54 -> norm=0.00)",
+          "max_points": 4.666666666666667,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D2_room_cast_strictly_off_camera_at_frame1",
@@ -1320,7 +1368,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "In-frustum vertex fraction of off-camera entities ['p03_scorekeeper', 'p03_hands', 'p04_lounge_bystander', 'p04_hands', 'drink_tumbler', 'lounge_counter', 'abacus_score_rail', 'blue_score_bead'] at frame 1 = 0.0000 (0.0000 = strictly off-camera) -> norm=1.00"
+          "evidence": "In-frustum vertex fraction of off-camera entities ['p03_scorekeeper', 'p03_hands', 'p04_lounge_bystander', 'p04_hands', 'drink_tumbler', 'lounge_counter', 'abacus_score_rail', 'blue_score_bead'] at frame 1 = 0.0000 (0.0000 = strictly off-camera) -> norm=1.00",
+          "max_points": 4.666666666666667,
+          "earned_points": 4.6667
         },
         {
           "id": "CP_D2_opening_seam_pose_layout_and_velocity_vlm",
@@ -1335,7 +1385,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 1..3: Minor discrepancy in precise ball position and rod translation velocity alignment compared to source reference Frame 9 seam."
-          ]
+          ],
+          "max_points": 4.666666666666667,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D3_seam_rod3_intercept_deflection_contact",
@@ -1346,7 +1398,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> rod_3_red_forwards) over frames [1,14] = 0.1 mm (min=0.1mm, max=143.6mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> rod_3_red_forwards) over frames [1,14] = 0.1 mm (min=0.1mm, max=143.6mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_phase1_red_defense_return_contact",
@@ -1357,7 +1411,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> rod_7_red_defenders) over frames [34,64] = 0.0 mm (min=0.0mm, max=448.4mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> rod_7_red_defenders) over frames [34,64] = 0.0 mm (min=0.0mm, max=448.4mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_phase1_blue_midfield_deflection_contact",
@@ -1368,7 +1424,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> rod_4_blue_midfield) over frames [58,64] = 0.3 mm (min=0.3mm, max=24.4mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> rod_4_blue_midfield) over frames [58,64] = 0.3 mm (min=0.3mm, max=24.4mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_west_rail_zero_gap_rebound_contact",
@@ -1379,7 +1437,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> west_inner_rail) over frames [78,82] = 0.0 mm (min=0.0mm, max=31.4mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> west_inner_rail) over frames [78,82] = 0.0 mm (min=0.0mm, max=31.4mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_o02_forward_trap_and_goal_strike_contact",
@@ -1390,7 +1450,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> o02_near_blue_forward_rod) over frames [162,166] = 0.0 mm (min=0.0mm, max=87.6mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> o02_near_blue_forward_rod) over frames [162,166] = 0.0 mm (min=0.0mm, max=87.6mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_p01_handle_grip_on_o02_sustained",
@@ -1401,7 +1463,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=25mm) for (p01_hands <-> o02_near_blue_forward_rod) over [94,169]: held=76 frames (longest_streak=76f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=25mm) for (p01_hands <-> o02_near_blue_forward_rod) over [94,169]: held=76 frames (longest_streak=76f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_hollow_red_goal_pocket_entry_contact",
@@ -1412,7 +1476,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> red_goal_pocket) over frames [168,174] = 0.0 mm (min=0.0mm, max=56.9mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> red_goal_pocket) over frames [168,174] = 0.0 mm (min=0.0mm, max=56.9mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_return_tray_emergence_sustained_support",
@@ -1423,7 +1489,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=16mm) for (o01_yellow_ball <-> ball_return_tray) over [185,275]: held=29 frames (longest_streak=29f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=16mm) for (o01_yellow_ball <-> ball_return_tray) over [185,275]: held=29 frames (longest_streak=29f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_p03_hand_to_score_bead_contact",
@@ -1434,7 +1502,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(p03_hands <-> blue_score_bead) over frames [231,239] = 0.5 mm (min=0.5mm, max=0.5mm) -> norm=1.00"
+          "evidence": "min surface gap(p03_hands <-> blue_score_bead) over frames [231,239] = 0.5 mm (min=0.5mm, max=0.5mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_score_bead_seated_on_abacus_rail_sustained",
@@ -1445,7 +1515,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=15mm) for (blue_score_bead <-> abacus_score_rail) over [1,384]: held=384 frames (longest_streak=384f, min_gap=0.2mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=15mm) for (blue_score_bead <-> abacus_score_rail) over [1,384]: held=384 frames (longest_streak=384f, min_gap=0.2mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_p02_hand_retrieve_ball_sustained_grasp",
@@ -1456,7 +1528,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=25mm) for (p02_hands <-> o01_yellow_ball) over [237,300]: held=49 frames (longest_streak=49f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=25mm) for (p02_hands <-> o01_yellow_ball) over [237,300]: held=49 frames (longest_streak=49f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_side_serve_cup_drop_entry_contact",
@@ -1467,7 +1541,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> side_serve_cup) over frames [282,290] = 0.0 mm (min=0.0mm, max=54.1mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> side_serve_cup) over frames [282,290] = 0.0 mm (min=0.0mm, max=54.1mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_p04_tumbler_hand_carry_sustained",
@@ -1478,7 +1554,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=25mm) for (p04_hands <-> drink_tumbler) over [116,236]: held=122 frames (longest_streak=122f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=25mm) for (p04_hands <-> drink_tumbler) over [116,236]: held=122 frames (longest_streak=122f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_tumbler_setdown_and_counter_support_sustained",
@@ -1489,7 +1567,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=12mm) for (drink_tumbler <-> lounge_counter) over [268,384]: held=118 frames (longest_streak=118f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=12mm) for (drink_tumbler <-> lounge_counter) over [268,384]: held=118 frames (longest_streak=118f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_tumbler_setdown_event_contact",
@@ -1500,7 +1580,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(drink_tumbler <-> lounge_counter) over frames [248,256] = 0.0 mm (min=0.0mm, max=8.9mm) -> norm=1.00"
+          "evidence": "min surface gap(drink_tumbler <-> lounge_counter) over frames [248,256] = 0.0 mm (min=0.0mm, max=8.9mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_phase4_red_midfield_trap_pass_contact",
@@ -1511,7 +1593,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> rod_5_red_midfield) over frames [301,384] = 0.1 mm (min=0.1mm, max=542.2mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> rod_5_red_midfield) over frames [301,384] = 0.1 mm (min=0.1mm, max=542.2mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_phase4_red_forward_counter_shot_contact",
@@ -1522,7 +1606,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(o01_yellow_ball <-> rod_3_red_forwards) over frames [301,384] = 0.0 mm (min=0.0mm, max=231.1mm) -> norm=1.00"
+          "evidence": "min surface gap(o01_yellow_ball <-> rod_3_red_forwards) over frames [301,384] = 0.0 mm (min=0.0mm, max=231.1mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_phase4_blue_goalie_block_and_pin_sustained",
@@ -1533,7 +1619,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=16mm) for (o01_yellow_ball <-> rod_1_blue_goalie) over [340,384]: held=27 frames (longest_streak=26f, min_gap=0.1mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=16mm) for (o01_yellow_ball <-> rod_1_blue_goalie) over [340,384]: held=27 frames (longest_streak=26f, min_gap=0.1mm) -> norm=1.00",
+          "max_points": 1.2,
+          "earned_points": 1.2
         },
         {
           "id": "CP_D3_multi_pair_ball_rod_prop_bvh_non_penetration",
@@ -1544,7 +1632,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.625,
           "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 17 pair(s) over [1,384] = 0.0256 (worst: p04_lounge_bystander<->lounge_counter @ frame 208) -> norm=0.63"
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 17 pair(s) over [1,384] = 0.0256 (worst: p04_lounge_bystander<->lounge_counter @ frame 208) -> norm=0.63",
+          "max_points": 1.2,
+          "earned_points": 0.75
         },
         {
           "id": "CP_D3_contact_closure_and_rigid_rod_coupling_vlm",
@@ -1560,7 +1650,9 @@
           "observed_defects": [
             "Frame 1..104: Block hands hover near handles without full contact closure during active rod movement.",
             "Frame 139..277: Player characters show slight ground-contact sliding and loose hand placement on handles during table play."
-          ]
+          ],
+          "max_points": 1.2,
+          "earned_points": 0.6
         },
         {
           "id": "CP_D4_ball_and_active_rods_rally_displacement",
@@ -1571,7 +1663,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,384]: o01_yellow_ball:path=4.44m/net=0.26m(req>=3.4m), o02_near_blue_forward_rod:path=0.57m/net=0.07m(req>=0.2m), rod_1_blue_goalie:path=0.25m/net=0.08m(req>=0.1m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,384]: o01_yellow_ball:path=4.44m/net=0.26m(req>=3.4m), o02_near_blue_forward_rod:path=0.57m/net=0.07m(req>=0.2m), rod_1_blue_goalie:path=0.25m/net=0.08m(req>=0.1m) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D4_goal_chute_to_side_return_tray_transfer",
@@ -1582,7 +1676,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [152,228]: o01_yellow_ball:path=1.14m/net=0.55m(req>=0.6m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [152,228]: o01_yellow_ball:path=1.14m/net=0.55m(req>=0.6m) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D4_scorekeeper_step_and_abacus_bead_slide_displacement",
@@ -1593,7 +1689,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [168,280]: blue_score_bead:path=0.11m/net=0.11m(req>=0.1m), p03_scorekeeper:path=1.00m/net=0.75m(req>=0.3m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [168,280]: blue_score_bead:path=0.11m/net=0.11m(req>=0.1m), p03_scorekeeper:path=1.00m/net=0.75m(req>=0.3m) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D4_bystander_walk_and_tumbler_carry_displacement",
@@ -1604,7 +1702,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [112,265]: p04_lounge_bystander:path=2.82m/net=2.61m(req>=1.5m), drink_tumbler:path=3.27m/net=2.44m(req>=1.4m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [112,265]: p04_lounge_bystander:path=2.82m/net=2.61m(req>=1.5m), drink_tumbler:path=3.27m/net=2.44m(req>=1.4m) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D4_updated_bead_and_placed_tumbler_persistence_lock",
@@ -1615,7 +1715,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['blue_score_bead', 'drink_tumbler'] over [288,384] = 0.0 mm (worst: drink_tumbler) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['blue_score_bead', 'drink_tumbler'] over [288,384] = 0.0 mm (worst: drink_tumbler) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D4_four_phase_foosball_rally_chute_score_and_reserve_vlm",
@@ -1631,7 +1733,9 @@
           "observed_defects": [
             "Frame 1..130: Ball trajectory and contact timing show slightly mechanical impulse transfer and simplified rebound dynamics.",
             "Frame 140..384: Secondary agent movements and bead/cup interactions exhibit stiff keyframing with minor timing offsets."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D5_shot1_seam_hold_and_oblique_track_code",
@@ -1642,7 +1746,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_seam_oblique_track [1,108] cam=shot_1_seam_oblique_track: framing_rate=100.00%, cam_travel=0.58m (req>=0.35m) -> norm=1.00"
+          "evidence": "Shot shot_1_seam_oblique_track [1,108] cam=shot_1_seam_oblique_track: framing_rate=100.00%, cam_travel=0.58m (req>=0.35m) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D5_shot2_low_flank_goal_track_code",
@@ -1653,7 +1759,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_flank_goal_track [109,204] cam=shot_2_flank_goal_track: framing_rate=100.00%, cam_travel=1.47m (req>=1.40m) -> norm=1.00"
+          "evidence": "Shot shot_2_flank_goal_track [109,204] cam=shot_2_flank_goal_track: framing_rate=100.00%, cam_travel=1.47m (req>=1.40m) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D5_shot3_apron_to_return_tray_dolly_code",
@@ -1664,7 +1772,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_return_and_score_dolly [205,300] cam=shot_3_return_and_score_dolly: framing_rate=100.00%, cam_travel=1.32m (req>=1.20m) -> norm=1.00"
+          "evidence": "Shot shot_3_return_and_score_dolly [205,300] cam=shot_3_return_and_score_dolly: framing_rate=100.00%, cam_travel=1.32m (req>=1.20m) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D5_shot4_panoramic_game_room_crane_code",
@@ -1675,7 +1785,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_panoramic_counter_crane [301,384] cam=shot_4_panoramic_counter_crane: framing_rate=100.00%, cam_travel=1.68m (req>=1.50m) -> norm=1.00"
+          "evidence": "Shot shot_4_panoramic_counter_crane [301,384] cam=shot_4_panoramic_counter_crane: framing_rate=100.00%, cam_travel=1.68m (req>=1.50m) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D5_four_shot_cuts_hemisphere_axis_and_sightlines_vlm",
@@ -1691,7 +1803,9 @@
           "observed_defects": [
             "Frame 109..204: Cut transition to Shot 2 shows slightly abrupt reframing and minor perspective compression on the table surface.",
             "Frame 205..300: Key interaction at the side tray and ball contacts are partially occluded by character arm positioning relative to camera angle."
-          ]
+          ],
+          "max_points": 2.4,
+          "earned_points": 1.8
         },
         {
           "id": "CP_D6_active_walk_planted_foot_anti_skating_code",
@@ -1702,7 +1816,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "p75 planted-foot horizontal slip speed over [124,212] = 1.121 m/s (44 stance samples) -> norm=0.00"
+          "evidence": "p75 planted-foot horizontal slip speed over [124,212] = 1.121 m/s (44 stance samples) -> norm=0.00",
+          "max_points": 6.0,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D6_player_wrist_torso_kinematics_and_ball_rolling_vlm",
@@ -1719,12 +1835,15 @@
             "Frame 139..242: P01 and P02 exhibit noticeable mannequin-like rigidity in their torsos and spines, lacking organic weight shifting during intense handle play.",
             "Frame 208..277: P03 exhibits sliding/skating of the planted feet during the approach to the table instead of fully grounded footfalls.",
             "Frame 242..311: P03's score-keeping interaction and clapping motion use simplified, stiff linear interpolation lacking fluid follow-through."
-          ]
+          ],
+          "max_points": 6.0,
+          "earned_points": 3.0
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 78.35 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 81.35 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

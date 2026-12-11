@@ -11,10 +11,10 @@
   "dimension_weights": {
     "D1": 14.0,
     "D2": 14.0,
-    "D3": 22.0,
-    "D4": 22.0,
+    "D3": 25.5,
+    "D4": 25.5,
     "D5": 14.0,
-    "D6": 14.0
+    "D6": 7.0
   },
   "rubrics": [
     {
@@ -26,7 +26,7 @@
           "title": "All 18 required offensive-zone entities (5 skaters P01-P05, 3 decoupled sticks, puck, 4 cones, hollow goal frame, crossbar red beacon, 3D ice-spray plume, subdivided ice slab, and arena enclosure) present and mutually decoupled",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "p01_blue_playmaker",
@@ -53,7 +53,8 @@
             "kind": "higher_better",
             "tau_floor": 0.8,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 3.5
         },
         {
           "id": "CP_D1_no_non_diegetic_diagram_overlays",
@@ -73,7 +74,8 @@
           },
           "norm": {
             "kind": "identity"
-          }
+          },
+          "max_points": 3.5
         }
       ]
     },
@@ -85,7 +87,7 @@
           "id": "CP_D1_articulated_object_solid_granularity_and_arena_vlm",
           "title": "All 5 skaters, sticks, puck, 4 cones, hollow open-mouth goal cage with crossbar red beacon, 3D ice-spray plume, marked ice slab, and 360-deg indoor arena match granularity_reference.png (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -112,7 +114,8 @@
               "1": "Major geometric or style breakdown: multiple missing/merged props, heavy photorealistic/UV texture leakage, baked R1 diagram arrows/labels in 3D, or missing arena enclosure.",
               "0": "Scene fails to represent the 5-skater indoor offensive-zone hockey blockout."
             }
-          }
+          },
+          "max_points": 7.0
         }
       ]
     },
@@ -125,7 +128,7 @@
           "title": "Rigid arena architecture, ice_rink_slab, and untouched cones (slalom_cone_01, 02, 04) remain strictly world-locked (<=5 mm drift) across Frames 1-480",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "ice_rink_slab",
@@ -144,14 +147,15 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.045
-          }
+          },
+          "max_points": 1.75
         },
         {
           "id": "CP_D2_goal_cage_and_beacon_anchoring_lock_code",
           "title": "Anchored goal_net_frame (allowing local back-netting pocket yield) and stationary crossbar-mounted goal_red_beacon remain anchored on the East goal line across Frames 1-480",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "goal_net_frame",
@@ -167,7 +171,8 @@
             "kind": "lower_better",
             "eps_tol": 0.045,
             "eps_max": 0.16
-          }
+          },
+          "max_points": 1.75
         },
         {
           "id": "CP_D2_cone3_upright_before_clip_lock_code",
@@ -189,14 +194,15 @@
             "kind": "lower_better",
             "eps_tol": 0.008,
             "eps_max": 0.06
-          }
+          },
+          "max_points": 1.75
         },
         {
           "id": "CP_D2_cone3_permanent_toppled_rest_lock_code",
           "title": "After tipping and sliding southeast in Shot 1, slalom_cone_03 remains permanently stationary at its displaced rest position across Frames 160-480",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "slalom_cone_03"
@@ -211,7 +217,8 @@
             "kind": "lower_better",
             "eps_tol": 0.015,
             "eps_max": 0.1
-          }
+          },
+          "max_points": 1.75
         }
       ]
     },
@@ -223,7 +230,7 @@
           "id": "CP_D2_r1_r2_blueprint_choreography_and_living_cast_staging_vlm",
           "title": "Spatial layout, N/E/S/W compass lanes, 4-panel R2 milestone compositions, and supporting scrimmage cast (P03 goalie, P04 backchecker, P05 corner referee) align faithfully with R1 and R2 (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -251,7 +258,8 @@
               "1": "Major spatial mismatch against R1/R2 (reversed zone orientation, missing multiple supporting skaters, or omitted R2 milestone beats).",
               "0": "Spatial staging contradicts R1 and R2 blueprints."
             }
-          }
+          },
+          "max_points": 7.0
         }
       ]
     },
@@ -264,7 +272,7 @@
           "title": "All 5 ice skaters (p01_blue_playmaker, p02_teal_shooter, p03_crease_goaltender, p04_backchecking_defenseman, p05_corner_referee) maintain continuous grounded contact on Z=0 ice_rink_slab across Frames 1-480",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "p01_blue_playmaker",
@@ -285,14 +293,15 @@
             "kind": "lower_better",
             "eps_tol": 0.025,
             "eps_max": 0.11
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_p01_stick_grasp_continuity_code",
           "title": "Lead playmaker p01_blue_playmaker maintains closed hand-to-shaft grasp on hockey_stick_01 across Frames 1-480 (including slalom, drop-pass, stop, and overhead spin)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "p01_blue_playmaker",
             "entity_b": "hockey_stick_01",
@@ -307,14 +316,15 @@
             "kind": "lower_better",
             "eps_tol": 0.03,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_p02_shooter_stick_grasp_continuity_code",
           "title": "Trailing shooter p02_teal_shooter maintains closed hand-to-shaft grasp on hockey_stick_02 across Frames 1-480 (including slot approach, high one-timer wind-up, and celebration stick tap)",
           "source": "code_blender",
           "probe_type": "sustained_contact_frames",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "p02_teal_shooter",
             "entity_b": "hockey_stick_02",
@@ -329,7 +339,8 @@
             "kind": "higher_better",
             "tau_floor": 340.0,
             "tau_ceil": 456.0
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_p04_defenseman_stick_grasp_continuity_code",
@@ -351,7 +362,8 @@
             "kind": "lower_better",
             "eps_tol": 0.032,
             "eps_max": 0.13
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_all_four_cones_grounded_on_ice_code",
@@ -378,14 +390,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.09
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_cone3_skate_clip_contact_code",
           "title": "Physical trailing-skate impact: p01_blue_playmaker makes true surface contact (<=35 mm) with slalom_cone_03 during evt_cone3_skate_clip (banning non-contact phantom toppling)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "p01_blue_playmaker",
             "entity_b": "slalom_cone_03",
@@ -397,14 +410,15 @@
             "kind": "lower_better",
             "eps_tol": 0.035,
             "eps_max": 0.16
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_mohawk_drop_pass_stick_to_puck_contact_code",
           "title": "Physical Mohawk drop-pass feed: hockey_stick_01 makes true blade-to-puck surface contact (<=45 mm) with hockey_puck during evt_mohawk_blind_drop_pass",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "hockey_stick_01",
             "entity_b": "hockey_puck",
@@ -416,14 +430,15 @@
             "kind": "lower_better",
             "eps_tol": 0.045,
             "eps_max": 0.2
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_onetimer_stick_to_puck_strike_contact_code",
           "title": "Physical one-timer strike: hockey_stick_02 makes true blade-to-puck surface contact (<=40 mm) with hockey_puck during evt_onetimer_launch_and_backcheck",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "hockey_stick_02",
             "entity_b": "hockey_puck",
@@ -435,14 +450,15 @@
             "kind": "lower_better",
             "eps_tol": 0.04,
             "eps_max": 0.18
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_top_shelf_puck_to_goal_mesh_impact_code",
           "title": "Top-shelf goal-mesh strike: airborne hockey_puck makes close interior netting impact (<=120 mm) with goal_net_frame during evt_top_shelf_goal_and_beacon_on",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "hockey_puck",
             "entity_b": "goal_net_frame",
@@ -454,14 +470,15 @@
             "kind": "lower_better",
             "eps_tol": 0.12,
             "eps_max": 0.45
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_puck_inside_goal_and_grounded_finale_code",
           "title": "Scored hockey_puck drops onto ice_rink_slab inside goal_net_frame and remains seated within the open-bottom goal cavity (max gap <=0.92 m) throughout Frames 324-480",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "hockey_puck",
             "entity_b": "goal_net_frame",
@@ -476,7 +493,8 @@
             "kind": "lower_better",
             "eps_tol": 0.92,
             "eps_max": 1.65
-          }
+          },
+          "max_points": 1.0
         },
         {
           "id": "CP_D3_puck_resting_on_goal_ice_code",
@@ -498,7 +516,8 @@
             "kind": "higher_better",
             "tau_floor": 100.0,
             "tau_ceil": 148.0
-          }
+          },
+          "max_points": 1.0
         }
       ]
     },
@@ -511,7 +530,7 @@
           "title": "Zero volumetric interpenetration across 16 strict non-contact collision pairs (untouched cones 01/02/04, skater-vs-skater, skaters-vs-goal_net_frame, skaters-vs-boards) over Frames 1-480",
           "source": "code_blender",
           "probe_type": "bvh_interpenetration",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               1,
@@ -590,7 +609,8 @@
             "kind": "lower_better",
             "eps_tol": 0.002,
             "eps_max": 0.04
-          }
+          },
+          "max_points": 5.5
         },
         {
           "id": "CP_D3_ice_slab_anti_sinking_bvh_code",
@@ -652,7 +672,8 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.2
-          }
+          },
+          "max_points": 5.5
         }
       ]
     },
@@ -665,7 +686,7 @@
           "title": "Blueprint core trajectories across Frames 1-480: p01_blue_playmaker & stick (>=20.0 m), p02_teal_shooter & stick (>=13.5 m), and hockey_puck (>=21.0 m)",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               1,
@@ -704,14 +725,15 @@
             "kind": "higher_better",
             "tau_floor": 0.55,
             "tau_ceil": 0.96
-          }
+          },
+          "max_points": 2.2
         },
         {
           "id": "CP_D4_supporting_scrimmage_cast_trajectories_code",
           "title": "Living-world rink cast trajectories across Frames 1-480: p03_crease_goaltender (>=1.8 m shuffle & dive), p04_backchecking_defenseman & stick (>=13.0 m pursuit & peel), and p05_corner_referee (>=3.5 m perimeter glide)",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               1,
@@ -745,14 +767,15 @@
             "kind": "higher_better",
             "tau_floor": 0.55,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 2.2
         },
         {
           "id": "CP_D4_cone3_impact_slide_window_code",
           "title": "Clipped slalom_cone_03 undergoes sudden impact displacement and ice slide (>=0.35 m travel) during the ~4.9 s clip window (Frames 106-156)",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               106,
@@ -771,14 +794,15 @@
             "kind": "higher_better",
             "tau_floor": 0.45,
             "tau_ceil": 0.95
-          }
+          },
+          "max_points": 2.2
         },
         {
           "id": "CP_D4_onetimer_high_velocity_shot_burst_code",
           "title": "High-velocity one-timer flight: hockey_puck travels >=6.5 m across the high-slot-to-goal burst window (Frames 248-300) seamlessly spanning the Frame 276 cut",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               248,
@@ -797,14 +821,15 @@
             "kind": "higher_better",
             "tau_floor": 0.55,
             "tau_ceil": 0.96
-          }
+          },
+          "max_points": 2.2
         },
         {
           "id": "CP_D4_puck_stationary_inside_net_lock_code",
           "title": "Zero post-goal velocity: hockey_puck remains completely stationary (<=30 mm drift) inside goal_net_frame from Frame 324 through Frame 480",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "hockey_puck"
@@ -819,7 +844,8 @@
             "kind": "lower_better",
             "eps_tol": 0.03,
             "eps_max": 0.18
-          }
+          },
+          "max_points": 2.2
         }
       ]
     },
@@ -831,7 +857,7 @@
           "id": "CP_D4_slalom_cone_clip_mohawk_drop_pass_and_onetimer_vlm",
           "title": "Shots 1-2 physical causality: unparented stickhandling, trailing-skate clip tipping & sliding Cone #3, clean between-skates Mohawk drop-pass, no-trap one-timer launch, and late P04 stick-poke backcheck (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -858,13 +884,14 @@
               "1": "Broken causality: non-contact Cone #3 topple, puck clipping straight through skates, teleported pass/shot, or missing P04 pursuit.",
               "0": "Core slalom, drop-pass, or one-timer causal chain fails."
             }
-          }
+          },
+          "max_points": 5.5
         },
         {
           "id": "CP_D4_goalie_dive_beacon_trigger_ref_signal_and_spray_persistence_vlm",
           "title": "Shots 3-4 physical causality: puck beating P03's butterfly dive into upper mesh, strictly post-impact red beacon ON & P05 goal signal, two-blade braking spray burst, and Shot 4 persistent states (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -890,7 +917,8 @@
               "1": "Major causal error: beacon lit before shot reaches crease, puck embeds/escapes goal, frozen goalie/referee, or reset/missing persistent state in Shot 4.",
               "0": "Goal entry, beacon trigger, spray stop, or persistent state audit fails."
             }
-          }
+          },
+          "max_points": 5.5
         }
       ]
     },
@@ -903,7 +931,7 @@
           "title": "Shot 1 (Frames 1-156) lateral South-glass tracking camera travels >=6.5 m eastward while keeping p01_blue_playmaker and hockey_puck safely framed",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_1_slalom_and_cone_clip",
             "default_start": 1,
@@ -920,14 +948,15 @@
             "kind": "higher_better",
             "tau_floor": 0.65,
             "tau_ceil": 0.94
-          }
+          },
+          "max_points": 1.75
         },
         {
           "id": "CP_D5_shot2_high_slot_mohawk_onetimer_tracking_code",
           "title": "Shot 2 (Frames 157-276) high-slot three-quarter camera travels >=1.8 m while keeping p01_blue_playmaker, p02_teal_shooter, and hockey_puck cleanly framed",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_2_mohawk_drop_pass_and_onetimer",
             "default_start": 157,
@@ -945,14 +974,15 @@
             "kind": "higher_better",
             "tau_floor": 0.62,
             "tau_ceil": 0.92
-          }
+          },
+          "max_points": 1.75
         },
         {
           "id": "CP_D5_shot3_crease_goal_and_spray_wide_code",
           "title": "Shot 3 (Frames 277-384) offensive-zone crease camera travels >=1.2 m while framing goal_net_frame, goal_red_beacon, p03_crease_goaltender, hockey_puck, and p01_blue_playmaker",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_3_top_shelf_goal_beacon_and_spray_stop",
             "default_start": 277,
@@ -972,14 +1002,15 @@
             "kind": "higher_better",
             "tau_floor": 0.62,
             "tau_ceil": 0.92
-          }
+          },
+          "max_points": 1.75
         },
         {
           "id": "CP_D5_shot4_wide_persistent_rink_audit_code",
           "title": "Shot 4 (Frames 385-480) raised South-East wide return camera travels >=1.2 m while simultaneously framing toppled slalom_cone_03, p01_blue_playmaker, p02_teal_shooter, goal_net_frame, goal_red_beacon, and resting hockey_puck",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_4_celebration_spin_and_rink_audit",
             "default_start": 385,
@@ -1000,7 +1031,8 @@
             "kind": "higher_better",
             "tau_floor": 0.65,
             "tau_ceil": 0.94
-          }
+          },
+          "max_points": 1.75
         }
       ]
     },
@@ -1012,7 +1044,7 @@
           "id": "CP_D5_four_shot_cuts_unobstructed_sightlines_and_south_hemisphere_vlm",
           "title": "Exact 4-shot cuts (@157/@277/@385), seamless match-on-action puck flight across @277, strict 180-deg South-glass hemisphere, headroom for high stick sweeps, and unobstructed sightlines (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -1039,20 +1071,21 @@
               "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
               "0": "Single continuous camera without cuts or broken unreadable framing."
             }
-          }
+          },
+          "max_points": 7.0
         }
       ]
     },
     {
-      "id": "R6_ice_glide_speed_contrast_and_blade_coupling_probes",
-      "dimension": "D6",
+      "id": "R6_ice_glide_speed_contrast_and_blade_coupling_probes_to_D4",
+      "dimension": "D4",
       "checkpoints": [
         {
-          "id": "CP_D6_p01_high_speed_slalom_glide_code",
+          "id": "CP_D4_p01_high_speed_slalom_glide_code",
           "title": "High-speed Shot 1 slalom glide: p01_blue_playmaker covers >=11.5 m curved crossover path (>=8.5 m net eastward travel) over Frames 1-156",
           "source": "code_blender",
           "probe_type": "entity_displacement_range",
-          "critical": true,
+          "critical": false,
           "params": {
             "frame_range": [
               1,
@@ -1071,10 +1104,11 @@
             "kind": "higher_better",
             "tau_floor": 0.55,
             "tau_ceil": 0.96
-          }
+          },
+          "max_points": 1.75
         },
         {
-          "id": "CP_D6_p01_hockey_stop_deceleration_hold_code",
+          "id": "CP_D4_p01_hockey_stop_deceleration_hold_code",
           "title": "Sharp hockey-stop braking contrast: p01_blue_playmaker decelerates translational glide to <=0.55 m drift across the post-scrape braking settle window (Frames 358-376) before pushing into Shot 4's spin",
           "source": "code_blender",
           "probe_type": "static_landmark_world_lock",
@@ -1093,10 +1127,17 @@
             "kind": "lower_better",
             "eps_tol": 0.55,
             "eps_max": 1.6
-          }
-        },
+          },
+          "max_points": 1.75
+        }
+      ]
+    },
+    {
+      "id": "R6_ice_glide_speed_contrast_and_blade_coupling_probes_to_D3",
+      "dimension": "D3",
+      "checkpoints": [
         {
-          "id": "CP_D6_slalom_stickhandling_blade_proximity_code",
+          "id": "CP_D3_slalom_stickhandling_blade_proximity_code",
           "title": "Controlled slalom stickhandling envelope: hockey_stick_01 maintains close active puck-control proximity (p75 gap <=0.35 m) to hockey_puck across Shot 1 (Frames 1-156)",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
@@ -1115,10 +1156,11 @@
             "kind": "lower_better",
             "eps_tol": 0.35,
             "eps_max": 1.05
-          }
+          },
+          "max_points": 1.75
         },
         {
-          "id": "CP_D6_spray_plume_blade_origin_coupling_code",
+          "id": "CP_D3_spray_plume_blade_origin_coupling_code",
           "title": "Blade-originated ice spray: ice_spray_plume originates directly from p01_blue_playmaker's scraping skate blades (min gap <=0.12 m) during evt_crease_hockey_stop_and_spray",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
@@ -1134,7 +1176,8 @@
             "kind": "lower_better",
             "eps_tol": 0.12,
             "eps_max": 0.55
-          }
+          },
+          "max_points": 1.75
         }
       ]
     },
@@ -1146,7 +1189,7 @@
           "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm",
           "title": "Full-cast ice-hockey biomechanics: P01 inward crossover banking, Mohawk hip turnout, two-blade braking counter-lean, fresh push & upright single-blade 360-deg spin, P02 rotational slapshot, P03 butterfly glove dive, and P04 lunging stride (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "frames": [
@@ -1173,11 +1216,13 @@
               "1": "Severe rigid mannequin sliding across the ice without skating stride, banking, butterfly drop, or single-blade spin lift.",
               "0": "Broken, twitching, or completely static character kinematics."
             }
-          }
+          },
+          "max_points": 7.0
         }
       ]
     }
   ],
   "visual_target": "Articulated Block-Figure Proxy · Object-Level Solid Color. Read skaters by helmet/visor blocks, articulated limbs and semantic object colors.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

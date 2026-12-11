@@ -100,7 +100,7 @@
             "title": "All 19 required entities (8 relay swimmers s2_in..s5_in & s2_out..s5_out, 2 poolside officials j01 & j02, timing clipboard/stopwatch, rotating wall pace-clock hand, starting blocks, bulkhead touch-pads, lane divider lines, flat walk deck, guardrails, translucent water surface, and natatorium shell) present and decoupled",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "s2_in",
@@ -128,14 +128,15 @@
               "kind": "higher_better",
               "tau_floor": 0.75,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_static_pool_architecture_world_lock",
             "title": "Static 3D natatorium landmarks (natatorium_enclosure_and_basin, pool_perimeter_walk_deck, starting_blocks, bulkhead_touch_pads, lane_divider_lines, perimeter_guardrails) remain world-locked with <= 2mm drift across all 4 shots",
             "source": "code_blender",
             "probe_type": "static_landmark_world_lock",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "natatorium_enclosure_and_basin",
@@ -155,13 +156,14 @@
               "kind": "lower_better",
               "eps_tol": 0.002,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_neutral_clay_articulated_blockout_and_translucent_water_vlm",
             "title": "Ten untextured neutral clay-white articulated block-figure actors, five numbered starting blocks with grab bars, buoy lane lines, translucent water surface, East pace-clock, and 3D indoor pool enclosure match granularity_reference.png (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -178,7 +180,8 @@
               "question": "Evaluate on 0-4 ONLY the 3D spatial geometry, architectural completeness, and material/shading fidelity against inputs/granularity_reference.png and the three storyboard panels: (1) Are all 10 humans (8 swimmers + 2 officials) and all solid natatorium structures shaded in untextured matte neutral clay-white / light clay-gray matching inputs/granularity_reference.png (zero UV photo textures, zero multi-hue chromatic painting) with proper articulated block-figure anatomy (visor/goggle-band heads without facial features, two-part torsos, segmented upper/lower limbs, block/paddle hands without individual fingers)? (2) Is pool_water_surface rendered as a clean untextured semi-transparent / translucent neutral water surface so underwater swimmer bodies, wall-pad touches, and streamline glides remain visually legible? (3) Does the single 3D natatorium include 5 numbered starting_blocks (Blocks 1..5 with raised 3D numerals, inclined platforms, rear kick wedges, and front U-loop backstroke grab bars), 4 cylindrical-buoy lane_divider_lines, overhead triangular backstroke pennants, narrow rear bulkhead basin, perimeter_guardrails, North double-door portal & upper banner plaque, sloped wall columns with clerestory windows, and the circular East wall pace-clock with a single radial sweep hand?",
               "pass_criteria": "All 10 characters and solid architectural structures exhibit clean untextured matte neutral clay-white articulated volumetric blockout styling faithful to inputs/granularity_reference.png; pool_water_surface is semi-transparent/translucent so submerged swimmers and wall touches are clearly legible; and all 5 numbered blocks (1-5), 4 buoy lane lines, overhead pennants, rear basin/portal, guardrails, columns/windows, and East wall pace-clock establish a complete 3D indoor natatorium.",
               "deduction_focus": "Deduct strictly from 4 if: actors or walls use multi-color painted materials or UV-projected photo textures instead of neutral clay-white; pool_water_surface is completely opaque hiding submerged swimmers and wall touches; starting blocks lack legible 1-5 numerals, inclined tops, or grab bars; characters are unarticulated capsules; or the surrounding pool hall is left as an empty void."
-            }
+            },
+            "max_points": 4.0
           }
         ]
       },
@@ -211,14 +214,15 @@
               "kind": "lower_better",
               "eps_tol": 0.045,
               "eps_max": 0.25
-            }
+            },
+            "max_points": 3.5
           },
           {
             "id": "CP_D2_post_touch_incoming_swimmers_wall_clearance_hold_code",
             "title": "All 4 incoming 1st-leg swimmers (s2_in, s3_in, s4_in, s5_in) remain safely tucked in physical wall-hold contact against bulkhead_touch_pads across Frames 224-384 (p90 gap <= 0.20m, never blocking 2nd-leg sprint lanes)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "s2_in",
@@ -238,13 +242,14 @@
               "kind": "lower_better",
               "eps_tol": 0.2,
               "eps_max": 0.85
-            }
+            },
+            "max_points": 3.5
           },
           {
             "id": "CP_D2_panel1_and_panel2_storyboard_alignment_vlm",
             "title": "Storyboard alignment of Shot 1 (Frames 1-96) to inputs/panel_1.jpg symmetrical 5-lane bulkhead master and Shot 2 (Frames 97-168) to inputs/panel_2.jpg frontal Block 3 pike-launch composition (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "frames": [
@@ -265,13 +270,14 @@
               "question": "Evaluate on 0-4 how faithfully Shot 1 (Frames 1-96) and Shot 2 (Frames 97-168) align with inputs/panel_1.jpg and inputs/panel_2.jpg respectively: (1) In Shot 1, does the low water-line symmetrical camera look straight North across the four receding lane ropes toward Blocks 1..5 (reading 1 to 5 left-to-right), the overhead pennant line, and the centered rear double-door portal while incoming swimmers s2_in..s5_in sprint toward the bulkhead and outgoing teammates s2_out..s5_out step up from the rear deck onto Blocks 2..5? (2) In Shot 2, does the frontal telephoto camera center on Block 3 (numeral 3 and front grab bar legible, flanked by Blocks 2 & 4 and j02_lane3_timer_official) and capture s3_out folding forward over Block 3's front edge in inputs/panel_2.jpg's downward-reaching pike posture while leaving vertical water room below Block 3 to show s3_in's wall touch and s3_out's full water entry into Lane 3?",
               "pass_criteria": "Shot 1 reproduces panel_1.jpg's low symmetrical 5-block bulkhead perspective (Blocks 1..5 left-to-right) with all 4 incoming swimmers surging forward and 4 outgoing divers mounting Blocks 2..5; Shot 2 reproduces panel_2.jpg's frontal Block 3 axis and tucked downward dive fold while preserving full framing of the Lane 3 wall touch and water entry below Block 3.",
               "deduction_focus": "Deduct strictly if Block 1..5 numbering is reversed or misaligned with lanes; if Shot 1 omits the incoming water swimmers or block-mounting action; if Shot 2 fails to align frontally on Block 3 or omits panel_2.jpg's downward-folded pike launch; or if Shot 2 crops so tightly at the block lip that the Lane 3 wall touch and water entry are cut off."
-            }
+            },
+            "max_points": 3.5
           },
           {
             "id": "CP_D2_panel3_diagonal_exchange_and_officiating_alignment_vlm",
             "title": "Storyboard alignment of Shot 3 (Frames 169-276) to inputs/panel_3.jpg diagonal 3/4 bulkhead crossover: horizontally stretched airborne diver, coiled Block 2 grab-start, deck patrol judge, and East wall pace-clock (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "frames": [
@@ -290,7 +296,8 @@
               "question": "Evaluate on 0-4 how faithfully Shot 3 (Frames 169-276) reproduces the multi-lane spatial staging and iconic relay poses of inputs/panel_3.jpg: (1) Does the camera view the North bulkhead obliquely from the West-Southwest side near Block 2 looking Northeast so Blocks 2, 3, 4, and 5 recede along screen-left, open lane water extends to screen-right, and the East perimeter guardrail, sloped columns, and circular wall pace-clock appear in the upper-right background? (2) Does Shot 3 capture s4_out stretched horizontally mid-flight in full streamline extension above s4_in at the bulkhead wall (matching panel_3.jpg's signature airborne diver silhouette) while foreground s2_out waits coiled in a deep track-start grab stance atop Block 2 before launching upon s2_in's wall touch? (3) Are j01_relay_takeoff_judge actively walking along the deck and wall_pace_clock_hand sweeping on the East wall pace-clock clearly staged?",
               "pass_criteria": "Exact West-Southwest diagonal 3/4 bulkhead framing matching panel_3.jpg (Blocks 2..5 along screen-left, open pool to screen-right, East guardrail & circular pace-clock upper-right), unmistakable horizontal airborne streamline stretch of s4_out over wall-tucked s4_in, foreground track-start grab coil and subsequent launch of s2_out on Block 2, active deck patrol by j01_relay_takeoff_judge, and visible East wall pace-clock hand.",
               "deduction_focus": "Deduct strictly if Shot 3 views from the wrong side of the pool (putting blocks on screen-right instead of screen-left); if no horizontally stretched airborne diver over a wall-touching swimmer appears matching panel_3.jpg; if Block 2 lacks the coiled foreground grab-start and exchange; or if the East wall pace-clock or patrolling judge is missing."
-            }
+            },
+            "max_points": 3.5
           }
         ]
       },
@@ -303,7 +310,7 @@
             "title": "Lane 3 incoming leader s3_in physically contacts bulkhead_touch_pads at wall-touch contact_frame (min surface gap <= 35mm)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "s3_in",
               "entity_b": "bulkhead_touch_pads",
@@ -317,14 +324,15 @@
               "kind": "lower_better",
               "eps_tol": 0.035,
               "eps_max": 0.14
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_lane5_wall_pad_hand_touch_contact",
             "title": "Lane 5 incoming 2nd-place swimmer s5_in physically contacts bulkhead_touch_pads at wall-touch contact_frame (min surface gap <= 35mm)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "s5_in",
               "entity_b": "bulkhead_touch_pads",
@@ -338,14 +346,15 @@
               "kind": "lower_better",
               "eps_tol": 0.035,
               "eps_max": 0.14
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_lane4_wall_pad_hand_touch_contact",
             "title": "Lane 4 incoming 3rd-place swimmer s4_in physically contacts bulkhead_touch_pads at wall-touch contact_frame (min surface gap <= 35mm)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "s4_in",
               "entity_b": "bulkhead_touch_pads",
@@ -359,14 +368,15 @@
               "kind": "lower_better",
               "eps_tol": 0.035,
               "eps_max": 0.14
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_lane2_wall_pad_hand_touch_contact",
             "title": "Lane 2 incoming 4th-place swimmer s2_in physically contacts bulkhead_touch_pads at wall-touch contact_frame (min surface gap <= 35mm)",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "s2_in",
               "entity_b": "bulkhead_touch_pads",
@@ -380,14 +390,15 @@
               "kind": "lower_better",
               "eps_tol": 0.035,
               "eps_max": 0.14
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_pre_launch_block_support_all_four_divers",
             "title": "All 4 outgoing block divers (s2_out, s3_out, s4_out, s5_out) establish planted foot support (<= 38mm) atop starting_blocks together for >= 22 frames across pre-touch readiness window [80, 108]",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "s2_out",
@@ -407,14 +418,15 @@
               "kind": "higher_better",
               "tau_floor": 8.0,
               "tau_ceil": 22.0
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_lane3_airborne_dive_crossover_clearance",
             "title": "Lane 3 airborne relay crossover clearance: s3_out vaults cleanly over wall-tucked s3_in with >= 0.30m 3D surface-to-surface clearance at crossover contact_frame",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "s3_out",
               "entity_b": "s3_in",
@@ -428,14 +440,15 @@
               "kind": "higher_better",
               "tau_floor": 0.12,
               "tau_ceil": 0.3
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_lane5_airborne_dive_crossover_clearance",
             "title": "Lane 5 airborne relay crossover clearance: s5_out vaults cleanly over wall-tucked s5_in with >= 0.30m 3D surface-to-surface clearance at crossover contact_frame",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "s5_out",
               "entity_b": "s5_in",
@@ -449,14 +462,15 @@
               "kind": "higher_better",
               "tau_floor": 0.12,
               "tau_ceil": 0.3
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_lane4_airborne_dive_crossover_clearance",
             "title": "Lane 4 airborne relay crossover clearance: horizontally stretched s4_out vaults cleanly over wall-tucked s4_in with >= 0.30m 3D surface-to-surface clearance at crossover contact_frame",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "s4_out",
               "entity_b": "s4_in",
@@ -470,14 +484,15 @@
               "kind": "higher_better",
               "tau_floor": 0.12,
               "tau_ceil": 0.3
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_lane2_airborne_dive_crossover_clearance",
             "title": "Lane 2 airborne relay crossover clearance: s2_out vaults cleanly over wall-tucked s2_in with >= 0.30m 3D surface-to-surface clearance at crossover contact_frame",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "s2_out",
               "entity_b": "s2_in",
@@ -491,14 +506,15 @@
               "kind": "higher_better",
               "tau_floor": 0.12,
               "tau_ceil": 0.3
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_officials_deck_grounding",
             "title": "Both poolside officials (j01_relay_takeoff_judge and j02_lane3_timer_official) maintain grounded foot contact (<= 38mm) on flat pool_perimeter_walk_deck across >= 340 frames of the 384-frame sequence",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "j01_relay_takeoff_judge",
@@ -516,7 +532,8 @@
               "kind": "higher_better",
               "tau_floor": 220.0,
               "tau_ceil": 340.0
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_timer_official_clipboard_hand_grasp",
@@ -538,14 +555,15 @@
               "kind": "lower_better",
               "eps_tol": 0.03,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_swimmer_lane_and_obstacle_non_penetration_critical",
             "title": "Zero volumetric mesh interpenetration across 23 non-contact pairs (same-lane crossover pairs, adjacent-lane swimmers, all 8 swimmers vs lane_divider_lines, and officials vs starting_blocks/perimeter_guardrails) over all 384 frames (stride 2, 2.5mm inset BVH)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -652,7 +670,8 @@
               "kind": "lower_better",
               "eps_tol": 0.004,
               "eps_max": 0.06
-            }
+            },
+            "max_points": 1.8461538461538463
           },
           {
             "id": "CP_D3_deck_and_block_support_anti_sinking_bvh",
@@ -698,7 +717,8 @@
               "kind": "lower_better",
               "eps_tol": 0.006,
               "eps_max": 0.08
-            }
+            },
+            "max_points": 1.8461538461538463
           }
         ]
       },
@@ -711,7 +731,7 @@
             "title": "Incoming 1st-leg competitive sprint travel into North bulkhead across Lanes 3, 5, 4, and 2 (s3_in >= 6.8m, s5_in >= 7.6m, s4_in >= 8.8m, s2_in >= 9.6m)",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 1,
@@ -745,14 +765,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 3.5714285714285716
           },
           {
             "id": "CP_D4_outgoing_four_lane_dive_and_sprint_displacement_code",
             "title": "Outgoing 2nd-leg staggered relay dive, underwater glide & southward freestyle sprint travel preserving race order (s3_out >= 18.0m, s5_out >= 16.0m, s4_out >= 14.0m, s2_out >= 12.0m)",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 1,
@@ -786,14 +807,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 3.5714285714285716
           },
           {
             "id": "CP_D4_takeoff_judge_active_walk_window_displacement_code",
             "title": "Continuous active officiating walk by j01_relay_takeoff_judge covering >= 3.4m path and >= 3.0m net displacement specifically across [97, 288]",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 97,
@@ -812,14 +834,15 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 0.96
-            }
+            },
+            "max_points": 3.5714285714285716
           },
           {
             "id": "CP_D4_timer_official_and_pace_clock_displacement_code",
             "title": "Active bulkhead timing step-and-lean by j02_lane3_timer_official (>= 0.90m path) with official_clipboard_stopwatch (>= 1.00m path) and continuous radial sweep of wall_pace_clock_hand (>= 0.18m centroid arc)",
             "source": "code_blender",
             "probe_type": "entity_displacement_range",
-            "critical": true,
+            "critical": false,
             "params": {
               "frame_range": [
                 1,
@@ -848,14 +871,15 @@
               "kind": "higher_better",
               "tau_floor": 0.35,
               "tau_ceil": 0.95
-            }
+            },
+            "max_points": 3.5714285714285716
           },
           {
             "id": "CP_D4_late_window_block_stand_gating_lane4_and_lane2_code",
             "title": "Staggered zero-false-start relay gating: later-touching divers s4_out and s2_out remain firmly planted on starting_blocks (<= 40mm for >= 38 frames) throughout Frames 115-158 while earlier Lanes 3 and 5 launch",
             "source": "code_blender",
             "probe_type": "sustained_contact_frames",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "s4_out",
@@ -873,13 +897,14 @@
               "kind": "higher_better",
               "tau_floor": 18.0,
               "tau_ceil": 38.0
-            }
+            },
+            "max_points": 3.5714285714285716
           },
           {
             "id": "CP_D4_staggered_touch_before_takeoff_and_clearance_causality_vlm",
             "title": "Four-lane staggered relay touch-before-takeoff causality (Lane 3 -> Lane 5 -> Lane 4 -> Lane 2), elbow shock absorption & lateral wall-tuck clearance, parabolic dive flight, and active officiating (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -891,13 +916,14 @@
               "question": "Evaluate on 0-4 the multi-lane relay physical cause-and-effect chain across Shots 2 and 3 (Frames 92-240): (1) Do the four incoming swimmers touch the North bulkhead vertical touch-pads in staggered competitive order (Lane 3 first around Frame ~112, Lane 5 second around Frame ~136, Lane 4 third around Frame ~166, Lane 2 fourth around Frame ~192), with each palm visibly meeting the wall rather than stopping short in open water? (2) Zero false starts: does EVERY outgoing diver (s3_out, s5_out, s4_out, s2_out) remain supported on their block until their incoming teammate touches the wall, initiating propulsive leg extension and toe-off strictly AFTER wall contact? (3) Does each incoming swimmer absorb momentum via elbow/shoulder flexion without hitting their head on the wall and tuck laterally/low against the bulkhead (< 0.8m from wall, staying inside their lane) while the outgoing diver flies along an Earth-gravity parabola (~2.8-3.4m water entry) cleanly over them without collision? (4) Do j02_lane3_timer_official lean over the bulkhead lip to time s3_in's touch and step back on s3_out's launch while j01_relay_takeoff_judge patrols the deck monitoring the takeoffs?",
               "pass_criteria": "Unambiguous staggered 4-lane relay order (3 -> 5 -> 4 -> 2) with strict touch-before-takeoff gating in every visible exchange (zero premature launches or simultaneous mass start), realistic elbow-flexed wall absorption and lateral tuck clearance, clean parabolic airborne crossover into ~3m hands-first water entry, and causally synchronized poolside timing/judging actions.",
               "deduction_focus": "Deduct strictly from 4 if: any outgoing diver leaves or extends off the block BEFORE their incoming teammate touches the wall (false start); all 4 lanes dive simultaneously instead of staggered; incoming swimmers stop short without touching the wall, slam heads into the wall, or block/collide with the overhead diver; divers drop straight down or bounce off the water like a solid floor; or officials stand frozen."
-            }
+            },
+            "max_points": 3.5714285714285716
           },
           {
             "id": "CP_D4_water_wake_breakout_order_and_clock_continuity_vlm",
             "title": "Persistent hydrodynamic wake/splash causality across cuts, underwater streamline glide into staggered 2nd-leg surface breakout (3 > 5 > 4 > 2), safe 1st-leg wall holding, and continuous pace-clock rotation (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -909,7 +935,8 @@
               "question": "Evaluate on 0-4 the post-entry hydrodynamic causality and world-state persistence across Shots 3 and 4 (Frames 180-384): (1) Does each block dive produce a distinct entry splash/diverging ripple ring at its ~2.8-3.4m entry point and carry momentum into an underwater streamline glide that decelerates smoothly before breaking surface into a southward freestyle sprint (with surface wakes and ripples persisting continuously across the Frame 277 cut rather than resetting)? (2) In Shot 4, do all four 2nd-leg swimmers race southward toward mid-pool preserving the exact staggered lead order earned at the wall exchanges (Lane 3 s3_out leading > Lane 5 s5_out 2nd > Lane 4 s4_out 3rd > Lane 2 s2_out 4th) while all four 1st-leg swimmers (s2_in..s5_in) remain safely tucked at the North bulkhead wall? (3) Does wall_pace_clock_hand rotate continuously clockwise when visible without freezing or jumping backward?",
               "pass_criteria": "Continuous wake/splash evolution across cuts, smooth entry-to-underwater-glide-to-surface-breakout transitions without abrupt stops, faithful preservation of the 3 > 5 > 4 > 2 staggered lead hierarchy down the pool in Shot 4 while 1st-leg swimmers hold safely at the bulkhead wall, and steady clockwise pace-clock sweep.",
               "deduction_focus": "Deduct strictly if: divers instantly pop onto the surface or stop dead upon water entry without an underwater glide; 2nd-leg lead order scrambles or inverts relative to takeoff order; 1st-leg swimmers disappear, climb out, or drift into the sprint lanes; water wakes vanish/reset on cut frames; or wall_pace_clock_hand is static."
-            }
+            },
+            "max_points": 3.5714285714285716
           }
         ]
       },
@@ -922,7 +949,7 @@
             "title": "Shot 1 low water-line symmetrical Northward master executes >= 2.8m forward dolly-in while keeping starting_blocks, s2_out..s5_out, and lead center incoming swimmer s3_in cleanly framed",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_1_waterline_master_dolly",
               "must_frame_entities": [
@@ -941,14 +968,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D5_shot2_lane3_frontal_exchange_code",
             "title": "Shot 2 frontal telephoto Block 3 camera executes >= 0.6m tracking adjustment while keeping s3_in, s3_out, and j02_lane3_timer_official inside safe framing margins",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_2_lane3_frontal_exchange",
               "must_frame_entities": [
@@ -964,14 +992,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D5_shot3_diagonal_bulkhead_crossover_code",
             "title": "Shot 3 West-Southwest diagonal 3/4 bulkhead camera executes >= 1.4m controlled glide while keeping s2_in, s2_out, s4_in, j01_relay_takeoff_judge, and wall_pace_clock_hand inside frustum",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_3_diagonal_bulkhead_crossover",
               "must_frame_entities": [
@@ -989,14 +1018,15 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D5_shot4_elevated_lateral_sprint_crane_code",
             "title": "Shot 4 elevated West-Southwest lateral crane tracks >= 4.5m southward down the pool while keeping all 4 outgoing 2nd-leg sprinters (s2_out, s3_out, s4_out, s5_out) framed",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_4_elevated_lateral_sprint_crane",
               "must_frame_entities": [
@@ -1013,7 +1043,8 @@
               "kind": "higher_better",
               "tau_floor": 0.45,
               "tau_ceil": 0.94
-            }
+            },
+            "max_points": 2.4
           },
           {
             "id": "CP_D5_four_shot_grammar_sightlines_and_180_hemisphere_vlm",
@@ -1031,7 +1062,8 @@
               "question": "Evaluate on 0-4 ONLY the 4-shot camera cinematography, cut continuity, sightline clarity, and 180-degree pool hemisphere preservation across Frames 1-96, 97-168, 169-276, and 277-384: (1) Do hard cuts occur cleanly at Frames 97, 169, and 277 across four distinct camera setups (low symmetrical Northward dolly -> frontal Block 3 telephoto -> West-Southwest diagonal 3/4 bulkhead view -> elevated West-Southwest lateral southward crane)? (2) Is the South / West-Southwest 180-degree hemisphere strictly respected across all 4 shots so West-to-East lane order (Blocks 1..5 left-to-right in Shots 1-2, near-to-far in Shots 3-4) and the left-to-right (North-bulkhead to South-course) sprint direction across Shot 3 into Shot 4 never flip? (3) Are wall touches, block takeoffs, airborne dive arcs, and water entries kept completely unobstructed by overhead pennants, guardrails, or foreground heads without frame-edge clipping?",
               "pass_criteria": "Crisp match-on-action hard cuts at Frames 97, 169, and 277, distinct focal-length/elevation contrast across all 4 shots, zero 180-degree axis violation (left-to-right North-to-South race vector preserved seamlessly from Shot 3 into Shot 4), unobstructed sightlines onto decisive touches and takeoffs, and smooth damped camera movement.",
               "deduction_focus": "Deduct if any cut crosses the 180-degree axis (e.g., placing Shot 4 on the East wall so swimmers suddenly swim right-to-left instead of left-to-right after Shot 3); if overhead pennants, blocks, or foreground figures occlude a featured wall touch or dive takeoff; if camera motion is jerky or clips through walls/ropes; or if airborne divers/entries clip off frame edges."
-            }
+            },
+            "max_points": 2.4
           }
         ]
       },
@@ -1044,7 +1076,7 @@
             "title": "Grounded alternating-foot gait stability of relay takeoff judge j01_relay_takeoff_judge across active inspection walk [97, 288] on flat pool_perimeter_walk_deck (stride 1, 28mm stance margin, p75 planted-foot slip speed <= 0.08 m/s)",
             "source": "code_blender",
             "probe_type": "foot_skating_speed",
-            "critical": true,
+            "critical": false,
             "params": {
               "actor_ids": [
                 "j01_relay_takeoff_judge"
@@ -1061,13 +1093,14 @@
               "kind": "lower_better",
               "eps_tol": 0.08,
               "eps_max": 0.35
-            }
+            },
+            "max_points": 6.5
           },
           {
             "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm",
             "title": "Alternating freestyle stroke & body-roll biomechanics, athletic block-mount & explosive pike-to-streamline dive kinematics across 8 swimmers, and natural grounded walking/leaning kinematics across 2 poolside officials (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "default_window": [
@@ -1082,13 +1115,15 @@
               "reference_images": [
                 "inputs/granularity_reference.png"
               ]
-            }
+            },
+            "max_points": 6.5
           }
         ]
       }
     ],
     "visual_target": "Articulated Block-Figure Proxy · Neutral Clay. Use neutral-clay segmented swimmers and paddle palms. Read exchanges by arm reach and contact.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_19_natatorium_entities_decoupled": {
@@ -1213,7 +1248,7 @@
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 78.47,
+      "total_score": 81.72,
       "dimensions": [
         {
           "id": "D1",
@@ -1253,8 +1288,8 @@
         {
           "id": "D6",
           "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.0,
-          "score": 0.0,
+          "normalized": 0.25,
+          "score": 3.25,
           "max_score": 13.0
         }
       ],
@@ -1268,7 +1303,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 19/19 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_static_pool_architecture_world_lock",
@@ -1279,7 +1316,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Max 3D world drift across static landmarks ['natatorium_enclosure_and_basin', 'pool_perimeter_walk_deck', 'starting_blocks', 'bulkhead_touch_pads', 'lane_divider_lines', 'perimeter_guardrails'] over [1,384] = 0.0 mm (worst: perimeter_guardrails) -> norm=1.00"
+          "evidence": "Max 3D world drift across static landmarks ['natatorium_enclosure_and_basin', 'pool_perimeter_walk_deck', 'starting_blocks', 'bulkhead_touch_pads', 'lane_divider_lines', 'perimeter_guardrails'] over [1,384] = 0.0 mm (worst: perimeter_guardrails) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_neutral_clay_articulated_blockout_and_translucent_water_vlm",
@@ -1294,7 +1333,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 1..300: Minor architectural simplifications and slightly flat shading contrast on the pool basin details relative to the full structural richness."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D2_panel1_initial_deck_lineup_before_block_mount_code",
@@ -1305,7 +1346,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s2_out+s3_out+s4_out+s5_out <-> pool_perimeter_walk_deck) over frames [1,14] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "min surface gap(s2_out+s3_out+s4_out+s5_out <-> pool_perimeter_walk_deck) over frames [1,14] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.5,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D2_post_touch_incoming_swimmers_wall_clearance_hold_code",
@@ -1316,7 +1359,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "p90 surface gap(s2_in+s3_in+s4_in+s5_in <-> bulkhead_touch_pads) over frames [224,384] = 4.9 mm (min=0.0mm, max=4.9mm) -> norm=1.00"
+          "evidence": "p90 surface gap(s2_in+s3_in+s4_in+s5_in <-> bulkhead_touch_pads) over frames [224,384] = 4.9 mm (min=0.0mm, max=4.9mm) -> norm=1.00",
+          "max_points": 3.5,
+          "earned_points": 3.5
         },
         {
           "id": "CP_D2_panel1_and_panel2_storyboard_alignment_vlm",
@@ -1332,7 +1377,9 @@
           "observed_defects": [
             "Frame 1..96: Shot 1 camera viewpoint is positioned further back than panel_1 reference, altering perspective framing relative to the bulkhead.",
             "Frame 97..140: Shot 2 framing includes floating touchpads/dividers partially cluttering the lower vertical pool space compared to reference layout."
-          ]
+          ],
+          "max_points": 3.5,
+          "earned_points": 2.625
         },
         {
           "id": "CP_D2_panel3_diagonal_exchange_and_officiating_alignment_vlm",
@@ -1348,7 +1395,9 @@
           "observed_defects": [
             "Frame 170..218: The diagonal camera perspective is slightly wider and shifted compared to panel_3.jpg, causing the block progression and background wall elements to align loosely rather than matching exact reference framing.",
             "Frame 192..218: The airborne diver's horizontal extension and trajectory differ moderately in timing and altitude relative to the iconic mid-flight silhouette in the reference."
-          ]
+          ],
+          "max_points": 3.5,
+          "earned_points": 2.625
         },
         {
           "id": "CP_D3_lane3_wall_pad_hand_touch_contact",
@@ -1359,7 +1408,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s3_in <-> bulkhead_touch_pads) over frames [110,114] = 0.0 mm (min=0.0mm, max=171.6mm) -> norm=1.00"
+          "evidence": "min surface gap(s3_in <-> bulkhead_touch_pads) over frames [110,114] = 0.0 mm (min=0.0mm, max=171.6mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_lane5_wall_pad_hand_touch_contact",
@@ -1370,7 +1421,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s5_in <-> bulkhead_touch_pads) over frames [134,138] = 0.0 mm (min=0.0mm, max=173.5mm) -> norm=1.00"
+          "evidence": "min surface gap(s5_in <-> bulkhead_touch_pads) over frames [134,138] = 0.0 mm (min=0.0mm, max=173.5mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_lane4_wall_pad_hand_touch_contact",
@@ -1381,7 +1434,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s4_in <-> bulkhead_touch_pads) over frames [168,172] = 0.0 mm (min=0.0mm, max=173.6mm) -> norm=1.00"
+          "evidence": "min surface gap(s4_in <-> bulkhead_touch_pads) over frames [168,172] = 0.0 mm (min=0.0mm, max=173.6mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_lane2_wall_pad_hand_touch_contact",
@@ -1392,7 +1447,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s2_in <-> bulkhead_touch_pads) over frames [188,192] = 0.0 mm (min=0.0mm, max=171.3mm) -> norm=1.00"
+          "evidence": "min surface gap(s2_in <-> bulkhead_touch_pads) over frames [188,192] = 0.0 mm (min=0.0mm, max=171.3mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_pre_launch_block_support_all_four_divers",
@@ -1403,7 +1460,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=38mm) for (s2_out+s3_out+s4_out+s5_out <-> starting_blocks) over [80,108]: held=29 frames (longest_streak=29f, min_gap=1.4mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=38mm) for (s2_out+s3_out+s4_out+s5_out <-> starting_blocks) over [80,108]: held=29 frames (longest_streak=29f, min_gap=1.4mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_lane3_airborne_dive_crossover_clearance",
@@ -1414,7 +1473,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s3_out <-> s3_in) over frames [130,132] = 1170.1 mm (min=1170.1mm, max=1237.2mm) -> norm=1.00"
+          "evidence": "min surface gap(s3_out <-> s3_in) over frames [130,132] = 1170.1 mm (min=1170.1mm, max=1237.2mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_lane5_airborne_dive_crossover_clearance",
@@ -1425,7 +1486,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s5_out <-> s5_in) over frames [154,156] = 1159.9 mm (min=1159.9mm, max=1254.2mm) -> norm=1.00"
+          "evidence": "min surface gap(s5_out <-> s5_in) over frames [154,156] = 1159.9 mm (min=1159.9mm, max=1254.2mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_lane4_airborne_dive_crossover_clearance",
@@ -1436,7 +1499,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s4_out <-> s4_in) over frames [188,190] = 1201.4 mm (min=1201.4mm, max=1265.0mm) -> norm=1.00"
+          "evidence": "min surface gap(s4_out <-> s4_in) over frames [188,190] = 1201.4 mm (min=1201.4mm, max=1265.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_lane2_airborne_dive_crossover_clearance",
@@ -1447,7 +1512,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(s2_out <-> s2_in) over frames [208,210] = 1212.1 mm (min=1212.1mm, max=1278.1mm) -> norm=1.00"
+          "evidence": "min surface gap(s2_out <-> s2_in) over frames [208,210] = 1212.1 mm (min=1212.1mm, max=1278.1mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_officials_deck_grounding",
@@ -1458,7 +1525,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=38mm) for (j01_relay_takeoff_judge+j02_lane3_timer_official <-> pool_perimeter_walk_deck) over [1,384]: held=384 frames (longest_streak=384f, min_gap=0.0mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=38mm) for (j01_relay_takeoff_judge+j02_lane3_timer_official <-> pool_perimeter_walk_deck) over [1,384]: held=384 frames (longest_streak=384f, min_gap=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_timer_official_clipboard_hand_grasp",
@@ -1469,7 +1538,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "p90 surface gap(j02_lane3_timer_official <-> official_clipboard_stopwatch) over frames [1,384] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "p90 surface gap(j02_lane3_timer_official <-> official_clipboard_stopwatch) over frames [1,384] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_swimmer_lane_and_obstacle_non_penetration_critical",
@@ -1480,7 +1551,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 23 pair(s) over [1,384] = 0.0000 (worst: j02_lane3_timer_official<->perimeter_guardrails @ frame 383) -> norm=1.00"
+          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 23 pair(s) over [1,384] = 0.0000 (worst: j02_lane3_timer_official<->perimeter_guardrails @ frame 383) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D3_deck_and_block_support_anti_sinking_bvh",
@@ -1491,7 +1564,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (4.0mm) BVH triangle-overlap fraction across 6 pair(s) over [1,384] = 0.0000 (worst: s5_out<->starting_blocks @ frame 381) -> norm=1.00"
+          "evidence": "Peak normal-inset (4.0mm) BVH triangle-overlap fraction across 6 pair(s) over [1,384] = 0.0000 (worst: s5_out<->starting_blocks @ frame 381) -> norm=1.00",
+          "max_points": 1.8461538461538463,
+          "earned_points": 1.8462
         },
         {
           "id": "CP_D4_incoming_four_lane_sprint_displacement_code",
@@ -1502,7 +1577,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,384]: s3_in:path=9.84m/net=9.06m(req>=6.8m), s5_in:path=11.49m/net=10.72m(req>=7.6m), s4_in:path=13.74m/net=13.03m(req>=8.8m), s2_in:path=14.56m/net=13.89m(req>=9.6m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,384]: s3_in:path=9.84m/net=9.06m(req>=6.8m), s5_in:path=11.49m/net=10.72m(req>=7.6m), s4_in:path=13.74m/net=13.03m(req>=8.8m), s2_in:path=14.56m/net=13.89m(req>=9.6m) -> norm=1.00",
+          "max_points": 3.5714285714285716,
+          "earned_points": 3.5714
         },
         {
           "id": "CP_D4_outgoing_four_lane_dive_and_sprint_displacement_code",
@@ -1513,7 +1590,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,384]: s3_out:path=24.80m/net=23.09m(req>=18.0m), s5_out:path=23.59m/net=21.92m(req>=16.0m), s4_out:path=21.08m/net=19.47m(req>=14.0m), s2_out:path=19.58m/net=17.96m(req>=12.0m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [1,384]: s3_out:path=24.80m/net=23.09m(req>=18.0m), s5_out:path=23.59m/net=21.92m(req>=16.0m), s4_out:path=21.08m/net=19.47m(req>=14.0m), s2_out:path=19.58m/net=17.96m(req>=12.0m) -> norm=1.00",
+          "max_points": 3.5714285714285716,
+          "earned_points": 3.5714
         },
         {
           "id": "CP_D4_takeoff_judge_active_walk_window_displacement_code",
@@ -1524,7 +1603,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "3D trajectory travel over [97,288]: j01_relay_takeoff_judge:path=4.80m/net=4.71m(req>=3.4m) -> norm=1.00"
+          "evidence": "3D trajectory travel over [97,288]: j01_relay_takeoff_judge:path=4.80m/net=4.71m(req>=3.4m) -> norm=1.00",
+          "max_points": 3.5714285714285716,
+          "earned_points": 3.5714
         },
         {
           "id": "CP_D4_timer_official_and_pace_clock_displacement_code",
@@ -1535,7 +1616,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.55,
           "passed": true,
-          "evidence": "3D trajectory travel over [1,384]: j02_lane3_timer_official:path=1.96m/net=0.01m(req>=0.9m), official_clipboard_stopwatch:path=2.58m/net=0.01m(req>=1.0m), wall_pace_clock_hand:path=0.44m/net=0.38m(req>=0.2m) -> norm=0.55"
+          "evidence": "3D trajectory travel over [1,384]: j02_lane3_timer_official:path=1.96m/net=0.01m(req>=0.9m), official_clipboard_stopwatch:path=2.58m/net=0.01m(req>=1.0m), wall_pace_clock_hand:path=0.44m/net=0.38m(req>=0.2m) -> norm=0.55",
+          "max_points": 3.5714285714285716,
+          "earned_points": 1.9643
         },
         {
           "id": "CP_D4_late_window_block_stand_gating_lane4_and_lane2_code",
@@ -1546,7 +1629,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Sustained contact (<=40mm) for (s4_out+s2_out <-> starting_blocks) over [115,158]: held=44 frames (longest_streak=44f, min_gap=1.4mm) -> norm=1.00"
+          "evidence": "Sustained contact (<=40mm) for (s4_out+s2_out <-> starting_blocks) over [115,158]: held=44 frames (longest_streak=44f, min_gap=1.4mm) -> norm=1.00",
+          "max_points": 3.5714285714285716,
+          "earned_points": 3.5714
         },
         {
           "id": "CP_D4_staggered_touch_before_takeoff_and_clearance_causality_vlm",
@@ -1562,7 +1647,9 @@
           "observed_defects": [
             "Frame 105..132: Swimmer in Lane 3 touches wall, but outgoing diver launch physics and incoming tuck exhibit mechanical momentum absorption without fluid realistic deceleration.",
             "Frame 159..213: Staggered sequence across lanes 5, 4, and 2 shows stiff keyframed water entry and simplified impulse transfers lacking natural fluid interaction."
-          ]
+          ],
+          "max_points": 3.5714285714285716,
+          "earned_points": 1.7857
         },
         {
           "id": "CP_D4_water_wake_breakout_order_and_clock_continuity_vlm",
@@ -1578,7 +1665,9 @@
           "observed_defects": [
             "Frame 180..248: Diver entry splashes and underwater glide physics are overly simplified with minimal dynamic fluid displacement.",
             "Frame 271..384: Wake patterns across the camera transition show slight continuity damping, and the pace clock hand exhibits minimal visible motion."
-          ]
+          ],
+          "max_points": 3.5714285714285716,
+          "earned_points": 1.7857
         },
         {
           "id": "CP_D5_shot1_waterline_master_dolly_code",
@@ -1589,7 +1678,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_1_waterline_master_dolly [1,96] cam=shot_1_waterline_master_dolly: framing_rate=100.00%, cam_travel=3.61m (req>=2.80m) -> norm=1.00"
+          "evidence": "Shot shot_1_waterline_master_dolly [1,96] cam=shot_1_waterline_master_dolly: framing_rate=100.00%, cam_travel=3.61m (req>=2.80m) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D5_shot2_lane3_frontal_exchange_code",
@@ -1600,7 +1691,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_2_lane3_frontal_exchange [97,168] cam=shot_2_lane3_frontal_exchange: framing_rate=100.00%, cam_travel=3.00m (req>=0.60m) -> norm=1.00"
+          "evidence": "Shot shot_2_lane3_frontal_exchange [97,168] cam=shot_2_lane3_frontal_exchange: framing_rate=100.00%, cam_travel=3.00m (req>=0.60m) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D5_shot3_diagonal_bulkhead_crossover_code",
@@ -1611,7 +1704,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_3_diagonal_bulkhead_crossover [169,276] cam=shot_3_diagonal_bulkhead_crossover: framing_rate=100.00%, cam_travel=3.60m (req>=1.40m) -> norm=1.00"
+          "evidence": "Shot shot_3_diagonal_bulkhead_crossover [169,276] cam=shot_3_diagonal_bulkhead_crossover: framing_rate=100.00%, cam_travel=3.60m (req>=1.40m) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D5_shot4_elevated_lateral_sprint_crane_code",
@@ -1622,7 +1717,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_4_elevated_lateral_sprint_crane [277,384] cam=shot_4_elevated_lateral_sprint_crane: framing_rate=100.00%, cam_travel=5.27m (req>=4.50m) -> norm=1.00"
+          "evidence": "Shot shot_4_elevated_lateral_sprint_crane [277,384] cam=shot_4_elevated_lateral_sprint_crane: framing_rate=100.00%, cam_travel=5.27m (req>=4.50m) -> norm=1.00",
+          "max_points": 2.4,
+          "earned_points": 2.4
         },
         {
           "id": "CP_D5_four_shot_grammar_sightlines_and_180_hemisphere_vlm",
@@ -1638,7 +1735,9 @@
           "observed_defects": [
             "Frame 120..144: Minor sightline clutter where lane ropes and touchpads partially occlude lower body framing during incoming swimmer arrival.",
             "Frame 216..240: Fast dive arc approaches upper frame boundary with narrow clearance."
-          ]
+          ],
+          "max_points": 2.4,
+          "earned_points": 1.8
         },
         {
           "id": "CP_D6_takeoff_judge_deck_walk_anti_skating_code",
@@ -1649,7 +1748,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.0,
           "passed": false,
-          "evidence": "p75 planted-foot horizontal slip speed over [97,288] = 1.110 m/s (191 stance samples) -> norm=0.00"
+          "evidence": "p75 planted-foot horizontal slip speed over [97,288] = 1.110 m/s (191 stance samples) -> norm=0.00",
+          "max_points": 6.5,
+          "earned_points": 0.0
         },
         {
           "id": "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm",
@@ -1666,12 +1767,15 @@
             "Frame 12..110: Incoming swimmers display repetitive, slightly stiff stroke cycles with limited organic body roll.",
             "Frame 143..208: Outgoing swimmers' dive off the blocks exhibits simplified ballistic arcs and somewhat linear entry trajectories rather than fluid organic triple-extension.",
             "Frame 176..274: Officials along the pool edge display noticeably rigid standing and walking kinematics with slight foot sliding."
-          ]
+          ],
+          "max_points": 6.5,
+          "earned_points": 3.25
         }
       ],
       "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 78.47 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 81.72 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

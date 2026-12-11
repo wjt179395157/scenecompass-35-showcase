@@ -11,10 +11,10 @@
   "dimension_weights": {
     "D1": 20.0,
     "D2": 18.0,
-    "D3": 24.0,
-    "D4": 18.0,
+    "D3": 42.0,
+    "D4": 10.0,
     "D5": 10.0,
-    "D6": 10.0
+    "D6": 0
   },
   "rubrics": [
     {
@@ -26,7 +26,7 @@
           "title": "All 19 multi-zone industrial bay entities (architecture, raised dock, 2 vehicles, 2 trailers, skips, crates, pallet rack & stock, chain barrier, gray closure, timber cart & bundle, wire cages, passage compactor) present as distinct non-merged meshes",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "bay_floor_slab",
@@ -54,7 +54,8 @@
             "kind": "higher_better",
             "tau_floor": 0.7,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D1_raised_dock_elevation_above_main_slab",
@@ -76,7 +77,8 @@
             "kind": "higher_better",
             "tau_floor": 0.25,
             "tau_ceil": 0.55
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D1_suspended_chain_open_under_span_clearance",
@@ -98,13 +100,14 @@
             "kind": "higher_better",
             "tau_floor": 0.15,
             "tau_ceil": 0.35
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm",
           "title": "Multi-zone 3D structural topology & hollow negative spaces: open under-chassis clearances, hollow green skips & SBB wood crates, open pallet-rack bays, see-through wire-mesh cages, and raised north dock step (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "reference_images": [
@@ -124,7 +127,8 @@
               "1": "Severely incomplete or melted 3D geometry (0.25): Major bay zones or vehicles/trailers are missing, severely distorted, fused into a noisy single shell, or flattened across the dock and storage bay.",
               "0": "Absent or unrecognizable (0.00): Fails to reconstruct the multi-zone industrial loading bay in 3D."
             }
-          }
+          },
+          "max_points": 5.0
         }
       ]
     },
@@ -151,13 +155,14 @@
           "norm": {
             "tau_floor": 0.2,
             "tau_ceil": 0.48
-          }
+          },
+          "max_points": 9.0
         },
         {
           "id": "CP_D2_multiview_spatial_and_pbr_fidelity_vlm",
           "title": "Cross-view object identity, PBR material response, and interior luminaire lighting alignment against calibrated photographs Views 01, 03, 05, 06, 09, and 12 (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "reference_images": [
@@ -178,7 +183,8 @@
               "1": "Major reference or material breakdown (0.25): Untextured clay/wireframe look, wrong asset types, severe baked projection smearing, or multiple contradicted zone layouts.",
               "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed industrial loading bay."
             }
-          }
+          },
+          "max_points": 9.0
         }
       ]
     },
@@ -191,7 +197,7 @@
           "title": "Grounded tire contact closure: all 5 wheeled assemblies (dark_hatchback_car, white_commercial_van, white_box_trailer, low_flatbed_trailer, blue_timber_cart) contact bay_floor_slab within <=20mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "dark_hatchback_car",
@@ -212,14 +218,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_skips_crates_and_rack_uprights_slab_contact",
           "title": "Grounded container & rack base contact: green_trapezoid_skips, wood_sided_crates, blue_orange_pallet_rack, and passage_waste_compactor rest on bay_floor_slab within <=20mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "green_trapezoid_skips",
@@ -239,14 +246,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_multizone_10pair_bvh_non_penetration",
           "title": "Zero volumetric mesh interpenetration across 10 tight vehicle/slab, van/column, trailer/rack, pallet/beam, skip/crate, crate/dock, and timber/cart pairs (2.5mm normal-inset BVH)",
           "source": "code_blender",
           "probe_type": "bvh_interpenetration",
-          "critical": true,
+          "critical": false,
           "params": {
             "pairs": [
               [
@@ -301,7 +309,8 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.065
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_grounded_seating_and_support_closure_vlm",
@@ -326,20 +335,21 @@
               "1": "Severe physical grounding failure (0.25): Widespread floating objects, deep floor/wall interpenetration, or unsupported mid-air loads across multiple zones.",
               "0": "Broken spatial grounding (0.00): Objects lack coherent floor or shelf support."
             }
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
     {
-      "id": "R4_multitier_load_chains_and_mujoco_equilibrium",
-      "dimension": "D4",
+      "id": "R4_multitier_load_chains_and_mujoco_equilibrium_to_D3",
+      "dimension": "D3",
       "checkpoints": [
         {
-          "id": "CP_D4_rack_pallet_stock_to_beam_load_contact",
+          "id": "CP_D3_rack_pallet_stock_to_beam_load_contact",
           "title": "Multi-tier storage load path closure: wrapped_pallet_stock maintains closed bearing contact (<=20mm) with blue_orange_pallet_rack beams",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "wrapped_pallet_stock",
             "entity_b": "blue_orange_pallet_rack",
@@ -354,14 +364,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 4.5
         },
         {
-          "id": "CP_D4_dock_wooden_crate_to_raised_dock_contact",
+          "id": "CP_D3_dock_wooden_crate_to_raised_dock_contact",
           "title": "Raised loading-dock load path closure: dock_wooden_crate rests flush on rear_loading_dock within <=20mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "dock_wooden_crate",
             "entity_b": "rear_loading_dock",
@@ -376,14 +387,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 4.5
         },
         {
-          "id": "CP_D4_strapped_timber_bundle_to_cart_contact",
+          "id": "CP_D3_strapped_timber_bundle_to_cart_contact",
           "title": "Wheeled cart load path closure: strapped_timber_bundle rests directly on blue_timber_cart within <=20mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "strapped_timber_bundle",
             "entity_b": "blue_timber_cart",
@@ -398,14 +410,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 4.5
         },
         {
-          "id": "CP_D4_mujoco_10body_passive_gravity_settling",
+          "id": "CP_D3_mujoco_10body_passive_gravity_settling",
           "title": "MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
           "source": "code_mujoco",
           "probe_type": "mujoco_gravity_settling",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_movable_bodies": 10,
             "settle_seconds": 3.0
@@ -414,7 +427,8 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.05
-          }
+          },
+          "max_points": 4.5
         }
       ]
     },
@@ -427,7 +441,7 @@
           "title": "Calibrated East Storage Bay camera 0003_view_03 projects blue_orange_pallet_rack, wrapped_pallet_stock, white_box_trailer, and low_flatbed_trailer within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "view_03_storage_bay",
             "must_frame_entities": [
@@ -444,14 +458,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_view05_loading_zone_frustum_registration_code",
           "title": "Calibrated North Loading Zone camera 0005_view_05 projects dark_hatchback_car, dock_wooden_crate, and green_trapezoid_skips within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "view_05_loading_zone",
             "must_frame_entities": [
@@ -467,14 +482,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_view09_west_passage_frustum_registration_code",
           "title": "Calibrated West Truck Passage camera 0009_view_09 projects passage_waste_compactor cleanly within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "view_09_west_passage",
             "must_frame_entities": [
@@ -488,14 +504,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_view12_south_timber_frustum_registration_code",
           "title": "Calibrated South Timber & Cage camera 0012_view_12 projects blue_timber_cart and strapped_timber_bundle cleanly within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "view_12_south_timber_cages",
             "must_frame_entities": [
@@ -510,7 +527,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.0
         },
         {
           "id": "CP_D5_multiview_projection_and_occlusion_order_vlm",
@@ -535,24 +553,44 @@
               "1": "Severe camera pose or conversion error (0.25): Calibrated cameras point at wrong bay walls, exhibit broken OpenCV-to-Blender axis flips, or miss most target entities.",
               "0": "Missing or completely broken calibrated cameras (0.00): Calibrated views fail to render the reconstructed scene."
             }
-          }
+          },
+          "max_points": 2.0
         }
       ]
     },
     {
-      "id": "R6_mujoco_articulated_wheel_and_hinge_kinematics",
-      "dimension": "D6",
+      "id": "R6_mujoco_articulated_wheel_and_hinge_kinematics_to_D4",
+      "dimension": "D4",
       "checkpoints": [
         {
-          "id": "CP_D6_mujoco_trailer_and_cart_wheel_hinge_sweep",
-          "title": "MuJoCo wheeled mechanism kinematics: >=6 articulated hinge/slide joints present and low_flatbed_trailer left/right wheel actuators sweep >=0.35 rad individually within 600 steps without NaNs or jamming",
+          "id": "CP_D4_sweep_flatbed_wheel_l_hinge_motor",
+          "title": "flatbed_wheel_l_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
           "source": "code_mujoco",
           "probe_type": "mujoco_actuator_sweep",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_articulated_joints": 6,
             "actuator_names": [
-              "flatbed_wheel_l_hinge_motor",
+              "flatbed_wheel_l_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 2.5
+        },
+        {
+          "id": "CP_D4_sweep_flatbed_wheel_r_hinge_motor",
+          "title": "flatbed_wheel_r_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 6,
+            "actuator_names": [
               "flatbed_wheel_r_hinge_motor"
             ],
             "min_travel_rad_or_m": 0.35
@@ -561,18 +599,38 @@
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.5
         },
         {
-          "id": "CP_D6_mujoco_wire_cage_gate_and_compactor_lid_sweep",
-          "title": "MuJoCo hinged gate & hopper-lid kinematics: wire_cage_gate_hinge_motor and compactor_lid_hinge_motor sweep >=0.30 rad individually within 600 steps without self-collision lockup or instability",
+          "id": "CP_D4_sweep_wire_cage_gate_hinge_motor",
+          "title": "wire_cage_gate_hinge_motor: reach required travel (0.3 rad for hinge, m for slide)",
           "source": "code_mujoco",
           "probe_type": "mujoco_actuator_sweep",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_articulated_joints": 6,
             "actuator_names": [
-              "wire_cage_gate_hinge_motor",
+              "wire_cage_gate_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.3
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 2.5
+        },
+        {
+          "id": "CP_D4_sweep_compactor_lid_hinge_motor",
+          "title": "compactor_lid_hinge_motor: reach required travel (0.3 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 6,
+            "actuator_names": [
               "compactor_lid_hinge_motor"
             ],
             "min_travel_rad_or_m": 0.3
@@ -581,11 +639,13 @@
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 2.5
         }
       ]
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }

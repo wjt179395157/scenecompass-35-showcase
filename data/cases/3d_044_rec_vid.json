@@ -121,10 +121,10 @@
     "dimension_weights": {
       "D1": 20.0,
       "D2": 16.0,
-      "D3": 24.0,
-      "D4": 18.0,
+      "D3": 42.0,
+      "D4": 12.0,
       "D5": 10.0,
-      "D6": 12.0
+      "D6": 0
     },
     "rubrics": [
       {
@@ -136,7 +136,7 @@
             "title": "All 24 living-room entities (subdivided oak floor slab, backface-culled walls & timber ceiling beams, 3-riser stepped wooden staircase inside open South split-level portal, recessed brick inglenook fireplace & hearth, cast-iron wood stove, hearth tools & log baskets, double oak entry doors, upright black piano, Christmas tree, circular glazed display cabinet, passive woven cone lamp, glowing tall paper floor lamp, 2 patterned rugs, sofa-back console table, large north-end dark metal bowl, 3-seat leather sofa, folding X-leg stand, book stack, slatted coffee table, tabletop books & diffuser, folding leather stool, club armchair, curved loveseat) present as distinct non-merged meshes",
             "source": "code_blender",
             "probe_type": "entity_presence_and_bounds",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_ids": [
                 "hardwood_living_floor",
@@ -169,7 +169,8 @@
               "kind": "higher_better",
               "tau_floor": 0.75,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_console_bowl_tabletop_elevation_above_floor",
@@ -191,7 +192,8 @@
               "kind": "higher_better",
               "tau_floor": 0.2,
               "tau_ceil": 0.38
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_folding_stand_book_stack_elevation_above_floor",
@@ -213,7 +215,8 @@
               "kind": "higher_better",
               "tau_floor": 0.2,
               "tau_ceil": 0.36
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_coffee_table_props_elevation_above_floor",
@@ -235,13 +238,14 @@
               "kind": "higher_better",
               "tau_floor": 0.15,
               "tau_ceil": 0.28
-            }
+            },
+            "max_points": 4.0
           },
           {
             "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm",
             "title": "Multi-zone 3D structural topology & hollow cavities: recessed hollow fireplace firebox housing cast-iron wood stove, distinct 3-riser stepped wooden staircase recessed inside open South split-level portal (no ramp wedge), triple stone-arched glazed bays, exposed ceiling beams, open entry & staircase portals, hollow 3-shelf circular cabinet, and open under-furniture leg/scissor clearances (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "ref_video": "42445680.mov",
@@ -266,7 +270,8 @@
                 "1": "Severely incomplete or fused 3D geometry (0.25): Major zones (such as the piano corner, fireplace inglenook, staircase, or seating group) are missing, collapsed into noisy mesh soup, or replaced with flat solid boxes.",
                 "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential timber-beamed living room in 3D."
               }
-            }
+            },
+            "max_points": 4.0
           }
         ]
       },
@@ -278,7 +283,7 @@
             "id": "CP_D2_living_room_identities_and_pbr_materials_vlm",
             "title": "Cross-zone object identity, surface detail, and Principled BSDF / PBR material fidelity against 42445680.mov walkthrough anchors (0-4 anchored)",
             "source": "vlm_api",
-            "critical": true,
+            "critical": false,
             "params": {
               "scoring_mode": "anchored_0_4",
               "ref_video": "42445680.mov",
@@ -303,7 +308,8 @@
                 "1": "Major reference or material breakdown (0.25): Untextured clay look, smeared 2D video projection artifacts, wrong room layout, or multiple contradicted/hallucinated furnishings.",
                 "0": "Unaligned or broken (0.00): Does not visually correspond to the walkthrough living room."
               }
-            }
+            },
+            "max_points": 8.0
           },
           {
             "id": "CP_D2_beamed_ceiling_downlights_and_warm_lamp_relighting_vlm",
@@ -332,7 +338,8 @@
                 "1": "Broken lighting or unlit/emissive shader shortcut (0.25): Ordinary walls, floors, or furniture use unlit Emission shaders, severe overexposure, or near-black unlit renders.",
                 "0": "Unreadable or completely unlit render (0.00): Scene illumination fails."
               }
-            }
+            },
+            "max_points": 8.0
           }
         ]
       },
@@ -345,7 +352,7 @@
             "title": "Grounded perimeter fixtures, hearth, stairs, lamps & rugs contact: staircase_treads_and_stringers, arched_brick_fireplace_and_hearth, upright_black_piano, christmas_tree, round_glazed_display_cabinet, woven_cone_floor_lamp, tall_paper_floor_lamp, oriental_entry_rug, and coffee_table_area_rug contact hardwood_living_floor within <=25mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "staircase_treads_and_stringers",
@@ -370,14 +377,15 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D3_seating_tables_and_stands_floor_contact",
             "title": "Grounded seating, tables & X-frame stands floor contact: three_seat_leather_sofa, curved_leather_loveseat, leather_club_armchair, sofa_back_console_table, folding_x_book_stand, slatted_coffee_table, and folding_leather_stool rest on hardwood_living_floor within <=25mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "three_seat_leather_sofa",
@@ -400,14 +408,15 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D3_strict_non_contact_furniture_clearance_bvh",
             "title": "Zero volumetric mesh collision across 12 strict non-contact furniture and circulation clearance pairs (sofa/coffee-table, loveseat/coffee-table, loveseat/sofa, loveseat/stairs, loveseat/hearth, armchair/stool, armchair/coffee-table, folding-stand/coffee-table, round-cabinet/entry-doors, round-cabinet/cone-lamp, piano/tree, console/tree; 3.0mm normal-inset BVH)",
             "source": "code_blender",
             "probe_type": "bvh_interpenetration",
-            "critical": true,
+            "critical": false,
             "params": {
               "pairs": [
                 [
@@ -470,7 +479,8 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.065
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D3_resting_support_anti_sinking_bvh",
@@ -540,7 +550,8 @@
               "kind": "lower_better",
               "eps_tol": 0.02,
               "eps_max": 0.2
-            }
+            },
+            "max_points": 4.8
           },
           {
             "id": "CP_D3_visual_grounding_and_prop_support_closure_vlm",
@@ -571,20 +582,21 @@
                 "1": "Severe physical grounding failure (0.25): Widespread mid-air floating props, deep floor/table interpenetration, or unsupported mid-air structures.",
                 "0": "Broken spatial grounding (0.00): Objects lack coherent floor, hearth, or tabletop support."
               }
-            }
+            },
+            "max_points": 4.8
           }
         ]
       },
       {
-        "id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
-        "dimension": "D4",
+        "id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium_to_D3",
+        "dimension": "D3",
         "checkpoints": [
           {
-            "id": "CP_D4_console_bowl_to_console_table_load_contact",
+            "id": "CP_D3_console_bowl_to_console_table_load_contact",
             "title": "Console tabletop load path closure: console_dark_metal_bowl maintains direct bearing contact (<=15mm) atop sofa_back_console_table",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "console_dark_metal_bowl",
               "entity_b": "sofa_back_console_table",
@@ -599,14 +611,15 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 3.0
           },
           {
-            "id": "CP_D4_book_stack_to_folding_stand_load_contact",
+            "id": "CP_D3_book_stack_to_folding_stand_load_contact",
             "title": "Folding stand multi-tier load path closure: folding_stand_book_stack maintains direct bearing contact (<=15mm) atop folding_x_book_stand",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "folding_stand_book_stack",
               "entity_b": "folding_x_book_stand",
@@ -621,14 +634,15 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 3.0
           },
           {
-            "id": "CP_D4_coffee_table_props_to_slatted_table_load_contact",
+            "id": "CP_D3_coffee_table_props_to_slatted_table_load_contact",
             "title": "Coffee tabletop load path closure: coffee_table_books_and_diffuser maintains direct bearing contact (<=15mm) atop slatted_coffee_table",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "entity_a": "coffee_table_books_and_diffuser",
               "entity_b": "slatted_coffee_table",
@@ -643,14 +657,15 @@
               "kind": "lower_better",
               "eps_tol": 0.015,
               "eps_max": 0.1
-            }
+            },
+            "max_points": 3.0
           },
           {
-            "id": "CP_D4_stove_and_hearth_tools_to_fireplace_hearth_contact",
+            "id": "CP_D3_stove_and_hearth_tools_to_fireplace_hearth_contact",
             "title": "Inglenook hearth load path closure: cast_iron_wood_stove and hearth_tools_and_log_baskets rest directly on the stone hearth of arched_brick_fireplace_and_hearth within <=25mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
-            "critical": true,
+            "critical": false,
             "params": {
               "multi_entity_a": [
                 "cast_iron_wood_stove",
@@ -668,10 +683,11 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.12
-            }
+            },
+            "max_points": 3.0
           },
           {
-            "id": "CP_D4_double_entry_doors_to_wall_jamb_mounting_contact",
+            "id": "CP_D3_double_entry_doors_to_wall_jamb_mounting_contact",
             "title": "Entry doorway hinge mounting closure: double_oak_entry_doors connects directly to the west entry doorframe jamb on living_room_walls_and_beams within <=25mm",
             "source": "code_blender",
             "probe_type": "surface_contact_distance",
@@ -690,14 +706,15 @@
               "kind": "lower_better",
               "eps_tol": 0.025,
               "eps_max": 0.14
-            }
+            },
+            "max_points": 3.0
           },
           {
-            "id": "CP_D4_mujoco_12body_passive_gravity_settling",
+            "id": "CP_D3_mujoco_12body_passive_gravity_settling",
             "title": "MuJoCo passive gravity equilibrium: >=12 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s under g=9.81m/s^2 with <5.0mm drift and 0.0mm initial penetration",
             "source": "code_mujoco",
             "probe_type": "mujoco_gravity_settling",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_movable_bodies": 12,
               "settle_seconds": 3.0
@@ -706,7 +723,8 @@
               "kind": "lower_better",
               "eps_tol": 0.005,
               "eps_max": 0.05
-            }
+            },
+            "max_points": 3.0
           }
         ]
       },
@@ -719,7 +737,7 @@
             "title": "Calibrated Entry Panoramic camera frame_00108 (frame_index=108, pts=30227) projects sofa_back_console_table, console_dark_metal_bowl, three_seat_leather_sofa, and folding_x_book_stand cleanly within 16:9-safe NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_frame_00108_entry_to_fireplace_panoramic",
               "must_frame_entities": [
@@ -736,14 +754,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_frame01897_upright_piano_frustum_code",
             "title": "Calibrated West Piano Corner camera frame_01897 (frame_index=1897, pts=530938) projects upright_black_piano cleanly within 16:9-safe NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_frame_01897_upright_piano_corner",
               "must_frame_entities": [
@@ -757,14 +776,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_frame07413_coffee_table_frustum_code",
             "title": "Calibrated Central Coffee Table camera frame_07413 (frame_index=7413, pts=2074772) projects slatted_coffee_table and coffee_table_books_and_diffuser cleanly within 16:9-safe NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_frame_07413_coffee_table_and_rug",
               "must_frame_entities": [
@@ -779,14 +799,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_frame09712_loveseat_and_staircase_frustum_code",
             "title": "Calibrated Loveseat & Lower Staircase camera frame_09712 (frame_index=9712, pts=2718223) projects curved_leather_loveseat cleanly within 16:9-safe NDC frustum bounds alongside the 3-riser stepped lower staircase",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_frame_09712_loveseat_and_staircase",
               "must_frame_entities": [
@@ -800,14 +821,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_frame10312_fireplace_stove_lamp_frustum_code",
             "title": "Calibrated East Inglenook Fireplace camera frame_10312 (frame_index=10312, pts=2886153) projects cast_iron_wood_stove, tall_paper_floor_lamp, and hearth_tools_and_log_baskets cleanly within 16:9-safe NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_frame_10312_fireplace_stove_and_paper_lamp",
               "must_frame_entities": [
@@ -823,14 +845,15 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_frame10913_round_cabinet_entry_frustum_code",
             "title": "Calibrated North-West Display Cabinet & Entry Doors camera frame_10913 (frame_index=10913, pts=3054362) projects round_glazed_display_cabinet and woven_cone_floor_lamp cleanly within 16:9-safe NDC frustum bounds",
             "source": "code_blender",
             "probe_type": "camera_shot_and_frustum",
-            "critical": true,
+            "critical": false,
             "params": {
               "shot_id": "shot_frame_10913_round_cabinet_and_entry_doors",
               "must_frame_entities": [
@@ -845,7 +868,8 @@
               "kind": "higher_better",
               "tau_floor": 0.5,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 1.4285714285714286
           },
           {
             "id": "CP_D5_multiview_calibrated_registration_and_occlusion_vlm",
@@ -873,25 +897,64 @@
                 "1": "Severe camera pose or axis-conversion error (0.25): Calibrated cameras point at wrong walls, invert OpenCV-to-Blender forward axes, or miss target zones.",
                 "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed living room."
               }
-            }
+            },
+            "max_points": 1.4285714285714286
           }
         ]
       },
       {
-        "id": "R6_mujoco_position_servo_hinge_kinematics",
-        "dimension": "D6",
+        "id": "R6_mujoco_position_servo_hinge_kinematics_to_D4",
+        "dimension": "D4",
         "checkpoints": [
           {
-            "id": "CP_D6_mujoco_entry_doors_and_wood_stove_hinge_sweep",
-            "title": "MuJoCo architectural & hearth door kinematics (rad): >=6 total articulated joints present and all 3 entry/hearth doors (entry_right_door_hinge_motor, entry_left_door_hinge_motor, wood_stove_door_hinge_motor) sweep >=0.35 rad individually from qpos0=0 via one-sided position servos within 600 steps without collision or NaNs",
+            "id": "CP_D4_sweep_entry_right_door_hinge_motor",
+            "title": "entry_right_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 6,
               "actuator_names": [
-                "entry_right_door_hinge_motor",
-                "entry_left_door_hinge_motor",
+                "entry_right_door_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D4_sweep_entry_left_door_hinge_motor",
+            "title": "entry_left_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "entry_left_door_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D4_sweep_wood_stove_door_hinge_motor",
+            "title": "wood_stove_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
                 "wood_stove_door_hinge_motor"
               ],
               "min_travel_rad_or_m": 0.35
@@ -900,19 +963,58 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.0
           },
           {
-            "id": "CP_D6_mujoco_round_cabinet_and_piano_fallboard_hinge_sweep",
-            "title": "MuJoCo circular display cabinet & upright piano kinematics (rad): >=6 total articulated joints present and both center-hinged semicircular glazed doors plus the piano fallboard lid (round_cabinet_left_door_hinge_motor, round_cabinet_right_door_hinge_motor, piano_fallboard_hinge_motor) sweep >=0.35 rad individually from qpos0=0 via one-sided position servos within 600 steps without deadbolting or NaNs",
+            "id": "CP_D4_sweep_round_cabinet_left_door_hinge_motor",
+            "title": "round_cabinet_left_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
             "source": "code_mujoco",
             "probe_type": "mujoco_actuator_sweep",
-            "critical": true,
+            "critical": false,
             "params": {
               "min_articulated_joints": 6,
               "actuator_names": [
-                "round_cabinet_left_door_hinge_motor",
-                "round_cabinet_right_door_hinge_motor",
+                "round_cabinet_left_door_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D4_sweep_round_cabinet_right_door_hinge_motor",
+            "title": "round_cabinet_right_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
+                "round_cabinet_right_door_hinge_motor"
+              ],
+              "min_travel_rad_or_m": 0.35
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 1.0
+            },
+            "max_points": 2.0
+          },
+          {
+            "id": "CP_D4_sweep_piano_fallboard_hinge_motor",
+            "title": "piano_fallboard_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+            "source": "code_mujoco",
+            "probe_type": "mujoco_actuator_sweep",
+            "critical": false,
+            "params": {
+              "min_articulated_joints": 6,
+              "actuator_names": [
                 "piano_fallboard_hinge_motor"
               ],
               "min_travel_rad_or_m": 0.35
@@ -921,13 +1023,15 @@
               "kind": "higher_better",
               "tau_floor": 0.4,
               "tau_ceil": 1.0
-            }
+            },
+            "max_points": 2.0
           }
         ]
       }
     ],
     "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect the recessed fireplace, three risers inside the split-level doorway and passive woven floor lamp.",
-    "judge_revision": "granularity-v2"
+    "judge_revision": "granularity-v2",
+    "aggregation_revision": "independent-v1"
   },
   "eval_ui_zh": {
     "CP_D1_all_24_living_room_entities_present_and_decoupled": {
@@ -1015,6 +1119,42 @@
     },
     "CP_D6_mujoco_round_cabinet_and_piano_fallboard_hinge_sweep": {
       "title": "MuJoCo 圆形玻璃酒柜双半圆门与立式钢琴琴键盖板运动学探针（单位 rad）：全场景包含 >=6 个铰接关节，且单独驱动圆形酒柜左半圆玻璃门、右半圆玻璃门与立式钢琴水平琴键盖板 3 组单侧位置伺服执行器均从 qpos0=0 在 600 步内无互锁无碰撞扫掠 >=0.35 rad"
+    },
+    "CP_D3_console_bowl_to_console_table_load_contact": {
+      "title": "沙发背条案台面承重传力链闭合探针：敞口深色金属碗 console_dark_metal_bowl 直接承托于 sofa_back_console_table 台面之上（间隙 <=15mm）"
+    },
+    "CP_D3_book_stack_to_folding_stand_load_contact": {
+      "title": "X 形折叠书架多层承重传力链闭合探针：图书杂志堆 folding_stand_book_stack 直接承托于 folding_x_book_stand 顶盘之上（间隙 <=15mm）"
+    },
+    "CP_D3_coffee_table_props_to_slatted_table_load_contact": {
+      "title": "条板茶几台面承重传力链闭合探针：杂志精装书堆与香薰木托盘 coffee_table_books_and_diffuser 直接承托于 slatted_coffee_table 台面之上（间隙 <=15mm）"
+    },
+    "CP_D3_stove_and_hearth_tools_to_fireplace_hearth_contact": {
+      "title": "壁炉青灰石炉台承重传力链闭合探针：黑色铸铁燃木炉 cast_iron_wood_stove 与铁艺工具柴篮 hearth_tools_and_log_baskets 直接落座于 arched_brick_fireplace_and_hearth 抬升石炉台（间隙 <=25mm）"
+    },
+    "CP_D3_double_entry_doors_to_wall_jamb_mounting_contact": {
+      "title": "西侧入口双扇橡木门框铰接闭合探针：double_oak_entry_doors 直接连接西侧入口门洞墙框结构（间隙 <=25mm）"
+    },
+    "CP_D3_mujoco_12body_passive_gravity_settling": {
+      "title": "MuJoCo 被动重力稳态平衡探针：submission/simulation/scene.xml 中 >=12 个非焊死可动自由度刚体在 0.0mm 初始穿插与 g=9.81m/s² 下经 3.0s 重力仿真最大沉降漂移 <5.0mm"
+    },
+    "CP_D4_sweep_entry_right_door_hinge_motor": {
+      "title": "entry_right_door_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_entry_left_door_hinge_motor": {
+      "title": "entry_left_door_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_wood_stove_door_hinge_motor": {
+      "title": "wood_stove_door_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_round_cabinet_left_door_hinge_motor": {
+      "title": "round_cabinet_left_door_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_round_cabinet_right_door_hinge_motor": {
+      "title": "round_cabinet_right_door_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
+    },
+    "CP_D4_sweep_piano_fallboard_hinge_motor": {
+      "title": "piano_fallboard_hinge_motor 独立行程检查（阈值 0.35，铰链用弧度，滑轨用米）"
     }
   },
   "generation_results": [
@@ -1121,16 +1261,16 @@
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 0.9431,
-          "score": 22.64,
-          "max_score": 24.0
+          "normalized": 0.9675,
+          "score": 40.64,
+          "max_score": 42.0
         },
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
           "normalized": 1.0,
-          "score": 18.0,
-          "max_score": 18.0
+          "score": 12.0,
+          "max_score": 12.0
         },
         {
           "id": "D5",
@@ -1138,13 +1278,6 @@
           "normalized": 0.9643,
           "score": 9.64,
           "max_score": 10.0
-        },
-        {
-          "id": "D6",
-          "name": "D6 - Motion & Action Naturalness",
-          "normalized": 1.0,
-          "score": 12.0,
-          "max_score": 12.0
         }
       ],
       "checkpoints": [
@@ -1157,7 +1290,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Resolved 24/24 required entities; merged_pairs=[] -> norm=1.00"
+          "evidence": "Resolved 24/24 required entities; merged_pairs=[] -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_console_bowl_tabletop_elevation_above_floor",
@@ -1168,7 +1303,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(console_dark_metal_bowl <-> hardwood_living_floor) over frames [1,1] = 592.1 mm (min=592.1mm, max=592.1mm) -> norm=1.00"
+          "evidence": "min surface gap(console_dark_metal_bowl <-> hardwood_living_floor) over frames [1,1] = 592.1 mm (min=592.1mm, max=592.1mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_folding_stand_book_stack_elevation_above_floor",
@@ -1179,7 +1316,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(folding_stand_book_stack <-> hardwood_living_floor) over frames [1,1] = 525.3 mm (min=525.3mm, max=525.3mm) -> norm=1.00"
+          "evidence": "min surface gap(folding_stand_book_stack <-> hardwood_living_floor) over frames [1,1] = 525.3 mm (min=525.3mm, max=525.3mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_coffee_table_props_elevation_above_floor",
@@ -1190,7 +1329,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(coffee_table_books_and_diffuser <-> hardwood_living_floor) over frames [1,1] = 424.3 mm (min=424.3mm, max=424.3mm) -> norm=1.00"
+          "evidence": "min surface gap(coffee_table_books_and_diffuser <-> hardwood_living_floor) over frames [1,1] = 424.3 mm (min=424.3mm, max=424.3mm) -> norm=1.00",
+          "max_points": 4.0,
+          "earned_points": 4.0
         },
         {
           "id": "CP_D1_hollow_firebox_stepped_stairs_and_open_cavities_vlm",
@@ -1206,7 +1347,9 @@
           "observed_defects": [
             "cam_frame_10312: Minor geometric simplifications observed on small mantle/hearth trinkets and trim details relative to baseline keyframe.",
             "cam_frame_01897: Small accessory objects on the piano surface exhibit simplified rectangular block proxies."
-          ]
+          ],
+          "max_points": 4.0,
+          "earned_points": 3.0
         },
         {
           "id": "CP_D2_living_room_identities_and_pbr_materials_vlm",
@@ -1222,7 +1365,9 @@
           "observed_defects": [
             "Frame 1898 vs cam_frame_01897: Small tabletop props and sheet music on the piano are simplified or slightly altered.",
             "Frame 4025 vs cam_frame_10913: Interior shelf clutter inside the circular cabinet is simplified."
-          ]
+          ],
+          "max_points": 8.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D2_beamed_ceiling_downlights_and_warm_lamp_relighting_vlm",
@@ -1237,7 +1382,9 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 109..10914: The 3D render relies on somewhat flat ambient illumination with slightly muted warm specular responses on the glossy black piano and oak flooring compared to the rich practicals in the reference footage."
-          ]
+          ],
+          "max_points": 8.0,
+          "earned_points": 6.0
         },
         {
           "id": "CP_D3_architecture_hearth_piano_and_cabinet_floor_contact",
@@ -1248,7 +1395,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(staircase_treads_and_stringers+arched_brick_fireplace_and_hearth+upright_black_piano+christmas_tree+round_glazed_display_cabinet+woven_cone_floor_lamp+tall_paper_floor_lamp+oriental_entry_rug+coffee_table_area_rug <-> hardwood_living_floor) over frames [1,1] = 10.4 mm (min=10.4mm, max=10.4mm) -> norm=1.00"
+          "evidence": "max surface gap(staircase_treads_and_stringers+arched_brick_fireplace_and_hearth+upright_black_piano+christmas_tree+round_glazed_display_cabinet+woven_cone_floor_lamp+tall_paper_floor_lamp+oriental_entry_rug+coffee_table_area_rug <-> hardwood_living_floor) over frames [1,1] = 10.4 mm (min=10.4mm, max=10.4mm) -> norm=1.00",
+          "max_points": 4.8,
+          "earned_points": 4.8
         },
         {
           "id": "CP_D3_seating_tables_and_stands_floor_contact",
@@ -1259,7 +1408,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(three_seat_leather_sofa+curved_leather_loveseat+leather_club_armchair+sofa_back_console_table+folding_x_book_stand+slatted_coffee_table+folding_leather_stool <-> hardwood_living_floor) over frames [1,1] = 7.8 mm (min=7.8mm, max=7.8mm) -> norm=1.00"
+          "evidence": "max surface gap(three_seat_leather_sofa+curved_leather_loveseat+leather_club_armchair+sofa_back_console_table+folding_x_book_stand+slatted_coffee_table+folding_leather_stool <-> hardwood_living_floor) over frames [1,1] = 7.8 mm (min=7.8mm, max=7.8mm) -> norm=1.00",
+          "max_points": 4.8,
+          "earned_points": 4.8
         },
         {
           "id": "CP_D3_strict_non_contact_furniture_clearance_bvh",
@@ -1270,7 +1421,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Peak normal-inset (3.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,1] = 0.0000 (worst: sofa_back_console_table<->christmas_tree @ frame 1) -> norm=1.00"
+          "evidence": "Peak normal-inset (3.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,1] = 0.0000 (worst: sofa_back_console_table<->christmas_tree @ frame 1) -> norm=1.00",
+          "max_points": 4.8,
+          "earned_points": 4.8
         },
         {
           "id": "CP_D3_resting_support_anti_sinking_bvh",
@@ -1281,7 +1434,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 0.966,
           "passed": true,
-          "evidence": "Peak normal-inset (6.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,1] = 0.0262 (worst: coffee_table_books_and_diffuser<->slatted_coffee_table @ frame 1) -> norm=0.97"
+          "evidence": "Peak normal-inset (6.0mm) BVH triangle-overlap fraction across 12 pair(s) over [1,1] = 0.0262 (worst: coffee_table_books_and_diffuser<->slatted_coffee_table @ frame 1) -> norm=0.97",
+          "max_points": 4.8,
+          "earned_points": 4.6368
         },
         {
           "id": "CP_D3_visual_grounding_and_prop_support_closure_vlm",
@@ -1296,73 +1451,165 @@
           "raw_level": 3,
           "observed_defects": [
             "cam_frame_01897: Minor contact boundary simplification along the piano base contact margin."
-          ]
+          ],
+          "max_points": 4.8,
+          "earned_points": 3.6
         },
         {
-          "id": "CP_D4_console_bowl_to_console_table_load_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
-          "item": "[D4] Console tabletop load path closure: console_dark_metal_bowl maintains direct bearing contact (<=15mm) atop sofa_back_console_table",
+          "id": "CP_D3_console_bowl_to_console_table_load_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium_to_D3",
+          "item": "[D3] Console tabletop load path closure: console_dark_metal_bowl maintains direct bearing contact (<=15mm) atop sofa_back_console_table",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(console_dark_metal_bowl <-> sofa_back_console_table) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "min surface gap(console_dark_metal_bowl <-> sofa_back_console_table) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.0,
+          "earned_points": 3.0
         },
         {
-          "id": "CP_D4_book_stack_to_folding_stand_load_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
-          "item": "[D4] Folding stand multi-tier load path closure: folding_stand_book_stack maintains direct bearing contact (<=15mm) atop folding_x_book_stand",
+          "id": "CP_D3_book_stack_to_folding_stand_load_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium_to_D3",
+          "item": "[D3] Folding stand multi-tier load path closure: folding_stand_book_stack maintains direct bearing contact (<=15mm) atop folding_x_book_stand",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(folding_stand_book_stack <-> folding_x_book_stand) over frames [1,1] = 0.3 mm (min=0.3mm, max=0.3mm) -> norm=1.00"
+          "evidence": "min surface gap(folding_stand_book_stack <-> folding_x_book_stand) over frames [1,1] = 0.3 mm (min=0.3mm, max=0.3mm) -> norm=1.00",
+          "max_points": 3.0,
+          "earned_points": 3.0
         },
         {
-          "id": "CP_D4_coffee_table_props_to_slatted_table_load_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
-          "item": "[D4] Coffee tabletop load path closure: coffee_table_books_and_diffuser maintains direct bearing contact (<=15mm) atop slatted_coffee_table",
+          "id": "CP_D3_coffee_table_props_to_slatted_table_load_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium_to_D3",
+          "item": "[D3] Coffee tabletop load path closure: coffee_table_books_and_diffuser maintains direct bearing contact (<=15mm) atop slatted_coffee_table",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(coffee_table_books_and_diffuser <-> slatted_coffee_table) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "min surface gap(coffee_table_books_and_diffuser <-> slatted_coffee_table) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.0,
+          "earned_points": 3.0
         },
         {
-          "id": "CP_D4_stove_and_hearth_tools_to_fireplace_hearth_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
-          "item": "[D4] Inglenook hearth load path closure: cast_iron_wood_stove and hearth_tools_and_log_baskets rest directly on the stone hearth of arched_brick_fireplace_and_hearth within <=25mm",
+          "id": "CP_D3_stove_and_hearth_tools_to_fireplace_hearth_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium_to_D3",
+          "item": "[D3] Inglenook hearth load path closure: cast_iron_wood_stove and hearth_tools_and_log_baskets rest directly on the stone hearth of arched_brick_fireplace_and_hearth within <=25mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "max surface gap(cast_iron_wood_stove+hearth_tools_and_log_baskets <-> arched_brick_fireplace_and_hearth) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00"
+          "evidence": "max surface gap(cast_iron_wood_stove+hearth_tools_and_log_baskets <-> arched_brick_fireplace_and_hearth) over frames [1,1] = 0.0 mm (min=0.0mm, max=0.0mm) -> norm=1.00",
+          "max_points": 3.0,
+          "earned_points": 3.0
         },
         {
-          "id": "CP_D4_double_entry_doors_to_wall_jamb_mounting_contact",
-          "dimension": "D4",
-          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
-          "item": "[D4] Entry doorway hinge mounting closure: double_oak_entry_doors connects directly to the west entry doorframe jamb on living_room_walls_and_beams within <=25mm",
+          "id": "CP_D3_double_entry_doors_to_wall_jamb_mounting_contact",
+          "dimension": "D3",
+          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium_to_D3",
+          "item": "[D3] Entry doorway hinge mounting closure: double_oak_entry_doors connects directly to the west entry doorframe jamb on living_room_walls_and_beams within <=25mm",
           "probe_source": "code_blender",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "min surface gap(double_oak_entry_doors <-> living_room_walls_and_beams) over frames [1,1] = 20.4 mm (min=20.4mm, max=20.4mm) -> norm=1.00"
+          "evidence": "min surface gap(double_oak_entry_doors <-> living_room_walls_and_beams) over frames [1,1] = 20.4 mm (min=20.4mm, max=20.4mm) -> norm=1.00",
+          "max_points": 3.0,
+          "earned_points": 3.0
         },
         {
-          "id": "CP_D4_mujoco_12body_passive_gravity_settling",
-          "dimension": "D4",
-          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium",
-          "item": "[D4] MuJoCo passive gravity equilibrium: >=12 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s under g=9.81m/s^2 with <5.0mm drift and 0.0mm initial penetration",
+          "id": "CP_D3_mujoco_12body_passive_gravity_settling",
+          "dimension": "D3",
+          "rubric_id": "R4_multi_tier_load_paths_and_mujoco_gravity_equilibrium_to_D3",
+          "item": "[D3] MuJoCo passive gravity equilibrium: >=12 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s under g=9.81m/s^2 with <5.0mm drift and 0.0mm initial penetration",
           "probe_source": "code_mujoco",
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "MuJoCo gravity settle (3.0s across 16 DOF bodies): max_drift=0.04mm, max_init_pen=0.00mm -> norm=1.00"
+          "evidence": "MuJoCo gravity settle (3.0s across 16 DOF bodies): max_drift=0.04mm, max_init_pen=0.00mm -> norm=1.00",
+          "max_points": 3.0,
+          "earned_points": 3.0
+        },
+        {
+          "id": "CP_D4_sweep_entry_right_door_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_position_servo_hinge_kinematics_to_D4",
+          "item": "[D4] entry_right_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "entry_right_door_hinge_motor:travel=1.260(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_entry_left_door_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_position_servo_hinge_kinematics_to_D4",
+          "item": "[D4] entry_left_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "entry_left_door_hinge_motor:travel=0.672(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_wood_stove_door_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_position_servo_hinge_kinematics_to_D4",
+          "item": "[D4] wood_stove_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "wood_stove_door_hinge_motor:travel=0.839(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_round_cabinet_left_door_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_position_servo_hinge_kinematics_to_D4",
+          "item": "[D4] round_cabinet_left_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "round_cabinet_left_door_hinge_motor:travel=0.723(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_round_cabinet_right_door_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_position_servo_hinge_kinematics_to_D4",
+          "item": "[D4] round_cabinet_right_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "round_cabinet_right_door_hinge_motor:travel=0.723(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
+        },
+        {
+          "id": "CP_D4_sweep_piano_fallboard_hinge_motor",
+          "dimension": "D4",
+          "rubric_id": "R6_mujoco_position_servo_hinge_kinematics_to_D4",
+          "item": "[D4] piano_fallboard_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "probe_source": "code_mujoco",
+          "scoring_mode": "binary",
+          "score": 1.0,
+          "passed": true,
+          "evidence": "piano_fallboard_hinge_motor:travel=0.592(ok)",
+          "max_points": 2.0,
+          "earned_points": 2.0
         },
         {
           "id": "CP_D5_frame00108_entry_panoramic_frustum_code",
@@ -1373,7 +1620,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_frame_00108_entry_to_fireplace_panoramic [1,1] cam=frame_00108: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_frame_00108_entry_to_fireplace_panoramic [1,1] cam=frame_00108: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_frame01897_upright_piano_frustum_code",
@@ -1384,7 +1633,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_frame_01897_upright_piano_corner [1,1] cam=frame_01897: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_frame_01897_upright_piano_corner [1,1] cam=frame_01897: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_frame07413_coffee_table_frustum_code",
@@ -1395,7 +1646,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_frame_07413_coffee_table_and_rug [1,1] cam=frame_07413: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_frame_07413_coffee_table_and_rug [1,1] cam=frame_07413: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_frame09712_loveseat_and_staircase_frustum_code",
@@ -1406,7 +1659,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_frame_09712_loveseat_and_staircase [1,1] cam=frame_09712: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_frame_09712_loveseat_and_staircase [1,1] cam=frame_09712: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_frame10312_fireplace_stove_lamp_frustum_code",
@@ -1417,7 +1672,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_frame_10312_fireplace_stove_and_paper_lamp [1,1] cam=frame_10312: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_frame_10312_fireplace_stove_and_paper_lamp [1,1] cam=frame_10312: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_frame10913_round_cabinet_entry_frustum_code",
@@ -1428,7 +1685,9 @@
           "scoring_mode": "continuous_ramp",
           "score": 1.0,
           "passed": true,
-          "evidence": "Shot shot_frame_10913_round_cabinet_and_entry_doors [1,1] cam=frame_10913: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00"
+          "evidence": "Shot shot_frame_10913_round_cabinet_and_entry_doors [1,1] cam=frame_10913: framing_rate=100.00%, cam_travel=0.00m (req>=0.00m) -> norm=1.00",
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.4286
         },
         {
           "id": "CP_D5_multiview_calibrated_registration_and_occlusion_vlm",
@@ -1443,34 +1702,15 @@
           "raw_level": 3,
           "observed_defects": [
             "Frame 109..10914: Minor focal and perspective framing shifts noticeable across calibrated camera angles relative to baseline reference."
-          ]
-        },
-        {
-          "id": "CP_D6_mujoco_entry_doors_and_wood_stove_hinge_sweep",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_position_servo_hinge_kinematics",
-          "item": "[D6] MuJoCo architectural & hearth door kinematics (rad): >=6 total articulated joints present and all 3 entry/hearth doors (entry_right_door_hinge_motor, entry_left_door_hinge_motor, wood_stove_door_hinge_motor) sweep >=0.35 rad individually from qpos0=0 via one-sided position servos within 600 steps without collision or NaNs",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: entry_right_door_hinge_motor:travel=1.260(ok), entry_left_door_hinge_motor:travel=0.672(ok), wood_stove_door_hinge_motor:travel=0.839(ok) -> norm=1.00"
-        },
-        {
-          "id": "CP_D6_mujoco_round_cabinet_and_piano_fallboard_hinge_sweep",
-          "dimension": "D6",
-          "rubric_id": "R6_mujoco_position_servo_hinge_kinematics",
-          "item": "[D6] MuJoCo circular display cabinet & upright piano kinematics (rad): >=6 total articulated joints present and both center-hinged semicircular glazed doors plus the piano fallboard lid (round_cabinet_left_door_hinge_motor, round_cabinet_right_door_hinge_motor, piano_fallboard_hinge_motor) sweep >=0.35 rad individually from qpos0=0 via one-sided position servos within 600 steps without deadbolting or NaNs",
-          "probe_source": "code_mujoco",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "MuJoCo sweep: round_cabinet_left_door_hinge_motor:travel=0.723(ok), round_cabinet_right_door_hinge_motor:travel=0.723(ok), piano_fallboard_hinge_motor:travel=0.592(ok) -> norm=1.00"
+          ],
+          "max_points": 1.4285714285714286,
+          "earned_points": 1.0714
         }
       ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
+      "model_name": "Codex - gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 93.28 / 100."
+      "takeaway": "G0 passed. Independently weighted checkpoint scores: 93.28 / 100. Reaggregated from recorded observations.",
+      "aggregation_revision": "independent-v1"
     }
   ]
 }

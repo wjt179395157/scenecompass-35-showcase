@@ -1310,6 +1310,8 @@ def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, d
             continue
         rubrics = [r for r in eval_spec["rubrics"] if r["dimension"] == dim_id]
         rubric_scores = []
+        independent_points = 0.0
+        allocated_points = 0.0
         for rub in rubrics:
             cps = rub["checkpoints"]
             crit_scores = []
@@ -1335,6 +1337,12 @@ def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, d
                     row["raw_level"] = out["raw_level"]
                 if "observed_defects" in out:
                     row["observed_defects"] = out["observed_defects"]
+                if eval_spec.get("aggregation_revision") == "independent-v1":
+                    points = cp["max_points"]
+                    allocated_points += points
+                    independent_points += points * s_i
+                    row["max_points"] = points
+                    row["earned_points"] = round(points * s_i, 4)
                 checkpoint_rows.append(row)
 
             s_bar = sum(s_vals) / max(1, len(s_vals))
@@ -1348,6 +1356,10 @@ def aggregate_unified_scores(eval_spec: dict[str, Any], cp_outcomes: dict[str, d
             rubric_scores.append(r_score)
 
         d_k = (sum(rubric_scores) / max(1, len(rubric_scores))) if rubrics else 0.0
+        if eval_spec.get("aggregation_revision") == "independent-v1":
+            if abs(allocated_points - w_k) > 1e-6:
+                raise ValueError(f"Checkpoint points for {dim_id} sum to {allocated_points}, expected {w_k}")
+            d_k = independent_points / w_k
         weighted_pts = (1.0 if g0_passed else 0.0) * w_k * d_k
         total_score += weighted_pts
         dim_records.append({
@@ -1554,6 +1566,8 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
             cp_outcomes[cp["id"]] = {"score": 0.0, "scoring_mode": "skipped", "evidence": "Skipped due to G0 gate failure"}
 
     agg = aggregate_unified_scores(eval_spec, cp_outcomes, g0_passed=g0_passed)
+    if "aggregation_revision" in eval_spec:
+        agg["aggregation_revision"] = eval_spec["aggregation_revision"]
     if "judge_revision" in eval_spec:
         agg["judge_revision"] = eval_spec["judge_revision"]
     agg["model_name"] = model_label

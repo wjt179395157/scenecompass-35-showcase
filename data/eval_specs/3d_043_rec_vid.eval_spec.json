@@ -11,10 +11,10 @@
   "dimension_weights": {
     "D1": 20.0,
     "D2": 16.0,
-    "D3": 24.0,
-    "D4": 18.0,
+    "D3": 42.0,
+    "D4": 12.0,
     "D5": 10.0,
-    "D6": 12.0
+    "D6": 0
   },
   "rubrics": [
     {
@@ -26,7 +26,7 @@
           "title": "All 22 multi-zone kitchen and window-dining entities (tile floor, backface-culled walls/ceiling, east prep & hutch run, L-turn cabinets, recessed sink & faucet, dishwasher, gas range, overhead microwave, French-door refrigerator, southwest pantry, hinged room door, 2 stools, totes, laundry sorter, pantry bookcase, air cooler, mirrored dresser, dining table, 4 chairs, fruit bowl, stockpot & tableware) present as distinct non-merged meshes",
           "source": "code_blender",
           "probe_type": "entity_presence_and_bounds",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_ids": [
               "kitchen_tile_floor",
@@ -57,7 +57,8 @@
             "kind": "higher_better",
             "tau_floor": 0.75,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D1_overhead_microwave_elevation_and_cooktop_clearance",
@@ -79,7 +80,8 @@
             "kind": "higher_better",
             "tau_floor": 0.08,
             "tau_ceil": 0.2
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D1_dining_fruit_bowl_tabletop_elevation_above_floor",
@@ -101,13 +103,14 @@
             "kind": "higher_better",
             "tau_floor": 0.35,
             "tau_ceil": 0.65
-          }
+          },
+          "max_points": 5.0
         },
         {
           "id": "CP_D1_open_cavities_doorways_and_backface_shell_vlm",
           "title": "Multi-zone 3D structural topology, backface-culled room shell & true open hollow cavities: unobstructed exterior quad_NE/NW/SE/SW inspection, open north hallway & southwest office doorways, depressed corner sink basin, open hutch & pantry bookcase shelves, and open under-furniture leg clearances (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "ref_video": "40777060.mov",
@@ -131,7 +134,8 @@
               "1": "Severely incomplete or fused 3D geometry (0.25): Entire zones (such as the south window dining area or L-turn sink/range run) are missing, collapsed, melted into a single noisy mesh, or completely occluded by an unculled outer box.",
               "0": "Absent or unrecognizable (0.00): Fails to reconstruct the residential kitchen and window-dining interior in 3D."
             }
-          }
+          },
+          "max_points": 5.0
         }
       ]
     },
@@ -143,7 +147,7 @@
           "id": "CP_D2_multizone_prop_identities_and_pbr_materials_vlm",
           "title": "Cross-zone object identity, color coding, and Principled BSDF / PBR material fidelity against 40777060.mov walkthrough anchors (0-4 anchored)",
           "source": "vlm_api",
-          "critical": true,
+          "critical": false,
           "params": {
             "scoring_mode": "anchored_0_4",
             "ref_video": "40777060.mov",
@@ -167,7 +171,8 @@
               "1": "Major reference or material breakdown (0.25): Untextured clay look, smeared 2D video projection artifacts, wrong room layout, or multiple contradicted appliances and furniture pieces.",
               "0": "Unaligned or broken (0.00): Does not visually correspond to the walkthrough kitchen and dining area."
             }
-          }
+          },
+          "max_points": 8.0
         },
         {
           "id": "CP_D2_interior_skylight_luminaire_and_window_relighting_vlm",
@@ -195,7 +200,8 @@
               "1": "Broken lighting or unlit/emissive shader shortcut (0.25): Ordinary surfaces use unlit Emission shaders, severe blown-out whiteout, or near-black unlit renders.",
               "0": "Unreadable or completely unlit render (0.00): Scene illumination fails."
             }
-          }
+          },
+          "max_points": 8.0
         }
       ]
     },
@@ -208,7 +214,7 @@
           "title": "Grounded cabinetry & major appliance floor contact: east_prep_cabinet_and_hutch_run, sink_and_l_counter_cabinets, stainless_dishwasher, gas_range_oven, french_door_refrigerator, and southwest_fridge_pantry contact kitchen_tile_floor within <=20mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "east_prep_cabinet_and_hutch_run",
@@ -230,14 +236,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_dining_and_movable_furniture_floor_contact",
           "title": "Grounded furniture, stools, cart & floor clutter contact: dining_pedestal_table, wrought_iron_dining_chairs, wooden_bar_stool, two_step_wooden_stool, rolling_laundry_sorter, wooden_pantry_bookcase, portable_air_cooler, antique_mirrored_dresser, and floor_shopping_totes rest on kitchen_tile_floor within <=20mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "dining_pedestal_table",
@@ -262,14 +269,15 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_multizone_12pair_bvh_non_penetration",
           "title": "Zero volumetric mesh interpenetration across 12 tight stool/floor, stool/refrigerator, bar-stool/floor, sorter/bookcase, totes/cabinet, dining-table/floor, chairs/table, and vessel/tabletop pairs (2.5mm normal-inset BVH)",
           "source": "code_blender",
           "probe_type": "bvh_interpenetration",
-          "critical": true,
+          "critical": false,
           "params": {
             "pairs": [
               [
@@ -332,7 +340,8 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.065
-          }
+          },
+          "max_points": 6.0
         },
         {
           "id": "CP_D3_visual_grounding_and_tabletop_contact_closure_vlm",
@@ -360,20 +369,21 @@
               "1": "Severe physical grounding failure (0.25): Widespread mid-air floating props, deep floor/table interpenetration, or unsupported mid-air structures.",
               "0": "Broken spatial grounding (0.00): Objects lack coherent floor, counter, or table support."
             }
-          }
+          },
+          "max_points": 6.0
         }
       ]
     },
     {
-      "id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium",
-      "dimension": "D4",
+      "id": "R4_counter_tabletop_load_paths_and_mujoco_equilibrium_to_D3",
+      "dimension": "D3",
       "checkpoints": [
         {
-          "id": "CP_D4_dining_vessels_to_pedestal_table_load_contact",
+          "id": "CP_D3_dining_vessels_to_pedestal_table_load_contact",
           "title": "Dining tabletop load path closure: dining_fruit_bowl and dining_tableware_and_stockpot maintain direct bearing contact (<=15mm) atop dining_pedestal_table",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "multi_entity_a": [
               "dining_fruit_bowl",
@@ -391,14 +401,15 @@
             "kind": "lower_better",
             "eps_tol": 0.015,
             "eps_max": 0.1
-          }
+          },
+          "max_points": 3.6
         },
         {
-          "id": "CP_D4_recessed_sink_to_l_counter_mounting_contact",
+          "id": "CP_D3_recessed_sink_to_l_counter_mounting_contact",
           "title": "Countertop sink mounting closure: recessed_sink_basin_and_faucet mounts flush into sink_and_l_counter_cabinets within <=15mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "recessed_sink_basin_and_faucet",
             "entity_b": "sink_and_l_counter_cabinets",
@@ -413,14 +424,15 @@
             "kind": "lower_better",
             "eps_tol": 0.015,
             "eps_max": 0.1
-          }
+          },
+          "max_points": 3.6
         },
         {
-          "id": "CP_D4_overhead_microwave_to_upper_cabinet_mounting_contact",
+          "id": "CP_D3_overhead_microwave_to_upper_cabinet_mounting_contact",
           "title": "Suspended appliance load path closure: overhead_microwave mounts directly to upper wall cabinetry of sink_and_l_counter_cabinets within <=20mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
-          "critical": true,
+          "critical": false,
           "params": {
             "entity_a": "overhead_microwave",
             "entity_b": "sink_and_l_counter_cabinets",
@@ -435,10 +447,11 @@
             "kind": "lower_better",
             "eps_tol": 0.02,
             "eps_max": 0.12
-          }
+          },
+          "max_points": 3.6
         },
         {
-          "id": "CP_D4_hinged_room_door_to_wall_jamb_mounting_contact",
+          "id": "CP_D3_hinged_room_door_to_wall_jamb_mounting_contact",
           "title": "Doorway hinge mounting closure: southwest_hinged_room_door connects directly to southwest_office_doorway jamb on kitchen_walls_and_ceiling within <=25mm",
           "source": "code_blender",
           "probe_type": "surface_contact_distance",
@@ -457,14 +470,15 @@
             "kind": "lower_better",
             "eps_tol": 0.025,
             "eps_max": 0.14
-          }
+          },
+          "max_points": 3.6
         },
         {
-          "id": "CP_D4_mujoco_14body_passive_gravity_settling",
+          "id": "CP_D3_mujoco_14body_passive_gravity_settling",
           "title": "MuJoCo passive gravity equilibrium: >=14 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
           "source": "code_mujoco",
           "probe_type": "mujoco_gravity_settling",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_movable_bodies": 14,
             "settle_seconds": 3.0
@@ -473,7 +487,8 @@
             "kind": "lower_better",
             "eps_tol": 0.005,
             "eps_max": 0.05
-          }
+          },
+          "max_points": 3.6
         }
       ]
     },
@@ -486,7 +501,7 @@
           "title": "Calibrated East Prep & Hutch camera frame_0066 (frame_index=66, pts=18473) projects floor_shopping_totes cleanly within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_frame_0066_east_prep_and_hutch",
             "must_frame_entities": [
@@ -500,14 +515,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 1.4285714285714286
         },
         {
           "id": "CP_D5_frame0901_range_and_microwave_frustum_registration_code",
           "title": "Calibrated West Cooking camera frame_0901 (frame_index=901, pts=252178) projects overhead_microwave and gas_range_oven cleanly within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_frame_0901_range_and_microwave",
             "must_frame_entities": [
@@ -522,14 +538,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 1.4285714285714286
         },
         {
           "id": "CP_D5_frame1399_fridge_stool_door_frustum_registration_code",
           "title": "Calibrated West Refrigeration camera frame_1399 (frame_index=1399, pts=391562) projects french_door_refrigerator and southwest_hinged_room_door cleanly within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_frame_1399_refrigerator_stool_and_door",
             "must_frame_entities": [
@@ -544,14 +561,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 1.4285714285714286
         },
         {
           "id": "CP_D5_frame1933_window_dining_frustum_registration_code",
           "title": "Calibrated South Window Dining camera frame_1933 (frame_index=1933, pts=541022) projects wooden_pantry_bookcase, dining_pedestal_table, wrought_iron_dining_chairs, dining_fruit_bowl, dining_tableware_and_stockpot, and portable_air_cooler within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_frame_1933_window_dining_and_bookcase",
             "must_frame_entities": [
@@ -570,14 +588,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 1.4285714285714286
         },
         {
           "id": "CP_D5_frame3620_southwest_pantry_doorway_frustum_registration_code",
           "title": "Calibrated Southwest Office Doorway camera frame_3620 (frame_index=3620, pts=1013191) projects southwest_fridge_pantry cleanly alongside the open office doorway sightline",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_frame_3620_southwest_pantry_and_office_doorway",
             "must_frame_entities": [
@@ -591,14 +610,15 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 1.4285714285714286
         },
         {
           "id": "CP_D5_frame3872_north_doorway_sink_dishwasher_frustum_code",
           "title": "Calibrated North Hallway Doorway & L-Turn Sink camera frame_3872 (frame_index=3872, pts=1083722) projects stainless_dishwasher and recessed_sink_basin_and_faucet cleanly within valid NDC frustum bounds",
           "source": "code_blender",
           "probe_type": "camera_shot_and_frustum",
-          "critical": true,
+          "critical": false,
           "params": {
             "shot_id": "shot_frame_3872_north_doorway_sink_and_dishwasher",
             "must_frame_entities": [
@@ -613,7 +633,8 @@
             "kind": "higher_better",
             "tau_floor": 0.5,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 1.4285714285714286
         },
         {
           "id": "CP_D5_multiview_projection_and_doorway_sightlines_vlm",
@@ -641,26 +662,84 @@
               "1": "Severe camera pose or axis-conversion error (0.25): Calibrated cameras point at wrong walls, invert OpenCV-to-Blender forward axes, or miss target zones.",
               "0": "Missing or broken calibrated cameras (0.00): Calibrated cameras fail to render the reconstructed kitchen and dining room."
             }
-          }
+          },
+          "max_points": 1.4285714285714286
         }
       ]
     },
     {
-      "id": "R6_mujoco_unit_separated_hinge_and_drawer_kinematics",
-      "dimension": "D6",
+      "id": "R6_mujoco_unit_separated_hinge_and_drawer_kinematics_to_D4",
+      "dimension": "D4",
       "checkpoints": [
         {
-          "id": "CP_D6_mujoco_rotational_doors_hinge_sweep",
-          "title": "MuJoCo rotational door kinematics (rad): >=7 total articulated joints present and all 4 hinged doors (dishwasher_door_hinge_motor, microwave_door_hinge_motor, under_sink_door_hinge_motor, office_room_door_hinge_motor) sweep >=0.35 rad individually within 600 steps without collision or NaNs",
+          "id": "CP_D4_sweep_dishwasher_door_hinge_motor",
+          "title": "dishwasher_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
           "source": "code_mujoco",
           "probe_type": "mujoco_actuator_sweep",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_articulated_joints": 7,
             "actuator_names": [
-              "dishwasher_door_hinge_motor",
-              "microwave_door_hinge_motor",
-              "under_sink_door_hinge_motor",
+              "dishwasher_door_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.7142857142857142
+        },
+        {
+          "id": "CP_D4_sweep_microwave_door_hinge_motor",
+          "title": "microwave_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 7,
+            "actuator_names": [
+              "microwave_door_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.7142857142857142
+        },
+        {
+          "id": "CP_D4_sweep_under_sink_door_hinge_motor",
+          "title": "under_sink_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 7,
+            "actuator_names": [
+              "under_sink_door_hinge_motor"
+            ],
+            "min_travel_rad_or_m": 0.35
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.7142857142857142
+        },
+        {
+          "id": "CP_D4_sweep_office_room_door_hinge_motor",
+          "title": "office_room_door_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 7,
+            "actuator_names": [
               "office_room_door_hinge_motor"
             ],
             "min_travel_rad_or_m": 0.35
@@ -669,19 +748,58 @@
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 1.7142857142857142
         },
         {
-          "id": "CP_D6_mujoco_linear_drawers_slide_sweep",
-          "title": "MuJoCo linear drawer kinematics (m): >=7 total articulated joints present and all 3 pull-out drawers (fridge_upper_freezer_slide_motor, east_prep_top_drawer_slide_motor, range_side_top_drawer_slide_motor) slide >=0.14 m individually within 600 steps without colliding with stools, totes, or adjacent cabinets",
+          "id": "CP_D4_sweep_fridge_upper_freezer_slide_motor",
+          "title": "fridge_upper_freezer_slide_motor: reach required travel (0.14 rad for hinge, m for slide)",
           "source": "code_mujoco",
           "probe_type": "mujoco_actuator_sweep",
-          "critical": true,
+          "critical": false,
           "params": {
             "min_articulated_joints": 7,
             "actuator_names": [
-              "fridge_upper_freezer_slide_motor",
-              "east_prep_top_drawer_slide_motor",
+              "fridge_upper_freezer_slide_motor"
+            ],
+            "min_travel_rad_or_m": 0.14
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.7142857142857142
+        },
+        {
+          "id": "CP_D4_sweep_east_prep_top_drawer_slide_motor",
+          "title": "east_prep_top_drawer_slide_motor: reach required travel (0.14 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 7,
+            "actuator_names": [
+              "east_prep_top_drawer_slide_motor"
+            ],
+            "min_travel_rad_or_m": 0.14
+          },
+          "norm": {
+            "kind": "higher_better",
+            "tau_floor": 0.4,
+            "tau_ceil": 1.0
+          },
+          "max_points": 1.7142857142857142
+        },
+        {
+          "id": "CP_D4_sweep_range_side_top_drawer_slide_motor",
+          "title": "range_side_top_drawer_slide_motor: reach required travel (0.14 rad for hinge, m for slide)",
+          "source": "code_mujoco",
+          "probe_type": "mujoco_actuator_sweep",
+          "critical": false,
+          "params": {
+            "min_articulated_joints": 7,
+            "actuator_names": [
               "range_side_top_drawer_slide_motor"
             ],
             "min_travel_rad_or_m": 0.14
@@ -690,11 +808,13 @@
             "kind": "higher_better",
             "tau_floor": 0.4,
             "tau_ceil": 1.0
-          }
+          },
+          "max_points": 1.7142857142857142
         }
       ]
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect open doorways, kitchen apertures and the specified finishes across calibrated views.",
-  "judge_revision": "granularity-v2"
+  "judge_revision": "granularity-v2",
+  "aggregation_revision": "independent-v1"
 }
