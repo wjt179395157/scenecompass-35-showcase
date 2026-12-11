@@ -1132,7 +1132,7 @@
             if (cp.source === "code_blender") {
               const pt = cp.probe_type || "";
               const m = evalSrc.match(new RegExp(`((?:if|elif)\\s+ptype\\s*==\\s*"${pt}"[\\s\\S]*?)(?=\\n\\s*elif\\s+ptype|\\n\\s*except\\s+Exception)`));
-              const needsBvh = ["surface_contact_distance", "sustained_contact_frames", "bvh_interpenetration", "vessel_fill_and_depletion", "fluid_puddle_dynamics", "entity_displacement_range", "static_landmark_world_lock", "foot_skating_speed"].includes(pt);
+              const needsBvh = ["surface_contact_distance", "sustained_contact_frames", "bvh_interpenetration", "vessel_fill_and_depletion", "fluid_puddle_dynamics", "entity_displacement_range", "static_landmark_world_lock", "entity_off_camera_at_frame", "foot_skating_speed"].includes(pt);
               const helper = needsBvh
                 ? (evalSrc.match(/(def build_world_bvh[\s\S]*?def resolve_window)/) || ["", ""])[1].replace(/\ndef resolve_window$/, "") + "\n\n"
                 : "";

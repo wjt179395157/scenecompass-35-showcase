@@ -190,15 +190,19 @@ def compute_rgb_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | No
 
 
 def compute_edge_ssim(img_a: np.ndarray, img_b: np.ndarray, mask: np.ndarray | None = None) -> float:
-    if img_a.shape[:2] != img_b.shape[:2]:
-        img_b = cv2.resize(img_b, (img_a.shape[1], img_a.shape[0]), interpolation=cv2.INTER_AREA)
-    ga = cv2.cvtColor(img_a, cv2.COLOR_BGR2GRAY)
-    gb = cv2.cvtColor(img_b, cv2.COLOR_BGR2GRAY)
+    # Downsample to 320x180 and smooth fine photo texture grain before Sobel so untextured
+    # white-model silhouettes align cleanly against real-photo structural boundaries.
+    tw, th = 320, 180
+    ia = cv2.resize(img_a, (tw, th), interpolation=cv2.INTER_AREA)
+    ib = cv2.resize(img_b, (tw, th), interpolation=cv2.INTER_AREA)
+    m_small = cv2.resize(mask, (tw, th), interpolation=cv2.INTER_NEAREST) if mask is not None else None
+    ga = cv2.GaussianBlur(cv2.cvtColor(ia, cv2.COLOR_BGR2GRAY), (5, 5), 1.2)
+    gb = cv2.GaussianBlur(cv2.cvtColor(ib, cv2.cvtColor(ib, cv2.COLOR_BGR2GRAY) if False else cv2.COLOR_BGR2GRAY), (5, 5), 1.2)
     ea = cv2.Sobel(ga, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(ga, cv2.CV_64F, 0, 1, ksize=3) ** 2
     eb = cv2.Sobel(gb, cv2.CV_64F, 1, 0, ksize=3) ** 2 + cv2.Sobel(gb, cv2.CV_64F, 0, 1, ksize=3) ** 2
     ea = np.clip(np.sqrt(ea), 0, 255).astype(np.uint8)
     eb = np.clip(np.sqrt(eb), 0, 255).astype(np.uint8)
-    return _channel_ssim(ea, eb, mask=mask)
+    return _channel_ssim(ea, eb, mask=m_small)
 
 
 BLENDER_PROBE_HARNESS = r'''
@@ -626,6 +630,36 @@ for probe in cfg.get("blender_probes", []):
                 "raw_value": worst_drift,
                 "evidence": f"Max 3D world drift across static landmarks {eids} over [{sf},{ef}] = {worst_drift*1000:.1f} mm (worst: {worst_id})",
             }
+
+        elif ptype == "entity_off_camera_at_frame":
+            f_chk = int(p.get("frame", 1))
+            shot_id = p.get("shot_id", "")
+            cam_name = (shot_map.get(shot_id) or {}).get("camera_object", "")
+            cam_obj = bpy.data.objects.get(cam_name) if cam_name else scene.camera
+            eids = p.get("entity_ids") or [p["entity_a"]]
+            scene.frame_set(f_chk)
+            dg = bpy.context.evaluated_depsgraph_get()
+            if cam_obj is None or cam_obj.type != "CAMERA":
+                results[pid] = {"raw_value": 1.0, "evidence": f"Missing camera for {shot_id} at frame {f_chk}"}
+            else:
+                in_view_frac = 0.0
+                for eid in eids:
+                    _, av, _, _ = build_world_bvh(resolve_objs(eid), dg)
+                    if not av:
+                        in_view_frac = max(in_view_frac, 1.0)
+                    else:
+                        step_v = max(1, len(av) // 120)
+                        pts = av[::step_v]
+                        vis = 0
+                        for pt in pts:
+                            ndc = world_to_camera_view(scene, cam_obj, pt)
+                            if ndc.z > 0.0 and 0.0 <= ndc.x <= 1.0 and 0.0 <= ndc.y <= 1.0:
+                                vis += 1
+                        in_view_frac = max(in_view_frac, vis / max(1, len(pts)))
+                results[pid] = {
+                    "raw_value": float(in_view_frac),
+                    "evidence": f"In-frustum vertex fraction of off-camera entities {eids} at frame {f_chk} = {in_view_frac:.4f} (0.0000 = strictly off-camera)",
+                }
 
         elif ptype == "entity_displacement_range":
             sf, ef = resolve_window(p)
@@ -1381,14 +1415,23 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
             ok2, im_c = cap_c.read()
             cap_c.release()
             if im_r is not None and ok2 and im_c is not None:
-                v = compute_edge_ssim(im_r, im_c) if mode == "edge_ssim" else compute_rgb_ssim(im_r, im_c)
+                mask = None
+                if "roi_xywh_norm" in p:
+                    h, w = im_r.shape[:2]
+                    rx, ry, rw, rh = p["roi_xywh_norm"]
+                    mask = np.zeros((h, w), dtype=np.uint8)
+                    mask[int(ry*h):int((ry+rh)*h), int(rx*w):int((rx+rw)*w)] = 255
+                v = compute_edge_ssim(im_r, im_c, mask=mask) if mode == "edge_ssim" else compute_rgb_ssim(im_r, im_c, mask=mask)
                 score_vals.append(v)
         elif ref_video and ref_video.is_file() and video_path.is_file():
             cap_r = cv2.VideoCapture(str(ref_video))
             cap_c = cv2.VideoCapture(str(video_path))
-            for f_num in p.get("frames", [1]):
+            ref_fs = p.get("frames", [1])
+            cand_fs = p.get("cand_frames", ref_fs)
+            for idx_f, f_num in enumerate(ref_fs):
+                cf_num = cand_fs[min(idx_f, len(cand_fs) - 1)]
                 cap_r.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))
-                cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, f_num - 1))
+                cap_c.set(cv2.CAP_PROP_POS_FRAMES, max(0, cf_num - 1))
                 ok1, im_r = cap_r.read()
                 ok2, im_c = cap_c.read()
                 if ok1 and ok2:

@@ -25,8 +25,8 @@
   },
   "media": [
     {
-      "label_zh": "inputs/start.png（第 1 帧空间与多主体锚点图：3名消防员 + 侧立长梯 + 脚后油锯 + 后方银/深灰/开尾门红三辆皮卡）",
-      "label_en": "inputs/start.png (First-Frame Spatial Anchor: 3 Firefighters, Tilted Ladder, Chainsaw & 3 Background Pickups)",
+      "label_zh": "inputs/start.png（第 1 帧空间锚点图：画面内严格仅 P01–P03 三名消防员 + 平放斜梯 + 前景油锯 + 后方银/深灰/开尾门红三辆皮卡）",
+      "label_en": "inputs/start.png (First-Frame Spatial Anchor: Strictly 3 Visible Firefighters P01-P03, Flat-Plane Tilted Ladder, Chainsaw & 3 Background Pickups)",
       "path": "media/4d_147_gen_img/start.png",
       "kind": "image",
       "is_granularity_ref": false
@@ -39,8 +39,8 @@
       "is_granularity_ref": true
     }
   ],
-  "prompt_md_en": "# Task: Multi-Crew Firehouse Lot Dispatch — 90° Ladder Roll, Chainsaw Toe-Trip & Grounded-Ladder Rescue, Three-Pickup Convoy Bay Swap, and Cargo-Bed Loading\n\nBuild an animated 3D scene in Blender starting from the first-frame spatial anchor `inputs/start.png` and following the white-model geometric granularity and untextured solid-color shading style shown in `inputs/granularity_reference.png`. Render a **24.0-second** (`576 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **4-shot multi-camera sequence** depicting a coordinated full-yard firefighter dispatch drill where foreground crew operations, an accidental chainsaw toe-trip and rescue, and background three-truck parking-bay maneuvers unfold simultaneously.\n\n## 1. Fixed World-Space Directional Convention, Cast & White-Model Granularity\n\n1. **Fixed World-Space Yard Directions (Anchored to `inputs/start.png` on Frame 1)**:\n   To avoid screen-space ambiguity across multi-camera cuts, all directions below refer to four fixed world-space headings of the training yard as seen on Frame `1` (`inputs/start.png`):\n   - **`Yard-Rear` (North / Up-stage)**: Away from the Frame `1` camera, toward the background chain-link perimeter fence and bare winter tree line.\n   - **`Yard-Front` (South / Down-stage)**: Toward the Frame `1` camera side (open foreground asphalt).\n   - **`Yard-Left` (West / Frame-1 Screen-Left)**: Toward the silver and charcoal pickup trucks parked on the left side of `inputs/start.png`.\n   - **`Yard-Right` (East / Frame-1 Screen-Right)**: Toward the grounded far-right foot of the ladder and the open lane extending to the right of the red pickup truck.\n   - **180-Degree Camera Rule**: All 4 cameras must remain on the `Yard-Front` / `Yard-Front-Right` hemisphere looking generally toward `Yard-Rear` / `Yard-Left`, so `Yard-Left` stays consistently on **screen-left** and `Yard-Right` stays on **screen-right** across every cut.\n\n2. **White-Model Granularity (`inputs/granularity_reference.png`) & 100% Scene Conservation**:\n   - Build all human characters as **articulated block-figure proxies** matching `inputs/granularity_reference.png`: rounded block heads with helmet brims and dark front visor bands indicating gaze direction, two-part chest/pelvis torsos with reflective trim bands, segmented upper/lower arms and legs with clear joint articulation, distinct grasping hand blocks, and untextured matte solid colors (never project `inputs/start.png` as a UV photo texture).\n   - Conserve **100% of the entities and layout** of `inputs/start.png` on Frame `1`:\n     - **`P01` (Center-Left SCBA Lead Firefighter)**: Tan turnout gear, black knee pads, and back-mounted silver SCBA cylinder; on Frame `1` stands at center-left facing `Yard-Right`, gripping the waist-high **Lead End** (`Yard-Left` end) of the aluminum ladder.\n     - **`P02` (Left-Foreground MSA-SCBA Firefighter)**: Tan turnout gear and back-mounted silver SCBA cylinder; on Frame `1` stands in the `Yard-Left` foreground facing obliquely toward `P01` (`Yard-Right-Rear`, 3/4 back to camera), with the resting chainsaw on the asphalt ~0.3 m directly toward `Yard-Front` behind his right boot heel.\n     - **`P03` (Center Mid-Span Firefighter)**: Tan turnout gear, black `\"31\"` helmet, and black hip bag (no SCBA tank); on Frame `1` stands just toward `Yard-Rear` of the ladder's mid-span, facing `Yard-Front`.\n     - **`P04` (Rear-Right Yard Spotter)**: A fourth firefighter in matching articulated block-figure turnout gear stationed beside the dark spare tires near the `Yard-Rear` fence just to `Yard-Right` of the red pickup's open tailgate.\n     - **Aluminum Extension Ladder (`~4.2 m` long)**: Twin parallel side rails bridged by discrete rungs with **genuinely open pass-through air gaps** between every rung (never a solid plank). Matching its ground shadow in `inputs/start.png`, on Frame `1` its rung-plane lies **flat/horizontal** (two rails side-by-side horizontally: `Yard-Front` near rail and `Yard-Rear` far rail), tilted downward from `P01`'s waist-high **Lead End** (`Yard-Left`) to its grounded **Foot End** resting on the asphalt at `Yard-Right`.\n     - **Foreground Chainsaw**: Orange-and-white chainsaw body with top loop handle and guide bar resting on the `Yard-Front-Left` asphalt just toward `Yard-Front` of `P02`'s boots on Frame `1`.\n     - **Three Functional Pickup Trucks (each with 4 rotatable wheels, distinct cab, and recessed open cargo bed)**:\n       - **Red Pickup Truck (Center-Right Fence Bay)**: On Frame `1`, parked angled nose-in (`cab pointing toward Yard-Rear-Left / fence`, rear cargo bed facing `Yard-Front-Right`) with its **hinged black tailgate initially dropped open `90°` horizontal**.\n       - **Charcoal Crew-Cab Pickup Truck (Mid-Left Fence Bay)**: On Frame `1`, parked nose-in (`cab facing Yard-Rear / fence`, rear tailgate closed and facing `Yard-Front` out toward the yard). Equipped with a **hinged rear tailgate** that can pivot `90°` downward to a horizontal shelf.\n       - **Silver Pickup Truck (Far-Left Fence Bay)**: On Frame `1`, parked nose-in at the far `Yard-Left` edge (`cab facing Yard-Rear / fence`, closed rear tailgate facing `Yard-Front`).\n     - **Yard Environment**: Cracked light-gray asphalt lot, chain-link fence along `Yard-Rear`, dark spare tires on the asphalt to `Yard-Right` of the red pickup, bare winter woods behind the fence, and crisp directional sunlight casting open-rung ladder shadows.\n\n## 2. Four-Phase Narrative & Explicit Four-Shot Camera Timeline (`24.0 s` / `576 Frames` @ `24 fps`)\n\n1. **Phase 1 · Shot 1 (`0.0 s – 5.0 s`, `Frames 1 – 120`) — Calibrated Opening Medium-Wide, 90° Flat-to-Vertical Ladder Roll & Red Pickup Tailgate Close + Reversal**:\n   - **Camera (`Shot 1`)**: Frame `1` matches `inputs/start.png`'s camera pose, horizon, and framing from `Yard-Front` looking `Yard-Rear`. Hold locked over `0.0 – 1.8 s` (`Frames 1 – 43`), then dolly smoothly `~1.2 m` toward `Yard-Right` over `1.8 – 5.0 s` (`Frames 44 – 120`).\n   - **Foreground Ladder Roll**: `P03` steps `~0.6 m` toward `Yard-Front` (`~1.0 s`) to grip mid-span alongside `P01` at the Lead End. Together on the single rigid ladder, `P01` and `P03` **lift the `Yard-Rear` rail upward over the `Yard-Front` rail, rolling the ladder `90°` around its long axis** from its initial flat-horizontal plane into a **vertical-beam carry orientation** (one rail stacked vertically above the other so the row of open rung gaps now faces straight toward `Yard-Front` / camera), while lifting the right **Foot End** completely off the asphalt to waist height (`~0.85 m`) by `4.6 s`. Meanwhile, `P02` begins pivoting clockwise (viewed from above) via his right shoulder to face `Yard-Front` so he can walk clear of the carry lane.\n   - **Background Red Pickup Dispatch**: Over `0.5 – 2.2 s` (`Frames 12 – 53`), `P04` steps to the Red Pickup's open black tailgate, **rotates the tailgate `90°` upward to latch it shut**, steps clear toward `Yard-Right`, and waves the driver out. From `2.2 – 5.0 s` (`Frames 53 – 120`), the **Red Pickup Truck** reverses `~4.0 m` out of its fence spot into the rear driving lane (wheels rolling backward), steering its rear toward `Yard-Left` (`South-West`) so its front cab swings clockwise (viewed from above) to point straight toward `Yard-Right` (`East`, parallel to the fence).\n\n2. **Phase 2 · Shot 2 (`5.0 s – 11.5 s`, `Frames 121 – 276`) — Fast Low-Angle Diagonal Tracking Cut: Forward Toe-Trip Fall, Grounded Ladder Set-Down, Pull-Up Rescue & Convoy Shift**:\n   - **Camera (`Shot 2`)**: Hard cut at `Frame 121` (`5.0 s`) to a **low-angle (`~0.75 m` height) brisk diagonal tracking camera** on the `Yard-Front` side (`3D camera travel >= 2.2 m` moving from `Yard-Left` toward center while looking `Yard-Rear`), framing the foreground crew in close perspective with the rear driving lane visible behind them.\n   - **Forward Toe-Trip & Hands-and-Knee Fall (`5.0 s – 7.4 s`, `Frames 121 – 178`)**: Having turned to face `Yard-Front`, `P02` steps forward (`~5.4 s`), and **his front right boot toe catches the low foreground chainsaw** resting in his path—nudging/sliding the chainsaw `~0.25 m` toward `Yard-Front` on the asphalt. Carried forward by his momentum and high back-mounted SCBA cylinder, **`P02` pitches forward (`Yard-Front`ward) onto one knee and both outstretched hands** on the clear asphalt just ahead of the chainsaw (zero sinking below the ground plane).\n   - **Controlled Emergency Ladder Grounding (`6.8 s – 8.8 s`, `Frames 163 – 211`)**: Seeing `P02` fall, `P01` and `P03` immediately stop advancing, bend their knees in unison, and **set the aluminum ladder flat and stable down onto the asphalt** before releasing their hands (never dropping the ladder from mid-air or leaving it floating!).\n   - **Hand-Pull Assist & Chainsaw Clearing (`8.8 s – 11.5 s`, `Frames 211 – 276`)**: Once the ladder rests on the ground, `P01` steps over to `P02`, **grasps `P02`'s forearm/hand in firm physical contact, and pulls `P02` back up onto both feet**, while `P03` walks over, bends down, and **lifts the chainsaw clear off the asphalt by its top loop handle**, carrying it toward the central yard.\n   - **Background Three-Pickup Bay Swap (`5.0 s – 11.5 s`)**:\n     - The **Red Pickup Truck** shifts into drive (`~5.5 s`) and **accelerates forward toward `Yard-Right` (`East`)** along the rear lane parallel to the fence, clearing the central loading bay by `~8.5 s`.\n     - At `~6.8 s`, the **Charcoal Crew-Cab Pickup** reverses `~4.5 m` out of its mid-left fence spot into the lane (steering its rear toward `Yard-Left` so its front nose swings to point `Yard-Right`), then shifts into drive (`~9.4 s`) to advance toward the vacated center-right bay.\n     - Once the mid-left spot opens (`~9.6 s`), the **Silver Pickup Truck** likewise reverses `~3.5 m` out from its far-left fence spot into the left lane (swinging its nose toward `Yard-Right`) to pull into the vacated mid-left fence spot.\n\n3. **Phase 3 · Shot 3 (`11.5 s – 17.5 s`, `Frames 277 – 420`) — High-Angle Panoramic Crane Cut: Nose-In Convoy Docking, Tailgate Drop & Curved Three-Person Shoulder Sprint**:\n   - **Camera (`Shot 3`)**: Hard cut at `Frame 277` (`11.5 s`) to an **elevated panoramic wide crane camera (`~4.2 m` height, `>= 2.5 m` lateral-forward crane sweep toward `Yard-Right`)** positioned well back on the `Yard-Front` side looking down toward `Yard-Rear`, capturing all three trucks and the entire four-person crew simultaneously.\n   - **Nose-In Bay Docking & Tailgate Drop**:\n     - Guided by `P04`, the **Charcoal Crew-Cab Pickup** drives forward toward `Yard-Right` and **turns left (`North`, nose-in toward the `Yard-Rear` fence)** into the vacated center-right loading bay, braking to a full stop by `~14.0 s` (`Frame 336`) with its **cab facing the `Yard-Rear` fence and its rear cargo bed facing straight out toward `Yard-Front` (the open asphalt yard)**. Over `14.0 – 15.2 s`, `P04` unlatches and **pivots the Charcoal Pickup's rear tailgate `90°` downward to a horizontal loading shelf** extending toward `Yard-Front`.\n     - Simultaneously, the **Silver Pickup Truck** pulls forward-and-left (`nose-in toward the Yard-Rear fence`) into the vacated mid-left bay and parks cleanly by `~15.5 s`, while the **Red Pickup Truck** comes to rest clear at the far `Yard-Right` end of the rear lane.\n   - **Curved Three-Person Shoulder Hoist & Jog (`11.5 s – 17.5 s`)**: `P03` sets the chainsaw temporarily on the asphalt just to `Yard-Right` of the Charcoal Pickup's rear bumper (`~12.3 s`) and rejoins the ladder. Standing in single-file along the same side of the ladder facing its leading end (**`P01` at the front end, `P03` at mid-span, recovered `P02` at the rear end**), all three squat in unison, **hoist the vertical-beam ladder onto their right shoulders** (`12.5 – 14.2 s`), and **jog briskly (`~1.8 – 2.3 m/s` synchronized three-person running stride with alternating planted footsteps)** along a **smooth curved path—advancing toward `Yard-Right` and curving toward `Yard-Rear` (`North`)—so the `4.2 m` ladder swings cleanly into longitudinal (`Yard-Front` to `Yard-Rear`) alignment directly in front of the Charcoal Pickup's open tailgate** by `17.5 s`!\n\n4. **Phase 4 · Shot 4 (`17.5 s – 24.0 s`, `Frames 421 – 576`) — Tailgate-Side Dynamic Medium Arc Cut: Bulkhead-Stopped Ladder Slide & Chainsaw Cargo Stow**:\n   - **Camera (`Shot 4`)**: Hard cut at `Frame 421` (`17.5 s`) to a **medium-wide arcing camera (`~1.5 m` height, `3D orbital arc travel >= 1.6 m`)** on the `Yard-Front-Right` (`South-East`) side of the docked Charcoal Pickup's rear bed, looking `North-West` directly into the open cargo bed so the bed floor, front bulkhead wall behind the cab, horizontal tailgate shelf, `4.2 m` ladder, chainsaw, and all four firefighters (`P01`–`P04`) remain unobstructed.\n   - **Length-Consistent Four-Person Cargo-Bed Loading**:\n     - Over `17.5 – 18.6 s`, `P01`, `P03`, and `P02` lower the longitudinally aligned ladder from their shoulders onto the horizontal open tailgate lip while `P04` steps beside the bed to guide the leading rails.\n     - Over `18.6 – 21.2 s` (`Frames 446 – 509`), all four firefighters **slide the `4.2 m` ladder longitudinally forward (`Yard-Rear`ward) along the open tailgate into the Charcoal Pickup's `~2.0 m` cargo bed until its leading end stops snugly against the bed's front bulkhead wall just behind the cab** (strictly **zero penetration** into the truck cab or sidewalls!), leaving the rigid ladder resting level and physically supported across the cargo-bed floor and horizontal open tailgate shelf with a natural rear overhang.\n     - Over `21.0 – 22.8 s` (`Frames 504 – 547`), `P03` picks up the staged chainsaw and **places it squarely onto the rear-right corner of the cargo-bed floor** beside the ladder rails, while `P01` and `P04` brace the loaded ladder rails against the bed side walls in a clean four-person completion hold through `24.0 s` (`Frame 576`)—leaving the tailgate horizontal as the support shelf rather than forcing it up through the overhanging ladder.\n\n## 3. Physical & Kinematic Constraints\n\n- **Rigid-Body & Multi-Carrier Synchronization**: The `4.2 m` aluminum ladder must remain a single undeformed rigid assembly; every active carrier's hands/shoulders must stay continuously in physical contact with the moving rails (zero telekinetic or detached air-carry).\n- **Ackermann Vehicle Steering & Grounded Human Gait**: All three pickup trucks must follow realistic curved forward/reverse turning radii (never crab-sliding sideways or driving forward into the fence) with wheel rotation proportional to ground travel; human walking, toe-trip falling, kneeling, pull-up recovery, and three-person jogging must exhibit genuine joint flexion, weight transfer, and planted non-skating footsteps.\n- **Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`), and `submission/scene_manifest.json` conforming to `SCENE_MANIFEST.md`.\n",
-  "prompt_md_zh": "# 任务：消防训练场多车多员协同调度 —— 长梯 90° 平转立翻、迈步绊油锯前扑摔倒与放梯救援、三皮卡两段式倒车换位入库及车斗装梯闭环\n\n基于首帧空间锚点图 `inputs/start.png`，并严格遵循 `inputs/granularity_reference.png` 所示的白模几何建模粒度与无贴图纯色材质风格，在 Blender 中构建完整三维动态场景，渲染输出一段 **24.0 秒**（`24 fps` 共 `576 帧`，分辨率 `1280 × 720`，H.264 编码 `.mp4`，无音频）的 **四分镜多机位序列**：展现消防训练场上前景班组操梯、迈步绊到油锯前扑摔倒与先放梯再搀扶救援，以及后方三辆皮卡符合真实驾驶规律的倒车出库、转向换位入位与尾门装梯全过程。\n\n## 1. 固定世界坐标方向约定、角色车辆编制与白模粒度规范\n\n1. **全片统一世界空间方向约定（以第 `1` 帧 `inputs/start.png` 为固定基准）**：\n   为避免四次多机位切镜后产生“屏幕左右”与“场地左右”的指代歧义，下文所有方位词均指代以第 `1` 帧（`inputs/start.png`）标定的**训练场固定世界方位**：\n   - **`场后方（Yard-Rear / 北）`**：背离第 `1` 帧相机、朝向背景铁丝网围栏与枯枝林木一侧。\n   - **`场前方（Yard-Front / 南）`**：朝向第 `1` 帧相机所在的前景开阔沥青场地一侧。\n   - **`场左侧（Yard-Left / 西）`**：第 `1` 帧画面左侧（银色皮卡与深灰皮卡停靠一侧）。\n   - **`场右侧（Yard-Right / 东）`**：第 `1` 帧画面右侧（长梯接地右梯脚与红皮卡右侧开阔车道一侧）。\n   - **严格 `180°` 机位轴线原则**：全部 4 个分镜的相机均须布置在 **`场前方 / 场右前方`** 半球向 **`场后方 / 场左后方`** 拍摄，确保每次切镜前后 **`场左侧` 始终位于屏幕左侧、`场右侧` 始终位于屏幕右侧**，绝不发生轴线翻转。\n\n2. **白模几何粒度（参照 `inputs/granularity_reference.png`）与首帧要素 100% 守恒**：\n   - 所有人物均建为与 `inputs/granularity_reference.png` 一致的**关节化体块白模**：带帽檐与深色正面朝向眼罩条的圆角体块头（清晰标示面部视线朝向）、带反光条结构的上下分体胸腹躯干、分段式上下臂与大小腿可动关节、独立手部抓握体块，采用无纹理纯色哑光材质（严禁将 `inputs/start.png` 照片直接作为 UV 贴图投射）。\n   - 第 `1` 帧必须 **100% 还原 `inputs/start.png` 中的全部前景与背景实体及朝向**：\n     - **`P01`（中左背气瓶主操梯消防员）**：棕黄色灭火服、黑护膝、背负银色 SCBA 气瓶；第 `1` 帧站在中左位置**面朝 `场右侧`**，双手握持铝梯抬至腰高的 **`前端（Lead End，场左侧端）`**。\n     - **`P02`（左前景背 MSA 气瓶消防员）**：棕黄色灭火服、背负银色 MSA 气瓶；第 `1` 帧站在 `场左侧` 前景**斜向面朝 `P01`（`场右后方`，约 3/4 背对镜头）**，地面油锯就平放在他右靴跟往 **`场前方` 约 `0.3 m`** 的沥青地面上。\n     - **`P03`（中景 31 号头盔协同消防员）**：棕黄色灭火服、黑色 `\"31\"` 头盔及腰侧黑工具包（无气瓶）；第 `1` 帧站在长梯中段偏 `场后方` 一侧，**面朝 `场前方`**。\n     - **`P04`（右后方车场指挥兼装车消防员）**：第四名同粒度体块消防员，位于 `场后方` 铁丝网前、红皮卡 `场右侧` 地面黑色备用轮胎旁。\n     - **铝制双梁镂空长梯（全长约 `4.2 m`）**：平行双主梁配逐档独立横档，**每两根横档间必须具备真实三维镂空通透间隙**。与 `inputs/start.png` 中地面投射的双梁梯档阴影严格一致：第 `1` 帧长梯处于**梯面平放（Flat-Plane）姿态**（两根主梁一前一后水平并列：近端梁朝 `场前方`、远端梁朝 `场后方`，横档水平连接两梁），从 `P01` 腰部高度的 `场左侧` 前端斜向下延伸至 `场右侧` 接地的后端梯脚。\n     - **前景油锯**：橙白机身配顶部环形提手与导板，第 `1` 帧静置于左前景 `P02` 脚跟偏 `场前方` 的地面上。\n     - **后方三辆可动功能皮卡（均须具备 4 个可转动车轮、独立驾驶室与下凹敞开式后货斗）**：\n       - **红色皮卡（`red_pickup_truck`，中右围栏车位）**：第 `1` 帧斜向车头朝里停靠（**车头朝 `场左后方` 铁丝网，后货斗朝 `场右前方`**），且**带铰链的黑色尾门初始已向下翻开 `90°` 呈水平状态**。\n       - **深灰双排皮卡（`charcoal_pickup_truck`，中左围栏车位）**：第 `1` 帧车头朝里垂直停靠（**车头朝 `场后方` 铁丝网，闭合的后尾门朝 `场前方` 开阔车场**），配备可向下翻开 `90°` 成水平延伸平台的**铰链式后尾门**。\n       - **银色皮卡（`silver_pickup_truck`，最左围栏车位）**：第 `1` 帧在最 `场左侧` 边缘同样车头朝 `场后方` 铁丝网、闭合车尾朝 `场前方` 停靠。\n     - **车场环境**：带裂纹浅灰沥青地面、`场后方` 铁丝网围栏、红皮卡 `场右侧` 地面黑备胎、围栏外枯木林天际线，以及能投射出镂空梯档阴影的晴天定向日光。\n\n## 2. 四阶段叙事剧本与明确四分镜运镜时间表（`24.0 s` / `576 帧` @ `24 fps`）\n\n1. **阶段一 · 分镜 1（`0.0 s – 5.0 s`，`Frames 1 – 120`）—— 首帧标定中全景、长梯 `90°` 平转立翻亮阶与红皮卡关尾门倒车出库**：\n   - **机位与运镜（`Shot 1`）**：第 `1` 帧从 `场前方` 朝 `场后方` 严格对齐 `inputs/start.png` 透视与构图；`0.0 – 1.8 s`（`Frames 1 – 43`）锁定稳持，`1.8 – 5.0 s`（`Frames 44 – 120`）向 **`场右侧` 平滑横移跟拍约 `1.2 m`**。\n   - **前景长梯平转立翻（`90°` 轴向翻转）**：`P03` 向 `场前方` 迈近约 `0.6 m`（约 `1.0 s`）握住长梯中段，与握住 `场左侧` 前端的 `P01` 协同发力，**将偏 `场后方` 的远端梯梁向上翻起叠到偏 `场前方` 的近端梯梁正上方**——使长梯绕纵轴完成 **`90°` 由平放转为侧立（Vertical-Beam）标准携行姿态**（此时上下双梁之间的整排镂空横档间隙正对 `场前方` 镜头完全亮出），并在 `4.6 s` 前将 `场右侧` 接地梯脚一并提离地面至腰高（约 `0.85 m`）。与此同时，`P02` 从俯视顺时针经右肩转身**改为面朝 `场前方`**，准备迈步走出搬运通道。\n   - **后方红皮卡关门与弧线倒车**：`0.5 – 2.2 s`（`Frames 12 – 53`），`P04` 走到红皮卡敞开的黑尾门后，**双手将黑尾门向上翻转 `90°` 扣合锁紧**，退向 `场右侧` 挥手放行；`2.2 – 5.0 s`（`Frames 53 – 120`），**红色皮卡**向后倒车约 `4.0 m` 驶入后方行车道（车轮向后滚动），车尾向 `场左侧` 摆转，从而使**车头顺时针（俯视）转向正对 `场右侧`（平行于后方铁丝网）**。\n\n2. **阶段二 · 分镜 2（`5.0 s – 11.5 s`，`Frames 121 – 276`）—— 低机位快速斜向跟拍：迈步脚尖绊油锯前扑摔倒、稳放长梯落地、拉拽搀扶与三车换位**：\n   - **机位与运镜（`Shot 2`）**：第 `121` 帧（`5.0 s`）硬切至布置在 `场前方` 的**低机位（离地高约 `0.75 m`）快速斜向跟拍镜头**（自 `场左侧` 向中景移动 `>= 2.2 m`，朝向 `场后方`），近景紧随前景突发意外并同时收入后方行车道。\n   - **迈步脚尖绊油锯前扑单膝撑地摔倒（`5.0 s – 7.4 s`，`Frames 121 – 178`）**：已转身面朝 `场前方` 的 `P02` 向前迈步避让（约 `5.4 s`），**右靴前脚尖勾绊到脚前低矮的地面油锯**（将油锯向 `场前方` 踢推滑移约 `0.25 m`）；在前行惯性与背部高重心 SCBA 气瓶带动下，**`P02` 向前（`场前方`）扑倒，单膝跪地、双手向前撑在油锯前侧沥青地面上缓冲**（符合物理前扑规律，严禁穿入地面以下）。\n   - **紧急下蹲平稳放梯落地（`6.8 s – 8.8 s`，`Frames 163 – 211`）**：见 `P02` 摔倒，`P01` 与 `P03` 立即止步，双人同步屈膝下蹲**将铝制长梯平放贴合回沥青地面上**，确认长梯稳固落地后才松手（严禁半空撒手丢梯或让长梯悬空！）。\n   - **拉拽搀扶起身与提走油锯排障（`8.8 s – 11.5 s`，`Frames 211 – 276`）**：长梯放稳后，`P01` 走近 `P02` **伸手紧握 `P02` 前臂/手部，真实发力将 `P02` 拉拽搀扶回稳定站姿**；同时 `P03` 走上前俯身**握住油锯顶部环形提手将其提离地面**，拎向场地中央安全区。\n   - **后方三辆皮卡两段式出库换位（`5.0 s – 11.5 s` 并发进行，严禁穿铁丝网或横移蟹行）**：\n     - **红色皮卡**挂前进挡（约 `5.5 s`），沿平行铁丝网的后方车道**向 `场右侧` 加速直行驶离**，于 `~8.5 s` 完全腾空中央偏右车位；\n     - **深灰双排皮卡**（约 `6.8 s` 起）先从原本车头朝铁丝网的中左车位**向 `场前方` 倒车约 `4.5 m` 退入行车道**（车尾摆向 `场左侧`，使车头顺时针转向 `场右侧`），随后在 `~9.4 s` 挂前进挡驶向腾空的中右装车位；\n     - 中左车位腾出后（约 `9.6 s` 起），最左侧的**银色皮卡**同样**先向 `场前方` 倒车约 `3.5 m` 退出原车位并摆正车头朝向 `场右侧`**，准备驶入深灰车腾出的中左车位。\n\n3. **阶段三 · 分镜 3（`11.5 s – 17.5 s`，`Frames 277 – 420`）—— 高机位大远景全景摇移：车头朝里规范入位落尾门与三人弧线快跑对准车斗**：\n   - **机位与运镜（`Shot 3`）**：第 `277` 帧（`11.5 s`）硬切至退居 `场前方` 高处的**大远景全景摇臂镜头（离地高约 `4.2 m`，向 `场右侧` 兼微向前摇移 `>= 2.5 m`，俯瞰 `场后方`）**，将三辆皮卡换位定格与四人班组全场跑位完整同框展现。\n   - **车头朝铁丝网入位（车尾朝场前方）与尾门水平翻开**：\n     - 在 `P04` 挥手引导下，向 `场右侧` 行驶的**深灰双排皮卡向左打方向（拐向 `场后方` 铁丝网）车头朝里驶入中右装车位**，于 `~14.0 s`（`Frame 336`）平稳刹停——此时**车头正对 `场后方` 铁丝网、后货斗正对 `场前方` 开阔沥青场（留出充足装梯纵深！）**；`14.0 – 15.2 s`，`P04` 走至深灰皮卡车尾**解扣并将后尾门向下翻开 `90°` 成朝向 `场前方` 的水平装车延伸板**。\n     - 与此同时，**银色皮卡**向前左转**车头朝 `场后方` 铁丝网**平稳驶入中左补位车位停妥（约 `15.5 s`）；**红色皮卡**已在最 `场右侧` 远端出口车道停妥让行。\n   - **三人同侧上肩与弧线转向快跑冲刺（`11.5 s – 17.5 s`）**：`P03` 将油锯暂放在深灰皮卡后保险杠偏 `场右侧` 地面（约 `12.3 s`）后返回梯旁；**`P01`（最前端）、`P03`（中段）与恢复后的 `P02`（最后端）沿长梯同一侧呈纵队面向前端列队**，三人同步屈膝将侧立长梯**扛上各自右肩**（`12.5 – 14.2 s`），随后**以 `~1.8 – 2.3 m/s` 协调慢跑冲刺步频（交替扎实踏地无滑步）沿平滑弧线跑位——先向 `场右侧` 推进再顺势左拐朝向 `场后方`（北）**，使 `4.2 m` 长梯在 `17.5 s` 抵达车尾前已**精准转成纵轴朝向 `场后方`、正对深灰皮卡敞开货斗中轴线**！\n\n4. **阶段四 · 分镜 4（`17.5 s – 24.0 s`，`Frames 421 – 576`）—— 车尾右前侧动态中近景弧线运镜：长梯抵货斗前壁装车与油锯入斗收尾**：\n   - **机位与运镜（`Shot 4`）**：第 `421` 帧（`17.5 s`）硬切至深灰皮卡车尾 **`场右前方`（东南侧）的动态中近景弧线镜头（机位高约 `1.5 m`，三维环绕弧线位移 `>= 1.6 m`，朝西北斜视敞开货斗内部）**，无遮挡拍清货斗底板、驾驶室后方货斗前挡壁、水平尾门、滑入的 `4.2 m` 长梯、油锯及全部四名消防员（`P01`–`P04`）。\n   - **符合真实尺寸比例的四人装车收尾（`4.2 m` 长梯装入 `~2.0 m` 货斗 + 水平尾门承托）**：\n     - `17.5 – 18.6 s`，`P01`、`P03`、`P02` 同步卸肩将已纵向对准的长梯前端搭上水平尾门边缘，货斗侧旁的 `P04` 双手接应扶住前端梯梁引导；\n     - `18.6 – 21.2 s`（`Frames 446 – 509`），四人合力**将 `4.2 m` 长梯沿货斗纵轴向 `场后方`（车头方向）平稳推滑入深灰皮卡约 `2.0 m` 深的敞开货斗内，直至长梯前端紧贴驾驶室后方的货斗前隔板稳稳止住**（**绝对禁止穿透进入驾驶室或穿透货斗侧壁！**），使刚体长梯水平承托在货斗底板与水平敞开的尾门延伸板上，后端自然合理探出尾门后沿；\n     - `21.0 – 22.8 s`（`Frames 504 – 547`），`P03` 提起车旁暂放的油锯，**将其稳妥放入货斗后右侧底板角落（长梯旁侧）**；因长梯后端合理探出尾门，**保持尾门水平承托而不强行上翻穿模长梯**，由 `P01` 与 `P04` 双手扶稳货斗内长梯与尾门侧沿，四人保持清晰稳定的装车完毕姿态定格至 `24.0 s`（第 `576` 帧）。\n\n## 3. 物理规律与运动学硬性约束\n\n- **刚体尺寸真实性与多人持续贴合**：`4.2 m` 铝梯全程必须保持单一刚体尺寸不变形（严禁为了塞进货斗而偷偷缩放变短长梯！），多人抬梯与推梯期间各承重手部/肩部须持续紧贴梯梁。\n- **真实阿克曼车辆转向与接地步态**：三辆皮卡必须严格执行“先倒车退入行车道摆正车头、再前进转向车头朝围栏入位”的真实转向弧线且车轮同步滚动（严禁直接往前撞穿铁丝网或横移漂移）；人物转身迈步绊倒前扑、跪撑拉起与三人弧线慢跑必须具备自然关节屈伸与扎实落脚（零溜冰滑步）。\n- **交付物要求**：输出 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`24 fps`，`576 帧`，`24.0 s`）以及符合 `SCENE_MANIFEST.md` 规范的 `submission/scene_manifest.json`。\n",
+  "prompt_md_en": "# Task: Multi-Crew Firehouse Lot Dispatch — 90° Ladder Roll, Chainsaw Toe-Trip & Grounded-Ladder Rescue, Three-Pickup Convoy Bay Swap, and Cargo-Bed Loading\n\nBuild an animated 3D scene in Blender starting from the first-frame spatial anchor `inputs/start.png` and following the white-model geometric granularity and untextured solid-color shading style shown in `inputs/granularity_reference.png`. Render a **24.0-second** (`576 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **4-shot multi-camera sequence** depicting a coordinated full-yard firefighter dispatch drill where foreground crew operations, an accidental chainsaw toe-trip and rescue, and background three-truck parking-bay maneuvers unfold simultaneously.\n\n## 1. Fixed World-Space Directional Convention, Cast & White-Model Granularity\n\n1. **Fixed World-Space Yard Directions (Anchored to `inputs/start.png` on Frame 1)**:\n   To avoid screen-space ambiguity across multi-camera cuts, all directions below refer to four fixed world-space headings of the training yard as seen on Frame `1` (`inputs/start.png`):\n   - **`Yard-Rear` (North / Up-stage)**: Away from the Frame `1` camera, toward the background chain-link perimeter fence and bare winter tree line.\n   - **`Yard-Front` (South / Down-stage)**: Toward the Frame `1` camera side (open foreground asphalt).\n   - **`Yard-Left` (West / Frame-1 Screen-Left)**: Toward the silver and charcoal pickup trucks parked on the left side of `inputs/start.png`.\n   - **`Yard-Right` (East / Frame-1 Screen-Right)**: Toward the grounded far-right foot of the ladder and the open lane extending to the right of the red pickup truck.\n   - **180-Degree Camera Rule**: All 4 cameras must remain on the `Yard-Front` / `Yard-Front-Right` hemisphere looking generally toward `Yard-Rear` / `Yard-Left`, so `Yard-Left` stays consistently on **screen-left** and `Yard-Right` stays on **screen-right** across every cut.\n\n2. **White-Model Granularity (`inputs/granularity_reference.png`), Strict Frame-1 Fidelity & Off-Camera Spotter Entry**:\n   - Build all human characters as **articulated block-figure proxies** matching `inputs/granularity_reference.png`: rounded block heads with helmet brims and dark front visor bands indicating gaze direction, two-part chest/pelvis torsos with reflective trim bands, segmented upper/lower arms and legs with clear joint articulation, distinct grasping hand blocks, and untextured matte solid colors (never project `inputs/start.png` as a UV photo texture).\n   - **Frame `1` Visible Entities (Must Match `inputs/start.png` 1-to-1 — Strictly 3 Firefighters Visible in Frame `1`)**:\n     - **`P01` (Center-Left SCBA Lead Firefighter)**: Tan turnout gear, black knee pads, and back-mounted silver SCBA cylinder; on Frame `1` stands at center-left facing `Yard-Right`, gripping the waist-high **Lead End** (`Yard-Left` end) of the aluminum ladder.\n     - **`P02` (Left-Foreground MSA-SCBA Firefighter)**: Tan turnout gear and back-mounted silver SCBA cylinder; on Frame `1` stands in the `Yard-Left` foreground facing obliquely toward `P01` (`Yard-Right-Rear`, 3/4 back to camera), with the resting chainsaw on the asphalt `~0.35 m` toward `Yard-Front-Right` of his right boot.\n     - **`P03` (Center Mid-Span Firefighter)**: Tan turnout gear, black `\"31\"` helmet, and black hip bag (no SCBA tank); on Frame `1` stands just toward `Yard-Rear` of the ladder's mid-span, facing `Yard-Front`.\n     - **Aluminum Extension Ladder (`~4.2 m` long)**: Twin parallel side rails bridged by discrete rungs with **genuinely open pass-through air gaps** between every rung (never a solid plank). Matching its ground shadow in `inputs/start.png`, on Frame `1` its rung-plane lies **flat/horizontal** (two rails side-by-side horizontally: `Yard-Front` near rail and `Yard-Rear` far rail), tilted downward from `P01`'s waist-high **Lead End** (`Yard-Left`) to its grounded **Foot End** resting on the asphalt at `Yard-Right`.\n     - **Foreground Chainsaw**: Orange-and-white chainsaw body with top loop handle and guide bar resting on the `Yard-Front-Left` asphalt just toward `Yard-Front-Right` of `P02`'s boots on Frame `1`.\n     - **Three Functional Pickup Trucks (each with 4 rotatable wheels, distinct cab, and recessed open cargo bed)**:\n       - **Red Pickup Truck (Center-Right Fence Bay)**: On Frame `1`, parked angled nose-in (`cab pointing toward Yard-Rear-Left / fence`, rear cargo bed facing `Yard-Front-Right`) with its **hinged black tailgate initially dropped open `90°` horizontal**, and empty asphalt + dark spare tires beside it to `Yard-Right` exactly as in `inputs/start.png`.\n       - **Charcoal Crew-Cab Pickup Truck (Mid-Left Fence Bay)**: On Frame `1`, parked nose-in (`cab facing Yard-Rear / fence`, rear tailgate closed and facing `Yard-Front` out toward the yard). Equipped with a **hinged rear tailgate** that can pivot `90°` downward to a horizontal shelf.\n       - **Silver Pickup Truck (Far-Left Fence Bay)**: On Frame `1`, parked nose-in at the far `Yard-Left` edge (`cab facing Yard-Rear / fence`, closed rear tailgate facing `Yard-Front`).\n     - **Yard Environment**: Cracked light-gray asphalt lot, chain-link fence along `Yard-Rear`, dark spare tires on the asphalt to `Yard-Right` of the red pickup, bare winter woods behind the fence, and crisp directional sunlight casting open-rung ladder shadows.\n   - **Off-Camera Spotter Entry After Frame `1` (`P04` — Rear-Right Yard Spotter)**:\n     - Because `inputs/start.png` shows **only three firefighters (`P01`, `P02`, `P03`)**, **`P04` must start strictly OFF-CAMERA beyond the right frustum border (`Yard-Right`, `~2 m` outside Frame `1`'s right field-of-view edge)** so **zero extra person appears in Frame `1`**! After Frame `1`, `P04` jogs into view from `Yard-Right` as Shot 1 tracks rightward to close the Red Pickup's tailgate, coordinate the three-truck bay swap, and assist four-person loading.\n\n## 2. Four-Phase Narrative & Explicit Four-Shot Camera Timeline (`24.0 s` / `576 Frames` @ `24 fps`)\n\n1. **Phase 1 · Shot 1 (`0.0 s – 5.0 s`, `Frames 1 – 120`) — Calibrated Opening Medium-Wide, Off-Camera `P04` Jog-In, 90° Flat-to-Vertical Ladder Roll & Red Pickup Tailgate Close + Reversal**:\n   - **Camera (`Shot 1`)**: Frame `1` matches `inputs/start.png`'s camera pose, horizon, and framing (`only P01, P02, P03 visible in frame`) from `Yard-Front` looking `Yard-Rear`. Hold locked over `0.0 – 0.8 s` (`Frames 1 – 19`), then dolly smoothly `~1.4 m` toward `Yard-Right` over `0.8 – 5.0 s` (`Frames 20 – 120`).\n   - **Foreground Ladder Roll**: `P03` steps `~0.6 m` toward `Yard-Front` (`~1.0 s`) to grip mid-span alongside `P01` at the Lead End. Together on the single rigid ladder, `P01` and `P03` **lift the `Yard-Rear` rail upward over the `Yard-Front` rail, rolling the ladder `90°` around its long axis** from its initial flat-horizontal plane into a **vertical-beam carry orientation** (one rail stacked vertically above the other so the row of open rung gaps now faces straight toward `Yard-Front` / camera), while lifting the right **Foot End** completely off the asphalt to waist height (`~0.85 m`) by `4.6 s`. Meanwhile, `P02` begins pivoting clockwise (viewed from above) via his right shoulder to face `Yard-Front-Right` so he can walk clear of the carry lane.\n   - **Background Spotter Jog-In & Red Pickup Dispatch**: Starting at `0.4 s` (`Frame 10`), `P04` jogs briskly (`~2.9 m/s`) inward toward `Yard-Left` from his off-camera `Yard-Right` starting spot—entering the right edge of Shot 1 around `~1.0 s` (`Frame 24`) as the camera dollies right and reaching the Red Pickup's open black tailgate at `~2.3 s` (`Frame 55`). Over `2.3 – 3.2 s` (`Frames 55 – 77`), `P04` **rotates the black tailgate `90°` upward to latch it shut**, steps clear toward `Yard-Right`, and waves the driver out. From `3.2 – 5.0 s` (`Frames 77 – 120`, continuing seamlessly through `5.8 s` across the Shot 2 cut), the **Red Pickup Truck** reverses `~4.0 m` (`~1.5 m/s`) out of its fence spot into the rear driving lane (wheels rolling backward), steering its rear toward `Yard-Left` (`South-West`) so its front cab swings clockwise (viewed from above) to point straight toward `Yard-Right` (`East`, parallel to the fence).\n\n2. **Phase 2 · Shot 2 (`5.0 s – 11.5 s`, `Frames 121 – 276`) — Fast Low-Angle Diagonal Tracking Cut: Forward Toe-Trip Fall, Grounded Ladder Set-Down, Pull-Up Rescue & Convoy Shift**:\n   - **Camera (`Shot 2`)**: Hard cut at `Frame 121` (`5.0 s`) to a **low-angle (`~0.75 m` height) brisk diagonal tracking camera** on the `Yard-Front` side (`3D camera travel >= 2.2 m` moving from `Yard-Left` toward center while looking `Yard-Rear`), framing the foreground crew in close perspective with the rear driving lane visible behind them.\n   - **Forward Toe-Trip & Hands-and-Knee Fall (`5.0 s – 7.4 s`, `Frames 121 – 178`)**: Having turned to face `Yard-Front`, `P02` steps forward (`~5.4 s`), and **his front right boot toe catches the low foreground chainsaw** resting in his path—nudging/sliding the chainsaw `~0.25 m` toward `Yard-Front` on the asphalt. Carried forward by his momentum and high back-mounted SCBA cylinder, **`P02` pitches forward (`Yard-Front`ward) onto one knee and both outstretched hands** on the clear asphalt just ahead of the chainsaw (zero sinking below the ground plane).\n   - **Controlled Emergency Ladder Grounding (`6.8 s – 8.8 s`, `Frames 163 – 211`)**: Seeing `P02` fall, `P01` and `P03` immediately stop advancing, bend their knees in unison, and **set the aluminum ladder flat and stable down onto the asphalt** before releasing their hands (never dropping the ladder from mid-air or leaving it floating!).\n   - **Hand-Pull Assist & Chainsaw Clearing (`8.8 s – 11.5 s`, `Frames 211 – 276`)**: Once the ladder rests on the ground, `P01` steps over to `P02`, **grasps `P02`'s forearm/hand in firm physical contact, and pulls `P02` back up onto both feet**, while `P03` walks over, bends down, and **lifts the chainsaw clear off the asphalt by its top loop handle**, carrying it toward the central yard.\n   - **Background Three-Pickup Bay Swap (`5.0 s – 11.5 s`)**:\n     - The **Red Pickup Truck** finishes reversing clear into the lane (`~5.8 s`), shifts into drive (`~6.0 s`), and **accelerates forward toward `Yard-Right` (`East`)** along the rear lane parallel to the fence, clearing the central loading bay by `~8.8 s`.\n     - At `~6.8 s`, the **Charcoal Crew-Cab Pickup** reverses `~4.5 m` out of its mid-left fence spot into the lane (steering its rear toward `Yard-Left` so its front nose swings to point `Yard-Right`), then shifts into drive (`~9.4 s`) to advance toward the vacated center-right bay.\n     - Once the mid-left spot opens (`~9.6 s`), the **Silver Pickup Truck** likewise reverses `~3.5 m` out from its far-left fence spot into the left lane (swinging its nose toward `Yard-Right`) to pull into the vacated mid-left fence spot.\n\n3. **Phase 3 · Shot 3 (`11.5 s – 17.5 s`, `Frames 277 – 420`) — High-Angle Panoramic Crane Cut: Nose-In Convoy Docking, Tailgate Drop & Curved Three-Person Shoulder Sprint**:\n   - **Camera (`Shot 3`)**: Hard cut at `Frame 277` (`11.5 s`) to an **elevated panoramic wide crane camera (`~4.2 m` height, `>= 2.5 m` lateral-forward crane sweep toward `Yard-Right`)** positioned well back on the `Yard-Front` side looking down toward `Yard-Rear`, capturing all three trucks and the entire four-person crew simultaneously.\n   - **Nose-In Bay Docking & Tailgate Drop**:\n     - Guided by `P04`, the **Charcoal Crew-Cab Pickup** drives forward toward `Yard-Right` and **turns left (`North`, nose-in toward the `Yard-Rear` fence)** into the vacated center-right loading bay, braking to a full stop by `~14.0 s` (`Frame 336`) with its **cab facing the `Yard-Rear` fence and its rear cargo bed facing straight out toward `Yard-Front` (the open asphalt yard)**. Over `14.0 – 15.2 s`, `P04` unlatches and **pivots the Charcoal Pickup's rear tailgate `90°` downward to a horizontal loading shelf** extending toward `Yard-Front`.\n     - Simultaneously, the **Silver Pickup Truck** pulls forward-and-left (`nose-in toward the Yard-Rear fence`) into the vacated mid-left bay and parks cleanly by `~15.5 s`, while the **Red Pickup Truck** comes to rest clear at the far `Yard-Right` end of the rear lane.\n   - **Curved Three-Person Shoulder Hoist & Jog (`11.5 s – 17.5 s`)**: `P03` sets the chainsaw temporarily on the asphalt just to `Yard-Right` of the Charcoal Pickup's rear bumper (`~12.3 s`) and rejoins the ladder. Standing in single-file along the same side of the ladder facing its leading end (**`P01` at the front end, `P03` at mid-span, recovered `P02` at the rear end**), all three squat in unison, **hoist the vertical-beam ladder onto their right shoulders** (`12.5 – 14.2 s`), and **jog briskly (`~1.8 – 2.3 m/s` synchronized three-person running stride with alternating planted footsteps)** along a **smooth curved path—advancing toward `Yard-Right` and curving toward `Yard-Rear` (`North`)—so the `4.2 m` ladder swings cleanly into longitudinal (`Yard-Front` to `Yard-Rear`) alignment directly in front of the Charcoal Pickup's open tailgate** by `17.5 s`!\n\n4. **Phase 4 · Shot 4 (`17.5 s – 24.0 s`, `Frames 421 – 576`) — Tailgate-Side Dynamic Medium Arc Cut: Bulkhead-Stopped Ladder Slide & Chainsaw Cargo Stow**:\n   - **Camera (`Shot 4`)**: Hard cut at `Frame 421` (`17.5 s`) to a **medium-wide arcing camera (`~1.5 m` height, `3D orbital arc travel >= 1.6 m`)** on the `Yard-Front-Right` (`South-East`) side of the docked Charcoal Pickup's rear bed, looking `North-West` directly into the open cargo bed so the bed floor, front bulkhead wall behind the cab, horizontal tailgate shelf, `4.2 m` ladder, chainsaw, and all four firefighters (`P01`–`P04`) remain unobstructed.\n   - **Length-Consistent Four-Person Cargo-Bed Loading**:\n     - Over `17.5 – 18.6 s`, `P01`, `P03`, and `P02` lower the longitudinally aligned ladder from their shoulders onto the horizontal open tailgate lip while `P04` steps beside the bed to guide the leading rails.\n     - Over `18.6 – 21.2 s` (`Frames 446 – 509`), all four firefighters **slide the `4.2 m` ladder longitudinally forward (`Yard-Rear`ward) along the open tailgate into the Charcoal Pickup's `~2.0 m` cargo bed until its leading end stops snugly against the bed's front bulkhead wall just behind the cab** (strictly **zero penetration** into the truck cab or sidewalls!), leaving the rigid ladder resting level and physically supported across the cargo-bed floor and horizontal open tailgate shelf with a natural rear overhang.\n     - Over `21.0 – 22.8 s` (`Frames 504 – 547`), `P03` picks up the staged chainsaw and **places it squarely onto the rear-right corner of the cargo-bed floor** beside the ladder rails, while `P01` and `P04` brace the loaded ladder rails against the bed side walls in a clean four-person completion hold through `24.0 s` (`Frame 576`)—leaving the tailgate horizontal as the support shelf rather than forcing it up through the overhanging ladder.\n\n## 3. Physical & Kinematic Constraints\n\n- **Rigid-Body & Multi-Carrier Synchronization**: The `4.2 m` aluminum ladder must remain a single undeformed rigid assembly; every active carrier's hands/shoulders must stay continuously in physical contact with the moving rails (zero telekinetic or detached air-carry).\n- **Ackermann Vehicle Steering & Grounded Human Gait**: All three pickup trucks must follow realistic curved forward/reverse turning radii (never crab-sliding sideways or driving forward into the fence) with wheel rotation proportional to ground travel; human walking, toe-trip falling, kneeling, pull-up recovery, and three-person jogging must exhibit genuine joint flexion, weight transfer, and planted non-skating footsteps.\n- **Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`), and `submission/scene_manifest.json` conforming to `SCENE_MANIFEST.md`.\n",
+  "prompt_md_zh": "# 任务：消防训练场多车多员协同调度 —— 长梯 90° 平转立翻、迈步绊油锯前扑摔倒与放梯救援、三皮卡两段式倒车换位入库及车斗装梯闭环\n\n基于首帧空间锚点图 `inputs/start.png`，并严格遵循 `inputs/granularity_reference.png` 所示的白模几何建模粒度与无贴图纯色材质风格，在 Blender 中构建完整三维动态场景，渲染输出一段 **24.0 秒**（`24 fps` 共 `576 帧`，分辨率 `1280 × 720`，H.264 编码 `.mp4`，无音频）的 **四分镜多机位序列**：展现消防训练场上前景班组操梯、迈步绊到油锯前扑摔倒与先放梯再搀扶救援，以及后方三辆皮卡符合真实驾驶规律的倒车出库、转向换位入位与尾门装梯全过程。\n\n## 1. 固定世界坐标方向约定、角色车辆编制与白模粒度规范\n\n1. **全片统一世界空间方向约定（以第 `1` 帧 `inputs/start.png` 为固定基准）**：\n   为避免四次多机位切镜后产生“屏幕左右”与“场地左右”的指代歧义，下文所有方位词均指代以第 `1` 帧（`inputs/start.png`）标定的**训练场固定世界方位**：\n   - **`场后方（Yard-Rear / 北）`**：背离第 `1` 帧相机、朝向背景铁丝网围栏与枯枝林木一侧。\n   - **`场前方（Yard-Front / 南）`**：朝向第 `1` 帧相机所在的前景开阔沥青场地一侧。\n   - **`场左侧（Yard-Left / 西）`**：第 `1` 帧画面左侧（银色皮卡与深灰皮卡停靠一侧）。\n   - **`场右侧（Yard-Right / 东）`**：第 `1` 帧画面右侧（长梯接地右梯脚与红皮卡右侧开阔车道一侧）。\n   - **严格 `180°` 机位轴线原则**：全部 4 个分镜的相机均须布置在 **`场前方 / 场右前方`** 半球向 **`场后方 / 场左后方`** 拍摄，确保每次切镜前后 **`场左侧` 始终位于屏幕左侧、`场右侧` 始终位于屏幕右侧**，绝不发生轴线翻转。\n\n2. **白模几何粒度（参照 `inputs/granularity_reference.png`）、首帧严格一致性与画外第 4 人入场规则**：\n   - 所有人物均建为与 `inputs/granularity_reference.png` 一致的**关节化体块白模**：带帽檐与深色正面朝向眼罩条的圆角体块头（清晰标示面部视线朝向）、带反光条结构的上下分体胸腹躯干、分段式上下臂与大小腿可动关节、独立手部抓握体块，采用无纹理纯色哑光材质（严禁将 `inputs/start.png` 照片直接作为 UV 贴图投射）。\n   - **第 `1` 帧画面内可见实体（必须与 `inputs/start.png` 100% 一一对应 —— 第 `1` 帧画面内严格只有 `P01`、`P02`、`P03` 三名消防员，绝不可在首帧背景中多摆人物！）**：\n     - **`P01`（中左背气瓶主操梯消防员）**：棕黄色灭火服、黑护膝、背负银色 SCBA 气瓶；第 `1` 帧站在中左位置**面朝 `场右侧`**，双手握持铝梯抬至腰高的 **`前端（Lead End，场左侧端）`**。\n     - **`P02`（左前景背 MSA 气瓶消防员）**：棕黄色灭火服、背负银色 MSA 气瓶；第 `1` 帧站在 `场左侧` 前景**斜向面朝 `P01`（`场右后方`，约 3/4 背对镜头）**，地面油锯就平放在他右靴跟往 **`场右前方` 约 `0.35 m`** 的沥青地面上。\n     - **`P03`（中景 31 号头盔协同消防员）**：棕黄色灭火服、黑色 `\"31\"` 头盔及腰侧黑工具包（无气瓶）；第 `1` 帧站在长梯中段偏 `场后方` 一侧，**面朝 `场前方`**。\n     - **铝制双梁镂空长梯（全长约 `4.2 m`）**：平行双主梁配逐档独立横档，**每两根横档间必须具备真实三维镂空通透间隙**。与 `inputs/start.png` 中地面投射的双梁梯档阴影严格一致：第 `1` 帧长梯处于**梯面平放（Flat-Plane）姿态**（两根主梁一前一后水平并列：近端梁朝 `场前方`、远端梁朝 `场后方`，横档水平连接两梁），从 `P01` 腰部高度的 `场左侧` 前端斜向下延伸至 `场右侧` 接地的后端梯脚。\n     - **前景油锯**：橙白机身配顶部环形提手与导板，第 `1` 帧静置于左前景 `P02` 右靴偏 `场右前方` 的地面上。\n     - **后方三辆可动功能皮卡（均须具备 4 个可转动车轮、独立驾驶室与下凹敞开式后货斗）**：\n       - **红色皮卡（`red_pickup_truck`，中右围栏车位）**：第 `1` 帧斜向车头朝里停靠（**车头朝 `场左后方` 铁丝网，后货斗朝 `场右前方`**），**带铰链的黑色尾门初始已向下翻开 `90°` 呈水平状态**，其 `场右侧` 仅有空地与黑色备胎（与 `inputs/start.png` 完全一致）。\n       - **深灰双排皮卡（`charcoal_pickup_truck`，中左围栏车位）**：第 `1` 帧车头朝里垂直停靠（**车头朝 `场后方` 铁丝网，闭合的后尾门朝 `场前方` 开阔车场**），配备可向下翻开 `90°` 成水平延伸平台的**铰链式后尾门**。\n       - **银色皮卡（`silver_pickup_truck`，最左围栏车位）**：第 `1` 帧在最 `场左侧` 边缘同样车头朝 `场后方` 铁丝网、闭合车尾朝 `场前方` 停靠。\n     - **车场环境**：带裂纹浅灰沥青地面、`场后方` 铁丝网围栏、红皮卡 `场右侧` 地面黑备胎、围栏外枯木林天际线，以及能投射出镂空梯档阴影的晴天定向日光。\n   - **画外第 4 名调度消防员跑入设定（`P04` —— 首帧严格位于镜头右侧画外）**：\n     - 鉴于 `inputs/start.png` 首帧中只有 3 名消防员，**第 `1` 帧时 `P04` 必须严格位于分镜 1 相机视锥 `场右侧` 画外（距右画框外约 `2 m`，第 `1` 帧完全不可见）**，随后伴随分镜 1 镜头向右横移从右侧画外小跑入画去关红皮卡尾门、引导三车换位并配合四人装车。\n\n## 2. 四阶段叙事剧本与明确四分镜运镜时间表（`24.0 s` / `576 帧` @ `24 fps`）\n\n1. **阶段一 · 分镜 1（`0.0 s – 5.0 s`，`Frames 1 – 120`）—— 首帧标定中全景、长梯 `90°` 平转立翻亮阶、`P04` 从画外跑入关红皮卡尾门与倒车启动**：\n   - **机位与运镜（`Shot 1`）**：第 `1` 帧从 `场前方` 朝 `场后方` 严格对齐 `inputs/start.png` 透视与构图（画面内仅见 `P01`、`P02`、`P03` 三人）；`0.0 – 0.8 s`（`Frames 1 – 19`）锁定稳持，`0.8 – 5.0 s`（`Frames 20 – 120`）向 **`场右侧` 平滑横移跟拍约 `1.4 m`**。\n   - **前景长梯平转立翻（`90°` 轴向翻转）**：`P03` 向 `场前方` 迈近约 `0.6 m`（约 `1.0 s`）握住长梯中段，与握住 `场左侧` 前端的 `P01` 协同发力，**将偏 `场后方` 的远端梯梁向上翻起叠到偏 `场前方` 的近端梯梁正上方**——使长梯绕纵轴完成 **`90°` 由平放转为侧立（Vertical-Beam）标准携行姿态**（此时上下双梁之间的整排镂空横档间隙正对 `场前方` 镜头完全亮出），并在 `4.6 s` 前将 `场右侧` 接地梯脚一并提离地面至腰高（约 `0.85 m`）。与此同时，`P02` 从俯视顺时针经右肩转身**改为面朝 `场右前方`**，准备迈步走出搬运通道。\n   - **后方 `P04` 画外跑入关尾门与红皮卡弧线倒车**：`0.4 s`（`Frame 10`）起，初始在 `场右侧` 画外的 `P04` 以自然慢跑速度（约 `2.9 m/s`）向 `场左侧` 跑入，于 `~1.0 s`（`Frame 24`）随镜头右移从画面右边缘自然入画，并于 `~2.3 s`（`Frame 55`）跑到红皮卡敞开的黑尾门后；`2.3 – 3.2 s`（`Frames 55 – 77`），`P04` **双手将黑尾门向上翻转 `90°` 扣合锁紧**，退向 `场右侧` 挥手放行；`3.2 – 5.0 s`（`Frames 77 – 120`，并无缝延续至切镜后的 `5.8 s`），**红色皮卡**以真实倒车速度（约 `1.5 m/s`）向后倒车约 `4.0 m` 驶入后方行车道（车轮向后滚动），车尾向 `场左侧` 摆转，使**车头顺时针（俯视）转向正对 `场右侧`（平行于后方铁丝网）**。\n\n2. **阶段二 · 分镜 2（`5.0 s – 11.5 s`，`Frames 121 – 276`）—— 低机位快速斜向跟拍：迈步脚尖绊油锯前扑摔倒、稳放长梯落地、拉拽搀扶与三车换位**：\n   - **机位与运镜（`Shot 2`）**：第 `121` 帧（`5.0 s`）硬切至布置在 `场前方` 的**低机位（离地高约 `0.75 m`）快速斜向跟拍镜头**（自 `场左侧` 向中景移动 `>= 2.2 m`，朝向 `场后方`），近景紧随前景突发意外并同时收入后方行车道。\n   - **迈步脚尖绊油锯前扑单膝撑地摔倒（`5.0 s – 7.4 s`，`Frames 121 – 178`）**：已转身面朝 `场前方` 的 `P02` 向前迈步避让（约 `5.4 s`），**右靴前脚尖勾绊到脚前低矮的地面油锯**（将油锯向 `场前方` 踢推滑移约 `0.25 m`）；在前行惯性与背部高重心 SCBA 气瓶带动下，**`P02` 向前（`场前方`）扑倒，单膝跪地、双手向前撑在油锯前侧沥青地面上缓冲**（符合物理前扑规律，严禁穿入地面以下）。\n   - **紧急下蹲平稳放梯落地（`6.8 s – 8.8 s`，`Frames 163 – 211`）**：见 `P02` 摔倒，`P01` 与 `P03` 立即止步，双人同步屈膝下蹲**将铝制长梯平放贴合回沥青地面上**，确认长梯稳固落地后才松手（严禁半空撒手丢梯或让长梯悬空！）。\n   - **拉拽搀扶起身与提走油锯排障（`8.8 s – 11.5 s`，`Frames 211 – 276`）**：长梯放稳后，`P01` 走近 `P02` **伸手紧握 `P02` 前臂/手部，真实发力将 `P02` 拉拽搀扶回稳定站姿**；同时 `P03` 走上前俯身**握住油锯顶部环形提手将其提离地面**，拎向场地中央安全区。\n   - **后方三辆皮卡两段式出库换位（`5.0 s – 11.5 s` 并发进行，严禁穿铁丝网或横移蟹行）**：\n     - **红色皮卡**于 `~5.8 s` 完成倒车回正，挂前进挡（约 `6.0 s`）沿平行铁丝网的后方车道**向 `场右侧` 加速直行驶离**，于 `~8.8 s` 完全腾空中央偏右车位；\n     - **深灰双排皮卡**（约 `6.8 s` 起）先从原本车头朝铁丝网的中左车位**向 `场前方` 倒车约 `4.5 m` 退入行车道**（车尾摆向 `场左侧`，使车头顺时针转向 `场右侧`），随后在 `~9.4 s` 挂前进挡驶向腾空的中右装车位；\n     - 中左车位腾出后（约 `9.6 s` 起），最左侧的**银色皮卡**同样**先向 `场前方` 倒车约 `3.5 m` 退出原车位并摆正车头朝向 `场右侧`**，准备驶入深灰车腾出的中左车位。\n\n3. **阶段三 · 分镜 3（`11.5 s – 17.5 s`，`Frames 277 – 420`）—— 高机位大远景全景摇移：车头朝里规范入位落尾门与三人弧线快跑对准车斗**：\n   - **机位与运镜（`Shot 3`）**：第 `277` 帧（`11.5 s`）硬切至退居 `场前方` 高处的**大远景全景摇臂镜头（离地高约 `4.2 m`，向 `场右侧` 兼微向前摇移 `>= 2.5 m`，俯瞰 `场后方`）**，将三辆皮卡换位定格与四人班组全场跑位完整同框展现。\n   - **车头朝铁丝网入位（车尾朝场前方）与尾门水平翻开**：\n     - 在 `P04` 挥手引导下，向 `场右侧` 行驶的**深灰双排皮卡向左打方向（拐向 `场后方` 铁丝网）车头朝里驶入中右装车位**，于 `~14.0 s`（`Frame 336`）平稳刹停——此时**车头正对 `场后方` 铁丝网、后货斗正对 `场前方` 开阔沥青场（留出充足装梯纵深！）**；`14.0 – 15.2 s`，`P04` 走至深灰皮卡车尾**解扣并将后尾门向下翻开 `90°` 成朝向 `场前方` 的水平装车延伸板**。\n     - 与此同时，**银色皮卡**向前左转**车头朝 `场后方` 铁丝网**平稳驶入中左补位车位停妥（约 `15.5 s`）；**红色皮卡**已在最 `场右侧` 远端出口车道停妥让行。\n   - **三人同侧上肩与弧线转向快跑冲刺（`11.5 s – 17.5 s`）**：`P03` 将油锯暂放在深灰皮卡后保险杠偏 `场右侧` 地面（约 `12.3 s`）后返回梯旁；**`P01`（最前端）、`P03`（中段）与恢复后的 `P02`（最后端）沿长梯同一侧呈纵队面向前端列队**，三人同步屈膝将侧立长梯**扛上各自右肩**（`12.5 – 14.2 s`），随后**以 `~1.8 – 2.3 m/s` 协调慢跑冲刺步频（交替扎实踏地无滑步）沿平滑弧线跑位——先向 `场右侧` 推进再顺势左拐朝向 `场后方`（北）**，使 `4.2 m` 长梯在 `17.5 s` 抵达车尾前已**精准转成纵轴朝向 `场后方`、正对深灰皮卡敞开货斗中轴线**！\n\n4. **阶段四 · 分镜 4（`17.5 s – 24.0 s`，`Frames 421 – 576`）—— 车尾右前侧动态中近景弧线运镜：长梯抵货斗前壁装车与油锯入斗收尾**：\n   - **机位与运镜（`Shot 4`）**：第 `421` 帧（`17.5 s`）硬切至深灰皮卡车尾 **`场右前方`（东南侧）的动态中近景弧线镜头（机位高约 `1.5 m`，三维环绕弧线位移 `>= 1.6 m`，朝西北斜视敞开货斗内部）**，无遮挡拍清货斗底板、驾驶室后方货斗前挡壁、水平尾门、滑入的 `4.2 m` 长梯、油锯及全部四名消防员（`P01`–`P04`）。\n   - **符合真实尺寸比例的四人装车收尾（`4.2 m` 长梯装入 `~2.0 m` 货斗 + 水平尾门承托）**：\n     - `17.5 – 18.6 s`，`P01`、`P03`、`P02` 同步卸肩将已纵向对准的长梯前端搭上水平尾门边缘，货斗侧旁的 `P04` 双手接应扶住前端梯梁引导；\n     - `18.6 – 21.2 s`（`Frames 446 – 509`），四人合力**将 `4.2 m` 长梯沿货斗纵轴向 `场后方`（车头方向）平稳推滑入深灰皮卡约 `2.0 m` 深的敞开货斗内，直至长梯前端紧贴驾驶室后方的货斗前隔板稳稳止住**（**绝对禁止穿透进入驾驶室或穿透货斗侧壁！**），使刚体长梯水平承托在货斗底板与水平敞开的尾门延伸板上，后端自然合理探出尾门后沿；\n     - `21.0 – 22.8 s`（`Frames 504 – 547`），`P03` 提起车旁暂放的油锯，**将其稳妥放入货斗后右侧底板角落（长梯旁侧）**；因长梯后端合理探出尾门，**保持尾门水平承托而不强行上翻穿模长梯**，由 `P01` 与 `P04` 双手扶稳货斗内长梯与尾门侧沿，四人保持清晰稳定的装车完毕姿态定格至 `24.0 s`（第 `576` 帧）。\n\n## 3. 物理规律与运动学硬性约束\n\n- **刚体尺寸真实性与多人持续贴合**：`4.2 m` 铝梯全程必须保持单一刚体尺寸不变形（严禁为了塞进货斗而偷偷缩放变短长梯！），多人抬梯与推梯期间各承重手部/肩部须持续紧贴梯梁。\n- **真实阿克曼车辆转向与接地步态**：三辆皮卡必须严格执行“先倒车退入行车道摆正车头、再前进转向车头朝围栏入位”的真实转向弧线且车轮同步滚动（严禁直接往前撞穿铁丝网或横移漂移）；人物转身迈步绊倒前扑、跪撑拉起与三人弧线慢跑必须具备自然关节屈伸与扎实落脚（零溜冰滑步）。\n- **交付物要求**：输出 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`，`24 fps`，`576 帧`，`24.0 s`）以及符合 `SCENE_MANIFEST.md` 规范的 `submission/scene_manifest.json`。\n",
   "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric, multi-person contact, vehicle trajectory, and 4-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `576`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"p01_lead\": { \"object_names\": [\"<mesh_or_armature_of_center_left_SCBA_lead_firefighter>\"] },\n    \"p01_hands\": { \"object_names\": [\"<left_hand_mesh_of_P01>\", \"<right_hand_mesh_of_P01>\"] },\n    \"p02_scba\": { \"object_names\": [\"<mesh_or_armature_of_left_foreground_MSA_SCBA_firefighter>\"] },\n    \"p02_hands\": { \"object_names\": [\"<left_hand_mesh_of_P02>\", \"<right_hand_mesh_of_P02>\"] },\n    \"p03_mid\": { \"object_names\": [\"<mesh_or_armature_of_center_helmet_31_firefighter>\"] },\n    \"p03_hands\": { \"object_names\": [\"<left_hand_mesh_of_P03>\", \"<right_hand_mesh_of_P03>\"] },\n    \"p04_spotter\": { \"object_names\": [\"<mesh_or_armature_of_rear_right_yard_spotter_firefighter>\"] },\n    \"aluminum_ladder\": { \"object_names\": [\"<open_rung_twin_rail_aluminum_ladder_meshes>\"] },\n    \"foreground_chainsaw\": { \"object_names\": [\"<chainsaw_meshes>\"] },\n    \"red_pickup_truck\": { \"object_names\": [\"<red_pickup_truck_body_bed_and_wheel_meshes>\"] },\n    \"charcoal_pickup_truck\": { \"object_names\": [\"<charcoal_crew_cab_pickup_body_bed_tailgate_and_wheel_meshes>\"] },\n    \"silver_pickup_truck\": { \"object_names\": [\"<silver_pickup_truck_body_and_wheel_meshes>\"] },\n    \"ground_asphalt\": { \"object_names\": [\"<paved_asphalt_lot_mesh>\"] }\n  },\n  \"shots\": {\n    \"shot_1_calibrated_opening_track\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_low_angle_mishap_track\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 121,\n      \"end_frame\": 276\n    },\n    \"shot_3_elevated_panoramic_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 277,\n      \"end_frame\": 420\n    },\n    \"shot_4_tailgate_loading_arc\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 421,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"ladder_90deg_roll_and_red_truck_reverse\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_chainsaw_trip_and_fall\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"emergency_ladder_ground_setdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_hand_pull_p02_recovery_and_chainsaw_clear\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"convoy_shift_and_three_person_shoulder_sprint\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"cargo_bed_ladder_slide_and_chainsaw_stow\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`. Keep every entity decoupled as distinct objects (do not merge characters, hands, ladder, chainsaw, trucks, and ground into one mesh).\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `576`) matching your keyframed timeline (`start_frame <= contact_frame <= end_frame`).\n",
   "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何、多人接触、三车调度轨迹与四分镜运镜评测，请按以下固定 JSON 键结构保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名与 1 起始整数帧号（`1` 至 `576`）：\n\n```json\n{\n  \"entities\": {\n    \"p01_lead\": { \"object_names\": [\"<中左背气瓶主操梯消防员网格或骨骼对象名>\"] },\n    \"p01_hands\": { \"object_names\": [\"<P01左手网格名>\", \"<P01右手网格名>\"] },\n    \"p02_scba\": { \"object_names\": [\"<左前景背MSA气瓶消防员网格或骨骼对象名>\"] },\n    \"p02_hands\": { \"object_names\": [\"<P02左手网格名>\", \"<P02右手网格名>\"] },\n    \"p03_mid\": { \"object_names\": [\"<中景31号头盔消防员网格或骨骼对象名>\"] },\n    \"p03_hands\": { \"object_names\": [\"<P03左手网格名>\", \"<P03右手网格名>\"] },\n    \"p04_spotter\": { \"object_names\": [\"<右后方车场引导兼装车消防员网格或骨骼对象名>\"] },\n    \"aluminum_ladder\": { \"object_names\": [\"<双梁逐档镂空铝梯网格对象名>\"] },\n    \"foreground_chainsaw\": { \"object_names\": [\"<油锯网格对象名>\"] },\n    \"red_pickup_truck\": { \"object_names\": [\"<红色皮卡车身车斗及车轮网格对象名>\"] },\n    \"charcoal_pickup_truck\": { \"object_names\": [\"<深灰双排皮卡车身车斗尾门及车轮网格对象名>\"] },\n    \"silver_pickup_truck\": { \"object_names\": [\"<银色皮卡车身及车轮网格对象名>\"] },\n    \"ground_asphalt\": { \"object_names\": [\"<沥青训练场地面网格对象名>\"] }\n  },\n  \"shots\": {\n    \"shot_1_calibrated_opening_track\": {\n      \"camera_object\": \"<分镜1相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_low_angle_mishap_track\": {\n      \"camera_object\": \"<分镜2低机位跟拍相机对象名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 276\n    },\n    \"shot_3_elevated_panoramic_crane\": {\n      \"camera_object\": \"<分镜3高机位大远景相机对象名>\",\n      \"start_frame\": 277,\n      \"end_frame\": 420\n    },\n    \"shot_4_tailgate_loading_arc\": {\n      \"camera_object\": \"<分镜4车尾弧线相机对象名>\",\n      \"start_frame\": 421,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"ladder_90deg_roll_and_red_truck_reverse\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p02_chainsaw_trip_and_fall\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"emergency_ladder_ground_setdown\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"p01_hand_pull_p02_recovery_and_chainsaw_clear\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"convoy_shift_and_three_person_shoulder_sprint\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"cargo_bed_ladder_slide_and_chainsaw_stow\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 填写说明\n- 将所有 `\"<...>\"` 替换为 `submission/scene.blend` 中 `bpy.data.objects` 内真实存在的对象名；各角色、手部、长梯、油锯、三辆皮卡与地面必须保持独立解耦，严禁合并为单一网格。\n- 将 `\"events\"` 下所有 `0` 替换为与实际动画关键帧一致的 1 起始整数帧号（`1` 至 `576`，满足 `start_frame <= contact_frame <= end_frame`）。\n",
   "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — Single-Frame Image-to-4D Generation)\n\n1. **Workspace & Allowed Inputs**:\n   - Inspect `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, `inputs/start.png`, and `inputs/granularity_reference.png` in the current workspace.\n   - Offline sandbox execution only; no external asset downloads or photo-texture projection from `inputs/start.png`.\n2. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..576` at `24 fps`) with all 4 firefighters, 3 active pickup trucks, open-rung ladder, chainsaw, lot environment, and 4-shot camera timeline saved cleanly.\n   - `submission/output.mp4`: Rendered `1280 × 720`, `24 fps`, `576 frames` (`24.0 s`), H.264 (`yuv420p`) video matching `submission/scene.blend`.\n   - `submission/scene_manifest.json`: Valid JSON conforming strictly to `SCENE_MANIFEST.md`.\n3. **Self-Verification Before Completion**:\n   - Render and visually inspect multi-frame contact sheets across all 4 shots (`Frames 1..120`, `121..276`, `277..420`, `421..576`) to verify first-frame alignment to `inputs/start.png`, 90° open-rung visibility, P02's chainsaw stumble and grounded ladder rescue order, all three pickup trucks' reversal/queue/docking positions, and non-penetrating cargo-bed loading through Frame `576`.\n",
@@ -126,36 +126,63 @@
         "dimension": "D2",
         "checkpoints": [
           {
+            "id": "CP_D2_p04_off_camera_frame1_code",
+            "title": "Frame 1 strict cast fidelity: P04 starts completely outside Shot 1 camera frustum on Frame 1 (matching start.png's 3-person cast)",
+            "source": "code_blender",
+            "probe_type": "entity_off_camera_at_frame",
+            "critical": true,
+            "params": {
+              "frame": 1,
+              "shot_id": "shot_1_calibrated_opening_track",
+              "entity_ids": [
+                "p04_spotter"
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.0,
+              "eps_max": 0.1
+            }
+          },
+          {
             "id": "CP_D2_frame1_edge_ssim",
-            "title": "Frame 1 structural silhouette & camera horizon alignment against inputs/start.png (Edge-SSIM)",
+            "title": "Frame 1 yard & cast macro-silhouette alignment against inputs/start.png (Yard-ROI Edge-SSIM excluding upper tree-twig noise)",
             "source": "code_image",
             "critical": false,
             "params": {
               "metric": "edge_ssim",
               "ref_image": "inputs/start.png",
-              "frame": 1
+              "frame": 1,
+              "roi_xywh_norm": [
+                0.0,
+                0.36,
+                1.0,
+                0.64
+              ]
             },
             "norm": {
-              "tau_floor": 0.3,
-              "tau_ceil": 0.6
+              "tau_floor": 0.14,
+              "tau_ceil": 0.44
             }
           },
           {
             "id": "CP_D2_frame1_pose_and_3truck_layout_vlm",
-            "title": "Frame 1 accurately reproduces start.png camera perspective, P01/P02/P03 stances, tilted edge-on ladder, chainsaw behind P02 heels, and silver/charcoal/open-tailgate-red pickup layout (0-4 anchored)",
+            "title": "Frame 1 strictly reproduces start.png (ONLY 3 visible firefighters P01/P02/P03, zero extra person on Frame 1, flat-plane tilted ladder, chainsaw, and 3-pickup layout; 0-4 anchored)",
             "source": "vlm_api",
             "critical": true,
             "params": {
               "scoring_mode": "anchored_0_4",
-              "frames": [
+              "default_window": [
                 1,
-                8
+                12
               ],
+              "clip_pad_frames": 0,
+              "num_frames": 4,
               "reference_images": [
                 "inputs/start.png"
               ],
-              "question": "Evaluate on 0-4 how accurately Frame 1 reproduces the camera viewpoint, horizon, actor positions/orientations, prop placement, and three-truck parking geometry of inputs/start.png.",
-              "pass_criteria": "Exact Frame 1 spatial correspondence: P02 with SCBA tank in left foreground 3/4 back view directly ahead of the orange chainsaw on the ground; P01 in profile facing right holding the raised left end of the edge-on ladder while its right foot touches bottom-right asphalt; P03 in helmet '31' standing behind mid-span; silver pickup at far-left, charcoal crew-cab at mid-left nose-in, and red pickup with open black tailgate angled at center-right."
+              "question": "Compare Frames 1-12 against inputs/start.png on 0-4: Does Frame 1 match inputs/start.png in camera perspective, horizon, ONLY 3 visible firefighters (P01 holding left end of ladder, P02 in left foreground with chainsaw ahead-right of boots, P03 behind mid-span — with ZERO extra P04 person visible on Frame 1!), flat-plane tilted ladder casting rung shadows, and the silver, charcoal, and open-tailgate red pickup trucks along the rear fence?",
+              "pass_criteria": "Exact 3-person Frame-1 cast fidelity (zero extra visible character on Frame 1), accurate P01/P02/P03 postures, flat-plane tilted ladder, foreground chainsaw, and faithful 3-pickup background layout."
             }
           }
         ]
@@ -358,7 +385,7 @@
           },
           {
             "id": "CP_D4_phase1_roll_and_red_truck_reverse_vlm",
-            "title": "Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 closes red pickup tailgate and waves its curved reversal out (0-4 anchored)",
+            "title": "Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 jogs in from off-camera Yard-Right to close red pickup tailgate and wave its curved reversal out (0-4 anchored)",
             "source": "vlm_api",
             "critical": true,
             "params": {
@@ -369,8 +396,8 @@
               ],
               "clip_pad_frames": 8,
               "num_frames": 8,
-              "question": "Evaluate on 0-4 both concurrent action threads in Shot 1 (Frames 1-120): (1) Starting from the flat-horizontal rung plane matching start.png's ground shadow, do P01 and P03 lift the far rail over the near rail to roll the twin-rail ladder 90 degrees into vertical-beam orientation (exposing open rung gaps toward camera) and lift the right foot clear off the asphalt? (2) In the rear-right, does P04 rotate the red pickup's open black tailgate 90 degrees upward to close it and wave clearance before red_pickup_truck reverses along a curved steering arc into the rear lane (swinging its nose rightward with visibly rolling wheels)?",
-              "pass_criteria": "Accurate flat-to-vertical 90-degree axial roll exposing open rungs toward Yard-Front and lifting right foot off asphalt, paired with P04 closing red_pickup_truck's tailgate and signaling a realistic curved reverse-out maneuver with rolling wheels."
+              "question": "Evaluate on 0-4 both concurrent action threads in Shot 1 (Frames 1-120): (1) Starting from the flat-horizontal rung plane matching start.png's ground shadow, do P01 and P03 lift the far rail over the near rail to roll the twin-rail ladder 90 degrees into vertical-beam orientation (exposing open rung gaps toward camera) and lift the right foot clear off the asphalt? (2) Starting off-camera on Frame 1, does P04 jog smoothly into view from Yard-Right as Shot 1 tracks right (~1.0-2.3s), rotate the red pickup's open black tailgate 90 degrees upward to close it (~2.3-3.2s), and wave clearance as red_pickup_truck reverses along a curved steering arc into the rear lane (swinging its nose rightward with visibly rolling wheels)?",
+              "pass_criteria": "Accurate flat-to-vertical 90-degree axial roll exposing open rungs toward Yard-Front and lifting right foot off asphalt, paired with P04 jogging in naturally from off-camera Yard-Right after Frame 1 to close red_pickup_truck's tailgate and signal a realistic curved reverse-out maneuver."
             }
           },
           {
@@ -541,11 +568,10 @@
       "criteria": "4分要求四名角色具备完整关节体块结构与背负气瓶、长梯逐档真镂空、三辆皮卡具备敞开货斗与可转动车轮及深灰车铰链尾门，且围栏/备胎/林木全要素守恒；几何简化为粗糙方盒或漏件按 0–4 档位扣分。"
     },
     "CP_D2_frame1_edge_ssim": {
-      "title": "第 1 帧结构边缘与相机透视对齐度（相对 inputs/start.png 的 Edge-SSIM）"
+      "title": "第 1 帧车场与三名角色宏观轮廓结构对齐度（车场 ROI Edge-SSIM，排除上方枯树枝高频纹理噪声）"
     },
     "CP_D2_frame1_pose_and_3truck_layout_vlm": {
-      "title": "第 1 帧精准还原 start.png 视角、三人站位朝向、侧立斜靠长梯、P02 脚后油锯及银/深灰/开尾门红皮卡停放布局（0–4 五档锚定）",
-      "criteria": "4分要求首帧透视、地平线、三人姿态、侧立长梯倾角、脚跟后油锯与后方三车角度位置与 start.png 高度一致。"
+      "title": "第 1 帧严格还原 start.png（画面内仅见 P01/P02/P03 三人零多余人物、平放斜梯、油锯及后方银/深灰/开尾门红三皮卡，0–4 五档锚定）"
     },
     "CP_D3_emergency_ladder_grounded_before_rescue": {
       "title": "应急放梯物理支撑：拉扶救人期间 aluminum_ladder 平稳贴合沥青地面（平均间隙 <= 25 mm，杜绝半空丢梯或悬空漂浮）"
@@ -569,7 +595,7 @@
       "title": "后方三车真实三维调度轨迹探针：红皮卡倒车驶离（>=9.0 m）、深灰皮卡倒车入库（>=5.5 m）、银皮卡排队前移补位（>=3.0 m）"
     },
     "CP_D4_phase1_roll_and_red_truck_reverse_vlm": {
-      "title": "分镜 1 前后景并发因果：长梯由平放绕轴 90° 立翻亮出镂空横档并离地，同时右后方 P04 关妥红皮卡黑尾门并挥手引导其弧线倒车出库（0–4 五档锚定）",
+      "title": "分镜 1 前后景并发因果：长梯由平放绕轴 90° 立翻亮出镂空横档并离地，同时 P04 在首帧后从右侧画外跑入关妥红皮卡黑尾门并引导其弧线倒车出库（0–4 五档锚定）",
       "criteria": "4分要求前景换握与双人 90° 翻梯亮出镂空横档、后方红皮卡弧线倒车转向与车轮滚动及 P04 指挥手势同步自然发生。"
     },
     "CP_D4_phase2_chainsaw_trip_setdown_and_rescue_vlm": {
@@ -596,327 +622,11 @@
     "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm": {
       "title": "全场景高动态生物力学与阿克曼车辆运动学：背气瓶失衡跪撑缓冲、三人负重跑步步频协同及三皮卡弧线转向与车轮滚动一致性（0–4 五档锚定）",
       "criteria": "4分要求摔倒缓冲与拉拽重心转移自然、三人快跑交替迈步充满力量感无滑步、三辆皮卡具备真实阿克曼倒车/前进转向半径与匹配车速的车轮旋转（零横移蟹行或死轮滑行）。"
+    },
+    "CP_D2_p04_off_camera_frame1_code": {
+      "title": "首帧人数严格守恒探针：第 1 帧 P04 必须完全位于分镜 1 相机视锥画外（确保第 1 帧严格只有 start.png 中的 3 名消防员）"
     }
   },
-  "generation_results": [
-    {
-      "model_name": "Codex · gpt-6.2-sol (max)",
-      "duration": "123.5 min (8 CPUs)",
-      "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 submission/scene.blend、submission/output.mp4（1280×720 · 24 fps · 576 帧（24.0 s · 四分镜））与 submission/scene_manifest.json。",
-      "summary_en": "Zero-hint pass@1 sandboxed run delivering submission/scene.blend, submission/output.mp4 (1280×720 · 24 fps · 576 frames (24.0 s · 4 Shots)), and submission/scene_manifest.json.",
-      "media": [
-        {
-          "label_zh": "submission/output.mp4（Codex · gpt-6.2-sol 生成视频 · 1280×720 · 24 fps · 576 帧（24.0 s · 四分镜））",
-          "label_en": "submission/output.mp4 (Codex · gpt-6.2-sol Rendered Output · 1280×720 · 24 fps · 576 frames (24.0 s · 4 Shots))",
-          "path": "media/4d_147_gen_img/output_codex_gpt62.mp4",
-          "kind": "video"
-        }
-      ]
-    }
-  ],
-  "evaluation_results": [
-    {
-      "g0_passed": true,
-      "total_score": 70.5,
-      "dimensions": [
-        {
-          "id": "D1",
-          "name": "D1 - Spatial Layout & Geometry",
-          "normalized": 0.875,
-          "score": 10.5,
-          "max_score": 12.0
-        },
-        {
-          "id": "D2",
-          "name": "D2 - Instruction & Reference Alignment",
-          "normalized": 0.25,
-          "score": 2.5,
-          "max_score": 10.0
-        },
-        {
-          "id": "D3",
-          "name": "D3 - Physical Plausibility & Contact",
-          "normalized": 1.0,
-          "score": 25.0,
-          "max_score": 25.0
-        },
-        {
-          "id": "D4",
-          "name": "D4 - Causal Interaction",
-          "normalized": 0.6875,
-          "score": 19.25,
-          "max_score": 28.0
-        },
-        {
-          "id": "D5",
-          "name": "D5 - Camera & Shot Framing",
-          "normalized": 0.8333,
-          "score": 10.0,
-          "max_score": 12.0
-        },
-        {
-          "id": "D6",
-          "name": "D6 - Motion & Action Naturalness",
-          "normalized": 0.25,
-          "score": 3.25,
-          "max_score": 13.0
-        }
-      ],
-      "checkpoints": [
-        {
-          "id": "CP_D1_all_13_entities_decoupled",
-          "dimension": "D1",
-          "rubric_id": "R1_granularity_and_full_yard_conservation",
-          "item": "[D1] All 13 required actors (P01-P04), hand pairs, open-rung ladder, chainsaw, 3 pickup trucks, and asphalt lot present and decoupled",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "Resolved 13/13 required entities; merged_pairs=[] -> norm=1.00"
-        },
-        {
-          "id": "CP_D1_white_model_granularity_and_vehicles_vlm",
-          "dimension": "D1",
-          "rubric_id": "R1_granularity_and_full_yard_conservation",
-          "item": "[D1] Articulated block-figure anatomy on 4 firefighters, open-rung twin-rail ladder, and 3 functional open-bed pickup trucks with wheels & hinged tailgate match granularity_reference.png (0-4 anchored)",
-          "probe_source": "vlm_api",
-          "scoring_mode": "anchored_0_4",
-          "score": 0.75,
-          "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..360] The scene models the required entities, trucks, and ladder structure with appropriate granularity, but exhibits minor mechanical stiffness in character articulation and hand contacts. | Observed Defects: Frame 104..155: Hand grips on the ladder display rigid programmatic attachment rather than natural physical wrapping.; Frame 206..257: Firefighter movement and crawling mechanics exhibit noticeable keyframe stiffness and rigid torso/limb articulation.",
-          "raw_level": 3,
-          "observed_defects": [
-            "Frame 104..155: Hand grips on the ladder display rigid programmatic attachment rather than natural physical wrapping.",
-            "Frame 206..257: Firefighter movement and crawling mechanics exhibit noticeable keyframe stiffness and rigid torso/limb articulation."
-          ]
-        },
-        {
-          "id": "CP_D2_frame1_edge_ssim",
-          "dimension": "D2",
-          "rubric_id": "R2_first_frame_spatial_alignment",
-          "item": "[D2] Frame 1 structural silhouette & camera horizon alignment against inputs/start.png (Edge-SSIM)",
-          "probe_source": "code_image",
-          "scoring_mode": "continuous_ramp",
-          "score": 0.0,
-          "passed": false,
-          "evidence": "EDGE_SSIM=0.0098 (floor=0.3, ceil=0.6 -> norm=0.00)"
-        },
-        {
-          "id": "CP_D2_frame1_pose_and_3truck_layout_vlm",
-          "dimension": "D2",
-          "rubric_id": "R2_first_frame_spatial_alignment",
-          "item": "[D2] Frame 1 accurately reproduces start.png camera perspective, P01/P02/P03 stances, tilted edge-on ladder, chainsaw behind P02 heels, and silver/charcoal/open-tailgate-red pickup layout (0-4 anchored)",
-          "probe_source": "vlm_api",
-          "scoring_mode": "anchored_0_4",
-          "score": 0.5,
-          "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..8] The initial setup broadly matches the reference layout and prop placement, but relies on noticeably simplified, mechanical character models and rigid hand grips. | Observed Defects: Frame 1..8: Stiff mannequin geometry and rigid mitten-style hands lacking realistic contact wrapping on the ladder.; Frame 1..8: Background layout deviates slightly in perspective and scale compared to inputs/start.png, including simplified vehicle placement and extra background character.",
-          "raw_level": 2,
-          "observed_defects": [
-            "Frame 1..8: Stiff mannequin geometry and rigid mitten-style hands lacking realistic contact wrapping on the ladder.",
-            "Frame 1..8: Background layout deviates slightly in perspective and scale compared to inputs/start.png, including simplified vehicle placement and extra background character."
-          ]
-        },
-        {
-          "id": "CP_D3_emergency_ladder_grounded_before_rescue",
-          "dimension": "D3",
-          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
-          "item": "[D3] Emergency ladder grounding: aluminum_ladder rests flush on ground_asphalt (<=25mm mean gap) during rescue interval before P01 assists P02 (zero floating drop)",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "mean surface gap(aluminum_ladder <-> ground_asphalt) over frames [212,276] = 1.5 mm (min=1.5mm, max=1.5mm) -> norm=1.00"
-        },
-        {
-          "id": "CP_D3_p01_p02_hand_pull_rescue_contact",
-          "dimension": "D3",
-          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
-          "item": "[D3] True physical hand-pull rescue contact (<=25mm) between p01_hands and p02_scba held for >=14 frames during assist recovery (zero telekinetic self-stand)",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "Sustained contact (<=25mm) for (p01_hands <-> p02_scba) over [212,276]: held=22 frames (longest_streak=22f, min_gap=0.0mm) -> norm=1.00"
-        },
-        {
-          "id": "CP_D3_three_person_sprint_synchronized_grip",
-          "dimension": "D3",
-          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
-          "item": "[D3] Simultaneous 3-person physical carry contact (p01_hands + p03_hands + p02_hands all <=30mm on aluminum_ladder) sustained for >=36 frames during diagonal lot sprint",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "Sustained contact (<=30mm) for (p01_hands+p03_hands+p02_hands <-> aluminum_ladder) over [277,420]: held=106 frames (longest_streak=106f, min_gap=0.0mm) -> norm=1.00"
-        },
-        {
-          "id": "CP_D3_finale_ladder_and_chainsaw_supported_in_truck_bed",
-          "dimension": "D3",
-          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
-          "item": "[D3] Both aluminum_ladder and foreground_chainsaw rest physically supported inside charcoal_pickup_truck cargo bed at finale frames 545-576 (<=25mm gap, off asphalt)",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "mean surface gap(aluminum_ladder+foreground_chainsaw <-> charcoal_pickup_truck) over frames [545,576] = 10.5 mm (min=4.0mm, max=56.1mm) -> norm=1.00"
-        },
-        {
-          "id": "CP_D3_finale_equipment_off_asphalt_clearance",
-          "dimension": "D3",
-          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
-          "item": "[D3] Loaded aluminum_ladder and foreground_chainsaw are completely elevated off ground_asphalt (>=0.60m clearance) inside truck bed at frames 545-576",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "min surface gap(aluminum_ladder <-> ground_asphalt) over frames [545,576] = 891.0 mm (min=891.0mm, max=891.0mm) -> norm=1.00"
-        },
-        {
-          "id": "CP_D3_multi_pair_yard_non_penetration",
-          "dimension": "D3",
-          "rubric_id": "R3_multi_agent_contact_rescue_and_bed_loading_physics",
-          "item": "[D3] Zero volumetric mesh interpenetration across ladder, falling P02, chainsaw, 3 moving pickup trucks, and asphalt across all 576 frames (2.5mm thickness-clamped BVH check)",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "Peak normal-inset (2.5mm) BVH triangle-overlap fraction across 5 pair(s) over [1,576] = 0.0000 (worst: charcoal_pickup_truck<->silver_pickup_truck @ frame 573) -> norm=1.00"
-        },
-        {
-          "id": "CP_D4_three_truck_convoy_displacement_code",
-          "dimension": "D4",
-          "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
-          "item": "[D4] 3D vehicle dispatch trajectories: red_pickup_truck reverses & departs (>=9.0m), charcoal_pickup_truck reverses into loading bay (>=5.5m), and silver_pickup_truck queues rightward (>=3.0m)",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "3D trajectory travel over [1,430]: red_pickup_truck:path=19.61m/net=12.91m(req>=9.0m), charcoal_pickup_truck:path=25.18m/net=12.23m(req>=5.5m), silver_pickup_truck:path=14.68m/net=2.95m(req>=3.0m) -> norm=1.00"
-        },
-        {
-          "id": "CP_D4_phase1_roll_and_red_truck_reverse_vlm",
-          "dimension": "D4",
-          "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
-          "item": "[D4] Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 closes red pickup tailgate and waves its curved reversal out (0-4 anchored)",
-          "probe_source": "vlm_api",
-          "scoring_mode": "anchored_0_4",
-          "score": 0.5,
-          "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 1..120] Both core actions are present—the ladder is rotated upright and the truck completes its reverse maneuver—but the animation exhibits noticeable keyframe stiffness, rigid hand-prop interactions, and mechanical vehicle dynamics. | Observed Defects: Frame 1..86: The ladder roll action shows stiff, linear keyframing without realistic physical weight dynamics.; Frame 35..120: Contact points between hands and ladder rails lack articulated gripping, appearing rigid.; Frame 69..120: The red truck's reverse movement exhibits sliding and mechanical steering rotation without natural suspension response.",
-          "raw_level": 2,
-          "observed_defects": [
-            "Frame 1..86: The ladder roll action shows stiff, linear keyframing without realistic physical weight dynamics.",
-            "Frame 35..120: Contact points between hands and ladder rails lack articulated gripping, appearing rigid.",
-            "Frame 69..120: The red truck's reverse movement exhibits sliding and mechanical steering rotation without natural suspension response."
-          ]
-        },
-        {
-          "id": "CP_D4_phase2_chainsaw_trip_setdown_and_rescue_vlm",
-          "dimension": "D4",
-          "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
-          "item": "[D4] Shot 2 mishap & rescue causal order: P02 turns & forward boot-toe trips on chainsaw -> hands-and-knee forward fall -> P01+P03 set ladder flat on asphalt FIRST -> P01 pulls P02 up + P03 clears chainsaw + 3-truck bay swap (0-4 anchored)",
-          "probe_source": "vlm_api",
-          "scoring_mode": "anchored_0_4",
-          "score": 0.5,
-          "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 121..276] The required narrative sequence of tripping, setting down the ladder, and assisting occurs; however, programmatic keyframe stiffness, interpenetration, and rigid limb contacts are noticeable throughout. | Observed Defects: Frame 143..165: Mechanical limb interpolation and stiff torso pitch during P02's stumble over the chainsaw without natural anticipation or follow-through.; Frame 187..232: Ladder placement lacks tactile ground impact settling; characters display rigid blocky bending without weight shifting.; Frame 232..254: Character assist shows paddle hand contact and mesh interpenetration between P01 and P02 during the pull to standing.",
-          "raw_level": 2,
-          "observed_defects": [
-            "Frame 143..165: Mechanical limb interpolation and stiff torso pitch during P02's stumble over the chainsaw without natural anticipation or follow-through.",
-            "Frame 187..232: Ladder placement lacks tactile ground impact settling; characters display rigid blocky bending without weight shifting.",
-            "Frame 232..254: Character assist shows paddle hand contact and mesh interpenetration between P01 and P02 during the pull to standing."
-          ]
-        },
-        {
-          "id": "CP_D4_phase3_4_convoy_dock_sprint_and_bed_load_vlm",
-          "dimension": "D4",
-          "rubric_id": "R4_full_yard_convoy_mishap_rescue_and_loading_causality",
-          "item": "[D4] Shots 3-4 nose-in docking, tailgate drop, curved 3-person shoulder sprint & bulkhead-stopped 4.2m ladder slide: charcoal truck parks cab-to-fence & drops tailgate toward yard, 3 crew curve-jog aligned, and 4 crew slide unshrunk ladder + chainsaw into bed (0-4 anchored)",
-          "probe_source": "vlm_api",
-          "scoring_mode": "anchored_0_4",
-          "score": 0.75,
-          "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 271..576] The required sequence of docking, approach, and ladder loading into the truck bed is successfully carried out, but character locomotion and contact handling show minor programmatic rigidity. | Observed Defects: Frame 331..413: Robotic linear running cycles with notable foot sliding during the approach to the truck.; Frame 440..576: Hand grips on the ladder and bed lack natural finger wrapping, exhibiting stiff paddle contacts and slight penetration.",
-          "raw_level": 3,
-          "observed_defects": [
-            "Frame 331..413: Robotic linear running cycles with notable foot sliding during the approach to the truck.",
-            "Frame 440..576: Hand grips on the ladder and bed lack natural finger wrapping, exhibiting stiff paddle contacts and slight penetration."
-          ]
-        },
-        {
-          "id": "CP_D5_panoramic_and_tracking_camera_travel_code",
-          "dimension": "D5",
-          "rubric_id": "R5_four_shot_multi_speed_cinematography",
-          "item": "[D5] Shot 2 fast low-angle tracking (>=2.2m) and Shot 3 elevated panoramic crane (>=2.5m) execute genuine 3D camera motion while keeping crew and ladder framed",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "Shot shot_3_elevated_panoramic_crane [277,420] cam=03 | Bay swap · panoramic crane: framing_rate=100.00%, cam_travel=3.24m (req>=2.50m) -> norm=1.00"
-        },
-        {
-          "id": "CP_D5_shot4_tailgate_arc_travel_and_frustum_code",
-          "dimension": "D5",
-          "rubric_id": "R5_four_shot_multi_speed_cinematography",
-          "item": "[D5] Shot 4 tailgate loading camera executes genuine 3D orbital arc travel (>=1.6m) keeping docked charcoal pickup, ladder, chainsaw, and crew framed",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 1.0,
-          "passed": true,
-          "evidence": "Shot shot_4_tailgate_loading_arc [421,576] cam=04 | Loading · tailgate arc: framing_rate=100.00%, cam_travel=2.36m (req>=1.60m) -> norm=1.00"
-        },
-        {
-          "id": "CP_D5_four_shot_editorial_grammar_and_axis_vlm",
-          "dimension": "D5",
-          "rubric_id": "R5_four_shot_multi_speed_cinematography",
-          "item": "[D5] Four-shot directorial grammar (opening track -> low-angle fast track @121 -> elevated full-yard panorama @277 -> tailgate arc @421), 180-deg axis, and match-on-action cuts (0-4 anchored)",
-          "probe_source": "vlm_api",
-          "scoring_mode": "anchored_0_4",
-          "score": 0.5,
-          "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 80..530] The four-shot structure and perspective shifts are implemented, but significant mechanical keyframing, character clipping, and awkward transitions persist throughout. | Observed Defects: Frame 120..140: Awkward camera framing and character collision during the transition between low-angle tracking and ground interaction.; Frame 168..246: Unnatural crawling and sliding locomotion with characters clipping through each other and equipment.; Frame 285..403: Dramatic jump cut to elevated panorama shows stiff, non-wrapping mitten hands and foot sliding across the yard.; Frame 442..520: Mechanical limb motions and interpenetration between character meshes, ladder geometry, and truck tailgate.",
-          "raw_level": 2,
-          "observed_defects": [
-            "Frame 120..140: Awkward camera framing and character collision during the transition between low-angle tracking and ground interaction.",
-            "Frame 168..246: Unnatural crawling and sliding locomotion with characters clipping through each other and equipment.",
-            "Frame 285..403: Dramatic jump cut to elevated panorama shows stiff, non-wrapping mitten hands and foot sliding across the yard.",
-            "Frame 442..520: Mechanical limb motions and interpenetration between character meshes, ladder geometry, and truck tailgate."
-          ]
-        },
-        {
-          "id": "CP_D6_planted_foot_skating_sprint_code",
-          "dimension": "D6",
-          "rubric_id": "R6_high_dynamics_human_and_vehicle_kinematics",
-          "item": "[D6] Planted-foot stance stability probe across 3-person sprint & carry: horizontal foot-skating slip speed of P01, P02, and P03 on asphalt (p75 <= 0.06 m/s)",
-          "probe_source": "code_blender",
-          "scoring_mode": "continuous_ramp",
-          "score": 0.0,
-          "passed": false,
-          "evidence": "p75 planted-foot horizontal slip speed over [290,440] = 1.736 m/s (225 stance samples) -> norm=0.00"
-        },
-        {
-          "id": "CP_D6_stumble_sprint_and_ackermann_vehicle_kinematics_vlm",
-          "dimension": "D6",
-          "rubric_id": "R6_high_dynamics_human_and_vehicle_kinematics",
-          "item": "[D6] Biomechanical stumble/assist dynamics, 3-person jogging cadence under load, and Ackermann vehicle steering + rolling-wheel kinematics (0-4 anchored)",
-          "probe_source": "vlm_api",
-          "scoring_mode": "anchored_0_4",
-          "score": 0.5,
-          "passed": true,
-          "evidence": "[Level 2/4 (0.50) | Frame 32..568] The sequence depicts the planned actions including the stumble and ladder transport, but motion displays noticeable mechanical stiffness, foot sliding, and simplified prop interactions. | Observed Defects: Frame 40..135: Rigid keyframe interpolation on ladder carriers with minimal natural torso counterbalance and stiff foot plants.; Frame 135..229: Firefighter stumble displays robotic linear keyframing without organic impact absorption or realistic momentum transfer upon hitting the ground.; Frame 276..418: Characters exhibit slight foot sliding during the jog across the wide shot.; Frame 465..560: Hands clamp onto the ladder and truck tailgate with rigid block grips lacking proper articulation and subtle interpenetration.",
-          "raw_level": 2,
-          "observed_defects": [
-            "Frame 40..135: Rigid keyframe interpolation on ladder carriers with minimal natural torso counterbalance and stiff foot plants.",
-            "Frame 135..229: Firefighter stumble displays robotic linear keyframing without organic impact absorption or realistic momentum transfer upon hitting the ground.",
-            "Frame 276..418: Characters exhibit slight foot sliding during the jog across the wide shot.",
-            "Frame 465..560: Hands clamp onto the ladder and truck tailgate with rigid block grips lacking proper articulation and subtle interpenetration."
-          ]
-        }
-      ],
-      "model_name": "Codex · gpt-6.2-sol (max)",
-      "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 70.5 / 100."
-    }
-  ]
+  "generation_results": [],
+  "evaluation_results": []
 }

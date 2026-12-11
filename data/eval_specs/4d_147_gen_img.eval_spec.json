@@ -78,36 +78,63 @@
       "dimension": "D2",
       "checkpoints": [
         {
+          "id": "CP_D2_p04_off_camera_frame1_code",
+          "title": "Frame 1 strict cast fidelity: P04 starts completely outside Shot 1 camera frustum on Frame 1 (matching start.png's 3-person cast)",
+          "source": "code_blender",
+          "probe_type": "entity_off_camera_at_frame",
+          "critical": true,
+          "params": {
+            "frame": 1,
+            "shot_id": "shot_1_calibrated_opening_track",
+            "entity_ids": [
+              "p04_spotter"
+            ]
+          },
+          "norm": {
+            "kind": "lower_better",
+            "eps_tol": 0.0,
+            "eps_max": 0.1
+          }
+        },
+        {
           "id": "CP_D2_frame1_edge_ssim",
-          "title": "Frame 1 structural silhouette & camera horizon alignment against inputs/start.png (Edge-SSIM)",
+          "title": "Frame 1 yard & cast macro-silhouette alignment against inputs/start.png (Yard-ROI Edge-SSIM excluding upper tree-twig noise)",
           "source": "code_image",
           "critical": false,
           "params": {
             "metric": "edge_ssim",
             "ref_image": "inputs/start.png",
-            "frame": 1
+            "frame": 1,
+            "roi_xywh_norm": [
+              0.0,
+              0.36,
+              1.0,
+              0.64
+            ]
           },
           "norm": {
-            "tau_floor": 0.3,
-            "tau_ceil": 0.6
+            "tau_floor": 0.14,
+            "tau_ceil": 0.44
           }
         },
         {
           "id": "CP_D2_frame1_pose_and_3truck_layout_vlm",
-          "title": "Frame 1 accurately reproduces start.png camera perspective, P01/P02/P03 stances, tilted edge-on ladder, chainsaw behind P02 heels, and silver/charcoal/open-tailgate-red pickup layout (0-4 anchored)",
+          "title": "Frame 1 strictly reproduces start.png (ONLY 3 visible firefighters P01/P02/P03, zero extra person on Frame 1, flat-plane tilted ladder, chainsaw, and 3-pickup layout; 0-4 anchored)",
           "source": "vlm_api",
           "critical": true,
           "params": {
             "scoring_mode": "anchored_0_4",
-            "frames": [
+            "default_window": [
               1,
-              8
+              12
             ],
+            "clip_pad_frames": 0,
+            "num_frames": 4,
             "reference_images": [
               "inputs/start.png"
             ],
-            "question": "Evaluate on 0-4 how accurately Frame 1 reproduces the camera viewpoint, horizon, actor positions/orientations, prop placement, and three-truck parking geometry of inputs/start.png.",
-            "pass_criteria": "Exact Frame 1 spatial correspondence: P02 with SCBA tank in left foreground 3/4 back view directly ahead of the orange chainsaw on the ground; P01 in profile facing right holding the raised left end of the edge-on ladder while its right foot touches bottom-right asphalt; P03 in helmet '31' standing behind mid-span; silver pickup at far-left, charcoal crew-cab at mid-left nose-in, and red pickup with open black tailgate angled at center-right."
+            "question": "Compare Frames 1-12 against inputs/start.png on 0-4: Does Frame 1 match inputs/start.png in camera perspective, horizon, ONLY 3 visible firefighters (P01 holding left end of ladder, P02 in left foreground with chainsaw ahead-right of boots, P03 behind mid-span \u2014 with ZERO extra P04 person visible on Frame 1!), flat-plane tilted ladder casting rung shadows, and the silver, charcoal, and open-tailgate red pickup trucks along the rear fence?",
+            "pass_criteria": "Exact 3-person Frame-1 cast fidelity (zero extra visible character on Frame 1), accurate P01/P02/P03 postures, flat-plane tilted ladder, foreground chainsaw, and faithful 3-pickup background layout."
           }
         }
       ]
@@ -310,7 +337,7 @@
         },
         {
           "id": "CP_D4_phase1_roll_and_red_truck_reverse_vlm",
-          "title": "Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 closes red pickup tailgate and waves its curved reversal out (0-4 anchored)",
+          "title": "Shot 1 concurrent causality: P01+P03 90-deg flat-to-vertical open-rung roll & lift while P04 jogs in from off-camera Yard-Right to close red pickup tailgate and wave its curved reversal out (0-4 anchored)",
           "source": "vlm_api",
           "critical": true,
           "params": {
@@ -321,8 +348,8 @@
             ],
             "clip_pad_frames": 8,
             "num_frames": 8,
-            "question": "Evaluate on 0-4 both concurrent action threads in Shot 1 (Frames 1-120): (1) Starting from the flat-horizontal rung plane matching start.png's ground shadow, do P01 and P03 lift the far rail over the near rail to roll the twin-rail ladder 90 degrees into vertical-beam orientation (exposing open rung gaps toward camera) and lift the right foot clear off the asphalt? (2) In the rear-right, does P04 rotate the red pickup's open black tailgate 90 degrees upward to close it and wave clearance before red_pickup_truck reverses along a curved steering arc into the rear lane (swinging its nose rightward with visibly rolling wheels)?",
-            "pass_criteria": "Accurate flat-to-vertical 90-degree axial roll exposing open rungs toward Yard-Front and lifting right foot off asphalt, paired with P04 closing red_pickup_truck's tailgate and signaling a realistic curved reverse-out maneuver with rolling wheels."
+            "question": "Evaluate on 0-4 both concurrent action threads in Shot 1 (Frames 1-120): (1) Starting from the flat-horizontal rung plane matching start.png's ground shadow, do P01 and P03 lift the far rail over the near rail to roll the twin-rail ladder 90 degrees into vertical-beam orientation (exposing open rung gaps toward camera) and lift the right foot clear off the asphalt? (2) Starting off-camera on Frame 1, does P04 jog smoothly into view from Yard-Right as Shot 1 tracks right (~1.0-2.3s), rotate the red pickup's open black tailgate 90 degrees upward to close it (~2.3-3.2s), and wave clearance as red_pickup_truck reverses along a curved steering arc into the rear lane (swinging its nose rightward with visibly rolling wheels)?",
+            "pass_criteria": "Accurate flat-to-vertical 90-degree axial roll exposing open rungs toward Yard-Front and lifting right foot off asphalt, paired with P04 jogging in naturally from off-camera Yard-Right after Frame 1 to close red_pickup_truck's tailgate and signal a realistic curved reverse-out maneuver."
           }
         },
         {
