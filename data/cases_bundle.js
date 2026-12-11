@@ -14692,9 +14692,9 @@ window.SCENECOMPASS_BUNDLE = {
       },
       "media": [
         {
-          "label_zh": "inputs/opening.mp4（前序起始视频 · 960×540 · 24 fps · 18 帧：双擦冰员护送红壶滑向大本营）",
-          "label_en": "inputs/opening.mp4 (Opening Video Prefix · 960x540 · 24 fps · 18 frames)",
-          "path": "media/4d_045_cont_vid/opening.mp4",
+          "label_zh": "评分参考视频 · 960×540 · 24 fps · 18 帧",
+          "label_en": "Scoring reference video · 960×540 · 24 fps · 18 frames",
+          "path": "data/releases/final35-b62725c9bd53/references/4d_045_cont_vid/opening.mp4",
           "kind": "video",
           "is_granularity_ref": false
         },
@@ -15555,7 +15555,8 @@ window.SCENECOMPASS_BUNDLE = {
           "takeaway": "G0 passed. Independently weighted checkpoint scores: 78.26 / 100. Reaggregated from recorded observations.",
           "aggregation_revision": "independent-v1"
         }
-      ]
+      ],
+      "asset_versions": "data/releases/final35-b62725c9bd53/asset-versions.html"
     },
     "4d_047_cont_vid": {
       "task_id": "4d_047_cont_vid",
@@ -23474,7 +23475,8 @@ window.SCENECOMPASS_BUNDLE = {
           "takeaway": "G0 passed. Independently weighted checkpoint scores: 77.25 / 100. Reaggregated from recorded observations.",
           "aggregation_revision": "independent-v1"
         }
-      ]
+      ],
+      "asset_versions": "data/releases/final35-b62725c9bd53/asset-versions.html"
     },
     "4d_056_edit": {
       "task_id": "4d_056_edit",
@@ -23503,9 +23505,9 @@ window.SCENECOMPASS_BUNDLE = {
       },
       "media": [
         {
-          "label_zh": "inputs/baseline.mp4（基准原视频 · 1280×720 · 30 fps · 420 帧）",
-          "label_en": "inputs/baseline.mp4 (Baseline Video · 1280×720 · 30 fps · 420 frames)",
-          "path": "media/4d_056_edit/baseline.mp4",
+          "label_zh": "评分参考视频 · 1280×720 · 30000/1001 fps · 420 帧",
+          "label_en": "Scoring reference video · 1280×720 · 30000/1001 fps · 420 frames",
+          "path": "data/releases/final35-b62725c9bd53/references/4d_056_edit/baseline.mp4",
           "kind": "video",
           "is_granularity_ref": false
         }
@@ -24445,7 +24447,8 @@ window.SCENECOMPASS_BUNDLE = {
           "takeaway": "G0 passed. Independently weighted checkpoint scores: 80.0 / 100. Reaggregated from recorded observations.",
           "aggregation_revision": "independent-v1"
         }
-      ]
+      ],
+      "asset_versions": "data/releases/final35-b62725c9bd53/asset-versions.html"
     },
     "4d_070_edit": {
       "task_id": "4d_070_edit",

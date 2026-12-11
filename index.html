@@ -558,7 +558,7 @@
 
   <script id="verified-scores" type="application/json">{"3d_001_rec_img": 75.48, "3d_002_rec_img": 79.96, "3d_003_rec_img": 91.66, "3d_043_rec_vid": 90.93, "3d_044_rec_vid": 93.28, "4d_028_rec_vid": 75.15, "4d_033_rec_vid": 89.67, "4d_023_rec_vid": 83.52, "4d_045_cont_vid": 78.26, "4d_047_cont_vid": 81.35, "4d_051_cont_vid": 79.32, "3d_057_edit": 93.48, "3d_059_edit": 93.54, "4d_052_edit": 77.25, "4d_056_edit": 80.0, "4d_070_edit": 80.14, "4d_080_edit": 85.67, "4d_064_edit": 85.83, "4d_066_edit": 89.77, "4d_083_edit": 79.47, "4d_085_edit": 81.97, "4d_096_edit": 81.87, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 83.24, "4d_116_gen_txt": 85.0, "4d_122_gen_txt": 86.73, "4d_153_gen_img": 83.49, "4d_147_gen_img": 69.19, "4d_132_gen_img": 81.01, "4d_145_gen_img": 81.72, "4d_159_gen_img": 87.12, "4d_160_gen_img": 81.84, "4d_137_gen_img": 81.76}</script>
   <script id="run-timings" type="application/json">{"3d_001_rec_img": [7068, 211], "3d_043_rec_vid": [2544, 671], "3d_044_rec_vid": [6984, 379], "4d_028_rec_vid": [14012, 206], "4d_033_rec_vid": [10479, 1129], "4d_047_cont_vid": [5496, 175], "4d_051_cont_vid": [3865, 2325], "3d_057_edit": [3970, 1557], "3d_059_edit": [2237, 1120], "4d_070_edit": [14401, 1491], "4d_064_edit": [6197, 143], "3d_097_gen_txt": [3574, 595], "4d_122_gen_txt": [13575, 1535], "4d_153_gen_img": [8361, 1295], "4d_147_gen_img": [5827, 908]}</script>
-  <script src="data/cases_bundle.js?v=75bb1912634b"></script>
+  <script src="data/cases_bundle.js?v=c68f242ea6d0"></script>
   <script>
     (function () {
       let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
@@ -1056,6 +1056,7 @@
           tabBody = `
             <h3 class="section-h3" style="margin-top:4px;">${t.mediaTitle(rawInputs.length || mediaList.length)}</h3>
             ${inputFilesChips}
+            ${cdata.asset_versions ? `<p><a href="${escapeHtml(cdata.asset_versions)}">${lang === 'zh' ? '素材版本说明' : 'Reference asset versions'}</a></p>` : ''}
             ${mediaHtml ? `<div class="media-gallery">${mediaHtml}</div>` : ""}
 
             <div class="section-head-row">
