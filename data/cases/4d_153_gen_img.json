@@ -1,0 +1,960 @@
+{
+  "task_id": "4d_153_gen_img",
+  "title_en": "Start-and-End-Frame Forest Bike-Park Dual-MTB Split-Line Run: Emergency Pine-Branch Clearing, Tabletop Aerial Whip vs High-Banked Berm Carve, Counter-Flow Push-Track & Runout Reunion",
+  "title_zh": "首尾帧双锚点约束林道山地车公园双车分线疾驰：护林组紧急拖拽断枝清障、平顶飞包腾空摆尾缓冲 vs 高倾角弯墙压弯、逆向上山推车道与末段控速汇合（四分镜 · 20秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "首尾帧约束四维生成",
+  "subtype_en": "First-Last Frame to 4D",
+  "granularity_label_zh": "关节分块白模 · 分件纯色",
+  "granularity_label_en": "Articulated Block-Figure · Multi-Part Flat Color",
+  "specs": {
+    "resolution": "1280 × 720",
+    "fps": "24 fps",
+    "frames": 480,
+    "duration": "20.0 s",
+    "engine": "4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "首尾双帧严格1:1视锥纯净约束：三分区S形非平面林道使中段全部8项配角、返程车、木台、摄影机与断枝在第1帧与第480帧自然位于视锥之外",
+    "6名关节分块角色 + 3辆转向/车轮/曲柄独立可动山地车 + 2.6m分叉断松枝 + 0.35m长焦摄影机跨尺度同场协同",
+    "真实非平面山地动力学对比：内线+26°飞包地球重力抛物线腾空（>=0.26m离台净空）摆尾与落地缓冲压缩 vs 外线32°高弯墙约26°向心贴壁压弯",
+    "四阶段四分镜高速运动摄影：胸位标定后退跟拍 -> 0.8m低机位穿前景松树干视差斜跟拍 -> 3.8m全景弧线摇臂 -> 下游汇合跟拍无缝落幅end.png"
+  ],
+  "highlights_en": [
+    "Strict dual-boundary frustum purity on Frame 1 (start.png) and Frame 480 (end.png) via a continuous 3-zone S-bend non-planar forest course",
+    "6 articulated block-figure actors + 3 steerable/rotatable-wheel MTBs + cross-scale 2.6m fallen pine bough & 0.35m handheld telephoto camera rig",
+    "Asymmetric non-planar MTB physics: +26-deg tabletop parabolic jump (>=0.26m apex clearance) with mid-air whip & landing compression vs 32-deg banked berm carve",
+    "4-phase, 4-shot high-speed trail cinematography (>=11m, >=12m trunk-threading low gimbal, >=9m 3.8m panoramic crane, >=10.5m runout convergence)"
+  ],
+  "media": [
+    {
+      "label_zh": "inputs/end.png",
+      "label_en": "inputs/end.png",
+      "path": "media/4d_153_gen_img/end.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/start.png",
+      "label_en": "inputs/start.png",
+      "path": "media/4d_153_gen_img/start.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png",
+      "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png",
+      "path": "media/4d_153_gen_img/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Task: Start-and-End-Frame Forest Bike-Park Dual-MTB Split-Line Run — Emergency Pine-Branch Clearing, Tabletop Aerial Whip vs High-Banked Berm Carve, Counter-Flow Push-Track & Runout Reunion\n\nBuild an animated 3D scene in Blender 4.5 LTS anchored at **Frame `1`** (`0.00 s`) to `inputs/start.png` and converging seamlessly at **Frame `480`** (`20.00 s`) to `inputs/end.png`, following the **articulated block-figure white-model granularity and multi-part flat-color shading style** shown in `inputs/granularity_reference.png`. Render a **20.0-second** (`480 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **4-phase, 4-shot multi-camera sequence** depicting a high-speed forest mountain-bike park run across a continuous three-zone S-bend trail where two lead riders diverge onto an aerial tabletop jump vs. a `32°` high-banked berm wall while a two-person trail crew hauls a fallen pine branch clear of the berm exit, a deck-mounted sports photographer pans a telephoto rig, and a counter-flow rider pushes a mountain bike uphill along an adjacent return track.\n\n## 1. Fixed World-Space Trail Compass, Three-Zone S-Bend Topology & Strict Boundary-Frame Fidelity\n\n1. **Fixed World-Space Trail Compass (Anchored to `inputs/start.png` on Frame `1` & `inputs/end.png` on Frame `480`)**:\n   To prevent screen-space or rider-ego left/right ambiguity across multi-camera cuts (note that for southbound riders approaching a northbound-facing camera, **screen-right corresponds to `Trail-East`, which is the rider's ego-left**), all spatial instructions refer to four fixed world-space headings:\n   - **`Trail-North` (Up-Trail / Rear Background)**: Receding up-slope away from the Frame `1` and Frame `480` cameras toward the bright sunlit forest clearing visible in the upper-left background.\n   - **`Trail-South` (Down-Trail / Primary Rider Travel Direction)**: Advancing down-slope toward the Frame `1` and Frame `480` cameras.\n   - **`Trail-West` (Frame-1 & Frame-480 Screen-Left)**: Toward the white-shirted rider's inner line, the upper-left sunlit trailhead opening, and the left-side green forest shrubs.\n   - **`Trail-East` (Frame-1 & Frame-480 Screen-Right)**: Toward the olive-shirted rider's teal bike, the deeper stand of dark vertical oak/pine tree trunks on image-right, the mid-course banked berm wall, the trail-crew slash clearing, the timber media platform, and the far-`Trail-East` uphill climb-return push-track.\n   - **Strict 180-Degree Camera Hemisphere Rule**: All 4 cameras must remain strictly on the **`Trail-South` / `Trail-Southeast` frontal-tracking hemisphere** looking generally **`Trail-North` / `Trail-Northwest`**, so **`Trail-West` (`P01`'s inner fast line) stays consistently on screen-left** and **`Trail-East` (`P02`'s outer berm line, trail crew, photographer, and return push-track) stays consistently on screen-right** across every cut.\n\n2. **White-Model Granularity (`inputs/granularity_reference.png`) & Decoupled Articulated Mechanisms**:\n   - Construct all 6 humans (`P01`–`P06`) as **articulated block-figure proxies** matching `inputs/granularity_reference.png`: rounded block heads with trail helmets/caps and front visor strips indicating gaze direction, two-part chest/pelvis torsos, segmented upper/lower arms and legs with true joint flexion, distinct grasping hand blocks, and untextured matte flat solid colors (never project `inputs/start.png` or `inputs/end.png` as UV image textures).\n   - Construct all 3 mountain bikes (`bike_dark`, `bike_teal`, `bike_return`, each `~1.18–1.20 m` wheelbase, `~0.73 m` outer tire diameter) with **independently articulated rigid sub-parts**: main frame/rear triangle, steerable handlebar-stem-fork assembly rotating around the head-tube steering axis, independently rotatable front and rear wheels with distinct rims and knobby tire profiles spinning around their axles proportionally to ground distance traveled (`ω = v / r`), and rotatable crankset with dual flat pedals.\n   - Construct a **3D volumetric forest enclosure** (sunlit upper-left clearing gap, multi-depth stands of vertical tree trunks, broad canopy volumes, rocks, and trail-shoulder shrubs establishing real parallax and depth—never an empty void or flat backdrop card) over a single continuous non-planar 3D terrain mesh (`trail_terrain`, `~96–100 m` total three-zone S-bend trail course descending `~5.8 m` vertical drop from upper trailhead to lower runout).\n\n3. **Three-Zone S-Bend Course Geometry & Strict `1-to-1` Boundary Frustum Fidelity (`Frame 1` & `Frame 480`)**:\n   - **Boundary Frustum Rule**: Both `inputs/start.png` (`Frame 1`) and `inputs/end.png` (`Frame 480`) depict **only two riders and two mountain bikes** (`P01`, `bike_dark`, `P02`, `bike_teal`). Zero extra humans, return bikes, timber decks, camera rigs, or dragged branches may appear inside `Shot 1`'s camera frustum on **Frame `1`** OR inside `Shot 4`'s camera frustum on **Frame `480`**! Lay out the `~96–100 m` continuous descending trail as an **Eastward-bowed S-bend** across three connected zones so mid-course living-world actors and structures remain naturally outside both boundary frustums:\n     - **Zone A — Upper Entry Straight (`~24 m` straight upper corridor descending at `-7°` grade toward `Trail-South`)**: On Frame `1`, `P01` and `P02` roll `Trail-South` near the upper end of Zone A while `Shot 1`'s `~40 mm` chest-level gimbal sits `~5.0 m` down-trail (`Trail-South`) ahead of them aiming due `Trail-North`. Because all `Zone B` mid-course features, structures, and actors (`P03`–`P06`, `bike_return`, `fallen_pine_branch`, `timber_media_deck`, `media_camera_rig`) sit `> 30 m` farther down-slope (**strictly behind `Shot 1`'s camera plane** on Frame `1`), Frame `1` reproduces `inputs/start.png` 1-to-1—including the small static gray dry stick (`~0.55 m`) lying longitudinally on the central dirt strip between `bike_dark` and `bike_teal`'s tracks, untouched by either tire.\n     - **Zone B — Eastward-Bowed Split-Line Feature Park (`~50 m` curved arc bowing `~12–16 m` toward `Trail-East`, descending `~2.5 m`)**: Entering from Zone A, the corridor curves and widens toward `Trail-East` along a `~26–27 m` high-speed approach into two parallel downhill feature lines (`tabletop_jump_ramp` on the inner `Trail-West` side vs. `banked_berm_wall` on the outer `Trail-East` side), followed by `~24–26 m` `Trail-West`-curving exit chutes converging toward Zone C. The outer berm line is flanked `~3–4 m` farther `Trail-East` by the forest-side slash clearing and `timber_media_deck`, and `~6–8 m` farther `Trail-East` by the dedicated uphill climb-return push-track.\n     - **Zone C — Lower Runout Corridor (`~24 m` straight lower forest corridor offset `~5 m` toward `Trail-West` relative to Zone A's centerline and angled `~8°` East-of-South, leveling gently to base grade)**: As `Shot 4` tracks backward ahead of the reunited pair down Zone C at a steady `~4.5–5.5 m` frontal standoff through Frame `480`, its `~40 mm` lens looks back up Zone C (`~8°` West of `Trail-North`, framed by a sunlit upper-left forest opening and right-side vertical dark tree trunks matching `inputs/end.png`), placing every `Zone B` actor, return bike, timber deck, camera rig, and cleared pine branch `>= 6 m` **strictly outside the right (`Trail-East`) frustum border** at Frame `480`!\n\n4. **Complete Cast & Feature Roster (`15` Decoupled Entities)**:\n   - **`P01` (`Trail-West` / Image-Left Fast-Line Rider)** & **`bike_dark`**: Male rider in matte gray vented trail helmet, white short-sleeved T-shirt, dark olive-gray shorts, black knee pads, black gloves, and dark flat-pedal shoes; rides **`bike_dark`**, a dark charcoal trail mountain bike with **gold/bronze upper suspension-fork stanchions** and black lower fork legs. Slightly nearer the camera on image-left on Frame `1`; remains on image-left comparatively frontal while angling his front wheel modestly toward `Trail-East` (image-right) on Frame `480`.\n   - **`P02` (`Trail-East` / Image-Right Berm-Line Rider)** & **`bike_teal`**: Female rider with long dark hair beneath a dark slate vented MTB helmet, dark olive-green T-shirt, burnt-orange/ochre trousers, black gloves (light wristband on left wrist), and dark shoes; rides **`bike_teal`**, a forest-teal full-suspension mountain bike with black suspension fork. Slightly deeper on image-right on Frame `1`; carves an outward closing swing toward `Trail-East` (image-right) so `bike_teal` opens into its distinct `~55°` three-quarter side-on heading on Frame `480` (`right drive-side facing the camera, front wheel prominently farther Trail-East / image-right and closer to the camera than rear wheel`).\n   - **`P03` (Amber-Vest Lead Trail Marshall)**, **`P04` (Lime-Vest Trail Crew Member)** & **`fallen_pine_branch`**: Two mid-course trail crew (`P03` in high-visibility amber vest over slate shirt; `P04` in lime-green vest over navy shirt) stationed at the lower `Trail-East` exit apron of `banked_berm_wall` to haul **`fallen_pine_branch`** (`~2.6 m × 0.65 m` branched brown pine bough with green needle clusters) `>= 3.4 m` toward `Trail-East` completely off the dirt berm exit onto the forest-side slash clearing prior to `P02`'s arrival.\n   - **`P05` (Trail Sports Photographer)**, **`media_camera_rig`** & **`timber_media_deck`**: Photographer in rust-red jacket, dark pants, and cap crouching in a planted wide athletic stance atop **`timber_media_deck`** (`1.8 m × 1.4 m × 0.55 m` high flat-topped four-post wooden deck on the outer `Trail-East` shoulder `~3.5 m` outside the berm crest, built **without raised railings above its flat top plank surface**), holding **`media_camera_rig`** (`~0.35 m` charcoal telephoto camera rig with cylindrical lens barrel and dual side grips) extended in front of his chest for a wide tracking pan.\n   - **`P06` (Counter-Flow Uphill Push-Track Rider)** & **`bike_return`**: Rider in sky-blue jersey, charcoal shorts, and white helmet walking steadily uphill (`Trail-North` at `~1.05 m/s`, `>= 14.0 m` total travel across `Frames 1–480`) along the dedicated far-`Trail-East` climb-return path (`~6–8 m` `Trail-East` of `banked_berm_wall`), pushing **`bike_return`** (ochre-yellow articulated mountain bike) with both hands on its handlebars/stem.\n   - **`tabletop_jump_ramp`** & **`banked_berm_wall`**:\n     - `tabletop_jump_ramp` (Inner `Trail-West` fast line in `Zone B`): Sculpted `~6.8 m` packed-dirt/timber-lipped jump comprising a **`~2.0 m` upward takeoff ramp pitched at `~+26°` above world horizontal** (`~0.65 m` lip height above local trail grade), a **`~2.6 m` flat horizontal tabletop deck** flanked on its outer edges by two separate `0.75 m` coral-red flexible trail-marker pennants, and a **`~2.2 m` `-18°` downward-sloped landing transition**.\n     - `banked_berm_wall` (Outer `Trail-East` flow line in `Zone B`): Sweeping `~12.0 m` curved dirt berm banked at `32°` inward slope (`~1.15 m` outer crest height) reinforced along its outer back face by vertical timber crib posts.\n\n## 2. Four-Phase Narrative & Explicit Four-Shot Camera Timeline (`20.0 s` / `480 Frames` @ `24 fps`)\n\n1. **Phase 1 · Shot 1 (`0.00 s – 4.50 s`, `Frames 1 – 108`) — `shot_1_entry_backward_track` (Calibrated Opening Backward-Tracking Gimbal: Upper Forest Entry & Gravity Drop-In Line Split)**:\n   - **Camera (`Shot 1`)**: Frame `1` matches `inputs/start.png` in chest-level (`~1.35 m`) gimbal perspective, `~40 mm` focal length, horizon, and framing (`only P01, bike_dark, P02, bike_teal visible`). Tracks smoothly backward (`Trail-South`ward, `3D camera travel >= 11.0 m`, moving `~18–19 m` down Zone A) in step with the accelerating riders so as to maintain a **steady `~4.5–5.5 m` frontal standoff** ahead of both bikes all the way through `Frame 108` without crowding or clipping either rider.\n   - **Action**: Rolling forward (`Trail-South`) at `~3.4 m/s` from `inputs/start.png`'s exact initial poses (`P01` left crank higher on image-left; `P02` right pedal near 6 o'clock on image-right; small center stick untouched between their wheel tracks), both riders turn 2–3 crisp pedal revolutions (`Frames 16–78`) as gravity accelerates them down the `-7°` Zone A grade to `~5.2 m/s` (`~19.5 m` rider travel over `Frames 1–108`). By `Frames 80–108`, both rise slightly off their saddles into balanced standing attack posture (level cranks, flexed elbows and knees) and purposefully split lines entering Zone B: `P01` aims `bike_dark` toward the inner `Trail-West` tabletop approach while `P02` steers `bike_teal` wider toward the outer `Trail-East` berm approach. *(Off-camera `> 30 m` down-slope in `Zone B`, starting around `Frame 65`, `P03` and `P04` squat to grip `fallen_pine_branch` across the lower berm exit and begin hauling it toward `Trail-East`, while `P06` pushes `bike_return` steadily uphill.)*\n\n2. **Phase 2 · Shot 2 (`4.50 s – 10.00 s`, `Frames 109 – 240`) — `shot_2_low_split_and_branch_clear_track` (Low-Angle Fast Obstacle-Threading Diagonal Gimbal Cut: Emergency Pine-Branch Haul, Park Reveal & Takeoff/Berm Entry)**:\n   - **Camera (`Shot 2`)**: Hard cut at `Frame 109` (`4.50 s`) to a **low-angle (`~0.80 m` height above local trail grade) high-speed diagonal backward-tracking gimbal** (`3D camera travel >= 12.0 m`, maintaining `~5–7 m` lead standoff) inside `Zone B` on the `Trail-South-Southeast` side looking `Trail-North-Northwest`, sweeping down-course while gliding cleanly behind two foreground `Trail-East` pine trunks (natural parallax without geometry clipping) to frame the approaching riders, the emergency branch-clearing crew, the photographer on `timber_media_deck`, and the far-`Trail-East` uphill return rider together.\n   - **Emergency Two-Person Branch Haul (`Frames 109 – 196`, `4.50 s – 8.17 s`)**: Gripping `fallen_pine_branch` simultaneously in firm physical hand contact (`P03` at the thick butt end, `P04` at the mid-fork), the two crew members haul the `2.6 m` pine bough briskly (`~1.0 m/s`) **`>= 3.4 m` toward `Trail-East`**, dragging it **completely clear of the `banked_berm_wall` exit apron onto the forest slash clearing by `Frame 188` (`7.83 s`)—well before `P02` reaches the berm apex**! `P04` braces the cleared branch on the slash pile while `P03` steps `~0.6 m` slightly `Trail-North` along the cleared `Trail-East` shoulder (never stepping back `Trail-West` toward the berm track, preserving `>= 3.0 m` net `Trail-East` displacement) and waves an all-clear marshall signal toward `P02`.\n   - **High-Speed Split Feature Entry (`Frames 109 – 240`)**: Sweeping `~26–27 m` down Zone B's Eastward-curving approach to reach peak flow speed (`~6.0–6.2 m/s`), `P01` charges straight up `tabletop_jump_ramp`'s `~2.0 m` **`+26°` takeoff ramp (`Frames 222–233`)**, preloading `bike_dark`'s gold-stanchion fork and rear triangle before **launching airborne off the `0.65 m` lip around `Frame 234` (`9.75 s`)** (`v_z0 ≈ 2.7 m/s`, `v_horiz ≈ 5.5 m/s`)! Simultaneously on `Trail-East`, `P02` sweeps `bike_teal` high onto the upper face of the `~12.0 m` `32°` `banked_berm_wall` around **`Frame 210` (`8.75 s`)**, leaning bike and torso `~26°` inward (`Trail-West`ward) with both tires rolling flush against the banked dirt wall. Meanwhile, `P05` crouches planted on `timber_media_deck` holding `media_camera_rig` extended `~0.30 m` in front of his chest and initiating a wide `~95°` torso-and-arm tracking pan (`from Trail-North-Northwest toward Trail-South-Southwest`), while `P06` pushes `bike_return` steadily `Trail-North` up the far-`Trail-East` climb path.\n\n3. **Phase 3 · Shot 3 (`10.00 s – 15.50 s`, `Frames 241 – 372`) — `shot_3_elevated_feature_crane_arc` (Elevated Panoramic Sweeping Crane Arc: Tabletop Aerial Whip & Suspension Landing vs High-Banked Berm Slingshot)**:\n   - **Camera (`Shot 3`)**: Hard match-on-action cut at `Frame 241` (`10.00 s`)—right as `P01` reaches parabolic jump apex and `P02` carves mid-berm—to an **elevated panoramic crane camera (`~3.8 m` height above grade, `3D crane-dolly arc travel >= 9.0 m`)** on the `Trail-South-Southeast` side looking `Trail-North-Northwest` across the entire `Zone B` amphitheater, keeping both riders/bikes continuously framed while giving unobstructed aerial visibility of the tabletop deck, berm wall, cleared branch crew, media deck photographer, and uphill push-track rider.\n   - **Tabletop Parabolic Aerial Whip & Suspension Landing (`P01` + `bike_dark`)**: Under exact Earth gravity (`g = 9.81 m/s²` from `Frame 234`'s `~6.1 m/s` `+26°` launch), `bike_dark` crosses **parabolic jump apex around `Frame 241–242` (`~0.28 s` / `~7 frames` rise)** centered over the `~2.6 m` flat deck of `tabletop_jump_ramp` with **`~0.37 m` (`>= 0.30 m`) clear vertical air gap** beneath both tires as the coral-red corner pennants flex lightly in the slipstream. Mid-air, `P01` performs a crisp tabletop whip (`~18°` bar turn and `~22°` rear-end lateral kick) before squaring `bike_dark` straight to match the landing transition, **touching both tires down squarely onto the `~2.2 m` `-18°` sloped landing ramp around `Frame 249` (`10.38 s`, `~15 frames` / `0.62 s` total airtime spanning `~3.4 m` horizontally)**. Across `Frames 249–260`, `bike_dark`'s front fork and rear suspension compress visibly (`accumulating ~22–24 frames >= 14 frames` of total ramp rolling contact across takeoff and landing) while `P01`'s knees and elbows flex deeply to absorb impact before rebounding smoothly and riding `~25–26 m` down the `Trail-West`-curving exit chute toward Zone C (`easing from ~6.0 m/s to ~4.9 m/s`).\n   - **High-Banked Berm Carve & Slingshot Exit (`P02` + `bike_teal`)**: Holding a locked `~26°–28°` inward centripetal lean high along `banked_berm_wall` (`carving across Frames 210–268`, `> 50 frames >= 28 frames` of continuous banked-wall tire contact), `P02` pumps through the berm apex with front wheel leading rear wheel along a true curved rolling path (zero sideways crab-skidding), exits the lower berm apron cleanly around `Frame 268` (`passing > 2.5 m Trail-West of fallen_pine_branch` and cheering `P03`/`P04` on the `Trail-East` slash clearing), and slingshots `~24–25 m` down the outer `Trail-West`-curving convergence chute (`Frames 269–372`) to pull alongside `P01`. On `timber_media_deck`, `P05` completes his wide `~95°` chest-front camera pan (`>= 0.28 m` 3D rig arc travel) and lowers `media_camera_rig` slightly in front of his torso (`Frames 310–372`, holding that lowered monitor-review posture cleanly through `Frame 480` with planted feet never sliding on the flat deck), while `P06` continues pushing `bike_return` uphill.\n\n4. **Phase 4 · Shot 4 (`15.50 s – 20.00 s`, `Frames 373 – 480`) — `shot_4_runout_reunion_track` (Lower Runout Backward-Tracking Gimbal Convergence to Exact `inputs/end.png` Terminal Framing)**:\n   - **Camera (`Shot 4`)**: Hard match-on-action cut at `Frame 373` (`15.50 s`) back to a **chest-level (`~1.35 m`) smooth backward-tracking gimbal** (`3D camera travel >= 10.5 m`, maintaining a **steady `~4.5–5.5 m` frontal standoff**) leading the reunited pair `~18 m` `Trail-South`ward down the `Zone C` Lower Runout Corridor (`offset ~5 m Trail-West of Zone A`), looking `~8°` West of `Trail-North` (`~40 mm` focal length) so all `Zone B` actors, `bike_return`, `fallen_pine_branch`, `timber_media_deck`, and `media_camera_rig` remain `>= 6 m` strictly outside the right (`Trail-East`) frustum border at **Frame `480`**.\n   - **Speed Moderation & Exact `inputs/end.png` Endpoint Convergence**: Feathering brakes smoothly without skidding to settle from `~4.9 m/s` down to `~3.2 m/s`, both riders settle back onto their saddles in the lower forest corridor:\n     - **`P01` (`Trail-West` / Image-Left, `bike_dark`)** holds the straighter `Trail-West` (image-left) dirt line clear of the left shrub margin, eases cadence briefly to give `P02` clean side-by-side merging clearance, glances slightly ahead toward `Trail-East` (image-right, toward `P02`), and angles `bike_dark`'s front wheel modestly toward `Trail-East` (image-right — a subtle ego-left handlebar steer) matching `inputs/end.png` (`near-frontal dark bike with gold stanchions, right foot low near 6 o'clock, left knee higher`).\n     - **`P02` (`Trail-East` / Image-Right, `bike_teal`)** uses the open `Trail-East` (image-right) dirt apron (staying clear of the vegetated forest shrub bed) to carve her wider closing swing toward `Trail-East` (image-right — an ego-left handlebar turn sweeping outward toward image-right), coordinating bar input and slight balance lean so `bike_teal` opens into the **distinct `~55°` three-quarter side-on heading** of `inputs/end.png` (`bike_teal`'s right drive-side facing the camera, front wheel prominently farther `Trail-East` / image-right and closer to the camera than the rear wheel, right foot extended down at 6 o'clock, left knee bent forward/up) at **Frame `480`**, with **both bikes still rolling forward smoothly at the cut** and zero extra people or mid-course props visible in frame.\n\n## 3. Physical, Mechanical & Kinematic Constraints\n\n- **True Rolling Contact, Steering Geometry & Suspension Causality**: Throughout grounded riding, front and rear wheels must rotate strictly in proportion to distance traveled (`zero frozen-wheel sliding or sideways crab-drifting`), rear-track paths must trail front-wheel steering arcs according to wheelbase curvature, grips and shoes must stay seated on handlebars and pedals (`zero hovering rider detachment`, including mid-air over `tabletop_jump_ramp`), and fork/limb compression must follow physical takeoff preload and landing impact.\n- **Zero Mesh Interpenetration & Grounded Crew Gait**: Maintain `0` volumetric mesh penetration across bikes, terrain, `tabletop_jump_ramp`, `banked_berm_wall`, `fallen_pine_branch`, and `timber_media_deck`; human hauling (`P03`/`P04`), deck stance (`P05`), and uphill bike-pushing steps (`P06`) must exhibit natural joint articulation and non-skating foot contact.\n- **Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1280 × 720`, `24 fps`, `480 frames`, `20.0 s`), and `submission/scene_manifest.json` conforming strictly to `SCENE_MANIFEST.md`.\n",
+  "prompt_md_zh": "# 任务：首尾帧双锚点约束林道山地车公园双车分线疾驰 —— 护林组紧急拖拽断枝清障、内线平顶飞包腾空摆尾缓冲 vs 外线高倾角弯墙压弯、逆向上山推车道与末段控速汇合\n\n请在 Blender 4.5 LTS 中构建一个动态三维场景：第 `1` 帧（`0.00 s`）严格锚定首帧参考图 `inputs/start.png`，并在第 `480` 帧（`20.00 s`）无缝收敛对齐末帧参考图 `inputs/end.png`，全片几何细节与着色严格遵循 `inputs/granularity_reference.png` 所示的**关节分块白模粒度与分件纯色无贴图风格**。渲染输出一段 **20.0 秒**（`24 fps` 共 `480 帧`，`1280 × 720`，H.264 `.mp4`，无音频）的 **四阶段、四分镜多机位动态视频**，完整呈现两名山地车骑手沿三分区 S 形非平面林道俯冲提速、在中段自行车公园分线挑战**内线平顶飞包腾空摆尾（Tabletop Whip）落地避震压缩**与**外线 `32°` 高倾角弯墙（Berm）贴地压弯**，同时护林双人组赶在入弯前合力将断裂松树枝拖离弯墙出口、木台运动摄影师摇镜跟拍、远东侧逆向返程骑手匀速推车上山，最终双车在下游林道平顺控速汇合至末帧构图的鲜活四维世界。\n\n## 1. 固定世界空间林道罗盘、三分区 S 形非平面拓扑与首尾帧严格视锥纯净度\n\n1. **固定世界空间林道四向罗盘（锚定第 `1` 帧 `inputs/start.png` 与第 `480` 帧 `inputs/end.png`）**：\n   为彻底消除多机位切镜及骑手自身视角（迎着朝北相机向南骑行时，**画面右侧对应世界坐标的 `林道东`，即骑手自身的左手侧**）带来的左右歧义，全片所有方位统一采用以下四个固定世界空间方向：\n   - **`林道北`（`Trail-North`，上坡来车背景方向）**：背离第 `1` 帧与第 `480` 帧相机、沿林道向上坡纵深延伸并通往画面左上方明亮林间空地开口的方向。\n   - **`林道南`（`Trail-South`，下坡主骑行前进方向）**：朝向第 `1` 帧与第 `480` 帧相机的下坡俯冲主方向。\n   - **`林道西`（`Trail-West`，首尾帧画面左侧）**：朝向白 T 恤骑手所在内侧路线、左上方阳光林间空地开口及左侧绿灌木丛一侧。\n   - **`林道东`（`Trail-East`，首尾帧画面右侧）**：朝向橄榄绿上衣骑手与深青色山地车所在外侧路线、画面右侧密集深色竖直乔木树干群、中段高倾角弯墙、护林清障堆放坪、木质摄影台以及最东侧上山推车返程道一侧。\n   - **严格 `180°` 机位半球铁律**：全部 4 个分镜相机必须严格保持在 **`林道南` / `林道东南` 正面迎向后退/摇臂半球侧**，镜头总体朝向 **`林道北` / `林道西北`**，确保全片每一次切镜中 **`林道西`（`P01` 内侧快线）始终位于画面左侧**，**`林道东`（`P02` 外侧弯墙线、清障组、摄影台与推车返程道）始终位于画面右侧**，绝不发生左右跳轴。\n\n2. **关节分块白模粒度（`inputs/granularity_reference.png`）与可动山地车机构解耦**：\n   - 全部 6 名人物（`P01`–`P06`）均须按 `inputs/granularity_reference.png` 构建为**关节分块白模人物**：带头盔/帽檐与正面朝向护目条的圆润几何头块、胸腹与骨盆两段式躯干、具备真实关节屈伸的上下臂与大小腿分块、独立抓握块状手部，并采用无纹理哑光分件纯色材质（严禁将 `inputs/start.png` 或 `inputs/end.png` 作为照片 UV 贴图投射到模型上）。\n   - 全部 3 辆山地车（`bike_dark`、`bike_teal`、`bike_return`，轴距约 `1.18–1.20 m`，轮胎外径约 `0.73 m`）均须具备**独立可动刚体子机构**：车架与后三角、可绕头管转向轴同步偏转的车把—把立—前叉总成、可绕各自轮轴随真实行驶路程按 `ω = v / r` 滚动的前后车轮（含轮圈与宽胎轮廓），以及可旋转的曲柄与双平踏板。\n   - 在单一连续承重三维非平面地形网格（`trail_terrain`，三分区 S 形赛道总长约 `96–100 m`，从上游起点至下游汇合道连续自然下降约 `5.8 m` 垂直落差）两侧构建具备真实近中远景视差的**三维立体森林围合体块**（左上方明亮林口、多层次竖直树干群、树冠体块、林下岩石与灌木团块，严禁做成空旷虚空或二维背景板）。\n\n3. **三分区 S 形弯道空间几何与首尾帧 `1:1` 视锥纯净约束（第 `1` 帧 & 第 `480` 帧）**：\n   - **首尾帧严格视锥纯净铁律**：`inputs/start.png`（第 `1` 帧）与 `inputs/end.png`（第 `480` 帧）画面中**均仅包含两名骑手与两辆山地车**（`P01`、`bike_dark`、`P02`、`bike_teal`）。在第 `1` 帧 `Shot 1` 的相机视锥内，以及在第 `480` 帧 `Shot 4` 的相机视锥内，**严禁出现任何额外人物、返程自行车、木台、手持摄影机或拖拽树枝**！为此，将全长约 `96–100 m` 的连续下坡林道布置为向 `林道东` 外凸的**三分区连续 S 形流线走廊**，使中段生活世界角色与设施在首尾两帧均自然处于视锥之外：\n     - **A 区 —— 上游林道出发直道（长约 `24 m`、以 `-7°` 缓坡朝 `林道南` 下降的上游直道）**：第 `1` 帧时，`P01` 与 `P02` 在 A 区上段朝 `林道南` 滑行，`Shot 1` 的 `~40 mm` 胸位稳定器相机位于双车前方（`林道南` 侧）约 `5.0 m` 处朝正 `林道北` 取景。由于 B 区所有中段设施、木台、摄影机与配角（`P03`–`P06`、`bike_return`、`fallen_pine_branch`、`timber_media_deck`、`media_camera_rig`）均位于下游 `> 30 m` 以外（即第 `1` 帧时**严格处于 `Shot 1` 相机背面**），第 `1` 帧可 `1:1` 还原 `inputs/start.png`——包括两车路线之间泥地中央纵向静置的那根约 `0.55 m` 灰褐色干枯细木棍（两车轮胎均从其两侧干净驶过不触碰）。\n     - **B 区 —— 向 `林道东` 外凸的中段双线地形公园（弧长约 `50 m`、整体向 `林道东` 弓形外展约 `12–16 m`、垂直下降约 `2.5 m`）**：承接 A 区末端，主走廊先经一段约 `26–27 m` 向 `林道东` 弯曲的加速引道并拓宽分流为平行并列的内侧飞包快线（`林道西` 侧 `tabletop_jump_ramp`）与外侧高弯墙流线（`林道东` 侧 `banked_berm_wall`），随后经约 `24–26 m` 向 `林道西` 回切的汇合出弯道接入 C 区。外侧高弯墙再往 `林道东` 外侧约 `3–4 m` 布置林缘清障堆放坪与 `timber_media_deck`，距弯墙往 `林道东` 约 `6–8 m` 布置专用上山推车返程道。\n     - **C 区 —— 下游林道汇合直道（长约 `24 m`、中心线相对 A 区向 `林道西` 偏移约 `5 m` 且呈南偏东约 `8°` 走向、坡度平缓收平的下游直道）**：当 `Shot 4` 相机在 C 区始终保持约 `4.5–5.5 m` 迎面跟拍间距引导双车后退至第 `480` 帧时，`~40 mm` 镜头顺着 C 区走廊向回取景（朝 `林道北` 偏西约 `8°`，正对左上方明亮林口与右侧竖直深色树干群，完美契合 `inputs/end.png` 背景结构），此时 B 区全部中段角色、返程车、木台、摄影机与已清理断枝均落在右视锥（`林道东`）边界以外 `>= 6 m` 处（第 `480` 帧视锥内顶点占比严格为 `0`）！\n\n4. **全场景 `15` 项独立解耦实体清单**：\n   - **`P01`（`林道西` / 画面左侧白衣快线骑手）** 与 **`bike_dark`**：头戴哑光灰透气山地盔、身穿白色短袖 T 恤、深灰绿短裤、双膝黑色护膝、黑手套与深色平踏骑行鞋的男骑手；骑乘 **`bike_dark`**（配**金铜色前叉上内管**与黑色下叉腿的深炭黑山地车）。第 `1` 帧位于画面左侧略近处；第 `480` 帧仍位于画面左侧保持较正面的朝向，并将前轮轻微朝 `林道东`（画面右侧）偏转。\n   - **`P02`（`林道东` / 画面右侧橄榄绿衣弯墙骑手）** 与 **`bike_teal`**：深色头盔下垂落长黑发、身穿深橄榄绿短袖上衣、焦糖橘黄长裤、黑手套（左腕带浅色手环）与深色骑行鞋的女骑手；骑乘 **`bike_teal`**（配黑色前叉的深青色全避震山地车）。第 `1` 帧位于画面右侧略远处；第 `480` 帧在开阔泥地路肩向 `林道东`（画面右侧）划出收尾弧线，使 `bike_teal` 呈现约 `55°` 鲜明四分之三侧面朝向（车身右侧传动面朝向镜头，前轮明显位于后轮的 `林道东` / 画面右侧且更靠近相机）。\n   - **`P03`（琥珀黄背心护林领队）**、**`P04`（荧光绿背心护林队员）** 与 **`fallen_pine_branch`**：部署在 B 区 `banked_berm_wall` 下游出口处的两名护林员（`P03` 穿高可视琥珀黄背心，`P04` 穿荧光绿背心），在 `P02` 驶达弯墙前双人合力将横卧出口的 **`fallen_pine_branch`**（长约 `2.6 m × 0.65 m`、带分叉枝干与深绿针叶团块的断裂松树枝）向 `林道东` 拖拽 `>= 3.4 m` 彻底移出弯墙出口路面至林缘堆放坪。\n   - **`P05`（运动摄影师）**、**`media_camera_rig`** 与 **`timber_media_deck`**：身穿锈红夹克、深色长裤与鸭舌帽的摄影师，双脚稳踏于弯墙外脊以东约 `3.5 m` 外路肩上的 **`timber_media_deck`**（`1.8 m × 1.4 m × 0.55 m` 高的四柱平顶木质摄影平台，**顶面不设高出平板的护栏**）呈半蹲宽站姿，双手将 **`media_camera_rig`**（长约 `0.35 m` 的深灰长焦摄影机组件）举在胸前外探约 `0.30 m` 进行大幅度追焦摇摄。\n   - **`P06`（逆向上山推车返程骑手）** 与 **`bike_return`**：身穿天蓝骑行服、炭灰短裤与白色头盔的返程骑手，在弯墙以东约 `6–8 m` 的专用上山推车道双手扶握 **`bike_return`**（赭黄色可动山地车）车把，全程（`1–480 帧`）以约 `1.05 m/s` 的稳健步态逆向朝 `林道北` 连续上坡推行 `>= 14.0 m`。\n   - **`tabletop_jump_ramp`** 与 **`banked_berm_wall`**：\n     - `tabletop_jump_ramp`（B 区内侧 `林道西` 快线）：总长约 `6.8 m` 的雕塑感梯形平顶飞包跳台，由**长约 `2.0 m`、相对世界水平面仰角约 `+26°` 的上扬起跳坡**（坡唇高出局部路面约 `0.65 m`）、**长约 `2.6 m` 的水平平顶台面**（台面外侧四角插立两面独立的 `0.75 m` 珊瑚红柔性路线标旗）与**长约 `2.2 m`、倾角 `-18°` 的倾斜落地缓冲坡**组成。\n     - `banked_berm_wall`（B 区外侧 `林道东` 流线）：弧长约 `12.0 m`、外脊高约 `1.15 m`、向内倾斜 `32°` 的弧形高倾角压弯土墙，外背侧由竖直木桩排加固支撑。\n\n## 2. 四阶段叙事编排与四分镜精确相机时间轴（`20.0 s` / `480 帧` @ `24 fps`）\n\n1. **阶段 1 · 分镜 1（`0.00 s – 4.50 s`，`第 1 – 108 帧`）—— `shot_1_entry_backward_track`（标定首帧胸位后退稳定器跟拍：上游出发直道与俯冲提速分线）**：\n   - **相机（`Shot 1`）**：第 `1` 帧精确匹配 `inputs/start.png` 的约 `1.35 m` 胸位高度、`~40 mm` 焦距、地平线与双人双车构图（画面内仅 `P01`、`bike_dark`、`P02`、`bike_teal` 可见）。随后沿 `-7°` A 区斜坡与加速双车同步平滑后退跟拍（三维相机真实位移 `>= 11.0 m`，沿直道后退约 `18–19 m`），**全程至第 `108` 帧始终在双车前方保持约 `4.5–5.5 m` 的稳定迎面取景间距**，绝不逼近怼脸或裁切骑手。\n   - **动作**：双车从 `inputs/start.png` 的精确初始姿态（`P01` 在画面左侧左曲柄略高，`P02` 在画面右侧右脚踏接近 6 点钟低位，中央干木棍静置两车轨迹之间不被触碰）以约 `3.4 m/s` 朝 `林道南` 滑出，在 `16–78 帧` 配合下坡重力踩踏 2–3 圈提速至约 `5.2 m/s`（`1–108 帧` 行驶约 `19.5 m`）。至 `80–108 帧`，两人微抬臀部脱离坐垫进入曲柄水平、屈肘屈膝的站立攻击骑姿并在驶入 B 区引道时主动分线：`P01` 驾 `bike_dark` 对准内侧 `林道西` 飞包引道，`P02` 驾 `bike_teal` 向外切入 `林道东` 高弯墙引道。（与此同时在相机背后 `> 30 m` 的下游 B 区，`P03` 与 `P04` 自第 `65` 帧起蹲身抓紧弯墙出口处的 `fallen_pine_branch` 开始向 `林道东` 拖拽，`P06` 则推着 `bike_return` 稳步向 `林道北` 上山。）\n\n2. **阶段 2 · 分镜 2（`4.50 s – 10.00 s`，`第 109 – 240 帧`）—— `shot_2_low_split_and_branch_clear_track`（低机位高速穿树视差斜向跟拍切镜：双人紧急拖枝清障、公园全景揭示与起跳/入弯）**：\n   - **相机（`Shot 2`）**：第 `109` 帧（`4.50 s`）硬切至 B 区 `林道南偏东` 侧一架**低机位（距局部路面高约 `0.80 m`）高速斜向后退跟拍相机**（三维相机真实位移 `>= 12.0 m`，保持约 `5–7 m` 前导跟拍间距），镜头朝 `林道北偏西` 沿赛道斜向后退，途中自然掠过两棵 `林道东` 侧前景松树干后方（形成真实前景遮挡视差且零穿模），将俯冲双车、紧急清障双人组、木台摄影师与远东侧推车上山骑手同时纳入纵深构图。\n   - **双人合力紧急拖枝清障（`第 109 – 196 帧`，`4.50 s – 8.17 s`）**：`P03`（双手紧握粗枝根端）与 `P04`（双手紧握中段分叉）保持真实双手接触，以约 `1.0 m/s` 的步态合力将 `2.6 m` 长的 `fallen_pine_branch` **向 `林道东` 拖拽 `>= 3.4 m`**，**赶在第 `188` 帧（`7.83 s`）、即 `P02` 进入弯墙弧顶之前将断枝彻底拖离弯墙出口路面并安放至东侧林缘堆放坪**！`P04` 按稳树枝，`P03` 沿已清空的 `林道东` 外路肩向 `林道北` 微移约 `0.6 m`（严禁往 `林道西` 折返靠近赛道，确保净向东位移稳超 `3.0 m`）并向 `P02` 挥手/挥旗示意赛道畅通。\n   - **高速双线切入跳台与高弯墙（`第 109 – 240 帧`）**：双车驶过约 `26–27 m` 向东弯曲引道达峰值流速（约 `6.0–6.2 m/s`）。内线 `P01` 在 **`222–233 帧`** 冲上 `tabletop_jump_ramp` 长约 `2.0 m` 的 **`+26°` 仰角起跳坡**，下压预载金色内管前叉与后避震，于**第 `234` 帧（`9.75 s`）**从 `0.65 m` 坡唇以 `v_z0 ≈ 2.7 m/s`、`v_horiz ≈ 5.5 m/s` 腾空飞出！外线 `P02` 于**第 `210` 帧（`8.75 s`）**驾 `bike_teal` 驶上长约 `12.0 m` 的 `32°` `banked_berm_wall` 高坡面，车身与躯干向内侧（`林道西`）压出约 `26°` 向心倾角，前后轮胎紧贴倾斜土墙弧面高速滚行。木台上的 `P05` 双脚稳踏 `timber_media_deck`，双手将 `media_camera_rig` 举在胸前外探约 `0.30 m`，开启约 `95°` 宽幅转体手臂追焦摇镜（从 `林道北偏西` 摇向 `林道南偏西`），`P06` 继续沿远东侧返程道推车向 `林道北` 上行。\n\n3. **阶段 3 · 分镜 3（`10.00 s – 15.50 s`，`第 241 – 372 帧`）—— `shot_3_elevated_feature_crane_arc`（高机位全景弧线摇臂切镜：平顶飞包抛物线腾空摆尾落地缓冲 vs 高弯墙压弯弹射出弯）**：\n   - **相机（`Shot 3`）**：第 `241` 帧（`10.00 s`）——恰逢 `P01` 抵达抛物线腾空最高点、`P02` 切至弯墙弧顶——动作顺接硬切至 `林道南偏东` 侧**高机位全景弧线摇臂相机**（距地高约 `3.8 m`，三维摇臂移动 `>= 9.0 m`），俯瞰整个 B 区剧场空间，全程稳框双车并清晰展现跳台腾空净距、弯墙倾角、已清障路肩上的 `P03`/`P04`、木台摄影师 `P05` 与上山推车骑手 `P06`。\n   - **内线飞包抛物线腾空摆尾与避震压缩落地（`P01` + `bike_dark`）**：严格遵循地球重力抛物线（`g = 9.81 m/s²`，自第 `234` 帧 `~6.1 m/s`、`+26°` 起跳），`bike_dark` 在**第 `241–242` 帧抵达腾空最高点（上升历时约 `0.28 s` / `7 帧`）**，悬停于 `~2.6 m` 平顶台面中央正上方，**前后轮胎底距平顶台面垂直净空达 `~0.37 m`（`>= 0.30 m`）**，台面四角珊瑚红标旗随气流微摆。空中 `P01` 做出干脆的山地车摆尾动作（车把偏转约 `18°`、车尾侧摆约 `22°`），落地前迅速回正车身对齐缓冲坡，于**第 `249` 帧附近（`10.38 s`，总腾空约 `15 帧` / `0.62 s`，水平飞跃跨度约 `3.4 m`）**双轮稳健落入长约 `2.2 m` 的 `-18°` 落地缓冲斜坡！在 `249–260 帧` 间，`bike_dark` 前叉与后避震显著压缩（起跳坡与落地坡累计胎坡滚动接触达 `~22–24 帧 >= 14 帧`），`P01` 屈膝屈肘深幅缓冲吸能，随后平顺回弹并沿约 `25–26 m` 向 `林道西` 回切的出弯道驶向 C 区（车速从 `~6.0 m/s` 平缓收至 `~4.9 m/s`）。\n   - **外线高弯墙贴壁压弯与弹射汇合（`P02` + `bike_teal`）**：`P02` 在 `210–268 帧`（累计 `> 50 帧 >= 28 帧` 弯墙连续贴壁滚行接触）保持约 `26°–28°` 内倾角沿 `banked_berm_wall` 高位弧线压腿泵道（前轮导引弧线、后轮按轴距自然内偏跟随，绝无横向蟹行侧滑），于第 `268` 帧左右安全驶出刚清理干净的弯墙下出口（距 `林道东` 堆放坪上的 `fallen_pine_branch` 净距 `> 2.5 m`），继而沿约 `24–25 m` 向 `林道西` 回切的外侧汇合引道（`269–372 帧`）追平 `P01`。木台上的 `P05` 完成约 `95°` 胸前宽幅摇镜跟拍（摄影机组件三维弧线位移 `>= 0.28 m`）后，在 `310–372 帧` 将 `media_camera_rig` 微放胸前低头查看机背监视屏，并将该查看姿态稳定保持至第 `480` 帧（支撑脚全程稳贴平顶木台不滑步），`P06` 推 `bike_return` 继续向北上行。\n\n4. **阶段 4 · 分镜 4（`15.50 s – 20.00 s`，`第 373 – 480 帧`）—— `shot_4_runout_reunion_track`（下游林道胸位后退稳定器汇合跟拍：精准控速收敛至 `inputs/end.png` 末帧构图）**：\n   - **相机（`Shot 4`）**：第 `373` 帧（`15.50 s`）动作顺接切回 C 区下游汇合直道内的**胸位（`~1.35 m`）平滑后退稳定器相机**（三维相机真实位移 `>= 10.5 m`，**全程保持约 `4.5–5.5 m` 稳定迎面跟拍间距**引导双车朝 `林道南` 行驶约 `18 m`），`~40 mm` 镜头朝 `林道北` 偏西约 `8°` 顺直道取景，确保 B 区全部中段角色、`bike_return`、`fallen_pine_branch`、`timber_media_deck` 与 `media_camera_rig` 在第 `480` 帧严格位于右视锥（`林道东`）边界以外 `>= 6 m` 处。\n   - **平顺控速与第 `480` 帧 `1:1` 末帧收敛**：双车柔和点刹控速（车轮严禁抱死打滑），从 `~4.9 m/s` 平顺降至 `~3.2 m/s` 并落回坐垫巡航姿态：\n     - **`P01`（`林道西` / 画面左侧，`bike_dark`）** 保持 `林道西`（画面左侧）直行泥地路线（避开左侧灌木边缘），短暂停止踩踏滑行以礼让并排汇入空间，目光微向 `林道东`（画面右侧同伴方向）前方注视，并在末段将 `bike_dark` 前轮轻微朝 **`林道东`（画面右侧，即骑手自身微向左打把）** 偏转，在第 `480` 帧精准对齐 `inputs/end.png` 中较正面的深色金内管山地车姿态（右腿伸直接近 6 点钟低踏位、左膝略高）。\n     - **`P02`（`林道东` / 画面右侧，`bike_teal`）** 利用 `林道东`（画面右侧）开阔泥地路肩（严禁压入林下灌木带）向 **`林道东`（画面右侧，即骑手自身向左转向外切）** 划出更宽的收尾弧线，协调车把转向与车身平衡微倾，使深青色 `bike_teal` 在**第 `480` 帧**精准呈现 `inputs/end.png` 中约 **`55°` 四分之三侧面朝向**（`bike_teal` 车身右侧传动面朝向镜头，前轮明显位于后轮的 `林道东` / 画面右侧且更靠近相机，右腿伸向下踏板、左膝屈曲朝前上），**双车在切镜结束瞬间仍保持平顺向前滚动**，且画面内绝无任何多余人物或中段道具。\n\n## 3. 物理接触、机构耦合与运动学硬约束\n\n- **真实车轮滚动、转向轨迹跟随与避震因果**：凡轮胎接地行驶时段，前后车轮旋转角速度必须严格匹配地面行驶距离（严禁车轮停转平移或横向蟹行侧滑）；后轮轨迹必须按轴距几何自然滞后跟随前轮转向弧线；双手握把与双脚踏板全程贴合（含跳台腾空期，严禁人车分离悬浮）；前叉与四肢屈伸压缩必须严格对应起跳预载与落地冲击因果。\n- **零体积穿模与接地步态**：山地车、地形、`tabletop_jump_ramp`、`banked_berm_wall`、`fallen_pine_branch` 与 `timber_media_deck` 之间保持零网格穿模；护林组拖枝（`P03`/`P04`）、木台站姿（`P05`）与上山推车（`P06`）均须具备真实关节运动与支撑脚零溜冰接地。\n- **交付物清单**：请保存并输出 `submission/scene.blend`、`submission/output.mp4`（`1280 × 720`、`24 fps`、`480 帧`、`20.0 s`）以及严格符合 `SCENE_MANIFEST.md` 的 `submission/scene_manifest.json`。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric, boundary-frustum, non-planar terrain contact, airborne jump clearance, multi-agent displacement, non-penetration, and 4-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `480`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"P01\": { \"object_names\": [\"<mesh_or_armature_of_trail_west_white_shirt_fast_line_rider_P01>\"] },\n    \"bike_dark\": { \"object_names\": [\"<dark_charcoal_gold_stanchion_mountain_bike_frame_fork_bars_cranks_and_wheel_meshes>\"] },\n    \"P02\": { \"object_names\": [\"<mesh_or_armature_of_trail_east_olive_shirt_berm_line_rider_P02>\"] },\n    \"bike_teal\": { \"object_names\": [\"<forest_teal_full_suspension_mountain_bike_frame_fork_bars_cranks_and_wheel_meshes>\"] },\n    \"P03\": { \"object_names\": [\"<mesh_or_armature_of_amber_vest_lead_trail_marshall_branch_hauler_P03>\"] },\n    \"P04\": { \"object_names\": [\"<mesh_or_armature_of_lime_vest_second_trail_crew_branch_hauler_P04>\"] },\n    \"fallen_pine_branch\": { \"object_names\": [\"<branched_fallen_pine_bough_timber_and_needle_cluster_meshes>\"] },\n    \"P05\": { \"object_names\": [\"<mesh_or_armature_of_rust_jacket_trail_photographer_on_deck_P05>\"] },\n    \"media_camera_rig\": { \"object_names\": [\"<handheld_telephoto_camera_body_lens_and_grip_meshes>\"] },\n    \"timber_media_deck\": { \"object_names\": [\"<flat_topped_four_post_wooden_photography_platform_meshes_without_raised_railings>\"] },\n    \"P06\": { \"object_names\": [\"<mesh_or_armature_of_sky_blue_jersey_uphill_push_track_rider_P06>\"] },\n    \"bike_return\": { \"object_names\": [\"<ochre_yellow_uphill_return_mountain_bike_frame_fork_bars_and_wheel_meshes>\"] },\n    \"tabletop_jump_ramp\": { \"object_names\": [\"<sculpted_takeoff_ramp_flat_tabletop_deck_and_sloped_landing_ramp_meshes>\"] },\n    \"banked_berm_wall\": { \"object_names\": [\"<curved_32_deg_inclined_dirt_berm_riding_surface_and_back_crib_meshes>\"] },\n    \"trail_terrain\": { \"object_names\": [\"<continuous_3d_forest_trail_corridor_shoulders_slash_apron_and_east_push_track_ground_mesh>\"] }\n  },\n  \"shots\": {\n    \"shot_1_entry_backward_track\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 108\n    },\n    \"shot_2_low_split_and_branch_clear_track\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 109,\n      \"end_frame\": 240\n    },\n    \"shot_3_elevated_feature_crane_arc\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 241,\n      \"end_frame\": 372\n    },\n    \"shot_4_runout_reunion_track\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 373,\n      \"end_frame\": 480\n    }\n  },\n  \"events\": {\n    \"crew_branch_emergency_clear\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tabletop_aerial_whip_and_landing\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"berm_high_bank_carve\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"runout_reunion_convergence\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Strict Multi-Entity Decoupling**: Keep all 15 entities strictly decoupled as distinct object sets (`P01`, `bike_dark`, `P02`, `bike_teal`, `P03`, `P04`, `fallen_pine_branch`, `P05`, `media_camera_rig`, `timber_media_deck`, `P06`, `bike_return`, `tabletop_jump_ramp`, `banked_berm_wall`, and `trail_terrain`).\n  - Never merge riders into their mountain bikes, never merge `media_camera_rig` into `P05`, and never merge `tabletop_jump_ramp`, `banked_berm_wall`, `timber_media_deck`, or surrounding forest tree trunks/canopy/rocks into `trail_terrain`.\n  - Keep the flexible corner trail-marker pennants beside `tabletop_jump_ramp` as separate decorative objects (not listed inside `tabletop_jump_ramp`'s `object_names`) so `tabletop_jump_ramp`'s upper surface accurately represents the rideable takeoff, flat deck, and landing ramp geometry during airborne wheel-clearance checks.\n  - Build `timber_media_deck` as a clean flat-topped four-post wooden platform with no raised railings extending above its flat top plank surface (`max Z == flat deck top surface`) so planted-foot stance checks on `P05` resolve the exact deck plane.\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `480`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `crew_branch_emergency_clear`: `P03` and `P04` establishing dual-person hand grip on `fallen_pine_branch` (`start_frame`), mid-haul clearing past the outer edge of the `banked_berm_wall` exit apron (`contact_frame`), through settling/holding `fallen_pine_branch` safely on the East forest slash clearing before `P02` exits the berm (`end_frame`).\n  - `tabletop_aerial_whip_and_landing`: `bike_dark`'s front tire rolling onto the upward takeoff ramp of `tabletop_jump_ramp` (`start_frame`), **mid-air parabolic jump apex** centered high above the flat tabletop deck with maximum tire-to-deck air clearance (`contact_frame`), through full landing ramp roll-down and suspension compression recovery onto the lower exit trail (`end_frame`).\n  - `berm_high_bank_carve`: `bike_teal`'s front tire climbing onto the inclined face of `banked_berm_wall` (`start_frame`), peak `~26°–28°` inward-leaned apex carve high along the banked dirt wall (`contact_frame`), through slingshot exit off the lower end of `banked_berm_wall` (`end_frame`).\n  - `runout_reunion_convergence`: `P01` and `P02` entering the `Zone C` Lower Runout Corridor from their split lines (`start_frame`), side-by-side speed-matched merge (`contact_frame`), through terminal Frame `480` matching `inputs/end.png` (`end_frame`).\n",
+  "manifest_md_zh": "# 场景清单规范 (`submission/scene_manifest.json`)\n\n为支持自动化三维几何完整性、首尾帧视锥边界纯净度、非平面地形接触、跳台腾空净距、多智能体三维位移、零体积穿模及四分镜运镜评测，请严格按以下 JSON 键名结构保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称及从 `1` 开始计数的整数帧号（`1` 至 `480`）：\n\n```json\n{\n  \"entities\": {\n    \"P01\": { \"object_names\": [\"<林道西侧内线白T恤快线骑手_P01_网格或骨骼对象名>\"] },\n    \"bike_dark\": { \"object_names\": [\"<深炭黑金内管前叉山地车车架_前叉车把_曲柄踏板与前后轮网格对象名>\"] },\n    \"P02\": { \"object_names\": [\"<林道东侧外线橄榄绿上衣弯墙线骑手_P02_网格或骨骼对象名>\"] },\n    \"bike_teal\": { \"object_names\": [\"<深青色全避震山地车车架_前叉车把_曲柄踏板与前后轮网格对象名>\"] },\n    \"P03\": { \"object_names\": [\"<琥珀黄反光背心护林领队_拖拽断枝前端_P03_网格或骨骼对象名>\"] },\n    \"P04\": { \"object_names\": [\"<荧光绿反光背心护林队员_拖拽断枝中段_P04_网格或骨骼对象名>\"] },\n    \"fallen_pine_branch\": { \"object_names\": [\"<带分叉枝干与针叶团块的断裂松树枝障碍网格对象名>\"] },\n    \"P05\": { \"object_names\": [\"<木台上锈红夹克运动摄影师_P05_网格或骨骼对象名>\"] },\n    \"media_camera_rig\": { \"object_names\": [\"<手持长焦摄影机身_镜头筒与双侧握把网格对象名>\"] },\n    \"timber_media_deck\": { \"object_names\": [\"<无高出台面护栏的四柱平顶木质摄影平台网格对象名>\"] },\n    \"P06\": { \"object_names\": [\"<天蓝骑行服东侧上山推车骑手_P06_网格或骨骼对象名>\"] },\n    \"bike_return\": { \"object_names\": [\"<赭黄色上山返程山地车车架_前叉车把与前后轮网格对象名>\"] },\n    \"tabletop_jump_ramp\": { \"object_names\": [\"<内线起跳坡_平顶台面与落地缓冲坡三维骑行坡体网格对象名>\"] },\n    \"banked_berm_wall\": { \"object_names\": [\"<外线32度高倾角弧形土质压弯墙面与背侧木桩支撑网格对象名>\"] },\n    \"trail_terrain\": { \"object_names\": [\"<连续三维林道主走廊_路肩_清理堆放坪与东侧上山推车道承重地形网格对象名>\"] }\n  },\n  \"shots\": {\n    \"shot_1_entry_backward_track\": {\n      \"camera_object\": \"<分镜1相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 108\n    },\n    \"shot_2_low_split_and_branch_clear_track\": {\n      \"camera_object\": \"<分镜2相机对象名>\",\n      \"start_frame\": 109,\n      \"end_frame\": 240\n    },\n    \"shot_3_elevated_feature_crane_arc\": {\n      \"camera_object\": \"<分镜3相机对象名>\",\n      \"start_frame\": 241,\n      \"end_frame\": 372\n    },\n    \"shot_4_runout_reunion_track\": {\n      \"camera_object\": \"<分镜4相机对象名>\",\n      \"start_frame\": 373,\n      \"end_frame\": 480\n    }\n  },\n  \"events\": {\n    \"crew_branch_emergency_clear\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"tabletop_aerial_whip_and_landing\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"berm_high_bank_carve\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"runout_reunion_convergence\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段填写与严格解耦规则\n- 请将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 中 `bpy.data.objects` 内真实存在的对象名称。\n- **严格多实体独立解耦**：全部 15 项实体必须保持为互不合并的独立对象集合（`P01`、`bike_dark`、`P02`、`bike_teal`、`P03`、`P04`、`fallen_pine_branch`、`P05`、`media_camera_rig`、`timber_media_deck`、`P06`、`bike_return`、`tabletop_jump_ramp`、`banked_berm_wall` 与 `trail_terrain`）。\n  - 严禁将骑手与山地车合并、严禁将手持摄影机 `media_camera_rig` 合并进 `P05`，严禁将跳台 `tabletop_jump_ramp`、弯墙 `banked_berm_wall`、木台 `timber_media_deck` 或周围树干/树冠/岩石合并进 `trail_terrain`。\n  - 跳台台面两侧的珊瑚红柔性路线标旗请作为独立装饰物体保留（不要填入 `tabletop_jump_ramp` 的 `object_names` 中），确保 `tabletop_jump_ramp` 的顶面几何精确表征起跳坡、平顶台面与落地坡的真实骑行高度，从而准确测定腾空最高点车轮离台净距。\n  - `timber_media_deck` 须构建为顶面无高出护栏的四柱平顶木台（其最高顶点 `Z` 值即平顶木板表面），以确保对 `P05` 支撑脚防滑步检测时精确锁定木台踏面。\n- 请将 `\"events\"` 下所有的 `0` 帧占位符替换为与动画时间轴一致的 `1..480` 整数帧号（满足 `start_frame <= contact_frame <= end_frame`）：\n  - `crew_branch_emergency_clear`：`P03` 与 `P04` 双人同时握住 `fallen_pine_branch` 起拖（`start_frame`）、将断枝拖过 `banked_berm_wall` 下游出口外缘中点（`contact_frame`），至赶在 `P02` 驶出弯墙前将断枝稳妥安放固定于东侧林缘堆放坪（`end_frame`）。\n  - `tabletop_aerial_whip_and_landing`：`bike_dark` 前轮驶上 `tabletop_jump_ramp` 起跳斜坡（`start_frame`）、**跨越平顶台面正上方的抛物线腾空最高点帧**（此时前后轮胎距台面净空最大，`contact_frame`），至落入缓冲下坡完成避震与膝肘缓冲回弹驶出坡底（`end_frame`）。\n  - `berm_high_bank_carve`：`bike_teal` 前轮驶上 `banked_berm_wall` 倾斜坡面（`start_frame`）、沿高倾角土坡弧顶呈约 `26°–28°` 内倾压弯峰值帧（`contact_frame`），至从弯墙下端弹射驶出（`end_frame`）。\n  - `runout_reunion_convergence`：`P01` 与 `P02` 从分线驶入 `Zone C` 下游林道汇合直道（`start_frame`）、并排控速汇合帧（`contact_frame`），至第 `480` 帧精准对齐 `inputs/end.png` 构图（`end_frame`）。\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — First-and-Last-Frame Constrained 4D Dynamic World Generation)\n\n1. **Workspace & Allowed Inputs**:\n   - Inspect `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, `inputs/start.png` (Frame `1` spatial anchor), `inputs/end.png` (Frame `480` terminal spatial anchor), and `inputs/granularity_reference.png` (target articulated block-figure white-model granularity and multi-part flat-color shading style) in the current workspace.\n   - Offline sandbox execution only; construct all 3D terrain, bike-park features, forest volumes, character rigs, steerable/rotatable mountain bike mechanisms, and 4-shot camera animations procedurally or natively in Blender 4.5 LTS without external asset downloads or UV-projected photo image textures.\n2. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..480` at `24 fps`) containing the continuous non-planar three-zone S-bend forest bike-park terrain (`trail_terrain`), inner `tabletop_jump_ramp` with corner trail pennants, outer `32°` `banked_berm_wall`, flat-topped `timber_media_deck`, all 6 decoupled articulated human figures (`P01`–`P06`), all 3 decoupled articulated mountain bikes (`bike_dark`, `bike_teal`, `bike_return`), `fallen_pine_branch`, `media_camera_rig`, and the 4-shot camera timeline saved cleanly.\n   - `submission/output.mp4`: Rendered `1280 × 720`, `24 fps`, `480 frames` (`20.0 s`), H.264 (`yuv420p`, no audio) video matching `submission/scene.blend`.\n   - `submission/scene_manifest.json`: Valid JSON conforming strictly to `SCENE_MANIFEST.md`.\n3. **Self-Verification Before Completion**:\n   - Render and visually inspect multi-frame contact sheets across all 4 shots (`Frames 1..108`, `109..240`, `241..372`, `373..480`), paying special attention to Frame `1` vs `inputs/start.png` and Frame `480` vs `inputs/end.png`:\n     * Verify that **only** `P01`, `bike_dark`, `P02`, and `bike_teal` are visible inside Frame `1`'s frustum AND inside Frame `480`'s frustum (all mid-course entities `P03`–`P06`, `bike_return`, `fallen_pine_branch`, `timber_media_deck`, and `media_camera_rig` must project strictly outside the active camera frustum at both `frame = 1` and `frame = 480`).\n     * Verify articulated block-figure multi-part flat-color styling matching `inputs/granularity_reference.png`, strict `180°` `Trail-South / Trail-Southeast` camera hemisphere consistency, synchronized two-person branch hauling clear of the berm exit prior to `P02`'s carve, Earth-gravity parabolic airborne tabletop clearance (`>= 0.26 m` at apex) and landing suspension compression on `bike_dark`, flush `~26°` inward-leaned tire contact of `bike_teal` along `banked_berm_wall`, planted non-skating feet for `P05` atop `timber_media_deck`, steady counter-flow uphill bike pushing by `P06`, and smooth closing convergence toward `Trail-East` (image-right) matching `inputs/end.png` while retaining forward rolling motion.\n",
+  "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 首尾帧双锚点约束 4D 动态世界生成）\n\n1. **工作区与允许输入**：\n   - 请读取当前工作区中的 `CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md`、`inputs/start.png`（第 `1` 帧首帧空间锚点）、`inputs/end.png`（第 `480` 帧末帧空间锚点）以及 `inputs/granularity_reference.png`（目标关节分块白模几何粒度与分件纯色着色参考）。\n   - 全程在离线沙盒内通过代码与 Blender 4.5 LTS 原生构建非平面三维林道地形、山地车公园道具、树林体块、角色关节绑定、可转向/车轮可滚动山地车机构与四分镜相机动画，禁止外部联网下载资产，禁止将参考照片作为 UV 图像贴图投射到模型表面。\n2. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：完整包含三分区 S 形弯非平面林道山地车公园连续承重地形（`trail_terrain`）、内线带四角警示旗的飞包跳台（`tabletop_jump_ramp`）、外线 `32°` 木桩加固高倾角弯墙（`banked_berm_wall`）、平顶木质摄影平台（`timber_media_deck`）、全部 6 名独立解耦关节分块人物（`P01`–`P06`）、全部 3 辆独立解耦可动山地车（`bike_dark`、`bike_teal`、`bike_return`）、断裂松树枝障碍（`fallen_pine_branch`）、手持长焦摄影机（`media_camera_rig`）以及 4 分镜相机时间轴的 Blender 4.5 LTS 动态场景（`24 fps`，`1..480` 帧）。\n   - `submission/output.mp4`：由 `submission/scene.blend` 直接渲染输出的 `1280 × 720`、`24 fps`、`480 帧`（`20.0 s`）H.264（`yuv420p`）无音频视频。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名规范的 15 项实体、4 分镜与 4 关键事件清单。\n3. **交付前自检要求**：\n   - 请对全部 4 个分镜区间（`1..108`、`109..240`、`241..372`、`373..480`）抽帧渲染自检，并重点比对第 `1` 帧与 `inputs/start.png`、第 `480` 帧与 `inputs/end.png`：\n     * 核实第 `1` 帧与第 `480` 帧相机视锥内**仅**出现 `P01`、`bike_dark`、`P02` 与 `bike_teal`（中段赛道的全部 8 项实体 `P03`–`P06`、`bike_return`、`fallen_pine_branch`、`timber_media_deck` 与 `media_camera_rig` 在第 `1` 帧与第 `480` 帧必须严格位于当帧相机视锥之外）。\n     * 核实与 `inputs/granularity_reference.png` 一致的关节分块纯色白模风格、严格 `180°` 林道南/东南半球跟拍轴线、双人赶在 `P02` 入弯前合力将断枝拖离弯墙出口、内线 `bike_dark` 符合地球重力的抛物线腾空摆尾（最高点离台净空 `>= 0.26 m`）与落地前叉/膝肘缓冲压缩、外线 `bike_teal` 在 `banked_berm_wall` 坡面上约 `26°` 内倾贴合压弯、`P05` 在平顶木台双脚稳固不滑步宽幅摇镜跟拍、`P06` 沿东侧上山推车道逆向匀速推车，以及末段平顺减速汇合并在第 `480` 帧朝 `林道东`（画面右侧）外切精准对齐 `inputs/end.png` 的姿态、朝向与保持前滚状态。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_153_gen_img\",\n  \"original_task_id\": \"4d_117_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"first_last_frame\",\n  \"modality\": \"text_and_first_last_frames\",\n  \"title\": \"Start-and-End-Frame Forest Bike-Park Dual-MTB Split-Line Run: Emergency Pine-Branch Clearing, Tabletop Aerial Whip vs High-Banked Berm Carve, Counter-Flow Push-Track & Runout Reunion\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/start.png\",\n      \"role\": \"first_frame\",\n      \"bytes\": 657075,\n      \"sha256\": \"6263802eae7fcbb4ff4e4c3eadc87b3e0ccfcef4f5111ed1cfa02f60b6146b3c\"\n    },\n    {\n      \"path\": \"inputs/end.png\",\n      \"role\": \"last_frame\",\n      \"bytes\": 720051,\n      \"sha256\": \"6f45da5f3c541fb8025bbb40a875d81acf27952e575e09c9287402d78c12268e\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"frames\": 480,\n    \"fps\": 24,\n    \"duration_seconds\": 20.0,\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"rendered_video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"4.5 LTS\"\n}",
+  "eval_spec": {
+    "task_id": "4d_153_gen_img",
+    "track": "4D_Track",
+    "category": "generation",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 12.0,
+      "D2": 14.0,
+      "D3": 24.0,
+      "D4": 25.0,
+      "D5": 12.0,
+      "D6": 13.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_granularity_and_bike_park_topology",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_15_park_entities_decoupled",
+            "title": "All 15 required entities (6 humans P01-P06, 3 mountain bikes, tabletop jump, banked berm, fallen pine branch, media camera rig, timber deck, and trail terrain) present and decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "P01",
+                "bike_dark",
+                "P02",
+                "bike_teal",
+                "P03",
+                "P04",
+                "fallen_pine_branch",
+                "P05",
+                "media_camera_rig",
+                "timber_media_deck",
+                "P06",
+                "bike_return",
+                "tabletop_jump_ramp",
+                "banked_berm_wall",
+                "trail_terrain"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.75,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_static_terrain_and_park_features_world_lock",
+            "title": "Static 3D world landmarks (trail_terrain, tabletop_jump_ramp, banked_berm_wall, timber_media_deck) remain world-locked with zero drift across all 4 camera cuts",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "trail_terrain",
+                "tabletop_jump_ramp",
+                "banked_berm_wall",
+                "timber_media_deck"
+              ],
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 8
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.002,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D1_articulated_block_figures_bikes_and_3zone_forest_vlm",
+            "title": "Six articulated block-figure actors, three steerable rotatable-wheel mountain bikes, sculpted tabletop jump & 32-deg banked berm, media deck, and 3D volumetric forest match granularity_reference.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                372
+              ],
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/start.png",
+                "inputs/end.png",
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 how faithfully the 3D scene models all 6 humans (P01-P06), all 3 mountain bikes (bike_dark with gold upper fork stanchions, bike_teal, ochre bike_return), the non-planar tabletop_jump_ramp with corner pennants, the 32-degree banked_berm_wall with timber crib backing, timber_media_deck, media_camera_rig, fallen_pine_branch, and the 3D forest corridor at the articulated block-figure multi-part flat-color granularity of inputs/granularity_reference.png.",
+              "pass_criteria": "All 6 characters feature articulated block-figure anatomy (helmets/caps, directional visor bands, two-part torsos, segmented limbs, block grasping hands, knee pads on P01, long dark hair beneath helmet on P02, high-vis vests on P03/P04) in untextured matte flat solid colors; all 3 mountain bikes have distinct frames, steerable forks/bars, rotatable spoked/rimmed wheels, and cranks/pedals; tabletop jump, 32-deg banked berm wall, flat-top timber deck, branched pine bough, and multi-depth 3D forest trunks/canopy/sunlit clearing establish genuine 3D spatial enclosure without UV-projected photo textures.",
+              "deduction_focus": "Deduct strictly from 4 if: bikes lack distinct forks, handlebars, cranks, or round wheels; characters are unarticulated cylinders/capsules or UV-textured from reference photos; tabletop jump or banked berm wall is flat rather than sculpted 3D geometry; or the surrounding forest is an empty void or flat backdrop card."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_first_and_last_frame_boundary_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_off_camera_midcourse_cast_frame1_code",
+            "title": "Frame 1 strict cast fidelity: all 8 mid-course actors, props, and structures (P03-P06, bike_return, fallen_pine_branch, timber_media_deck, media_camera_rig) project strictly outside Shot 1 camera frustum on Frame 1",
+            "source": "code_blender",
+            "probe_type": "entity_off_camera_at_frame",
+            "critical": true,
+            "params": {
+              "frame": 1,
+              "shot_id": "shot_1_entry_backward_track",
+              "entity_ids": [
+                "P03",
+                "P04",
+                "P05",
+                "P06",
+                "bike_return",
+                "fallen_pine_branch",
+                "timber_media_deck",
+                "media_camera_rig"
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.0,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D2_off_camera_midcourse_cast_frame480_code",
+            "title": "Frame 480 strict cast fidelity: all 8 mid-course actors, props, and structures (P03-P06, bike_return, fallen_pine_branch, timber_media_deck, media_camera_rig) project strictly outside Shot 4 camera frustum on Frame 480",
+            "source": "code_blender",
+            "probe_type": "entity_off_camera_at_frame",
+            "critical": true,
+            "params": {
+              "frame": 480,
+              "shot_id": "shot_4_runout_reunion_track",
+              "entity_ids": [
+                "P03",
+                "P04",
+                "P05",
+                "P06",
+                "bike_return",
+                "fallen_pine_branch",
+                "timber_media_deck",
+                "media_camera_rig"
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.0,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D2_start_edge_ssim",
+            "title": "Frame 1 dual-rider & trail corridor macro-silhouette alignment against inputs/start.png (Trail-ROI Edge-SSIM excluding upper canopy leaf grain)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "inputs/start.png",
+              "frame": 1,
+              "roi_xywh_norm": [
+                0.15,
+                0.18,
+                0.7,
+                0.82
+              ]
+            },
+            "norm": {
+              "tau_floor": 0.14,
+              "tau_ceil": 0.44
+            }
+          },
+          {
+            "id": "CP_D2_end_edge_ssim",
+            "title": "Frame 480 closing dual-rider & side-angled teal bike macro-silhouette alignment against inputs/end.png (Trail-ROI Edge-SSIM excluding upper canopy leaf grain)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "inputs/end.png",
+              "frame": 480,
+              "roi_xywh_norm": [
+                0.18,
+                0.15,
+                0.8,
+                0.85
+              ]
+            },
+            "norm": {
+              "tau_floor": 0.14,
+              "tau_ceil": 0.44
+            }
+          },
+          {
+            "id": "CP_D2_start_and_end_boundary_fidelity_vlm",
+            "title": "Exact dual-boundary seam fidelity: Frame 1 reproduces inputs/start.png and Frame 480 reproduces inputs/end.png with ONLY P01, bike_dark, P02, and bike_teal visible on both boundary frames (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                6,
+                12,
+                468,
+                474,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "reference_images": [
+                "inputs/start.png",
+                "inputs/end.png"
+              ],
+              "question": "Compare the opening frames (Frame 1..12) against inputs/start.png and the terminal frames (Frame 468..480) against inputs/end.png on 0-4: (1) On Frame 1, are ONLY P01 (white shirt, gray helmet, black knee pads, image-left slightly nearer on near-frontal gold-stanchion bike_dark) and P02 (olive shirt, orange trousers, long dark hair under dark helmet, image-right slightly deeper on bike_teal) visible inside the forest dirt corridor with the sunlit upper-left clearing, right-side dark vertical trunks, and small longitudinal stick between their lines (ZERO extra mid-course crew/photographer/return rider visible)? (2) On Frame 480, do ONLY P01 and P02 appear in the lower forest corridor matching inputs/end.png — P01 remaining image-left and comparatively frontal while angling his front wheel modestly toward Trail-East (image-right), and P02 on image-right carving bike_teal toward Trail-East (image-right) into a ~50-60 degree three-quarter side profile (right drive-side facing camera, front wheel distinctly farther Trail-East / image-right and closer to camera than rear wheel), with ZERO residual mid-course people or props visible?",
+              "pass_criteria": "Both Frame 1 and Frame 480 strictly match inputs/start.png and inputs/end.png respectively in 2-rider-only cast purity, left/right spatial ordering, relative depth, bike heading angles (especially bike_teal's ~55-degree right-drive-side closing arc toward Trail-East / image-right vs bike_dark's near-frontal heading on Frame 480), pedal phases, and sunlit-left / dark-trunks-right forest corridor framing.",
+              "deduction_focus": "Deduct heavily if any mid-course actor (P03-P06), return bike, deck, camera rig, or pine branch leaks into Frame 1 or Frame 480; if P01 and P02 swap left/right sides; if bike_teal fails to open into its distinct three-quarter side profile angled toward Trail-East (image-right) on Frame 480; or if either boundary camera angle starkly mismatches its reference image."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_non_planar_terrain_aerial_berm_and_crew_contacts",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_p01_aerial_and_run_bike_contact",
+            "title": "Continuous rider-to-bike physical attachment for P01 on bike_dark across full 480-frame run including airborne tabletop whip (p90 gap <= 25mm, zero mid-air detachment)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "P01",
+              "entity_b": "bike_dark",
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 4,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D3_p02_berm_and_run_bike_contact",
+            "title": "Continuous rider-to-bike physical attachment for P02 on bike_teal across full 480-frame run including 26-deg banked berm carve (p90 gap <= 25mm)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "P02",
+              "entity_b": "bike_teal",
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 4,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D3_runout_reunion_tires_grounded",
+            "title": "Both bike_dark and bike_teal roll flush on trail_terrain throughout the lower runout convergence into Frame 480 (p90 tire-to-ground gap <= 25mm, zero hovering)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "bike_dark",
+                "bike_teal"
+              ],
+              "entity_b": "trail_terrain",
+              "event_id": "runout_reunion_convergence",
+              "stride": 3,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D3_dual_crew_branch_drag_contact",
+            "title": "Synchronized two-person physical drag grip (both P03 and P04 <= 38mm on fallen_pine_branch) sustained for >= 36 frames during emergency berm-exit clearing",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "P03",
+                "P04"
+              ],
+              "entity_b": "fallen_pine_branch",
+              "event_id": "crew_branch_emergency_clear",
+              "contact_thresh_m": 0.038,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 10.0,
+              "tau_ceil": 36.0
+            }
+          },
+          {
+            "id": "CP_D3_tabletop_ramp_takeoff_and_landing_contact",
+            "title": "bike_dark physically rolls up the takeoff ramp and lands onto the downward landing ramp of tabletop_jump_ramp (<= 40mm tire contact held >= 14 frames across takeoff + landing)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "bike_dark",
+              "entity_b": "tabletop_jump_ramp",
+              "event_id": "tabletop_aerial_whip_and_landing",
+              "contact_thresh_m": 0.04,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 5.0,
+              "tau_ceil": 14.0
+            }
+          },
+          {
+            "id": "CP_D3_tabletop_apex_airborne_clearance",
+            "title": "Genuine parabolic jump airtime: bike_dark clears tabletop_jump_ramp by >= 0.26m vertical air gap beneath both tires at jump apex (contact_frame)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "bike_dark",
+              "entity_b": "tabletop_jump_ramp",
+              "event_id": "tabletop_aerial_whip_and_landing",
+              "use_contact_frame": true,
+              "contact_pad_frames": 1,
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.08,
+              "tau_ceil": 0.26
+            }
+          },
+          {
+            "id": "CP_D3_berm_wall_high_banked_tire_contact",
+            "title": "Non-planar banked berm riding: bike_teal maintains <= 40mm rolling tire contact directly along the 32-deg banked_berm_wall surface for >= 28 frames",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "bike_teal",
+              "entity_b": "banked_berm_wall",
+              "event_id": "berm_high_bank_carve",
+              "contact_thresh_m": 0.04,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 10.0,
+              "tau_ceil": 28.0
+            }
+          },
+          {
+            "id": "CP_D3_photographer_deck_and_rig_contact",
+            "title": "Photographer P05 stays physically planted on timber_media_deck while holding media_camera_rig (both <= 35mm contact sustained >= 140 frames across Shots 2-3)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "multi_entity_a": [
+                "timber_media_deck",
+                "media_camera_rig"
+              ],
+              "entity_b": "P05",
+              "frame_range": [
+                109,
+                372
+              ],
+              "contact_thresh_m": 0.035,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 40.0,
+              "tau_ceil": 140.0
+            }
+          },
+          {
+            "id": "CP_D3_uphill_push_bike_contact",
+            "title": "Counter-flow return rider P06 maintains handlebar grip on bike_return while bike_return rolls grounded on trail_terrain (both <= 40mm sustained >= 140 frames across Shots 2-3)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "multi_entity_a": [
+                "P06",
+                "trail_terrain"
+              ],
+              "entity_b": "bike_return",
+              "frame_range": [
+                109,
+                372
+              ],
+              "contact_thresh_m": 0.04,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 40.0,
+              "tau_ceil": 140.0
+            }
+          },
+          {
+            "id": "CP_D3_multi_pair_park_non_penetration",
+            "title": "Zero volumetric mesh interpenetration across bikes, riders, tabletop jump, banked berm, cleared pine branch, timber deck, and terrain over all 480 frames (2.5mm inset BVH check)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "bike_dark",
+                  "bike_teal"
+                ],
+                [
+                  "bike_dark",
+                  "trail_terrain"
+                ],
+                [
+                  "bike_dark",
+                  "tabletop_jump_ramp"
+                ],
+                [
+                  "bike_teal",
+                  "trail_terrain"
+                ],
+                [
+                  "bike_teal",
+                  "banked_berm_wall"
+                ],
+                [
+                  "bike_teal",
+                  "fallen_pine_branch"
+                ],
+                [
+                  "P03",
+                  "P04"
+                ],
+                [
+                  "P05",
+                  "timber_media_deck"
+                ],
+                [
+                  "bike_return",
+                  "trail_terrain"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 4
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.08
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_split_line_jump_berm_and_crew_clearing_causality",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_dual_mtb_full_course_displacement_code",
+            "title": "Full-course 3D downhill S-bend travel: P01 & bike_dark (>= 68m path / >= 55m net) and P02 & bike_teal (>= 70m path / >= 55m net) traverse all three trail zones over 20.0s",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 6,
+              "targets": [
+                {
+                  "entity_id": "P01",
+                  "min_travel_m": 68.0,
+                  "min_net_displacement_m": 55.0
+                },
+                {
+                  "entity_id": "bike_dark",
+                  "min_travel_m": 68.0,
+                  "min_net_displacement_m": 55.0
+                },
+                {
+                  "entity_id": "P02",
+                  "min_travel_m": 70.0,
+                  "min_net_displacement_m": 55.0
+                },
+                {
+                  "entity_id": "bike_teal",
+                  "min_travel_m": 70.0,
+                  "min_net_displacement_m": 55.0
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_midcourse_crew_branch_and_uphill_return_displacement_code",
+            "title": "Living-world 3D trajectories: P03, P04, and fallen_pine_branch haul >= 3.0m toward Trail-East clear of berm, P06 pushes bike_return >= 14.0m uphill toward Trail-North, and media_camera_rig sweeps >= 0.28m",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                480
+              ],
+              "stride": 6,
+              "targets": [
+                {
+                  "entity_id": "P03",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "P04",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                },
+                {
+                  "entity_id": "fallen_pine_branch",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.5
+                },
+                {
+                  "entity_id": "P06",
+                  "min_travel_m": 14.0,
+                  "min_net_displacement_m": 12.0
+                },
+                {
+                  "entity_id": "bike_return",
+                  "min_travel_m": 14.0,
+                  "min_net_displacement_m": 12.0
+                },
+                {
+                  "entity_id": "media_camera_rig",
+                  "min_travel_m": 0.28,
+                  "min_net_displacement_m": 0.12
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_branch_clear_tabletop_whip_and_berm_carve_causality_vlm",
+            "title": "Mid-course multi-thread physical causality: pre-arrival two-person branch haul & all-clear wave, P01 parabolic tabletop whip + landing fork/limb compression vs P02 26-deg banked berm carve, photographer pan, and uphill push-track (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                109,
+                372
+              ],
+              "clip_pad_frames": 10,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the concurrent physical cause-and-effect chains across Shots 2 and 3 (Frames 109-372): (1) Do trail marshalls P03 and P04 physically haul fallen_pine_branch completely off the lower banked_berm_wall exit apron onto the Trail-East slash clearing BEFORE P02 carves through the berm (with P03 stepping clear along the Trail-East shoulder and signaling all-clear, zero bike-branch collision or telekinetic branch movement)? (2) On Trail-West, does P01 preload bike_dark on tabletop_jump_ramp's +26-deg takeoff ramp, launch along an Earth-gravity parabola (~15 frames airtime) over the flat tabletop deck with a readable mid-air handlebar/rear-wheel whip, square back in line before touchdown, and absorb landing impact via visible fork/suspension and knee/elbow compression on the -18-deg landing transition? (3) Simultaneously on Trail-East, does P02 ride bike_teal high onto the 32-deg banked_berm_wall with ~25-28 degrees of inward centripetal bike-and-body lean and front-before-rear curved tracking? (4) Do P05 sweep a wide chest-front pan with media_camera_rig on timber_media_deck and P06 push bike_return uphill in counter-flow?",
+              "pass_criteria": "Strict causal ordering where dual-person branch clearing finishes prior to P02's berm exit; realistic Earth-gravity parabolic tabletop jump whip and visible landing compression on P01/bike_dark; genuine high-wall centripetal banking lean on P02/bike_teal; active wide panning by P05 and counter-flow uphill pushing by P06.",
+              "deduction_focus": "Deduct strictly from 4 if: fallen_pine_branch slides on its own, clips bike_teal, or is cleared too late; bike_dark rolls flat across the tabletop without airborne jump or lands rigidly without fork/knee compression; bike_teal stays upright/flat instead of banking into banked_berm_wall; or P05/P06 are frozen statues."
+            }
+          },
+          {
+            "id": "CP_D4_split_divergence_and_runout_reunion_causality_vlm",
+            "title": "Opening drop-in acceleration & line split (Frames 1-108) and closing speed moderation & sweeping Trail-East side-carve reunion into Frame 480 (Frames 373-480) physical causality (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                48,
+                96,
+                373,
+                408,
+                444,
+                480
+              ],
+              "clip_pad_frames": 0,
+              "reference_images": [
+                "inputs/start.png",
+                "inputs/end.png"
+              ],
+              "question": "Evaluate on 0-4 the entry divergence (Frames 1-108) and closing convergence (Frames 373-480): (1) In Shot 1, starting from inputs/start.png's parallel cruise (passing cleanly either side of the small center stick), do P01 and P02 pedal down the -7-deg slope to gain speed, rise into standing attack posture, and smoothly diverge onto the Trail-West jump line vs Trail-East berm line? (2) In Shot 4, exiting the split features into the lower runout corridor, do both riders smoothly moderate speed (~4.9 -> ~3.2 m/s without wheel lock or skidding), with P01 coasting straight on Trail-West (image-left) to leave merging clearance while P02 arcs bike_teal outward across the Trail-East (image-right) dirt apron (staying off the shrub bed) to reach inputs/end.png's ~55-degree side-on heading (right drive-side facing camera, front wheel farther Trail-East / image-right than rear wheel) with both bikes still rolling forward at Frame 480?",
+              "pass_criteria": "Physically motivated pedaling acceleration into standing attack split during Shot 1 (center stick untouched), followed by smooth non-skidding deceleration and wheelbase-consistent curved merging in Shot 4 where bike_teal carves naturally toward Trail-East (image-right) on the open dirt apron while both bikes retain forward rolling velocity at Frame 480.",
+              "deduction_focus": "Deduct if either bike rotates in place or slides sideways crab-fashion to match inputs/end.png, turns the wrong way (exposing left non-drive side instead of swinging front wheel toward Trail-East / image-right), abruptly freezes to a dead stop before Frame 480, rides through the shrub bed off the dirt apron, or clips the center stick in Shot 1."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_four_shot_high_speed_trail_cinematography",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_entry_gimbal_tracking_code",
+            "title": "Shot 1 backward-tracking entry gimbal executes >= 11.0m 3D camera travel while keeping P01, P02, bike_dark, and bike_teal framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_entry_backward_track",
+              "must_frame_entities": [
+                "P01",
+                "P02",
+                "bike_dark",
+                "bike_teal"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 11.0,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot2_low_obstacle_tracking_code",
+            "title": "Shot 2 low-angle diagonal tracking gimbal executes >= 12.0m 3D camera travel while keeping both diverging riders and mountain bikes framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_low_split_and_branch_clear_track",
+              "must_frame_entities": [
+                "P01",
+                "P02",
+                "bike_dark",
+                "bike_teal"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 12.0,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot3_elevated_feature_crane_code",
+            "title": "Shot 3 elevated panoramic crane executes >= 9.0m 3D sweeping travel while keeping tabletop aerial rider and banked-berm rider framed simultaneously",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_elevated_feature_crane_arc",
+              "must_frame_entities": [
+                "P01",
+                "P02",
+                "bike_dark",
+                "bike_teal"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 9.0,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot4_runout_reunion_tracking_code",
+            "title": "Shot 4 lower runout backward-tracking gimbal executes >= 10.5m 3D camera travel converging cleanly onto Frame 480 with both riders and bikes inside frustum",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_4_runout_reunion_track",
+              "must_frame_entities": [
+                "P01",
+                "P02",
+                "bike_dark",
+                "bike_teal"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 10.5,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_four_shot_grammar_parallax_and_180_axis_vlm",
+            "title": "Four-shot high-speed MTB cinematography (chest gimbal @1-108 -> low 0.8m trunk-threading diagonal gimbal @109-240 -> 3.8m panoramic feature crane @241-372 -> runout gimbal @373-480) and strict 180-deg hemisphere consistency (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                85,
+                410
+              ],
+              "clip_pad_frames": 10,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-108, 109-240, 241-372, 373-480): (1) Distinct elevation and perspective contrast from Shot 1 chest-level backward gimbal to Shot 2's low-angle (~0.8m) fast diagonal tracking passing cleanly behind foreground East pine trunks without clipping, up to Shot 3's elevated (~3.8m) panoramic crane revealing the entire split-line park (tabletop jump, berm wall, branch crew, media deck, and uphill push-track), and back down to Shot 4's runout backward gimbal; (2) Strict 180-degree Trail-South/Southeast hemisphere preservation so P01 (Trail-West) always remains on screen-left and P02 (Trail-East) always remains on screen-right across every cut; (3) Smooth damped camera velocity matching and unobstructed sightlines onto key interactions.",
+              "pass_criteria": "Crisp match-on-action cuts at Frames 109, 241, and 373, natural foreground pine-trunk parallax in Shot 2 without camera-mesh clipping, sweeping panoramic multi-zone clarity in Shot 3, unwavering screen-left (P01) vs screen-right (P02) 180-degree spatial consistency, and generous breathing room around helmets and front tires.",
+              "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping P01 to screen-right and P02 to screen-left), if a camera clips through tree trunks or terrain, if foreground foliage hides the branch clearing or jump apex, or if rider helmets/front wheels suffer severe frame-edge cropping."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_mtb_rolling_suspension_and_human_gait_kinematics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_photographer_deck_planted_foot_anti_skating_code",
+            "title": "Planted-foot stance stability of photographer P05 atop flat timber_media_deck during camera-panning window (p75 horizontal slip speed <= 0.06 m/s)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": false,
+            "params": {
+              "actor_ids": [
+                "P05"
+              ],
+              "floor_entity": "timber_media_deck",
+              "frame_range": [
+                115,
+                365
+              ],
+              "stance_margin_m": 0.038,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.06,
+              "eps_max": 0.35
+            }
+          },
+          {
+            "id": "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm",
+            "title": "Distance-matched wheel rotation, wheelbase-coupled steering & banking kinematics, pedal/attack-stance biomechanics, and grounded hauling/uphill-walking gaits across all 6 actors and 3 bikes (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                20,
+                468
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the full-scene mechanical and biomechanical motion naturalness across all 3 mountain bikes and 6 humans: (1) Do all 6 wheels across bike_dark, bike_teal, and bike_return spin smoothly in proportion to ground distance traveled (zero frozen-wheel sliding or backward spinning)? (2) Do P01 and P02 coordinate crank-leg pedaling during Shot 1 acceleration, transition fluidly into level-crank flexed-limb standing attack posture through Zone B (with natural mid-air whip recovery and landing knee/elbow/fork absorption on P01, and smooth centripetal lean + leg pump on P02), and ease smoothly back onto saddles into Frame 480? (3) Do P03 and P04 exhibit genuine weight-leaning two-person hauling steps while dragging fallen_pine_branch, P05 pan smoothly with upper-body rotation on planted feet, and P06 walk uphill with alternating planted footsteps alongside bike_return?",
+              "pass_criteria": "True distance-matched wheel rotation on all 3 bikes, wheelbase-consistent curved tracking without crab-sliding, fluid rider transitions between seated pedaling, standing attack crouch, aerial whip/landing flexion, and berm pumping, plus natural grounded footsteps and torso mechanics on P03, P04, P05, and P06.",
+              "deduction_focus": "Deduct strictly from 4 for frozen/non-spinning bike wheels, sideways crab-sliding bikes, rigid mannequin riders whose knees/elbows fail to flex across crank strokes or jump landing, ice-skating footsteps on P03/P04/P06, or abrupt linear velocity kinks."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_15_park_entities_decoupled": {
+      "title": "全部 15 项公园实体（6 名角色 P01–P06、3 辆山地车、飞包跳台、高弯墙、断裂松枝、手持摄影机、平顶木台与林道地形）齐全且独立解耦"
+    },
+    "CP_D1_static_terrain_and_park_features_world_lock": {
+      "title": "静态三维地形与公园设施（trail_terrain、tabletop_jump_ramp、banked_berm_wall、timber_media_deck）跨四次切镜全片世界坐标零漂移锁定（<=2mm）"
+    },
+    "CP_D1_articulated_block_figures_bikes_and_3zone_forest_vlm": {
+      "title": "6 名关节分块纯色人物、3 辆可转向滚轮山地车、非平面飞包与 32° 高弯墙、木台及三维立体森林围合严格匹配粒度参考图（0–4 锚定）"
+    },
+    "CP_D2_off_camera_midcourse_cast_frame1_code": {
+      "title": "第 1 帧严格首帧视锥纯净度：中段全部 8 项配角、道具与木台（P03–P06、bike_return、fallen_pine_branch、timber_media_deck、media_camera_rig）在第 1 帧严格位于 Shot 1 视锥之外"
+    },
+    "CP_D2_off_camera_midcourse_cast_frame480_code": {
+      "title": "第 480 帧严格末帧视锥纯净度：中段全部 8 项配角、道具与木台（P03–P06、bike_return、fallen_pine_branch、timber_media_deck、media_camera_rig）在第 480 帧严格位于 Shot 4 视锥之外"
+    },
+    "CP_D2_start_edge_ssim": {
+      "title": "第 1 帧双骑手与林道走廊宏观轮廓对齐 inputs/start.png（林道核心区 Edge-SSIM，排除树冠碎叶噪点）"
+    },
+    "CP_D2_end_edge_ssim": {
+      "title": "第 480 帧末段汇合双骑手与朝林道东（画面右侧）外切深青山地车宏观轮廓对齐 inputs/end.png（林道核心区 Edge-SSIM）"
+    },
+    "CP_D2_start_and_end_boundary_fidelity_vlm": {
+      "title": "首尾双边界帧严格 1:1 空间锚定：第 1 帧精准还原 start.png、第 480 帧精准还原 end.png 且首尾两帧均仅双人双车可见（0–4 锚定）"
+    },
+    "CP_D3_p01_aerial_and_run_bike_contact": {
+      "title": "内线骑手 P01 与 bike_dark 全程 480 帧（含飞包腾空摆尾期）保持真实手把/脚踏人车接触（p90 间隙 <=25mm，零空中人车分离）"
+    },
+    "CP_D3_p02_berm_and_run_bike_contact": {
+      "title": "外线骑手 P02 与 bike_teal 全程 480 帧（含 26° 高弯墙倾斜压弯期）保持真实人车贴合接触（p90 间隙 <=25mm）"
+    },
+    "CP_D3_runout_reunion_tires_grounded": {
+      "title": "下游汇合直道及第 480 帧收尾期 bike_dark 与 bike_teal 双车轮胎紧贴 trail_terrain 滚行（p90 胎地间隙 <=25mm，零悬浮）"
+    },
+    "CP_D3_dual_crew_branch_drag_contact": {
+      "title": "护林双人组真实合力抓握拖枝（P03 与 P04 同时与 fallen_pine_branch 保持 <=38mm 物理接触持续 >=36 帧，零隔空自滑）"
+    },
+    "CP_D3_tabletop_ramp_takeoff_and_landing_contact": {
+      "title": "内线 bike_dark 真实驶上 tabletop_jump_ramp 起跳坡并落回缓冲下坡（起跳+落地段 <=40mm 胎坡接触累计 >=14 帧）"
+    },
+    "CP_D3_tabletop_apex_airborne_clearance": {
+      "title": "内线平顶飞包真实抛物线腾空：bike_dark 在腾空最高点帧（contact_frame）距 tabletop_jump_ramp 台面垂直净空 >=0.26m"
+    },
+    "CP_D3_berm_wall_high_banked_tire_contact": {
+      "title": "外线非平面高弯墙真实上墙压弯：bike_teal 前后轮在 32° banked_berm_wall 倾斜坡面上保持 <=40mm 贴壁接触持续 >=28 帧"
+    },
+    "CP_D3_photographer_deck_and_rig_contact": {
+      "title": "运动摄影师 P05 在分镜 2–3 全程双脚稳踏 timber_media_deck 且双手紧握 media_camera_rig（双向接触 <=35mm 持续 >=140 帧）"
+    },
+    "CP_D3_uphill_push_bike_contact": {
+      "title": "逆向返程骑手 P06 手扶 bike_return 车把且车轮稳贴东侧 trail_terrain 推车道滚行（双向接触 <=40mm 持续 >=140 帧）"
+    },
+    "CP_D3_multi_pair_park_non_penetration": {
+      "title": "三辆山地车、双人清障组、跳台、高弯墙、断松枝、木台与林道地形 9 组关键配对全片 480 帧零体积穿模（2.5mm 内缩 BVH 检测）"
+    },
+    "CP_D4_dual_mtb_full_course_displacement_code": {
+      "title": "双主力山地车全赛道三维俯冲位移核验（P01/bike_dark 路程 >=68m、P02/bike_teal 外弧路程 >=70m，净位移均 >=55m）"
+    },
+    "CP_D4_midcourse_crew_branch_and_uphill_return_displacement_code": {
+      "title": "中段生活世界三维位移核验（P03/P04 与断松枝向林道东拖离 >=3.0m、P06 推 bike_return 逆向上山 >=14.0m、手持摄影机宽幅摇摄 >=0.28m）"
+    },
+    "CP_D4_branch_clear_tabletop_whip_and_berm_carve_causality_vlm": {
+      "title": "中段多线并发物理因果：入弯前双人清障完毕挥手放行 + 内线抛物线腾空摆尾与落地避震压缩 vs 外线高弯墙向心压弯 + 摄影摇镜与逆向推车（0–4 锚定）"
+    },
+    "CP_D4_split_divergence_and_runout_reunion_causality_vlm": {
+      "title": "首段踩踏提速站立分线（避让中央干木棍）与末段柔和控速、外弧收弯汇合至 end.png 持续前滚状态因果链（0–4 锚定）"
+    },
+    "CP_D5_shot1_entry_gimbal_tracking_code": {
+      "title": "分镜 1 上游胸位后退跟拍相机真实三维位移 >=11.0m 且全程稳框双骑手与双山地车"
+    },
+    "CP_D5_shot2_low_obstacle_tracking_code": {
+      "title": "分镜 2 低机位（0.8m）斜向跟拍相机真实三维位移 >=12.0m 且全程稳框高速分线双骑手与双车"
+    },
+    "CP_D5_shot3_elevated_feature_crane_code": {
+      "title": "分镜 3 高机位（3.8m）全景弧线摇臂相机真实三维位移 >=9.0m 且同时稳框飞包腾空车与高弯墙压弯车"
+    },
+    "CP_D5_shot4_runout_reunion_tracking_code": {
+      "title": "分镜 4 下游汇合后退跟拍相机真实三维位移 >=10.5m 且平顺收敛至第 480 帧双人双车构图"
+    },
+    "CP_D5_four_shot_grammar_parallax_and_180_axis_vlm": {
+      "title": "四分镜高速山地车视听语言（胸位跟拍 -> 0.8m 穿松树干视差低跟拍 -> 3.8m 全景剧场摇臂 -> 汇合跟拍）与严格 180° 左右轴线保持（0–4 锚定）"
+    },
+    "CP_D6_photographer_deck_planted_foot_anti_skating_code": {
+      "title": "摄影师 P05 在平顶木台 timber_media_deck 上摇镜跟拍期间支撑脚抗滑步检测（p75 水平滑移速度 <=0.06 m/s）"
+    },
+    "CP_D6_wheel_roll_suspension_banking_and_crew_gait_vlm": {
+      "title": "三车六轮真实路程匹配滚动、轴距转向跟随与向心压弯、踩踏/攻击骑姿/落地缓冲生物力学及清障拖枝与上山推车步态自然度（0–4 锚定）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}
