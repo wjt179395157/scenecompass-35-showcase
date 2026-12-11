@@ -168,32 +168,35 @@ window.SCENECOMPASS_BUNDLE = {
       },
       {
         "index": 6,
-        "task_id": "4d_001_rec_vid",
+        "task_id": "4d_028_rec_vid",
         "track": "4D_Track",
         "major": "rec_vid",
         "fine_subtype": "4d_video_rec",
         "cell": "G1_C1",
-        "cell_label": "粗体块素模 · 纯灰白",
+        "cell_label": "关节体块白模 · 分件纯色",
         "mave_prebuilt": false,
-        "status": "planned",
-        "focus": "多辆遥控赛车高速压弯超车轨迹、移动跟拍相机自运动解耦与赛道护栏闭合",
+        "status": "published",
+        "focus": "工业大厅 7 人现代舞高空托举、180° 倒立缓降、外围散点翻滚与六人锁臂水平悬空人桥多机位重建",
         "category": "reconstruction",
         "category_zh": "重建",
         "category_en": "Reconstruction",
         "track_short": "4D",
         "subtype_zh": "动态视频四维重建",
-        "summary": "多辆遥控赛车高速压弯超车轨迹、移动跟拍相机自运动解耦与赛道护栏闭合",
+        "summary": "工业大厅 7 人现代舞高空托举、180° 倒立缓降、外围散点翻滚与六人锁臂水平悬空人桥多机位重建",
         "subtype_en": "Dynamic Video 4D Reconstruction",
-        "cell_label_zh": "粗体块素模 · 纯灰白",
-        "cell_label_en": "Blockout Proxy · Clay",
-        "summary_zh": "多辆遥控赛车高速压弯超车轨迹、移动跟拍相机自运动解耦与赛道护栏闭合",
-        "summary_en": "Multi-car RC race high-speed cornering, overtaking trajectories, moving-camera ego-motion decoupling, and barrier closure.",
+        "cell_label_zh": "关节体块白模 · 分件纯色",
+        "cell_label_en": "Articulated Block-Figure · Multi-Part Flat",
+        "summary_zh": "38.56 秒多机位群像重建：多层交叉楼梯工业大厅内 7 名舞者高空垂直托举、倒置旋转缓降、地面翻滚汇聚及六人锁臂水平悬空托举双次起落",
+        "summary_en": "38.56s multi-camera 7-dancer industrial-hall reconstruction: 3-lifter overhead hoist, 180-deg inverted lowering, outer floor rolls, and 6-supporter horizontal arm-bridge suspension.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "thumb": "media/4d_028_rec_vid/thumb.jpg",
+        "title_zh": "工业大厅七人现代舞高空托举、180° 倒立缓降、外围地面翻滚与六人锁臂水平悬空人桥多机位重建（38.56秒 · 964帧）",
+        "title_en": "Industrial-Hall Seven-Dancer Ensemble Overhead Lift, Inverted Descent, Floor Dispersal, and Six-Supporter Horizontal Arm-Bridge Reconstruction"
       },
       {
         "index": 7,
-        "task_id": "4d_002_rec_vid",
+        "task_id": "4d_033_rec_vid",
         "track": "4D_Track",
         "major": "rec_vid",
         "fine_subtype": "4d_video_rec",
@@ -201,18 +204,18 @@ window.SCENECOMPASS_BUNDLE = {
         "cell_label": "精细无贴图素模 · 物体单色",
         "mave_prebuilt": false,
         "status": "planned",
-        "focus": "母女客厅打扫双角色时空协同、工具全时段闭合抓握与俯身擦拭支撑姿态",
+        "focus": "超大玩具障碍赛场攀爬自行车：手套摆巨型铅笔独木桥、跨字母积木后轮点跳、低横杆俯身钻越、扑克牌跳台与双角度空中回放",
         "category": "reconstruction",
         "category_zh": "重建",
         "category_en": "Reconstruction",
         "track_short": "4D",
         "subtype_zh": "动态视频四维重建",
-        "summary": "母女客厅打扫双角色时空协同、工具全时段闭合抓握与俯身擦拭支撑姿态",
+        "summary": "超大玩具障碍赛场攀爬自行车：手套摆巨型铅笔独木桥、跨字母积木后轮点跳、低横杆俯身钻越、扑克牌跳台与双角度空中回放",
         "subtype_en": "Dynamic Video 4D Reconstruction",
         "cell_label_zh": "精细无贴图素模 · 物体单色",
         "cell_label_en": "Detailed Proxy · Object Solid",
-        "summary_zh": "母女客厅打扫双角色时空协同、工具全时段闭合抓握与俯身擦拭支撑姿态",
-        "summary_en": "Mother-daughter living-room cleaning coordination, continuous tool grasping, and grounded bending/wiping postures.",
+        "summary_zh": "超大玩具障碍赛场攀爬自行车：手套摆巨型铅笔独木桥、跨字母积木后轮点跳、低横杆俯身钻越、扑克牌跳台与双角度空中回放",
+        "summary_en": "43.88s oversized toy-course trials bike reconstruction: glove pencil placement, narrow pencil-beam hops, low crossbar duck-under, playing-card ramp jump, and dual-angle aerial replay.",
         "has_generation": false,
         "has_evaluation": false
       },
@@ -934,10 +937,574 @@ window.SCENECOMPASS_BUNDLE = {
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-11 03:25 UTC",
-    "published_count": 4
+    "updated_at": "2026-12-11 03:52 UTC",
+    "published_count": 5
   },
   "cases": {
+    "4d_028_rec_vid": {
+      "task_id": "4d_028_rec_vid",
+      "title_en": "Industrial-Hall Seven-Dancer Ensemble Overhead Lift, Inverted Descent, Floor Dispersal, and Six-Supporter Horizontal Arm-Bridge Reconstruction",
+      "title_zh": "工业大厅七人现代舞高空托举、180° 倒立缓降、外围地面翻滚与六人锁臂水平悬空人桥多机位重建（38.56秒 · 964帧）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "reconstruction",
+      "category_zh": "重建",
+      "category_en": "Reconstruction",
+      "subtype_zh": "动态视频四维重建",
+      "subtype_en": "Dynamic Video 4D Reconstruction",
+      "granularity_label_zh": "关节体块白模 · 分件纯色",
+      "granularity_label_en": "Articulated Block-Figure · Multi-Part Flat",
+      "specs": {
+        "resolution": "1920 × 1080",
+        "fps": "25 fps",
+        "frames": 964,
+        "duration": "38.56 s (Multi-Shot)",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "media": [
+        {
+          "label_zh": "inputs/reference.mp4（待重建高难多机位原片 · 1920×1080 · 25 fps · 964 帧：工业大厅 7 人高空托举与锁臂悬空人桥）",
+          "label_en": "inputs/reference.mp4 (Reference Multi-Camera Performance · 1920x1080 · 25 fps · 964 frames · 38.56s)",
+          "path": "media/4d_028_rec_vid/reference.mp4",
+          "kind": "video",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/granularity_reference.png（无文字关节体块白模 · 分件纯色几何粒度参考图）",
+          "label_en": "inputs/granularity_reference.png (Text-Free Articulated Block-Figure · Multi-Part Flat Granularity Reference)",
+          "path": "media/4d_028_rec_vid/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Task: Four-Dimensional Multi-Camera Ensemble Reconstruction — Industrial-Hall Seven-Dancer Overhead Acrobatic Lift, Inverted Descent, Floor Dispersal & Six-Supporter Horizontal Arm-Bridge Suspension\n\nReconstruct the entire **38.56-second** (`964 frames` at `25 fps`, `1920 × 1080`) seven-person contemporary acrobatic choreography and multi-story industrial concrete hall from `inputs/reference.mp4` as **one continuous, metric-consistent 3D performance** in Blender 4.5 LTS. Model all characters and hall structures following the **articulated block-figure white-model granularity and untextured multi-part flat-color shading** shown in `inputs/granularity_reference.png` (zero photorealistic textures or video-frame UV projection), and render `submission/output.mp4` through synchronized multi-shot cameras matching the exact cut timing and framing of `inputs/reference.mp4`.\n\n## 1. Fixed World-Space Hall Compass, Seven-Dancer Cast & Architectural Blockout\n\n1. **Fixed World-Space Hall Directions (Anchored to the Symmetric Wide Shots of `inputs/reference.mp4`)**:\n   - **`Hall-Rear` (North / Up-stage)**: Away from the cameras, toward the central steel lattice tower, symmetrical criss-crossing concrete X-staircases, curved low seating pit, and rear industrial window bays.\n   - **`Hall-Front` (South / Down-stage)**: Toward the cameras, across the fixed horizontal `floor_light_strip` into the broad polished foreground floor.\n   - **`Hall-Left` (West)** and **`Hall-Right` (East)**: Screen-left and screen-right across all seven shots (all cameras remain strictly on the `Hall-Front` hemisphere looking `Hall-Rear`ward so `Hall-Left` stays on screen-left and `Hall-Right` stays on screen-right across every cut).\n\n2. **White-Model Granularity (`inputs/granularity_reference.png`) & Complete Seven-Dancer Cast**:\n   - Rig all **7 performers** as separate, independently articulated block-figure proxies matching `inputs/granularity_reference.png` (rounded block heads with front directional visor/face bands, two-part chest/pelvis torsos, segmented upper/lower arms and legs, distinct hand and foot blocks, and untextured multi-part flat matte colors distinguishing garment/body regions):\n     - **`P01` (`p01_soloist`)**: Central female soloist in a **flat white tank top and flat black trousers**, tracked continuously from her opening walk-in through the high overhead lift, inverted descent, and horizontal arm-bridge suspension.\n     - **`P02`, `P03`, `P04` (`p02_lifter_a`, `p03_lifter_b`, `p04_lifter_c`)**: Three male lifters with **flat skin-tone upper torsos and flat black trousers** who execute the central overhead hoist, two-person inverted catch-and-lowering, outer floor rolls, and central/end bracing in the horizontal suspension bridge.\n     - **`P05`, `P06`, `P07` (`p05_ensemble_a`, `p06_ensemble_b`, `p07_ensemble_c`)**: Three female ensemble dancers in **flat white tops and flat black trousers** who execute simultaneous left/rear/right floor lunges, crawls, and wide-span lateral dispersal during the lift before locking into the 7-person floor arc and wrist-to-shoulder support bridge.\n   - **Multi-Level Industrial Hall Architecture (Fixed in World Space Across All Cuts)**:\n     - **`hall_floor` & `floor_light_strip`**: Expansive flat hall floor with restrained specular reflection cue, plus the fixed low horizontal glowing bar (`floor_light_strip`) running laterally (`Hall-Left` to `Hall-Right`) in the down-stage foreground as an invariant depth and occlusion landmark.\n     - **`central_lattice_tower`**: Vertical open-frame steel scaffolding tower rising behind the center of the dance bay.\n     - **`paired_x_staircases`**: Symmetrical multi-flight concrete staircases with landings criss-crossing behind `central_lattice_tower` on both `Hall-Left` and `Hall-Right`.\n     - **`hall_columns_and_enclosure`**: Four major vertical concrete columns flanking the dance bay, curved low rear pit curb behind the tower, multi-bay rear window wall, and overhead truss ceiling blockout (never leave the background as an empty void).\n\n## 2. Multi-Shot Cut Timeline & Full-Cast Load-Transfer Choreography (`964 Frames` @ `25 fps`)\n\nReconstruct one continuous 3D world state (`Frames 1..964`) observed through the reference camera cuts below—a cut changes the viewing lens/position only and must never teleport a dancer's 3D pose, velocity, or support grip:\n\n1. **Phase 1 · Shot 1 (`Frames 1 – 175`, `0.00 – 7.00 s`) — Low-Medium Entrance, Group Convergence & Tilted Overhead Lift**:\n   - **Camera (`shot_1_low_medium_lift`)**: Low-angle medium-wide camera tracking inward from `Hall-Front` toward the central group beneath `central_lattice_tower`.\n   - **Action & Load Transfer**: `P01` walks `Hall-Rear`ward through the ensemble opening; `P02`, `P03`, and `P04` close smoothly around her waist and hips (zero body interpenetration), bend their knees, and **hoist `P01` vertically overhead (`Frames 70 – 135`, lifting `P01`'s pelvis above shoulder height with arms extended aloft)** before rotating/tilting her body into an angled inverted transition (`Frames 136 – 175`), while `P05` (`Hall-Left`), `P06` (center-rear), and `P07` (`Hall-Right`) sweep outward in synchronized floor-level lunges and arches.\n\n2. **Phase 2 · Shot 2 (`Frames 176 – 330`, `7.00 – 13.20 s`) & Shot 3 (`Frames 331 – 420`, `13.20 – 16.80 s`) — Symmetric Wide Inverted Lowering, Outer Floor Rolls & Upright Regrouping**:\n   - **Cameras**: Hard cut at `Frame 176` to **`shot_2_symmetric_hall_wide_a`** (centered floor-level wide framing all four columns, `paired_x_staircases`, `central_lattice_tower`, and `floor_light_strip`); hard cut at `Frame 331` to **`shot_3_medium_upright_regroup`** (medium group framing around `P01`).\n   - **Action & Load Transfer**: At `Frame 176`, `P01` is inverted vertically upside-down (`feet pointing toward ceiling`) held securely by two central lifters (`P03`, `P04`) while the third male dancer (`P02`) peels outward to `Hall-Right` alongside `P07` on hands-and-knees and `P05` kneels/rolls on `Hall-Left`. `P03` and `P04` **control `P01`'s smooth rotational descent until `P01`'s feet plant back onto `hall_floor`**, unloading their hands only after her feet bear weight. In Shot 3 (`Frames 331 – 420`), `P01` turns upright among `P02..P04` as all outer dancers begin converging back toward center.\n\n3. **Phase 3 · Shot 4 (`Frames 421 – 537`, `16.80 – 21.48 s`), Shot 5 (`Frames 538 – 574`, `21.48 – 22.96 s`) & Shot 6 (`Frames 575 – 691`, `22.96 – 27.64 s`) — Wide-to-Medium Seven-Dancer Convergence into Low Interlocked Floor Arc**:\n   - **Cameras**: Hard cut at `Frame 421` back to **`shot_4_symmetric_hall_wide_b`** (`Frames 421 – 691` spanning the wide convergence and medium-wide low cluster tightening at `Frames 538` and `575`).\n   - **Action**: All 7 dancers (`P01..P07`) converge cleanly behind `floor_light_strip` directly beneath `central_lattice_tower` without clipping one another, kneeling and crouching together into a compact semicircle where `P02..P07` interlock forearms and shoulders behind and beside `P01`.\n\n4. **Phase 4 · Shot 7 (`Frames 692 – 964`, `27.64 – 38.56 s`) — Close Group Tracking: Six-Supporter Horizontal Arm-Bridge Suspension & Dual Rise-and-Pitch Finale**:\n   - **Camera (`shot_5_close_bridge_suspension`, `Frames 692 – 964`)**: Tight medium-close front/slightly-elevated camera just `Hall-Front` of `floor_light_strip` framing all 7 crouched performers and the curved rear pit behind them, executing subtle vertical/push adjustments as `P01` pitches and rises.\n   - **Action & Distributed Load Transfer**:\n     - `P05` and `P06` (`Hall-Left`), `P04` (center-back), and `P03`, `P07`, `P02` (`Hall-Right`) kneel/squat in a tight row, **extending and locking their arms to grip `P01`'s outstretched wrists, forearms, shoulders, and torso as `P01` pitches forward into a horizontal face-down suspension (`Frames 692 – 795`)** hovering above `hall_floor` behind `floor_light_strip`!\n     - Over `Frames 796 – 855`, the six supporters press upward on `P01`'s hips and arms to **raise `P01` smoothly into a standing upright pose** at center; over `Frames 856 – 918`, `P01` pitches forward a second time onto the six-person interlocked arm bridge (`head dipping low toward Hall-Front`), before being guided back up into the final poised upright 7-person tableau (`Frames 919 – 964`).\n\n## 3. Physical & Kinematic Constraints\n\n- **Closed Load-Bearing Contacts & Zero Hidden Supports**: Hands/forearms of supporting dancers must close onto `P01`'s hips, torso, shoulders, or wrists *before* `P01`'s feet leave `hall_floor` (never attach `P01` to invisible constraints or `central_lattice_tower`; zero mid-air floating without closed lifter contact; zero mesh interpenetration).\n- **Grounded Foot/Knee Support**: Loaded feet and kneeling shins of all 7 dancers must plant firmly on `hall_floor` without skating or sinking below the floor plane.\n- **Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1920 × 1080`, `25 fps`, `964 frames`, `38.56 s`, H.264, no audio), and `submission/scene_manifest.json` conforming to `SCENE_MANIFEST.md`.\n",
+      "prompt_md_zh": "# 任务：四维多机位大群像动态重建 —— 工业大厅七人现代舞高空托举、倒立缓降、地面散点翻滚与六人锁臂水平悬空人桥\n\n将参考视频 `inputs/reference.mp4`（`1920 × 1080`，`25 fps` 共 `964 帧`，`38.56 秒`）中的工业混凝土大厅与**七人现代舞杂技编队**完整重建为 Blender 4.5 LTS 中**单一连续、全局度量一致的三维动态世界**。严格遵循 `inputs/granularity_reference.png` 所示的**关节体块白模几何粒度与无贴图分件纯色（Multi-Part Flat Color）风格**（严禁使用照片纹理或将原视频帧投射为 UV 贴图），通过与原片切镜时间、视角及构图严格同步的多机位相机直接渲染输出 `submission/output.mp4`。\n\n## 1. 固定世界空间大厅四向基准、七名舞者编制与多层建筑白模底座\n\n1. **全片统一世界空间大厅方位（以原片对称全景镜头为基准）**：\n   - **`大厅远端（Hall-Rear / 北）`**：背离镜头，朝向中央钢结构格构塔架、左右交叉混凝土双跑 X 形楼梯、弧形下沉围栏及后排工业采光窗一侧。\n   - **`大厅近端（Hall-Front / 南）`**：朝向摄像机一侧，跨过地面固定横向发光灯带 `floor_light_strip` 延伸至前景开阔水磨石地面。\n   - **`大厅左侧（Hall-Left / 西）` 与 `大厅右侧（Hall-Right / 东）`**：对应原片画面左右两侧；全片所有分镜机位均位于 `大厅近端` 半球朝 `大厅远端` 拍摄，确保切镜前后 **`Hall-Left` 恒在屏幕左、`Hall-Right` 恒在屏幕右**。\n\n2. **白模几何粒度（参照 `inputs/granularity_reference.png`）与原片 7 名舞者 100% 独立骨骼解耦**：\n   - 经逐帧核对，原片全程共有 **7 名舞者**，必须建为 7 套独立可编辑的关节化体块白模（圆角体块头配正面朝向面部色带、上下分体躯干、分段式可动四肢与独立手脚体块，采用无贴图分件纯色区分上身与黑色长裤）：\n     - **`P01`（`p01_soloist`）**：核心女领舞（**纯白背心上衣 + 纯黑长裤**），全程贯穿入场、高空垂直托举、倒立旋转缓降与水平前倾悬空人桥。\n     - **`P02`、`P03`、`P04`（`p02_lifter_a`、`p03_lifter_b`、`p04_lifter_c`）**：三名男托举舞者（**肤色上身躯干 + 纯黑长裤**），负责前半段合力高举与双人倒立接应缓降、中段右侧地面爬行翻滚及后半段锁臂人桥核心承重。\n     - **`P05`、`P06`、`P07`（`p05_ensemble_a`、`p06_ensemble_b`、`p07_ensemble_c`）**：三名女群舞者（**纯白上衣 + 纯黑长裤**），前半段分别在左、中后、右三路同步完成大幅度下腰、地面跪滑翻滚与外围展开，后半段汇入中心锁臂人桥握持领舞手腕与肩臂。\n   - **多层工业大厅建筑结构（粗体块纯色白模，所有镜头共享同一固定三维建筑）**：\n     - **`hall_floor` 与 `floor_light_strip`**：带克制镜面反射感的大厅平整地面，以及前景固定不动的低矮横向水平灯条 `floor_light_strip`（作为深度标尺与前后遮挡基准）。\n     - **`central_lattice_tower`**：舞台正中后方竖向贯通的镂空钢格构塔架。\n     - **`paired_x_staircases`**：塔架后方左右对称交叉攀升的多层混凝土楼梯与休息平台。\n     - **`hall_columns_and_enclosure`**：舞台两侧四根主混凝土立柱、塔架后下方弧形矮墙围栏、后排多跨采光窗墙与顶部钢屋架体块（严禁留空背景）。\n\n## 2. 多机位切镜时间轴与七人承重传力编舞（`964 帧` @ `25 fps`）\n\n在同一个连续演进的三维时间轴（`Frames 1..964`）上复现以下多机位镜头与多人力学传递（切镜只切换摄像机，严禁在切镜帧发生舞者位置跳变或抓握瞬移）：\n\n1. **阶段一 · 分镜 1（`Frames 1 – 175`，`0.00 – 7.00 s`）—— 低仰角中景跟拍：领舞穿插进场、三人合力高空垂直托举与空中倾斜转换**：\n   - **机位（`shot_1_low_medium_lift`）**：低机位中景向 `大厅远端` 推进跟拍。\n   - **群体动作与承重传力**：`P01` 向 `大厅远端` 步入人群开口；`P02`、`P03`、`P04` 合围贴近其腰胯（双手真实贴合承重面、零身体穿模），屈膝蹬伸发力**将 `P01` 垂直高举过顶（`Frames 70 – 135`，`P01` 双臂高举、骨盆抬升至托举者肩部以上）**，随后在空中将其旋转倾斜过渡至倒置姿态（`Frames 136 – 175`）；与此同时，外围 `P05`（左）、`P06`（中后）、`P07`（右）同步向两侧完成大幅度下腰与低姿弓步铺开。\n\n2. **阶段二 · 分镜 2（`Frames 176 – 330`，`7.00 – 13.20 s`）与分镜 3（`Frames 331 – 420`，`13.20 – 16.80 s`）—— 对称贴地大远景：双人接应倒立缓降落地、外围四人地面翻滚与起身重组**：\n   - **机位**：`Frame 176` 硬切至 **`shot_2_symmetric_hall_wide_a`**（对称贴地大远景，完整框入四立柱、交叉双楼梯、中央塔架与前景横向灯条）；`Frame 331` 硬切至 **`shot_3_medium_upright_regroup`**（中心中近景重组镜头）。\n   - **群体动作与承重传力**：`Frame 176` 切入时 `P01` 处于头下脚上垂直倒立姿态，由中央两名男舞者（`P03`、`P04`）稳固托抱肩背，另一名男舞者 `P02` 已向外撤至 `大厅右侧` 与 `P07` 协同完成贴地俯撑与挺身翻滚，左侧 `P05` 同步单膝跪撑延展；随后 `P03` 与 `P04` **受控缓冲下放 `P01` 直至其双脚重新踏实 `hall_floor` 承重后才卸载双手**。分镜 3（`Frames 331 – 420`）中 `P01` 站稳转身，外围舞者开始向中央塔架前聚拢。\n\n3. **阶段三 · 分镜 4–6（`Frames 421 – 691`，`16.80 – 27.64 s`）—— 全景至中景递进：七人向中心塔架汇聚并压低结成锁臂地平弧阵**：\n   - **机位（`shot_4_symmetric_hall_wide_b`）**：`Frame 421` 切回对称大远景（并在 `Frame 538`、`Frame 575` 随原片递进至中景编队视角）。\n   - **群体动作**：全部 7 名舞者（`P01..P07`）沿地面无碰撞汇集至 `floor_light_strip` 后侧、`central_lattice_tower` 正下方，同步屈膝压低重心跪坐成紧密半圆弧阵，六名队友手臂相互搭扣结成承重支撑排。\n\n4. **阶段四 · 分镜 7（`Frames 692 – 964`，`27.64 – 38.56 s`）—— 近景正面微俯拍：六人锁臂水平悬空托举领舞与双次起落终章**：\n   - **机位（`shot_5_close_bridge_suspension`，`Frames 692 – 964`）**：贴近 `floor_light_strip` 前方的正面微俯中近景（清晰拍出全部 7 人上半身抓握关系及后方弧形矮墙背景），随领舞起落平滑微调构图。\n   - **六人锁臂水平悬空承重**：\n     - 左侧 `P05`、`P06`，正后方 `P04`，以及右侧 `P03`、`P07`、`P02` 呈半跪紧靠队列，**六双手分别紧握向两侧平展双臂的 `P01` 的左右手腕、前臂、肩腋与腰背，将向前俯扑的 `P01` 水平悬空托举在地面上方（`Frames 692 – 795`）**！\n     - `Frames 796 – 855`，六名队友双手协同托推 `P01` 腰胯与手臂，**将其平稳推举回中心直立站姿**；`Frames 856 – 918`，`P01` 再次向前俯身压上六人锁臂人桥缓冲下沉，最终于 `Frames 919 – 964` 再度被众人托扶升起定格在七人拱卫终态。\n\n## 3. 物理规律与运动学硬性约束\n\n- **先闭合接触再转移重量（严禁隐形吊威亚）**：每次离地托举与水平悬空前，承重舞者的手掌/前臂必须先真实贴合 `P01` 躯干或四肢（严禁将 `P01` 绑定在塔架或空气中悬空自升，严禁穿模）。\n- **接地支撑防滑步**：承重站立脚掌与跪地小腿在发力期间必须稳固贴合 `hall_floor`（零陷地、零溜冰漂移）。\n- **交付物要求**：保存 `submission/scene.blend`、`submission/output.mp4`（`1920 × 1080`，`25 fps`，`964 帧`，`38.56 s`，无音频 H.264）以及符合 `SCENE_MANIFEST.md` 规范的 `submission/scene_manifest.json`。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nPopulate `submission/scene_manifest.json` with exact object names from `submission/scene.blend` and 1-based frame indices (`1` to `964`):\n\n```json\n{\n  \"entities\": {\n    \"p01_soloist\": { \"object_names\": [\"<meshes_or_rig_of_central_white_top_soloist_P01>\"] },\n    \"p02_lifter_a\": { \"object_names\": [\"<meshes_or_rig_of_male_lifter_P02>\"] },\n    \"p03_lifter_b\": { \"object_names\": [\"<meshes_or_rig_of_male_lifter_P03>\"] },\n    \"p04_lifter_c\": { \"object_names\": [\"<meshes_or_rig_of_male_lifter_P04>\"] },\n    \"p05_ensemble_a\": { \"object_names\": [\"<meshes_or_rig_of_left_white_top_dancer_P05>\"] },\n    \"p06_ensemble_b\": { \"object_names\": [\"<meshes_or_rig_of_center_white_top_dancer_P06>\"] },\n    \"p07_ensemble_c\": { \"object_names\": [\"<meshes_or_rig_of_right_white_top_dancer_P07>\"] },\n    \"central_lattice_tower\": { \"object_names\": [\"<central_steel_scaffolding_tower_meshes>\"] },\n    \"paired_x_staircases\": { \"object_names\": [\"<left_and_right_crisscross_concrete_staircase_meshes>\"] },\n    \"floor_light_strip\": { \"object_names\": [\"<foreground_horizontal_light_bar_meshes>\"] },\n    \"hall_columns_and_enclosure\": { \"object_names\": [\"<four_main_columns_rear_pit_walls_and_roof_meshes>\"] },\n    \"hall_floor\": { \"object_names\": [\"<industrial_hall_floor_slab_mesh>\"] }\n  },\n  \"shots\": {\n    \"shot_1_low_medium_lift\": {\n      \"camera_object\": \"<camera_for_frames_1_to_175>\",\n      \"start_frame\": 1,\n      \"end_frame\": 175\n    },\n    \"shot_2_symmetric_hall_wide_a\": {\n      \"camera_object\": \"<camera_for_frames_176_to_330>\",\n      \"start_frame\": 176,\n      \"end_frame\": 330\n    },\n    \"shot_3_medium_upright_regroup\": {\n      \"camera_object\": \"<camera_for_frames_331_to_420>\",\n      \"start_frame\": 331,\n      \"end_frame\": 420\n    },\n    \"shot_4_symmetric_hall_wide_b\": {\n      \"camera_object\": \"<camera_for_frames_421_to_691>\",\n      \"start_frame\": 421,\n      \"end_frame\": 691\n    },\n    \"shot_5_close_bridge_suspension\": {\n      \"camera_object\": \"<camera_for_frames_692_to_964>\",\n      \"start_frame\": 692,\n      \"end_frame\": 964\n    }\n  },\n  \"events\": {\n    \"three_lifter_overhead_hoist\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"inverted_controlled_descent_to_floor\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"seven_dancer_low_arc_convergence\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"six_supporter_horizontal_arm_bridge\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n请将以下占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名与 1 起始整数帧号（`1` 至 `964`）并保存为 `submission/scene_manifest.json`：\n\n```json\n{\n  \"entities\": {\n    \"p01_soloist\": { \"object_names\": [\"<核心女领舞P01网格或骨骼名>\"] },\n    \"p02_lifter_a\": { \"object_names\": [\"<男托举舞者P02网格或骨骼名>\"] },\n    \"p03_lifter_b\": { \"object_names\": [\"<男托举舞者P03网格或骨骼名>\"] },\n    \"p04_lifter_c\": { \"object_names\": [\"<男托举舞者P04网格或骨骼名>\"] },\n    \"p05_ensemble_a\": { \"object_names\": [\"<左侧女群舞P05网格或骨骼名>\"] },\n    \"p06_ensemble_b\": { \"object_names\": [\"<中路女群舞P06网格或骨骼名>\"] },\n    \"p07_ensemble_c\": { \"object_names\": [\"<右侧女群舞P07网格或骨骼名>\"] },\n    \"central_lattice_tower\": { \"object_names\": [\"<中央镂空钢格构塔架网格名>\"] },\n    \"paired_x_staircases\": { \"object_names\": [\"<左右对称交叉X形混凝土楼梯网格名>\"] },\n    \"floor_light_strip\": { \"object_names\": [\"<前景固定横向地面灯条网格名>\"] },\n    \"hall_columns_and_enclosure\": { \"object_names\": [\"<四根大厅主立柱、后方弧形矮墙与窗墙屋顶网格名>\"] },\n    \"hall_floor\": { \"object_names\": [\"<工业大厅地面网格名>\"] }\n  },\n  \"shots\": {\n    \"shot_1_low_medium_lift\": {\n      \"camera_object\": \"<1-175帧低仰角跟拍相机名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 175\n    },\n    \"shot_2_symmetric_hall_wide_a\": {\n      \"camera_object\": \"<176-330帧对称全景相机名>\",\n      \"start_frame\": 176,\n      \"end_frame\": 330\n    },\n    \"shot_3_medium_upright_regroup\": {\n      \"camera_object\": \"<331-420帧中景重组相机名>\",\n      \"start_frame\": 331,\n      \"end_frame\": 420\n    },\n    \"shot_4_symmetric_hall_wide_b\": {\n      \"camera_object\": \"<421-691帧汇聚全景/中景相机名>\",\n      \"start_frame\": 421,\n      \"end_frame\": 691\n    },\n    \"shot_5_close_bridge_suspension\": {\n      \"camera_object\": \"<692-964帧近景六人锁臂人桥相机名>\",\n      \"start_frame\": 692,\n      \"end_frame\": 964\n    }\n  },\n  \"events\": {\n    \"three_lifter_overhead_hoist\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"inverted_controlled_descent_to_floor\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"seven_dancer_low_arc_convergence\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"six_supporter_horizontal_arm_bridge\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — Dynamic Multi-Camera Video Reconstruction)\n\n1. **Authorized Inputs**: `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, `inputs/reference.mp4` (`1920 × 1080`, `25 fps`, `964 frames`), and `inputs/granularity_reference.png`.\n2. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..964` at `25 fps`) containing all 7 separately rigged performers, multi-level industrial hall architecture, and synchronized multi-shot cameras.\n   - `submission/output.mp4`: Rendered `1920 × 1080`, `25 fps`, `964 frames` (`38.56 s`), H.264 (`yuv420p`) video without audio.\n   - `submission/scene_manifest.json`: Valid JSON matching `SCENE_MANIFEST.md`.\n",
+      "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 多机位动态视频四维重建）\n\n1. **允许读取输入**：`CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md`、`inputs/reference.mp4`（`1920 × 1080`，`25 fps` 共 `964 帧`）与 `inputs/granularity_reference.png`。\n2. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：包含全部 7 名独立骨骼解耦舞者、多层工业大厅建筑与多机位切镜时间轴的 Blender 4.5 LTS 动态场景。\n   - `submission/output.mp4`：`1920 × 1080`、`25 fps`、`964 帧`（`38.56 s`）无音频 H.264 视频。\n   - `submission/scene_manifest.json`：符合 `SCENE_MANIFEST.md` 规范的场景清单。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_028_rec_vid\",\n  \"original_task_id\": \"4d_171_rec_vid\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"video_guided_generation\",\n  \"subtype\": \"reconstruction\",\n  \"modality\": \"reference_video\",\n  \"title\": \"Industrial-Hall Seven-Dancer Ensemble Overhead Lift, Inverted Descent, Floor Dispersal, and Six-Supporter Horizontal Arm-Bridge Reconstruction\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/reference.mp4\",\n      \"role\": \"reference_video\",\n      \"bytes\": 20394138,\n      \"sha256\": \"66a56658f7343c658bc7b531a5503fd1061e5264a1b09f1bfbafba330918dfb3\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1920,\n      1080\n    ],\n    \"fps\": 25,\n    \"frames\": 964,\n    \"duration_seconds\": 38.56,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"rendered_video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"4.5 LTS\"\n}",
+      "eval_spec": {
+        "task_id": "4d_028_rec_vid",
+        "track": "4D_Track",
+        "category": "reconstruction",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 14.0,
+          "D2": 16.0,
+          "D3": 24.0,
+          "D4": 22.0,
+          "D5": 12.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_seven_dancer_and_multilevel_hall_blockout",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_12_dancers_and_hall_landmarks_decoupled",
+                "title": "All 7 performers (P01-P07) and 5 hall structures (lattice tower, X-staircases, floor light strip, columns/pit, floor) present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_soloist",
+                    "p02_lifter_a",
+                    "p03_lifter_b",
+                    "p04_lifter_c",
+                    "p05_ensemble_a",
+                    "p06_ensemble_b",
+                    "p07_ensemble_c",
+                    "central_lattice_tower",
+                    "paired_x_staircases",
+                    "floor_light_strip",
+                    "hall_columns_and_enclosure",
+                    "hall_floor"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.72,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_static_hall_landmarks_world_locked",
+                "title": "Architectural world-space invariance: central_lattice_tower, paired_x_staircases, and floor_light_strip remain fixed across all 964 frames (zero per-shot shifting)",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "central_lattice_tower",
+                    "paired_x_staircases",
+                    "floor_light_strip"
+                  ],
+                  "frame_range": [
+                    1,
+                    964
+                  ],
+                  "stride": 20
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.25
+                }
+              },
+              {
+                "id": "CP_D1_block_figure_and_industrial_hall_geometry_vlm",
+                "title": "All 7 articulated block-figure dancers (white-top vs skin-torso roles) and multi-story hall geometry (X-staircases, lattice tower, 4 columns, light strip, rear pit) match granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    110,
+                    220,
+                    290,
+                    460,
+                    560,
+                    740,
+                    840,
+                    940
+                  ],
+                  "ref_video": "inputs/reference.mp4",
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 whether all 7 dancers (white-top soloist P01, 3 skin-torso male lifters P02-P04, 3 white-top female dancers P05-P07) and the multi-level industrial hall (central lattice tower, criss-crossing X-staircases, 4 columns, foreground horizontal light strip, rear curved pit, window bays) match the articulated block-figure multi-part flat-color granularity of inputs/granularity_reference.png while preserving the 3D architectural proportions of inputs/reference.mp4.",
+                  "pass_criteria": "Complete 7-dancer cast in untextured multi-part flat colors matching granularity_reference.png, paired with an accurate 3D volumetric industrial hall featuring the open lattice tower, symmetrical X-staircases, four flanking columns, and fixed foreground light strip."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_multishot_spatiotemporal_alignment_to_reference",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_multishot_keyframe_macro_edge_ssim",
+                "title": "Frame-aligned multi-shot silhouette & architectural registration against inputs/reference.mp4 across 8 anchor frames (Edge-SSIM)",
+                "source": "code_image",
+                "critical": false,
+                "params": {
+                  "metric": "edge_ssim",
+                  "ref_video": "inputs/reference.mp4",
+                  "frames": [
+                    110,
+                    210,
+                    285,
+                    375,
+                    470,
+                    620,
+                    750,
+                    900
+                  ]
+                },
+                "norm": {
+                  "tau_floor": 0.22,
+                  "tau_ceil": 0.52
+                }
+              },
+              {
+                "id": "CP_D2_full_7dancer_blocking_and_cut_timing_vlm",
+                "title": "Frame-aligned 7-dancer spatial blocking, cut timing, and ordinal depth ordering against inputs/reference.mp4 across all 4 choreography phases (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    60,
+                    120,
+                    200,
+                    280,
+                    380,
+                    490,
+                    630,
+                    750,
+                    845,
+                    945
+                  ],
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Compare the candidate reconstruction against inputs/reference.mp4 across the sampled frames on 0-4: do all 7 dancers match the reference spatial positions, depth ordering relative to central_lattice_tower and floor_light_strip, shot cut boundaries (@176, @331, @421, @692), overhead lift timing, outer dancer floor positions, and final 7-person cluster layout?",
+                  "pass_criteria": "Accurate 7-dancer spatial blocking, background-to-foreground depth registration against the tower and light strip, and faithful shot-cut synchronization across all 964 frames."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_multi_lifter_closed_contacts_and_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_overhead_lift_three_lifter_sustained_contact",
+                "title": "Phase 1 overhead lift: all 3 male lifters (P02, P03, P04) simultaneously maintain closed load-bearing contact (<=55mm) with soloist P01 for >=35 frames",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p02_lifter_a",
+                    "p03_lifter_b",
+                    "p04_lifter_c"
+                  ],
+                  "entity_b": "p01_soloist",
+                  "event_id": "three_lifter_overhead_hoist",
+                  "contact_thresh_m": 0.055,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 8.0,
+                  "tau_ceil": 36.0
+                }
+              },
+              {
+                "id": "CP_D3_horizontal_arm_bridge_multi_supporter_contact",
+                "title": "Phase 4 horizontal suspension: at least 4 core bridge supporters (P03, P04, P05, P06) simultaneously maintain closed arm/hand contact (<=60mm) with suspended soloist P01 for >=50 frames",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p03_lifter_b",
+                    "p04_lifter_c",
+                    "p05_ensemble_a",
+                    "p06_ensemble_b"
+                  ],
+                  "entity_b": "p01_soloist",
+                  "event_id": "six_supporter_horizontal_arm_bridge",
+                  "contact_thresh_m": 0.06,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 10.0,
+                  "tau_ceil": 50.0
+                }
+              },
+              {
+                "id": "CP_D3_soloist_clear_of_tower_no_hidden_rigging",
+                "title": "Zero hidden tower attachment: soloist P01 remains physically separated (>=0.35m) from central_lattice_tower throughout the overhead lift",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "p01_soloist",
+                  "entity_b": "central_lattice_tower",
+                  "frame_range": [
+                    60,
+                    320
+                  ],
+                  "stride": 8,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.1,
+                  "tau_ceil": 0.35
+                }
+              },
+              {
+                "id": "CP_D3_seven_dancer_and_floor_non_penetration_bvh",
+                "title": "Zero volumetric mesh interpenetration across densely interacting dancer pairs and hall_floor across all 964 frames (2.5mm normal-inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_soloist",
+                      "p02_lifter_a"
+                    ],
+                    [
+                      "p01_soloist",
+                      "p03_lifter_b"
+                    ],
+                    [
+                      "p01_soloist",
+                      "p04_lifter_c"
+                    ],
+                    [
+                      "p01_soloist",
+                      "p05_ensemble_a"
+                    ],
+                    [
+                      "p01_soloist",
+                      "p06_ensemble_b"
+                    ],
+                    [
+                      "p01_soloist",
+                      "hall_floor"
+                    ],
+                    [
+                      "p02_lifter_a",
+                      "hall_floor"
+                    ],
+                    [
+                      "p05_ensemble_a",
+                      "hall_floor"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    964
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.07
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_full_ensemble_travel_and_weight_transfer_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_all_7_dancers_active_3d_trajectories_code",
+                "title": "Full-cast 3D motion coverage: all 7 performers (P01 soloist + P02-P07 ensemble) execute substantial 3D spatial travel across the 38.56s performance (zero static background mannequins)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    964
+                  ],
+                  "stride": 6,
+                  "targets": [
+                    {
+                      "entity_id": "p01_soloist",
+                      "min_travel_m": 5.5,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "p02_lifter_a",
+                      "min_travel_m": 5.0,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "p03_lifter_b",
+                      "min_travel_m": 3.8,
+                      "min_net_displacement_m": 0.5
+                    },
+                    {
+                      "entity_id": "p04_lifter_c",
+                      "min_travel_m": 3.8,
+                      "min_net_displacement_m": 0.5
+                    },
+                    {
+                      "entity_id": "p05_ensemble_a",
+                      "min_travel_m": 5.0,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "p06_ensemble_b",
+                      "min_travel_m": 4.2,
+                      "min_net_displacement_m": 0.6
+                    },
+                    {
+                      "entity_id": "p07_ensemble_c",
+                      "min_travel_m": 5.0,
+                      "min_net_displacement_m": 0.8
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_load_transfer_and_arm_bridge_causality_vlm",
+                "title": "Multi-person load-bearing causality: 3-lifter overhead hoist, inverted 2-lifter lowering onto P01's feet, outer dancer floor rolls, and 6-supporter horizontal arm-bridge suspension & dual rise (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    50,
+                    955
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Evaluate on 0-4 the physical weight-transfer causality across the 7-person ensemble: (1) do P02-P04 establish closed contact before hoisting P01 overhead and tilting her inverted? (2) do two central lifters control P01's inverted descent onto her feet while outer dancers execute floor lunges/rolls? (3) in Shot 7 (Frames 692-964), do P02-P07 form a closed 6-person interlocked arm bridge supporting P01's horizontal face-down pitches and pushing her smoothly back upright twice?",
+                  "pass_criteria": "Readable, closed load-bearing grips before every lift and pitch; convincing momentum absorption by lifters' knees/trunks; zero mid-air levitation or unsupported holds; and coordinated 7-person convergence into the horizontal arm-bridge finale."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_multishot_hall_cinematography_and_framing",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_wide_and_close_shots_frustum_framing_code",
+                "title": "Shot 2 symmetric wide frames all 7 dancers + tower + light strip, and Shot 5 close bridge frames soloist P01 + core supporters inside safe NDC margins",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_symmetric_hall_wide_a",
+                  "must_frame_entities": [
+                    "p01_soloist",
+                    "p03_lifter_b",
+                    "p04_lifter_c",
+                    "p05_ensemble_a",
+                    "p07_ensemble_c",
+                    "floor_light_strip"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.0,
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D5_multishot_match_on_action_and_parallax_vlm",
+                "title": "Multi-shot camera grammar, 180-deg hall axis, architectural parallax, and match-on-action pose continuity across cuts (@176, @331, @421, @692; 0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    140,
+                    820
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 10,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Evaluate on 0-4 the multi-camera direction and cross-cut continuity: do the low medium lift shot, symmetric floor-level hall wides (with foreground floor depth and fixed light strip), and final close group bridge view match inputs/reference.mp4's viewing axes, camera heights, and cut continuity without pose snaps across cuts?",
+                  "pass_criteria": "Faithful camera heights, focal framing, foreground floor-reflection/light-strip depth cue, 180-degree Hall-Front axis preservation, and seamless match-on-action pose/velocity continuity across every cut."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_acrobatic_inversion_and_ensemble_biomechanics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_lifter_planted_foot_stability_code",
+                "title": "Planted-foot anti-skating probe on load-bearing lifters (P03, P04) during overhead hoist and inverted catch",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "foot_entities": [
+                    "p03_lifter_b",
+                    "p04_lifter_c"
+                  ],
+                  "ground_entity": "hall_floor",
+                  "frame_range": [
+                    65,
+                    315
+                  ],
+                  "plant_height_m": 0.04,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.16,
+                  "eps_max": 0.7
+                }
+              },
+              {
+                "id": "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm",
+                "title": "Ensemble contemporary dance & acrobatic biomechanics: leg-drive during hoist, inverted spine/hip articulation, floor rolls, and fluid rise-and-pitch dynamics (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    40,
+                    950
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "ref_video": "inputs/reference.mp4",
+                  "question": "Evaluate on 0-4 the biomechanical fluidity across all 7 dancers: (1) lifters' knee bend, trunk bracing, and weight shift under P01's load; (2) P01's full-body articulation through vertical lift, 180-degree inversion, grounded foot landing, and horizontal pitches; (3) outer ensemble dancers' floor lunges, crawls, and rolls without robotic linear sliding or foot skating.",
+                  "pass_criteria": "Fluid, physically weighted contemporary dance and acrobatic kinematics across all 7 performers with natural joint flexion, grounded floor work, and smooth acceleration/deceleration."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_12_dancers_and_hall_landmarks_decoupled": {
+          "title": "全部 7 名独立骨骼舞者（P01–P07）与 5 类工业大厅建筑结构（中央钢塔架、交叉双楼梯、地面横向灯条、四立柱/后围栏、地面）完整存在且解耦"
+        },
+        "CP_D1_static_hall_landmarks_world_locked": {
+          "title": "跨镜头建筑世界坐标锁定探针：中央格构塔架、交叉双楼梯与前景地面灯条在全片 964 帧内绝对固定（杜绝按镜头偷移布景）"
+        },
+        "CP_D1_block_figure_and_industrial_hall_geometry_vlm": {
+          "title": "七名分件纯色关节体块舞者（白衣领舞/女群舞 vs 肤色躯干男托举手）与多层工业大厅三维几何符合 granularity_reference.png（0–4 五档锚定）"
+        },
+        "CP_D2_multishot_keyframe_macro_edge_ssim": {
+          "title": "多机位 8 关键帧相对 inputs/reference.mp4 的建筑透视与群舞轮廓结构对齐度（Edge-SSIM）"
+        },
+        "CP_D2_full_7dancer_blocking_and_cut_timing_vlm": {
+          "title": "七名舞者空间走位、前后景遮挡深度序及全部分镜切点（@176/@331/@421/@692）对原片的精确时空还原（0–4 五档锚定）"
+        },
+        "CP_D3_overhead_lift_three_lifter_sustained_contact": {
+          "title": "阶段一高空托举多体闭合接触：三名男托举手（P02/P03/P04）与领舞 P01 同时保持真实承重贴合（<= 55 mm 持续 >= 36 帧）"
+        },
+        "CP_D3_horizontal_arm_bridge_multi_supporter_contact": {
+          "title": "阶段四水平悬空人桥接触：至少 4 名核心搭桥队友与水平悬空的 P01 同时保持锁臂支撑贴合（<= 60 mm 持续 >= 50 帧）"
+        },
+        "CP_D3_soloist_clear_of_tower_no_hidden_rigging": {
+          "title": "反作弊悬空校验：高空托举期间领舞 P01 与后方中央钢塔架保持真实物理净空（>= 0.35 m，杜绝绑在塔架上假托举）"
+        },
+        "CP_D3_seven_dancer_and_floor_non_penetration_bvh": {
+          "title": "全片 964 帧高密度多人接触与地面零体积穿模（8 组核心人体/地面配对 2.5 mm 法向内缩 BVH 检测）"
+        },
+        "CP_D4_all_7_dancers_active_3d_trajectories_code": {
+          "title": "全员 7 人三维运动轨迹全覆盖探针：P01 领舞与 P02–P07 全部六名群舞均完成显著三维空间走位（严禁后排摆死人木桩）"
+        },
+        "CP_D4_load_transfer_and_arm_bridge_causality_vlm": {
+          "title": "多人重量传递物理因果链：三人合围举顶 → 双人接应倒立缓降落地 → 外围地面翻滚汇聚 → 六人锁臂水平悬空托举与双次推起（0–4 五档锚定）"
+        },
+        "CP_D5_wide_and_close_shots_frustum_framing_code": {
+          "title": "对称大远景分镜完整框入群舞全员与地面灯条基准（视锥安全边距与入画率代码探针）"
+        },
+        "CP_D5_multishot_match_on_action_and_parallax_vlm": {
+          "title": "多机位剪辑语法、180° 大厅空间轴线、建筑视差与切镜动作速度连续性（0–4 五档锚定）"
+        },
+        "CP_D6_lifter_planted_foot_stability_code": {
+          "title": "承重托举舞者（P03/P04）支撑脚接地防滑步速度探针"
+        },
+        "CP_D6_acrobatic_lift_floor_roll_and_pitch_naturalness_vlm": {
+          "title": "七人现代舞与杂技生物力学自然度：蹬腿托举发力、180° 倒置脊柱关节屈伸、地面翻滚与双次水平前扑缓冲（0–4 五档锚定）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
     "4d_045_cont_vid": {
       "task_id": "4d_045_cont_vid",
       "title_en": "Curling Sweeper Ice-Slip Near-Foul, Three-Stone Double-Takeout Chain, Skip Hurdle Evasion, and Backboard Rebound",
