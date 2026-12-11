@@ -920,7 +920,16 @@
         grid.innerHTML = items.map(c => {
           const isPub = c.status === "published";
           const cdata = casesMap[c.task_id];
-          const thumb = c.thumb || (c.track_short === "4D" ? `assets/matrix_3x3/cell_${c.cell}.png` : "");
+          const inputs = (cdata?.media || []).filter(m => !m.is_granularity_ref && !m.path.includes("granularity_reference"));
+          const textOnly = c.task_id.endsWith("_gen_txt");
+          const resultImage = cdata?.generation_results?.flatMap(r => r.media || []).find(m => m.kind === "image" || /\.(png|jpe?g|webp)$/i.test(m.path));
+          const reference = inputs.find(m => m.path.endsWith("/start.png")) || inputs[0];
+          let thumb = reference?.path;
+          if (textOnly) {
+            thumb = resultImage?.path || (c.track_short === "4D" ? `assets/covers/${c.task_id}.jpg` : "");
+          } else if (reference?.kind === "video" || reference?.path.endsWith(".mp4")) {
+            thumb = `assets/covers/${c.task_id}.jpg`;
+          }
           const catName = lang === "zh" ? c.category_zh : c.category_en;
           const subName = lang === "zh" ? (c.subtype_zh || c.fine_subtype) : (c.subtype_en || c.fine_subtype);
           const titleDisplay = lang === "zh"
@@ -936,7 +945,7 @@
             <div class="card-thumb">
               ${thumb
                 ? `<img src="${thumb}" alt="${escapeHtml(c.task_id)}" loading="lazy" />`
-                : `<div class="card-thumb-placeholder">3D Scene Preview<br/>(${escapeHtml(c.task_id)})</div>`
+                : `<div class="card-thumb-placeholder">${lang === "zh" ? "等待结果渲染图" : "Result render pending"}</div>`
               }
               <div class="card-overlay-badges">
                 <span class="overlay-tag">${c.track_short} · ${escapeHtml(catName)}</span>
