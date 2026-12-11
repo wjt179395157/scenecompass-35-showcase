@@ -899,13 +899,68 @@
       "duration": "92.2 min (8 CPUs)",
       "summary_zh": "离线沙盒单次盲测（pass@1）完整交付 Blender 4.5 三维场景（submission/scene.blend）、MuJoCo 物理仿真场景与 submission/scene_manifest.json。",
       "summary_en": "Zero-hint pass@1 sandboxed run delivering Blender 4.5 3D scene (submission/scene.blend), MuJoCo physics XML, and submission/scene_manifest.json.",
-      "media": []
+      "media": [
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_CAM-closeup.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_CAM-closeup.png",
+          "path": "media/3d_057_edit/gen_cam_CAM-closeup.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_CAM-wide.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_CAM-wide.png",
+          "path": "media/3d_057_edit/gen_cam_CAM-wide.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_CAM_inspect_dial_and_scale.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_CAM_inspect_dial_and_scale.png",
+          "path": "media/3d_057_edit/gen_cam_CAM_inspect_dial_and_scale.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_CAM_inspect_drawer_and_cabinet.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_CAM_inspect_drawer_and_cabinet.png",
+          "path": "media/3d_057_edit/gen_cam_CAM_inspect_drawer_and_cabinet.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · cam_CAM_inspect_wrapping_and_cutter.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · cam_CAM_inspect_wrapping_and_cutter.png",
+          "path": "media/3d_057_edit/gen_cam_CAM_inspect_wrapping_and_cutter.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_NE.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_NE.png",
+          "path": "media/3d_057_edit/gen_quad_NE.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_NW.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_NW.png",
+          "path": "media/3d_057_edit/gen_quad_NW.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_SE.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_SE.png",
+          "path": "media/3d_057_edit/gen_quad_SE.png",
+          "kind": "image"
+        },
+        {
+          "label_zh": "submission/scene.blend 实测多视角渲染 · quad_SW.png",
+          "label_en": "submission/scene.blend Multi-View Evaluation Render · quad_SW.png",
+          "path": "media/3d_057_edit/gen_quad_SW.png",
+          "kind": "image"
+        }
+      ]
     }
   ],
   "evaluation_results": [
     {
       "g0_passed": true,
-      "total_score": 70.68,
+      "total_score": 93.48,
       "dimensions": [
         {
           "id": "D1",
@@ -931,8 +986,8 @@
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "normalized": 0.0,
-          "score": 0.0,
+          "normalized": 0.95,
+          "score": 22.8,
           "max_score": 24.0
         },
         {
@@ -986,10 +1041,10 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1..120] Primary hollow cavities, recessed worktop geometry, and major sub-assemblies are properly constructed with only minor local hardware simplifications. | Observed Defects: Frame 1..120: Minor geometric simplifications observed on secondary hardware elements and dispenser fastener details relative to reference assets.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM-closeup to quad_SW] The primary assemblies, hollow containers, corbels, carrier, and paper dispenser are accurately modeled with genuine 3D topology, showing only minor hardware simplifications. | Observed Defects: cam_CAM_inspect_drawer_and_cabinet: The sliding utility drawer is partially occluded and exhibits minor structural simplification in the interior secondary hardware compared to reference assets.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1..120: Minor geometric simplifications observed on secondary hardware elements and dispenser fastener details relative to reference assets."
+            "cam_CAM_inspect_drawer_and_cabinet: The sliding utility drawer is partially occluded and exhibits minor structural simplification in the interior secondary hardware compared to reference assets."
           ]
         },
         {
@@ -1012,10 +1067,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 0..1] The rendered props closely follow the reference models with minor hardware simplifications. | Observed Defects: Frame 0..1: Minor simplification in subtle hardware detailing on the hinges and dial screws compared to high-detail references.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM_inspect_dial_and_scale, cam_CAM_inspect_wrapping_and_cutter] The primary equipment forms, materials, and native pastry models match references R2 through R5 well, with minor detail fidelity reductions. | Observed Defects: cam_CAM_inspect_dial_and_scale: High noise levels obscure the fine dial graduations, screw details, and side knob geometry compared to R2 and R3.; cam_CAM_inspect_wrapping_and_cutter: Hinge screws and fine serration on the cutter bar appear slightly simplified or noisy relative to R4 and R5 reference assets.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 0..1: Minor simplification in subtle hardware detailing on the hinges and dial screws compared to high-detail references."
+            "cam_CAM_inspect_dial_and_scale: High noise levels obscure the fine dial graduations, screw details, and side knob geometry compared to R2 and R3.",
+            "cam_CAM_inspect_wrapping_and_cutter: Hinge screws and fine serration on the cutter bar appear slightly simplified or noisy relative to R4 and R5 reference assets."
           ]
         },
         {
@@ -1027,10 +1083,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 0..1] The setup mostly fulfills reference requirements with proper finish divisions and element removals, showing only minor finishing deviations. | Observed Defects: Frame 0..1: Minor discrepancy in bezel finish precision and slight boundary definition variance compared to reference specifications.",
+          "evidence": "[Level 3/4 (0.75) | cam_CAM-closeup, cam_CAM-wide, cam_CAM_inspect_drawer_and_cabinet, cam_CAM_inspect_dial_and_scale] Cabinet finishes, counter cleanup, and background kitchen elements generally adhere to reference specifications with only minor boundary and inset finishing nuances. | Observed Defects: cam_CAM_inspect_drawer_and_cabinet: Minor edge definition and material differentiation along the interior cabinet frame joints relative to R6.; cam_CAM-closeup: Slight grain and edge softening on the worktop inset bezel integration.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 0..1: Minor discrepancy in bezel finish precision and slight boundary definition variance compared to reference specifications."
+            "cam_CAM_inspect_drawer_and_cabinet: Minor edge definition and material differentiation along the interior cabinet frame joints relative to R6.",
+            "cam_CAM-closeup: Slight grain and edge softening on the worktop inset bezel integration."
           ]
         },
         {
@@ -1128,9 +1185,9 @@
           "item": "[D4] MuJoCo 4.x rotational hinge actuation sweep: paper_roll_actuator, carrier_lid_actuator, and cabinet_door_actuator each execute >=0.35 rad collision-free angular travel across their explicit ctrlrange",
           "probe_source": "code_mujoco",
           "scoring_mode": "continuous_ramp",
-          "score": 0.0,
-          "passed": false,
-          "evidence": "Found 0 hinge/slide joints (req>=5) -> norm=0.00"
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo sweep: paper_roll_actuator:travel=1.570(ok), carrier_lid_actuator:travel=0.878(ok), cabinet_door_actuator:travel=0.559(ok) -> norm=1.00"
         },
         {
           "id": "CP_D4_mujoco_utility_drawer_slide_sweep",
@@ -1139,9 +1196,9 @@
           "item": "[D4] MuJoCo 4.x horizontal drawer actuation sweep: utility_drawer_actuator executes >=0.10 m smooth prismatic runner travel carrying its hollow tray payload without jamming",
           "probe_source": "code_mujoco",
           "scoring_mode": "continuous_ramp",
-          "score": 0.0,
-          "passed": false,
-          "evidence": "Found 0 hinge/slide joints (req>=5) -> norm=0.00"
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo sweep: utility_drawer_actuator:travel=0.118(ok) -> norm=1.00"
         },
         {
           "id": "CP_D4_mujoco_scale_platter_spring_sweep",
@@ -1150,9 +1207,9 @@
           "item": "[D4] MuJoCo 4.x vertical spring-scale actuation sweep: scale_platter_actuator executes >=0.015 m (15mm) smooth vertical plunger travel across its explicit ctrlrange without bottoming out",
           "probe_source": "code_mujoco",
           "scoring_mode": "continuous_ramp",
-          "score": 0.0,
-          "passed": false,
-          "evidence": "Found 0 hinge/slide joints (req>=5) -> norm=0.00"
+          "score": 1.0,
+          "passed": true,
+          "evidence": "MuJoCo sweep: scale_platter_actuator:travel=0.018(ok) -> norm=1.00"
         },
         {
           "id": "CP_D4_loaded_scale_deflection_and_paper_feed_causality_vlm",
@@ -1163,10 +1220,11 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 0..1] Mechanical cause-and-effect relationships are generally sound across the station with minor physical discrepancies. | Observed Defects: Frame 0..1: Moderate stiffness and slightly imperfect physical contact in paper feed path and mechanical clearance.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..8] Mechanical causality is generally sound across the counter station with plausible structural bearing and mechanism poses, showing only minor stiffness in the paper drape and slight ambiguity in dial deflection under load. | Observed Defects: Frame 3: In cam_CAM_inspect_dial_and_scale, the scale dial pointer deflection is somewhat ambiguous and appears minimally deflected despite the substantial bread/cake loaf load on the platter.; Frame 5: In cam_CAM_inspect_wrapping_and_cutter, the paper feed path underneath the cutter bar exhibits minor rigid planar stiffness rather than natural gravity drape over the rim.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 0..1: Moderate stiffness and slightly imperfect physical contact in paper feed path and mechanical clearance."
+            "Frame 3: In cam_CAM_inspect_dial_and_scale, the scale dial pointer deflection is somewhat ambiguous and appears minimally deflected despite the substantial bread/cake loaf load on the platter.",
+            "Frame 5: In cam_CAM_inspect_wrapping_and_cutter, the paper feed path underneath the cutter bar exhibits minor rigid planar stiffness rather than natural gravity drape over the rim."
           ]
         },
         {
@@ -1233,16 +1291,16 @@
           "scoring_mode": "anchored_0_4",
           "score": 0.75,
           "passed": true,
-          "evidence": "[Level 3/4 (0.75) | Frame 1] Camera framing and native perspective are largely maintained across views with minor margin tightness in diagnostic angles. | Observed Defects: Frame 1: cam_CAM_inspect_wrapping_and_cutter framing exhibits slight visual crowding around the rear cutter margin.",
+          "evidence": "[Level 3/4 (0.75) | Frame 1..9] Camera framing and overall sightlines across wide and inspection cameras are well-maintained with clear sightlines to the primary elements, showing only minor tightness. | Observed Defects: Frame 1..9: cam_CAM_inspect_wrapping_and_cutter exhibits moderate framing tightness, partially obscuring the lower clearance around the paper cutter path.",
           "raw_level": 3,
           "observed_defects": [
-            "Frame 1: cam_CAM_inspect_wrapping_and_cutter framing exhibits slight visual crowding around the rear cutter margin."
+            "Frame 1..9: cam_CAM_inspect_wrapping_and_cutter exhibits moderate framing tightness, partially obscuring the lower clearance around the paper cutter path."
           ]
         }
       ],
       "model_name": "Codex · gpt-6.2-sol (max)",
       "g0_reasons": [],
-      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 70.68 / 100."
+      "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 93.48 / 100."
     }
   ]
 }
