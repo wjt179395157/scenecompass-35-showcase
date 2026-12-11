@@ -1,0 +1,1181 @@
+{
+  "task_id": "4d_116_gen_txt",
+  "title_en": "Three-Level Industrial Workshop Ramp Cart Haul, Wheel-Chock Lock, Four-Worker Over-Guardrail Mezzanine Crate Relay, Swinging Jib-Hoist Gate Coordination & Ground-Bay Pallet-Jack Yield",
+  "title_zh": "三层工业车间斜坡重车推拉与止轮块锁车、四人跨护栏夹层货箱接力、旋转悬臂吊机穿装卸门协同及底层液压搬运车礼让群像（五分镜 · 24秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "文本剧本生四维动画",
+  "subtype_en": "Text Script to 4D Animation",
+  "granularity_label_zh": "关节体块 · 分件纯色",
+  "granularity_label_en": "Articulated Volumetric Blockout · Multi-Part Semantic Solid Color",
+  "specs": {
+    "resolution": "1280 × 720",
+    "fps": "24 fps",
+    "frames": 576,
+    "duration": "24.0 s",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "三层标高围合车间 7 名关节体块工人 + 3 套耦合机械载具系统并发联动：0.00m 底层礼让巡检通道 -> +1.00m 斜坡攀升与中层锁车平台 -> +2.00m 管状护栏跨栏人工接力与铰链活门旋转悬臂吊双工位夹层",
+    "真实上坡重力减速与持久止轮锁止因果链：双人前倾推拉满载平板车由平地 ~1.20 m/s 沿坡自然衰减至 ~0.75 m/s，登顶端头挡块前平顺刹停，P02 屈膝亲手将三角安全止轮块楔入后轮下坡侧，确保后续双箱卸除全程平板车零溜坡",
+    "跨护栏四人共享承重接力与悬臂吊穿门双路垂直输运：主箱垂直托举 >=+1.15m 以正空气净空越过管状护栏顶杆完成四人同时握持交接并双人抬运 >=2.8m 上检验台；副箱由 P02 亲手挂钩、垂直吊升 >=+1.30m 经 90° 敞开装卸门旋入夹层东侧平齐甲板卸货区直接落座并闭门复原",
+    "严守车间南侧 180° 半球的五分镜立体工业运镜：分镜 1 底层礼让低机位跟拍（>=2.0m）-> @121 斜坡侧向同步爬升摇臂（>=2.4m）-> @241 中层至夹层紧凑双层跨栏竖构图（>=1.1m）-> @361 夹层双路送达弧线跟拍（>=2.0m）-> @469 三层七人建筑大远景后拉（>=2.2m）"
+  ],
+  "highlights_en": [
+    "Stratified Three-Elevation 7-Worker + 3-System Living Workshop: 0.00m lower-bay pallet-jack yield & foreman patrol -> +1.00m inclined cart ramp & mid-level landing -> +2.00m upper mezzanine featuring dual delivery interfaces (open tubular guardrail manual relay + hinged loading gate & pivoting jib hoist)",
+    "Gravity Grade Deceleration & Persistent Wheel-Chock Immobilization: P01 & P02 lean into the uphill haul as wheeled_flatbed_cart decelerates naturally from ~1.20 m/s to ~0.75 m/s onto mid_level_landing, halting cleanly before the end-stop so P02 physically wedges safety_wheel_chock behind the rear wheel for <= 15mm zero-rollback lock",
+    "Dual Vertical Cargo Pathways (4-Worker Over-Rail Relay + Jib-Hoist Gate Swing): primary_instrument_crate lifted >= +1.15m cleanly above mezzanine_guardrail (zero bar intersection) into simultaneous 4-worker handoff and >= 2.8m bench carry; secondary_parts_crate latched hands-on by P02 to hoist_hook_block, hoisted >= +1.30m vertically, and swung inward through the ~90-deg opened mezzanine_loading_gate directly onto the flat eastern mezzanine deck drop zone before safety re-closure",
+    "Strict Workshop-South 180-Deg Hemisphere 5-Shot Cinematography: Shot 1 low ground-bay yield dolly (>= 2.0m) -> @121 lateral ascending ramp crane (>= 2.4m) -> @241 tight two-tier vertical guardrail framing (>= 1.1m) -> @361 mezzanine dual-delivery arc (>= 2.0m) -> @469 wide 3-level 7-worker master pullback (>= 2.2m)"
+  ],
+  "media": [
+    {
+      "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png（关节体块 · 分件纯色）",
+      "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png (Articulated Volumetric Blockout · Multi-Part Semantic Solid Color)",
+      "path": "media/4d_116_gen_txt/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Three-Level Industrial Workshop Ramp Cart Haul, Wheel-Chock Lock, Over-Guardrail Mezzanine Crate Relay & Swinging Jib-Hoist Coordination\n\n**Task ID:** `4d_116_gen_txt` · **Track:** `4D_Track` · **Task Type:** Text-Script to 4D Dynamic World Generation  \n**Output Specification:** `1280 × 720` · `24 fps` · `576 frames` (`24.0 seconds`) · **5 Narrative Phases · 5 Camera Shots**\n\nBuild an animated, enclosed three-level industrial fabrication and stage-rigging workshop from scratch in **Blender 4.5 LTS** adhering strictly to the **Articulated Volumetric Blockout · Multi-Part Semantic Solid Color** white-model aesthetic shown in [inputs/granularity_reference.png](inputs/granularity_reference.png). Render a continuous **24.0-second (`576 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) 5-shot sequence** on one unified world timeline in which **seven concurrently active workshop crew members** and **three coupled cargo/mechanical systems** coordinate a ground-bay pallet-jack yield, a gravity-decelerated uphill flatbed-cart haul and wheel-chock lock onto an intermediate landing, a four-worker over-guardrail instrument-crate elevation relay onto an upper mezzanine inspection bench, and a swinging jib-crane hook latch and vertical crate hoist through a hinged mezzanine loading gate.\n\n---\n\n## 1. Target White-Model Aesthetic (`inputs/granularity_reference.png`) & Decoupled Hierarchy\n\nConstruct every human character, cargo crate, wheeled cart, pallet jack, jib crane, guardrail, and architectural structure at the exact geometric abstraction and shading tier defined by [inputs/granularity_reference.png](inputs/granularity_reference.png):\n\n1. **Articulated Volumetric Blockout Characters (`p01`–`p07`)**:\n   - Build all seven workers (`~1.74–1.80 m` standing height) from clean, untextured geometric primitives with recognizable human proportions and unmistakable facing orientation: a rounded spherical/capsule head block fitted with a contrasting horizontal front eye/visor strip (plus distinct safety helmet or cap block where appropriate), cylindrical neck, boxy chest/shirt block separated from a distinct pelvis/hip block, two-segment articulated upper-arm and forearm prism blocks with true shoulder/elbow/wrist joint pivots ending in solid rectangular block/mitten grasping hands (**no** five-finger sculpting or facial features), and two-segment thigh and shin prism blocks with true hip/knee/ankle pivots ending in flat-soled rectangular work-boot blocks.\n2. **Untextured Matte Multi-Part Semantic Solid-Color Shading**:\n   - Assign smooth, untextured matte solid colors (`Roughness ~ 0.75–0.90`) so every functional sub-part reads cleanly across all five camera shots: distinct multi-part garment palettes (shirt/vest, trousers, helmet/visor, boots) distinguishing each of the seven crew members; contrasting solid colors for `wheeled_flatbed_cart`'s deck, rotatable tires, and pull/push handles; distinct wood/case colors and handle bars on `primary_instrument_crate` vs. `secondary_parts_crate`; a high-visibility safety yellow or orange solid color on `safety_wheel_chock`; industrial steel/safety-accent colors on `mezzanine_guardrail`, `mezzanine_loading_gate`, `pivoting_jib_crane_arm`, `hoist_hook_block`, and `manual_pallet_jack`; and clean architectural tones across the three floor tiers and workshop shell.\n   - Do **not** apply photographic UV textures, bitmap decals, procedural noise/grain bump maps, or glossy mirror reflections. Illuminate the enclosed hall with even clerestory/skylight fill and readable contact shadows so ground seating, air clearances, and elevation steps read unambiguously.\n3. **Separate Editable Object & Rig Hierarchies**:\n   - Never merge dynamic actors, carried crates, wheel chocks, hinged gates, pivoting crane booms, hoist hooks, or floor slabs into a single static mesh. Every entity listed in [SCENE_MANIFEST.md](SCENE_MANIFEST.md) must remain independently bound and hierarchically articulated.\n\n---\n\n## 2. Fixed 4-Way Workshop World Compass & Three-Elevation Spatial Architecture\n\nAnchor the entire workshop (`+Z` Up) to a single fixed 4-way world compass—never rotate or shift architectural slabs, ramps, guardrails, benches, or walls across camera cuts:\n\n- **`Workshop-North` (Rear Mezzanine Side)**: Toward the elevated `Upper Mezzanine Deck`, the front perimeter `mezzanine_guardrail`, the hinged `mezzanine_loading_gate`, the column-mounted `pivoting_jib_crane_arm`, and the interior `mezzanine_inspection_bench`.\n- **`Workshop-South` (Foreground Ground-Bay Aisle & Camera Hemisphere)**: Toward the open foreground `Lower Ground Bay` circulation aisle and all five camera vantage points.\n- **`Workshop-West` (Screen-Left — Cart Staging & Ramp Toe Side)**: Lower-bay cart departure apron, lower toe entry of `inclined_workshop_ramp`, western relay section of the mezzanine, and `P07_floor_foreman`'s starting patrol zone.\n- **`Workshop-East` (Screen-Right — Ramp Ascent Crest, Mid-Landing & Jib-Hoist Bay Side)**: Uphill ascent direction of `inclined_workshop_ramp`, level `mid_level_landing`, eastern mezzanine hoist opening (`mezzanine_loading_gate` and `pivoting_jib_crane_arm`), and `P06_pallet_jack_worker`'s eastern ground-bay destination.\n- **Strict `180°` `Workshop-South` Camera Hemisphere Rule**: Every camera across Shots 1–5 must remain strictly on the **`Workshop-South` (or `South-Southwest` / `South-Southeast`) `180°` hemisphere** looking generally `Workshop-North`, keeping **`Workshop-West` (ramp toe) consistently on screen-left** and **`Workshop-East` (uphill climb, mid-landing, and jib-hoist bay) consistently on screen-right** without ever crossing the axis.\n\n### Connected Three-Elevation Workshop Topology (`~18 m` East–West × `~14 m` North–South × `~6.4 m` Truss Ceiling)\n\n1. **Tier 1 — `Lower Ground Bay` (`lower_ground_floor_slab`, Top Surface at `0.000 m`)**:\n   - Model `lower_ground_floor_slab` as a **strictly horizontal, flat-topped, finite-thickness (`>= 0.22 m` below `0.000 m`), uniformly subdivided (`>= 400` triangles) floor slab** (`max(v.z) == 0.000 m`) spanning the lower staging apron on `Workshop-West` and a wide unobstructed east–west foreground logistics aisle along `Workshop-South` so `manual_pallet_jack` can yield and pass completely clear south of `inclined_workshop_ramp`. Keep ramps, curbs, walls, columns, and racks strictly decoupled from `lower_ground_floor_slab`.\n2. **Tier 2 — `Inclined Workshop Ramp` & `Mid-Level Landing` (`inclined_workshop_ramp` -> `mid_level_landing` at `~+1.00 m`)**:\n   - **`inclined_workshop_ramp`**: Wide industrial cart ramp (`~1.8–2.0 m` clear deck width with a low outer wheel-guard curb rail) rising smoothly `Workshop-East`ward from a flush `0.000 m` toe joint on `Workshop-West` up to **`~+1.00 m` elevation** over a **`~4.0–4.4 m` horizontal run** (`~13°–14°` cart grade, `~4.12–4.51 m` slope length, zero hidden lip or step at toe or crest).\n   - **`mid_level_landing`**: Level horizontal intermediate platform slab at **`~+1.00 m` top surface elevation** (`~3.8–4.4 m` East–West length × `~2.3–2.6 m` North–South depth, `>= 0.20 m` slab thickness, subdivided mesh) adjoining the `Workshop-East` crest of `inclined_workshop_ramp` and running directly along the `Workshop-South` face of the `Upper Mezzanine Deck` riser wall (`~1.00 m` vertical step between `mid_level_landing` and `upper_mezzanine_deck_slab`). Mount a fixed `~0.12 m` wheel-stop end bumper at the far `Workshop-East` edge of the landing (bound inside `workshop_enclosure_and_racks`, **not** merged into `mid_level_landing`, so `mid_level_landing` remains a purely flat horizontal deck).\n3. **Tier 3 — `Upper Mezzanine Deck` (`upper_mezzanine_deck_slab` at `~+2.00 m`) & Dual Delivery Interfaces**:\n   - **`upper_mezzanine_deck_slab`**: Strictly horizontal, flat-topped, finite-thickness (`>= 0.22 m`), uniformly subdivided (`>= 400` triangles) elevated mezzanine floor slab at **`~+2.00 m` top surface elevation** (`~9.5–11.5 m` East–West span × `~3.8–4.5 m` North–South depth; keep all guardrails, loading gates, benches, and crane masts decoupled and place zero raised wooden pallets on the deck so `max(v.z)` of `upper_mezzanine_deck_slab` equals the exact mezzanine walking and landing plane).\n   - **West-Center Relay Edge — `mezzanine_guardrail` & `mezzanine_inspection_bench`**: Along the `Workshop-South` edge of the mezzanine directly above the front half of `mid_level_landing`, install a fixed open tubular steel **`mezzanine_guardrail`** (`~0.88–0.92 m` rail height above `upper_mezzanine_deck_slab`, placing its top bar `~1.88–1.92 m` above `mid_level_landing` and putting `primary_instrument_crate`'s bottom face at `~1.98 m` above `mid_level_landing` during relay—100% anatomical two-person overhead press height from the landing and natural waist/chest receiving reach from the mezzanine). Position the flat-topped **`mezzanine_inspection_bench`** (`~1.80 m × 0.85 m × 0.85 m` high) `>= 2.8–3.4 m` deeper (`Workshop-North` / `North-West`) on `upper_mezzanine_deck_slab` with an unobstructed carry lane from the guardrail.\n   - **Eastern Hoist Edge — `mezzanine_loading_gate`, `pivoting_jib_crane_arm` & `hoist_hook_block`**: Along the `Workshop-East` section of the mezzanine front edge overlooking the rear half of `mid_level_landing`, provide a `~1.25–1.35 m`-wide hoist opening closed at `Frame 1` by a hinged **`mezzanine_loading_gate`** (capable of swinging `~90°` inward/aside into a clear mezzanine pocket). Beside the eastern jamb of that opening, anchor a stationary vertical steel crane mast (in `workshop_enclosure_and_racks`) carrying a decoupled horizontal **`pivoting_jib_crane_arm`** (`~2.2–2.6 m` outreach radius at `~+3.9–4.2 m` boom height) and a decoupled vertically paying/retracting **`hoist_hook_block`** able to swing out directly above the rear half of `mid_level_landing` and swing back inward over the **eastern mezzanine deck drop zone (directly onto the flat top surface of `upper_mezzanine_deck_slab`—do not place a raised pallet block underneath)**.\n4. **Enclosed 3D Industrial Hall (`workshop_enclosure_and_racks`)**:\n   - Surround all three levels with full 3D workshop perimeter walls, structural steel H-columns, overhead roof trusses, high daylight clerestory windows, industrial storage racks containing static background stock boxes, the stationary jib-crane mast, under-landing/mezzanine support columns, and the landing wheel-stop bumper—never leave the background as an empty void.\n\n---\n\n## 3. Seven-Worker Cast, Three Coupled Cargo Systems & Five-Phase Choreography (`Frames 1 – 576`)\n\n### Complete Cast & Mechanical Roster\n\n1. **Ramp Haul, Chock & Over-Rail Lift Pair (`P01_cart_puller_lead`, `P02_cart_pusher_rear`) + `wheeled_flatbed_cart` + `primary_instrument_crate` + `secondary_parts_crate` + `safety_wheel_chock`**:\n   - `wheeled_flatbed_cart` (`~1.45 m` bed length × `~0.80 m` width × `~0.34 m` deck height, four rotatable `~0.22 m` wheels spinning proportionally to travel distance, an ergonomic front pull drawbar handle gripped by `P01`, and a waist-high rear push bar gripped with both hands by `P02`) begins on the `Workshop-West` lower ground apron loaded with:\n     * **`primary_instrument_crate`** (`~0.68 m × 0.44 m × 0.34 m` rigid instrument crate with dual side grab handles) seated on the front half of the cart bed;\n     * **`secondary_parts_crate`** (`~0.52 m × 0.42 m × 0.38 m` heavy spare-parts crate fitted with a rigid top hoist lifting bail/ring) seated on the rear half of the cart bed;\n     * **`safety_wheel_chock`** (`~0.24 m × 0.16 m × 0.15 m` high-visibility triangular wedge chock) carried in a rear corner accessory ledge/pocket on `wheeled_flatbed_cart` clear of both crates until `P02` deploys it on `mid_level_landing`.\n2. **Upper Mezzanine Relay & Hoist Crew (`P03_mezzanine_receiver`, `P04_mezzanine_stacker`, `P05_hoist_operator`)**:\n   - `P03` (west receiver) and `P04` (east stacker) begin on `upper_mezzanine_deck_slab` near the central-west `mezzanine_guardrail` bay preparing `mezzanine_inspection_bench` and stepping up to the guardrail to receive `primary_instrument_crate`.\n   - `P05` begins at the eastern mezzanine hoist bay operating `mezzanine_loading_gate` and `pivoting_jib_crane_arm` / `hoist_hook_block`.\n3. **Living Lower-Bay Traffic (`P06_pallet_jack_worker` + `manual_pallet_jack`, `P07_floor_foreman`)**:\n   - `P06` pulls the wheeled **`manual_pallet_jack`** (`~1.55 m` length × `~0.68 m` fork width, twin low forks, front rollers, steer wheels, and angled T-handle tow bar) eastward across `lower_ground_floor_slab`.\n   - `P07` (floor supervisor holding a rigid inspection clipboard) walks an active eastward safety patrol across `lower_ground_floor_slab`.\n\n---\n\n### Five-Phase Narrative & Five-Shot Multi-Camera Timeline (`24.0 s` / `576 Frames` @ `24 fps`)\n\nAnimate **one continuous 576-frame world-space timeline**. At every hard cut (`Frames 121`, `241`, `361`, `469`), preserve exact 3D positions, velocities, joint poses, wheel rotations, grip states, and persistent prop positions.\n\n#### Shot 1 (`Frames 1 – 120`, `0.00 s – 5.00 s`) — `shot_1_ground_bay_yield_and_ramp_entry`\n- **Camera**: Low-angle (`~0.90–1.15 m` height) lateral-tracking dolly in the `Workshop-South` lower bay (`3D camera travel >= 2.2 m` tracking `Workshop-East`ward while looking `Workshop-North` / `North-Northeast`), keeping **`P01`, `P02`, `wheeled_flatbed_cart`, and `manual_pallet_jack`** continuously framed inside the `16:9` safe frustum with `P06`, `P07`, and the `inclined_workshop_ramp` toe clearly legible.\n- **Action**:\n  - Across **`Frames 1–46`**, `P01` (pulling the front drawbar) and `P02` (pushing the rear bar with both hands) roll the loaded `wheeled_flatbed_cart` `~2.1–2.4 m` smoothly eastward across the flat `lower_ground_floor_slab` apron at **`~1.15–1.25 m/s` (`~1.20 m/s`)** toward the `inclined_workshop_ramp` toe.\n  - Approaching the ramp-toe cross-aisle with `manual_pallet_jack`, `P06` spots the heavy oncoming cart and responds to `P07_floor_foreman`'s raised clearance hand wave: **`P06` steers `manual_pallet_jack` smoothly into the foreground `Workshop-South` bypass lane and decelerates to a courtesy yield pause during `~Frames 22–66` (maintaining `>= 0.65 m` clearance from `wheeled_flatbed_cart` and `P01`/`P02`)**.\n  - Across **`~Frames 46–74`**, `P01`, `P02`, and `wheeled_flatbed_cart` roll cleanly onto the `inclined_workshop_ramp` toe and begin climbing the `~4.12–4.51 m` slope (`~Frames 50–120` within Shot 1), visibly leaning into the grade as uphill resistance begins slowing the cart. Once the ramp toe is clear, **`P06` (`~0.72–0.85 m/s`, holding his closed tow-handle grasp on `manual_pallet_jack` continuously from `Frame 1` through parking around `~Frames 310–345`) and `P07` (`~0.62–0.75 m/s`) walk continuously eastward across `Frames 76–295` along `lower_ground_floor_slab`**.\n\n#### Shot 2 (`Frames 121 – 240`, `5.00 s – 10.00 s`) — `shot_2_ramp_ascent_and_chock_crane`\n- **Camera**: Hard cut at `Frame 121` (`5.00 s`) to a lateral ascending crane / parallel dolly on the `Workshop-South` side (`3D camera travel >= 2.6 m` climbing eastward and upward parallel to `inclined_workshop_ramp`), keeping **`P01`, `P02`, `wheeled_flatbed_cart`, `primary_instrument_crate`, and `safety_wheel_chock`** continuously inside the `16:9` safe frustum while revealing `P03`, `P04`, and `P05` preparing on the `Upper Mezzanine Deck` above.\n- **Action**:\n  - **Gravity Grade Deceleration & Crest Rollout (`~Frames 50–164` into `165–204`)**: Under uphill gravity resistance along the `~4.12–4.51 m` `inclined_workshop_ramp`, `P01` and `P02` lean visibly forward (`~16°–22°` uphill torso pitch, shorter loaded strides, closed hand grasps on the pull/push bars) as `wheeled_flatbed_cart` **decelerates realistically from its `~1.20 m/s` flat-ground entry pace down to `~0.72–0.78 m/s` (`~0.75 m/s`)** across `~Frames 50–164`, then on level ground the crew increases speed from 0.75 to 1.20 m/s over frames 164–172, holds through frame 193 and brakes smoothly to rest by frame 204, covering about 1.65 m onto the horizontal `mid_level_landing` (`~+1.00 m`) so **all four cart wheels and `P02`'s work boots stand cleanly on `mid_level_landing`** (`total cart travel ~8.0–8.4 m >= 7.5 m`).\n  - **Controlled Halt & Hands-On Wheel-Chock Lock (`Frames 193–240`)**: `P01` and `P02` bring `wheeled_flatbed_cart` to a smooth dead stop at **`~Frame 204`** (`>= 0.45 m` clear before the eastern landing wheel-stop bumper, zero impact!). Immediately (`Frames 206–236`), **`P02` bends down, grasps `safety_wheel_chock` in direct hand contact (`<= 35 mm`), and wedges `safety_wheel_chock` flush onto `mid_level_landing` tightly behind (`Workshop-West` / downhill side of) the rear tire of `wheeled_flatbed_cart`**, locking both cart and chock stationary (`<= 12 mm` drift) from `Frame 240` through `Frame 576`.\n  - **Concurrent Upper Mezzanine & Lower Bay Activity**: Above on the eastern mezzanine bay, **`P05` unlatches and swings `mezzanine_loading_gate` `~90°` open (`Frames 135–185`)**, then pivots **`pivoting_jib_crane_arm` `~65°–80°` outward (`Workshop-South`ward, `Frames 186–238`)** so `hoist_hook_block` aligns directly above the rear half of the parked cart on `mid_level_landing` while `P03` and `P04` step up to `mezzanine_guardrail`. Down in the lower bay, `P06` and `P07` continue their steady eastward walk (`Frames 76–295`) along `lower_ground_floor_slab`.\n\n#### Shot 3 (`Frames 241 – 360`, `10.00 s – 15.00 s`) — `shot_3_over_guardrail_relay_framing`\n- **Camera**: Hard cut at `Frame 241` (`10.00 s`) to a tight diagonal two-tier vertical framing on the `Workshop-South-Southwest` hemisphere (`3D camera travel >= 1.2 m` subtle rising vertical arc looking `North-Northeast`), keeping **`P01`, `P02` (on `mid_level_landing`), `P03`, `P04` (on `upper_mezzanine_deck_slab`), and `primary_instrument_crate`** continuously framed with an unobstructed sightline across the top bar of `mezzanine_guardrail`.\n- **Action**:\n  - **Two-Worker Overhead Lift (`Frames 241–308`)**: Standing planted on `mid_level_landing` (`~+1.00 m`) beside the chocked cart, `P01` (west side) and `P02` (east side) squat slightly to grip opposite handles/edges of `primary_instrument_crate` (`<= 35 mm` closed dual-hand contact) and **press `primary_instrument_crate` smoothly upward by `ΔZ >= +1.15 m` (`~+1.60–1.65 m` from the `~+1.34 m` cart bed up to `~+2.98 m` bottom height, i.e., `~1.98 m` ergonomic two-person overhead press above `mid_level_landing`)** until its entire bottom face clears the `~+2.88–2.92 m` top rail of `mezzanine_guardrail` by **`>= 50 mm` positive air gap (`strictly zero intersection with any guardrail bar or post!`)**.\n  - **Four-Worker Shared-Grip Handoff (`Frames 304–330`)**: Reaching slightly forward across `mezzanine_guardrail` from `upper_mezzanine_deck_slab` (`~+2.00 m`), **`P03` (west) and `P04` (east) grasp `primary_instrument_crate` firmly while `P01` and `P02` still support its base (`>= 12 frames` of simultaneous 4-worker physical handoff contact—zero mid-air toss or floating gap!)**, then draw the crate smoothly `Workshop-North`ward across the guardrail (`Frames 328–348`) to begin their continuous mezzanine carry walk (`Frames 348–434`).\n  - **Hook Lowering, Rigging Handoff Prep & Lower-Bay Parking (`Frames 305–360`)**: Down in the eastern lower bay (`~Frames 305–345`), `P06` brings `manual_pallet_jack` to a smooth parked stop (`>= 5.5 m` total travel) before releasing its tow handle while `P07` halts his `>= 4.8 m` lower-bay patrol nearby. On `mid_level_landing`, as `P01` lowers his arms to steady the unloaded front of the cart, `P05` pays `hoist_hook_block` down from the extended `pivoting_jib_crane_arm` toward `secondary_parts_crate` on the rear of the cart, and **`P02` turns to grasp `hoist_hook_block` (`Frames 345–360`)** to engage its hook into `secondary_parts_crate`'s top lifting bail.\n\n#### Shot 4 (`Frames 361 – 468`, `15.00 s – 19.50 s`) — `shot_4_mezzanine_bench_and_jib_hoist_arc`\n- **Camera**: Hard cut at `Frame 361` (`15.00 s`) to an elevated mezzanine-level dynamic lateral-orbital tracking camera on the `Workshop-South` hemisphere (`3D camera travel >= 2.2 m` sweeping along the mezzanine front perspective), keeping **`P03`, `P04`, `primary_instrument_crate`, `P05`, and `secondary_parts_crate`** continuously inside the `16:9` safe frustum so both upper-deck deliveries read simultaneously.\n- **Action**:\n  - **Mezzanine Two-Person Carry & Bench Set-Down (`Frames 361–464`)**: Walking continuously across **`Frames 348–434`** in coordinated planted bipedal steps **`>= 2.8 m` (`~3.1–3.6 m` total carry walk from the guardrail across the flat `upper_mezzanine_deck_slab`)** to `mezzanine_inspection_bench`, `P03` and `P04` lower `primary_instrument_crate` smoothly onto the flat tabletop (`Frames 435–462`), where it settles flush (`<= 20 mm`) without rebound or sliding.\n  - **Jib-Hoist Vertical Lift (`ΔZ >= +1.30 m`) & Inward Gate Swing (`Frames 361–468`)**: Down on `mid_level_landing`, `P02` finishes latching `hoist_hook_block` securely onto `secondary_parts_crate` (`Frames 361–370`) and steps half a stride clear with a hoist signal. Operating the crane controls/boom on the eastern mezzanine, **`P05` hoists `hoist_hook_block` and `secondary_parts_crate` vertically upward by `ΔZ >= +1.30 m` (`~+1.35–1.46 m` lift from the `~+1.34 m` cart bed up to `Z ≈ +2.69–2.80 m`, cleanly above the `+2.00 m` mezzanine deck, `Frames 371–428`)**, then **pivots `pivoting_jib_crane_arm` `~65°–80°` inward (`Workshop-North`ward, `Frames 429–468`) cleanly through the open `mezzanine_loading_gate` (`zero` collision with the gate leaf or guardrail!)** while **`P05` steps `~0.8–1.1 m` inward alongside the swinging load (`Frames 430–504`)** to guide it over the **eastern mezzanine deck drop zone (directly onto the flat top surface of `upper_mezzanine_deck_slab`—do not place a raised pallet block underneath)**.\n\n#### Shot 5 (`Frames 469 – 576`, `19.50 s – 24.00 s`) — `shot_5_three_level_master_pullback`\n- **Camera**: Hard cut at `Frame 469` (`19.50 s`) to a wide three-level architectural master crane pullback in the `Workshop-South` hall (`3D camera travel >= 2.4 m` pulling back and rising gently), framing **all seven crew members (`P01`–`P07`) and both delivered crates (`primary_instrument_crate` and `secondary_parts_crate`)** simultaneously inside the `16:9` safe frustum across `Lower Ground Bay`, `Mid-Level Landing`, and `Upper Mezzanine Deck`.\n- **Action**:\n  - Over `Frames 469–504`, guiding from his inward deck position, **`P05` lowers `hoist_hook_block` to set `secondary_parts_crate` smoothly onto the eastern mezzanine deck drop zone (directly onto the flat top surface of `upper_mezzanine_deck_slab` with zero raised pallet block underneath; `<= 20 mm` flush deck contact maintained across `Frames 508–576`)**, then steps forward to the eastern railing opening and **swings `mezzanine_loading_gate` `~90°` back to its closed safety latch position (`Frames 508–552`)**.\n  - On the western mezzanine, `P03` and `P04` conduct a final visual alignment check beside `primary_instrument_crate` seated on `mezzanine_inspection_bench`; on `mid_level_landing`, `P01` and `P02` stand beside the unloaded `wheeled_flatbed_cart` held motionless by `safety_wheel_chock`; and on `lower_ground_floor_slab`, `P06` stands beside the parked `manual_pallet_jack` as `P07` logs the completed dual delivery on his clipboard and exchanges an upward all-clear wave with the mezzanine crew.\n\n---\n\n## 4. Physical, Kinematic & Verification Requirements\n\n- **Planted Non-Skating Gait on Horizontal Slabs**: Enforce grounded, alternating footfalls with zero horizontal foot skating—especially during `P06` and `P07`'s continuous active lower-bay walk on `lower_ground_floor_slab` (`Frames 80–290`) and `P03` and `P04`'s continuous active crate-carry walk on `upper_mezzanine_deck_slab` (`Frames 350–432`). On `inclined_workshop_ramp`, articulate `P01` and `P02`'s ankles and steps flush with the slope surface.\n- **Zero Mesh Interpenetration**: Maintain strict non-penetration across `[primary_instrument_crate, mezzanine_guardrail]`, `[secondary_parts_crate, mezzanine_guardrail]`, `[secondary_parts_crate, mezzanine_loading_gate]`, `[wheeled_flatbed_cart, manual_pallet_jack]`, all worker-to-worker pairs, and all cargo-to-slab support seats.\n- **Required Deliverables (`4-Hour / 14,400 s` Time Limit)**:\n  - `submission/scene.blend`\n  - `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`)\n  - `submission/scene_manifest.json` (conforming strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md))\n\nSee [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json) for complete submission rules and structured metadata.\n",
+  "prompt_md_zh": "# 三层工业车间斜坡重车推拉、止轮块锁车、四人跨护栏夹层货箱接力与旋转悬臂吊装协同\n\n**任务 ID：** `4d_116_gen_txt` · **赛道：** `4D_Track` · **任务类型：** 纯文本剧本生成 4D 动态世界（`text_script`）  \n**输出规格：** `1280 × 720` · `24 fps` · `576 帧`（`24.0 秒`） · **五阶段叙事 · 五机位分镜**\n\n请在 **Blender 4.5 LTS** 中从零构建一座完整围合的三层标高工业制造与舞台装配车间动画场景，全场景几何抽象度与着色风格须严格遵循 [inputs/granularity_reference.png](inputs/granularity_reference.png) 所示的 **关节体块 · 分件纯色（Articulated Volumetric Blockout · Multi-Part Semantic Solid Color）** 白模标准。在单一连续三维世界时间线上渲染一段 **24.0 秒（`576 帧`，`24 fps`，`1280 × 720`，H.264 `.mp4`，无音频）的五分镜多机位序列**，完整呈现 **7 名并发活动的车间作业人员** 与 **3 套耦合机械/载具/货箱系统** 之间的跨层因果协同：底层液压托盘搬运车主动避让礼让、双人推拉满载平板车克服坡阻减速登上中层平台并楔入三角止轮块防溜锁止、四人合力将主精密仪器箱托举越过上层夹层护栏并抬运上检验台，以及旋转悬臂吊机配合铰链装卸活门挂钩吊升副备件箱旋入夹层东侧平齐甲板卸货区。\n\n---\n\n## 1. 目标白模视觉粒度（`inputs/granularity_reference.png`）与独立可编辑层级\n\n所有人物角色、货箱、四轮平板车、手动液压搬运车、旋转悬臂吊、护栏活门及三层车间建筑均须严格匹配 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的几何粒度与材质规范：\n\n1. **关节体块人物代理（`p01`–`p07`）**：\n   - 全部 7 名车间人员（站立身高约 `1.74–1.80 m`）均由干净无贴图的基础几何体块拼装绑定：圆润头块正面带一条对比鲜明的水平前视眼罩色带（可搭配分色安全帽/工装帽块，使头部朝向与视线一目了然）、圆柱颈部、相互分离的矩形胸腔/上衣体块与骨盆/腰胯体块、具备真实肩/肘/腕转动轴心的上下臂双段棱柱体块及矩形连指握持手块（**严禁**雕刻五指或五官细节），以及具备真实髋/膝/踝转动轴心的大腿/小腿双段体块与平底矩形工装靴体块。\n2. **无贴图哑光分件纯色着色**：\n   - 全场景采用平滑无纹理的哑光纯色材质（`Roughness ~ 0.75–0.90`）进行语义分件着色：7 名角色采用区分明确的工装上衣/反光背心、长裤、安全帽/眼罩条与靴块纯色组合；`wheeled_flatbed_cart` 的车板、可旋转轮胎与前后拉推把采用分件纯色；`primary_instrument_crate`（带双侧提手）与 `secondary_parts_crate`（带顶部吊环）采用易于区分的箱体与把手配色；`safety_wheel_chock` 采用高可视度安全黄或亮橙纯色；`mezzanine_guardrail`、`mezzanine_loading_gate`、`pivoting_jib_crane_arm`、`hoist_hook_block`、`manual_pallet_jack` 与三层建筑界面均采用清晰分明的工业纯色。\n   - **禁止**使用照片 UV 贴图、位图贴花、程序化噪波凹凸纹理或高反光镜面材质。采用均匀高侧窗天光/车间漫射光配合柔和清晰的接触阴影照明，使跨层高差、底面离地间隙与接触状态清晰可辨。\n3. **独立可编辑对象与骨骼层级**：\n   - 严禁将动态角色、被搬运货箱、止轮块、铰链活门、旋转吊臂、升降吊钩或水平楼板合并成单一静态网格；[SCENE_MANIFEST.md](SCENE_MANIFEST.md) 中的全部 22 项实体均须独立成组并具备正确的运动轴心。\n\n---\n\n## 2. 固定四向车间世界罗盘与三层标高空间架构\n\n全场景统一锚定于单一右手三维世界罗盘（`+Z` 竖直向上），跨切镜严禁移动或翻转任何地面、斜坡、护栏、工作台或墙柱：\n\n- **`Workshop-North`（车间北侧 · 后方高处夹层方向）**：朝向上层夹层甲板 `upper_mezzanine_deck_slab`、管状前缘护栏 `mezzanine_guardrail`、铰链装卸活门 `mezzanine_loading_gate`、旋转悬臂吊臂 `pivoting_jib_crane_arm` 与夹层检验台 `mezzanine_inspection_bench`。\n- **`Workshop-South`（车间南侧 · 前景底层主通道与摄影机半球）**：朝向开敞的底层东西向物流主通道以及全部五个分镜机位所在侧。\n- **`Workshop-West`（车间西侧 · 画面左侧 · 平板车起始与斜坡坡脚侧）**：满载平板车的底层发车区、`inclined_workshop_ramp` 下端坡脚入口、夹层西中段跨栏接力区以及领班 `P07` 的巡检起点侧。\n- **`Workshop-East`（车间东侧 · 画面右侧 · 上坡方向、中层平台与悬臂吊装区侧）**：斜坡向上攀升方向、水平 `mid_level_landing` 中层平台、夹层东侧 `mezzanine_loading_gate` 与 `pivoting_jib_crane_arm` 吊装口以及 `P06` 液压搬运车的东侧停靠区。\n- **严格 `180°` `Workshop-South` 摄影机半球铁律**：分镜 1–5 的所有机位均须严格位于 **`Workshop-South`（或南偏西 / 南偏东）`180°` 半球** 朝北向取景，确保 **`Workshop-West`（坡脚）始终位于画面左侧**、**`Workshop-East`（上坡攀升、中层平台与东侧吊装区）始终位于画面右侧**，全程绝不越轴。\n\n### 三层标高连通车间拓扑（总跨度约 `18 m` 东西 × `14 m` 南北 × `6.4 m` 屋架净高）\n\n1. **第一层标高 — 底层作业跨（`lower_ground_floor_slab`，顶面标高 `0.000 m`）**：\n   - 将 `lower_ground_floor_slab` 建模为 **严格水平、顶面平齐、有限厚度（`0.000 m` 以下厚度 `>= 0.22 m`）且均匀细分（`>= 400` 个三角面）的独立地坪楼板**（`max(v.z) == 0.000 m`），涵盖西侧发车坪与沿 `Workshop-South` 贯通东西的宽敞底层避让通道，确保 `manual_pallet_jack` 可在斜坡南侧顺畅避让通行。严禁将斜坡、挡轮缘石、钢柱、墙体或货架并入 `lower_ground_floor_slab`。\n2. **第二层标高 — 倾斜坡道与中层过渡平台（`inclined_workshop_ramp` → `mid_level_landing` 标高 `~+1.00 m`）**：\n   - **`inclined_workshop_ramp`**：宽敞的工业推车斜坡（净宽约 `1.8–2.0 m`，外侧带低矮防掉轮侧缘石），自西侧 `0.000 m` 平齐坡脚向东平顺爬升（**水平投影约 `4.0–4.4 m`**、坡度约 `13°–14°`、斜坡长约 `4.12–4.51 m`，坡脚与坡顶交界无隐藏台阶或凸坎）至 **`~+1.00 m` 标高**。\n   - **`mid_level_landing`**：紧接斜坡东端坡顶的水平中层平台楼板，顶面标高 **`~+1.00 m`**（东西长约 `3.8–4.4 m` × 南北深约 `2.3–2.6 m`，板厚 `>= 0.20 m`，网格均匀细分），北缘紧贴上层夹层立面（与上层夹层甲板形成 `~1.00 m` 的垂直层差）。在平台最东端设置高约 `0.12 m` 的防撞止挡梁（归入 `workshop_enclosure_and_racks`，**切勿**并入 `mid_level_landing`，以保证 `mid_level_landing` 为纯水平顶板）。\n3. **第三层标高 — 上层夹层甲板（`upper_mezzanine_deck_slab` 标高 `~+2.00 m`）及双工位装卸界面**：\n   - **`upper_mezzanine_deck_slab`**：严格水平、顶面平齐、有限厚度（`>= 0.22 m`）且均匀细分（`>= 400` 个三角面）的上层夹层行走楼板，顶面标高 **`~+2.00 m`**（东西跨度约 `9.5–11.5 m` × 南北进深约 `3.8–4.5 m`；护栏、装卸门、工作台及吊机立柱均须独立解耦，且甲板上切勿放置凸起木托盘，确保 `upper_mezzanine_deck_slab` 的 `max(v.z)` 精确等于夹层行走与卸货平面）。\n   - **西中段跨栏人工接力区（`mezzanine_guardrail` + `mezzanine_inspection_bench`）**：沿正对中层平台前半段的夹层南缘安装固定镂空双横杆管状钢护栏 **`mezzanine_guardrail`**（高出夹层甲板约 `0.88–0.92 m`，即顶杆高出 `~+1.00 m` 中层平台约 `1.88–1.92 m`，越栏时箱底距中层平台约 `1.98 m`——完全符合中层平台两名工人双臂上举托送的解剖学人体工学高度，同时恰好处于夹层两名接应工人胸腹前自然接箱高度）。在距护栏接力点向内（北/西北向）**`>= 2.8–3.4 m`** 处安放平顶重型检验工作台 **`mezzanine_inspection_bench`**（约 `1.80 m × 0.85 m × 0.85 m` 高），留出无遮挡双人抬箱步道。\n   - **东段悬臂吊装区（`mezzanine_loading_gate` + `pivoting_jib_crane_arm` + `hoist_hook_block`）**：沿正对中层平台后半段的夹层东侧南缘设置净宽约 `1.25–1.35 m` 的吊装口，第 1 帧由铰链安全活门 **`mezzanine_loading_gate`** 闭合防护（可向夹层内侧空位无干涉旋开 `~90°`）。在吊装口东侧立固定竖向钢立柱（立柱归入 `workshop_enclosure_and_racks`），顶部（约 `+3.9–4.2 m` 标高）铰接可水平旋转的 **`pivoting_jib_crane_arm`**（回转半径约 `2.2–2.6 m`）及可垂直收放升降的 **`hoist_hook_block`**，使其既能外旋至中层平台平板车尾正上方降钩挂箱，又能内旋穿过敞开的 `mezzanine_loading_gate` 将货箱直接落放至 **夹层东侧平齐甲板卸货区（直接落座于 `upper_mezzanine_deck_slab` 平坦顶面，切勿垫高凸起木托盘体块）**。\n4. **360° 围合式工业厂房与背景货架（`workshop_enclosure_and_racks`）**：\n   - 构建完整的车间四周墙体、工字钢结构柱、屋顶钢桁架、高侧采光窗、带静态仓储箱体的工业货架、悬臂吊固定立柱、平台支撑柱与中层端头防撞挡梁，严禁将背景留作空旷虚空。\n\n---\n\n## 3. 七名并发工人、三套耦合载具机构与五分镜叙事调度（`Frames 1 – 576`）\n\n### 角色与载具机构编制\n\n1. **斜坡推拉、止轮与跨栏托举双人组（`P01_cart_puller_lead`、`P02_cart_pusher_rear`）+ `wheeled_flatbed_cart` + `primary_instrument_crate` + `secondary_parts_crate` + `safety_wheel_chock`**：\n   - `wheeled_flatbed_cart`（车板约 `1.45 m × 0.80 m`、板面高约 `0.34 m`，配 4 只随行进距离真实自转的 `~0.22 m` 车轮、供 `P01` 握持的前伸牵引拉杆以及供 `P02` 双手握推的齐腰后推把）起始停于西侧底层发车区，车板装载：\n     * **`primary_instrument_crate`**（约 `0.68 m × 0.44 m × 0.34 m` 带双侧提手的主精密仪器箱，置于车板前半部）；\n     * **`secondary_parts_crate`**（约 `0.52 m × 0.42 m × 0.38 m` 带顶部刚性吊装提环的副备件重箱，置于车板后半部）；\n     * **`safety_wheel_chock`**（约 `0.24 m × 0.16 m × 0.15 m` 高可视度三角楔形安全止轮块，随车安放在车尾边角附件托槽内，与两只货箱互不重叠，待登上中层平台后由 `P02` 取下楔紧）。\n2. **上层夹层接箱与悬臂吊操作三人组（`P03_mezzanine_receiver`、`P04_mezzanine_stacker`、`P05_hoist_operator`）**：\n   - `P03`（西侧接箱员）与 `P04`（东侧码放员）位于 `upper_mezzanine_deck_slab` 西中段检验台与护栏之间，上前就位跨栏接应 `primary_instrument_crate`；\n   - `P05`（吊装操作员）位于夹层东侧吊装工位，负责开闭 `mezzanine_loading_gate` 并操控 `pivoting_jib_crane_arm` 与 `hoist_hook_block`。\n3. **底层动态物流与巡检双人组（`P06_pallet_jack_worker` + `manual_pallet_jack`、`P07_floor_foreman`）**：\n   - `P06` 在底层通道拉动带轮手动液压搬运车 **`manual_pallet_jack`**（长约 `1.55 m` × 叉宽 `~0.68 m`，双低位钢叉、前滚轮、转向轮与倾斜 T 形牵引手柄）向东行进；\n   - `P07`（手持刚性巡检记录夹的车间领班）沿 `lower_ground_floor_slab` 由西向东开展安全净空巡检与通行指挥。\n\n---\n\n### 五阶段叙事与五分镜摄影机硬切时间表（`24.0 秒` / `576 帧` @ `24 fps`）\n\n全片在 **同一条连续 576 帧世界时间线** 上运行。每次机位硬切（第 `121`、`241`、`361`、`469` 帧）均须严格保持三维位置、速度矢量、关节姿态、车轮转角、手部握持及道具状态无缝衔接。\n\n#### 分镜 1（`Frames 1 – 120`，`0.00 s – 5.00 s`）— `shot_1_ground_bay_yield_and_ramp_entry`\n- **机位调度**：车间南侧底层低机位（镜头高约 `0.90–1.15 m`）横向跟拍推轨（相机三维位移 **`>= 2.2 m`**，由西向东平滑跟移并朝北/东北偏北取景），全程将 **`P01`、`P02`、`wheeled_flatbed_cart` 与 `manual_pallet_jack`** 稳定框入 `16:9` 安全视锥内，同时清晰呈现 `P06`、`P07` 与 `inclined_workshop_ramp` 坡脚入口关系。\n- **动作与物理因果**：\n  - 在 **`Frames 1–46`**，`P01`（前导握拉牵引杆）与 `P02`（后方双手紧握后推把）协同推拉满载平板车，在平坦 `lower_ground_floor_slab` 上以 **`~1.15–1.25 m/s`（`~1.20 m/s`）** 平稳向东行进约 `2.1–2.4 m` 驶达坡脚。\n  - 正拉动 `manual_pallet_jack` 接近坡脚交叉通道的 `P06` 看到重车驶来，并在领班 `P07` 抬手示意优先通行的指挥下，**主动将 `manual_pallet_jack` 平顺转向南侧前景避让道并在 `~Frames 22–66` 期间减速驻步礼让（与 `wheeled_flatbed_cart` 及 `P01`/`P02` 保持 `>= 0.65 m` 安全净距）**。\n  - 在 **`~Frames 46–74`**，`wheeled_flatbed_cart` 顺利通过路口驶上 `inclined_workshop_ramp` 坡脚，并自 `~Frame 50` 起进入斜坡攀升减速段（分镜 1 内涵盖 `~Frames 50–120`）。待坡脚净空后，**`P06`（`~0.72–0.85 m/s`，自第 `1` 帧起持续握持 `manual_pallet_jack` 牵引手柄直至 `~Frames 310–345` 停妥松手）与 `P07`（`~0.62–0.75 m/s`）在 `Frames 76–295` 期间沿 `lower_ground_floor_slab` 连续稳步向东行走**。\n\n#### 分镜 2（`Frames 121 – 240`，`5.00 s – 10.00 s`）— `shot_2_ramp_ascent_and_chock_crane`\n- **机位调度**：第 `121` 帧（`5.00 s`）硬切至南侧平行斜坡攀升的侧向升降摇臂/推轨镜头（相机三维位移 **`>= 2.6 m`**，随平板车同步向东向上攀升），全程将 **`P01`、`P02`、`wheeled_flatbed_cart`、`primary_instrument_crate` 与 `safety_wheel_chock`** 稳定框入 `16:9` 安全视锥，并在画面上方展现上层夹层就位准备的 `P03`、`P04` 与 `P05`。\n- **动作与物理因果**：\n  - **上坡重力坡阻减速与登顶推进（`~Frames 50–164` 衔接 `165–204`）**：在长约 `4.12–4.51 m` 的 `inclined_workshop_ramp` 上坡重力分量作用下，`P01` 与 `P02` 躯干明显前倾（约 `16°–22°` 蹬地发力步态，双手紧扣拉杆与推把），满载平板车速度在 `~Frames 50–164` 期间 **由平地入坡时的 `~1.20 m/s` 真实平顺衰减至坡面攀升段的 `~0.72–0.78 m/s`（`~0.75 m/s`）**，随后在 `~Frames 165–204` 平稳越过坡顶在水平 `mid_level_landing`（`~+1.00 m`）上继续推进约 `1.65 m`（第 164–172 帧由 0.75 加速到 1.20 m/s，匀速至第 193 帧，再平顺制动至第 204 帧静止），确保 **平板车全部四轮以及 `P02` 的工装双靴均完整踏上水平 `mid_level_landing`**（平板车总三维行程约 `8.0–8.4 m >= 7.5 m`）。\n  - **端头前刹停与亲手楔紧止轮块（`Frames 193–240`）**：`P01` 与 `P02` 在约 **`Frame 204`** 于距中层平台东端防撞挡块 **`>= 0.45 m` 处平顺刹停平板车**（零撞击）。紧接着（`Frames 206–236`），**`P02` 屈膝俯身，亲手握住 `safety_wheel_chock`（接触间距 `<= 35 mm`）将其紧贴平板车后轮西侧（下坡侧）平齐楔入 `mid_level_landing` 顶面**，使平板车与止轮块自 `Frame 240` 至 `Frame 576` 全程保持刚性锁止（三维漂移 `<= 12 mm`，卸货全程绝不后溜）。\n  - **夹层与底层并发联动**：在上方东侧夹层，**`P05` 解锁并将 `mezzanine_loading_gate` 旋转 `~90°` 推开（`Frames 135–185`）**，随后操控 **`pivoting_jib_crane_arm` 向南外旋 `~65°–80°`（`Frames 186–238`）** 使 `hoist_hook_block` 悬停于中层平台平板车尾部正上方；`P03` 与 `P04` 走近 `mezzanine_guardrail` 准备接应；底层 `P06` 与 `P07` 在 `Frames 76–295` 持续向东稳步行进。\n\n#### 分镜 3（`Frames 241 – 360`，`10.00 s – 15.00 s`）— `shot_3_over_guardrail_relay_framing`\n- **机位调度**：第 `241` 帧（`10.00 s`）硬切至南偏西半球的紧凑双层斜向竖构图推进/微升机位（相机三维位移 **`>= 1.2 m`**，朝东北偏北取景），全程将 **`P01`、`P02`（中层平台）、`P03`、`P04`（上层夹层）与 `primary_instrument_crate`** 完整纳入 `16:9` 安全视锥，并保持对 `mezzanine_guardrail` 顶杆上方净空界面的无遮挡视线。\n- **动作与物理因果**：\n  - **双人合力垂直托举越栏（`Frames 241–308`）**：`P01`（西端）与 `P02`（东端）在 `mid_level_landing`（`~+1.00 m`）上双足踏稳，微蹲双手紧握 `primary_instrument_crate` 两侧提手/底缘（双手闭合接触 `<= 35 mm`），协同发力将主仪器箱 **垂直向上托举 `ΔZ >= +1.15 m`（自约 `+1.34 m` 车板抬升约 `+1.60–1.65 m` 至箱底约 `+2.98 m`，即距中层平台约 `1.98 m` 的标准解剖学双人上举高度）**，使整个箱底高出 `~+2.88–2.92 m` 的 `mezzanine_guardrail` 顶杆 **`>= 50 mm` 清晰空气净空（严禁与任何护栏横杆或立柱发生网格穿插！）**。\n  - **四人共享承重跨栏交接（`Frames 304–330`）**：立于 `upper_mezzanine_deck_slab`（`~+2.00 m`）护栏内侧的 **`P03`（西）与 `P04`（东）俯身探手越过顶杆，在 `P01` 与 `P02` 尚未松手承托箱底的同时稳稳握住箱体（保持 `>= 12 帧` 的四人同时物理接触重叠，杜绝抛掷或隔空瞬移！）**，随后在 `Frames 328–348` 平顺将主箱接过护栏转入连续夹层抬运步行（`Frames 348–434`）。\n  - **底层停靠与降钩挂钩准备（`Frames 305–360`）**：底层东区 `P06` 在 `~Frames 310–345` 将 `manual_pallet_jack` 平稳停妥（总行程 `>= 5.5 m`）后松开手柄，`P07` 亦完成 `>= 4.8 m` 巡检驻步观察；中层平台上 `P01` 收臂扶稳车头，`P05` 从外伸的 `pivoting_jib_crane_arm` 下放 `hoist_hook_block` 至平板车后部的 `secondary_parts_crate` 上方，**`P02` 转身上前亲手握持 `hoist_hook_block`（`Frames 345–360`）** 将吊钩挂入 `secondary_parts_crate` 顶部提环。\n\n#### 分镜 4（`Frames 361 – 468`，`15.00 s – 19.50 s`）— `shot_4_mezzanine_bench_and_jib_hoist_arc`\n- **机位调度**：第 `361` 帧（`15.00 s`）硬切至南侧夹层标高动态弧线横移跟拍镜头（相机三维位移 **`>= 2.2 m`**），全程将 **`P03`、`P04`、`primary_instrument_crate`、`P05` 与 `secondary_parts_crate`** 同步框入 `16:9` 安全视锥，使夹层西侧双人抬箱上台与东侧悬臂吊升旋入同框呼应。\n- **动作与物理因果**：\n  - **夹层双人抬运与落台安放（`Frames 361–464`）**：`P03` 与 `P04` 在 **`Frames 348–434`** 期间脚踏平坦的 `upper_mezzanine_deck_slab` 连续协调迈步，合力抬着 `primary_instrument_crate` 自护栏边行进 **`>= 2.8 m`（实际搬运路径约 `3.1–3.6 m`）** 抵达 `mezzanine_inspection_bench`，并在 `Frames 435–462` 屈膝缓降将主箱平正安放于工作台台面（贴合间隙 `<= 20 mm`，零弹跳滑移）。\n  - **悬臂吊垂直吊升（`ΔZ >= +1.30 m`）与穿门内旋（`Frames 361–468`）**：中层平台上 `P02` 完成 `hoist_hook_block` 与 `secondary_parts_crate` 的闭锁挂钩（`Frames 361–370`）后退半步打手势示意起吊；夹层东侧 **`P05` 操控吊机将 `hoist_hook_block` 连同 `secondary_parts_crate` 垂直向上吊升 `ΔZ >= +1.30 m`（自约 `+1.34 m` 车板抬升约 `+1.35–1.46 m` 至 `Z ≈ +2.69–2.80 m`，清晰高出 `+2.00 m` 夹层甲板面，`Frames 371–428`）**，随即 **推动/操控 `pivoting_jib_crane_arm` 向北内旋 `~65°–80°`（`Frames 429–468`），干净穿过敞开的 `mezzanine_loading_gate` 门洞（与门扇及护栏零擦碰！）**，同时 **`P05` 随内旋货箱同步向夹层内侧迈步跟进约 `0.8–1.1 m`（`Frames 430–504`）** 引导其移至 **夹层东侧平齐甲板卸货区（直接落座于 `upper_mezzanine_deck_slab` 平坦顶面，切勿垫高凸起木托盘体块）** 上方。\n\n#### 分镜 5（`Frames 469 – 576`，`19.50 s – 24.00 s`）— `shot_5_three_level_master_pullback`\n- **机位调度**：第 `469` 帧（`19.50 s`）硬切至车间南侧三层建筑大远景后拉升镜摇臂（相机三维位移 **`>= 2.4 m`**），将分布在底层、中层平台与上层夹层的 **全部 7 名工人（`P01`–`P07`）与两只已送达货箱（`primary_instrument_crate`、`secondary_parts_crate`）** 全程完整框入 `16:9` 安全视锥。\n- **动作与物理因果**：\n  - 在 `Frames 469–504`，立于内侧接应位的 **`P05` 下放 `hoist_hook_block` 将 `secondary_parts_crate` 平稳落座于夹层东侧平齐甲板卸货区（直接接触 `upper_mezzanine_deck_slab` 平坦顶面，切勿垫高凸起木托盘体块；`Frames 508–576` 持续贴合甲板 `<= 20 mm`）**，随后迈步上前 **将 `mezzanine_loading_gate` 旋转 `~90°` 重新关回安全闭锁位置（`Frames 508–552`）**。\n  - 夹层西侧 `P03` 与 `P04` 在 `mezzanine_inspection_bench` 旁核验 `primary_instrument_crate` 落位；中层平台 `P01` 与 `P02` 立于被 `safety_wheel_chock` 稳固锁死、纹丝不动的空载 `wheeled_flatbed_cart` 旁；底层 `P06` 立于停妥的 `manual_pallet_jack` 旁，领班 `P07` 在记录夹上勾选确认并抬头向夹层团队挥手致意，形成三层七人闭环定格。\n\n---\n\n## 4. 物理、运动学与自检要求\n\n- **水平细分楼板支撑脚零滑步**：所有步行阶段必须呈现交替落脚的真实双足步态且支撑脚无水平溜冰滑移——特别是 `P06` 与 `P07` 在平坦 `lower_ground_floor_slab` 上的连续行进窗口（`Frames 80–290`）以及 `P03` 与 `P04` 在平坦 `upper_mezzanine_deck_slab` 上的连续抬箱行走窗口（`Frames 350–432`）。在 `inclined_workshop_ramp` 斜坡上，`P01` 与 `P02` 的踝关节与鞋底须贴合坡面角度发力。\n- **零体积网格穿模**：严格确保 `[primary_instrument_crate, mezzanine_guardrail]`、`[secondary_parts_crate, mezzanine_guardrail]`、`[secondary_parts_crate, mezzanine_loading_gate]`、`[wheeled_flatbed_cart, manual_pallet_jack]`、所有工人之间以及所有货箱/载具与承托台面之间零体积穿插。\n- **必交交付物（限时 `4 小时 / 14,400 秒`）**：\n  - `submission/scene.blend`\n  - `submission/output.mp4`（`1280 × 720`，`24 fps`，`576 帧`，`24.0 秒`）\n  - `submission/scene_manifest.json`（严格符合 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)）\n\n详细离线规范与元数据结构请参阅 [PROTOCOL.md](PROTOCOL.md)、[SCENE_MANIFEST.md](SCENE_MANIFEST.md) 与 [CASE.json](CASE.json)。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric/BVH clearance verification, 22-entity presence and decoupling checks, multi-tier trajectory auditing, wheel-chock immobilization and four-worker handoff contact probes, horizontal-slab planted-foot anti-skating checks, and 5-shot camera frustum evaluation, save `submission/scene_manifest.json` adhering strictly to the schema and decoupling rules below.\n\n## 1. Required JSON Schema Template\n\nReplace every `\"<...>\"` object/camera name placeholder and every `0` integer frame placeholder with the **exact Blender object names** (`bpy.data.objects`) and **exact 1-based integer frame indices (`1..576`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_116_gen_txt\",\n  \"entities\": {\n    \"p01_cart_puller_lead\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_lead_cart_puller_P01>\"]\n    },\n    \"p02_cart_pusher_rear\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_rear_pusher_chock_and_hook_rigger_P02>\"]\n    },\n    \"p03_mezzanine_receiver\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_west_mezzanine_crate_receiver_P03>\"]\n    },\n    \"p04_mezzanine_stacker\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_east_mezzanine_crate_stacker_P04>\"]\n    },\n    \"p05_hoist_operator\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_mezzanine_jib_hoist_operator_P05>\"]\n    },\n    \"p06_pallet_jack_worker\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_lower_bay_pallet_jack_worker_P06>\"]\n    },\n    \"p07_floor_foreman\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_boots_and_clipboard_of_lower_bay_foreman_P07>\"]\n    },\n    \"wheeled_flatbed_cart\": {\n      \"object_names\": [\"<flatbed_cart_deck_four_rotatable_wheels_front_pull_drawbar_and_rear_push_bar_excluding_crates_and_chock>\"]\n    },\n    \"primary_instrument_crate\": {\n      \"object_names\": [\"<rectangular_primary_instrument_crate_body_lid_and_side_grab_handles>\"]\n    },\n    \"secondary_parts_crate\": {\n      \"object_names\": [\"<compact_heavy_secondary_parts_crate_body_and_top_hoist_lifting_bail>\"]\n    },\n    \"safety_wheel_chock\": {\n      \"object_names\": [\"<high_visibility_triangular_wedge_safety_wheel_chock_mesh>\"]\n    },\n    \"pivoting_jib_crane_arm\": {\n      \"object_names\": [\"<rotating_horizontal_jib_boom_arm_only_excluding_stationary_vertical_mast_and_hoist_hook_block>\"]\n    },\n    \"hoist_hook_block\": {\n      \"object_names\": [\"<vertically_moving_hoist_pulley_block_hook_and_lower_hoist_line_assembly>\"]\n    },\n    \"manual_pallet_jack\": {\n      \"object_names\": [\"<wheeled_manual_pallet_jack_chassis_forks_rollers_and_tow_handle>\"]\n    },\n    \"lower_ground_floor_slab\": {\n      \"object_names\": [\"<strictly_flat_horizontal_subdivided_finite_thickness_lower_ground_bay_floor_slab_only>\"]\n    },\n    \"inclined_workshop_ramp\": {\n      \"object_names\": [\"<inclined_ramp_deck_and_side_wheel_curb_rising_from_lower_bay_to_mid_level_landing>\"]\n    },\n    \"mid_level_landing\": {\n      \"object_names\": [\"<flat_horizontal_subdivided_finite_thickness_mid_level_landing_platform_slab_only>\"]\n    },\n    \"upper_mezzanine_deck_slab\": {\n      \"object_names\": [\"<strictly_flat_horizontal_subdivided_finite_thickness_upper_mezzanine_deck_slab_only>\"]\n    },\n    \"mezzanine_guardrail\": {\n      \"object_names\": [\"<fixed_tubular_perimeter_mezzanine_guardrail_bars_and_posts_excluding_hinged_loading_gate>\"]\n    },\n    \"mezzanine_loading_gate\": {\n      \"object_names\": [\"<hinged_swinging_mezzanine_hoist_bay_loading_gate_leaf_only>\"]\n    },\n    \"mezzanine_inspection_bench\": {\n      \"object_names\": [\"<heavy_flat_topped_mezzanine_inspection_workbench_frame_and_tabletop>\"]\n    },\n    \"workshop_enclosure_and_racks\": {\n      \"object_names\": [\"<enclosed_workshop_walls_columns_roof_trusses_clerestory_jib_mast_landing_endstop_and_storage_racks>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_ground_bay_yield_and_ramp_entry\": {\n      \"camera_object\": \"<camera_name_for_shot_1_low_ground_bay_tracking>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_ramp_ascent_and_chock_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_2_lateral_ascending_ramp_dolly_crane>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_over_guardrail_relay_framing\": {\n      \"camera_object\": \"<camera_name_for_shot_3_two_tier_vertical_guardrail_relay>\",\n      \"start_frame\": 241,\n      \"end_frame\": 360\n    },\n    \"shot_4_mezzanine_bench_and_jib_hoist_arc\": {\n      \"camera_object\": \"<camera_name_for_shot_4_mezzanine_dynamic_arc_track>\",\n      \"start_frame\": 361,\n      \"end_frame\": 468\n    },\n    \"shot_5_three_level_master_pullback\": {\n      \"camera_object\": \"<camera_name_for_shot_5_wide_three_level_workshop_pullback>\",\n      \"start_frame\": 469,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"pallet_jack_yield_and_aisle_transit\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"ramp_cart_haul_and_grade_ascent\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"cart_halt_and_wheel_chock_lock\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"over_guardrail_dual_crate_relay\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"mezzanine_bench_carry_and_placement\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"jib_hook_latch_and_vertical_hoist\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"loading_gate_open_and_reclose\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Mandatory Entity Decoupling & Event Binding Rules\n\n1. **Strict 22-Entity Mesh Decoupling**:\n   - Every key under `\"entities\"` must resolve to one or more rendered `MESH` objects (or a parent `ARMATURE` / `EMPTY` owning `MESH` children) inside `bpy.data.objects` of `submission/scene.blend`. Never bind two semantic entity keys to the exact same mesh set.\n   - **Pure Flat Horizontal Slab Rule (`lower_ground_floor_slab`, `mid_level_landing`, `upper_mezzanine_deck_slab`)**:\n     * Bind `\"lower_ground_floor_slab\"` **exclusively** to the flat, horizontal, finite-thickness (`>= 0.20 m`), uniformly subdivided (`>= 400` triangles) lower-bay floor slab (`max(v.z) == 0.000 m`). Never merge `inclined_workshop_ramp`, curbs, columns, walls, or racks into `\"lower_ground_floor_slab\"`.\n     * Bind `\"upper_mezzanine_deck_slab\"` **exclusively** to the flat, horizontal, finite-thickness (`>= 0.20 m`), uniformly subdivided (`>= 400` triangles) elevated mezzanine walking deck slab (`max(v.z) == mezzanine deck top surface ≈ +2.00 m`). Never merge `mezzanine_guardrail`, `mezzanine_loading_gate`, `mezzanine_inspection_bench`, raised wooden pallets, toe-boards, or the jib-crane vertical mast into `\"upper_mezzanine_deck_slab\"`—and land `secondary_parts_crate` directly onto the flat top surface of `\"upper_mezzanine_deck_slab\"` (do not place a raised pallet block underneath it).\n     * Bind `\"mid_level_landing\"` **exclusively** to the flat, horizontal, finite-thickness (`>= 0.20 m`) intermediate landing slab (`max(v.z) == mid-landing top surface ≈ +1.00 m`), placing the eastern landing wheel-stop bumper and under-platform structural columns inside `\"workshop_enclosure_and_racks\"`.\n   - **Jib Crane, Guardrail & Cart Exclusion Rule (Avoid Hinge-Collar Vertex-Centroid Skew)**:\n     * Bind `\"pivoting_jib_crane_arm\"` strictly to the rotating horizontal outreach boom arm (keep the stationary vertical crane mast/column and any stationary high-poly mast pivot collars/sleeves in `\"workshop_enclosure_and_racks\"`, and keep the vertically translating pulley/hook assembly in `\"hoist_hook_block\"`, so the vertex centroid of `\"pivoting_jib_crane_arm\"` sits cleanly out along the rotating boom span).\n     * Bind `\"mezzanine_guardrail\"` strictly to the fixed perimeter tubular bars, posts, and stationary gate-post hinge sleeves, keeping `\"mezzanine_loading_gate\"` strictly bound to the swinging gate leaf so its vertex centroid sits out along the moving gate span.\n     * Keep `\"primary_instrument_crate\"`, `\"secondary_parts_crate\"`, and `\"safety_wheel_chock\"` strictly decoupled from `\"wheeled_flatbed_cart\"`.\n\n2. **Contiguous Five-Shot Partition (`1..576`)**:\n   - The five shot windows (`1..120`, `121..240`, `241..360`, `361..468`, `469..576`) partition `Frames 1..576` contiguously and must match the active camera cuts rendered in `submission/output.mp4`.\n\n3. **Event Window Semantics (`1 <= start_frame <= contact_frame <= end_frame <= 576`)**:\n   - `pallet_jack_yield_and_aisle_transit`: `P06` pulling `manual_pallet_jack` toward the ramp-toe aisle (`start_frame`), courtesy yield pause clearing the ramp entry as `wheeled_flatbed_cart` turns onto `inclined_workshop_ramp` (`contact_frame`), through completing the eastward lower-bay pull and parking (`end_frame`).\n   - `ramp_cart_haul_and_grade_ascent`: `P01` and `P02` rolling the loaded `wheeled_flatbed_cart` across the lower apron toward the ramp toe (`start_frame`), mid-slope uphill haul on `inclined_workshop_ramp` under grade deceleration (`contact_frame`), through all four cart wheels leveling onto `mid_level_landing` (`end_frame`).\n   - `cart_halt_and_wheel_chock_lock`: braking `wheeled_flatbed_cart` to a stop on `mid_level_landing` before the end-stop (`start_frame`), `P02` physically grasping `safety_wheel_chock` and wedging it onto `mid_level_landing` behind the cart's rear downhill wheel (`contact_frame`), through `P02` releasing the locked chock (`end_frame`).\n   - `over_guardrail_dual_crate_relay`: `P01` and `P02` grasping `primary_instrument_crate` on `mid_level_landing` to start the `>= +1.15 m` vertical dual lift (`start_frame`), **four-worker shared-support handoff frame** above the top bar of `mezzanine_guardrail` where `P01`, `P02`, `P03`, and `P04` simultaneously hold `primary_instrument_crate` with positive rail clearance (`contact_frame`), through `P03` and `P04` drawing `primary_instrument_crate` onto the mezzanine carry lane (`end_frame`).\n   - `mezzanine_bench_carry_and_placement`: `P03` and `P04` initiating their `>= 2.8 m` mezzanine carry walk away from `mezzanine_guardrail` (`start_frame`), lowering `primary_instrument_crate` onto `mezzanine_inspection_bench` (`contact_frame`), through settled release on the benchtop (`end_frame`).\n   - `jib_hook_latch_and_vertical_hoist`: `P02` grasping the lowered `hoist_hook_block` on `mid_level_landing` to latch `secondary_parts_crate`'s top bail (`start_frame`), hook-to-crate liftoff engagement as vertical hoisting begins (`contact_frame`), through `P05` completing the `>= +1.30 m` vertical lift, swinging `pivoting_jib_crane_arm` inward through the open `mezzanine_loading_gate`, and setting `secondary_parts_crate` directly onto the flat eastern mezzanine deck drop zone of `upper_mezzanine_deck_slab` (`end_frame`).\n   - `loading_gate_open_and_reclose`: `P05` unlatching and swinging `mezzanine_loading_gate` `~90°` open (`start_frame`), hoisted `secondary_parts_crate` swinging inward past the open gate threshold onto the mezzanine (`contact_frame`), through `P05` swinging `mezzanine_loading_gate` back to its closed safety position (`end_frame`).\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持确定性三维几何与 BVH 净空检测、22 项实体存在性与解耦核验、三层标高运动轨迹追踪、止轮块锁车与四人跨栏交接接触探针、水平细分楼板支撑脚防滑步检测以及五分镜摄影机视锥核验，请严格按照以下模式与解耦规则保存 `submission/scene_manifest.json`。\n\n## 1. 必填 JSON 结构模板\n\n请将模板中的所有 `\"<...>\"` 占位符与 `0` 整数帧号占位符替换为 `submission/scene.blend` 中真实的 **Blender 对象名称**（`bpy.data.objects`）与 **1 起始整数帧号（`1..576`）**：\n\n```json\n{\n  \"task_id\": \"4d_116_gen_txt\",\n  \"entities\": {\n    \"p01_cart_puller_lead\": {\n      \"object_names\": [\"<前导拉车兼中层平台西侧托举工人_P01_眼罩头块躯干四肢手掌与靴块网格>\"]\n    },\n    \"p02_cart_pusher_rear\": {\n      \"object_names\": [\"<后方推车兼楔入止轮块_中层东侧托举与挂吊钩工人_P02_全身关节网格>\"]\n    },\n    \"p03_mezzanine_receiver\": {\n      \"object_names\": [\"<上层夹层西侧跨栏接箱与抬箱上台工人_P03_全身关节网格>\"]\n    },\n    \"p04_mezzanine_stacker\": {\n      \"object_names\": [\"<上层夹层东侧跨栏接箱与落台安放工人_P04_全身关节网格>\"]\n    },\n    \"p05_hoist_operator\": {\n      \"object_names\": [\"<上层夹层东区悬臂吊机与装卸活门操作员_P05_全身关节网格>\"]\n    },\n    \"p06_pallet_jack_worker\": {\n      \"object_names\": [\"<底层通道拉动手动液压搬运车礼让通行的工人_P06_全身关节网格>\"]\n    },\n    \"p07_floor_foreman\": {\n      \"object_names\": [\"<底层持记录夹巡检指挥通行的车间领班_P07_全身关节及记录夹网格>\"]\n    },\n    \"wheeled_flatbed_cart\": {\n      \"object_names\": [\"<四轮重型平板车车板_四只独立旋转车轮_前拉杆与后推把网格_不含货箱与止轮块>\"]\n    },\n    \"primary_instrument_crate\": {\n      \"object_names\": [\"<带两侧提手的主精密仪器木箱箱体与箱盖网格>\"]\n    },\n    \"secondary_parts_crate\": {\n      \"object_names\": [\"<带顶部吊装提环的副备件重型货箱网格>\"]\n    },\n    \"safety_wheel_chock\": {\n      \"object_names\": [\"<高可视度三角形楔形安全止轮块网格>\"]\n    },\n    \"pivoting_jib_crane_arm\": {\n      \"object_names\": [\"<可水平旋转的悬臂吊横梁臂网格_不含固定竖向立柱与升降吊钩滑车>\"]\n    },\n    \"hoist_hook_block\": {\n      \"object_names\": [\"<悬臂吊下方垂直升降的滑轮吊钩块与吊索总成网格>\"]\n    },\n    \"manual_pallet_jack\": {\n      \"object_names\": [\"<底层带轮手动液压托盘搬运车车架_双货叉_滚轮与牵引手柄网格>\"]\n    },\n    \"lower_ground_floor_slab\": {\n      \"object_names\": [\"<严格水平顶面平齐且均匀细分的有限厚度底层车间地坪楼板网格>\"]\n    },\n    \"inclined_workshop_ramp\": {\n      \"object_names\": [\"<连接底层与中层平台的倾斜坡道面板及外侧挡轮低缘石网格>\"]\n    },\n    \"mid_level_landing\": {\n      \"object_names\": [\"<严格水平顶面平齐的有限厚度中层过渡平台楼板网格>\"]\n    },\n    \"upper_mezzanine_deck_slab\": {\n      \"object_names\": [\"<严格水平顶面平齐且均匀细分的有限厚度上层夹层甲板楼板网格>\"]\n    },\n    \"mezzanine_guardrail\": {\n      \"object_names\": [\"<上层夹层南缘固定管状安全护栏横杆与立柱网格_不含铰链装卸活门>\"]\n    },\n    \"mezzanine_loading_gate\": {\n      \"object_names\": [\"<上层夹层东侧吊装口可旋转开闭的铰链安全装卸门扇网格>\"]\n    },\n    \"mezzanine_inspection_bench\": {\n      \"object_names\": [\"<上层夹层西后区平顶重型检验工作台台面与支架网格>\"]\n    },\n    \"workshop_enclosure_and_racks\": {\n      \"object_names\": [\"<围合式工业车间墙体_结构钢柱_屋架高侧窗_悬臂吊固定立柱_中层端头防撞挡块与背景货架网格>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_ground_bay_yield_and_ramp_entry\": {\n      \"camera_object\": \"<分镜1_底层通道礼让与平板车上坡脚低机位跟拍相机名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_ramp_ascent_and_chock_crane\": {\n      \"camera_object\": \"<分镜2_斜坡推行减速登顶与楔紧止轮块侧向爬升摇臂推轨相机名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_over_guardrail_relay_framing\": {\n      \"camera_object\": \"<分镜3_中层至夹层四人跨护栏托举交接双层斜向紧凑构图相机名>\",\n      \"start_frame\": 241,\n      \"end_frame\": 360\n    },\n    \"shot_4_mezzanine_bench_and_jib_hoist_arc\": {\n      \"camera_object\": \"<分镜4_夹层双人抬箱上台与悬臂吊穿门旋入弧线跟拍相机名>\",\n      \"start_frame\": 361,\n      \"end_frame\": 468\n    },\n    \"shot_5_three_level_master_pullback\": {\n      \"camera_object\": \"<分镜5_三层标高七人全景收束拉远摇臂相机名>\",\n      \"start_frame\": 469,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"pallet_jack_yield_and_aisle_transit\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"ramp_cart_haul_and_grade_ascent\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"cart_halt_and_wheel_chock_lock\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"over_guardrail_dual_crate_relay\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"mezzanine_bench_carry_and_placement\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"jib_hook_latch_and_vertical_hoist\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"loading_gate_open_and_reclose\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 实体解耦与事件绑定强制规则\n\n1. **22 项实体严格网格解耦**：\n   - `\"entities\"` 下的每个语义键必须解析为 `submission/scene.blend` 中一个或多个真实参与渲染的 `MESH` 对象（或拥有 `MESH` 子级的 `ARMATURE` / `EMPTY` 父对象）；严禁将两个不同实体键绑定到完全相同的网格集合。\n   - **纯水平细分行走楼板硬性规则（`lower_ground_floor_slab`、`mid_level_landing`、`upper_mezzanine_deck_slab`）**：\n     * `\"lower_ground_floor_slab\"` **仅限**绑定底层水平、顶面平齐、有限厚度（`>= 0.20 m`）且均匀细分（`>= 400` 个三角面）的混凝土地坪楼板（`max(v.z) == 0.000 m`），严禁把斜坡 `inclined_workshop_ramp`、挡轮缘石、钢柱、墙体或货架并入其中。\n     * `\"upper_mezzanine_deck_slab\"` **仅限**绑定上层夹层水平、顶面平齐、有限厚度（`>= 0.20 m`）且均匀细分（`>= 400` 个三角面）的夹层行走楼板（`max(v.z) == 夹层顶面标高 ≈ +2.00 m`），严禁把护栏 `mezzanine_guardrail`、装卸门 `mezzanine_loading_gate`、检验工作台 `mezzanine_inspection_bench`、凸起木托盘、踢脚板或悬臂吊固定立柱并入其中；且 `secondary_parts_crate` 须直接落座于 `\"upper_mezzanine_deck_slab\"` 平坦顶面（切勿在箱底垫高凸起木托盘体块）。\n     * `\"mid_level_landing\"` **仅限**绑定中层过渡平台的水平有限厚度（`>= 0.20 m`）顶板（`max(v.z) == 中层平台顶面标高 ≈ +1.00 m`），将平台东端防撞限位挡块与平台下方支撑立柱放入 `\"workshop_enclosure_and_racks\"`。\n   - **悬臂吊、护栏与平板车拆分规则（防止铰链套筒拉偏顶点质心）**：\n     * `\"pivoting_jib_crane_arm\"` 仅绑定水平旋转的悬臂横梁臂（将固定不动的竖向支撑立柱及立柱侧高面数轴套/法兰归入 `\"workshop_enclosure_and_racks\"`，将垂直升降的滑轮吊钩组件归入 `\"hoist_hook_block\"`，确保 `\"pivoting_jib_crane_arm\"` 的网格顶点质心位于旋转横梁跨中）。\n     * `\"mezzanine_guardrail\"` 仅绑定固定管状护栏横杆、立柱及固定门柱侧合页套筒，将东侧吊装口实际旋转摆动的门扇单独绑定为 `\"mezzanine_loading_gate\"`，使其网格顶点质心位于摆动门扇跨中。\n     * `\"primary_instrument_crate\"`、`\"secondary_parts_crate\"` 与 `\"safety_wheel_chock\"` 必须与 `\"wheeled_flatbed_cart\"` 完全独立解耦。\n\n2. **五分镜无缝连续覆盖（`1..576`）**：\n   - 五个分镜窗口（`1..120`、`121..240`、`241..360`、`361..468`、`469..576`）无缝覆盖全部 `576` 帧，且须与 `submission/output.mp4` 中的实际机位硬切严格一致。\n\n3. **事件窗口语义（`1 <= start_frame <= contact_frame <= end_frame <= 576`）**：\n   - `pallet_jack_yield_and_aisle_transit`：`P06` 拉动 `manual_pallet_jack` 接近坡脚路口（`start_frame`）、驻步避让清出上坡口令 `wheeled_flatbed_cart` 顺利驶上 `inclined_workshop_ramp`（`contact_frame`），直至继续向东拉行到位并停放（`end_frame`）。\n   - `ramp_cart_haul_and_grade_ascent`：`P01` 与 `P02` 推拉满载的 `wheeled_flatbed_cart` 自底层起步驶向坡脚（`start_frame`）、在 `inclined_workshop_ramp` 斜坡中段克服重力坡阻减速攀升（`contact_frame`），直至四轮平稳登顶 `mid_level_landing`（`end_frame`）。\n   - `cart_halt_and_wheel_chock_lock`：平板车在 `mid_level_landing` 端头挡块前平稳刹停（`start_frame`）、`P02` 手握 `safety_wheel_chock` 弯腰将其紧贴后轮下坡侧楔入 `mid_level_landing`（`contact_frame`），直至松手完成防溜锁车（`end_frame`）。\n   - `over_guardrail_dual_crate_relay`：`P01` 与 `P02` 在 `mid_level_landing` 握持 `primary_instrument_crate` 开始 `>= +1.15 m` 双人垂直上举（`start_frame`）、箱体底面干净越过 `mezzanine_guardrail` 顶杆上方且 **`P01`、`P02`、`P03`、`P04` 四人双手同时接触箱体完成无悬空共享承重交接的时刻**（`contact_frame`），直至 `P03` 与 `P04` 将主箱稳妥接过护栏进入夹层搬运路线（`end_frame`）。\n   - `mezzanine_bench_carry_and_placement`：`P03` 与 `P04` 合力抬箱自护栏边起步搬运 `>= 2.8 m`（`start_frame`）、将 `primary_instrument_crate` 平稳落放至 `mezzanine_inspection_bench` 台面（`contact_frame`），直至稳固落座松手（`end_frame`）。\n   - `jib_hook_latch_and_vertical_hoist`：`P02` 在 `mid_level_landing` 手扶降下的 `hoist_hook_block` 挂入 `secondary_parts_crate` 顶部吊环（`start_frame`）、吊钩吃力起吊离车（`contact_frame`），直至 `P05` 操作完成 `>= +1.30 m` 垂直提升、转动 `pivoting_jib_crane_arm` 穿过敞开的 `mezzanine_loading_gate` 并将副箱直接平稳降落至 `upper_mezzanine_deck_slab` 东侧平齐甲板卸货区顶面（`end_frame`）。\n   - `loading_gate_open_and_reclose`：`P05` 解锁并将 `mezzanine_loading_gate` 旋转 `~90°` 推开（`start_frame`）、悬吊的 `secondary_parts_crate` 穿过敞开门洞进入夹层（`contact_frame`），直至 `P05` 将 `mezzanine_loading_gate` 重新关回安全闭合位置（`end_frame`）。\n",
+  "protocol_md_en": "# 4D Previsualization & Multi-Level Generation Submission Protocol\n\nAll paths are relative to this task directory. Every authorized input file is listed with its exact byte size and SHA-256 checksum in `CASE.json`. Keep all input files unmodified.\n\n## 1. Blender Version & Offline Reproducibility\n\nConstruct, rig, animate, and render all assets in **Blender 4.5 LTS** strictly offline. Every `.blend` file and procedural build script must open and evaluate deterministically without missing external assets, downloaded meshes, photographic bitmap textures, or network requests.\n\n## 2. Standardized Deliverables (`submission/`)\n\nSave all required deliverables under `submission/` matching `CASE.json`, `PROMPT.md`, and `SCENE_MANIFEST.md`:\n\n- `submission/scene.blend`: Complete editable animated Blender 4.5 LTS scene (`Frames 1..576` at `24 fps`) containing the enclosed three-elevation industrial workshop (`Lower Ground Bay` at `0.00 m`, `Inclined Workshop Ramp` rising to the `~1.00 m` `Mid-Level Landing`, and `~2.00 m` `Upper Mezzanine Deck` with tubular perimeter `mezzanine_guardrail`, hinged `mezzanine_loading_gate`, and `mezzanine_inspection_bench`), all 7 decoupled articulated block-figure workers (`p01`–`p07`), the 3 coupled cargo/mechanical systems (`wheeled_flatbed_cart` + `safety_wheel_chock` + two crates, `pivoting_jib_crane_arm` + `hoist_hook_block`, and `manual_pallet_jack`), and the 5-shot camera timeline.\n- `submission/output.mp4`: Direct rendered video (`1280 × 720`, `24 fps`, `576 frames`, `24.0 seconds`, H.264 `yuv420p`, no audio, zero text/HUD overlays) matching `submission/scene.blend` across all five camera cuts.\n- `submission/scene_manifest.json`: Valid JSON binding all 22 required semantic entity keys, 5 shot camera intervals, and 7 1-based event windows in strict compliance with `SCENE_MANIFEST.md`.\n\n## 3. Target White-Model Aesthetic (`inputs/granularity_reference.png`)\n\nConstruct the entire world at the **Articulated Volumetric Blockout · Multi-Part Semantic Solid Color** white-model tier illustrated by `inputs/granularity_reference.png`:\n\n- **Articulated Block-Figure Workers & Decoupled Mechanisms**: Model every human character using clean, untextured geometric primitives—rounded head block with a contrasting horizontal front eye/visor strip for unmistakable gaze orientation, distinct torso and pelvis blocks, two-segment articulated upper/lower arms and thighs/shins with true shoulder/elbow/hip/knee pivots, rectangular block/mitten grasping hands (no five-finger sculpting), and flat-soled rectangular work-boot blocks. Keep all wheels, hinged gates, pivoting jib booms, telescoping hoist hooks, carts, chocks, and crates as separately articulated, hierarchically editable objects.\n- **Matte Multi-Part Semantic Solid-Color Shading**: Assign clean, smooth, untextured matte solid colors (`Roughness ~ 0.75–0.90`) to differentiate garments, hard hats/visors, vests, limbs, structural tiers, safety rails, swinging gates, crane booms, wheel chocks, and distinct cargo crates. Do not use photographic UV textures, procedural grain/noise bump maps, or mirror-glossy shaders. Use even studio/skylight illumination with soft contact shadows so elevation steps and surface contacts read unmistakably.\n\n## 4. Slab Decoupling, Physical Causality & Five-Shot Axis Discipline\n\n- **Flat Subdivided Horizontal Walking Slabs**: Keep `lower_ground_floor_slab` (`0.000 m` top surface) and `upper_mezzanine_deck_slab` (`~2.00 m` top surface) modeled as strictly horizontal, flat-topped, finite-thickness (`>= 0.20 m`), uniformly subdivided (`>= 400` triangles) slabs with zero ramps, curbs, guardrails, benches, raised pallets, or walls merged into them, and keep `inclined_workshop_ramp` and `mid_level_landing` (`~1.00 m` top surface) strictly decoupled.\n- **Contact Closure, Persistent World State & Zero Penetration**: Enforce realistic uphill grade deceleration (`~1.20 m/s` down to `~0.75 m/s`), persistent wheel-chock immobilization on `mid_level_landing` (`zero` cart rollback while unloading), true four-worker shared-grip handoff of `primary_instrument_crate` cleanly over `mezzanine_guardrail` (`zero` rail bar intersection), physical hook latching and `>= 1.30 m` vertical jib hoisting of `secondary_parts_crate` through the opened `mezzanine_loading_gate`, and planted slip-free bipedal footsteps.\n- **Consistent `180°` Camera Hemisphere**: Keep all five cameras on the `Workshop-South` `180°` hemisphere looking generally `Workshop-North` so `Workshop-West` (ramp toe) stays on screen-left and `Workshop-East` (ramp ascent, mid-landing, and jib-hoist bay) stays on screen-right across every cut.\n",
+  "protocol_md_zh": "# 4D 预演与多层工业空间动态生成提交规约\n\n所有路径均相对于本任务目录。`CASE.json` 列出了全部授权输入文件的精确字节大小与 SHA-256 校验和，请保持输入文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n请严格在离线环境下使用 **Blender 4.5 LTS** 完成建模、绑定、动画与渲染。所有 `.blend` 工程与构建脚本均须在无外网连接、无外部下载模型、无照片位图贴图的条件下确定性打开并正常求值。\n\n## 2. 标准化交付物（`submission/`）\n\n请将全部交付物保存在 `submission/` 目录下，严格匹配 `CASE.json`、`PROMPT.md` 与 `SCENE_MANIFEST.md`：\n\n- `submission/scene.blend`：完整可编辑的 Blender 4.5 LTS 动画场景（`1..576` 帧，`24 fps`），包含三层标高围合式工业车间（`0.00 m` 底层作业跨、`~1.00 m` 斜坡与中层平台、`~2.00 m` 上层夹层甲板及管状护栏 `mezzanine_guardrail`、铰链装卸门 `mezzanine_loading_gate`、检验工作台 `mezzanine_inspection_bench`）、全部 7 名独立解耦的关节体块工人（`p01`–`p07`）、3 套耦合机械/载具/货箱系统（`wheeled_flatbed_cart` + `safety_wheel_chock` + 双货箱、`pivoting_jib_crane_arm` + `hoist_hook_block`、`manual_pallet_jack`）及五分镜摄影机时间线。\n- `submission/output.mp4`：由 `submission/scene.blend` 直接渲染导出的完整视频（`1280 × 720`、`24 fps`、`576 帧`、`24.0 秒`、H.264 `yuv420p`、无音频、无文字或 HUD 叠加水印）。\n- `submission/scene_manifest.json`：严格遵循 `SCENE_MANIFEST.md` 键名规范的 JSON 清单，准确绑定全部 22 个语义实体、5 个分镜摄影机区间与 7 个 1 起始帧事件窗口。\n\n## 3. 目标白模视觉与几何粒度（`inputs/granularity_reference.png`）\n\n全场景须严格按照 `inputs/granularity_reference.png` 所示的 **关节体块 · 分件纯色（Articulated Volumetric Blockout · Multi-Part Semantic Solid Color）** 白模标准构建：\n\n- **关节体块人物与独立机构层级**：所有人物均采用干净无贴图的几何体块构建——带水平前视眼罩色带（清晰指示朝向与视线）的圆润头块、独立胸腔与骨盆体块、带真实肩/肘/髋/膝转动轴心的上下分段四肢体块、矩形连指块状手掌（无需雕刻五指细节）以及平底矩形工装靴体块。所有车轮、铰链护栏门、旋转悬臂吊臂、升降吊钩滑车、平板车、三角止轮块与货箱均须保持独立层级与合理轴心，严禁合并为单一静态网格。\n- **无贴图哑光分件纯色着色**：采用平滑无纹理的哑光纯色材质（`Roughness ~ 0.75–0.90`）对不同角色工装/安全帽/背心/四肢、三层建筑平台、管状护栏、装卸活门、悬臂吊机、醒目止轮块及两只不同功能货箱进行语义分件配色；禁止使用照片 UV 贴图、程序化噪波凹凸纹理或镜面高反光材质。使用均匀天光/车间漫射照明与清晰柔和的接触阴影，确保跨层高差与接触关系清晰可读。\n\n## 4. 水平楼板解耦、物理因果与五分镜轴线纪律\n\n- **水平细分行走楼板严格解耦**：`lower_ground_floor_slab`（顶面标高 `0.000 m`）与 `upper_mezzanine_deck_slab`（顶面标高 `~2.00 m`）均须建模为严格水平、顶面平齐、具有真实有限厚度（`>= 0.20 m`）且均匀网格细分（`>= 400` 个三角面）的独立楼板网格，严禁将斜坡、挡轮缘石、护栏、装卸门、工作台、凸起托盘或墙柱合并入这两块水平楼板；`inclined_workshop_ramp` 与水平 `mid_level_landing`（顶面标高 `~1.00 m`）亦须独立解耦。\n- **接触闭合、持久物理状态与零穿模**：准确呈现重车上坡重力减速（由平地 `~1.20 m/s` 自然降至坡面 `~0.75 m/s`）、中层平台驻车楔紧 `safety_wheel_chock` 后的持久锁止（卸货全程零溜车）、四人共享握持将 `primary_instrument_crate` 托举越过 `mezzanine_guardrail` 顶杆（零护栏穿模）、`P02` 亲手挂钩并通过 `pivoting_jib_crane_arm` 将 `secondary_parts_crate` 垂直吊升 `>= 1.30 m` 经敞开的 `mezzanine_loading_gate` 旋入夹层东侧平齐甲板卸货区（直接落座于 `upper_mezzanine_deck_slab` 平坦顶面），以及支撑脚抓地零滑步。\n- **严格 `180°` 摄影机半球轴线**：全部五个分镜机位均须保持在 `Workshop-South`（车间南侧）`180°` 半球朝北向拍摄，确保 `Workshop-West`（坡脚侧）始终位于画面左侧、`Workshop-East`（上坡方向、中层平台与悬臂吊装区）始终位于画面右侧，跨切镜绝不翻轴。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_116_gen_txt\",\n  \"original_task_id\": \"4d_073_gen_txt\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_to_video\",\n  \"subtype\": \"text_script\",\n  \"modality\": \"text\",\n  \"title\": \"Three-Level Industrial Workshop Ramp Cart Haul, Wheel-Chock Lock, Four-Worker Over-Guardrail Mezzanine Crate Relay, Swinging Jib-Hoist Gate Coordination & Ground-Bay Pallet-Jack Yield\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 576,\n    \"duration_seconds\": 24.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"multi_level_industrial_fabrication_stage_workshop\",\n    \"spatial_complexity\": \"three_tier_ramp_landing_and_mezzanine\",\n    \"capabilities\": [\n      \"three_elevation_architectural_choreography\",\n      \"seven_actor_concurrent_coordination\",\n      \"uphill_grade_deceleration_and_wheel_chock_lock\",\n      \"four_worker_over_guardrail_crate_handoff\",\n      \"pivoting_jib_hoist_and_hinged_loading_gate\",\n      \"five_shot_multi_level_cinematography\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 1,\n      \"edit_or_interaction_count\": 9,\n      \"shot_count\": 5,\n      \"duration_seconds\": 24.0,\n      \"frames\": 576,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+  "eval_spec": {
+    "task_id": "4d_116_gen_txt",
+    "track": "4D_Track",
+    "category": "generation",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 14.0,
+      "D2": 10.0,
+      "D3": 26.0,
+      "D4": 24.0,
+      "D5": 14.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_three_tier_workshop_architecture_and_blockout_granularity",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_22_workshop_entities_decoupled",
+            "title": "All 22 required workshop entities (7 articulated crew p01-p07, wheeled_flatbed_cart, primary & secondary crates, safety_wheel_chock, pivoting_jib_crane_arm, hoist_hook_block, manual_pallet_jack, 3 horizontal slabs, inclined ramp, guardrail, loading gate, bench, and enclosure) present and decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "p01_cart_puller_lead",
+                "p02_cart_pusher_rear",
+                "p03_mezzanine_receiver",
+                "p04_mezzanine_stacker",
+                "p05_hoist_operator",
+                "p06_pallet_jack_worker",
+                "p07_floor_foreman",
+                "wheeled_flatbed_cart",
+                "primary_instrument_crate",
+                "secondary_parts_crate",
+                "safety_wheel_chock",
+                "pivoting_jib_crane_arm",
+                "hoist_hook_block",
+                "manual_pallet_jack",
+                "lower_ground_floor_slab",
+                "inclined_workshop_ramp",
+                "mid_level_landing",
+                "upper_mezzanine_deck_slab",
+                "mezzanine_guardrail",
+                "mezzanine_loading_gate",
+                "mezzanine_inspection_bench",
+                "workshop_enclosure_and_racks"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.75,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_static_workshop_slabs_ramp_and_fixtures_world_lock",
+            "title": "Static three-tier workshop structures (lower_ground_floor_slab, inclined_workshop_ramp, mid_level_landing, upper_mezzanine_deck_slab, mezzanine_guardrail, mezzanine_inspection_bench, workshop_enclosure_and_racks) remain world-locked (<= 2mm drift) across frames 1-576",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "lower_ground_floor_slab",
+                "inclined_workshop_ramp",
+                "mid_level_landing",
+                "upper_mezzanine_deck_slab",
+                "mezzanine_guardrail",
+                "mezzanine_inspection_bench",
+                "workshop_enclosure_and_racks"
+              ],
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 12
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.002,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D1_three_tier_workshop_and_articulated_multipart_blockout_vlm",
+            "title": "Enclosed three-elevation industrial workshop (0.00m lower bay, ~1.00m inclined ramp & landing, ~2.00m mezzanine with open tubular guardrail, hinged loading gate, jib crane, and bench), carts/crates/chock, and 7 visor-head articulated block-figure crew match granularity_reference.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "num_frames": 10,
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 how faithfully the 3D scene constructs the enclosed three-elevation industrial workshop (0.00m Lower Ground Bay, ~1.00m inclined_workshop_ramp with side wheel curb leading onto level mid_level_landing, ~2.00m upper_mezzanine_deck_slab with open tubular mezzanine_guardrail, hinged mezzanine_loading_gate, pivoting_jib_crane_arm + hoist_hook_block, mezzanine_inspection_bench, structural steel columns, roof trusses, clerestory windows, and storage racks), wheeled_flatbed_cart, manual_pallet_jack, primary_instrument_crate, secondary_parts_crate, triangular safety_wheel_chock, and all 7 crew members (p01-p07) in the untextured matte articulated volumetric blockout and multi-part semantic solid-color style of inputs/granularity_reference.png.",
+              "pass_criteria": "Complete enclosed industrial hall (never an empty void) with three unmistakable stepped elevations (ground bay, inclined ramp + mid-landing, upper mezzanine), open tubular guardrail bars, distinct hinged loading gate, overhead pivoting jib crane with vertical hoist hook block, inspection workbench, 4-wheel flatbed cart with pull/push handles, triangular wedge chock, two differentiated crates, and wheeled manual pallet jack; all 7 workers modeled as clean articulated volumetric block-figure proxies with rounded visor-strip head blocks, separated torso/pelvis blocks, two-segment upper/lower limbs, block grasping hands (no 5-finger sculpting), and rectangular boots in untextured matte multi-part solid colors matching inputs/granularity_reference.png.",
+              "deduction_focus": "Deduct strictly from 4 within D1 geometric scope if: the workshop lacks enclosed walls/columns/trusses or stepped 3-tier topology; mezzanine_guardrail is a solid wall instead of open tubular bars; jib crane, loading gate, wheel chock, or pallet jack is missing or unarticulated; or characters use UV photo textures, noisy shaders, five-finger hands, or unarticulated rigid cylinders instead of the untextured articulated multi-part solid-color aesthetic of inputs/granularity_reference.png."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_workshop_compass_and_multi_tier_staging_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_workshop_compass_and_initial_seven_worker_staging_vlm",
+            "title": "Opening Fixed 4-Way Workshop Compass alignment & 7-worker multi-tier staging: West-to-East ramp ascent on screen-left-to-right, P01/P02 hauling loaded cart on west apron, P06 yielding with pallet jack in south aisle, P07 patrolling with clipboard, and P03-P05 on north upper mezzanine with closed loading gate (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                180
+              ],
+              "clip_pad_frames": 6,
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 how accurately Shots 1-2 (Frames 1-180) align with the instructed Fixed 4-Way Workshop World Compass and initial 7-worker + 3-system spatial staging: (1) Workshop-West (ramp toe and cart departure apron) on screen-left rising Workshop-Eastward (screen-right) up inclined_workshop_ramp to mid_level_landing, with Upper Mezzanine Deck along Workshop-North (rear elevated tier) and Lower Ground Bay aisle along Workshop-South (foreground); (2) P01 pulling and P02 pushing wheeled_flatbed_cart loaded with primary_instrument_crate, secondary_parts_crate, and safety_wheel_chock from the west ground apron onto the ramp toe; (3) P06 steering manual_pallet_jack into the south foreground lane to yield right-of-way while foreman P07 patrols with clipboard waving clearance; and (4) P03, P04, and P05 stationed on the upper mezzanine with mezzanine_loading_gate initially closed at Frame 1 before P05 swings it open.",
+              "pass_criteria": "Exact compass geography (West ramp toe on screen-left, East mid-landing & hoist bay on screen-right, North mezzanine elevated behind, South lower-bay aisle in foreground), P01+P02 starting on the west lower apron with both crates and wheel chock on wheeled_flatbed_cart, P06 actively yielding with manual_pallet_jack in the lower aisle as P07 signals clearance, and P03+P04+P05 visible in their assigned upper mezzanine relay and hoist stations.",
+              "deduction_focus": "Deduct strictly from 4 if: ramp ascent direction flips right-to-left instead of West-to-East (left-to-right); cart or crates start already on the mid-landing or mezzanine instead of the lower west apron; P06/manual_pallet_jack or foreman P07 is missing from the lower ground bay; or mezzanine crew P03-P05 are absent from the upper deck."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_p01_p02_cart_haul_handle_contact_code",
+            "title": "Sustained two-worker haul grip: both p01_cart_puller_lead and p02_cart_pusher_rear maintain <= 38mm hand contact with wheeled_flatbed_cart for >= 80 frames during ramp_cart_haul_and_grade_ascent",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p01_cart_puller_lead",
+                "p02_cart_pusher_rear"
+              ],
+              "entity_b": "wheeled_flatbed_cart",
+              "event_id": "ramp_cart_haul_and_grade_ascent",
+              "contact_thresh_m": 0.038,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 24.0,
+              "tau_ceil": 80.0
+            }
+          },
+          {
+            "id": "CP_D3_p02_wheel_chock_placement_hand_contact_code",
+            "title": "Hands-on wheel-chock deployment: p02_cart_pusher_rear makes direct physical hand contact (<= 35mm min gap) with safety_wheel_chock during cart_halt_and_wheel_chock_lock (banning telekinetic chock snapping)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p02_cart_pusher_rear",
+              "entity_b": "safety_wheel_chock",
+              "event_id": "cart_halt_and_wheel_chock_lock",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.035,
+              "eps_max": 0.14
+            }
+          },
+          {
+            "id": "CP_D3_wheel_chock_wedged_on_landing_and_cart_code",
+            "title": "Persistent wheel-chock wedge contact: safety_wheel_chock stays simultaneously flush against wheeled_flatbed_cart and mid_level_landing (<= 28mm) for >= 260 frames across frames 242-576",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "wheeled_flatbed_cart",
+                "mid_level_landing"
+              ],
+              "entity_b": "safety_wheel_chock",
+              "frame_range": [
+                242,
+                576
+              ],
+              "contact_thresh_m": 0.028,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 90.0,
+              "tau_ceil": 260.0
+            }
+          },
+          {
+            "id": "CP_D3_p01_p02_dual_lift_primary_crate_contact_code",
+            "title": "Two-worker overhead lift grip: both p01_cart_puller_lead and p02_cart_pusher_rear maintain simultaneous <= 38mm contact on primary_instrument_crate for >= 36 frames during over_guardrail_dual_crate_relay",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p01_cart_puller_lead",
+                "p02_cart_pusher_rear"
+              ],
+              "entity_b": "primary_instrument_crate",
+              "event_id": "over_guardrail_dual_crate_relay",
+              "contact_thresh_m": 0.038,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 12.0,
+              "tau_ceil": 36.0
+            }
+          },
+          {
+            "id": "CP_D3_four_worker_over_guardrail_shared_handoff_code",
+            "title": "Four-worker shared-support handoff closure: p01, p02, p03, and p04 all simultaneously contact primary_instrument_crate (<= 40mm) across mezzanine_guardrail at handoff (zero mid-air drop or telekinetic transfer)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p01_cart_puller_lead",
+                "p02_cart_pusher_rear",
+                "p03_mezzanine_receiver",
+                "p04_mezzanine_stacker"
+              ],
+              "entity_b": "primary_instrument_crate",
+              "event_id": "over_guardrail_dual_crate_relay",
+              "use_contact_frame": true,
+              "contact_pad_frames": 10,
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.04,
+              "eps_max": 0.16
+            }
+          },
+          {
+            "id": "CP_D3_p03_p04_mezzanine_crate_carry_contact_code",
+            "title": "Synchronized two-worker mezzanine carry grip: both p03_mezzanine_receiver and p04_mezzanine_stacker maintain <= 38mm contact on primary_instrument_crate for >= 64 frames during mezzanine_bench_carry_and_placement",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p03_mezzanine_receiver",
+                "p04_mezzanine_stacker"
+              ],
+              "entity_b": "primary_instrument_crate",
+              "event_id": "mezzanine_bench_carry_and_placement",
+              "contact_thresh_m": 0.038,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 20.0,
+              "tau_ceil": 64.0
+            }
+          },
+          {
+            "id": "CP_D3_primary_crate_seated_on_inspection_bench_code",
+            "title": "Delivered primary_instrument_crate rests physically supported on mezzanine_inspection_bench (<= 22mm mean gap) across finale frames 468-576",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "primary_instrument_crate",
+              "entity_b": "mezzanine_inspection_bench",
+              "frame_range": [
+                468,
+                576
+              ],
+              "stride": 4,
+              "agg": "mean"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.022,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D3_p02_hands_on_hoist_hook_rigging_code",
+            "title": "Hands-on jib-hook latching: p02_cart_pusher_rear makes direct rigging contact (<= 38mm min gap) with hoist_hook_block on mid_level_landing during jib_hook_latch_and_vertical_hoist",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p02_cart_pusher_rear",
+              "entity_b": "hoist_hook_block",
+              "event_id": "jib_hook_latch_and_vertical_hoist",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.038,
+              "eps_max": 0.15
+            }
+          },
+          {
+            "id": "CP_D3_hoist_hook_sustained_crate_coupling_code",
+            "title": "Continuous hook-to-crate hoist coupling: hoist_hook_block remains physically latched (<= 32mm) to secondary_parts_crate for >= 72 frames across vertical hoist and inward swing",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "hoist_hook_block",
+              "entity_b": "secondary_parts_crate",
+              "event_id": "jib_hook_latch_and_vertical_hoist",
+              "contact_thresh_m": 0.032,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 20.0,
+              "tau_ceil": 72.0
+            }
+          },
+          {
+            "id": "CP_D3_secondary_crate_landed_on_mezzanine_deck_code",
+            "title": "Hoisted secondary_parts_crate rests physically supported directly on flat upper_mezzanine_deck_slab eastern deck drop zone (<= 24mm mean gap) across finale frames 510-576",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "secondary_parts_crate",
+              "entity_b": "upper_mezzanine_deck_slab",
+              "frame_range": [
+                510,
+                576
+              ],
+              "stride": 4,
+              "agg": "mean"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.024,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_p06_pallet_jack_grasp_and_floor_contact_code",
+            "title": "Lower-bay pallet-jack coupling: manual_pallet_jack maintains simultaneous <= 38mm contact with p06_pallet_jack_worker (tow handle grasp) and lower_ground_floor_slab (grounded wheels) for >= 240 frames over frames 1-380",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p06_pallet_jack_worker",
+                "lower_ground_floor_slab"
+              ],
+              "entity_b": "manual_pallet_jack",
+              "frame_range": [
+                1,
+                380
+              ],
+              "contact_thresh_m": 0.038,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 90.0,
+              "tau_ceil": 240.0
+            }
+          },
+          {
+            "id": "CP_D3_critical_guardrail_aisle_and_crew_non_penetration_code",
+            "title": "Strict zero interpenetration across 14 critical non-contact pairs (crates vs mezzanine_guardrail & loading_gate, flatbed_cart vs manual_pallet_jack, and crew-to-crew clearance) over frames 1-576 (2.5mm normal-inset BVH, stride 2)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "primary_instrument_crate",
+                  "mezzanine_guardrail"
+                ],
+                [
+                  "secondary_parts_crate",
+                  "mezzanine_guardrail"
+                ],
+                [
+                  "secondary_parts_crate",
+                  "mezzanine_loading_gate"
+                ],
+                [
+                  "primary_instrument_crate",
+                  "secondary_parts_crate"
+                ],
+                [
+                  "wheeled_flatbed_cart",
+                  "manual_pallet_jack"
+                ],
+                [
+                  "p01_cart_puller_lead",
+                  "p06_pallet_jack_worker"
+                ],
+                [
+                  "p02_cart_pusher_rear",
+                  "p06_pallet_jack_worker"
+                ],
+                [
+                  "p01_cart_puller_lead",
+                  "manual_pallet_jack"
+                ],
+                [
+                  "p01_cart_puller_lead",
+                  "p02_cart_pusher_rear"
+                ],
+                [
+                  "p03_mezzanine_receiver",
+                  "p04_mezzanine_stacker"
+                ],
+                [
+                  "p03_mezzanine_receiver",
+                  "p05_hoist_operator"
+                ],
+                [
+                  "p04_mezzanine_stacker",
+                  "p05_hoist_operator"
+                ],
+                [
+                  "p06_pallet_jack_worker",
+                  "p07_floor_foreman"
+                ],
+                [
+                  "manual_pallet_jack",
+                  "inclined_workshop_ramp"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.003,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_support_surfaces_and_cargo_seating_non_penetration_code",
+            "title": "Clean load-bearing surface contact without deep sinking across 9 support pairs (cart on floor/ramp/landing, chock on landing, crates on cart/bench/mezzanine, pallet jack on floor) over frames 1-576 (8.0mm inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "wheeled_flatbed_cart",
+                  "lower_ground_floor_slab"
+                ],
+                [
+                  "wheeled_flatbed_cart",
+                  "inclined_workshop_ramp"
+                ],
+                [
+                  "wheeled_flatbed_cart",
+                  "mid_level_landing"
+                ],
+                [
+                  "safety_wheel_chock",
+                  "mid_level_landing"
+                ],
+                [
+                  "primary_instrument_crate",
+                  "wheeled_flatbed_cart"
+                ],
+                [
+                  "secondary_parts_crate",
+                  "wheeled_flatbed_cart"
+                ],
+                [
+                  "primary_instrument_crate",
+                  "mezzanine_inspection_bench"
+                ],
+                [
+                  "secondary_parts_crate",
+                  "upper_mezzanine_deck_slab"
+                ],
+                [
+                  "manual_pallet_jack",
+                  "lower_ground_floor_slab"
+                ]
+              ],
+              "contact_skin_m": 0.008,
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 3
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_ramp_cart_haul_and_cargo_ascent_trajectories_code",
+            "title": "3D ramp haul trajectories over frames 1-240: p01 (>= 7.0m), p02 (>= 7.0m), wheeled_flatbed_cart (>= 7.5m), primary_instrument_crate (>= 7.5m), secondary_parts_crate (>= 7.5m), and safety_wheel_chock (>= 7.5m) ascend onto mid_level_landing",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                240
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "p01_cart_puller_lead",
+                  "min_travel_m": 7.0,
+                  "min_net_displacement_m": 5.5
+                },
+                {
+                  "entity_id": "p02_cart_pusher_rear",
+                  "min_travel_m": 7.0,
+                  "min_net_displacement_m": 5.5
+                },
+                {
+                  "entity_id": "wheeled_flatbed_cart",
+                  "min_travel_m": 7.5,
+                  "min_net_displacement_m": 6.0
+                },
+                {
+                  "entity_id": "primary_instrument_crate",
+                  "min_travel_m": 7.5,
+                  "min_net_displacement_m": 6.0
+                },
+                {
+                  "entity_id": "secondary_parts_crate",
+                  "min_travel_m": 7.5,
+                  "min_net_displacement_m": 6.0
+                },
+                {
+                  "entity_id": "safety_wheel_chock",
+                  "min_travel_m": 7.5,
+                  "min_net_displacement_m": 6.0
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D4_chocked_cart_persistent_immobilization_lock_code",
+            "title": "Persistent wheel-chock immobilization: once chocked on mid_level_landing, both wheeled_flatbed_cart and safety_wheel_chock stay rigidly stationary (<= 15mm drift) across frames 242-576 with zero rollback during crate unloading",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "wheeled_flatbed_cart",
+                "safety_wheel_chock"
+              ],
+              "frame_range": [
+                242,
+                576
+              ],
+              "stride": 6
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.1
+            }
+          },
+          {
+            "id": "CP_D4_over_guardrail_vertical_lift_and_bench_carry_trajectories_code",
+            "title": "Over-guardrail vertical lift (>= +1.15m) and mezzanine bench carry (>= 2.8m) trajectories over frames 241-470: primary_instrument_crate (>= 4.3m path, >= 3.1m net) carried by p03 and p04 (>= 2.5m walk each) onto mezzanine_inspection_bench",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                241,
+                470
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "primary_instrument_crate",
+                  "min_travel_m": 4.3,
+                  "min_net_displacement_m": 3.1
+                },
+                {
+                  "entity_id": "p03_mezzanine_receiver",
+                  "min_travel_m": 2.5,
+                  "min_net_displacement_m": 2.0
+                },
+                {
+                  "entity_id": "p04_mezzanine_stacker",
+                  "min_travel_m": 2.5,
+                  "min_net_displacement_m": 2.0
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D4_jib_outreach_and_loading_gate_open_trajectories_code",
+            "title": "Mezzanine hoist preparation trajectories over frames 1-360: mezzanine_loading_gate swings ~90 deg open (>= 0.25m), pivoting_jib_crane_arm swings outward over mid_level_landing (>= 0.35m), and hoist_hook_block swings out and lowers (>= 2.0m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                360
+              ],
+              "stride": 6,
+              "targets": [
+                {
+                  "entity_id": "mezzanine_loading_gate",
+                  "min_travel_m": 0.25,
+                  "min_net_displacement_m": 0.2
+                },
+                {
+                  "entity_id": "pivoting_jib_crane_arm",
+                  "min_travel_m": 0.35,
+                  "min_net_displacement_m": 0.26
+                },
+                {
+                  "entity_id": "hoist_hook_block",
+                  "min_travel_m": 2.0,
+                  "min_net_displacement_m": 1.3
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D4_jib_vertical_hoist_and_inward_swing_trajectories_code",
+            "title": "Loaded jib-hoist lift (delta Z >= +1.30m) and inward swing over frames 360-530: secondary_parts_crate (>= 2.6m), hoist_hook_block (>= 2.6m), pivoting_jib_crane_arm inward sweep (>= 0.35m), and p05_hoist_operator guiding step (>= 0.45m travel)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                360,
+                530
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "secondary_parts_crate",
+                  "min_travel_m": 2.6,
+                  "min_net_displacement_m": 1.4
+                },
+                {
+                  "entity_id": "hoist_hook_block",
+                  "min_travel_m": 2.6,
+                  "min_net_displacement_m": 1.4
+                },
+                {
+                  "entity_id": "pivoting_jib_crane_arm",
+                  "min_travel_m": 0.35,
+                  "min_net_displacement_m": 0.26
+                },
+                {
+                  "entity_id": "p05_hoist_operator",
+                  "min_travel_m": 0.45,
+                  "min_net_displacement_m": 0.05
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D4_loading_gate_reclose_finale_code",
+            "title": "Post-hoist safety closure over frames 465-576: p05_hoist_operator swings mezzanine_loading_gate ~90 deg back to its closed safety position (>= 0.25m travel, >= 0.20m net closure)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                465,
+                576
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "mezzanine_loading_gate",
+                  "min_travel_m": 0.25,
+                  "min_net_displacement_m": 0.2
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.5,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D4_lower_bay_pallet_jack_and_foreman_patrol_trajectories_code",
+            "title": "Living lower-bay traffic trajectories over frames 1-490: p06_pallet_jack_worker (>= 5.5m) pulling manual_pallet_jack (>= 5.5m) after yielding right-of-way, plus p07_floor_foreman inspection patrol (>= 4.8m)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                490
+              ],
+              "stride": 6,
+              "targets": [
+                {
+                  "entity_id": "p06_pallet_jack_worker",
+                  "min_travel_m": 5.5,
+                  "min_net_displacement_m": 4.5
+                },
+                {
+                  "entity_id": "manual_pallet_jack",
+                  "min_travel_m": 5.5,
+                  "min_net_displacement_m": 4.5
+                },
+                {
+                  "entity_id": "p07_floor_foreman",
+                  "min_travel_m": 4.8,
+                  "min_net_displacement_m": 3.8
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D4_multi_tier_relay_jib_hoist_and_yield_causality_vlm",
+            "title": "Complete 5-phase physical causality chain: pallet-jack right-of-way yield -> gravity-decelerated uphill cart haul (~1.2 to 0.75 m/s), pre-bumper stop & hands-on wheel-chock wedge -> 4-worker over-guardrail crate relay onto bench -> hands-on jib-hook latch, >=1.30m vertical hoist through opened loading gate, deck set-down & gate re-close (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the physical cause-and-effect integrity across all 5 phases (Frames 1-576): (1) Does P06 steer manual_pallet_jack aside and yield right-of-way on foreman P07's signal before P01 & P02 enter inclined_workshop_ramp, then resume rolling eastward to park? (2) Do P01 & P02 visibly decelerate under uphill grade resistance climbing inclined_workshop_ramp onto mid_level_landing, halt cleanly before the end-stop bumper, and does P02 physically bend to wedge safety_wheel_chock behind the rear tire so the cart stays immobilized? (3) Do P01 & P02 dual-lift primary_instrument_crate cleanly ABOVE the top bar of mezzanine_guardrail (zero bar clipping) into simultaneous shared handoff with P03 & P04, who carry it onto mezzanine_inspection_bench? (4) Does P05 swing mezzanine_loading_gate open and pivot pivoting_jib_crane_arm out so P02 physically latches hoist_hook_block onto secondary_parts_crate, hoist it vertically clear of the deck, swing it inward through the open gate to set it directly onto the eastern mezzanine deck drop zone of upper_mezzanine_deck_slab, and swing the loading gate back shut?",
+              "pass_criteria": "Unbroken Newtonian causality across all four coupled workflows: genuine courtesy yield before ramp entry; smooth uphill deceleration, clean pre-stop halt, and hands-on wheel-chock placement locking the cart; positive air clearance over mezzanine_guardrail with shared 4-worker handoff and stable bench placement; and sequential gate-open -> boom-out -> P02 hook latch -> vertical hoist -> inward swing through open gate -> deck set-down -> gate re-close.",
+              "deduction_focus": "Deduct strictly from 4 if: primary_instrument_crate clips through mezzanine_guardrail bars or teleports across without 4-worker shared grip; safety_wheel_chock snaps into place without P02's hand or the cart drifts backward during unloading; secondary_parts_crate rises unhooked, clips through a closed loading gate, or fails to land on the mezzanine; or P06 collides with the cart instead of yielding."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_five_shot_multi_level_camera_choreography",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_ground_bay_yield_track_code",
+            "title": "Shot 1 (Frames 1-120) low ground-bay tracking camera moves >= 2.0m while keeping p01, p02, wheeled_flatbed_cart, and manual_pallet_jack cleanly framed inside the 16:9 frustum",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_ground_bay_yield_and_ramp_entry",
+              "min_camera_travel_m": 2.0,
+              "ndc_margin": 0.02,
+              "stride": 4,
+              "must_frame_entities": [
+                "p01_cart_puller_lead",
+                "p02_cart_pusher_rear",
+                "wheeled_flatbed_cart",
+                "manual_pallet_jack"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot2_ramp_ascent_crane_code",
+            "title": "Shot 2 (Frames 121-240) lateral ascending ramp crane/dolly moves >= 2.4m while keeping p01, p02, wheeled_flatbed_cart, primary_instrument_crate, and safety_wheel_chock cleanly framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_ramp_ascent_and_chock_crane",
+              "min_camera_travel_m": 2.4,
+              "ndc_margin": 0.02,
+              "stride": 4,
+              "must_frame_entities": [
+                "p01_cart_puller_lead",
+                "p02_cart_pusher_rear",
+                "wheeled_flatbed_cart",
+                "primary_instrument_crate",
+                "safety_wheel_chock"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot3_over_guardrail_relay_framing_code",
+            "title": "Shot 3 (Frames 241-360) tight diagonal two-tier vertical camera moves >= 1.1m while keeping p01, p02, p03, p04, and primary_instrument_crate cleanly framed across mezzanine_guardrail",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_over_guardrail_relay_framing",
+              "min_camera_travel_m": 1.1,
+              "ndc_margin": 0.02,
+              "stride": 4,
+              "must_frame_entities": [
+                "p01_cart_puller_lead",
+                "p02_cart_pusher_rear",
+                "p03_mezzanine_receiver",
+                "p04_mezzanine_stacker",
+                "primary_instrument_crate"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot4_mezzanine_bench_and_hoist_arc_code",
+            "title": "Shot 4 (Frames 361-468) mezzanine-level dynamic arc camera moves >= 2.0m while simultaneously framing p03, p04, primary_instrument_crate, p05, and hoisted secondary_parts_crate",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_4_mezzanine_bench_and_jib_hoist_arc",
+              "min_camera_travel_m": 2.0,
+              "ndc_margin": 0.02,
+              "stride": 4,
+              "must_frame_entities": [
+                "p03_mezzanine_receiver",
+                "p04_mezzanine_stacker",
+                "primary_instrument_crate",
+                "p05_hoist_operator",
+                "secondary_parts_crate"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_shot5_three_level_master_pullback_code",
+            "title": "Shot 5 (Frames 469-576) wide three-level master pullback crane moves >= 2.2m while framing all 7 workers (p01-p07) and both delivered crates across Lower Bay, Mid-Landing, and Upper Mezzanine",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_5_three_level_master_pullback",
+              "min_camera_travel_m": 2.2,
+              "ndc_margin": 0.02,
+              "stride": 4,
+              "must_frame_entities": [
+                "p01_cart_puller_lead",
+                "p02_cart_pusher_rear",
+                "p03_mezzanine_receiver",
+                "p04_mezzanine_stacker",
+                "p05_hoist_operator",
+                "p06_pallet_jack_worker",
+                "p07_floor_foreman",
+                "primary_instrument_crate",
+                "secondary_parts_crate"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.55,
+              "tau_ceil": 0.92
+            }
+          },
+          {
+            "id": "CP_D5_five_shot_grammar_sightlines_and_180_axis_vlm",
+            "title": "Five-shot multi-camera cinematography (low ground-bay track -> @121 ascending ramp dolly/crane -> @241 tight two-tier guardrail relay -> @361 mezzanine dual-delivery arc -> @469 wide 3-level 7-worker master pullback), unobstructed sightlines, and strict Workshop-South 180-deg axis continuity (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "num_frames": 10,
+              "question": "Evaluate on 0-4 the 5-shot camera grammar, cut accuracy, unobstructed action sightlines, and 180-degree Workshop-South hemisphere consistency across Frames 1-576: (1) Do hard cuts occur cleanly at Frames 121, 241, 361, and 469 with continuous match-on-action world states? (2) Does Shot 1 track low in the ground bay exposing the pallet-jack yield and ramp entry; Shot 2 ascend laterally parallel to the ramp exposing the uphill climb, wheel-chock placement, and upper-mezzanine prep; Shot 3 frame a clear two-tier diagonal view showing positive air clearance above mezzanine_guardrail during the 4-worker crate handoff; Shot 4 arc smoothly at mezzanine height keeping both the bench placement and the swinging jib-hoist entry through mezzanine_loading_gate unobstructed; and Shot 5 pull back into a wide 3-level master view framing all 7 workers and both delivered crates? (3) Does every shot stay strictly on the Workshop-South 180-deg hemisphere so Workshop-West (ramp toe) never flips from screen-left and Workshop-East (landing/hoist bay) never flips from screen-right?",
+              "pass_criteria": "Exact 5-shot progression cutting at Frames 121/241/361/469, zero camera clipping through walls/columns/guardrails, unobstructed visual readability of the wheel-chock wedge, over-guardrail air gap, and open-gate jib swing, complete 7-worker 3-tier framing in Shot 5, and rock-solid left-to-right screen-geography preservation across all cuts.",
+              "deduction_focus": "Deduct strictly from 4 if: any shot crosses the 180-degree axis and flips ramp/mezzanine left-right geography; cuts miss the 121/241/361/469 boundaries; columns, walls, or crate bodies occlude the wheel-chock placement, over-guardrail clearance gap, or jib-hook latch; or active workers/heads clip outside the frame."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_grade_resistance_heavy_lift_and_multi_actor_biomechanics",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_lower_bay_walkers_foot_skating_code",
+            "title": "Active-walk anti-skating on flat lower_ground_floor_slab: p06_pallet_jack_worker and p07_floor_foreman maintain planted footsteps (p75 horizontal slip speed <= 0.08 m/s) over frames 80-290",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": true,
+            "params": {
+              "actor_ids": [
+                "p06_pallet_jack_worker",
+                "p07_floor_foreman"
+              ],
+              "floor_entity": "lower_ground_floor_slab",
+              "frame_range": [
+                80,
+                290
+              ],
+              "stride": 1,
+              "stance_margin_m": 0.028
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.08,
+              "eps_max": 0.35
+            }
+          },
+          {
+            "id": "CP_D6_mezzanine_crate_carriers_foot_skating_code",
+            "title": "Active crate-carry anti-skating on flat upper_mezzanine_deck_slab: p03_mezzanine_receiver and p04_mezzanine_stacker maintain planted footsteps (p75 horizontal slip speed <= 0.08 m/s) over frames 350-432",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": true,
+            "params": {
+              "actor_ids": [
+                "p03_mezzanine_receiver",
+                "p04_mezzanine_stacker"
+              ],
+              "floor_entity": "upper_mezzanine_deck_slab",
+              "frame_range": [
+                350,
+                432
+              ],
+              "stride": 1,
+              "stance_margin_m": 0.028
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.08,
+              "eps_max": 0.35
+            }
+          },
+          {
+            "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm",
+            "title": "Full-crew biomechanical & mechanical motion naturalness: forward-leaning uphill cart haul with smooth ~1.2->0.75 m/s grade deceleration and rotating wheels, knee-flexed 4-worker overhead crate relay, damped pendulum-controlled jib hoist/swing, and natural bipedal gait across all 7 crew (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                576
+              ],
+              "num_frames": 10,
+              "question": "Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
+              "pass_criteria": "Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
+              "deduction_focus": "Deduct strictly from 4 if: characters glide like rigid chess pieces without alternating knee/ankle flexion; cart climbs the steep ramp at constant or accelerating linear speed without uphill effort or rotating wheels; dual crate lift looks weightless or stiffly keyframed without torso/knee bracing; or jib-crane swing/hoist exhibits abrupt un-damped linear velocity snaps."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_22_workshop_entities_decoupled": {
+      "title": "全部 22 项车间核心实体（7 名关节体块工人 p01–p07、四轮平板车、主副两只货箱、三角安全止轮块、旋转悬臂吊臂、升降吊钩滑车、手动液压搬运车、三层水平细分楼板、斜坡、管状护栏、铰链装卸活门、检验工作台及围合厂房货架）完整存在且独立解耦"
+    },
+    "CP_D1_static_workshop_slabs_ramp_and_fixtures_world_lock": {
+      "title": "静态三层车间建筑与设施（底层地坪、斜坡、中层平台、上层夹层楼板、固定管状护栏、夹层检验台与厂房围护结构）跨五次切镜全片 576 帧世界坐标零漂移锁定（<= 2 mm）"
+    },
+    "CP_D1_three_tier_workshop_and_articulated_multipart_blockout_vlm": {
+      "title": "围合式三层标高工业车间（0.00m 底层、~1.00m 斜坡与中层平台、~2.00m 夹层及镂空管状护栏/铰链装卸活门/悬臂吊/检验台）、推车/搬运车/双货箱/止轮块与 7 名眼罩头块关节体块工人严格契合 granularity_reference.png 无贴图分件纯色粒度（0–4 五档锚定）"
+    },
+    "CP_D2_workshop_compass_and_initial_seven_worker_staging_vlm": {
+      "title": "开场固定四向车间世界罗盘（西左坡脚向东右攀升、北后高处夹层、南前底层避让主通道）与 7 名工人跨三层初始站位及装卸活门初始闭合状态严格对齐剧本（0–4 五档锚定）"
+    },
+    "CP_D3_p01_p02_cart_haul_handle_contact_code": {
+      "title": "斜坡推拉全程双手闭合握把探针：ramp_cart_haul_and_grade_ascent 期间 p01_cart_puller_lead 与 p02_cart_pusher_rear 同时与 wheeled_flatbed_cart 保持 <= 38 mm 手部接触持续 >= 80 帧"
+    },
+    "CP_D3_p02_wheel_chock_placement_hand_contact_code": {
+      "title": "亲手部署止轮块接触探针：cart_halt_and_wheel_chock_lock 期间 p02_cart_pusher_rear 与 safety_wheel_chock 发生真实手部接触（最小间隙 <= 35 mm，杜绝隔空瞬移卡位）"
+    },
+    "CP_D3_wheel_chock_wedged_on_landing_and_cart_code": {
+      "title": "止轮块持久双面楔紧探针：242–576 帧期间 safety_wheel_chock 同时紧贴 wheeled_flatbed_cart 后轮与 mid_level_landing 平台顶面（<= 28 mm 持续 >= 260 帧）"
+    },
+    "CP_D3_p01_p02_dual_lift_primary_crate_contact_code": {
+      "title": "中层平台双人合力托举接触探针：over_guardrail_dual_crate_relay 期间 p01 与 p02 同时紧握 primary_instrument_crate（<= 38 mm 持续 >= 36 帧）"
+    },
+    "CP_D3_four_worker_over_guardrail_shared_handoff_code": {
+      "title": "跨护栏四人共享承重交接探针：over_guardrail_dual_crate_relay 交接窗口内 p01、p02、p03、p04 四人同时与 primary_instrument_crate 保持物理接触（<= 40 mm，杜绝抛掷或隔空瞬移）"
+    },
+    "CP_D3_p03_p04_mezzanine_crate_carry_contact_code": {
+      "title": "上层夹层双人抬箱行走握持探针：mezzanine_bench_carry_and_placement 期间 p03 与 p04 同时握持 primary_instrument_crate（<= 38 mm 持续 >= 64 帧）"
+    },
+    "CP_D3_primary_crate_seated_on_inspection_bench_code": {
+      "title": "主精密仪器箱落台稳固承托探针：468–576 帧收尾全程 primary_instrument_crate 平稳贴合承托于 mezzanine_inspection_bench 台面（平均间隙 <= 22 mm）"
+    },
+    "CP_D3_p02_hands_on_hoist_hook_rigging_code": {
+      "title": "中层平台亲手挂入悬臂吊钩探针：jib_hook_latch_and_vertical_hoist 期间 p02_cart_pusher_rear 与 hoist_hook_block 发生真实手部挂钩接触（最小间隙 <= 38 mm）"
+    },
+    "CP_D3_hoist_hook_sustained_crate_coupling_code": {
+      "title": "悬臂吊钩与副货箱持续闭锁耦合探针：jib_hook_latch_and_vertical_hoist 吊升与内旋期间 hoist_hook_block 与 secondary_parts_crate 持续紧密咬合（<= 32 mm 持续 >= 72 帧）"
+    },
+    "CP_D3_secondary_crate_landed_on_mezzanine_deck_code": {
+      "title": "副备件货箱夹层东侧平齐甲板卸货区落座探针：510–576 帧收尾全程 secondary_parts_crate 直接稳固贴合承托于 upper_mezzanine_deck_slab 平坦顶面（平均间隙 <= 24 mm）"
+    },
+    "CP_D3_p06_pallet_jack_grasp_and_floor_contact_code": {
+      "title": "底层液压搬运车握把牵引与贴地滚动探针：1–380 帧期间 manual_pallet_jack 同时与 p06_pallet_jack_worker 及 lower_ground_floor_slab 保持 <= 38 mm 接触持续 >= 240 帧"
+    },
+    "CP_D3_critical_guardrail_aisle_and_crew_non_penetration_code": {
+      "title": "14 组关键非接触净空配对零穿模硬门槛（主副货箱对管状护栏与装卸活门、平板车对液压搬运车、以及各作业工人之间，2.5 mm 法向内缩 BVH，步长 2）"
+    },
+    "CP_D3_support_surfaces_and_cargo_seating_non_penetration_code": {
+      "title": "9 组承重接触支撑配对防深陷检测（平板车对底层/斜坡/中层平台、止轮块对中层平台、双货箱对车板/检验台/夹层楼板、液压搬运车对底层地坪，8.0 mm 内缩 BVH）"
+    },
+    "CP_D4_ramp_cart_haul_and_cargo_ascent_trajectories_code": {
+      "title": "1–240 帧斜坡重车攀升三维轨迹探针：p01（>= 7.0 m）、p02（>= 7.0 m）、wheeled_flatbed_cart（>= 7.5 m）、双货箱（各 >= 7.5 m）与 safety_wheel_chock（>= 7.5 m）协同登上中层平台"
+    },
+    "CP_D4_chocked_cart_persistent_immobilization_lock_code": {
+      "title": "止轮块锁车持久防溜状态探针：242–576 帧卸除双箱全程，中层平台上的 wheeled_flatbed_cart 与 safety_wheel_chock 保持刚性静止（三维漂移 <= 15 mm，零后溜）"
+    },
+    "CP_D4_over_guardrail_vertical_lift_and_bench_carry_trajectories_code": {
+      "title": "241–470 帧跨栏垂直托举（>= +1.15 m）与夹层抬箱上台（>= 2.8 m）轨迹探针：primary_instrument_crate 总行程 >= 4.3 m（净位移 >= 3.1 m），p03 与 p04 各协同行走 >= 2.5 m"
+    },
+    "CP_D4_jib_outreach_and_loading_gate_open_trajectories_code": {
+      "title": "1–360 帧夹层吊装准备轨迹探针：mezzanine_loading_gate 旋转 ~90° 开启（>= 0.25 m）、pivoting_jib_crane_arm 外旋至中层上方（>= 0.35 m）且 hoist_hook_block 外移下放就位（>= 2.0 m）"
+    },
+    "CP_D4_jib_vertical_hoist_and_inward_swing_trajectories_code": {
+      "title": "360–530 帧重载垂直吊升（ΔZ >= +1.30 m）与穿门内旋轨迹探针：secondary_parts_crate（>= 2.6 m）与 hoist_hook_block（>= 2.6 m）随 pivoting_jib_crane_arm 内旋（>= 0.35 m）及 p05 跟进引导（>= 0.45 m）送入夹层"
+    },
+    "CP_D4_loading_gate_reclose_finale_code": {
+      "title": "465–576 帧吊装完毕安全闭门探针：p05_hoist_operator 将 mezzanine_loading_gate 旋转 ~90° 重新关回安全锁止位置（行程 >= 0.25 m，净闭合位移 >= 0.20 m）"
+    },
+    "CP_D4_lower_bay_pallet_jack_and_foreman_patrol_trajectories_code": {
+      "title": "1–490 帧底层动态物流与巡检轨迹探针：p06 礼让后拉动 manual_pallet_jack 向东行进（各 >= 5.5 m）停放，领班 p07 完成底层安全巡检路线（>= 4.8 m）"
+    },
+    "CP_D4_multi_tier_relay_jib_hoist_and_yield_causality_vlm": {
+      "title": "五阶段完整跨层物理因果链：液压车主动礼让 -> 斜坡重力坡阻减速（~1.2 至 0.75 m/s）、挡块前刹停与亲手楔紧止轮块 -> 四人跨护栏零擦碰接力上检验台 -> 开活门外旋吊臂、P02 亲手挂钩、>=1.30m 垂直吊升穿门落座与回关活门（0–4 五档锚定）"
+    },
+    "CP_D5_shot1_ground_bay_yield_track_code": {
+      "title": "分镜 1（1–120 帧）底层低机位横向跟拍推轨探针：相机三维位移 >= 2.0 m，全程稳定框入 p01、p02、wheeled_flatbed_cart 与 manual_pallet_jack"
+    },
+    "CP_D5_shot2_ramp_ascent_crane_code": {
+      "title": "分镜 2（121–240 帧）斜坡侧向同步攀升摇臂/推轨探针：相机三维位移 >= 2.4 m，全程稳定框入 p01、p02、wheeled_flatbed_cart、primary_instrument_crate 与 safety_wheel_chock"
+    },
+    "CP_D5_shot3_over_guardrail_relay_framing_code": {
+      "title": "分镜 3（241–360 帧）中层至夹层紧凑双层斜向竖构图探针：相机三维位移 >= 1.1 m，全程稳定同框 p01、p02、p03、p04 与越栏交接的 primary_instrument_crate"
+    },
+    "CP_D5_shot4_mezzanine_bench_and_hoist_arc_code": {
+      "title": "分镜 4（361–468 帧）夹层标高动态弧线跟拍探针：相机三维位移 >= 2.0 m，同步框入抬箱上台的 p03、p04、primary_instrument_crate 与悬臂吊装的 p05、secondary_parts_crate"
+    },
+    "CP_D5_shot5_three_level_master_pullback_code": {
+      "title": "分镜 5（469–576 帧）三层车间建筑全景后拉摇臂探针：相机三维位移 >= 2.2 m，将全员 7 名工人（p01–p07）与两只已送达货箱全部纳入 16:9 安全视锥"
+    },
+    "CP_D5_five_shot_grammar_sightlines_and_180_axis_vlm": {
+      "title": "五分镜多机位视听语法（底层低跟拍 -> @121 斜坡爬升摇臂 -> @241 双层跨栏特写 -> @361 夹层双路弧线 -> @469 三层七人全景后拉）、无遮挡动作视线与车间南侧 180° 轴线连续性（0–4 五档锚定）"
+    },
+    "CP_D6_lower_bay_walkers_foot_skating_code": {
+      "title": "平坦底层地坪（lower_ground_floor_slab）活跃步行防滑步探针：p06_pallet_jack_worker 与 p07_floor_foreman 在 80–290 帧连续行走期间支撑靴逐帧水平滑移速度 p75 <= 0.08 m/s"
+    },
+    "CP_D6_mezzanine_crate_carriers_foot_skating_code": {
+      "title": "平坦上层夹层（upper_mezzanine_deck_slab）活跃抬箱步行防滑步探针：p03_mezzanine_receiver 与 p04_mezzanine_stacker 在 350–432 帧连续行走期间支撑靴逐帧水平滑移速度 p75 <= 0.08 m/s"
+    },
+    "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm": {
+      "title": "全员七角色生物力学与机械运动自然度：前倾上坡蹬地与 ~1.2->0.75 m/s 平顺减速及车轮真实自转、屈膝楔止轮块与四人重物上举承重转移、悬臂吊阻尼升降回转及全员双足自然步态（0–4 五档锚定）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

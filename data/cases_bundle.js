@@ -758,23 +758,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_txt",
         "fine_subtype": "4d_text_script",
         "cell": "Articulated Figure · Multi-Part Flat",
-        "cell_label": "关节体块素模 · 部件多色",
+        "cell_label": "关节体块 · 分件纯色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "车间台阶平台搬箱登高、跨护栏双人接力交接与三镜头跟拍/急摇切镜连续性",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "4D",
         "subtype_zh": "文本剧本生四维动画",
-        "summary": "车间台阶平台搬箱登高、跨护栏双人接力交接与三镜头跟拍/急摇切镜连续性",
+        "summary": "24.0秒五分镜三层标高工业制造与舞台车间七人三系统并发协同生成（关节体块 · 分件纯色）：底层 P06 拉动手动液压搬运车在领班 P07 巡检指挥下主动减速转向南侧避让道礼让 + P01/P02 双人推拉满载双货箱的四轮平板车驶上斜坡，在重力坡阻下由 ~1.20 m/s 真实减速至 ~0.75 m/s 登上 +1.00m 中层平台，于端头防撞挡块前刹停并由 P02 亲手楔紧三角安全止轮块实现全程零后溜锁车 + P01/P02 双人垂直托举主精密仪器箱（抬升 >=+1.15m）零穿模越过 +2.00m 上层夹层管状护栏顶杆，与夹层 P03/P04 完成四人共享承重交接并双人抬运 >=2.8m 安放至夹层检验工作台 + 东侧 P05 推开 90° 铰链装卸活门并外旋悬臂吊横梁臂，P02 亲手挂入滑轮吊钩将副备件箱垂直吊升 >=+1.30m 穿门内旋直接落座夹层东侧平齐甲板卸货区并回关活门",
         "subtype_en": "Text Script to 4D Animation",
-        "cell_label_zh": "关节体块素模 · 部件多色",
-        "cell_label_en": "Articulated Figure · Multi-Part Flat",
-        "summary_zh": "车间台阶平台搬箱登高、跨护栏双人接力交接与三镜头跟拍/急摇切镜连续性",
-        "summary_en": "Workshop crate carry up stepped platform, two-person cross-barrier handoff, and 3-shot tracking/whip-pan camera continuity.",
+        "cell_label_zh": "关节体块 · 分件纯色",
+        "cell_label_en": "Articulated Volumetric Blockout · Multi-Part Semantic Solid Color",
+        "summary_zh": "24.0秒五分镜三层标高工业制造与舞台车间七人三系统并发协同生成（关节体块 · 分件纯色）：底层 P06 拉动手动液压搬运车在领班 P07 巡检指挥下主动减速转向南侧避让道礼让 + P01/P02 双人推拉满载双货箱的四轮平板车驶上斜坡，在重力坡阻下由 ~1.20 m/s 真实减速至 ~0.75 m/s 登上 +1.00m 中层平台，于端头防撞挡块前刹停并由 P02 亲手楔紧三角安全止轮块实现全程零后溜锁车 + P01/P02 双人垂直托举主精密仪器箱（抬升 >=+1.15m）零穿模越过 +2.00m 上层夹层管状护栏顶杆，与夹层 P03/P04 完成四人共享承重交接并双人抬运 >=2.8m 安放至夹层检验工作台 + 东侧 P05 推开 90° 铰链装卸活门并外旋悬臂吊横梁臂，P02 亲手挂入滑轮吊钩将副备件箱垂直吊升 >=+1.30m 穿门内旋直接落座夹层东侧平齐甲板卸货区并回关活门",
+        "summary_en": "24.0s 5-shot three-elevation industrial workshop ensemble generation in Articulated Volumetric Blockout Multi-Part Semantic Solid Color style: lower-bay logistics worker P06 steers manual_pallet_jack into a courtesy yield pause on patrolling foreman P07's signal -> P01 & P02 haul a loaded 4-wheel flatbed cart onto the inclined ramp with realistic gravity grade deceleration (~1.20 m/s down to ~0.75 m/s) onto the +1.00m mid-level landing, halt before the end-stop, and P02 physically wedges safety_wheel_chock behind the rear wheel for persistent zero-rollback immobilization -> P01 & P02 dual-lift primary_instrument_crate (delta Z >= +1.15m) cleanly over the +2.00m mezzanine_guardrail top bar (zero rail intersection) into 4-worker shared-support handoff with P03 & P04, who carry it >= 2.8m onto mezzanine_inspection_bench -> P05 opens the hinged mezzanine_loading_gate ~90 deg and swings pivoting_jib_crane_arm outward so P02 latches hoist_hook_block onto secondary_parts_crate, hoisting it vertically >= +1.30m and swinging it inward through the open gate directly onto the flat eastern mezzanine deck drop zone before re-closing the gate.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Three-Level Industrial Workshop Ramp Cart Haul, Wheel-Chock Lock, Four-Worker Over-Guardrail Mezzanine Crate Relay, Swinging Jib-Hoist Gate Coordination & Ground-Bay Pallet-Jack Yield",
+        "title_zh": "三层工业车间斜坡重车推拉与止轮块锁车、四人跨护栏夹层货箱接力、旋转悬臂吊机穿装卸门协同及底层液压搬运车礼让群像（五分镜 · 24秒）",
+        "thumb": "media/4d_116_gen_txt/granularity_reference.png"
       },
       {
         "index": 27,
@@ -841,23 +844,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_img",
         "fine_subtype": "4d_first_last_frame",
         "cell": "Detailed Proxy · Clay",
-        "cell_label": "精细无贴图素模 · 纯灰白",
+        "cell_label": "精细肢体 · 纯灰白",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "首尾帧约束：双脚起势倒立侧手翻全身翻转、单脚稳态平衡落地精准对齐首末帧",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "4D",
         "subtype_zh": "首尾帧约束四维生成",
-        "summary": "首尾帧约束：双脚起势倒立侧手翻全身翻转、单脚稳态平衡落地精准对齐首末帧",
+        "summary": "16秒四分镜首尾帧双锚点阳光白角现代杂技排练厅生成（精细肢体 · 纯灰白）：第1帧严格1:1锚定start.png白角独舞起势（场外4名群舞与2件道具零抢镜） + 第一次全身垂直双手倒立侧手翻出角并后拉揭示开阔排练厅 + 中央对角交汇P01腾空跃过P02低位贴地滑铲（三维净空>=0.30m）同步P03搬入并单膝跪扶软包跳箱、P04弧线地面流动舞句与P05场边推行四轮音响推车 + 高机位摇臂跟拍P01双掌撑箱腾空反弹折返且群舞携箱向东清场 + 西北阳光白角第二次全身垂直双手倒立翻转后仅左脚单独踏地屈膝缓冲、右脚持续悬空（>=0.18m）无缝落幅锁定第384帧end.png单腿展臂悬停平衡",
         "subtype_en": "First-Last Frame to 4D",
-        "cell_label_zh": "精细无贴图素模 · 纯灰白",
-        "cell_label_en": "Detailed Proxy · Clay",
-        "summary_zh": "首尾帧约束：双脚起势倒立侧手翻全身翻转、单脚稳态平衡落地精准对齐首末帧",
-        "summary_en": "First-last frame constrained acrobatic cartwheel-handstand inversion from two-foot start to balanced single-foot landing.",
+        "cell_label_zh": "精细肢体 · 纯灰白",
+        "cell_label_en": "Fine Articulated Humanoid · Neutral Clay-White",
+        "summary_zh": "16秒四分镜首尾帧双锚点阳光白角现代杂技排练厅生成（精细肢体 · 纯灰白）：第1帧严格1:1锚定start.png白角独舞起势（场外4名群舞与2件道具零抢镜） + 第一次全身垂直双手倒立侧手翻出角并后拉揭示开阔排练厅 + 中央对角交汇P01腾空跃过P02低位贴地滑铲（三维净空>=0.30m）同步P03搬入并单膝跪扶软包跳箱、P04弧线地面流动舞句与P05场边推行四轮音响推车 + 高机位摇臂跟拍P01双掌撑箱腾空反弹折返且群舞携箱向东清场 + 西北阳光白角第二次全身垂直双手倒立翻转后仅左脚单独踏地屈膝缓冲、右脚持续悬空（>=0.18m）无缝落幅锁定第384帧end.png单腿展臂悬停平衡",
+        "summary_en": "16.0s 4-shot start-and-end-frame anchored sunlit white-corner contemporary acrobatics studio generation (Fine Articulated Humanoid · Neutral Clay-White): pixel-accurate Frame-1 start.png solo corner windup (zero ensemble photobombs) -> 1st full-body vertical two-palm handstand cartwheel inversion with pullback hall reveal -> central opposing diagonal airborne vault (>=0.30m 3D clearance) over P02's low floor-slide alongside P03's >=1.8m vault-block carry & kneeling brace, P04's >=4.0m curved floorwork phrase, and P05's >=4.2m continuous grounded sound-cart walk -> elevated 3/4 crane tracking P01's two-palm block rebound vault back to the corner as the ensemble clears Eastward -> 2nd full-body handstand turnover & exclusive left-foot touchdown (right foot continuously airborne >=0.18m) locking onto Frame-384 end.png.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Start-and-End-Frame Sunlit White-Corner Studio 5-Dancer Acrobatics Ensemble: Dual Full-Body Handstand Inversions, Opposing Vault-Over-Slide Crossover, Braced Block Rebound & Single-Leg Balance Finale",
+        "title_zh": "首尾帧双锚点阳光白角排练厅五人现代杂技群舞生成：双次全身双手倒立翻转、对角低位滑铲腾空跨越、跪姿扶稳跳箱反弹与单腿悬停收势（四分镜 · 16秒）",
+        "thumb": "media/4d_157_gen_img/start.png"
       },
       {
         "index": 30,
@@ -951,23 +957,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_img",
         "fine_subtype": "4d_spatial_blueprint",
         "cell": "Articulated Figure · Object Solid",
-        "cell_label": "关节体块素模 · 物体单色",
+        "cell_label": "关节体块白模 · 物体纯色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "空间蓝图（去坐标喂饭）：冰球高速绕桩变向、背后盲传跟进队友接球急停刮冰+高速跟拍",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "4D",
         "subtype_zh": "空间蓝图四维生成",
-        "summary": "空间蓝图驱动：冰球高速绕桩变向、背后盲传跟进队友接球急停刮冰+高速跟拍",
+        "summary": "由空间俯视蓝图（R1）与四镜持久状态板（R2）联合驱动的 20 秒（480 帧）五人冰球进攻区战术与实战对抗四维生成：严格解耦 R1/R2 非叙事规划标注并遵循 granularity_reference.png 的关节体块物体级纯色白模规范；分镜 1 南侧横向推轨跟拍 P01 压刃交叉步非父子绑定拨球绕过四桩，约 4.9s 右后跟冰刀物理刮倒 3 号锥桶向东南滑行停稳并持久横卧（1/2/4 桩全程直立）；分镜 2 高位槽区 P01 脚跟对脚跟莫霍克外展双髋，将冰球从自身张开双刀间盲传至南路跟进的 P02 拍前，P02 赶在回防后卫 P04（保持 >=1.8m 间距俯身伸杆慢半拍）封堵前不停球直接一击大力抽射（>=14 m/s）；分镜 3 跨越 276->277 动作顺接切镜，冰球越过门将 P03 横向蝶式下劈高举手套飞扑挂入右上网窝落定门内冰面，撞网瞬间因果点亮横梁顶部红灯常亮并触发东北角裁判 P05 平伸手臂宣判进球有效，紧接着 P01 沿门区上缘双刀平行急停激起三维白色冰雾；分镜 4 东南抬升广角同框呈现 P01 重新蹬冰单刃直立 360° 旋转庆祝与双人碰杆致意，并无遮挡核验倒地 3 号锥桶、门内静止冰球与常亮红灯三项持久世界状态。",
         "subtype_en": "Spatial Blueprint to 4D",
-        "cell_label_zh": "关节体块素模 · 物体单色",
-        "cell_label_en": "Articulated Figure · Object Solid",
-        "summary_zh": "空间蓝图驱动：冰球高速绕桩变向、背后盲传跟进队友接球急停刮冰+高速跟拍",
-        "summary_en": "Spatial blueprint driven high-speed ice-hockey cone slalom, behind-the-back drop pass to trailing skater, and sharp hockey-stop sweep.",
+        "cell_label_zh": "关节体块白模 · 物体纯色",
+        "cell_label_en": "Articulated Volumetric Blockout · Object-Level Solid Color",
+        "summary_zh": "由空间俯视蓝图（R1）与四镜持久状态板（R2）联合驱动的 20 秒（480 帧）五人冰球进攻区战术与实战对抗四维生成：严格解耦 R1/R2 非叙事规划标注并遵循 granularity_reference.png 的关节体块物体级纯色白模规范；分镜 1 南侧横向推轨跟拍 P01 压刃交叉步非父子绑定拨球绕过四桩，约 4.9s 右后跟冰刀物理刮倒 3 号锥桶向东南滑行停稳并持久横卧（1/2/4 桩全程直立）；分镜 2 高位槽区 P01 脚跟对脚跟莫霍克外展双髋，将冰球从自身张开双刀间盲传至南路跟进的 P02 拍前，P02 赶在回防后卫 P04（保持 >=1.8m 间距俯身伸杆慢半拍）封堵前不停球直接一击大力抽射（>=14 m/s）；分镜 3 跨越 276->277 动作顺接切镜，冰球越过门将 P03 横向蝶式下劈高举手套飞扑挂入右上网窝落定门内冰面，撞网瞬间因果点亮横梁顶部红灯常亮并触发东北角裁判 P05 平伸手臂宣判进球有效，紧接着 P01 沿门区上缘双刀平行急停激起三维白色冰雾；分镜 4 东南抬升广角同框呈现 P01 重新蹬冰单刃直立 360° 旋转庆祝与双人碰杆致意，并无遮挡核验倒地 3 号锥桶、门内静止冰球与常亮红灯三项持久世界状态。",
+        "summary_en": "20.0s (480-frame) 4-shot, 5-skater offensive-zone ice-hockey scrimmage drill driven jointly by spatial blueprint R1_staging_overview.jpg, four-shot milestone board R2_shot_state_board.jpg, and Articulated Volumetric Blockout Object-Level Solid Color standard granularity_reference.png: Shot 1 lateral South-glass dolly tracks P01's banked crossover slalom with unparented puck stickhandling and ~4.9s trailing-skate clip tipping & sliding Cone #3 permanently onto its side (Cones 1/2/4 upright); Shot 2 captures P01's heel-to-heel Mohawk gate and blind between-skates drop-pass directly onto trailing P02's no-trap one-timer slapshot (>=14 m/s) just ahead of backchecker P04's late lunging stick poke; Shot 3 match-cuts airborne puck flight beating goalie P03's lateral butterfly glove-reach dive top-shelf into the open cage, causally switching crossbar goal_red_beacon permanently ON and triggering corner referee P05's GOAL arm thrust as P01 carves into a two-blade hockey stop throwing 3D ice_spray_plume; Shot 4 raised wide return frames P01's fresh-push upright single-blade 360-deg celebration spin and stick tap alongside all three persistent rink states (toppled Cone #3, resting puck inside net, glowing red beacon).",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Offensive-Zone Ice-Hockey Drill & Scrimmage Defense: 4-Cone Crossover Slalom, Toppled Cone #3, Mohawk Blind Drop-Pass, Goalie Dive vs Top-Shelf One-Timer, Red Goal Beacon, Ice-Spray Stop & Persistent Rink Audit",
+        "title_zh": "冰球进攻区战术演练与实战对抗防守：四桩交叉步高速绕桩、冰刀刮倒 3 号锥桶、莫霍克双刀间盲传、门将蝶式飞扑 vs 一击挂上角破门、进球红灯触发、双刀急停刮冰雾与全场持久状态核验（四分镜 · 20秒）",
+        "thumb": "media/4d_159_gen_img/R1_staging_overview.jpg"
       },
       {
         "index": 34,
@@ -976,23 +985,26 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_img",
         "fine_subtype": "4d_spatial_blueprint",
         "cell": "Detailed Proxy · Object Solid",
-        "cell_label": "精细无贴图素模 · 物体单色",
+        "cell_label": "精细肢体 · 物体纯色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "空间蓝图（去坐标喂饭）：三屋顶跑酷猩猩跳翻越、滑索横渡、蹬墙跑接侧空翻落地+航拍高速追逐",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "4D",
         "subtype_zh": "空间蓝图四维生成",
-        "summary": "空间蓝图驱动：三屋顶跑酷猩猩跳翻越、滑索横渡、蹬墙跑接侧空翻落地+航拍高速追逐",
+        "summary": "21秒四分镜去坐标空间蓝图（R1）与四镜状态板（R2）驱动三阶工业屋顶跑酷追逐与街巷车流联动生成（精细肢体 · 物体纯色）：分镜 1 领跑者 P01 在 6 层 Roof A 双掌猩猩跳压释锁扣弹开风箱检修盖（>=55° 持久撑开并显露持续旋转的排风叶轮）并跃出女儿墙抓握滑索滑车 → 分镜 2 沿倾斜钢索横渡街巷峡谷（正下方厢式货车滚轮北行、人行道行人逆向南行，左上方追兵 P02 翻越敞开风箱后见滑车滞留对岸被迫改道下攀南侧外挂钢梯）并于 Roof B 缓冲挡块持久停靠落顶 → 分镜 3 引导员 P03 提前推开 Roof C 双扇黄色安全门并快步撤至停机坪圈外，P01 在弧形内凹广告牌完成 3–4 步离地 >=0.55m 倾斜蹬墙跑后起跳完成 g=9.81 m/s² 真实重力 360° 侧空翻穿入敞开双黄门 → 分镜 4 顺接肩滚翻落成 H 标中心朝西三点单膝跪姿，同时南偏东南高机位摇臂拉升回望无遮挡总审计三座屋顶全部四项持久机械状态与冲上 Roof B 的追兵 P02",
         "subtype_en": "Spatial Blueprint to 4D",
-        "cell_label_zh": "精细无贴图素模 · 物体单色",
-        "cell_label_en": "Detailed Proxy · Object Solid",
-        "summary_zh": "空间蓝图驱动：三屋顶跑酷猩猩跳翻越、滑索横渡、蹬墙跑接侧空翻落地+航拍高速追逐",
-        "summary_en": "Spatial blueprint driven three-rooftop parkour line (Kong vault, zipline traverse, wall-run, side-flip) tracked by aerial chase camera.",
+        "cell_label_zh": "精细肢体 · 物体纯色",
+        "cell_label_en": "Fine Articulated Humanoid · Object-Level Solid Color",
+        "summary_zh": "21秒四分镜去坐标空间蓝图（R1）与四镜状态板（R2）驱动三阶工业屋顶跑酷追逐与街巷车流联动生成（精细肢体 · 物体纯色）：分镜 1 领跑者 P01 在 6 层 Roof A 双掌猩猩跳压释锁扣弹开风箱检修盖（>=55° 持久撑开并显露持续旋转的排风叶轮）并跃出女儿墙抓握滑索滑车 → 分镜 2 沿倾斜钢索横渡街巷峡谷（正下方厢式货车滚轮北行、人行道行人逆向南行，左上方追兵 P02 翻越敞开风箱后见滑车滞留对岸被迫改道下攀南侧外挂钢梯）并于 Roof B 缓冲挡块持久停靠落顶 → 分镜 3 引导员 P03 提前推开 Roof C 双扇黄色安全门并快步撤至停机坪圈外，P01 在弧形内凹广告牌完成 3–4 步离地 >=0.55m 倾斜蹬墙跑后起跳完成 g=9.81 m/s² 真实重力 360° 侧空翻穿入敞开双黄门 → 分镜 4 顺接肩滚翻落成 H 标中心朝西三点单膝跪姿，同时南偏东南高机位摇臂拉升回望无遮挡总审计三座屋顶全部四项持久机械状态与冲上 Roof B 的追兵 P02",
+        "summary_en": "21.0s 4-shot coordinate-free spatial-blueprint (R1) and 4-panel state-board (R2) driven three-rooftop parkour pursuit and live street-canyon generation in untextured matte Fine Articulated Humanoid · Object-Level Solid Color: Shot 1 lead traceur P01 executes a two-palm Kong vault on 6-story Roof A that unlatches and pops open the hinged HVAC hatch lid (>=55 deg permanently propped open, revealing a continuously spinning exhaust fan rotor) before leaping to grab the zipline trolley -> Shot 2 inclined alley-canyon zipline traverse directly above a northbound rolling-wheel delivery van and southbound sidewalk pedestrian while pursuing traceur P02 vaults beside the open lid, finds the trolley stranded down at 4-story Roof B's bumper, and diverts down Roof A's flank maintenance stair -> Shot 3 Roof C safety spotter P03 pushes both yellow safety gates ~85-95 deg wide open and walks briskly clear with a signal baton as P01 carves 3-4 elevated (>=0.55m) banked wall-run steps across the concave billboard and launches a g=9.81 m/s^2 parabolic 360-deg aerial side-flip cleanly between the open gates -> Shot 4 match-on-action touchdown into a diagonal parkour shoulder-roll and westward-facing 3-point single-knee pose on the H helipad as an elevated South-Southeast crane pulls back to audit all three roofs, all four persistent open/docked mechanisms, and P02 emerging onto Roof B simultaneously.",
         "has_generation": false,
-        "has_evaluation": false
+        "has_evaluation": false,
+        "title_en": "Stepped Three-Roof Parkour Pursuit: Hinged HVAC Kong-Vault, Alley Canyon Zipline Over Live Street Traffic, Curved Billboard Wall-Run, Aerial Side-Flip & Three-Roof Persistent World-State Audit",
+        "title_zh": "三阶工业屋顶跑酷追逐与街巷纵深联动：铰链风箱猩猩跳弹盖、跨街巷车流高空滑索、弧形广告牌蹬墙跑、侧空翻越门与三屋顶持久世界状态总审计（四分镜 · 21秒）",
+        "thumb": "media/4d_160_gen_img/R1_staging_overview.jpg"
       },
       {
         "index": 35,
@@ -1001,28 +1013,31 @@ window.SCENECOMPASS_BUNDLE = {
         "major": "gen_img",
         "fine_subtype": "4d_reference_images",
         "cell": "Detailed Proxy · Multi-Part Flat",
-        "cell_label": "精细无贴图素模 · 部件多色",
+        "cell_label": "精细肢体 · 分件纯色",
         "mave_prebuilt": false,
-        "status": "planned",
+        "status": "published",
         "focus": "标杆首题：修复右墙角死局移至开阔墙面，铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
         "category": "generation",
         "category_zh": "生成",
         "category_en": "Generation",
         "track_short": "4D",
         "subtype_zh": "多参考图四维生成",
-        "summary": "室内客厅开阔背墙刷漆：铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
+        "summary": "24.0秒（576帧）四分镜多参考图公寓装修四人班组物理与材质损耗因果生成：严格锚定 inputs/S1.png 采光客厅与 L 形走廊架构、inputs/C1.png 女主刷漆工角色及 inputs/P1.png 四件刷漆道具，遵循 inputs/granularity_reference.png 精细肢体（含五指分节或拇指+并指弧形手掌抓握构型）与无贴图分件语义纯色规范；阶段一 P01+P02 双人合力将绿沙发向南前移 >=1.30m 并在 116–126 帧落位松手退回背墙刷漆通道、P03 解锁推开西侧平开窗 >=40° 通风（触发窗帘微风轻摆）并沿窗台/踢脚线粘贴彩色美纹纸遮蔽胶带、P04 自东侧敞开走廊推入满载四轮物料车 -> 阶段二 P02 贴背墙平铺报纸防滴垫并摆上实木椅与油漆桶，P01 弯腰深蘸桶内漆液、将湿刷尖提至膝/大腿高度（Z≈0.40–0.58m）横移期间 1–2 颗重力漆滴（g=9.81m/s²）脱离落入报纸形成扁平持久漆渍而周围裸露硬木地板 100% 洁净无染 -> 阶段三 P02 双手持续扶稳木椅靠背保护，P01 真实重心转移踏上 +0.44m 椅面，在不二次蘸漆的前提下自左向右连续刷出五道载漆量单调递减的墙面刷痕（第1–2道饱满厚长 -> 第3道中长 -> 第4–5道明显变短变细干刷收尖），同时后景 P04 驻车并向跨屋步行 >=3.0m 的 P03 递交备用滚筒托盘 -> 阶段四扶椅安全下地与全客厅六重持久化因果状态全景后拉终审。",
         "has_generation": false,
         "has_evaluation": false,
         "subtype_en": "Multi-Reference Images to 4D",
-        "cell_label_zh": "精细无贴图素模 · 部件多色",
-        "cell_label_en": "Detailed Proxy · Multi-Part Flat",
-        "summary_zh": "室内客厅开阔背墙刷漆：铺报护地与双滴落漆对比、踩椅登高五道递减刷墙+弧线升镜防切顶",
-        "summary_en": "Multi-reference indoor wall painting: newspaper drop-cloth vs. bare-floor drip contrast, mid-stroke depletion reload & rim wipe, and 2-shot rising arc + match cut."
+        "cell_label_zh": "精细肢体 · 分件纯色",
+        "cell_label_en": "Fine Articulated Humanoid · Multi-Part Semantic Solid Color",
+        "summary_zh": "24.0秒（576帧）四分镜多参考图公寓装修四人班组物理与材质损耗因果生成：严格锚定 inputs/S1.png 采光客厅与 L 形走廊架构、inputs/C1.png 女主刷漆工角色及 inputs/P1.png 四件刷漆道具，遵循 inputs/granularity_reference.png 精细肢体（含五指分节或拇指+并指弧形手掌抓握构型）与无贴图分件语义纯色规范；阶段一 P01+P02 双人合力将绿沙发向南前移 >=1.30m 并在 116–126 帧落位松手退回背墙刷漆通道、P03 解锁推开西侧平开窗 >=40° 通风（触发窗帘微风轻摆）并沿窗台/踢脚线粘贴彩色美纹纸遮蔽胶带、P04 自东侧敞开走廊推入满载四轮物料车 -> 阶段二 P02 贴背墙平铺报纸防滴垫并摆上实木椅与油漆桶，P01 弯腰深蘸桶内漆液、将湿刷尖提至膝/大腿高度（Z≈0.40–0.58m）横移期间 1–2 颗重力漆滴（g=9.81m/s²）脱离落入报纸形成扁平持久漆渍而周围裸露硬木地板 100% 洁净无染 -> 阶段三 P02 双手持续扶稳木椅靠背保护，P01 真实重心转移踏上 +0.44m 椅面，在不二次蘸漆的前提下自左向右连续刷出五道载漆量单调递减的墙面刷痕（第1–2道饱满厚长 -> 第3道中长 -> 第4–5道明显变短变细干刷收尖），同时后景 P04 驻车并向跨屋步行 >=3.0m 的 P03 递交备用滚筒托盘 -> 阶段四扶椅安全下地与全客厅六重持久化因果状态全景后拉终审。",
+        "summary_en": "24.0s (576-frame) 4-shot multi-reference apartment renovation crew generation synthesizing inputs/S1.png (sunlit living room, casement window, sage sofa, dome pendant & L-hallway), inputs/C1.png (lead painter), and inputs/P1.png (slatted wooden chair, lavender-banded paint pot, flat brush & newspaper) at the Fine Articulated Humanoid · Multi-Part Semantic Solid Color granularity of inputs/granularity_reference.png (sculpted thumb-and-curled-finger-group or 5-finger grasping hands, zero bitmap textures): Phase 1 P01+P02 two-person sofa clearance (>=1.30m forward, releasing at Frames 116-126 and stepping back into the cleared back-wall corridor), P03 casement window unlatch & >=40-deg ventilation swing (inducing subtle curtain breeze sway) + sill masking-tape strip, and P04 wheeling a loaded supply cart in through the open East hallway doorway -> Phase 2 P02 unfolding newspaper_drop_cloth flat against back_wall and staging chair & bucket atop it, followed by P01 dipping paint_brush, carrying the wet brush tip at knee/thigh height (Z~0.40-0.58m), and losing 1-2 g=9.81 m/s^2 gravity paint droplets onto newspaper_drop_cloth to form a persistent stain while uncovered hardwood floor stays 100% spotless -> Phase 3 P02 continuous two-hand chair bracing while P01 climbs (+0.44m) and paints 5 sequential left-to-right strokes without re-dipping that monotonically diminish in length, width, and bristle load alongside P03's >=3.0m cross-room walk & spare_roller_tray handoff with P04 -> Phase 4 supported dismount and room-wide persistent world-state pullback audit.",
+        "title_en": "Four-Shot Multi-Reference Apartment Renovation Crew Operation: Two-Person Sofa Clearance, Casement Ventilation & Masking Prep, Newspaper Drop-Cloth Gravity Paint-Drip Protection, and Spotter-Braced Chair-Climb 5-Stroke Diminishing Wall Painting",
+        "title_zh": "多参考图公寓装修四人班组协同生成：双人前移绿沙发清场、平开窗通风与遮蔽胶带准备、铺报护地接住重力落漆因果及同伴扶椅登高单次蘸漆五道递减刷墙（四分镜 · 24秒）",
+        "thumb": "media/4d_137_gen_img/S1.png"
       }
     ],
     "renovated_count": 1,
-    "updated_at": "2026-12-11 09:57 UTC",
-    "published_count": 30
+    "updated_at": "2026-12-11 10:00 UTC",
+    "published_count": 35
   },
   "cases": {
     "3d_001_rec_img": {
@@ -29902,6 +29917,1187 @@ window.SCENECOMPASS_BUNDLE = {
       "generation_results": [],
       "evaluation_results": []
     },
+    "4d_116_gen_txt": {
+      "task_id": "4d_116_gen_txt",
+      "title_en": "Three-Level Industrial Workshop Ramp Cart Haul, Wheel-Chock Lock, Four-Worker Over-Guardrail Mezzanine Crate Relay, Swinging Jib-Hoist Gate Coordination & Ground-Bay Pallet-Jack Yield",
+      "title_zh": "三层工业车间斜坡重车推拉与止轮块锁车、四人跨护栏夹层货箱接力、旋转悬臂吊机穿装卸门协同及底层液压搬运车礼让群像（五分镜 · 24秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "文本剧本生四维动画",
+      "subtype_en": "Text Script to 4D Animation",
+      "granularity_label_zh": "关节体块 · 分件纯色",
+      "granularity_label_en": "Articulated Volumetric Blockout · Multi-Part Semantic Solid Color",
+      "specs": {
+        "resolution": "1280 × 720",
+        "fps": "24 fps",
+        "frames": 576,
+        "duration": "24.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "三层标高围合车间 7 名关节体块工人 + 3 套耦合机械载具系统并发联动：0.00m 底层礼让巡检通道 -> +1.00m 斜坡攀升与中层锁车平台 -> +2.00m 管状护栏跨栏人工接力与铰链活门旋转悬臂吊双工位夹层",
+        "真实上坡重力减速与持久止轮锁止因果链：双人前倾推拉满载平板车由平地 ~1.20 m/s 沿坡自然衰减至 ~0.75 m/s，登顶端头挡块前平顺刹停，P02 屈膝亲手将三角安全止轮块楔入后轮下坡侧，确保后续双箱卸除全程平板车零溜坡",
+        "跨护栏四人共享承重接力与悬臂吊穿门双路垂直输运：主箱垂直托举 >=+1.15m 以正空气净空越过管状护栏顶杆完成四人同时握持交接并双人抬运 >=2.8m 上检验台；副箱由 P02 亲手挂钩、垂直吊升 >=+1.30m 经 90° 敞开装卸门旋入夹层东侧平齐甲板卸货区直接落座并闭门复原",
+        "严守车间南侧 180° 半球的五分镜立体工业运镜：分镜 1 底层礼让低机位跟拍（>=2.0m）-> @121 斜坡侧向同步爬升摇臂（>=2.4m）-> @241 中层至夹层紧凑双层跨栏竖构图（>=1.1m）-> @361 夹层双路送达弧线跟拍（>=2.0m）-> @469 三层七人建筑大远景后拉（>=2.2m）"
+      ],
+      "highlights_en": [
+        "Stratified Three-Elevation 7-Worker + 3-System Living Workshop: 0.00m lower-bay pallet-jack yield & foreman patrol -> +1.00m inclined cart ramp & mid-level landing -> +2.00m upper mezzanine featuring dual delivery interfaces (open tubular guardrail manual relay + hinged loading gate & pivoting jib hoist)",
+        "Gravity Grade Deceleration & Persistent Wheel-Chock Immobilization: P01 & P02 lean into the uphill haul as wheeled_flatbed_cart decelerates naturally from ~1.20 m/s to ~0.75 m/s onto mid_level_landing, halting cleanly before the end-stop so P02 physically wedges safety_wheel_chock behind the rear wheel for <= 15mm zero-rollback lock",
+        "Dual Vertical Cargo Pathways (4-Worker Over-Rail Relay + Jib-Hoist Gate Swing): primary_instrument_crate lifted >= +1.15m cleanly above mezzanine_guardrail (zero bar intersection) into simultaneous 4-worker handoff and >= 2.8m bench carry; secondary_parts_crate latched hands-on by P02 to hoist_hook_block, hoisted >= +1.30m vertically, and swung inward through the ~90-deg opened mezzanine_loading_gate directly onto the flat eastern mezzanine deck drop zone before safety re-closure",
+        "Strict Workshop-South 180-Deg Hemisphere 5-Shot Cinematography: Shot 1 low ground-bay yield dolly (>= 2.0m) -> @121 lateral ascending ramp crane (>= 2.4m) -> @241 tight two-tier vertical guardrail framing (>= 1.1m) -> @361 mezzanine dual-delivery arc (>= 2.0m) -> @469 wide 3-level 7-worker master pullback (>= 2.2m)"
+      ],
+      "media": [
+        {
+          "label_zh": "4D 白模粒度参考图 · inputs/granularity_reference.png（关节体块 · 分件纯色）",
+          "label_en": "4D White-Model Granularity Reference · inputs/granularity_reference.png (Articulated Volumetric Blockout · Multi-Part Semantic Solid Color)",
+          "path": "media/4d_116_gen_txt/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Three-Level Industrial Workshop Ramp Cart Haul, Wheel-Chock Lock, Over-Guardrail Mezzanine Crate Relay & Swinging Jib-Hoist Coordination\n\n**Task ID:** `4d_116_gen_txt` · **Track:** `4D_Track` · **Task Type:** Text-Script to 4D Dynamic World Generation  \n**Output Specification:** `1280 × 720` · `24 fps` · `576 frames` (`24.0 seconds`) · **5 Narrative Phases · 5 Camera Shots**\n\nBuild an animated, enclosed three-level industrial fabrication and stage-rigging workshop from scratch in **Blender 4.5 LTS** adhering strictly to the **Articulated Volumetric Blockout · Multi-Part Semantic Solid Color** white-model aesthetic shown in [inputs/granularity_reference.png](inputs/granularity_reference.png). Render a continuous **24.0-second (`576 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) 5-shot sequence** on one unified world timeline in which **seven concurrently active workshop crew members** and **three coupled cargo/mechanical systems** coordinate a ground-bay pallet-jack yield, a gravity-decelerated uphill flatbed-cart haul and wheel-chock lock onto an intermediate landing, a four-worker over-guardrail instrument-crate elevation relay onto an upper mezzanine inspection bench, and a swinging jib-crane hook latch and vertical crate hoist through a hinged mezzanine loading gate.\n\n---\n\n## 1. Target White-Model Aesthetic (`inputs/granularity_reference.png`) & Decoupled Hierarchy\n\nConstruct every human character, cargo crate, wheeled cart, pallet jack, jib crane, guardrail, and architectural structure at the exact geometric abstraction and shading tier defined by [inputs/granularity_reference.png](inputs/granularity_reference.png):\n\n1. **Articulated Volumetric Blockout Characters (`p01`–`p07`)**:\n   - Build all seven workers (`~1.74–1.80 m` standing height) from clean, untextured geometric primitives with recognizable human proportions and unmistakable facing orientation: a rounded spherical/capsule head block fitted with a contrasting horizontal front eye/visor strip (plus distinct safety helmet or cap block where appropriate), cylindrical neck, boxy chest/shirt block separated from a distinct pelvis/hip block, two-segment articulated upper-arm and forearm prism blocks with true shoulder/elbow/wrist joint pivots ending in solid rectangular block/mitten grasping hands (**no** five-finger sculpting or facial features), and two-segment thigh and shin prism blocks with true hip/knee/ankle pivots ending in flat-soled rectangular work-boot blocks.\n2. **Untextured Matte Multi-Part Semantic Solid-Color Shading**:\n   - Assign smooth, untextured matte solid colors (`Roughness ~ 0.75–0.90`) so every functional sub-part reads cleanly across all five camera shots: distinct multi-part garment palettes (shirt/vest, trousers, helmet/visor, boots) distinguishing each of the seven crew members; contrasting solid colors for `wheeled_flatbed_cart`'s deck, rotatable tires, and pull/push handles; distinct wood/case colors and handle bars on `primary_instrument_crate` vs. `secondary_parts_crate`; a high-visibility safety yellow or orange solid color on `safety_wheel_chock`; industrial steel/safety-accent colors on `mezzanine_guardrail`, `mezzanine_loading_gate`, `pivoting_jib_crane_arm`, `hoist_hook_block`, and `manual_pallet_jack`; and clean architectural tones across the three floor tiers and workshop shell.\n   - Do **not** apply photographic UV textures, bitmap decals, procedural noise/grain bump maps, or glossy mirror reflections. Illuminate the enclosed hall with even clerestory/skylight fill and readable contact shadows so ground seating, air clearances, and elevation steps read unambiguously.\n3. **Separate Editable Object & Rig Hierarchies**:\n   - Never merge dynamic actors, carried crates, wheel chocks, hinged gates, pivoting crane booms, hoist hooks, or floor slabs into a single static mesh. Every entity listed in [SCENE_MANIFEST.md](SCENE_MANIFEST.md) must remain independently bound and hierarchically articulated.\n\n---\n\n## 2. Fixed 4-Way Workshop World Compass & Three-Elevation Spatial Architecture\n\nAnchor the entire workshop (`+Z` Up) to a single fixed 4-way world compass—never rotate or shift architectural slabs, ramps, guardrails, benches, or walls across camera cuts:\n\n- **`Workshop-North` (Rear Mezzanine Side)**: Toward the elevated `Upper Mezzanine Deck`, the front perimeter `mezzanine_guardrail`, the hinged `mezzanine_loading_gate`, the column-mounted `pivoting_jib_crane_arm`, and the interior `mezzanine_inspection_bench`.\n- **`Workshop-South` (Foreground Ground-Bay Aisle & Camera Hemisphere)**: Toward the open foreground `Lower Ground Bay` circulation aisle and all five camera vantage points.\n- **`Workshop-West` (Screen-Left — Cart Staging & Ramp Toe Side)**: Lower-bay cart departure apron, lower toe entry of `inclined_workshop_ramp`, western relay section of the mezzanine, and `P07_floor_foreman`'s starting patrol zone.\n- **`Workshop-East` (Screen-Right — Ramp Ascent Crest, Mid-Landing & Jib-Hoist Bay Side)**: Uphill ascent direction of `inclined_workshop_ramp`, level `mid_level_landing`, eastern mezzanine hoist opening (`mezzanine_loading_gate` and `pivoting_jib_crane_arm`), and `P06_pallet_jack_worker`'s eastern ground-bay destination.\n- **Strict `180°` `Workshop-South` Camera Hemisphere Rule**: Every camera across Shots 1–5 must remain strictly on the **`Workshop-South` (or `South-Southwest` / `South-Southeast`) `180°` hemisphere** looking generally `Workshop-North`, keeping **`Workshop-West` (ramp toe) consistently on screen-left** and **`Workshop-East` (uphill climb, mid-landing, and jib-hoist bay) consistently on screen-right** without ever crossing the axis.\n\n### Connected Three-Elevation Workshop Topology (`~18 m` East–West × `~14 m` North–South × `~6.4 m` Truss Ceiling)\n\n1. **Tier 1 — `Lower Ground Bay` (`lower_ground_floor_slab`, Top Surface at `0.000 m`)**:\n   - Model `lower_ground_floor_slab` as a **strictly horizontal, flat-topped, finite-thickness (`>= 0.22 m` below `0.000 m`), uniformly subdivided (`>= 400` triangles) floor slab** (`max(v.z) == 0.000 m`) spanning the lower staging apron on `Workshop-West` and a wide unobstructed east–west foreground logistics aisle along `Workshop-South` so `manual_pallet_jack` can yield and pass completely clear south of `inclined_workshop_ramp`. Keep ramps, curbs, walls, columns, and racks strictly decoupled from `lower_ground_floor_slab`.\n2. **Tier 2 — `Inclined Workshop Ramp` & `Mid-Level Landing` (`inclined_workshop_ramp` -> `mid_level_landing` at `~+1.00 m`)**:\n   - **`inclined_workshop_ramp`**: Wide industrial cart ramp (`~1.8–2.0 m` clear deck width with a low outer wheel-guard curb rail) rising smoothly `Workshop-East`ward from a flush `0.000 m` toe joint on `Workshop-West` up to **`~+1.00 m` elevation** over a **`~4.0–4.4 m` horizontal run** (`~13°–14°` cart grade, `~4.12–4.51 m` slope length, zero hidden lip or step at toe or crest).\n   - **`mid_level_landing`**: Level horizontal intermediate platform slab at **`~+1.00 m` top surface elevation** (`~3.8–4.4 m` East–West length × `~2.3–2.6 m` North–South depth, `>= 0.20 m` slab thickness, subdivided mesh) adjoining the `Workshop-East` crest of `inclined_workshop_ramp` and running directly along the `Workshop-South` face of the `Upper Mezzanine Deck` riser wall (`~1.00 m` vertical step between `mid_level_landing` and `upper_mezzanine_deck_slab`). Mount a fixed `~0.12 m` wheel-stop end bumper at the far `Workshop-East` edge of the landing (bound inside `workshop_enclosure_and_racks`, **not** merged into `mid_level_landing`, so `mid_level_landing` remains a purely flat horizontal deck).\n3. **Tier 3 — `Upper Mezzanine Deck` (`upper_mezzanine_deck_slab` at `~+2.00 m`) & Dual Delivery Interfaces**:\n   - **`upper_mezzanine_deck_slab`**: Strictly horizontal, flat-topped, finite-thickness (`>= 0.22 m`), uniformly subdivided (`>= 400` triangles) elevated mezzanine floor slab at **`~+2.00 m` top surface elevation** (`~9.5–11.5 m` East–West span × `~3.8–4.5 m` North–South depth; keep all guardrails, loading gates, benches, and crane masts decoupled and place zero raised wooden pallets on the deck so `max(v.z)` of `upper_mezzanine_deck_slab` equals the exact mezzanine walking and landing plane).\n   - **West-Center Relay Edge — `mezzanine_guardrail` & `mezzanine_inspection_bench`**: Along the `Workshop-South` edge of the mezzanine directly above the front half of `mid_level_landing`, install a fixed open tubular steel **`mezzanine_guardrail`** (`~0.88–0.92 m` rail height above `upper_mezzanine_deck_slab`, placing its top bar `~1.88–1.92 m` above `mid_level_landing` and putting `primary_instrument_crate`'s bottom face at `~1.98 m` above `mid_level_landing` during relay—100% anatomical two-person overhead press height from the landing and natural waist/chest receiving reach from the mezzanine). Position the flat-topped **`mezzanine_inspection_bench`** (`~1.80 m × 0.85 m × 0.85 m` high) `>= 2.8–3.4 m` deeper (`Workshop-North` / `North-West`) on `upper_mezzanine_deck_slab` with an unobstructed carry lane from the guardrail.\n   - **Eastern Hoist Edge — `mezzanine_loading_gate`, `pivoting_jib_crane_arm` & `hoist_hook_block`**: Along the `Workshop-East` section of the mezzanine front edge overlooking the rear half of `mid_level_landing`, provide a `~1.25–1.35 m`-wide hoist opening closed at `Frame 1` by a hinged **`mezzanine_loading_gate`** (capable of swinging `~90°` inward/aside into a clear mezzanine pocket). Beside the eastern jamb of that opening, anchor a stationary vertical steel crane mast (in `workshop_enclosure_and_racks`) carrying a decoupled horizontal **`pivoting_jib_crane_arm`** (`~2.2–2.6 m` outreach radius at `~+3.9–4.2 m` boom height) and a decoupled vertically paying/retracting **`hoist_hook_block`** able to swing out directly above the rear half of `mid_level_landing` and swing back inward over the **eastern mezzanine deck drop zone (directly onto the flat top surface of `upper_mezzanine_deck_slab`—do not place a raised pallet block underneath)**.\n4. **Enclosed 3D Industrial Hall (`workshop_enclosure_and_racks`)**:\n   - Surround all three levels with full 3D workshop perimeter walls, structural steel H-columns, overhead roof trusses, high daylight clerestory windows, industrial storage racks containing static background stock boxes, the stationary jib-crane mast, under-landing/mezzanine support columns, and the landing wheel-stop bumper—never leave the background as an empty void.\n\n---\n\n## 3. Seven-Worker Cast, Three Coupled Cargo Systems & Five-Phase Choreography (`Frames 1 – 576`)\n\n### Complete Cast & Mechanical Roster\n\n1. **Ramp Haul, Chock & Over-Rail Lift Pair (`P01_cart_puller_lead`, `P02_cart_pusher_rear`) + `wheeled_flatbed_cart` + `primary_instrument_crate` + `secondary_parts_crate` + `safety_wheel_chock`**:\n   - `wheeled_flatbed_cart` (`~1.45 m` bed length × `~0.80 m` width × `~0.34 m` deck height, four rotatable `~0.22 m` wheels spinning proportionally to travel distance, an ergonomic front pull drawbar handle gripped by `P01`, and a waist-high rear push bar gripped with both hands by `P02`) begins on the `Workshop-West` lower ground apron loaded with:\n     * **`primary_instrument_crate`** (`~0.68 m × 0.44 m × 0.34 m` rigid instrument crate with dual side grab handles) seated on the front half of the cart bed;\n     * **`secondary_parts_crate`** (`~0.52 m × 0.42 m × 0.38 m` heavy spare-parts crate fitted with a rigid top hoist lifting bail/ring) seated on the rear half of the cart bed;\n     * **`safety_wheel_chock`** (`~0.24 m × 0.16 m × 0.15 m` high-visibility triangular wedge chock) carried in a rear corner accessory ledge/pocket on `wheeled_flatbed_cart` clear of both crates until `P02` deploys it on `mid_level_landing`.\n2. **Upper Mezzanine Relay & Hoist Crew (`P03_mezzanine_receiver`, `P04_mezzanine_stacker`, `P05_hoist_operator`)**:\n   - `P03` (west receiver) and `P04` (east stacker) begin on `upper_mezzanine_deck_slab` near the central-west `mezzanine_guardrail` bay preparing `mezzanine_inspection_bench` and stepping up to the guardrail to receive `primary_instrument_crate`.\n   - `P05` begins at the eastern mezzanine hoist bay operating `mezzanine_loading_gate` and `pivoting_jib_crane_arm` / `hoist_hook_block`.\n3. **Living Lower-Bay Traffic (`P06_pallet_jack_worker` + `manual_pallet_jack`, `P07_floor_foreman`)**:\n   - `P06` pulls the wheeled **`manual_pallet_jack`** (`~1.55 m` length × `~0.68 m` fork width, twin low forks, front rollers, steer wheels, and angled T-handle tow bar) eastward across `lower_ground_floor_slab`.\n   - `P07` (floor supervisor holding a rigid inspection clipboard) walks an active eastward safety patrol across `lower_ground_floor_slab`.\n\n---\n\n### Five-Phase Narrative & Five-Shot Multi-Camera Timeline (`24.0 s` / `576 Frames` @ `24 fps`)\n\nAnimate **one continuous 576-frame world-space timeline**. At every hard cut (`Frames 121`, `241`, `361`, `469`), preserve exact 3D positions, velocities, joint poses, wheel rotations, grip states, and persistent prop positions.\n\n#### Shot 1 (`Frames 1 – 120`, `0.00 s – 5.00 s`) — `shot_1_ground_bay_yield_and_ramp_entry`\n- **Camera**: Low-angle (`~0.90–1.15 m` height) lateral-tracking dolly in the `Workshop-South` lower bay (`3D camera travel >= 2.2 m` tracking `Workshop-East`ward while looking `Workshop-North` / `North-Northeast`), keeping **`P01`, `P02`, `wheeled_flatbed_cart`, and `manual_pallet_jack`** continuously framed inside the `16:9` safe frustum with `P06`, `P07`, and the `inclined_workshop_ramp` toe clearly legible.\n- **Action**:\n  - Across **`Frames 1–46`**, `P01` (pulling the front drawbar) and `P02` (pushing the rear bar with both hands) roll the loaded `wheeled_flatbed_cart` `~2.1–2.4 m` smoothly eastward across the flat `lower_ground_floor_slab` apron at **`~1.15–1.25 m/s` (`~1.20 m/s`)** toward the `inclined_workshop_ramp` toe.\n  - Approaching the ramp-toe cross-aisle with `manual_pallet_jack`, `P06` spots the heavy oncoming cart and responds to `P07_floor_foreman`'s raised clearance hand wave: **`P06` steers `manual_pallet_jack` smoothly into the foreground `Workshop-South` bypass lane and decelerates to a courtesy yield pause during `~Frames 22–66` (maintaining `>= 0.65 m` clearance from `wheeled_flatbed_cart` and `P01`/`P02`)**.\n  - Across **`~Frames 46–74`**, `P01`, `P02`, and `wheeled_flatbed_cart` roll cleanly onto the `inclined_workshop_ramp` toe and begin climbing the `~4.12–4.51 m` slope (`~Frames 50–120` within Shot 1), visibly leaning into the grade as uphill resistance begins slowing the cart. Once the ramp toe is clear, **`P06` (`~0.72–0.85 m/s`, holding his closed tow-handle grasp on `manual_pallet_jack` continuously from `Frame 1` through parking around `~Frames 310–345`) and `P07` (`~0.62–0.75 m/s`) walk continuously eastward across `Frames 76–295` along `lower_ground_floor_slab`**.\n\n#### Shot 2 (`Frames 121 – 240`, `5.00 s – 10.00 s`) — `shot_2_ramp_ascent_and_chock_crane`\n- **Camera**: Hard cut at `Frame 121` (`5.00 s`) to a lateral ascending crane / parallel dolly on the `Workshop-South` side (`3D camera travel >= 2.6 m` climbing eastward and upward parallel to `inclined_workshop_ramp`), keeping **`P01`, `P02`, `wheeled_flatbed_cart`, `primary_instrument_crate`, and `safety_wheel_chock`** continuously inside the `16:9` safe frustum while revealing `P03`, `P04`, and `P05` preparing on the `Upper Mezzanine Deck` above.\n- **Action**:\n  - **Gravity Grade Deceleration & Crest Rollout (`~Frames 50–164` into `165–204`)**: Under uphill gravity resistance along the `~4.12–4.51 m` `inclined_workshop_ramp`, `P01` and `P02` lean visibly forward (`~16°–22°` uphill torso pitch, shorter loaded strides, closed hand grasps on the pull/push bars) as `wheeled_flatbed_cart` **decelerates realistically from its `~1.20 m/s` flat-ground entry pace down to `~0.72–0.78 m/s` (`~0.75 m/s`)** across `~Frames 50–164`, then on level ground the crew increases speed from 0.75 to 1.20 m/s over frames 164–172, holds through frame 193 and brakes smoothly to rest by frame 204, covering about 1.65 m onto the horizontal `mid_level_landing` (`~+1.00 m`) so **all four cart wheels and `P02`'s work boots stand cleanly on `mid_level_landing`** (`total cart travel ~8.0–8.4 m >= 7.5 m`).\n  - **Controlled Halt & Hands-On Wheel-Chock Lock (`Frames 193–240`)**: `P01` and `P02` bring `wheeled_flatbed_cart` to a smooth dead stop at **`~Frame 204`** (`>= 0.45 m` clear before the eastern landing wheel-stop bumper, zero impact!). Immediately (`Frames 206–236`), **`P02` bends down, grasps `safety_wheel_chock` in direct hand contact (`<= 35 mm`), and wedges `safety_wheel_chock` flush onto `mid_level_landing` tightly behind (`Workshop-West` / downhill side of) the rear tire of `wheeled_flatbed_cart`**, locking both cart and chock stationary (`<= 12 mm` drift) from `Frame 240` through `Frame 576`.\n  - **Concurrent Upper Mezzanine & Lower Bay Activity**: Above on the eastern mezzanine bay, **`P05` unlatches and swings `mezzanine_loading_gate` `~90°` open (`Frames 135–185`)**, then pivots **`pivoting_jib_crane_arm` `~65°–80°` outward (`Workshop-South`ward, `Frames 186–238`)** so `hoist_hook_block` aligns directly above the rear half of the parked cart on `mid_level_landing` while `P03` and `P04` step up to `mezzanine_guardrail`. Down in the lower bay, `P06` and `P07` continue their steady eastward walk (`Frames 76–295`) along `lower_ground_floor_slab`.\n\n#### Shot 3 (`Frames 241 – 360`, `10.00 s – 15.00 s`) — `shot_3_over_guardrail_relay_framing`\n- **Camera**: Hard cut at `Frame 241` (`10.00 s`) to a tight diagonal two-tier vertical framing on the `Workshop-South-Southwest` hemisphere (`3D camera travel >= 1.2 m` subtle rising vertical arc looking `North-Northeast`), keeping **`P01`, `P02` (on `mid_level_landing`), `P03`, `P04` (on `upper_mezzanine_deck_slab`), and `primary_instrument_crate`** continuously framed with an unobstructed sightline across the top bar of `mezzanine_guardrail`.\n- **Action**:\n  - **Two-Worker Overhead Lift (`Frames 241–308`)**: Standing planted on `mid_level_landing` (`~+1.00 m`) beside the chocked cart, `P01` (west side) and `P02` (east side) squat slightly to grip opposite handles/edges of `primary_instrument_crate` (`<= 35 mm` closed dual-hand contact) and **press `primary_instrument_crate` smoothly upward by `ΔZ >= +1.15 m` (`~+1.60–1.65 m` from the `~+1.34 m` cart bed up to `~+2.98 m` bottom height, i.e., `~1.98 m` ergonomic two-person overhead press above `mid_level_landing`)** until its entire bottom face clears the `~+2.88–2.92 m` top rail of `mezzanine_guardrail` by **`>= 50 mm` positive air gap (`strictly zero intersection with any guardrail bar or post!`)**.\n  - **Four-Worker Shared-Grip Handoff (`Frames 304–330`)**: Reaching slightly forward across `mezzanine_guardrail` from `upper_mezzanine_deck_slab` (`~+2.00 m`), **`P03` (west) and `P04` (east) grasp `primary_instrument_crate` firmly while `P01` and `P02` still support its base (`>= 12 frames` of simultaneous 4-worker physical handoff contact—zero mid-air toss or floating gap!)**, then draw the crate smoothly `Workshop-North`ward across the guardrail (`Frames 328–348`) to begin their continuous mezzanine carry walk (`Frames 348–434`).\n  - **Hook Lowering, Rigging Handoff Prep & Lower-Bay Parking (`Frames 305–360`)**: Down in the eastern lower bay (`~Frames 305–345`), `P06` brings `manual_pallet_jack` to a smooth parked stop (`>= 5.5 m` total travel) before releasing its tow handle while `P07` halts his `>= 4.8 m` lower-bay patrol nearby. On `mid_level_landing`, as `P01` lowers his arms to steady the unloaded front of the cart, `P05` pays `hoist_hook_block` down from the extended `pivoting_jib_crane_arm` toward `secondary_parts_crate` on the rear of the cart, and **`P02` turns to grasp `hoist_hook_block` (`Frames 345–360`)** to engage its hook into `secondary_parts_crate`'s top lifting bail.\n\n#### Shot 4 (`Frames 361 – 468`, `15.00 s – 19.50 s`) — `shot_4_mezzanine_bench_and_jib_hoist_arc`\n- **Camera**: Hard cut at `Frame 361` (`15.00 s`) to an elevated mezzanine-level dynamic lateral-orbital tracking camera on the `Workshop-South` hemisphere (`3D camera travel >= 2.2 m` sweeping along the mezzanine front perspective), keeping **`P03`, `P04`, `primary_instrument_crate`, `P05`, and `secondary_parts_crate`** continuously inside the `16:9` safe frustum so both upper-deck deliveries read simultaneously.\n- **Action**:\n  - **Mezzanine Two-Person Carry & Bench Set-Down (`Frames 361–464`)**: Walking continuously across **`Frames 348–434`** in coordinated planted bipedal steps **`>= 2.8 m` (`~3.1–3.6 m` total carry walk from the guardrail across the flat `upper_mezzanine_deck_slab`)** to `mezzanine_inspection_bench`, `P03` and `P04` lower `primary_instrument_crate` smoothly onto the flat tabletop (`Frames 435–462`), where it settles flush (`<= 20 mm`) without rebound or sliding.\n  - **Jib-Hoist Vertical Lift (`ΔZ >= +1.30 m`) & Inward Gate Swing (`Frames 361–468`)**: Down on `mid_level_landing`, `P02` finishes latching `hoist_hook_block` securely onto `secondary_parts_crate` (`Frames 361–370`) and steps half a stride clear with a hoist signal. Operating the crane controls/boom on the eastern mezzanine, **`P05` hoists `hoist_hook_block` and `secondary_parts_crate` vertically upward by `ΔZ >= +1.30 m` (`~+1.35–1.46 m` lift from the `~+1.34 m` cart bed up to `Z ≈ +2.69–2.80 m`, cleanly above the `+2.00 m` mezzanine deck, `Frames 371–428`)**, then **pivots `pivoting_jib_crane_arm` `~65°–80°` inward (`Workshop-North`ward, `Frames 429–468`) cleanly through the open `mezzanine_loading_gate` (`zero` collision with the gate leaf or guardrail!)** while **`P05` steps `~0.8–1.1 m` inward alongside the swinging load (`Frames 430–504`)** to guide it over the **eastern mezzanine deck drop zone (directly onto the flat top surface of `upper_mezzanine_deck_slab`—do not place a raised pallet block underneath)**.\n\n#### Shot 5 (`Frames 469 – 576`, `19.50 s – 24.00 s`) — `shot_5_three_level_master_pullback`\n- **Camera**: Hard cut at `Frame 469` (`19.50 s`) to a wide three-level architectural master crane pullback in the `Workshop-South` hall (`3D camera travel >= 2.4 m` pulling back and rising gently), framing **all seven crew members (`P01`–`P07`) and both delivered crates (`primary_instrument_crate` and `secondary_parts_crate`)** simultaneously inside the `16:9` safe frustum across `Lower Ground Bay`, `Mid-Level Landing`, and `Upper Mezzanine Deck`.\n- **Action**:\n  - Over `Frames 469–504`, guiding from his inward deck position, **`P05` lowers `hoist_hook_block` to set `secondary_parts_crate` smoothly onto the eastern mezzanine deck drop zone (directly onto the flat top surface of `upper_mezzanine_deck_slab` with zero raised pallet block underneath; `<= 20 mm` flush deck contact maintained across `Frames 508–576`)**, then steps forward to the eastern railing opening and **swings `mezzanine_loading_gate` `~90°` back to its closed safety latch position (`Frames 508–552`)**.\n  - On the western mezzanine, `P03` and `P04` conduct a final visual alignment check beside `primary_instrument_crate` seated on `mezzanine_inspection_bench`; on `mid_level_landing`, `P01` and `P02` stand beside the unloaded `wheeled_flatbed_cart` held motionless by `safety_wheel_chock`; and on `lower_ground_floor_slab`, `P06` stands beside the parked `manual_pallet_jack` as `P07` logs the completed dual delivery on his clipboard and exchanges an upward all-clear wave with the mezzanine crew.\n\n---\n\n## 4. Physical, Kinematic & Verification Requirements\n\n- **Planted Non-Skating Gait on Horizontal Slabs**: Enforce grounded, alternating footfalls with zero horizontal foot skating—especially during `P06` and `P07`'s continuous active lower-bay walk on `lower_ground_floor_slab` (`Frames 80–290`) and `P03` and `P04`'s continuous active crate-carry walk on `upper_mezzanine_deck_slab` (`Frames 350–432`). On `inclined_workshop_ramp`, articulate `P01` and `P02`'s ankles and steps flush with the slope surface.\n- **Zero Mesh Interpenetration**: Maintain strict non-penetration across `[primary_instrument_crate, mezzanine_guardrail]`, `[secondary_parts_crate, mezzanine_guardrail]`, `[secondary_parts_crate, mezzanine_loading_gate]`, `[wheeled_flatbed_cart, manual_pallet_jack]`, all worker-to-worker pairs, and all cargo-to-slab support seats.\n- **Required Deliverables (`4-Hour / 14,400 s` Time Limit)**:\n  - `submission/scene.blend`\n  - `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`)\n  - `submission/scene_manifest.json` (conforming strictly to [SCENE_MANIFEST.md](SCENE_MANIFEST.md))\n\nSee [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json) for complete submission rules and structured metadata.\n",
+      "prompt_md_zh": "# 三层工业车间斜坡重车推拉、止轮块锁车、四人跨护栏夹层货箱接力与旋转悬臂吊装协同\n\n**任务 ID：** `4d_116_gen_txt` · **赛道：** `4D_Track` · **任务类型：** 纯文本剧本生成 4D 动态世界（`text_script`）  \n**输出规格：** `1280 × 720` · `24 fps` · `576 帧`（`24.0 秒`） · **五阶段叙事 · 五机位分镜**\n\n请在 **Blender 4.5 LTS** 中从零构建一座完整围合的三层标高工业制造与舞台装配车间动画场景，全场景几何抽象度与着色风格须严格遵循 [inputs/granularity_reference.png](inputs/granularity_reference.png) 所示的 **关节体块 · 分件纯色（Articulated Volumetric Blockout · Multi-Part Semantic Solid Color）** 白模标准。在单一连续三维世界时间线上渲染一段 **24.0 秒（`576 帧`，`24 fps`，`1280 × 720`，H.264 `.mp4`，无音频）的五分镜多机位序列**，完整呈现 **7 名并发活动的车间作业人员** 与 **3 套耦合机械/载具/货箱系统** 之间的跨层因果协同：底层液压托盘搬运车主动避让礼让、双人推拉满载平板车克服坡阻减速登上中层平台并楔入三角止轮块防溜锁止、四人合力将主精密仪器箱托举越过上层夹层护栏并抬运上检验台，以及旋转悬臂吊机配合铰链装卸活门挂钩吊升副备件箱旋入夹层东侧平齐甲板卸货区。\n\n---\n\n## 1. 目标白模视觉粒度（`inputs/granularity_reference.png`）与独立可编辑层级\n\n所有人物角色、货箱、四轮平板车、手动液压搬运车、旋转悬臂吊、护栏活门及三层车间建筑均须严格匹配 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的几何粒度与材质规范：\n\n1. **关节体块人物代理（`p01`–`p07`）**：\n   - 全部 7 名车间人员（站立身高约 `1.74–1.80 m`）均由干净无贴图的基础几何体块拼装绑定：圆润头块正面带一条对比鲜明的水平前视眼罩色带（可搭配分色安全帽/工装帽块，使头部朝向与视线一目了然）、圆柱颈部、相互分离的矩形胸腔/上衣体块与骨盆/腰胯体块、具备真实肩/肘/腕转动轴心的上下臂双段棱柱体块及矩形连指握持手块（**严禁**雕刻五指或五官细节），以及具备真实髋/膝/踝转动轴心的大腿/小腿双段体块与平底矩形工装靴体块。\n2. **无贴图哑光分件纯色着色**：\n   - 全场景采用平滑无纹理的哑光纯色材质（`Roughness ~ 0.75–0.90`）进行语义分件着色：7 名角色采用区分明确的工装上衣/反光背心、长裤、安全帽/眼罩条与靴块纯色组合；`wheeled_flatbed_cart` 的车板、可旋转轮胎与前后拉推把采用分件纯色；`primary_instrument_crate`（带双侧提手）与 `secondary_parts_crate`（带顶部吊环）采用易于区分的箱体与把手配色；`safety_wheel_chock` 采用高可视度安全黄或亮橙纯色；`mezzanine_guardrail`、`mezzanine_loading_gate`、`pivoting_jib_crane_arm`、`hoist_hook_block`、`manual_pallet_jack` 与三层建筑界面均采用清晰分明的工业纯色。\n   - **禁止**使用照片 UV 贴图、位图贴花、程序化噪波凹凸纹理或高反光镜面材质。采用均匀高侧窗天光/车间漫射光配合柔和清晰的接触阴影照明，使跨层高差、底面离地间隙与接触状态清晰可辨。\n3. **独立可编辑对象与骨骼层级**：\n   - 严禁将动态角色、被搬运货箱、止轮块、铰链活门、旋转吊臂、升降吊钩或水平楼板合并成单一静态网格；[SCENE_MANIFEST.md](SCENE_MANIFEST.md) 中的全部 22 项实体均须独立成组并具备正确的运动轴心。\n\n---\n\n## 2. 固定四向车间世界罗盘与三层标高空间架构\n\n全场景统一锚定于单一右手三维世界罗盘（`+Z` 竖直向上），跨切镜严禁移动或翻转任何地面、斜坡、护栏、工作台或墙柱：\n\n- **`Workshop-North`（车间北侧 · 后方高处夹层方向）**：朝向上层夹层甲板 `upper_mezzanine_deck_slab`、管状前缘护栏 `mezzanine_guardrail`、铰链装卸活门 `mezzanine_loading_gate`、旋转悬臂吊臂 `pivoting_jib_crane_arm` 与夹层检验台 `mezzanine_inspection_bench`。\n- **`Workshop-South`（车间南侧 · 前景底层主通道与摄影机半球）**：朝向开敞的底层东西向物流主通道以及全部五个分镜机位所在侧。\n- **`Workshop-West`（车间西侧 · 画面左侧 · 平板车起始与斜坡坡脚侧）**：满载平板车的底层发车区、`inclined_workshop_ramp` 下端坡脚入口、夹层西中段跨栏接力区以及领班 `P07` 的巡检起点侧。\n- **`Workshop-East`（车间东侧 · 画面右侧 · 上坡方向、中层平台与悬臂吊装区侧）**：斜坡向上攀升方向、水平 `mid_level_landing` 中层平台、夹层东侧 `mezzanine_loading_gate` 与 `pivoting_jib_crane_arm` 吊装口以及 `P06` 液压搬运车的东侧停靠区。\n- **严格 `180°` `Workshop-South` 摄影机半球铁律**：分镜 1–5 的所有机位均须严格位于 **`Workshop-South`（或南偏西 / 南偏东）`180°` 半球** 朝北向取景，确保 **`Workshop-West`（坡脚）始终位于画面左侧**、**`Workshop-East`（上坡攀升、中层平台与东侧吊装区）始终位于画面右侧**，全程绝不越轴。\n\n### 三层标高连通车间拓扑（总跨度约 `18 m` 东西 × `14 m` 南北 × `6.4 m` 屋架净高）\n\n1. **第一层标高 — 底层作业跨（`lower_ground_floor_slab`，顶面标高 `0.000 m`）**：\n   - 将 `lower_ground_floor_slab` 建模为 **严格水平、顶面平齐、有限厚度（`0.000 m` 以下厚度 `>= 0.22 m`）且均匀细分（`>= 400` 个三角面）的独立地坪楼板**（`max(v.z) == 0.000 m`），涵盖西侧发车坪与沿 `Workshop-South` 贯通东西的宽敞底层避让通道，确保 `manual_pallet_jack` 可在斜坡南侧顺畅避让通行。严禁将斜坡、挡轮缘石、钢柱、墙体或货架并入 `lower_ground_floor_slab`。\n2. **第二层标高 — 倾斜坡道与中层过渡平台（`inclined_workshop_ramp` → `mid_level_landing` 标高 `~+1.00 m`）**：\n   - **`inclined_workshop_ramp`**：宽敞的工业推车斜坡（净宽约 `1.8–2.0 m`，外侧带低矮防掉轮侧缘石），自西侧 `0.000 m` 平齐坡脚向东平顺爬升（**水平投影约 `4.0–4.4 m`**、坡度约 `13°–14°`、斜坡长约 `4.12–4.51 m`，坡脚与坡顶交界无隐藏台阶或凸坎）至 **`~+1.00 m` 标高**。\n   - **`mid_level_landing`**：紧接斜坡东端坡顶的水平中层平台楼板，顶面标高 **`~+1.00 m`**（东西长约 `3.8–4.4 m` × 南北深约 `2.3–2.6 m`，板厚 `>= 0.20 m`，网格均匀细分），北缘紧贴上层夹层立面（与上层夹层甲板形成 `~1.00 m` 的垂直层差）。在平台最东端设置高约 `0.12 m` 的防撞止挡梁（归入 `workshop_enclosure_and_racks`，**切勿**并入 `mid_level_landing`，以保证 `mid_level_landing` 为纯水平顶板）。\n3. **第三层标高 — 上层夹层甲板（`upper_mezzanine_deck_slab` 标高 `~+2.00 m`）及双工位装卸界面**：\n   - **`upper_mezzanine_deck_slab`**：严格水平、顶面平齐、有限厚度（`>= 0.22 m`）且均匀细分（`>= 400` 个三角面）的上层夹层行走楼板，顶面标高 **`~+2.00 m`**（东西跨度约 `9.5–11.5 m` × 南北进深约 `3.8–4.5 m`；护栏、装卸门、工作台及吊机立柱均须独立解耦，且甲板上切勿放置凸起木托盘，确保 `upper_mezzanine_deck_slab` 的 `max(v.z)` 精确等于夹层行走与卸货平面）。\n   - **西中段跨栏人工接力区（`mezzanine_guardrail` + `mezzanine_inspection_bench`）**：沿正对中层平台前半段的夹层南缘安装固定镂空双横杆管状钢护栏 **`mezzanine_guardrail`**（高出夹层甲板约 `0.88–0.92 m`，即顶杆高出 `~+1.00 m` 中层平台约 `1.88–1.92 m`，越栏时箱底距中层平台约 `1.98 m`——完全符合中层平台两名工人双臂上举托送的解剖学人体工学高度，同时恰好处于夹层两名接应工人胸腹前自然接箱高度）。在距护栏接力点向内（北/西北向）**`>= 2.8–3.4 m`** 处安放平顶重型检验工作台 **`mezzanine_inspection_bench`**（约 `1.80 m × 0.85 m × 0.85 m` 高），留出无遮挡双人抬箱步道。\n   - **东段悬臂吊装区（`mezzanine_loading_gate` + `pivoting_jib_crane_arm` + `hoist_hook_block`）**：沿正对中层平台后半段的夹层东侧南缘设置净宽约 `1.25–1.35 m` 的吊装口，第 1 帧由铰链安全活门 **`mezzanine_loading_gate`** 闭合防护（可向夹层内侧空位无干涉旋开 `~90°`）。在吊装口东侧立固定竖向钢立柱（立柱归入 `workshop_enclosure_and_racks`），顶部（约 `+3.9–4.2 m` 标高）铰接可水平旋转的 **`pivoting_jib_crane_arm`**（回转半径约 `2.2–2.6 m`）及可垂直收放升降的 **`hoist_hook_block`**，使其既能外旋至中层平台平板车尾正上方降钩挂箱，又能内旋穿过敞开的 `mezzanine_loading_gate` 将货箱直接落放至 **夹层东侧平齐甲板卸货区（直接落座于 `upper_mezzanine_deck_slab` 平坦顶面，切勿垫高凸起木托盘体块）**。\n4. **360° 围合式工业厂房与背景货架（`workshop_enclosure_and_racks`）**：\n   - 构建完整的车间四周墙体、工字钢结构柱、屋顶钢桁架、高侧采光窗、带静态仓储箱体的工业货架、悬臂吊固定立柱、平台支撑柱与中层端头防撞挡梁，严禁将背景留作空旷虚空。\n\n---\n\n## 3. 七名并发工人、三套耦合载具机构与五分镜叙事调度（`Frames 1 – 576`）\n\n### 角色与载具机构编制\n\n1. **斜坡推拉、止轮与跨栏托举双人组（`P01_cart_puller_lead`、`P02_cart_pusher_rear`）+ `wheeled_flatbed_cart` + `primary_instrument_crate` + `secondary_parts_crate` + `safety_wheel_chock`**：\n   - `wheeled_flatbed_cart`（车板约 `1.45 m × 0.80 m`、板面高约 `0.34 m`，配 4 只随行进距离真实自转的 `~0.22 m` 车轮、供 `P01` 握持的前伸牵引拉杆以及供 `P02` 双手握推的齐腰后推把）起始停于西侧底层发车区，车板装载：\n     * **`primary_instrument_crate`**（约 `0.68 m × 0.44 m × 0.34 m` 带双侧提手的主精密仪器箱，置于车板前半部）；\n     * **`secondary_parts_crate`**（约 `0.52 m × 0.42 m × 0.38 m` 带顶部刚性吊装提环的副备件重箱，置于车板后半部）；\n     * **`safety_wheel_chock`**（约 `0.24 m × 0.16 m × 0.15 m` 高可视度三角楔形安全止轮块，随车安放在车尾边角附件托槽内，与两只货箱互不重叠，待登上中层平台后由 `P02` 取下楔紧）。\n2. **上层夹层接箱与悬臂吊操作三人组（`P03_mezzanine_receiver`、`P04_mezzanine_stacker`、`P05_hoist_operator`）**：\n   - `P03`（西侧接箱员）与 `P04`（东侧码放员）位于 `upper_mezzanine_deck_slab` 西中段检验台与护栏之间，上前就位跨栏接应 `primary_instrument_crate`；\n   - `P05`（吊装操作员）位于夹层东侧吊装工位，负责开闭 `mezzanine_loading_gate` 并操控 `pivoting_jib_crane_arm` 与 `hoist_hook_block`。\n3. **底层动态物流与巡检双人组（`P06_pallet_jack_worker` + `manual_pallet_jack`、`P07_floor_foreman`）**：\n   - `P06` 在底层通道拉动带轮手动液压搬运车 **`manual_pallet_jack`**（长约 `1.55 m` × 叉宽 `~0.68 m`，双低位钢叉、前滚轮、转向轮与倾斜 T 形牵引手柄）向东行进；\n   - `P07`（手持刚性巡检记录夹的车间领班）沿 `lower_ground_floor_slab` 由西向东开展安全净空巡检与通行指挥。\n\n---\n\n### 五阶段叙事与五分镜摄影机硬切时间表（`24.0 秒` / `576 帧` @ `24 fps`）\n\n全片在 **同一条连续 576 帧世界时间线** 上运行。每次机位硬切（第 `121`、`241`、`361`、`469` 帧）均须严格保持三维位置、速度矢量、关节姿态、车轮转角、手部握持及道具状态无缝衔接。\n\n#### 分镜 1（`Frames 1 – 120`，`0.00 s – 5.00 s`）— `shot_1_ground_bay_yield_and_ramp_entry`\n- **机位调度**：车间南侧底层低机位（镜头高约 `0.90–1.15 m`）横向跟拍推轨（相机三维位移 **`>= 2.2 m`**，由西向东平滑跟移并朝北/东北偏北取景），全程将 **`P01`、`P02`、`wheeled_flatbed_cart` 与 `manual_pallet_jack`** 稳定框入 `16:9` 安全视锥内，同时清晰呈现 `P06`、`P07` 与 `inclined_workshop_ramp` 坡脚入口关系。\n- **动作与物理因果**：\n  - 在 **`Frames 1–46`**，`P01`（前导握拉牵引杆）与 `P02`（后方双手紧握后推把）协同推拉满载平板车，在平坦 `lower_ground_floor_slab` 上以 **`~1.15–1.25 m/s`（`~1.20 m/s`）** 平稳向东行进约 `2.1–2.4 m` 驶达坡脚。\n  - 正拉动 `manual_pallet_jack` 接近坡脚交叉通道的 `P06` 看到重车驶来，并在领班 `P07` 抬手示意优先通行的指挥下，**主动将 `manual_pallet_jack` 平顺转向南侧前景避让道并在 `~Frames 22–66` 期间减速驻步礼让（与 `wheeled_flatbed_cart` 及 `P01`/`P02` 保持 `>= 0.65 m` 安全净距）**。\n  - 在 **`~Frames 46–74`**，`wheeled_flatbed_cart` 顺利通过路口驶上 `inclined_workshop_ramp` 坡脚，并自 `~Frame 50` 起进入斜坡攀升减速段（分镜 1 内涵盖 `~Frames 50–120`）。待坡脚净空后，**`P06`（`~0.72–0.85 m/s`，自第 `1` 帧起持续握持 `manual_pallet_jack` 牵引手柄直至 `~Frames 310–345` 停妥松手）与 `P07`（`~0.62–0.75 m/s`）在 `Frames 76–295` 期间沿 `lower_ground_floor_slab` 连续稳步向东行走**。\n\n#### 分镜 2（`Frames 121 – 240`，`5.00 s – 10.00 s`）— `shot_2_ramp_ascent_and_chock_crane`\n- **机位调度**：第 `121` 帧（`5.00 s`）硬切至南侧平行斜坡攀升的侧向升降摇臂/推轨镜头（相机三维位移 **`>= 2.6 m`**，随平板车同步向东向上攀升），全程将 **`P01`、`P02`、`wheeled_flatbed_cart`、`primary_instrument_crate` 与 `safety_wheel_chock`** 稳定框入 `16:9` 安全视锥，并在画面上方展现上层夹层就位准备的 `P03`、`P04` 与 `P05`。\n- **动作与物理因果**：\n  - **上坡重力坡阻减速与登顶推进（`~Frames 50–164` 衔接 `165–204`）**：在长约 `4.12–4.51 m` 的 `inclined_workshop_ramp` 上坡重力分量作用下，`P01` 与 `P02` 躯干明显前倾（约 `16°–22°` 蹬地发力步态，双手紧扣拉杆与推把），满载平板车速度在 `~Frames 50–164` 期间 **由平地入坡时的 `~1.20 m/s` 真实平顺衰减至坡面攀升段的 `~0.72–0.78 m/s`（`~0.75 m/s`）**，随后在 `~Frames 165–204` 平稳越过坡顶在水平 `mid_level_landing`（`~+1.00 m`）上继续推进约 `1.65 m`（第 164–172 帧由 0.75 加速到 1.20 m/s，匀速至第 193 帧，再平顺制动至第 204 帧静止），确保 **平板车全部四轮以及 `P02` 的工装双靴均完整踏上水平 `mid_level_landing`**（平板车总三维行程约 `8.0–8.4 m >= 7.5 m`）。\n  - **端头前刹停与亲手楔紧止轮块（`Frames 193–240`）**：`P01` 与 `P02` 在约 **`Frame 204`** 于距中层平台东端防撞挡块 **`>= 0.45 m` 处平顺刹停平板车**（零撞击）。紧接着（`Frames 206–236`），**`P02` 屈膝俯身，亲手握住 `safety_wheel_chock`（接触间距 `<= 35 mm`）将其紧贴平板车后轮西侧（下坡侧）平齐楔入 `mid_level_landing` 顶面**，使平板车与止轮块自 `Frame 240` 至 `Frame 576` 全程保持刚性锁止（三维漂移 `<= 12 mm`，卸货全程绝不后溜）。\n  - **夹层与底层并发联动**：在上方东侧夹层，**`P05` 解锁并将 `mezzanine_loading_gate` 旋转 `~90°` 推开（`Frames 135–185`）**，随后操控 **`pivoting_jib_crane_arm` 向南外旋 `~65°–80°`（`Frames 186–238`）** 使 `hoist_hook_block` 悬停于中层平台平板车尾部正上方；`P03` 与 `P04` 走近 `mezzanine_guardrail` 准备接应；底层 `P06` 与 `P07` 在 `Frames 76–295` 持续向东稳步行进。\n\n#### 分镜 3（`Frames 241 – 360`，`10.00 s – 15.00 s`）— `shot_3_over_guardrail_relay_framing`\n- **机位调度**：第 `241` 帧（`10.00 s`）硬切至南偏西半球的紧凑双层斜向竖构图推进/微升机位（相机三维位移 **`>= 1.2 m`**，朝东北偏北取景），全程将 **`P01`、`P02`（中层平台）、`P03`、`P04`（上层夹层）与 `primary_instrument_crate`** 完整纳入 `16:9` 安全视锥，并保持对 `mezzanine_guardrail` 顶杆上方净空界面的无遮挡视线。\n- **动作与物理因果**：\n  - **双人合力垂直托举越栏（`Frames 241–308`）**：`P01`（西端）与 `P02`（东端）在 `mid_level_landing`（`~+1.00 m`）上双足踏稳，微蹲双手紧握 `primary_instrument_crate` 两侧提手/底缘（双手闭合接触 `<= 35 mm`），协同发力将主仪器箱 **垂直向上托举 `ΔZ >= +1.15 m`（自约 `+1.34 m` 车板抬升约 `+1.60–1.65 m` 至箱底约 `+2.98 m`，即距中层平台约 `1.98 m` 的标准解剖学双人上举高度）**，使整个箱底高出 `~+2.88–2.92 m` 的 `mezzanine_guardrail` 顶杆 **`>= 50 mm` 清晰空气净空（严禁与任何护栏横杆或立柱发生网格穿插！）**。\n  - **四人共享承重跨栏交接（`Frames 304–330`）**：立于 `upper_mezzanine_deck_slab`（`~+2.00 m`）护栏内侧的 **`P03`（西）与 `P04`（东）俯身探手越过顶杆，在 `P01` 与 `P02` 尚未松手承托箱底的同时稳稳握住箱体（保持 `>= 12 帧` 的四人同时物理接触重叠，杜绝抛掷或隔空瞬移！）**，随后在 `Frames 328–348` 平顺将主箱接过护栏转入连续夹层抬运步行（`Frames 348–434`）。\n  - **底层停靠与降钩挂钩准备（`Frames 305–360`）**：底层东区 `P06` 在 `~Frames 310–345` 将 `manual_pallet_jack` 平稳停妥（总行程 `>= 5.5 m`）后松开手柄，`P07` 亦完成 `>= 4.8 m` 巡检驻步观察；中层平台上 `P01` 收臂扶稳车头，`P05` 从外伸的 `pivoting_jib_crane_arm` 下放 `hoist_hook_block` 至平板车后部的 `secondary_parts_crate` 上方，**`P02` 转身上前亲手握持 `hoist_hook_block`（`Frames 345–360`）** 将吊钩挂入 `secondary_parts_crate` 顶部提环。\n\n#### 分镜 4（`Frames 361 – 468`，`15.00 s – 19.50 s`）— `shot_4_mezzanine_bench_and_jib_hoist_arc`\n- **机位调度**：第 `361` 帧（`15.00 s`）硬切至南侧夹层标高动态弧线横移跟拍镜头（相机三维位移 **`>= 2.2 m`**），全程将 **`P03`、`P04`、`primary_instrument_crate`、`P05` 与 `secondary_parts_crate`** 同步框入 `16:9` 安全视锥，使夹层西侧双人抬箱上台与东侧悬臂吊升旋入同框呼应。\n- **动作与物理因果**：\n  - **夹层双人抬运与落台安放（`Frames 361–464`）**：`P03` 与 `P04` 在 **`Frames 348–434`** 期间脚踏平坦的 `upper_mezzanine_deck_slab` 连续协调迈步，合力抬着 `primary_instrument_crate` 自护栏边行进 **`>= 2.8 m`（实际搬运路径约 `3.1–3.6 m`）** 抵达 `mezzanine_inspection_bench`，并在 `Frames 435–462` 屈膝缓降将主箱平正安放于工作台台面（贴合间隙 `<= 20 mm`，零弹跳滑移）。\n  - **悬臂吊垂直吊升（`ΔZ >= +1.30 m`）与穿门内旋（`Frames 361–468`）**：中层平台上 `P02` 完成 `hoist_hook_block` 与 `secondary_parts_crate` 的闭锁挂钩（`Frames 361–370`）后退半步打手势示意起吊；夹层东侧 **`P05` 操控吊机将 `hoist_hook_block` 连同 `secondary_parts_crate` 垂直向上吊升 `ΔZ >= +1.30 m`（自约 `+1.34 m` 车板抬升约 `+1.35–1.46 m` 至 `Z ≈ +2.69–2.80 m`，清晰高出 `+2.00 m` 夹层甲板面，`Frames 371–428`）**，随即 **推动/操控 `pivoting_jib_crane_arm` 向北内旋 `~65°–80°`（`Frames 429–468`），干净穿过敞开的 `mezzanine_loading_gate` 门洞（与门扇及护栏零擦碰！）**，同时 **`P05` 随内旋货箱同步向夹层内侧迈步跟进约 `0.8–1.1 m`（`Frames 430–504`）** 引导其移至 **夹层东侧平齐甲板卸货区（直接落座于 `upper_mezzanine_deck_slab` 平坦顶面，切勿垫高凸起木托盘体块）** 上方。\n\n#### 分镜 5（`Frames 469 – 576`，`19.50 s – 24.00 s`）— `shot_5_three_level_master_pullback`\n- **机位调度**：第 `469` 帧（`19.50 s`）硬切至车间南侧三层建筑大远景后拉升镜摇臂（相机三维位移 **`>= 2.4 m`**），将分布在底层、中层平台与上层夹层的 **全部 7 名工人（`P01`–`P07`）与两只已送达货箱（`primary_instrument_crate`、`secondary_parts_crate`）** 全程完整框入 `16:9` 安全视锥。\n- **动作与物理因果**：\n  - 在 `Frames 469–504`，立于内侧接应位的 **`P05` 下放 `hoist_hook_block` 将 `secondary_parts_crate` 平稳落座于夹层东侧平齐甲板卸货区（直接接触 `upper_mezzanine_deck_slab` 平坦顶面，切勿垫高凸起木托盘体块；`Frames 508–576` 持续贴合甲板 `<= 20 mm`）**，随后迈步上前 **将 `mezzanine_loading_gate` 旋转 `~90°` 重新关回安全闭锁位置（`Frames 508–552`）**。\n  - 夹层西侧 `P03` 与 `P04` 在 `mezzanine_inspection_bench` 旁核验 `primary_instrument_crate` 落位；中层平台 `P01` 与 `P02` 立于被 `safety_wheel_chock` 稳固锁死、纹丝不动的空载 `wheeled_flatbed_cart` 旁；底层 `P06` 立于停妥的 `manual_pallet_jack` 旁，领班 `P07` 在记录夹上勾选确认并抬头向夹层团队挥手致意，形成三层七人闭环定格。\n\n---\n\n## 4. 物理、运动学与自检要求\n\n- **水平细分楼板支撑脚零滑步**：所有步行阶段必须呈现交替落脚的真实双足步态且支撑脚无水平溜冰滑移——特别是 `P06` 与 `P07` 在平坦 `lower_ground_floor_slab` 上的连续行进窗口（`Frames 80–290`）以及 `P03` 与 `P04` 在平坦 `upper_mezzanine_deck_slab` 上的连续抬箱行走窗口（`Frames 350–432`）。在 `inclined_workshop_ramp` 斜坡上，`P01` 与 `P02` 的踝关节与鞋底须贴合坡面角度发力。\n- **零体积网格穿模**：严格确保 `[primary_instrument_crate, mezzanine_guardrail]`、`[secondary_parts_crate, mezzanine_guardrail]`、`[secondary_parts_crate, mezzanine_loading_gate]`、`[wheeled_flatbed_cart, manual_pallet_jack]`、所有工人之间以及所有货箱/载具与承托台面之间零体积穿插。\n- **必交交付物（限时 `4 小时 / 14,400 秒`）**：\n  - `submission/scene.blend`\n  - `submission/output.mp4`（`1280 × 720`，`24 fps`，`576 帧`，`24.0 秒`）\n  - `submission/scene_manifest.json`（严格符合 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)）\n\n详细离线规范与元数据结构请参阅 [PROTOCOL.md](PROTOCOL.md)、[SCENE_MANIFEST.md](SCENE_MANIFEST.md) 与 [CASE.json](CASE.json)。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric/BVH clearance verification, 22-entity presence and decoupling checks, multi-tier trajectory auditing, wheel-chock immobilization and four-worker handoff contact probes, horizontal-slab planted-foot anti-skating checks, and 5-shot camera frustum evaluation, save `submission/scene_manifest.json` adhering strictly to the schema and decoupling rules below.\n\n## 1. Required JSON Schema Template\n\nReplace every `\"<...>\"` object/camera name placeholder and every `0` integer frame placeholder with the **exact Blender object names** (`bpy.data.objects`) and **exact 1-based integer frame indices (`1..576`)** saved in your `submission/scene.blend`:\n\n```json\n{\n  \"task_id\": \"4d_116_gen_txt\",\n  \"entities\": {\n    \"p01_cart_puller_lead\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_lead_cart_puller_P01>\"]\n    },\n    \"p02_cart_pusher_rear\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_rear_pusher_chock_and_hook_rigger_P02>\"]\n    },\n    \"p03_mezzanine_receiver\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_west_mezzanine_crate_receiver_P03>\"]\n    },\n    \"p04_mezzanine_stacker\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_east_mezzanine_crate_stacker_P04>\"]\n    },\n    \"p05_hoist_operator\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_mezzanine_jib_hoist_operator_P05>\"]\n    },\n    \"p06_pallet_jack_worker\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_and_boots_of_lower_bay_pallet_jack_worker_P06>\"]\n    },\n    \"p07_floor_foreman\": {\n      \"object_names\": [\"<articulated_visor_head_torso_limbs_hands_boots_and_clipboard_of_lower_bay_foreman_P07>\"]\n    },\n    \"wheeled_flatbed_cart\": {\n      \"object_names\": [\"<flatbed_cart_deck_four_rotatable_wheels_front_pull_drawbar_and_rear_push_bar_excluding_crates_and_chock>\"]\n    },\n    \"primary_instrument_crate\": {\n      \"object_names\": [\"<rectangular_primary_instrument_crate_body_lid_and_side_grab_handles>\"]\n    },\n    \"secondary_parts_crate\": {\n      \"object_names\": [\"<compact_heavy_secondary_parts_crate_body_and_top_hoist_lifting_bail>\"]\n    },\n    \"safety_wheel_chock\": {\n      \"object_names\": [\"<high_visibility_triangular_wedge_safety_wheel_chock_mesh>\"]\n    },\n    \"pivoting_jib_crane_arm\": {\n      \"object_names\": [\"<rotating_horizontal_jib_boom_arm_only_excluding_stationary_vertical_mast_and_hoist_hook_block>\"]\n    },\n    \"hoist_hook_block\": {\n      \"object_names\": [\"<vertically_moving_hoist_pulley_block_hook_and_lower_hoist_line_assembly>\"]\n    },\n    \"manual_pallet_jack\": {\n      \"object_names\": [\"<wheeled_manual_pallet_jack_chassis_forks_rollers_and_tow_handle>\"]\n    },\n    \"lower_ground_floor_slab\": {\n      \"object_names\": [\"<strictly_flat_horizontal_subdivided_finite_thickness_lower_ground_bay_floor_slab_only>\"]\n    },\n    \"inclined_workshop_ramp\": {\n      \"object_names\": [\"<inclined_ramp_deck_and_side_wheel_curb_rising_from_lower_bay_to_mid_level_landing>\"]\n    },\n    \"mid_level_landing\": {\n      \"object_names\": [\"<flat_horizontal_subdivided_finite_thickness_mid_level_landing_platform_slab_only>\"]\n    },\n    \"upper_mezzanine_deck_slab\": {\n      \"object_names\": [\"<strictly_flat_horizontal_subdivided_finite_thickness_upper_mezzanine_deck_slab_only>\"]\n    },\n    \"mezzanine_guardrail\": {\n      \"object_names\": [\"<fixed_tubular_perimeter_mezzanine_guardrail_bars_and_posts_excluding_hinged_loading_gate>\"]\n    },\n    \"mezzanine_loading_gate\": {\n      \"object_names\": [\"<hinged_swinging_mezzanine_hoist_bay_loading_gate_leaf_only>\"]\n    },\n    \"mezzanine_inspection_bench\": {\n      \"object_names\": [\"<heavy_flat_topped_mezzanine_inspection_workbench_frame_and_tabletop>\"]\n    },\n    \"workshop_enclosure_and_racks\": {\n      \"object_names\": [\"<enclosed_workshop_walls_columns_roof_trusses_clerestory_jib_mast_landing_endstop_and_storage_racks>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_ground_bay_yield_and_ramp_entry\": {\n      \"camera_object\": \"<camera_name_for_shot_1_low_ground_bay_tracking>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_ramp_ascent_and_chock_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_2_lateral_ascending_ramp_dolly_crane>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_over_guardrail_relay_framing\": {\n      \"camera_object\": \"<camera_name_for_shot_3_two_tier_vertical_guardrail_relay>\",\n      \"start_frame\": 241,\n      \"end_frame\": 360\n    },\n    \"shot_4_mezzanine_bench_and_jib_hoist_arc\": {\n      \"camera_object\": \"<camera_name_for_shot_4_mezzanine_dynamic_arc_track>\",\n      \"start_frame\": 361,\n      \"end_frame\": 468\n    },\n    \"shot_5_three_level_master_pullback\": {\n      \"camera_object\": \"<camera_name_for_shot_5_wide_three_level_workshop_pullback>\",\n      \"start_frame\": 469,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"pallet_jack_yield_and_aisle_transit\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"ramp_cart_haul_and_grade_ascent\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"cart_halt_and_wheel_chock_lock\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"over_guardrail_dual_crate_relay\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"mezzanine_bench_carry_and_placement\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"jib_hook_latch_and_vertical_hoist\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"loading_gate_open_and_reclose\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. Mandatory Entity Decoupling & Event Binding Rules\n\n1. **Strict 22-Entity Mesh Decoupling**:\n   - Every key under `\"entities\"` must resolve to one or more rendered `MESH` objects (or a parent `ARMATURE` / `EMPTY` owning `MESH` children) inside `bpy.data.objects` of `submission/scene.blend`. Never bind two semantic entity keys to the exact same mesh set.\n   - **Pure Flat Horizontal Slab Rule (`lower_ground_floor_slab`, `mid_level_landing`, `upper_mezzanine_deck_slab`)**:\n     * Bind `\"lower_ground_floor_slab\"` **exclusively** to the flat, horizontal, finite-thickness (`>= 0.20 m`), uniformly subdivided (`>= 400` triangles) lower-bay floor slab (`max(v.z) == 0.000 m`). Never merge `inclined_workshop_ramp`, curbs, columns, walls, or racks into `\"lower_ground_floor_slab\"`.\n     * Bind `\"upper_mezzanine_deck_slab\"` **exclusively** to the flat, horizontal, finite-thickness (`>= 0.20 m`), uniformly subdivided (`>= 400` triangles) elevated mezzanine walking deck slab (`max(v.z) == mezzanine deck top surface ≈ +2.00 m`). Never merge `mezzanine_guardrail`, `mezzanine_loading_gate`, `mezzanine_inspection_bench`, raised wooden pallets, toe-boards, or the jib-crane vertical mast into `\"upper_mezzanine_deck_slab\"`—and land `secondary_parts_crate` directly onto the flat top surface of `\"upper_mezzanine_deck_slab\"` (do not place a raised pallet block underneath it).\n     * Bind `\"mid_level_landing\"` **exclusively** to the flat, horizontal, finite-thickness (`>= 0.20 m`) intermediate landing slab (`max(v.z) == mid-landing top surface ≈ +1.00 m`), placing the eastern landing wheel-stop bumper and under-platform structural columns inside `\"workshop_enclosure_and_racks\"`.\n   - **Jib Crane, Guardrail & Cart Exclusion Rule (Avoid Hinge-Collar Vertex-Centroid Skew)**:\n     * Bind `\"pivoting_jib_crane_arm\"` strictly to the rotating horizontal outreach boom arm (keep the stationary vertical crane mast/column and any stationary high-poly mast pivot collars/sleeves in `\"workshop_enclosure_and_racks\"`, and keep the vertically translating pulley/hook assembly in `\"hoist_hook_block\"`, so the vertex centroid of `\"pivoting_jib_crane_arm\"` sits cleanly out along the rotating boom span).\n     * Bind `\"mezzanine_guardrail\"` strictly to the fixed perimeter tubular bars, posts, and stationary gate-post hinge sleeves, keeping `\"mezzanine_loading_gate\"` strictly bound to the swinging gate leaf so its vertex centroid sits out along the moving gate span.\n     * Keep `\"primary_instrument_crate\"`, `\"secondary_parts_crate\"`, and `\"safety_wheel_chock\"` strictly decoupled from `\"wheeled_flatbed_cart\"`.\n\n2. **Contiguous Five-Shot Partition (`1..576`)**:\n   - The five shot windows (`1..120`, `121..240`, `241..360`, `361..468`, `469..576`) partition `Frames 1..576` contiguously and must match the active camera cuts rendered in `submission/output.mp4`.\n\n3. **Event Window Semantics (`1 <= start_frame <= contact_frame <= end_frame <= 576`)**:\n   - `pallet_jack_yield_and_aisle_transit`: `P06` pulling `manual_pallet_jack` toward the ramp-toe aisle (`start_frame`), courtesy yield pause clearing the ramp entry as `wheeled_flatbed_cart` turns onto `inclined_workshop_ramp` (`contact_frame`), through completing the eastward lower-bay pull and parking (`end_frame`).\n   - `ramp_cart_haul_and_grade_ascent`: `P01` and `P02` rolling the loaded `wheeled_flatbed_cart` across the lower apron toward the ramp toe (`start_frame`), mid-slope uphill haul on `inclined_workshop_ramp` under grade deceleration (`contact_frame`), through all four cart wheels leveling onto `mid_level_landing` (`end_frame`).\n   - `cart_halt_and_wheel_chock_lock`: braking `wheeled_flatbed_cart` to a stop on `mid_level_landing` before the end-stop (`start_frame`), `P02` physically grasping `safety_wheel_chock` and wedging it onto `mid_level_landing` behind the cart's rear downhill wheel (`contact_frame`), through `P02` releasing the locked chock (`end_frame`).\n   - `over_guardrail_dual_crate_relay`: `P01` and `P02` grasping `primary_instrument_crate` on `mid_level_landing` to start the `>= +1.15 m` vertical dual lift (`start_frame`), **four-worker shared-support handoff frame** above the top bar of `mezzanine_guardrail` where `P01`, `P02`, `P03`, and `P04` simultaneously hold `primary_instrument_crate` with positive rail clearance (`contact_frame`), through `P03` and `P04` drawing `primary_instrument_crate` onto the mezzanine carry lane (`end_frame`).\n   - `mezzanine_bench_carry_and_placement`: `P03` and `P04` initiating their `>= 2.8 m` mezzanine carry walk away from `mezzanine_guardrail` (`start_frame`), lowering `primary_instrument_crate` onto `mezzanine_inspection_bench` (`contact_frame`), through settled release on the benchtop (`end_frame`).\n   - `jib_hook_latch_and_vertical_hoist`: `P02` grasping the lowered `hoist_hook_block` on `mid_level_landing` to latch `secondary_parts_crate`'s top bail (`start_frame`), hook-to-crate liftoff engagement as vertical hoisting begins (`contact_frame`), through `P05` completing the `>= +1.30 m` vertical lift, swinging `pivoting_jib_crane_arm` inward through the open `mezzanine_loading_gate`, and setting `secondary_parts_crate` directly onto the flat eastern mezzanine deck drop zone of `upper_mezzanine_deck_slab` (`end_frame`).\n   - `loading_gate_open_and_reclose`: `P05` unlatching and swinging `mezzanine_loading_gate` `~90°` open (`start_frame`), hoisted `secondary_parts_crate` swinging inward past the open gate threshold onto the mezzanine (`contact_frame`), through `P05` swinging `mezzanine_loading_gate` back to its closed safety position (`end_frame`).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持确定性三维几何与 BVH 净空检测、22 项实体存在性与解耦核验、三层标高运动轨迹追踪、止轮块锁车与四人跨栏交接接触探针、水平细分楼板支撑脚防滑步检测以及五分镜摄影机视锥核验，请严格按照以下模式与解耦规则保存 `submission/scene_manifest.json`。\n\n## 1. 必填 JSON 结构模板\n\n请将模板中的所有 `\"<...>\"` 占位符与 `0` 整数帧号占位符替换为 `submission/scene.blend` 中真实的 **Blender 对象名称**（`bpy.data.objects`）与 **1 起始整数帧号（`1..576`）**：\n\n```json\n{\n  \"task_id\": \"4d_116_gen_txt\",\n  \"entities\": {\n    \"p01_cart_puller_lead\": {\n      \"object_names\": [\"<前导拉车兼中层平台西侧托举工人_P01_眼罩头块躯干四肢手掌与靴块网格>\"]\n    },\n    \"p02_cart_pusher_rear\": {\n      \"object_names\": [\"<后方推车兼楔入止轮块_中层东侧托举与挂吊钩工人_P02_全身关节网格>\"]\n    },\n    \"p03_mezzanine_receiver\": {\n      \"object_names\": [\"<上层夹层西侧跨栏接箱与抬箱上台工人_P03_全身关节网格>\"]\n    },\n    \"p04_mezzanine_stacker\": {\n      \"object_names\": [\"<上层夹层东侧跨栏接箱与落台安放工人_P04_全身关节网格>\"]\n    },\n    \"p05_hoist_operator\": {\n      \"object_names\": [\"<上层夹层东区悬臂吊机与装卸活门操作员_P05_全身关节网格>\"]\n    },\n    \"p06_pallet_jack_worker\": {\n      \"object_names\": [\"<底层通道拉动手动液压搬运车礼让通行的工人_P06_全身关节网格>\"]\n    },\n    \"p07_floor_foreman\": {\n      \"object_names\": [\"<底层持记录夹巡检指挥通行的车间领班_P07_全身关节及记录夹网格>\"]\n    },\n    \"wheeled_flatbed_cart\": {\n      \"object_names\": [\"<四轮重型平板车车板_四只独立旋转车轮_前拉杆与后推把网格_不含货箱与止轮块>\"]\n    },\n    \"primary_instrument_crate\": {\n      \"object_names\": [\"<带两侧提手的主精密仪器木箱箱体与箱盖网格>\"]\n    },\n    \"secondary_parts_crate\": {\n      \"object_names\": [\"<带顶部吊装提环的副备件重型货箱网格>\"]\n    },\n    \"safety_wheel_chock\": {\n      \"object_names\": [\"<高可视度三角形楔形安全止轮块网格>\"]\n    },\n    \"pivoting_jib_crane_arm\": {\n      \"object_names\": [\"<可水平旋转的悬臂吊横梁臂网格_不含固定竖向立柱与升降吊钩滑车>\"]\n    },\n    \"hoist_hook_block\": {\n      \"object_names\": [\"<悬臂吊下方垂直升降的滑轮吊钩块与吊索总成网格>\"]\n    },\n    \"manual_pallet_jack\": {\n      \"object_names\": [\"<底层带轮手动液压托盘搬运车车架_双货叉_滚轮与牵引手柄网格>\"]\n    },\n    \"lower_ground_floor_slab\": {\n      \"object_names\": [\"<严格水平顶面平齐且均匀细分的有限厚度底层车间地坪楼板网格>\"]\n    },\n    \"inclined_workshop_ramp\": {\n      \"object_names\": [\"<连接底层与中层平台的倾斜坡道面板及外侧挡轮低缘石网格>\"]\n    },\n    \"mid_level_landing\": {\n      \"object_names\": [\"<严格水平顶面平齐的有限厚度中层过渡平台楼板网格>\"]\n    },\n    \"upper_mezzanine_deck_slab\": {\n      \"object_names\": [\"<严格水平顶面平齐且均匀细分的有限厚度上层夹层甲板楼板网格>\"]\n    },\n    \"mezzanine_guardrail\": {\n      \"object_names\": [\"<上层夹层南缘固定管状安全护栏横杆与立柱网格_不含铰链装卸活门>\"]\n    },\n    \"mezzanine_loading_gate\": {\n      \"object_names\": [\"<上层夹层东侧吊装口可旋转开闭的铰链安全装卸门扇网格>\"]\n    },\n    \"mezzanine_inspection_bench\": {\n      \"object_names\": [\"<上层夹层西后区平顶重型检验工作台台面与支架网格>\"]\n    },\n    \"workshop_enclosure_and_racks\": {\n      \"object_names\": [\"<围合式工业车间墙体_结构钢柱_屋架高侧窗_悬臂吊固定立柱_中层端头防撞挡块与背景货架网格>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_ground_bay_yield_and_ramp_entry\": {\n      \"camera_object\": \"<分镜1_底层通道礼让与平板车上坡脚低机位跟拍相机名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_ramp_ascent_and_chock_crane\": {\n      \"camera_object\": \"<分镜2_斜坡推行减速登顶与楔紧止轮块侧向爬升摇臂推轨相机名>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_over_guardrail_relay_framing\": {\n      \"camera_object\": \"<分镜3_中层至夹层四人跨护栏托举交接双层斜向紧凑构图相机名>\",\n      \"start_frame\": 241,\n      \"end_frame\": 360\n    },\n    \"shot_4_mezzanine_bench_and_jib_hoist_arc\": {\n      \"camera_object\": \"<分镜4_夹层双人抬箱上台与悬臂吊穿门旋入弧线跟拍相机名>\",\n      \"start_frame\": 361,\n      \"end_frame\": 468\n    },\n    \"shot_5_three_level_master_pullback\": {\n      \"camera_object\": \"<分镜5_三层标高七人全景收束拉远摇臂相机名>\",\n      \"start_frame\": 469,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"pallet_jack_yield_and_aisle_transit\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"ramp_cart_haul_and_grade_ascent\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"cart_halt_and_wheel_chock_lock\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"over_guardrail_dual_crate_relay\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"mezzanine_bench_carry_and_placement\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"jib_hook_latch_and_vertical_hoist\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"loading_gate_open_and_reclose\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n## 2. 实体解耦与事件绑定强制规则\n\n1. **22 项实体严格网格解耦**：\n   - `\"entities\"` 下的每个语义键必须解析为 `submission/scene.blend` 中一个或多个真实参与渲染的 `MESH` 对象（或拥有 `MESH` 子级的 `ARMATURE` / `EMPTY` 父对象）；严禁将两个不同实体键绑定到完全相同的网格集合。\n   - **纯水平细分行走楼板硬性规则（`lower_ground_floor_slab`、`mid_level_landing`、`upper_mezzanine_deck_slab`）**：\n     * `\"lower_ground_floor_slab\"` **仅限**绑定底层水平、顶面平齐、有限厚度（`>= 0.20 m`）且均匀细分（`>= 400` 个三角面）的混凝土地坪楼板（`max(v.z) == 0.000 m`），严禁把斜坡 `inclined_workshop_ramp`、挡轮缘石、钢柱、墙体或货架并入其中。\n     * `\"upper_mezzanine_deck_slab\"` **仅限**绑定上层夹层水平、顶面平齐、有限厚度（`>= 0.20 m`）且均匀细分（`>= 400` 个三角面）的夹层行走楼板（`max(v.z) == 夹层顶面标高 ≈ +2.00 m`），严禁把护栏 `mezzanine_guardrail`、装卸门 `mezzanine_loading_gate`、检验工作台 `mezzanine_inspection_bench`、凸起木托盘、踢脚板或悬臂吊固定立柱并入其中；且 `secondary_parts_crate` 须直接落座于 `\"upper_mezzanine_deck_slab\"` 平坦顶面（切勿在箱底垫高凸起木托盘体块）。\n     * `\"mid_level_landing\"` **仅限**绑定中层过渡平台的水平有限厚度（`>= 0.20 m`）顶板（`max(v.z) == 中层平台顶面标高 ≈ +1.00 m`），将平台东端防撞限位挡块与平台下方支撑立柱放入 `\"workshop_enclosure_and_racks\"`。\n   - **悬臂吊、护栏与平板车拆分规则（防止铰链套筒拉偏顶点质心）**：\n     * `\"pivoting_jib_crane_arm\"` 仅绑定水平旋转的悬臂横梁臂（将固定不动的竖向支撑立柱及立柱侧高面数轴套/法兰归入 `\"workshop_enclosure_and_racks\"`，将垂直升降的滑轮吊钩组件归入 `\"hoist_hook_block\"`，确保 `\"pivoting_jib_crane_arm\"` 的网格顶点质心位于旋转横梁跨中）。\n     * `\"mezzanine_guardrail\"` 仅绑定固定管状护栏横杆、立柱及固定门柱侧合页套筒，将东侧吊装口实际旋转摆动的门扇单独绑定为 `\"mezzanine_loading_gate\"`，使其网格顶点质心位于摆动门扇跨中。\n     * `\"primary_instrument_crate\"`、`\"secondary_parts_crate\"` 与 `\"safety_wheel_chock\"` 必须与 `\"wheeled_flatbed_cart\"` 完全独立解耦。\n\n2. **五分镜无缝连续覆盖（`1..576`）**：\n   - 五个分镜窗口（`1..120`、`121..240`、`241..360`、`361..468`、`469..576`）无缝覆盖全部 `576` 帧，且须与 `submission/output.mp4` 中的实际机位硬切严格一致。\n\n3. **事件窗口语义（`1 <= start_frame <= contact_frame <= end_frame <= 576`）**：\n   - `pallet_jack_yield_and_aisle_transit`：`P06` 拉动 `manual_pallet_jack` 接近坡脚路口（`start_frame`）、驻步避让清出上坡口令 `wheeled_flatbed_cart` 顺利驶上 `inclined_workshop_ramp`（`contact_frame`），直至继续向东拉行到位并停放（`end_frame`）。\n   - `ramp_cart_haul_and_grade_ascent`：`P01` 与 `P02` 推拉满载的 `wheeled_flatbed_cart` 自底层起步驶向坡脚（`start_frame`）、在 `inclined_workshop_ramp` 斜坡中段克服重力坡阻减速攀升（`contact_frame`），直至四轮平稳登顶 `mid_level_landing`（`end_frame`）。\n   - `cart_halt_and_wheel_chock_lock`：平板车在 `mid_level_landing` 端头挡块前平稳刹停（`start_frame`）、`P02` 手握 `safety_wheel_chock` 弯腰将其紧贴后轮下坡侧楔入 `mid_level_landing`（`contact_frame`），直至松手完成防溜锁车（`end_frame`）。\n   - `over_guardrail_dual_crate_relay`：`P01` 与 `P02` 在 `mid_level_landing` 握持 `primary_instrument_crate` 开始 `>= +1.15 m` 双人垂直上举（`start_frame`）、箱体底面干净越过 `mezzanine_guardrail` 顶杆上方且 **`P01`、`P02`、`P03`、`P04` 四人双手同时接触箱体完成无悬空共享承重交接的时刻**（`contact_frame`），直至 `P03` 与 `P04` 将主箱稳妥接过护栏进入夹层搬运路线（`end_frame`）。\n   - `mezzanine_bench_carry_and_placement`：`P03` 与 `P04` 合力抬箱自护栏边起步搬运 `>= 2.8 m`（`start_frame`）、将 `primary_instrument_crate` 平稳落放至 `mezzanine_inspection_bench` 台面（`contact_frame`），直至稳固落座松手（`end_frame`）。\n   - `jib_hook_latch_and_vertical_hoist`：`P02` 在 `mid_level_landing` 手扶降下的 `hoist_hook_block` 挂入 `secondary_parts_crate` 顶部吊环（`start_frame`）、吊钩吃力起吊离车（`contact_frame`），直至 `P05` 操作完成 `>= +1.30 m` 垂直提升、转动 `pivoting_jib_crane_arm` 穿过敞开的 `mezzanine_loading_gate` 并将副箱直接平稳降落至 `upper_mezzanine_deck_slab` 东侧平齐甲板卸货区顶面（`end_frame`）。\n   - `loading_gate_open_and_reclose`：`P05` 解锁并将 `mezzanine_loading_gate` 旋转 `~90°` 推开（`start_frame`）、悬吊的 `secondary_parts_crate` 穿过敞开门洞进入夹层（`contact_frame`），直至 `P05` 将 `mezzanine_loading_gate` 重新关回安全闭合位置（`end_frame`）。\n",
+      "protocol_md_en": "# 4D Previsualization & Multi-Level Generation Submission Protocol\n\nAll paths are relative to this task directory. Every authorized input file is listed with its exact byte size and SHA-256 checksum in `CASE.json`. Keep all input files unmodified.\n\n## 1. Blender Version & Offline Reproducibility\n\nConstruct, rig, animate, and render all assets in **Blender 4.5 LTS** strictly offline. Every `.blend` file and procedural build script must open and evaluate deterministically without missing external assets, downloaded meshes, photographic bitmap textures, or network requests.\n\n## 2. Standardized Deliverables (`submission/`)\n\nSave all required deliverables under `submission/` matching `CASE.json`, `PROMPT.md`, and `SCENE_MANIFEST.md`:\n\n- `submission/scene.blend`: Complete editable animated Blender 4.5 LTS scene (`Frames 1..576` at `24 fps`) containing the enclosed three-elevation industrial workshop (`Lower Ground Bay` at `0.00 m`, `Inclined Workshop Ramp` rising to the `~1.00 m` `Mid-Level Landing`, and `~2.00 m` `Upper Mezzanine Deck` with tubular perimeter `mezzanine_guardrail`, hinged `mezzanine_loading_gate`, and `mezzanine_inspection_bench`), all 7 decoupled articulated block-figure workers (`p01`–`p07`), the 3 coupled cargo/mechanical systems (`wheeled_flatbed_cart` + `safety_wheel_chock` + two crates, `pivoting_jib_crane_arm` + `hoist_hook_block`, and `manual_pallet_jack`), and the 5-shot camera timeline.\n- `submission/output.mp4`: Direct rendered video (`1280 × 720`, `24 fps`, `576 frames`, `24.0 seconds`, H.264 `yuv420p`, no audio, zero text/HUD overlays) matching `submission/scene.blend` across all five camera cuts.\n- `submission/scene_manifest.json`: Valid JSON binding all 22 required semantic entity keys, 5 shot camera intervals, and 7 1-based event windows in strict compliance with `SCENE_MANIFEST.md`.\n\n## 3. Target White-Model Aesthetic (`inputs/granularity_reference.png`)\n\nConstruct the entire world at the **Articulated Volumetric Blockout · Multi-Part Semantic Solid Color** white-model tier illustrated by `inputs/granularity_reference.png`:\n\n- **Articulated Block-Figure Workers & Decoupled Mechanisms**: Model every human character using clean, untextured geometric primitives—rounded head block with a contrasting horizontal front eye/visor strip for unmistakable gaze orientation, distinct torso and pelvis blocks, two-segment articulated upper/lower arms and thighs/shins with true shoulder/elbow/hip/knee pivots, rectangular block/mitten grasping hands (no five-finger sculpting), and flat-soled rectangular work-boot blocks. Keep all wheels, hinged gates, pivoting jib booms, telescoping hoist hooks, carts, chocks, and crates as separately articulated, hierarchically editable objects.\n- **Matte Multi-Part Semantic Solid-Color Shading**: Assign clean, smooth, untextured matte solid colors (`Roughness ~ 0.75–0.90`) to differentiate garments, hard hats/visors, vests, limbs, structural tiers, safety rails, swinging gates, crane booms, wheel chocks, and distinct cargo crates. Do not use photographic UV textures, procedural grain/noise bump maps, or mirror-glossy shaders. Use even studio/skylight illumination with soft contact shadows so elevation steps and surface contacts read unmistakably.\n\n## 4. Slab Decoupling, Physical Causality & Five-Shot Axis Discipline\n\n- **Flat Subdivided Horizontal Walking Slabs**: Keep `lower_ground_floor_slab` (`0.000 m` top surface) and `upper_mezzanine_deck_slab` (`~2.00 m` top surface) modeled as strictly horizontal, flat-topped, finite-thickness (`>= 0.20 m`), uniformly subdivided (`>= 400` triangles) slabs with zero ramps, curbs, guardrails, benches, raised pallets, or walls merged into them, and keep `inclined_workshop_ramp` and `mid_level_landing` (`~1.00 m` top surface) strictly decoupled.\n- **Contact Closure, Persistent World State & Zero Penetration**: Enforce realistic uphill grade deceleration (`~1.20 m/s` down to `~0.75 m/s`), persistent wheel-chock immobilization on `mid_level_landing` (`zero` cart rollback while unloading), true four-worker shared-grip handoff of `primary_instrument_crate` cleanly over `mezzanine_guardrail` (`zero` rail bar intersection), physical hook latching and `>= 1.30 m` vertical jib hoisting of `secondary_parts_crate` through the opened `mezzanine_loading_gate`, and planted slip-free bipedal footsteps.\n- **Consistent `180°` Camera Hemisphere**: Keep all five cameras on the `Workshop-South` `180°` hemisphere looking generally `Workshop-North` so `Workshop-West` (ramp toe) stays on screen-left and `Workshop-East` (ramp ascent, mid-landing, and jib-hoist bay) stays on screen-right across every cut.\n",
+      "protocol_md_zh": "# 4D 预演与多层工业空间动态生成提交规约\n\n所有路径均相对于本任务目录。`CASE.json` 列出了全部授权输入文件的精确字节大小与 SHA-256 校验和，请保持输入文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n请严格在离线环境下使用 **Blender 4.5 LTS** 完成建模、绑定、动画与渲染。所有 `.blend` 工程与构建脚本均须在无外网连接、无外部下载模型、无照片位图贴图的条件下确定性打开并正常求值。\n\n## 2. 标准化交付物（`submission/`）\n\n请将全部交付物保存在 `submission/` 目录下，严格匹配 `CASE.json`、`PROMPT.md` 与 `SCENE_MANIFEST.md`：\n\n- `submission/scene.blend`：完整可编辑的 Blender 4.5 LTS 动画场景（`1..576` 帧，`24 fps`），包含三层标高围合式工业车间（`0.00 m` 底层作业跨、`~1.00 m` 斜坡与中层平台、`~2.00 m` 上层夹层甲板及管状护栏 `mezzanine_guardrail`、铰链装卸门 `mezzanine_loading_gate`、检验工作台 `mezzanine_inspection_bench`）、全部 7 名独立解耦的关节体块工人（`p01`–`p07`）、3 套耦合机械/载具/货箱系统（`wheeled_flatbed_cart` + `safety_wheel_chock` + 双货箱、`pivoting_jib_crane_arm` + `hoist_hook_block`、`manual_pallet_jack`）及五分镜摄影机时间线。\n- `submission/output.mp4`：由 `submission/scene.blend` 直接渲染导出的完整视频（`1280 × 720`、`24 fps`、`576 帧`、`24.0 秒`、H.264 `yuv420p`、无音频、无文字或 HUD 叠加水印）。\n- `submission/scene_manifest.json`：严格遵循 `SCENE_MANIFEST.md` 键名规范的 JSON 清单，准确绑定全部 22 个语义实体、5 个分镜摄影机区间与 7 个 1 起始帧事件窗口。\n\n## 3. 目标白模视觉与几何粒度（`inputs/granularity_reference.png`）\n\n全场景须严格按照 `inputs/granularity_reference.png` 所示的 **关节体块 · 分件纯色（Articulated Volumetric Blockout · Multi-Part Semantic Solid Color）** 白模标准构建：\n\n- **关节体块人物与独立机构层级**：所有人物均采用干净无贴图的几何体块构建——带水平前视眼罩色带（清晰指示朝向与视线）的圆润头块、独立胸腔与骨盆体块、带真实肩/肘/髋/膝转动轴心的上下分段四肢体块、矩形连指块状手掌（无需雕刻五指细节）以及平底矩形工装靴体块。所有车轮、铰链护栏门、旋转悬臂吊臂、升降吊钩滑车、平板车、三角止轮块与货箱均须保持独立层级与合理轴心，严禁合并为单一静态网格。\n- **无贴图哑光分件纯色着色**：采用平滑无纹理的哑光纯色材质（`Roughness ~ 0.75–0.90`）对不同角色工装/安全帽/背心/四肢、三层建筑平台、管状护栏、装卸活门、悬臂吊机、醒目止轮块及两只不同功能货箱进行语义分件配色；禁止使用照片 UV 贴图、程序化噪波凹凸纹理或镜面高反光材质。使用均匀天光/车间漫射照明与清晰柔和的接触阴影，确保跨层高差与接触关系清晰可读。\n\n## 4. 水平楼板解耦、物理因果与五分镜轴线纪律\n\n- **水平细分行走楼板严格解耦**：`lower_ground_floor_slab`（顶面标高 `0.000 m`）与 `upper_mezzanine_deck_slab`（顶面标高 `~2.00 m`）均须建模为严格水平、顶面平齐、具有真实有限厚度（`>= 0.20 m`）且均匀网格细分（`>= 400` 个三角面）的独立楼板网格，严禁将斜坡、挡轮缘石、护栏、装卸门、工作台、凸起托盘或墙柱合并入这两块水平楼板；`inclined_workshop_ramp` 与水平 `mid_level_landing`（顶面标高 `~1.00 m`）亦须独立解耦。\n- **接触闭合、持久物理状态与零穿模**：准确呈现重车上坡重力减速（由平地 `~1.20 m/s` 自然降至坡面 `~0.75 m/s`）、中层平台驻车楔紧 `safety_wheel_chock` 后的持久锁止（卸货全程零溜车）、四人共享握持将 `primary_instrument_crate` 托举越过 `mezzanine_guardrail` 顶杆（零护栏穿模）、`P02` 亲手挂钩并通过 `pivoting_jib_crane_arm` 将 `secondary_parts_crate` 垂直吊升 `>= 1.30 m` 经敞开的 `mezzanine_loading_gate` 旋入夹层东侧平齐甲板卸货区（直接落座于 `upper_mezzanine_deck_slab` 平坦顶面），以及支撑脚抓地零滑步。\n- **严格 `180°` 摄影机半球轴线**：全部五个分镜机位均须保持在 `Workshop-South`（车间南侧）`180°` 半球朝北向拍摄，确保 `Workshop-West`（坡脚侧）始终位于画面左侧、`Workshop-East`（上坡方向、中层平台与悬臂吊装区）始终位于画面右侧，跨切镜绝不翻轴。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_116_gen_txt\",\n  \"original_task_id\": \"4d_073_gen_txt\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_to_video\",\n  \"subtype\": \"text_script\",\n  \"modality\": \"text\",\n  \"title\": \"Three-Level Industrial Workshop Ramp Cart Haul, Wheel-Chock Lock, Four-Worker Over-Guardrail Mezzanine Crate Relay, Swinging Jib-Hoist Gate Coordination & Ground-Bay Pallet-Jack Yield\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 992465,\n      \"sha256\": \"615fb4ffacb5d206240e20f58834bc616fbf97d8ed4fff1d5bb9fcbe6f774d50\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 576,\n    \"duration_seconds\": 24.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"multi_level_industrial_fabrication_stage_workshop\",\n    \"spatial_complexity\": \"three_tier_ramp_landing_and_mezzanine\",\n    \"capabilities\": [\n      \"three_elevation_architectural_choreography\",\n      \"seven_actor_concurrent_coordination\",\n      \"uphill_grade_deceleration_and_wheel_chock_lock\",\n      \"four_worker_over_guardrail_crate_handoff\",\n      \"pivoting_jib_hoist_and_hinged_loading_gate\",\n      \"five_shot_multi_level_cinematography\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 1,\n      \"edit_or_interaction_count\": 9,\n      \"shot_count\": 5,\n      \"duration_seconds\": 24.0,\n      \"frames\": 576,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+      "eval_spec": {
+        "task_id": "4d_116_gen_txt",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 14.0,
+          "D2": 10.0,
+          "D3": 26.0,
+          "D4": 24.0,
+          "D5": 14.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_three_tier_workshop_architecture_and_blockout_granularity",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_22_workshop_entities_decoupled",
+                "title": "All 22 required workshop entities (7 articulated crew p01-p07, wheeled_flatbed_cart, primary & secondary crates, safety_wheel_chock, pivoting_jib_crane_arm, hoist_hook_block, manual_pallet_jack, 3 horizontal slabs, inclined ramp, guardrail, loading gate, bench, and enclosure) present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_cart_puller_lead",
+                    "p02_cart_pusher_rear",
+                    "p03_mezzanine_receiver",
+                    "p04_mezzanine_stacker",
+                    "p05_hoist_operator",
+                    "p06_pallet_jack_worker",
+                    "p07_floor_foreman",
+                    "wheeled_flatbed_cart",
+                    "primary_instrument_crate",
+                    "secondary_parts_crate",
+                    "safety_wheel_chock",
+                    "pivoting_jib_crane_arm",
+                    "hoist_hook_block",
+                    "manual_pallet_jack",
+                    "lower_ground_floor_slab",
+                    "inclined_workshop_ramp",
+                    "mid_level_landing",
+                    "upper_mezzanine_deck_slab",
+                    "mezzanine_guardrail",
+                    "mezzanine_loading_gate",
+                    "mezzanine_inspection_bench",
+                    "workshop_enclosure_and_racks"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.75,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_static_workshop_slabs_ramp_and_fixtures_world_lock",
+                "title": "Static three-tier workshop structures (lower_ground_floor_slab, inclined_workshop_ramp, mid_level_landing, upper_mezzanine_deck_slab, mezzanine_guardrail, mezzanine_inspection_bench, workshop_enclosure_and_racks) remain world-locked (<= 2mm drift) across frames 1-576",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "lower_ground_floor_slab",
+                    "inclined_workshop_ramp",
+                    "mid_level_landing",
+                    "upper_mezzanine_deck_slab",
+                    "mezzanine_guardrail",
+                    "mezzanine_inspection_bench",
+                    "workshop_enclosure_and_racks"
+                  ],
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 12
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D1_three_tier_workshop_and_articulated_multipart_blockout_vlm",
+                "title": "Enclosed three-elevation industrial workshop (0.00m lower bay, ~1.00m inclined ramp & landing, ~2.00m mezzanine with open tubular guardrail, hinged loading gate, jib crane, and bench), carts/crates/chock, and 7 visor-head articulated block-figure crew match granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "num_frames": 10,
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 how faithfully the 3D scene constructs the enclosed three-elevation industrial workshop (0.00m Lower Ground Bay, ~1.00m inclined_workshop_ramp with side wheel curb leading onto level mid_level_landing, ~2.00m upper_mezzanine_deck_slab with open tubular mezzanine_guardrail, hinged mezzanine_loading_gate, pivoting_jib_crane_arm + hoist_hook_block, mezzanine_inspection_bench, structural steel columns, roof trusses, clerestory windows, and storage racks), wheeled_flatbed_cart, manual_pallet_jack, primary_instrument_crate, secondary_parts_crate, triangular safety_wheel_chock, and all 7 crew members (p01-p07) in the untextured matte articulated volumetric blockout and multi-part semantic solid-color style of inputs/granularity_reference.png.",
+                  "pass_criteria": "Complete enclosed industrial hall (never an empty void) with three unmistakable stepped elevations (ground bay, inclined ramp + mid-landing, upper mezzanine), open tubular guardrail bars, distinct hinged loading gate, overhead pivoting jib crane with vertical hoist hook block, inspection workbench, 4-wheel flatbed cart with pull/push handles, triangular wedge chock, two differentiated crates, and wheeled manual pallet jack; all 7 workers modeled as clean articulated volumetric block-figure proxies with rounded visor-strip head blocks, separated torso/pelvis blocks, two-segment upper/lower limbs, block grasping hands (no 5-finger sculpting), and rectangular boots in untextured matte multi-part solid colors matching inputs/granularity_reference.png.",
+                  "deduction_focus": "Deduct strictly from 4 within D1 geometric scope if: the workshop lacks enclosed walls/columns/trusses or stepped 3-tier topology; mezzanine_guardrail is a solid wall instead of open tubular bars; jib crane, loading gate, wheel chock, or pallet jack is missing or unarticulated; or characters use UV photo textures, noisy shaders, five-finger hands, or unarticulated rigid cylinders instead of the untextured articulated multi-part solid-color aesthetic of inputs/granularity_reference.png."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_workshop_compass_and_multi_tier_staging_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_workshop_compass_and_initial_seven_worker_staging_vlm",
+                "title": "Opening Fixed 4-Way Workshop Compass alignment & 7-worker multi-tier staging: West-to-East ramp ascent on screen-left-to-right, P01/P02 hauling loaded cart on west apron, P06 yielding with pallet jack in south aisle, P07 patrolling with clipboard, and P03-P05 on north upper mezzanine with closed loading gate (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    180
+                  ],
+                  "clip_pad_frames": 6,
+                  "num_frames": 8,
+                  "reference_images": [
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 how accurately Shots 1-2 (Frames 1-180) align with the instructed Fixed 4-Way Workshop World Compass and initial 7-worker + 3-system spatial staging: (1) Workshop-West (ramp toe and cart departure apron) on screen-left rising Workshop-Eastward (screen-right) up inclined_workshop_ramp to mid_level_landing, with Upper Mezzanine Deck along Workshop-North (rear elevated tier) and Lower Ground Bay aisle along Workshop-South (foreground); (2) P01 pulling and P02 pushing wheeled_flatbed_cart loaded with primary_instrument_crate, secondary_parts_crate, and safety_wheel_chock from the west ground apron onto the ramp toe; (3) P06 steering manual_pallet_jack into the south foreground lane to yield right-of-way while foreman P07 patrols with clipboard waving clearance; and (4) P03, P04, and P05 stationed on the upper mezzanine with mezzanine_loading_gate initially closed at Frame 1 before P05 swings it open.",
+                  "pass_criteria": "Exact compass geography (West ramp toe on screen-left, East mid-landing & hoist bay on screen-right, North mezzanine elevated behind, South lower-bay aisle in foreground), P01+P02 starting on the west lower apron with both crates and wheel chock on wheeled_flatbed_cart, P06 actively yielding with manual_pallet_jack in the lower aisle as P07 signals clearance, and P03+P04+P05 visible in their assigned upper mezzanine relay and hoist stations.",
+                  "deduction_focus": "Deduct strictly from 4 if: ramp ascent direction flips right-to-left instead of West-to-East (left-to-right); cart or crates start already on the mid-landing or mezzanine instead of the lower west apron; P06/manual_pallet_jack or foreman P07 is missing from the lower ground bay; or mezzanine crew P03-P05 are absent from the upper deck."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_cart_haul_chock_over_rail_handoff_hoist_and_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_p01_p02_cart_haul_handle_contact_code",
+                "title": "Sustained two-worker haul grip: both p01_cart_puller_lead and p02_cart_pusher_rear maintain <= 38mm hand contact with wheeled_flatbed_cart for >= 80 frames during ramp_cart_haul_and_grade_ascent",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p01_cart_puller_lead",
+                    "p02_cart_pusher_rear"
+                  ],
+                  "entity_b": "wheeled_flatbed_cart",
+                  "event_id": "ramp_cart_haul_and_grade_ascent",
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 24.0,
+                  "tau_ceil": 80.0
+                }
+              },
+              {
+                "id": "CP_D3_p02_wheel_chock_placement_hand_contact_code",
+                "title": "Hands-on wheel-chock deployment: p02_cart_pusher_rear makes direct physical hand contact (<= 35mm min gap) with safety_wheel_chock during cart_halt_and_wheel_chock_lock (banning telekinetic chock snapping)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p02_cart_pusher_rear",
+                  "entity_b": "safety_wheel_chock",
+                  "event_id": "cart_halt_and_wheel_chock_lock",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.14
+                }
+              },
+              {
+                "id": "CP_D3_wheel_chock_wedged_on_landing_and_cart_code",
+                "title": "Persistent wheel-chock wedge contact: safety_wheel_chock stays simultaneously flush against wheeled_flatbed_cart and mid_level_landing (<= 28mm) for >= 260 frames across frames 242-576",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "wheeled_flatbed_cart",
+                    "mid_level_landing"
+                  ],
+                  "entity_b": "safety_wheel_chock",
+                  "frame_range": [
+                    242,
+                    576
+                  ],
+                  "contact_thresh_m": 0.028,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 90.0,
+                  "tau_ceil": 260.0
+                }
+              },
+              {
+                "id": "CP_D3_p01_p02_dual_lift_primary_crate_contact_code",
+                "title": "Two-worker overhead lift grip: both p01_cart_puller_lead and p02_cart_pusher_rear maintain simultaneous <= 38mm contact on primary_instrument_crate for >= 36 frames during over_guardrail_dual_crate_relay",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p01_cart_puller_lead",
+                    "p02_cart_pusher_rear"
+                  ],
+                  "entity_b": "primary_instrument_crate",
+                  "event_id": "over_guardrail_dual_crate_relay",
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 12.0,
+                  "tau_ceil": 36.0
+                }
+              },
+              {
+                "id": "CP_D3_four_worker_over_guardrail_shared_handoff_code",
+                "title": "Four-worker shared-support handoff closure: p01, p02, p03, and p04 all simultaneously contact primary_instrument_crate (<= 40mm) across mezzanine_guardrail at handoff (zero mid-air drop or telekinetic transfer)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p01_cart_puller_lead",
+                    "p02_cart_pusher_rear",
+                    "p03_mezzanine_receiver",
+                    "p04_mezzanine_stacker"
+                  ],
+                  "entity_b": "primary_instrument_crate",
+                  "event_id": "over_guardrail_dual_crate_relay",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 10,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.04,
+                  "eps_max": 0.16
+                }
+              },
+              {
+                "id": "CP_D3_p03_p04_mezzanine_crate_carry_contact_code",
+                "title": "Synchronized two-worker mezzanine carry grip: both p03_mezzanine_receiver and p04_mezzanine_stacker maintain <= 38mm contact on primary_instrument_crate for >= 64 frames during mezzanine_bench_carry_and_placement",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p03_mezzanine_receiver",
+                    "p04_mezzanine_stacker"
+                  ],
+                  "entity_b": "primary_instrument_crate",
+                  "event_id": "mezzanine_bench_carry_and_placement",
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 20.0,
+                  "tau_ceil": 64.0
+                }
+              },
+              {
+                "id": "CP_D3_primary_crate_seated_on_inspection_bench_code",
+                "title": "Delivered primary_instrument_crate rests physically supported on mezzanine_inspection_bench (<= 22mm mean gap) across finale frames 468-576",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "primary_instrument_crate",
+                  "entity_b": "mezzanine_inspection_bench",
+                  "frame_range": [
+                    468,
+                    576
+                  ],
+                  "stride": 4,
+                  "agg": "mean"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.022,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D3_p02_hands_on_hoist_hook_rigging_code",
+                "title": "Hands-on jib-hook latching: p02_cart_pusher_rear makes direct rigging contact (<= 38mm min gap) with hoist_hook_block on mid_level_landing during jib_hook_latch_and_vertical_hoist",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p02_cart_pusher_rear",
+                  "entity_b": "hoist_hook_block",
+                  "event_id": "jib_hook_latch_and_vertical_hoist",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.038,
+                  "eps_max": 0.15
+                }
+              },
+              {
+                "id": "CP_D3_hoist_hook_sustained_crate_coupling_code",
+                "title": "Continuous hook-to-crate hoist coupling: hoist_hook_block remains physically latched (<= 32mm) to secondary_parts_crate for >= 72 frames across vertical hoist and inward swing",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "hoist_hook_block",
+                  "entity_b": "secondary_parts_crate",
+                  "event_id": "jib_hook_latch_and_vertical_hoist",
+                  "contact_thresh_m": 0.032,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 20.0,
+                  "tau_ceil": 72.0
+                }
+              },
+              {
+                "id": "CP_D3_secondary_crate_landed_on_mezzanine_deck_code",
+                "title": "Hoisted secondary_parts_crate rests physically supported directly on flat upper_mezzanine_deck_slab eastern deck drop zone (<= 24mm mean gap) across finale frames 510-576",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "secondary_parts_crate",
+                  "entity_b": "upper_mezzanine_deck_slab",
+                  "frame_range": [
+                    510,
+                    576
+                  ],
+                  "stride": 4,
+                  "agg": "mean"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.024,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_p06_pallet_jack_grasp_and_floor_contact_code",
+                "title": "Lower-bay pallet-jack coupling: manual_pallet_jack maintains simultaneous <= 38mm contact with p06_pallet_jack_worker (tow handle grasp) and lower_ground_floor_slab (grounded wheels) for >= 240 frames over frames 1-380",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p06_pallet_jack_worker",
+                    "lower_ground_floor_slab"
+                  ],
+                  "entity_b": "manual_pallet_jack",
+                  "frame_range": [
+                    1,
+                    380
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 90.0,
+                  "tau_ceil": 240.0
+                }
+              },
+              {
+                "id": "CP_D3_critical_guardrail_aisle_and_crew_non_penetration_code",
+                "title": "Strict zero interpenetration across 14 critical non-contact pairs (crates vs mezzanine_guardrail & loading_gate, flatbed_cart vs manual_pallet_jack, and crew-to-crew clearance) over frames 1-576 (2.5mm normal-inset BVH, stride 2)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "primary_instrument_crate",
+                      "mezzanine_guardrail"
+                    ],
+                    [
+                      "secondary_parts_crate",
+                      "mezzanine_guardrail"
+                    ],
+                    [
+                      "secondary_parts_crate",
+                      "mezzanine_loading_gate"
+                    ],
+                    [
+                      "primary_instrument_crate",
+                      "secondary_parts_crate"
+                    ],
+                    [
+                      "wheeled_flatbed_cart",
+                      "manual_pallet_jack"
+                    ],
+                    [
+                      "p01_cart_puller_lead",
+                      "p06_pallet_jack_worker"
+                    ],
+                    [
+                      "p02_cart_pusher_rear",
+                      "p06_pallet_jack_worker"
+                    ],
+                    [
+                      "p01_cart_puller_lead",
+                      "manual_pallet_jack"
+                    ],
+                    [
+                      "p01_cart_puller_lead",
+                      "p02_cart_pusher_rear"
+                    ],
+                    [
+                      "p03_mezzanine_receiver",
+                      "p04_mezzanine_stacker"
+                    ],
+                    [
+                      "p03_mezzanine_receiver",
+                      "p05_hoist_operator"
+                    ],
+                    [
+                      "p04_mezzanine_stacker",
+                      "p05_hoist_operator"
+                    ],
+                    [
+                      "p06_pallet_jack_worker",
+                      "p07_floor_foreman"
+                    ],
+                    [
+                      "manual_pallet_jack",
+                      "inclined_workshop_ramp"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.003,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D3_support_surfaces_and_cargo_seating_non_penetration_code",
+                "title": "Clean load-bearing surface contact without deep sinking across 9 support pairs (cart on floor/ramp/landing, chock on landing, crates on cart/bench/mezzanine, pallet jack on floor) over frames 1-576 (8.0mm inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "wheeled_flatbed_cart",
+                      "lower_ground_floor_slab"
+                    ],
+                    [
+                      "wheeled_flatbed_cart",
+                      "inclined_workshop_ramp"
+                    ],
+                    [
+                      "wheeled_flatbed_cart",
+                      "mid_level_landing"
+                    ],
+                    [
+                      "safety_wheel_chock",
+                      "mid_level_landing"
+                    ],
+                    [
+                      "primary_instrument_crate",
+                      "wheeled_flatbed_cart"
+                    ],
+                    [
+                      "secondary_parts_crate",
+                      "wheeled_flatbed_cart"
+                    ],
+                    [
+                      "primary_instrument_crate",
+                      "mezzanine_inspection_bench"
+                    ],
+                    [
+                      "secondary_parts_crate",
+                      "upper_mezzanine_deck_slab"
+                    ],
+                    [
+                      "manual_pallet_jack",
+                      "lower_ground_floor_slab"
+                    ]
+                  ],
+                  "contact_skin_m": 0.008,
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_multi_level_cart_relay_jib_hoist_and_bay_traffic_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_ramp_cart_haul_and_cargo_ascent_trajectories_code",
+                "title": "3D ramp haul trajectories over frames 1-240: p01 (>= 7.0m), p02 (>= 7.0m), wheeled_flatbed_cart (>= 7.5m), primary_instrument_crate (>= 7.5m), secondary_parts_crate (>= 7.5m), and safety_wheel_chock (>= 7.5m) ascend onto mid_level_landing",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    240
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p01_cart_puller_lead",
+                      "min_travel_m": 7.0,
+                      "min_net_displacement_m": 5.5
+                    },
+                    {
+                      "entity_id": "p02_cart_pusher_rear",
+                      "min_travel_m": 7.0,
+                      "min_net_displacement_m": 5.5
+                    },
+                    {
+                      "entity_id": "wheeled_flatbed_cart",
+                      "min_travel_m": 7.5,
+                      "min_net_displacement_m": 6.0
+                    },
+                    {
+                      "entity_id": "primary_instrument_crate",
+                      "min_travel_m": 7.5,
+                      "min_net_displacement_m": 6.0
+                    },
+                    {
+                      "entity_id": "secondary_parts_crate",
+                      "min_travel_m": 7.5,
+                      "min_net_displacement_m": 6.0
+                    },
+                    {
+                      "entity_id": "safety_wheel_chock",
+                      "min_travel_m": 7.5,
+                      "min_net_displacement_m": 6.0
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D4_chocked_cart_persistent_immobilization_lock_code",
+                "title": "Persistent wheel-chock immobilization: once chocked on mid_level_landing, both wheeled_flatbed_cart and safety_wheel_chock stay rigidly stationary (<= 15mm drift) across frames 242-576 with zero rollback during crate unloading",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "wheeled_flatbed_cart",
+                    "safety_wheel_chock"
+                  ],
+                  "frame_range": [
+                    242,
+                    576
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D4_over_guardrail_vertical_lift_and_bench_carry_trajectories_code",
+                "title": "Over-guardrail vertical lift (>= +1.15m) and mezzanine bench carry (>= 2.8m) trajectories over frames 241-470: primary_instrument_crate (>= 4.3m path, >= 3.1m net) carried by p03 and p04 (>= 2.5m walk each) onto mezzanine_inspection_bench",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    241,
+                    470
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "primary_instrument_crate",
+                      "min_travel_m": 4.3,
+                      "min_net_displacement_m": 3.1
+                    },
+                    {
+                      "entity_id": "p03_mezzanine_receiver",
+                      "min_travel_m": 2.5,
+                      "min_net_displacement_m": 2.0
+                    },
+                    {
+                      "entity_id": "p04_mezzanine_stacker",
+                      "min_travel_m": 2.5,
+                      "min_net_displacement_m": 2.0
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D4_jib_outreach_and_loading_gate_open_trajectories_code",
+                "title": "Mezzanine hoist preparation trajectories over frames 1-360: mezzanine_loading_gate swings ~90 deg open (>= 0.25m), pivoting_jib_crane_arm swings outward over mid_level_landing (>= 0.35m), and hoist_hook_block swings out and lowers (>= 2.0m)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    360
+                  ],
+                  "stride": 6,
+                  "targets": [
+                    {
+                      "entity_id": "mezzanine_loading_gate",
+                      "min_travel_m": 0.25,
+                      "min_net_displacement_m": 0.2
+                    },
+                    {
+                      "entity_id": "pivoting_jib_crane_arm",
+                      "min_travel_m": 0.35,
+                      "min_net_displacement_m": 0.26
+                    },
+                    {
+                      "entity_id": "hoist_hook_block",
+                      "min_travel_m": 2.0,
+                      "min_net_displacement_m": 1.3
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D4_jib_vertical_hoist_and_inward_swing_trajectories_code",
+                "title": "Loaded jib-hoist lift (delta Z >= +1.30m) and inward swing over frames 360-530: secondary_parts_crate (>= 2.6m), hoist_hook_block (>= 2.6m), pivoting_jib_crane_arm inward sweep (>= 0.35m), and p05_hoist_operator guiding step (>= 0.45m travel)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    360,
+                    530
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "secondary_parts_crate",
+                      "min_travel_m": 2.6,
+                      "min_net_displacement_m": 1.4
+                    },
+                    {
+                      "entity_id": "hoist_hook_block",
+                      "min_travel_m": 2.6,
+                      "min_net_displacement_m": 1.4
+                    },
+                    {
+                      "entity_id": "pivoting_jib_crane_arm",
+                      "min_travel_m": 0.35,
+                      "min_net_displacement_m": 0.26
+                    },
+                    {
+                      "entity_id": "p05_hoist_operator",
+                      "min_travel_m": 0.45,
+                      "min_net_displacement_m": 0.05
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D4_loading_gate_reclose_finale_code",
+                "title": "Post-hoist safety closure over frames 465-576: p05_hoist_operator swings mezzanine_loading_gate ~90 deg back to its closed safety position (>= 0.25m travel, >= 0.20m net closure)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    465,
+                    576
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "mezzanine_loading_gate",
+                      "min_travel_m": 0.25,
+                      "min_net_displacement_m": 0.2
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.5,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D4_lower_bay_pallet_jack_and_foreman_patrol_trajectories_code",
+                "title": "Living lower-bay traffic trajectories over frames 1-490: p06_pallet_jack_worker (>= 5.5m) pulling manual_pallet_jack (>= 5.5m) after yielding right-of-way, plus p07_floor_foreman inspection patrol (>= 4.8m)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    490
+                  ],
+                  "stride": 6,
+                  "targets": [
+                    {
+                      "entity_id": "p06_pallet_jack_worker",
+                      "min_travel_m": 5.5,
+                      "min_net_displacement_m": 4.5
+                    },
+                    {
+                      "entity_id": "manual_pallet_jack",
+                      "min_travel_m": 5.5,
+                      "min_net_displacement_m": 4.5
+                    },
+                    {
+                      "entity_id": "p07_floor_foreman",
+                      "min_travel_m": 4.8,
+                      "min_net_displacement_m": 3.8
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D4_multi_tier_relay_jib_hoist_and_yield_causality_vlm",
+                "title": "Complete 5-phase physical causality chain: pallet-jack right-of-way yield -> gravity-decelerated uphill cart haul (~1.2 to 0.75 m/s), pre-bumper stop & hands-on wheel-chock wedge -> 4-worker over-guardrail crate relay onto bench -> hands-on jib-hook latch, >=1.30m vertical hoist through opened loading gate, deck set-down & gate re-close (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the physical cause-and-effect integrity across all 5 phases (Frames 1-576): (1) Does P06 steer manual_pallet_jack aside and yield right-of-way on foreman P07's signal before P01 & P02 enter inclined_workshop_ramp, then resume rolling eastward to park? (2) Do P01 & P02 visibly decelerate under uphill grade resistance climbing inclined_workshop_ramp onto mid_level_landing, halt cleanly before the end-stop bumper, and does P02 physically bend to wedge safety_wheel_chock behind the rear tire so the cart stays immobilized? (3) Do P01 & P02 dual-lift primary_instrument_crate cleanly ABOVE the top bar of mezzanine_guardrail (zero bar clipping) into simultaneous shared handoff with P03 & P04, who carry it onto mezzanine_inspection_bench? (4) Does P05 swing mezzanine_loading_gate open and pivot pivoting_jib_crane_arm out so P02 physically latches hoist_hook_block onto secondary_parts_crate, hoist it vertically clear of the deck, swing it inward through the open gate to set it directly onto the eastern mezzanine deck drop zone of upper_mezzanine_deck_slab, and swing the loading gate back shut?",
+                  "pass_criteria": "Unbroken Newtonian causality across all four coupled workflows: genuine courtesy yield before ramp entry; smooth uphill deceleration, clean pre-stop halt, and hands-on wheel-chock placement locking the cart; positive air clearance over mezzanine_guardrail with shared 4-worker handoff and stable bench placement; and sequential gate-open -> boom-out -> P02 hook latch -> vertical hoist -> inward swing through open gate -> deck set-down -> gate re-close.",
+                  "deduction_focus": "Deduct strictly from 4 if: primary_instrument_crate clips through mezzanine_guardrail bars or teleports across without 4-worker shared grip; safety_wheel_chock snaps into place without P02's hand or the cart drifts backward during unloading; secondary_parts_crate rises unhooked, clips through a closed loading gate, or fails to land on the mezzanine; or P06 collides with the cart instead of yielding."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_five_shot_multi_level_camera_choreography",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_ground_bay_yield_track_code",
+                "title": "Shot 1 (Frames 1-120) low ground-bay tracking camera moves >= 2.0m while keeping p01, p02, wheeled_flatbed_cart, and manual_pallet_jack cleanly framed inside the 16:9 frustum",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_ground_bay_yield_and_ramp_entry",
+                  "min_camera_travel_m": 2.0,
+                  "ndc_margin": 0.02,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "p01_cart_puller_lead",
+                    "p02_cart_pusher_rear",
+                    "wheeled_flatbed_cart",
+                    "manual_pallet_jack"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot2_ramp_ascent_crane_code",
+                "title": "Shot 2 (Frames 121-240) lateral ascending ramp crane/dolly moves >= 2.4m while keeping p01, p02, wheeled_flatbed_cart, primary_instrument_crate, and safety_wheel_chock cleanly framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_ramp_ascent_and_chock_crane",
+                  "min_camera_travel_m": 2.4,
+                  "ndc_margin": 0.02,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "p01_cart_puller_lead",
+                    "p02_cart_pusher_rear",
+                    "wheeled_flatbed_cart",
+                    "primary_instrument_crate",
+                    "safety_wheel_chock"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot3_over_guardrail_relay_framing_code",
+                "title": "Shot 3 (Frames 241-360) tight diagonal two-tier vertical camera moves >= 1.1m while keeping p01, p02, p03, p04, and primary_instrument_crate cleanly framed across mezzanine_guardrail",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_over_guardrail_relay_framing",
+                  "min_camera_travel_m": 1.1,
+                  "ndc_margin": 0.02,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "p01_cart_puller_lead",
+                    "p02_cart_pusher_rear",
+                    "p03_mezzanine_receiver",
+                    "p04_mezzanine_stacker",
+                    "primary_instrument_crate"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot4_mezzanine_bench_and_hoist_arc_code",
+                "title": "Shot 4 (Frames 361-468) mezzanine-level dynamic arc camera moves >= 2.0m while simultaneously framing p03, p04, primary_instrument_crate, p05, and hoisted secondary_parts_crate",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_mezzanine_bench_and_jib_hoist_arc",
+                  "min_camera_travel_m": 2.0,
+                  "ndc_margin": 0.02,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "p03_mezzanine_receiver",
+                    "p04_mezzanine_stacker",
+                    "primary_instrument_crate",
+                    "p05_hoist_operator",
+                    "secondary_parts_crate"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot5_three_level_master_pullback_code",
+                "title": "Shot 5 (Frames 469-576) wide three-level master pullback crane moves >= 2.2m while framing all 7 workers (p01-p07) and both delivered crates across Lower Bay, Mid-Landing, and Upper Mezzanine",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_5_three_level_master_pullback",
+                  "min_camera_travel_m": 2.2,
+                  "ndc_margin": 0.02,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "p01_cart_puller_lead",
+                    "p02_cart_pusher_rear",
+                    "p03_mezzanine_receiver",
+                    "p04_mezzanine_stacker",
+                    "p05_hoist_operator",
+                    "p06_pallet_jack_worker",
+                    "p07_floor_foreman",
+                    "primary_instrument_crate",
+                    "secondary_parts_crate"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_five_shot_grammar_sightlines_and_180_axis_vlm",
+                "title": "Five-shot multi-camera cinematography (low ground-bay track -> @121 ascending ramp dolly/crane -> @241 tight two-tier guardrail relay -> @361 mezzanine dual-delivery arc -> @469 wide 3-level 7-worker master pullback), unobstructed sightlines, and strict Workshop-South 180-deg axis continuity (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "num_frames": 10,
+                  "question": "Evaluate on 0-4 the 5-shot camera grammar, cut accuracy, unobstructed action sightlines, and 180-degree Workshop-South hemisphere consistency across Frames 1-576: (1) Do hard cuts occur cleanly at Frames 121, 241, 361, and 469 with continuous match-on-action world states? (2) Does Shot 1 track low in the ground bay exposing the pallet-jack yield and ramp entry; Shot 2 ascend laterally parallel to the ramp exposing the uphill climb, wheel-chock placement, and upper-mezzanine prep; Shot 3 frame a clear two-tier diagonal view showing positive air clearance above mezzanine_guardrail during the 4-worker crate handoff; Shot 4 arc smoothly at mezzanine height keeping both the bench placement and the swinging jib-hoist entry through mezzanine_loading_gate unobstructed; and Shot 5 pull back into a wide 3-level master view framing all 7 workers and both delivered crates? (3) Does every shot stay strictly on the Workshop-South 180-deg hemisphere so Workshop-West (ramp toe) never flips from screen-left and Workshop-East (landing/hoist bay) never flips from screen-right?",
+                  "pass_criteria": "Exact 5-shot progression cutting at Frames 121/241/361/469, zero camera clipping through walls/columns/guardrails, unobstructed visual readability of the wheel-chock wedge, over-guardrail air gap, and open-gate jib swing, complete 7-worker 3-tier framing in Shot 5, and rock-solid left-to-right screen-geography preservation across all cuts.",
+                  "deduction_focus": "Deduct strictly from 4 if: any shot crosses the 180-degree axis and flips ramp/mezzanine left-right geography; cuts miss the 121/241/361/469 boundaries; columns, walls, or crate bodies occlude the wheel-chock placement, over-guardrail clearance gap, or jib-hook latch; or active workers/heads clip outside the frame."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_grade_resistance_heavy_lift_and_multi_actor_biomechanics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_lower_bay_walkers_foot_skating_code",
+                "title": "Active-walk anti-skating on flat lower_ground_floor_slab: p06_pallet_jack_worker and p07_floor_foreman maintain planted footsteps (p75 horizontal slip speed <= 0.08 m/s) over frames 80-290",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p06_pallet_jack_worker",
+                    "p07_floor_foreman"
+                  ],
+                  "floor_entity": "lower_ground_floor_slab",
+                  "frame_range": [
+                    80,
+                    290
+                  ],
+                  "stride": 1,
+                  "stance_margin_m": 0.028
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_mezzanine_crate_carriers_foot_skating_code",
+                "title": "Active crate-carry anti-skating on flat upper_mezzanine_deck_slab: p03_mezzanine_receiver and p04_mezzanine_stacker maintain planted footsteps (p75 horizontal slip speed <= 0.08 m/s) over frames 350-432",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": true,
+                "params": {
+                  "actor_ids": [
+                    "p03_mezzanine_receiver",
+                    "p04_mezzanine_stacker"
+                  ],
+                  "floor_entity": "upper_mezzanine_deck_slab",
+                  "frame_range": [
+                    350,
+                    432
+                  ],
+                  "stride": 1,
+                  "stance_margin_m": 0.028
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm",
+                "title": "Full-crew biomechanical & mechanical motion naturalness: forward-leaning uphill cart haul with smooth ~1.2->0.75 m/s grade deceleration and rotating wheels, knee-flexed 4-worker overhead crate relay, damped pendulum-controlled jib hoist/swing, and natural bipedal gait across all 7 crew (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    576
+                  ],
+                  "num_frames": 10,
+                  "question": "Evaluate on 0-4 the biomechanical realism and mechanical motion curves across all 7 workers and 3 cargo systems (Frames 1-576): (1) Do P01 and P02 lean naturally into the uphill haul with planted slope-aligned steps as wheeled_flatbed_cart decelerates smoothly (~1.2 m/s to ~0.75 m/s) up inclined_workshop_ramp with genuinely rotating wheels (and rotating rollers/wheels on manual_pallet_jack)? (2) Does P02 squat naturally at knees and hips to wedge safety_wheel_chock and later latch hoist_hook_block? (3) Do P01 & P02 brace, flex knees, and press primary_instrument_crate upward with convincing heavy-load effort while P03 & P04 absorb the weight shift smoothly into coordinated two-person carry steps onto mezzanine_inspection_bench? (4) Do pivoting_jib_crane_arm, hoist_hook_block, and mezzanine_loading_gate accelerate and damp smoothly without robotic linear snapping or frozen-limb mannequin sliding on any of P01-P07?",
+                  "pass_criteria": "Convincing loaded human effort and weight transfer throughout: readable uphill torso lean and smooth gravity grade deceleration, true proportional wheel rotation on cart and pallet jack, knee-and-hip flexion during chock placement and dual crate lifting, smooth load absorption by mezzanine receivers, well-damped jib-crane hoist and swing kinematics, and slip-free alternating footsteps on all 7 crew.",
+                  "deduction_focus": "Deduct strictly from 4 if: characters glide like rigid chess pieces without alternating knee/ankle flexion; cart climbs the steep ramp at constant or accelerating linear speed without uphill effort or rotating wheels; dual crate lift looks weightless or stiffly keyframed without torso/knee bracing; or jib-crane swing/hoist exhibits abrupt un-damped linear velocity snaps."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_22_workshop_entities_decoupled": {
+          "title": "全部 22 项车间核心实体（7 名关节体块工人 p01–p07、四轮平板车、主副两只货箱、三角安全止轮块、旋转悬臂吊臂、升降吊钩滑车、手动液压搬运车、三层水平细分楼板、斜坡、管状护栏、铰链装卸活门、检验工作台及围合厂房货架）完整存在且独立解耦"
+        },
+        "CP_D1_static_workshop_slabs_ramp_and_fixtures_world_lock": {
+          "title": "静态三层车间建筑与设施（底层地坪、斜坡、中层平台、上层夹层楼板、固定管状护栏、夹层检验台与厂房围护结构）跨五次切镜全片 576 帧世界坐标零漂移锁定（<= 2 mm）"
+        },
+        "CP_D1_three_tier_workshop_and_articulated_multipart_blockout_vlm": {
+          "title": "围合式三层标高工业车间（0.00m 底层、~1.00m 斜坡与中层平台、~2.00m 夹层及镂空管状护栏/铰链装卸活门/悬臂吊/检验台）、推车/搬运车/双货箱/止轮块与 7 名眼罩头块关节体块工人严格契合 granularity_reference.png 无贴图分件纯色粒度（0–4 五档锚定）"
+        },
+        "CP_D2_workshop_compass_and_initial_seven_worker_staging_vlm": {
+          "title": "开场固定四向车间世界罗盘（西左坡脚向东右攀升、北后高处夹层、南前底层避让主通道）与 7 名工人跨三层初始站位及装卸活门初始闭合状态严格对齐剧本（0–4 五档锚定）"
+        },
+        "CP_D3_p01_p02_cart_haul_handle_contact_code": {
+          "title": "斜坡推拉全程双手闭合握把探针：ramp_cart_haul_and_grade_ascent 期间 p01_cart_puller_lead 与 p02_cart_pusher_rear 同时与 wheeled_flatbed_cart 保持 <= 38 mm 手部接触持续 >= 80 帧"
+        },
+        "CP_D3_p02_wheel_chock_placement_hand_contact_code": {
+          "title": "亲手部署止轮块接触探针：cart_halt_and_wheel_chock_lock 期间 p02_cart_pusher_rear 与 safety_wheel_chock 发生真实手部接触（最小间隙 <= 35 mm，杜绝隔空瞬移卡位）"
+        },
+        "CP_D3_wheel_chock_wedged_on_landing_and_cart_code": {
+          "title": "止轮块持久双面楔紧探针：242–576 帧期间 safety_wheel_chock 同时紧贴 wheeled_flatbed_cart 后轮与 mid_level_landing 平台顶面（<= 28 mm 持续 >= 260 帧）"
+        },
+        "CP_D3_p01_p02_dual_lift_primary_crate_contact_code": {
+          "title": "中层平台双人合力托举接触探针：over_guardrail_dual_crate_relay 期间 p01 与 p02 同时紧握 primary_instrument_crate（<= 38 mm 持续 >= 36 帧）"
+        },
+        "CP_D3_four_worker_over_guardrail_shared_handoff_code": {
+          "title": "跨护栏四人共享承重交接探针：over_guardrail_dual_crate_relay 交接窗口内 p01、p02、p03、p04 四人同时与 primary_instrument_crate 保持物理接触（<= 40 mm，杜绝抛掷或隔空瞬移）"
+        },
+        "CP_D3_p03_p04_mezzanine_crate_carry_contact_code": {
+          "title": "上层夹层双人抬箱行走握持探针：mezzanine_bench_carry_and_placement 期间 p03 与 p04 同时握持 primary_instrument_crate（<= 38 mm 持续 >= 64 帧）"
+        },
+        "CP_D3_primary_crate_seated_on_inspection_bench_code": {
+          "title": "主精密仪器箱落台稳固承托探针：468–576 帧收尾全程 primary_instrument_crate 平稳贴合承托于 mezzanine_inspection_bench 台面（平均间隙 <= 22 mm）"
+        },
+        "CP_D3_p02_hands_on_hoist_hook_rigging_code": {
+          "title": "中层平台亲手挂入悬臂吊钩探针：jib_hook_latch_and_vertical_hoist 期间 p02_cart_pusher_rear 与 hoist_hook_block 发生真实手部挂钩接触（最小间隙 <= 38 mm）"
+        },
+        "CP_D3_hoist_hook_sustained_crate_coupling_code": {
+          "title": "悬臂吊钩与副货箱持续闭锁耦合探针：jib_hook_latch_and_vertical_hoist 吊升与内旋期间 hoist_hook_block 与 secondary_parts_crate 持续紧密咬合（<= 32 mm 持续 >= 72 帧）"
+        },
+        "CP_D3_secondary_crate_landed_on_mezzanine_deck_code": {
+          "title": "副备件货箱夹层东侧平齐甲板卸货区落座探针：510–576 帧收尾全程 secondary_parts_crate 直接稳固贴合承托于 upper_mezzanine_deck_slab 平坦顶面（平均间隙 <= 24 mm）"
+        },
+        "CP_D3_p06_pallet_jack_grasp_and_floor_contact_code": {
+          "title": "底层液压搬运车握把牵引与贴地滚动探针：1–380 帧期间 manual_pallet_jack 同时与 p06_pallet_jack_worker 及 lower_ground_floor_slab 保持 <= 38 mm 接触持续 >= 240 帧"
+        },
+        "CP_D3_critical_guardrail_aisle_and_crew_non_penetration_code": {
+          "title": "14 组关键非接触净空配对零穿模硬门槛（主副货箱对管状护栏与装卸活门、平板车对液压搬运车、以及各作业工人之间，2.5 mm 法向内缩 BVH，步长 2）"
+        },
+        "CP_D3_support_surfaces_and_cargo_seating_non_penetration_code": {
+          "title": "9 组承重接触支撑配对防深陷检测（平板车对底层/斜坡/中层平台、止轮块对中层平台、双货箱对车板/检验台/夹层楼板、液压搬运车对底层地坪，8.0 mm 内缩 BVH）"
+        },
+        "CP_D4_ramp_cart_haul_and_cargo_ascent_trajectories_code": {
+          "title": "1–240 帧斜坡重车攀升三维轨迹探针：p01（>= 7.0 m）、p02（>= 7.0 m）、wheeled_flatbed_cart（>= 7.5 m）、双货箱（各 >= 7.5 m）与 safety_wheel_chock（>= 7.5 m）协同登上中层平台"
+        },
+        "CP_D4_chocked_cart_persistent_immobilization_lock_code": {
+          "title": "止轮块锁车持久防溜状态探针：242–576 帧卸除双箱全程，中层平台上的 wheeled_flatbed_cart 与 safety_wheel_chock 保持刚性静止（三维漂移 <= 15 mm，零后溜）"
+        },
+        "CP_D4_over_guardrail_vertical_lift_and_bench_carry_trajectories_code": {
+          "title": "241–470 帧跨栏垂直托举（>= +1.15 m）与夹层抬箱上台（>= 2.8 m）轨迹探针：primary_instrument_crate 总行程 >= 4.3 m（净位移 >= 3.1 m），p03 与 p04 各协同行走 >= 2.5 m"
+        },
+        "CP_D4_jib_outreach_and_loading_gate_open_trajectories_code": {
+          "title": "1–360 帧夹层吊装准备轨迹探针：mezzanine_loading_gate 旋转 ~90° 开启（>= 0.25 m）、pivoting_jib_crane_arm 外旋至中层上方（>= 0.35 m）且 hoist_hook_block 外移下放就位（>= 2.0 m）"
+        },
+        "CP_D4_jib_vertical_hoist_and_inward_swing_trajectories_code": {
+          "title": "360–530 帧重载垂直吊升（ΔZ >= +1.30 m）与穿门内旋轨迹探针：secondary_parts_crate（>= 2.6 m）与 hoist_hook_block（>= 2.6 m）随 pivoting_jib_crane_arm 内旋（>= 0.35 m）及 p05 跟进引导（>= 0.45 m）送入夹层"
+        },
+        "CP_D4_loading_gate_reclose_finale_code": {
+          "title": "465–576 帧吊装完毕安全闭门探针：p05_hoist_operator 将 mezzanine_loading_gate 旋转 ~90° 重新关回安全锁止位置（行程 >= 0.25 m，净闭合位移 >= 0.20 m）"
+        },
+        "CP_D4_lower_bay_pallet_jack_and_foreman_patrol_trajectories_code": {
+          "title": "1–490 帧底层动态物流与巡检轨迹探针：p06 礼让后拉动 manual_pallet_jack 向东行进（各 >= 5.5 m）停放，领班 p07 完成底层安全巡检路线（>= 4.8 m）"
+        },
+        "CP_D4_multi_tier_relay_jib_hoist_and_yield_causality_vlm": {
+          "title": "五阶段完整跨层物理因果链：液压车主动礼让 -> 斜坡重力坡阻减速（~1.2 至 0.75 m/s）、挡块前刹停与亲手楔紧止轮块 -> 四人跨护栏零擦碰接力上检验台 -> 开活门外旋吊臂、P02 亲手挂钩、>=1.30m 垂直吊升穿门落座与回关活门（0–4 五档锚定）"
+        },
+        "CP_D5_shot1_ground_bay_yield_track_code": {
+          "title": "分镜 1（1–120 帧）底层低机位横向跟拍推轨探针：相机三维位移 >= 2.0 m，全程稳定框入 p01、p02、wheeled_flatbed_cart 与 manual_pallet_jack"
+        },
+        "CP_D5_shot2_ramp_ascent_crane_code": {
+          "title": "分镜 2（121–240 帧）斜坡侧向同步攀升摇臂/推轨探针：相机三维位移 >= 2.4 m，全程稳定框入 p01、p02、wheeled_flatbed_cart、primary_instrument_crate 与 safety_wheel_chock"
+        },
+        "CP_D5_shot3_over_guardrail_relay_framing_code": {
+          "title": "分镜 3（241–360 帧）中层至夹层紧凑双层斜向竖构图探针：相机三维位移 >= 1.1 m，全程稳定同框 p01、p02、p03、p04 与越栏交接的 primary_instrument_crate"
+        },
+        "CP_D5_shot4_mezzanine_bench_and_hoist_arc_code": {
+          "title": "分镜 4（361–468 帧）夹层标高动态弧线跟拍探针：相机三维位移 >= 2.0 m，同步框入抬箱上台的 p03、p04、primary_instrument_crate 与悬臂吊装的 p05、secondary_parts_crate"
+        },
+        "CP_D5_shot5_three_level_master_pullback_code": {
+          "title": "分镜 5（469–576 帧）三层车间建筑全景后拉摇臂探针：相机三维位移 >= 2.2 m，将全员 7 名工人（p01–p07）与两只已送达货箱全部纳入 16:9 安全视锥"
+        },
+        "CP_D5_five_shot_grammar_sightlines_and_180_axis_vlm": {
+          "title": "五分镜多机位视听语法（底层低跟拍 -> @121 斜坡爬升摇臂 -> @241 双层跨栏特写 -> @361 夹层双路弧线 -> @469 三层七人全景后拉）、无遮挡动作视线与车间南侧 180° 轴线连续性（0–4 五档锚定）"
+        },
+        "CP_D6_lower_bay_walkers_foot_skating_code": {
+          "title": "平坦底层地坪（lower_ground_floor_slab）活跃步行防滑步探针：p06_pallet_jack_worker 与 p07_floor_foreman 在 80–290 帧连续行走期间支撑靴逐帧水平滑移速度 p75 <= 0.08 m/s"
+        },
+        "CP_D6_mezzanine_crate_carriers_foot_skating_code": {
+          "title": "平坦上层夹层（upper_mezzanine_deck_slab）活跃抬箱步行防滑步探针：p03_mezzanine_receiver 与 p04_mezzanine_stacker 在 350–432 帧连续行走期间支撑靴逐帧水平滑移速度 p75 <= 0.08 m/s"
+        },
+        "CP_D6_uphill_haul_deceleration_dual_lift_and_hoist_kinematics_vlm": {
+          "title": "全员七角色生物力学与机械运动自然度：前倾上坡蹬地与 ~1.2->0.75 m/s 平顺减速及车轮真实自转、屈膝楔止轮块与四人重物上举承重转移、悬臂吊阻尼升降回转及全员双足自然步态（0–4 五档锚定）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
     "4d_122_gen_txt": {
       "task_id": "4d_122_gen_txt",
       "title_en": "Metro Platform Two Rush-Hour Ensemble: High-Speed Train Arrival & Sliding Doors, Narrow-Turnstile Suitcase Snag & Thermos Rescue, Nine-Commuter Bidirectional Counter-Flow, Dual-Person Threshold Boarding, and Pillar-Threading Cinematography",
@@ -32705,6 +33901,986 @@ window.SCENECOMPASS_BUNDLE = {
           "takeaway": "G0 Validity Gate PASSED; Hybrid Checklist -> Structure-Aware Rubric score = 83.49 / 100."
         }
       ]
+    },
+    "4d_157_gen_img": {
+      "task_id": "4d_157_gen_img",
+      "title_en": "Start-and-End-Frame Sunlit White-Corner Studio 5-Dancer Acrobatics Ensemble: Dual Full-Body Handstand Inversions, Opposing Vault-Over-Slide Crossover, Braced Block Rebound & Single-Leg Balance Finale",
+      "title_zh": "首尾帧双锚点阳光白角排练厅五人现代杂技群舞生成：双次全身双手倒立翻转、对角低位滑铲腾空跨越、跪姿扶稳跳箱反弹与单腿悬停收势（四分镜 · 16秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "首尾帧约束四维生成",
+      "subtype_en": "First-Last Frame to 4D",
+      "granularity_label_zh": "精细肢体 · 纯灰白",
+      "granularity_label_en": "Fine Articulated Humanoid · Neutral Clay-White",
+      "specs": {
+        "resolution": "1280 × 720",
+        "fps": "24 fps",
+        "frames": 384,
+        "duration": "16.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "首尾双帧严格零抢镜视锥锚定：第1帧（start.png）与第384帧（end.png）确定性剔除全部6项东侧群舞角色与排练道具，实现独舞白角与五人鲜活排练大厅的无缝闭合",
+        "无贴图「精细肢体 · 纯灰白」雕塑白模与真实三维高侧窗光影：5名高辨识度精细关节人形、软包跳箱、四轮音响推车及投射标志性陡斜双杠窗棂阴影的封闭阳光排练厅",
+        "高难度全身杂技生物力学闭环：两次全身垂直双手倒立翻转（骨盆双脚过顶、双掌锁死承重） + 对角腾空跨越低位滑铲（>=0.30m净空） + 跪姿保护员抵箱双掌反弹 + 右脚全程悬空（>=0.18m）单腿屈膝平衡收势",
+        "严守排练厅南180°半球的四分镜运镜：首帧锁定与后拉右摇揭示（>=2.2m） -> 中央横向跟移推轨（>=2.8m） -> 2.6m高机位斜向折返摇臂（>=2.5m） -> 白角推进定格end.png（>=1.1m）"
+      ],
+      "highlights_en": [
+        "Deterministic Dual-Boundary Zero-Photobomb Anchoring: Frame 1 (start.png) and Frame 384 (end.png) strictly exclude all 6 wider-hall ensemble performers and props from the active camera frustum",
+        "Fine Articulated Humanoid · Neutral Clay-White Granularity: 5 finely articulated monochrome humanoids, beveled vault block, 4-caster speaker cart, and physical clerestory window muntins casting the signature diagonal corner shadow grid",
+        "High-Difficulty Acrobatic & Ensemble Causality: Dual full-body vertical two-palm handstand inversions + >=0.30m airborne crossover leap over P02's low floor-slide + two-palm rebound vault off P03's kneeling-braced block + airborne-right-foot (>=0.18m) single-leg crouch finale",
+        "4-Shot Studio Cinematography in Strict 180-Deg Studio-South Hemisphere: Locked corner hold & >=2.2m reveal dolly -> >=2.8m wide lateral crossover dolly -> >=2.5m elevated 3/4 diagonal crane -> >=1.1m corner tracking settle into end.png"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/start.png（首帧边界锚定参考图 · 第 1 帧白角阳光排练厅交叉步起势）",
+          "label_en": "inputs/start.png (First-Frame Boundary Anchor · Frame 1 Sunlit White-Corner Crossed-Leg Windup)",
+          "path": "media/4d_157_gen_img/start.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/end.png（末帧边界锚定参考图 · 第 384 帧单腿屈膝悬空右脚展臂平衡收势）",
+          "label_en": "inputs/end.png (Last-Frame Boundary Anchor · Frame 384 Single-Leg Crouch Airborne-Right-Foot Balance Finale)",
+          "path": "media/4d_157_gen_img/end.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/granularity_reference.png（白模几何粒度与单色光影参考 · 精细肢体 · 纯灰白）",
+          "label_en": "inputs/granularity_reference.png (White-Model Granularity & Monochrome Shading Reference · Fine Articulated Humanoid · Neutral Clay-White)",
+          "path": "media/4d_157_gen_img/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Task: Start-and-End-Frame Sunlit White-Corner Studio 5-Dancer Acrobatics Ensemble — Dual Full-Body Handstand Inversions, Opposing Vault-Over-Slide Crossover, Braced Block Rebound & Single-Leg Balance Finale\n\nBuild an animated 3D scene in **Blender 4.5 LTS** anchored at **Frame `1`** (`0.00 s`) to `inputs/start.png` and converging seamlessly at **Frame `384`** (`16.00 s`) to `inputs/end.png`, strictly adopting the **Fine Articulated Humanoid · Neutral Clay-White** geometric granularity and untextured monochrome shading style shown in `inputs/granularity_reference.png`. Render a **16.0-second** (`384 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **4-phase, 4-shot multi-camera sequence** expanding the sunlit Northwest Studio Corner into a lively five-person contemporary acrobatics rehearsal hall: the lead acrobat (`p01_lead_acrobat`) launches out of `inputs/start.png`'s corner windup via a **first full-body vertical two-palm handstand cartwheel inversion** into the central rehearsal floor, vaults airborne over a counter-charging dancer's (`p02_counter_acrobat`) low sweeping floor-slide while a spotter (`p03_block_spotter`) carries and braces a padded vault block, a contemporary dancer (`p04_floor_sweeper_dancer`) carves a curved mid-ground floorwork phrase, and a rehearsal director (`p05_rehearsal_director`) walks along the studio perimeter pushing a rolling speaker cart — before `p01_lead_acrobat` rebounds off the braced vault block back into the sunlit white corner, executes a **second full-body vertical two-palm handstand turnover**, and steps down **exclusively onto the left foot** (keeping the right foot continuously airborne) to hold `inputs/end.png`'s deep single-leg crouch balance at **Frame `384`**.\n\n---\n\n## 1. Fixed World-Space Studio Compass, White-Model Granularity & Zero-Photobomb Boundary Rule\n\n1. **Fixed World-Space Studio Compass (Anchored Directly to `inputs/start.png` at Frame `1` & `inputs/end.png` at Frame `384`)**:\n   All spatial layouts, travel paths, and camera angles use four fixed world-space studio directions:\n   - **`Studio-North` (Broad Sunlit Back White Wall)**: The broad matte white rehearsal wall extending rightward from the corner seam (`right half of Frame 1; central-to-right background of Frame 384`), across which high clerestory sunlight projects the steep-diagonal double-bar and cross-mullion window shadow grid.\n   - **`Studio-West` (`Screen-Left` Return Corner Wall & Stepped Upper Pilaster/Soffit)**: The white return wall on **screen-left** of `inputs/start.png` (`occupying roughly the left half of Frame 1 up to the vertical corner junction behind the dancer's head, and shifting to the leftmost ~21% of Frame 384`), featuring a low floor baseboard, a subtle horizontal mid-wall dado seam, and the distinctive **stepped/angled upper corner soffit overhang** where `Studio-West` meets `Studio-North` in the **Northwest Studio Corner**.\n   - **`Studio-East` (`Screen-Right` Open Rehearsal Hall Expansion)**: Extending toward **screen-right** away from the Northwest Studio Corner into the wider enclosed `~14.0 m` (`Studio-West` to `Studio-East`) × `~10.0 m` (`Studio-South` to `Studio-North`) × `~4.2 m` tall contemporary dance rehearsal hall.\n   - **`Studio-South` (Camera Viewing Side / Foreground Perimeter)**: Advancing away from `Studio-North` toward the camera viewing side and foreground studio perimeter.\n   - **Strict 180-Degree `Studio-South` Viewing Hemisphere Rule**: Every camera across all 4 shots (`Frames 1–384`) must remain strictly inside the **`Studio-South` / `Studio-Southeast` viewing hemisphere** looking generally toward `Studio-North` / `Studio-Northwest` / `Studio-Northeast`. Consequently, **`Studio-West` (the Northwest Studio Corner) always projects onto screen-left** and **`Studio-East` (the wider rehearsal hall) always projects onto screen-right**, with zero 180-degree axis flips across any shot cut.\n\n2. **Role Decoupling & White-Model Granularity (`Fine Articulated Humanoid · Neutral Clay-White` — `inputs/granularity_reference.png`)**:\n   - `inputs/start.png` and `inputs/end.png` prescribe **only** the Northwest Studio Corner architecture, directional window-mullion shadow pattern, boundary camera viewpoints, and `p01_lead_acrobat`'s exact Frame `1` and Frame `384` body poses and silhouettes. **Do NOT assign RGB garment colors (such as yellow shirts or khaki trousers) and never project reference photos as UV image textures.**\n   - Follow **`inputs/granularity_reference.png`** across the entire 3D scene: use **untextured matte neutral clay-white / soft light-gray monochrome shading** across all five humanoids, props, walls, and floor slab, relying on clean 3D sculptural silhouettes, articulated joint creases, ambient occlusion, local contact shadows, and a real directional sun light passing through a physical 3D high clerestory window muntin/mullion frame on the upper `Studio-East` / `Studio-Southeast` hall wall so the **characteristic steep-diagonal double-bar + cross-mullion shadow grid** falls naturally onto the `Studio-North` white wall (never build shadow lines as physical bars on the dance floor).\n   - Model all 5 performers at **fine articulated humanoid proportions** (`~1.68–1.78 m` standing stature) with distinct head/hair silhouettes and clearly articulated neck, shoulders, elbows, wrists, palms/hands, chest/pelvis, hips, knees, ankles, and shoes so load-bearing palm plants, wrist extension, knee flexion, and airborne foot clearance read unmistakably in motion.\n   - Enclose the `~14.0 m × 10.0 m × 4.2 m` rehearsal hall completely on all sides (`Studio-North`, `Studio-West`, `Studio-East` wall with rehearsal wall panels/trim, `Studio-South` perimeter wall, high clerestory window framing, and full ceiling) so wide shots (`Shots 2 & 3`) never expose an empty void.\n   - **Dedicated Flat Subdivided `studio_floor_slab`**: Model `studio_floor_slab` as an isolated, flat, horizontal rectangular floor slab (`vertical thickness >= 0.20 m`, subdivided into **`>= 400` triangles**, with its flat top contact surface strictly at **`max(v.z) == 0.000 m`**). Keep all walls, baseboards, corner pilasters, window frames, and studio props strictly decoupled outside `studio_floor_slab`.\n\n3. **Strict Dual-Boundary Entity Partitioning (`Frame 1 == inputs/start.png` & `Frame 384 == inputs/end.png`, Zero Photobombs)**:\n   - **`[Boundary-Frame Visible Anchor Entities]` (Visible at Frame `1` and Frame `384`)**:\n     1. **`p01_lead_acrobat`**: Lead contemporary acrobat (`~1.72 m` height) modeled in neutral clay-white with a sculpted loose shoulder-length curly hair volume, sleeveless top silhouette, relaxed rehearsal trousers, and articulated lace-up sneakers matching `inputs/start.png` and `inputs/end.png`.\n     2. **`studio_floor_slab`**: Isolated flat horizontal rehearsal floor slab (`top surface at Z = 0.000 m`, `>= 0.20 m` thick, `>= 400` triangles).\n     3. **`white_studio_corner_walls`**: Northwest Studio Corner (`Studio-West` return wall with horizontal dado seam, low baseboard, and stepped/angled upper corner soffit/pilaster meeting the `Studio-North` sunlit broad wall), continuous `Studio-East`/`Studio-South` hall walls, physical clerestory window muntin frame casting the diagonal shadow grid, and full ceiling enclosure.\n   - **`[Off-Camera Studio Rehearsal Ensemble Entities]` (Strictly `100%` Outside Active Camera Frustum at BOTH Frame `1` AND Frame `384`)**:\n     4. **`p02_counter_acrobat`**: Counter-diagonal acrobat (`~1.75 m` height; sleek tied-back topknot bun, fitted long-sleeve acrobatics tunic, tapered dance trousers in neutral clay-white).\n     5. **`p03_block_spotter`**: Vault-block carrier and kneeling spotter (`~1.78 m` height; short cropped hair with rehearsal headband, athletic vest, cuffed warm-up trousers in neutral clay-white).\n     6. **`p04_floor_sweeper_dancer`**: Mid-ground contemporary floorwork dancer (`~1.68 m` height; high ponytail silhouette, draped contemporary tunic, wide-leg trousers in neutral clay-white).\n     7. **`p05_rehearsal_director`**: Rehearsal director (`~1.76 m` height; brimmed studio cap, collared rehearsal jacket, straight trousers in neutral clay-white).\n     8. **`padded_practice_vault_block`**: Flat-topped beveled trapezoidal/rectangular studio vaulting block (`~0.90 m` long × `0.65 m` wide × `0.55 m` tall) with recessed/sculpted side carry handles on both ends, in neutral clay-white.\n     9. **`rolling_boom_speaker_cart`**: Two-tier rolling studio audio/metronome utility cart (`~0.75 m` long × `0.55 m` wide × `0.95 m` tall) featuring an upper speaker cabinet, waist-high rear push bar (`~0.92 m`), and **four distinct rotatable round caster wheels** resting flush on `studio_floor_slab`, in neutral clay-white.\n   - **Zero-Photobomb Enforcement**: At **Frame `1`**, stage all 6 ensemble entities (`p02`–`p05`, `padded_practice_vault_block`, `rolling_boom_speaker_cart`) `>= 3.8 m` toward `Studio-East` in the wider rehearsal hall so zero vertices enter `Shot 1`'s Northwest Corner frustum. During **Phase 3 & early Phase 4 (`Frames 256–340`)**, `p03_block_spotter` must slide/carry `padded_practice_vault_block` back toward `Studio-East` (`>= 4.0 m` East of the corner seam) while `p02`, `p04`, and `p05` (`rolling_boom_speaker_cart`) peel into the `Studio-East` rehearsal bays, ensuring zero ensemble vertices enter `Shot 4`'s Northwest Corner frustum at **Frame `384`**.\n\n---\n\n## 2. Four-Phase Choreography & Four-Shot Multi-Camera Timeline (`16.0 s` / `384 Frames` @ `24 fps`)\n\n### Phase 1 · Shot 1 (`0.00 s – 4.00 s`, `Frames 1 – 96`) — `shot_1_corner_handstand_reveal`\n*(Locked `inputs/start.png` Corner Hold -> 1st Full-Body Handstand Cartwheel Inversion -> Backward/Eastward Studio Reveal Dolly)*\n\n- **Opening Anchor Pose (`Frame 1`, matching `inputs/start.png`)**:\n  - `Shot 1` opens locked at the exact low wide corner framing of `inputs/start.png` (`vertical corner seam and stepped upper soffit near horizontal center ~50–54%, steep-diagonal double-bar window shadow grid on the right wall, ONLY p01_lead_acrobat visible`) and **holds the camera pose steady through `Frame 24`** while `p01_lead_acrobat` initiates the hand plant.\n  - On **Frame `1`**, `p01_lead_acrobat` stands just in front of the Northwest Corner seam striding toward **`Studio-East` (screen-right)** in the exact crossed-leg windup of `inputs/start.png`: front **right sneaker** planted flat on `studio_floor_slab` pointing `Studio-East` (`screen-right`), trailing **left sneaker** crossed behind on `screen-left` with heel lifted and toe poised near the floor pointing `Studio-East`, torso leaning forward-East into the turn, **right arm** (near-camera side) extended straight backward-downward toward `Studio-West` (`screen-left`), and **left arm** (far side) bent forward at the elbow toward `Studio-East` (`screen-right`).\n- **1st Full-Body Handstand Cartwheel Inversion (`handstand_1_corner_launch`, `Frames 1 – 78`)**:\n  - Carrying the `Studio-East`ward momentum smoothly forward without sliding the planted right shoe, `p01_lead_acrobat` folds downward toward `Studio-East` / `Studio-Southeast` (`~1.1–1.4 m` clear in front of the `Studio-North` wall), plants the **leading palm** (`~Frame 18`) and then the **second palm** (`~Frame 24`) shoulder-width apart flat onto `studio_floor_slab`, pushes off sequentially with the feet, and swings pelvis and both legs **vertically overhead into a full-body two-palm handstand cartwheel inversion (`Frames 26 – 56`)**.\n  - Through the inverted apex (`contact_frame` around `Frame 40`), **both shoes and the pelvis must invert vertically above the head and shoulders** (`highest sneaker reaching ~2.0–2.1 m`), with `100%` of body weight supported through extended wrists, elbows, and shoulders on the two non-sliding planted palms on `studio_floor_slab` (`zero head, hair, or torso contact/clipping with the floor or walls`).\n  - As the hips rotate smoothly over the two-palm base, the airborne legs scissor and touch down sequentially onto `studio_floor_slab` (`Frames 57 – 76`) with visible ankle and knee flexion, feeding directly into an accelerating diagonal run-up (`Frames 77 – 96`) toward `Studio-East` / `Studio-Southeast` into the central rehearsal hall.\n- **Camera Movement (`Frames 25 – 96`)**:\n  - Over `Frames 25 – 96`, `Shot 1` smoothly **dollies backward (`Studio-South`) and pans toward `Studio-East`** (`total 3D camera travel >= 2.2 m`), expanding vertical headroom so `p01_lead_acrobat`'s `~2.05 m` inverted handstand sneakers remain cleanly inside the frame without top-edge cropping while revealing the wider `Studio-East` rehearsal hall where `p02`–`p05` are already in active rehearsal motion.\n\n### Phase 2 · Shot 2 (`4.00 s – 8.50 s`, `Frames 97 – 204`) — `shot_2_central_crossover_dolly`\n*(Wide Lateral Studio Tracking Dolly: Opposing Diagonal Vault-Over-Slide Crossover, Spotter Block Placement & Concurrent Ensemble)*\n\n- **Camera (`Shot 2`)**:\n  - Hard match-on-action cut at **Frame `97`** (`4.00 s`) to a **wide lateral/oblique studio tracking dolly** inside the `Studio-South` hemisphere (`3D camera travel >= 2.8 m` across `4.50 s`), sweeping across the central rehearsal floor to keep `p01_lead_acrobat`, `p02_counter_acrobat`, `p03_block_spotter`, and `padded_practice_vault_block` continuously framed with clear depth parallax against `p04_floor_sweeper_dancer` and `p05_rehearsal_director`.\n- **Opposing Diagonal Vault-Over-Slide Crossover (`diagonal_crossover_vault`, `Frames 108 – 186`)**:\n  - `p01_lead_acrobat` charges diagonally toward `Studio-East-Southeast` (`completing >= 4.8 m outbound path travel and >= 3.6 m net displacement away from the Northwest Corner across Frames 1 – 195`), while `p02_counter_acrobat` sprints in from the `Studio-East` floor along the opposing `Studio-West-Northwest` diagonal.\n  - Entering the central intersection (`Frames 130 – 168`), `p02_counter_acrobat` drops smoothly onto outer thigh, hip, and upper back into a **low sweeping contemporary floor-slide and tucked spin** (`torso center Z <= 0.45 m`, maintaining grounded sliding contact `<= 35 mm` on `studio_floor_slab` for `>= 28 frames`) passing directly beneath `p01_lead_acrobat`'s trajectory.\n  - Timed cleanly over `p02_counter_acrobat`'s low slide, `p01_lead_acrobat` punches off `studio_floor_slab` into an explosive **airborne side-aerial / vaulting cartwheel leap** (`~13–16 frames` parabolic airtime under Earth gravity `g = 9.81 m/s²`), clearing **both** `studio_floor_slab` (`minimum 3D gap >= 0.30 m`) **and** `p02_counter_acrobat`'s sliding torso/legs (`minimum 3D surface-to-surface clearance >= 0.30 m` at `contact_frame` around `Frame 148`, `zero interpenetration`). `p01_lead_acrobat` lands cleanly on flexed legs East of `p02` (`Frames 164 – 186`) and carves a brisk banked J-turn (`Frames 187 – 204`) to face back toward **`Studio-West`**.\n- **Concurrent Multi-Actor Studio Ensemble**:\n  - **Spotter Block Carry & Kneeling Brace (`spotter_block_carry_and_brace`, `Frames 97 – 252`)**: `p03_block_spotter` grips both side handles of `padded_practice_vault_block`, carries/slides it **`>= 1.8 m`** (`Frames 97 – 175`) from the north-central studio margin into `p01_lead_acrobat`'s westward return lane, seats `padded_practice_vault_block` flush onto `studio_floor_slab`, and drops to a stable **kneeling two-hand spotter brace** on the `Studio-North` side of the block (`Frames 176 – 252`, keeping both hands clamped firmly against the block's sides so it will not skid under `p01`'s vault impulse).\n  - **Curved Mid-Ground Contemporary Floorwork (`p04_floor_sweeper_dancer`)**: Across `Frames 60 – 320`, `p04_floor_sweeper_dancer` executes a continuous traveling contemporary phrase (`>= 4.0 m` curved path / `>= 1.8 m` net displacement toward the `Studio-East` bay) combining deep lunges, sweeping spiral turns, and wide counter-balanced arm arcs, staying well clear of both the central crossover lane and `rolling_boom_speaker_cart`.\n  - **Grounded Perimeter Cart Walk (`p05_rehearsal_director` + `rolling_boom_speaker_cart`)**: Across `Frames 97 – 275`, `p05_rehearsal_director` walks continuously without mid-window pauses toward `Studio-East` along the `Studio-Southeast` studio perimeter (`>= 4.2 m` continuous non-pausing travel / `>= 3.5 m` net displacement at a steady `~0.57 m/s` grounded human walk, sustaining continuous active stepping across the core `Frames 105 – 255` window) gripping the push bar of `rolling_boom_speaker_cart` with both hands; `p05` must step with clean alternating planted stances (`zero foot skating on studio_floor_slab`) while the cart's four caster wheels roll flush along the floor.\n\n### Phase 3 · Shot 3 (`8.50 s – 12.50 s`, `Frames 205 – 300`) — `shot_3_elevated_block_vault_crane`\n*(Elevated 3/4 Diagonal Rebound Crane: Two-Palm Rebound Vault Off Braced Block & Eastward Ensemble Peel-Off)*\n\n- **Camera (`Shot 3`)**:\n  - Hard match-on-action cut at **Frame `205`** (`8.50 s`) to an **elevated 3/4 diagonal crane camera** (`~2.3–2.8 m` elevation inside the `Studio-South` / `Studio-Southeast` hemisphere, sweeping **`>= 2.5 m` toward `Studio-West`** over `4.00 s`), framing `p01_lead_acrobat`, `padded_practice_vault_block`, and `p03_block_spotter` continuously while showing the wider ensemble peeling outward toward `Studio-East`.\n- **Two-Palm Rebound Vault Off Braced Practice Block (`block_rebound_vault`, `Frames 212 – 266`)**:\n  - Sprinting back toward **`Studio-West` (screen-left)** out of the J-turn (`completing >= 4.5 m return path travel and >= 3.4 m westward net displacement across Frames 196 – 384`), `p01_lead_acrobat` reaches forward and plants **both palms firmly onto the `0.55 m`-high flat padded top deck of `padded_practice_vault_block`** (`Frames 225 – 240`, sustaining `>= 11 frames` of direct `<= 38 mm` palm-to-block contact while kneeling `p03_block_spotter` braces the block stationary).\n  - Pressing powerfully through both shoulders and wrists into the top of `padded_practice_vault_block`, `p01_lead_acrobat` vaults both legs and hips cleanly up and over the block (`at vault apex contact_frame around Frame 233, p01_lead_acrobat's entire body and both shoes lift >= 0.32 m clear above studio_floor_slab`, `zero collision with kneeling p03_block_spotter`), pushes off the block, and touches down on flexed legs (`Frames 245 – 266`) striding smoothly back toward the sunlit Northwest Studio Corner (`Frames 267 – 300`).\n- **Causal Ensemble Peel-Off & Corner Clearing (`Frames 254 – 335`)**:\n  - As soon as `p01_lead_acrobat` clears the block, `p03_block_spotter` rises from the kneeling brace (`Frames 254 – 265`) and carries/slides `padded_practice_vault_block` **along an L-shaped clearing path `>= 1.8 m` into a distinct `Studio-Southeast` / `Studio-East` rehearsal bay** (finishing **`>= 0.8 m` net displaced from their Frame-1 staging position rather than retracing back to their Frame-1 mark**, accumulating `>= 3.4 m` total path travel / `>= 0.8 m` net displacement for `p03_block_spotter` and `>= 3.2 m` total path travel / `>= 0.8 m` net displacement for `padded_practice_vault_block` across `Frames 1 – 384`). Simultaneously, `p02_counter_acrobat` spirals up out of the floor recovery into a distinct `Studio-East` bay (**`>= 5.0 m` total timeline path travel and `>= 1.2 m` net displacement from Frame `1`**), while `p04_floor_sweeper_dancer` and `p05_rehearsal_director` (`rolling_boom_speaker_cart`) remain in the far `Studio-East` rehearsal zone (`>= 4.0 m` East of the Northwest Corner seam).\n\n### Phase 4 · Shot 4 (`12.50 s – 16.00 s`, `Frames 301 – 384`) — `shot_4_corner_turnover_and_balance`\n*(Northwest Corner Tracking Settle: 2nd Full-Body Handstand Turnover & Airborne-Right-Foot Single-Leg Crouch Finale Matching `inputs/end.png`)*\n\n- **Camera (`Shot 4`)**:\n  - Hard match-on-action cut at **Frame `301`** (`12.50 s`) to a **low Northwest-Corner tracking camera** inside the `Studio-South` hemisphere (`starting ~1.2–1.4 m further back to give full vertical headroom for the 2nd handstand's ~2.05 m inverted shoes, executing >= 1.1 m smooth forward/settling dolly over Frames 301 – 362`, and locking seamlessly onto the **exact `inputs/end.png` camera pose over `Frames 363 – 384`**). All 6 ensemble entities (`p02`–`p05`, `padded_practice_vault_block`, `rolling_boom_speaker_cart`) remain `100%` outside `Shot 4`'s camera frustum at **Frame `384`**.\n- **2nd Full-Body Handstand Turnover (`handstand_2_corner_return`, `Frames 308 – 356`)**:\n  - Entering the sunlit Northwest Studio Corner (`~1.0–1.3 m` East of the `Studio-West` return wall and `~1.0–1.3 m` South of the `Studio-North` sunlit wall, directly in front of the steep-diagonal double-bar window shadow grid), `p01_lead_acrobat` checks speed, folds forward-downward, and plants **both palms sequentially onto `studio_floor_slab`** (`Frames 314 – 346`).\n  - Kicking both feet off the floor, `p01_lead_acrobat` swings pelvis and both legs **vertically overhead into the 2nd full-body handstand inversion (`Frames 320 – 344`, `contact_frame` around `Frame 332`)**: pelvis and both shoes invert vertically above head and shoulders (`weight supported solely on planted palms on studio_floor_slab, zero head/torso floor penetration`), executing a controlled longitudinal pelvis turn on the two-palm support so the upper back and crown of the head rotate toward the `Studio-South` camera as the legs exchange overhead.\n- **Exclusive Left-Foot Touchdown & Airborne-Right-Foot Single-Leg Crouch Finale (`Frames 347 – 384`, matching `inputs/end.png` at Frame `384`)**:\n  - Releasing the first palm (`~Frame 347`), `p01_lead_acrobat` brings **ONLY the left sneaker** down beneath the center of mass onto `studio_floor_slab` (`Frames 350 – 358`, left shoe planted flat near bottom-center pointing toward `Studio-East` / `screen-right`), yielding deeply through the left ankle, left knee, and left hip before lifting the second palm clear of the floor (`~Frame 360`).\n  - **Strict Airborne Right-Foot Constraint**: From leaving the floor in the 2nd handstand (`~Frame 318`) continuously through **Frame `384`**, the **right sneaker must NEVER touch `studio_floor_slab`** — it lowers smoothly from the handstand into a bent airborne counter-balance position suspended toward `Studio-East` (`screen-right`) at **`Z >= 0.18 m` clear above `studio_floor_slab`** (`knee bent, sole angled down-right, toe angled upward`).\n  - Over `Frames 362 – 384`, `p01_lead_acrobat` absorbs residual rotational momentum smoothly (without taking a second step or freezing into a dead statue early) to match **`inputs/end.png` at Frame `384`**: deeply flexed planted **left leg** near bottom-center (`x ~ 55%`, shoe pointing `screen-right`), bent **right leg** suspended airborne to `screen-right` (`x ~ 65%`, `Z >= 0.18 m`), **torso pitched deeply low and forward-downward with `p01_lead_acrobat`'s upper back and crown of the head facing toward the `Studio-South` camera** (sculpted curly hair fanning upward), anatomical **left arm** reaching low toward `Studio-West` (`screen-left, x ~ 27%`) and anatomical **right arm** reaching high toward upper `Studio-East` (`screen-right, x ~ 70%`), framed against the vertical corner seam and stepped upper soffit at `x ~ 21%` on `screen-left` and the diagonal window-mullion shadow grid on the `Studio-North` white wall.\n\n---\n\n## 3. Physical Causality, Non-Penetration & Deliverable Summary\n\n- **Grounded Load-Transfer Causality**: Every direction change, inversion, airborne launch, and landing absorption must arise from physical support contacts (`planted shoes on studio_floor_slab`, `planted palms on studio_floor_slab`, `planted palms on braced padded_practice_vault_block`), Earth-gravity parabolic flight (`g = 9.81 m/s²`), and visible joint flexion. Planted shoes and planted palms must remain fixed on their contact patches while loaded (`zero ice-skating foot slip, zero sliding handstand palms, zero mid-air hovering supports`).\n- **Collision-Free Ensemble Coordination**: Maintain `0` volumetric mesh interpenetration between `p01_lead_acrobat` and `p02_counter_acrobat` (`>= 0.30 m` 3D crossover clearance), between `p01_lead_acrobat` and `p03_block_spotter`/`p04_floor_sweeper_dancer`, between props and actors, and prevent limbs/heads/torsos from sinking into `studio_floor_slab` or `padded_practice_vault_block`.\n- **Standardized Deliverables**:\n  - `submission/scene.blend` (Blender 4.5 LTS animated 3D scene, `Frames 1..384` at `24 fps`)\n  - `submission/output.mp4` (`1280 × 720`, `24 fps`, `384 frames`, `16.0 s`, H.264, no audio)\n  - `submission/scene_manifest.json` (conforming strictly to `SCENE_MANIFEST.md`)\n",
+      "prompt_md_zh": "# 任务：首尾帧双锚点阳光白角排练厅五人现代杂技群舞生成 —— 双次全身双手倒立翻转、对角低位滑铲腾空跨越、跪姿扶稳跳箱反弹与单腿悬停收势\n\n请在 **Blender 4.5 LTS** 中构建一个完整动态三维场景，使**第 `1` 帧**（`0.00 s`）严格锚定 `inputs/start.png`，并在**第 `384` 帧**（`16.00 s`）无缝收敛对齐 `inputs/end.png`，全程严格遵循 `inputs/granularity_reference.png` 所示的**「精细肢体 · 纯灰白」**（Fine Articulated Humanoid · Neutral Clay-White）白模几何粒度与无贴图素雅泥灰单色光影风格。请渲染输出一段 **16.0 秒**（`24 fps` 共 `384 帧`，`1280 × 720`，H.264 `.mp4`，无音频）的**四阶段、四分镜多机位序列**，将阳光白墙西北转角有机延展为五人协同排练的现代杂技舞蹈厅：领舞杂技舞者（`p01_lead_acrobat`）承接 `inputs/start.png` 的转角迈步起势，完成**第一次全身垂直双手倒立侧手翻**进入中央排练场地；在与反向冲刺低位贴地滑铲舞者（`p02_counter_acrobat`）的对角交汇中腾空跨越对方身体，同时保护员（`p03_block_spotter`）搬入并单膝跪地扶稳软包练习跳箱、中景现代舞者（`p04_floor_sweeper_dancer`）沿弧线推进地面流动舞句、排练指导（`p05_rehearsal_director`）沿场边推行移动音响推车；随后 `p01_lead_acrobat` 双掌撑按软包跳箱顶面借力折返西北阳光白角，完成**第二次全身垂直双手倒立翻转**，并**仅以左脚单独踏地屈膝承重**（右脚全程保持悬空不落地），稳健收势定格于 `inputs/end.png` 的单腿低姿展臂悬停平衡（**第 `384` 帧**）。\n\n---\n\n## 1. 固定世界空间排练厅罗盘、白模粒度规范与首尾双帧零抢镜铁律\n\n1. **固定世界空间排练厅罗盘（直接锚定第 `1` 帧 `inputs/start.png` 与第 `384` 帧 `inputs/end.png`）**：\n   全片空间布局、角色运动轨迹与四分镜运镜统一采用以下四个固定世界坐标方位：\n   - **`排练厅北`（`Studio-North` · 阳光斜影宽幅后白墙）**：自转角竖缝向右延展的宽幅哑光白墙（占第 `1` 帧右半画面、第 `384` 帧中右背景），高侧窗斜射阳光在其墙面上投射出标志性的陡斜双竖杠与横撑窗棂阴影格栅。\n   - **`排练厅西`（`Studio-West` · 全部四分镜 `画面左侧` 折返侧白墙与上部阶梯挑檐柱）**：位于 `inputs/start.png` **画面左侧**的白色折返墙（在第 `1` 帧占左半画面至舞者头部后方的转角竖缝处；在第 `384` 帧随相机微调移至画面最左侧约 `21%` 处），底部带浅踢脚线、墙面中部带水平分缝，并在与 `排练厅北` 交汇的**西北转角**顶部具有鲜明的**阶梯斜切挑檐/壁柱凸起构造**。\n   - **`排练厅东`（`Studio-East` · 全部四分镜 `画面右侧` 开阔排练大厅延展方向）**：自西北转角向**画面右侧**敞开延展，通往总尺寸约 `14.0 m`（东西长）× `10.0 m`（南北深）× `4.2 m`（层高）的全封闭现代舞排练大厅。\n   - **`排练厅南`（`Studio-South` · 相机观测侧 / 前景排练厅边线）**：背离 `排练厅北` 朝向相机机位与前景边线一侧。\n   - **严格 `180°` `排练厅南` 观测半球铁律**：全片全部 4 个分镜（`Frames 1–384`）的相机必须始终严格位于 **`排练厅南` / `排练厅东南` 观测半球**内，朝 `排练厅北` / `西北` / `东北` 取景；确保**`排练厅西`（西北白墙转角）始终位于画面左侧**，**`排练厅东`（开阔排练大厅）始终位于画面右侧**，跨任何切镜严禁越轴翻转左右方向。\n\n2. **参考图职责解耦与白模粒度锁定（`精细肢体 · 纯灰白` —— `inputs/granularity_reference.png`）**：\n   - `inputs/start.png` 与 `inputs/end.png` **仅**用于标定西北转角建筑比例、墙面斜向窗棂光影构图、首尾相机透视以及 `p01_lead_acrobat` 在第 `1` 帧与第 `384` 帧的精确人体姿态与剪影。**严禁给角色赋予彩色服装材质（如姜黄上衣或卡其长裤），亦严禁将参考照片作为 UV 图像贴图投射到模型表面。**\n   - 全场景必须严格匹配 **`inputs/granularity_reference.png`**：所有五名人形角色、排练道具、墙体与地板统一采用**无贴图哑光素雅泥灰白 / 浅纯灰单色着色（Neutral Clay-White）**，依靠精细的三维雕塑剪影、关节折痕、环境光遮蔽、局部接触阴影，以及穿过排练厅高处（`排练厅东` / `东南` 高墙）**真实三维高侧窗窗棂框架**的平行太阳光，在 `排练厅北` 白墙上自然投射出**陡斜双杠加横撑窗棂阴影格栅**（严禁把阴影线条建成阻碍地面的实体杆件）。\n   - 全部 5 名演员均须按**精细关节绑定人形比例**（站立身高约 `1.68–1.78 m`）建模，具备高辨识度的立体发型/帽饰轮廓，以及清晰可动的颈部、双肩、手肘、手腕、手掌、胸廓/骨盆、髋关节、膝盖、脚踝与舞鞋结构，使双手撑地承重时的手腕背伸、肩肘支撑及单腿落地屈膝缓冲清晰可读。\n   - 将约 `14.0 m × 10.0 m × 4.2 m` 的排练大厅四面墙体（`排练厅北`、`排练厅西`、带墙面吸音板/把杆装饰线的 `排练厅东` 墙、`排练厅南` 围护墙）、高侧窗框与完整天花顶棚彻底封闭围合，确保广角与摇臂镜头（分镜 2、3）绝不穿帮露出虚空背景。\n   - **独立平坦细分地坪厚板 `studio_floor_slab`**：必须将 `studio_floor_slab` 构建为完全独立的水平矩形厚板（垂直厚度 `>= 0.20 m`，网格细分数 **`>= 400` 个三角面**，平坦上表面严格对齐 **`max(v.z) == 0.000 m`**）。所有墙体、踢脚线、转角挑檐壁柱、窗框与排练道具必须严格解耦在 `studio_floor_slab` 之外。\n\n3. **首尾双边界帧实体严格分区（`第 1 帧 == inputs/start.png` 且 `第 384 帧 == inputs/end.png`，零抢镜铁律）**：\n   - **`[首尾边界帧可见锚点实体]`（第 `1` 帧与第 `384` 帧视锥内可见）**：\n     1. **`p01_lead_acrobat`**：领舞现代杂技舞者（身高约 `1.72 m`，纯灰白精细人形，具立体蓬松及肩卷发体积、无袖背心剪影、宽松排练长裤与关节分明的系带运动舞鞋，精确对齐 `inputs/start.png` 与 `inputs/end.png` 轮廓）。\n     2. **`studio_floor_slab`**：独立水平细分排练厅地坪厚板（顶面 `Z = 0.000 m`，厚 `>= 0.20 m`，`>= 400` 三角面）。\n     3. **`white_studio_corner_walls`**：西北白墙转角（含带踢脚线、中部水平分缝与顶部阶梯斜切挑檐凸起的 `排练厅西` 折返墙及 `排练厅北` 阳光宽白墙）、连续封闭的 `排练厅东`/`南` 墙体、投射斜向光影的三维高侧窗窗棂框架与完整天花板。\n   - **`[场外排练厅群舞与道具实体]`（在第 `1` 帧与第 `384` 帧均必须 `100%` 严格位于当帧相机视锥之外）**：\n     4. **`p02_counter_acrobat`**：反向对角低位滑铲杂技舞者（身高约 `1.75 m`；利落束发丸子头、贴身长袖练功服与束脚舞裤纯灰白造型）。\n     5. **`p03_block_spotter`**：跳箱搬运与跪姿扶箱保护员（身高约 `1.78 m`；短发配排练发带、运动背心与束口热身长裤纯灰白造型）。\n     6. **`p04_floor_sweeper_dancer`**：中景弧线地面流动现代舞者（身高约 `1.68 m`；高马尾轮廓、垂坠感现代舞练功衣与阔腿舞裤纯灰白造型）。\n     7. **`p05_rehearsal_director`**：场边推车行走排练指导（身高约 `1.76 m`；带檐排练帽、翻领外套与直筒长裤纯灰白造型）。\n     8. **`padded_practice_vault_block`**：平顶倒角梯形/矩形软包练习跳箱（约 `0.90 m` 长 × `0.65 m` 宽 × `0.55 m` 高，两端带内凹/立体搬运提手，纯灰白）。\n     9. **`rolling_boom_speaker_cart`**：双层移动排练音响推车（约 `0.75 m` 长 × `0.55 m` 宽 × `0.95 m` 高，上部为监听音箱箱体、后侧带约 `0.92 m` 腰高推把横杆、底部带**四只独立圆形可转动万向脚轮**平贴 `studio_floor_slab`，纯灰白）。\n   - **首尾零抢镜硬约束**：在**第 `1` 帧**，全部 6 项群舞角色与道具实体（`p02`–`p05`、`padded_practice_vault_block`、`rolling_boom_speaker_cart`）必须布置在距西北转角竖缝向 `排练厅东` `>= 3.8 m` 外的开阔排练区，使第 `1` 帧视锥内顶点占比为 `0`。在**第三阶段末至第四阶段初（`Frames 254–335`）**，`p03_block_spotter` 必须在 `p01` 撑箱越过后立即将 `padded_practice_vault_block` 向 `排练厅东` 撤离（移至转角竖缝以东 `>= 4.0 m`），同时 `p02`、`p04` 与推行 `rolling_boom_speaker_cart` 的 `p05` 全部退入东侧排练区，确保**第 `384` 帧** `Shot 4` 视锥内再次严格仅有 `p01_lead_acrobat` 与白墙阳光转角！\n\n---\n\n## 2. 四阶段群舞叙事与四分镜多机位时间轴（`16.0 s` / `384 帧` @ `24 fps`）\n\n### 第一阶段 · 分镜 1（`0.00 s – 4.00 s`，`Frames 1 – 96`）—— `shot_1_corner_handstand_reveal`\n*（锁定 `inputs/start.png` 转角机位保持 -> 第一次全身双手倒立侧手翻 -> 后拉右摇揭示开阔排练大厅）*\n\n- **首帧锚定姿态（第 `1` 帧，严格还原 `inputs/start.png`）**：\n  - `Shot 1` 在第 `1` 帧严格锁定 `inputs/start.png` 的低机位转角构图（转角竖缝与顶部阶梯斜切挑檐位于画面水平中央约 `50–54%`，右侧北白墙呈现陡斜双杠窗棂光影，视锥内**仅** `p01_lead_acrobat` 可见），并在 **`Frames 1 – 24` 保持机位稳定**，完整呈现俯身落掌发力过程。\n  - 在**第 `1` 帧**，`p01_lead_acrobat` 位于西北转角竖缝正前方，严格复现 `inputs/start.png` 朝 **`排练厅东`（画面右侧）**迈步蓄力的交叉步起势：前侧**右脚运动鞋**平踏 `studio_floor_slab` 指向 `排练厅东`（画面右侧），后侧**左脚**交叉在 `画面左侧` 脚跟抬起、前脚掌点地指向 `排练厅东`，上身前倾蓄力旋身，近机位侧**右臂**向后下方朝 `排练厅西`（画面左侧）伸展，远侧**左臂**屈肘朝 `排练厅东`（画面右侧）前探引势。\n- **第一次全身双手倒立侧手翻（`handstand_1_corner_launch`，`Frames 1 – 78`）**：\n  - 顺承朝 `排练厅东` 的前冲动量（支撑右脚严禁打滑），`p01_lead_acrobat` 在距 `排练厅北` 白墙前方约 `1.1–1.4 m` 的安全开阔地面朝东偏南俯身折叠，依次将**前导手掌**（约 `Frame 18`）与**第二只手掌**（约 `Frame 24`）按肩宽平贴撑实于 `studio_floor_slab`，双脚顺势蹬离地面，驱动骨盆与双腿**垂直倒立摆过头顶，完成第一次全身双手倒立侧手翻（`Frames 26 – 56`）**。\n  - 在倒立最高点区间（`contact_frame` 约 `Frame 40`），**骨盆与双脚必须垂直倒立于头部与双肩正上方**（最高脚尖达 `~2.0–2.1 m`），全身重量 `100%` 由平贴 `studio_floor_slab` 且零滑移的双掌经手腕、手肘与肩带承托（头部、卷发与躯干严禁触地或穿入地板/墙体）。\n  - 随骨盆在双掌上方平稳旋转，空中双腿交叉换位并依次落回 `studio_floor_slab`（`Frames 57 – 76`），踝膝自然屈曲卸力，顺畅衔接为朝 `排练厅东` / `东南` 中央排练区加速切入的助跑步伐（`Frames 77 – 96`）。\n- **相机后拉揭示运镜（`Frames 25 – 96`）**：\n  - 在 `Frames 25 – 96` 期间，`Shot 1` 平顺向 **`排练厅南` 后拉并向 `排练厅东` 摇摄**（相机三维位移 `>= 2.2 m`），既留足顶部安全余量完整框入 `p01` 高达 `~2.05 m` 的倒立双脚（绝不裁切脚尖），又自然敞开视野揭示东侧正在同步排练的 `p02`–`p05` 群舞空间。\n\n### 第二阶段 · 分镜 2（`4.00 s – 8.50 s`，`Frames 97 – 204`）—— `shot_2_central_crossover_dolly`\n*（中央排练区宽幅横向跟移推轨：对角低位滑铲腾空跨越、保护员搬入扶稳跳箱与多线群舞联动）*\n\n- **相机运镜（`Shot 2`）**：\n  - 在**第 `97` 帧**（`4.00 s`）动作顺接硬切至位于 `排练厅南` 半球内的**宽幅横向/斜向排练厅推轨机位**（`4.50 s` 内相机三维位移 `>= 2.8 m`），横掠中央排练区，全程稳框 `p01_lead_acrobat`、`p02_counter_acrobat`、`p03_block_spotter` 与 `padded_practice_vault_block`，并与中景 `p04_floor_sweeper_dancer` 及前景场边 `p05_rehearsal_director` 形成丰富景深视差。\n- **对角低位滑铲腾空跨越（`diagonal_crossover_vault`，`Frames 108 – 186`）**：\n  - `p01_lead_acrobat` 沿对角线朝 `排练厅东南` 提速冲刺（在 `Frames 1 – 195` 去程区间累计完成 **`>= 4.8 m` 三维路径行程**及距西北转角 **`>= 3.6 m` 的净位移**），与此同时 `p02_counter_acrobat` 自东侧场地沿反向 `西北` 对角线迎面疾冲。\n  - 进入中央交汇点（`Frames 130 – 168`），`p02_counter_acrobat` 顺势外侧大腿、髋部与肩背贴地下潜，完成**低位贴地现代舞滑铲旋身**（躯干中心高度 `Z <= 0.45 m`，与 `studio_floor_slab` 保持 `<= 35 mm` 贴地滑行接触持续 `>= 28 帧`），从 `p01_lead_acrobat` 行进路线正下方滑过。\n  - 精准卡准 `p02_counter_acrobat` 下潜时机，`p01_lead_acrobat` 强力蹬离 `studio_floor_slab` 爆发**腾空侧手翻跃 / 侧空翻式大跨越**（遵循地球重力 `g = 9.81 m/s²` 抛物线腾空约 `13–16 帧`），在跨越最高点（`contact_frame` 约 `Frame 148`）全身同时满足距 `studio_floor_slab` **离地净空 `>= 0.30 m`** 且距下方 `p02_counter_acrobat` 滑铲身体**最小三维表面净空 `>= 0.30 m`**（零碰撞、零穿模）！`p01_lead_acrobat` 在 `p02` 东侧屈膝缓冲稳健落地（`Frames 164 – 186`），随即切出紧凑弧线 J 形急转折返（`Frames 187 – 204`）面朝 **`排练厅西`**。\n- **同场多角色排练厅鲜活因果联动**：\n  - **保护员搬箱就位与单膝跪姿扶稳（`spotter_block_carry_and_brace`，`Frames 97 – 252`）**：`p03_block_spotter` 双手握紧 `padded_practice_vault_block` 两侧提手，将其自中北侧准备区搬移/推滑 **`>= 1.8 m`**（`Frames 97 – 175`）精准安放于 `p01_lead_acrobat` 西向折返通道的 `studio_floor_slab` 上，随即在跳箱 `排练厅北` 侧**单膝跪地、双手紧紧抵扶跳箱侧壁**（`Frames 176 – 252`），确保后续 `p01` 高速撑箱反弹时跳箱稳固不打滑。\n  - **中景弧线现代舞地面流动（`p04_floor_sweeper_dancer`）**：在 `Frames 60 – 320` 期间，`p04_floor_sweeper_dancer` 沿东侧中景场地完成连续行进的弧线现代舞流动乐句（三维路径 `>= 4.0 m`、向东净位移 `>= 1.8 m`），融合低弓步、螺旋旋身与宽幅展臂平衡，与中央跨越路线及移动音响推车保持充裕安全间距。\n  - **场边稳步推行音响推车（`p05_rehearsal_director` + `rolling_boom_speaker_cart`）**：在 `Frames 97 – 275` 期间，`p05_rehearsal_director` 双手握持 `rolling_boom_speaker_cart` 推把，沿 `排练厅东南` 边线**全程无中途驻停**地匀速向 `排练厅东` 步行推进（连续无停顿三维行程 **`>= 4.2 m`、净位移 `>= 3.5 m`**，约 `0.57 m/s` 稳健步速，在核心窗口 `Frames 105 – 255` 内保持连续交替迈步）；`p05` 必须展现交替踏实的真实步行姿态（在 `studio_floor_slab` 上**支撑脚零滑步**），且推车底部四只万向轮贴地随路程同步滚动。\n\n### 第三阶段 · 分镜 3（`8.50 s – 12.50 s`，`Frames 205 – 300`）—— `shot_3_elevated_block_vault_crane`\n*（高机位四分之三斜向折返摇臂：双掌撑箱腾空反弹折返与群舞向东撤场清角）*\n\n- **相机运镜（`Shot 3`）**：\n  - 在**第 `205` 帧**（`8.50 s`）动作顺接硬切至 `排练厅南` / `东南` 半球内的**高机位（高度约 `2.3–2.8 m`）四分之三斜向跟拍摇臂**（`4.00 s` 内朝 **`排练厅西` 横掠跟移 `>= 2.5 m`**），全程稳框 `p01_lead_acrobat`、`padded_practice_vault_block` 与 `p03_block_spotter`，并俯瞰群舞向东侧有序分流撤离。\n- **双掌撑按软包跳箱腾空反弹（`block_rebound_vault`，`Frames 212 – 266`）**：\n  - 自 J 形转弯朝 **`排练厅西`（画面左侧）**加速回冲（在 `Frames 196 – 384` 返程区间累计完成 **`>= 4.5 m` 返程路径行程**及 **`>= 3.4 m` 西向净位移**），`p01_lead_acrobat` 前扑探臂将**双手手掌稳稳按压在 `0.55 m` 高的 `padded_practice_vault_block` 顶面软垫上**（`Frames 225 – 240`，保持 `<= 38 mm` 真实掌箱接触 `>= 11 帧`，同时跪姿 `p03_block_spotter` 双手发力抵稳跳箱使其零滑移）。\n  - 借双肩与手腕向跳箱顶面强力推撑，`p01_lead_acrobat` 收髋提腿腾空跨越跳箱上方（在撑箱跨越最高点 `contact_frame` 约 `Frame 233`，`p01_lead_acrobat` 全身与双脚完全腾空，距 `studio_floor_slab` **最小三维离地净空 `>= 0.32 m`**，且与跪姿保护员 `p03_block_spotter` 零擦碰），推离跳箱后在西侧屈膝落地（`Frames 245 – 266`），顺势朝西北阳光白角轻快冲入（`Frames 267 – 300`）。\n- **因果联动撤箱清场（`Frames 254 – 335`）**：\n  - `p01_lead_acrobat` 双掌刚一推离跳箱，`p03_block_spotter` 立即起身（`Frames 254 – 265`），双手提推 `padded_practice_vault_block` **沿 L 形撤离路线移入另一独立的 `排练厅东南` / `排练厅东` 放置区 `>= 1.8 m`**（**终态位置须距其第 `1` 帧初始站位保持 `>= 0.8 m` 净位移，严禁原路折返退回第 `1` 帧原位**；全片 `Frames 1 – 384` 累计 `p03_block_spotter` 路径 `>= 3.4 m` / 净位移 `>= 0.8 m`、`padded_practice_vault_block` 路径 `>= 3.2 m` / 净位移 `>= 0.8 m`）；与此同时，`p02_counter_acrobat` 旋身起立退入另一独立的 `排练厅东` 区域（**全片累计路径 `>= 5.0 m`，且距第 `1` 帧初始位置净位移 `>= 1.2 m`**），`p04_floor_sweeper_dancer` 与推行 `rolling_boom_speaker_cart` 的 `p05_rehearsal_director` 亦驻留于远离转角竖缝 `>= 4.0 m` 以东的东侧场地，为第四阶段清空西北白角。\n\n### 第四阶段 · 分镜 4（`12.50 s – 16.00 s`，`Frames 301 – 384`）—— `shot_4_corner_turnover_and_balance`\n*（西北转角低机位推进定格：第二次全身双手倒立翻转与右脚全程悬空单腿屈膝展臂收势 `inputs/end.png`）*\n\n- **相机运镜（`Shot 4`）**：\n  - 在**第 `301` 帧**（`12.50 s`）硬切回 `排练厅南` 半球内的**西北转角低机位跟拍相机**：起始机位适度靠后约 `1.2–1.4 m` 以提供充裕顶部安全框余量容纳第二次双手倒立高达 `~2.05 m` 的倒立双脚，在 `Frames 301 – 362` 平顺向前推近聚拢（**相机三维位移 `>= 1.1 m`**），并在 **`Frames 363 – 384` 无缝落幅锁定至与 `inputs/end.png` 完全一致的机位构图**。在**第 `384` 帧**，全部 6 项群舞与道具实体（`p02`–`p05`、`padded_practice_vault_block`、`rolling_boom_speaker_cart`）必须 `100%` 位于 `Shot 4` 相机视锥之外。\n- **第二次全身双手倒立翻转（`handstand_2_corner_return`，`Frames 308 – 356`）**：\n  - 冲入西北阳光白墙转角前方开阔地板（距 `排练厅西` 折返墙约 `1.0–1.3 m`、距 `排练厅北` 白墙约 `1.0–1.3 m`，正对北墙陡斜双杠窗棂阴影格栅），`p01_lead_acrobat` 控速俯身折叠，将**双掌依次平贴撑实于 `studio_floor_slab`**（`Frames 314 – 346`）。\n  - 双脚蹬离地面后，`p01_lead_acrobat` 将骨盆与双腿**再次垂直倒立摆过头顶，完成第二次全身双手倒立翻转（`Frames 320 – 344`，`contact_frame` 约 `Frame 332`）**：骨盆与双脚垂直倒立于头部和双肩正上方（全身重量完全由 `studio_floor_slab` 上两只稳固不滑的手掌承托，头部与躯干零穿地），并在双掌支撑期带动骨盆绕纵轴受控转体，使上背部与头顶转向面对 `排练厅南` 相机，双腿在空中完成姿态交换。\n- **仅左脚单独踏地与右脚持续悬空单腿收势（`Frames 347 – 384`，第 `384` 帧精准还原 `inputs/end.png`）**：\n  - 先松开第一只手掌（约 `Frame 347`），`p01_lead_acrobat` 将**仅左脚运动鞋单独落于身体重心下方平踏 `studio_floor_slab`**（`Frames 350 – 358`，左鞋位于画面中下方约 `x ~ 55%` 处，鞋尖指向 `排练厅东` / `画面右侧`），左踝、左膝与左髋深屈缓冲吸收下坠与旋转动量后，第二只手掌方才离地（约 `Frame 360`）。\n  - **右脚全程悬空硬约束**：自第二次倒立双脚离地（约 `Frame 318`）直至**第 `384` 帧结束**，**右脚运动鞋严禁触碰 `studio_floor_slab` 地面**——右腿由倒立高位顺畅下摆为向 `排练厅东`（`画面右侧`）屈膝悬空抬起的平衡姿态，全程保持**离地高度 `Z >= 0.18 m`**（右膝弯曲，右鞋底朝右下、鞋尖斜向上扬）。\n  - 在 `Frames 362 – 384` 期间，`p01_lead_acrobat` 以连续微调的动态平衡吸收残余角动量（严禁多迈第二步或提前僵死冻结），在**第 `384` 帧精准定格 `inputs/end.png` 构图与剪影**：画面中下方深屈支撑的**左腿**（`x ~ 55%`，左鞋尖朝 `画面右侧`）、向画面右侧悬空曲起的**右腿**（`x ~ 65%`，`Z >= 0.18 m`）、**躯干深俯前倾且 `p01_lead_acrobat` 的上背部与头顶朝向 `排练厅南` 相机一侧**（向上飞扬散开的立体卷发）、解剖学**左臂**向 `排练厅西`（`画面左侧`，`x ~ 27%`）低探与解剖学**右臂**向 `排练厅东` 上方（`画面右侧`，`x ~ 70%`）高展形成对角平衡线，背景左侧 `x ~ 21%` 处为西北转角竖缝及顶部阶梯挑檐，后方北白墙映衬陡斜窗棂阴影格栅，视锥内纯净无任何群舞演员或道具。\n\n---\n\n## 3. 物理因果、无穿模与标准交付物汇总\n\n- **真实承重转移因果**：每一次变向、倒立、腾空起跳与落地缓冲均须源自真实支撑接触（舞鞋踏实 `studio_floor_slab`、双掌撑实 `studio_floor_slab`、双掌撑按被 `p03` 扶稳的 `padded_practice_vault_block`）、地球重力抛物线（`g = 9.81 m/s²`）及可见的关节屈伸缓冲。承重期支撑鞋底与支撑手掌必须锁死接触点（零溜冰滑步、零倒立手掌滑移、零悬空假借力）。\n- **零穿模多角色协同**：确保 `p01_lead_acrobat` 与 `p02_counter_acrobat`（跨越净空 `>= 0.30 m`）、`p03_block_spotter`、`p04_floor_sweeper_dancer` 之间以及角色与跳箱、推车、地板之间零体积网格穿模。\n- **标准化交付物**：\n  - `submission/scene.blend`（Blender 4.5 LTS 完整三维动画场景，`24 fps`，`1..384 帧`）\n  - `submission/output.mp4`（`1280 × 720`，`24 fps`，`384 帧`，`16.0 s`，H.264，无音频）\n  - `submission/scene_manifest.json`（严格符合 `SCENE_MANIFEST.md` 规范）\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric, dual-boundary camera-frustum exclusion, two-palm handstand inversion support, airborne crossover clearance, braced vault-block rebound, multi-actor 3D trajectory, non-penetration, and 4-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `384`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_acrobat\": { \"object_names\": [\"<mesh_or_armature_of_curly_haired_lead_contemporary_acrobat_P01>\"] },\n    \"p02_counter_acrobat\": { \"object_names\": [\"<mesh_or_armature_of_counter_diagonal_floor_slide_acrobat_P02>\"] },\n    \"p03_block_spotter\": { \"object_names\": [\"<mesh_or_armature_of_vault_block_carrier_and_kneeling_spotter_P03>\"] },\n    \"p04_floor_sweeper_dancer\": { \"object_names\": [\"<mesh_or_armature_of_midground_curved_floorwork_dancer_P04>\"] },\n    \"p05_rehearsal_director\": { \"object_names\": [\"<mesh_or_armature_of_perimeter_walking_rehearsal_director_P05>\"] },\n    \"padded_practice_vault_block\": { \"object_names\": [\"<flat_topped_beveled_studio_practice_vault_block_and_side_handle_meshes>\"] },\n    \"rolling_boom_speaker_cart\": { \"object_names\": [\"<two_tier_rolling_studio_sound_speaker_cart_handle_and_four_caster_wheel_meshes>\"] },\n    \"studio_floor_slab\": { \"object_names\": [\"<flat_subdivided_horizontal_studio_floor_slab_mesh_only_top_at_z_zero>\"] },\n    \"white_studio_corner_walls\": { \"object_names\": [\"<northwest_corner_walls_stepped_upper_soffit_clerestory_mullion_frame_perimeter_walls_and_ceiling_meshes>\"] }\n  },\n  \"shots\": {\n    \"shot_1_corner_handstand_reveal\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 96\n    },\n    \"shot_2_central_crossover_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 97,\n      \"end_frame\": 204\n    },\n    \"shot_3_elevated_block_vault_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 205,\n      \"end_frame\": 300\n    },\n    \"shot_4_corner_turnover_and_balance\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 301,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"handstand_1_corner_launch\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"diagonal_crossover_vault\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"spotter_block_carry_and_brace\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"block_rebound_vault\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"handstand_2_corner_return\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Strict Multi-Entity Decoupling**: Keep all 9 entities strictly decoupled as distinct object sets (`p01_lead_acrobat`, `p02_counter_acrobat`, `p03_block_spotter`, `p04_floor_sweeper_dancer`, `p05_rehearsal_director`, `padded_practice_vault_block`, `rolling_boom_speaker_cart`, `studio_floor_slab`, and `white_studio_corner_walls`).\n  - Never merge actors into props or into the floor/walls, never merge `padded_practice_vault_block` into `p03_block_spotter`, and never merge `rolling_boom_speaker_cart` into `p05_rehearsal_director`.\n  - **Dedicated Flat Subdivided `studio_floor_slab`**: Build `studio_floor_slab` as an isolated flat horizontal rectangular floor slab (`>= 0.20 m` vertical thickness, subdivided into `>= 400` triangles, with its flat top contact plane strictly at `max(v.z) == 0.000 m`). **Never merge any walls, baseboards, corner pilasters, window frames, or vault blocks into `studio_floor_slab`**, so floor-plane stance elevation and BVH normal-inset floor contact checks resolve the exact horizontal studio floor plane.\n  - **Dual-Boundary Frustum Purity (`Frame 1` & `Frame 384`)**: All 6 rehearsal-hall ensemble entities (`p02_counter_acrobat`, `p03_block_spotter`, `p04_floor_sweeper_dancer`, `p05_rehearsal_director`, `padded_practice_vault_block`, `rolling_boom_speaker_cart`) must project **100% outside** `shot_1_corner_handstand_reveal`'s camera frustum on **Frame `1`** AND **100% outside** `shot_4_corner_turnover_and_balance`'s camera frustum on **Frame `384`**.\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `384`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `handstand_1_corner_launch`: `p01_lead_acrobat` folding from `inputs/start.png`'s opening stride into first palm contact on `studio_floor_slab` (`start_frame`), **full-body vertical two-palm handstand cartwheel apex** with pelvis and both shoes inverted overhead (`contact_frame`), through sequential two-foot landing heading toward `Studio-East` (`end_frame`).\n  - `diagonal_crossover_vault`: `p01_lead_acrobat` and `p02_counter_acrobat` entering the central opposing crossover (`start_frame`, as `p02_counter_acrobat` drops onto `studio_floor_slab` into the low floor-slide), **airborne crossover vault apex** where `p01_lead_acrobat` is completely airborne (`>= 0.30 m` clear of `studio_floor_slab` and `>= 0.30 m` clear above `p02_counter_acrobat`'s sliding body) (`contact_frame`), through `p01_lead_acrobat`'s clean landing East of `p02_counter_acrobat` (`end_frame`).\n  - `spotter_block_carry_and_brace`: `p03_block_spotter` gripping `padded_practice_vault_block` to carry/slide it `>= 1.8 m` into the central-north rebound lane (`start_frame`), setting it flush onto `studio_floor_slab` and kneeling in a two-hand spotter brace (`contact_frame`), through releasing/re-gripping after `p01_lead_acrobat`'s rebound vault (`end_frame`).\n  - `block_rebound_vault`: `p01_lead_acrobat` planting both palms onto the top deck of `padded_practice_vault_block` (`start_frame`), **mid-vault apex** over the `0.55 m` block with palms bearing load on the block and both feet lifted `>= 0.32 m` clear above `studio_floor_slab` (`contact_frame`), through palm release and westward landing toward the Northwest Studio Corner (`end_frame`).\n  - `handstand_2_corner_return`: `p01_lead_acrobat` planting palms on `studio_floor_slab` inside the sunlit Northwest Studio Corner (`start_frame`), **2nd full-body vertical two-palm handstand turnover apex** (`contact_frame`), through stepping down exclusively onto the **left foot** while keeping the right foot airborne (`>= 0.18 m` off `studio_floor_slab`) into the single-leg crouch balance (`end_frame`).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何完整性、首尾双帧相机视锥纯净度（零抢镜核验）、双手倒立手掌承重、对角滑铲腾空跨越三维净空、保护员跪姿扶稳跳箱反弹、多角色三维运动轨迹、无穿模及四分镜运镜评测，请严格按下方 JSON 键名保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 物体名称与基于 1 起始的整数帧号（`1` 至 `384`）：\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_acrobat\": { \"object_names\": [\"<mesh_or_armature_of_curly_haired_lead_contemporary_acrobat_P01>\"] },\n    \"p02_counter_acrobat\": { \"object_names\": [\"<mesh_or_armature_of_counter_diagonal_floor_slide_acrobat_P02>\"] },\n    \"p03_block_spotter\": { \"object_names\": [\"<mesh_or_armature_of_vault_block_carrier_and_kneeling_spotter_P03>\"] },\n    \"p04_floor_sweeper_dancer\": { \"object_names\": [\"<mesh_or_armature_of_midground_curved_floorwork_dancer_P04>\"] },\n    \"p05_rehearsal_director\": { \"object_names\": [\"<mesh_or_armature_of_perimeter_walking_rehearsal_director_P05>\"] },\n    \"padded_practice_vault_block\": { \"object_names\": [\"<flat_topped_beveled_studio_practice_vault_block_and_side_handle_meshes>\"] },\n    \"rolling_boom_speaker_cart\": { \"object_names\": [\"<two_tier_rolling_studio_sound_speaker_cart_handle_and_four_caster_wheel_meshes>\"] },\n    \"studio_floor_slab\": { \"object_names\": [\"<flat_subdivided_horizontal_studio_floor_slab_mesh_only_top_at_z_zero>\"] },\n    \"white_studio_corner_walls\": { \"object_names\": [\"<northwest_corner_walls_stepped_upper_soffit_clerestory_mullion_frame_perimeter_walls_and_ceiling_meshes>\"] }\n  },\n  \"shots\": {\n    \"shot_1_corner_handstand_reveal\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 96\n    },\n    \"shot_2_central_crossover_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 97,\n      \"end_frame\": 204\n    },\n    \"shot_3_elevated_block_vault_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 205,\n      \"end_frame\": 300\n    },\n    \"shot_4_corner_turnover_and_balance\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 301,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"handstand_1_corner_launch\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"diagonal_crossover_vault\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"spotter_block_carry_and_brace\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"block_rebound_vault\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"handstand_2_corner_return\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段绑定与独立解耦规则\n- 请将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 的 `bpy.data.objects` 中真实存在的物体名称。\n- **严格多实体解耦**：全部 9 项核心实体（`p01_lead_acrobat`、`p02_counter_acrobat`、`p03_block_spotter`、`p04_floor_sweeper_dancer`、`p05_rehearsal_director`、`padded_practice_vault_block`、`rolling_boom_speaker_cart`、`studio_floor_slab` 与 `white_studio_corner_walls`）必须作为各自独立的网格集合严格解耦：\n  - 严禁将任何角色与道具或建筑墙地合并为同一网格；严禁将 `padded_practice_vault_block` 合并入 `p03_block_spotter`；严禁将 `rolling_boom_speaker_cart` 合并入 `p05_rehearsal_director`。\n  - **独立平坦细分排练厅地坪板 `studio_floor_slab`**：必须将 `studio_floor_slab` 构建为完全独立的水平矩形厚板（垂直厚度 `>= 0.20 m`，网格细分数 `>= 400` 个三角面，平坦上表面严格对齐 `max(v.z) == 0.000 m`）。**严禁将任何墙体、踢脚线、转角挑檐柱、窗框或软包跳箱合并入 `studio_floor_slab`**，以确保支撑脚防滑步高度基准与法向内缩 BVH 接触检测精准解析真实水平地面。\n  - **首尾双帧视锥绝对纯净（第 `1` 帧与第 `384` 帧）**：中段排练厅全部 6 项群舞角色与道具实体（`p02_counter_acrobat`、`p03_block_spotter`、`p04_floor_sweeper_dancer`、`p05_rehearsal_director`、`padded_practice_vault_block`、`rolling_boom_speaker_cart`）在第 `1` 帧必须 **100% 位于 `shot_1_corner_handstand_reveal` 相机视锥之外**，且在第 `384` 帧必须 **100% 位于 `shot_4_corner_turnover_and_balance` 相机视锥之外**。\n- 请将 `\"events\"` 下所有的 `0` 帧号占位符替换为与动画时间轴一致的 1 起始整数帧号（`1` 至 `384`，且满足 `start_frame <= contact_frame <= end_frame`）：\n  - `handstand_1_corner_launch`：`p01_lead_acrobat` 由 `inputs/start.png` 起势迈步俯身单掌初触 `studio_floor_slab`（`start_frame`），经**第一次全身垂直双手倒立侧手翻最高点**（骨盆与双脚垂直倒立于头部与双肩正上方，`contact_frame`），至双脚依次落地朝 `排练厅东` 进入中央排练区（`end_frame`）。\n  - `diagonal_crossover_vault`：`p01_lead_acrobat` 与 `p02_counter_acrobat` 进入中央对角交汇区且 `p02_counter_acrobat` 下潜贴靠 `studio_floor_slab` 低位滑铲旋转（`start_frame`），经**腾空跨越最高点**（`p01_lead_acrobat` 全身离地净空 `>= 0.30 m` 且距下方 `p02_counter_acrobat` 身体最小三维表面净空 `>= 0.30 m`，`contact_frame`），至 `p01_lead_acrobat` 在东侧稳妥屈膝落地（`end_frame`）。\n  - `spotter_block_carry_and_brace`：`p03_block_spotter` 双手握持搬移/推滑 `padded_practice_vault_block` 行进 `>= 1.8 m` 进入中北侧折返通道（`start_frame`），将其平贴安放于 `studio_floor_slab` 并单膝跪地双手扶稳抵住跳箱（`contact_frame`），至 `p01_lead_acrobat` 撑箱反弹腾空完成后转换手位准备撤箱（`end_frame`）。\n  - `block_rebound_vault`：`p01_lead_acrobat` 回冲双手手掌按压 `padded_practice_vault_block` 顶面软垫（`start_frame`），经**撑箱腾空跨越最高点**（手掌承重按压在 `0.55 m` 跳箱顶面、双脚完全腾空距 `studio_floor_slab` 净空 `>= 0.32 m`，`contact_frame`），至推离跳箱朝西北白墙转角落地（`end_frame`）。\n  - `handstand_2_corner_return`：`p01_lead_acrobat` 回到西北白墙阳光转角双手撑地（`start_frame`），经**第二次全身垂直双手倒立翻转最高点**（`contact_frame`），至**仅左脚单独踏地承重**、右脚全程悬空（离地 `>= 0.18 m`）屈膝缓冲收势进入单腿悬停平衡（`end_frame`）。\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — First-and-Last-Frame Constrained 4D Dynamic World Generation)\n\n1. **Workspace & Allowed Inputs**:\n   - Inspect `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, `inputs/start.png` (Frame `1` boundary spatial anchor), `inputs/end.png` (Frame `384` boundary spatial anchor), and `inputs/granularity_reference.png` (target Fine Articulated Humanoid · Neutral Clay-White geometry and untextured monochrome shading reference) in the current workspace.\n   - Offline sandbox execution only; construct all 3D studio architecture, clerestory window muntin framing, decoupled flat subdivided rehearsal floor slab, practice props, five fine-proportioned articulated humanoid rigs, and 4-shot camera animations procedurally or natively in Blender 4.5 LTS without external asset downloads or UV-projected photo image textures.\n2. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..384` at `24 fps`) containing the sunlit enclosed contemporary dance rehearsal hall (`white_studio_corner_walls`), isolated flat horizontal floor slab (`studio_floor_slab`, `max(v.z) == 0.000 m`, `>= 0.20 m` thick, `>= 400` triangles), all 5 decoupled fine articulated neutral clay-white humanoids (`p01_lead_acrobat` through `p05_rehearsal_director`), `padded_practice_vault_block`, `rolling_boom_speaker_cart` with four rotatable caster wheels, and the 4-shot camera timeline saved cleanly.\n   - `submission/output.mp4`: Rendered `1280 × 720`, `24 fps`, `384 frames` (`16.0 s`), H.264 (`yuv420p`, no audio) video exported directly from `submission/scene.blend`.\n   - `submission/scene_manifest.json`: Valid JSON conforming strictly to `SCENE_MANIFEST.md`.\n3. **Self-Verification Before Completion**:\n   - Render and visually inspect multi-frame contact sheets across all 4 shots (`Frames 1..96`, `97..204`, `205..300`, `301..384`), paying special attention to Frame `1` vs `inputs/start.png` and Frame `384` vs `inputs/end.png`:\n     * Verify strict dual-boundary frustum purity: **only** `p01_lead_acrobat`, `white_studio_corner_walls`, and `studio_floor_slab` may appear inside Frame `1`'s frustum AND inside Frame `384`'s frustum (all 6 rehearsal-hall ensemble entities `p02_counter_acrobat`, `p03_block_spotter`, `p04_floor_sweeper_dancer`, `p05_rehearsal_director`, `padded_practice_vault_block`, and `rolling_boom_speaker_cart` must project `100%` outside the active camera frustum at both `frame = 1` and `frame = 384`).\n     * Verify untextured matte **Fine Articulated Humanoid · Neutral Clay-White** styling matching `inputs/granularity_reference.png` together with directional sunlight casting the steep-diagonal window-mullion shadow grid onto the Studio-North corner wall, strict `180°` `Studio-South` viewing hemisphere preservation across every cut, genuine two-palm full-body vertical handstand inversions in both `Shot 1` and `Shot 4` (pelvis and both feet inverted overhead, zero head/torso floor penetration), `>= 0.30 m` 3D airborne clearance of `p01_lead_acrobat` vaulting over `p02_counter_acrobat`'s low floor-slide in `Shot 2`, physical two-hand spotter carry/brace and two-palm block vault rebound in `Shot 3` followed by eastward block clearing, slip-free planted walking gait on `p05_rehearsal_director`, and exclusive left-foot touchdown into `inputs/end.png`'s single-leg crouch balance with the right foot continuously airborne (`Z >= 0.18 m`) through Frame `384`.\n",
+      "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 首尾帧双锚点约束 4D 动态世界生成）\n\n1. **工作区与允许输入**：\n   - 请读取当前工作区中的 `CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md`、`inputs/start.png`（第 `1` 帧首帧空间与姿态锚点）、`inputs/end.png`（第 `384` 帧末帧空间与姿态锚点）以及 `inputs/granularity_reference.png`（目标「精细肢体 · 纯灰白」白模几何粒度与无贴图素雅泥灰单色着色参考）。\n   - 全程在离线沙盒内通过代码与 Blender 4.5 LTS 原生构建封闭采光现代舞排练厅建筑、高侧窗格栅实体框架、独立平坦细分地坪厚板、排练道具、五名精细比例关节绑定人形角色及四分镜相机动画，禁止外部联网下载资产，禁止将参考照片作为 UV 图像贴图投射到模型表面，亦禁止赋彩色服装贴图。\n2. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：完整包含阳光白角现代舞排练厅围护结构（`white_studio_corner_walls`）、独立水平细分地坪厚板（`studio_floor_slab`，上表面 `max(v.z) == 0.000 m`，厚度 `>= 0.20 m`，`>= 400` 个三角面）、全部 5 名独立解耦精细肢体纯灰白角色（`p01_lead_acrobat` 至 `p05_rehearsal_director`）、软包练习跳箱（`padded_practice_vault_block`）、带四只可转动万向轮的移动音响推车（`rolling_boom_speaker_cart`）以及 4 分镜相机时间轴的 Blender 4.5 LTS 动态场景（`24 fps`，`1..384` 帧）。\n   - `submission/output.mp4`：由 `submission/scene.blend` 直接渲染输出的 `1280 × 720`、`24 fps`、`384 帧`（`16.0 s`）H.264（`yuv420p`）无音频视频。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名规范的 9 项实体、4 分镜与 5 关键事件清单。\n3. **交付前自检要求**：\n   - 请对全部 4 个分镜区间（`1..96`、`97..204`、`205..300`、`301..384`）抽帧渲染自检，并重点比对第 `1` 帧与 `inputs/start.png`、第 `384` 帧与 `inputs/end.png`：\n     * 核实首尾双边界帧视锥绝对纯净：第 `1` 帧与第 `384` 帧相机视锥内**仅**允许出现 `p01_lead_acrobat`、`white_studio_corner_walls` 与 `studio_floor_slab`（排练厅东侧群舞角色与道具 `p02_counter_acrobat`、`p03_block_spotter`、`p04_floor_sweeper_dancer`、`p05_rehearsal_director`、`padded_practice_vault_block` 与 `rolling_boom_speaker_cart` 在第 `1` 帧与第 `384` 帧均必须 `100%` 严格位于当帧相机视锥之外，严禁抢镜）。\n     * 核实与 `inputs/granularity_reference.png` 完全一致的无贴图哑光「精细肢体 · 纯灰白」几何与单色光影、高侧窗斜阳投射在北侧白墙上的标志性双斜杠窗棂阴影格栅、跨四次切镜严格保持 `180°` `排练厅南` 观测半球轴线、第 1 分镜与第 4 分镜两次真实的全身垂直双手倒立翻转（骨盆与双脚垂直倒立于头部正上方，手掌稳固承重且头部/躯干零穿地）、第 2 分镜 `p01_lead_acrobat` 腾空跃过下方低位滑铲 `p02_counter_acrobat` 的三维净空 `>= 0.30 m`、第 3 分镜 `p03_block_spotter` 跪姿扶稳跳箱供 `p01_lead_acrobat` 双掌撑箱反弹并在其越过后向东撤箱清场、`p05_rehearsal_director` 推车行走支撑脚稳固零滑步，以及末段仅左脚单独踏地屈膝承重、右脚持续悬空（`Z >= 0.18 m`）精准收敛至 `inputs/end.png` 的单腿展臂悬停收势。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_157_gen_img\",\n  \"original_task_id\": \"4d_122_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"first_last_frame\",\n  \"modality\": \"text_and_first_last_frames\",\n  \"title\": \"Start-and-End-Frame Sunlit White-Corner Studio 5-Dancer Acrobatics Ensemble: Dual Full-Body Handstand Inversions, Opposing Vault-Over-Slide Crossover, Braced Block Rebound & Single-Leg Balance Finale\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/start.png\",\n      \"role\": \"first_frame\",\n      \"bytes\": 208683,\n      \"sha256\": \"4961ec01871fc7047c42de54ad45477718b189c9a09ef3da9ba0b6d1651bd165\"\n    },\n    {\n      \"path\": \"inputs/end.png\",\n      \"role\": \"last_frame\",\n      \"bytes\": 273769,\n      \"sha256\": \"7f44d8965c75e185ca05f66552358ca13838ac6cd0eeb61e2b8e28749df3c98a\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 987992,\n      \"sha256\": \"fae6f2d56bc975d0c156084d26a9de8f39ed90abae8a923ae90d19244135c9ca\"\n    }\n  ],\n  \"output_specification\": {\n    \"frames\": 384,\n    \"fps\": 24,\n    \"duration_seconds\": 16.0,\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"output_segment\": \"full_sequence\",\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"contemporary_acrobatics_rehearsal_studio\",\n    \"spatial_complexity\": \"multi_zone_studio_corner_and_rehearsal_hall\",\n    \"capabilities\": [\n      \"dual_boundary_frame_spatial_anchoring\",\n      \"strict_boundary_frustum_photobomb_exclusion\",\n      \"dual_full_body_handstand_inversions\",\n      \"opposing_diagonal_vault_over_slide_crossover\",\n      \"spotter_braced_vault_block_rebound\",\n      \"airborne_right_foot_single_leg_crouch_balance\",\n      \"four_shot_studio_cinematography\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 3,\n      \"edit_or_interaction_count\": 7,\n      \"shot_count\": 4,\n      \"duration_seconds\": 16.0,\n      \"frames\": 384,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+      "eval_spec": {
+        "task_id": "4d_157_gen_img",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 13.0,
+          "D2": 15.0,
+          "D3": 24.0,
+          "D4": 23.0,
+          "D5": 12.0,
+          "D6": 13.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_studio_architecture_and_fine_clay_ensemble",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_9_studio_entities_decoupled",
+                "title": "All 9 required studio entities (5 performers p01-p05, padded_practice_vault_block, rolling_boom_speaker_cart, isolated flat studio_floor_slab, and white_studio_corner_walls) present and strictly decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_lead_acrobat",
+                    "p02_counter_acrobat",
+                    "p03_block_spotter",
+                    "p04_floor_sweeper_dancer",
+                    "p05_rehearsal_director",
+                    "padded_practice_vault_block",
+                    "rolling_boom_speaker_cart",
+                    "studio_floor_slab",
+                    "white_studio_corner_walls"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.75,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_static_studio_architecture_and_floor_world_lock",
+                "title": "Static studio architecture (studio_floor_slab and white_studio_corner_walls) remains world-locked with zero drift across all 384 frames and 4 camera cuts",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "studio_floor_slab",
+                    "white_studio_corner_walls"
+                  ],
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D1_fine_clay_white_humanoids_props_and_sunlit_studio_vlm",
+                "title": "Five fine articulated neutral clay-white humanoids, beveled vault block, 4-caster speaker cart, and sunlit enclosed studio hall with corner soffit & diagonal window-mullion shadow grid match granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    300
+                  ],
+                  "num_frames": 8,
+                  "reference_images": [
+                    "inputs/start.png",
+                    "inputs/end.png",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 how faithfully the 3D scene models all 5 humanoids (p01_lead_acrobat with loose curly hair volume, p02_counter_acrobat, p03_block_spotter, p04_floor_sweeper_dancer, p05_rehearsal_director), padded_practice_vault_block with beveled padded top and side carry handles, rolling_boom_speaker_cart with push bar and four distinct round caster wheels, and the enclosed sunlit contemporary dance studio hall (Northwest corner seam with stepped/angled upper corner soffit on the Studio-West return wall, directional sunlight casting the steep-diagonal double-bar and cross-mullion window shadow grid across the Studio-North white wall, and full Studio-East/South/ceiling enclosure) at the Fine Articulated Humanoid Neutral Clay-White style of inputs/granularity_reference.png.",
+                  "pass_criteria": "All 5 performers, both studio props, walls, and floor use untextured matte neutral clay-white / light-gray monochrome shading matching inputs/granularity_reference.png (zero RGB colored garments, zero UV photo textures); all 5 humanoids exhibit fine human proportions with clearly articulated shoulders, elbows, wrists, palms/hands, torso/pelvis, knees, ankles, shoes, and distinct hair/cap silhouettes; the Northwest Studio Corner features the stepped upper soffit and directional diagonal window-mullion shadow grid while the wider rehearsal hall is fully enclosed without exposing any empty void.",
+                  "deduction_focus": "Deduct strictly from 4 if: characters wear RGB colored clothing (such as yellow tops) or UV-projected photo textures instead of untextured neutral clay-white; humanoids are crude unarticulated capsules/cylinders lacking discernible wrists, palms, knees, ankles, or shoes; the rolling cart lacks four round wheels; the Northwest Corner lacks the stepped upper soffit or directional diagonal window-mullion shadow grid; or wide shots expose an unmodeled empty void."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_dual_boundary_anchor_and_zero_photobomb_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_frame1_off_camera_ensemble_exclusion_code",
+                "title": "Frame 1 zero-photobomb boundary purity: all 6 rehearsal-hall ensemble actors and props (p02-p05, padded_practice_vault_block, rolling_boom_speaker_cart) project 100% outside Shot 1 camera frustum at Frame 1",
+                "source": "code_blender",
+                "probe_type": "entity_off_camera_at_frame",
+                "critical": true,
+                "params": {
+                  "frame": 1,
+                  "shot_id": "shot_1_corner_handstand_reveal",
+                  "entity_ids": [
+                    "p02_counter_acrobat",
+                    "p03_block_spotter",
+                    "p04_floor_sweeper_dancer",
+                    "p05_rehearsal_director",
+                    "padded_practice_vault_block",
+                    "rolling_boom_speaker_cart"
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.0,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D2_frame384_off_camera_ensemble_exclusion_code",
+                "title": "Frame 384 zero-photobomb boundary purity: all 6 rehearsal-hall ensemble actors and props (p02-p05, padded_practice_vault_block, rolling_boom_speaker_cart) project 100% outside Shot 4 camera frustum at Frame 384",
+                "source": "code_blender",
+                "probe_type": "entity_off_camera_at_frame",
+                "critical": true,
+                "params": {
+                  "frame": 384,
+                  "shot_id": "shot_4_corner_turnover_and_balance",
+                  "entity_ids": [
+                    "p02_counter_acrobat",
+                    "p03_block_spotter",
+                    "p04_floor_sweeper_dancer",
+                    "p05_rehearsal_director",
+                    "padded_practice_vault_block",
+                    "rolling_boom_speaker_cart"
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.0,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D2_frame1_start_silhouette_edge_ssim",
+                "title": "Frame 1 lead acrobat windup stride and white studio corner structural silhouette alignment against inputs/start.png (Corner-ROI Edge-SSIM)",
+                "source": "code_image",
+                "critical": false,
+                "params": {
+                  "metric": "edge_ssim",
+                  "ref_image": "inputs/start.png",
+                  "frame": 1,
+                  "roi_xywh_norm": [
+                    0.15,
+                    0.08,
+                    0.72,
+                    0.92
+                  ]
+                },
+                "norm": {
+                  "tau_floor": 0.18,
+                  "tau_ceil": 0.52
+                }
+              },
+              {
+                "id": "CP_D2_frame384_end_silhouette_edge_ssim",
+                "title": "Frame 384 single-leg crouch balance and white studio corner structural silhouette alignment against inputs/end.png (Corner-ROI Edge-SSIM)",
+                "source": "code_image",
+                "critical": false,
+                "params": {
+                  "metric": "edge_ssim",
+                  "ref_image": "inputs/end.png",
+                  "frame": 384,
+                  "roi_xywh_norm": [
+                    0.12,
+                    0.12,
+                    0.72,
+                    0.88
+                  ]
+                },
+                "norm": {
+                  "tau_floor": 0.18,
+                  "tau_ceil": 0.52
+                }
+              },
+              {
+                "id": "CP_D2_dual_boundary_pose_and_corner_seam_fidelity_vlm",
+                "title": "Pixel-accurate dual-boundary anchoring: Frame 1 reproduces inputs/start.png windup stride and Frame 384 reproduces inputs/end.png single-leg airborne-right-foot balance with ONLY p01_lead_acrobat visible on both boundary frames (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    1,
+                    8,
+                    16,
+                    368,
+                    376,
+                    384
+                  ],
+                  "clip_pad_frames": 0,
+                  "reference_images": [
+                    "inputs/start.png",
+                    "inputs/end.png",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Compare opening Frames 1..16 against inputs/start.png and closing Frames 368..384 against inputs/end.png on 0-4 (respecting the neutral clay-white styling required by inputs/granularity_reference.png): (1) On Frame 1, is ONLY p01_lead_acrobat visible inside the sunlit white Northwest Studio Corner — vertical corner seam and stepped upper soffit near center (~50-54%), diagonal double-bar window shadow grid on the right wall, right sneaker planted forward pointing screen-right, left heel lifted behind on screen-left, torso leaning into the turn with right arm extended backward-left and left elbow bent forward-right, and ZERO ensemble dancers or props visible? (2) On Frame 384, is ONLY p01_lead_acrobat visible inside the same corner shifted to inputs/end.png's framing — vertical corner seam and stepped upper soffit near x ~ 21% on screen-left, diagonal window shadow grid behind P01, P01 balanced low on a deeply flexed planted left leg near bottom-center (x ~ 55%, shoe pointing screen-right) while the right leg is lifted bent clear off the floor to screen-right (x ~ 65%), torso pitched deeply low and forward-downward with P01's upper back and crown of the head facing toward the Studio-South camera (curly hair fanning upward), anatomical left arm reaching low to screen-left (x ~ 27%) and anatomical right arm reaching high to upper screen-right (x ~ 70%), with ZERO residual ensemble actors or props visible?",
+                  "pass_criteria": "Both Frame 1 and Frame 384 match inputs/start.png and inputs/end.png respectively in solo-performer frustum purity, Northwest Corner seam + stepped upper soffit placement, diagonal window-mullion shadow alignment, and exact 3D body/limb/shoe/arm orientation (including Frame 384's pitched torso with upper back and crown of the head facing toward the camera, planted flexed left leg at x ~ 55%, lifted airborne right leg at x ~ 65%, and wide diagonal counter-balance arms).",
+                  "deduction_focus": "Deduct heavily if any ensemble performer (p02-p05), vault block, or speaker cart photobombs Frame 1 or Frame 384; if P01 faces or steps the wrong screen direction on Frame 1; if P01 faces chest-up/frontal instead of upper-back-and-crown toward the camera or rests both feet on the floor on Frame 384; or if either boundary camera viewpoint starkly mismatches its reference anchor."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_handstand_supports_vault_clearances_and_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_handstand1_planted_palm_floor_support_code",
+                "title": "1st Handstand Cartwheel grounded floor support: p01_lead_acrobat maintains <= 32mm physical palm/shoe support contact on studio_floor_slab for >= 36 frames across handstand_1_corner_launch (zero mid-air levitation)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_acrobat",
+                  "entity_b": "studio_floor_slab",
+                  "event_id": "handstand_1_corner_launch",
+                  "contact_thresh_m": 0.032,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 12.0,
+                  "tau_ceil": 36.0
+                }
+              },
+              {
+                "id": "CP_D3_crossover_p01_airborne_floor_clearance_code",
+                "title": "Genuine airborne crossover leap: p01_lead_acrobat clears studio_floor_slab by >= 0.30m minimum 3D gap across all vertices at diagonal_crossover_vault apex (contact_frame)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_acrobat",
+                  "entity_b": "studio_floor_slab",
+                  "event_id": "diagonal_crossover_vault",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 1,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.1,
+                  "tau_ceil": 0.3
+                }
+              },
+              {
+                "id": "CP_D3_crossover_p01_over_p02_3d_clearance_code",
+                "title": "Safe 3D vault-over-slide separation: p01_lead_acrobat maintains >= 0.30m minimum 3D surface clearance above p02_counter_acrobat at diagonal_crossover_vault apex (contact_frame)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_acrobat",
+                  "entity_b": "p02_counter_acrobat",
+                  "event_id": "diagonal_crossover_vault",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 1,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.08,
+                  "tau_ceil": 0.3
+                }
+              },
+              {
+                "id": "CP_D3_crossover_p02_low_floor_slide_contact_code",
+                "title": "Grounded low floor-slide: p02_counter_acrobat maintains <= 35mm sliding contact with studio_floor_slab for >= 28 frames during diagonal_crossover_vault",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p02_counter_acrobat",
+                  "entity_b": "studio_floor_slab",
+                  "event_id": "diagonal_crossover_vault",
+                  "contact_thresh_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 12.0,
+                  "tau_ceil": 28.0
+                }
+              },
+              {
+                "id": "CP_D3_p03_vault_block_carry_and_kneeling_brace_contact_code",
+                "title": "Spotter physical grip and kneeling brace: p03_block_spotter maintains <= 38mm hand contact on padded_practice_vault_block for >= 90 frames across carry placement and vault bracing (zero telekinetic block movement)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p03_block_spotter",
+                  "entity_b": "padded_practice_vault_block",
+                  "event_id": "spotter_block_carry_and_brace",
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 30.0,
+                  "tau_ceil": 90.0
+                }
+              },
+              {
+                "id": "CP_D3_p01_two_palm_vault_block_push_contact_code",
+                "title": "Two-palm rebound vault contact: p01_lead_acrobat maintains <= 38mm palm contact against padded_practice_vault_block for >= 11 frames during block_rebound_vault",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_acrobat",
+                  "entity_b": "padded_practice_vault_block",
+                  "event_id": "block_rebound_vault",
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 4.0,
+                  "tau_ceil": 11.0
+                }
+              },
+              {
+                "id": "CP_D3_p01_vault_block_airborne_foot_lift_code",
+                "title": "Full-body foot lift over 0.55m vault block: p01_lead_acrobat clears studio_floor_slab by >= 0.32m across all vertices at block_rebound_vault apex (contact_frame)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_acrobat",
+                  "entity_b": "studio_floor_slab",
+                  "event_id": "block_rebound_vault",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 1,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.12,
+                  "tau_ceil": 0.32
+                }
+              },
+              {
+                "id": "CP_D3_p05_speaker_cart_push_and_floor_contact_code",
+                "title": "Director push-bar grasp and grounded caster roll: p05_rehearsal_director and studio_floor_slab both maintain <= 38mm contact with rolling_boom_speaker_cart for >= 140 frames across active perimeter walk",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "p05_rehearsal_director",
+                    "studio_floor_slab"
+                  ],
+                  "entity_b": "rolling_boom_speaker_cart",
+                  "frame_range": [
+                    97,
+                    275
+                  ],
+                  "contact_thresh_m": 0.038,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 45.0,
+                  "tau_ceil": 140.0
+                }
+              },
+              {
+                "id": "CP_D3_handstand2_and_single_leg_finale_floor_support_code",
+                "title": "Grounded 2nd Handstand palm support and planted left-foot single-leg balance on studio_floor_slab over Frames 314-384 (p90 gap <= 25mm, zero floating)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_acrobat",
+                  "entity_b": "studio_floor_slab",
+                  "frame_range": [
+                    314,
+                    384
+                  ],
+                  "stride": 2,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.085
+                }
+              },
+              {
+                "id": "CP_D3_critical_actor_and_prop_collision_avoidance_bvh",
+                "title": "Zero inter-actor and actor-obstacle mesh interpenetration across 5 non-touching ensemble pairs over all 384 frames (2.5mm inset BVH check, stride 2)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_lead_acrobat",
+                      "p02_counter_acrobat"
+                    ],
+                    [
+                      "p01_lead_acrobat",
+                      "p03_block_spotter"
+                    ],
+                    [
+                      "p01_lead_acrobat",
+                      "p04_floor_sweeper_dancer"
+                    ],
+                    [
+                      "p02_counter_acrobat",
+                      "padded_practice_vault_block"
+                    ],
+                    [
+                      "p04_floor_sweeper_dancer",
+                      "rolling_boom_speaker_cart"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D3_load_bearing_support_non_penetration_bvh",
+                "title": "Load-bearing floor and vault-block contact non-penetration across p01_lead_acrobat, padded_practice_vault_block, rolling_boom_speaker_cart, and subdivided studio_floor_slab (8mm contact-skin BVH check)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_lead_acrobat",
+                      "studio_floor_slab"
+                    ],
+                    [
+                      "p01_lead_acrobat",
+                      "padded_practice_vault_block"
+                    ],
+                    [
+                      "padded_practice_vault_block",
+                      "studio_floor_slab"
+                    ],
+                    [
+                      "rolling_boom_speaker_cart",
+                      "studio_floor_slab"
+                    ]
+                  ],
+                  "contact_skin_m": 0.008,
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.25
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_dual_inversion_crossover_vault_and_ensemble_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_p01_outbound_hall_excursion_code",
+                "title": "Outbound rehearsal-hall excursion: p01_lead_acrobat travels >= 4.8m path and >= 3.6m net displacement Eastward out of the Northwest Corner into the central hall over Frames 1-195",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    195
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p01_lead_acrobat",
+                      "min_travel_m": 4.8,
+                      "min_net_displacement_m": 3.6
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_p01_westward_rebound_return_to_corner_code",
+                "title": "Inbound block-vault return excursion: p01_lead_acrobat travels >= 4.5m path and >= 3.4m net displacement Westward back into the Northwest Studio Corner over Frames 196-384",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    196,
+                    384
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p01_lead_acrobat",
+                      "min_travel_m": 4.5,
+                      "min_net_displacement_m": 3.4
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_all_6_ensemble_actors_and_props_trajectories_code",
+                "title": "100% ensemble 3D trajectory verification: p02 (>= 5.0m / >= 1.2m net), p03 (>= 3.4m / >= 0.8m net) & vault block (>= 3.2m / >= 0.8m net), p04 curved floorwork (>= 4.0m / >= 1.8m net), and p05 & speaker cart (>= 4.2m / >= 3.5m net) actively traverse the rehearsal hall",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    384
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p02_counter_acrobat",
+                      "min_travel_m": 5.0,
+                      "min_net_displacement_m": 1.2
+                    },
+                    {
+                      "entity_id": "p03_block_spotter",
+                      "min_travel_m": 3.4,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "padded_practice_vault_block",
+                      "min_travel_m": 3.2,
+                      "min_net_displacement_m": 0.8
+                    },
+                    {
+                      "entity_id": "p04_floor_sweeper_dancer",
+                      "min_travel_m": 4.0,
+                      "min_net_displacement_m": 1.8
+                    },
+                    {
+                      "entity_id": "p05_rehearsal_director",
+                      "min_travel_m": 4.2,
+                      "min_net_displacement_m": 3.5
+                    },
+                    {
+                      "entity_id": "rolling_boom_speaker_cart",
+                      "min_travel_m": 4.2,
+                      "min_net_displacement_m": 3.5
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_dual_handstand_inversions_and_single_leg_landing_causality_vlm",
+                "title": "Physical causality of both Full-Body Handstand Inversions (Shot 1 & Shot 4) and exclusive Left-Foot Touchdown with continuously Airborne Right Foot (Z >= 0.18m) into end.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    1,
+                    20,
+                    38,
+                    54,
+                    72,
+                    314,
+                    328,
+                    342,
+                    356,
+                    370,
+                    384
+                  ],
+                  "clip_pad_frames": 4,
+                  "reference_images": [
+                    "inputs/start.png",
+                    "inputs/end.png"
+                  ],
+                  "question": "Evaluate on 0-4 the physical cause-and-effect execution of BOTH full-body handstand inversions and the closing single-leg balance: (1) In Shot 1 (Frames 1-78), does p01_lead_acrobat carry forward-right momentum from inputs/start.png into sequential two-palm floor plants, push off the floor, and achieve a genuine full-body vertical handstand cartwheel inversion (pelvis and both shoes inverted vertically above head and shoulders, full weight borne on non-sliding planted palms, zero head/torso floor penetration) before touching feet down into the central hall? (2) In Shot 4 (Frames 308-384), returning into the sunlit corner, does p01_lead_acrobat plant both palms on studio_floor_slab for a genuine 2nd full-body vertical handstand turnover (Frames 312-348, rotating pelvis longitudinally over the planted palms), then step down EXCLUSIVELY onto the left sneaker while keeping the right sneaker continuously airborne (>= 0.18m off the floor, NEVER touching down for a two-foot landing) and yielding through the left knee/hip with wide counter-balance arms into inputs/end.png?",
+                  "pass_criteria": "Both handstands achieve true full-body vertical inversion (pelvis and both shoes above head and shoulders) supported solely on planted non-sliding palms without head/torso floor clipping, and the Shot 4 dismount lands exclusively on the flexed left foot while keeping the right foot continuously airborne (>= 0.18m clear of the floor) all the way into Frame 384.",
+                  "deduction_focus": "Deduct strictly from 4 if: either handstand fails to invert pelvis and feet vertically above the head (e.g. a low crouch or half-hop instead of a true handstand); palms hover above the floor or head/shoulders clip into the floor; or the right foot touches the floor during the Shot 4 landing before lifting back up to fake inputs/end.png."
+                }
+              },
+              {
+                "id": "CP_D4_crossover_vault_braced_block_rebound_and_corner_clear_vlm",
+                "title": "Mid-sequence multi-agent causality: airborne crossover vault over P02's low floor-slide, P03's pre-arrival block placement & kneeling brace, P01's two-palm block rebound, and Eastward corner clearing (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    97,
+                    315
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the multi-performer causal choreography across Shots 2 and 3 (Frames 97-315): (1) In Shot 2, do p01_lead_acrobat and p02_counter_acrobat converge on an opposing diagonal where p02 drops into a low sweeping floor-slide (torso Z <= 0.45m) directly underneath p01's explosive Earth-gravity airborne vaulting cartwheel leap (clearing p02 cleanly in 3D without collision)? (2) Simultaneously, does p03_block_spotter physically carry/slide padded_practice_vault_block into p01's westward return lane and drop to a kneeling two-hand brace BEFORE p01 rebounds back? (3) In Shot 3, does p01 sprint back Westward, plant both palms onto the top face of the braced padded_practice_vault_block (with p03 holding it stationary against shear), and vault cleanly over it toward the Northwest Corner? (4) Immediately after p01's vault, does p03 pull/carry padded_practice_vault_block Eastward out of the corner sightline while p02 spirals Eastward, p04 performs a continuous curved contemporary phrase, and p05 pushes rolling_boom_speaker_cart along the perimeter?",
+                  "pass_criteria": "Clean causal sequencing across all 5 performers and 2 props: collision-free airborne crossover vault over low floor-slide, timely spotter block placement and braced kneeling resistance before two-palm vault rebound, post-vault Eastward block clearing out of the Northwest Corner sightline, and continuous organic background rehearsal by P04 and P05.",
+                  "deduction_focus": "Deduct strictly from 4 if: padded_practice_vault_block slides telekinetically without P03's hands or skids away unbraced during P01's vault; P01 runs around the block or passes through it instead of vaulting off its top face with both palms; P01 and P02 miss each other in separate lanes instead of executing an over-under crossover; or P04/P05 stand frozen like statues."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_four_shot_studio_acrobatics_cinematography",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_corner_lock_to_hall_reveal_dolly_code",
+                "title": "Shot 1 (Frames 1-96) holds start.png opening framing then executes >= 2.2m backward/Eastward reveal dolly while keeping p01_lead_acrobat (including 2.05m handstand shoes) safely inside frustum",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_corner_handstand_reveal",
+                  "must_frame_entities": [
+                    "p01_lead_acrobat"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.2,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot2_central_crossover_lateral_dolly_code",
+                "title": "Shot 2 (Frames 97-204) wide lateral studio tracking dolly executes >= 2.8m 3D camera travel while keeping p01, p02, p03, and padded_practice_vault_block continuously framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_central_crossover_dolly",
+                  "must_frame_entities": [
+                    "p01_lead_acrobat",
+                    "p02_counter_acrobat",
+                    "p03_block_spotter",
+                    "padded_practice_vault_block"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.8,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot3_elevated_diagonal_rebound_crane_code",
+                "title": "Shot 3 (Frames 205-300) elevated 3/4 diagonal crane executes >= 2.5m Westward 3D sweep while keeping p01_lead_acrobat, padded_practice_vault_block, and p03_block_spotter framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_elevated_block_vault_crane",
+                  "must_frame_entities": [
+                    "p01_lead_acrobat",
+                    "padded_practice_vault_block",
+                    "p03_block_spotter"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 2.5,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot4_corner_turnover_to_end_anchor_code",
+                "title": "Shot 4 (Frames 301-384) corner tracking camera executes >= 1.1m settling dolly keeping 2nd handstand shoes inside frustum before locking onto exact inputs/end.png framing",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_corner_turnover_and_balance",
+                  "must_frame_entities": [
+                    "p01_lead_acrobat"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 1.1,
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_four_shot_cuts_hemisphere_and_sightlines_vlm",
+                "title": "Four-shot studio cinematography (locked start.png hold & reveal dolly @1-96 -> lateral crossover dolly @97-204 -> elevated 3/4 rebound crane @205-300 -> corner tracking & locked end.png hold @301-384) and strict 180-deg Studio-South hemisphere (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    18,
+                    372
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-96, 97-204, 205-300, 301-384): (1) Distinct focal/elevation grammar from Shot 1's locked corner opening (Frames 1-24) and smooth pullback reveal (Frames 25-96), to Shot 2's wide lateral tracking dolly framing the crossover and multi-depth ensemble, up to Shot 3's elevated (~2.3-2.8m) 3/4 diagonal crane sweeping Westward with the block rebound vault, and down to Shot 4's corner tracking settle into a locked inputs/end.png hold (Frames 363-384); (2) Strict 180-degree Studio-South viewing hemisphere preservation so the Northwest Corner (Studio-West) always stays toward screen-left and the wider rehearsal hall (Studio-East) always stays toward screen-right across every cut; (3) Clean unobstructed sightlines onto palm plants, airborne crossover gap, two-palm block vault, and single-leg touchdown without cropping inverted handstand shoes.",
+                  "pass_criteria": "Crisp match-on-action cuts at Frames 97, 205, and 301, smooth damped camera acceleration/deceleration into locked boundary holds at Frames 1-24 and 363-384, unwavering screen-left (Studio-West corner) vs screen-right (Studio-East hall) 180-degree spatial consistency, and generous framing margin around highest inverted shoes and lowest floor contact patches.",
+                  "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping the white corner to screen-right), if a camera clips through studio walls or actors, if foreground actors occlude the handstands, crossover gap, or block vault, or if inverted handstand feet or planted shoes are cropped off-frame."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_acrobatic_weight_transfer_and_grounded_ensemble_gait",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_director_active_walk_anti_foot_skating_code",
+                "title": "Grounded walking stance stability of p05_rehearsal_director on flat subdivided studio_floor_slab over core active cart-pushing walk window Frames 105-255 (p75 horizontal slip speed <= 0.08 m/s, stride 1)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p05_rehearsal_director"
+                  ],
+                  "floor_entity": "studio_floor_slab",
+                  "frame_range": [
+                    105,
+                    255
+                  ],
+                  "stance_margin_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.45
+                }
+              },
+              {
+                "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm",
+                "title": "Full-body acrobatic & contemporary dance naturalness: wrist/shoulder load compression in handstands, parabolic flight & landing flexion, fluid floor-slide & spiral phrases, weighted block carry, and rolling cart walk (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    384
+                  ],
+                  "clip_pad_frames": 0,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+                  "pass_criteria": "Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+                  "deduction_focus": "Deduct strictly from 4 for rigid mannequin-like torso spinning without limb articulation, sliding planted hands during handstands, ice-skating footsteps on walking/running actors, abrupt linear velocity kinks or mid-air pauses, or frozen non-rotating cart wheels."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_9_studio_entities_decoupled": {
+          "title": "全部 9 项排练厅核心实体（5 名精细角色 p01–p05、软包练习跳箱、移动音响推车、独立平坦细分地坪厚板与白墙阳光排练厅围护结构）齐全且严格独立解耦"
+        },
+        "CP_D1_static_studio_architecture_and_floor_world_lock": {
+          "title": "静态排练厅建筑与地板（studio_floor_slab 与 white_studio_corner_walls）跨 384 帧与四次切镜世界坐标零漂移锁定（<= 2 mm）"
+        },
+        "CP_D1_fine_clay_white_humanoids_props_and_sunlit_studio_vlm": {
+          "title": "5 名精细肢体纯灰白角色、带提手软包跳箱、四轮移动音响推车及带顶部阶梯挑檐与高侧窗斜向双杠窗棂阴影格栅的全封闭排练厅严格匹配粒度参考图（0–4 五档锚定）",
+          "criteria": "4分要求全员5名角色、2件道具与墙地均采用无贴图哑光素雅纯灰白着色（零彩色服装、零照片UV贴图），角色具精细关节手腕手掌脚踝舞鞋与高辨识度发型帽饰，西北转角具顶部阶梯挑檐与真实平行光投射的陡斜窗棂阴影格栅，且四面墙与顶棚完全封闭无虚空。"
+        },
+        "CP_D2_frame1_off_camera_ensemble_exclusion_code": {
+          "title": "第 1 帧零抢镜首帧视锥纯净度探针：东侧排练厅全部 6 项群舞角色与道具（p02–p05、软包跳箱、音响推车）在第 1 帧 100% 严格位于 Shot 1 相机视锥之外"
+        },
+        "CP_D2_frame384_off_camera_ensemble_exclusion_code": {
+          "title": "第 384 帧零抢镜末帧视锥纯净度探针：东侧排练厅全部 6 项群舞角色与道具（p02–p05、软包跳箱、音响推车）在第 384 帧 100% 严格位于 Shot 4 相机视锥之外"
+        },
+        "CP_D2_frame1_start_silhouette_edge_ssim": {
+          "title": "第 1 帧领舞者交叉步起势与西北白墙转角结构剪影对齐 inputs/start.png（转角核心区 Edge-SSIM）"
+        },
+        "CP_D2_frame384_end_silhouette_edge_ssim": {
+          "title": "第 384 帧单腿屈膝展臂悬停收势与西北白墙转角结构剪影对齐 inputs/end.png（转角核心区 Edge-SSIM）"
+        },
+        "CP_D2_dual_boundary_pose_and_corner_seam_fidelity_vlm": {
+          "title": "首尾双边界帧严格 1:1 空间与姿态锚定：第 1 帧精准还原 start.png 向右迈步起势、第 384 帧精准还原 end.png 上背与头顶朝向相机前俯、左腿深屈支撑且右脚悬空展臂平衡，首尾两帧均仅 p01 独舞可见（0–4 五档锚定）",
+          "criteria": "4分要求第1帧与第384帧均严格仅有p01_lead_acrobat与阳光白角可见（零群舞或道具抢镜），转角竖缝与顶部阶梯挑檐位置（第1帧居中约50%、第384帧左移至约21%）、北墙斜向窗棂光影以及首帧交叉步起势、末帧上背部与头顶朝向相机深俯前倾+左腿深屈单足支撑（x~55%）+右腿向画面右侧悬空曲起（x~65%）+左臂左下右臂右上对角展臂剪影均精准还原参考图。"
+        },
+        "CP_D3_handstand1_planted_palm_floor_support_code": {
+          "title": "第一次双手倒立侧手翻真实地面承重探针：handstand_1_corner_launch 期间 p01_lead_acrobat 与 studio_floor_slab 保持 <= 32 mm 掌/鞋支撑接触持续 >= 36 帧（零悬空漂浮）"
+        },
+        "CP_D3_crossover_p01_airborne_floor_clearance_code": {
+          "title": "对角交汇真实抛物线腾空离地探针：diagonal_crossover_vault 最高点帧（contact_frame）p01_lead_acrobat 全身距 studio_floor_slab 最小三维离地净空 >= 0.30 m"
+        },
+        "CP_D3_crossover_p01_over_p02_3d_clearance_code": {
+          "title": "对角腾空跨越滑铲安全三维净空探针：diagonal_crossover_vault 最高点帧（contact_frame）p01_lead_acrobat 距下方 p02_counter_acrobat 最小三维表面净空 >= 0.30 m"
+        },
+        "CP_D3_crossover_p02_low_floor_slide_contact_code": {
+          "title": "反向舞者低位贴地滑铲接触探针：diagonal_crossover_vault 期间 p02_counter_acrobat 与 studio_floor_slab 保持 <= 35 mm 贴地滑行接触持续 >= 28 帧"
+        },
+        "CP_D3_p03_vault_block_carry_and_kneeling_brace_contact_code": {
+          "title": "保护员双手搬移与单膝跪姿扶箱接触探针：spotter_block_carry_and_brace 期间 p03_block_spotter 与 padded_practice_vault_block 保持 <= 38 mm 物理握扶接触持续 >= 90 帧（零隔空自滑）"
+        },
+        "CP_D3_p01_two_palm_vault_block_push_contact_code": {
+          "title": "领舞者双掌撑按软包跳箱顶面反弹接触探针：block_rebound_vault 期间 p01_lead_acrobat 与 padded_practice_vault_block 保持 <= 38 mm 掌箱推撑接触持续 >= 11 帧"
+        },
+        "CP_D3_p01_vault_block_airborne_foot_lift_code": {
+          "title": "撑箱跨越全身双脚腾空离地探针：block_rebound_vault 最高点帧（contact_frame）p01_lead_acrobat 全身与双脚距 studio_floor_slab 最小离地净空 >= 0.32 m"
+        },
+        "CP_D3_p05_speaker_cart_push_and_floor_contact_code": {
+          "title": "排练指导双手扶把推车及万向轮贴地滚动探针：Frames 97–275 期间 p05_rehearsal_director 与 studio_floor_slab 同步与 rolling_boom_speaker_cart 保持 <= 38 mm 接触持续 >= 140 帧"
+        },
+        "CP_D3_handstand2_and_single_leg_finale_floor_support_code": {
+          "title": "第二次双手倒立掌撑与末段左脚单足支撑贴地探针：Frames 314–384 全程 p01_lead_acrobat 与 studio_floor_slab 保持稳固承重接触（p90 间隙 <= 25 mm，零悬浮）"
+        },
+        "CP_D3_critical_actor_and_prop_collision_avoidance_bvh": {
+          "title": "五组关键非接触角色与道具配对（p01-p02、p01-p03、p01-p04、p02-跳箱、p04-推车）全片 384 帧零体积穿模（2.5 mm 内缩 BVH 逐 2 帧严苛检测）"
+        },
+        "CP_D3_load_bearing_support_non_penetration_bvh": {
+          "title": "承重接触面抗深陷穿模探针：p01、软包跳箱、移动音响推车与独立细分地坪厚板 studio_floor_slab 全片 384 帧无穿地深陷（8 mm 接触表皮内缩 BVH 检测）"
+        },
+        "CP_D4_p01_outbound_hall_excursion_code": {
+          "title": "领舞者去程出角冲入中央大厅三维位移探针：Frames 1–195 期间 p01_lead_acrobat 累计路径 >= 4.8 m 且向东远离西北转角净位移 >= 3.6 m"
+        },
+        "CP_D4_p01_westward_rebound_return_to_corner_code": {
+          "title": "领舞者撑箱反弹西向折返白角三维位移探针：Frames 196–384 期间 p01_lead_acrobat 累计路径 >= 4.5 m 且向西返回西北转角净位移 >= 3.4 m"
+        },
+        "CP_D4_all_6_ensemble_actors_and_props_trajectories_code": {
+          "title": "全场其余 6 项运动体 100% 三维轨迹与净位移覆盖核验：p02（>= 5.0 m / 净 >= 1.2 m）、p03（>= 3.4 m / 净 >= 0.8 m）与跳箱（>= 3.2 m / 净 >= 0.8 m）、p04 弧线现代舞（>= 4.0 m / 净 >= 1.8 m）、p05 与音响推车（>= 4.2 m / 净 >= 3.5 m）真实空间运动"
+        },
+        "CP_D4_dual_handstand_inversions_and_single_leg_landing_causality_vlm": {
+          "title": "首尾两次全身垂直双手倒立翻转（Shot 1 & Shot 4）与末段仅左脚单独踏地、右脚全程悬空（Z >= 0.18 m）落入 end.png 的物理因果链（0–4 五档锚定）",
+          "criteria": "4分要求两次双手倒立均实现真正的骨盆与双脚垂直倒立过顶、双掌稳固撑地零滑移且头肩零穿地；第4分镜倒立下落后必须仅由左脚单独踏地屈膝缓冲承重，右脚自倒立离地起至第384帧全程保持离地悬空（>=0.18m）绝不双脚落地后再抬脚作弊。"
+        },
+        "CP_D4_crossover_vault_braced_block_rebound_and_corner_clear_vlm": {
+          "title": "中段五人排练厅并发物理因果链：对角低位滑铲腾空跨越 + 保护员提前搬箱跪姿抵稳 + 领舞者双掌撑箱反弹折返 + 撑箱后向东撤箱清角及外围群舞推车协同（0–4 五档锚定）",
+          "criteria": "4分要求P02低位贴地滑铲从P01抛物线腾空跨越正下方无碰撞穿过；P03在P01折返前将跳箱搬入通道并单膝跪地双手抵稳，P01双掌真实按压跳箱顶面腾空越过且跳箱零滑移；随后P03携箱向东撤离转角视线，P04连续弧线舞动、P05稳步推行音响推车。"
+        },
+        "CP_D5_shot1_corner_lock_to_hall_reveal_dolly_code": {
+          "title": "分镜 1（Frames 1–96）首帧锁定与后拉右摇揭示探针：相机三维位移 >= 2.2 m 且全程安全框入 p01（含高达 2.05 m 的倒立双脚）"
+        },
+        "CP_D5_shot2_central_crossover_lateral_dolly_code": {
+          "title": "分镜 2（Frames 97–204）中央排练厅宽幅横向推轨探针：相机三维位移 >= 2.8 m 且全程稳框 p01、p02、p03 与软包练习跳箱"
+        },
+        "CP_D5_shot3_elevated_diagonal_rebound_crane_code": {
+          "title": "分镜 3（Frames 205–300）高机位四分之三斜向折返摇臂探针：相机向西三维横掠 >= 2.5 m 且全程稳框 p01、软包跳箱与保护员 p03"
+        },
+        "CP_D5_shot4_corner_turnover_to_end_anchor_code": {
+          "title": "分镜 4（Frames 301–384）白角跟拍推进与落幅锁定探针：相机平滑推进 >= 1.1 m 完整框入第二次倒立双脚并无缝锁定 end.png 终帧构图"
+        },
+        "CP_D5_four_shot_cuts_hemisphere_and_sightlines_vlm": {
+          "title": "四分镜现代舞排练厅视听语言（首帧锁定与后拉揭示 @1–96 -> 横向交汇推轨 @97–204 -> 高机位折返摇臂 @205–300 -> 转角推进定格 end.png @301–384）及排练厅南 180° 半球轴线一致性（0–4 五档锚定）",
+          "criteria": "4分要求@97/@205/@301准时动作顺接切镜，首尾分别在1–24帧与363–384帧平顺锁定参考图机位，全程严守排练厅西（白墙转角）在左、排练厅东（开阔大厅）在右的180°轴线不翻转，且两次倒立最高脚尖与全部掌/足接触点清晰无遮挡不裁切。"
+        },
+        "CP_D6_director_active_walk_anti_foot_skating_code": {
+          "title": "核心连续推车步行窗口（Frames 105–255，逐帧 stride 1）排练指导防滑步探针：p05_rehearsal_director 在独立平坦 studio_floor_slab 上的支撑脚水平滑移速度（p75 <= 0.08 m/s）"
+        },
+        "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm": {
+          "title": "全员五角色与推车生物力学自然度：双手倒立腕肘肩真实承重、抛物线腾空与单腿深屈缓冲平衡、低位滑铲旋身起立、负重搬箱抵扶、弧线现代舞流动及交替踏步万向轮滚动（0–4 五档锚定）",
+          "criteria": "4分要求P01两次倒立手掌锁死地面且腕肩有真实承重感、空中跨越与撑箱弧线顺畅、单腿落地有深沉踝膝髋屈曲卸力与双臂卷发随动平衡（零僵硬T姿旋转或突兀死冻结），P02滑铲起立连贯，P03搬箱扶箱具真实负重倾角，P04舞姿流畅，P05交替踏步零溜冰且推车四轮真实滚动。"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
     },
     "4d_147_gen_img": {
       "task_id": "4d_147_gen_img",
@@ -35987,6 +38163,3831 @@ window.SCENECOMPASS_BUNDLE = {
         },
         "CP_D6_freestyle_stroke_parabolic_dive_and_official_gait_vlm": {
           "title": "8 名泳者交替自由泳移臂划水滚身打腿、登台重心转移与折叠下探转水平流线抛物线跳水生物力学，以及 2 名池畔裁判实地交替步态与屈髋俯身执裁动作自然度（0–4 锚定）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
+    "4d_159_gen_img": {
+      "task_id": "4d_159_gen_img",
+      "title_en": "Offensive-Zone Ice-Hockey Drill & Scrimmage Defense: 4-Cone Crossover Slalom, Toppled Cone #3, Mohawk Blind Drop-Pass, Goalie Dive vs Top-Shelf One-Timer, Red Goal Beacon, Ice-Spray Stop & Persistent Rink Audit",
+      "title_zh": "冰球进攻区战术演练与实战对抗防守：四桩交叉步高速绕桩、冰刀刮倒 3 号锥桶、莫霍克双刀间盲传、门将蝶式飞扑 vs 一击挂上角破门、进球红灯触发、双刀急停刮冰雾与全场持久状态核验（四分镜 · 20秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "空间蓝图四维生成",
+      "subtype_en": "Spatial Blueprint to 4D",
+      "granularity_label_zh": "关节体块白模 · 物体纯色",
+      "granularity_label_en": "Articulated Volumetric Blockout · Object-Level Solid Color",
+      "specs": {
+        "resolution": "1920 × 1080",
+        "fps": "24 fps",
+        "frames": 480,
+        "duration": "20.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "双蓝图职责解耦与关节体块物体纯色白模（Articulated Volumetric Blockout · Object-Level Solid Color）：彻底剥离 R1/R2 虚线箭头、时间戳卡片与重影叠层，全员 5 名冰上角色、3 支球杆、冰球、4 只锥桶、中空敞口球门、顶部进球红灯、三维冰雾与 360° 室内阶梯看台均采用无贴图哑光物体级纯色（零球衣印号/队徽贴图）",
+        "五人攻防与执裁鲜活赛场耦合：在 100% 保持 R1/R2 前景构图的基础上融入门区门将 P03 横向蝶式下劈抓手套飞扑（高角打穿不挡视线）、回防后卫 P04 保持 >=1.8m 安全净距俯身单手伸杆封堵慢半拍后向北界墙滑开，以及东北角外围裁判 P05 就位并在入网亮灯瞬间平伸手臂判定进球",
+        "严密牛顿物理因果与三项跨镜头持久世界状态：非父子绑定真实拨球微滑行 → 后跟冰刀物理接触刮倒 3 号锥桶向东南滑行停稳（Frames 160–480 持久横卧） → 双刀间莫霍克盲传与不停球一击抽射跨切镜弹道延续 → 撞击右上后网窝瞬间因果点亮红灯（严禁提前亮灯）且冰球落定门内冰面（Frames 324–480 持久静止）",
+        "适配冰上滑行物理的确定性评测工程：严禁对冰上滑行者误用步行防滑步探针，改由细分平顶冰面层（max Z==0.000m）全程接地接触、高速绕桩至急停刹停（<0.6 m/s）速度对比、拍球控制包络、分级 BVH 零穿模以及南侧 180° 半球四机位视锥联合审计"
+      ],
+      "highlights_en": [
+        "Reference Role Decoupling & Object-Level Solid Color Articulated Blockout: Strips all non-diegetic R1/R2 arrows, callout badges, and ghost overlays while rendering all 5 articulated skaters, sticks, puck, cones, hollow open-mouth goal cage, emissive red beacon, 3D ice spray, and 360-deg tiered arena bowl in untextured matte object-level solid colors matching inputs/granularity_reference.png",
+        "Five-Skater Offensive Drill & Live Scrimmage Defense: Preserves 100% of R1/R2 foreground compositions while integrating crease goaltender P03's lateral butterfly glove-reach dive (beaten cleanly high without occluding goal/beacon sightlines), backchecking defenseman P04's >=1.8m trailing sprint and split-second-late one-handed stick poke, and corner referee P05's synchronized arm-thrust GOAL signal",
+        "Unbroken Newtonian Causality & Three Persistent Rink States: Unparented blade-tap stickhandling -> trailing-skate clip tipping & sliding Cone #3 to permanent southeast rest -> heel-to-heel Mohawk between-skates drop-pass -> no-trap >=14 m/s one-timer match-cut into upper back netting -> strictly post-impact red beacon illumination & puck resting permanently inside the cage",
+        "Ice-Skating-Aware Deterministic Evaluation Architecture: Zero planted-walk foot-skating false-positive traps on gliding ice skaters; combines Z=0 subdivided ice-slab blade support, high-speed slalom vs sharp hockey-stop deceleration contrast, blade-originated 3D spray coupling, split-BVH non-penetration, and 4-shot South-hemisphere NDC frustum audits"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/R1_staging_overview.jpg（进攻区俯视空间布局、固定罗盘与南侧四机位轨道规划蓝图）",
+          "label_en": "inputs/R1_staging_overview.jpg (Offensive-Zone Spatial Choreography, Compass & 4-Camera South-Rail Blueprint)",
+          "path": "media/4d_159_gen_img/R1_staging_overview.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/R2_shot_state_board.jpg（四分镜构图演进与三项持久冰场状态里程碑板）",
+          "label_en": "inputs/R2_shot_state_board.jpg (Four-Shot Composition & Persistent Rink-State Storyboard)",
+          "path": "media/4d_159_gen_img/R2_shot_state_board.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "4D 白模粒度标尺 · inputs/granularity_reference.png（关节体块白模 · 物体纯色）",
+          "label_en": "4D White-Model Granularity Ruler · inputs/granularity_reference.png (Articulated Volumetric Blockout · Object-Level Solid Color)",
+          "path": "media/4d_159_gen_img/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Offensive-Zone Ice-Hockey Drill & Live Scrimmage Defense: 4-Cone Crossover Slalom, Toppled Cone #3, Mohawk Blind Drop-Pass, Goalie Dive vs Top-Shelf One-Timer, Red Goal Beacon, Ice-Spray Stop & Persistent Rink Audit\n\n**Task ID:** `4d_159_gen_img` · **Track:** `4D_Track` · **Subtype:** `spatial_blueprint` (`Spatial Blueprint & Four-Shot State-Board to 4D`)\n**Output Video:** `1920 × 1080` · `24 fps` · `480 frames` (`20.0 s`) · `4 Multi-Camera Shots` · `H.264` (`no audio`) · **Engine:** `Blender 4.5 LTS`\n\n---\n\n## 1. Mission Overview & Decoupled World Timeline\n\nConstruct one continuous, physically coherent **20.0-second (`480-frame` at `24 fps`) 5-skater offensive-zone ice-hockey scrimmage drill** in **Blender 4.5 LTS**, captured across **four independent South-side broadcast cameras (`CAM 1`–`CAM 4`)** on a single shared 3D world timeline:\n\n1. **Phase & Shot 1 (`Frames 1–156`, `0.00–6.50 s`, `CAM 1` lateral South-glass tracking dolly, `~28 mm`)**: Lead playmaker `p01_blue_playmaker` enters eastward from the neutral-zone blue line stickhandling `hockey_puck` through a banked S-curve crossover slalom around four staggered cones (`slalom_cone_01`–`slalom_cone_04`), **accidentally clips `slalom_cone_03` with the trailing right skate around `~4.9 s` (`Frames 112–124`)—tipping `slalom_cone_03` `~90°` onto its side and sliding it southeast to permanent rest on the ice**—and weaves cleanly past upright `slalom_cone_04` while `slalom_cone_01`, `slalom_cone_02`, and `slalom_cone_04` remain upright through `Frame 480`.\n2. **Phase & Shot 2 (`Frames 157–276`, `6.50–11.50 s`, `CAM 2` medium-tight high-slot three-quarter tracking view, `~35 mm`)**: In the high-slot transfer pocket east of `slalom_cone_04`, `p01_blue_playmaker` opens hips heel-to-heel into a **Mohawk pivot / wide backward-gliding stance (`7.0–9.0 s`)** and feeds a **blind between-skates drop-pass** sliding `hockey_puck` cleanly through the open gate between `P01`'s own moving skates onto the tape of trailing winger `p02_teal_shooter`, who arrives along the south-slot lane pursued at `>= 1.8 m` separation by backchecking defenseman `p04_backchecking_defenseman`. Without trapping or parking the puck, `P02` winds `hockey_stick_02` high and launches a high-velocity **one-timer slapshot (`v_puck >= 14 m/s`, `~10.5–11.5 s`)** toward the upper corner of `goal_net_frame` just ahead of `P04`'s desperate lunging stick poke.\n3. **Phase & Shot 3 (`Frames 277–384`, `11.50–16.00 s`, `CAM 3` wide offensive-zone goal & crease view, `~24 mm`)**: Continuing seamlessly across the `Frame 276 -> 277` match-on-action cut, `hockey_puck` rockets top-shelf past opposing goaltender `p03_crease_goaltender`—who drops into an explosive **lateral butterfly pad-flare and high glove-reach dive** toward the north side of the crease—clears below the crossbar and inside the post (`~Frames 284–296`), strikes the upper back goal mesh, drops onto `ice_rink_slab` inside `goal_net_frame`, and remains stationary inside the cage through `Frame 480`. Immediately upon goal-mesh impact (`Frames 288–294`), crossbar-mounted `goal_red_beacon` switches causally from dark unlit **OFF** (`Frames 1–284`) to **bright glowing emissive RED ON (`Frames 290–480`, persistent)** as north-east perimeter official `p05_corner_referee` thrusts an extended arm forward pointing at the cage to signal `\"GOAL!\"`. Right behind the goal beat (`13.0–15.0 s`), `p01_blue_playmaker` carves across the north-west top edge of the goal crease and digs both parallel skate edges into a **hard lateral two-blade hockey stop**, decelerating sharply to near-rest while ejecting an explicit 3D **`ice_spray_plume`** burst across the crease foreground.\n4. **Phase & Shot 4 (`Frames 385–480`, `16.00–20.00 s`, `CAM 4` raised South-East wide rink-state audit view, `~24 mm`)**: Pushing freshly out of the stopped stance into open near-side slot ice south-west of the crease, `p01_blue_playmaker` lifts the free skate clear of the ice, raises both arms and `hockey_stick_01` high overhead, and executes a **balanced upright single-blade `360°` celebration spin** (`>= 1` full upright revolution on one supporting skate blade) before replanting both blades to exchange a clean reachable-distance stick-tap salute with `p02_teal_shooter`, while the wide return framing simultaneously audits **all persistent rink states**: toppled `slalom_cone_03` lying sideways on the left, `hockey_puck` resting inside `goal_net_frame` on the right, and illuminated `goal_red_beacon` glowing red atop the cage.\n\nEvery interaction must hold in true 3D world space even when inspected from diagnostic cameras outside `CAM 1`–`CAM 4`. Across every editorial cut (`156 -> 157`, `276 -> 277`, `384 -> 385`), adjoining frames must preserve continuous 3D world positions, orientations, linear/angular velocities, and causal states at `dt = 1/24 s`.\n\n---\n\n## 2. Reference Role Decoupling & White-Model Visual Granularity\n\n1. **`inputs/R1_staging_overview.jpg` (Top-Down Oblique Spatial & Camera-Rail Blueprint)**:\n   - Governs the **fixed offensive-zone compass**, staggered west-to-east cone corridor, `P01`'s central crossover slalom -> Mohawk drop-pass -> north-crease braking -> near-side celebration loop, `P02`'s offset south-slot trailing approach and high-slot one-timer lane, the west-facing east-end goal cage + red semicircular crease, and the South-glass exterior camera rail (`CAM 1`–`CAM 4`).\n   - **Strict Non-Diegetic Filter**: All dashed route arrows, multiple ghosted pose snapshots of the same skater, floating white timestamp callout cards (`Start`, `0-6s`, `4.9s Clip Cone #3`, `7-9s Drop-Pass`, `10-12s`, `13-15s`, `16-20s End`), yellow shot-trajectory beams, 2D compass-rose graphics, `Legend` cards, and physical camera-tripod / blue-frustum icons in `R1` are **non-diegetic 2D diagram annotations**. Render **zero** 2D/3D arrows, labels, ghost duplicates, shot beams, or visible camera-icon props; instantiate exactly one live 3D rig per entity across the timeline.\n2. **`inputs/R2_shot_state_board.jpg` (Four-Shot Visual Progression & Persistent State Milestones)**:\n   - Governs the **four-shot editorial framing and causal state milestones**:\n     * Panel `01` (`0–6.5 s`, `28 mm`): Lateral view of `P01`'s crossover slalom, knocked-over `slalom_cone_03` lying sideways behind the clip while `slalom_cone_01`, `slalom_cone_02`, and `slalom_cone_04` remain upright.\n     * Panel `02` (`6.5–11.5 s`, `35 mm`): Low-medium three-quarter view framing `P01`'s wide Mohawk stance with clear ice and `hockey_puck` visible between `P01`'s skates as `P02` winds up on the right for the one-timer.\n     * Panel `03` (`11.5–16.0 s`, `24 mm`): Offensive-zone goal & crease view capturing `hockey_puck` inside the upper back netting, `goal_red_beacon` lit bright red atop the crossbar, `P01`'s two-blade hockey stop throwing `ice_spray_plume`, and `P02`'s follow-through on a separate south-slot line. *(Note: Panel `03` compresses the goal beat into one still illustration—in 4D time, `goal_red_beacon` MUST NOT light up while the puck is still approaching; it switches ON strictly upon goal-mesh entry!)*\n     * Panel `04` (`16.0–20.0 s`, `24 mm`): Raised South-side wide return view framing `P01`'s raised-arms single-blade spin and `P02` gliding alongside in center open ice, flanked simultaneously by toppled `slalom_cone_03` on the left and `goal_net_frame` containing the resting `hockey_puck` beneath the still-glowing `goal_red_beacon` on the right.\n3. **`inputs/granularity_reference.png` (Target White-Model Granularity — Articulated Volumetric Blockout · Object-Level Solid Color)**:\n   - Governs **3D geometric abstraction and shading** exclusively (overriding the photorealistic NHL jersey textures, logos, and facial details drawn in `R1`/`R2`):\n     * **Articulated Volumetric Block-Figure Skaters**: Model all 5 skaters (`p01_blue_playmaker` through `p05_corner_referee`) as clean, articulated volumetric block-figure proxies matching `inputs/granularity_reference.png`: rounded/helmeted head block with a simple horizontal visor band, distinct articulated chest and pelvis blocks, two-segment articulated upper/lower arms with clean block/mitten hand proxies, two-segment articulated thighs and shins, and distinct skate boot blocks fitted with thin vertical blade runners (`p03_crease_goaltender` additionally wears recognizable rectangular goalie leg-pad blocks, a blocker rectangular forearm block, a catcher mitt block, and a wide-paddle goalie stick).\n     * **Untextured Matte Object-Level Solid Colors**: Shade every decoupled object in clean, matte, noise-free **object-level solid colors** with clear contact shadows—**zero** printed jersey numbers (`14`, `27`), **zero** team crests or stripe decals, **zero** skate/stick brand graphics, **zero** UV-projected photographs, and **zero** mirror/glossy raytraced ice reflections:\n       - `p01_blue_playmaker`: Matte deep navy blue solid color (with distinct dark-charcoal/slate skate boots & light-gray steel blades, decoupled tan/charcoal `hockey_stick_01`).\n       - `p02_teal_shooter`: Matte vibrant teal-cyan solid color (decoupled charcoal/light-slate `hockey_stick_02`).\n       - `p03_crease_goaltender`: Matte steel-gold / warm slate-ivory solid color for clear contrast against the red goal frame and pale ice.\n       - `p04_backchecking_defenseman`: Matte burgundy-crimson / dark rust-umber solid color (decoupled `hockey_stick_04`).\n       - `p05_corner_referee`: Matte warm dove-gray / charcoal official solid color (skating without a stick).\n       - `hockey_puck`: Matte jet-black cylindrical puck (`~0.08–0.11 m` diameter × `0.025–0.035 m` height for crisp 1080p legibility).\n       - `slalom_cone_01`–`slalom_cone_04`: Matte safety-orange tapered cones on square base flanges (optional simple flat white collar band geometry is allowed, zero image textures).\n       - `goal_net_frame` & `goal_red_beacon`: Matte goal-post red tubular frame (`~1.83 m` wide × `1.22 m` high × `~1.05 m` deep) with open hollow front mouth and semi-open/light-gray back & side mesh proxy; `goal_red_beacon` mounted atop the crossbar center transitions from dark unlit crimson (`OFF`) to bright high-emission red (`ON`).\n       - `ice_spray_plume`: Matte bright ice-white 3D faceted particle/wedge cluster meshes.\n       - `ice_rink_slab` & `rink_dasher_boards_and_glass`: Cool pale-white matte ice slab (`Z = 0.000 m`) with flush flat-color offensive-zone markings (blue line, red goal line, red faceoff circles/dots, pale-red semicircular goal crease); surrounding white dasher boards with yellow base kickplate and blue top rail, clear translucent plexiglass panels with slim vertical mullions, and stepped dark-slate tiered arena seating & aisle masses forming a complete 360-degree indoor arena bowl (zero empty background void).\n\n---\n\n## 3. Fixed World Compass, 180-Degree South Hemisphere Rule & Subdivided Ice Slab\n\n- **Fixed Right-Handed World Compass** (metric units in meters, anchored to `R1_staging_overview.jpg`):\n  * **`Rink-East (+X)`**: Direction of offensive attack toward `goal_net_frame`, the red goal crease, and the curved east end boards (always **screen-right**).\n  * **`Rink-West (-X)`**: Neutral-zone blue-line entry side (always **screen-left**).\n  * **`Rink-North (+Y)`**: Far dasher boards, plexiglass, and tiered north arena seating bowl (always **background / screen-depth**).\n  * **`Rink-South (-Y)`**: Near foreground dasher boards and exterior broadcast camera rail (`CAM 1`–`CAM 4`).\n  * **`Up (+Z)`**: Vertical axis perpendicular to the horizontal ice sheet (`Z = 0.000 m`).\n- **Strict 180-Degree South Camera Hemisphere Rule**:\n  * All four cameras (`CAM 1`, `CAM 2`, `CAM 3`, `CAM 4`) operate strictly on the **`Rink-South` (`-Y` / South-East)** side of the action axis looking northward / north-eastward / north-westward across the ice. Never cross north of the play line, ensuring `Rink-West (-X)` (cone entry) remains consistently on **screen-left** and `Rink-East (+X)` (`goal_net_frame`) remains consistently on **screen-right** across all three cuts.\n- **Engineering Requirement — Subdivided Flat-Top `ice_rink_slab`**:\n  * Model `ice_rink_slab` as a watertight, finite-thickness (`>= 0.20 m` thick, e.g., spanning `Z = -0.25 m` to `Z = 0.000 m`), **subdivided (`>= 500` triangles)** horizontal slab whose upper skating surface lies strictly at **`max(v.z) == 0.000 m`**.\n  * Keep all dasher boards, kickplates, plexiglass panels, mullions, and tiered arena seating strictly decoupled inside `rink_dasher_boards_and_glass`—never merge raised board geometry into `ice_rink_slab`.\n\n---\n\n## 4. Cast Separation: `[R1/R2 Blueprint Core]` vs `[Added Living-World Rink Cast]`\n\nTo preserve 100% visual fidelity to `R1_staging_overview.jpg` and `R2_shot_state_board.jpg` while embedding the drill inside a live 5-skater offensive-zone scrimmage, stage the two entity groups as follows:\n\n### A. `[R1/R2 Blueprint Core Entities]`\n- **`p01_blue_playmaker` + `hockey_stick_01`**: Primary puck-handler entering eastward across the west blue line along the central cone corridor (`~20–30 m` total 3D curved travel over `20.0 s`).\n- **`p02_teal_shooter` + `hockey_stick_02`**: Trailing offensive winger entering along the south-slot approach lane (`~14–22 m` total 3D travel), timed to arrive at the high-slot one-timer pocket as `P01`'s between-skates drop-pass arrives (`~9.5–11.2 s`).\n- **`hockey_puck`**: Single black puck progressing through one unbroken causal chain (unparented stickhandling -> between-skates drop-pass -> high-velocity one-timer flight -> upper back-mesh strike & drop onto goal ice -> permanent rest inside `goal_net_frame`).\n- **`slalom_cone_01`, `slalom_cone_02`, `slalom_cone_03`, `slalom_cone_04`**: Four staggered orange cones placed west-to-east along the central approach with realistic crossover spacing (`~3.0–3.8 m` apart). Cones `01`, `02`, and `04` remain rigidly upright at `Z = 0.000 m` throughout `Frames 1–480`; only `slalom_cone_03` is clipped and permanently toppled.\n- **`goal_net_frame`, `goal_red_beacon`, `ice_spray_plume`**: Anchored west-facing east-end goal cage, crossbar-center red goal light beacon (`OFF` -> `ON` upon goal entry), and explicit 3D ice-shaving spray plume (`Shot 3` hockey stop).\n\n### B. `[Added Living-World Rink Cast]` (3 Supporting Rink Actors)\n- **`p03_crease_goaltender`**: Stationed east at the front/north-central edge of the semicircular red goal crease facing west (`naturally east of Shot 1's tight lateral cone-slalom view`). Shuffles across the top of the crease tracking `P01`'s entry and `P02`'s wind-up (`Shots 1–2`), then drops into an explosive **lateral butterfly pad-flare and high glove-side reach dive toward the north side of the crease (`Frames 264–312`)** as `P02`'s one-timer rockets past high top-shelf. **Sightline Rule**: Route `P03`'s butterfly dive slightly toward the north post so `P03` is beaten cleanly high without blocking `CAM 3` or `CAM 4`'s sightline into the goal mouth, onto the resting `hockey_puck`, or onto `goal_red_beacon`, then recover `P03` to a kneeling/crouched post-goal stance near the north edge of the crease in `Shot 4` (`>= 1.8 m` total 3D crease/dive motion, zero interpenetration with `goal_net_frame`).\n- **`p04_backchecking_defenseman` + `hockey_stick_04`**: Starts near the west neutral-zone blue line behind `P02` (outside `Shot 1`'s opening slalom foreground) and sprints eastward (`~3.5–4.8 m/s`, `>= 13.0 m` total 3D travel) chasing `p02_teal_shooter` along the south-west slot lane at **`>= 1.8 m` safe body separation** during `Shots 1–2`. As `P02` winds up and strikes the one-timer (`~10.5–11.5 s`), `P04` lunges forward on extended stride thrusting `hockey_stick_04` out one-handed along the ice in a desperate shot-block attempt—arriving half a stride too late to deflect the puck and maintaining zero collision with `P02`—before peeling smoothly northward toward the north faceoff circle / north dasher boards during `Shots 3–4` clear of the crease stop and celebration spin.\n- **`p05_corner_referee`**: Stationed along the far **north-east offensive perimeter dasher boards** well outside slot traffic and sightlines (`>= 3.5 m` total 3D perimeter glide). Skates eastward along the north-east boards into a clear goal-line officiating vantage point during `Shots 1–2`, stops cleanly near the north-east corner, and **emphatically thrusts one arm straight forward pointing at `goal_net_frame` (`Frames 292–365`)** to signal a valid `\"GOAL!\"` right as `hockey_puck` strikes the upper back netting and `goal_red_beacon` illuminates, holding an attentive officiating stance in the far north-east background during `Shot 4`.\n\n---\n\n## 5. Four-Shot Multi-Camera Choreography & Causal Physics Breakdown\n\n### Shot 1 — Crossover Slalom & Trailing-Skate Clip of Cone #3 (`Frames 1–156` · `0.00–6.50 s` · `CAM 1` · `~28 mm`)\n- **Camera (`CAM 1`)**: Waist-to-chest-high (`Z ≈ 1.1–1.5 m`) lateral tracking dolly moving eastward (`>= 6.5 m` 3D camera travel) along the South glass side, framing `p01_blue_playmaker`, `hockey_stick_01`, `hockey_puck`, and the approaching/passing slalom cones with layered north-arena seating parallax behind the glass.\n- **Kinematics & Causality**:\n  * `P01` weaves eastward (`>= 11.5 m` curved travel in `Shot 1`, average `~2.4–3.0 m/s`) around `slalom_cone_01` and `slalom_cone_02` with visible inward centripetal body lean (`~15°–25°` bank into each turn) and alternating crossover leg-over-leg skate pushes.\n  * **Real Unparented Stickhandling**: `hockey_puck` glides across `Z = 0.000 m` controlled by alternating forehand/backhand taps from `hockey_stick_01` with realistic `0.10–0.30 m` free micro-glides between blade contacts—never rigidly parent-lock `hockey_puck` to the stick blade.\n  * **`~4.9 s` (`Frames 112–124`) Skate Clip on `slalom_cone_03`**: Prior to `Frame 108`, `slalom_cone_03` stands completely stationary and upright. As `P01` banks past `slalom_cone_03` and shifts weight onto the lead edge, `P01`'s trailing right skate physically clips the side of `slalom_cone_03` (`<= 35 mm` true 3D surface contact). Driven strictly by that impact, `slalom_cone_03` rocks off its square base, tips `~90°` onto its side, and slides `~0.40–1.20 m` southeast across the ice under friction before coming to complete rest by `Frame 152`—where it remains **permanently stationary through `Frame 480`**.\n  * `P01` absorbs the minor clip without teleporting, retains puck control, and clears `slalom_cone_04` cleanly (`zero contact with cones 01, 02, and 04`).\n\n### Shot 2 — Mohawk Pivot, Blind Between-Skates Drop-Pass, Late Backcheck & One-Timer Launch (`Frames 157–276` · `6.50–11.50 s` · `CAM 2` · `~35 mm`)\n- **Camera (`CAM 2`)**: Low-to-medium three-quarter tracking camera (`Z ≈ 1.0–1.4 m`, `>= 1.8 m` 3D camera travel) positioned along the South / South-Southeast glass rail looking North / slightly North-West across the high-slot transfer pocket (keeping the North dasher boards and seating in the background, `P01` on screen-center-left, and `P02` on screen-right, matching `R1 CAM 2` and `R2 Panel 02`), keeping `p01_blue_playmaker`, `p02_teal_shooter`, and `hockey_puck` cleanly inside the 16:9 safe frame with generous overhead headroom for `P02`'s high stick backswing and clear ice visible between `P01`'s spread skates.\n- **Kinematics & Causality**:\n  * **Heel-to-Heel Mohawk Pivot & Blind Drop-Pass (`7.0–9.2 s`, `Frames 168–220`)**: Entering the transfer pocket east of `slalom_cone_04`, `P01` opens both hips externally heel-to-heel into a wide Mohawk spread / backward-gliding transition, briefly checks `P02`'s south-slot arrival, then sweeps `hockey_stick_01` to feed `hockey_puck` backward/south-eastward **cleanly through the open gate between `P01`'s own moving skate blades** without clipping either boot or runner.\n  * **Lane Clearing, One-Timer Slapshot & Late Backcheck (`9.5–11.5 s`, `Frames 228–276`)**: Immediately after releasing the drop-pass, `P01` peels north-eastward out of `P02`'s shooting lane toward the upper north circle. Trailing winger `P02` glides into the slot on balanced skate support, coils torso and raises `hockey_stick_02` into a high slapshot wind-up, and strikes the moving drop-pass directly (`<= 40 mm` blade-to-puck contact around `Frames 252–268`, **no trapping, stopping, or re-spawning the puck**), launching `hockey_puck` eastward and upward at **`v_puck >= 14 m/s`** toward the upper corner of `goal_net_frame`. Simultaneously, trailing `p04_backchecking_defenseman` lunges `hockey_stick_04` forward along the ice `~1.8–2.5 m` behind/beside `P02`, missing the shot block by a split second without touching `P02`. Carry the airborne puck's rising trajectory seamlessly through `Frame 276`.\n\n### Shot 3 — Goalie Butterfly Dive vs Top-Shelf Goal, Red Beacon ON, Referee Signal & Ice-Spray Stop (`Frames 277–384` · `11.50–16.00 s` · `CAM 3` · `~24 mm`)\n- **Camera (`CAM 3`)**: Wide South-East offensive-zone camera (`>= 1.2 m` smooth tracking travel) looking north-west/north into the open west-facing mouth of `goal_net_frame` (never placed behind the goal mesh or clipped inside curved boards), simultaneously covering `goal_net_frame`, `goal_red_beacon`, `p03_crease_goaltender`, incoming `hockey_puck`, `p01_blue_playmaker`'s crease-top braking path, `p02_teal_shooter`'s follow-through on the left, and `p05_corner_referee` in the far north-east corner (matching `R2 Panel 03`).\n- **Kinematics & Causality**:\n  * **Top-Shelf Goal vs Butterfly Glove-Reach Dive (`Frames 277–320`)**: `hockey_puck` continues its ballistic trajectory from `Frame 276` under gravity, streaking high past `p03_crease_goaltender`'s knees-down lateral butterfly pad split and upward glove reach, clears below the red crossbar and inside the post (`~Frames 284–294`), strikes and locally damps against the upper back netting inside `goal_net_frame`, drops vertically onto `ice_rink_slab` inside the goal cavity (`<= Frame 320`), and **stays stationary on the ice inside `goal_net_frame` (`drift <= 30 mm`) from `Frame 324` through `Frame 480`**.\n  * **Causal `goal_red_beacon` Trigger & Referee `\"GOAL!\"` Signal**: Keep `goal_red_beacon` strictly dark unlit crimson (`OFF`) from `Frame 1` through `Frame 284`. Immediately upon upper back-mesh impact (`Frames 288–294`), switch `goal_red_beacon` permanently to **bright glowing emissive red (`ON`, `Frames 290–480`)** strictly via material color/emission keyframing on stationary geometry (never by translating, scaling, or swapping the beacon mesh), while `p05_corner_referee` near the north-east goal-line boards thrusts an extended arm forward pointing at `goal_net_frame` to confirm the score.\n  * **Two-Blade Hockey Stop & `ice_spray_plume` (`13.0–15.5 s`, `Frames 312–372`)**: Carving across the north-west outer edge of the red goal crease (well clear of `goal_net_frame` and `P03`), `p01_blue_playmaker` snaps hips and turns both parallel skate blades sideways across the direction of travel, leaning away from the goal to absorb braking load. Translational glide decelerates sharply to near-rest (`< 0.6 m/s` settle across `Frames 358–376`) while spawning an explicit 3D white **`ice_spray_plume`** directly from the loaded blade-to-ice contacts (`<= 12 cm` origin proximity) that arcs across the crease foreground and dissipates cleanly before `Shot 4` without obscuring the goal impact or `goal_red_beacon`. Meanwhile `p04_backchecking_defenseman` peels away along the north boards.\n\n### Shot 4 — Single-Blade `360°` Celebration Spin, Stick-Tap Salute & Persistent Rink-State Audit (`Frames 385–480` · `16.00–20.00 s` · `CAM 4` · `~24 mm`)\n- **Camera (`CAM 4`)**: Raised South-bench / South-East wide audit camera (`Z ≈ 2.0–2.8 m`, `>= 1.2 m` smooth drift/pullback) framing the entire offensive-zone stage in clear depth layers (matching `R2 Panel 04`): the cone corridor with toppled `slalom_cone_03` on **screen-left**, the open near-side celebration ice with `p01_blue_playmaker` and `p02_teal_shooter` in **center**, and `goal_net_frame` + resting `hockey_puck` + glowing `goal_red_beacon` on **screen-right** (with `P03`, `P04`, and `P05` visible in coherent post-play background positions without blocking any persistent state mark).\n- **Kinematics & Causality**:\n  * **Fresh Push, Upright Single-Blade `360°` Spin & Stick Tap**: Because the `Shot 3` hockey stop removed translational glide, show `P01` executing a visible fresh skate-edge push (`~Frames 377–394`) into open near-side slot ice south-west of the crease, lifting the free right skate visibly clear of `ice_rink_slab`, raising both arms and `hockey_stick_01` high overhead (preserving safe top-of-frame NDC headroom!), and completing **`>= 1` to `2` smooth upright `360°` revolutions balanced over the supporting left skate blade** without tipping or colliding with `P02`.\n  * As `P01` decelerates rotation and replants both skate blades cleanly onto `ice_rink_slab` (`~Frames 448–464`), `p02_teal_shooter` glides smoothly to a controlled stop at reachable distance on `P01`'s left and exchanges one readable celebratory **stick-to-stick tap** (`Frames 462–480`) without stick interpenetration or balance loss.\n  * **Simultaneous Persistent World-State Audit (`Frames 385–480`)**: In this single unbroken 3D world timeline (never faked with camera-specific duplicate props), `slalom_cone_03` still lies toppled sideways southeast of its original spot while `slalom_cone_01`, `slalom_cone_02`, and `slalom_cone_04` stand upright; `hockey_puck` remains stationary on the ice inside `goal_net_frame`; and `goal_red_beacon` remains brightly illuminated red atop the crossbar through `Frame 480`.\n\n---\n\n## 6. Deliverables & Verification Summary\n\nSave all three required deliverables under `submission/` as declared in `CASE.json` and `PROTOCOL.md`:\n- `submission/scene.blend` — Complete editable Blender 4.5 LTS animated 4D scene (`Frames 1..480`, `24 fps`, `1920 × 1080`) with all 18 decoupled entities and 4 shot cameras.\n- `submission/output.mp4` — Direct render of `submission/scene.blend` (`1920 × 1080`, `24 fps`, `480 frames`, `20.0 s`, H.264 `yuv420p`, no audio).\n- `submission/scene_manifest.json` — Exact entity object bindings, 4 shot camera definitions, and 1-based event frame indices conforming strictly to `SCENE_MANIFEST.md`.\n",
+      "prompt_md_zh": "# 冰球进攻区战术演练与实战对抗防守：四桩交叉步高速绕桩、冰刀刮倒 3 号锥桶、莫霍克转身双刀间盲传、门将蝶式飞扑 vs 一击挂上角破门、进球红灯触发、双刀急停刮冰雾与全场持久状态核验\n\n**任务 ID：** `4d_159_gen_img` · **赛道：** `4D_Track` · **细分子类：** `spatial_blueprint`（空间蓝图与四镜状态板驱动四维生成）\n**输出视频规格：** `1920 × 1080` · `24 fps` · `480 帧`（`20.0 s`） · `4 机位多镜头切镜` · `H.264`（无音频） · **引擎版本：** `Blender 4.5 LTS`\n\n---\n\n## 1. 任务总览与统一连续世界时间轴\n\n请在 **Blender 4.5 LTS** 中构建一段在**单一连续三维世界时间轴**上物理自洽的 **20.0 秒（`24 fps` 共 `480 帧`）五人冰球进攻区战术演练与实战防守对抗**，并通过架设在南侧界墙玻璃外的 **四台独立转播摄影机（`CAM 1`–`CAM 4`）** 分四个镜头叙事：\n\n1. **阶段一 / 分镜 1（`Frames 1–156`，`0.00–6.50 s`，`CAM 1` 南侧玻璃外横向跟拍推轨，`~28 mm`）**：藏青纯色主控组织者 `p01_blue_playmaker` 自西侧中区蓝线控球向东切入，以压刃交叉步沿 S 形路线控运 `hockey_puck` 依次绕过交错布设的四只橙色锥桶（`slalom_cone_01`–`slalom_cone_04`）；**约在 `~4.9 s`（`Frames 112–124`）重心切换瞬间，右后跟冰刀意外刮碰 `slalom_cone_03` 侧面，撞击使其倾倒约 `90°` 并沿冰面向东南滑行一段后彻底停稳（此后直至第 `480` 帧始终保持横卧原地）**；`P01` 稳住重心继续控球干净绕过保持直立的 `slalom_cone_04`（`1`、`2`、`4` 号锥桶全片保持直立）。\n2. **阶段二 / 分镜 2（`Frames 157–276`，`6.50–11.50 s`，`CAM 2` 高位槽区四分之三中近景跟拍，`~35 mm`）**：在 `slalom_cone_04` 东侧的高位槽区衔接口袋内，`p01_blue_playmaker` 脚跟对脚跟外展双髋切入 **莫霍克转身滑行姿态（Mohawk Pivot / 宽距倒滑过渡，`7.0–9.0 s`）**，挥动 `hockey_stick_01` 完成一记 **双刀间背后盲传（Blind Between-Skates Drop-Pass）**，使 `hockey_puck` 干净穿过 `P01` 自身张开滑行的双冰刀间隙，直达沿南侧槽区跟进接应的青绿纯色翼锋 `p02_teal_shooter` 拍前——与此同时，回防追击防守球员 `p04_backchecking_defenseman` 在后方保持 `>= 1.8 m` 间距全力追防。`P02` 绝不停球或粘球，高举 `hockey_stick_02` 拉杆蓄力并直接迎球轰出高速 **一击大力抽射（One-Timer Slapshot，`v_puck >= 14 m/s`，`~10.5–11.5 s`）** 直挂 `goal_net_frame` 上角，`P04` 俯身单手伸杆封堵慢半拍擦过射门线后方。\n3. **阶段三 / 分镜 3（`Frames 277–384`，`11.50–16.00 s`，`CAM 3` 进攻区球门与门区广角镜头，`~24 mm`）**：跨越 `Frame 276 -> 277` 动作顺接切镜（Match-on-Action Cut），`hockey_puck` 延续腾空弹道呼啸越过门区守门员 `p03_crease_goaltender`——后者向球门区北侧做出爆发性的 **横向蝶式下劈护腿外展与高举抓手套飞扑（Butterfly Glove-Reach Dive）** 仍被干净打穿高角——冰球从红横梁下方、立柱内侧穿入球门（`~Frames 284–296`），撞击右上后球网缓冲落入 `goal_net_frame` 内部 `ice_rink_slab` 冰面上，并保持静止直至第 `480` 帧。**在冰球撞击后球网的瞬间（`Frames 288–294`）**，横梁正中央顶部的进球红灯 `goal_red_beacon` 由暗灭状态（`Frames 1–284` 严格 OFF）因果触发切换为 **高亮红光常亮（`Frames 290–480` 持续 ON）**，同时东北角外围冰上裁判 `p05_corner_referee` 立即向前平伸手臂指向球门果断宣判 `\"进球有效（GOAL!）\"`。紧随破门节拍（`13.0–15.0 s`），`p01_blue_playmaker` 沿红色球门区西北上缘弧线切入，双刀平行横向切冰完成 **强力双刀平行急停（Hockey Stop）**，将水平滑行速度急剧刹停，并从刀刃刮冰接触处激起显式三维白色 **`ice_spray_plume` 冰雾簇** 掠过门区前景后自然消散。\n4. **阶段四 / 分镜 4（`Frames 385–480`，`16.00–20.00 s`，`CAM 4` 东南侧抬升全景冰场持久状态核验镜头，`~24 mm`）**：由于前一镜急停已刹停滑行速度，`p01_blue_playmaker` 在门区西南侧近端开阔冰面上先做出清晰的新一轮蹬冰起步，随后抬起右冰刀离冰、双臂与 `hockey_stick_01` 高举过顶，依靠左单刃支撑完成 **直立平衡单刃 `360°` 旋转庆祝**（至少完整旋转 `1`–`2` 周），结束旋转落回双刀后与滑行靠拢的队友 `p02_teal_shooter` 在合理臂展距离内轻敲球杆致意；与此同时，广角回访机位在同一连续三维画面中无遮挡同步核验 **全部持久世界状态**：画面左侧依旧横卧在地的 `slalom_cone_03`、画面右侧静卧于 `goal_net_frame` 内部的 `hockey_puck`，以及球门横梁上方持续闪亮红光的 `goal_red_beacon`。\n\n所有交互在 `CAM 1`–`CAM 4` 之外的任意三维诊断视角下均须物理严密自洽；跨越每一次直接切镜（`156 -> 157`、`276 -> 277`、`384 -> 385`），相邻两帧必须以 `dt = 1/24 s` 严格延续完全相同的三维世界坐标、朝向、线速度/角速度与接触状态。\n\n---\n\n## 2. 参考图职责解耦与目标白模视觉粒度规范\n\n1. **`inputs/R1_staging_overview.jpg`（进攻区俯视空间布局与四机位轨道蓝图）**：\n   - 约束 **固定四向冰场世界罗盘**、自西向东交错四锥桶通道、`P01` 中路交叉步绕桩 -> 莫霍克双刀盲传 -> 门区北缘急停 -> 近端开阔冰面旋转庆祝动线、`P02` 南侧槽区跟进与一击抽射通道、东端朝西敞口球门与半圆球门区，以及南侧界墙玻璃外四机位轨道（`CAM 1`–`CAM 4`）。\n   - **严格非叙事规划层剥离**：`R1` 中绘制的橙/青虚线路径箭头、同一球员的多姿态重影、悬浮白色时间戳标注卡片（`Start`、`0-6s`、`4.9s Clip Cone #3`、`7-9s Drop-Pass`、`10-12s`、`13-15s`、`16-20s End`）、黄色射门光束线、左上角罗盘花纹、右上角 `Legend` 图例面板以及三脚架摄影机与蓝色视锥图标，均属 **非叙事性二维规划示意图叠层**。三维场景与渲染视频中 **严禁** 出现任何箭头、文字标签、重影分身、光束线或可见摄影机图标模型，每一实体在全时间轴仅存在唯一活动三维实例。\n2. **`inputs/R2_shot_state_board.jpg`（四分镜构图演进与持久状态里程碑板）**：\n   - 约束 **四分镜景别关系与因果状态演进**：\n     * 面板 `01`（`0–6.5 s`，`28 mm`）：南侧横向跟拍 `P01` 交叉步控球绕桩，`slalom_cone_03` 被刮碰后横卧冰面，而 `01`、`02`、`04` 号锥桶保持直立。\n     * 面板 `02`（`6.5–11.5 s`，`35 mm`）：中低机位四分之三视角展现 `P01` 宽距莫霍克外展双刀间留出清晰冰面通道与滑行中的 `hockey_puck`，右侧 `P02` 高举球杆准备一击抽射。\n     * 面板 `03`（`11.5–16.0 s`，`24 mm`）：进攻区门前广角展现 `hockey_puck` 挂入球门右上后网窝、`goal_red_beacon` 在横梁上方亮起红光、`P01` 双刀平行急停激起白色 `ice_spray_plume` 冰雾，以及左侧 `P02` 独立随挥路线。*(注：静态故事板将破门与飞球合并在同一张示意画中——在真实 4D 时间轴上，`goal_red_beacon` 绝不可在冰球撞网前提前点亮，必须在冰球入网撞网瞬间因果触发！)*\n     * 面板 `04`（`16.0–20.0 s`，`24 mm`）：南侧抬升广角回访镜头，中央近端开阔冰面呈现 `P01` 高举双臂与球杆单刃旋转庆祝及 `P02` 滑近同庆，左侧同框呈现持久倒地的 `slalom_cone_03`，右侧同框呈现 `goal_net_frame` 内静止的 `hockey_puck` 与持续常亮的 `goal_red_beacon`。\n3. **`inputs/granularity_reference.png`（目标白模粒度标尺 —— 关节体块白模 · 物体级纯色）**：\n   - 专门约束 **三维几何抽象层级与表面材质风格**（取代 `R1`/`R2` 中仅用于示意角色身份的写实 NHL 球衣纹理、队徽号码与人像细节）：\n     * **关节体块滑行角色（Articulated Volumetric Block-Figure Skaters）**：全部 5 名冰上角色（`p01_blue_playmaker` 至 `p05_corner_referee`）均须严格匹配 `inputs/granularity_reference.png` 的关节体块代理几何：带简约水平护目条的圆润头盔头部块、分体铰接的胸腔块与骨盆块、两段式上下臂与简洁连指块状手掌、两段式大腿与小腿体块，以及带薄钢刃条的独立冰刀鞋靴块（守门员 `p03_crease_goaltender` 还需具备清晰的矩形护腿板体块、右手挡板体块、左手抓手套体块与宽拍守门员球杆轮廓）。\n     * **无贴图哑光物体级纯色（Untextured Matte Object-Level Solid Colors）**：全场景所有解耦物体均采用干净、无噪点的 **哑光物体级纯色** 配合清晰接触阴影着色——**严禁** 球衣印号（`14`、`27`）、队徽图案、条纹贴花、品牌字样、照片 UV 贴图或镜面光线追踪反射：\n       - `p01_blue_playmaker`：哑光深藏青纯色（配深灰炭黑冰刀鞋块与浅灰钢刃，握持独立解耦木色/深灰 `hockey_stick_01`）。\n       - `p02_teal_shooter`：哑光鲜明青绿纯色（握持独立解耦 `hockey_stick_02`）。\n       - `p03_crease_goaltender`：哑光钢金/暖浅灰纯色，与红色球门架及浅白冰面形成清晰对比。\n       - `p04_backchecking_defenseman`：哑光暗酒红/深赭褐纯色（握持独立解耦 `hockey_stick_04`）。\n       - `p05_corner_referee`：哑光暖浅灰/深石板灰裁判纯色（不持球杆）。\n       - `hockey_puck`：哑光纯黑圆柱体冰球（直径约 `0.08–0.11 m`、厚度约 `0.025–0.035 m`，确保在 `1920 × 1080` 全景中清晰可辨）。\n       - `slalom_cone_01`–`slalom_cone_04`：带方形底盘的哑光安全橙色锥桶（允许简洁纯白几何环带，严禁图像贴图）。\n       - `goal_net_frame` 与 `goal_red_beacon`：哑光正红圆管球门架（宽约 `1.83 m` × 高 `1.22 m` × 深 `~1.05 m`），具备真正朝西敞口的中空门腔与浅灰半透球网代理几何；横梁正中央上方的 `goal_red_beacon` 由未点亮暗酒红（`OFF`）因果切换为高自发光鲜红（`ON`）。\n       - `ice_spray_plume`：哑光亮冰白色三维多面体微粒/冰屑簇网格。\n       - `ice_rink_slab` 与 `rink_dasher_boards_and_glass`：冷浅白哑光三维冰面实体板（顶面 `Z = 0.000 m`），带共面齐平的进攻区纯色标线（蓝线、红色球门线、红色争球圈与圆点、浅红色半圆球门区）；四周环绕带黄色踢脚板与蓝色顶沿的白色界墙挡板、带立柱的半透明有机玻璃护板，以及深石板蓝灰阶梯看台与通道体块，构成完整 `360°` 室内球馆空间围合（零背景虚空）。\n\n---\n\n## 3. 固定四向世界罗盘、南侧 180° 机位半球铁律与细分平顶冰面层\n\n- **固定右手系世界罗盘**（单位：米，锚定 `R1_staging_overview.jpg`）：\n  * **`冰场东（Rink-East, +X）`**：进攻推进方向，指向东端 `goal_net_frame`、红色半圆球门区与东端弧形界墙（画面始终为 **右侧**）。\n  * **`冰场西（Rink-West, -X）`**：中区蓝线切入侧（画面始终为 **左侧**）。\n  * **`冰场北（Rink-North, +Y）`**：远端北侧界墙、透明护板与北看台阶梯体块（画面始终为 **背景纵深侧**）。\n  * **`冰场南（Rink-South, -Y）`**：近景南侧界墙玻璃与外部四机位导轨侧（`CAM 1`–`CAM 4`）。\n  * **`竖直向上（Up, +Z）`**：垂直于水平冰面（`Z = 0.000 m`）向上。\n- **严格南侧 180° 摄影机半球规则**：\n  * 全部四台摄影机（`CAM 1`–`CAM 4`）严格架设并运动于主动作轴线的 **`冰场南 / 东南侧`（`-Y` 半球）** 向北/东北/西北取景，绝不越过动作轴线跳往北侧，从而保证三次切镜前后 `冰场西（-X）` 始终位于画面左方、`冰场东（+X）` 球门始终位于画面右方，零翻轴错乱。\n- **核心工程规范 —— 细分平顶 `ice_rink_slab`**：\n  * `ice_rink_slab` 必须建模为封闭水密、具备有限厚度（厚度 `>= 0.20 m`，例如 `Z = -0.25 m` 至 `Z = 0.000 m`）且 **充分网格细分（`>= 500` 个三角面）** 的水平三维实体板，其滑行上表面严格满足 **`max(v.z) == 0.000 m`**。\n  * 所有界墙挡板、踢脚板、玻璃护板与阶梯看台必须完全解耦并归入 `rink_dasher_boards_and_glass`，严禁将任何凸出于 `Z = 0.000 m` 之上的挡板结构合并进 `ice_rink_slab`。\n\n---\n\n## 4. 阵容分层：`[R1/R2 蓝图核心实体]` vs `[新增鲜活赛场对抗角色]`\n\n为 100% 忠实还原 `R1_staging_overview.jpg` 与 `R2_shot_state_board.jpg` 的前景构图，同时构建鲜活真实的五人进攻区实战攻防世界，请严格按以下空间分区调度两组实体：\n\n### A. `[R1/R2 蓝图核心实体]`\n- **`p01_blue_playmaker` + `hockey_stick_01`**：主控组织者，自西侧蓝线沿中路锥桶走廊向东切入（20 秒内三维弧线总滑行路程约 `20–30 m`）。\n- **`p02_teal_shooter` + `hockey_stick_02`**：跟进一击抽射翼锋，沿南侧槽区斜向跟进（总滑行路程约 `14–22 m`），精准卡点在 `~9.5–11.2 s` 抵达高位槽区接应口袋迎击莫霍克双刀盲传。\n- **`hockey_puck`**：唯一哑光黑冰球，贯穿完整物理因果链（非父子绑定真实拨球绕桩 -> 双刀间盲传滑行 -> 高速腾空一击抽射 -> 撞击球门右上后网窝缓冲下落 -> 永久静止于 `goal_net_frame` 门内冰面）。\n- **`slalom_cone_01`、`slalom_cone_02`、`slalom_cone_03`、`slalom_cone_04`**：沿中路自西向东交错布设的四只橙色绕桩锥桶（间距约 `3.0–3.8 m`，留足交叉步与挥杆净空）。其中 `01`、`02`、`04` 号锥桶在 `Frames 1–480` 全程稳立于 `Z = 0.000 m` 原位零漂移；唯有 `slalom_cone_03` 被刮倒并持久横卧。\n- **`goal_net_frame`、`goal_red_beacon`、`ice_spray_plume`**：东端球门线锚定的朝西敞口红球门架、横梁中央顶部进球红灯（入网前 `OFF` -> 入网瞬间触发持续 `ON`），以及 `Shot 3` 双刀急停刮冰生成的显式三维白色冰雾簇。\n\n### B. `[新增鲜活赛场对抗角色]`（3 名实战攻防与执裁配角）\n- **`p03_crease_goaltender`（门区守门员）**：驻守于东端半圆红色球门区前沿偏北侧朝西封堵角度（自然位于 `Shot 1` 中路绕桩横向近景视锥东侧之外）。在 `Shots 1–2` 随 `P01` 突进与 `P02` 拉杆横向滑步调整站位；当 `P02` 一击抽射出膛（`Frames 264–312`），`P03` 向球门区北侧做出爆发性的 **双膝跪冰护腿外展横向蝶式下劈 + 左手抓手套高举飞扑（Lateral Butterfly Glove-Reach Dive）**，被高速上角射门干净打穿手套上方。**视线铁律**：`P03` 的蝶式飞扑与随后在北门柱旁的屈膝起身恢复（总三维位移 `>= 1.8 m`，且与 `goal_net_frame` 零穿模）不得遮挡 `CAM 3` 与 `CAM 4` 观察球门敞口、冰球入网落点以及横梁顶部 `goal_red_beacon` 的视线。\n- **`p04_backchecking_defenseman` + `hockey_stick_04`（回防追击后卫）**：起始位于西侧中区蓝线附近、`P02` 后方（处于 `Shot 1` 开场绕桩前景之外），在 `Shots 1–2` 沿西南槽区以 `~3.5–4.8 m/s` 全力向东追防 `p02_teal_shooter`（三维总路程 `>= 13.0 m`，全程与 `P02` 保持 **`>= 1.8 m` 安全身体净距**）。在 `P02` 挥杆一击抽射瞬间（`~10.5–11.5 s`），`P04` 弓步前冲单手将 `hockey_stick_04` 贴冰前捅试图封堵射门，慢半拍未能触及冰球且与 `P02` 零碰撞，随后在 `Shots 3–4` 向北弧线减速滑向北侧争球圈与北界墙旁，让开急停区与庆祝旋转区。\n- **`p05_corner_referee`（东北角外围冰上裁判）**：位于远端 **东北角进攻区界墙外围**（完全处于槽区攻防通道与主视线之外，三维滑行路程 `>= 3.5 m`）。在 `Shots 1–2` 沿东北界墙向东滑行就位至球门线侧方清晰观察点并停稳；**在 `hockey_puck` 撞击 `goal_net_frame` 右上后网窝、`goal_red_beacon` 点亮的同一时刻（`Frames 292–365`）**，果断向前平伸单臂指向球门做出标准 `\"进球有效（GOAL!）\"` 宣判手势，并在 `Shot 4` 保持东北角外围执裁站位。\n\n---\n\n## 5. 四分镜多机位运镜与物理因果逐镜拆解\n\n### 分镜 1 —— 压刃交叉步高速绕桩与后跟冰刀刮倒 3 号锥桶（`Frames 1–156` · `0.00–6.50 s` · `CAM 1` · `~28 mm`）\n- **机位与运镜（`CAM 1`）**：南侧界墙玻璃外齐腰至胸高（`Z ≈ 1.1–1.5 m`）横向跟拍推轨向东平滑移动（三维相机位移 `>= 6.5 m`），全程稳固框入 `p01_blue_playmaker`、`hockey_stick_01`、`hockey_puck` 与依次经过的绕桩锥桶，并借北侧玻璃立柱与阶梯看台形成丰富横向运动视差。\n- **运动学与物理因果**：\n  * `P01` 自西向东沿 S 形弧线绕过 `slalom_cone_01` 与 `slalom_cone_02`（`Shot 1` 内弧线滑行路程 `>= 11.5 m`，均速约 `2.4–3.0 m/s`），每次过弯均呈现清晰的向心身体内倾压刃（`~15°–25°`）与交叉步蹬冰收腿循环。\n  * **非父子绑定真实拨球控运**：`hockey_puck` 贴合 `Z = 0.000 m` 冰面滑行，由 `hockey_stick_01` 正反手拍面交替轻拨变向，两次触拍之间保留真实的 `0.10–0.30 m` 自由滑行微间隙——严禁将冰球死锁父子绑定在球杆拍面上代替拨球动画。\n  * **`~4.9 s`（`Frames 112–124`）后跟冰刀刮倒 `slalom_cone_03`**：在 `Frame 108` 之前，`slalom_cone_03` 必须严格静止直立。当 `P01` 压刃切过 `slalom_cone_03` 并将重心移向支撑刃时，拖后的右冰刀物理刮碰 `slalom_cone_03` 侧面（真实三维表面接触间隙 `<= 35 mm`）。完全由该碰撞冲量驱动，`slalom_cone_03` 沿底盘边缘翘起、倾倒约 `90°` 横卧冰面，并顺势向东南方向在低摩擦冰面上滑行约 `0.40–1.20 m` 减速停稳（至 `Frame 152` 前完全静止），**此后直至第 `480` 帧永久静止横卧原地**。\n  * `P01` 自然化解轻微刮碰（零瞬移跳帧），保持控球并干净绕过 `slalom_cone_04`（与 `01`、`02`、`04` 号锥桶全程零接触）。\n\n### 分镜 2 —— 莫霍克外展双刀间盲传、后卫追防伸杆与一击大力抽射（`Frames 157–276` · `6.50–11.50 s` · `CAM 2` · `~35 mm`）\n- **机位与运镜（`CAM 2`）**：架设于南侧 / 南偏东南侧界墙玻璃外导轨、朝北 / 略偏西北方向望过高位槽区衔接口袋的中低机位四分之三跟拍镜头（`Z ≈ 1.0–1.4 m`，三维相机位移 `>= 1.8 m`；保持北侧界墙与阶梯看台位于背景，`P01` 位于画面中偏左、`P02` 位于画面右侧，严格匹配 `R1` 的 `CAM 2` 与 `R2 面板 02`），在 `Frames 157–276` 全程将 `p01_blue_playmaker`、`p02_teal_shooter` 与 `hockey_puck` 稳固纳入 `16:9` 安全画幅，为 `P02` 高举拉杆预留充足顶部净空，并清晰呈现 `P01` 双刀之间畅通的冰面传球门户。\n- **运动学与物理因果**：\n  * **脚跟对脚跟莫霍克转身与双刀间盲传（`7.0–9.2 s`，`Frames 168–220`）**：滑出四桩通道进入高位槽区后，`P01` 双髋外展完成连贯的脚跟对脚跟莫霍克转身（Mohawk Turn）过渡至宽距滑行，短暂余光确认南侧 `P02` 跟进路线后目视前方，用 `hockey_stick_01` 将 `hockey_puck` 向后/东南方平推拨出——**冰球与送球拍面干净穿过 `P01` 自身移动张开的双冰刀间隙**，绝不穿模擦碰冰鞋或钢刃。\n  * **让开射门线、不停球一击抽射与回防飞扑（`9.5–11.5 s`，`Frames 228–276`）**：送出盲传后，`P01` 立即向东北方向加速切开，彻底让出 `P02` 的射门走廊。南侧跟进的 `P02` 压刃蓄力、扭转躯干将 `hockey_stick_02` 高举过肩，直接迎击滑行而来的冰球完成 **不停球一击抽射**（`Frames 252–268` 拍面真实击球接触 `<= 40 mm`，**严禁停球静止或暗中重置生成新冰球**），赋予冰球仰角与 **`v_puck >= 14 m/s`** 高速初速直奔 `goal_net_frame` 上角；同一瞬间，后方约 `1.8–2.5 m` 处的 `p04_backchecking_defenseman` 俯身跨步单手贴冰前捅 `hockey_stick_04` 试图封堵，慢半拍掠过冰球尾迹且与 `P02` 零身体接触。镜头在可读的高速出膛上升飞行中切入下一镜。\n\n### 分镜 3 —— 门将蝶式飞扑 vs 上角破门、红灯触发与裁判宣判、门区双刀急停刮冰雾（`Frames 277–384` · `11.50–16.00 s` · `CAM 3` · `~24 mm`）\n- **机位与运镜（`CAM 3`）**：东南侧进攻区门前广角跟拍机位（三维相机平滑位移 `>= 1.2 m`），从斜前方无遮挡看入朝西敞口的 `goal_net_frame` 门腔（绝不把机位塞到球网后方或贴死弧形界墙），同框覆盖 `goal_net_frame`、`goal_red_beacon`、门将 `p03_crease_goaltender`、飞入的 `hockey_puck`、`p01_blue_playmaker` 的门区外缘急停路线、左侧 `p02_teal_shooter` 的射门随挥恢复，以及远端东北角的裁判 `p05_corner_referee`（对齐 `R2 面板 03`）。\n- **运动学与物理因果**：\n  * **上角破门越过门将蝶式扑救（`Frames 277–320`）**：`hockey_puck` 在重力作用下无缝延续 `Frame 276` 的飞行抛物线，高速掠过 `p03_crease_goaltender` 横向蝶式下劈与高举抓手套飞扑上方，从红色横梁下方、立柱内侧穿入球门敞口（`~Frames 284–294`），撞击右上后球网使网面局部微幅受冲回弹（球门红管框架稳固锚定零移位）；冰球受阻减速后垂直落至球门腔体内部的 `ice_rink_slab` 冰面上（`<= Frame 320`），**并自 `Frame 324` 至 `Frame 480` 始终静止停留在 `goal_net_frame` 内部冰面（漂移 `<= 30 mm`，绝不穿网逃逸或悬空卡网）**。\n  * **`goal_red_beacon` 因果点亮与裁判进球手势**：在 `Frames 1–284` 冰球撞网前，`goal_red_beacon` 必须严格保持暗酒红熄灭状态（`OFF`）；**紧随右上后球网撞击瞬间（`Frames 288–294`）**，仅通过在静止灯体几何上对材质颜色/自发光强度打关键帧（严禁平移、缩放或替换灯体网格），使 `goal_red_beacon` 立即切换为 **高亮自发光鲜红常亮（`ON`，`Frames 290–480`）**，同时东北角球门线界墙旁的 `p05_corner_referee` 立即平伸单臂指向球门确认得分。\n  * **门区上缘双刀平行急停与三维 `ice_spray_plume` 冰雾（`13.0–15.5 s`，`Frames 312–372`）**：破门后，`p01_blue_playmaker` 从球门区西北外缘弧线切入（与 `goal_net_frame` 及 `P03` 保持安全净空），转髋将双冰刀平行横切滑行方向、上身向门外侧反倾承受制动载荷，使水平滑行速度在刮冰过程中急剧衰减至近乎停稳（`Frames 358–376` 驻停过渡段速度 `< 0.6 m/s`），并仅在双刀横向刮冰加载期间从刀冰接触点（起点距离 `<= 12 cm`）喷发出显式三维白色 **`ice_spray_plume` 冰雾簇**，掠过门区前景并在切入 `Shot 4` 前自然沉降消散（冰雾不得遮蔽破门撞网或红灯）。同时 `p04_backchecking_defenseman` 沿北侧界墙平稳减速滑开。\n\n### 分镜 4 —— 单刃 `360°` 旋转庆祝、碰杆致意与全场持久状态全景核验（`Frames 385–480` · `16.00–20.00 s` · `CAM 4` · `~24 mm`）\n- **机位与运镜（`CAM 4`）**：南侧替补席/东南侧抬升广角回访核验机位（`Z ≈ 2.0–2.8 m`，三维相机平滑后拉/横移 `>= 1.2 m`），以清晰纵深层次将进攻区全貌纳入画幅（对齐 `R2 面板 04`）：**画面左侧** 为锥桶走廊与横卧在地的 `slalom_cone_03`，**画面中央** 近端开阔冰面为庆祝的 `p01_blue_playmaker` 与 `p02_teal_shooter`，**画面右侧** 为 `goal_net_frame`、门内冰面上静止的 `hockey_puck` 以及横梁上方持续亮红光的 `goal_red_beacon`（远景北门柱旁 `P03`、北界墙侧 `P04` 与东北角 `P05` 处于合理赛后位置且零视线遮挡）。\n- **运动学与物理因果**：\n  * **重新蹬冰起步、直立单刃 `360°` 旋转与轻敲球杆致意**：由于前一镜急停已消除滑行惯性，`P01` 须先展现一次清晰的蹬冰起步过渡（`~Frames 377–394`）滑入球门区西南侧开阔冰面，随后抬起自由侧右冰刀完全脱离冰面、双臂与 `hockey_stick_01` 高举过顶（确保球杆顶端在 `16:9` 画幅内留有安全顶距不裁切），以 **左单刃稳固支撑于重心正下方完成 `>= 1` 至 `2` 周连贯直立 `360°` 旋转**，期间不歪斜倾倒、不擦碰 `P02`。\n  * 旋转减速后，`P01` 平稳将双冰刀重新落回 `ice_rink_slab`（`~Frames 448–464`）；在旋转包络圈外控速等待的 `p02_teal_shooter` 滑近至 `P01` 左侧合理臂展距离，两人在片尾（`Frames 462–480`）完成一次清晰可读的 **球杆轻敲庆祝（Stick-to-Stick Tap）**，双杆接触后自然分开，零穿模、零失衡拉扯。\n  * **同框持久世界状态核验（`Frames 385–480`）**：在同一连续三维世界时间轴下（严禁针对末镜头额外拼贴假替身道具），`slalom_cone_03` 依然横卧于原位东南侧冰面（其余三只锥桶保持直立），`hockey_puck` 依然静卧于 `goal_net_frame` 门内冰面，`goal_red_beacon` 依然在球门横梁上方持续闪耀红光直至第 `480` 帧。\n\n---\n\n## 6. 标准化交付物汇总\n\n请严格按 `CASE.json` 与 `PROTOCOL.md` 规定将三项交付物写入 `submission/` 目录：\n- `submission/scene.blend` —— 完整可编辑的 Blender 4.5 LTS 四维动态场景（`Frames 1..480`，`24 fps`，`1920 × 1080`），包含全部 18 项解耦实体与 4 台分镜摄影机。\n- `submission/output.mp4` —— 由 `submission/scene.blend` 直接渲染导出的 `1920 × 1080`、`24 fps`、`480 帧`（`20.0 s`）H.264（`yuv420p`，无音频）视频。\n- `submission/scene_manifest.json` —— 严格符合 `SCENE_MANIFEST.md` 键名规范的实体绑定、四分镜相机及 1-based 整数关键事件帧索引清单。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric, ice-surface support, stick-and-puck contact, multi-actor trajectory, split-BVH non-penetration, persistent world-state lock, and 4-shot camera frustum evaluation, save `submission/scene_manifest.json` using the exact schema keys below and replace every placeholder with actual Blender object names and 1-based integer frame numbers (`1` to `480`) from `submission/scene.blend`:\n\n```json\n{\n  \"entities\": {\n    \"p01_blue_playmaker\": {\n      \"object_names\": [\"<articulated_matte_navy_blue_playmaker_skater_meshes_excluding_stick>\"]\n    },\n    \"hockey_stick_01\": {\n      \"object_names\": [\"<decoupled_shaft_and_curved_blade_mesh_of_p01_hockey_stick>\"]\n    },\n    \"p02_teal_shooter\": {\n      \"object_names\": [\"<articulated_matte_teal_trailing_onetimer_shooter_meshes_excluding_stick>\"]\n    },\n    \"hockey_stick_02\": {\n      \"object_names\": [\"<decoupled_shaft_and_curved_blade_mesh_of_p02_hockey_stick>\"]\n    },\n    \"p03_crease_goaltender\": {\n      \"object_names\": [\"<articulated_opposing_goaltender_body_leg_pads_blocker_catcher_and_goalie_paddle_meshes>\"]\n    },\n    \"p04_backchecking_defenseman\": {\n      \"object_names\": [\"<articulated_backchecking_opposing_defenseman_meshes_excluding_stick>\"]\n    },\n    \"hockey_stick_04\": {\n      \"object_names\": [\"<decoupled_shaft_and_blade_mesh_of_p04_defenseman_hockey_stick>\"]\n    },\n    \"p05_corner_referee\": {\n      \"object_names\": [\"<articulated_northeast_corner_on_ice_referee_block_figure_meshes>\"]\n    },\n    \"hockey_puck\": {\n      \"object_names\": [\"<single_matte_black_cylindrical_hockey_puck_mesh>\"]\n    },\n    \"slalom_cone_01\": {\n      \"object_names\": [\"<westmost_first_upright_orange_slalom_cone_mesh>\"]\n    },\n    \"slalom_cone_02\": {\n      \"object_names\": [\"<second_upright_orange_slalom_cone_mesh>\"]\n    },\n    \"slalom_cone_03\": {\n      \"object_names\": [\"<third_orange_slalom_cone_mesh_clipped_and_toppled_in_shot_1>\"]\n    },\n    \"slalom_cone_04\": {\n      \"object_names\": [\"<eastmost_fourth_upright_orange_slalom_cone_mesh>\"]\n    },\n    \"goal_net_frame\": {\n      \"object_names\": [\"<anchored_west_facing_red_goal_posts_crossbar_base_and_open_mouth_netting_meshes>\"]\n    },\n    \"goal_red_beacon\": {\n      \"object_names\": [\"<cylindrical_goal_light_beacon_housing_and_emissive_red_lens_meshes_atop_crossbar>\"]\n    },\n    \"ice_spray_plume\": {\n      \"object_names\": [\"<explicit_3d_ice_shaving_spray_burst_meshes_spawned_during_shot_3_hockey_stop>\"]\n    },\n    \"ice_rink_slab\": {\n      \"object_names\": [\"<subdivided_flat_top_z0_finite_thickness_offensive_zone_ice_slab_mesh>\"]\n    },\n    \"rink_dasher_boards_and_glass\": {\n      \"object_names\": [\"<surrounding_dasher_boards_plexiglass_panels_mullions_and_tiered_arena_seating_meshes>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_slalom_and_cone_clip\": {\n      \"camera_object\": \"<camera_name_for_shot_1_south_rail_cam_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 156\n    },\n    \"shot_2_mohawk_drop_pass_and_onetimer\": {\n      \"camera_object\": \"<camera_name_for_shot_2_high_slot_cam_2>\",\n      \"start_frame\": 157,\n      \"end_frame\": 276\n    },\n    \"shot_3_top_shelf_goal_beacon_and_spray_stop\": {\n      \"camera_object\": \"<camera_name_for_shot_3_crease_wide_cam_3>\",\n      \"start_frame\": 277,\n      \"end_frame\": 384\n    },\n    \"shot_4_celebration_spin_and_rink_audit\": {\n      \"camera_object\": \"<camera_name_for_shot_4_southeast_audit_cam_4>\",\n      \"start_frame\": 385,\n      \"end_frame\": 480\n    }\n  },\n  \"events\": {\n    \"evt_cone3_skate_clip\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"evt_mohawk_blind_drop_pass\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"evt_onetimer_launch_and_backcheck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"evt_top_shelf_goal_and_beacon_on\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"evt_crease_hockey_stop_and_spray\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Entity Binding, Geometry & Event Rules\n1. **Strict 18-Entity Mesh Decoupling**:\n   - Replace every `\"<...>\"` placeholder with exact `bpy.data.objects` names inside `submission/scene.blend` so every entity resolves to non-empty, mutually disjoint renderable `MESH` geometry (`hide_render == False`).\n   - Keep `hockey_stick_01`, `hockey_stick_02`, and `hockey_stick_04` strictly decoupled from `p01_blue_playmaker`, `p02_teal_shooter`, and `p04_backchecking_defenseman` (never share identical mesh object lists across skater and stick keys). `p03_crease_goaltender` includes the goalie's body, leg pads, blocker, catcher, and goalie paddle/stick meshes; `p05_corner_referee` skates without a stick.\n   - Keep `slalom_cone_01`, `slalom_cone_02`, `slalom_cone_03`, and `slalom_cone_04` as four individually named, separately transformable `MESH` objects.\n   - Keep `goal_red_beacon` (mounted atop the center of the crossbar, switching `OFF -> ON` strictly via material color/emission keyframing on stationary geometry without translating or scaling the mesh) decoupled from `goal_net_frame`, and construct `goal_net_frame` with an open hollow west-facing front mouth (`~1.83 m` wide × `1.22 m` high × `~1.0–1.1 m` deep) so `hockey_puck` flies unobstructed inside the cage and drops onto `ice_rink_slab` within the goal footprint.\n   - Keep `ice_spray_plume` as renderable 3D `MESH` geometry (`hide_render == False`) whose burst expansion, forward arc from `P01`'s scraping skate edges, and subsequent settling/shrinkage are animated cleanly across `evt_crease_hockey_stop_and_spray`.\n2. **Subdivided Flat-Top `ice_rink_slab` (`max Z == 0.000 m`)**:\n   - Build `ice_rink_slab` as a subdivided (`>= 500` triangles), finite-thickness (`>= 0.20 m` thick, e.g., `Z in [-0.25, 0.000] m`), strictly flat-topped (`max(v.z) == 0.000 m`) 3D slab. Apply offensive-zone markings (blue line, red goal line, faceoff circles/dots, pale-red semicircular goal crease) as flush coplanar material faces at `Z = 0.000 m` (or keep any thin overlay strips excluded from `ice_rink_slab`'s `object_names`). Never merge dasher boards, kickplates, glass mullions, cones, or tiered seating into `ice_rink_slab`—all enclosure structures belong in `rink_dasher_boards_and_glass`.\n3. **1-Based Integer Event Windows (`1 <= start_frame <= contact_frame <= end_frame <= 480`)**:\n   - `evt_cone3_skate_clip`: `P01` banking into the third cone crossing (`start_frame`), trailing right skate blade/boot physically clipping `slalom_cone_03` around `~4.9 s` (`contact_frame`, typically within `Frames 112–124`), through `slalom_cone_03` tipping `~90°` onto its side and sliding southeast to complete rest on `ice_rink_slab` (`end_frame`, `<= 156`).\n   - `evt_mohawk_blind_drop_pass`: `P01` opening hips heel-to-heel into the Mohawk pivot / backward-gliding gate (`start_frame`), `hockey_stick_01` feeding `hockey_puck` cleanly between `P01`'s own skates (`contact_frame`), through `hockey_puck` gliding across the transfer pocket toward `P02` as `P01` peels clear (`end_frame`).\n   - `evt_onetimer_launch_and_backcheck`: `P02` drawing `hockey_stick_02` into high slapshot wind-up while `P04` closes in behind (`start_frame`), direct no-trap one-timer blade-to-puck impact (`contact_frame`, around `~10.5–11.2 s` while `P04`'s late stick lunge misses cleanly behind), through the rising puck flight at the `Frame 276` cut (`end_frame`).\n   - `evt_top_shelf_goal_and_beacon_on`: `hockey_puck` streaking across the crease above `P03`'s lateral butterfly glove-reach dive (`start_frame`), upper back-mesh goal impact inside `goal_net_frame` (`contact_frame`, around `Frames 284–296`, immediately switching `goal_red_beacon` from OFF to bright glowing RED ON and triggering `P05`'s `\"GOAL!\"` arm thrust), through `hockey_puck` dropping to stationary rest on `ice_rink_slab` inside `goal_net_frame` (`end_frame`, `<= 324`).\n   - `evt_crease_hockey_stop_and_spray`: `P01` carving across the outer/north-west top of the goal crease (`start_frame`), peak parallel two-blade lateral braking scrape throwing `ice_spray_plume` (`contact_frame`, around `13.5–14.5 s`), through full translational braking settle and spray dissipation (`end_frame`, `<= 376`) ahead of `Shot 4`'s edge push and single-blade `360°` celebration spin.\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何完整性、冰面刀刃贴合支撑、球杆与冰球碰撞接触、全员三维运动轨迹、分级 BVH 零穿模、跨镜头持久状态世界锁定以及四分镜相机视锥评测，请严格按以下 JSON 键名结构保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称与 1-based 整数帧号（`1` 至 `480`）：\n\n```json\n{\n  \"entities\": {\n    \"p01_blue_playmaker\": {\n      \"object_names\": [\"<藏青纯色主控组织者滑行角色关节体块网格列表_不含球杆>\"]\n    },\n    \"hockey_stick_01\": {\n      \"object_names\": [\"<独立解耦的P01冰球杆杆身与弯折拍面网格>\"]\n    },\n    \"p02_teal_shooter\": {\n      \"object_names\": [\"<青绿纯色跟进接应一击抽射翼锋关节体块网格列表_不含球杆>\"]\n    },\n    \"hockey_stick_02\": {\n      \"object_names\": [\"<独立解耦的P02冰球杆杆身与弯折拍面网格>\"]\n    },\n    \"p03_crease_goaltender\": {\n      \"object_names\": [\"<球门区守门员身体关节体块_护腿板_挡板_抓手套与守门员球杆网格列表>\"]\n    },\n    \"p04_backchecking_defenseman\": {\n      \"object_names\": [\"<回防追击防守球员关节体块网格列表_不含球杆>\"]\n    },\n    \"hockey_stick_04\": {\n      \"object_names\": [\"<独立解耦的P04回防球员冰球杆网格>\"]\n    },\n    \"p05_corner_referee\": {\n      \"object_names\": [\"<东北角界墙外围冰上裁判关节体块网格列表>\"]\n    },\n    \"hockey_puck\": {\n      \"object_names\": [\"<单一哑光纯黑圆柱体冰球网格>\"]\n    },\n    \"slalom_cone_01\": {\n      \"object_names\": [\"<自西向东第1只保持直立的橙色绕桩锥桶网格>\"]\n    },\n    \"slalom_cone_02\": {\n      \"object_names\": [\"<自西向东第2只保持直立的橙色绕桩锥桶网格>\"]\n    },\n    \"slalom_cone_03\": {\n      \"object_names\": [\"<自西向东第3只在分镜1被冰刀刮碰倾倒滑行的橙色绕桩锥桶网格>\"]\n    },\n    \"slalom_cone_04\": {\n      \"object_names\": [\"<自西向东第4只保持直立的橙色绕桩锥桶网格>\"]\n    },\n    \"goal_net_frame\": {\n      \"object_names\": [\"<锚定于东端球门线朝西敞口的红色球门立柱横梁底座与后侧球网代理网格>\"]\n    },\n    \"goal_red_beacon\": {\n      \"object_names\": [\"<安装于球门横梁正上方中央的圆柱形进球红灯灯座与发光灯罩网格>\"]\n    },\n    \"ice_spray_plume\": {\n      \"object_names\": [\"<分镜3平行双刀急停刮冰期间生成的显式三维白色冰雾簇网格>\"]\n    },\n    \"ice_rink_slab\": {\n      \"object_names\": [\"<顶面严格位于Z=0.000m且具备有限厚度的细分进攻区三维冰面实体板网格>\"]\n    },\n    \"rink_dasher_boards_and_glass\": {\n      \"object_names\": [\"<环绕冰场的界墙挡板_透明护板立柱与阶梯看台球馆围合体块网格>\"]\n    }\n  },\n  \"shots\": {\n    \"shot_1_slalom_and_cone_clip\": {\n      \"camera_object\": \"<分镜1南侧玻璃外横向跟拍相机CAM_1对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 156\n    },\n    \"shot_2_mohawk_drop_pass_and_onetimer\": {\n      \"camera_object\": \"<分镜2高位槽区莫霍克盲传与抽射跟拍相机CAM_2对象名>\",\n      \"start_frame\": 157,\n      \"end_frame\": 276\n    },\n    \"shot_3_top_shelf_goal_beacon_and_spray_stop\": {\n      \"camera_object\": \"<分镜3球门区上角破门亮灯与急停刮冰广角相机CAM_3对象名>\",\n      \"start_frame\": 277,\n      \"end_frame\": 384\n    },\n    \"shot_4_celebration_spin_and_rink_audit\": {\n      \"camera_object\": \"<分镜4东南高位单刃旋转庆祝与冰场持久状态核验全景相机CAM_4对象名>\",\n      \"start_frame\": 385,\n      \"end_frame\": 480\n    }\n  },\n  \"events\": {\n    \"evt_cone3_skate_clip\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"evt_mohawk_blind_drop_pass\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"evt_onetimer_launch_and_backcheck\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"evt_top_shelf_goal_and_beacon_on\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"evt_crease_hockey_stop_and_spray\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 实体绑定、几何解耦与事件帧填报规则\n1. **18 项实体严格网格解耦**：\n   - 将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 中真实存在的 `bpy.data.objects` 名称，确保每一项实体均解析为非空且互不重叠的可渲染 `MESH` 几何体（`hide_render == False`）。\n   - `hockey_stick_01`、`hockey_stick_02` 与 `hockey_stick_04` 必须分别与 `p01_blue_playmaker`、`p02_teal_shooter`、`p04_backchecking_defenseman` 严格解耦（切勿将同一球杆网格重复列入人物与球杆的 `object_names`）。`p03_crease_goaltender` 包含守门员身体、护腿板、挡板、抓手套及守门员宽拍球杆网格；`p05_corner_referee` 为不持球杆的冰上裁判。\n   - 4 只绕桩锥桶（`slalom_cone_01`、`slalom_cone_02`、`slalom_cone_03`、`slalom_cone_04`）必须为各自独立命名、可独立变换的 `MESH` 对象。\n   - `goal_red_beacon`（安装于球门横梁正中央上方，必须仅通过在静止几何体上对材质颜色/自发光打关键帧实现 `OFF -> ON` 切换，严禁平移或缩放灯体网格）须与 `goal_net_frame` 解耦；`goal_net_frame` 必须具备真正朝西敞口的中空门腔（约 `1.83 m` 宽 × `1.22 m` 高 × `1.0–1.1 m` 深），确保 `hockey_puck` 无阻挡飞入球门腔体内部并落至门内 `ice_rink_slab` 冰面上静止留存。\n   - `ice_spray_plume` 须为真实可渲染的三维 `MESH` 几何体（`hide_render == False`），在 `evt_crease_hockey_stop_and_spray` 期间自 `P01` 刮冰刀刃处喷发、向前弧形扩散并自然消散。\n2. **细分平顶三维冰面实体板 `ice_rink_slab`（`max Z == 0.000 m`）**：\n   - 将 `ice_rink_slab` 构建为充分细分（`>= 500` 三角面）、具备有限厚度（`>= 0.20 m`，例如 `Z in [-0.25, 0.000] m`）且上表面严格水平（`max(v.z) == 0.000 m`）的三维冰面实体板。蓝线、红色球门线、争球圈与浅红色半圆球门区标线应作为 `Z = 0.000 m` 共面纯色材质面片实现（若使用极薄贴花面片，请勿将其列入 `ice_rink_slab` 的 `object_names`）。严禁将界墙挡板、踢脚板、透明护板立柱、锥桶或阶梯看台并入 `ice_rink_slab`（所有围合建筑均归入 `rink_dasher_boards_and_glass`）。\n3. **1-Based 整数关键事件帧窗口（`1 <= start_frame <= contact_frame <= end_frame <= 480`）**：\n   - `evt_cone3_skate_clip`：`P01` 压刃切入第三桩绕行弧线（`start_frame`）、右后跟冰刀在 `~4.9 s` 物理刮碰 `slalom_cone_03` 侧面（`contact_frame`，通常位于 `Frames 112–124`），直至 `slalom_cone_03` 倾倒约 `90°` 并沿冰面向东南滑行彻底停稳（`end_frame <= 156`）。\n   - `evt_mohawk_blind_drop_pass`：`P01` 脚跟对脚跟外展髋部进入莫霍克转身滑行姿态（`start_frame`）、`hockey_stick_01` 将 `hockey_puck` 从自身张开移动的双冰刀之间向后拨传（`contact_frame`），直至冰球滑入 `P02` 挥杆接应区且 `P01` 向北侧让开射门通道（`end_frame`）。\n   - `evt_onetimer_launch_and_backcheck`：`P02` 高举 `hockey_stick_02` 蓄力拉杆且 `P04` 在后方追防逼近（`start_frame`）、不停球直接一击抽射拍面击球瞬间（`contact_frame`，约 `10.5–11.2 s`，`P04` 俯身伸杆慢半拍未能封堵且零身体碰撞），直至第 `276` 帧切镜时冰球高速腾空飞向球门（`end_frame`）。\n   - `evt_top_shelf_goal_and_beacon_on`：`hockey_puck` 越过 `P03` 横向蝶式下劈扑救手套上方飞向球门（`start_frame`）、穿入横梁下方与立柱内侧撞击 `goal_net_frame` 右上后网窝并同步触发 `goal_red_beacon` 由暗灭切换为高亮红光常亮及角落裁判 `P05` 挥臂指向球门示意进球有效（`contact_frame`，约 `Frames 284–296`），直至冰球下落停稳于球门内冰面（`end_frame <= 324`）。\n   - `evt_crease_hockey_stop_and_spray`：`P01` 从球门区北侧/西北外缘切入（`start_frame`）、双刀平行横向切冰强力制动并激起三维 `ice_spray_plume` 冰雾峰值（`contact_frame`，约 `13.5–14.5 s`），直至水平滑行速度大幅刹停且冰雾沉降消散（`end_frame <= 376`），衔接随后蹬冰进入 `Shot 4` 单刃 `360°` 旋转庆祝。\n",
+      "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — Spatial Blueprint & Four-Shot State-Board 4D Dynamic World Generation)\n\n1. **Workspace & Authorized Inputs**:\n   - Inspect `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, `inputs/R1_staging_overview.jpg` (offensive-zone spatial layout, N/E/S/W compass, actor routes, and 4-camera South-glass rail blueprint), `inputs/R2_shot_state_board.jpg` (4-shot visual progression and persistent rink-state milestones), and `inputs/granularity_reference.png` (target **Articulated Volumetric Blockout · Object-Level Solid Color** geometry and untextured matte shading standard).\n   - Keep all input files unmodified. Construct all 3D arena geometry, subdivided flat-topped ice slab, articulated skater rigs, hockey sticks, puck, slalom cones, hollow open-mouth goal cage, emissive goal beacon, 3D ice-spray burst geometry, and 4-shot camera animations natively offline in **Blender 4.5 LTS** without external asset downloads or UV-projected photo textures.\n\n2. **Reference Role Decoupling & White-Model Shading Standard**:\n   - **Spatial & State Blueprints (`R1` & `R2`)**: Govern relative 3D rink topology, actor routing, multi-camera cut timing (`6.5 s`, `11.5 s`, `16.0 s`), and persistent world-state causality. Treat all dashed arrows, ghosted multi-pose snapshots, floating timestamp callout boxes, yellow shot-beam overlays, compass graphics, legend cards, and camera icons in `R1`/`R2` as strictly non-diegetic 2D planning overlays—never model or render them in 3D.\n   - **Visual Granularity Ruler (`inputs/granularity_reference.png`)**: Governs geometric abstraction and surface appearance. Build every skater (`p01_blue_playmaker` through `p05_corner_referee`) as a decoupled **articulated volumetric block-figure proxy** (helmeted head block with simple visor band, articulated upper/lower torso-pelvis blocks, two-segment upper/lower arms with simple block/mitten hands, two-segment thighs/shins, and distinct skate boot-and-blade blocks) shaded in **clean, untextured matte object-level solid colors**. Omit jersey numbers (`14`, `27`), team crests, brand logos, facial features, and photorealistic surface textures.\n\n3. **Standardized Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated Blender 4.5 LTS 4D scene (`frames 1..480` at `24 fps`) containing one continuous world timeline, all 18 decoupled entities specified in `SCENE_MANIFEST.md`, and 4 dedicated shot cameras bound cleanly across `Frames 1–156`, `157–276`, `277–384`, and `385–480`.\n   - `submission/output.mp4`: Rendered `1920 × 1080`, `24 fps`, `480 frames` (`20.0 s`), H.264 (`yuv420p`, no audio) video exported directly from `submission/scene.blend`.\n   - `submission/scene_manifest.json`: Valid JSON conforming strictly to `SCENE_MANIFEST.md` with exact Blender object names and 1-based integer event frame indices (`1` to `480`).\n\n4. **Pre-Submission Self-Verification**:\n   - Scrub and render multi-frame contact sheets across all 4 shots (`1..156`, `157..276`, `277..384`, `385..480`) plus an external diagnostic view:\n     * Confirm `ice_rink_slab` is a subdivided (`>= 500` triangles), finite-thickness (`>= 0.20 m`), strictly flat-topped (`max Z == 0.000 m`) 3D slab decoupled from `rink_dasher_boards_and_glass`.\n     * Confirm all 5 skaters (`p01`–`p05`) maintain grounded skate/pad contact on `Z = 0.000 m` without hovering or sinking, closed hand-to-stick grasps, and zero body/prop interpenetration against untouched cones (`01`, `02`, `04`), `goal_net_frame`, boards, or other skaters.\n     * Confirm strict causal timing and persistence: `slalom_cone_03` stands upright until clipped by `P01`'s trailing skate (`~4.9 s`), tips `~90°` onto its side, slides southeast to rest, and stays toppled through `Frame 480`; `hockey_puck` slides cleanly between `P01`'s Mohawk-spread skates onto `P02`'s one-timer blade, beats `P03`'s lateral butterfly glove-reach dive top-shelf into `goal_net_frame`, drops onto the goal ice and stays inside the cage through `Frame 480`; `goal_red_beacon` stays dark OFF prior to goal-mesh entry and switches permanently to bright glowing RED ON immediately upon goal impact as `P05` signals `\"GOAL!\"`; `P01`'s parallel two-blade hockey stop (`13–15 s`) decelerates translational glide while spawning `ice_spray_plume`, followed by a fresh edge push into an upright single-blade `360°` celebration spin in `Shot 4` with all persistent rink states unobstructed in frame.\n",
+      "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 空间蓝图与四镜状态板驱动 4D 动态世界生成）\n\n1. **工作区与授权输入文件**：\n   - 请读取并审视当前工作区中的 `CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md`、`inputs/R1_staging_overview.jpg`（冰球进攻区俯视空间布局、N/E/S/W 固定罗盘、角色动线与南侧玻璃外四机位轨道蓝图）、`inputs/R2_shot_state_board.jpg`（四分镜构图演进与持久冰场世界状态里程碑板）以及 `inputs/granularity_reference.png`（目标 **关节体块白模 · 物体级纯色** 几何抽象与无贴图哑光着色标尺）。\n   - 严禁修改任何输入文件。全程在离线沙盒环境中使用 **Blender 4.5 LTS** 原生程序化/参数化构建完整三维球馆围合、细分平顶冰面实体层、关节体块滑行角色绑定、球杆、冰球、绕桩锥桶、中空敞口球门、顶部红光进球灯、三维刮冰冰雾几何体及四分镜相机动画，禁止外部联网下载资产，禁止将参考图作为 UV 照片贴图投射到模型表面。\n\n2. **参考图职责解耦与白模粒度规范**：\n   - **空间动线与四镜状态蓝图（`R1` 与 `R2`）**：仅约束进攻区相对三维拓扑、角色滑行动线、多机位切镜时刻（`6.5 s`、`11.5 s`、`16.0 s`）以及跨镜头持久物理状态因果。`R1`/`R2` 中的虚线箭头、半透明多姿态重影、悬浮时间戳标注框、黄色射门光束、罗盘图标、图例面板与摄影机图标均属于非叙事性二维规划叠层，严禁将其建模或渲染进三维场景。\n   - **白模视觉粒度标尺（`inputs/granularity_reference.png`）**：严格定义几何粒度与表面材质风格。全部 5 名冰上角色（`p01_blue_playmaker` 至 `p05_corner_referee`）均须构建为独立解耦的 **关节体块代理人物**（带简约护目条的头盔头部块、分体胸腹与骨盆关节块、两段式上下臂与简约连指块状手掌、两段式大腿/小腿以及独立冰刀鞋靴与刀刃体块），并赋予 **干净无贴图的哑光物体级纯色**；严禁绘制球衣号码（`14`、`27`）、队徽图案、球具商标、五官纹理或写实高光反射贴图。\n\n3. **标准化交付物（`submission/`）**：\n   - `submission/scene.blend`：完整保存的 Blender 4.5 LTS 四维动态场景（`24 fps`，`1..480` 帧），在单一连续世界时间轴上包含 `SCENE_MANIFEST.md` 所列的全部 18 项独立解耦实体，以及按 `Frames 1–156`、`157–276`、`277–384`、`385–480` 精确切镜的 4 台摄影机。\n   - `submission/output.mp4`：由 `submission/scene.blend` 直接渲染导出的 `1920 × 1080`、`24 fps`、`480 帧`（`20.0 s`）H.264（`yuv420p`，无音频）视频文件。\n   - `submission/scene_manifest.json`：严格遵循 `SCENE_MANIFEST.md` 键名结构、填入真实 Blender 对象名称及 `1`–`480`（1-based 整数帧号）关键事件帧索引的 JSON 清单。\n\n4. **交付前自检核验要求**：\n   - 请对全部 4 个分镜区间（`1..156`、`157..276`、`277..384`、`385..480`）及外部诊断视角抽帧渲染自检：\n     * 核实 `ice_rink_slab` 为充分细分（`>= 500` 三角面）、具备有限厚度（`>= 0.20 m`）且顶面严格水平齐平（`max Z == 0.000 m`）的三维冰面实体板，并与界墙玻璃看台 `rink_dasher_boards_and_glass` 完全解耦。\n     * 核实全部 5 名冰上角色（`p01`–`p05`）全程紧贴 `Z = 0.000 m` 冰面滑行（零悬空、零陷落入冰）、手部与球杆闭合握持不脱手，且与未触碰锥桶（`01`、`02`、`04`）、`goal_net_frame`、界墙及其他滑行者之间零体积穿模。\n     * 核实严格物理因果顺序与跨镜头持久状态：`slalom_cone_03` 在被 `P01` 后跟冰刀刮碰（`~4.9 s`）前保持静止直立，刮碰后倾倒约 `90°` 并向东南滑行停稳，直至第 `480` 帧始终横卧原地；`hockey_puck` 从 `P01` 莫霍克外展双刀之间穿过直达 `P02` 球杆拍面，不停球直接大力抽射越过 `P03` 蝶式扑救手套上方挂入球门上角网窝，下落停留在 `goal_net_frame` 内部冰面上保持至第 `480` 帧；`goal_red_beacon` 在冰球入网撞网前严格暗灭（OFF），撞网瞬间立即切换为明亮红光常亮（ON）并同步触发角落裁判 `P05` 挥臂指向球门判定进球有效；`P01` 沿球门区上缘双刀平行急停减速（`13–15 s`）激起三维 `ice_spray_plume` 冰雾，停稳后重新蹬冰转入 `Shot 4` 单刃直立 `360°` 旋转庆祝，同时在同一全景画面内无遮挡呈现倒地锥桶 `#3`、网内静止冰球与常亮红灯三项持久状态。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_159_gen_img\",\n  \"original_task_id\": \"4d_126_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"spatial_blueprint\",\n  \"modality\": \"text_and_images\",\n  \"difficulty\": \"hard\",\n  \"title\": \"Offensive-Zone Ice-Hockey Drill & Scrimmage Defense: 4-Cone Crossover Slalom, Toppled Cone #3, Mohawk Blind Drop-Pass, Goalie Dive vs Top-Shelf One-Timer, Red Goal Beacon, Ice-Spray Stop & Persistent Rink Audit\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/R1_staging_overview.jpg\",\n      \"role\": \"spatial_staging_diagram\",\n      \"bytes\": 657821,\n      \"sha256\": \"ada1c9dbf012bedf041b45fef3d00122fe94f45bcdfe359b856ab0da30f01276\"\n    },\n    {\n      \"path\": \"inputs/R2_shot_state_board.jpg\",\n      \"role\": \"four_shot_state_storyboard\",\n      \"bytes\": 783532,\n      \"sha256\": \"3f03006355f341f0669805034c25982a91c14d859af7ac652b6619afdf221aaf\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 985839,\n      \"sha256\": \"91ff524b80d1da6d478dd337278124786201cd6015a8845e5caddb1c9dcfa0d1\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1920,\n      1080\n    ],\n    \"fps\": 24,\n    \"frames\": 480,\n    \"duration_seconds\": 20.0,\n    \"shots\": 4,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"sports_arena\",\n    \"spatial_complexity\": \"multi_zone_rink\",\n    \"capabilities\": [\n      \"reference_role_decoupling\",\n      \"decoupled_actor_camera_timeline\",\n      \"match_on_action_cuts\",\n      \"multi_actor_ice_choreography\",\n      \"high_difficulty_skating_kinematics\",\n      \"persistent_world_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 3,\n      \"active_skater_count\": 5,\n      \"shot_count\": 4,\n      \"duration_seconds\": 20.0,\n      \"frames\": 480,\n      \"deliverable_count\": 3\n    }\n  }\n}",
+      "eval_spec": {
+        "task_id": "4d_159_gen_img",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 14.0,
+          "D2": 14.0,
+          "D3": 22.0,
+          "D4": 22.0,
+          "D5": 14.0,
+          "D6": 14.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_entity_decoupling_and_non_diegetic_cleanliness",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_18_rink_entities_decoupled",
+                "title": "All 18 required offensive-zone entities (5 skaters P01-P05, 3 decoupled sticks, puck, 4 cones, hollow goal frame, crossbar red beacon, 3D ice-spray plume, subdivided ice slab, and arena enclosure) present and mutually decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_blue_playmaker",
+                    "hockey_stick_01",
+                    "p02_teal_shooter",
+                    "hockey_stick_02",
+                    "p03_crease_goaltender",
+                    "p04_backchecking_defenseman",
+                    "hockey_stick_04",
+                    "p05_corner_referee",
+                    "hockey_puck",
+                    "slalom_cone_01",
+                    "slalom_cone_02",
+                    "slalom_cone_03",
+                    "slalom_cone_04",
+                    "goal_net_frame",
+                    "goal_red_beacon",
+                    "ice_spray_plume",
+                    "ice_rink_slab",
+                    "rink_dasher_boards_and_glass"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.8,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_no_non_diegetic_diagram_overlays",
+                "title": "Non-diegetic 2D diagram annotations from R1/R2 (dashed route arrows, callout boxes, compass graphic, legend card, ghost duplicates) are absent from renderable 3D meshes",
+                "source": "code_blender",
+                "probe_type": "object_removed_check",
+                "critical": false,
+                "params": {
+                  "forbidden_name_substrings": [
+                    "route_arrow",
+                    "callout_box",
+                    "legend_panel",
+                    "compass_rose",
+                    "ghost_pose",
+                    "shot_beam"
+                  ]
+                },
+                "norm": {
+                  "kind": "identity"
+                }
+              }
+            ]
+          },
+          {
+            "id": "R1_object_solid_granularity_and_arena_topology",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_articulated_object_solid_granularity_and_arena_vlm",
+                "title": "All 5 skaters, sticks, puck, 4 cones, hollow open-mouth goal cage with crossbar red beacon, 3D ice-spray plume, marked ice slab, and 360-deg indoor arena match granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    28,
+                    124,
+                    196,
+                    258,
+                    294,
+                    338,
+                    416,
+                    468
+                  ],
+                  "reference_images": [
+                    "inputs/granularity_reference.png",
+                    "inputs/R1_staging_overview.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 whether the 3D scene models all 5 ice skaters (navy P01, teal P02, crease goaltender P03 with pad/blocker/catcher silhouette, backchecking defenseman P04, corner referee P05), decoupled sticks, black puck, 4 orange cones, open-mouth red goal cage with crossbar-mounted cylindrical beacon, 3D ice-spray burst, offensive-zone ice markings, and 360-degree dasher boards, plexiglass, and tiered seating strictly at the Articulated Volumetric Blockout and untextured matte Object-Level Solid Color granularity of inputs/granularity_reference.png.",
+                  "pass_criteria": "Every skater exhibits clean articulated volumetric block-figure anatomy (helmeted head block with simple visor band, articulated chest and pelvis blocks, two-segment arms and legs, block hands, distinct skate boots and thin steel blades, plus recognizable goalie pads/glove/blocker on P03) in untextured matte object-level solid colors with zero jersey numbers, team logos, or photo textures; the goal frame has a genuine hollow west-facing mouth and netting cavity; offensive-zone markings sit flush on the ice; dasher boards, glazing panels, and tiered arena seating form a complete indoor enclosure without empty background void or baked 2D diagram arrows/labels.",
+                  "deduction_focus": "Deduct strictly from 4 if: skaters are unarticulated rigid capsules/cylinders or bear painted jersey numbers/team logos/UV photo textures violating granularity_reference.png; the goal cage is a solid closed block lacking an open interior cavity; non-diegetic R1 arrows, callouts, ghost duplicates, or camera icons appear in 3D; or the surrounding arena beyond the boards is an empty black/gray void.",
+                  "anchors": {
+                    "4": "Studio-clean articulated volumetric block-figures, goalie gear blocks, hollow open-mouth goal cage, crossbar beacon, cones, sticks, marked ice, and full 360-deg tiered arena enclosure in untextured matte object-level solid colors with zero jersey textures, zero non-diegetic overlays, and zero void.",
+                    "3": "Correct articulated block-figure geometry, hollow goal cage, and matte object-level solid colors across all entities, with 1-2 minor geometric simplifications on secondary arena seating or goalie equipment.",
+                    "2": "Recognizable skaters and rink layout, but noticeable granularity violations (e.g., stiff unsegmented limbs, painted logos/numbers, overly sparse background boards with visible void gaps, or crude block goal mesh).",
+                    "1": "Major geometric or style breakdown: multiple missing/merged props, heavy photorealistic/UV texture leakage, baked R1 diagram arrows/labels in 3D, or missing arena enclosure.",
+                    "0": "Scene fails to represent the 5-skater indoor offensive-zone hockey blockout."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_world_locks_and_persistent_cone_state",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_static_rink_goal_and_untouched_cones_lock_code",
+                "title": "Rigid arena architecture, ice_rink_slab, and untouched cones (slalom_cone_01, 02, 04) remain strictly world-locked (<=5 mm drift) across Frames 1-480",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "ice_rink_slab",
+                    "rink_dasher_boards_and_glass",
+                    "slalom_cone_01",
+                    "slalom_cone_02",
+                    "slalom_cone_04"
+                  ],
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.045
+                }
+              },
+              {
+                "id": "CP_D2_goal_cage_and_beacon_anchoring_lock_code",
+                "title": "Anchored goal_net_frame (allowing local back-netting pocket yield) and stationary crossbar-mounted goal_red_beacon remain anchored on the East goal line across Frames 1-480",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "goal_net_frame",
+                    "goal_red_beacon"
+                  ],
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.045,
+                  "eps_max": 0.16
+                }
+              },
+              {
+                "id": "CP_D2_cone3_upright_before_clip_lock_code",
+                "title": "Clipped slalom_cone_03 stands completely stationary at its initial upright spot over Frames 1-102 prior to P01's trailing-skate impact",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": false,
+                "params": {
+                  "entity_ids": [
+                    "slalom_cone_03"
+                  ],
+                  "frame_range": [
+                    1,
+                    102
+                  ],
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.008,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D2_cone3_permanent_toppled_rest_lock_code",
+                "title": "After tipping and sliding southeast in Shot 1, slalom_cone_03 remains permanently stationary at its displaced rest position across Frames 160-480",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "slalom_cone_03"
+                  ],
+                  "frame_range": [
+                    160,
+                    480
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.1
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_blueprint_spatial_and_milestone_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_r1_r2_blueprint_choreography_and_living_cast_staging_vlm",
+                "title": "Spatial layout, N/E/S/W compass lanes, 4-panel R2 milestone compositions, and supporting scrimmage cast (P03 goalie, P04 backchecker, P05 corner referee) align faithfully with R1 and R2 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    36,
+                    124,
+                    192,
+                    258,
+                    292,
+                    338,
+                    416,
+                    468
+                  ],
+                  "reference_images": [
+                    "inputs/R1_staging_overview.jpg",
+                    "inputs/R2_shot_state_board.jpg",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 how faithfully the spatial staging and 4-shot visual progression match R1_staging_overview.jpg and R2_shot_state_board.jpg while integrating the 3 supporting rink actors (P03_crease_goaltender at the east goal crease, P04_backchecking_defenseman pursuing P02 from the west blue-line lane at safe separation, and P05_corner_referee along the far north-east perimeter boards).",
+                  "pass_criteria": "West-to-east staggered 4-cone slalom lane, south-slot trailing approach for P02, west-facing east-end goal cage + red semicircular crease, and north-side braking -> near-side open-ice spin pocket match R1's compass topology; Panels 01-04 of R2 are faithfully matched in composition and state progression (knocked Cone #3 with Cones 1/2/4 upright; Mohawk open-skate gate with P02 winding up on right; top-shelf goal + lit red beacon + crease ice-spray stop; wide return showing knocked Cone #3 on left, single-blade spin & P02 in center, and resting puck inside goal under lit beacon on right), and P03/P04/P05 occupy authentic hockey zones without cluttering or blocking R1/R2 core compositions.",
+                  "deduction_focus": "Deduct strictly from 4 if: compass directions or left-to-right attack orientation are reversed relative to R1/R2; wrong cones are knocked down or Cone #3 resets upright in Shot 4; P03, P04, or P05 is missing or misplaced right into the cone-slalom path; or Shot 4 fails to show the three persistent states alongside the celebration.",
+                  "anchors": {
+                    "4": "Exact N/E/S/W spatial correspondence to R1, faithful 4-panel visual milestone alignment to R2 across all 4 shots, and seamless authentic hockey staging of P03, P04, and P05.",
+                    "3": "All R1 lanes, R2 4-shot milestones, and 5-skater positions match cleanly, with minor offset in cone stagger spacing or background official/defenseman placement.",
+                    "2": "Core offensive direction and most R2 beats recognizable, but 1-2 supporting actors are awkwardly staged or one Shot 4 persistent landmark is poorly positioned.",
+                    "1": "Major spatial mismatch against R1/R2 (reversed zone orientation, missing multiple supporting skaters, or omitted R2 milestone beats).",
+                    "0": "Spatial staging contradicts R1 and R2 blueprints."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_ice_blade_support_stick_grasps_and_contact_events",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_all_five_skaters_ice_contact_code",
+                "title": "All 5 ice skaters (p01_blue_playmaker, p02_teal_shooter, p03_crease_goaltender, p04_backchecking_defenseman, p05_corner_referee) maintain continuous grounded contact on Z=0 ice_rink_slab across Frames 1-480",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p01_blue_playmaker",
+                    "p02_teal_shooter",
+                    "p03_crease_goaltender",
+                    "p04_backchecking_defenseman",
+                    "p05_corner_referee"
+                  ],
+                  "entity_b": "ice_rink_slab",
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.11
+                }
+              },
+              {
+                "id": "CP_D3_p01_stick_grasp_continuity_code",
+                "title": "Lead playmaker p01_blue_playmaker maintains closed hand-to-shaft grasp on hockey_stick_01 across Frames 1-480 (including slalom, drop-pass, stop, and overhead spin)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_blue_playmaker",
+                  "entity_b": "hockey_stick_01",
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.03,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_p02_shooter_stick_grasp_continuity_code",
+                "title": "Trailing shooter p02_teal_shooter maintains closed hand-to-shaft grasp on hockey_stick_02 across Frames 1-480 (including slot approach, high one-timer wind-up, and celebration stick tap)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p02_teal_shooter",
+                  "entity_b": "hockey_stick_02",
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "contact_thresh_m": 0.04
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 340.0,
+                  "tau_ceil": 456.0
+                }
+              },
+              {
+                "id": "CP_D3_p04_defenseman_stick_grasp_continuity_code",
+                "title": "Backchecking defenseman p04_backchecking_defenseman maintains continuous grasp on hockey_stick_04 throughout pursuit, one-handed poke lunge, and peel-off (Frames 1-480)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "p04_backchecking_defenseman",
+                  "entity_b": "hockey_stick_04",
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.032,
+                  "eps_max": 0.13
+                }
+              },
+              {
+                "id": "CP_D3_all_four_cones_grounded_on_ice_code",
+                "title": "All 4 slalom cones (slalom_cone_01..04, including slalom_cone_03 lying on its side after the clip) maintain flush grounded contact with ice_rink_slab across Frames 1-480",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "slalom_cone_01",
+                    "slalom_cone_02",
+                    "slalom_cone_03",
+                    "slalom_cone_04"
+                  ],
+                  "entity_b": "ice_rink_slab",
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.09
+                }
+              },
+              {
+                "id": "CP_D3_cone3_skate_clip_contact_code",
+                "title": "Physical trailing-skate impact: p01_blue_playmaker makes true surface contact (<=35 mm) with slalom_cone_03 during evt_cone3_skate_clip (banning non-contact phantom toppling)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_blue_playmaker",
+                  "entity_b": "slalom_cone_03",
+                  "event_id": "evt_cone3_skate_clip",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.16
+                }
+              },
+              {
+                "id": "CP_D3_mohawk_drop_pass_stick_to_puck_contact_code",
+                "title": "Physical Mohawk drop-pass feed: hockey_stick_01 makes true blade-to-puck surface contact (<=45 mm) with hockey_puck during evt_mohawk_blind_drop_pass",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "hockey_stick_01",
+                  "entity_b": "hockey_puck",
+                  "event_id": "evt_mohawk_blind_drop_pass",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.045,
+                  "eps_max": 0.2
+                }
+              },
+              {
+                "id": "CP_D3_onetimer_stick_to_puck_strike_contact_code",
+                "title": "Physical one-timer strike: hockey_stick_02 makes true blade-to-puck surface contact (<=40 mm) with hockey_puck during evt_onetimer_launch_and_backcheck",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "hockey_stick_02",
+                  "entity_b": "hockey_puck",
+                  "event_id": "evt_onetimer_launch_and_backcheck",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.04,
+                  "eps_max": 0.18
+                }
+              },
+              {
+                "id": "CP_D3_top_shelf_puck_to_goal_mesh_impact_code",
+                "title": "Top-shelf goal-mesh strike: airborne hockey_puck makes close interior netting impact (<=120 mm) with goal_net_frame during evt_top_shelf_goal_and_beacon_on",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "hockey_puck",
+                  "entity_b": "goal_net_frame",
+                  "event_id": "evt_top_shelf_goal_and_beacon_on",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.12,
+                  "eps_max": 0.45
+                }
+              },
+              {
+                "id": "CP_D3_puck_inside_goal_and_grounded_finale_code",
+                "title": "Scored hockey_puck drops onto ice_rink_slab inside goal_net_frame and remains seated within the open-bottom goal cavity (max gap <=0.92 m) throughout Frames 324-480",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "hockey_puck",
+                  "entity_b": "goal_net_frame",
+                  "frame_range": [
+                    324,
+                    480
+                  ],
+                  "stride": 4,
+                  "agg": "max"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.92,
+                  "eps_max": 1.65
+                }
+              },
+              {
+                "id": "CP_D3_puck_resting_on_goal_ice_code",
+                "title": "Scored hockey_puck rests flush on Z=0 ice_rink_slab (<=25 mm gap) inside the cage across Frames 324-480 (zero mid-air mesh hang)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "hockey_puck",
+                  "entity_b": "ice_rink_slab",
+                  "frame_range": [
+                    324,
+                    480
+                  ],
+                  "stride": 2,
+                  "contact_thresh_m": 0.025
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 100.0,
+                  "tau_ceil": 148.0
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_split_bvh_non_penetration",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_strict_non_contact_actor_and_cone_bvh_code",
+                "title": "Zero volumetric interpenetration across 16 strict non-contact collision pairs (untouched cones 01/02/04, skater-vs-skater, skaters-vs-goal_net_frame, skaters-vs-boards) over Frames 1-480",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 2,
+                  "contact_skin_m": 0.0025,
+                  "pairs": [
+                    [
+                      "p01_blue_playmaker",
+                      "slalom_cone_01"
+                    ],
+                    [
+                      "p01_blue_playmaker",
+                      "slalom_cone_02"
+                    ],
+                    [
+                      "p01_blue_playmaker",
+                      "slalom_cone_04"
+                    ],
+                    [
+                      "hockey_stick_01",
+                      "slalom_cone_01"
+                    ],
+                    [
+                      "hockey_stick_01",
+                      "slalom_cone_02"
+                    ],
+                    [
+                      "hockey_stick_01",
+                      "slalom_cone_04"
+                    ],
+                    [
+                      "p01_blue_playmaker",
+                      "p02_teal_shooter"
+                    ],
+                    [
+                      "p02_teal_shooter",
+                      "p04_backchecking_defenseman"
+                    ],
+                    [
+                      "p01_blue_playmaker",
+                      "p03_crease_goaltender"
+                    ],
+                    [
+                      "p01_blue_playmaker",
+                      "goal_net_frame"
+                    ],
+                    [
+                      "p02_teal_shooter",
+                      "goal_net_frame"
+                    ],
+                    [
+                      "p03_crease_goaltender",
+                      "goal_net_frame"
+                    ],
+                    [
+                      "p01_blue_playmaker",
+                      "rink_dasher_boards_and_glass"
+                    ],
+                    [
+                      "p02_teal_shooter",
+                      "rink_dasher_boards_and_glass"
+                    ],
+                    [
+                      "p04_backchecking_defenseman",
+                      "rink_dasher_boards_and_glass"
+                    ],
+                    [
+                      "p05_corner_referee",
+                      "rink_dasher_boards_and_glass"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.04
+                }
+              },
+              {
+                "id": "CP_D3_ice_slab_anti_sinking_bvh_code",
+                "title": "Skaters, cones, and goal frame do not sink below the Z=0 subdivided ice_rink_slab across Frames 1-480 (8 mm normal-inset BVH check)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "contact_skin_m": 0.008,
+                  "pairs": [
+                    [
+                      "p01_blue_playmaker",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "p02_teal_shooter",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "p03_crease_goaltender",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "p04_backchecking_defenseman",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "p05_corner_referee",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "slalom_cone_01",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "slalom_cone_02",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "slalom_cone_03",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "slalom_cone_04",
+                      "ice_rink_slab"
+                    ],
+                    [
+                      "goal_net_frame",
+                      "ice_rink_slab"
+                    ]
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.02,
+                  "eps_max": 0.2
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_multi_actor_and_puck_kinematic_probes",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_core_drill_trajectories_code",
+                "title": "Blueprint core trajectories across Frames 1-480: p01_blue_playmaker & stick (>=20.0 m), p02_teal_shooter & stick (>=13.5 m), and hockey_puck (>=21.0 m)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 3,
+                  "targets": [
+                    {
+                      "entity_id": "p01_blue_playmaker",
+                      "min_travel_m": 20.0,
+                      "min_net_displacement_m": 11.5
+                    },
+                    {
+                      "entity_id": "hockey_stick_01",
+                      "min_travel_m": 20.0,
+                      "min_net_displacement_m": 11.5
+                    },
+                    {
+                      "entity_id": "p02_teal_shooter",
+                      "min_travel_m": 13.5,
+                      "min_net_displacement_m": 9.5
+                    },
+                    {
+                      "entity_id": "hockey_stick_02",
+                      "min_travel_m": 13.5,
+                      "min_net_displacement_m": 9.5
+                    },
+                    {
+                      "entity_id": "hockey_puck",
+                      "min_travel_m": 21.0,
+                      "min_net_displacement_m": 14.0
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_supporting_scrimmage_cast_trajectories_code",
+                "title": "Living-world rink cast trajectories across Frames 1-480: p03_crease_goaltender (>=1.8 m shuffle & dive), p04_backchecking_defenseman & stick (>=13.0 m pursuit & peel), and p05_corner_referee (>=3.5 m perimeter glide)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    480
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p03_crease_goaltender",
+                      "min_travel_m": 1.8,
+                      "min_net_displacement_m": 0.2
+                    },
+                    {
+                      "entity_id": "p04_backchecking_defenseman",
+                      "min_travel_m": 13.0,
+                      "min_net_displacement_m": 9.0
+                    },
+                    {
+                      "entity_id": "hockey_stick_04",
+                      "min_travel_m": 13.0,
+                      "min_net_displacement_m": 9.0
+                    },
+                    {
+                      "entity_id": "p05_corner_referee",
+                      "min_travel_m": 3.5,
+                      "min_net_displacement_m": 2.2
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_cone3_impact_slide_window_code",
+                "title": "Clipped slalom_cone_03 undergoes sudden impact displacement and ice slide (>=0.35 m travel) during the ~4.9 s clip window (Frames 106-156)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    106,
+                    156
+                  ],
+                  "stride": 2,
+                  "targets": [
+                    {
+                      "entity_id": "slalom_cone_03",
+                      "min_travel_m": 0.35,
+                      "min_net_displacement_m": 0.28
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_onetimer_high_velocity_shot_burst_code",
+                "title": "High-velocity one-timer flight: hockey_puck travels >=6.5 m across the high-slot-to-goal burst window (Frames 248-300) seamlessly spanning the Frame 276 cut",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    248,
+                    300
+                  ],
+                  "stride": 1,
+                  "targets": [
+                    {
+                      "entity_id": "hockey_puck",
+                      "min_travel_m": 6.5,
+                      "min_net_displacement_m": 5.8
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_puck_stationary_inside_net_lock_code",
+                "title": "Zero post-goal velocity: hockey_puck remains completely stationary (<=30 mm drift) inside goal_net_frame from Frame 324 through Frame 480",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "hockey_puck"
+                  ],
+                  "frame_range": [
+                    324,
+                    480
+                  ],
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.03,
+                  "eps_max": 0.18
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_offensive_chain_and_scrimmage_defense_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_slalom_cone_clip_mohawk_drop_pass_and_onetimer_vlm",
+                "title": "Shots 1-2 physical causality: unparented stickhandling, trailing-skate clip tipping & sliding Cone #3, clean between-skates Mohawk drop-pass, no-trap one-timer launch, and late P04 stick-poke backcheck (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    36,
+                    96,
+                    118,
+                    136,
+                    184,
+                    208,
+                    248,
+                    268
+                  ],
+                  "reference_images": [
+                    "inputs/R1_staging_overview.jpg",
+                    "inputs/R2_shot_state_board.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 the physical cause-and-effect execution across Shots 1 and 2 (Frames 1-276): (1) P01 controlling hockey_puck via real alternating blade taps and free micro-glides rather than rigid stick parenting; (2) P01's trailing right skate physically clipping slalom_cone_03 around ~4.9 s, tipping it ~90 degrees onto its side with a smooth southeast friction slide while Cones 1, 2, 4 stay untouched; (3) P01 opening a wide Mohawk skate gate and sweeping hockey_puck cleanly between P01's own moving skates without boot/blade collision; and (4) P02 meeting the moving pass directly with a high-velocity lifted one-timer slapshot just ahead of P04's lunging backcheck stick poke.",
+                  "pass_criteria": "Puck separates micro-distances between blade taps; Cone #3 begins tipping strictly at trailing-skate contact and slides smoothly to rest without snapping; puck glides cleanly through the open gap between P01's skates as P01 peels clear of the shooting lane; P02 strikes the moving puck directly (zero trapping, parking, or teleporting) into an upward-rising flight while P04 lunges stick out ~1.8-2.5 m behind too late to block.",
+                  "deduction_focus": "Deduct strictly from 4 if: puck is rigidly welded/parented to P01's stick blade; Cone #3 tips before contact, snaps in 1-2 frames without sliding, or clips through the skate; puck passes through P01's skate boot or P02 stops/traps the puck before shooting; or P04 is static or collides into P02.",
+                  "anchors": {
+                    "4": "Flawless Newtonian causality across unparented stickhandling, skate-driven Cone #3 tip-and-slide, clean between-skates Mohawk drop-pass, explosive direct one-timer lift, and close-but-late P04 stick-poke backcheck.",
+                    "3": "All 4 causal beats succeed in exact physical order, with minor simplification in Cone #3's rock-to-slide damping or slightly brief stickhandling micro-separation.",
+                    "2": "Macro events occur, but rely on noticeable shortcuts (puck glued closely to blade during slalom, stiff instant Cone #3 tip, or P02 briefly hesitating/trapping the pass).",
+                    "1": "Broken causality: non-contact Cone #3 topple, puck clipping straight through skates, teleported pass/shot, or missing P04 pursuit.",
+                    "0": "Core slalom, drop-pass, or one-timer causal chain fails."
+                  }
+                }
+              },
+              {
+                "id": "CP_D4_goalie_dive_beacon_trigger_ref_signal_and_spray_persistence_vlm",
+                "title": "Shots 3-4 physical causality: puck beating P03's butterfly dive into upper mesh, strictly post-impact red beacon ON & P05 goal signal, two-blade braking spray burst, and Shot 4 persistent states (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    274,
+                    284,
+                    292,
+                    308,
+                    336,
+                    360,
+                    416,
+                    468
+                  ],
+                  "reference_images": [
+                    "inputs/R2_shot_state_board.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 the physical causality and persistent state integrity across Shots 3 and 4 (Frames 277-480): (1) continuous puck flight from Frame 276 beating P03's lateral butterfly glove-reach dive high top-shelf through the open goal mouth, damping against the upper back mesh, and dropping onto the goal ice; (2) goal_red_beacon staying strictly OFF prior to mesh impact and switching immediately to bright glowing RED ON upon goal entry (persisting through Frame 480) as corner referee P05 thrusts arm forward to signal GOAL; (3) P01's parallel two-blade hockey stop causally decelerating speed and spawning 3D ice_spray_plume strictly during the blade scrape; and (4) Shot 4 preserving all persistent world states (toppled Cone #3, puck resting inside cage, glowing red beacon) alongside the celebration spin and stick tap.",
+                  "pass_criteria": "Puck clears below crossbar and inside post past P03's butterfly dive, damps against upper back netting, and drops to rest inside the cage; beacon never lights early before mesh strike and stays glowing red from impact through Frame 480; P05 signals goal right after impact; ice_spray_plume erupts from P01's scraping blades only during braking and dissipates; Shot 4 shows toppled Cone #3, resting puck in net, and lit red beacon unchanged.",
+                  "deduction_focus": "Deduct strictly from 4 if: goal_red_beacon lights up BEFORE puck strikes the goal mesh or turns off later; puck passes through goal posts/back mesh or vanishes; P03 stands frozen without diving or blocks the goal sightline; ice_spray_plume spawns detached from blades or lingers frozen in mid-air during Shot 4; or any persistent world state resets in Shot 4.",
+                  "anchors": {
+                    "4": "Exact causal ordering: top-shelf mesh strike over P03's butterfly dive -> instant persistent red beacon illumination + P05 arm-thrust goal signal -> blade-originated braking spray burst & dissipation -> 100% intact 3-state persistence and clean stick tap in Shot 4.",
+                    "3": "Complete causal sequence and all 3 persistent states hold cleanly, with minor simplification in net-mesh local yield or 3D spray particle dissipation.",
+                    "2": "Goal, beacon, and spray occur, but show timing/physics shortcuts (e.g., beacon triggers 5-10 frames early at cut, rigid non-yielding net rebound, or blocky uniform-scaling spray mesh).",
+                    "1": "Major causal error: beacon lit before shot reaches crease, puck embeds/escapes goal, frozen goalie/referee, or reset/missing persistent state in Shot 4.",
+                    "0": "Goal entry, beacon trigger, spray stop, or persistent state audit fails."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_four_shot_frustum_and_rail_kinematics",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_lateral_slalom_tracking_code",
+                "title": "Shot 1 (Frames 1-156) lateral South-glass tracking camera travels >=6.5 m eastward while keeping p01_blue_playmaker and hockey_puck safely framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_slalom_and_cone_clip",
+                  "default_start": 1,
+                  "default_end": 156,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "p01_blue_playmaker",
+                    "hockey_puck"
+                  ],
+                  "min_camera_travel_m": 6.5,
+                  "ndc_margin": 0.02
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.65,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot2_high_slot_mohawk_onetimer_tracking_code",
+                "title": "Shot 2 (Frames 157-276) high-slot three-quarter camera travels >=1.8 m while keeping p01_blue_playmaker, p02_teal_shooter, and hockey_puck cleanly framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_mohawk_drop_pass_and_onetimer",
+                  "default_start": 157,
+                  "default_end": 276,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "p01_blue_playmaker",
+                    "p02_teal_shooter",
+                    "hockey_puck"
+                  ],
+                  "min_camera_travel_m": 1.8,
+                  "ndc_margin": 0.02
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.62,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot3_crease_goal_and_spray_wide_code",
+                "title": "Shot 3 (Frames 277-384) offensive-zone crease camera travels >=1.2 m while framing goal_net_frame, goal_red_beacon, p03_crease_goaltender, hockey_puck, and p01_blue_playmaker",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_top_shelf_goal_beacon_and_spray_stop",
+                  "default_start": 277,
+                  "default_end": 384,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "goal_net_frame",
+                    "goal_red_beacon",
+                    "p03_crease_goaltender",
+                    "hockey_puck",
+                    "p01_blue_playmaker"
+                  ],
+                  "min_camera_travel_m": 1.2,
+                  "ndc_margin": 0.02
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.62,
+                  "tau_ceil": 0.92
+                }
+              },
+              {
+                "id": "CP_D5_shot4_wide_persistent_rink_audit_code",
+                "title": "Shot 4 (Frames 385-480) raised South-East wide return camera travels >=1.2 m while simultaneously framing toppled slalom_cone_03, p01_blue_playmaker, p02_teal_shooter, goal_net_frame, goal_red_beacon, and resting hockey_puck",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_celebration_spin_and_rink_audit",
+                  "default_start": 385,
+                  "default_end": 480,
+                  "stride": 4,
+                  "must_frame_entities": [
+                    "slalom_cone_03",
+                    "p01_blue_playmaker",
+                    "p02_teal_shooter",
+                    "goal_net_frame",
+                    "goal_red_beacon",
+                    "hockey_puck"
+                  ],
+                  "min_camera_travel_m": 1.2,
+                  "ndc_margin": 0.02
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.65,
+                  "tau_ceil": 0.94
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_match_cuts_sightlines_and_180_axis",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_four_shot_cuts_unobstructed_sightlines_and_south_hemisphere_vlm",
+                "title": "Exact 4-shot cuts (@157/@277/@385), seamless match-on-action puck flight across @277, strict 180-deg South-glass hemisphere, headroom for high stick sweeps, and unobstructed sightlines (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    72,
+                    156,
+                    157,
+                    276,
+                    277,
+                    384,
+                    385,
+                    456
+                  ],
+                  "reference_images": [
+                    "inputs/R1_staging_overview.jpg",
+                    "inputs/R2_shot_state_board.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 the multi-camera cinematography across all 4 shots: exact cuts at Frames 156->157 (6.5 s), 276->277 (11.5 s), and 384->385 (16.0 s); continuous match-on-action 3D world continuity across every cut (especially airborne puck flight across 276->277); strict 180-degree South-side camera hemisphere keeping West on screen-left and East goal on screen-right; full headroom for P02's one-timer wind-up and P01's overhead celebration spin stick; and unobstructed sightlines onto the Cone #3 clip, between-skates pass gate, top-shelf mesh impact, red beacon, and Shot 4 persistent states.",
+                  "pass_criteria": "Three crisp cuts occur at 156->157, 276->277, and 384->385 with zero spatial jump or velocity discontinuity; all 4 cameras stay on the South/South-East side with smooth damped tracking and clear glass/seating parallax; full helmets, skates, and raised sticks stay inside safe framing; neither P03's butterfly dive, glass mullions, nor ice_spray_plume obscures decisive contacts or persistent state marks.",
+                  "deduction_focus": "Deduct strictly from 4 if: any cut timing is off or exhibits a pose/position jump across adjacent cut frames; any camera crosses to the North side flipping left/right screen direction; P02's wind-up stick or P01's raised spin stick/helmet clips outside the top frame border; or a body, post, mullion, or spray plume hides a decisive contact or Shot 4 persistent landmark.",
+                  "anchors": {
+                    "4": "Broadcast-grade 4-shot hockey cinematography: exact cuts, seamless 1/24s match-on-action puck flight, strict 180-deg South hemisphere, generous stick headroom, and crystal-clear sightlines across all decisive beats and persistent states.",
+                    "3": "Clean 4-shot cuts, preserved 180-deg axis, and unobstructed key interactions, with minor framing tightness on an extremity/stick tip during wind-up or spin.",
+                    "2": "Four shots present on the South side, but noticeable camera jerkiness, minor cut discontinuity, or partial transient occlusion of a secondary detail.",
+                    "1": "Wrong shot count/cut boundaries, 180-deg axis flip, severe out-of-frame subject clipping, or occluded goal/pass contact.",
+                    "0": "Single continuous camera without cuts or broken unreadable framing."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_ice_glide_speed_contrast_and_blade_coupling_probes",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_p01_high_speed_slalom_glide_code",
+                "title": "High-speed Shot 1 slalom glide: p01_blue_playmaker covers >=11.5 m curved crossover path (>=8.5 m net eastward travel) over Frames 1-156",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    156
+                  ],
+                  "stride": 2,
+                  "targets": [
+                    {
+                      "entity_id": "p01_blue_playmaker",
+                      "min_travel_m": 11.5,
+                      "min_net_displacement_m": 8.5
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.55,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D6_p01_hockey_stop_deceleration_hold_code",
+                "title": "Sharp hockey-stop braking contrast: p01_blue_playmaker decelerates translational glide to <=0.55 m drift across the post-scrape braking settle window (Frames 358-376) before pushing into Shot 4's spin",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": false,
+                "params": {
+                  "entity_ids": [
+                    "p01_blue_playmaker"
+                  ],
+                  "frame_range": [
+                    358,
+                    376
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.55,
+                  "eps_max": 1.6
+                }
+              },
+              {
+                "id": "CP_D6_slalom_stickhandling_blade_proximity_code",
+                "title": "Controlled slalom stickhandling envelope: hockey_stick_01 maintains close active puck-control proximity (p75 gap <=0.35 m) to hockey_puck across Shot 1 (Frames 1-156)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "hockey_stick_01",
+                  "entity_b": "hockey_puck",
+                  "frame_range": [
+                    1,
+                    156
+                  ],
+                  "stride": 3,
+                  "agg": "p75"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.35,
+                  "eps_max": 1.05
+                }
+              },
+              {
+                "id": "CP_D6_spray_plume_blade_origin_coupling_code",
+                "title": "Blade-originated ice spray: ice_spray_plume originates directly from p01_blue_playmaker's scraping skate blades (min gap <=0.12 m) during evt_crease_hockey_stop_and_spray",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "p01_blue_playmaker",
+                  "entity_b": "ice_spray_plume",
+                  "event_id": "evt_crease_hockey_stop_and_spray",
+                  "stride": 2,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.12,
+                  "eps_max": 0.55
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_skating_edgework_goalie_dive_and_spin_biomechanics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm",
+                "title": "Full-cast ice-hockey biomechanics: P01 inward crossover banking, Mohawk hip turnout, two-blade braking counter-lean, fresh push & upright single-blade 360-deg spin, P02 rotational slapshot, P03 butterfly glove dive, and P04 lunging stride (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    32,
+                    88,
+                    120,
+                    188,
+                    258,
+                    290,
+                    336,
+                    432
+                  ],
+                  "reference_images": [
+                    "inputs/R2_shot_state_board.jpg",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 the biomechanical naturalness and ice-skating edgework across all 5 skaters: (1) P01's inward centripetal body lean and alternating leg-over-leg crossover strides during the Shot 1 slalom; (2) P01's external hip opening into the heel-to-heel Mohawk turn in Shot 2; (3) P02's coiled torso wind-up, weight transfer, and follow-through on the one-timer alongside P04's forward-leaning pursuit stride and lunging one-handed stick poke; (4) P03's explosive knees-down flared-pad lateral butterfly dive and high glove reach alongside P05's skating stop and decisive arm-thrust goal signal; and (5) P01's angled parallel two-blade edge bite and counter-lean during the Shot 3 hockey stop, followed by a visible fresh skate push into a balanced upright single-blade 360-deg+ celebration spin (free skate lifted clear of ice, raised arms & stick, clean two-blade replant and controlled stick tap).",
+                  "pass_criteria": "Skaters glide with authentic knee flexion, centripetal banking on curves, alternating push-and-recovery skate strokes, and smooth inertia curves rather than upright chess-piece translation; P01 clearly leans into slalom arcs, turns hips open for the Mohawk pass, angles both blades across the glide with counter-lean during the stop, pushes freshly, and completes >=1 full upright revolution balanced over the single left support skate with the right skate lifted clear of the ice; P02, P03, P04, and P05 all display coordinated full-body athletic articulation.",
+                  "deduction_focus": "Deduct strictly from 4 if: skaters translate across the ice like rigid upright statues without knee bend, crossover leg motion, or inward turn banking; P01 slides through the Mohawk turn without hip opening or stops instantaneously with linear keyframes lacking braking body lean; P03 translates sideways without dropping into a butterfly pad split/glove reach; or P01 spins on two planted feet or tilts/wobbles unnaturally off its support axis.",
+                  "anchors": {
+                    "4": "Fluid, athletic ice-hockey biomechanics across all 5 skaters: crisp banked crossovers, open-hip Mohawk turn, coiled rotational slapshot, lunging backcheck, explosive butterfly glove dive, loaded two-blade stop counter-lean, and balanced upright single-blade 360-deg spin into clean stick tap.",
+                    "3": "Convincing athletic skating, banking, slapshot, butterfly dive, braking lean, and single-blade spin across the cast, with 1-2 minor local keyframe stiffness artifacts during transitions.",
+                    "2": "Macro skating actions recognizable, but noticeably stiff/robotic torso translation, minimal crossover/banking articulation, or simplified goalie/backchecker limb motion.",
+                    "1": "Severe rigid mannequin sliding across the ice without skating stride, banking, butterfly drop, or single-blade spin lift.",
+                    "0": "Broken, twitching, or completely static character kinematics."
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_18_rink_entities_decoupled": {
+          "title": "全部 18 项进攻区核心实体（P01–P05 五名关节体块冰上角色、3 支独立球杆、冰球、4 只锥桶、中空敞口球门、横梁红灯、三维刮冰冰雾、细分平顶冰面层与球馆界墙看台）完整存在且互不合并解耦"
+        },
+        "CP_D1_no_non_diegetic_diagram_overlays": {
+          "title": "R1/R2 非叙事二维示意图叠层剥离探针：可渲染三维网格中零残留路径箭头、悬浮标注框、图例面板、罗盘贴片、重影分身或射门光束"
+        },
+        "CP_D1_articulated_object_solid_granularity_and_arena_vlm": {
+          "title": "五名关节体块滑行角色（含门将护具块）、球杆、冰球、四锥桶、中空敞口红球门与横梁红灯、三维冰雾、齐平冰场标线及 360° 室内界墙护板阶梯看台严格匹配 granularity_reference.png 物体级纯色白模规范（0–4 五档锚定）"
+        },
+        "CP_D2_static_rink_goal_and_untouched_cones_lock_code": {
+          "title": "刚性球馆建筑、细分冰面层与三只未触碰锥桶（slalom_cone_01、02、04）在全片 480 帧内严格世界坐标锁定（最大漂移 <=5 mm）"
+        },
+        "CP_D2_goal_cage_and_beacon_anchoring_lock_code": {
+          "title": "东端球门线球门架 goal_net_frame（兼容球网局部受冲缓冲形变）与横梁静止灯座 goal_red_beacon 在全片 480 帧内稳固锚定（最大形心偏移 <=45 mm）"
+        },
+        "CP_D2_cone3_upright_before_clip_lock_code": {
+          "title": "3 号锥桶刮碰前静止直立锁定探针：Frames 1–102 期间 slalom_cone_03 在原位保持刚性静止（杜绝开场预先放倒作弊）"
+        },
+        "CP_D2_cone3_permanent_toppled_rest_lock_code": {
+          "title": "3 号锥桶刮倒滑停后跨镜头持久锁定探针：Frames 160–480 全程 slalom_cone_03 在东南滑停位置永久保持静止横卧（零复位、零漂移）"
+        },
+        "CP_D2_r1_r2_blueprint_choreography_and_living_cast_staging_vlm": {
+          "title": "N/E/S/W 四向罗盘空间动线、R2 四面板构图状态里程碑以及三名实战攻防/执裁配角（门区门将 P03、安全净距追防后卫 P04、东北角外围裁判 P05）与 R1/R2 蓝图忠实对齐审计（0–4 五档锚定）"
+        },
+        "CP_D3_all_five_skaters_ice_contact_code": {
+          "title": "全员五名冰上角色（P01–P05）全程 480 帧在 Z=0.000m 细分冰面层 ice_rink_slab 上保持持续冰刀/护腿贴冰支撑接触（p90 间隙 <=25 mm，零悬空飞行）"
+        },
+        "CP_D3_p01_stick_grasp_continuity_code": {
+          "title": "主控组织者 P01 全程 480 帧（含交叉步绕桩、双刀盲传、急停刮冰与高举球杆旋转庆祝）与 hockey_stick_01 保持闭合握持接触（p90 间隙 <=30 mm）"
+        },
+        "CP_D3_p02_shooter_stick_grasp_continuity_code": {
+          "title": "一击抽射翼锋 P02 全程 480 帧（含跟进滑行、高举蓄力抽射与片尾碰杆庆祝）与 hockey_stick_02 保持持续闭合握持接触"
+        },
+        "CP_D3_p04_defenseman_stick_grasp_continuity_code": {
+          "title": "回防追击后卫 P04 全程 480 帧（含高速追防、弓步单手伸杆封堵与北侧滑离）与 hockey_stick_04 保持闭合握持接触（p90 间隙 <=32 mm）"
+        },
+        "CP_D3_all_four_cones_grounded_on_ice_code": {
+          "title": "全部四只绕桩锥桶（含刮倒横卧冰面的 slalom_cone_03）全程 480 帧紧贴 ice_rink_slab 冰面支撑（p90 间隙 <=20 mm，零悬浮）"
+        },
+        "CP_D3_cone3_skate_clip_contact_code": {
+          "title": "3 号锥桶真实冰刀碰撞接触探针：evt_cone3_skate_clip 期间 p01_blue_playmaker 与 slalom_cone_03 发生真实物理接触（最小表面间隙 <=35 mm，杜绝隔空自倒）"
+        },
+        "CP_D3_mohawk_drop_pass_stick_to_puck_contact_code": {
+          "title": "莫霍克双刀间盲传真实拨球接触探针：evt_mohawk_blind_drop_pass 期间 hockey_stick_01 拍面与 hockey_puck 发生真实送球接触（最小表面间隙 <=45 mm）"
+        },
+        "CP_D3_onetimer_stick_to_puck_strike_contact_code": {
+          "title": "不停球一击抽射真实击球接触探针：evt_onetimer_launch_and_backcheck 期间 hockey_stick_02 拍面与 hockey_puck 发生真实击球接触（最小表面间隙 <=40 mm）"
+        },
+        "CP_D3_top_shelf_puck_to_goal_mesh_impact_code": {
+          "title": "挂上角破门撞网接触探针：evt_top_shelf_goal_and_beacon_on 期间高速腾空的 hockey_puck 与 goal_net_frame 门内后侧球网发生真实近距撞击接触（最小表面间隙 <=120 mm）"
+        },
+        "CP_D3_puck_inside_goal_and_grounded_finale_code": {
+          "title": "破门冰球留存无底敞口球门腔体探针：Frames 324–480 全程 hockey_puck 持续处于 goal_net_frame 门腔包络范围内（最大表面距离 <=0.92 m，零穿网逃逸或重置）"
+        },
+        "CP_D3_puck_resting_on_goal_ice_code": {
+          "title": "破门冰球落定门内冰面探针：Frames 324–480 全程 hockey_puck 平稳静卧于门内 Z=0 ice_rink_slab 冰面上（<=25 mm 持续接触，零空中卡网悬浮）"
+        },
+        "CP_D3_strict_non_contact_actor_and_cone_bvh_code": {
+          "title": "全片 480 帧 16 组严格非接触碰撞对零体积穿模（未触碰锥桶 01/02/04、球员间安全净距、球员与球门架、球员与界墙玻璃的 2.5 mm 法向内缩 BVH 检测）"
+        },
+        "CP_D3_ice_slab_anti_sinking_bvh_code": {
+          "title": "五名冰上角色、四只锥桶与球门架对 Z=0 细分冰面层 ice_rink_slab 防陷落穿模探针（8 mm 法向内缩 BVH 检测）"
+        },
+        "CP_D4_core_drill_trajectories_code": {
+          "title": "蓝图核心实体全片三维轨迹探针：P01 与球杆（路程 >=20.0 m）、P02 与球杆（路程 >=13.5 m）以及 hockey_puck（路程 >=21.0 m，净位移 >=14.0 m）"
+        },
+        "CP_D4_supporting_scrimmage_cast_trajectories_code": {
+          "title": "实战攻防与执裁配角全片三维轨迹探针：门将 P03 横移与蝶式飞扑（>=1.8 m）、回防后卫 P04 与球杆追防滑离（>=13.0 m）及角落裁判 P05 沿界墙滑行就位（>=3.5 m）"
+        },
+        "CP_D4_cone3_impact_slide_window_code": {
+          "title": "3 号锥桶碰撞滑行窗口探针：slalom_cone_03 在 ~4.9s 被刮碰窗口（Frames 106–156）发生真实冰面滑行位移（路程 >=0.35 m，净位移 >=0.28 m）"
+        },
+        "CP_D4_onetimer_high_velocity_shot_burst_code": {
+          "title": "一击抽射高速破门冲刺窗口探针：hockey_puck 在抽射至入网窗口（Frames 248–300，横跨 276 切镜帧）完成 >=6.5 m 高速三维飞行位移"
+        },
+        "CP_D4_puck_stationary_inside_net_lock_code": {
+          "title": "破门后网内冰球零速度持久静止探针：hockey_puck 在落定门内冰面后（Frames 324–480）最大三维漂移 <=30 mm"
+        },
+        "CP_D4_slalom_cone_clip_mohawk_drop_pass_and_onetimer_vlm": {
+          "title": "分镜 1–2 进攻串联物理因果链：非父子绑定真实正反拍拨球微滑行 → 后跟冰刀刮倒 3 号锥桶向东南摩擦滑停 → 莫霍克双刀间无穿模盲传 → P02 赶在 P04 伸杆封堵前不停球直接一击起高球抽射（0–4 五档锚定）"
+        },
+        "CP_D4_goalie_dive_beacon_trigger_ref_signal_and_spray_persistence_vlm": {
+          "title": "分镜 3–4 破门亮灯与持久状态因果链：冰球越过 P03 蝶式飞扑撞击右上后网窝下落 → 严禁提前亮灯且撞网瞬间因果触发红灯常亮与裁判 P05 进球手势 → 双刀急停刮起三维冰雾消散 → 分镜 4 三项持久状态完整保留（0–4 五档锚定）"
+        },
+        "CP_D5_shot1_lateral_slalom_tracking_code": {
+          "title": "分镜 1（Frames 1–156）南侧玻璃外横向推轨跟拍探针：CAM 1 向东三维位移 >=6.5 m 且全程稳框 P01 与 hockey_puck"
+        },
+        "CP_D5_shot2_high_slot_mohawk_onetimer_tracking_code": {
+          "title": "分镜 2（Frames 157–276）高位槽区四分之三跟拍探针：CAM 2 三维位移 >=1.8 m 且全程稳框 P01、P02 与双刀间盲传抽射的 hockey_puck"
+        },
+        "CP_D5_shot3_crease_goal_and_spray_wide_code": {
+          "title": "分镜 3（Frames 277–384）进攻区门前广角跟拍探针：CAM 3 三维位移 >=1.2 m 且同框覆盖球门架、顶部红灯、门将 P03、破门冰球与门区急停的 P01"
+        },
+        "CP_D5_shot4_wide_persistent_rink_audit_code": {
+          "title": "分镜 4（Frames 385–480）东南抬升全景核验机位探针：CAM 4 三维位移 >=1.2 m 且同框纳入左侧倒地 3 号锥桶、中央 P01/P02 庆祝组合及右侧球门架、常亮红灯与门内静止冰球"
+        },
+        "CP_D5_four_shot_cuts_unobstructed_sightlines_and_south_hemisphere_vlm": {
+          "title": "四分镜精准切镜（@157/@277/@385）、跨 @277 飞球动作顺接连续性、严守南侧 180° 轴线不翻轴、高举拉杆/庆祝球杆安全顶距与关键接触/持久状态零遮挡视线审计（0–4 五档锚定）"
+        },
+        "CP_D6_p01_high_speed_slalom_glide_code": {
+          "title": "分镜 1 高速交叉步绕桩滑行探针：p01_blue_playmaker 在 Frames 1–156 完成 >=11.5 m S 形弧线滑行（向东净位移 >=8.5 m）"
+        },
+        "CP_D6_p01_hockey_stop_deceleration_hold_code": {
+          "title": "双刀平行急停真实减速对比探针：p01_blue_playmaker 在刮冰刹停收束窗口（Frames 358–376）水平残余位移 <=0.55 m，随后重新蹬冰进入分镜 4 旋转"
+        },
+        "CP_D6_slalom_stickhandling_blade_proximity_code": {
+          "title": "分镜 1 控球拨运拍球耦合包络探针：Frames 1–156 期间 hockey_stick_01 与 hockey_puck 保持紧密控球距离（p75 表面距离 <=0.35 m）"
+        },
+        "CP_D6_spray_plume_blade_origin_coupling_code": {
+          "title": "刮冰冰雾刀刃源点耦合探针：evt_crease_hockey_stop_and_spray 期间三维 ice_spray_plume 真实源自 P01 刮冰冰刀位置（最小表面间隙 <=0.12 m）"
+        },
+        "CP_D6_crossover_bank_mohawk_butterfly_dive_and_spin_vlm": {
+          "title": "全员五人冰球滑行生物力学自然度：P01 过弯向心压刃交叉步、莫霍克外展转髋、急停双刀横切反倾、重新蹬冰与单刃直立 360° 平衡旋转，P02 转体拉杆抽射、P03 蝶式下劈飞扑与 P04 弓步追防伸杆（0–4 五档锚定）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
+    "4d_160_gen_img": {
+      "task_id": "4d_160_gen_img",
+      "title_en": "Stepped Three-Roof Parkour Pursuit: Hinged HVAC Kong-Vault, Alley Canyon Zipline Over Live Street Traffic, Curved Billboard Wall-Run, Aerial Side-Flip & Three-Roof Persistent World-State Audit",
+      "title_zh": "三阶工业屋顶跑酷追逐与街巷纵深联动：铰链风箱猩猩跳弹盖、跨街巷车流高空滑索、弧形广告牌蹬墙跑、侧空翻越门与三屋顶持久世界状态总审计（四分镜 · 21秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "空间蓝图四维生成",
+      "subtype_en": "Spatial Blueprint to 4D",
+      "granularity_label_zh": "精细肢体 · 物体纯色",
+      "granularity_label_en": "Fine Articulated Humanoid · Object-Level Solid Color",
+      "specs": {
+        "resolution": "1920 × 1080",
+        "fps": "24 fps",
+        "frames": 504,
+        "duration": "21.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "去坐标空间蓝图（R1）与四镜状态板（R2）职能解耦及精细肢体·物体纯色表征：严禁照搬虚线箭头、悬浮无人机图标、频闪重影与文字图例，严禁照片位图贴图，靠三维精细人形关节与单一均匀物体级哑光纯色还原三阶屋顶与深街巷立体围合",
+        "四大跨镜头持久机械状态与追兵因果改道闭环：猩猩跳压释弹开风箱盖显露旋转叶轮（Roof A 持久敞开）→ 滑车抵靠缓冲器（Roof B 持久停靠，直接导致追兵 P02 无车可滑而被迫改走外挂跨层检修梯）→ 引导员 P03 提前推开双扇黄门（Roof C 持久敞开），全片 504 帧零复位并在尾镜同框总审计",
+        "高难度五连跑酷杂技与多层街巷动态视差：双掌撑箱收膝猩猩跳、斜索重力加速钟摆悬吊与制动卸力下落、离地 >=0.55m 弧形内凹壁 3–4 步倾斜蹬墙跑、约 1.15s 真实地球重力 360° 团身侧空翻无碰撞穿门及斜向肩滚翻接朝西单膝呼吸定格，叠加 6 层楼下街巷滚轮厢式货车与逆向行人立体纵深",
+        "严守南侧 180° 半球不翻轴的四分镜顺接运动摄影与细分有厚度碰撞厚板：@121 带载起溜、@241 冲墙预备、@404 侧空翻末段下落三处严丝合缝动作顺接切镜，全程保持西左（Roof A）东右（Roof C）空间轴线，并配备四块顶面平整的细分有厚度（>=0.20m）甲板/街巷厚板支撑精准物理核验"
+      ],
+      "highlights_en": [
+        "Coordinate-Free Blueprint (R1) & State-Board (R2) Role Decoupling in Fine Articulated Humanoid · Object-Level Solid Color: Strips away all non-diegetic dashed arrows, drone icons, ghost poses, and legend overlays while forbidding bitmap photo textures in favor of clean anatomical humanoid rigs and uniform matte object-level solid colors",
+        "Four Persistent Mechanical Systems & Multi-Agent Causal Pursuit Diversion: Kong-vault latch release pops the HVAC hatch lid permanently open exposing a spinning interior fan rotor (Roof A) -> zipline trolley docks permanently at Roof B's bumper (causally stranding pursuer P02 and forcing his diversion down Roof A's flank stair) -> spotter P03 swings both yellow gates permanently open on Roof C, all audited together through Frame 504",
+        "Five-Skill Acrobatic Parkour Chain Over Live Street-Canyon Parallax: Two-palm Kong vault, inclined cable pendulum traverse & arrest drop over a northbound rolling-wheel delivery van and southbound sidewalk walker 6 stories below, 3-4-step banked concave billboard wall-run (>=0.55m above deck), ~1.15s g=9.81 m/s^2 parabolic 360-deg aerial side-flip between open yellow gates, and diagonal shoulder-roll into a breathing westward 3-point kneel on the H mark",
+        "Consistent Southern 180-Deg Hemisphere Four-Shot Match-on-Action Cinematography & Subdivided Finite-Thickness Slabs: Seamless pose/velocity match cuts at Frames 121, 241, and 404 keeping West (Roof A) screen-left and East (Roof C) screen-right into Shot 4's three-roof crane pullback, backed by flat-top >=0.20m subdivided collision slabs"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/R1_staging_overview.jpg（R1 去坐标空间调度总览蓝图：四向罗盘、6/4/2 层三阶工业屋顶、跑酷走廊与机位示意）",
+          "label_en": "inputs/R1_staging_overview.jpg (R1 Coordinate-Free Spatial Staging Blueprint: 4-Way Compass, 6/4/2-Story Stepped Roofs & Parkour Corridor)",
+          "path": "media/4d_160_gen_img/R1_staging_overview.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/R2_shot_state_board.jpg（R2 四分镜构图与持久机械状态分镜板：01 猩猩跳弹开风箱盖至抓滑轮 → 02 跨街巷滑索降落 → 03 弧形广告牌蹬墙跑接侧空翻穿双黄门 → 04 停机坪单膝定格与三屋顶逆向状态总审计）",
+          "label_en": "inputs/R2_shot_state_board.jpg (R2 Four-Shot Kinematic & Persistent Mechanical State Board: 01 HVAC Kong-Vault & Trolley Grab -> 02 Alley Zipline & Drop -> 03 Curved Billboard Wall-Run & Side-Flip -> 04 Helipad Kneel & Westward Three-Roof Audit)",
+          "path": "media/4d_160_gen_img/R2_shot_state_board.jpg",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "4D 白模粒度标尺 · inputs/granularity_reference.png（精细肢体 · 物体纯色）",
+          "label_en": "4D White-Model Granularity Ruler · inputs/granularity_reference.png (Fine Articulated Humanoid · Object-Level Solid Color)",
+          "path": "media/4d_160_gen_img/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Stepped Three-Roof Parkour Pursuit: Hinged HVAC Kong-Vault, Alley Canyon Zipline Over Live Street Traffic, Curved Billboard Wall-Run, Aerial Side-Flip & Three-Roof Persistent World-State Audit\n\n**Task ID:** `4d_160_gen_img` | **Track:** `4D_Track` | **Category:** `Spatial-Blueprint & Four-Shot State-Board 4D Generation`\n\nBuild one unified, continuous 3D animated urban rooftop pursuit and street-canyon scene in **Blender 4.5 LTS** governed spatially by `inputs/R1_staging_overview.jpg`, choreographed across four match-on-action camera shots and persistent mechanical state milestones per `inputs/R2_shot_state_board.jpg`, and shaded strictly in the **untextured matte Fine Articulated Humanoid · Object-Level Solid Color** style of `inputs/granularity_reference.png`. Render a **21.0-second** (`504 frames` at `24 fps`, `1920 × 1080`, H.264 `.mp4`, no audio) **4-shot multi-camera sequence** on a single continuous world timeline (`Frames 1..504`).\n\n---\n\n## 1. Reference Role Decoupling, Fixed World Compass & White-Model Granularity\n\n1. **Explicit Reference Role Decoupling**:\n   - **`inputs/R1_staging_overview.jpg` (Coordinate-Free Spatial Staging Blueprint)**: Defines the 4-way world compass (`N / E / S / W`), the West-to-East stepped three-building elevation hierarchy (`ROOF A` 6 stories highest on the West -> primary North-South street alley canyon -> `ROOF B` 4 stories middle -> narrower service separation gap -> `ROOF C` 2 stories lowest on the East with the circular white `H` helipad), and the West-to-East parkour corridor. Story badges indicate elevation hierarchy rather than surveyed coordinates; infer physically coherent metric proportions using human height (`~1.75 m`) and `g = 9.81 m/s²` projectile mechanics. **Strictly exclude all non-diegetic diagram overlays**: never model or render dashed orange/blue trajectory lines, floating drone camera icons, stroboscopic ghost poses, timestamp pills, text callouts, or the `LEGEND` box.\n   - **`inputs/R2_shot_state_board.jpg` (Four-Shot Composition & Persistent Mechanical Milestone Board)**: Defines the visual composition of Shots `01..04`, the active kinematic milestones, and the persistent end-state audit in Panel `04`. Panels `01..04` sample progressive instants of one performance: mechanisms pictured open or docked in later panels (`hvac_access_hatch_lid`, `zipline_pulley_trolley`, `gate_leaf_north`, `gate_leaf_south`) **must start closed / at their upper anchor on Frame `1`** and transition causally only when triggered.\n   - **`inputs/granularity_reference.png` (Mandatory `Fine Articulated Humanoid · Object-Level Solid Color` Style)**: Construct all humans with clean anatomical proportions, sculpted head/hair or hood relief indicating gaze direction, distinct neck, chest, and pelvis volumes, smoothly articulated shoulder, elbow, wrist, hip, knee, and ankle joints, clean palm/hand silhouettes matching `inputs/granularity_reference.png` (individual five-finger phalanges are not required), and distinct shoe geometry. Render **each distinct actor, vehicle, decoupled mechanism component, building massing, and deck slab in its own single uniform untextured matte solid color** with soft ambient occlusion and crisp sunlight contact shadows—**zero photographic brick, rust, concrete, or asphalt bitmap textures**, and **zero UV projection** from `R1` or `R2`.\n\n2. **Fixed World-Space Compass & Consistent Southern 180-Degree Camera Hemisphere**:\n   - **`West` (`W`)**: High origin side (`ROOF A`, 6-story industrial massing).\n   - **`East` (`E`)**: Descending stepped progression axis (`ROOF A -> Street Alley Canyon -> ROOF B -> Separation Gap -> ROOF C` helipad).\n   - **`North` (`N`)**: Up-stage flank containing `ROOF A`'s northwest stairwell bulkhead, background industrial brick blocks across the northern cross-street, and `curved_billboard_wall` rising along `ROOF B`'s north parapet edge (its smooth concave wall-run face oriented `South` toward `ROOF B`'s open deck, with its steel lattice support truss behind on the `North` side).\n   - **`South` (`S`)**: Down-stage flank along which `ROOF A`'s exterior maintenance stair (`roof_a_to_b_flank_stair`) steps down to `ROOF B`'s southwest apron.\n   - **180-Degree Hemisphere Continuity (Matching `R2` Panels `01..04`)**: Keep all four shot cameras (`CAM 1..4`) on the **Southern (`South-Southwest -> South -> South-Southeast`) 180-degree hemisphere** looking generally `North-Northeast` (`Shots 1–3`) and pulling back on the `South-Southeast` flank looking `West-Northwest` (`Shot 4`), so **`West` (`ROOF A`) remains consistently on screen-left**, **`East` (`ROOF C`) remains consistently on screen-right**, and **`North` (`curved_billboard_wall`) remains consistently up-stage** across all cuts.\n\n---\n\n## 2. Strictly Separated Entity Groups & Subdivided Deck Slab Architecture\n\n### A. `[R1/R2 Blueprint Core Entities]` (`P01` + 4 Persistent Mechanical Systems + 3 Stepped Roofs)\n\n1. **`p01_lead_traceur` & `p01_hands`**: Lead parkour athlete rendered in dark charcoal-slate matte solid color (with optional matte orange solid shoe meshes), equipped with decoupled left/right articulated hand meshes (`p01_hands`) for load-bearing vault plants and trolley-bar grasps.\n2. **`hvac_unit_housing`, `hvac_access_hatch_lid` & `hvac_exhaust_fan_rotor` (`ROOF A`)**:\n   - `hvac_unit_housing` (medium cool-gray matte solid): Rectangular rooftop HVAC cabinet anchored on `ROOF A` with a **fixed flat eastern top deck** (carrying a flush spring-release latch trigger plate positioned just east of the lid seam inside the Kong-vault palm-plant zone) and an **open hollow western fan well**.\n   - `hvac_access_hatch_lid` (lighter silver-gray matte solid): Spring-hinged inspection lid panel covering the western fan well (`closed horizontal on Frame 1`, hinged along its western edge so it swings upward toward the east to `~75°–105°` [`>= 55°`] when the eastern top-deck latch trigger plate is depressed during the vault, then **locks permanently open through Frame `504`**; keep twin side stay-struts as separate visual detail meshes excluded from both `hvac_unit_housing` and `hvac_access_hatch_lid` manifest bindings).\n   - `hvac_exhaust_fan_rotor` (dark graphite matte solid): Multi-blade exhaust fan rotor recessed inside `hvac_unit_housing`'s western fan well, spinning continuously around its vertical shaft (`~2.5–3.5 rev/s` across `Frames 1..504`) and revealed once `hvac_access_hatch_lid` pops open.\n3. **`zipline_cable_and_masts` & `zipline_pulley_trolley` (`ROOF A -> ROOF B`)**:\n   - `zipline_cable_and_masts` (dark steel-gray matte solid): Upper steel anchor mast near `ROOF A`'s east parapet, tensioned inclined steel cable spanning downward (`~22°–25°` incline) eastward across the street alley canyon, and lower steel receiving mast with diagonal braces and an upper cushioned bumper stop inboard of `ROOF B`'s west parapet.\n   - `zipline_pulley_trolley` (warm gold-brass matte solid): Double-sheave overhead trolley with a lower two-hand grab bar (`held at the upper Roof A anchor on Frame 1`, sliding smoothly down the cable under `P01`'s weight, arresting against the `Roof B` receiving bumper, and **remaining permanently docked at `Roof B` through Frame `504`**).\n4. **`curved_billboard_wall` (`ROOF B`)**: Deep charcoal-navy matte solid gently concave wall-run panel along `ROOF B`'s north edge modeled as a subdivided finite-thickness solid curved wall (`>= 0.10 m` panel thickness, `>= 120` triangles, `smooth uninterrupted South-facing wall-run face`—never a zero-thickness sheet), backed on its outside `North` face by a mid-gray steel lattice truss outside the running corridor.\n5. **`gate_leaf_north` & `gate_leaf_south` (`ROOF C`)**: Twin bright safety-yellow matte solid vertical-bar tubular gates hinged to the north and south posts of the true pass-through opening in `ROOF C`'s west parapet (`both closed latch-to-latch on Frame 1`; once swung `~85°–95°` inward/eastward onto `ROOF C`, **both leaves remain permanently latched open through Frame `504`** matching `R2` Panels `03` & `04`).\n6. **`roof_a_deck_slab`, `roof_b_deck_slab`, `roof_c_helipad_deck_slab` & `helipad_h_marking`**:\n   - Build each of the three stepped roof decks as a **dedicated flat-top subdivided finite-thickness solid slab** (`>= 300` triangles on `Roof A`/`Roof B` and `>= 400` triangles on `Roof C`, `>= 0.20 m` slab thickness, with a strictly horizontal flat walking top surface `max(v.z) == deck_surface_z`). Keep all vertical parapet walls, terracotta-matte building facades, skylights, stairwell bulkheads, and gate posts as **separate surrounding architectural objects** (never merged into the deck slab entities!).\n   - Model `helipad_h_marking` as a decoupled matte pure-white circular ring and central `H` geometry inlaid flush (`<= 3 mm` relief) atop `roof_c_helipad_deck_slab`.\n\n### B. `[Living-World Pursuit & Alley Canyon Context Entities]`\n\n1. **`p02_pursuit_traceur` & `roof_a_to_b_flank_stair`**:\n   - `p02_pursuit_traceur` (steel-blue matte solid fine articulated pursuer): Must start **strictly OFF-CAMERA on Frame `1`** on `ROOF A`'s far West-Northwest stairwell apron outside `Shot 1`'s 3D camera view frustum (`NDC outside [0,1]×[0,1]` or behind the camera plane). Enters around `Frame 56` (`~2.5 s` behind `P01`), sprints across `ROOF A`, vaults `hvac_unit_housing` beside the already-open `hvac_access_hatch_lid` during `Shot 2`, reaches `ROOF A`'s east parapet to find `zipline_pulley_trolley` already stranded down on `ROOF B`, diverts to descend **`roof_a_to_b_flank_stair`** (dark iron-gray exterior steel maintenance stair/ladder mounted down `ROOF A`'s south-east facade to `ROOF B`'s southwest apron), and sprints eastward out onto `ROOF B` past `curved_billboard_wall` during `Shot 4`'s three-roof pullback!\n2. **`p03_helipad_safety_spotter` & `spotter_signal_baton` (`ROOF C`)**:\n   - `p03_helipad_safety_spotter` (high-visibility amber-orange matte solid fine articulated crew spotter stationed on `ROOF C`): Unlatches and pushes both `gate_leaf_north` and `gate_leaf_south` wide open (`~85°–95°` inward onto `ROOF C`) across `Frames 245–328` ahead of `P01`'s jump, then executes a **continuous brisk grounded walk (`Frames 331–440`, `~1.15–1.35 m/s`, `>= 3.6 m` horizontal travel with planted alternating steps and zero idle pause)** across `roof_c_helipad_deck_slab` while holding `spotter_signal_baton` (matte cyan/white marshalling wand) to a safe spotter position outside the south-southeast perimeter of `helipad_h_marking`, clear of `P01`'s landing roll.\n3. **`alley_delivery_van`, `p04_alley_sidewalk_walker` & `alley_road_and_sidewalk_slab` (`Street Alley Canyon`)**:\n   - Both `alley_delivery_van` (off-white/light-silver matte solid box delivery van with distinct cab, cargo box, wheel wells, and 4 independently rotatable dark-gray wheels) and `p04_alley_sidewalk_walker` (muted olive-green matte solid fine articulated pedestrian) start **strictly OFF-CAMERA on Frame `1`** down on the street canyon floor (`6 stories` below `Shot 1`'s bottom frustum plane).\n   - Model `alley_road_and_sidewalk_slab` as a **subdivided finite-thickness solid slab** (`>= 300` triangles, `>= 0.20 m` thick) comprising the recessed asphalt roadway lane and a **strictly flat horizontal raised sidewalk top plane (`max(v.z) == sidewalk_z`, with zero building walls, awnings, or street posts merged in)**. Across `Shot 2` (`Frames 110–250`), `alley_delivery_van` drives steadily Northward (`~4.2–5.0 m/s`, `>= 15.0 m` travel with distance-matched 4-wheel rotation) along the roadway beneath the zipline while `p04_alley_sidewalk_walker` walks continuously Southward (`~1.30–1.45 m/s`, `>= 5.2 m` counter-flow grounded walk over `Frames 121–240`) along the flat sidewalk.\n\n---\n\n## 3. Four-Phase Action & Four-Shot Match-on-Action Camera Timeline (`21.0 s` / `504 Frames` @ `24 fps`)\n\n1. **Phase 1 · Shot 1 (`0.00 s – 5.00 s`, `Frames 1 – 120`) — `shot_1_roof_a_kong_vault_track` (`CAM 1`: `28 mm` South-Flank Eastward Track on `ROOF A`, `>= 5.5 m` 3D Camera Travel)**:\n   - **Framing**: On `Frame 1`, `CAM 1` frames `P01` on `ROOF A`'s west run-up lane and `hvac_unit_housing` looking `North-Northeast` (`p02_pursuit_traceur`, `alley_delivery_van`, and `p04_alley_sidewalk_walker` strictly outside `CAM 1`'s frustum), then tracks Eastward alongside `P01` and widens/rises slightly as `P01` leaps for `zipline_pulley_trolley`.\n   - **Action & Mechanical Causality**: `P01` sprints East-Southeast (`~4.8 m/s`, `Frames 1–42`), dives into a **Kong Vault** (`Frames 43–74`), **plants both palms (`p01_hands`) load-bearingly onto `hvac_unit_housing`'s fixed eastern top deck directly over the flush latch trigger plate just east of the lid seam** (`Frames 50–60`, tripping the spring release cleanly without `P01`'s forearms grazing the hatch lid), threads tucked knees cleanly between his arms, and extends off onto `ROOF A`'s east apron (`~Frame 74`). As `P01`'s hands clear (`~Frame 60`), the spring hinge drives `hvac_access_hatch_lid` upward **`>= 55°` (`~75°–105°`)** behind `P01` without striking his torso or legs, settling cleanly against its stay-struts by `Frame 96` (`revealing the spinning hvac_exhaust_fan_rotor inside` and staying permanently open through `Frame 504`). Carrying vault momentum across 2 explosive strides (`Frames 75–98`), `P01` leaps off `ROOF A`'s east parapet (`~Frame 99`) and **closes both `p01_hands` around `zipline_pulley_trolley`'s grab bar** (`~Frame 112`), putting weight onto the trolley as `Shot 1` cuts on action at `Frame 120`. *(Meanwhile, `p02_pursuit_traceur` enters `ROOF A`'s west deck around `Frame 56` sprinting in pursuit.)*\n\n2. **Phase 2 · Shot 2 (`5.00 s – 10.00 s`, `Frames 121 – 240`) — `shot_2_alley_zipline_and_canyon_track` (`CAM 2`: `24 mm` South-Side Aerial Canyon Track Looking `North-Northeast`, `>= 7.0 m` 3D Camera Travel)**:\n   - **Framing**: Hard match-on-action cut at `Frame 121` to `CAM 2` tracking parallel-diagonal to the descending cable from the South side of the alley looking `North-Northeast` (matching `R2` Panel `02`: `ROOF A` and open HVAC lid on screen-left, deep brick street canyon below center, `ROOF B` and `curved_billboard_wall` on screen-right).\n   - **Action, Alley Traffic & Pursuit Diversion**: Coupled by both hands (`p01_hands`) to `zipline_pulley_trolley` with both sheaves seated on the cable, `P01` accelerates down the `~22°–25°` incline across the canyon (`Frames 121–202`, tucked legs exhibiting natural pendulum swing) directly above `alley_delivery_van` driving Northward and `p04_alley_sidewalk_walker` walking Southward on the canyon floor below. Meanwhile, high on `ROOF A` in the upper-left background, `p02_pursuit_traceur` vaults cleanly over `hvac_unit_housing` beside the propped-open hatch lid (`~Frames 132–162`) and sprints to `ROOF A`'s east mast (`~Frame 200`). Around `Frame 203–207`, `zipline_pulley_trolley` hits the `ROOF B` lower mast bumper and **docks permanently through Frame `504`**; `P01`'s body swings forward through arrest inertia before releasing (`~Frame 210`), dropping cleanly onto a two-foot cushioned landing on `roof_b_deck_slab` (`~Frame 220`) and accelerating toward `curved_billboard_wall` (`Frames 221–240`). Seeing the trolley stranded down on `ROOF B`, `P02` diverts South on `ROOF A` (`~Frame 214`) to descend `roof_a_to_b_flank_stair`.\n\n3. **Phase 3 · Shot 3 (`10.00 s – 16.79 s`, `Frames 241 – 403`) — `shot_3_billboard_wall_run_and_flip_chase` (`CAM 3`: `28 mm` Low-Medium Three-Quarter Chase Along `ROOF B` Looking `North-Northeast`, `>= 6.0 m` 3D Camera Travel)**:\n   - **Framing**: Hard match-on-action cut at `Frame 241` to `CAM 3` tracking eastward along `ROOF B`'s open apron to frame `P01`'s diagonal wall-run contacts on `curved_billboard_wall` and following his eastward takeoff across the second gap toward `ROOF C`'s yellow safety gates (matching `R2` Panel `03`).\n   - **Spotter Gate Opening, Banked Wall-Run & Parabolic Side-Flip**:\n     - Ahead on `ROOF C` (`Frames 245–328`), `p03_helipad_safety_spotter` unlatches and pushes both `gate_leaf_north` and `gate_leaf_south` **`~85°–95°` wide open inward onto `ROOF C`** (where both latch permanently through `Frame 504`), then walks briskly and continuously (`Frames 331–440`, holding `spotter_signal_baton`) clear to the south-southeast outside edge of `helipad_h_marking`.\n     - On `ROOF B`, `P01` runs a curving acceleration approach arc across `roof_b_deck_slab` (`Frames 241–289`), then carves **3 to 4 rapid athletic banked diagonal shoe steps** along `curved_billboard_wall`'s smooth `South`-facing concave arc (`~Frames 290–326`, `~1.4–1.6 s` authentic `g = 9.81 m/s²` wall-run hangtime squarely within `R1`'s `11–14 s` window, body banked inward `~28°–38°` with **feet genuinely elevated `>= 0.50–0.55 m` above `roof_b_deck_slab`** across the mid-wall steps—zero sliding on planted soles and zero deck-level faking!).\n     - Pushing off the final wall step back onto `roof_b_deck_slab` (`~Frames 328–332`), `P01` drives 3–4 accelerating setup strides across `ROOF B`'s east apron (`~Frames 333–379`) and punches off two feet (`~Frame 380`, `15.83 s`) into a real-gravity (`g = 9.81 m/s²`, `~1.15 s` / `~28-frame` total airtime) **`~360°` tucked Aerial Side-Flip**, soaring cleanly over the separation gap and **between** the wide-open `gate_leaf_north` and `gate_leaf_south` (`zero collision with either gate leaf or parapet post`) as `Shot 3` cuts mid-descent at `Frame 403`.\n\n4. **Phase 4 · Shot 4 (`16.83 s – 21.00 s`, `Frames 404 – 504`) — `shot_4_helipad_roll_and_three_roof_crane` (`CAM 4`: `24 mm` Touchdown Follow into Elevated `South-Southeast` Crane Pullback Looking `West-Northwest`, `>= 5.5 m` 3D Camera Travel)**:\n   - **Match-on-Action Touchdown, Shoulder-Roll & Single-Knee Finish**: Continuing `Frame 403`'s exact descending velocity without pose reset, `P01` untucks into a two-foot landing on `roof_c_helipad_deck_slab` inside the open gate lane (`~Frame 408–410`, `~17.0 s`), channels forward momentum immediately into a diagonal **Parkour Shoulder-Roll** (`Frames 411–442`, smooth feet -> knees -> tucked forearm/shoulder -> diagonal back -> feet contact transfer with zero head impact or slab penetration), and pivots smoothly (`Frames 443–450`) into a poised **3-point single-knee landing crouch facing `West` with his grounded knee, opposite lead foot, and stabilizing hand planted firmly on `roof_c_helipad_deck_slab` directly across the central white `H` bars of `helipad_h_marking`** (`Frames 450–504`, subtle chest-breathing micro-motion, while `P03` raises `spotter_signal_baton` clear outside the `H` circle).\n   - **Three-Roof Persistent World-State Crane Audit (`Frames 428 – 504`)**: `CAM 4` booms smoothly upward and back along `ROOF C`'s `South-Southeast` flank with lateral separation looking `West-Northwest` (matching `R2` Panel `04`) so the terminal wide view (`Frames 465–504`) reveals **all three stepped roofs, active pursuer, and all four persistent mechanical states together without moving any landmark**:\n     1. **`ROOF C` (Foreground Right)**: `P01` kneeling on `helipad_h_marking`, `P03` standing clear outside the ring with `spotter_signal_baton`, and both `gate_leaf_north` & `gate_leaf_south` latched wide open (`~85°–95°`).\n     2. **`ROOF B` (Middle Ground)**: `zipline_pulley_trolley` docked permanently against `zipline_lower_mast`'s bumper beside `curved_billboard_wall`, while `p02_pursuit_traceur` emerges off `roof_a_to_b_flank_stair` (`~Frame 392`) and sprints eastward across `ROOF B`'s open deck!\n     3. **`ROOF A` (Upper-Left Background)**: `hvac_access_hatch_lid` propped permanently open (`>= 55°`) atop `hvac_unit_housing` next to `zipline_upper_mast`.\n\n---\n\n## 4. Physical & Kinematic Verification Summary\n\n- **Zero Floating, Zero Interpenetration & Non-Skating Grounded Gait**: Enforce flush physical contact at palm vault, trolley grip, cable sheaves, banked wall-run steps, roll transfer, and single-knee finish; zero volumetric mesh clipping across actors, gate leaves, popped hatch lid, delivery van, and subdivided roof/alley slabs; distance-matched wheel rotation on `alley_delivery_van`; and crisp non-skating footsteps on `p03_helipad_safety_spotter` (`Frames 331–440`) and `p04_alley_sidewalk_walker` (`Frames 121–240`).\n- **Deliverables**: Save `submission/scene.blend`, `submission/output.mp4` (`1920 × 1080`, `24 fps`, `504 frames`, `21.0 s`, H.264, no audio), and `submission/scene_manifest.json` conforming strictly to `SCENE_MANIFEST.md`.\n",
+      "prompt_md_zh": "# 三阶工业屋顶跑酷追逐与街巷纵深联动：铰链风箱猩猩跳弹盖、跨街巷车流高空滑索、弧形广告牌蹬墙跑、侧空翻越门与三屋顶持久世界状态总审计\n\n**任务 ID：** `4d_160_gen_img` | **赛道：** `4D_Track` | **类别：** `4D · 生成 [空间蓝图与四镜状态板生成]`\n\n在 **Blender 4.5 LTS** 中构建单一连续三维世界时间轴的城市三阶屋顶跑酷追逐与街巷峡谷动态场景：由 `inputs/R1_staging_overview.jpg` 约束宏观空间布局，由 `inputs/R2_shot_state_board.jpg` 约束四分镜顺接切镜构图与跨屋顶持久机械状态里程碑，并严格遵循 `inputs/granularity_reference.png` 的**无贴图哑光“精细肢体 · 物体纯色”**白模几何粒度与着色规范。在统一世界时间轴（`Frames 1..504`）上渲染导出一段 **21.0 秒**（`24 fps` 共 `504 帧`，分辨率 `1920 × 1080`，H.264 `.mp4`，无音轨）的**四分镜多机位视频**。\n\n---\n\n## 1. 参考图职能解耦、固定世界罗盘与白模粒度规范\n\n1. **三张输入参考图职能严格解耦**：\n   - **`inputs/R1_staging_overview.jpg`（去坐标空间调度总览蓝图）**：定义四向世界罗盘（`N / E / S / W`）、自西向东逐级下降的三栋工业建筑层高关系（西侧最高 6 层 `ROOF A` -> 南北向主街巷峡谷 -> 中段 4 层 `ROOF B` -> 次级建筑间距豁口 -> 东侧最低 2 层带白色圆形 `H` 停机坪的 `ROOF C`）以及自西向东主跑酷动线。楼层徽标表达高度层级而非测绘坐标；请依据人体身高比例（约 `1.75 m`）与地球重力加速度（`g = 9.81 m/s²`）自主推演自洽的三维尺度与净空。**严禁将任何非叙事图解标注建入或渲染进三维场景**：不得出现橙/蓝色虚线轨迹箭头、悬浮无人机图标、频闪重影人像、时间胶囊标签、文字说明框或右上角 `LEGEND` 图例面板。\n   - **`inputs/R2_shot_state_board.jpg`（四分镜构图与持久机械状态分镜板）**：定义 `01..04` 四个分镜的机位透视、核心运动学高潮与第 `04` 格三屋顶逆向持久状态审计构图。四个画格采样自同一连续演出的先后时刻：后续画格中呈开启或停靠状态的机械部件（`hvac_access_hatch_lid`、`zipline_pulley_trolley`、`gate_leaf_north`、`gate_leaf_south`）**在第 `1` 帧必须处于闭合 / 顶部起始锚定状态**，仅在受外力触发时按因果规律改变状态并持久保持。\n   - **`inputs/granularity_reference.png`（强制 `精细肢体 · 物体纯色` 白模表征标尺）**：所有人物均须采用比例协调的精细关节人形几何（带朝向特征的头部/发型或连帽雕塑廓形、独立颈部/胸腔/骨盆体块、平滑可动的肩/肘/腕/髋/膝/踝关节、与 `inputs/granularity_reference.png` 一致的手掌整体廓形——无需雕琢五根独立指骨——以及清晰鞋体廓形）。**每一独立角色、车辆、解耦可动机械部件、建筑立面体壳与屋顶厚板均须赋予各自单一均匀的无贴图哑光物体纯色**，配合柔和环境光遮蔽与平行日光接触阴影——**严禁任何照片级红砖、铁锈、水泥或沥青位图贴图**，严禁对 `R1`/`R2` 进行 UV 贴图投射。\n\n2. **固定三维世界罗盘与南侧 180° 半球机位一致性**：\n   - **`西`（`West / W`）**：高处起点端（6 层工业楼 `ROOF A`）。\n   - **`东`（`East / E`）**：三级递降跑酷主轴方向（`ROOF A -> 街巷峡谷 -> ROOF B -> 次级豁口 -> ROOF C` 停机坪）。\n   - **`北`（`North / N`）**：远景侧（含 `ROOF A` 西北角楼梯间出屋面间、北侧横街对面的背景工业砖楼群，以及沿 `ROOF B` 北沿耸立的 `curved_billboard_wall`——其平滑内凹蹬墙面朝 `南` 面向 `ROOF B` 开阔甲板，钢桁架支撑位于其背后 `北` 侧）。\n   - **`南`（`South / S`）**：近景侧（`ROOF A` 东南侧外立面挂装通往 `ROOF B` 西南甲板的跨层钢制检修梯 `roof_a_to_b_flank_stair`）。\n   - **严格南侧 180° 半球不翻轴法则（对齐 `R2` 第 `01..04` 格）**：四台分镜相机（`CAM 1..4`）全程保持在场景**南侧（`南偏西南 -> 正南 -> 南偏东南`）180° 半球**内——分镜 `1–3` 朝 `北偏东北` 跟拍，分镜 `4` 自 `ROOF C` `南偏东南` 侧拉升回望 `西偏西北`，从而保证全片每一次切镜中 **`西`（`ROOF A`）始终位于画面左侧、`东`（`ROOF C`）始终位于画面右侧、`北`（`curved_billboard_wall`）始终位于画面远景侧**，彻底杜绝左右翻轴。\n\n---\n\n## 2. 蓝图核心实体与鲜活世界追逐/街巷实体的双层建制及细分厚板规范\n\n### A. `[R1/R2 蓝图核心实体]`（领跑者 `P01` + 4 组持久机械系统 + 3 座阶梯屋顶）\n\n1. **`p01_lead_traceur` 与 `p01_hands`**：深炭灰哑光纯色领跑跑酷运动员（鞋体可采用同色或醒目橙色独立纯色网格），具备独立解耦的左右手掌网格（`p01_hands`），用于风箱顶面双掌撑跳与滑索握把双手抓握检测。\n2. **`hvac_unit_housing`、`hvac_access_hatch_lid` 与 `hvac_exhaust_fan_rotor`（`ROOF A`）**：\n   - `hvac_unit_housing`（冷中灰哑光纯色）：锚定于 `ROOF A` 的大型风箱柜体，东半部为**固定水平承载顶板**（在紧邻盖缝东侧的猩猩跳双掌撑压区内嵌设齐平的弹簧快开锁扣触发踏板），西半部为**中空内凹排风井腔体**。\n   - `hvac_access_hatch_lid`（亮银灰哑光纯色）：覆于西半部排风井上的弹簧铰链检修盖面板（`第 1 帧水平闭合`；铰链位于西沿，当东半部固定顶板上的锁扣触发踏板在翻越中被压释后向东上方弹起至 `~75°–105°`［`>= 55°`］，随即由双侧支撑杆卡住并**持久敞开保持至第 `504` 帧**；双侧动态限位支撑连杆须作为独立视觉细节网格，均不归入 `hvac_unit_housing` 与 `hvac_access_hatch_lid` 的清单绑定列表）。\n   - `hvac_exhaust_fan_rotor`（深石墨灰哑光纯色）：位于西半部风井腔体内部的多叶排风叶轮，全片 `Frames 1..504` 绕竖直轴持续旋转（约 `2.5–3.5 转/秒`），在检修盖弹开后清晰显露。\n3. **`zipline_cable_and_masts` 与 `zipline_pulley_trolley`（`ROOF A -> ROOF B`）**：\n   - `zipline_cable_and_masts`（深钢灰哑光纯色）：`ROOF A` 东女儿墙旁的上部钢锚杆、以约 `22°–25°` 倾角向东下跨街巷峡谷的张紧钢索，以及 `ROOF B` 西女儿墙内侧带斜撑与顶部缓冲挡块的下部接收锚杆。\n   - `zipline_pulley_trolley`（暖金铜哑光纯色）：带下部双手横握把的双滑轮滑车（`第 1 帧停驻于 Roof A 上部锚点`，受 `P01` 抓握加载后沿钢索顺滑加速下溜，撞击并抵靠 `Roof B` 下部锚杆缓冲挡块后**持久停靠锁止于 `Roof B` 直至第 `504` 帧**）。\n4. **`curved_billboard_wall`（`ROOF B`）**：沿 `ROOF B` 北沿布置的深炭蓝哑光纯色微内凹弧形蹬墙壁板，须建模为细分有厚度封闭弧形实体壁（壁板厚度 `>= 0.10 m`，`>= 120` 个三角面，朝 `南` 的连续平滑内凹面为蹬墙跑接触面——严禁建成零厚度单面薄片），其背面（`北` 侧）由中灰色钢桁架支撑且绝不侵入跑动通道。\n5. **`gate_leaf_north` 与 `gate_leaf_south`（`ROOF C`）**：铰接于 `ROOF C` 西侧女儿墙真实通行豁口南北门柱上的明黄哑光纯色竖条管状双扇安全门（`第 1 帧双扇闭合对锁`；被向东推开 `~85°–95°` 进入 `ROOF C` 内侧限位后，**双扇均持久敞开锁止至第 `504` 帧**，严格对应 `R2` 第 `03`、`04` 格）。\n6. **`roof_a_deck_slab`、`roof_b_deck_slab`、`roof_c_helipad_deck_slab` 与 `helipad_h_marking`**：\n   - 三座屋顶承重甲板均须单独建模为**顶面严格水平平整的细分有厚度封闭实体厚板**（`Roof A`/`Roof B` 各 `>= 300` 个三角面，`Roof C` `>= 400` 个三角面，板厚 `>= 0.20 m`，最高顶点平面 `max(v.z) == 甲板行走顶面高度`）。所有竖向女儿墙、赤陶砖色建筑外立面体壳、天窗、楼梯间出屋面间及门柱必须作为**独立外围建筑对象**（严禁合并进上述甲板厚板实体！）。\n   - `helipad_h_marking` 建模为独立解耦的哑光纯白圆形外环与中央 `H` 几何体，齐平嵌贴于 `roof_c_helipad_deck_slab` 顶面（凸起厚度 `<= 3 mm`）。\n\n### B. `[鲜活世界追逐与街巷峡谷环境实体]`\n\n1. **`p02_pursuit_traceur` 与 `roof_a_to_b_flank_stair`**：\n   - `p02_pursuit_traceur`（钢蓝色哑光纯色精细关节追逐跑酷者）：**第 `1` 帧必须严格位于画面视锥之外**（处于 `ROOF A` 西北远端楼梯间前坪、`Shot 1` 第 1 帧三维相机视锥平面之外）。约第 `56` 帧（落后 `P01` 约 `2.5 s`）冲入 `ROOF A` 高速追击，在分镜 2 远景中从已弹开的 `hvac_access_hatch_lid` 东侧稳健翻越 `hvac_unit_housing`（零触碰不撞合已敞开盖板），冲至 `ROOF A` 东侧锚杆处发现 `zipline_pulley_trolley` 已被 `P01` 带至 `ROOF B` 下方无法滑降，遂立即向南改道沿外挂跨层钢梯 **`roof_a_to_b_flank_stair`** 快速下撤至 `ROOF B` 西南甲板（约第 `392` 帧），并在分镜 4 三屋顶拉升回望期间沿 `ROOF B` 甲板经 `curved_billboard_wall` 前方向东全力冲刺！\n2. **`p03_helipad_safety_spotter` 与 `spotter_signal_baton`（`ROOF C`）**：\n   - `p03_helipad_safety_spotter`（高可视琥珀橙哑光纯色精细关节安全引导员，驻守于 `ROOF C`）：在 `Frames 245–328`（`P01` 起跳前）拔开中缝插销并将 `gate_leaf_north` 与 `gate_leaf_south` 双双**向东推开 `~85°–95°` 卡入 `ROOF C` 内侧限位止挡**，随后手握 `spotter_signal_baton`（青白色哑光信号指挥棒）在 `Frames 331–440` 期间沿平整的 `roof_c_helipad_deck_slab` 完成一段**无停顿连续轻快步行（速度 `~1.15–1.35 m/s`，水平行进 `>= 3.6 m`，交替踏步扎实无滑步）**，退至 `helipad_h_marking` 南偏东南外圈安全区并举棒示意净空，避开 `P01` 翻滚路线。\n3. **`alley_delivery_van`、`p04_alley_sidewalk_walker` 与 `alley_road_and_sidewalk_slab`（街巷峡谷底层）**：\n   - `alley_delivery_van`（浅银白哑光纯色厢式货车，具备独立驾驶室、货厢、轮拱与 4 只可绕轴独立旋转的深灰车轮）与 `p04_alley_sidewalk_walker`（橄榄绿哑光纯色精细关节行人）在**第 `1` 帧均严格位于 `Shot 1` 视锥下边界之外**的 6 层楼下街巷峡谷底层。\n   - `alley_road_and_sidewalk_slab` 建模为**细分有厚度封闭实体厚板**（`>= 300` 个三角面，厚度 `>= 0.20 m`），由下沉沥青车行道与**顶面严格水平平整的抬高人行道板（`max(v.z) == 人行道顶面高度`，严禁合并建筑墙面、雨棚或路桩）**组成。在分镜 2（`Frames 110–250`）滑索横渡期间，`alley_delivery_van` 沿车行道由南向北平稳行驶（速度 `~4.2–5.0 m/s`，行程 `>= 15.0 m`，四轮按路程真实滚动）从高空滑索正下方穿过，同时 `p04_alley_sidewalk_walker` 沿平整人行道由北向南逆向连续步行（`Frames 121–240` 速度 `~1.30–1.45 m/s`，行程 `>= 5.2 m`），营造鲜活的多层城市峡谷视差。\n\n---\n\n## 3. 四阶段叙事与四分镜顺接运动摄影时间轴（`21.0 s` / `504 帧` @ `24 fps`）\n\n1. **阶段一 · 分镜 1（`0.00 s – 5.00 s`，`Frames 1 – 120`）— `shot_1_roof_a_kong_vault_track`（`CAM 1`：`28 mm` 沿 `ROOF A` 南侧向东横移跟拍，三维相机位移 `>= 5.5 m`）**：\n   - **机位构图**：第 `1` 帧自 `ROOF A` 西南侧朝 `北偏东北` 框入西端助跑道上的 `P01` 与 `hvac_unit_housing`（此时 `p02_pursuit_traceur`、`alley_delivery_van` 与 `p04_alley_sidewalk_walker` 严格处于 `CAM 1` 视锥之外），随后与 `P01` 同步向东平滑跟移并微抬微扩景，完整保留跳跃抓握滑索滑车时的全身、双手与握把。\n   - **动作与机械因果**：`P01` 向东偏南助跑冲刺（`~4.8 m/s`，`Frames 1–42`），双脚蹬地跃入**猩猩跳（Kong Vault，`Frames 43–74`）**：**双掌（`p01_hands`）扎实撑压在 `hvac_unit_housing` 东半部固定水平顶板紧邻盖缝东侧的齐平弹簧锁扣触发踏板上**（`Frames 50–60`，干净触发弹簧释放而前臂绝不擦碰盖板），双膝收拢从双臂之间穿过并于约第 `74` 帧落上 `ROOF A` 东侧前坪。随着第 `60` 帧双手卸荷离板，弹簧铰链驱动 `hvac_access_hatch_lid` 在 `P01` 身后向东上方弹起 **`>= 55°`（`~75°–105°`）**（绝不拍击 `P01` 躯干或双腿），于第 `96` 帧前平稳抵住限位连杆锁死（显露腔内持续旋转的 `hvac_exhaust_fan_rotor` 并持久敞开至第 `504` 帧）。`P01` 借出跳动量衔接两步爆发助跑（`Frames 75–98`），跃出 `ROOF A` 东女儿墙（约第 `99` 帧），于约第 `112` 帧**双手（`p01_hands`）合拢抓实 `zipline_pulley_trolley` 横握把**并沉身加载，第 `120` 帧在带载起溜瞬间顺接切镜。（与此同时，`p02_pursuit_traceur` 于约第 `56` 帧自西侧进入 `ROOF A` 展开追击。）\n\n2. **阶段二 · 分镜 2（`5.00 s – 10.00 s`，`Frames 121 – 240`）— `shot_2_alley_zipline_and_canyon_track`（`CAM 2`：`24 mm` 街巷南侧高空斜向跟拍朝 `北偏东北`，三维相机位移 `>= 7.0 m`）**：\n   - **机位构图**：第 `121` 帧硬切顺接至街巷南侧高空的 `CAM 2`，朝 `北偏东北` 伴随倾斜钢索同步东移（严格对齐 `R2` 第 `02` 格：左景为 `ROOF A` 与敞开风箱盖，中下景为深邃街巷峡谷底层，右景为 `ROOF B` 接收锚杆与远侧 `curved_billboard_wall`）。\n   - **高空滑索、底层车流与追兵改道**：`zipline_pulley_trolley` 双滑轮咬合钢索、`p01_hands` 紧扣握把，`P01` 沿 `~22°–25°` 斜索重力加速横渡峡谷（`Frames 121–202`，收腿下肢随加速呈现自然钟摆摆动），正下方街巷底层 `alley_delivery_van` 向北滚轮驶过、`p04_alley_sidewalk_walker` 向南稳步走过；左上方 `ROOF A` 背景中，`p02_pursuit_traceur` 从敞开风箱盖旁翻越 `hvac_unit_housing`（约 `Frames 132–162`）冲至东锚杆旁（约第 `200` 帧）。约第 `203–207` 帧，`zipline_pulley_trolley` 撞上 `ROOF B` 下部锚杆缓冲挡块减速停驻并**持久停靠至第 `504` 帧**；`P01` 躯干随制动惯性前摆后松手（约第 `210` 帧），在重力下落中双脚屈膝缓冲落上 `roof_b_deck_slab`（约第 `220` 帧），随即起身冲向 `curved_billboard_wall`（`Frames 221–240`）。`ROOF A` 顶部的 `P02` 见滑车已滞留对岸，于约第 `214` 帧向南改道下攀 `roof_a_to_b_flank_stair`。\n\n3. **阶段三 · 分镜 3（`10.00 s – 16.79 s`，`Frames 241 – 403`）— `shot_3_billboard_wall_run_and_flip_chase`（`CAM 3`：`28 mm` `ROOF B` 南侧中低机位四分之三跟拍朝 `北偏东北`，三维相机位移 `>= 6.0 m`）**：\n   - **机位构图**：第 `241` 帧硬切顺接至 `CAM 3`，沿 `ROOF B` 开阔甲板向东跟拍 `P01` 在 `curved_billboard_wall` 上的弧线蹬墙步点，并随其向东起跳追踪跨越次级豁口飞向 `ROOF C` 黄色双门（对齐 `R2` 第 `03` 格）。\n   - **引导员推开双黄门、弧形倾斜蹬墙跑与真实重力抛物线侧空翻**：\n     - 前方 `ROOF C` 上（`Frames 245–328`），`p03_helipad_safety_spotter` 提前拔销并将 `gate_leaf_north` 与 `gate_leaf_south` **双双朝东推开 `~85°–95°` 锁入 `ROOF C` 内侧止挡**（持久保持敞开至第 `504` 帧），随后手握 `spotter_signal_baton` 在 `Frames 331–440` 沿 `roof_c_helipad_deck_slab` 连续轻快步行撤至 `helipad_h_marking` 南偏东南圈外安全位。\n     - `ROOF B` 上，`P01` 先沿 `roof_b_deck_slab` 跑出一段弧线加速助跑切入（`Frames 241–289`），随即冲上 `curved_billboard_wall` 朝南平滑内凹板面，爆发完成 **3 至 4 步紧凑矫健的交替斜向鞋底蹬墙支撑**（约 `Frames 290–326`，持续约 `1.4–1.6 s` 符合真实 `g = 9.81 m/s²` 地球重力规律的蹬墙滞空时长，严格落在 `R1` 的 `11–14 s` 区间内；躯干向内倾斜 `~28°–38°`，中段腾踏步期间**双脚距 `roof_b_deck_slab` 真实抬升高度 `>= 0.50–0.55 m`**——严禁支撑脚在墙面打滑或贴甲板假跑！）。\n     - 末步蹬墙反弹落回 `roof_b_deck_slab`（约 `Frames 328–332`）后，`P01` 沿东侧起跳前坪衔接 3–4 步加速助跑垫步（约 `Frames 333–379`），对准 `ROOF C` 西豁口于约第 `380` 帧（`15.83 s`）双脚全力蹬地起跳，腾空团身完成遵循真实地球重力（`g = 9.81 m/s²`，总腾空约 `1.15 s` / `~28 帧`）的 **`~360°` 空中侧空翻（Aerial Side-Flip）**，干净飞越豁口并**从敞开的 `gate_leaf_north` 与 `gate_leaf_south` 通道正中无碰撞穿入**，第 `403` 帧在下落末段顺接切入分镜 4。\n\n4. **阶段四 · 分镜 4（`16.83 s – 21.00 s`，`Frames 404 – 504`）— `shot_4_helipad_roll_and_three_roof_crane`（`CAM 4`：`24 mm` 落地跟随顺接 `ROOF C` 南偏东南侧高机位摇臂拉升回望 `西偏西北`，三维相机位移 `>= 5.5 m`）**：\n   - **顺接落地、跑酷受身肩滚翻与朝西三点单膝定格**：承接第 `403` 帧完全一致的下落速度与姿态（零重置），`P01` 展体于约第 `408–410` 帧（`~17.0 s`）双脚先触达双黄门内侧 `roof_c_helipad_deck_slab`，顺势屈膝卸力转入斜向**跑酷肩滚翻（Parkour Shoulder-Roll，`Frames 411–442`）**（支撑由双脚掌 -> 屈膝 -> 前臂/前肩 -> 斜背 -> 双脚流畅过渡，头部零撞地、身体零下沉穿板），滚入 `helipad_h_marking` 中心后顺滑转身（`Frames 443–450`），稳稳落成**面向正西（回望敞开双黄门与 `ROOF B` 追兵）的三点单膝跪地英雄定格姿态**（`Frames 450–504`，触地单膝、对侧前脚掌与支撑手掌扎实贴合 `roof_c_helipad_deck_slab` 并直接横跨踩压在 `helipad_h_marking` 中央白色 `H` 笔画条带上，保持微幅呼吸起伏，圈外 `P03` 举起信号棒确认安全）。\n   - **三屋顶持久世界状态摇臂总审计（`Frames 428 – 504`）**：`CAM 4` 自 `ROOF C` 南偏东南侧平滑向上拉升并向后拉开侧向视差、朝 `西偏西北` 俯瞰（严格对齐 `R2` 第 `04` 格），在不偷移任何建筑地标的前提下，于尾段广角画面（`Frames 465–504`）中**无重叠地同时清晰呈现三阶屋顶、追兵与全部四项持久机械状态**：\n     1. **`ROOF C`（右下前景）**：`helipad_h_marking` 中心朝西单膝跪地的 `P01`、圈外持 `spotter_signal_baton` 的 `P03`，以及双双敞开锁止（`~85°–95°`）的黄色 `gate_leaf_north` 与 `gate_leaf_south`。\n     2. **`ROOF B`（中景）**：`curved_billboard_wall` 旁紧抵下部锚杆缓冲挡块持久停靠的 `zipline_pulley_trolley`，以及刚从 `roof_a_to_b_flank_stair` 冲上 `ROOF B` 甲板向东追击的 `p02_pursuit_traceur`！\n     3. **`ROOF A`（左上远景）**：`zipline_upper_mast` 旁 `hvac_unit_housing` 顶部持久撑开（`>= 55°`）的 `hvac_access_hatch_lid`。\n\n---\n\n## 4. 物理约束与交付物汇总\n\n- **零悬浮、零穿模与无滑步接地运动**：严格保证手掌撑箱、双手握滑车、滑轮咬索、弧形墙面斜蹬、肩滚翻传力与单膝跪地的真实表面贴合；角色、双扇黄门、弹开风箱盖、街巷货车与四块细分厚板之间零体积穿模；`alley_delivery_van` 四轮转速与路程严格匹配；`p03_helipad_safety_spotter`（`Frames 331–440`）与 `p04_alley_sidewalk_walker`（`Frames 121–240`）支撑脚稳固无滑步。\n- **交付物**：保存 `submission/scene.blend`、`submission/output.mp4`（`1920 × 1080`，`24 fps`，`504 帧`，`21.0 s`，H.264，无音轨）与严格遵循 `SCENE_MANIFEST.md` 的 `submission/scene_manifest.json`。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric decoupling, `Frame 1` frustum-purity checks, load-bearing palm/grip/wall/helipad contacts, persistent three-roof mechanical lock checks, multi-actor and street-traffic trajectory audits, planted-foot anti-skating probes, split BVH non-penetration verification, and 4-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with actual Blender object names and 1-based frame numbers (`1` to `504`) from `submission/scene.blend`:\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_traceur\": { \"object_names\": [\"<armature_or_body_meshes_of_lead_charcoal_traceur_P01_excluding_p01_hands>\"] },\n    \"p01_hands\": { \"object_names\": [\"<left_hand_mesh_of_P01>\", \"<right_hand_mesh_of_P01>\"] },\n    \"p02_pursuit_traceur\": { \"object_names\": [\"<armature_or_body_meshes_of_steel_blue_pursuit_traceur_P02>\"] },\n    \"p03_helipad_safety_spotter\": { \"object_names\": [\"<armature_or_body_meshes_of_amber_helipad_safety_spotter_P03_excluding_baton>\"] },\n    \"spotter_signal_baton\": { \"object_names\": [\"<handheld_marshalling_signal_baton_mesh_held_by_P03>\"] },\n    \"p04_alley_sidewalk_walker\": { \"object_names\": [\"<armature_or_body_meshes_of_olive_alley_sidewalk_pedestrian_P04>\"] },\n    \"alley_delivery_van\": { \"object_names\": [\"<delivery_van_cab_box_body_and_four_rotatable_wheel_meshes>\"] },\n    \"hvac_unit_housing\": { \"object_names\": [\"<static_gray_hvac_cabinet_body_and_flush_latch_plate_mesh_on_roof_a_excluding_lid_struts_and_fan_rotor>\"] },\n    \"hvac_access_hatch_lid\": { \"object_names\": [\"<hinged_hvac_inspection_hatch_lid_panel_mesh_only_excluding_side_stay_struts>\"] },\n    \"hvac_exhaust_fan_rotor\": { \"object_names\": [\"<recessed_spinning_multi_blade_exhaust_fan_rotor_mesh_inside_hvac_well>\"] },\n    \"zipline_pulley_trolley\": { \"object_names\": [\"<gold_double_sheave_trolley_body_and_two_hand_grip_bar_meshes>\"] },\n    \"zipline_cable_and_masts\": { \"object_names\": [\"<roof_a_upper_mast_inclined_steel_zipline_cable_and_roof_b_lower_mast_bumper_meshes>\"] },\n    \"curved_billboard_wall\": { \"object_names\": [\"<concave_dark_wall_run_panel_and_rear_north_support_truss_meshes_on_roof_b>\"] },\n    \"gate_leaf_north\": { \"object_names\": [\"<yellow_tubular_north_safety_gate_leaf_mesh_on_roof_c_west_opening>\"] },\n    \"gate_leaf_south\": { \"object_names\": [\"<yellow_tubular_south_safety_gate_leaf_mesh_on_roof_c_west_opening>\"] },\n    \"roof_a_to_b_flank_stair\": { \"object_names\": [\"<exterior_steel_maintenance_stair_or_ladder_meshes_connecting_roof_a_to_roof_b>\"] },\n    \"roof_a_deck_slab\": { \"object_names\": [\"<flat_top_subdivided_finite_thickness_concrete_deck_slab_of_roof_a_only>\"] },\n    \"roof_b_deck_slab\": { \"object_names\": [\"<flat_top_subdivided_finite_thickness_concrete_deck_slab_of_roof_b_only>\"] },\n    \"roof_c_helipad_deck_slab\": { \"object_names\": [\"<flat_top_subdivided_finite_thickness_concrete_deck_slab_of_roof_c_only>\"] },\n    \"helipad_h_marking\": { \"object_names\": [\"<flush_matte_white_helipad_circle_ring_and_central_H_geometry_meshes_on_roof_c>\"] },\n    \"alley_road_and_sidewalk_slab\": { \"object_names\": [\"<subdivided_finite_thickness_alley_asphalt_roadway_and_flat_top_raised_sidewalk_slab_only>\"] }\n  },\n  \"shots\": {\n    \"shot_1_roof_a_kong_vault_track\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_alley_zipline_and_canyon_track\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_billboard_wall_run_and_flip_chase\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 241,\n      \"end_frame\": 403\n    },\n    \"shot_4_helipad_roll_and_three_roof_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 404,\n      \"end_frame\": 504\n    }\n  },\n  \"events\": {\n    \"kong_vault_and_hvac_latch_pop\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"alley_zipline_traverse_and_roof_b_drop\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"spotter_double_gate_open\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"curved_billboard_wall_run\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"aerial_side_flip_and_helipad_roll\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Geometric Decoupling Rules\n\n- Replace every `\"<...>\"` placeholder with exact object names present in `bpy.data.objects` inside `submission/scene.blend`.\n- **Strict 21-Entity Decoupling**:\n  - Keep all `21` listed entities as distinct, non-overlapping object sets (never merge two manifest entities into the same mesh). If listing body meshes directly for `p01_lead_traceur`, exclude the two hand meshes bound to `p01_hands`; exclude `spotter_signal_baton` from `p03_helipad_safety_spotter`; bind `hvac_access_hatch_lid` strictly to **only the hinged hatch lid panel mesh** (keeping animated side stay-struts as separate unmanifested detail meshes excluded from both `hvac_unit_housing` and `hvac_access_hatch_lid`), and also exclude `hvac_exhaust_fan_rotor` from `hvac_unit_housing`; and exclude `zipline_pulley_trolley` from `zipline_cable_and_masts`.\n  - **Flat-Top Subdivided Finite-Thickness Deck/Sidewalk Slabs & Finite-Thickness Wall-Run Panel**: Model `roof_a_deck_slab` (`>= 300` triangles), `roof_b_deck_slab` (`>= 300` triangles), `roof_c_helipad_deck_slab` (`>= 400` triangles), and `alley_road_and_sidewalk_slab` (`>= 300` triangles) as closed solid slabs (`>= 0.20 m` thick), and model `curved_billboard_wall`'s concave panel with finite solid thickness (`>= 0.10 m`, `>= 120` triangles—never a zero-thickness sheet). Keep all parapet walls, building shells, skylights, stairwell bulkheads, gate posts, street awnings, and `helipad_h_marking` in **separate objects outside these four slab entities** so `max(v.z)` of each roof slab equals its flat walking deck plane and `max(v.z)` of `alley_road_and_sidewalk_slab` equals the flat horizontal sidewalk walking plane.\n- Replace every `0` frame placeholder under `\"events\"` with 1-based integer frames (`1` to `504`, `start_frame <= contact_frame <= end_frame`):\n  - `kong_vault_and_hvac_latch_pop`: `P01`'s two-foot vault takeoff (`start_frame`), **mid-vault two-palm load-bearing plant (`p01_hands`) on `hvac_unit_housing`'s fixed eastern top deck** depressing the flush latch trigger plate just east of the lid seam (`contact_frame`), through `P01`'s deck landing on `Roof A`'s east apron and `hvac_access_hatch_lid` settling against its propped-open stop (`end_frame`, typically within `Frames 43..96`).\n  - `alley_zipline_traverse_and_roof_b_drop`: `p01_hands` closing onto `zipline_pulley_trolley`'s grab bar at the upper `Roof A` anchor (`start_frame`), mid-span high-speed cable traverse over the street canyon (`contact_frame`), through bumper docking on `zipline_lower_mast`, grip release, and `P01`'s two-foot landing on `roof_b_deck_slab` (`end_frame`, typically within `Frames 110..222`).\n  - `spotter_double_gate_open`: `p03_helipad_safety_spotter` gripping the closed yellow gates on `Roof C` (`start_frame`), mid-swing inward opening of `gate_leaf_north` and `gate_leaf_south` (`contact_frame`), through both gate leaves latching permanently against their open stops before `P03` begins walking clear at `Frame 331` (`end_frame`, typically within `Frames 245..330`).\n  - `curved_billboard_wall_run`: `P01`'s first diagonal shoe plant onto `curved_billboard_wall` after his curving `Roof B` approach (`start_frame`), **peak elevated mid-wall step apex** where both of `P01`'s feet are elevated `>= 0.50–0.55 m` above `roof_b_deck_slab` against the concave panel (`contact_frame`), through final wall push-off and return touchdown onto `roof_b_deck_slab` (`end_frame`, typically within `Frames 286..334` for a crisp `~1.4–1.6 s` `g = 9.81 m/s²` wall-run).\n  - `aerial_side_flip_and_helipad_roll`: `P01`'s two-foot punch takeoff off `Roof B`'s east apron (`start_frame`, `~Frame 380`), **mid-air inverted side-flip apex** clearing the `Roof B -> Roof C` gap and open yellow gate threshold (`contact_frame`, `~Frame 393`), through `Roof C` touchdown (`~Frame 408–410`), diagonal parkour shoulder-roll, and settling into the 3-point single-knee pose across the central `H` bars of `helipad_h_marking` (`end_frame`, `~Frame 450`).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何解耦核验、第 `1` 帧视锥纯净度检查、手掌撑跳/握把悬吊/蹬墙壁面/停机坪跪姿接触检测、三屋顶持久机械状态锁止审计、多角色与街巷车流三维轨迹核验、支撑脚防滑步探针、分层 BVH 零穿模验证以及四分镜运动摄影评测，请严格按下方 JSON 键名保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称与 1 起始帧编号（`1` 至 `504`）：\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_traceur\": { \"object_names\": [\"<领跑炭灰跑酷运动员P01的骨架或不含双手的身体网格名称>\"] },\n    \"p01_hands\": { \"object_names\": [\"<P01左手网格名称>\", \"<P01右手网格名称>\"] },\n    \"p02_pursuit_traceur\": { \"object_names\": [\"<钢蓝色追逐跑酷运动员P02的骨架或身体网格名称>\"] },\n    \"p03_helipad_safety_spotter\": { \"object_names\": [\"<琥珀橙停机坪安全引导员P03不含信号棒的骨架或身体网格名称>\"] },\n    \"spotter_signal_baton\": { \"object_names\": [\"<P03手持青白信号指挥棒网格名称>\"] },\n    \"p04_alley_sidewalk_walker\": { \"object_names\": [\"<橄榄绿街巷人行道步行路人P04的骨架或身体网格名称>\"] },\n    \"alley_delivery_van\": { \"object_names\": [\"<街巷厢式货车驾驶室、货厢与四只可旋转车轮网格名称>\"] },\n    \"hvac_unit_housing\": { \"object_names\": [\"<Roof_A静态灰色风箱柜体与东顶板齐平锁扣踏板网格名称（不含铰链盖板、支撑杆与排风叶轮）>\"] },\n    \"hvac_access_hatch_lid\": { \"object_names\": [\"<仅包含风箱弹簧铰链检修盖面板本身的网格名称（不含双侧限位支撑连杆）>\"] },\n    \"hvac_exhaust_fan_rotor\": { \"object_names\": [\"<风箱排风井腔内持续旋转的多叶排风叶轮网格名称>\"] },\n    \"zipline_pulley_trolley\": { \"object_names\": [\"<金铜色双滑轮滑车主体与下部双手横握把网格名称>\"] },\n    \"zipline_cable_and_masts\": { \"object_names\": [\"<Roof_A上部钢锚杆、跨街巷倾斜张紧钢索与Roof_B带缓冲挡块的下部接收锚杆网格名称>\"] },\n    \"curved_billboard_wall\": { \"object_names\": [\"<Roof_B北沿深色内凹弧形蹬墙壁板及北侧背面支撑钢桁架网格名称>\"] },\n    \"gate_leaf_north\": { \"object_names\": [\"<Roof_C西豁口北侧黄色管状铰接安全门扇网格名称>\"] },\n    \"gate_leaf_south\": { \"object_names\": [\"<Roof_C西豁口南侧黄色管状铰接安全门扇网格名称>\"] },\n    \"roof_a_to_b_flank_stair\": { \"object_names\": [\"<连接Roof_A东南侧与Roof_B西南甲板的外挂钢制跨层检修梯网格名称>\"] },\n    \"roof_a_deck_slab\": { \"object_names\": [\"<仅包含Roof_A顶面水平平整的细分有厚度混凝土甲板厚板网格名称>\"] },\n    \"roof_b_deck_slab\": { \"object_names\": [\"<仅包含Roof_B顶面水平平整的细分有厚度混凝土甲板厚板网格名称>\"] },\n    \"roof_c_helipad_deck_slab\": { \"object_names\": [\"<仅包含Roof_C顶面水平平整的细分有厚度混凝土甲板厚板网格名称>\"] },\n    \"helipad_h_marking\": { \"object_names\": [\"<Roof_C顶面齐平嵌贴的哑光纯白圆形外环与中央H停机坪标识网格名称>\"] },\n    \"alley_road_and_sidewalk_slab\": { \"object_names\": [\"<仅包含街巷下沉沥青车行道与顶面水平平整抬高人行道的细分有厚度厚板网格名称>\"] }\n  },\n  \"shots\": {\n    \"shot_1_roof_a_kong_vault_track\": {\n      \"camera_object\": \"<分镜1相机对象名称>\",\n      \"start_frame\": 1,\n      \"end_frame\": 120\n    },\n    \"shot_2_alley_zipline_and_canyon_track\": {\n      \"camera_object\": \"<分镜2相机对象名称>\",\n      \"start_frame\": 121,\n      \"end_frame\": 240\n    },\n    \"shot_3_billboard_wall_run_and_flip_chase\": {\n      \"camera_object\": \"<分镜3相机对象名称>\",\n      \"start_frame\": 241,\n      \"end_frame\": 403\n    },\n    \"shot_4_helipad_roll_and_three_roof_crane\": {\n      \"camera_object\": \"<分镜4相机对象名称>\",\n      \"start_frame\": 404,\n      \"end_frame\": 504\n    }\n  },\n  \"events\": {\n    \"kong_vault_and_hvac_latch_pop\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"alley_zipline_traverse_and_roof_b_drop\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"spotter_double_gate_open\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"curved_billboard_wall_run\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"aerial_side_flip_and_helipad_roll\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段绑定与几何解耦规则\n\n- 将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 中 `bpy.data.objects` 内真实存在的精确对象名称。\n- **21 项实体严格解耦规则**：\n  - 全部 `21` 项清单实体必须保持为互不重叠的独立对象集合（严禁将两个实体合并进同一网格）。若 `p01_lead_traceur` 直接填写身体网格列表，须排除已绑定在 `p01_hands` 中的左右手网格；`p03_helipad_safety_spotter` 须排除 `spotter_signal_baton`；`hvac_access_hatch_lid` **严格仅绑定铰链检修盖面板本身**（双侧动态限位支撑连杆须作为独立未列入清单的细节网格，同时排除在 `hvac_unit_housing` 与 `hvac_access_hatch_lid` 之外），且 `hvac_unit_housing` 亦须排除 `hvac_exhaust_fan_rotor`；`zipline_cable_and_masts` 须排除 `zipline_pulley_trolley`。\n  - **顶面水平平整的细分有厚度甲板/人行道厚板与有厚度蹬墙壁板**：`roof_a_deck_slab`（`>= 300` 个三角面）、`roof_b_deck_slab`（`>= 300` 个三角面）、`roof_c_helipad_deck_slab`（`>= 400` 个三角面）与 `alley_road_and_sidewalk_slab`（`>= 300` 个三角面）必须建模为封闭有厚度实体厚板（厚度 `>= 0.20 m`），`curved_billboard_wall` 弧形蹬墙壁板亦须具备真实实体厚度（壁厚 `>= 0.10 m`，`>= 120` 个三角面——严禁建成零厚度薄片）。所有女儿墙、建筑外立面、天窗、楼梯间出屋面间、门柱、街边雨棚及 `helipad_h_marking` 必须保留在**上述四块厚板实体之外的独立对象**中，确保每块屋顶厚板的 `max(v.z)` 严格等于其水平行走甲板面，`alley_road_and_sidewalk_slab` 的 `max(v.z)` 严格等于水平人行道行走顶面。\n- 将 `\"events\"` 下所有 `0` 占位符替换为 `1` 至 `504` 的真实 1 起始整数帧号（满足 `start_frame <= contact_frame <= end_frame`）：\n  - `kong_vault_and_hvac_latch_pop`：`P01` 猩猩跳双脚蹬地起跳帧（`start_frame`）、**双掌（`p01_hands`）扎实撑压在 `hvac_unit_housing` 东半部固定水平顶板紧邻盖缝东侧的齐平锁扣触发踏板上**的峰值受载帧（`contact_frame`），至 `P01` 落上 `Roof A` 东侧前坪且 `hvac_access_hatch_lid` 平稳抵住限位连杆锁止帧（`end_frame`，典型区间 `Frames 43..96`）。\n  - `alley_zipline_traverse_and_roof_b_drop`：`p01_hands` 在 `Roof A` 上锚点合拢抓实 `zipline_pulley_trolley` 握把帧（`start_frame`）、街巷峡谷上空斜索滑行中段帧（`contact_frame`），至滑车抵靠 `zipline_lower_mast` 缓冲挡块、`P01` 松手下落并双脚落稳 `roof_b_deck_slab` 帧（`end_frame`，典型区间 `Frames 110..222`）。\n  - `spotter_double_gate_open`：`p03_helipad_safety_spotter` 在 `Roof C` 握住闭合双黄门帧（`start_frame`）、将 `gate_leaf_north` 与 `gate_leaf_south` 向东推开中段帧（`contact_frame`），至双扇安全门在第 `331` 帧 `P03` 起步撤离前卡入敞开限位止挡帧（`end_frame`，典型区间 `Frames 245..330`）。\n  - `curved_billboard_wall_run`：`P01` 完成弧线助跑后首步斜踏上 `curved_billboard_wall` 帧（`start_frame`）、**弧形墙面中段最高腾踏步顶点帧**（此时 `P01` 双脚距 `roof_b_deck_slab` 抬升高度 `>= 0.50–0.55 m`，`contact_frame`），至末步蹬离墙面落回 `roof_b_deck_slab` 帧（`end_frame`，典型区间 `Frames 286..334`，对应约 `1.4–1.6 s` 真实地球重力蹬墙滞空）。\n  - `aerial_side_flip_and_helipad_roll`：`P01` 自 `Roof B` 东侧前坪双脚蹬地起跳帧（`start_frame`，约第 `380` 帧）、**飞越 `Roof B -> Roof C` 豁口与敞开双黄门门槛上空的倒置侧空翻最高点帧**（`contact_frame`，约第 `393` 帧），经 `Roof C` 触地（约第 `408–410` 帧）与斜向肩滚翻、至横跨 `helipad_h_marking` 中央白色 `H` 条带稳稳落定三点单膝跪姿帧（`end_frame`，约第 `450` 帧）。\n",
+      "protocol_md_en": "# 4D Spatial-Blueprint Generation & Submission Protocol\n\nAll file paths are relative to this task directory. Every authorized input file is listed with its exact byte size and SHA-256 checksum in `CASE.json`. Do not modify any file inside `inputs/`.\n\n## 1. Runtime Environment & Offline Reproducibility\n\n- Build, animate, render, and save your scene using **Blender 4.5 LTS** offline in the local workspace.\n- Do not download external models, textures, motion-capture clips, or HDRIs, and never project `inputs/R1_staging_overview.jpg` or `inputs/R2_shot_state_board.jpg` onto 3D geometry as UV image textures or background cards.\n\n## 2. Standardized Deliverables (`submission/`)\n\nWrite all three required deliverables strictly under `submission/` matching `CASE.json`:\n\n1. `submission/scene.blend`: Complete, editable animated **Blender 4.5 LTS** scene saved over frames `1..504` at `24 fps`, containing one unified 3D world timeline, all decoupled articulated human rigs, the alley delivery van, all four persistent rooftop mechanisms, the four subdivided finite-thickness deck/alley collision slabs, surrounding industrial building massings, and all four named shot cameras.\n2. `submission/output.mp4`: Rendered **1920 × 1080**, **24 fps**, **504 frames** (**21.0 seconds**), **H.264 (`yuv420p`)** video with **no audio**, exported directly from `submission/scene.blend` across the exact four-shot cut boundaries specified in `PROMPT.md`.\n3. `submission/scene_manifest.json`: Valid JSON binding every required entity ID, camera shot ID, and 1-based causal event window (`1` to `504`) in strict conformance with `SCENE_MANIFEST.md`.\n\n## 3. Target Visual Representation (`Fine Articulated Humanoid · Object-Level Solid Color`)\n\nFollow `inputs/granularity_reference.png` strictly for geometric granularity and shading:\n\n- **Fine Articulated Humanoid & Functional Mechanism Geometry**: Construct all human actors with clean anatomical proportions, sculpted head/hair or hood silhouette indicating gaze direction, distinct neck, chest, and pelvis segments, smoothly articulated shoulder, elbow, wrist, hip, knee, and ankle joints, clean palm/hand silhouettes matching `inputs/granularity_reference.png`, and distinct shoe geometry. Construct vehicles and rooftop mechanisms with true functional moving sub-parts (hinged hatch lid and stay-struts, recessed multi-blade spinning fan rotor, double-sheave pulley trolley riding an inclined steel cable between upper and lower masts, concave wall-run panel with rear support truss, exterior flank stair, and hinged tubular double safety gates).\n- **Object-Level Matte Solid Color Shading**: Shade each distinct actor, vehicle, interactive mechanism part, architectural shell, and roof deck slab in its own **single uniform untextured matte solid color** with soft ambient occlusion and directional sunlight contact shadows. **Zero photographic brick, rust, asphalt, or grunge bitmap textures**, and **zero non-diegetic diagram overlays** (never model or render dashed path arrows, floating drone icons, stroboscopic ghost poses, text callouts, or legend boxes from `R1`/`R2`).\n\n## 4. Physical Causality, Persistent World State & Pre-Submission Verification\n\n- **Single Continuous 3D World Timeline**: Animate all actors, vehicles, and mechanisms on one continuous `24 fps` world timeline (`Frames 1..504`). Never reset, teleport, or rebuild geometry between camera cuts. Every mechanism state change (`hvac_access_hatch_lid` popped open on `Roof A`, `zipline_pulley_trolley` docked at `Roof B`, and `gate_leaf_north` + `gate_leaf_south` swung wide open on `Roof C`) must persist unchanged through `Frame 504`.\n- **Subdivided Finite-Thickness Support Slabs, Solid Wall Panel & Contact Integrity**: Model `roof_a_deck_slab`, `roof_b_deck_slab`, `roof_c_helipad_deck_slab`, and `alley_road_and_sidewalk_slab` as subdivided finite-thickness solid slabs (`>= 300–400` triangles, `>= 0.20 m` thickness) with strictly flat horizontal walking top planes (never merge vertical parapet walls, gate posts, or building facades into these slab entities), model `curved_billboard_wall` as a finite-thickness solid curved panel (`>= 0.10 m` thick, `>= 120` triangles), and bind `hvac_access_hatch_lid` strictly to the hinged lid panel mesh (keeping side stay-struts as separate unmanifested detail meshes).\n- **Multi-Frame Contact-Sheet Self-Audit**: Before finishing, render and inspect multi-frame verification strips across all four shots (`Frames 1..120`, `121..240`, `241..403`, `404..504`) to confirm `Frame 1` off-camera purity for pursuit/alley actors, load-bearing palm/grip/wall/deck contacts, zero mesh interpenetration, exact `g = 9.81 m/s²` parabolic jump timing, and complete three-roof persistent state visibility in `Shot 4`.\n",
+      "protocol_md_zh": "# 4D 空间蓝图生成与提交协议\n\n所有文件路径均相对于本任务根目录。`CASE.json` 已列出全部授权输入文件的精确字节大小与 SHA-256 校验和，严禁修改 `inputs/` 目录下的任何输入文件。\n\n## 1. 运行环境与离线可复现性\n\n- 使用 **Blender 4.5 LTS** 在本地工作空间离线完成建模、绑定、动画、渲染与保存。\n- 严禁联网下载外部三维模型、贴图、动作捕捉数据或 HDRI；严禁将 `inputs/R1_staging_overview.jpg` 或 `inputs/R2_shot_state_board.jpg` 作为 UV 照片贴图或背景板投射到三维几何体上。\n\n## 2. 标准化交付物（`submission/`）\n\n严格按照 `CASE.json` 在 `submission/` 目录下输出以下三项交付物：\n\n1. `submission/scene.blend`：完整可编辑的 **Blender 4.5 LTS** 动画场景（保存帧范围 `1..504`，帧率 `24 fps`），包含单一连续三维世界时间轴、全部独立解耦的精细关节人物角色、街巷厢式货车、四组持久状态屋顶机械系统、四块细分有厚度屋顶/街巷实体碰撞厚板、周边三阶工业建筑群围合体块以及四台独立命名的分镜相机。\n2. `submission/output.mp4`：直接由 `submission/scene.blend` 渲染导出的 **1920 × 1080**、**24 fps**、**504 帧**（**21.0 秒**）、**H.264（`yuv420p`）** 无音轨视频，严格对齐 `PROMPT.md` 规定的四分镜切镜帧边界。\n3. `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名规范的有效 JSON 清单，准确绑定全部实体对象名称、四分镜相机对象及 1 起始（`1` 至 `504`）关键因果事件帧区间。\n\n## 3. 目标白模表征规范（`精细肢体 · 物体纯色`）\n\n严格遵循 `inputs/granularity_reference.png` 所示的几何精细度与物体级哑光纯色着色风格：\n\n- **精细关节人形与功能机械构造**：所有人物均须构建比例协调的精细人形几何（带朝向辨识度的头部/发型或连帽廓形、颈部、胸腔与骨盆分段、平滑可动的肩/肘/腕/髋/膝/踝关节、与 `inputs/granularity_reference.png` 一致的手掌廓形及清晰鞋体几何）；车辆与屋顶机关须具备真实可动功能部件（带铰链与支撑连杆的风箱检修盖、风箱内凹持续旋转的多叶排风叶轮、跨街巷倾斜钢索与上下锚杆间的双滑轮手把滑车、带后部桁架的弧形内凹蹬墙壁板、外挂跨层检修梯以及双扇铰接黄色安全门）。\n- **物体级无贴图哑光纯色着色**：每个独立角色、车辆、可动机械部件、建筑体壳与屋顶甲板厚板均赋予各自**单一均匀的无贴图哑光物体纯色**，配合柔和环境光遮蔽与平行日光接触阴影以确保层次清晰。**严禁任何照片级红砖、锈迹、沥青或脏迹位图纹理**，并**严禁把 `R1`/`R2` 中的非叙事图解标注带入三维场景**（不得建模或渲染虚线路径箭头、悬浮无人机图标、频闪重影人物、文字标签框或图例面板）。\n\n## 4. 物理因果、跨镜头持久世界状态与提交前自检\n\n- **单一连续三维世界时间轴**：在统一的 `24 fps` 三维世界时间轴（`Frames 1..504`）上驱动全部人物、车辆与机械交互，切镜处严禁重置姿态、瞬移角色或为尾镜单独重建/挪动地标。每一处机械状态变更（`Roof A` 弹开撑起的风箱检修盖、`Roof B` 停靠抵死缓冲器的滑索滑车、`Roof C` 向内敞开锁止的双扇黄色安全门）均须保持至第 `504` 帧不复位。\n- **细分有厚度支撑厚板、有厚度蹬墙壁板与接触闭合**：`roof_a_deck_slab`、`roof_b_deck_slab`、`roof_c_helipad_deck_slab` 与 `alley_road_and_sidewalk_slab` 必须建模为细分有厚度封闭实体板（`>= 300–400` 个三角面，厚度 `>= 0.20 m`），其顶面必须为严格水平平整的行走承载面（严禁将女儿墙、门柱或建筑立面合并进上述厚板实体）；`curved_billboard_wall` 须为有厚度实体弧形壁板（厚度 `>= 0.10 m`，`>= 120` 个三角面）；`hvac_access_hatch_lid` 清单绑定严格仅包含铰链盖面板本身（双侧动态支撑连杆作为独立未入清单细节网格）。\n- **多帧序列图自检**：完成提交前请跨全部四个分镜（`Frames 1..120`、`121..240`、`241..403`、`404..504`）抽帧渲染并目视核验首帧视锥纯净度、手掌/握把/墙面/甲板受载接触、零体积穿模、`g = 9.81 m/s²` 真实重力抛物线腾空时长，以及分镜 4 三座屋顶持久机械状态的完整无遮挡同框呈现。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_160_gen_img\",\n  \"original_task_id\": \"4d_127_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"spatial_blueprint\",\n  \"modality\": \"text_and_images\",\n  \"difficulty\": \"hard\",\n  \"title\": \"Stepped Three-Roof Parkour Pursuit: Hinged HVAC Kong-Vault, Alley Canyon Zipline Over Live Street Traffic, Curved Billboard Wall-Run, Aerial Side-Flip & Three-Roof Persistent World-State Audit\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/R1_staging_overview.jpg\",\n      \"role\": \"spatial_staging_diagram\",\n      \"bytes\": 938917,\n      \"sha256\": \"d66c0e39c349e8e7f61c14e786388ef140e3275722e26e93ad77063be9b69517\"\n    },\n    {\n      \"path\": \"inputs/R2_shot_state_board.jpg\",\n      \"role\": \"four_shot_state_storyboard\",\n      \"bytes\": 910261,\n      \"sha256\": \"9e89d0f21b77705b4b1121ba67a7cd05c71c18d456072c80cd31706c273306fe\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 1018094,\n      \"sha256\": \"6dbc048a30f3c104286f1b6241561c43a50d2c080fb1a8f9c26b0ff2cf526498\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1920,\n      1080\n    ],\n    \"fps\": 24,\n    \"frames\": 504,\n    \"duration_seconds\": 21.0,\n    \"shots\": 4,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.5,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"outdoor\",\n    \"scene_domain\": \"stepped_urban_industrial_rooftops_and_street_alley_canyon\",\n    \"spatial_complexity\": \"three_level_rooftop_and_street_canyon\",\n    \"capabilities\": [\n      \"reference_role_decoupling_without_coordinates\",\n      \"fine_articulated_humanoid_object_solid_white_model\",\n      \"high_difficulty_parkour_acrobatics_and_gravity_parabola\",\n      \"multi_actor_rooftop_pursuit_and_street_canyon_parallax\",\n      \"persistent_three_roof_mechanical_world_state\",\n      \"four_shot_match_on_action_cinematography\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 3,\n      \"edit_or_interaction_count\": 8,\n      \"shot_count\": 4,\n      \"duration_seconds\": 21.0,\n      \"frames\": 504,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+      "eval_spec": {
+        "task_id": "4d_160_gen_img",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 14.0,
+          "D2": 12.0,
+          "D3": 24.0,
+          "D4": 25.0,
+          "D5": 12.0,
+          "D6": 13.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_fine_humanoid_object_solid_and_three_roof_geometry",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_21_entities_decoupled",
+                "title": "All 21 required entities (4 human actors, P01 hand pair, spotter baton, alley delivery van, 4 persistent rooftop mechanical systems, flank stair, 4 subdivided deck/alley slabs, and flush helipad H marking) are present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_lead_traceur",
+                    "p01_hands",
+                    "p02_pursuit_traceur",
+                    "p03_helipad_safety_spotter",
+                    "spotter_signal_baton",
+                    "p04_alley_sidewalk_walker",
+                    "alley_delivery_van",
+                    "hvac_unit_housing",
+                    "hvac_access_hatch_lid",
+                    "hvac_exhaust_fan_rotor",
+                    "zipline_pulley_trolley",
+                    "zipline_cable_and_masts",
+                    "curved_billboard_wall",
+                    "gate_leaf_north",
+                    "gate_leaf_south",
+                    "roof_a_to_b_flank_stair",
+                    "roof_a_deck_slab",
+                    "roof_b_deck_slab",
+                    "roof_c_helipad_deck_slab",
+                    "helipad_h_marking",
+                    "alley_road_and_sidewalk_slab"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.75,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_three_roof_architecture_world_lock",
+                "title": "Static three-roof slabs, alley canyon slab, HVAC housing, zipline masts/cable, curved billboard, flank stair, and helipad H marking remain world-locked (<=2mm drift) across all 504 frames without per-shot landmark shifting",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "roof_a_deck_slab",
+                    "roof_b_deck_slab",
+                    "roof_c_helipad_deck_slab",
+                    "alley_road_and_sidewalk_slab",
+                    "hvac_unit_housing",
+                    "zipline_cable_and_masts",
+                    "curved_billboard_wall",
+                    "roof_a_to_b_flank_stair",
+                    "helipad_h_marking"
+                  ],
+                  "frame_range": [
+                    1,
+                    504
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.025
+                }
+              },
+              {
+                "id": "CP_D1_fine_humanoid_object_solid_and_stepped_roofs_vlm",
+                "title": "Fine Articulated Humanoid and Object-Level Solid Color geometry on all 4 humans, delivery van, 4 functional rooftop mechanisms, and stepped 6/4/2-story industrial roofscape match granularity_reference.png with zero diagram artifacts (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    504
+                  ],
+                  "num_frames": 10,
+                  "reference_images": [
+                    "inputs/R1_staging_overview.jpg",
+                    "inputs/R2_shot_state_board.jpg",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 how faithfully the 3D scene models all 4 fine articulated humanoid actors, the street-canyon delivery van, the 4 rooftop mechanical assemblies (hollow-well HVAC unit with hinged lid and interior fan rotor, upper/lower masts with inclined cable and double-sheave trolley, concave billboard panel with rear truss, tubular yellow double gates), the flank maintenance stair, and the 3 stepped industrial buildings and deep street alley canyon in the untextured matte Object-Level Solid Color style of inputs/granularity_reference.png.",
+                  "pass_criteria": "All 4 humans feature clean anatomical proportions, sculpted head/hood silhouettes, articulated shoulder/elbow/wrist/hip/knee/ankle joints, and clean palm/hand silhouettes matching granularity_reference.png; each distinct actor, van, mechanism component, architectural shell, and roof deck is shaded in a uniform untextured matte object-level solid color with soft contact shadows (zero photographic brick/rust/grunge bitmap textures); stepped 6/4/2-story building massings and surrounding industrial canyon blocks establish full depth enclosure; and ZERO non-diegetic dashed arrows, floating drone icons, ghost poses, or HUD labels from R1/R2 appear.",
+                  "deduction_focus": "Deduct strictly from 4 if: photographic brick/rust/asphalt bitmap textures or UV projections from R1/R2 are used; diagrammatic arrows, drone icons, ghost poses, or text labels are baked into the scene; humans are crude unarticulated stick/cylinder primitives lacking fine anatomical limb proportions; HVAC unit lacks an open interior fan well and rotor; delivery van lacks distinct cab, cargo box, and 4 wheels; or surrounding canyon facades are left as an empty void. Do NOT penalize hands for lacking five individual fingers when matching granularity_reference.png."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_blueprint_role_decoupling_and_frame1_frustum_alignment",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_off_camera_pursuit_and_alley_traffic_frame1",
+                "title": "Frame 1 frustum purity: p02_pursuit_traceur, alley_delivery_van, and p04_alley_sidewalk_walker start strictly outside Shot 1's 3D camera frustum on Frame 1",
+                "source": "code_blender",
+                "probe_type": "entity_off_camera_at_frame",
+                "critical": true,
+                "params": {
+                  "frame": 1,
+                  "shot_id": "shot_1_roof_a_kong_vault_track",
+                  "entity_ids": [
+                    "p02_pursuit_traceur",
+                    "alley_delivery_van",
+                    "p04_alley_sidewalk_walker"
+                  ]
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.0,
+                  "eps_max": 0.08
+                }
+              },
+              {
+                "id": "CP_D2_blueprint_and_four_panel_state_alignment_vlm",
+                "title": "Spatial layout, initial closed/undocked mechanism states, and 4-panel milestone progression align faithfully with R1_staging_overview.jpg and R2_shot_state_board.jpg Panels 01-04 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    1,
+                    64,
+                    114,
+                    168,
+                    216,
+                    296,
+                    392,
+                    426,
+                    496
+                  ],
+                  "clip_pad_frames": 8,
+                  "reference_images": [
+                    "inputs/R1_staging_overview.jpg",
+                    "inputs/R2_shot_state_board.jpg"
+                  ],
+                  "question": "Compare the 4-shot progression against inputs/R1_staging_overview.jpg and inputs/R2_shot_state_board.jpg (Panels 01-04) on 0-4: Does the scene faithfully establish the West-to-East stepped topology (high Roof A -> deep street alley canyon -> middle Roof B with north-edge concave billboard -> separation gap -> low Roof C with west parapet yellow double gates and white H helipad), initialize the HVAC hatch lid CLOSED on Frame 1, the trolley at Roof A's upper mast on Frame 1, and the yellow gates CLOSED before Shot 3 opening, and smoothly integrate the added pursuit runner, helipad spotter, and alley canyon traffic without obstructing P01's blueprint route?",
+                  "pass_criteria": "Exact West-to-East stepped 3-roof adjacency and relative elevations matching R1; HVAC lid starts closed on Frame 1 before popping open in Shot 1, trolley starts at Roof A upper anchor before docking at Roof B in Shot 2, and yellow double gates swing open ahead of P01's side-flip so Panel 03 and Panel 04 milestones match R2 cleanly.",
+                  "deduction_focus": "Deduct strictly from 4 if: roof elevation ordering (A highest -> B middle -> C lowest) or billboard/gate/helipad placement contradicts R1; HVAC lid or yellow gates are already initialized open on Frame 1 instead of transitioning during the run; or trolley starts already docked on Roof B."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_parkour_contact_precision_airborne_clearance_and_split_bvh",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_kong_vault_palm_plant_contact",
+                "title": "Kong-vault load-bearing plant: p01_hands establish genuine palm contact (<=32mm) on hvac_unit_housing's eastern top deck for >=6 frames during kong_vault_and_hvac_latch_pop",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_hands",
+                  "entity_b": "hvac_unit_housing",
+                  "event_id": "kong_vault_and_hvac_latch_pop",
+                  "contact_thresh_m": 0.032,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 2.0,
+                  "tau_ceil": 6.0
+                }
+              },
+              {
+                "id": "CP_D3_zipline_trolley_two_hand_hang_contact",
+                "title": "Zipline grip coupling: p01_hands maintain sustained closed two-hand contact (<=35mm) with zipline_pulley_trolley for >=64 frames across alley_zipline_traverse_and_roof_b_drop",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_hands",
+                  "entity_b": "zipline_pulley_trolley",
+                  "event_id": "alley_zipline_traverse_and_roof_b_drop",
+                  "contact_thresh_m": 0.035,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 20.0,
+                  "tau_ceil": 64.0
+                }
+              },
+              {
+                "id": "CP_D3_zipline_trolley_seated_on_cable_code",
+                "title": "Sheave-to-cable seating: zipline_pulley_trolley remains physically seated on zipline_cable_and_masts across all 504 frames (p90 gap <=25mm, zero floating detachment)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "zipline_pulley_trolley",
+                  "entity_b": "zipline_cable_and_masts",
+                  "frame_range": [
+                    1,
+                    504
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.11
+                }
+              },
+              {
+                "id": "CP_D3_pursuit_flank_stair_descent_contact",
+                "title": "Alternate pursuit route contact: p02_pursuit_traceur physically descends roof_a_to_b_flank_stair (<=45mm contact held >=52 frames over Frames 215-400, banning Roof A-to-B teleportation)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p02_pursuit_traceur",
+                  "entity_b": "roof_a_to_b_flank_stair",
+                  "frame_range": [
+                    215,
+                    400
+                  ],
+                  "contact_thresh_m": 0.045,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 14.0,
+                  "tau_ceil": 52.0
+                }
+              },
+              {
+                "id": "CP_D3_spotter_north_gate_push_contact",
+                "title": "Spotter physical gate interaction (North leaf): p03_helipad_safety_spotter reaches direct physical hand contact (min gap <=40mm) with gate_leaf_north during spotter_double_gate_open",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p03_helipad_safety_spotter",
+                  "entity_b": "gate_leaf_north",
+                  "event_id": "spotter_double_gate_open",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.04,
+                  "eps_max": 0.18
+                }
+              },
+              {
+                "id": "CP_D3_spotter_south_gate_push_contact",
+                "title": "Spotter physical gate interaction (South leaf): p03_helipad_safety_spotter reaches direct physical hand contact (min gap <=40mm) with gate_leaf_south during spotter_double_gate_open",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p03_helipad_safety_spotter",
+                  "entity_b": "gate_leaf_south",
+                  "event_id": "spotter_double_gate_open",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.04,
+                  "eps_max": 0.18
+                }
+              },
+              {
+                "id": "CP_D3_billboard_wall_run_shoe_contact",
+                "title": "Curved billboard wall-run contact: p01_lead_traceur plants load-bearing diagonal shoe steps (<=38mm) against curved_billboard_wall for >=12 cumulative frames",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_traceur",
+                  "entity_b": "curved_billboard_wall",
+                  "event_id": "curved_billboard_wall_run",
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 4.0,
+                  "tau_ceil": 12.0
+                }
+              },
+              {
+                "id": "CP_D3_billboard_wall_run_elevated_off_deck",
+                "title": "True elevated horizontal wall-run: around mid-wall contact_frame (+/-6 frames), p01_lead_traceur's lowest body/shoe point clears roof_b_deck_slab by >=0.50m vertically",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_traceur",
+                  "entity_b": "roof_b_deck_slab",
+                  "event_id": "curved_billboard_wall_run",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 6,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.22,
+                  "tau_ceil": 0.5
+                }
+              },
+              {
+                "id": "CP_D3_side_flip_apex_airborne_clearance",
+                "title": "Aerial side-flip apex clearance: around aerial_side_flip_and_helipad_roll contact_frame (+/-3 frames), p01_lead_traceur is genuinely airborne >=1.00m above roof_c_helipad_deck_slab",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_traceur",
+                  "entity_b": "roof_c_helipad_deck_slab",
+                  "event_id": "aerial_side_flip_and_helipad_roll",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 3,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D3_finale_roof_c_deck_three_point_grounding",
+                "title": "Roof C deck finale grounding: p01_lead_traceur settles into zero-float grounded 3-point single-knee contact (<=32mm) on roof_c_helipad_deck_slab for >=44 frames over Frames 450-504",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_traceur",
+                  "entity_b": "roof_c_helipad_deck_slab",
+                  "frame_range": [
+                    450,
+                    504
+                  ],
+                  "contact_thresh_m": 0.032,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 44.0
+                }
+              },
+              {
+                "id": "CP_D3_finale_helipad_h_three_point_kneel_contact",
+                "title": "Helipad H target centering closure: p01_lead_traceur holds 3-point single-knee stance directly across the central H bars of helipad_h_marking (<=0.18m proximity) for >=44 frames over Frames 450-504",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_traceur",
+                  "entity_b": "helipad_h_marking",
+                  "frame_range": [
+                    450,
+                    504
+                  ],
+                  "contact_thresh_m": 0.18,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 44.0
+                }
+              },
+              {
+                "id": "CP_D3_alley_traffic_and_spotter_baton_grounding",
+                "title": "Street-canyon grounding: both alley_delivery_van tires and p04_alley_sidewalk_walker shoes remain grounded (p90 gap <=25mm) on alley_road_and_sidewalk_slab across Shot 2 (Frames 121-240)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "alley_delivery_van",
+                    "p04_alley_sidewalk_walker"
+                  ],
+                  "entity_b": "alley_road_and_sidewalk_slab",
+                  "frame_range": [
+                    121,
+                    240
+                  ],
+                  "stride": 3,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.1
+                }
+              },
+              {
+                "id": "CP_D3_spotter_baton_sustained_grasp",
+                "title": "Spotter baton retention: p03_helipad_safety_spotter maintains closed hand grasp (<=35mm) on spotter_signal_baton for >=130 frames across Frames 331-504",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": false,
+                "params": {
+                  "entity_a": "p03_helipad_safety_spotter",
+                  "entity_b": "spotter_signal_baton",
+                  "frame_range": [
+                    331,
+                    504
+                  ],
+                  "contact_thresh_m": 0.035,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 40.0,
+                  "tau_ceil": 130.0
+                }
+              },
+              {
+                "id": "CP_D3_strict_non_contact_clearance_bvh",
+                "title": "Strict 7-pair non-contact clearance BVH check (stride 2, 2.5mm skin): zero clipping between P01 and yellow gate leaves, P03 spotter, or P02 pursuer, between P02 or fan rotor and HVAC lid, and between alley van and sidewalk pedestrian across Frames 1-504",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_lead_traceur",
+                      "gate_leaf_north"
+                    ],
+                    [
+                      "p01_lead_traceur",
+                      "gate_leaf_south"
+                    ],
+                    [
+                      "p01_lead_traceur",
+                      "p03_helipad_safety_spotter"
+                    ],
+                    [
+                      "p01_lead_traceur",
+                      "p02_pursuit_traceur"
+                    ],
+                    [
+                      "p02_pursuit_traceur",
+                      "hvac_access_hatch_lid"
+                    ],
+                    [
+                      "alley_delivery_van",
+                      "p04_alley_sidewalk_walker"
+                    ],
+                    [
+                      "hvac_exhaust_fan_rotor",
+                      "hvac_access_hatch_lid"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    504
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.04
+                }
+              },
+              {
+                "id": "CP_D3_support_slabs_and_wall_anti_sinking_bvh",
+                "title": "10-pair subdivided support-slab, wall, and hatch-lid anti-sinking BVH check (8.0mm skin): zero deep body or wheel sinking into roof_a/b/c_deck_slab, curved_billboard_wall, hvac_access_hatch_lid, or alley_road_and_sidewalk_slab across Frames 1-504",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_lead_traceur",
+                      "roof_a_deck_slab"
+                    ],
+                    [
+                      "p01_lead_traceur",
+                      "roof_b_deck_slab"
+                    ],
+                    [
+                      "p01_lead_traceur",
+                      "roof_c_helipad_deck_slab"
+                    ],
+                    [
+                      "p01_lead_traceur",
+                      "curved_billboard_wall"
+                    ],
+                    [
+                      "p01_lead_traceur",
+                      "hvac_access_hatch_lid"
+                    ],
+                    [
+                      "p02_pursuit_traceur",
+                      "roof_a_deck_slab"
+                    ],
+                    [
+                      "p02_pursuit_traceur",
+                      "roof_b_deck_slab"
+                    ],
+                    [
+                      "p03_helipad_safety_spotter",
+                      "roof_c_helipad_deck_slab"
+                    ],
+                    [
+                      "alley_delivery_van",
+                      "alley_road_and_sidewalk_slab"
+                    ],
+                    [
+                      "p04_alley_sidewalk_walker",
+                      "alley_road_and_sidewalk_slab"
+                    ]
+                  ],
+                  "contact_skin_m": 0.008,
+                  "frame_range": [
+                    1,
+                    504
+                  ],
+                  "stride": 3
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.008,
+                  "eps_max": 0.08
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_persistent_three_roof_mechanical_causality_and_multi_actor_pursuit",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_full_cast_and_trolley_3d_trajectories_code",
+                "title": "Full-cast 3D trajectories: P01 traverses all 3 roofs (>=26m), P02 pursues via flank stair onto Roof B (>=15m), P03 walks clear (>=3.6m), P04 walks alley sidewalk (>=5.0m), delivery van drives canyon (>=15m), and trolley spans alley (>=8.5m)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    504
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p01_lead_traceur",
+                      "min_travel_m": 26.0,
+                      "min_net_displacement_m": 20.0
+                    },
+                    {
+                      "entity_id": "p02_pursuit_traceur",
+                      "min_travel_m": 15.0,
+                      "min_net_displacement_m": 10.0
+                    },
+                    {
+                      "entity_id": "p03_helipad_safety_spotter",
+                      "min_travel_m": 3.6,
+                      "min_net_displacement_m": 2.6
+                    },
+                    {
+                      "entity_id": "p04_alley_sidewalk_walker",
+                      "min_travel_m": 5.0,
+                      "min_net_displacement_m": 4.4
+                    },
+                    {
+                      "entity_id": "alley_delivery_van",
+                      "min_travel_m": 15.0,
+                      "min_net_displacement_m": 14.0
+                    },
+                    {
+                      "entity_id": "zipline_pulley_trolley",
+                      "min_travel_m": 8.5,
+                      "min_net_displacement_m": 8.0
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_hvac_hatch_lid_pop_open_displacement_code",
+                "title": "HVAC lid panel hinge actuation: hvac_access_hatch_lid swings open upward (>=55 deg, centroid travel >=0.22m, net >=0.18m) during Shot 1 Kong vault (Frames 42-96)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    42,
+                    96
+                  ],
+                  "stride": 2,
+                  "targets": [
+                    {
+                      "entity_id": "hvac_access_hatch_lid",
+                      "min_travel_m": 0.22,
+                      "min_net_displacement_m": 0.18
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_double_safety_gates_open_displacement_code",
+                "title": "Double safety-gate inward opening: both gate_leaf_north and gate_leaf_south swing ~85-95 deg inward onto Roof C (centroid travel >=0.35m, net >=0.28m) over Frames 240-332",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    240,
+                    332
+                  ],
+                  "stride": 2,
+                  "targets": [
+                    {
+                      "entity_id": "gate_leaf_north",
+                      "min_travel_m": 0.35,
+                      "min_net_displacement_m": 0.28
+                    },
+                    {
+                      "entity_id": "gate_leaf_south",
+                      "min_travel_m": 0.35,
+                      "min_net_displacement_m": 0.28
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_hvac_hatch_persistent_open_lock_code",
+                "title": "Persistent State #1 (Roof A): once propped open by Frame 102, hvac_access_hatch_lid stays permanently latched open (<=5mm world drift) through Frame 504 without closing or resetting",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "hvac_access_hatch_lid"
+                  ],
+                  "frame_range": [
+                    102,
+                    504
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.045
+                }
+              },
+              {
+                "id": "CP_D4_trolley_persistent_roof_b_dock_lock_code",
+                "title": "Persistent State #2 (Roof B): once arrested at the lower mast bumper by Frame 224, zipline_pulley_trolley remains permanently docked at Roof B (<=8mm world drift) through Frame 504",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "zipline_pulley_trolley"
+                  ],
+                  "frame_range": [
+                    224,
+                    504
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.008,
+                  "eps_max": 0.055
+                }
+              },
+              {
+                "id": "CP_D4_double_gates_persistent_open_lock_code",
+                "title": "Persistent States #3 & #4 (Roof C): once latched wide open by Frame 334, both gate_leaf_north and gate_leaf_south remain permanently open (<=5mm world drift) through Frame 504",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "gate_leaf_north",
+                    "gate_leaf_south"
+                  ],
+                  "frame_range": [
+                    334,
+                    504
+                  ],
+                  "stride": 6
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.045
+                }
+              },
+              {
+                "id": "CP_D4_shots1_2_vault_zipline_pursuit_and_alley_causality_vlm",
+                "title": "Shots 1-2 multi-level causality: P01 Kong-vault pops HVAC hatch revealing continuously spinning fan rotor -> leaps to load zipline trolley -> accelerates across alley above moving van & walker -> docks at Roof B bumper, stranding pursuing P02 onto flank stair (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    240
+                  ],
+                  "clip_pad_frames": 6,
+                  "num_frames": 10,
+                  "reference_images": [
+                    "inputs/R2_shot_state_board.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 the mechanical and multi-agent physical causality across Shots 1 and 2 (Frames 1-240): (1) Does P01's Kong-vault palm plant release hvac_access_hatch_lid so it swings open >=55 degrees AFTER the hands clear (without striking P01), visibly revealing the continuously spinning hvac_exhaust_fan_rotor inside? (2) Does P01 leap off Roof A's east parapet to grab and load zipline_pulley_trolley, accelerate down the inclined cable across the deep street canyon directly above alley_delivery_van driving North and p04_alley_sidewalk_walker walking South, and swing forward as the trolley arrests against Roof B's bumper before dropping onto Roof B? (3) Does p02_pursuit_traceur enter Roof A behind P01, vault beside the already-open HVAC lid, find the trolley already stranded down at Roof B, and divert South to descend roof_a_to_b_flank_stair?",
+                  "pass_criteria": "Clean latch-triggered HVAC lid opening after hand clearance exposing the spinning interior exhaust fan rotor; loaded inclined zipline acceleration, bumper arrest inertia, and two-foot drop onto Roof B; active counter-flow van and sidewalk pedestrian far below in the street canyon; and causal pursuit diversion of P02 onto roof_a_to_b_flank_stair because P01 stranded the trolley at Roof B.",
+                  "deduction_focus": "Deduct strictly from 4 if: HVAC lid opens before P01 reaches the housing or clips through P01's body; hvac_exhaust_fan_rotor inside the open well is frozen static; trolley moves independently of P01's catch or stops mid-cable short of the bumper; P01 freezes instantaneously with the trolley instead of swinging/dropping on release; or alley van/walker and pursuing P02 are missing or static."
+                }
+              },
+              {
+                "id": "CP_D4_shots3_4_wallrun_flip_gates_and_3roof_audit_vlm",
+                "title": "Shots 3-4 causality & 3-roof persistent audit: P03 swings both yellow gates wide open & walks clear -> P01 carves 3-4 elevated wall-run steps & launches g=9.81 m/s^2 360-deg side-flip cleanly between gates -> shoulder-roll to westward 3-point kneel on H while Shot 4 audits all 3 roofs & pursuing P02 on Roof B (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    241,
+                    504
+                  ],
+                  "clip_pad_frames": 6,
+                  "num_frames": 12,
+                  "reference_images": [
+                    "inputs/R2_shot_state_board.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 the multi-agent physical causality and three-roof persistent state audit across Shots 3 and 4 (Frames 241-504): (1) Does p03_helipad_safety_spotter unlatch and push both yellow gate leaves ~85-95 degrees wide open onto Roof C ahead of P01's jump, then walk briskly clear outside the H circle holding spotter_signal_baton? (2) Does P01 plant 3-4 genuinely elevated diagonal wall-run steps on curved_billboard_wall, rebound onto Roof B's east apron, punch off into a realistic ~1.15s g=9.81 m/s^2 parabolic 360-degree tucked aerial side-flip cleanly between the open yellow gates, absorb impact on Roof C via a diagonal shoulder-roll, and pivot into a stable westward-facing 3-point single-knee pose centered on helipad_h_marking? (3) As Shot 4 cranes up looking West-Northwest (matching R2 Panel 04), are all persistent states simultaneously visible without reset -- open yellow gates, P01 on H, and P03 on Roof C; docked trolley and P02 sprinting out onto Roof B from the flank stair; and propped-open HVAC hatch lid on Roof A?",
+                  "pass_criteria": "Causal gate opening and clear walk-off by P03 prior to P01's arrival; elevated 3-4-step banked wall-run followed by distinct deck punch into an Earth-gravity parabolic 360-deg side-flip cleanly threading the open yellow gates; smooth shoulder-roll into westward-facing 3-point single-knee finish on H; P02 emerging onto Roof B; and complete unbroken three-roof persistent state visibility in Shot 4 matching R2 Panel 04.",
+                  "deduction_focus": "Deduct strictly from 4 if: yellow gates pop open by themselves without P03 pushing them; P01 runs flat on Roof B's deck instead of elevated on curved_billboard_wall; side-flip floats unphysically in slow-motion (>1.8s airtime) or clips the yellow gates/parapet; shoulder-roll clips head/torso into Roof C; or any persistent state (open HVAC lid on A, docked trolley on B, open yellow gates on C) resets or vanishes in Shot 4."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_four_shot_match_on_action_and_three_roof_crane_cinematography",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_roof_a_track_travel_and_framing",
+                "title": "Shot 1 (Frames 1-120) executes genuine eastward tracking motion (>=5.5m 3D camera travel) along Roof A's South flank while keeping p01_lead_traceur cleanly framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_roof_a_kong_vault_track",
+                  "must_frame_entities": [
+                    "p01_lead_traceur"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 5.5,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot2_alley_zipline_track_travel_and_framing",
+                "title": "Shot 2 (Frames 121-240) executes aerial canyon tracking (>=7.0m 3D camera travel) across the alley while keeping p01_lead_traceur and zipline_pulley_trolley framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_alley_zipline_and_canyon_track",
+                  "must_frame_entities": [
+                    "p01_lead_traceur",
+                    "zipline_pulley_trolley"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 7.0,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot3_billboard_flip_chase_travel_and_framing",
+                "title": "Shot 3 (Frames 241-403) executes three-quarter rooftop chase (>=6.0m 3D camera travel) across Roof B while keeping p01_lead_traceur framed through wall-run and side-flip launch",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_billboard_wall_run_and_flip_chase",
+                  "must_frame_entities": [
+                    "p01_lead_traceur"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 6.0,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot4_helipad_roll_and_3roof_crane_framing",
+                "title": "Shot 4 (Frames 404-504) executes landing follow into elevated South-Southeast crane pullback (>=5.5m 3D camera travel) keeping p01_lead_traceur cleanly framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_helipad_roll_and_three_roof_crane",
+                  "must_frame_entities": [
+                    "p01_lead_traceur"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 5.5,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_four_shot_match_cuts_hemisphere_and_audit_sightlines_vlm",
+                "title": "Four-shot match-on-action cuts (@121, @241, @404), consistent Southern 180-deg hemisphere (West screen-left, East screen-right), deep canyon parallax in Shot 2, and unobstructed three-roof projection separation in Shot 4 (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    96,
+                    504
+                  ],
+                  "clip_pad_frames": 6,
+                  "num_frames": 12,
+                  "reference_images": [
+                    "inputs/R2_shot_state_board.jpg"
+                  ],
+                  "question": "Evaluate on 0-4 the 4-shot camera choreography across exact cut boundaries (Frames 1-120, 121-240, 241-403, 404-504): (1) Do all three cuts (@121 trolley load, @241 Roof B wall approach, @404 late flip descent before touchdown) match seamlessly on 3D pose and velocity without action replay or spatial jumps? (2) Do all 4 cameras stay on the consistent Southern 180-degree hemisphere so West (Roof A) stays on screen-left and East (Roof C) stays on screen-right across every cut matching R2 Panels 01-04? (3) Does Shot 2 reveal deep street-canyon parallax below the cable, and does Shot 4's elevated South-Southeast crane pullback separate Roof C (kneeling P01, P03, open yellow gates), Roof B (docked trolley beside bumper, sprinting P02, curved billboard), and Roof A (open HVAC lid) cleanly without projection occlusion?",
+                  "pass_criteria": "Exact frame-accurate match-on-action cuts at Frames 121, 241, and 404; unbroken Southern 180-degree screen-direction continuity across all 4 shots; clear sightlines onto active contacts and deep alley traffic in Shot 2; and clean lateral-elevated projection separation of all 3 roofs and all 4 persistent states in Shot 4 matching R2 Panel 04.",
+                  "deduction_focus": "Deduct strictly from 4 if: cuts occur at wrong frames or exhibit pose/position jumps or replayed actions; any camera crosses the 180-degree axis flipping Roof A to screen-right; foreground parapets or masts occlude palm-latch, grip-bumper, wall-shoe, or roll contacts; or Shot 4 fails to reveal the docked trolley on Roof B and open HVAC lid on Roof A simultaneously."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_acrobatic_parkour_biomechanics_and_multi_actor_kinematics",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_spotter_roof_c_active_walk_anti_skating",
+                "title": "Planted-foot anti-skating probe on active grounded walk (Frames 331-440): p03_helipad_safety_spotter walks briskly across flat roof_c_helipad_deck_slab with p75 stance slip <=0.08 m/s",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p03_helipad_safety_spotter"
+                  ],
+                  "floor_entity": "roof_c_helipad_deck_slab",
+                  "frame_range": [
+                    331,
+                    440
+                  ],
+                  "stance_margin_m": 0.022,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.4
+                }
+              },
+              {
+                "id": "CP_D6_alley_walker_sidewalk_anti_skating",
+                "title": "Planted-foot anti-skating probe on street canyon sidewalk (Frames 121-240): p04_alley_sidewalk_walker walks continuously along flat alley_road_and_sidewalk_slab with p75 stance slip <=0.08 m/s",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p04_alley_sidewalk_walker"
+                  ],
+                  "floor_entity": "alley_road_and_sidewalk_slab",
+                  "frame_range": [
+                    121,
+                    240
+                  ],
+                  "stance_margin_m": 0.022,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.08,
+                  "eps_max": 0.4
+                }
+              },
+              {
+                "id": "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm",
+                "title": "Full-body parkour acrobatics (Kong vault, pendulum zipline swing & arrest, banked wall-run steps, g=9.81 m/s^2 tucked side-flip, diagonal shoulder-roll & breathing kneel), P02 pursuit agility, P03/P04 gaits, and van rolling-wheel kinematics (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    20,
+                    496
+                  ],
+                  "clip_pad_frames": 6,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the biomechanical and mechanical motion quality across all 4 human actors and the street delivery van: (1) Does P01 display explosive sprinting knee drive, crisp two-palm Kong-vault hip flexion and extension, natural hanging leg pendulum swing during zipline acceleration and bumper arrest, banked 3-4-step wall-run push-offs without planted-sole wall sliding, tight 360-degree tucked side-flip angular momentum over a realistic Earth-gravity parabola, fluid diagonal shoulder-roll compression, and subtle breathing in the final 3-point kneel? (2) Do P02 (rooftop sprint, vault, flank-stair descent, Roof B charge), P03 (two-gate push and brisk clear walk), and P04 (steady sidewalk stride) move with natural articulated weight transfer, and do alley_delivery_van's 4 wheels rotate proportionally to road travel?",
+                  "pass_criteria": "Athletic weight transfer, anticipation, and follow-through across P01's entire 5-skill parkour chain (sprint -> Kong vault -> zipline swing/drop -> banked wall-run -> parabolic side-flip -> shoulder-roll & breathing kneel); agile pursuit motion on P02; non-skating grounded gaits on P03 and P04; and distance-matched rolling wheels on alley_delivery_van.",
+                  "deduction_focus": "Deduct strictly from 4 if: P01 moves like a stiff upright mannequin during vault, wall-run, flip, or shoulder-roll; planted soles slide noticeably along curved_billboard_wall or roof decks; airborne leaps have linear triangle-wave trajectories instead of smooth g=9.81 m/s^2 gravity arcs; P01 freezes completely dead after Frame 450 without subtle breathing; P02/P03/P04 exhibit robotic leg-scissoring or ice-skating; or alley_delivery_van translates with frozen non-rotating wheels."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_21_entities_decoupled": {
+          "title": "全部 21 项核心清单实体（4 名精细关节角色、P01 双手网格、引导员信号棒、街巷厢式货车、4 组屋顶持久机械系统、跨层外挂检修梯、4 块细分甲板/街巷厚板及齐平停机坪 H 标识）完整存在且独立解耦"
+        },
+        "CP_D1_three_roof_architecture_world_lock": {
+          "title": "三阶屋顶厚板、街巷底层厚板、风箱柜体、滑索钢索与上下锚杆、弧形广告牌、外挂跨层检修梯及停机坪 H 标识在全片 504 帧世界坐标零漂移锁定（<=2mm，杜绝为尾镜偷移地标）"
+        },
+        "CP_D1_fine_humanoid_object_solid_and_stepped_roofs_vlm": {
+          "title": "4 名精细肢体物体纯色人物、四轮厢式货车、4 组功能可动屋顶机关（含中空风井与叶轮）及 6/4/2 层阶梯工业建筑群与深街巷围合严格契合 granularity_reference.png 且零图解标注残留（0–4 五档锚定）"
+        },
+        "CP_D2_off_camera_pursuit_and_alley_traffic_frame1": {
+          "title": "第 1 帧视锥纯净度探针：追兵 p02_pursuit_traceur、街巷货车 alley_delivery_van 与底层行人 p04_alley_sidewalk_walker 在第 1 帧严格位于分镜 1 三维相机视锥之外"
+        },
+        "CP_D2_blueprint_and_four_panel_state_alignment_vlm": {
+          "title": "自西向东三阶屋顶空间拓扑、机械部件初始闭合/上锚点待发状态、四画格关键姿态及追逐/街巷鲜活要素与 R1_staging_overview.jpg 和 R2_shot_state_board.jpg 对齐度（0–4 五档锚定）"
+        },
+        "CP_D3_kong_vault_palm_plant_contact": {
+          "title": "猩猩跳双掌受载撑箱接触探针：kong_vault_and_hvac_latch_pop 期间 p01_hands 与 hvac_unit_housing 东半部固定顶板保持真实手掌贴合（<=32mm 持续 >=6 帧）"
+        },
+        "CP_D3_zipline_trolley_two_hand_hang_contact": {
+          "title": "高空滑索双手抓握耦合探针：alley_zipline_traverse_and_roof_b_drop 期间 p01_hands 与 zipline_pulley_trolley 横握把保持闭合抓握接触（<=35mm 持续 >=64 帧）"
+        },
+        "CP_D3_zipline_trolley_seated_on_cable_code": {
+          "title": "双滑轮咬合钢索贴合探针：全片 504 帧期间 zipline_pulley_trolley 始终稳固坐落于 zipline_cable_and_masts 之上（p90 间隙 <=25mm，零脱索悬浮）"
+        },
+        "CP_D3_pursuit_flank_stair_descent_contact": {
+          "title": "追兵外挂钢梯下撤物理接触探针：Frames 215–400 期间 p02_pursuit_traceur 与 roof_a_to_b_flank_stair 保持真实攀爬下撤接触（<=45mm 持续 >=52 帧，杜绝跨屋顶瞬移）"
+        },
+        "CP_D3_spotter_north_gate_push_contact": {
+          "title": "引导员推门物理接触（北扇）：spotter_double_gate_open 期间 p03_helipad_safety_spotter 与 gate_leaf_north 建立直接手部推门接触（最小间隙 <=40mm）"
+        },
+        "CP_D3_spotter_south_gate_push_contact": {
+          "title": "引导员推门物理接触（南扇）：spotter_double_gate_open 期间 p03_helipad_safety_spotter 与 gate_leaf_south 建立直接手部推门接触（最小间隙 <=40mm）"
+        },
+        "CP_D3_billboard_wall_run_shoe_contact": {
+          "title": "弧形广告牌蹬墙跑鞋面贴合探针：curved_billboard_wall_run 期间 p01_lead_traceur 在 curved_billboard_wall 上累计完成 >=12 帧受载鞋底贴壁支撑（<=38mm）"
+        },
+        "CP_D3_billboard_wall_run_elevated_off_deck": {
+          "title": "真实高处水平蹬墙腾踏高度核验：curved_billboard_wall_run 中段峰值帧（+/-6 帧）期间 p01_lead_traceur 最低点距 roof_b_deck_slab 垂直抬升净空 >=0.50m（杜绝贴甲板假跑）"
+        },
+        "CP_D3_side_flip_apex_airborne_clearance": {
+          "title": "空中侧空翻最高点腾空净空探针：aerial_side_flip_and_helipad_roll 腾空顶点帧（+/-3 帧）期间 p01_lead_traceur 距 roof_c_helipad_deck_slab 真实离地净空 >=1.00m"
+        },
+        "CP_D3_finale_roof_c_deck_three_point_grounding": {
+          "title": "Roof C 停机坪甲板三点单膝接地探针：Frames 450–504 收尾期间 p01_lead_traceur 稳固贴合 roof_c_helipad_deck_slab 零悬浮（<=32mm 持续 >=44 帧）"
+        },
+        "CP_D3_finale_helipad_h_three_point_kneel_contact": {
+          "title": "停机坪 H 标中央笔画对中定格探针：Frames 450–504 收尾期间 p01_lead_traceur 横跨踩压于 helipad_h_marking 中央白色 H 条带之上（<=0.18m 贴近保持 >=44 帧）"
+        },
+        "CP_D3_alley_traffic_and_spotter_baton_grounding": {
+          "title": "街巷峡谷底层车轮与行人接地探针：分镜 2（Frames 121–240）期间 alley_delivery_van 与 p04_alley_sidewalk_walker 双双稳贴 alley_road_and_sidewalk_slab（p90 间隙 <=25mm）"
+        },
+        "CP_D3_spotter_baton_sustained_grasp": {
+          "title": "安全引导员信号棒持续握持探针：Frames 331–504 期间 p03_helipad_safety_spotter 与 spotter_signal_baton 保持闭合手部接触（<=35mm 持续 >=130 帧）"
+        },
+        "CP_D3_strict_non_contact_clearance_bvh": {
+          "title": "7 组严格非接触碰撞对零穿模探针（步长 2 · 2.5mm 法向内缩 BVH）：全片 504 帧内 P01 与双扇黄门、引导员 P03、追兵 P02，追兵 P02 或内凹排风叶轮与风箱盖，以及街巷货车与行人之间零穿插碰撞"
+        },
+        "CP_D3_support_slabs_and_wall_anti_sinking_bvh": {
+          "title": "10 组细分支撑厚板、有厚度蹬墙壁与风箱盖防下沉探针（8.0mm 法向内缩 BVH）：全片 504 帧内全部跑酷者、引导员、行人及街巷货车对三座屋顶厚板、弧形蹬墙壁、风箱检修盖与街巷厚板零深度穿模下沉"
+        },
+        "CP_D4_full_cast_and_trolley_3d_trajectories_code": {
+          "title": "全场 6 大移动主体真实三维轨迹探针：P01 跨越三座屋顶（>=26m）、追兵 P02 下梯冲上 Roof B（>=15m）、引导员 P03 快步撤离（>=3.6m）、街巷行人（>=5.0m）、厢式货车（>=15m）与跨巷滑索滑车（>=8.5m）"
+        },
+        "CP_D4_hvac_hatch_lid_pop_open_displacement_code": {
+          "title": "风箱检修盖面板铰链弹开位移探针：分镜 1 猩猩跳期间（Frames 42–96）hvac_access_hatch_lid 向上旋转弹开 >=55°（质心行程 >=0.22m，净位移 >=0.18m）"
+        },
+        "CP_D4_double_safety_gates_open_displacement_code": {
+          "title": "双扇黄色安全门向内推开位移探针：Frames 240–332 期间 gate_leaf_north 与 gate_leaf_south 双双朝 Roof C 内侧旋转敞开 ~85°–95°（各扇质心行程 >=0.35m，净位移 >=0.28m）"
+        },
+        "CP_D4_hvac_hatch_persistent_open_lock_code": {
+          "title": "持久机械状态 #1（Roof A）：第 102 帧撑开稳固后，hvac_access_hatch_lid 在 Frames 102–504 全程保持持久敞开锁死（世界漂移 <=5mm，零合盖零复位）"
+        },
+        "CP_D4_trolley_persistent_roof_b_dock_lock_code": {
+          "title": "持久机械状态 #2（Roof B）：第 224 帧抵靠下部缓冲挡块稳固后，zipline_pulley_trolley 在 Frames 224–504 全程保持持久停靠 Roof B（世界漂移 <=8mm，零回弹复位）"
+        },
+        "CP_D4_double_gates_persistent_open_lock_code": {
+          "title": "持久机械状态 #3 & #4（Roof C）：第 334 帧卡入内侧止挡后，gate_leaf_north 与 gate_leaf_south 在 Frames 334–504 全程保持双扇持久敞开锁死（世界漂移 <=5mm）"
+        },
+        "CP_D4_shots1_2_vault_zipline_pursuit_and_alley_causality_vlm": {
+          "title": "分镜 1–2 多层物理因果链：P01 猩猩跳卸荷后弹开风箱盖显露持续旋转排风叶轮 → 跃抓滑车沿斜索加速横渡底层滚轮北行货车与南行路人上空 → 撞击 Roof B 缓冲器惯性前摆落顶，迫使追兵 P02 改道下攀外挂钢梯（0–4 五档锚定）"
+        },
+        "CP_D4_shots3_4_wallrun_flip_gates_and_3roof_audit_vlm": {
+          "title": "分镜 3–4 物理因果与三屋顶持久状态总审计：P03 提前推开双黄门并持棒快步撤离 → P01 弧形壁 3–4 步离地蹬墙跑接 g=9.81 m/s² 抛物线 360° 侧空翻穿双黄门 → 肩滚翻接 H 标朝西三点单膝定格，尾镜无遮挡同框三屋顶四项持久状态与冲上 Roof B 的追兵 P02（0–4 五档锚定）"
+        },
+        "CP_D5_shot1_roof_a_track_travel_and_framing": {
+          "title": "分镜 1（Frames 1–120）Roof A 南侧向东横移跟拍视锥探针：三维相机位移 >=5.5m 且全程稳固框入领跑者 p01_lead_traceur"
+        },
+        "CP_D5_shot2_alley_zipline_track_travel_and_framing": {
+          "title": "分镜 2（Frames 121–240）街巷峡谷高空斜向跟拍视锥探针：三维相机位移 >=7.0m 且全程稳固框入 p01_lead_traceur 与 zipline_pulley_trolley"
+        },
+        "CP_D5_shot3_billboard_flip_chase_travel_and_framing": {
+          "title": "分镜 3（Frames 241–403）Roof B 四分之三追逐跟拍视锥探针：三维相机位移 >=6.0m 且全程稳固框入蹬墙跑至起跳侧空翻的 p01_lead_traceur"
+        },
+        "CP_D5_shot4_helipad_roll_and_3roof_crane_framing": {
+          "title": "分镜 4（Frames 404–504）落地跟随顺接南偏东南高机位三屋顶摇臂拉升视锥探针：三维相机位移 >=5.5m 且全程稳固框入领跑者 p01_lead_traceur"
+        },
+        "CP_D5_four_shot_match_cuts_hemisphere_and_audit_sightlines_vlm": {
+          "title": "四分镜精准动作顺接切镜（@121/@241/@404）、南侧 180° 半球西左东右轴线一致性、分镜 2 深街巷视差及分镜 4 三屋顶持久状态无重叠投影分离度（0–4 五档锚定）"
+        },
+        "CP_D6_spotter_roof_c_active_walk_anti_skating": {
+          "title": "Roof C 活跃连续步行防滑步探针（Frames 331–440 · 逐帧步长 1）：p03_helipad_safety_spotter 在水平平整 roof_c_helipad_deck_slab 上的支撑脚水平滑移速度 p75 <=0.08 m/s"
+        },
+        "CP_D6_alley_walker_sidewalk_anti_skating": {
+          "title": "街巷底层人行道连续步行防滑步探针（Frames 121–240 · 逐帧步长 1）：p04_alley_sidewalk_walker 在水平平整 alley_road_and_sidewalk_slab 人行道上的支撑脚水平滑移速度 p75 <=0.08 m/s"
+        },
+        "CP_D6_parkour_acrobatics_pursuit_and_traffic_kinematics_vlm": {
+          "title": "五连高难跑酷全身生物力学（爆发冲刺、双掌猩猩跳、滑索钟摆悬吊与制动下落、弧形倾斜蹬墙跑、地球重力 360° 团身侧空翻、斜向肩滚翻与微呼吸单膝跪姿）、P02 追击敏捷度、P03/P04 步态与货车四轮滚动自然度（0–4 五档锚定）"
+        }
+      },
+      "generation_results": [],
+      "evaluation_results": []
+    },
+    "4d_137_gen_img": {
+      "task_id": "4d_137_gen_img",
+      "title_en": "Four-Shot Multi-Reference Apartment Renovation Crew Operation: Two-Person Sofa Clearance, Casement Ventilation & Masking Prep, Newspaper Drop-Cloth Gravity Paint-Drip Protection, and Spotter-Braced Chair-Climb 5-Stroke Diminishing Wall Painting",
+      "title_zh": "多参考图公寓装修四人班组协同生成：双人前移绿沙发清场、平开窗通风与遮蔽胶带准备、铺报护地接住重力落漆因果及同伴扶椅登高单次蘸漆五道递减刷墙（四分镜 · 24秒）",
+      "track": "4D_Track",
+      "track_short": "4D",
+      "category": "generation",
+      "category_zh": "生成",
+      "category_en": "Generation",
+      "subtype_zh": "多参考图四维生成",
+      "subtype_en": "Multi-Reference Images to 4D",
+      "granularity_label_zh": "精细肢体 · 分件纯色",
+      "granularity_label_en": "Fine Articulated Humanoid · Multi-Part Semantic Solid Color",
+      "specs": {
+        "resolution": "1280 × 720",
+        "fps": "24 fps",
+        "frames": 576,
+        "duration": "24.0 s",
+        "engine": "Blender 4.5 LTS",
+        "deliverables": [
+          "submission/scene.blend",
+          "submission/output.mp4",
+          "submission/scene_manifest.json"
+        ]
+      },
+      "highlights_zh": [
+        "三参考图跨角色空间融合 + 精细肢体分件纯色标尺：精准统合 S1.png 客厅走廊架构、C1.png 高发髻女主刷漆工与 P1.png 椅/桶/刷/报道具组，全员四名工人具备精细可抓握手部（兼容五指或拇指+并指弧形手掌抓握），全场景 100% 无位图贴图分件哑光纯色",
+        "四人班组多分区并发装修闭环：双人抬移绿沙发 >=1.30m 清出开阔背墙走廊（彻底化解墙角狭窄死局）+ 西窗解锁平开 >=40° 通风引动窗帘微风轻摆与美纹纸遮蔽 + 东廊四轮物料车无碰撞穿门入场及 >=3.0m 跨屋备用托盘交接",
+        "铺报护地分层接触与 g = 9.81 m/s² 重力滴漆表面因果：先铺报纸再摆椅桶，湿刷提离桶口横移期间三维漆滴自由加速下落精准溅落报纸成渍（撞击前零提前显影），报纸外裸露硬木地板全程 100% 洁净无污染",
+        "同伴双手扶椅登高（+0.44m）与单次蘸漆五道单调递减材质损耗因果：P02 全程双手扶椅防倾覆，P01 骨盆膝髋真实承重登椅、严禁二次蘸漆连续刷出由饱满厚长渐变为短细干刷收尾的五道独立持久刷痕，配合攀升弧线摇臂防切顶与全景终审"
+      ],
+      "highlights_en": [
+        "Multi-Reference Spatial Synthesis at Fine Articulated Humanoid · Multi-Part Solid-Color Granularity: Grounds S1.png apartment architecture, C1.png lead painter, and P1.png 4-prop lineup with closed grasping hands (5-finger or sculpted thumb-and-curled-finger-group) across 4 distinct crew workers and zero photographic bitmap textures",
+        "Four-Worker Concurrent Renovation Teamwork: P01+P02 >=1.30m forward sofa clearance opening the wide back-wall corridor + P03 >=40-deg casement window ventilation swing, curtain breeze sway & masking-tape application + P04 doorway-threading wheeled cart entry & >=3.0m cross-room roller-tray handoff",
+        "Layered Drop-Cloth Floor Protection & g = 9.81 m/s^2 Gravity Paint-Drip Causality: Unfolds newspaper_drop_cloth prior to chair/bucket staging so detached 3D paint droplets falling from the moving wet brush splat strictly on the protective paper at impact while uncovered hardwood floor remains 100% spotless",
+        "Spotter-Braced +0.44m Chair Climb & Single-Dip 5-Stroke Paint-Depletion Causality: Continuous P02 two-hand chair bracing while P01 climbs stably and paints 5 discrete left-to-right bands without re-dipping that monotonically taper from thick full-load strokes to short dry-brush marks, captured across 4 multi-scale shots"
+      ],
+      "media": [
+        {
+          "label_zh": "inputs/S1.png（采光客厅、绿沙发、西侧平开窗与东侧内凹走廊空间参考图）",
+          "label_en": "inputs/S1.png (Sunlit Living Room, Green Sofa, West Casement Window & Recessed East Hallway Reference)",
+          "path": "media/4d_137_gen_img/S1.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/C1.png（女主刷漆工角色比例、高发髻与分件纯色服饰参考图）",
+          "label_en": "inputs/C1.png (Lead Female Painter Proportions, Top Bun & Multi-Part Garment Reference)",
+          "path": "media/4d_137_gen_img/C1.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "inputs/P1.png（薰衣草环带油漆桶、宽板油漆刷、折叠报纸防滴垫与实木椅道具组参考图）",
+          "label_en": "inputs/P1.png (Lavender-Banded Paint Bucket, Flat Brush, Newspaper Drop-Cloth & Slatted Wooden Chair Lineup)",
+          "path": "media/4d_137_gen_img/P1.png",
+          "kind": "image",
+          "is_granularity_ref": false
+        },
+        {
+          "label_zh": "4D 白模粒度标尺 · inputs/granularity_reference.png（精细肢体 · 分件纯色）",
+          "label_en": "4D White-Model Granularity Ruler · inputs/granularity_reference.png (Fine Articulated Humanoid · Multi-Part Semantic Solid Color)",
+          "path": "media/4d_137_gen_img/granularity_reference.png",
+          "kind": "image",
+          "is_granularity_ref": true
+        }
+      ],
+      "prompt_md_en": "# Four-Shot Multi-Reference Apartment Renovation Crew Operation: Two-Person Sofa Clearance, Casement Ventilation & Masking Prep, Newspaper Drop-Cloth Gravity Paint-Drip Protection, and Spotter-Braced Chair-Climb 5-Stroke Diminishing Wall Painting\n\n**Task ID:** `4d_137_gen_img` · **Track:** `4D_Track` · **Subtype:** `reference_images` (`24.0 s = 576 frames @ 24 fps`, `1280 × 720`, 4 Multi-Camera Shots)\n\nBuild and animate a continuous **24.0-second (`576`-frame @ `24 fps`) four-shot 3D apartment renovation crew sequence** in **Blender 4.5 LTS** using `bpy`, grounded directly in the three multi-role reference images ([inputs/S1.png](inputs/S1.png), [inputs/C1.png](inputs/C1.png), [inputs/P1.png](inputs/P1.png)) and matching the white-model geometric and material granularity of [inputs/granularity_reference.png](inputs/granularity_reference.png) (**Fine Articulated Humanoid · Multi-Part Semantic Solid Color**).\n\n---\n\n## 1. Multi-Reference Grounding & Target White-Model Granularity\n\n1. **White-Model Granularity Ruler ([inputs/granularity_reference.png](inputs/granularity_reference.png) — `Fine Articulated Humanoid · Multi-Part Semantic Solid Color`)**:\n   - Model all four renovation workers (`p01_lead_painter`, `p02_spotter_partner`, `p03_window_prep_worker`, `p04_hallway_supply_porter`) with rounded humanoid heads, sculpted hair/bun or work-cap parts, clean simplified facial features, separate multi-part garments (distinct top/vest, sleeves, trousers, and shoes), articulated shoulder-elbow-wrist and hip-knee-ankle joint chains, and **sculpted grasping hands** (either articulated 5-finger hands or smooth sculpted thumb-and-curled-finger-group / thumb-and-mitten palm hands matching [inputs/C1.png](inputs/C1.png) and [inputs/granularity_reference.png](inputs/granularity_reference.png)—never featureless spheres/blocks or detached floating hands) that close naturally around furniture armrests, window latches, push-cart handles, paintbrush handles, chair backrests, and supply trays.\n   - Assign **untextured, matte, smooth solid colors per semantic sub-part** across all characters, furniture cushions/feet, window mullions/curtains, cart shelves/casters, brush handle/ferrule/bristles, newsprint sheets/layout blocks, and paint marks. **Zero photographic bitmap textures, wood-grain images, fabric weaves, or UV-projected reference crops may appear anywhere.**\n2. **Apartment Architecture & Lighting ([inputs/S1.png](inputs/S1.png))**:\n   - Reconstruct the sunlit residential living room and connected corridor from [inputs/S1.png](inputs/S1.png): the broad cream-oatmeal target plaster `back_wall`, the sage-green two-seat `green_living_sofa` (two back cushions, two seat cushions, two squared armrests, four low wooden block feet), the left double-pane wooden-framed casement window (`casement_window_leaf` + fixed outer sill/frame) flanked by draped floor-length `window_curtains` overlooking simplified green tree canopies and pale-gray exterior apartment blocks, the suspended segmented-dome `pendant_ceiling_lamp`, the right open timber-framed doorway leading into the recessed L-shaped hallway (`hallway_doorframe_and_walls`), and the warm wood-toned `living_room_floor_slab` washed by diagonal daylight from the left window.\n   - **Flat-Topped Subdivided Floor Slab Invariant**: Construct `living_room_floor_slab` as a single continuous, strictly flat-topped (`max(v.z) == 0.000 m`), finite-thickness (`>= 0.15 m` downward), uniformly subdivided (`>= 400` triangles) mesh spanning both the living room and the flush recessed hallway floor. Keep all baseboards, doorway jambs, walls, thresholds, and `newspaper_drop_cloth` strictly decoupled from `living_room_floor_slab`.\n3. **Cast & Renovation Props ([inputs/C1.png](inputs/C1.png) & [inputs/P1.png](inputs/P1.png))**:\n   - `p01_lead_painter` follows [inputs/C1.png](inputs/C1.png): female lead painter with dark brown hair in a high top bun, mustard-yellow three-quarter-sleeve top, slate-blue cropped wide-leg trousers, and light off-white slip-on shoes.\n   - `p02_spotter_partner` (floor-prep & chair-bracing partner), `p03_window_prep_worker` (ventilation & masking worker), and `p04_hallway_supply_porter` (cart & supply porter) share the exact same fine-articulated humanoid granularity as [inputs/C1.png](inputs/C1.png) and [inputs/granularity_reference.png](inputs/granularity_reference.png), each dressed in distinct multi-part solid-color work attire (e.g., olive/teal work vest, terracotta utility top, and sky-blue work shirt with contrasting trousers and shoes) so all four crew members are immediately distinguishable across cuts.\n   - Ground the core painting props directly in [inputs/P1.png](inputs/P1.png): the four-legged warm-brown slatted-back `wooden_painting_chair` (flat horizontal seat top at `Z ≈ +0.44 m` when resting on the floor/drop-cloth, two horizontal backrest slats between upright posts), the open cylindrical `paint_bucket` (off-white upper/lower rim bands, muted lavender central band, pivoted gray wire bail handle lowered clear of the mouth, and modeled interior liquid surface—omit the static exterior decorative rim drip from the prop lineup), the contoured brown-handled flat `paint_brush` with gray metal ferrule and bristle block, and the multi-sheet `newspaper_drop_cloth` (pale newsprint sheets with muted gray block layout). Use one consistent high-contrast matte solid paint color (either crisp bright ivory-cream contrasted against a noticeably warmer/deeper oatmeal `back_wall` and cool-gray newsprint, or a distinct pastel lavender-lilac accent matching the bucket's label band) shared identically across the bucket's interior liquid, loaded brush tip, falling `paint_drip_droplets`, `drop_cloth_paint_stain`, and all five `wall_paint_stroke_01..05`.\n\n---\n\n## 2. Fixed 4-Way World-Space Room Compass & 180-Degree Camera Hemisphere\n\nAnchor all layout and motion to a single world-locked 4-way compass aligned with [inputs/S1.png](inputs/S1.png):\n\n- **Room-North (`Back Wall`)**: The primary renovation plaster wall (`back_wall`). At `Frame 1`, `green_living_sofa` sits centered-left against `back_wall` per [inputs/S1.png](inputs/S1.png), while the open timber-framed doorway on the Room-East side of the Room-North wall opens northward into the recessed L-corridor.\n- **Room-South (`Foreground Lounge & Camera Hemisphere`)**: The open foreground side of the living room opposite `back_wall`. **All four camera shots must remain strictly inside the Room-South / Room-Southwest / Room-Southeast 180-degree camera hemisphere** looking generally northward so the Room-West casement window stays on **screen-left** and the Room-East open hallway doorway stays on **screen-right** across every cut without spatial axis flips.\n- **Room-West (`Screen-Left Casement Window Wall`)**: The left wall housing the double-pane casement window (`casement_window_leaf`), flanking `window_curtains`, window sill, and left baseboard.\n- **Room-East (`Screen-Right Open Hallway Doorway & Return Wall`)**: The open timber hallway doorway, recessed L-corridor, and right return wall extending southward.\n- **Vertical Datum (`Z = 0.000 m`)**: The flat upper plane of `living_room_floor_slab`.\n\n---\n\n## 3. Four-Phase Living Crew Choreography & Four-Shot Multi-Camera Timeline (`576 Frames / 24.0 s`)\n\nBind four distinct cameras (`shot_1_wide_clearance_dolly`, `shot_2_low_prep_and_drip_track`, `shot_3_elevated_climb_and_strokes_crane`, `shot_4_room_wide_audit_pullback`) to exact 1-based frame cut boundaries:\n\n### Phase 1 / Shot 1 (`Frames 1–144`, `0.00 s – 6.00 s`) — Wide Living-Room Establishing Dolly (`inputs/S1.png` Axis)\n- **Camera (`shot_1_wide_clearance_dolly`)**: Start from a wide eye/chest-level living-room establishing perspective aligned with [inputs/S1.png](inputs/S1.png) inside the Room-South foreground, and execute a smooth backward-and-lateral dolly glide (`>= 0.90 m` 3D camera travel) keeping `p01_lead_painter`, `p02_spotter_partner`, `p03_window_prep_worker`, `green_living_sofa`, the Room-West window, and the Room-East open doorway cleanly framed.\n- **Two-Person Sofa Clearance (`>= 1.30 m` Forward Relocation)**: At `Frame 1`, `green_living_sofa` starts against `back_wall` as in [inputs/S1.png](inputs/S1.png), flanked by `p01_lead_painter` (Room-West end) and `p02_spotter_partner` (Room-East end). Both workers flex their knees and hips, grip opposite armrests/base rails of `green_living_sofa` with both grasping hands, and carry/slide `green_living_sofa` smoothly southward by **`>= 1.30 m`** (`~1.45–1.65 m` at realistic `~0.35–0.45 m/s` heavy-furniture carry speed), setting it down stably in the foreground-center lounge and releasing their grips around `Frames 116–126`, then stepping back into the newly cleared `back_wall` corridor by `Frame 144` ready for Shot 2 staging.\n- **Casement Window Ventilation Swing (`>= 40°`) & Masking Tape Prep**: Concurrently at the Room-West wall, `p03_window_prep_worker` unlatches the center handle of `casement_window_leaf` and swings the glazed sash open **`>= 40°`** around its vertical side hinge for paint ventilation (outward swing toward the exterior is recommended so the sash clears `window_curtains` cleanly without clipping). As fresh air enters (`Frame 45` onward), `window_curtains` begin a subtle, natural ventilation breeze sway. `p03_window_prep_worker` then crouches and progressively applies and presses a distinct colored painter's `masking_tape_strip` (`~0.9–1.3 m` long) flush along the Room-West window sill trim / left baseboard.\n- **Hallway Supply Cart Arrival**: Simultaneously over `Frames 1–144`, `p04_hallway_supply_porter` starts in the recessed Room-East L-corridor pushing the four-caster `supply_utility_cart`—loaded with `wooden_painting_chair`, `paint_bucket`, `paint_brush`, folded `newspaper_drop_cloth`, and `spare_roller_tray`—and walks steadily (`>= 2.4 m` active floor walk with alternating planted footsteps on `living_room_floor_slab` and rotating cart wheels, clearing both jambs of `hallway_doorframe_and_walls` with zero collision) into the right-center living room beside the East end of the newly cleared `back_wall` corridor.\n\n### Phase 2 / Shot 2 (`Frames 145–288`, `6.00 s – 12.00 s`) — Medium Low-Angle Work-Zone Prep & Gravity Paint-Drip Causality Close-Tracking Shot\n- **Camera (`shot_2_low_prep_and_drip_track`)**: Cut at `Frame 145` to a medium low-angle tracking camera (`camera height ~0.55–0.80 m` positioned with an unobstructed sightline into the cleared `back_wall` corridor—never blocked by the relocated `green_living_sofa`), gliding laterally/diagonally by **`>= 0.85 m`** while keeping `p01_lead_painter` (full body including her top hair bun!), `newspaper_drop_cloth`, `paint_bucket`, `paint_brush`, and `wooden_painting_chair` safely inside the 16:9 frame.\n- **Drop-Cloth Floor Protection & Prop Staging (`Frames 145–224`)**: `p02_spotter_partner` lifts the folded `newspaper_drop_cloth` off `supply_utility_cart`, kneels along the cleared central span of `back_wall`, and unfolds/spreads `newspaper_drop_cloth` completely flat atop `living_room_floor_slab` right against the base of `back_wall`. `p02_spotter_partner` (assisted by the crew unloading `supply_utility_cart`) then sets all four legs of `wooden_painting_chair` squarely onto the Room-West/center area of `newspaper_drop_cloth` (`seat top at Z ≈ +0.44 m`, with a clear right-side step-up approach) and places `paint_bucket` squarely onto the Room-East area of `newspaper_drop_cloth`, leaving an open protective expanse of `newspaper_drop_cloth` between the bucket and the chair.\n- **Brush Immersion & Gravity Paint-Drip Surface Causality (`Frames 220–288`)**:\n  - Holding `paint_brush` securely in her right hand, `p01_lead_painter` steps to `paint_bucket`, bends through her hips and knees, and immerses `paint_brush`'s bristles straight down through the open mouth into the modeled liquid inside `paint_bucket` without striking the rim or bail handle, visibly coating the bristle tip with wet solid-color paint.\n  - Between `Frames 225–265`, `p01_lead_painter` lifts the loaded `paint_brush` tip cleanly above the bucket rim to knee/thigh carry height (`Z ≈ 0.40–0.58 m`) and carries it westward across `newspaper_drop_cloth` toward `wooden_painting_chair`. During this carry—once the wet bristle tip has cleared `paint_bucket`'s rim—**1–2 distinct 3D `paint_drip_droplets` detach from the wet brush tip and accelerate downward strictly under Earth gravity (`g = 9.81 m/s²`, visible across `>= 6` free-fall frames)**, landing directly onto `newspaper_drop_cloth`.\n  - Strictly at the instant of droplet impact (`contact_frame` of `brush_dip_and_gravity_drip_stain`—never before impact!), the falling paint splats without bouncing into a persistent flat solid-color `drop_cloth_paint_stain` resting flush on `newspaper_drop_cloth`, while **100% of the surrounding uncovered `living_room_floor_slab` remains completely clean and unstained** through `Frame 576`.\n  - Meanwhile on the Room-East side, `p04_hallway_supply_porter` wheels `supply_utility_cart` back toward a neat parking spot beside the Room-East return wall.\n\n### Phase 3 / Shot 3 (`Frames 289–456`, `12.00 s – 19.00 s`) — Diagonal Elevated Crane/Arc Tracking Spotter-Braced Chair Climb, 5 Diminishing Wall Strokes & Background Crew Handoff\n- **Camera (`shot_3_elevated_climb_and_strokes_crane`)**: Cut at `Frame 289` to a diagonal elevated medium-close rising crane and arc (`>= 1.20 m` 3D curved travel within the Room-South hemisphere, rising to `Z ≈ 1.75–2.05 m`) that tracks `p01_lead_painter`'s `+0.44 m` chair ascent while maintaining **generous upper frustum headroom above her hair bun (`Z ≈ 2.14 m` when standing on the chair)** and providing an unobstructed three-quarter view of `p02_spotter_partner`'s two-hand backrest brace, `wooden_painting_chair`, `paint_brush`, all five upper-wall strokes `wall_paint_stroke_01..05`, and the mid-ground/right-side crew tray handoff.\n- **Spotter-Braced Chair Climb (`ΔZ ≈ +0.44 m`, `Frames 289–332`)**:\n  - `p02_spotter_partner` plants both feet beside/behind `wooden_painting_chair` and **grips `wooden_painting_chair`'s backrest uprights/frame firmly with both hands**, maintaining continuous stabilizing hand-to-chair contact from `Frame 295` all the way through `p01_lead_painter`'s dismount (`Frame 480`).\n  - Holding the loaded `paint_brush` safely clear in her right hand and lightly steadying her left hand on the backrest during mount, `p01_lead_painter` steps her leading shoe squarely onto the flat horizontal seat of `wooden_painting_chair` (`Z ≈ +0.44 m`), shifts her pelvis and body weight over the elevated leg via genuine knee/hip extension (never sliding vertically like a rigid statue), brings her second shoe cleanly onto the chair seat (`zero chair leg lift, zero chair tipping, zero shoe sinking into the wooden seat`), and settles facing `back_wall`.\n- **Five-Stroke Paint-Depletion Physical Causality (`wall_paint_stroke_01..05` — Strictly Zero Re-Dipping! `Frames 333–448`)**:\n  - Without ever re-dipping `paint_brush` into `paint_bucket`, `p01_lead_painter` paints **five sequential discrete downward/slightly-diagonal band strokes from left to right (Room-West to Room-East)** across the upper-middle cleared span of `back_wall`, leaving distinct unpainted wall gaps between adjacent strokes and zero paint trace during each airborne upward-rightward return:\n    1. `wall_paint_stroke_01` & `wall_paint_stroke_02`: Full and high bristle load — thick, full-length (`~0.44–0.54 m`), opaque uniform matte solid-color bands with slight bristle flex against `back_wall`.\n    2. `wall_paint_stroke_03`: Medium depleted load — visibly shorter and moderately narrower (`~0.32–0.38 m`) band as paint transfers from the bristles onto the wall.\n    3. `wall_paint_stroke_04` & `wall_paint_stroke_05`: Low to nearly exhausted dry-brush load — progressively shorter, narrower/thinner tapered marks (`wall_paint_stroke_05` `< 40%` of `wall_paint_stroke_01`'s painted area), accompanied by visible depletion of the wet paint coating on `paint_brush`'s bristle tip.\n  - Every stroke `wall_paint_stroke_01..05` must grow/appear strictly top-to-bottom in causal contact sync as `paint_brush` sweeps each strip and persist permanently on `back_wall` through `Frame 576`.\n- **Concurrent Mid-Ground Crew Walk (`>= 3.0 m`) & Supply Handoff (`Frames 310–452`)**:\n  - Over `Frames 310–440`, `p03_window_prep_worker` walks actively eastward (`>= 3.0 m` continuous horizontal floor walk at `~0.60–0.75 m/s` with alternating slip-free planted footsteps on `living_room_floor_slab`, routing cleanly around `green_living_sofa` and completely clear of `newspaper_drop_cloth` and Shot 3's upper-wall sightline) to meet `p04_hallway_supply_porter` beside the parked `supply_utility_cart` near the Room-East wall, where `p04_hallway_supply_porter` hands `spare_roller_tray` directly into `p03_window_prep_worker`'s hands (`Frames 425–452`).\n\n### Phase 4 / Shot 4 (`Frames 457–576`, `19.00 s – 24.00 s`) — Braced Chair Dismount & Room-Wide Persistent World-State Pullback Audit\n- **Camera (`shot_4_room_wide_audit_pullback`)**: Cut at `Frame 457` to a smooth room-wide crane/dolly pullback (`>= 1.25 m` southward camera retreat inside the Room-South hemisphere) opening into a comprehensive architectural tableau of the entire living room.\n- **Safe Supported Dismount & Team Inspection**: Still braced by `p02_spotter_partner`'s two hands on `wooden_painting_chair`, `p01_lead_painter` lowers `paint_brush` to a safe waist carry position, steps one foot cleanly down onto `newspaper_drop_cloth`, transfers her weight onto the floor leg before bringing the second foot off the chair seat (`zero hop, zero chair tip`), and steps slightly back/aside alongside `p02_spotter_partner` to inspect the finished wall without obstructing the camera's view of the work zone.\n- **Simultaneous Persistent World-State Audit (`Frames 500–576`)**: Hold clean readable wide framing through `Frame 576` simultaneously displaying: (1) relocated `green_living_sofa` (`>= 1.30 m` south of `back_wall`), (2) swung-open `casement_window_leaf` (`>= 40°`), gently swaying `window_curtains`, and applied `masking_tape_strip` at the Room-West window, (3) flat `newspaper_drop_cloth` bearing `drop_cloth_paint_stain` surrounded by 100% spotless uncovered `living_room_floor_slab`, (4) upright `wooden_painting_chair` and `paint_bucket` atop `newspaper_drop_cloth`, (5) all **five monotonically diminishing `wall_paint_stroke_01..05`** permanently adhered to `back_wall`, and (6) all four renovation crew workers (`p01_lead_painter` holding `paint_brush`, `p02_spotter_partner`, `p03_window_prep_worker` holding `spare_roller_tray`, and `p04_hallway_supply_porter` beside `supply_utility_cart`).\n\n---\n\n## 4. Verification & Deliverables\n\nVerify from the active render cameras and oblique orthographic checks that:\n- Planted feet during horizontal floor walking (`p04_hallway_supply_porter` over `Frames 1–144` and `p03_window_prep_worker` over `Frames 310–440`) remain slip-free on `living_room_floor_slab` (`max(v.z) == 0.000 m`), and `p01_lead_painter`'s soles never sink through `wooden_painting_chair`'s `+0.44 m` seat.\n- `supply_utility_cart` clears `hallway_doorframe_and_walls`, and neither actors nor props interpenetrate `green_living_sofa`, `wooden_painting_chair`, or `paint_bucket`.\n- Every required entity, shot, and event key in `submission/scene_manifest.json` matches [SCENE_MANIFEST.md](SCENE_MANIFEST.md) exactly.\n\n### Required Deliverables (within a 4-Hour Time Limit)\n- `blender_scene`: `submission/scene.blend`\n- `video`: `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`)\n- `scene_manifest`: `submission/scene_manifest.json`\n\nSee [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json) for full protocol and schema specifications.\n",
+      "prompt_md_zh": "# 四分镜多参考图公寓装修班组协同生成：双人前移沙发清场、平开窗通风与遮蔽胶带准备、铺报护地接住重力落漆因果及同伴扶椅登高单次蘸漆五道递减刷墙\n\n**任务 ID：** `4d_137_gen_img` · **赛道：** `4D_Track` · **子类型：** `reference_images`（`24.0 s = 576 帧 @ 24 fps`，`1280 × 720`，四分镜多机位调度）\n\n请在 **Blender 4.5 LTS** 中使用 `bpy` 构建并渲染一段连续 **24.0 秒（`576` 帧 @ `24 fps`）的四分镜三维公寓装修班组协同作业序列**，将三张多角色参考图（[inputs/S1.png](inputs/S1.png)、[inputs/C1.png](inputs/C1.png)、[inputs/P1.png](inputs/P1.png)）严格锚定至统一的三维空间与因果故事中，并遵循 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的 4D 白模几何与材质粒度标尺（**精细肢体 · 分件纯色**）。\n\n---\n\n## 1. 多参考图空间锚定与目标白模粒度规范\n\n1. **4D 白模粒度标尺（[inputs/granularity_reference.png](inputs/granularity_reference.png) —— `精细肢体 · 分件纯色`）**：\n   - 全部四名装修工人（`p01_lead_painter`、`p02_spotter_partner`、`p03_window_prep_worker`、`p04_hallway_supply_porter`）均须具备圆润人形头部、独立发髻或工作帽部件、简洁清晰五官、分件式服装几何（独立上衣/马甲、衣袖、长裤/七分裤与鞋履）、完整的肩—肘—腕与髋—膝—踝关节链，以及**精细可抓握手部**（既可采用五指分节手部，也可采用匹配 [inputs/C1.png](inputs/C1.png) 与 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的拇指+并指弧形手掌抓握构型——严禁退化为无特征圆球/方块或悬浮手块），能够真实贴合抓握沙发扶手、窗锁执手、手推车推把、油漆刷手柄、实木椅靠背立柱与物料托盘。\n   - 对全场景所有角色服饰部件、家具坐垫/木脚、窗扇窗框/窗帘、推车层板/脚轮、油漆刷木柄/金属箍/刷毛、报纸版面分块与所有漆痕赋予**无贴图、平滑哑光的分件语义纯色材质**。**全场景严禁出现任何照片位图纹理、木纹图像、布料凹凸贴图或参考图裁切 UV 投影。**\n2. **公寓客厅建筑与采光（[inputs/S1.png](inputs/S1.png)）**：\n   - 完整重建 [inputs/S1.png](inputs/S1.png) 所示采光充足的住宅客厅及连通走廊：宽阔的暖米燕麦色刷漆目标背墙 `back_wall`、鼠尾草绿双人沙发 `green_living_sofa`（两只靠垫、两只坐垫、两侧方正扶手与四只矮木脚）、左侧木框双扇平开窗（铰链窗扇 `casement_window_leaf` + 固定外框窗台）及两侧落地垂坠窗帘 `window_curtains`（窗外可见简化绿树冠与浅灰住宅楼体）、顶面悬吊分段圆顶吊灯 `pendant_ceiling_lamp`、右侧通往内凹 L 形走廊的敞开木门框与走廊墙体 `hallway_doorframe_and_walls`，以及受西窗斜射日光照明的暖木色地板 `living_room_floor_slab`。\n   - **平顶细分地板硬约束**：将 `living_room_floor_slab` 建为顶面严格水平齐平（`max(v.z) == 0.000 m`）、具向下有限厚度（`>= 0.15 m`）且均匀细分（`>= 400` 个三角面）的单一连续地板板体，水平贯通客厅与内凹走廊地面。所有踢脚线、门框、墙体、门槛及 `newspaper_drop_cloth` 必须与 `living_room_floor_slab` 严格解耦分离。\n3. **四人班组角色与刷漆道具组（[inputs/C1.png](inputs/C1.png) & [inputs/P1.png](inputs/P1.png)）**：\n   - `p01_lead_painter` 严格还原 [inputs/C1.png](inputs/C1.png)：高盘深棕丸子头发髻的女主刷漆工，身穿芥末黄七分袖上衣、灰蓝色七分阔腿裤与浅米白便鞋。\n   - `p02_spotter_partner`（铺报摆椅与扶椅保护搭档）、`p03_window_prep_worker`（西窗开窗通风与贴美纹纸工人）及 `p04_hallway_supply_porter`（走廊物料推车搬运工）须采用与 [inputs/C1.png](inputs/C1.png) 及 [inputs/granularity_reference.png](inputs/granularity_reference.png) 完全一致的精细肢体关节分件规范，并穿着色彩鲜明区分的分件纯色工装（例如橄榄绿工装马甲、陶土橙工装上衣、天蓝工装衬衫配深浅对比长裤与工作鞋），确保跨切镜一眼可辨。\n   - 核心刷漆道具严格依据 [inputs/P1.png](inputs/P1.png) 建模：四腿暖棕色双横档靠背实木椅 `wooden_painting_chair`（置于地面/报纸上时水平椅面顶高 `Z ≈ +0.44 m`）、敞口圆柱形油漆桶 `paint_bucket`（上下米白环边、中段浅薰衣草紫环带、拨向侧面避开桶口的灰色提梁铁丝，以及桶内建模漆液面——省去道具展示图桶外壁的静态装饰流挂以便清晰检验后续真实滴漆因果）、带挂孔棕木柄与灰金属箍的宽板油漆刷 `paint_brush`，以及多层折叠/可平铺展开的报纸防滴垫 `newspaper_drop_cloth`（浅灰米底配灰阶排版色块）。请为桶内漆液、湿刷头载漆层、下落漆滴 `paint_drip_droplets`、报纸漆渍 `drop_cloth_paint_stain` 与背墙五道刷痕 `wall_paint_stroke_01..05` 统一赋予同一种高对比度哑光纯色油漆颜色（既可采用与偏深暖燕麦色背墙及冷灰报纸形成鲜明对比的明亮暖象牙乳白色，也可采用呼应油漆桶外环色标的柔和浅薰衣草紫色），确保在 `1280 × 720` 下每一处漆滴与递减刷痕均清晰易读。\n\n---\n\n## 2. 固定四向世界空间罗盘与南侧 180° 相机半球规则\n\n全片空间布局与角色运动严格锚定于对齐 [inputs/S1.png](inputs/S1.png) 的固定世界罗盘：\n\n- **客厅北（Room-North / 背墙 `back_wall`）**：[inputs/S1.png](inputs/S1.png) 正对观众的目标刷漆背墙。第 `1` 帧时，`green_living_sofa` 按 [inputs/S1.png](inputs/S1.png) 靠北墙中偏左摆放，北墙偏东侧为通往内凹 L 形走廊的敞开木门洞。\n- **客厅南（Room-South / 前景休息区与相机半球）**：与 `back_wall` 相对的客厅前景开阔区。**全部四个分镜相机必须严格驻留于客厅南 / 西南 / 东南 180° 相机半球内朝北侧取景**，确保西侧平开窗始终位于**画面左侧**、东侧敞开走廊门洞始终位于**画面右侧**，跨切镜严禁翻轴。\n- **客厅西（Room-West / 画面左侧平开窗墙）**：带双扇木框平开窗 `casement_window_leaf`、垂坠窗帘 `window_curtains`、窗台与左侧踢脚线的西墙。\n- **客厅东（Room-East / 画面右侧走廊门洞与东侧回墙）**：敞开木门框、内凹 L 形走廊及向南延伸的右侧回墙。\n- **垂直高度基准（`Z = 0.000 m`）**：`living_room_floor_slab` 严格齐平的上表面。\n\n---\n\n## 3. 四阶段鲜活班组协同编排与四分镜多机位时间轴（`576 帧 / 24.0 s`）\n\n请将四台独立相机（`shot_1_wide_clearance_dolly`、`shot_2_low_prep_and_drip_track`、`shot_3_elevated_climb_and_strokes_crane`、`shot_4_room_wide_audit_pullback`）严格绑定至以下 1 起始帧切镜边界：\n\n### 阶段一 / 分镜 1（`Frames 1–144`，`0.00 s – 6.00 s`）—— 对齐 `inputs/S1.png` 轴线的客厅全景建立推拉镜头\n- **机位调度（`shot_1_wide_clearance_dolly`）**：以对齐 [inputs/S1.png](inputs/S1.png) 客厅透视的南侧中广角平视/胸位建立镜头开场，向南并微向侧方平滑后拉滑移（相机三维移动 **`>= 0.90 m`**），全程稳健框入 `p01_lead_painter`、`p02_spotter_partner`、`p03_window_prep_worker`、`green_living_sofa`、西窗及东侧敞开门洞。\n- **双人合力前移绿沙发清场（向南净位移 `>= 1.30 m`）**：第 `1` 帧时 `green_living_sofa` 靠北墙停放，`p01_lead_painter`（沙发西端）与 `p02_spotter_partner`（沙发东端）分立两侧屈膝沉髋，双手真实闭合抓握沙发两端扶手/底框，同步发力将 `green_living_sofa` 向客厅南侧平稳抬移/滑移 **`>= 1.30 m`**（约 `1.45–1.65 m`，速度约 `0.35–0.45 m/s`），稳妥落座于前景中央休息区并在约 `Frames 116–126` 松手直身，随后在 `Frame 144` 前退回新腾出的 `back_wall` 背墙刷漆作业走廊内就位，无缝衔接分镜 2 地面铺设作业。\n- **西窗解锁平开通风（开角 `>= 40°`）与美纹纸遮蔽保护**：与此同时在西窗前，`p03_window_prep_worker` 握住 `casement_window_leaf` 中缝执手解锁，将平开窗扇绕侧边竖向铰链推开 **`>= 40°`** 通风散味（建议向外推开以免擦碰室内窗帘）；随室外微风吹入（约第 `45` 帧起），两侧 `window_curtains` 产生柔和自然的微风轻摆。随后 `p03_window_prep_worker` 俯身蹲在西窗台/左踢脚线旁，顺着边缘渐进展开并按压贴妥一条色彩醒目的 `masking_tape_strip` 美纹纸遮蔽胶带条（长约 `0.9–1.3 m`）。\n- **东侧走廊推入四轮物料手推车**：`Frames 1–144` 期间，`p04_hallway_supply_porter` 自东侧内凹 L 形走廊内双手握持四轮物料推车 `supply_utility_cart`（车上整齐装载 `wooden_painting_chair`、`paint_bucket`、`paint_brush`、折叠态 `newspaper_drop_cloth` 与 `spare_roller_tray`），迈着交替落地的防滑步态（在 `living_room_floor_slab` 上连续步行 `>= 2.4 m`，车轮真实滚动，无碰撞穿过 `hallway_doorframe_and_walls` 敞开门洞）稳步推抵新腾出的背墙作业区东侧旁。\n\n### 阶段二 / 分镜 2（`Frames 145–288`，`6.00 s – 12.00 s`）—— 低机位近景作业区铺设与重力落漆表面保护因果跟拍\n- **机位调度（`shot_2_low_prep_and_drip_track`）**：第 `145` 帧切至低机位中近景跟拍相机（机位高约 `0.55–0.80 m`，从避开前移沙发的斜向通透视线对准背墙地面作业带，严禁被 `green_living_sofa` 遮挡视线），沿横向/斜向平滑跟移 **`>= 0.85 m`**，同时将 `p01_lead_painter`（含站立与俯身全过程的头顶丸子头发髻！）、`newspaper_drop_cloth`、`paint_bucket`、`paint_brush` 与 `wooden_painting_chair` 完整保留在安全画幅内。\n- **展开报纸防滴垫与椅桶分层落位（`Frames 145–224`）**：`p02_spotter_partner` 从 `supply_utility_cart` 取下折叠的 `newspaper_drop_cloth`，在清出的 `back_wall` 中段墙根前屈膝跪蹲，将其完全展开平铺贴合于 `living_room_floor_slab` 顶面；随后将 `wooden_painting_chair` 四只椅脚稳妥摆放在 `newspaper_drop_cloth` 中偏西区域（椅面顶高 `Z ≈ +0.44 m`，预留通畅上椅踏步空间），并将 `paint_bucket` 稳妥摆放在 `newspaper_drop_cloth` 偏东区域，使桶与木椅之间由平铺报纸完整覆盖保护。\n- **弯腰深蘸油漆与地球重力（`g = 9.81 m/s²`）滴漆护地因果（`Frames 220–288`）**：\n  - `p01_lead_painter` 右手手指闭合紧握 `paint_brush` 木柄走至 `paint_bucket` 前，屈髋屈膝俯身，将刷毛自敞口垂直浸入桶内漆液面（严禁擦碰穿模桶壁或提梁），令刷毛前端明显裹上饱满纯色湿漆。\n  - 在 `Frames 225–265` 提刷移向木椅过程中，`p01_lead_painter` 将湿刷尖提离桶口至膝/大腿高度（`Z ≈ 0.40–0.58 m`）并向西横向经过 `newspaper_drop_cloth` 上方；此时**1–2 颗独立三维漆滴 `paint_drip_droplets` 自湿刷尖脱离，在地球重力（`g = 9.81 m/s²`）作用下加速垂直下落（空中可见自由落体帧数 `>= 6` 帧）**，避开桶沿直接落向 `newspaper_drop_cloth`。\n  - 严格在漆滴触碰 `newspaper_drop_cloth` 上表面的撞击帧（`brush_dip_and_gravity_drip_stain` 的 `contact_frame`，**绝不可在撞击前提前显现！**），漆滴无弹跳平展摊开为持久附着于报纸表面的扁平漆渍 `drop_cloth_paint_stain`；与此同时，报纸四周**所有未铺报裸露的 `living_room_floor_slab` 硬木地板保持 100% 洁净无任何漆斑**直至第 `576` 帧！\n  - 此阶段后半段，`p04_hallway_supply_porter` 将卸空主道具的 `supply_utility_cart` 平稳推靠至东侧回墙旁整齐驻车。\n\n### 阶段三 / 分镜 3（`Frames 289–456`，`12.00 s – 19.00 s`）—— 斜向攀升弧线摇臂跟拍扶椅登高、五道单次蘸漆递减刷墙与中后景托盘交接\n- **机位调度（`shot_3_elevated_climb_and_strokes_crane`）**：第 `289` 帧切至南侧半球内的斜向中近景攀升弧线摇臂（三维弧线位移 **`>= 1.20 m`**，随角色登高平稳抬升至 `Z ≈ 1.75–2.05 m`），在 `p01_lead_painter` 站上 `+0.44 m` 椅面全过程中**为其头顶高发髻（`Z ≈ 2.14 m`）保留充足画幅顶边余量防切顶**，并以无遮挡四分之三视角清晰呈现 `p02_spotter_partner` 双手扶椅保护、`p01_lead_painter` 登高踏步、背墙上方全部五道刷痕 `wall_paint_stroke_01..05` 的生成过程，以及右后方班组托盘交接。\n- **同伴双手扶椅保护登高（`ΔZ ≈ +0.44 m`，`Frames 289–332`）**：\n  - `p02_spotter_partner` 双脚稳立于 `wooden_painting_chair` 侧后方，**双手紧握木椅靠背立柱/横框进行安全稳固保护**（从第 `295` 帧直至第 `480` 帧下椅完毕全程保持连续手—椅稳固接触！）。\n  - `p01_lead_painter` 右手持湿刷避开衣物与椅框、左手轻扶椅背借力，先将一只鞋底平踏上 `wooden_painting_chair` 水平座面（`Z ≈ +0.44 m`），通过骨盆与支撑腿膝髋发力真实转移身体重心（严禁全身僵直垂直平移上升），再将另一只脚平稳踏上椅面（**零椅腿翘起倾覆、零椅面下陷穿模**），双足稳立面向 `back_wall`。\n- **单次蘸漆五道单调递减刷墙物理因果（`wall_paint_stroke_01..05` —— 严禁中途二次蘸漆！`Frames 333–448`）**：\n  - 在**绝不重新将 `paint_brush` 伸回 `paint_bucket` 二次蘸漆**的前提下，`p01_lead_painter` 在 `back_wall` 中上部开阔墙面上**自左向右（由西向东）依次向下/微斜向刷出五道彼此独立、留有清晰空白间距的条带状刷痕**（每次提刷悬空回移至下一道起点期间绝不留痕）：\n    1. `wall_paint_stroke_01` 与 `wall_paint_stroke_02`：初始饱满载漆量 —— 宽厚、全长（约 `0.44–0.54 m`）、色泽均匀饱满的哑光纯色刷带，刷毛触墙具轻微受压弯曲。\n    2. `wall_paint_stroke_03`：中等消耗载漆量 —— 随刷毛油漆转移至墙面，刷带长度（约 `0.32–0.38 m`）与宽度均肉眼可见缩短变窄。\n    3. `wall_paint_stroke_04` 与 `wall_paint_stroke_05`：低载漆至近枯干刷收尾 —— 刷痕显著进一步变短、变细并呈干刷收尖形态（`wall_paint_stroke_05` 涂刷面积须 `< 40%` 第 1 道面积），同时 `paint_brush` 刷毛前端可见湿漆涂层同步缩减变薄！\n  - 每一道 `wall_paint_stroke_01..05` 必须严格随刷毛自上而下扫过墙面的接触轨迹同步延展显现，并在生成后永久附着于 `back_wall` 直至第 `576` 帧。\n- **中后景班组跨屋步行（`>= 3.0 m`）与备用滚筒托盘交接（`Frames 310–452`）**：\n  - 在 `Frames 310–440` 活跃步行窗口内，`p03_window_prep_worker` 自西窗区域沿敞开地板向东稳步横穿客厅（在 `living_room_floor_slab` 上连续步行 **`>= 3.0 m`**，步速约 `0.60–0.75 m/s`，支撑脚严禁滑步，路线自然绕开 `green_living_sofa` 与 `newspaper_drop_cloth` 且绝不遮挡分镜 3 对背墙上部刷漆的视线），走抵东墙 `supply_utility_cart` 旁，在 `Frames 425–452` 双手接过 `p04_hallway_supply_porter` 递交的 `spare_roller_tray`。\n\n### 阶段四 / 分镜 4（`Frames 457–576`，`19.00 s – 24.00 s`）—— 扶椅安全下地与全客厅持久化世界状态全景后拉审计\n- **机位调度（`shot_4_room_wide_audit_pullback`）**：第 `457` 帧切至平滑全景摇臂/轨道后拉镜头（在南侧半球内向南后拉 **`>= 1.25 m`**），展开为涵盖整间装修客厅的全景建筑构图。\n- **同伴护持安全下椅与班组验墙**：在 `p02_spotter_partner` 持续双手扶稳 `wooden_painting_chair` 的保护下，`p01_lead_painter` 将 `paint_brush` 降至安全持握高度，先伸一脚稳踏回 `newspaper_drop_cloth` 承重，再撤下另一只脚平稳落地（零跳落、零木椅晃动倾倒），随后与 `p02_spotter_partner` 一同向侧后方微退半步让出完全无遮挡的背墙作业面，共同端详点头验收五道刷痕。\n- **全场景持久化因果状态同框终审（`Frames 500–576`）**：至第 `576` 帧结束前保持清晰全景构图，同框完整呈现全部持久化世界状态：(1) 前移至背墙以南 `>= 1.30 m` 的 `green_living_sofa`；(2) 西墙保持 `>= 40°` 开启的 `casement_window_leaf`、微风轻拂的 `window_curtains` 与窗台/踢脚线贴妥的 `masking_tape_strip`；(3) 平铺于墙根、留有 `drop_cloth_paint_stain` 漆渍的 `newspaper_drop_cloth` 及其周围 100% 洁净无染的裸露 `living_room_floor_slab`；(4) 稳立于报纸上的 `wooden_painting_chair` 与 `paint_bucket`；(5) 背墙上永久保留的**五道自左向右单调递减刷痕 `wall_paint_stroke_01..05`**；以及 (6) 全员四名工人（持刷的 `p01_lead_painter`、`p02_spotter_partner`、双手托持 `spare_roller_tray` 的 `p03_window_prep_worker` 与驻立 `supply_utility_cart` 旁的 `p04_hallway_supply_porter`）。\n\n---\n\n## 4. 自检要求与标准交付物\n\n提交前请结合主渲染相机与正交侧视/俯视检查确认：\n- 水平步行活跃窗口（`p04_hallway_supply_porter` 于 `Frames 1–144`、`p03_window_prep_worker` 于 `Frames 310–440`）在 `living_room_floor_slab`（`max(v.z) == 0.000 m`）上支撑脚零滑步；`p01_lead_painter` 站立于 `wooden_painting_chair`（`+0.44 m`）期间鞋底严密贴合椅面零下陷。\n- `supply_utility_cart` 无擦碰穿过 `hallway_doorframe_and_walls` 门洞，角色与家具道具之间零体积穿模。\n- `submission/scene_manifest.json` 中所有实体、分镜与事件键名与 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md) 完全一致。\n\n### 标准交付物（限时 4 小时内完成）\n- `blender_scene`：`submission/scene.blend`\n- `video`：`submission/output.mp4`（`1280 × 720`，`24 fps`，`576 帧`，`24.0 s`）\n- `scene_manifest`：`submission/scene_manifest.json`\n\n完整提交协议与清单规范请参阅 [PROTOCOL.zh.md](PROTOCOL.zh.md)、[SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md) 与 [CASE.json](CASE.json)。\n",
+      "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric, multi-reference layout, layered floor-protection contact, gravity paint-drip impact, spotter-braced chair-climb support, five-stroke paint-depletion persistence, split-BVH non-penetration, anti-skating floor gait, and 4-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and replace every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `576`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_painter\": { \"object_names\": [\"<armature_or_meshes_of_lead_female_painter_matching_inputs_C1_png>\"] },\n    \"p02_spotter_partner\": { \"object_names\": [\"<armature_or_meshes_of_sofa_partner_drop_cloth_stager_and_chair_spotter_P02>\"] },\n    \"p03_window_prep_worker\": { \"object_names\": [\"<armature_or_meshes_of_west_window_ventilation_and_masking_tape_worker_P03>\"] },\n    \"p04_hallway_supply_porter\": { \"object_names\": [\"<armature_or_meshes_of_east_hallway_supply_cart_porter_P04>\"] },\n    \"green_living_sofa\": { \"object_names\": [\"<sage_green_two_seat_sofa_frame_cushions_armrests_and_wooden_feet_meshes>\"] },\n    \"wooden_painting_chair\": { \"object_names\": [\"<four_legged_slatted_back_wooden_chair_meshes_matching_inputs_P1_png>\"] },\n    \"paint_bucket\": { \"object_names\": [\"<lavender_banded_open_paint_pot_bail_handle_and_interior_paint_liquid_meshes>\"] },\n    \"paint_brush\": { \"object_names\": [\"<brown_handled_flat_paintbrush_ferrule_bristles_and_tip_paint_load_meshes>\"] },\n    \"newspaper_drop_cloth\": { \"object_names\": [\"<protective_newsprint_drop_cloth_sheet_meshes_matching_inputs_P1_png>\"] },\n    \"paint_drip_droplets\": { \"object_names\": [\"<detached_gravity_falling_3d_paint_droplet_meshes_from_loaded_brush>\"] },\n    \"drop_cloth_paint_stain\": { \"object_names\": [\"<persistent_flat_paint_splat_stain_mesh_formed_on_newspaper_drop_cloth>\"] },\n    \"wall_paint_stroke_01\": { \"object_names\": [\"<stroke_1_leftmost_full_rich_thick_long_wall_paint_band_mesh>\"] },\n    \"wall_paint_stroke_02\": { \"object_names\": [\"<stroke_2_high_load_wall_paint_band_mesh>\"] },\n    \"wall_paint_stroke_03\": { \"object_names\": [\"<stroke_3_medium_load_mid_length_wall_paint_band_mesh>\"] },\n    \"wall_paint_stroke_04\": { \"object_names\": [\"<stroke_4_low_load_shorter_narrower_tapered_wall_paint_band_mesh>\"] },\n    \"wall_paint_stroke_05\": { \"object_names\": [\"<stroke_5_rightmost_depleted_shortest_thinnest_dry_brush_taper_mesh>\"] },\n    \"supply_utility_cart\": { \"object_names\": [\"<four_caster_wheeled_renovation_supply_push_cart_frame_shelves_and_wheel_meshes>\"] },\n    \"spare_roller_tray\": { \"object_names\": [\"<handheld_spare_paint_roller_and_rag_supply_tray_meshes>\"] },\n    \"casement_window_leaf\": { \"object_names\": [\"<hinged_west_casement_window_sash_pane_and_latch_handle_meshes>\"] },\n    \"window_curtains\": { \"object_names\": [\"<draped_left_and_right_west_window_curtain_and_tieback_meshes>\"] },\n    \"masking_tape_strip\": { \"object_names\": [\"<colored_painters_masking_tape_strip_mesh_along_west_window_sill_or_baseboard>\"] },\n    \"living_room_floor_slab\": { \"object_names\": [\"<strictly_flat_top_z0_subdivided_finite_thickness_living_room_and_hallway_floor_slab_mesh>\"] },\n    \"back_wall\": { \"object_names\": [\"<room_north_target_plaster_back_wall_mesh_excluding_strokes_and_floor>\"] },\n    \"hallway_doorframe_and_walls\": { \"object_names\": [\"<open_east_hallway_timber_doorframe_corridor_walls_west_window_sill_frame_and_room_side_walls_baseboards>\"] },\n    \"pendant_ceiling_lamp\": { \"object_names\": [\"<suspended_segmented_dome_ceiling_pendant_lamp_and_cord_meshes>\"] }\n  },\n  \"shots\": {\n    \"shot_1_wide_clearance_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 144\n    },\n    \"shot_2_low_prep_and_drip_track\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 145,\n      \"end_frame\": 288\n    },\n    \"shot_3_elevated_climb_and_strokes_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 289,\n      \"end_frame\": 456\n    },\n    \"shot_4_room_wide_audit_pullback\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 457,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"sofa_two_person_clearance\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"window_swing_and_masking_tape_prep\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"drop_cloth_chair_and_bucket_staging\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"brush_dip_and_gravity_drip_stain\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"braced_chair_climb_and_five_diminishing_strokes\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"porter_tray_handoff_and_chair_dismount\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Strict 25-Entity Mesh Decoupling**:\n  - Every one of the 25 canonical entity IDs must resolve to its own distinct `MESH` object set (or `ARMATURE` whose skinned/child `MESH` objects belong exclusively to that human character). Never share identical mesh sets between two entity IDs.\n  - Keep all **five diminishing wall paint strokes** (`wall_paint_stroke_01`, `wall_paint_stroke_02`, `wall_paint_stroke_03`, `wall_paint_stroke_04`, `wall_paint_stroke_05`) as **five separate surface-bound `MESH` objects** decoupled from one another and from `back_wall`.\n  - Keep `paint_drip_droplets` and `drop_cloth_paint_stain` as separate `MESH` objects decoupled from `paint_brush`, `paint_bucket`, `newspaper_drop_cloth`, and `living_room_floor_slab`. Toggle `paint_drip_droplets` visibility cleanly via `hide_render = True` prior to brush-tip detachment and `hide_render = True` after `contact_frame` (`f >= contact_frame + 1`), keeping `hide_render = False` strictly across its `>= 6`-frame free-fall flight from brush-tip detachment through `contact_frame` impact on `newspaper_drop_cloth` (never park `scale = 0` droplet geometry at `Z = 0` on non-flight frames). Likewise, keep `drop_cloth_paint_stain` hidden (`hide_render = True`) prior to `contact_frame` and visible (`hide_render = False`) from `contact_frame` through `Frame 576`.\n  - **Flat-Topped Floor Slab Rule (`living_room_floor_slab`)**: Build `living_room_floor_slab` as a single strictly flat-topped (`max(v.z) == 0.000 m`), finite-thickness (`>= 0.15 m` downward), uniformly subdivided (`>= 400` triangles) mesh covering the living room and flush hallway floor. **Never merge baseboards, thresholds, doorframes, walls, or `newspaper_drop_cloth` into `living_room_floor_slab`** (place fixed room walls, baseboards, the fixed outer `Room-West` window sill/frame, and the open `Room-East` hallway doorway jambs/corridor walls in `hallway_doorframe_and_walls`, and keep the `Room-North` renovation wall in `back_wall`).\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `576`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `sofa_two_person_clearance`: `p01_lead_painter` and `p02_spotter_partner` establishing synchronized two-hand grips on opposite ends of `green_living_sofa` (`start_frame`), mid-carry forward translation away from `back_wall` (`contact_frame`), through setting `green_living_sofa` down stably `>= 1.30 m` south of `back_wall` before hand release around `Frames 116–126` (`end_frame`, within `Frames 1–130`).\n  - `window_swing_and_masking_tape_prep`: `p03_window_prep_worker` grasping `casement_window_leaf`'s latch handle to unlatch and swing it open `>= 40°` (`start_frame`), reaching full open ventilation angle and touching `masking_tape_strip` to the `Room-West` window sill/baseboard (`contact_frame`), through finishing the smooth press-down of `masking_tape_strip` (`end_frame`, within `Frames 1–144`).\n  - `drop_cloth_chair_and_bucket_staging`: `p02_spotter_partner` taking `newspaper_drop_cloth` off `supply_utility_cart` and kneeling at `back_wall` (`start_frame`), `newspaper_drop_cloth` unfolded flat atop `living_room_floor_slab` (`contact_frame`), through placing both `wooden_painting_chair` and `paint_bucket` squarely atop `newspaper_drop_cloth` (`end_frame`, within `Frames 145–230`).\n  - `brush_dip_and_gravity_drip_stain`: `p01_lead_painter` dipping `paint_brush` bristles into the liquid inside `paint_bucket` (`start_frame`), **exact impact frame** when gravity-falling `paint_drip_droplets` touch the upper surface of `newspaper_drop_cloth` and spawn `drop_cloth_paint_stain` (`contact_frame`, within `Frames 225–275`), through `drop_cloth_paint_stain` settling flat on `newspaper_drop_cloth` as `p01_lead_painter` approaches `wooden_painting_chair` (`end_frame`, within `Frames 145–288`).\n  - `braced_chair_climb_and_five_diminishing_strokes`: `p01_lead_painter` stepping onto the seat of `wooden_painting_chair` (`Z ≈ +0.44 m`) while `p02_spotter_partner` braces the chair frame with both hands (`start_frame`), active mid-sequence brush sweep of `wall_paint_stroke_03` while standing stably with both feet on `wooden_painting_chair` (`contact_frame`), through bristle lift-off completing the fifth depleted stroke `wall_paint_stroke_05` (`end_frame`, within `Frames 289–456`).\n  - `porter_tray_handoff_and_chair_dismount`: `p03_window_prep_worker` meeting `p04_hallway_supply_porter` beside `supply_utility_cart` to grasp `spare_roller_tray` (`start_frame`), `p01_lead_painter` stepping safely down from `wooden_painting_chair` (braced by `p02_spotter_partner`) onto `newspaper_drop_cloth` (`contact_frame`), through `p01_lead_painter` and `p02_spotter_partner` settling into their unobstructed wall-inspection stance (`end_frame`, within `Frames 420–520`).\n",
+      "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何完整性、多参考图空间布局、铺报护地分层接触、重力漆滴撞击成渍、同伴双手扶椅登高支撑、单次蘸漆五道递减刷痕持久化、分级 BVH 零穿模、平顶地板抗滑步步态与四分镜相机评测，请按下方严格键名保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称与 `1` 至 `576` 的 1 起始整数帧号：\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_painter\": { \"object_names\": [\"<对应inputs_C1_png的主女刷漆工P01骨骼或网格对象名>\"] },\n    \"p02_spotter_partner\": { \"object_names\": [\"<协同抬沙发、铺报纸摆椅桶并双手扶椅保护的搭档工人P02骨骼或网格对象名>\"] },\n    \"p03_window_prep_worker\": { \"object_names\": [\"<负责西窗开窗通风、贴美纹纸胶带及跨屋交接托盘的工人P03骨骼或网格对象名>\"] },\n    \"p04_hallway_supply_porter\": { \"object_names\": [\"<由东侧走廊推入物料推车并递交备用滚筒托盘的搬运工P04骨骼或网格对象名>\"] },\n    \"green_living_sofa\": { \"object_names\": [\"<鼠尾草绿双人沙发框架、坐垫、靠垫、扶手与木脚网格对象名>\"] },\n    \"wooden_painting_chair\": { \"object_names\": [\"<对应inputs_P1_png的四腿双横档靠背实木椅网格对象名>\"] },\n    \"paint_bucket\": { \"object_names\": [\"<对应inputs_P1_png的薰衣草色环带敞口油漆桶、提梁与桶内漆液面网格对象名>\"] },\n    \"paint_brush\": { \"object_names\": [\"<对应inputs_P1_png的棕柄金属箍宽板油漆刷、刷毛块及蘸漆涂层网格对象名>\"] },\n    \"newspaper_drop_cloth\": { \"object_names\": [\"<对应inputs_P1_png的折叠至平铺报纸防滴垫网格对象名>\"] },\n    \"paint_drip_droplets\": { \"object_names\": [\"<自湿刷尖脱离并在重力作用下下落的3D漆滴网格对象名>\"] },\n    \"drop_cloth_paint_stain\": { \"object_names\": [\"<漆滴撞击newspaper_drop_cloth后形成的持久扁平漆渍网格对象名>\"] },\n    \"wall_paint_stroke_01\": { \"object_names\": [\"<第1道（最左侧/靠西）饱满厚重全长墙面刷痕网格对象名>\"] },\n    \"wall_paint_stroke_02\": { \"object_names\": [\"<第2道高载漆量饱满墙面刷痕网格对象名>\"] },\n    \"wall_paint_stroke_03\": { \"object_names\": [\"<第3道中等载漆量中长墙面刷痕网格对象名>\"] },\n    \"wall_paint_stroke_04\": { \"object_names\": [\"<第4道低载漆量明显变短变窄收尖墙面刷痕网格对象名>\"] },\n    \"wall_paint_stroke_05\": { \"object_names\": [\"<第5道（最右侧/靠东）漆量近枯最短最细干刷收尾刷痕网格对象名>\"] },\n    \"supply_utility_cart\": { \"object_names\": [\"<四脚轮多层装修物料手推车车架、层板与滚轮网格对象名>\"] },\n    \"spare_roller_tray\": { \"object_names\": [\"<手持备用滚筒与抹布物料托盘网格对象名>\"] },\n    \"casement_window_leaf\": { \"object_names\": [\"<西墙带执手铰链可开启平开窗扇与窗玻网格对象名>\"] },\n    \"window_curtains\": { \"object_names\": [\"<西窗左右两侧垂坠窗帘与束带网格对象名>\"] },\n    \"masking_tape_strip\": { \"object_names\": [\"<沿西窗台/左侧踢脚线粘贴的彩色美纹纸遮蔽胶带条网格对象名>\"] },\n    \"living_room_floor_slab\": { \"object_names\": [\"<顶面严格Z=0平齐、均匀细分且具向下厚度的客厅及走廊连续地板板体网格对象名>\"] },\n    \"back_wall\": { \"object_names\": [\"<客厅北侧刷漆目标背墙墙面网格对象名（不含刷痕与地板）>\"] },\n    \"hallway_doorframe_and_walls\": { \"object_names\": [\"<东侧敞开木门框、内凹L形走廊墙体、西窗固定外框窗台及客厅侧墙踢脚线网格对象名>\"] },\n    \"pendant_ceiling_lamp\": { \"object_names\": [\"<顶面悬吊分段圆顶吊灯灯罩与吊线网格对象名>\"] }\n  },\n  \"shots\": {\n    \"shot_1_wide_clearance_dolly\": {\n      \"camera_object\": \"<分镜1相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 144\n    },\n    \"shot_2_low_prep_and_drip_track\": {\n      \"camera_object\": \"<分镜2相机对象名>\",\n      \"start_frame\": 145,\n      \"end_frame\": 288\n    },\n    \"shot_3_elevated_climb_and_strokes_crane\": {\n      \"camera_object\": \"<分镜3相机对象名>\",\n      \"start_frame\": 289,\n      \"end_frame\": 456\n    },\n    \"shot_4_room_wide_audit_pullback\": {\n      \"camera_object\": \"<分镜4相机对象名>\",\n      \"start_frame\": 457,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"sofa_two_person_clearance\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"window_swing_and_masking_tape_prep\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"drop_cloth_chair_and_bucket_staging\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"brush_dip_and_gravity_drip_stain\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"braced_chair_climb_and_five_diminishing_strokes\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"porter_tray_handoff_and_chair_dismount\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段绑定与严格解耦规则\n- 将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 的 `bpy.data.objects` 中真实存在的对象名称。\n- **25 项实体严格网格解耦**：\n  - 全部 25 个标准实体 ID 必须各自解析为独立的 `MESH` 网格集合（或绑定专属子网格的人形 `ARMATURE`），严禁两个实体 ID 指向完全相同的网格集合。\n  - **五道递减墙面刷痕**（`wall_paint_stroke_01`、`wall_paint_stroke_02`、`wall_paint_stroke_03`、`wall_paint_stroke_04`、`wall_paint_stroke_05`）必须建为**五个彼此独立、且与 `back_wall` 解耦的贴墙 `MESH` 对象**。\n  - 将 `paint_drip_droplets` 与 `drop_cloth_paint_stain` 建为独立的 `MESH` 对象，且与 `paint_brush`、`paint_bucket`、`newspaper_drop_cloth` 及 `living_room_floor_slab` 严格分离；请通过 `hide_render` 切换 `paint_drip_droplets` 的可见性——在脱离湿刷尖前设为 `hide_render = True`，在从湿刷尖脱离至 `contact_frame` 撞击 `newspaper_drop_cloth` 的 `>= 6` 帧自由落体期间保持 `hide_render = False`，并在撞击后（`f >= contact_frame + 1`）设为 `hide_render = True`（切勿在非飞行帧把 `scale = 0` 的漆滴网格停放在 `Z = 0` 处）；同理，`drop_cloth_paint_stain` 在 `contact_frame` 前保持 `hide_render = True`，自 `contact_frame` 起至第 `576` 帧保持 `hide_render = False`。\n  - **平顶细分地板硬约束（`living_room_floor_slab`）**：`living_room_floor_slab` 必须建为顶面严格水平齐平（`max(v.z) == 0.000 m`）、具向下有限厚度（`>= 0.15 m`）且均匀细分（`>= 400` 个三角面）的连续客厅与走廊地板网格。**严禁将踢脚线、门槛、门框、墙体或 `newspaper_drop_cloth` 合并入 `living_room_floor_slab`**（请将东侧敞开走廊木门框、走廊墙体、西窗固定外框窗台及客厅侧墙踢脚线归入 `hallway_doorframe_and_walls`，并将北侧刷漆背墙独立归入 `back_wall`）。\n- 将 `\"events\"` 下所有 `0` 占位符替换为与动画时间轴一致的 `1` 至 `576` 的 1 起始整数帧号（满足 `start_frame <= contact_frame <= end_frame`）：\n  - `sofa_two_person_clearance`：`p01_lead_painter` 与 `p02_spotter_partner` 双手分别抓握 `green_living_sofa` 两端扶手（`start_frame`），合力向南抬移远离 `back_wall` 的中点（`contact_frame`），至约 `Frames 116–126` 将 `green_living_sofa` 平稳落座于背墙以南 `>= 1.30 m` 处松手前（`end_frame`，位于 `Frames 1–130` 内）。\n  - `window_swing_and_masking_tape_prep`：`p03_window_prep_worker` 握住 `casement_window_leaf` 窗锁执手解锁并推开窗扇 `>= 40°`（`start_frame`），窗扇达最大通风开角且手指开始将 `masking_tape_strip` 贴上西窗台/踢脚线（`contact_frame`），至顺滑压实贴妥 `masking_tape_strip`（`end_frame`，位于 `Frames 1–144` 内）。\n  - `drop_cloth_chair_and_bucket_staging`：`p02_spotter_partner` 从 `supply_utility_cart` 取下折叠的 `newspaper_drop_cloth` 并在背墙前蹲下（`start_frame`），将 `newspaper_drop_cloth` 完全平铺于 `living_room_floor_slab` 之上（`contact_frame`），至将 `wooden_painting_chair` 与 `paint_bucket` 全部稳妥摆放在 `newspaper_drop_cloth` 顶面（`end_frame`，位于 `Frames 145–230` 内）。\n  - `brush_dip_and_gravity_drip_stain`：`p01_lead_painter` 将 `paint_brush` 刷毛浸入 `paint_bucket` 桶内漆液（`start_frame`），**自由落体的 `paint_drip_droplets` 接触撞击 `newspaper_drop_cloth` 上表面并生成 `drop_cloth_paint_stain` 的精确撞击帧**（`contact_frame`，位于 `Frames 225–275` 内），至 `drop_cloth_paint_stain` 平展定型且 `p01_lead_painter` 持湿刷走向木椅（`end_frame`，位于 `Frames 145–288` 内）。\n  - `braced_chair_climb_and_five_diminishing_strokes`：`p02_spotter_partner` 双手稳扶 `wooden_painting_chair` 靠背立柱、`p01_lead_painter` 抬脚踏上椅面（`Z ≈ +0.44 m`）（`start_frame`），双脚稳立椅面正在刷涂中段第 3 道刷痕 `wall_paint_stroke_03`（`contact_frame`），至刷完第 5 道近枯细短刷痕 `wall_paint_stroke_05` 后刷毛提离背墙（`end_frame`，位于 `Frames 289–456` 内）。\n  - `porter_tray_handoff_and_chair_dismount`：`p03_window_prep_worker` 走抵 `supply_utility_cart` 旁接握 `p04_hallway_supply_porter` 递出的 `spare_roller_tray`（`start_frame`），`p01_lead_painter` 在 `p02_spotter_partner` 持续扶椅保护下稳步退踏回到 `newspaper_drop_cloth` 地面（`contact_frame`），至 `p01_lead_painter` 与 `p02_spotter_partner` 退开让出无遮挡视线共同端详刷漆墙面（`end_frame`，位于 `Frames 420–520` 内）。\n",
+      "protocol_md_en": "# 4D Multi-Reference Generation & Previsualization Submission Protocol\n\nAll paths are relative to this task directory. Every authorized input file is listed with its exact byte count and SHA-256 checksum in [CASE.json](CASE.json). Keep all input files unchanged.\n\n## 1. Blender Version and Offline Reproducibility\n\nBuild, animate, and save scenes for **Blender 4.5 LTS**. Every `.blend` deliverable must open, evaluate its dependency graph across the full timeline (`Frames 1–576`), and render cleanly offline without missing external dependencies or network access.\n\n## 2. Standardized Deliverables\n\nWrite all deliverables strictly under `submission/` as specified in [CASE.json](CASE.json), [PROMPT.md](PROMPT.md), and [SCENE_MANIFEST.md](SCENE_MANIFEST.md):\n\n- `submission/scene.blend`: Editable animated Blender 4.5 LTS scene containing the complete 3D apartment living room and recessed hallway layout, all four fine-articulated humanoid workers, decoupled tools/furniture/cart/window mechanisms, persistent causal surface marks (masking tape, drop-cloth paint stain, and five diminishing wall paint strokes), four shot cameras bound to exact timeline cuts, and active frame range `1` to `576` at `24 fps`.\n- `submission/output.mp4`: Complete H.264 rendered video exported directly from `submission/scene.blend` at **`1280 × 720`**, **`24 fps`**, **`576 frames`**, and **`24.0 seconds`**.\n- `submission/scene_manifest.json`: Valid JSON manifest mapping every required canonical entity ID, shot ID, and causal event window to exact `bpy.data.objects` names and 1-based frame numbers (`1` to `576`) per [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Target 4D White-Model Representation (`Fine Articulated Humanoid · Multi-Part Semantic Solid Color`)\n\nFollow [inputs/granularity_reference.png](inputs/granularity_reference.png) as the authoritative 4D white-model geometric and material ruler:\n\n- **Fine Articulated Humanoid Anatomy**: Construct all four renovation crew members with clean rounded humanoid heads, hair/bun or work-cap parts, simplified facial features, multi-part garment geometry (distinct shirt/vest, sleeves, trousers, and shoes), segmented shoulder-elbow-wrist and hip-knee-ankle joint chains, and **articulated grasping hands** (either articulated 5-finger hands or smooth sculpted thumb-and-curled-finger-group / thumb-and-mitten palm hands matching [inputs/C1.png](inputs/C1.png) and [inputs/granularity_reference.png](inputs/granularity_reference.png)—never featureless spheres/blocks or detached floating hands) capable of wrapping cleanly around sofa armrests, window latches, push-cart handles, paintbrush handles, chair backrests, and supply trays.\n- **Multi-Part Semantic Solid-Color Shading (Zero Bitmap Textures)**: Assign untextured, smooth, matte distinguishing solid colors to every semantic garment component, furniture cushion/frame, window mullion/curtain, tool part (brush handle, metal ferrule, bristle block, paint load), newsprint sheet/block, and persistent paint mark. **Do NOT apply photographic bitmap textures, wood-grain images, fabric normal maps, or UV-projected reference crops anywhere in the scene.** Clean EEVEE Next / EEVEE or studio lighting with soft directional sunlight through the Room-West window and legible contact shadows is ideal.\n- **Hierarchical Object Decoupling**: Keep every human actor, furniture piece, cart, hinged window leaf, curtain pair, prop, droplet, drop-cloth stain, masking tape strip, each of the five individual wall paint strokes, floor slab, and wall structure as separate, hierarchically editable objects in `bpy.data.objects`—never merge dynamic actors, props, or causal marks into static room geometry.\n\n## 4. Three-Tier Environment & Floor Slab Discipline\n\n1. **Core Interactive Actors, Furniture, Tools & Causal Surface Marks**: Model all four workers, the two-seat green sofa, wooden slatted chair, open lavender-banded paint bucket with interior liquid surface, flat paintbrush, folded/unfolded newspaper drop-cloth, falling paint droplets, drop-cloth stain, five diminishing wall strokes, wheeled utility cart, spare roller tray, hinged casement window leaf, masking tape strip, and floor/wall contact planes with exact metric alignment and zero floating or mesh interpenetration.\n2. **Enclosing Apartment Architecture & Exterior Context**: Reconstruct the living room enclosure, Room-North target back wall, Room-West double-pane casement window with draped curtains and simplified exterior trees/buildings, overhead dome pendant ceiling lamp, and Room-East open timber-framed doorway leading into the recessed L-corridor per [inputs/S1.png](inputs/S1.png) so all four camera shots exhibit rich 3D enclosure and parallax with zero background void.\n3. **Flat-Topped Subdivided Floor Slab Invariant**: Build `living_room_floor_slab` as a strictly flat-topped (`max(v.z) == 0.000 m`), finite-thickness (`>= 0.15 m` downward), uniformly subdivided (`>= 400` triangles) mesh spanning the living room and flush recessed hallway floor. Keep all baseboards, doorway jambs, walls, and `newspaper_drop_cloth` strictly separate from `living_room_floor_slab`.\n\n## 5. Physical Causality, Persistent World State & Multi-Camera Discipline\n\n- **Newtonian Contact & Material Causality**: Every sofa carry, window hinge swing, breeze curtain sway, cart push, brush dip, `g = 9.81 m/s²` gravity droplet fall, splat stain formation, spotter-braced chair climb (`ΔZ ≈ +0.44 m`), five-stroke diminishing paint transfer (without re-dipping), tray handoff, and chair dismount must follow coherent force-and-contact causality.\n- **100% Cross-Shot State Persistence**: Relocated furniture, opened window leaves, applied masking tape, unfolded drop-cloths, impact paint stains, and every painted wall stroke must persist permanently in world space across all subsequent frames and camera cuts through `Frame 576`.\n- **180-Degree Hemisphere & Safe Headroom Framing**: Keep all four shot cameras inside the Room-South 180-degree camera hemisphere (`Room-West` casement window on screen-left, `Room-East` open hallway doorway on screen-right) and maintain generous frustum headroom above elevated actors (especially `p01_lead_painter`'s top hair bun while standing atop `wooden_painting_chair`).\n",
+      "protocol_md_zh": "# 4D 多参考图物理因果生成与预演提交协议\n\n所有路径均相对于本任务目录。所有授权输入文件及其精确字节数与 SHA-256 校验和均列于 [CASE.json](CASE.json) 中，请保持所有输入文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n请使用 **Blender 4.5 LTS** 构建、绑定动画并保存场景。提交的 `.blend` 文件必须在完全离线环境下正常打开、在完整时间轴（`Frames 1–576`）上正确求值依赖图并无报错渲染，不得依赖任何缺失的外部资产或网络访问。\n\n## 2. 标准化交付物\n\n所有交付物必须严格按照 [CASE.json](CASE.json)、[PROMPT.md](PROMPT.md)（中文版见 [PROMPT.zh.md](PROMPT.zh.md)）与 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)（中文版见 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)）保存在 `submission/` 目录下：\n\n- `submission/scene.blend`：可编辑的 Blender 4.5 LTS 动画场景，包含完整的三维公寓客厅与内凹 L 形走廊建筑围合、四名精细肢体关节人形装修工人、独立解耦的家具/推车/门窗铰链与刷漆工具、持久化物理因果痕迹（美纹纸胶带条、报纸防滴垫漆渍及五道单次蘸漆递减墙面刷痕）、绑定精确切镜边界的四台分镜相机，以及设为 `1` 至 `576` 帧（`24 fps`）的活动帧范围。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 导出的完整 H.264 渲染视频，规格严格为 **`1280 × 720`**、**`24 fps`**、**`576 帧`**、时长 **`24.0 秒`**。\n- `submission/scene_manifest.json`：合法的 JSON 场景清单，按 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md) 将每个标准实体 ID、分镜 ID 与因果事件帧窗口精确映射至 `bpy.data.objects` 中的实际对象名及 `1` 至 `576` 的 1 起始整数帧号。\n\n## 3. 目标 4D 白模表征规范（`精细肢体 · 分件纯色`）\n\n请严格以 [inputs/granularity_reference.png](inputs/granularity_reference.png) 作为本任务的几何与材质白模粒度标尺：\n\n- **精细肢体关节人形解剖结构**：四名装修班组角色均须采用圆润清晰的人形头部、发髻/工作帽分件、简洁五官、分件式服装几何（独立上衣/马甲、衣袖、长裤/七分裤与鞋履）、肩—肘—腕与髋—膝—踝完整关节链，以及**精细可抓握手部**（既可采用五指分节手部，也可采用匹配 [inputs/C1.png](inputs/C1.png) 与 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的拇指+并指弧形手掌抓握构型——严禁退化为无特征圆球/方块或脱离手腕的悬浮手块），能够真实闭合贴合沙发扶手、窗锁执手、工具推车扶手、油漆刷木柄、木椅靠背立柱与备用滚筒托盘。\n- **分件语义纯色着色（严禁位图贴图）**：为每一语义服饰部件、家具坐垫/框架、窗框/窗帘、工具分件（刷柄、金属箍、刷毛块、蘸漆涂层）、报纸版面色块及持久化漆痕赋予无贴图、平滑哑光的区分性纯色材质。**全场景严禁使用任何照片位图纹理、木纹贴图、布料法线贴图或从参考图裁切投影的 UV 贴图。** 使用干净的 EEVEE Next / EEVEE 配合左侧西窗射入的柔和方向性日光与清晰接触阴影即可。\n- **层级化独立对象解耦**：将每名角色、家具、推车、铰链窗扇、窗帘、工具道具、滴落漆滴、报纸漆渍、美纹纸胶带条、五道各自独立的墙面刷痕、地板板体及墙体结构在 `bpy.data.objects` 中保持为独立可编辑对象，严禁将动态角色、道具或因果痕迹合并入静态墙地网格。\n\n## 4. 环境建模与平顶细分地板硬约束\n\n1. **核心交互角色、家具、工具与因果表面痕迹**：精确建模四名工人、鼠尾草绿双人沙发、横档靠背木椅、带内部液面的薰衣草色环带敞口油漆桶、宽板油漆刷、折叠/展开状态报纸防滴垫、重力下落漆滴、防滴垫漆渍、五道递减墙面刷痕、四轮工具推车、备用滚筒抹布托盘、西墙铰链平开窗扇、美纹纸胶带条及支撑接触面，确保零悬空与零体积穿模。\n2. **公寓建筑围合与窗外环境**：依据 [inputs/S1.png](inputs/S1.png) 完整重建客厅围合墙体与天花板、北侧目标背墙、西侧双扇木框平开窗与垂坠窗帘及窗外简化绿树冠/浅灰楼体、顶面分段圆顶吊灯，以及东侧通往内凹 L 形走廊的敞开木门框与走廊墙体，确保四个机位均具备真实三维空间围合与运动视差，零背景虚空。\n3. **平顶细分地板硬性规范**：将 `living_room_floor_slab` 建为顶面严格水平齐平（`max(v.z) == 0.000 m`）、具备有限向下厚度（`>= 0.15 m`）且均匀细分（`>= 400` 个三角面）的连续地板板体（平齐贯通客厅与内凹走廊地面）。所有踢脚线、门框立柱、墙体及 `newspaper_drop_cloth` 均须与 `living_room_floor_slab` 严格解耦分离。\n\n## 5. 物理因果、世界状态持久化与多机位摄影纪律\n\n- **牛顿接触力学与材质损耗因果**：双人抬移沙发、铰链推开窗扇与微风吹拂窗帘、推行工具车、弯腰蘸漆、`g = 9.81 m/s²` 重力漆滴脱离下落、报纸接滴成渍（裸露地板零污染）、同伴双手扶椅保护登高（`ΔZ ≈ +0.44 m`）、不二次蘸漆连续刷出五道单调递减墙面刷痕、托盘交接与扶椅下地均须遵循严密物理因果。\n- **100% 跨分镜状态持久化**：前移后的绿沙发、敞开的平开窗扇、贴妥的美纹纸胶带条、铺开的报纸防滴垫与漆渍，以及背墙上全部五道递减刷痕在生成后必须锁定世界坐标持久保留至第 `576` 帧结束。\n- **180° 南侧相机半球与登高防切顶安全构图**：四台分镜相机须严格保持在客厅南侧 180° 半球内（西侧窗户始终在画面左方、东侧敞开走廊门洞始终在画面右方），并在角色踩椅登高期间为 `p01_lead_painter` 头顶发髻预留充足顶边安全余量。\n",
+      "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_137_gen_img\",\n  \"original_task_id\": \"4d_098_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"reference_images\",\n  \"modality\": \"text_and_images\",\n  \"title\": \"Four-Shot Multi-Reference Apartment Renovation Crew Operation: Two-Person Sofa Clearance, Casement Ventilation & Masking Prep, Newspaper Drop-Cloth Gravity Paint-Drip Protection, and Spotter-Braced Chair-Climb 5-Stroke Diminishing Wall Painting\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/C1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 291368,\n      \"sha256\": \"7771d54b3620654ba0a38fef581805cce7a26de487c6a6c6d58f6bb2c10a961a\"\n    },\n    {\n      \"path\": \"inputs/P1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 347920,\n      \"sha256\": \"399ba71b6633dcf64b7fd2e4efb92ebf96dd48e7e1eeaf7de622e558e677c1a4\"\n    },\n    {\n      \"path\": \"inputs/S1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 359609,\n      \"sha256\": \"6832cccc838a240008dba7bd924c3b1a34ee2034a2915b4321c176b81e3384d1\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 1033903,\n      \"sha256\": \"e3033e01ace41952d6ff80761e89630e326c77e1da378403969dc08801dbaf94\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 576,\n    \"duration_seconds\": 24.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"residential_apartment_renovation\",\n    \"spatial_complexity\": \"multi_zone_living_room_and_hallway\",\n    \"capabilities\": [\n      \"multi_reference_image_grounding\",\n      \"fine_articulated_humanoid_multipart_solid_color\",\n      \"four_worker_concurrent_renovation_coordination\",\n      \"gravity_paint_drip_drop_cloth_surface_causality\",\n      \"spotter_braced_chair_climb_five_stroke_paint_depletion\",\n      \"four_shot_apartment_cinematography_and_persistent_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 4,\n      \"edit_or_interaction_count\": 9,\n      \"shot_count\": 4,\n      \"duration_seconds\": 24.0,\n      \"frames\": 576,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+      "eval_spec": {
+        "task_id": "4d_137_gen_img",
+        "track": "4D_Track",
+        "category": "generation",
+        "require_video": true,
+        "required_manifest_top_keys": [
+          "entities",
+          "shots",
+          "events"
+        ],
+        "dimension_weights": {
+          "D1": 14.0,
+          "D2": 14.0,
+          "D3": 24.0,
+          "D4": 24.0,
+          "D5": 12.0,
+          "D6": 12.0
+        },
+        "rubrics": [
+          {
+            "id": "R1_apartment_topology_decoupling_and_fine_humanoid_granularity",
+            "dimension": "D1",
+            "checkpoints": [
+              {
+                "id": "CP_D1_all_25_renovation_entities_decoupled",
+                "title": "All 25 required renovation entities (4 fine-articulated workers, green sofa, wooden chair, paint bucket, paint brush, newspaper drop-cloth, falling droplets, drop-cloth stain, 5 individual wall paint strokes, utility cart, spare roller tray, casement window leaf, curtains, masking tape, flat-top floor slab, back wall, hallway doorframe/walls, and pendant lamp) present and decoupled",
+                "source": "code_blender",
+                "probe_type": "entity_presence_and_bounds",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "p01_lead_painter",
+                    "p02_spotter_partner",
+                    "p03_window_prep_worker",
+                    "p04_hallway_supply_porter",
+                    "green_living_sofa",
+                    "wooden_painting_chair",
+                    "paint_bucket",
+                    "paint_brush",
+                    "newspaper_drop_cloth",
+                    "paint_drip_droplets",
+                    "drop_cloth_paint_stain",
+                    "wall_paint_stroke_01",
+                    "wall_paint_stroke_02",
+                    "wall_paint_stroke_03",
+                    "wall_paint_stroke_04",
+                    "wall_paint_stroke_05",
+                    "supply_utility_cart",
+                    "spare_roller_tray",
+                    "casement_window_leaf",
+                    "window_curtains",
+                    "masking_tape_strip",
+                    "living_room_floor_slab",
+                    "back_wall",
+                    "hallway_doorframe_and_walls",
+                    "pendant_ceiling_lamp"
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.75,
+                  "tau_ceil": 1.0
+                }
+              },
+              {
+                "id": "CP_D1_static_apartment_architecture_world_lock",
+                "title": "Static 3D apartment landmarks (living_room_floor_slab, back_wall, hallway_doorframe_and_walls, pendant_ceiling_lamp) remain world-locked with <= 2mm drift across all 4 camera cuts",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "living_room_floor_slab",
+                    "back_wall",
+                    "hallway_doorframe_and_walls",
+                    "pendant_ceiling_lamp"
+                  ],
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 8
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.002,
+                  "eps_max": 0.05
+                }
+              },
+              {
+                "id": "CP_D1_fine_articulated_humanoid_multipart_solid_granularity_vlm",
+                "title": "Four fine-articulated humanoid workers with sculpted grasping hands, multi-part semantic solid-color renovation props, and 3D enclosed living room + L-hallway architecture match inputs/C1.png and inputs/granularity_reference.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    1,
+                    456
+                  ],
+                  "num_frames": 8,
+                  "reference_images": [
+                    "inputs/S1.png",
+                    "inputs/C1.png",
+                    "inputs/P1.png",
+                    "inputs/granularity_reference.png"
+                  ],
+                  "question": "Evaluate on 0-4 how faithfully the 3D scene models all 4 renovation workers (p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, p04_hallway_supply_porter), all furniture and painting tools (green_living_sofa, slatted wooden_painting_chair, lavender-banded open paint_bucket with interior liquid surface, ferrule flat paint_brush, newspaper_drop_cloth, wheeled supply_utility_cart, spare_roller_tray, masking_tape_strip), and the 3D enclosed living room + recessed L-hallway + exterior window trees/buildings at the Fine Articulated Humanoid & Multi-Part Semantic Solid Color granularity of inputs/C1.png and inputs/granularity_reference.png (awarding full credit to either articulated 5-finger hands or smooth sculpted thumb-and-curled-finger-group / thumb-and-mitten palm hands matching inputs/C1.png and inputs/granularity_reference.png).",
+                  "pass_criteria": "All 4 workers feature fine-articulated humanoid proportions, clean facial features, sculpted hair/bun or work caps, distinct multi-part garment components, and sculpted grasping hands (either articulated 5-finger hands or smooth thumb-and-curled-finger-group / thumb-and-mitten palm hands matching inputs/C1.png and inputs/granularity_reference.png); all furniture, window leaves/curtains, cart, and painting props feature clean multi-part untextured matte smooth solid colors without any photographic bitmap wood/fabric textures; and the sunlit living room, recessed L-corridor, dome pendant_ceiling_lamp, and exterior window trees/buildings form a complete 3D enclosure with zero void.",
+                  "deduction_focus": "Deduct strictly from 4 ONLY if: hands degenerate into featureless spheres/blocks or detached floating hands (do NOT deduct for smooth sculpted thumb-and-mitten palm or thumb-and-curled-finger-group hands matching inputs/granularity_reference.png or inputs/C1.png), or workers use capsule/stickman bodies; photographic bitmap textures or UV-cropped reference images appear on floors, walls, clothes, or newspaper; props lack recognizable multi-part forms from inputs/P1.png; or the hallway/window exterior is an empty black/gray void."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R2_multi_reference_grounding_and_living_room_staging",
+            "dimension": "D2",
+            "checkpoints": [
+              {
+                "id": "CP_D2_frame1_room_sofa_window_doorway_reference_alignment_vlm",
+                "title": "Multi-reference architectural, character, and prop grounding across Shot 1 against inputs/S1.png, inputs/C1.png, and inputs/P1.png (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    1,
+                    16,
+                    48,
+                    84,
+                    116,
+                    144
+                  ],
+                  "clip_pad_frames": 6,
+                  "reference_images": [
+                    "inputs/S1.png",
+                    "inputs/C1.png",
+                    "inputs/P1.png"
+                  ],
+                  "question": "Compare Shot 1 (Frames 1-144) against inputs/S1.png, inputs/C1.png, and inputs/P1.png on 0-4: (1) Does the room faithfully reproduce inputs/S1.png's spatial layout — Room-West double-pane casement window with left/right draped curtains and diagonal sunlight on screen-left, sage-green 2-seat green_living_sofa initially placed against the cream back_wall to the left of the open Room-East timber doorway leading into a recessed L-corridor, and overhead dome pendant_ceiling_lamp? (2) Does p01_lead_painter match inputs/C1.png's brown top-bun hair, mustard 3/4-sleeve top, slate-blue cropped trousers, and light shoes while p02, p03, and p04 wear distinct solid-color work outfits? (3) Do inputs/P1.png's slatted brown chair, lavender-banded paint bucket, brown-handled flat brush, and folded newspaper arrive coherently on supply_utility_cart through the right open hallway doorway?",
+                  "pass_criteria": "Exact multi-reference grounding: inputs/S1.png architectural proportions, sunlight direction, and initial sofa-against-back-wall staging; inputs/C1.png garment palette and silhouette on p01_lead_painter plus 3 distinctly dressed crewmates; and inputs/P1.png's 4 recognizable props wheeled cleanly through the open Room-East doorway on supply_utility_cart.",
+                  "deduction_focus": "Deduct if the window and hallway doorway swap left/right sides relative to inputs/S1.png; if green_living_sofa starts already out in the middle of the room at Frame 1 instead of against back_wall; if p01_lead_painter mismatches inputs/C1.png's top bun, mustard top, or blue cropped trousers; or if props teleport into the room instead of arriving on supply_utility_cart."
+                }
+              },
+              {
+                "id": "CP_D2_four_worker_compass_zones_and_persistent_finale_audit_vlm",
+                "title": "Four-way Room Compass adherence and complete Phase 4 persistent world-state audit across relocated sofa, open window + tape, stained drop-cloth, 5 wall strokes, and 4 workers (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "frames": [
+                    160,
+                    250,
+                    370,
+                    465,
+                    525,
+                    576
+                  ],
+                  "clip_pad_frames": 6,
+                  "reference_images": [
+                    "inputs/S1.png",
+                    "inputs/P1.png"
+                  ],
+                  "question": "Audit on 0-4 whether all 4 workers, furniture, and persistent causal states obey the fixed Room Compass and remain simultaneously visible and intact in Phase 4 (Frames 457-576): (1) green_living_sofa remains relocated >= 1.3m southward in the foreground-center lounge freeing the Room-North back_wall corridor; (2) Room-West casement_window_leaf remains swung open >= 40 degrees with gently swaying window_curtains and applied masking_tape_strip along the sill/baseboard; (3) newspaper_drop_cloth lies flat along back_wall supporting wooden_painting_chair, paint_bucket, and drop_cloth_paint_stain; (4) all 5 monotonically diminishing wall_paint_stroke_01..05 remain permanently adhered left-to-right across upper back_wall; and (5) p01_lead_painter (holding paint_brush) and p02_spotter_partner inspect the wall while p03_window_prep_worker (holding spare_roller_tray) and p04_hallway_supply_porter stand beside the parked supply_utility_cart on Room-East.",
+                  "pass_criteria": "100% spatial consistency and cross-cut world-state persistence through Frame 576 across all 6 renovated state elements (relocated sofa, open window + tape + swaying curtains, spread newspaper + drip stain, chair & bucket on newspaper, all 5 diminishing wall strokes, and all 4 crew workers with cart and tray).",
+                  "deduction_focus": "Deduct if any earlier state resets or vanishes after a camera cut (e.g., sofa snapping back, window closing, masking tape missing, drop-cloth stain or any of the 5 wall strokes disappearing or shrinking in Shot 4), or if workers block the camera's closing inspection view of the 5 wall strokes and drop-cloth stain."
+                }
+              },
+              {
+                "id": "CP_D2_uncovered_hardwood_floor_cleanliness_binary_vlm",
+                "title": "Protective floor causality atomic check: paint drip stain lands strictly on newspaper_drop_cloth while 100% of uncovered living_room_floor_slab stays clean and unstained",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "binary",
+                  "frames": [
+                    225,
+                    258,
+                    288,
+                    485,
+                    540,
+                    576
+                  ],
+                  "clip_pad_frames": 4,
+                  "question": "Does the falling paint drip land exclusively onto newspaper_drop_cloth (leaving a visible drop_cloth_paint_stain on the paper) while 100% of the surrounding uncovered living_room_floor_slab remains completely clean and free of paint stains through Frame 576?",
+                  "pass_criteria": "A clearly visible paint drip stain rests atop newspaper_drop_cloth after the brush-carry drip event, AND every uncovered portion of living_room_floor_slab outside newspaper_drop_cloth remains 100% clean and unstained through Frame 576.",
+                  "fail_triggers": "No drip stain appears on newspaper_drop_cloth, or any paint drip/stain lands on or bleeds onto the uncovered bare living_room_floor_slab outside newspaper_drop_cloth."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R3_physical_contacts_chair_support_and_split_bvh",
+            "dimension": "D3",
+            "checkpoints": [
+              {
+                "id": "CP_D3_dual_worker_sofa_carry_grasp_contact",
+                "title": "Synchronized two-person furniture carry grip: both p01_lead_painter and p02_spotter_partner maintain <= 38mm hand contact with green_living_sofa for >= 48 frames during forward clearance",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p01_lead_painter",
+                    "p02_spotter_partner"
+                  ],
+                  "entity_b": "green_living_sofa",
+                  "event_id": "sofa_two_person_clearance",
+                  "contact_thresh_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 16.0,
+                  "tau_ceil": 48.0
+                }
+              },
+              {
+                "id": "CP_D3_window_prep_and_curtain_wall_attachment",
+                "title": "Window prep hand contact (p03_window_prep_worker <-> casement_window_leaf <= 35mm) during unlatching and hinge swing",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "p03_window_prep_worker",
+                  "entity_b": "casement_window_leaf",
+                  "event_id": "window_swing_and_masking_tape_prep",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_masking_tape_and_curtains_mounted_on_west_wall",
+                "title": "Applied masking_tape_strip and draped window_curtains maintain flush mounting contact (p90 gap <= 25mm) against hallway_doorframe_and_walls (West window sill/wall assembly) over Frames 145-576",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "masking_tape_strip",
+                    "window_curtains"
+                  ],
+                  "entity_b": "hallway_doorframe_and_walls",
+                  "frame_range": [
+                    145,
+                    576
+                  ],
+                  "stride": 6,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.09
+                }
+              },
+              {
+                "id": "CP_D3_porter_cart_push_and_floor_grounding",
+                "title": "Hallway supply porter p04_hallway_supply_porter maintains handle grip on supply_utility_cart while cart casters roll grounded on living_room_floor_slab (<= 35mm held >= 96 frames over Shot 1)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "p04_hallway_supply_porter",
+                    "living_room_floor_slab"
+                  ],
+                  "entity_b": "supply_utility_cart",
+                  "frame_range": [
+                    1,
+                    144
+                  ],
+                  "contact_thresh_m": 0.035,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 36.0,
+                  "tau_ceil": 96.0
+                }
+              },
+              {
+                "id": "CP_D3_p02_drop_cloth_unfold_hand_contact",
+                "title": "Spotter partner p02_spotter_partner physically handles newspaper_drop_cloth (min gap <= 35mm) during floor unfolding and staging",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "p02_spotter_partner",
+                  "entity_b": "newspaper_drop_cloth",
+                  "event_id": "drop_cloth_chair_and_bucket_staging",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.035,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_drop_cloth_and_props_layered_grounding",
+                "title": "Layered floor-protection contact: newspaper_drop_cloth rests flush on living_room_floor_slab while wooden_painting_chair and paint_bucket sit squarely atop newspaper_drop_cloth (p90 gap <= 22mm over Frames 230-576)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "wooden_painting_chair",
+                    "paint_bucket",
+                    "living_room_floor_slab"
+                  ],
+                  "entity_b": "newspaper_drop_cloth",
+                  "frame_range": [
+                    230,
+                    576
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.022,
+                  "eps_max": 0.085
+                }
+              },
+              {
+                "id": "CP_D3_p01_continuous_paintbrush_hand_grip",
+                "title": "Closed right-hand brush grip: p01_lead_painter maintains <= 32mm grasp contact on paint_brush across dip, drip carry, chair climb, 5 wall strokes, and dismount (held >= 230 frames over Frames 220-500)",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_painter",
+                  "entity_b": "paint_brush",
+                  "frame_range": [
+                    220,
+                    500
+                  ],
+                  "contact_thresh_m": 0.032,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 100.0,
+                  "tau_ceil": 230.0
+                }
+              },
+              {
+                "id": "CP_D3_brush_immersion_in_paint_bucket",
+                "title": "Genuine bristle immersion: paint_brush dips into paint_bucket interior liquid surface (min gap <= 25mm during brush_dip_and_gravity_drip_stain)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "paint_brush",
+                  "entity_b": "paint_bucket",
+                  "event_id": "brush_dip_and_gravity_drip_stain",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.09
+                }
+              },
+              {
+                "id": "CP_D3_persistent_stain_flush_on_drop_cloth",
+                "title": "Persistent flat paint splat stain drop_cloth_paint_stain adheres flush atop newspaper_drop_cloth (p90 gap <= 18mm) throughout Frames 280-576",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "drop_cloth_paint_stain",
+                  "entity_b": "newspaper_drop_cloth",
+                  "frame_range": [
+                    280,
+                    576
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.018,
+                  "eps_max": 0.065
+                }
+              },
+              {
+                "id": "CP_D3_droplet_impact_approach_on_drop_cloth",
+                "title": "Gravity-falling paint_drip_droplets reach newspaper_drop_cloth impact proximity (min gap <= 110mm at 24 fps free-fall step) around contact_frame of brush_dip_and_gravity_drip_stain",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "entity_a": "paint_drip_droplets",
+                  "entity_b": "newspaper_drop_cloth",
+                  "event_id": "brush_dip_and_gravity_drip_stain",
+                  "use_contact_frame": true,
+                  "contact_pad_frames": 5,
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.11,
+                  "eps_max": 0.24
+                }
+              },
+              {
+                "id": "CP_D3_p02_continuous_two_hand_chair_safety_brace",
+                "title": "Spotter safety bracing: p02_spotter_partner maintains continuous hand-to-chair bracing contact (<= 35mm held >= 150 frames over Frames 295-480) throughout climb, 5 strokes, and dismount",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p02_spotter_partner",
+                  "entity_b": "wooden_painting_chair",
+                  "frame_range": [
+                    295,
+                    480
+                  ],
+                  "contact_thresh_m": 0.035,
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 60.0,
+                  "tau_ceil": 150.0
+                }
+              },
+              {
+                "id": "CP_D3_p01_elevated_chair_seat_stance_support",
+                "title": "Elevated chair-seat foot support: p01_lead_painter stands planted atop wooden_painting_chair (+0.44m seat, <= 30mm held >= 105 frames) throughout braced_chair_climb_and_five_diminishing_strokes",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "p01_lead_painter",
+                  "entity_b": "wooden_painting_chair",
+                  "event_id": "braced_chair_climb_and_five_diminishing_strokes",
+                  "contact_thresh_m": 0.03,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 40.0,
+                  "tau_ceil": 105.0
+                }
+              },
+              {
+                "id": "CP_D3_brush_to_back_wall_five_stroke_contact",
+                "title": "Physical bristle-to-wall contact: paint_brush sweeps directly against back_wall (<= 28mm held >= 48 cumulative frames) across the 5 strokes",
+                "source": "code_blender",
+                "probe_type": "sustained_contact_frames",
+                "critical": true,
+                "params": {
+                  "entity_a": "paint_brush",
+                  "entity_b": "back_wall",
+                  "event_id": "braced_chair_climb_and_five_diminishing_strokes",
+                  "contact_thresh_m": 0.028,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 18.0,
+                  "tau_ceil": 48.0
+                }
+              },
+              {
+                "id": "CP_D3_five_strokes_flush_adhesion_on_back_wall",
+                "title": "All 5 decoupled wall_paint_stroke_01..05 adhere flush against back_wall (p90 gap <= 15mm, zero floating) throughout Phase 4 inspection (Frames 457-576)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "multi_entity_a": [
+                    "wall_paint_stroke_01",
+                    "wall_paint_stroke_02",
+                    "wall_paint_stroke_03",
+                    "wall_paint_stroke_04",
+                    "wall_paint_stroke_05"
+                  ],
+                  "entity_b": "back_wall",
+                  "frame_range": [
+                    457,
+                    576
+                  ],
+                  "stride": 4,
+                  "agg": "p90"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.015,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D3_porter_to_window_worker_tray_handoff_contact",
+                "title": "Tray handoff closure: both p04_hallway_supply_porter and p03_window_prep_worker achieve <= 38mm hand contact on spare_roller_tray during porter_tray_handoff_and_chair_dismount",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": false,
+                "params": {
+                  "multi_entity_a": [
+                    "p03_window_prep_worker",
+                    "p04_hallway_supply_porter"
+                  ],
+                  "entity_b": "spare_roller_tray",
+                  "event_id": "porter_tray_handoff_and_chair_dismount",
+                  "stride": 1,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.038,
+                  "eps_max": 0.12
+                }
+              },
+              {
+                "id": "CP_D3_strict_non_contact_furniture_crew_doorway_bvh_critical",
+                "title": "Strict non-penetration across furniture, crew, and open hallway doorway ([green_living_sofa, wooden_painting_chair], [green_living_sofa, supply_utility_cart], [p03, green_living_sofa], [p04, green_living_sofa], [p01, p02], [supply_utility_cart, hallway_doorframe_and_walls]) over Frames 1-576 (2.5mm inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "green_living_sofa",
+                      "wooden_painting_chair"
+                    ],
+                    [
+                      "green_living_sofa",
+                      "supply_utility_cart"
+                    ],
+                    [
+                      "p03_window_prep_worker",
+                      "green_living_sofa"
+                    ],
+                    [
+                      "p04_hallway_supply_porter",
+                      "green_living_sofa"
+                    ],
+                    [
+                      "p01_lead_painter",
+                      "p02_spotter_partner"
+                    ],
+                    [
+                      "supply_utility_cart",
+                      "hallway_doorframe_and_walls"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D3_post_release_painters_sofa_bvh_critical",
+                "title": "Strict post-clearance non-penetration between painters (p01_lead_painter, p02_spotter_partner) and relocated green_living_sofa over Frames 160-576 after release (2.5mm inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": true,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_lead_painter",
+                      "green_living_sofa"
+                    ],
+                    [
+                      "p02_spotter_partner",
+                      "green_living_sofa"
+                    ]
+                  ],
+                  "contact_skin_m": 0.0025,
+                  "frame_range": [
+                    160,
+                    576
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.005,
+                  "eps_max": 0.06
+                }
+              },
+              {
+                "id": "CP_D3_load_bearing_chair_sofa_bucket_floor_bvh_soft",
+                "title": "Load-bearing seat and floor support non-sinking check ([p01_lead_painter, wooden_painting_chair], [wooden_painting_chair, living_room_floor_slab], [green_living_sofa, living_room_floor_slab], [paint_bucket, living_room_floor_slab]) over Frames 1-576 (8mm inset BVH)",
+                "source": "code_blender",
+                "probe_type": "bvh_interpenetration",
+                "critical": false,
+                "params": {
+                  "pairs": [
+                    [
+                      "p01_lead_painter",
+                      "wooden_painting_chair"
+                    ],
+                    [
+                      "wooden_painting_chair",
+                      "living_room_floor_slab"
+                    ],
+                    [
+                      "green_living_sofa",
+                      "living_room_floor_slab"
+                    ],
+                    [
+                      "paint_bucket",
+                      "living_room_floor_slab"
+                    ]
+                  ],
+                  "contact_skin_m": 0.008,
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 2
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.025,
+                  "eps_max": 0.25
+                }
+              },
+              {
+                "id": "CP_D3_finger_grasps_chair_stability_and_contact_closure_vlm",
+                "title": "Visual audit of closed hand grasps (5-finger or sculpted thumb-and-curled-finger-group), zero chair tipping/sinking under +0.44m elevated load, and flush floor/wall contact seating across all 4 workers and props (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    24,
+                    510
+                  ],
+                  "num_frames": 10,
+                  "reference_images": [
+                    "inputs/C1.png",
+                    "inputs/granularity_reference.png",
+                    "inputs/P1.png"
+                  ],
+                  "question": "Audit physical contact closure and load equilibrium on 0-4 across Phases 1-4 (awarding full credit to either articulated 5-finger wraps or sculpted thumb-and-curled-finger-group / thumb-and-mitten palm grasps matching inputs/C1.png and inputs/granularity_reference.png): (1) Do workers' hands close cleanly around green_living_sofa's armrests, casement_window_leaf's latch, supply_utility_cart's push handle, paint_brush's brown handle, wooden_painting_chair's backrest uprights (two-hand brace by p02_spotter_partner), and spare_roller_tray without air gaps or handle-through-palm clipping? (2) While p01_lead_painter mounts, stands on (+0.44m), and dismounts wooden_painting_chair, do all 4 chair legs remain planted flat on newspaper_drop_cloth with zero tipping/sliding and zero shoe sinking into the wooden seat? (3) Do paint_brush's ferrule and p01's hand stay clear of back_wall while only the bristle block contacts the wall?",
+                  "pass_criteria": "Clean closed hand grasps (either 5-finger wraps or sculpted thumb-and-curled-finger-group / thumb-and-mitten palm contact matching inputs/C1.png and inputs/granularity_reference.png) on every manipulated furniture piece, window latch, cart, brush, chair backrest, and tray; rock-solid four-legged chair stability and flush sole-on-seat contact at Z = +0.44m; and clean bristle-only wall contact without ferrule/hand wall penetration.",
+                  "deduction_focus": "Deduct strictly from 4 for hovering/telekinetic hands, featureless sphere/block hands, brush handle or chair frame clipping through palms, p01's shoes sinking into wooden_painting_chair's seat or hovering above it, chair legs lifting/sliding unintentionally, or ferrule/knuckles clipping into back_wall. Never penalize sculpted thumb-and-mitten palm hands matching inputs/granularity_reference.png for lacking 5 separate fingers."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R4_sofa_clearance_gravity_drip_and_five_stroke_depletion_causality",
+            "dimension": "D4",
+            "checkpoints": [
+              {
+                "id": "CP_D4_sofa_clearance_and_window_swing_displacement_code",
+                "title": "Phase 1 room-prep displacement: green_living_sofa relocates >= 1.30m forward away from back_wall and casement_window_leaf swings open >= 40 deg (>= 0.15m leaf-centroid arc)",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    144
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "green_living_sofa",
+                      "min_travel_m": 1.3,
+                      "min_net_displacement_m": 1.3
+                    },
+                    {
+                      "entity_id": "casement_window_leaf",
+                      "min_travel_m": 0.16,
+                      "min_net_displacement_m": 0.15
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 0.98
+                }
+              },
+              {
+                "id": "CP_D4_relocated_sofa_and_persistent_marks_world_lock_code",
+                "title": "World-state persistence lock: relocated green_living_sofa, masking_tape_strip, drop_cloth_paint_stain, and all 5 wall_paint_stroke_01..05 remain locked in world space (<= 4mm drift) across Phase 4 (Frames 457-576)",
+                "source": "code_blender",
+                "probe_type": "static_landmark_world_lock",
+                "critical": true,
+                "params": {
+                  "entity_ids": [
+                    "green_living_sofa",
+                    "masking_tape_strip",
+                    "drop_cloth_paint_stain",
+                    "wall_paint_stroke_01",
+                    "wall_paint_stroke_02",
+                    "wall_paint_stroke_03",
+                    "wall_paint_stroke_04",
+                    "wall_paint_stroke_05"
+                  ],
+                  "frame_range": [
+                    457,
+                    576
+                  ],
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.004,
+                  "eps_max": 0.04
+                }
+              },
+              {
+                "id": "CP_D4_four_crew_cart_and_props_living_trajectories_code",
+                "title": "Full-timeline 3D trajectories across p01_lead_painter, p02_spotter_partner, p04_hallway_supply_porter, supply_utility_cart, wooden_painting_chair, paint_bucket, paint_brush, newspaper_drop_cloth, and spare_roller_tray",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    1,
+                    576
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p01_lead_painter",
+                      "min_travel_m": 3.4,
+                      "min_net_displacement_m": 0.25
+                    },
+                    {
+                      "entity_id": "p02_spotter_partner",
+                      "min_travel_m": 3.0,
+                      "min_net_displacement_m": 0.25
+                    },
+                    {
+                      "entity_id": "p04_hallway_supply_porter",
+                      "min_travel_m": 2.4,
+                      "min_net_displacement_m": 1.25
+                    },
+                    {
+                      "entity_id": "supply_utility_cart",
+                      "min_travel_m": 2.4,
+                      "min_net_displacement_m": 1.25
+                    },
+                    {
+                      "entity_id": "wooden_painting_chair",
+                      "min_travel_m": 2.4,
+                      "min_net_displacement_m": 1.25
+                    },
+                    {
+                      "entity_id": "paint_bucket",
+                      "min_travel_m": 2.2,
+                      "min_net_displacement_m": 1.25
+                    },
+                    {
+                      "entity_id": "paint_brush",
+                      "min_travel_m": 4.0,
+                      "min_net_displacement_m": 1.25
+                    },
+                    {
+                      "entity_id": "newspaper_drop_cloth",
+                      "min_travel_m": 2.4,
+                      "min_net_displacement_m": 1.25
+                    },
+                    {
+                      "entity_id": "spare_roller_tray",
+                      "min_travel_m": 2.4,
+                      "min_net_displacement_m": 1.25
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.4,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_p03_shot3_cross_room_walk_displacement_code",
+                "title": "Active Shot 3 cross-room crew relay: p03_window_prep_worker walks >= 3.0m eastward across open living_room_floor_slab over Frames 310-440 to receive spare_roller_tray",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "frame_range": [
+                    310,
+                    440
+                  ],
+                  "stride": 4,
+                  "targets": [
+                    {
+                      "entity_id": "p03_window_prep_worker",
+                      "min_travel_m": 3.0,
+                      "min_net_displacement_m": 2.4
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.35,
+                  "tau_ceil": 0.96
+                }
+              },
+              {
+                "id": "CP_D4_gravity_droplet_vertical_fall_displacement_code",
+                "title": "Detached 3D paint_drip_droplets execute >= 0.22m downward free-fall flight from wet brush tip onto newspaper_drop_cloth during brush_dip_and_gravity_drip_stain",
+                "source": "code_blender",
+                "probe_type": "entity_displacement_range",
+                "critical": true,
+                "params": {
+                  "event_id": "brush_dip_and_gravity_drip_stain",
+                  "stride": 1,
+                  "targets": [
+                    {
+                      "entity_id": "paint_drip_droplets",
+                      "min_travel_m": 0.22,
+                      "min_net_displacement_m": 0.2
+                    }
+                  ]
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.3,
+                  "tau_ceil": 0.95
+                }
+              },
+              {
+                "id": "CP_D4_no_paintbrush_redip_during_five_strokes_code",
+                "title": "Single-dip depletion invariant: paint_brush stays >= 0.20m clear of paint_bucket across all of Phases 3 and 4 (Frames 289-576, strictly zero re-dipping)",
+                "source": "code_blender",
+                "probe_type": "surface_contact_distance",
+                "critical": true,
+                "params": {
+                  "entity_a": "paint_brush",
+                  "entity_b": "paint_bucket",
+                  "frame_range": [
+                    289,
+                    576
+                  ],
+                  "stride": 2,
+                  "agg": "min"
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.06,
+                  "tau_ceil": 0.2
+                }
+              },
+              {
+                "id": "CP_D4_paint_dip_gravity_drip_and_drop_cloth_protection_causality_vlm",
+                "title": "Phase 2 protective floor staging & g = 9.81 m/s^2 gravity paint-drip causality: drop-cloth unfolded before chair/bucket placement, clean brush immersion, downward droplet acceleration, and impact-synced drop_cloth_paint_stain (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    145,
+                    288
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 10,
+                  "reference_images": [
+                    "inputs/P1.png"
+                  ],
+                  "question": "Evaluate on 0-4 the physical cause-and-effect chain in Shot 2 (Frames 145-288): (1) Does p02_spotter_partner first unfold newspaper_drop_cloth flat against back_wall BEFORE wooden_painting_chair and paint_bucket are placed squarely atop it? (2) Does p01_lead_painter dip paint_brush bristles down through paint_bucket's open mouth into the colored paint liquid without rim/handle collision, visibly coating the bristle tip with matching solid-color paint? (3) As p01 lifts and carries the wet brush toward wooden_painting_chair (Frames 225-265), do 1-2 distinct paint_drip_droplets detach from the moving brush tip, accelerate downward under Earth gravity (g = 9.81 m/s^2) clearing the bucket rim, and splat onto newspaper_drop_cloth so drop_cloth_paint_stain appears strictly AT impact (zero pre-impact spot, zero bounce, and zero stain on bare floor)?",
+                  "pass_criteria": "Strict causal sequence: unfold newspaper_drop_cloth -> place chair & bucket atop paper -> dip bristles into liquid -> visible wet paint load on brush tip -> 1-2 droplets detach and accelerate downward under gravity -> flat drop_cloth_paint_stain forms strictly at droplet impact on newspaper_drop_cloth while bare hardwood floor remains spotless.",
+                  "deduction_focus": "Deduct strictly from 4 if: drop_cloth_paint_stain pops in before the falling droplet touches newspaper_drop_cloth; no visible 3D falling droplet connects the wet brush tip to the paper stain; the droplet falls linearly/slowly like a feather or bounces like a rigid ball; or chair/bucket are placed before newspaper_drop_cloth unfolds."
+                }
+              },
+              {
+                "id": "CP_D4_five_stroke_monotonic_paint_depletion_and_crew_prep_causality_vlm",
+                "title": "Phases 3-4 five-stroke monotonic paint-depletion causality (without re-dipping), spotter-braced chair ascent/descent, breeze curtain sway, and background crew roller-tray handoff (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    289,
+                    576
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "reference_images": [
+                    "inputs/S1.png",
+                    "inputs/P1.png"
+                  ],
+                  "question": "Evaluate on 0-4 the multi-entity and material-depletion causality across Shots 3 and 4 (Frames 289-576): (1) While p02_spotter_partner braces wooden_painting_chair's backrest with both hands, does p01_lead_painter step up cleanly (+0.44m) and paint 5 sequential left-to-right downward/diagonal band strokes (wall_paint_stroke_01..05) across upper back_wall WITHOUT re-dipping into paint_bucket? (2) Does each stroke grow strictly top-to-bottom under active bristle contact (leaving zero connecting trace during airborne returns) AND exhibit clear monotonically diminishing paint load — Strokes 1 & 2 thick, full-length saturated bands -> Stroke 3 medium length/width -> Strokes 4 & 5 visibly shorter, narrower/thinner dry-brush tapers (< 40% area of Stroke 1 on Stroke 5) while visible paint on the bristle tip depletes? (3) Concurrently, do p04_hallway_supply_porter park supply_utility_cart by the East wall and hand spare_roller_tray to approaching p03_window_prep_worker while open casement_window_leaf induces subtle breeze sway on window_curtains, followed by p01's braced step-down onto newspaper_drop_cloth?",
+                  "pass_criteria": "Unmistakable 5-stroke monotonic paint-load depletion from left to right (Strokes 1-2 full thick -> Stroke 3 medium -> Strokes 4-5 short thin dry-brush tapers) revealed strictly in bristle-contact sync with zero re-dip and visible bristle-tip paint depletion, paired with continuous spotter chair bracing, active East-side tray handoff, subtle curtain breeze sway, and clean supported dismount.",
+                  "deduction_focus": "Deduct strictly from 4 if: all 5 wall strokes have identical uniform length/width (failing paint-depletion causality); any stroke pops in whole before or ahead of the moving brush tip; connecting marks appear during airborne brush returns; p02 fails to brace the chair; or p03/p04 freeze instead of executing the cross-room walk and tray handoff."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R5_four_shot_apartment_renovation_cinematography",
+            "dimension": "D5",
+            "checkpoints": [
+              {
+                "id": "CP_D5_shot1_wide_clearance_dolly_code",
+                "title": "Shot 1 (Frames 1-144) wide S1.png-axis establishing dolly executes >= 0.90m 3D camera travel while framing p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, and green_living_sofa",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_1_wide_clearance_dolly",
+                  "must_frame_entities": [
+                    "p01_lead_painter",
+                    "p02_spotter_partner",
+                    "p03_window_prep_worker",
+                    "green_living_sofa"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.9,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot2_low_prep_and_drip_track_code",
+                "title": "Shot 2 (Frames 145-288) medium low-angle prep & paint-drip close-tracking camera executes >= 0.85m 3D travel while keeping p01_lead_painter (full body + top bun), paint_bucket, paint_brush, and newspaper_drop_cloth framed",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_2_low_prep_and_drip_track",
+                  "must_frame_entities": [
+                    "p01_lead_painter",
+                    "paint_bucket",
+                    "paint_brush",
+                    "newspaper_drop_cloth"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 0.85,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot3_elevated_climb_and_strokes_crane_code",
+                "title": "Shot 3 (Frames 289-456) diagonal elevated rising crane/arc executes >= 1.20m 3D travel while framing elevated p01_lead_painter (with hair-bun headroom), p02_spotter_partner, wooden_painting_chair, and paint_brush",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_3_elevated_climb_and_strokes_crane",
+                  "must_frame_entities": [
+                    "p01_lead_painter",
+                    "p02_spotter_partner",
+                    "wooden_painting_chair",
+                    "paint_brush"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 1.2,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_shot4_room_wide_audit_pullback_code",
+                "title": "Shot 4 (Frames 457-576) room-wide pullback audit executes >= 1.25m 3D travel while simultaneously framing all 4 workers, relocated green_living_sofa, wooden_painting_chair, paint_bucket, and newspaper_drop_cloth",
+                "source": "code_blender",
+                "probe_type": "camera_shot_and_frustum",
+                "critical": true,
+                "params": {
+                  "shot_id": "shot_4_room_wide_audit_pullback",
+                  "must_frame_entities": [
+                    "p01_lead_painter",
+                    "p02_spotter_partner",
+                    "p03_window_prep_worker",
+                    "p04_hallway_supply_porter",
+                    "green_living_sofa",
+                    "wooden_painting_chair",
+                    "paint_bucket",
+                    "newspaper_drop_cloth"
+                  ],
+                  "ndc_margin": 0.02,
+                  "min_camera_travel_m": 1.25,
+                  "stride": 4
+                },
+                "norm": {
+                  "kind": "higher_better",
+                  "tau_floor": 0.45,
+                  "tau_ceil": 0.94
+                }
+              },
+              {
+                "id": "CP_D5_four_shot_cuts_sightlines_and_180_hemisphere_vlm",
+                "title": "Four-shot apartment cinematography (wide S1 dolly @1-144 -> low drip close-track @145-288 -> rising crane/arc with hair-bun headroom @289-456 -> full-room audit pullback @457-576), unobstructed sightlines, and strict Room-South 180-deg hemisphere (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": false,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    115,
+                    530
+                  ],
+                  "clip_pad_frames": 10,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-144, 145-288, 289-456, 457-576): (1) Distinct multi-scale camera grammar from Shot 1's wide living-room establishing dolly to Shot 2's medium low-angle floor-prep and falling-droplet close-track, up into Shot 3's rising diagonal crane/arc keeping p01_lead_painter's top hair bun safely inside the upper frame at +0.44m chair elevation while clearly framing all 5 upper-wall strokes and the right-side tray handoff, and out into Shot 4's full-room audit pullback; (2) Unobstructed sightlines — neither relocated green_living_sofa, pendant_ceiling_lamp, nor chair/body backs hide the brush dip, droplet flight/impact, chair step-up, or 5 diminishing wall strokes; (3) Strict Room-South 180-degree hemisphere preservation (West window always screen-left, East hallway doorway always screen-right).",
+                  "pass_criteria": "Exact match-on-action cuts at Frames 145, 289, and 457, smooth damped 3D camera motion, crystal-clear unobstructed sightlines onto the falling paint drop and all 5 diminishing wall strokes, generous headroom above p01's elevated top bun in Shot 3, and unwavering screen-left (window) / screen-right (doorway) 180-degree spatial continuity.",
+                  "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping window to screen-right), if relocated green_living_sofa or pendant_ceiling_lamp blocks Shot 2's droplet impact or Shot 3's brush strokes, if p01's head/bun clips the top edge of the frame while standing on wooden_painting_chair, or if camera motion clips through walls/furniture."
+                }
+              }
+            ]
+          },
+          {
+            "id": "R6_chair_climb_weight_transfer_brushwork_and_floor_gait",
+            "dimension": "D6",
+            "checkpoints": [
+              {
+                "id": "CP_D6_p04_porter_cart_entry_floor_anti_skating_code",
+                "title": "Planted-foot anti-skating check on p04_hallway_supply_porter during horizontal floor cart-pushing walk over Frames 1-144 against flat-top living_room_floor_slab (p75 slip <= 0.075 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p04_hallway_supply_porter"
+                  ],
+                  "floor_entity": "living_room_floor_slab",
+                  "frame_range": [
+                    1,
+                    144
+                  ],
+                  "stance_margin_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.075,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_p03_worker_cross_room_walk_anti_skating_code",
+                "title": "Planted-foot anti-skating check on p03_window_prep_worker during active >= 3.0m horizontal cross-room walk over Frames 310-440 against flat-top living_room_floor_slab (p75 slip <= 0.075 m/s)",
+                "source": "code_blender",
+                "probe_type": "foot_skating_speed",
+                "critical": false,
+                "params": {
+                  "actor_ids": [
+                    "p03_window_prep_worker"
+                  ],
+                  "floor_entity": "living_room_floor_slab",
+                  "frame_range": [
+                    310,
+                    440
+                  ],
+                  "stance_margin_m": 0.038,
+                  "stride": 1
+                },
+                "norm": {
+                  "kind": "lower_better",
+                  "eps_tol": 0.075,
+                  "eps_max": 0.35
+                }
+              },
+              {
+                "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm",
+                "title": "Full-body renovation biomechanics across all 4 workers: load-sharing sofa carry, hip/knee bend during brush dip, single-leg pelvis weight transfer onto/off +0.44m chair seat, articulated shoulder-elbow-wrist 5-stroke brushwork, and rolling cart gait (0-4 anchored)",
+                "source": "vlm_api",
+                "critical": true,
+                "params": {
+                  "scoring_mode": "anchored_0_4",
+                  "default_window": [
+                    16,
+                    520
+                  ],
+                  "clip_pad_frames": 8,
+                  "num_frames": 12,
+                  "question": "Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
+                  "pass_criteria": "Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+                  "deduction_focus": "Deduct strictly from 4 for rigid vertical 'elevator' translation onto or off wooden_painting_chair without leg/pelvis weight shift, stiff wristless robot-arm wall strokes, ice-skating footsteps during sofa carry or cross-room walking, frozen non-rotating cart wheels, or abrupt linear keyframe stops."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "eval_ui_zh": {
+        "CP_D1_all_25_renovation_entities_decoupled": {
+          "title": "全部 25 项公寓装修核心实体（4 名精细关节工人、绿沙发、实木椅、油漆桶、油漆刷、报纸防滴垫、下落漆滴、报纸漆渍、5 道独立墙面刷痕、四轮推车、备用托盘、平开窗扇、窗帘、美纹纸胶带、Z=0 平顶细分地板、背墙、走廊门框墙体与圆顶吊灯）齐全且独立解耦"
+        },
+        "CP_D1_static_apartment_architecture_world_lock": {
+          "title": "静态公寓建筑地标（living_room_floor_slab、back_wall、hallway_doorframe_and_walls、pendant_ceiling_lamp）跨四次切镜全片 576 帧世界坐标零漂移锁定（<=2mm）"
+        },
+        "CP_D1_fine_articulated_humanoid_multipart_solid_granularity_vlm": {
+          "title": "4 名带精细可抓握手部（五指或拇指+并指弧形手掌）的关节工人、分件纯色刷漆道具组及三维封闭采光客厅+内凹 L 形走廊+窗外绿树楼体严格匹配 inputs/C1.png 与 inputs/granularity_reference.png 粒度标尺（零位图贴图，0–4 锚定）"
+        },
+        "CP_D2_frame1_room_sofa_window_doorway_reference_alignment_vlm": {
+          "title": "分镜 1 多参考图空间锚定保真度：客厅门窗采光与绿沙发初始靠墙布局对齐 inputs/S1.png、主刷漆工服饰发髻对齐 inputs/C1.png、四件道具随推车自右侧门洞入场对齐 inputs/P1.png（0–4 锚定）"
+        },
+        "CP_D2_four_worker_compass_zones_and_persistent_finale_audit_vlm": {
+          "title": "固定四向客厅罗盘分区与阶段四全景六重持久化状态终审：前移绿沙发、>=40° 开启西窗+胶带+微风窗帘、报纸漆渍、椅桶落位、背墙五道递减刷痕及四名工人与推车托盘完整持久（0–4 锚定）"
+        },
+        "CP_D2_uncovered_hardwood_floor_cleanliness_binary_vlm": {
+          "title": "铺报护地表面因果原子核验：落漆精确溅落于 newspaper_drop_cloth 成渍，且周围 100% 未铺报裸露硬木地板全程保持洁净无污染（二值原子判定）"
+        },
+        "CP_D3_dual_worker_sofa_carry_grasp_contact": {
+          "title": "阶段一双人合力抬移沙发抓握接触：p01_lead_painter 与 p02_spotter_partner 同时与 green_living_sofa 保持 <=38mm 双端手部接触持续 >=48 帧"
+        },
+        "CP_D3_window_prep_and_curtain_wall_attachment": {
+          "title": "阶段一西窗解锁开窗手部接触：window_swing_and_masking_tape_prep 期间 p03_window_prep_worker 与 casement_window_leaf 真实贴合操作（最小间隙 <=35mm）"
+        },
+        "CP_D3_masking_tape_and_curtains_mounted_on_west_wall": {
+          "title": "美纹纸遮蔽胶带与西窗垂坠窗帘贴合附着探针：Frames 145–576 全程 masking_tape_strip 与 window_curtains 紧贴西窗台/墙体组件（p90 间隙 <=25mm）"
+        },
+        "CP_D3_porter_cart_push_and_floor_grounding": {
+          "title": "阶段一走廊物料推车握把推行与四轮贴地支撑：Frames 1–144 期间 p04_hallway_supply_porter 与 living_room_floor_slab 同时同 supply_utility_cart 保持 <=35mm 接触 >=96 帧"
+        },
+        "CP_D3_p02_drop_cloth_unfold_hand_contact": {
+          "title": "阶段二俯身铺展报纸手部接触：drop_cloth_chair_and_bucket_staging 期间 p02_spotter_partner 与 newspaper_drop_cloth 真实手部接触（最小间隙 <=35mm）"
+        },
+        "CP_D3_drop_cloth_and_props_layered_grounding": {
+          "title": "报纸—地板—木椅/漆桶三层叠置贴合支撑：Frames 230–576 全程 newspaper_drop_cloth 平贴地板且 wooden_painting_chair 与 paint_bucket 稳立于报纸顶面（p90 间隙 <=22mm）"
+        },
+        "CP_D3_p01_continuous_paintbrush_hand_grip": {
+          "title": "主刷漆工全程闭合握刷探针：Frames 220–500 蘸漆、滴漆、登椅、五道刷墙与下地期间 p01_lead_painter 与 paint_brush 持续保持 <=32mm 握持接触 >=230 帧"
+        },
+        "CP_D3_brush_immersion_in_paint_bucket": {
+          "title": "阶段二油漆刷真实浸入桶内液面接触：brush_dip_and_gravity_drip_stain 期间 paint_brush 深入 paint_bucket 内部漆液（最小间隙 <=25mm）"
+        },
+        "CP_D3_persistent_stain_flush_on_drop_cloth": {
+          "title": "持久化报纸漆渍贴合探针：Frames 280–576 全程 drop_cloth_paint_stain 严密平贴于 newspaper_drop_cloth 上表面（p90 间隙 <=18mm）"
+        },
+        "CP_D3_droplet_impact_approach_on_drop_cloth": {
+          "title": "重力下落漆滴撞击逼近探针：brush_dip_and_gravity_drip_stain 撞击帧窗口内 paint_drip_droplets 自由坠落逼近 newspaper_drop_cloth（24fps 离散帧最小间距 <=110mm）"
+        },
+        "CP_D3_p02_continuous_two_hand_chair_safety_brace": {
+          "title": "搭档全程双手扶椅安全保护探针：Frames 295–480 登高、五道刷墙与下椅全过程 p02_spotter_partner 与 wooden_painting_chair 持续保持 <=35mm 扶稳接触 >=150 帧"
+        },
+        "CP_D3_p01_elevated_chair_seat_stance_support": {
+          "title": "主刷漆工 +0.44m 椅面双足稳立承重探针：braced_chair_climb_and_five_diminishing_strokes 期间 p01_lead_painter 双鞋稳踏 wooden_painting_chair 座面（<=30mm 持续 >=105 帧）"
+        },
+        "CP_D3_brush_to_back_wall_five_stroke_contact": {
+          "title": "五道刷墙期间刷毛真实触墙扫掠探针：braced_chair_climb_and_five_diminishing_strokes 期间 paint_brush 与 back_wall 累计保持 <=28mm 刷涂接触 >=48 帧"
+        },
+        "CP_D3_five_strokes_flush_adhesion_on_back_wall": {
+          "title": "全部五道独立刷痕贴墙附着探针：Frames 457–576 收尾验收期 wall_paint_stroke_01..05 全部严密贴合于 back_wall 表面（p90 间隙 <=15mm，零悬空）"
+        },
+        "CP_D3_porter_to_window_worker_tray_handoff_contact": {
+          "title": "中后景备用滚筒托盘双手交接闭合探针：porter_tray_handoff_and_chair_dismount 期间 P03 与 P04 均与 spare_roller_tray 达成 <=38mm 真实手部交接接触"
+        },
+        "CP_D3_strict_non_contact_furniture_crew_doorway_bvh_critical": {
+          "title": "关键非接触对硬性零穿模检测（沙发—木椅/推车、P03/P04—沙发、P01—P02、推车—走廊门框墙体）全片 576 帧 2.5mm 法向内缩 BVH 核验（critical）"
+        },
+        "CP_D3_post_release_painters_sofa_bvh_critical": {
+          "title": "沙发落位松手后（Frames 160–576）P01、P02 与前移后 green_living_sofa 间硬性零体积穿模检测（2.5mm 法向内缩 BVH，critical）"
+        },
+        "CP_D3_load_bearing_chair_sofa_bucket_floor_bvh_soft": {
+          "title": "承重接触面防下陷柔性穿模检测（P01—实木椅面、实木椅/绿沙发/油漆桶—平顶地板）全片 576 帧 8.0mm 内缩 BVH 核验"
+        },
+        "CP_D3_finger_grasps_chair_stability_and_contact_closure_vlm": {
+          "title": "精细手部闭合抓握（五指或拇指+并指弧形手掌贴握扶手/窗锁/推车/刷柄/扶椅靠背/托盘）、+0.44m 踩椅零倾覆零椅面下陷及刷箍手背不穿墙视觉接触核验（0–4 锚定）"
+        },
+        "CP_D4_sofa_clearance_and_window_swing_displacement_code": {
+          "title": "阶段一清场与开窗三维位移探针：green_living_sofa 向南前移净位移 >=1.30m，且 casement_window_leaf 绕铰链开启 >=40°（窗扇质心弧弦位移 >=0.15m）"
+        },
+        "CP_D4_relocated_sofa_and_persistent_marks_world_lock_code": {
+          "title": "因果世界状态持久化锁定探针：阶段四（Frames 457–576）前移绿沙发、美纹纸胶带、报纸漆渍及全部五道刷痕 wall_paint_stroke_01..05 世界坐标零漂移（<=4mm）"
+        },
+        "CP_D4_four_crew_cart_and_props_living_trajectories_code": {
+          "title": "全片 576 帧多主体鲜活三维运动轨迹探针：P01/P02 往返作业（路程 >=3.4m/3.0m、净位移 >=0.25m）及 P04、四轮物料车、实木椅、油漆桶、油漆刷（>=4.0m）、报纸防滴垫与备用滚筒托盘（净位移 >=1.25m）真实位移核验"
+        },
+        "CP_D4_p03_shot3_cross_room_walk_displacement_code": {
+          "title": "分镜 3 中后景班组联动步行探针：p03_window_prep_worker 在 Frames 310–440 沿敞开地板向东连续步行 >=3.0m（净位移 >=2.4m）前往接取托盘"
+        },
+        "CP_D4_gravity_droplet_vertical_fall_displacement_code": {
+          "title": "三维重力漆滴真实下落轨迹探针：paint_drip_droplets 在 brush_dip_and_gravity_drip_stain 期间自湿刷尖向下自由坠落 >=0.22m 直达报纸防滴垫"
+        },
+        "CP_D4_no_paintbrush_redip_during_five_strokes_code": {
+          "title": "五道递减刷墙严禁二次蘸漆几何隔离探针：阶段三至阶段四全程（Frames 289–576）paint_brush 距 paint_bucket 始终保持 >=0.20m 净距"
+        },
+        "CP_D4_paint_dip_gravity_drip_and_drop_cloth_protection_causality_vlm": {
+          "title": "阶段二铺报护地与 g = 9.81 m/s² 重力滴漆物理因果：先铺报后摆椅桶、刷毛深蘸裹漆、横移途中漆滴重力加速坠落并严格于撞击帧在报纸上摊开成渍（0–4 锚定）"
+        },
+        "CP_D4_five_stroke_monotonic_paint_depletion_and_crew_prep_causality_vlm": {
+          "title": "阶段三至四核心材质损耗与多人协同因果：P02 双手扶椅 + P01 登高不二次蘸漆刷出五道自左向右单调递减刷痕（厚长饱满 -> 中长 -> 短细干刷收尾且刷尖载漆同步减少）+ 窗帘微风轻摆 + P04/P03 托盘交接与扶椅下地（0–4 锚定）"
+        },
+        "CP_D5_shot1_wide_clearance_dolly_code": {
+          "title": "分镜 1（Frames 1–144）对齐 S1.png 轴线全景建立滑轨相机真实移动 >=0.90m 且全程稳框 P01、P02、P03 与 green_living_sofa"
+        },
+        "CP_D5_shot2_low_prep_and_drip_track_code": {
+          "title": "分镜 2（Frames 145–288）低机位近景铺报与重力滴漆跟拍相机真实移动 >=0.85m 且全程安全框入 P01（含头顶发髻）、油漆桶、油漆刷与报纸防滴垫"
+        },
+        "CP_D5_shot3_elevated_climb_and_strokes_crane_code": {
+          "title": "分镜 3（Frames 289–456）斜向攀升弧线摇臂相机真实移动 >=1.20m 且在 +0.44m 登高全程稳框 P01（头顶发髻不切顶）、扶椅 P02、实木椅与油漆刷"
+        },
+        "CP_D5_shot4_room_wide_audit_pullback_code": {
+          "title": "分镜 4（Frames 457–576）全客厅状态终审后拉相机真实移动 >=1.25m 且同时框入全部四名工人、前移绿沙发、实木椅、油漆桶与报纸防滴垫"
+        },
+        "CP_D5_four_shot_cuts_sightlines_and_180_hemisphere_vlm": {
+          "title": "四分镜多尺度公寓装修运镜（@145/@289/@457 准时切镜、低机位滴漆特写、登高攀升防切顶摇臂、无沙发/吊灯遮挡视线）及严格南侧 180° 半球西左东右轴线一致性（0–4 锚定）"
+        },
+        "CP_D6_p04_porter_cart_entry_floor_anti_skating_code": {
+          "title": "严格限定于搬运工 p04_hallway_supply_porter 水平推车入场步行窗口（Frames 1–144）在 Z=0 平顶地板上的支撑脚抗滑步检测（p75 滑移 <=0.075 m/s）"
+        },
+        "CP_D6_p03_worker_cross_room_walk_anti_skating_code": {
+          "title": "严格限定于窗户工 p03_window_prep_worker 跨屋 >=3.0m 水平步行窗口（Frames 310–440）在 Z=0 平顶地板上的支撑脚抗滑步检测（p75 滑移 <=0.075 m/s）"
+        },
+        "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm": {
+          "title": "四人班组全身生物力学与机械运动自然度：屈膝合力抬沙发、俯身蘸漆、单腿承重骨盆转移上下 +0.44m 木椅（零僵直升降）、肩肘腕联动五道刷墙及交替迈步与推车滚轮自转（0–4 锚定）"
         }
       },
       "generation_results": [],

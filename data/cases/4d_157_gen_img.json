@@ -1,0 +1,980 @@
+{
+  "task_id": "4d_157_gen_img",
+  "title_en": "Start-and-End-Frame Sunlit White-Corner Studio 5-Dancer Acrobatics Ensemble: Dual Full-Body Handstand Inversions, Opposing Vault-Over-Slide Crossover, Braced Block Rebound & Single-Leg Balance Finale",
+  "title_zh": "首尾帧双锚点阳光白角排练厅五人现代杂技群舞生成：双次全身双手倒立翻转、对角低位滑铲腾空跨越、跪姿扶稳跳箱反弹与单腿悬停收势（四分镜 · 16秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "首尾帧约束四维生成",
+  "subtype_en": "First-Last Frame to 4D",
+  "granularity_label_zh": "精细肢体 · 纯灰白",
+  "granularity_label_en": "Fine Articulated Humanoid · Neutral Clay-White",
+  "specs": {
+    "resolution": "1280 × 720",
+    "fps": "24 fps",
+    "frames": 384,
+    "duration": "16.0 s",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "首尾双帧严格零抢镜视锥锚定：第1帧（start.png）与第384帧（end.png）确定性剔除全部6项东侧群舞角色与排练道具，实现独舞白角与五人鲜活排练大厅的无缝闭合",
+    "无贴图「精细肢体 · 纯灰白」雕塑白模与真实三维高侧窗光影：5名高辨识度精细关节人形、软包跳箱、四轮音响推车及投射标志性陡斜双杠窗棂阴影的封闭阳光排练厅",
+    "高难度全身杂技生物力学闭环：两次全身垂直双手倒立翻转（骨盆双脚过顶、双掌锁死承重） + 对角腾空跨越低位滑铲（>=0.30m净空） + 跪姿保护员抵箱双掌反弹 + 右脚全程悬空（>=0.18m）单腿屈膝平衡收势",
+    "严守排练厅南180°半球的四分镜运镜：首帧锁定与后拉右摇揭示（>=2.2m） -> 中央横向跟移推轨（>=2.8m） -> 2.6m高机位斜向折返摇臂（>=2.5m） -> 白角推进定格end.png（>=1.1m）"
+  ],
+  "highlights_en": [
+    "Deterministic Dual-Boundary Zero-Photobomb Anchoring: Frame 1 (start.png) and Frame 384 (end.png) strictly exclude all 6 wider-hall ensemble performers and props from the active camera frustum",
+    "Fine Articulated Humanoid · Neutral Clay-White Granularity: 5 finely articulated monochrome humanoids, beveled vault block, 4-caster speaker cart, and physical clerestory window muntins casting the signature diagonal corner shadow grid",
+    "High-Difficulty Acrobatic & Ensemble Causality: Dual full-body vertical two-palm handstand inversions + >=0.30m airborne crossover leap over P02's low floor-slide + two-palm rebound vault off P03's kneeling-braced block + airborne-right-foot (>=0.18m) single-leg crouch finale",
+    "4-Shot Studio Cinematography in Strict 180-Deg Studio-South Hemisphere: Locked corner hold & >=2.2m reveal dolly -> >=2.8m wide lateral crossover dolly -> >=2.5m elevated 3/4 diagonal crane -> >=1.1m corner tracking settle into end.png"
+  ],
+  "media": [
+    {
+      "label_zh": "inputs/start.png（首帧边界锚定参考图 · 第 1 帧白角阳光排练厅交叉步起势）",
+      "label_en": "inputs/start.png (First-Frame Boundary Anchor · Frame 1 Sunlit White-Corner Crossed-Leg Windup)",
+      "path": "media/4d_157_gen_img/start.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/end.png（末帧边界锚定参考图 · 第 384 帧单腿屈膝悬空右脚展臂平衡收势）",
+      "label_en": "inputs/end.png (Last-Frame Boundary Anchor · Frame 384 Single-Leg Crouch Airborne-Right-Foot Balance Finale)",
+      "path": "media/4d_157_gen_img/end.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/granularity_reference.png（白模几何粒度与单色光影参考 · 精细肢体 · 纯灰白）",
+      "label_en": "inputs/granularity_reference.png (White-Model Granularity & Monochrome Shading Reference · Fine Articulated Humanoid · Neutral Clay-White)",
+      "path": "media/4d_157_gen_img/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Task: Start-and-End-Frame Sunlit White-Corner Studio 5-Dancer Acrobatics Ensemble — Dual Full-Body Handstand Inversions, Opposing Vault-Over-Slide Crossover, Braced Block Rebound & Single-Leg Balance Finale\n\nBuild an animated 3D scene in **Blender 4.5 LTS** anchored at **Frame `1`** (`0.00 s`) to `inputs/start.png` and converging seamlessly at **Frame `384`** (`16.00 s`) to `inputs/end.png`, strictly adopting the **Fine Articulated Humanoid · Neutral Clay-White** geometric granularity and untextured monochrome shading style shown in `inputs/granularity_reference.png`. Render a **16.0-second** (`384 frames` at `24 fps`, `1280 × 720`, H.264 `.mp4`, no audio) **4-phase, 4-shot multi-camera sequence** expanding the sunlit Northwest Studio Corner into a lively five-person contemporary acrobatics rehearsal hall: the lead acrobat (`p01_lead_acrobat`) launches out of `inputs/start.png`'s corner windup via a **first full-body vertical two-palm handstand cartwheel inversion** into the central rehearsal floor, vaults airborne over a counter-charging dancer's (`p02_counter_acrobat`) low sweeping floor-slide while a spotter (`p03_block_spotter`) carries and braces a padded vault block, a contemporary dancer (`p04_floor_sweeper_dancer`) carves a curved mid-ground floorwork phrase, and a rehearsal director (`p05_rehearsal_director`) walks along the studio perimeter pushing a rolling speaker cart — before `p01_lead_acrobat` rebounds off the braced vault block back into the sunlit white corner, executes a **second full-body vertical two-palm handstand turnover**, and steps down **exclusively onto the left foot** (keeping the right foot continuously airborne) to hold `inputs/end.png`'s deep single-leg crouch balance at **Frame `384`**.\n\n---\n\n## 1. Fixed World-Space Studio Compass, White-Model Granularity & Zero-Photobomb Boundary Rule\n\n1. **Fixed World-Space Studio Compass (Anchored Directly to `inputs/start.png` at Frame `1` & `inputs/end.png` at Frame `384`)**:\n   All spatial layouts, travel paths, and camera angles use four fixed world-space studio directions:\n   - **`Studio-North` (Broad Sunlit Back White Wall)**: The broad matte white rehearsal wall extending rightward from the corner seam (`right half of Frame 1; central-to-right background of Frame 384`), across which high clerestory sunlight projects the steep-diagonal double-bar and cross-mullion window shadow grid.\n   - **`Studio-West` (`Screen-Left` Return Corner Wall & Stepped Upper Pilaster/Soffit)**: The white return wall on **screen-left** of `inputs/start.png` (`occupying roughly the left half of Frame 1 up to the vertical corner junction behind the dancer's head, and shifting to the leftmost ~21% of Frame 384`), featuring a low floor baseboard, a subtle horizontal mid-wall dado seam, and the distinctive **stepped/angled upper corner soffit overhang** where `Studio-West` meets `Studio-North` in the **Northwest Studio Corner**.\n   - **`Studio-East` (`Screen-Right` Open Rehearsal Hall Expansion)**: Extending toward **screen-right** away from the Northwest Studio Corner into the wider enclosed `~14.0 m` (`Studio-West` to `Studio-East`) × `~10.0 m` (`Studio-South` to `Studio-North`) × `~4.2 m` tall contemporary dance rehearsal hall.\n   - **`Studio-South` (Camera Viewing Side / Foreground Perimeter)**: Advancing away from `Studio-North` toward the camera viewing side and foreground studio perimeter.\n   - **Strict 180-Degree `Studio-South` Viewing Hemisphere Rule**: Every camera across all 4 shots (`Frames 1–384`) must remain strictly inside the **`Studio-South` / `Studio-Southeast` viewing hemisphere** looking generally toward `Studio-North` / `Studio-Northwest` / `Studio-Northeast`. Consequently, **`Studio-West` (the Northwest Studio Corner) always projects onto screen-left** and **`Studio-East` (the wider rehearsal hall) always projects onto screen-right**, with zero 180-degree axis flips across any shot cut.\n\n2. **Role Decoupling & White-Model Granularity (`Fine Articulated Humanoid · Neutral Clay-White` — `inputs/granularity_reference.png`)**:\n   - `inputs/start.png` and `inputs/end.png` prescribe **only** the Northwest Studio Corner architecture, directional window-mullion shadow pattern, boundary camera viewpoints, and `p01_lead_acrobat`'s exact Frame `1` and Frame `384` body poses and silhouettes. **Do NOT assign RGB garment colors (such as yellow shirts or khaki trousers) and never project reference photos as UV image textures.**\n   - Follow **`inputs/granularity_reference.png`** across the entire 3D scene: use **untextured matte neutral clay-white / soft light-gray monochrome shading** across all five humanoids, props, walls, and floor slab, relying on clean 3D sculptural silhouettes, articulated joint creases, ambient occlusion, local contact shadows, and a real directional sun light passing through a physical 3D high clerestory window muntin/mullion frame on the upper `Studio-East` / `Studio-Southeast` hall wall so the **characteristic steep-diagonal double-bar + cross-mullion shadow grid** falls naturally onto the `Studio-North` white wall (never build shadow lines as physical bars on the dance floor).\n   - Model all 5 performers at **fine articulated humanoid proportions** (`~1.68–1.78 m` standing stature) with distinct head/hair silhouettes and clearly articulated neck, shoulders, elbows, wrists, palms/hands, chest/pelvis, hips, knees, ankles, and shoes so load-bearing palm plants, wrist extension, knee flexion, and airborne foot clearance read unmistakably in motion.\n   - Enclose the `~14.0 m × 10.0 m × 4.2 m` rehearsal hall completely on all sides (`Studio-North`, `Studio-West`, `Studio-East` wall with rehearsal wall panels/trim, `Studio-South` perimeter wall, high clerestory window framing, and full ceiling) so wide shots (`Shots 2 & 3`) never expose an empty void.\n   - **Dedicated Flat Subdivided `studio_floor_slab`**: Model `studio_floor_slab` as an isolated, flat, horizontal rectangular floor slab (`vertical thickness >= 0.20 m`, subdivided into **`>= 400` triangles**, with its flat top contact surface strictly at **`max(v.z) == 0.000 m`**). Keep all walls, baseboards, corner pilasters, window frames, and studio props strictly decoupled outside `studio_floor_slab`.\n\n3. **Strict Dual-Boundary Entity Partitioning (`Frame 1 == inputs/start.png` & `Frame 384 == inputs/end.png`, Zero Photobombs)**:\n   - **`[Boundary-Frame Visible Anchor Entities]` (Visible at Frame `1` and Frame `384`)**:\n     1. **`p01_lead_acrobat`**: Lead contemporary acrobat (`~1.72 m` height) modeled in neutral clay-white with a sculpted loose shoulder-length curly hair volume, sleeveless top silhouette, relaxed rehearsal trousers, and articulated lace-up sneakers matching `inputs/start.png` and `inputs/end.png`.\n     2. **`studio_floor_slab`**: Isolated flat horizontal rehearsal floor slab (`top surface at Z = 0.000 m`, `>= 0.20 m` thick, `>= 400` triangles).\n     3. **`white_studio_corner_walls`**: Northwest Studio Corner (`Studio-West` return wall with horizontal dado seam, low baseboard, and stepped/angled upper corner soffit/pilaster meeting the `Studio-North` sunlit broad wall), continuous `Studio-East`/`Studio-South` hall walls, physical clerestory window muntin frame casting the diagonal shadow grid, and full ceiling enclosure.\n   - **`[Off-Camera Studio Rehearsal Ensemble Entities]` (Strictly `100%` Outside Active Camera Frustum at BOTH Frame `1` AND Frame `384`)**:\n     4. **`p02_counter_acrobat`**: Counter-diagonal acrobat (`~1.75 m` height; sleek tied-back topknot bun, fitted long-sleeve acrobatics tunic, tapered dance trousers in neutral clay-white).\n     5. **`p03_block_spotter`**: Vault-block carrier and kneeling spotter (`~1.78 m` height; short cropped hair with rehearsal headband, athletic vest, cuffed warm-up trousers in neutral clay-white).\n     6. **`p04_floor_sweeper_dancer`**: Mid-ground contemporary floorwork dancer (`~1.68 m` height; high ponytail silhouette, draped contemporary tunic, wide-leg trousers in neutral clay-white).\n     7. **`p05_rehearsal_director`**: Rehearsal director (`~1.76 m` height; brimmed studio cap, collared rehearsal jacket, straight trousers in neutral clay-white).\n     8. **`padded_practice_vault_block`**: Flat-topped beveled trapezoidal/rectangular studio vaulting block (`~0.90 m` long × `0.65 m` wide × `0.55 m` tall) with recessed/sculpted side carry handles on both ends, in neutral clay-white.\n     9. **`rolling_boom_speaker_cart`**: Two-tier rolling studio audio/metronome utility cart (`~0.75 m` long × `0.55 m` wide × `0.95 m` tall) featuring an upper speaker cabinet, waist-high rear push bar (`~0.92 m`), and **four distinct rotatable round caster wheels** resting flush on `studio_floor_slab`, in neutral clay-white.\n   - **Zero-Photobomb Enforcement**: At **Frame `1`**, stage all 6 ensemble entities (`p02`–`p05`, `padded_practice_vault_block`, `rolling_boom_speaker_cart`) `>= 3.8 m` toward `Studio-East` in the wider rehearsal hall so zero vertices enter `Shot 1`'s Northwest Corner frustum. During **Phase 3 & early Phase 4 (`Frames 256–340`)**, `p03_block_spotter` must slide/carry `padded_practice_vault_block` back toward `Studio-East` (`>= 4.0 m` East of the corner seam) while `p02`, `p04`, and `p05` (`rolling_boom_speaker_cart`) peel into the `Studio-East` rehearsal bays, ensuring zero ensemble vertices enter `Shot 4`'s Northwest Corner frustum at **Frame `384`**.\n\n---\n\n## 2. Four-Phase Choreography & Four-Shot Multi-Camera Timeline (`16.0 s` / `384 Frames` @ `24 fps`)\n\n### Phase 1 · Shot 1 (`0.00 s – 4.00 s`, `Frames 1 – 96`) — `shot_1_corner_handstand_reveal`\n*(Locked `inputs/start.png` Corner Hold -> 1st Full-Body Handstand Cartwheel Inversion -> Backward/Eastward Studio Reveal Dolly)*\n\n- **Opening Anchor Pose (`Frame 1`, matching `inputs/start.png`)**:\n  - `Shot 1` opens locked at the exact low wide corner framing of `inputs/start.png` (`vertical corner seam and stepped upper soffit near horizontal center ~50–54%, steep-diagonal double-bar window shadow grid on the right wall, ONLY p01_lead_acrobat visible`) and **holds the camera pose steady through `Frame 24`** while `p01_lead_acrobat` initiates the hand plant.\n  - On **Frame `1`**, `p01_lead_acrobat` stands just in front of the Northwest Corner seam striding toward **`Studio-East` (screen-right)** in the exact crossed-leg windup of `inputs/start.png`: front **right sneaker** planted flat on `studio_floor_slab` pointing `Studio-East` (`screen-right`), trailing **left sneaker** crossed behind on `screen-left` with heel lifted and toe poised near the floor pointing `Studio-East`, torso leaning forward-East into the turn, **right arm** (near-camera side) extended straight backward-downward toward `Studio-West` (`screen-left`), and **left arm** (far side) bent forward at the elbow toward `Studio-East` (`screen-right`).\n- **1st Full-Body Handstand Cartwheel Inversion (`handstand_1_corner_launch`, `Frames 1 – 78`)**:\n  - Carrying the `Studio-East`ward momentum smoothly forward without sliding the planted right shoe, `p01_lead_acrobat` folds downward toward `Studio-East` / `Studio-Southeast` (`~1.1–1.4 m` clear in front of the `Studio-North` wall), plants the **leading palm** (`~Frame 18`) and then the **second palm** (`~Frame 24`) shoulder-width apart flat onto `studio_floor_slab`, pushes off sequentially with the feet, and swings pelvis and both legs **vertically overhead into a full-body two-palm handstand cartwheel inversion (`Frames 26 – 56`)**.\n  - Through the inverted apex (`contact_frame` around `Frame 40`), **both shoes and the pelvis must invert vertically above the head and shoulders** (`highest sneaker reaching ~2.0–2.1 m`), with `100%` of body weight supported through extended wrists, elbows, and shoulders on the two non-sliding planted palms on `studio_floor_slab` (`zero head, hair, or torso contact/clipping with the floor or walls`).\n  - As the hips rotate smoothly over the two-palm base, the airborne legs scissor and touch down sequentially onto `studio_floor_slab` (`Frames 57 – 76`) with visible ankle and knee flexion, feeding directly into an accelerating diagonal run-up (`Frames 77 – 96`) toward `Studio-East` / `Studio-Southeast` into the central rehearsal hall.\n- **Camera Movement (`Frames 25 – 96`)**:\n  - Over `Frames 25 – 96`, `Shot 1` smoothly **dollies backward (`Studio-South`) and pans toward `Studio-East`** (`total 3D camera travel >= 2.2 m`), expanding vertical headroom so `p01_lead_acrobat`'s `~2.05 m` inverted handstand sneakers remain cleanly inside the frame without top-edge cropping while revealing the wider `Studio-East` rehearsal hall where `p02`–`p05` are already in active rehearsal motion.\n\n### Phase 2 · Shot 2 (`4.00 s – 8.50 s`, `Frames 97 – 204`) — `shot_2_central_crossover_dolly`\n*(Wide Lateral Studio Tracking Dolly: Opposing Diagonal Vault-Over-Slide Crossover, Spotter Block Placement & Concurrent Ensemble)*\n\n- **Camera (`Shot 2`)**:\n  - Hard match-on-action cut at **Frame `97`** (`4.00 s`) to a **wide lateral/oblique studio tracking dolly** inside the `Studio-South` hemisphere (`3D camera travel >= 2.8 m` across `4.50 s`), sweeping across the central rehearsal floor to keep `p01_lead_acrobat`, `p02_counter_acrobat`, `p03_block_spotter`, and `padded_practice_vault_block` continuously framed with clear depth parallax against `p04_floor_sweeper_dancer` and `p05_rehearsal_director`.\n- **Opposing Diagonal Vault-Over-Slide Crossover (`diagonal_crossover_vault`, `Frames 108 – 186`)**:\n  - `p01_lead_acrobat` charges diagonally toward `Studio-East-Southeast` (`completing >= 4.8 m outbound path travel and >= 3.6 m net displacement away from the Northwest Corner across Frames 1 – 195`), while `p02_counter_acrobat` sprints in from the `Studio-East` floor along the opposing `Studio-West-Northwest` diagonal.\n  - Entering the central intersection (`Frames 130 – 168`), `p02_counter_acrobat` drops smoothly onto outer thigh, hip, and upper back into a **low sweeping contemporary floor-slide and tucked spin** (`torso center Z <= 0.45 m`, maintaining grounded sliding contact `<= 35 mm` on `studio_floor_slab` for `>= 28 frames`) passing directly beneath `p01_lead_acrobat`'s trajectory.\n  - Timed cleanly over `p02_counter_acrobat`'s low slide, `p01_lead_acrobat` punches off `studio_floor_slab` into an explosive **airborne side-aerial / vaulting cartwheel leap** (`~13–16 frames` parabolic airtime under Earth gravity `g = 9.81 m/s²`), clearing **both** `studio_floor_slab` (`minimum 3D gap >= 0.30 m`) **and** `p02_counter_acrobat`'s sliding torso/legs (`minimum 3D surface-to-surface clearance >= 0.30 m` at `contact_frame` around `Frame 148`, `zero interpenetration`). `p01_lead_acrobat` lands cleanly on flexed legs East of `p02` (`Frames 164 – 186`) and carves a brisk banked J-turn (`Frames 187 – 204`) to face back toward **`Studio-West`**.\n- **Concurrent Multi-Actor Studio Ensemble**:\n  - **Spotter Block Carry & Kneeling Brace (`spotter_block_carry_and_brace`, `Frames 97 – 252`)**: `p03_block_spotter` grips both side handles of `padded_practice_vault_block`, carries/slides it **`>= 1.8 m`** (`Frames 97 – 175`) from the north-central studio margin into `p01_lead_acrobat`'s westward return lane, seats `padded_practice_vault_block` flush onto `studio_floor_slab`, and drops to a stable **kneeling two-hand spotter brace** on the `Studio-North` side of the block (`Frames 176 – 252`, keeping both hands clamped firmly against the block's sides so it will not skid under `p01`'s vault impulse).\n  - **Curved Mid-Ground Contemporary Floorwork (`p04_floor_sweeper_dancer`)**: Across `Frames 60 – 320`, `p04_floor_sweeper_dancer` executes a continuous traveling contemporary phrase (`>= 4.0 m` curved path / `>= 1.8 m` net displacement toward the `Studio-East` bay) combining deep lunges, sweeping spiral turns, and wide counter-balanced arm arcs, staying well clear of both the central crossover lane and `rolling_boom_speaker_cart`.\n  - **Grounded Perimeter Cart Walk (`p05_rehearsal_director` + `rolling_boom_speaker_cart`)**: Across `Frames 97 – 275`, `p05_rehearsal_director` walks continuously without mid-window pauses toward `Studio-East` along the `Studio-Southeast` studio perimeter (`>= 4.2 m` continuous non-pausing travel / `>= 3.5 m` net displacement at a steady `~0.57 m/s` grounded human walk, sustaining continuous active stepping across the core `Frames 105 – 255` window) gripping the push bar of `rolling_boom_speaker_cart` with both hands; `p05` must step with clean alternating planted stances (`zero foot skating on studio_floor_slab`) while the cart's four caster wheels roll flush along the floor.\n\n### Phase 3 · Shot 3 (`8.50 s – 12.50 s`, `Frames 205 – 300`) — `shot_3_elevated_block_vault_crane`\n*(Elevated 3/4 Diagonal Rebound Crane: Two-Palm Rebound Vault Off Braced Block & Eastward Ensemble Peel-Off)*\n\n- **Camera (`Shot 3`)**:\n  - Hard match-on-action cut at **Frame `205`** (`8.50 s`) to an **elevated 3/4 diagonal crane camera** (`~2.3–2.8 m` elevation inside the `Studio-South` / `Studio-Southeast` hemisphere, sweeping **`>= 2.5 m` toward `Studio-West`** over `4.00 s`), framing `p01_lead_acrobat`, `padded_practice_vault_block`, and `p03_block_spotter` continuously while showing the wider ensemble peeling outward toward `Studio-East`.\n- **Two-Palm Rebound Vault Off Braced Practice Block (`block_rebound_vault`, `Frames 212 – 266`)**:\n  - Sprinting back toward **`Studio-West` (screen-left)** out of the J-turn (`completing >= 4.5 m return path travel and >= 3.4 m westward net displacement across Frames 196 – 384`), `p01_lead_acrobat` reaches forward and plants **both palms firmly onto the `0.55 m`-high flat padded top deck of `padded_practice_vault_block`** (`Frames 225 – 240`, sustaining `>= 11 frames` of direct `<= 38 mm` palm-to-block contact while kneeling `p03_block_spotter` braces the block stationary).\n  - Pressing powerfully through both shoulders and wrists into the top of `padded_practice_vault_block`, `p01_lead_acrobat` vaults both legs and hips cleanly up and over the block (`at vault apex contact_frame around Frame 233, p01_lead_acrobat's entire body and both shoes lift >= 0.32 m clear above studio_floor_slab`, `zero collision with kneeling p03_block_spotter`), pushes off the block, and touches down on flexed legs (`Frames 245 – 266`) striding smoothly back toward the sunlit Northwest Studio Corner (`Frames 267 – 300`).\n- **Causal Ensemble Peel-Off & Corner Clearing (`Frames 254 – 335`)**:\n  - As soon as `p01_lead_acrobat` clears the block, `p03_block_spotter` rises from the kneeling brace (`Frames 254 – 265`) and carries/slides `padded_practice_vault_block` **along an L-shaped clearing path `>= 1.8 m` into a distinct `Studio-Southeast` / `Studio-East` rehearsal bay** (finishing **`>= 0.8 m` net displaced from their Frame-1 staging position rather than retracing back to their Frame-1 mark**, accumulating `>= 3.4 m` total path travel / `>= 0.8 m` net displacement for `p03_block_spotter` and `>= 3.2 m` total path travel / `>= 0.8 m` net displacement for `padded_practice_vault_block` across `Frames 1 – 384`). Simultaneously, `p02_counter_acrobat` spirals up out of the floor recovery into a distinct `Studio-East` bay (**`>= 5.0 m` total timeline path travel and `>= 1.2 m` net displacement from Frame `1`**), while `p04_floor_sweeper_dancer` and `p05_rehearsal_director` (`rolling_boom_speaker_cart`) remain in the far `Studio-East` rehearsal zone (`>= 4.0 m` East of the Northwest Corner seam).\n\n### Phase 4 · Shot 4 (`12.50 s – 16.00 s`, `Frames 301 – 384`) — `shot_4_corner_turnover_and_balance`\n*(Northwest Corner Tracking Settle: 2nd Full-Body Handstand Turnover & Airborne-Right-Foot Single-Leg Crouch Finale Matching `inputs/end.png`)*\n\n- **Camera (`Shot 4`)**:\n  - Hard match-on-action cut at **Frame `301`** (`12.50 s`) to a **low Northwest-Corner tracking camera** inside the `Studio-South` hemisphere (`starting ~1.2–1.4 m further back to give full vertical headroom for the 2nd handstand's ~2.05 m inverted shoes, executing >= 1.1 m smooth forward/settling dolly over Frames 301 – 362`, and locking seamlessly onto the **exact `inputs/end.png` camera pose over `Frames 363 – 384`**). All 6 ensemble entities (`p02`–`p05`, `padded_practice_vault_block`, `rolling_boom_speaker_cart`) remain `100%` outside `Shot 4`'s camera frustum at **Frame `384`**.\n- **2nd Full-Body Handstand Turnover (`handstand_2_corner_return`, `Frames 308 – 356`)**:\n  - Entering the sunlit Northwest Studio Corner (`~1.0–1.3 m` East of the `Studio-West` return wall and `~1.0–1.3 m` South of the `Studio-North` sunlit wall, directly in front of the steep-diagonal double-bar window shadow grid), `p01_lead_acrobat` checks speed, folds forward-downward, and plants **both palms sequentially onto `studio_floor_slab`** (`Frames 314 – 346`).\n  - Kicking both feet off the floor, `p01_lead_acrobat` swings pelvis and both legs **vertically overhead into the 2nd full-body handstand inversion (`Frames 320 – 344`, `contact_frame` around `Frame 332`)**: pelvis and both shoes invert vertically above head and shoulders (`weight supported solely on planted palms on studio_floor_slab, zero head/torso floor penetration`), executing a controlled longitudinal pelvis turn on the two-palm support so the upper back and crown of the head rotate toward the `Studio-South` camera as the legs exchange overhead.\n- **Exclusive Left-Foot Touchdown & Airborne-Right-Foot Single-Leg Crouch Finale (`Frames 347 – 384`, matching `inputs/end.png` at Frame `384`)**:\n  - Releasing the first palm (`~Frame 347`), `p01_lead_acrobat` brings **ONLY the left sneaker** down beneath the center of mass onto `studio_floor_slab` (`Frames 350 – 358`, left shoe planted flat near bottom-center pointing toward `Studio-East` / `screen-right`), yielding deeply through the left ankle, left knee, and left hip before lifting the second palm clear of the floor (`~Frame 360`).\n  - **Strict Airborne Right-Foot Constraint**: From leaving the floor in the 2nd handstand (`~Frame 318`) continuously through **Frame `384`**, the **right sneaker must NEVER touch `studio_floor_slab`** — it lowers smoothly from the handstand into a bent airborne counter-balance position suspended toward `Studio-East` (`screen-right`) at **`Z >= 0.18 m` clear above `studio_floor_slab`** (`knee bent, sole angled down-right, toe angled upward`).\n  - Over `Frames 362 – 384`, `p01_lead_acrobat` absorbs residual rotational momentum smoothly (without taking a second step or freezing into a dead statue early) to match **`inputs/end.png` at Frame `384`**: deeply flexed planted **left leg** near bottom-center (`x ~ 55%`, shoe pointing `screen-right`), bent **right leg** suspended airborne to `screen-right` (`x ~ 65%`, `Z >= 0.18 m`), **torso pitched deeply low and forward-downward with `p01_lead_acrobat`'s upper back and crown of the head facing toward the `Studio-South` camera** (sculpted curly hair fanning upward), anatomical **left arm** reaching low toward `Studio-West` (`screen-left, x ~ 27%`) and anatomical **right arm** reaching high toward upper `Studio-East` (`screen-right, x ~ 70%`), framed against the vertical corner seam and stepped upper soffit at `x ~ 21%` on `screen-left` and the diagonal window-mullion shadow grid on the `Studio-North` white wall.\n\n---\n\n## 3. Physical Causality, Non-Penetration & Deliverable Summary\n\n- **Grounded Load-Transfer Causality**: Every direction change, inversion, airborne launch, and landing absorption must arise from physical support contacts (`planted shoes on studio_floor_slab`, `planted palms on studio_floor_slab`, `planted palms on braced padded_practice_vault_block`), Earth-gravity parabolic flight (`g = 9.81 m/s²`), and visible joint flexion. Planted shoes and planted palms must remain fixed on their contact patches while loaded (`zero ice-skating foot slip, zero sliding handstand palms, zero mid-air hovering supports`).\n- **Collision-Free Ensemble Coordination**: Maintain `0` volumetric mesh interpenetration between `p01_lead_acrobat` and `p02_counter_acrobat` (`>= 0.30 m` 3D crossover clearance), between `p01_lead_acrobat` and `p03_block_spotter`/`p04_floor_sweeper_dancer`, between props and actors, and prevent limbs/heads/torsos from sinking into `studio_floor_slab` or `padded_practice_vault_block`.\n- **Standardized Deliverables**:\n  - `submission/scene.blend` (Blender 4.5 LTS animated 3D scene, `Frames 1..384` at `24 fps`)\n  - `submission/output.mp4` (`1280 × 720`, `24 fps`, `384 frames`, `16.0 s`, H.264, no audio)\n  - `submission/scene_manifest.json` (conforming strictly to `SCENE_MANIFEST.md`)\n",
+  "prompt_md_zh": "# 任务：首尾帧双锚点阳光白角排练厅五人现代杂技群舞生成 —— 双次全身双手倒立翻转、对角低位滑铲腾空跨越、跪姿扶稳跳箱反弹与单腿悬停收势\n\n请在 **Blender 4.5 LTS** 中构建一个完整动态三维场景，使**第 `1` 帧**（`0.00 s`）严格锚定 `inputs/start.png`，并在**第 `384` 帧**（`16.00 s`）无缝收敛对齐 `inputs/end.png`，全程严格遵循 `inputs/granularity_reference.png` 所示的**「精细肢体 · 纯灰白」**（Fine Articulated Humanoid · Neutral Clay-White）白模几何粒度与无贴图素雅泥灰单色光影风格。请渲染输出一段 **16.0 秒**（`24 fps` 共 `384 帧`，`1280 × 720`，H.264 `.mp4`，无音频）的**四阶段、四分镜多机位序列**，将阳光白墙西北转角有机延展为五人协同排练的现代杂技舞蹈厅：领舞杂技舞者（`p01_lead_acrobat`）承接 `inputs/start.png` 的转角迈步起势，完成**第一次全身垂直双手倒立侧手翻**进入中央排练场地；在与反向冲刺低位贴地滑铲舞者（`p02_counter_acrobat`）的对角交汇中腾空跨越对方身体，同时保护员（`p03_block_spotter`）搬入并单膝跪地扶稳软包练习跳箱、中景现代舞者（`p04_floor_sweeper_dancer`）沿弧线推进地面流动舞句、排练指导（`p05_rehearsal_director`）沿场边推行移动音响推车；随后 `p01_lead_acrobat` 双掌撑按软包跳箱顶面借力折返西北阳光白角，完成**第二次全身垂直双手倒立翻转**，并**仅以左脚单独踏地屈膝承重**（右脚全程保持悬空不落地），稳健收势定格于 `inputs/end.png` 的单腿低姿展臂悬停平衡（**第 `384` 帧**）。\n\n---\n\n## 1. 固定世界空间排练厅罗盘、白模粒度规范与首尾双帧零抢镜铁律\n\n1. **固定世界空间排练厅罗盘（直接锚定第 `1` 帧 `inputs/start.png` 与第 `384` 帧 `inputs/end.png`）**：\n   全片空间布局、角色运动轨迹与四分镜运镜统一采用以下四个固定世界坐标方位：\n   - **`排练厅北`（`Studio-North` · 阳光斜影宽幅后白墙）**：自转角竖缝向右延展的宽幅哑光白墙（占第 `1` 帧右半画面、第 `384` 帧中右背景），高侧窗斜射阳光在其墙面上投射出标志性的陡斜双竖杠与横撑窗棂阴影格栅。\n   - **`排练厅西`（`Studio-West` · 全部四分镜 `画面左侧` 折返侧白墙与上部阶梯挑檐柱）**：位于 `inputs/start.png` **画面左侧**的白色折返墙（在第 `1` 帧占左半画面至舞者头部后方的转角竖缝处；在第 `384` 帧随相机微调移至画面最左侧约 `21%` 处），底部带浅踢脚线、墙面中部带水平分缝，并在与 `排练厅北` 交汇的**西北转角**顶部具有鲜明的**阶梯斜切挑檐/壁柱凸起构造**。\n   - **`排练厅东`（`Studio-East` · 全部四分镜 `画面右侧` 开阔排练大厅延展方向）**：自西北转角向**画面右侧**敞开延展，通往总尺寸约 `14.0 m`（东西长）× `10.0 m`（南北深）× `4.2 m`（层高）的全封闭现代舞排练大厅。\n   - **`排练厅南`（`Studio-South` · 相机观测侧 / 前景排练厅边线）**：背离 `排练厅北` 朝向相机机位与前景边线一侧。\n   - **严格 `180°` `排练厅南` 观测半球铁律**：全片全部 4 个分镜（`Frames 1–384`）的相机必须始终严格位于 **`排练厅南` / `排练厅东南` 观测半球**内，朝 `排练厅北` / `西北` / `东北` 取景；确保**`排练厅西`（西北白墙转角）始终位于画面左侧**，**`排练厅东`（开阔排练大厅）始终位于画面右侧**，跨任何切镜严禁越轴翻转左右方向。\n\n2. **参考图职责解耦与白模粒度锁定（`精细肢体 · 纯灰白` —— `inputs/granularity_reference.png`）**：\n   - `inputs/start.png` 与 `inputs/end.png` **仅**用于标定西北转角建筑比例、墙面斜向窗棂光影构图、首尾相机透视以及 `p01_lead_acrobat` 在第 `1` 帧与第 `384` 帧的精确人体姿态与剪影。**严禁给角色赋予彩色服装材质（如姜黄上衣或卡其长裤），亦严禁将参考照片作为 UV 图像贴图投射到模型表面。**\n   - 全场景必须严格匹配 **`inputs/granularity_reference.png`**：所有五名人形角色、排练道具、墙体与地板统一采用**无贴图哑光素雅泥灰白 / 浅纯灰单色着色（Neutral Clay-White）**，依靠精细的三维雕塑剪影、关节折痕、环境光遮蔽、局部接触阴影，以及穿过排练厅高处（`排练厅东` / `东南` 高墙）**真实三维高侧窗窗棂框架**的平行太阳光，在 `排练厅北` 白墙上自然投射出**陡斜双杠加横撑窗棂阴影格栅**（严禁把阴影线条建成阻碍地面的实体杆件）。\n   - 全部 5 名演员均须按**精细关节绑定人形比例**（站立身高约 `1.68–1.78 m`）建模，具备高辨识度的立体发型/帽饰轮廓，以及清晰可动的颈部、双肩、手肘、手腕、手掌、胸廓/骨盆、髋关节、膝盖、脚踝与舞鞋结构，使双手撑地承重时的手腕背伸、肩肘支撑及单腿落地屈膝缓冲清晰可读。\n   - 将约 `14.0 m × 10.0 m × 4.2 m` 的排练大厅四面墙体（`排练厅北`、`排练厅西`、带墙面吸音板/把杆装饰线的 `排练厅东` 墙、`排练厅南` 围护墙）、高侧窗框与完整天花顶棚彻底封闭围合，确保广角与摇臂镜头（分镜 2、3）绝不穿帮露出虚空背景。\n   - **独立平坦细分地坪厚板 `studio_floor_slab`**：必须将 `studio_floor_slab` 构建为完全独立的水平矩形厚板（垂直厚度 `>= 0.20 m`，网格细分数 **`>= 400` 个三角面**，平坦上表面严格对齐 **`max(v.z) == 0.000 m`**）。所有墙体、踢脚线、转角挑檐壁柱、窗框与排练道具必须严格解耦在 `studio_floor_slab` 之外。\n\n3. **首尾双边界帧实体严格分区（`第 1 帧 == inputs/start.png` 且 `第 384 帧 == inputs/end.png`，零抢镜铁律）**：\n   - **`[首尾边界帧可见锚点实体]`（第 `1` 帧与第 `384` 帧视锥内可见）**：\n     1. **`p01_lead_acrobat`**：领舞现代杂技舞者（身高约 `1.72 m`，纯灰白精细人形，具立体蓬松及肩卷发体积、无袖背心剪影、宽松排练长裤与关节分明的系带运动舞鞋，精确对齐 `inputs/start.png` 与 `inputs/end.png` 轮廓）。\n     2. **`studio_floor_slab`**：独立水平细分排练厅地坪厚板（顶面 `Z = 0.000 m`，厚 `>= 0.20 m`，`>= 400` 三角面）。\n     3. **`white_studio_corner_walls`**：西北白墙转角（含带踢脚线、中部水平分缝与顶部阶梯斜切挑檐凸起的 `排练厅西` 折返墙及 `排练厅北` 阳光宽白墙）、连续封闭的 `排练厅东`/`南` 墙体、投射斜向光影的三维高侧窗窗棂框架与完整天花板。\n   - **`[场外排练厅群舞与道具实体]`（在第 `1` 帧与第 `384` 帧均必须 `100%` 严格位于当帧相机视锥之外）**：\n     4. **`p02_counter_acrobat`**：反向对角低位滑铲杂技舞者（身高约 `1.75 m`；利落束发丸子头、贴身长袖练功服与束脚舞裤纯灰白造型）。\n     5. **`p03_block_spotter`**：跳箱搬运与跪姿扶箱保护员（身高约 `1.78 m`；短发配排练发带、运动背心与束口热身长裤纯灰白造型）。\n     6. **`p04_floor_sweeper_dancer`**：中景弧线地面流动现代舞者（身高约 `1.68 m`；高马尾轮廓、垂坠感现代舞练功衣与阔腿舞裤纯灰白造型）。\n     7. **`p05_rehearsal_director`**：场边推车行走排练指导（身高约 `1.76 m`；带檐排练帽、翻领外套与直筒长裤纯灰白造型）。\n     8. **`padded_practice_vault_block`**：平顶倒角梯形/矩形软包练习跳箱（约 `0.90 m` 长 × `0.65 m` 宽 × `0.55 m` 高，两端带内凹/立体搬运提手，纯灰白）。\n     9. **`rolling_boom_speaker_cart`**：双层移动排练音响推车（约 `0.75 m` 长 × `0.55 m` 宽 × `0.95 m` 高，上部为监听音箱箱体、后侧带约 `0.92 m` 腰高推把横杆、底部带**四只独立圆形可转动万向脚轮**平贴 `studio_floor_slab`，纯灰白）。\n   - **首尾零抢镜硬约束**：在**第 `1` 帧**，全部 6 项群舞角色与道具实体（`p02`–`p05`、`padded_practice_vault_block`、`rolling_boom_speaker_cart`）必须布置在距西北转角竖缝向 `排练厅东` `>= 3.8 m` 外的开阔排练区，使第 `1` 帧视锥内顶点占比为 `0`。在**第三阶段末至第四阶段初（`Frames 254–335`）**，`p03_block_spotter` 必须在 `p01` 撑箱越过后立即将 `padded_practice_vault_block` 向 `排练厅东` 撤离（移至转角竖缝以东 `>= 4.0 m`），同时 `p02`、`p04` 与推行 `rolling_boom_speaker_cart` 的 `p05` 全部退入东侧排练区，确保**第 `384` 帧** `Shot 4` 视锥内再次严格仅有 `p01_lead_acrobat` 与白墙阳光转角！\n\n---\n\n## 2. 四阶段群舞叙事与四分镜多机位时间轴（`16.0 s` / `384 帧` @ `24 fps`）\n\n### 第一阶段 · 分镜 1（`0.00 s – 4.00 s`，`Frames 1 – 96`）—— `shot_1_corner_handstand_reveal`\n*（锁定 `inputs/start.png` 转角机位保持 -> 第一次全身双手倒立侧手翻 -> 后拉右摇揭示开阔排练大厅）*\n\n- **首帧锚定姿态（第 `1` 帧，严格还原 `inputs/start.png`）**：\n  - `Shot 1` 在第 `1` 帧严格锁定 `inputs/start.png` 的低机位转角构图（转角竖缝与顶部阶梯斜切挑檐位于画面水平中央约 `50–54%`，右侧北白墙呈现陡斜双杠窗棂光影，视锥内**仅** `p01_lead_acrobat` 可见），并在 **`Frames 1 – 24` 保持机位稳定**，完整呈现俯身落掌发力过程。\n  - 在**第 `1` 帧**，`p01_lead_acrobat` 位于西北转角竖缝正前方，严格复现 `inputs/start.png` 朝 **`排练厅东`（画面右侧）**迈步蓄力的交叉步起势：前侧**右脚运动鞋**平踏 `studio_floor_slab` 指向 `排练厅东`（画面右侧），后侧**左脚**交叉在 `画面左侧` 脚跟抬起、前脚掌点地指向 `排练厅东`，上身前倾蓄力旋身，近机位侧**右臂**向后下方朝 `排练厅西`（画面左侧）伸展，远侧**左臂**屈肘朝 `排练厅东`（画面右侧）前探引势。\n- **第一次全身双手倒立侧手翻（`handstand_1_corner_launch`，`Frames 1 – 78`）**：\n  - 顺承朝 `排练厅东` 的前冲动量（支撑右脚严禁打滑），`p01_lead_acrobat` 在距 `排练厅北` 白墙前方约 `1.1–1.4 m` 的安全开阔地面朝东偏南俯身折叠，依次将**前导手掌**（约 `Frame 18`）与**第二只手掌**（约 `Frame 24`）按肩宽平贴撑实于 `studio_floor_slab`，双脚顺势蹬离地面，驱动骨盆与双腿**垂直倒立摆过头顶，完成第一次全身双手倒立侧手翻（`Frames 26 – 56`）**。\n  - 在倒立最高点区间（`contact_frame` 约 `Frame 40`），**骨盆与双脚必须垂直倒立于头部与双肩正上方**（最高脚尖达 `~2.0–2.1 m`），全身重量 `100%` 由平贴 `studio_floor_slab` 且零滑移的双掌经手腕、手肘与肩带承托（头部、卷发与躯干严禁触地或穿入地板/墙体）。\n  - 随骨盆在双掌上方平稳旋转，空中双腿交叉换位并依次落回 `studio_floor_slab`（`Frames 57 – 76`），踝膝自然屈曲卸力，顺畅衔接为朝 `排练厅东` / `东南` 中央排练区加速切入的助跑步伐（`Frames 77 – 96`）。\n- **相机后拉揭示运镜（`Frames 25 – 96`）**：\n  - 在 `Frames 25 – 96` 期间，`Shot 1` 平顺向 **`排练厅南` 后拉并向 `排练厅东` 摇摄**（相机三维位移 `>= 2.2 m`），既留足顶部安全余量完整框入 `p01` 高达 `~2.05 m` 的倒立双脚（绝不裁切脚尖），又自然敞开视野揭示东侧正在同步排练的 `p02`–`p05` 群舞空间。\n\n### 第二阶段 · 分镜 2（`4.00 s – 8.50 s`，`Frames 97 – 204`）—— `shot_2_central_crossover_dolly`\n*（中央排练区宽幅横向跟移推轨：对角低位滑铲腾空跨越、保护员搬入扶稳跳箱与多线群舞联动）*\n\n- **相机运镜（`Shot 2`）**：\n  - 在**第 `97` 帧**（`4.00 s`）动作顺接硬切至位于 `排练厅南` 半球内的**宽幅横向/斜向排练厅推轨机位**（`4.50 s` 内相机三维位移 `>= 2.8 m`），横掠中央排练区，全程稳框 `p01_lead_acrobat`、`p02_counter_acrobat`、`p03_block_spotter` 与 `padded_practice_vault_block`，并与中景 `p04_floor_sweeper_dancer` 及前景场边 `p05_rehearsal_director` 形成丰富景深视差。\n- **对角低位滑铲腾空跨越（`diagonal_crossover_vault`，`Frames 108 – 186`）**：\n  - `p01_lead_acrobat` 沿对角线朝 `排练厅东南` 提速冲刺（在 `Frames 1 – 195` 去程区间累计完成 **`>= 4.8 m` 三维路径行程**及距西北转角 **`>= 3.6 m` 的净位移**），与此同时 `p02_counter_acrobat` 自东侧场地沿反向 `西北` 对角线迎面疾冲。\n  - 进入中央交汇点（`Frames 130 – 168`），`p02_counter_acrobat` 顺势外侧大腿、髋部与肩背贴地下潜，完成**低位贴地现代舞滑铲旋身**（躯干中心高度 `Z <= 0.45 m`，与 `studio_floor_slab` 保持 `<= 35 mm` 贴地滑行接触持续 `>= 28 帧`），从 `p01_lead_acrobat` 行进路线正下方滑过。\n  - 精准卡准 `p02_counter_acrobat` 下潜时机，`p01_lead_acrobat` 强力蹬离 `studio_floor_slab` 爆发**腾空侧手翻跃 / 侧空翻式大跨越**（遵循地球重力 `g = 9.81 m/s²` 抛物线腾空约 `13–16 帧`），在跨越最高点（`contact_frame` 约 `Frame 148`）全身同时满足距 `studio_floor_slab` **离地净空 `>= 0.30 m`** 且距下方 `p02_counter_acrobat` 滑铲身体**最小三维表面净空 `>= 0.30 m`**（零碰撞、零穿模）！`p01_lead_acrobat` 在 `p02` 东侧屈膝缓冲稳健落地（`Frames 164 – 186`），随即切出紧凑弧线 J 形急转折返（`Frames 187 – 204`）面朝 **`排练厅西`**。\n- **同场多角色排练厅鲜活因果联动**：\n  - **保护员搬箱就位与单膝跪姿扶稳（`spotter_block_carry_and_brace`，`Frames 97 – 252`）**：`p03_block_spotter` 双手握紧 `padded_practice_vault_block` 两侧提手，将其自中北侧准备区搬移/推滑 **`>= 1.8 m`**（`Frames 97 – 175`）精准安放于 `p01_lead_acrobat` 西向折返通道的 `studio_floor_slab` 上，随即在跳箱 `排练厅北` 侧**单膝跪地、双手紧紧抵扶跳箱侧壁**（`Frames 176 – 252`），确保后续 `p01` 高速撑箱反弹时跳箱稳固不打滑。\n  - **中景弧线现代舞地面流动（`p04_floor_sweeper_dancer`）**：在 `Frames 60 – 320` 期间，`p04_floor_sweeper_dancer` 沿东侧中景场地完成连续行进的弧线现代舞流动乐句（三维路径 `>= 4.0 m`、向东净位移 `>= 1.8 m`），融合低弓步、螺旋旋身与宽幅展臂平衡，与中央跨越路线及移动音响推车保持充裕安全间距。\n  - **场边稳步推行音响推车（`p05_rehearsal_director` + `rolling_boom_speaker_cart`）**：在 `Frames 97 – 275` 期间，`p05_rehearsal_director` 双手握持 `rolling_boom_speaker_cart` 推把，沿 `排练厅东南` 边线**全程无中途驻停**地匀速向 `排练厅东` 步行推进（连续无停顿三维行程 **`>= 4.2 m`、净位移 `>= 3.5 m`**，约 `0.57 m/s` 稳健步速，在核心窗口 `Frames 105 – 255` 内保持连续交替迈步）；`p05` 必须展现交替踏实的真实步行姿态（在 `studio_floor_slab` 上**支撑脚零滑步**），且推车底部四只万向轮贴地随路程同步滚动。\n\n### 第三阶段 · 分镜 3（`8.50 s – 12.50 s`，`Frames 205 – 300`）—— `shot_3_elevated_block_vault_crane`\n*（高机位四分之三斜向折返摇臂：双掌撑箱腾空反弹折返与群舞向东撤场清角）*\n\n- **相机运镜（`Shot 3`）**：\n  - 在**第 `205` 帧**（`8.50 s`）动作顺接硬切至 `排练厅南` / `东南` 半球内的**高机位（高度约 `2.3–2.8 m`）四分之三斜向跟拍摇臂**（`4.00 s` 内朝 **`排练厅西` 横掠跟移 `>= 2.5 m`**），全程稳框 `p01_lead_acrobat`、`padded_practice_vault_block` 与 `p03_block_spotter`，并俯瞰群舞向东侧有序分流撤离。\n- **双掌撑按软包跳箱腾空反弹（`block_rebound_vault`，`Frames 212 – 266`）**：\n  - 自 J 形转弯朝 **`排练厅西`（画面左侧）**加速回冲（在 `Frames 196 – 384` 返程区间累计完成 **`>= 4.5 m` 返程路径行程**及 **`>= 3.4 m` 西向净位移**），`p01_lead_acrobat` 前扑探臂将**双手手掌稳稳按压在 `0.55 m` 高的 `padded_practice_vault_block` 顶面软垫上**（`Frames 225 – 240`，保持 `<= 38 mm` 真实掌箱接触 `>= 11 帧`，同时跪姿 `p03_block_spotter` 双手发力抵稳跳箱使其零滑移）。\n  - 借双肩与手腕向跳箱顶面强力推撑，`p01_lead_acrobat` 收髋提腿腾空跨越跳箱上方（在撑箱跨越最高点 `contact_frame` 约 `Frame 233`，`p01_lead_acrobat` 全身与双脚完全腾空，距 `studio_floor_slab` **最小三维离地净空 `>= 0.32 m`**，且与跪姿保护员 `p03_block_spotter` 零擦碰），推离跳箱后在西侧屈膝落地（`Frames 245 – 266`），顺势朝西北阳光白角轻快冲入（`Frames 267 – 300`）。\n- **因果联动撤箱清场（`Frames 254 – 335`）**：\n  - `p01_lead_acrobat` 双掌刚一推离跳箱，`p03_block_spotter` 立即起身（`Frames 254 – 265`），双手提推 `padded_practice_vault_block` **沿 L 形撤离路线移入另一独立的 `排练厅东南` / `排练厅东` 放置区 `>= 1.8 m`**（**终态位置须距其第 `1` 帧初始站位保持 `>= 0.8 m` 净位移，严禁原路折返退回第 `1` 帧原位**；全片 `Frames 1 – 384` 累计 `p03_block_spotter` 路径 `>= 3.4 m` / 净位移 `>= 0.8 m`、`padded_practice_vault_block` 路径 `>= 3.2 m` / 净位移 `>= 0.8 m`）；与此同时，`p02_counter_acrobat` 旋身起立退入另一独立的 `排练厅东` 区域（**全片累计路径 `>= 5.0 m`，且距第 `1` 帧初始位置净位移 `>= 1.2 m`**），`p04_floor_sweeper_dancer` 与推行 `rolling_boom_speaker_cart` 的 `p05_rehearsal_director` 亦驻留于远离转角竖缝 `>= 4.0 m` 以东的东侧场地，为第四阶段清空西北白角。\n\n### 第四阶段 · 分镜 4（`12.50 s – 16.00 s`，`Frames 301 – 384`）—— `shot_4_corner_turnover_and_balance`\n*（西北转角低机位推进定格：第二次全身双手倒立翻转与右脚全程悬空单腿屈膝展臂收势 `inputs/end.png`）*\n\n- **相机运镜（`Shot 4`）**：\n  - 在**第 `301` 帧**（`12.50 s`）硬切回 `排练厅南` 半球内的**西北转角低机位跟拍相机**：起始机位适度靠后约 `1.2–1.4 m` 以提供充裕顶部安全框余量容纳第二次双手倒立高达 `~2.05 m` 的倒立双脚，在 `Frames 301 – 362` 平顺向前推近聚拢（**相机三维位移 `>= 1.1 m`**），并在 **`Frames 363 – 384` 无缝落幅锁定至与 `inputs/end.png` 完全一致的机位构图**。在**第 `384` 帧**，全部 6 项群舞与道具实体（`p02`–`p05`、`padded_practice_vault_block`、`rolling_boom_speaker_cart`）必须 `100%` 位于 `Shot 4` 相机视锥之外。\n- **第二次全身双手倒立翻转（`handstand_2_corner_return`，`Frames 308 – 356`）**：\n  - 冲入西北阳光白墙转角前方开阔地板（距 `排练厅西` 折返墙约 `1.0–1.3 m`、距 `排练厅北` 白墙约 `1.0–1.3 m`，正对北墙陡斜双杠窗棂阴影格栅），`p01_lead_acrobat` 控速俯身折叠，将**双掌依次平贴撑实于 `studio_floor_slab`**（`Frames 314 – 346`）。\n  - 双脚蹬离地面后，`p01_lead_acrobat` 将骨盆与双腿**再次垂直倒立摆过头顶，完成第二次全身双手倒立翻转（`Frames 320 – 344`，`contact_frame` 约 `Frame 332`）**：骨盆与双脚垂直倒立于头部和双肩正上方（全身重量完全由 `studio_floor_slab` 上两只稳固不滑的手掌承托，头部与躯干零穿地），并在双掌支撑期带动骨盆绕纵轴受控转体，使上背部与头顶转向面对 `排练厅南` 相机，双腿在空中完成姿态交换。\n- **仅左脚单独踏地与右脚持续悬空单腿收势（`Frames 347 – 384`，第 `384` 帧精准还原 `inputs/end.png`）**：\n  - 先松开第一只手掌（约 `Frame 347`），`p01_lead_acrobat` 将**仅左脚运动鞋单独落于身体重心下方平踏 `studio_floor_slab`**（`Frames 350 – 358`，左鞋位于画面中下方约 `x ~ 55%` 处，鞋尖指向 `排练厅东` / `画面右侧`），左踝、左膝与左髋深屈缓冲吸收下坠与旋转动量后，第二只手掌方才离地（约 `Frame 360`）。\n  - **右脚全程悬空硬约束**：自第二次倒立双脚离地（约 `Frame 318`）直至**第 `384` 帧结束**，**右脚运动鞋严禁触碰 `studio_floor_slab` 地面**——右腿由倒立高位顺畅下摆为向 `排练厅东`（`画面右侧`）屈膝悬空抬起的平衡姿态，全程保持**离地高度 `Z >= 0.18 m`**（右膝弯曲，右鞋底朝右下、鞋尖斜向上扬）。\n  - 在 `Frames 362 – 384` 期间，`p01_lead_acrobat` 以连续微调的动态平衡吸收残余角动量（严禁多迈第二步或提前僵死冻结），在**第 `384` 帧精准定格 `inputs/end.png` 构图与剪影**：画面中下方深屈支撑的**左腿**（`x ~ 55%`，左鞋尖朝 `画面右侧`）、向画面右侧悬空曲起的**右腿**（`x ~ 65%`，`Z >= 0.18 m`）、**躯干深俯前倾且 `p01_lead_acrobat` 的上背部与头顶朝向 `排练厅南` 相机一侧**（向上飞扬散开的立体卷发）、解剖学**左臂**向 `排练厅西`（`画面左侧`，`x ~ 27%`）低探与解剖学**右臂**向 `排练厅东` 上方（`画面右侧`，`x ~ 70%`）高展形成对角平衡线，背景左侧 `x ~ 21%` 处为西北转角竖缝及顶部阶梯挑檐，后方北白墙映衬陡斜窗棂阴影格栅，视锥内纯净无任何群舞演员或道具。\n\n---\n\n## 3. 物理因果、无穿模与标准交付物汇总\n\n- **真实承重转移因果**：每一次变向、倒立、腾空起跳与落地缓冲均须源自真实支撑接触（舞鞋踏实 `studio_floor_slab`、双掌撑实 `studio_floor_slab`、双掌撑按被 `p03` 扶稳的 `padded_practice_vault_block`）、地球重力抛物线（`g = 9.81 m/s²`）及可见的关节屈伸缓冲。承重期支撑鞋底与支撑手掌必须锁死接触点（零溜冰滑步、零倒立手掌滑移、零悬空假借力）。\n- **零穿模多角色协同**：确保 `p01_lead_acrobat` 与 `p02_counter_acrobat`（跨越净空 `>= 0.30 m`）、`p03_block_spotter`、`p04_floor_sweeper_dancer` 之间以及角色与跳箱、推车、地板之间零体积网格穿模。\n- **标准化交付物**：\n  - `submission/scene.blend`（Blender 4.5 LTS 完整三维动画场景，`24 fps`，`1..384 帧`）\n  - `submission/output.mp4`（`1280 × 720`，`24 fps`，`384 帧`，`16.0 s`，H.264，无音频）\n  - `submission/scene_manifest.json`（严格符合 `SCENE_MANIFEST.md` 规范）\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable automated 3D geometric, dual-boundary camera-frustum exclusion, two-palm handstand inversion support, airborne crossover clearance, braced vault-block rebound, multi-actor 3D trajectory, non-penetration, and 4-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and populate every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `384`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_acrobat\": { \"object_names\": [\"<mesh_or_armature_of_curly_haired_lead_contemporary_acrobat_P01>\"] },\n    \"p02_counter_acrobat\": { \"object_names\": [\"<mesh_or_armature_of_counter_diagonal_floor_slide_acrobat_P02>\"] },\n    \"p03_block_spotter\": { \"object_names\": [\"<mesh_or_armature_of_vault_block_carrier_and_kneeling_spotter_P03>\"] },\n    \"p04_floor_sweeper_dancer\": { \"object_names\": [\"<mesh_or_armature_of_midground_curved_floorwork_dancer_P04>\"] },\n    \"p05_rehearsal_director\": { \"object_names\": [\"<mesh_or_armature_of_perimeter_walking_rehearsal_director_P05>\"] },\n    \"padded_practice_vault_block\": { \"object_names\": [\"<flat_topped_beveled_studio_practice_vault_block_and_side_handle_meshes>\"] },\n    \"rolling_boom_speaker_cart\": { \"object_names\": [\"<two_tier_rolling_studio_sound_speaker_cart_handle_and_four_caster_wheel_meshes>\"] },\n    \"studio_floor_slab\": { \"object_names\": [\"<flat_subdivided_horizontal_studio_floor_slab_mesh_only_top_at_z_zero>\"] },\n    \"white_studio_corner_walls\": { \"object_names\": [\"<northwest_corner_walls_stepped_upper_soffit_clerestory_mullion_frame_perimeter_walls_and_ceiling_meshes>\"] }\n  },\n  \"shots\": {\n    \"shot_1_corner_handstand_reveal\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 96\n    },\n    \"shot_2_central_crossover_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 97,\n      \"end_frame\": 204\n    },\n    \"shot_3_elevated_block_vault_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 205,\n      \"end_frame\": 300\n    },\n    \"shot_4_corner_turnover_and_balance\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 301,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"handstand_1_corner_launch\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"diagonal_crossover_vault\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"spotter_block_carry_and_brace\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"block_rebound_vault\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"handstand_2_corner_return\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Strict Multi-Entity Decoupling**: Keep all 9 entities strictly decoupled as distinct object sets (`p01_lead_acrobat`, `p02_counter_acrobat`, `p03_block_spotter`, `p04_floor_sweeper_dancer`, `p05_rehearsal_director`, `padded_practice_vault_block`, `rolling_boom_speaker_cart`, `studio_floor_slab`, and `white_studio_corner_walls`).\n  - Never merge actors into props or into the floor/walls, never merge `padded_practice_vault_block` into `p03_block_spotter`, and never merge `rolling_boom_speaker_cart` into `p05_rehearsal_director`.\n  - **Dedicated Flat Subdivided `studio_floor_slab`**: Build `studio_floor_slab` as an isolated flat horizontal rectangular floor slab (`>= 0.20 m` vertical thickness, subdivided into `>= 400` triangles, with its flat top contact plane strictly at `max(v.z) == 0.000 m`). **Never merge any walls, baseboards, corner pilasters, window frames, or vault blocks into `studio_floor_slab`**, so floor-plane stance elevation and BVH normal-inset floor contact checks resolve the exact horizontal studio floor plane.\n  - **Dual-Boundary Frustum Purity (`Frame 1` & `Frame 384`)**: All 6 rehearsal-hall ensemble entities (`p02_counter_acrobat`, `p03_block_spotter`, `p04_floor_sweeper_dancer`, `p05_rehearsal_director`, `padded_practice_vault_block`, `rolling_boom_speaker_cart`) must project **100% outside** `shot_1_corner_handstand_reveal`'s camera frustum on **Frame `1`** AND **100% outside** `shot_4_corner_turnover_and_balance`'s camera frustum on **Frame `384`**.\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `384`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `handstand_1_corner_launch`: `p01_lead_acrobat` folding from `inputs/start.png`'s opening stride into first palm contact on `studio_floor_slab` (`start_frame`), **full-body vertical two-palm handstand cartwheel apex** with pelvis and both shoes inverted overhead (`contact_frame`), through sequential two-foot landing heading toward `Studio-East` (`end_frame`).\n  - `diagonal_crossover_vault`: `p01_lead_acrobat` and `p02_counter_acrobat` entering the central opposing crossover (`start_frame`, as `p02_counter_acrobat` drops onto `studio_floor_slab` into the low floor-slide), **airborne crossover vault apex** where `p01_lead_acrobat` is completely airborne (`>= 0.30 m` clear of `studio_floor_slab` and `>= 0.30 m` clear above `p02_counter_acrobat`'s sliding body) (`contact_frame`), through `p01_lead_acrobat`'s clean landing East of `p02_counter_acrobat` (`end_frame`).\n  - `spotter_block_carry_and_brace`: `p03_block_spotter` gripping `padded_practice_vault_block` to carry/slide it `>= 1.8 m` into the central-north rebound lane (`start_frame`), setting it flush onto `studio_floor_slab` and kneeling in a two-hand spotter brace (`contact_frame`), through releasing/re-gripping after `p01_lead_acrobat`'s rebound vault (`end_frame`).\n  - `block_rebound_vault`: `p01_lead_acrobat` planting both palms onto the top deck of `padded_practice_vault_block` (`start_frame`), **mid-vault apex** over the `0.55 m` block with palms bearing load on the block and both feet lifted `>= 0.32 m` clear above `studio_floor_slab` (`contact_frame`), through palm release and westward landing toward the Northwest Studio Corner (`end_frame`).\n  - `handstand_2_corner_return`: `p01_lead_acrobat` planting palms on `studio_floor_slab` inside the sunlit Northwest Studio Corner (`start_frame`), **2nd full-body vertical two-palm handstand turnover apex** (`contact_frame`), through stepping down exclusively onto the **left foot** while keeping the right foot airborne (`>= 0.18 m` off `studio_floor_slab`) into the single-leg crouch balance (`end_frame`).\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何完整性、首尾双帧相机视锥纯净度（零抢镜核验）、双手倒立手掌承重、对角滑铲腾空跨越三维净空、保护员跪姿扶稳跳箱反弹、多角色三维运动轨迹、无穿模及四分镜运镜评测，请严格按下方 JSON 键名保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 物体名称与基于 1 起始的整数帧号（`1` 至 `384`）：\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_acrobat\": { \"object_names\": [\"<mesh_or_armature_of_curly_haired_lead_contemporary_acrobat_P01>\"] },\n    \"p02_counter_acrobat\": { \"object_names\": [\"<mesh_or_armature_of_counter_diagonal_floor_slide_acrobat_P02>\"] },\n    \"p03_block_spotter\": { \"object_names\": [\"<mesh_or_armature_of_vault_block_carrier_and_kneeling_spotter_P03>\"] },\n    \"p04_floor_sweeper_dancer\": { \"object_names\": [\"<mesh_or_armature_of_midground_curved_floorwork_dancer_P04>\"] },\n    \"p05_rehearsal_director\": { \"object_names\": [\"<mesh_or_armature_of_perimeter_walking_rehearsal_director_P05>\"] },\n    \"padded_practice_vault_block\": { \"object_names\": [\"<flat_topped_beveled_studio_practice_vault_block_and_side_handle_meshes>\"] },\n    \"rolling_boom_speaker_cart\": { \"object_names\": [\"<two_tier_rolling_studio_sound_speaker_cart_handle_and_four_caster_wheel_meshes>\"] },\n    \"studio_floor_slab\": { \"object_names\": [\"<flat_subdivided_horizontal_studio_floor_slab_mesh_only_top_at_z_zero>\"] },\n    \"white_studio_corner_walls\": { \"object_names\": [\"<northwest_corner_walls_stepped_upper_soffit_clerestory_mullion_frame_perimeter_walls_and_ceiling_meshes>\"] }\n  },\n  \"shots\": {\n    \"shot_1_corner_handstand_reveal\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 96\n    },\n    \"shot_2_central_crossover_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 97,\n      \"end_frame\": 204\n    },\n    \"shot_3_elevated_block_vault_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 205,\n      \"end_frame\": 300\n    },\n    \"shot_4_corner_turnover_and_balance\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 301,\n      \"end_frame\": 384\n    }\n  },\n  \"events\": {\n    \"handstand_1_corner_launch\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"diagonal_crossover_vault\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"spotter_block_carry_and_brace\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"block_rebound_vault\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"handstand_2_corner_return\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段绑定与独立解耦规则\n- 请将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 的 `bpy.data.objects` 中真实存在的物体名称。\n- **严格多实体解耦**：全部 9 项核心实体（`p01_lead_acrobat`、`p02_counter_acrobat`、`p03_block_spotter`、`p04_floor_sweeper_dancer`、`p05_rehearsal_director`、`padded_practice_vault_block`、`rolling_boom_speaker_cart`、`studio_floor_slab` 与 `white_studio_corner_walls`）必须作为各自独立的网格集合严格解耦：\n  - 严禁将任何角色与道具或建筑墙地合并为同一网格；严禁将 `padded_practice_vault_block` 合并入 `p03_block_spotter`；严禁将 `rolling_boom_speaker_cart` 合并入 `p05_rehearsal_director`。\n  - **独立平坦细分排练厅地坪板 `studio_floor_slab`**：必须将 `studio_floor_slab` 构建为完全独立的水平矩形厚板（垂直厚度 `>= 0.20 m`，网格细分数 `>= 400` 个三角面，平坦上表面严格对齐 `max(v.z) == 0.000 m`）。**严禁将任何墙体、踢脚线、转角挑檐柱、窗框或软包跳箱合并入 `studio_floor_slab`**，以确保支撑脚防滑步高度基准与法向内缩 BVH 接触检测精准解析真实水平地面。\n  - **首尾双帧视锥绝对纯净（第 `1` 帧与第 `384` 帧）**：中段排练厅全部 6 项群舞角色与道具实体（`p02_counter_acrobat`、`p03_block_spotter`、`p04_floor_sweeper_dancer`、`p05_rehearsal_director`、`padded_practice_vault_block`、`rolling_boom_speaker_cart`）在第 `1` 帧必须 **100% 位于 `shot_1_corner_handstand_reveal` 相机视锥之外**，且在第 `384` 帧必须 **100% 位于 `shot_4_corner_turnover_and_balance` 相机视锥之外**。\n- 请将 `\"events\"` 下所有的 `0` 帧号占位符替换为与动画时间轴一致的 1 起始整数帧号（`1` 至 `384`，且满足 `start_frame <= contact_frame <= end_frame`）：\n  - `handstand_1_corner_launch`：`p01_lead_acrobat` 由 `inputs/start.png` 起势迈步俯身单掌初触 `studio_floor_slab`（`start_frame`），经**第一次全身垂直双手倒立侧手翻最高点**（骨盆与双脚垂直倒立于头部与双肩正上方，`contact_frame`），至双脚依次落地朝 `排练厅东` 进入中央排练区（`end_frame`）。\n  - `diagonal_crossover_vault`：`p01_lead_acrobat` 与 `p02_counter_acrobat` 进入中央对角交汇区且 `p02_counter_acrobat` 下潜贴靠 `studio_floor_slab` 低位滑铲旋转（`start_frame`），经**腾空跨越最高点**（`p01_lead_acrobat` 全身离地净空 `>= 0.30 m` 且距下方 `p02_counter_acrobat` 身体最小三维表面净空 `>= 0.30 m`，`contact_frame`），至 `p01_lead_acrobat` 在东侧稳妥屈膝落地（`end_frame`）。\n  - `spotter_block_carry_and_brace`：`p03_block_spotter` 双手握持搬移/推滑 `padded_practice_vault_block` 行进 `>= 1.8 m` 进入中北侧折返通道（`start_frame`），将其平贴安放于 `studio_floor_slab` 并单膝跪地双手扶稳抵住跳箱（`contact_frame`），至 `p01_lead_acrobat` 撑箱反弹腾空完成后转换手位准备撤箱（`end_frame`）。\n  - `block_rebound_vault`：`p01_lead_acrobat` 回冲双手手掌按压 `padded_practice_vault_block` 顶面软垫（`start_frame`），经**撑箱腾空跨越最高点**（手掌承重按压在 `0.55 m` 跳箱顶面、双脚完全腾空距 `studio_floor_slab` 净空 `>= 0.32 m`，`contact_frame`），至推离跳箱朝西北白墙转角落地（`end_frame`）。\n  - `handstand_2_corner_return`：`p01_lead_acrobat` 回到西北白墙阳光转角双手撑地（`start_frame`），经**第二次全身垂直双手倒立翻转最高点**（`contact_frame`），至**仅左脚单独踏地承重**、右脚全程悬空（离地 `>= 0.18 m`）屈膝缓冲收势进入单腿悬停平衡（`end_frame`）。\n",
+  "protocol_md_en": "# Execution & Deliverable Protocol (4D Track — First-and-Last-Frame Constrained 4D Dynamic World Generation)\n\n1. **Workspace & Allowed Inputs**:\n   - Inspect `CASE.json`, `PROMPT.md`, `SCENE_MANIFEST.md`, `inputs/start.png` (Frame `1` boundary spatial anchor), `inputs/end.png` (Frame `384` boundary spatial anchor), and `inputs/granularity_reference.png` (target Fine Articulated Humanoid · Neutral Clay-White geometry and untextured monochrome shading reference) in the current workspace.\n   - Offline sandbox execution only; construct all 3D studio architecture, clerestory window muntin framing, decoupled flat subdivided rehearsal floor slab, practice props, five fine-proportioned articulated humanoid rigs, and 4-shot camera animations procedurally or natively in Blender 4.5 LTS without external asset downloads or UV-projected photo image textures.\n2. **Required Deliverables (`submission/`)**:\n   - `submission/scene.blend`: Complete animated 3D Blender 4.5 LTS scene (`frames 1..384` at `24 fps`) containing the sunlit enclosed contemporary dance rehearsal hall (`white_studio_corner_walls`), isolated flat horizontal floor slab (`studio_floor_slab`, `max(v.z) == 0.000 m`, `>= 0.20 m` thick, `>= 400` triangles), all 5 decoupled fine articulated neutral clay-white humanoids (`p01_lead_acrobat` through `p05_rehearsal_director`), `padded_practice_vault_block`, `rolling_boom_speaker_cart` with four rotatable caster wheels, and the 4-shot camera timeline saved cleanly.\n   - `submission/output.mp4`: Rendered `1280 × 720`, `24 fps`, `384 frames` (`16.0 s`), H.264 (`yuv420p`, no audio) video exported directly from `submission/scene.blend`.\n   - `submission/scene_manifest.json`: Valid JSON conforming strictly to `SCENE_MANIFEST.md`.\n3. **Self-Verification Before Completion**:\n   - Render and visually inspect multi-frame contact sheets across all 4 shots (`Frames 1..96`, `97..204`, `205..300`, `301..384`), paying special attention to Frame `1` vs `inputs/start.png` and Frame `384` vs `inputs/end.png`:\n     * Verify strict dual-boundary frustum purity: **only** `p01_lead_acrobat`, `white_studio_corner_walls`, and `studio_floor_slab` may appear inside Frame `1`'s frustum AND inside Frame `384`'s frustum (all 6 rehearsal-hall ensemble entities `p02_counter_acrobat`, `p03_block_spotter`, `p04_floor_sweeper_dancer`, `p05_rehearsal_director`, `padded_practice_vault_block`, and `rolling_boom_speaker_cart` must project `100%` outside the active camera frustum at both `frame = 1` and `frame = 384`).\n     * Verify untextured matte **Fine Articulated Humanoid · Neutral Clay-White** styling matching `inputs/granularity_reference.png` together with directional sunlight casting the steep-diagonal window-mullion shadow grid onto the Studio-North corner wall, strict `180°` `Studio-South` viewing hemisphere preservation across every cut, genuine two-palm full-body vertical handstand inversions in both `Shot 1` and `Shot 4` (pelvis and both feet inverted overhead, zero head/torso floor penetration), `>= 0.30 m` 3D airborne clearance of `p01_lead_acrobat` vaulting over `p02_counter_acrobat`'s low floor-slide in `Shot 2`, physical two-hand spotter carry/brace and two-palm block vault rebound in `Shot 3` followed by eastward block clearing, slip-free planted walking gait on `p05_rehearsal_director`, and exclusive left-foot touchdown into `inputs/end.png`'s single-leg crouch balance with the right foot continuously airborne (`Z >= 0.18 m`) through Frame `384`.\n",
+  "protocol_md_zh": "# 执行与交付协议（4D 赛道 —— 首尾帧双锚点约束 4D 动态世界生成）\n\n1. **工作区与允许输入**：\n   - 请读取当前工作区中的 `CASE.json`、`PROMPT.md`、`SCENE_MANIFEST.md`、`inputs/start.png`（第 `1` 帧首帧空间与姿态锚点）、`inputs/end.png`（第 `384` 帧末帧空间与姿态锚点）以及 `inputs/granularity_reference.png`（目标「精细肢体 · 纯灰白」白模几何粒度与无贴图素雅泥灰单色着色参考）。\n   - 全程在离线沙盒内通过代码与 Blender 4.5 LTS 原生构建封闭采光现代舞排练厅建筑、高侧窗格栅实体框架、独立平坦细分地坪厚板、排练道具、五名精细比例关节绑定人形角色及四分镜相机动画，禁止外部联网下载资产，禁止将参考照片作为 UV 图像贴图投射到模型表面，亦禁止赋彩色服装贴图。\n2. **必需交付物（`submission/`）**：\n   - `submission/scene.blend`：完整包含阳光白角现代舞排练厅围护结构（`white_studio_corner_walls`）、独立水平细分地坪厚板（`studio_floor_slab`，上表面 `max(v.z) == 0.000 m`，厚度 `>= 0.20 m`，`>= 400` 个三角面）、全部 5 名独立解耦精细肢体纯灰白角色（`p01_lead_acrobat` 至 `p05_rehearsal_director`）、软包练习跳箱（`padded_practice_vault_block`）、带四只可转动万向轮的移动音响推车（`rolling_boom_speaker_cart`）以及 4 分镜相机时间轴的 Blender 4.5 LTS 动态场景（`24 fps`，`1..384` 帧）。\n   - `submission/output.mp4`：由 `submission/scene.blend` 直接渲染输出的 `1280 × 720`、`24 fps`、`384 帧`（`16.0 s`）H.264（`yuv420p`）无音频视频。\n   - `submission/scene_manifest.json`：严格符合 `SCENE_MANIFEST.md` 键名规范的 9 项实体、4 分镜与 5 关键事件清单。\n3. **交付前自检要求**：\n   - 请对全部 4 个分镜区间（`1..96`、`97..204`、`205..300`、`301..384`）抽帧渲染自检，并重点比对第 `1` 帧与 `inputs/start.png`、第 `384` 帧与 `inputs/end.png`：\n     * 核实首尾双边界帧视锥绝对纯净：第 `1` 帧与第 `384` 帧相机视锥内**仅**允许出现 `p01_lead_acrobat`、`white_studio_corner_walls` 与 `studio_floor_slab`（排练厅东侧群舞角色与道具 `p02_counter_acrobat`、`p03_block_spotter`、`p04_floor_sweeper_dancer`、`p05_rehearsal_director`、`padded_practice_vault_block` 与 `rolling_boom_speaker_cart` 在第 `1` 帧与第 `384` 帧均必须 `100%` 严格位于当帧相机视锥之外，严禁抢镜）。\n     * 核实与 `inputs/granularity_reference.png` 完全一致的无贴图哑光「精细肢体 · 纯灰白」几何与单色光影、高侧窗斜阳投射在北侧白墙上的标志性双斜杠窗棂阴影格栅、跨四次切镜严格保持 `180°` `排练厅南` 观测半球轴线、第 1 分镜与第 4 分镜两次真实的全身垂直双手倒立翻转（骨盆与双脚垂直倒立于头部正上方，手掌稳固承重且头部/躯干零穿地）、第 2 分镜 `p01_lead_acrobat` 腾空跃过下方低位滑铲 `p02_counter_acrobat` 的三维净空 `>= 0.30 m`、第 3 分镜 `p03_block_spotter` 跪姿扶稳跳箱供 `p01_lead_acrobat` 双掌撑箱反弹并在其越过后向东撤箱清场、`p05_rehearsal_director` 推车行走支撑脚稳固零滑步，以及末段仅左脚单独踏地屈膝承重、右脚持续悬空（`Z >= 0.18 m`）精准收敛至 `inputs/end.png` 的单腿展臂悬停收势。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_157_gen_img\",\n  \"original_task_id\": \"4d_122_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"first_last_frame\",\n  \"modality\": \"text_and_first_last_frames\",\n  \"title\": \"Start-and-End-Frame Sunlit White-Corner Studio 5-Dancer Acrobatics Ensemble: Dual Full-Body Handstand Inversions, Opposing Vault-Over-Slide Crossover, Braced Block Rebound & Single-Leg Balance Finale\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/start.png\",\n      \"role\": \"first_frame\",\n      \"bytes\": 208683,\n      \"sha256\": \"4961ec01871fc7047c42de54ad45477718b189c9a09ef3da9ba0b6d1651bd165\"\n    },\n    {\n      \"path\": \"inputs/end.png\",\n      \"role\": \"last_frame\",\n      \"bytes\": 273769,\n      \"sha256\": \"7f44d8965c75e185ca05f66552358ca13838ac6cd0eeb61e2b8e28749df3c98a\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 987992,\n      \"sha256\": \"fae6f2d56bc975d0c156084d26a9de8f39ed90abae8a923ae90d19244135c9ca\"\n    }\n  ],\n  \"output_specification\": {\n    \"frames\": 384,\n    \"fps\": 24,\n    \"duration_seconds\": 16.0,\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"output_segment\": \"full_sequence\",\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"contemporary_acrobatics_rehearsal_studio\",\n    \"spatial_complexity\": \"multi_zone_studio_corner_and_rehearsal_hall\",\n    \"capabilities\": [\n      \"dual_boundary_frame_spatial_anchoring\",\n      \"strict_boundary_frustum_photobomb_exclusion\",\n      \"dual_full_body_handstand_inversions\",\n      \"opposing_diagonal_vault_over_slide_crossover\",\n      \"spotter_braced_vault_block_rebound\",\n      \"airborne_right_foot_single_leg_crouch_balance\",\n      \"four_shot_studio_cinematography\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 3,\n      \"edit_or_interaction_count\": 7,\n      \"shot_count\": 4,\n      \"duration_seconds\": 16.0,\n      \"frames\": 384,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+  "eval_spec": {
+    "task_id": "4d_157_gen_img",
+    "track": "4D_Track",
+    "category": "generation",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 13.0,
+      "D2": 15.0,
+      "D3": 24.0,
+      "D4": 23.0,
+      "D5": 12.0,
+      "D6": 13.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_studio_architecture_and_fine_clay_ensemble",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_9_studio_entities_decoupled",
+            "title": "All 9 required studio entities (5 performers p01-p05, padded_practice_vault_block, rolling_boom_speaker_cart, isolated flat studio_floor_slab, and white_studio_corner_walls) present and strictly decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "p01_lead_acrobat",
+                "p02_counter_acrobat",
+                "p03_block_spotter",
+                "p04_floor_sweeper_dancer",
+                "p05_rehearsal_director",
+                "padded_practice_vault_block",
+                "rolling_boom_speaker_cart",
+                "studio_floor_slab",
+                "white_studio_corner_walls"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.75,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_static_studio_architecture_and_floor_world_lock",
+            "title": "Static studio architecture (studio_floor_slab and white_studio_corner_walls) remains world-locked with zero drift across all 384 frames and 4 camera cuts",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "studio_floor_slab",
+                "white_studio_corner_walls"
+              ],
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 8
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.002,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D1_fine_clay_white_humanoids_props_and_sunlit_studio_vlm",
+            "title": "Five fine articulated neutral clay-white humanoids, beveled vault block, 4-caster speaker cart, and sunlit enclosed studio hall with corner soffit & diagonal window-mullion shadow grid match granularity_reference.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                300
+              ],
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/start.png",
+                "inputs/end.png",
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 how faithfully the 3D scene models all 5 humanoids (p01_lead_acrobat with loose curly hair volume, p02_counter_acrobat, p03_block_spotter, p04_floor_sweeper_dancer, p05_rehearsal_director), padded_practice_vault_block with beveled padded top and side carry handles, rolling_boom_speaker_cart with push bar and four distinct round caster wheels, and the enclosed sunlit contemporary dance studio hall (Northwest corner seam with stepped/angled upper corner soffit on the Studio-West return wall, directional sunlight casting the steep-diagonal double-bar and cross-mullion window shadow grid across the Studio-North white wall, and full Studio-East/South/ceiling enclosure) at the Fine Articulated Humanoid Neutral Clay-White style of inputs/granularity_reference.png.",
+              "pass_criteria": "All 5 performers, both studio props, walls, and floor use untextured matte neutral clay-white / light-gray monochrome shading matching inputs/granularity_reference.png (zero RGB colored garments, zero UV photo textures); all 5 humanoids exhibit fine human proportions with clearly articulated shoulders, elbows, wrists, palms/hands, torso/pelvis, knees, ankles, shoes, and distinct hair/cap silhouettes; the Northwest Studio Corner features the stepped upper soffit and directional diagonal window-mullion shadow grid while the wider rehearsal hall is fully enclosed without exposing any empty void.",
+              "deduction_focus": "Deduct strictly from 4 if: characters wear RGB colored clothing (such as yellow tops) or UV-projected photo textures instead of untextured neutral clay-white; humanoids are crude unarticulated capsules/cylinders lacking discernible wrists, palms, knees, ankles, or shoes; the rolling cart lacks four round wheels; the Northwest Corner lacks the stepped upper soffit or directional diagonal window-mullion shadow grid; or wide shots expose an unmodeled empty void."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_dual_boundary_anchor_and_zero_photobomb_alignment",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_frame1_off_camera_ensemble_exclusion_code",
+            "title": "Frame 1 zero-photobomb boundary purity: all 6 rehearsal-hall ensemble actors and props (p02-p05, padded_practice_vault_block, rolling_boom_speaker_cart) project 100% outside Shot 1 camera frustum at Frame 1",
+            "source": "code_blender",
+            "probe_type": "entity_off_camera_at_frame",
+            "critical": true,
+            "params": {
+              "frame": 1,
+              "shot_id": "shot_1_corner_handstand_reveal",
+              "entity_ids": [
+                "p02_counter_acrobat",
+                "p03_block_spotter",
+                "p04_floor_sweeper_dancer",
+                "p05_rehearsal_director",
+                "padded_practice_vault_block",
+                "rolling_boom_speaker_cart"
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.0,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D2_frame384_off_camera_ensemble_exclusion_code",
+            "title": "Frame 384 zero-photobomb boundary purity: all 6 rehearsal-hall ensemble actors and props (p02-p05, padded_practice_vault_block, rolling_boom_speaker_cart) project 100% outside Shot 4 camera frustum at Frame 384",
+            "source": "code_blender",
+            "probe_type": "entity_off_camera_at_frame",
+            "critical": true,
+            "params": {
+              "frame": 384,
+              "shot_id": "shot_4_corner_turnover_and_balance",
+              "entity_ids": [
+                "p02_counter_acrobat",
+                "p03_block_spotter",
+                "p04_floor_sweeper_dancer",
+                "p05_rehearsal_director",
+                "padded_practice_vault_block",
+                "rolling_boom_speaker_cart"
+              ]
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.0,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D2_frame1_start_silhouette_edge_ssim",
+            "title": "Frame 1 lead acrobat windup stride and white studio corner structural silhouette alignment against inputs/start.png (Corner-ROI Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "inputs/start.png",
+              "frame": 1,
+              "roi_xywh_norm": [
+                0.15,
+                0.08,
+                0.72,
+                0.92
+              ]
+            },
+            "norm": {
+              "tau_floor": 0.18,
+              "tau_ceil": 0.52
+            }
+          },
+          {
+            "id": "CP_D2_frame384_end_silhouette_edge_ssim",
+            "title": "Frame 384 single-leg crouch balance and white studio corner structural silhouette alignment against inputs/end.png (Corner-ROI Edge-SSIM)",
+            "source": "code_image",
+            "critical": false,
+            "params": {
+              "metric": "edge_ssim",
+              "ref_image": "inputs/end.png",
+              "frame": 384,
+              "roi_xywh_norm": [
+                0.12,
+                0.12,
+                0.72,
+                0.88
+              ]
+            },
+            "norm": {
+              "tau_floor": 0.18,
+              "tau_ceil": 0.52
+            }
+          },
+          {
+            "id": "CP_D2_dual_boundary_pose_and_corner_seam_fidelity_vlm",
+            "title": "Pixel-accurate dual-boundary anchoring: Frame 1 reproduces inputs/start.png windup stride and Frame 384 reproduces inputs/end.png single-leg airborne-right-foot balance with ONLY p01_lead_acrobat visible on both boundary frames (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                8,
+                16,
+                368,
+                376,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "reference_images": [
+                "inputs/start.png",
+                "inputs/end.png",
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Compare opening Frames 1..16 against inputs/start.png and closing Frames 368..384 against inputs/end.png on 0-4 (respecting the neutral clay-white styling required by inputs/granularity_reference.png): (1) On Frame 1, is ONLY p01_lead_acrobat visible inside the sunlit white Northwest Studio Corner — vertical corner seam and stepped upper soffit near center (~50-54%), diagonal double-bar window shadow grid on the right wall, right sneaker planted forward pointing screen-right, left heel lifted behind on screen-left, torso leaning into the turn with right arm extended backward-left and left elbow bent forward-right, and ZERO ensemble dancers or props visible? (2) On Frame 384, is ONLY p01_lead_acrobat visible inside the same corner shifted to inputs/end.png's framing — vertical corner seam and stepped upper soffit near x ~ 21% on screen-left, diagonal window shadow grid behind P01, P01 balanced low on a deeply flexed planted left leg near bottom-center (x ~ 55%, shoe pointing screen-right) while the right leg is lifted bent clear off the floor to screen-right (x ~ 65%), torso pitched deeply low and forward-downward with P01's upper back and crown of the head facing toward the Studio-South camera (curly hair fanning upward), anatomical left arm reaching low to screen-left (x ~ 27%) and anatomical right arm reaching high to upper screen-right (x ~ 70%), with ZERO residual ensemble actors or props visible?",
+              "pass_criteria": "Both Frame 1 and Frame 384 match inputs/start.png and inputs/end.png respectively in solo-performer frustum purity, Northwest Corner seam + stepped upper soffit placement, diagonal window-mullion shadow alignment, and exact 3D body/limb/shoe/arm orientation (including Frame 384's pitched torso with upper back and crown of the head facing toward the camera, planted flexed left leg at x ~ 55%, lifted airborne right leg at x ~ 65%, and wide diagonal counter-balance arms).",
+              "deduction_focus": "Deduct heavily if any ensemble performer (p02-p05), vault block, or speaker cart photobombs Frame 1 or Frame 384; if P01 faces or steps the wrong screen direction on Frame 1; if P01 faces chest-up/frontal instead of upper-back-and-crown toward the camera or rests both feet on the floor on Frame 384; or if either boundary camera viewpoint starkly mismatches its reference anchor."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_handstand_supports_vault_clearances_and_non_penetration",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_handstand1_planted_palm_floor_support_code",
+            "title": "1st Handstand Cartwheel grounded floor support: p01_lead_acrobat maintains <= 32mm physical palm/shoe support contact on studio_floor_slab for >= 36 frames across handstand_1_corner_launch (zero mid-air levitation)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_lead_acrobat",
+              "entity_b": "studio_floor_slab",
+              "event_id": "handstand_1_corner_launch",
+              "contact_thresh_m": 0.032,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 12.0,
+              "tau_ceil": 36.0
+            }
+          },
+          {
+            "id": "CP_D3_crossover_p01_airborne_floor_clearance_code",
+            "title": "Genuine airborne crossover leap: p01_lead_acrobat clears studio_floor_slab by >= 0.30m minimum 3D gap across all vertices at diagonal_crossover_vault apex (contact_frame)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_lead_acrobat",
+              "entity_b": "studio_floor_slab",
+              "event_id": "diagonal_crossover_vault",
+              "use_contact_frame": true,
+              "contact_pad_frames": 1,
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.1,
+              "tau_ceil": 0.3
+            }
+          },
+          {
+            "id": "CP_D3_crossover_p01_over_p02_3d_clearance_code",
+            "title": "Safe 3D vault-over-slide separation: p01_lead_acrobat maintains >= 0.30m minimum 3D surface clearance above p02_counter_acrobat at diagonal_crossover_vault apex (contact_frame)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_lead_acrobat",
+              "entity_b": "p02_counter_acrobat",
+              "event_id": "diagonal_crossover_vault",
+              "use_contact_frame": true,
+              "contact_pad_frames": 1,
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.08,
+              "tau_ceil": 0.3
+            }
+          },
+          {
+            "id": "CP_D3_crossover_p02_low_floor_slide_contact_code",
+            "title": "Grounded low floor-slide: p02_counter_acrobat maintains <= 35mm sliding contact with studio_floor_slab for >= 28 frames during diagonal_crossover_vault",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p02_counter_acrobat",
+              "entity_b": "studio_floor_slab",
+              "event_id": "diagonal_crossover_vault",
+              "contact_thresh_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 12.0,
+              "tau_ceil": 28.0
+            }
+          },
+          {
+            "id": "CP_D3_p03_vault_block_carry_and_kneeling_brace_contact_code",
+            "title": "Spotter physical grip and kneeling brace: p03_block_spotter maintains <= 38mm hand contact on padded_practice_vault_block for >= 90 frames across carry placement and vault bracing (zero telekinetic block movement)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p03_block_spotter",
+              "entity_b": "padded_practice_vault_block",
+              "event_id": "spotter_block_carry_and_brace",
+              "contact_thresh_m": 0.038,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 30.0,
+              "tau_ceil": 90.0
+            }
+          },
+          {
+            "id": "CP_D3_p01_two_palm_vault_block_push_contact_code",
+            "title": "Two-palm rebound vault contact: p01_lead_acrobat maintains <= 38mm palm contact against padded_practice_vault_block for >= 11 frames during block_rebound_vault",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_lead_acrobat",
+              "entity_b": "padded_practice_vault_block",
+              "event_id": "block_rebound_vault",
+              "contact_thresh_m": 0.038,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 4.0,
+              "tau_ceil": 11.0
+            }
+          },
+          {
+            "id": "CP_D3_p01_vault_block_airborne_foot_lift_code",
+            "title": "Full-body foot lift over 0.55m vault block: p01_lead_acrobat clears studio_floor_slab by >= 0.32m across all vertices at block_rebound_vault apex (contact_frame)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_lead_acrobat",
+              "entity_b": "studio_floor_slab",
+              "event_id": "block_rebound_vault",
+              "use_contact_frame": true,
+              "contact_pad_frames": 1,
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.12,
+              "tau_ceil": 0.32
+            }
+          },
+          {
+            "id": "CP_D3_p05_speaker_cart_push_and_floor_contact_code",
+            "title": "Director push-bar grasp and grounded caster roll: p05_rehearsal_director and studio_floor_slab both maintain <= 38mm contact with rolling_boom_speaker_cart for >= 140 frames across active perimeter walk",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": false,
+            "params": {
+              "multi_entity_a": [
+                "p05_rehearsal_director",
+                "studio_floor_slab"
+              ],
+              "entity_b": "rolling_boom_speaker_cart",
+              "frame_range": [
+                97,
+                275
+              ],
+              "contact_thresh_m": 0.038,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 45.0,
+              "tau_ceil": 140.0
+            }
+          },
+          {
+            "id": "CP_D3_handstand2_and_single_leg_finale_floor_support_code",
+            "title": "Grounded 2nd Handstand palm support and planted left-foot single-leg balance on studio_floor_slab over Frames 314-384 (p90 gap <= 25mm, zero floating)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_lead_acrobat",
+              "entity_b": "studio_floor_slab",
+              "frame_range": [
+                314,
+                384
+              ],
+              "stride": 2,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.085
+            }
+          },
+          {
+            "id": "CP_D3_critical_actor_and_prop_collision_avoidance_bvh",
+            "title": "Zero inter-actor and actor-obstacle mesh interpenetration across 5 non-touching ensemble pairs over all 384 frames (2.5mm inset BVH check, stride 2)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "p01_lead_acrobat",
+                  "p02_counter_acrobat"
+                ],
+                [
+                  "p01_lead_acrobat",
+                  "p03_block_spotter"
+                ],
+                [
+                  "p01_lead_acrobat",
+                  "p04_floor_sweeper_dancer"
+                ],
+                [
+                  "p02_counter_acrobat",
+                  "padded_practice_vault_block"
+                ],
+                [
+                  "p04_floor_sweeper_dancer",
+                  "rolling_boom_speaker_cart"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.002,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_load_bearing_support_non_penetration_bvh",
+            "title": "Load-bearing floor and vault-block contact non-penetration across p01_lead_acrobat, padded_practice_vault_block, rolling_boom_speaker_cart, and subdivided studio_floor_slab (8mm contact-skin BVH check)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "p01_lead_acrobat",
+                  "studio_floor_slab"
+                ],
+                [
+                  "p01_lead_acrobat",
+                  "padded_practice_vault_block"
+                ],
+                [
+                  "padded_practice_vault_block",
+                  "studio_floor_slab"
+                ],
+                [
+                  "rolling_boom_speaker_cart",
+                  "studio_floor_slab"
+                ]
+              ],
+              "contact_skin_m": 0.008,
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.25
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_dual_inversion_crossover_vault_and_ensemble_causality",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_p01_outbound_hall_excursion_code",
+            "title": "Outbound rehearsal-hall excursion: p01_lead_acrobat travels >= 4.8m path and >= 3.6m net displacement Eastward out of the Northwest Corner into the central hall over Frames 1-195",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                195
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "p01_lead_acrobat",
+                  "min_travel_m": 4.8,
+                  "min_net_displacement_m": 3.6
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_p01_westward_rebound_return_to_corner_code",
+            "title": "Inbound block-vault return excursion: p01_lead_acrobat travels >= 4.5m path and >= 3.4m net displacement Westward back into the Northwest Studio Corner over Frames 196-384",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                196,
+                384
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "p01_lead_acrobat",
+                  "min_travel_m": 4.5,
+                  "min_net_displacement_m": 3.4
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_all_6_ensemble_actors_and_props_trajectories_code",
+            "title": "100% ensemble 3D trajectory verification: p02 (>= 5.0m / >= 1.2m net), p03 (>= 3.4m / >= 0.8m net) & vault block (>= 3.2m / >= 0.8m net), p04 curved floorwork (>= 4.0m / >= 1.8m net), and p05 & speaker cart (>= 4.2m / >= 3.5m net) actively traverse the rehearsal hall",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                384
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "p02_counter_acrobat",
+                  "min_travel_m": 5.0,
+                  "min_net_displacement_m": 1.2
+                },
+                {
+                  "entity_id": "p03_block_spotter",
+                  "min_travel_m": 3.4,
+                  "min_net_displacement_m": 0.8
+                },
+                {
+                  "entity_id": "padded_practice_vault_block",
+                  "min_travel_m": 3.2,
+                  "min_net_displacement_m": 0.8
+                },
+                {
+                  "entity_id": "p04_floor_sweeper_dancer",
+                  "min_travel_m": 4.0,
+                  "min_net_displacement_m": 1.8
+                },
+                {
+                  "entity_id": "p05_rehearsal_director",
+                  "min_travel_m": 4.2,
+                  "min_net_displacement_m": 3.5
+                },
+                {
+                  "entity_id": "rolling_boom_speaker_cart",
+                  "min_travel_m": 4.2,
+                  "min_net_displacement_m": 3.5
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_dual_handstand_inversions_and_single_leg_landing_causality_vlm",
+            "title": "Physical causality of both Full-Body Handstand Inversions (Shot 1 & Shot 4) and exclusive Left-Foot Touchdown with continuously Airborne Right Foot (Z >= 0.18m) into end.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                20,
+                38,
+                54,
+                72,
+                314,
+                328,
+                342,
+                356,
+                370,
+                384
+              ],
+              "clip_pad_frames": 4,
+              "reference_images": [
+                "inputs/start.png",
+                "inputs/end.png"
+              ],
+              "question": "Evaluate on 0-4 the physical cause-and-effect execution of BOTH full-body handstand inversions and the closing single-leg balance: (1) In Shot 1 (Frames 1-78), does p01_lead_acrobat carry forward-right momentum from inputs/start.png into sequential two-palm floor plants, push off the floor, and achieve a genuine full-body vertical handstand cartwheel inversion (pelvis and both shoes inverted vertically above head and shoulders, full weight borne on non-sliding planted palms, zero head/torso floor penetration) before touching feet down into the central hall? (2) In Shot 4 (Frames 308-384), returning into the sunlit corner, does p01_lead_acrobat plant both palms on studio_floor_slab for a genuine 2nd full-body vertical handstand turnover (Frames 312-348, rotating pelvis longitudinally over the planted palms), then step down EXCLUSIVELY onto the left sneaker while keeping the right sneaker continuously airborne (>= 0.18m off the floor, NEVER touching down for a two-foot landing) and yielding through the left knee/hip with wide counter-balance arms into inputs/end.png?",
+              "pass_criteria": "Both handstands achieve true full-body vertical inversion (pelvis and both shoes above head and shoulders) supported solely on planted non-sliding palms without head/torso floor clipping, and the Shot 4 dismount lands exclusively on the flexed left foot while keeping the right foot continuously airborne (>= 0.18m clear of the floor) all the way into Frame 384.",
+              "deduction_focus": "Deduct strictly from 4 if: either handstand fails to invert pelvis and feet vertically above the head (e.g. a low crouch or half-hop instead of a true handstand); palms hover above the floor or head/shoulders clip into the floor; or the right foot touches the floor during the Shot 4 landing before lifting back up to fake inputs/end.png."
+            }
+          },
+          {
+            "id": "CP_D4_crossover_vault_braced_block_rebound_and_corner_clear_vlm",
+            "title": "Mid-sequence multi-agent causality: airborne crossover vault over P02's low floor-slide, P03's pre-arrival block placement & kneeling brace, P01's two-palm block rebound, and Eastward corner clearing (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                97,
+                315
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the multi-performer causal choreography across Shots 2 and 3 (Frames 97-315): (1) In Shot 2, do p01_lead_acrobat and p02_counter_acrobat converge on an opposing diagonal where p02 drops into a low sweeping floor-slide (torso Z <= 0.45m) directly underneath p01's explosive Earth-gravity airborne vaulting cartwheel leap (clearing p02 cleanly in 3D without collision)? (2) Simultaneously, does p03_block_spotter physically carry/slide padded_practice_vault_block into p01's westward return lane and drop to a kneeling two-hand brace BEFORE p01 rebounds back? (3) In Shot 3, does p01 sprint back Westward, plant both palms onto the top face of the braced padded_practice_vault_block (with p03 holding it stationary against shear), and vault cleanly over it toward the Northwest Corner? (4) Immediately after p01's vault, does p03 pull/carry padded_practice_vault_block Eastward out of the corner sightline while p02 spirals Eastward, p04 performs a continuous curved contemporary phrase, and p05 pushes rolling_boom_speaker_cart along the perimeter?",
+              "pass_criteria": "Clean causal sequencing across all 5 performers and 2 props: collision-free airborne crossover vault over low floor-slide, timely spotter block placement and braced kneeling resistance before two-palm vault rebound, post-vault Eastward block clearing out of the Northwest Corner sightline, and continuous organic background rehearsal by P04 and P05.",
+              "deduction_focus": "Deduct strictly from 4 if: padded_practice_vault_block slides telekinetically without P03's hands or skids away unbraced during P01's vault; P01 runs around the block or passes through it instead of vaulting off its top face with both palms; P01 and P02 miss each other in separate lanes instead of executing an over-under crossover; or P04/P05 stand frozen like statues."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_four_shot_studio_acrobatics_cinematography",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_corner_lock_to_hall_reveal_dolly_code",
+            "title": "Shot 1 (Frames 1-96) holds start.png opening framing then executes >= 2.2m backward/Eastward reveal dolly while keeping p01_lead_acrobat (including 2.05m handstand shoes) safely inside frustum",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_corner_handstand_reveal",
+              "must_frame_entities": [
+                "p01_lead_acrobat"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.2,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot2_central_crossover_lateral_dolly_code",
+            "title": "Shot 2 (Frames 97-204) wide lateral studio tracking dolly executes >= 2.8m 3D camera travel while keeping p01, p02, p03, and padded_practice_vault_block continuously framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_central_crossover_dolly",
+              "must_frame_entities": [
+                "p01_lead_acrobat",
+                "p02_counter_acrobat",
+                "p03_block_spotter",
+                "padded_practice_vault_block"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.8,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot3_elevated_diagonal_rebound_crane_code",
+            "title": "Shot 3 (Frames 205-300) elevated 3/4 diagonal crane executes >= 2.5m Westward 3D sweep while keeping p01_lead_acrobat, padded_practice_vault_block, and p03_block_spotter framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_elevated_block_vault_crane",
+              "must_frame_entities": [
+                "p01_lead_acrobat",
+                "padded_practice_vault_block",
+                "p03_block_spotter"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 2.5,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot4_corner_turnover_to_end_anchor_code",
+            "title": "Shot 4 (Frames 301-384) corner tracking camera executes >= 1.1m settling dolly keeping 2nd handstand shoes inside frustum before locking onto exact inputs/end.png framing",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_4_corner_turnover_and_balance",
+              "must_frame_entities": [
+                "p01_lead_acrobat"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.1,
+              "stride": 3
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_four_shot_cuts_hemisphere_and_sightlines_vlm",
+            "title": "Four-shot studio cinematography (locked start.png hold & reveal dolly @1-96 -> lateral crossover dolly @97-204 -> elevated 3/4 rebound crane @205-300 -> corner tracking & locked end.png hold @301-384) and strict 180-deg Studio-South hemisphere (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                18,
+                372
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-96, 97-204, 205-300, 301-384): (1) Distinct focal/elevation grammar from Shot 1's locked corner opening (Frames 1-24) and smooth pullback reveal (Frames 25-96), to Shot 2's wide lateral tracking dolly framing the crossover and multi-depth ensemble, up to Shot 3's elevated (~2.3-2.8m) 3/4 diagonal crane sweeping Westward with the block rebound vault, and down to Shot 4's corner tracking settle into a locked inputs/end.png hold (Frames 363-384); (2) Strict 180-degree Studio-South viewing hemisphere preservation so the Northwest Corner (Studio-West) always stays toward screen-left and the wider rehearsal hall (Studio-East) always stays toward screen-right across every cut; (3) Clean unobstructed sightlines onto palm plants, airborne crossover gap, two-palm block vault, and single-leg touchdown without cropping inverted handstand shoes.",
+              "pass_criteria": "Crisp match-on-action cuts at Frames 97, 205, and 301, smooth damped camera acceleration/deceleration into locked boundary holds at Frames 1-24 and 363-384, unwavering screen-left (Studio-West corner) vs screen-right (Studio-East hall) 180-degree spatial consistency, and generous framing margin around highest inverted shoes and lowest floor contact patches.",
+              "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping the white corner to screen-right), if a camera clips through studio walls or actors, if foreground actors occlude the handstands, crossover gap, or block vault, or if inverted handstand feet or planted shoes are cropped off-frame."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_acrobatic_weight_transfer_and_grounded_ensemble_gait",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_director_active_walk_anti_foot_skating_code",
+            "title": "Grounded walking stance stability of p05_rehearsal_director on flat subdivided studio_floor_slab over core active cart-pushing walk window Frames 105-255 (p75 horizontal slip speed <= 0.08 m/s, stride 1)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": false,
+            "params": {
+              "actor_ids": [
+                "p05_rehearsal_director"
+              ],
+              "floor_entity": "studio_floor_slab",
+              "frame_range": [
+                105,
+                255
+              ],
+              "stance_margin_m": 0.035,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.08,
+              "eps_max": 0.45
+            }
+          },
+          {
+            "id": "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm",
+            "title": "Full-body acrobatic & contemporary dance naturalness: wrist/shoulder load compression in handstands, parabolic flight & landing flexion, fluid floor-slide & spiral phrases, weighted block carry, and rolling cart walk (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                384
+              ],
+              "clip_pad_frames": 0,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the full-body biomechanical naturalness and weight-transfer kinematics across all 5 performers and rolling cart over the 16.0s sequence: (1) Does p01_lead_acrobat exhibit genuine anticipation, wrist/elbow/shoulder load bearing on non-sliding planted palms during both handstands, smooth Earth-gravity parabolic flight and hip/leg articulation during the crossover leap and two-palm block vault, and deep organic left-ankle/knee/hip compression with continuous upper-body/arm counter-balance during the single-leg landing (zero rigid T-pose rotation or abrupt dead-stop keyframe freeze)? (2) Does p02_counter_acrobat drop smoothly into the rotational floor-slide and spiral organically back up to standing? (3) Does p03_block_spotter display genuine weighted torso/knee flexion while carrying and bracing padded_practice_vault_block? (4) Do p04_floor_sweeper_dancer move with continuous contemporary spiral flow and p05_rehearsal_director walk with alternating planted steps while rolling_boom_speaker_cart's four caster wheels rotate smoothly?",
+              "pass_criteria": "Fluid, physically weighted acrobatics and contemporary dance biomechanics across all 5 performers: non-sliding planted palm and shoe supports, visible joint flexion/extension under load, smooth parabolic aerial arcs, natural curly-hair/limb follow-through into the single-leg balance, and slip-free footsteps with rotating caster wheels on the director's sound cart.",
+              "deduction_focus": "Deduct strictly from 4 for rigid mannequin-like torso spinning without limb articulation, sliding planted hands during handstands, ice-skating footsteps on walking/running actors, abrupt linear velocity kinks or mid-air pauses, or frozen non-rotating cart wheels."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_9_studio_entities_decoupled": {
+      "title": "全部 9 项排练厅核心实体（5 名精细角色 p01–p05、软包练习跳箱、移动音响推车、独立平坦细分地坪厚板与白墙阳光排练厅围护结构）齐全且严格独立解耦"
+    },
+    "CP_D1_static_studio_architecture_and_floor_world_lock": {
+      "title": "静态排练厅建筑与地板（studio_floor_slab 与 white_studio_corner_walls）跨 384 帧与四次切镜世界坐标零漂移锁定（<= 2 mm）"
+    },
+    "CP_D1_fine_clay_white_humanoids_props_and_sunlit_studio_vlm": {
+      "title": "5 名精细肢体纯灰白角色、带提手软包跳箱、四轮移动音响推车及带顶部阶梯挑檐与高侧窗斜向双杠窗棂阴影格栅的全封闭排练厅严格匹配粒度参考图（0–4 五档锚定）",
+      "criteria": "4分要求全员5名角色、2件道具与墙地均采用无贴图哑光素雅纯灰白着色（零彩色服装、零照片UV贴图），角色具精细关节手腕手掌脚踝舞鞋与高辨识度发型帽饰，西北转角具顶部阶梯挑檐与真实平行光投射的陡斜窗棂阴影格栅，且四面墙与顶棚完全封闭无虚空。"
+    },
+    "CP_D2_frame1_off_camera_ensemble_exclusion_code": {
+      "title": "第 1 帧零抢镜首帧视锥纯净度探针：东侧排练厅全部 6 项群舞角色与道具（p02–p05、软包跳箱、音响推车）在第 1 帧 100% 严格位于 Shot 1 相机视锥之外"
+    },
+    "CP_D2_frame384_off_camera_ensemble_exclusion_code": {
+      "title": "第 384 帧零抢镜末帧视锥纯净度探针：东侧排练厅全部 6 项群舞角色与道具（p02–p05、软包跳箱、音响推车）在第 384 帧 100% 严格位于 Shot 4 相机视锥之外"
+    },
+    "CP_D2_frame1_start_silhouette_edge_ssim": {
+      "title": "第 1 帧领舞者交叉步起势与西北白墙转角结构剪影对齐 inputs/start.png（转角核心区 Edge-SSIM）"
+    },
+    "CP_D2_frame384_end_silhouette_edge_ssim": {
+      "title": "第 384 帧单腿屈膝展臂悬停收势与西北白墙转角结构剪影对齐 inputs/end.png（转角核心区 Edge-SSIM）"
+    },
+    "CP_D2_dual_boundary_pose_and_corner_seam_fidelity_vlm": {
+      "title": "首尾双边界帧严格 1:1 空间与姿态锚定：第 1 帧精准还原 start.png 向右迈步起势、第 384 帧精准还原 end.png 上背与头顶朝向相机前俯、左腿深屈支撑且右脚悬空展臂平衡，首尾两帧均仅 p01 独舞可见（0–4 五档锚定）",
+      "criteria": "4分要求第1帧与第384帧均严格仅有p01_lead_acrobat与阳光白角可见（零群舞或道具抢镜），转角竖缝与顶部阶梯挑檐位置（第1帧居中约50%、第384帧左移至约21%）、北墙斜向窗棂光影以及首帧交叉步起势、末帧上背部与头顶朝向相机深俯前倾+左腿深屈单足支撑（x~55%）+右腿向画面右侧悬空曲起（x~65%）+左臂左下右臂右上对角展臂剪影均精准还原参考图。"
+    },
+    "CP_D3_handstand1_planted_palm_floor_support_code": {
+      "title": "第一次双手倒立侧手翻真实地面承重探针：handstand_1_corner_launch 期间 p01_lead_acrobat 与 studio_floor_slab 保持 <= 32 mm 掌/鞋支撑接触持续 >= 36 帧（零悬空漂浮）"
+    },
+    "CP_D3_crossover_p01_airborne_floor_clearance_code": {
+      "title": "对角交汇真实抛物线腾空离地探针：diagonal_crossover_vault 最高点帧（contact_frame）p01_lead_acrobat 全身距 studio_floor_slab 最小三维离地净空 >= 0.30 m"
+    },
+    "CP_D3_crossover_p01_over_p02_3d_clearance_code": {
+      "title": "对角腾空跨越滑铲安全三维净空探针：diagonal_crossover_vault 最高点帧（contact_frame）p01_lead_acrobat 距下方 p02_counter_acrobat 最小三维表面净空 >= 0.30 m"
+    },
+    "CP_D3_crossover_p02_low_floor_slide_contact_code": {
+      "title": "反向舞者低位贴地滑铲接触探针：diagonal_crossover_vault 期间 p02_counter_acrobat 与 studio_floor_slab 保持 <= 35 mm 贴地滑行接触持续 >= 28 帧"
+    },
+    "CP_D3_p03_vault_block_carry_and_kneeling_brace_contact_code": {
+      "title": "保护员双手搬移与单膝跪姿扶箱接触探针：spotter_block_carry_and_brace 期间 p03_block_spotter 与 padded_practice_vault_block 保持 <= 38 mm 物理握扶接触持续 >= 90 帧（零隔空自滑）"
+    },
+    "CP_D3_p01_two_palm_vault_block_push_contact_code": {
+      "title": "领舞者双掌撑按软包跳箱顶面反弹接触探针：block_rebound_vault 期间 p01_lead_acrobat 与 padded_practice_vault_block 保持 <= 38 mm 掌箱推撑接触持续 >= 11 帧"
+    },
+    "CP_D3_p01_vault_block_airborne_foot_lift_code": {
+      "title": "撑箱跨越全身双脚腾空离地探针：block_rebound_vault 最高点帧（contact_frame）p01_lead_acrobat 全身与双脚距 studio_floor_slab 最小离地净空 >= 0.32 m"
+    },
+    "CP_D3_p05_speaker_cart_push_and_floor_contact_code": {
+      "title": "排练指导双手扶把推车及万向轮贴地滚动探针：Frames 97–275 期间 p05_rehearsal_director 与 studio_floor_slab 同步与 rolling_boom_speaker_cart 保持 <= 38 mm 接触持续 >= 140 帧"
+    },
+    "CP_D3_handstand2_and_single_leg_finale_floor_support_code": {
+      "title": "第二次双手倒立掌撑与末段左脚单足支撑贴地探针：Frames 314–384 全程 p01_lead_acrobat 与 studio_floor_slab 保持稳固承重接触（p90 间隙 <= 25 mm，零悬浮）"
+    },
+    "CP_D3_critical_actor_and_prop_collision_avoidance_bvh": {
+      "title": "五组关键非接触角色与道具配对（p01-p02、p01-p03、p01-p04、p02-跳箱、p04-推车）全片 384 帧零体积穿模（2.5 mm 内缩 BVH 逐 2 帧严苛检测）"
+    },
+    "CP_D3_load_bearing_support_non_penetration_bvh": {
+      "title": "承重接触面抗深陷穿模探针：p01、软包跳箱、移动音响推车与独立细分地坪厚板 studio_floor_slab 全片 384 帧无穿地深陷（8 mm 接触表皮内缩 BVH 检测）"
+    },
+    "CP_D4_p01_outbound_hall_excursion_code": {
+      "title": "领舞者去程出角冲入中央大厅三维位移探针：Frames 1–195 期间 p01_lead_acrobat 累计路径 >= 4.8 m 且向东远离西北转角净位移 >= 3.6 m"
+    },
+    "CP_D4_p01_westward_rebound_return_to_corner_code": {
+      "title": "领舞者撑箱反弹西向折返白角三维位移探针：Frames 196–384 期间 p01_lead_acrobat 累计路径 >= 4.5 m 且向西返回西北转角净位移 >= 3.4 m"
+    },
+    "CP_D4_all_6_ensemble_actors_and_props_trajectories_code": {
+      "title": "全场其余 6 项运动体 100% 三维轨迹与净位移覆盖核验：p02（>= 5.0 m / 净 >= 1.2 m）、p03（>= 3.4 m / 净 >= 0.8 m）与跳箱（>= 3.2 m / 净 >= 0.8 m）、p04 弧线现代舞（>= 4.0 m / 净 >= 1.8 m）、p05 与音响推车（>= 4.2 m / 净 >= 3.5 m）真实空间运动"
+    },
+    "CP_D4_dual_handstand_inversions_and_single_leg_landing_causality_vlm": {
+      "title": "首尾两次全身垂直双手倒立翻转（Shot 1 & Shot 4）与末段仅左脚单独踏地、右脚全程悬空（Z >= 0.18 m）落入 end.png 的物理因果链（0–4 五档锚定）",
+      "criteria": "4分要求两次双手倒立均实现真正的骨盆与双脚垂直倒立过顶、双掌稳固撑地零滑移且头肩零穿地；第4分镜倒立下落后必须仅由左脚单独踏地屈膝缓冲承重，右脚自倒立离地起至第384帧全程保持离地悬空（>=0.18m）绝不双脚落地后再抬脚作弊。"
+    },
+    "CP_D4_crossover_vault_braced_block_rebound_and_corner_clear_vlm": {
+      "title": "中段五人排练厅并发物理因果链：对角低位滑铲腾空跨越 + 保护员提前搬箱跪姿抵稳 + 领舞者双掌撑箱反弹折返 + 撑箱后向东撤箱清角及外围群舞推车协同（0–4 五档锚定）",
+      "criteria": "4分要求P02低位贴地滑铲从P01抛物线腾空跨越正下方无碰撞穿过；P03在P01折返前将跳箱搬入通道并单膝跪地双手抵稳，P01双掌真实按压跳箱顶面腾空越过且跳箱零滑移；随后P03携箱向东撤离转角视线，P04连续弧线舞动、P05稳步推行音响推车。"
+    },
+    "CP_D5_shot1_corner_lock_to_hall_reveal_dolly_code": {
+      "title": "分镜 1（Frames 1–96）首帧锁定与后拉右摇揭示探针：相机三维位移 >= 2.2 m 且全程安全框入 p01（含高达 2.05 m 的倒立双脚）"
+    },
+    "CP_D5_shot2_central_crossover_lateral_dolly_code": {
+      "title": "分镜 2（Frames 97–204）中央排练厅宽幅横向推轨探针：相机三维位移 >= 2.8 m 且全程稳框 p01、p02、p03 与软包练习跳箱"
+    },
+    "CP_D5_shot3_elevated_diagonal_rebound_crane_code": {
+      "title": "分镜 3（Frames 205–300）高机位四分之三斜向折返摇臂探针：相机向西三维横掠 >= 2.5 m 且全程稳框 p01、软包跳箱与保护员 p03"
+    },
+    "CP_D5_shot4_corner_turnover_to_end_anchor_code": {
+      "title": "分镜 4（Frames 301–384）白角跟拍推进与落幅锁定探针：相机平滑推进 >= 1.1 m 完整框入第二次倒立双脚并无缝锁定 end.png 终帧构图"
+    },
+    "CP_D5_four_shot_cuts_hemisphere_and_sightlines_vlm": {
+      "title": "四分镜现代舞排练厅视听语言（首帧锁定与后拉揭示 @1–96 -> 横向交汇推轨 @97–204 -> 高机位折返摇臂 @205–300 -> 转角推进定格 end.png @301–384）及排练厅南 180° 半球轴线一致性（0–4 五档锚定）",
+      "criteria": "4分要求@97/@205/@301准时动作顺接切镜，首尾分别在1–24帧与363–384帧平顺锁定参考图机位，全程严守排练厅西（白墙转角）在左、排练厅东（开阔大厅）在右的180°轴线不翻转，且两次倒立最高脚尖与全部掌/足接触点清晰无遮挡不裁切。"
+    },
+    "CP_D6_director_active_walk_anti_foot_skating_code": {
+      "title": "核心连续推车步行窗口（Frames 105–255，逐帧 stride 1）排练指导防滑步探针：p05_rehearsal_director 在独立平坦 studio_floor_slab 上的支撑脚水平滑移速度（p75 <= 0.08 m/s）"
+    },
+    "CP_D6_handstand_biomechanics_aerial_vault_and_ensemble_kinematics_vlm": {
+      "title": "全员五角色与推车生物力学自然度：双手倒立腕肘肩真实承重、抛物线腾空与单腿深屈缓冲平衡、低位滑铲旋身起立、负重搬箱抵扶、弧线现代舞流动及交替踏步万向轮滚动（0–4 五档锚定）",
+      "criteria": "4分要求P01两次倒立手掌锁死地面且腕肩有真实承重感、空中跨越与撑箱弧线顺畅、单腿落地有深沉踝膝髋屈曲卸力与双臂卷发随动平衡（零僵硬T姿旋转或突兀死冻结），P02滑铲起立连贯，P03搬箱扶箱具真实负重倾角，P04舞姿流畅，P05交替踏步零溜冰且推车四轮真实滚动。"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}

@@ -1,0 +1,1310 @@
+{
+  "task_id": "4d_137_gen_img",
+  "title_en": "Four-Shot Multi-Reference Apartment Renovation Crew Operation: Two-Person Sofa Clearance, Casement Ventilation & Masking Prep, Newspaper Drop-Cloth Gravity Paint-Drip Protection, and Spotter-Braced Chair-Climb 5-Stroke Diminishing Wall Painting",
+  "title_zh": "多参考图公寓装修四人班组协同生成：双人前移绿沙发清场、平开窗通风与遮蔽胶带准备、铺报护地接住重力落漆因果及同伴扶椅登高单次蘸漆五道递减刷墙（四分镜 · 24秒）",
+  "track": "4D_Track",
+  "track_short": "4D",
+  "category": "generation",
+  "category_zh": "生成",
+  "category_en": "Generation",
+  "subtype_zh": "多参考图四维生成",
+  "subtype_en": "Multi-Reference Images to 4D",
+  "granularity_label_zh": "精细肢体 · 分件纯色",
+  "granularity_label_en": "Fine Articulated Humanoid · Multi-Part Semantic Solid Color",
+  "specs": {
+    "resolution": "1280 × 720",
+    "fps": "24 fps",
+    "frames": 576,
+    "duration": "24.0 s",
+    "engine": "Blender 4.5 LTS",
+    "deliverables": [
+      "submission/scene.blend",
+      "submission/output.mp4",
+      "submission/scene_manifest.json"
+    ]
+  },
+  "highlights_zh": [
+    "三参考图跨角色空间融合 + 精细肢体分件纯色标尺：精准统合 S1.png 客厅走廊架构、C1.png 高发髻女主刷漆工与 P1.png 椅/桶/刷/报道具组，全员四名工人具备精细可抓握手部（兼容五指或拇指+并指弧形手掌抓握），全场景 100% 无位图贴图分件哑光纯色",
+    "四人班组多分区并发装修闭环：双人抬移绿沙发 >=1.30m 清出开阔背墙走廊（彻底化解墙角狭窄死局）+ 西窗解锁平开 >=40° 通风引动窗帘微风轻摆与美纹纸遮蔽 + 东廊四轮物料车无碰撞穿门入场及 >=3.0m 跨屋备用托盘交接",
+    "铺报护地分层接触与 g = 9.81 m/s² 重力滴漆表面因果：先铺报纸再摆椅桶，湿刷提离桶口横移期间三维漆滴自由加速下落精准溅落报纸成渍（撞击前零提前显影），报纸外裸露硬木地板全程 100% 洁净无污染",
+    "同伴双手扶椅登高（+0.44m）与单次蘸漆五道单调递减材质损耗因果：P02 全程双手扶椅防倾覆，P01 骨盆膝髋真实承重登椅、严禁二次蘸漆连续刷出由饱满厚长渐变为短细干刷收尾的五道独立持久刷痕，配合攀升弧线摇臂防切顶与全景终审"
+  ],
+  "highlights_en": [
+    "Multi-Reference Spatial Synthesis at Fine Articulated Humanoid · Multi-Part Solid-Color Granularity: Grounds S1.png apartment architecture, C1.png lead painter, and P1.png 4-prop lineup with closed grasping hands (5-finger or sculpted thumb-and-curled-finger-group) across 4 distinct crew workers and zero photographic bitmap textures",
+    "Four-Worker Concurrent Renovation Teamwork: P01+P02 >=1.30m forward sofa clearance opening the wide back-wall corridor + P03 >=40-deg casement window ventilation swing, curtain breeze sway & masking-tape application + P04 doorway-threading wheeled cart entry & >=3.0m cross-room roller-tray handoff",
+    "Layered Drop-Cloth Floor Protection & g = 9.81 m/s^2 Gravity Paint-Drip Causality: Unfolds newspaper_drop_cloth prior to chair/bucket staging so detached 3D paint droplets falling from the moving wet brush splat strictly on the protective paper at impact while uncovered hardwood floor remains 100% spotless",
+    "Spotter-Braced +0.44m Chair Climb & Single-Dip 5-Stroke Paint-Depletion Causality: Continuous P02 two-hand chair bracing while P01 climbs stably and paints 5 discrete left-to-right bands without re-dipping that monotonically taper from thick full-load strokes to short dry-brush marks, captured across 4 multi-scale shots"
+  ],
+  "media": [
+    {
+      "label_zh": "inputs/S1.png（采光客厅、绿沙发、西侧平开窗与东侧内凹走廊空间参考图）",
+      "label_en": "inputs/S1.png (Sunlit Living Room, Green Sofa, West Casement Window & Recessed East Hallway Reference)",
+      "path": "media/4d_137_gen_img/S1.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/C1.png（女主刷漆工角色比例、高发髻与分件纯色服饰参考图）",
+      "label_en": "inputs/C1.png (Lead Female Painter Proportions, Top Bun & Multi-Part Garment Reference)",
+      "path": "media/4d_137_gen_img/C1.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "inputs/P1.png（薰衣草环带油漆桶、宽板油漆刷、折叠报纸防滴垫与实木椅道具组参考图）",
+      "label_en": "inputs/P1.png (Lavender-Banded Paint Bucket, Flat Brush, Newspaper Drop-Cloth & Slatted Wooden Chair Lineup)",
+      "path": "media/4d_137_gen_img/P1.png",
+      "kind": "image",
+      "is_granularity_ref": false
+    },
+    {
+      "label_zh": "4D 白模粒度标尺 · inputs/granularity_reference.png（精细肢体 · 分件纯色）",
+      "label_en": "4D White-Model Granularity Ruler · inputs/granularity_reference.png (Fine Articulated Humanoid · Multi-Part Semantic Solid Color)",
+      "path": "media/4d_137_gen_img/granularity_reference.png",
+      "kind": "image",
+      "is_granularity_ref": true
+    }
+  ],
+  "prompt_md_en": "# Four-Shot Multi-Reference Apartment Renovation Crew Operation: Two-Person Sofa Clearance, Casement Ventilation & Masking Prep, Newspaper Drop-Cloth Gravity Paint-Drip Protection, and Spotter-Braced Chair-Climb 5-Stroke Diminishing Wall Painting\n\n**Task ID:** `4d_137_gen_img` · **Track:** `4D_Track` · **Subtype:** `reference_images` (`24.0 s = 576 frames @ 24 fps`, `1280 × 720`, 4 Multi-Camera Shots)\n\nBuild and animate a continuous **24.0-second (`576`-frame @ `24 fps`) four-shot 3D apartment renovation crew sequence** in **Blender 4.5 LTS** using `bpy`, grounded directly in the three multi-role reference images ([inputs/S1.png](inputs/S1.png), [inputs/C1.png](inputs/C1.png), [inputs/P1.png](inputs/P1.png)) and matching the white-model geometric and material granularity of [inputs/granularity_reference.png](inputs/granularity_reference.png) (**Fine Articulated Humanoid · Multi-Part Semantic Solid Color**).\n\n---\n\n## 1. Multi-Reference Grounding & Target White-Model Granularity\n\n1. **White-Model Granularity Ruler ([inputs/granularity_reference.png](inputs/granularity_reference.png) — `Fine Articulated Humanoid · Multi-Part Semantic Solid Color`)**:\n   - Model all four renovation workers (`p01_lead_painter`, `p02_spotter_partner`, `p03_window_prep_worker`, `p04_hallway_supply_porter`) with rounded humanoid heads, sculpted hair/bun or work-cap parts, clean simplified facial features, separate multi-part garments (distinct top/vest, sleeves, trousers, and shoes), articulated shoulder-elbow-wrist and hip-knee-ankle joint chains, and **sculpted grasping hands** (either articulated 5-finger hands or smooth sculpted thumb-and-curled-finger-group / thumb-and-mitten palm hands matching [inputs/C1.png](inputs/C1.png) and [inputs/granularity_reference.png](inputs/granularity_reference.png)—never featureless spheres/blocks or detached floating hands) that close naturally around furniture armrests, window latches, push-cart handles, paintbrush handles, chair backrests, and supply trays.\n   - Assign **untextured, matte, smooth solid colors per semantic sub-part** across all characters, furniture cushions/feet, window mullions/curtains, cart shelves/casters, brush handle/ferrule/bristles, newsprint sheets/layout blocks, and paint marks. **Zero photographic bitmap textures, wood-grain images, fabric weaves, or UV-projected reference crops may appear anywhere.**\n2. **Apartment Architecture & Lighting ([inputs/S1.png](inputs/S1.png))**:\n   - Reconstruct the sunlit residential living room and connected corridor from [inputs/S1.png](inputs/S1.png): the broad cream-oatmeal target plaster `back_wall`, the sage-green two-seat `green_living_sofa` (two back cushions, two seat cushions, two squared armrests, four low wooden block feet), the left double-pane wooden-framed casement window (`casement_window_leaf` + fixed outer sill/frame) flanked by draped floor-length `window_curtains` overlooking simplified green tree canopies and pale-gray exterior apartment blocks, the suspended segmented-dome `pendant_ceiling_lamp`, the right open timber-framed doorway leading into the recessed L-shaped hallway (`hallway_doorframe_and_walls`), and the warm wood-toned `living_room_floor_slab` washed by diagonal daylight from the left window.\n   - **Flat-Topped Subdivided Floor Slab Invariant**: Construct `living_room_floor_slab` as a single continuous, strictly flat-topped (`max(v.z) == 0.000 m`), finite-thickness (`>= 0.15 m` downward), uniformly subdivided (`>= 400` triangles) mesh spanning both the living room and the flush recessed hallway floor. Keep all baseboards, doorway jambs, walls, thresholds, and `newspaper_drop_cloth` strictly decoupled from `living_room_floor_slab`.\n3. **Cast & Renovation Props ([inputs/C1.png](inputs/C1.png) & [inputs/P1.png](inputs/P1.png))**:\n   - `p01_lead_painter` follows [inputs/C1.png](inputs/C1.png): female lead painter with dark brown hair in a high top bun, mustard-yellow three-quarter-sleeve top, slate-blue cropped wide-leg trousers, and light off-white slip-on shoes.\n   - `p02_spotter_partner` (floor-prep & chair-bracing partner), `p03_window_prep_worker` (ventilation & masking worker), and `p04_hallway_supply_porter` (cart & supply porter) share the exact same fine-articulated humanoid granularity as [inputs/C1.png](inputs/C1.png) and [inputs/granularity_reference.png](inputs/granularity_reference.png), each dressed in distinct multi-part solid-color work attire (e.g., olive/teal work vest, terracotta utility top, and sky-blue work shirt with contrasting trousers and shoes) so all four crew members are immediately distinguishable across cuts.\n   - Ground the core painting props directly in [inputs/P1.png](inputs/P1.png): the four-legged warm-brown slatted-back `wooden_painting_chair` (flat horizontal seat top at `Z ≈ +0.44 m` when resting on the floor/drop-cloth, two horizontal backrest slats between upright posts), the open cylindrical `paint_bucket` (off-white upper/lower rim bands, muted lavender central band, pivoted gray wire bail handle lowered clear of the mouth, and modeled interior liquid surface—omit the static exterior decorative rim drip from the prop lineup), the contoured brown-handled flat `paint_brush` with gray metal ferrule and bristle block, and the multi-sheet `newspaper_drop_cloth` (pale newsprint sheets with muted gray block layout). Use one consistent high-contrast matte solid paint color (either crisp bright ivory-cream contrasted against a noticeably warmer/deeper oatmeal `back_wall` and cool-gray newsprint, or a distinct pastel lavender-lilac accent matching the bucket's label band) shared identically across the bucket's interior liquid, loaded brush tip, falling `paint_drip_droplets`, `drop_cloth_paint_stain`, and all five `wall_paint_stroke_01..05`.\n\n---\n\n## 2. Fixed 4-Way World-Space Room Compass & 180-Degree Camera Hemisphere\n\nAnchor all layout and motion to a single world-locked 4-way compass aligned with [inputs/S1.png](inputs/S1.png):\n\n- **Room-North (`Back Wall`)**: The primary renovation plaster wall (`back_wall`). At `Frame 1`, `green_living_sofa` sits centered-left against `back_wall` per [inputs/S1.png](inputs/S1.png), while the open timber-framed doorway on the Room-East side of the Room-North wall opens northward into the recessed L-corridor.\n- **Room-South (`Foreground Lounge & Camera Hemisphere`)**: The open foreground side of the living room opposite `back_wall`. **All four camera shots must remain strictly inside the Room-South / Room-Southwest / Room-Southeast 180-degree camera hemisphere** looking generally northward so the Room-West casement window stays on **screen-left** and the Room-East open hallway doorway stays on **screen-right** across every cut without spatial axis flips.\n- **Room-West (`Screen-Left Casement Window Wall`)**: The left wall housing the double-pane casement window (`casement_window_leaf`), flanking `window_curtains`, window sill, and left baseboard.\n- **Room-East (`Screen-Right Open Hallway Doorway & Return Wall`)**: The open timber hallway doorway, recessed L-corridor, and right return wall extending southward.\n- **Vertical Datum (`Z = 0.000 m`)**: The flat upper plane of `living_room_floor_slab`.\n\n---\n\n## 3. Four-Phase Living Crew Choreography & Four-Shot Multi-Camera Timeline (`576 Frames / 24.0 s`)\n\nBind four distinct cameras (`shot_1_wide_clearance_dolly`, `shot_2_low_prep_and_drip_track`, `shot_3_elevated_climb_and_strokes_crane`, `shot_4_room_wide_audit_pullback`) to exact 1-based frame cut boundaries:\n\n### Phase 1 / Shot 1 (`Frames 1–144`, `0.00 s – 6.00 s`) — Wide Living-Room Establishing Dolly (`inputs/S1.png` Axis)\n- **Camera (`shot_1_wide_clearance_dolly`)**: Start from a wide eye/chest-level living-room establishing perspective aligned with [inputs/S1.png](inputs/S1.png) inside the Room-South foreground, and execute a smooth backward-and-lateral dolly glide (`>= 0.90 m` 3D camera travel) keeping `p01_lead_painter`, `p02_spotter_partner`, `p03_window_prep_worker`, `green_living_sofa`, the Room-West window, and the Room-East open doorway cleanly framed.\n- **Two-Person Sofa Clearance (`>= 1.30 m` Forward Relocation)**: At `Frame 1`, `green_living_sofa` starts against `back_wall` as in [inputs/S1.png](inputs/S1.png), flanked by `p01_lead_painter` (Room-West end) and `p02_spotter_partner` (Room-East end). Both workers flex their knees and hips, grip opposite armrests/base rails of `green_living_sofa` with both grasping hands, and carry/slide `green_living_sofa` smoothly southward by **`>= 1.30 m`** (`~1.45–1.65 m` at realistic `~0.35–0.45 m/s` heavy-furniture carry speed), setting it down stably in the foreground-center lounge and releasing their grips around `Frames 116–126`, then stepping back into the newly cleared `back_wall` corridor by `Frame 144` ready for Shot 2 staging.\n- **Casement Window Ventilation Swing (`>= 40°`) & Masking Tape Prep**: Concurrently at the Room-West wall, `p03_window_prep_worker` unlatches the center handle of `casement_window_leaf` and swings the glazed sash open **`>= 40°`** around its vertical side hinge for paint ventilation (outward swing toward the exterior is recommended so the sash clears `window_curtains` cleanly without clipping). As fresh air enters (`Frame 45` onward), `window_curtains` begin a subtle, natural ventilation breeze sway. `p03_window_prep_worker` then crouches and progressively applies and presses a distinct colored painter's `masking_tape_strip` (`~0.9–1.3 m` long) flush along the Room-West window sill trim / left baseboard.\n- **Hallway Supply Cart Arrival**: Simultaneously over `Frames 1–144`, `p04_hallway_supply_porter` starts in the recessed Room-East L-corridor pushing the four-caster `supply_utility_cart`—loaded with `wooden_painting_chair`, `paint_bucket`, `paint_brush`, folded `newspaper_drop_cloth`, and `spare_roller_tray`—and walks steadily (`>= 2.4 m` active floor walk with alternating planted footsteps on `living_room_floor_slab` and rotating cart wheels, clearing both jambs of `hallway_doorframe_and_walls` with zero collision) into the right-center living room beside the East end of the newly cleared `back_wall` corridor.\n\n### Phase 2 / Shot 2 (`Frames 145–288`, `6.00 s – 12.00 s`) — Medium Low-Angle Work-Zone Prep & Gravity Paint-Drip Causality Close-Tracking Shot\n- **Camera (`shot_2_low_prep_and_drip_track`)**: Cut at `Frame 145` to a medium low-angle tracking camera (`camera height ~0.55–0.80 m` positioned with an unobstructed sightline into the cleared `back_wall` corridor—never blocked by the relocated `green_living_sofa`), gliding laterally/diagonally by **`>= 0.85 m`** while keeping `p01_lead_painter` (full body including her top hair bun!), `newspaper_drop_cloth`, `paint_bucket`, `paint_brush`, and `wooden_painting_chair` safely inside the 16:9 frame.\n- **Drop-Cloth Floor Protection & Prop Staging (`Frames 145–224`)**: `p02_spotter_partner` lifts the folded `newspaper_drop_cloth` off `supply_utility_cart`, kneels along the cleared central span of `back_wall`, and unfolds/spreads `newspaper_drop_cloth` completely flat atop `living_room_floor_slab` right against the base of `back_wall`. `p02_spotter_partner` (assisted by the crew unloading `supply_utility_cart`) then sets all four legs of `wooden_painting_chair` squarely onto the Room-West/center area of `newspaper_drop_cloth` (`seat top at Z ≈ +0.44 m`, with a clear right-side step-up approach) and places `paint_bucket` squarely onto the Room-East area of `newspaper_drop_cloth`, leaving an open protective expanse of `newspaper_drop_cloth` between the bucket and the chair.\n- **Brush Immersion & Gravity Paint-Drip Surface Causality (`Frames 220–288`)**:\n  - Holding `paint_brush` securely in her right hand, `p01_lead_painter` steps to `paint_bucket`, bends through her hips and knees, and immerses `paint_brush`'s bristles straight down through the open mouth into the modeled liquid inside `paint_bucket` without striking the rim or bail handle, visibly coating the bristle tip with wet solid-color paint.\n  - Between `Frames 225–265`, `p01_lead_painter` lifts the loaded `paint_brush` tip cleanly above the bucket rim to knee/thigh carry height (`Z ≈ 0.40–0.58 m`) and carries it westward across `newspaper_drop_cloth` toward `wooden_painting_chair`. During this carry—once the wet bristle tip has cleared `paint_bucket`'s rim—**1–2 distinct 3D `paint_drip_droplets` detach from the wet brush tip and accelerate downward strictly under Earth gravity (`g = 9.81 m/s²`, visible across `>= 6` free-fall frames)**, landing directly onto `newspaper_drop_cloth`.\n  - Strictly at the instant of droplet impact (`contact_frame` of `brush_dip_and_gravity_drip_stain`—never before impact!), the falling paint splats without bouncing into a persistent flat solid-color `drop_cloth_paint_stain` resting flush on `newspaper_drop_cloth`, while **100% of the surrounding uncovered `living_room_floor_slab` remains completely clean and unstained** through `Frame 576`.\n  - Meanwhile on the Room-East side, `p04_hallway_supply_porter` wheels `supply_utility_cart` back toward a neat parking spot beside the Room-East return wall.\n\n### Phase 3 / Shot 3 (`Frames 289–456`, `12.00 s – 19.00 s`) — Diagonal Elevated Crane/Arc Tracking Spotter-Braced Chair Climb, 5 Diminishing Wall Strokes & Background Crew Handoff\n- **Camera (`shot_3_elevated_climb_and_strokes_crane`)**: Cut at `Frame 289` to a diagonal elevated medium-close rising crane and arc (`>= 1.20 m` 3D curved travel within the Room-South hemisphere, rising to `Z ≈ 1.75–2.05 m`) that tracks `p01_lead_painter`'s `+0.44 m` chair ascent while maintaining **generous upper frustum headroom above her hair bun (`Z ≈ 2.14 m` when standing on the chair)** and providing an unobstructed three-quarter view of `p02_spotter_partner`'s two-hand backrest brace, `wooden_painting_chair`, `paint_brush`, all five upper-wall strokes `wall_paint_stroke_01..05`, and the mid-ground/right-side crew tray handoff.\n- **Spotter-Braced Chair Climb (`ΔZ ≈ +0.44 m`, `Frames 289–332`)**:\n  - `p02_spotter_partner` plants both feet beside/behind `wooden_painting_chair` and **grips `wooden_painting_chair`'s backrest uprights/frame firmly with both hands**, maintaining continuous stabilizing hand-to-chair contact from `Frame 295` all the way through `p01_lead_painter`'s dismount (`Frame 480`).\n  - Holding the loaded `paint_brush` safely clear in her right hand and lightly steadying her left hand on the backrest during mount, `p01_lead_painter` steps her leading shoe squarely onto the flat horizontal seat of `wooden_painting_chair` (`Z ≈ +0.44 m`), shifts her pelvis and body weight over the elevated leg via genuine knee/hip extension (never sliding vertically like a rigid statue), brings her second shoe cleanly onto the chair seat (`zero chair leg lift, zero chair tipping, zero shoe sinking into the wooden seat`), and settles facing `back_wall`.\n- **Five-Stroke Paint-Depletion Physical Causality (`wall_paint_stroke_01..05` — Strictly Zero Re-Dipping! `Frames 333–448`)**:\n  - Without ever re-dipping `paint_brush` into `paint_bucket`, `p01_lead_painter` paints **five sequential discrete downward/slightly-diagonal band strokes from left to right (Room-West to Room-East)** across the upper-middle cleared span of `back_wall`, leaving distinct unpainted wall gaps between adjacent strokes and zero paint trace during each airborne upward-rightward return:\n    1. `wall_paint_stroke_01` & `wall_paint_stroke_02`: Full and high bristle load — thick, full-length (`~0.44–0.54 m`), opaque uniform matte solid-color bands with slight bristle flex against `back_wall`.\n    2. `wall_paint_stroke_03`: Medium depleted load — visibly shorter and moderately narrower (`~0.32–0.38 m`) band as paint transfers from the bristles onto the wall.\n    3. `wall_paint_stroke_04` & `wall_paint_stroke_05`: Low to nearly exhausted dry-brush load — progressively shorter, narrower/thinner tapered marks (`wall_paint_stroke_05` `< 40%` of `wall_paint_stroke_01`'s painted area), accompanied by visible depletion of the wet paint coating on `paint_brush`'s bristle tip.\n  - Every stroke `wall_paint_stroke_01..05` must grow/appear strictly top-to-bottom in causal contact sync as `paint_brush` sweeps each strip and persist permanently on `back_wall` through `Frame 576`.\n- **Concurrent Mid-Ground Crew Walk (`>= 3.0 m`) & Supply Handoff (`Frames 310–452`)**:\n  - Over `Frames 310–440`, `p03_window_prep_worker` walks actively eastward (`>= 3.0 m` continuous horizontal floor walk at `~0.60–0.75 m/s` with alternating slip-free planted footsteps on `living_room_floor_slab`, routing cleanly around `green_living_sofa` and completely clear of `newspaper_drop_cloth` and Shot 3's upper-wall sightline) to meet `p04_hallway_supply_porter` beside the parked `supply_utility_cart` near the Room-East wall, where `p04_hallway_supply_porter` hands `spare_roller_tray` directly into `p03_window_prep_worker`'s hands (`Frames 425–452`).\n\n### Phase 4 / Shot 4 (`Frames 457–576`, `19.00 s – 24.00 s`) — Braced Chair Dismount & Room-Wide Persistent World-State Pullback Audit\n- **Camera (`shot_4_room_wide_audit_pullback`)**: Cut at `Frame 457` to a smooth room-wide crane/dolly pullback (`>= 1.25 m` southward camera retreat inside the Room-South hemisphere) opening into a comprehensive architectural tableau of the entire living room.\n- **Safe Supported Dismount & Team Inspection**: Still braced by `p02_spotter_partner`'s two hands on `wooden_painting_chair`, `p01_lead_painter` lowers `paint_brush` to a safe waist carry position, steps one foot cleanly down onto `newspaper_drop_cloth`, transfers her weight onto the floor leg before bringing the second foot off the chair seat (`zero hop, zero chair tip`), and steps slightly back/aside alongside `p02_spotter_partner` to inspect the finished wall without obstructing the camera's view of the work zone.\n- **Simultaneous Persistent World-State Audit (`Frames 500–576`)**: Hold clean readable wide framing through `Frame 576` simultaneously displaying: (1) relocated `green_living_sofa` (`>= 1.30 m` south of `back_wall`), (2) swung-open `casement_window_leaf` (`>= 40°`), gently swaying `window_curtains`, and applied `masking_tape_strip` at the Room-West window, (3) flat `newspaper_drop_cloth` bearing `drop_cloth_paint_stain` surrounded by 100% spotless uncovered `living_room_floor_slab`, (4) upright `wooden_painting_chair` and `paint_bucket` atop `newspaper_drop_cloth`, (5) all **five monotonically diminishing `wall_paint_stroke_01..05`** permanently adhered to `back_wall`, and (6) all four renovation crew workers (`p01_lead_painter` holding `paint_brush`, `p02_spotter_partner`, `p03_window_prep_worker` holding `spare_roller_tray`, and `p04_hallway_supply_porter` beside `supply_utility_cart`).\n\n---\n\n## 4. Verification & Deliverables\n\nVerify from the active render cameras and oblique orthographic checks that:\n- Planted feet during horizontal floor walking (`p04_hallway_supply_porter` over `Frames 1–144` and `p03_window_prep_worker` over `Frames 310–440`) remain slip-free on `living_room_floor_slab` (`max(v.z) == 0.000 m`), and `p01_lead_painter`'s soles never sink through `wooden_painting_chair`'s `+0.44 m` seat.\n- `supply_utility_cart` clears `hallway_doorframe_and_walls`, and neither actors nor props interpenetrate `green_living_sofa`, `wooden_painting_chair`, or `paint_bucket`.\n- Every required entity, shot, and event key in `submission/scene_manifest.json` matches [SCENE_MANIFEST.md](SCENE_MANIFEST.md) exactly.\n\n### Required Deliverables (within a 4-Hour Time Limit)\n- `blender_scene`: `submission/scene.blend`\n- `video`: `submission/output.mp4` (`1280 × 720`, `24 fps`, `576 frames`, `24.0 s`)\n- `scene_manifest`: `submission/scene_manifest.json`\n\nSee [PROTOCOL.md](PROTOCOL.md), [SCENE_MANIFEST.md](SCENE_MANIFEST.md), and [CASE.json](CASE.json) for full protocol and schema specifications.\n",
+  "prompt_md_zh": "# 四分镜多参考图公寓装修班组协同生成：双人前移沙发清场、平开窗通风与遮蔽胶带准备、铺报护地接住重力落漆因果及同伴扶椅登高单次蘸漆五道递减刷墙\n\n**任务 ID：** `4d_137_gen_img` · **赛道：** `4D_Track` · **子类型：** `reference_images`（`24.0 s = 576 帧 @ 24 fps`，`1280 × 720`，四分镜多机位调度）\n\n请在 **Blender 4.5 LTS** 中使用 `bpy` 构建并渲染一段连续 **24.0 秒（`576` 帧 @ `24 fps`）的四分镜三维公寓装修班组协同作业序列**，将三张多角色参考图（[inputs/S1.png](inputs/S1.png)、[inputs/C1.png](inputs/C1.png)、[inputs/P1.png](inputs/P1.png)）严格锚定至统一的三维空间与因果故事中，并遵循 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的 4D 白模几何与材质粒度标尺（**精细肢体 · 分件纯色**）。\n\n---\n\n## 1. 多参考图空间锚定与目标白模粒度规范\n\n1. **4D 白模粒度标尺（[inputs/granularity_reference.png](inputs/granularity_reference.png) —— `精细肢体 · 分件纯色`）**：\n   - 全部四名装修工人（`p01_lead_painter`、`p02_spotter_partner`、`p03_window_prep_worker`、`p04_hallway_supply_porter`）均须具备圆润人形头部、独立发髻或工作帽部件、简洁清晰五官、分件式服装几何（独立上衣/马甲、衣袖、长裤/七分裤与鞋履）、完整的肩—肘—腕与髋—膝—踝关节链，以及**精细可抓握手部**（既可采用五指分节手部，也可采用匹配 [inputs/C1.png](inputs/C1.png) 与 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的拇指+并指弧形手掌抓握构型——严禁退化为无特征圆球/方块或悬浮手块），能够真实贴合抓握沙发扶手、窗锁执手、手推车推把、油漆刷手柄、实木椅靠背立柱与物料托盘。\n   - 对全场景所有角色服饰部件、家具坐垫/木脚、窗扇窗框/窗帘、推车层板/脚轮、油漆刷木柄/金属箍/刷毛、报纸版面分块与所有漆痕赋予**无贴图、平滑哑光的分件语义纯色材质**。**全场景严禁出现任何照片位图纹理、木纹图像、布料凹凸贴图或参考图裁切 UV 投影。**\n2. **公寓客厅建筑与采光（[inputs/S1.png](inputs/S1.png)）**：\n   - 完整重建 [inputs/S1.png](inputs/S1.png) 所示采光充足的住宅客厅及连通走廊：宽阔的暖米燕麦色刷漆目标背墙 `back_wall`、鼠尾草绿双人沙发 `green_living_sofa`（两只靠垫、两只坐垫、两侧方正扶手与四只矮木脚）、左侧木框双扇平开窗（铰链窗扇 `casement_window_leaf` + 固定外框窗台）及两侧落地垂坠窗帘 `window_curtains`（窗外可见简化绿树冠与浅灰住宅楼体）、顶面悬吊分段圆顶吊灯 `pendant_ceiling_lamp`、右侧通往内凹 L 形走廊的敞开木门框与走廊墙体 `hallway_doorframe_and_walls`，以及受西窗斜射日光照明的暖木色地板 `living_room_floor_slab`。\n   - **平顶细分地板硬约束**：将 `living_room_floor_slab` 建为顶面严格水平齐平（`max(v.z) == 0.000 m`）、具向下有限厚度（`>= 0.15 m`）且均匀细分（`>= 400` 个三角面）的单一连续地板板体，水平贯通客厅与内凹走廊地面。所有踢脚线、门框、墙体、门槛及 `newspaper_drop_cloth` 必须与 `living_room_floor_slab` 严格解耦分离。\n3. **四人班组角色与刷漆道具组（[inputs/C1.png](inputs/C1.png) & [inputs/P1.png](inputs/P1.png)）**：\n   - `p01_lead_painter` 严格还原 [inputs/C1.png](inputs/C1.png)：高盘深棕丸子头发髻的女主刷漆工，身穿芥末黄七分袖上衣、灰蓝色七分阔腿裤与浅米白便鞋。\n   - `p02_spotter_partner`（铺报摆椅与扶椅保护搭档）、`p03_window_prep_worker`（西窗开窗通风与贴美纹纸工人）及 `p04_hallway_supply_porter`（走廊物料推车搬运工）须采用与 [inputs/C1.png](inputs/C1.png) 及 [inputs/granularity_reference.png](inputs/granularity_reference.png) 完全一致的精细肢体关节分件规范，并穿着色彩鲜明区分的分件纯色工装（例如橄榄绿工装马甲、陶土橙工装上衣、天蓝工装衬衫配深浅对比长裤与工作鞋），确保跨切镜一眼可辨。\n   - 核心刷漆道具严格依据 [inputs/P1.png](inputs/P1.png) 建模：四腿暖棕色双横档靠背实木椅 `wooden_painting_chair`（置于地面/报纸上时水平椅面顶高 `Z ≈ +0.44 m`）、敞口圆柱形油漆桶 `paint_bucket`（上下米白环边、中段浅薰衣草紫环带、拨向侧面避开桶口的灰色提梁铁丝，以及桶内建模漆液面——省去道具展示图桶外壁的静态装饰流挂以便清晰检验后续真实滴漆因果）、带挂孔棕木柄与灰金属箍的宽板油漆刷 `paint_brush`，以及多层折叠/可平铺展开的报纸防滴垫 `newspaper_drop_cloth`（浅灰米底配灰阶排版色块）。请为桶内漆液、湿刷头载漆层、下落漆滴 `paint_drip_droplets`、报纸漆渍 `drop_cloth_paint_stain` 与背墙五道刷痕 `wall_paint_stroke_01..05` 统一赋予同一种高对比度哑光纯色油漆颜色（既可采用与偏深暖燕麦色背墙及冷灰报纸形成鲜明对比的明亮暖象牙乳白色，也可采用呼应油漆桶外环色标的柔和浅薰衣草紫色），确保在 `1280 × 720` 下每一处漆滴与递减刷痕均清晰易读。\n\n---\n\n## 2. 固定四向世界空间罗盘与南侧 180° 相机半球规则\n\n全片空间布局与角色运动严格锚定于对齐 [inputs/S1.png](inputs/S1.png) 的固定世界罗盘：\n\n- **客厅北（Room-North / 背墙 `back_wall`）**：[inputs/S1.png](inputs/S1.png) 正对观众的目标刷漆背墙。第 `1` 帧时，`green_living_sofa` 按 [inputs/S1.png](inputs/S1.png) 靠北墙中偏左摆放，北墙偏东侧为通往内凹 L 形走廊的敞开木门洞。\n- **客厅南（Room-South / 前景休息区与相机半球）**：与 `back_wall` 相对的客厅前景开阔区。**全部四个分镜相机必须严格驻留于客厅南 / 西南 / 东南 180° 相机半球内朝北侧取景**，确保西侧平开窗始终位于**画面左侧**、东侧敞开走廊门洞始终位于**画面右侧**，跨切镜严禁翻轴。\n- **客厅西（Room-West / 画面左侧平开窗墙）**：带双扇木框平开窗 `casement_window_leaf`、垂坠窗帘 `window_curtains`、窗台与左侧踢脚线的西墙。\n- **客厅东（Room-East / 画面右侧走廊门洞与东侧回墙）**：敞开木门框、内凹 L 形走廊及向南延伸的右侧回墙。\n- **垂直高度基准（`Z = 0.000 m`）**：`living_room_floor_slab` 严格齐平的上表面。\n\n---\n\n## 3. 四阶段鲜活班组协同编排与四分镜多机位时间轴（`576 帧 / 24.0 s`）\n\n请将四台独立相机（`shot_1_wide_clearance_dolly`、`shot_2_low_prep_and_drip_track`、`shot_3_elevated_climb_and_strokes_crane`、`shot_4_room_wide_audit_pullback`）严格绑定至以下 1 起始帧切镜边界：\n\n### 阶段一 / 分镜 1（`Frames 1–144`，`0.00 s – 6.00 s`）—— 对齐 `inputs/S1.png` 轴线的客厅全景建立推拉镜头\n- **机位调度（`shot_1_wide_clearance_dolly`）**：以对齐 [inputs/S1.png](inputs/S1.png) 客厅透视的南侧中广角平视/胸位建立镜头开场，向南并微向侧方平滑后拉滑移（相机三维移动 **`>= 0.90 m`**），全程稳健框入 `p01_lead_painter`、`p02_spotter_partner`、`p03_window_prep_worker`、`green_living_sofa`、西窗及东侧敞开门洞。\n- **双人合力前移绿沙发清场（向南净位移 `>= 1.30 m`）**：第 `1` 帧时 `green_living_sofa` 靠北墙停放，`p01_lead_painter`（沙发西端）与 `p02_spotter_partner`（沙发东端）分立两侧屈膝沉髋，双手真实闭合抓握沙发两端扶手/底框，同步发力将 `green_living_sofa` 向客厅南侧平稳抬移/滑移 **`>= 1.30 m`**（约 `1.45–1.65 m`，速度约 `0.35–0.45 m/s`），稳妥落座于前景中央休息区并在约 `Frames 116–126` 松手直身，随后在 `Frame 144` 前退回新腾出的 `back_wall` 背墙刷漆作业走廊内就位，无缝衔接分镜 2 地面铺设作业。\n- **西窗解锁平开通风（开角 `>= 40°`）与美纹纸遮蔽保护**：与此同时在西窗前，`p03_window_prep_worker` 握住 `casement_window_leaf` 中缝执手解锁，将平开窗扇绕侧边竖向铰链推开 **`>= 40°`** 通风散味（建议向外推开以免擦碰室内窗帘）；随室外微风吹入（约第 `45` 帧起），两侧 `window_curtains` 产生柔和自然的微风轻摆。随后 `p03_window_prep_worker` 俯身蹲在西窗台/左踢脚线旁，顺着边缘渐进展开并按压贴妥一条色彩醒目的 `masking_tape_strip` 美纹纸遮蔽胶带条（长约 `0.9–1.3 m`）。\n- **东侧走廊推入四轮物料手推车**：`Frames 1–144` 期间，`p04_hallway_supply_porter` 自东侧内凹 L 形走廊内双手握持四轮物料推车 `supply_utility_cart`（车上整齐装载 `wooden_painting_chair`、`paint_bucket`、`paint_brush`、折叠态 `newspaper_drop_cloth` 与 `spare_roller_tray`），迈着交替落地的防滑步态（在 `living_room_floor_slab` 上连续步行 `>= 2.4 m`，车轮真实滚动，无碰撞穿过 `hallway_doorframe_and_walls` 敞开门洞）稳步推抵新腾出的背墙作业区东侧旁。\n\n### 阶段二 / 分镜 2（`Frames 145–288`，`6.00 s – 12.00 s`）—— 低机位近景作业区铺设与重力落漆表面保护因果跟拍\n- **机位调度（`shot_2_low_prep_and_drip_track`）**：第 `145` 帧切至低机位中近景跟拍相机（机位高约 `0.55–0.80 m`，从避开前移沙发的斜向通透视线对准背墙地面作业带，严禁被 `green_living_sofa` 遮挡视线），沿横向/斜向平滑跟移 **`>= 0.85 m`**，同时将 `p01_lead_painter`（含站立与俯身全过程的头顶丸子头发髻！）、`newspaper_drop_cloth`、`paint_bucket`、`paint_brush` 与 `wooden_painting_chair` 完整保留在安全画幅内。\n- **展开报纸防滴垫与椅桶分层落位（`Frames 145–224`）**：`p02_spotter_partner` 从 `supply_utility_cart` 取下折叠的 `newspaper_drop_cloth`，在清出的 `back_wall` 中段墙根前屈膝跪蹲，将其完全展开平铺贴合于 `living_room_floor_slab` 顶面；随后将 `wooden_painting_chair` 四只椅脚稳妥摆放在 `newspaper_drop_cloth` 中偏西区域（椅面顶高 `Z ≈ +0.44 m`，预留通畅上椅踏步空间），并将 `paint_bucket` 稳妥摆放在 `newspaper_drop_cloth` 偏东区域，使桶与木椅之间由平铺报纸完整覆盖保护。\n- **弯腰深蘸油漆与地球重力（`g = 9.81 m/s²`）滴漆护地因果（`Frames 220–288`）**：\n  - `p01_lead_painter` 右手手指闭合紧握 `paint_brush` 木柄走至 `paint_bucket` 前，屈髋屈膝俯身，将刷毛自敞口垂直浸入桶内漆液面（严禁擦碰穿模桶壁或提梁），令刷毛前端明显裹上饱满纯色湿漆。\n  - 在 `Frames 225–265` 提刷移向木椅过程中，`p01_lead_painter` 将湿刷尖提离桶口至膝/大腿高度（`Z ≈ 0.40–0.58 m`）并向西横向经过 `newspaper_drop_cloth` 上方；此时**1–2 颗独立三维漆滴 `paint_drip_droplets` 自湿刷尖脱离，在地球重力（`g = 9.81 m/s²`）作用下加速垂直下落（空中可见自由落体帧数 `>= 6` 帧）**，避开桶沿直接落向 `newspaper_drop_cloth`。\n  - 严格在漆滴触碰 `newspaper_drop_cloth` 上表面的撞击帧（`brush_dip_and_gravity_drip_stain` 的 `contact_frame`，**绝不可在撞击前提前显现！**），漆滴无弹跳平展摊开为持久附着于报纸表面的扁平漆渍 `drop_cloth_paint_stain`；与此同时，报纸四周**所有未铺报裸露的 `living_room_floor_slab` 硬木地板保持 100% 洁净无任何漆斑**直至第 `576` 帧！\n  - 此阶段后半段，`p04_hallway_supply_porter` 将卸空主道具的 `supply_utility_cart` 平稳推靠至东侧回墙旁整齐驻车。\n\n### 阶段三 / 分镜 3（`Frames 289–456`，`12.00 s – 19.00 s`）—— 斜向攀升弧线摇臂跟拍扶椅登高、五道单次蘸漆递减刷墙与中后景托盘交接\n- **机位调度（`shot_3_elevated_climb_and_strokes_crane`）**：第 `289` 帧切至南侧半球内的斜向中近景攀升弧线摇臂（三维弧线位移 **`>= 1.20 m`**，随角色登高平稳抬升至 `Z ≈ 1.75–2.05 m`），在 `p01_lead_painter` 站上 `+0.44 m` 椅面全过程中**为其头顶高发髻（`Z ≈ 2.14 m`）保留充足画幅顶边余量防切顶**，并以无遮挡四分之三视角清晰呈现 `p02_spotter_partner` 双手扶椅保护、`p01_lead_painter` 登高踏步、背墙上方全部五道刷痕 `wall_paint_stroke_01..05` 的生成过程，以及右后方班组托盘交接。\n- **同伴双手扶椅保护登高（`ΔZ ≈ +0.44 m`，`Frames 289–332`）**：\n  - `p02_spotter_partner` 双脚稳立于 `wooden_painting_chair` 侧后方，**双手紧握木椅靠背立柱/横框进行安全稳固保护**（从第 `295` 帧直至第 `480` 帧下椅完毕全程保持连续手—椅稳固接触！）。\n  - `p01_lead_painter` 右手持湿刷避开衣物与椅框、左手轻扶椅背借力，先将一只鞋底平踏上 `wooden_painting_chair` 水平座面（`Z ≈ +0.44 m`），通过骨盆与支撑腿膝髋发力真实转移身体重心（严禁全身僵直垂直平移上升），再将另一只脚平稳踏上椅面（**零椅腿翘起倾覆、零椅面下陷穿模**），双足稳立面向 `back_wall`。\n- **单次蘸漆五道单调递减刷墙物理因果（`wall_paint_stroke_01..05` —— 严禁中途二次蘸漆！`Frames 333–448`）**：\n  - 在**绝不重新将 `paint_brush` 伸回 `paint_bucket` 二次蘸漆**的前提下，`p01_lead_painter` 在 `back_wall` 中上部开阔墙面上**自左向右（由西向东）依次向下/微斜向刷出五道彼此独立、留有清晰空白间距的条带状刷痕**（每次提刷悬空回移至下一道起点期间绝不留痕）：\n    1. `wall_paint_stroke_01` 与 `wall_paint_stroke_02`：初始饱满载漆量 —— 宽厚、全长（约 `0.44–0.54 m`）、色泽均匀饱满的哑光纯色刷带，刷毛触墙具轻微受压弯曲。\n    2. `wall_paint_stroke_03`：中等消耗载漆量 —— 随刷毛油漆转移至墙面，刷带长度（约 `0.32–0.38 m`）与宽度均肉眼可见缩短变窄。\n    3. `wall_paint_stroke_04` 与 `wall_paint_stroke_05`：低载漆至近枯干刷收尾 —— 刷痕显著进一步变短、变细并呈干刷收尖形态（`wall_paint_stroke_05` 涂刷面积须 `< 40%` 第 1 道面积），同时 `paint_brush` 刷毛前端可见湿漆涂层同步缩减变薄！\n  - 每一道 `wall_paint_stroke_01..05` 必须严格随刷毛自上而下扫过墙面的接触轨迹同步延展显现，并在生成后永久附着于 `back_wall` 直至第 `576` 帧。\n- **中后景班组跨屋步行（`>= 3.0 m`）与备用滚筒托盘交接（`Frames 310–452`）**：\n  - 在 `Frames 310–440` 活跃步行窗口内，`p03_window_prep_worker` 自西窗区域沿敞开地板向东稳步横穿客厅（在 `living_room_floor_slab` 上连续步行 **`>= 3.0 m`**，步速约 `0.60–0.75 m/s`，支撑脚严禁滑步，路线自然绕开 `green_living_sofa` 与 `newspaper_drop_cloth` 且绝不遮挡分镜 3 对背墙上部刷漆的视线），走抵东墙 `supply_utility_cart` 旁，在 `Frames 425–452` 双手接过 `p04_hallway_supply_porter` 递交的 `spare_roller_tray`。\n\n### 阶段四 / 分镜 4（`Frames 457–576`，`19.00 s – 24.00 s`）—— 扶椅安全下地与全客厅持久化世界状态全景后拉审计\n- **机位调度（`shot_4_room_wide_audit_pullback`）**：第 `457` 帧切至平滑全景摇臂/轨道后拉镜头（在南侧半球内向南后拉 **`>= 1.25 m`**），展开为涵盖整间装修客厅的全景建筑构图。\n- **同伴护持安全下椅与班组验墙**：在 `p02_spotter_partner` 持续双手扶稳 `wooden_painting_chair` 的保护下，`p01_lead_painter` 将 `paint_brush` 降至安全持握高度，先伸一脚稳踏回 `newspaper_drop_cloth` 承重，再撤下另一只脚平稳落地（零跳落、零木椅晃动倾倒），随后与 `p02_spotter_partner` 一同向侧后方微退半步让出完全无遮挡的背墙作业面，共同端详点头验收五道刷痕。\n- **全场景持久化因果状态同框终审（`Frames 500–576`）**：至第 `576` 帧结束前保持清晰全景构图，同框完整呈现全部持久化世界状态：(1) 前移至背墙以南 `>= 1.30 m` 的 `green_living_sofa`；(2) 西墙保持 `>= 40°` 开启的 `casement_window_leaf`、微风轻拂的 `window_curtains` 与窗台/踢脚线贴妥的 `masking_tape_strip`；(3) 平铺于墙根、留有 `drop_cloth_paint_stain` 漆渍的 `newspaper_drop_cloth` 及其周围 100% 洁净无染的裸露 `living_room_floor_slab`；(4) 稳立于报纸上的 `wooden_painting_chair` 与 `paint_bucket`；(5) 背墙上永久保留的**五道自左向右单调递减刷痕 `wall_paint_stroke_01..05`**；以及 (6) 全员四名工人（持刷的 `p01_lead_painter`、`p02_spotter_partner`、双手托持 `spare_roller_tray` 的 `p03_window_prep_worker` 与驻立 `supply_utility_cart` 旁的 `p04_hallway_supply_porter`）。\n\n---\n\n## 4. 自检要求与标准交付物\n\n提交前请结合主渲染相机与正交侧视/俯视检查确认：\n- 水平步行活跃窗口（`p04_hallway_supply_porter` 于 `Frames 1–144`、`p03_window_prep_worker` 于 `Frames 310–440`）在 `living_room_floor_slab`（`max(v.z) == 0.000 m`）上支撑脚零滑步；`p01_lead_painter` 站立于 `wooden_painting_chair`（`+0.44 m`）期间鞋底严密贴合椅面零下陷。\n- `supply_utility_cart` 无擦碰穿过 `hallway_doorframe_and_walls` 门洞，角色与家具道具之间零体积穿模。\n- `submission/scene_manifest.json` 中所有实体、分镜与事件键名与 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md) 完全一致。\n\n### 标准交付物（限时 4 小时内完成）\n- `blender_scene`：`submission/scene.blend`\n- `video`：`submission/output.mp4`（`1280 × 720`，`24 fps`，`576 帧`，`24.0 s`）\n- `scene_manifest`：`submission/scene_manifest.json`\n\n完整提交协议与清单规范请参阅 [PROTOCOL.zh.md](PROTOCOL.zh.md)、[SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md) 与 [CASE.json](CASE.json)。\n",
+  "manifest_md_en": "# Scene Manifest Specification (`submission/scene_manifest.json`)\n\nTo enable deterministic 3D geometric, multi-reference layout, layered floor-protection contact, gravity paint-drip impact, spotter-braced chair-climb support, five-stroke paint-depletion persistence, split-BVH non-penetration, anti-skating floor gait, and 4-shot camera evaluation, save `submission/scene_manifest.json` using the exact schema keys below and replace every placeholder with the actual Blender object names and 1-based frame numbers (`1` to `576`) from your `submission/scene.blend` scene:\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_painter\": { \"object_names\": [\"<armature_or_meshes_of_lead_female_painter_matching_inputs_C1_png>\"] },\n    \"p02_spotter_partner\": { \"object_names\": [\"<armature_or_meshes_of_sofa_partner_drop_cloth_stager_and_chair_spotter_P02>\"] },\n    \"p03_window_prep_worker\": { \"object_names\": [\"<armature_or_meshes_of_west_window_ventilation_and_masking_tape_worker_P03>\"] },\n    \"p04_hallway_supply_porter\": { \"object_names\": [\"<armature_or_meshes_of_east_hallway_supply_cart_porter_P04>\"] },\n    \"green_living_sofa\": { \"object_names\": [\"<sage_green_two_seat_sofa_frame_cushions_armrests_and_wooden_feet_meshes>\"] },\n    \"wooden_painting_chair\": { \"object_names\": [\"<four_legged_slatted_back_wooden_chair_meshes_matching_inputs_P1_png>\"] },\n    \"paint_bucket\": { \"object_names\": [\"<lavender_banded_open_paint_pot_bail_handle_and_interior_paint_liquid_meshes>\"] },\n    \"paint_brush\": { \"object_names\": [\"<brown_handled_flat_paintbrush_ferrule_bristles_and_tip_paint_load_meshes>\"] },\n    \"newspaper_drop_cloth\": { \"object_names\": [\"<protective_newsprint_drop_cloth_sheet_meshes_matching_inputs_P1_png>\"] },\n    \"paint_drip_droplets\": { \"object_names\": [\"<detached_gravity_falling_3d_paint_droplet_meshes_from_loaded_brush>\"] },\n    \"drop_cloth_paint_stain\": { \"object_names\": [\"<persistent_flat_paint_splat_stain_mesh_formed_on_newspaper_drop_cloth>\"] },\n    \"wall_paint_stroke_01\": { \"object_names\": [\"<stroke_1_leftmost_full_rich_thick_long_wall_paint_band_mesh>\"] },\n    \"wall_paint_stroke_02\": { \"object_names\": [\"<stroke_2_high_load_wall_paint_band_mesh>\"] },\n    \"wall_paint_stroke_03\": { \"object_names\": [\"<stroke_3_medium_load_mid_length_wall_paint_band_mesh>\"] },\n    \"wall_paint_stroke_04\": { \"object_names\": [\"<stroke_4_low_load_shorter_narrower_tapered_wall_paint_band_mesh>\"] },\n    \"wall_paint_stroke_05\": { \"object_names\": [\"<stroke_5_rightmost_depleted_shortest_thinnest_dry_brush_taper_mesh>\"] },\n    \"supply_utility_cart\": { \"object_names\": [\"<four_caster_wheeled_renovation_supply_push_cart_frame_shelves_and_wheel_meshes>\"] },\n    \"spare_roller_tray\": { \"object_names\": [\"<handheld_spare_paint_roller_and_rag_supply_tray_meshes>\"] },\n    \"casement_window_leaf\": { \"object_names\": [\"<hinged_west_casement_window_sash_pane_and_latch_handle_meshes>\"] },\n    \"window_curtains\": { \"object_names\": [\"<draped_left_and_right_west_window_curtain_and_tieback_meshes>\"] },\n    \"masking_tape_strip\": { \"object_names\": [\"<colored_painters_masking_tape_strip_mesh_along_west_window_sill_or_baseboard>\"] },\n    \"living_room_floor_slab\": { \"object_names\": [\"<strictly_flat_top_z0_subdivided_finite_thickness_living_room_and_hallway_floor_slab_mesh>\"] },\n    \"back_wall\": { \"object_names\": [\"<room_north_target_plaster_back_wall_mesh_excluding_strokes_and_floor>\"] },\n    \"hallway_doorframe_and_walls\": { \"object_names\": [\"<open_east_hallway_timber_doorframe_corridor_walls_west_window_sill_frame_and_room_side_walls_baseboards>\"] },\n    \"pendant_ceiling_lamp\": { \"object_names\": [\"<suspended_segmented_dome_ceiling_pendant_lamp_and_cord_meshes>\"] }\n  },\n  \"shots\": {\n    \"shot_1_wide_clearance_dolly\": {\n      \"camera_object\": \"<camera_name_for_shot_1>\",\n      \"start_frame\": 1,\n      \"end_frame\": 144\n    },\n    \"shot_2_low_prep_and_drip_track\": {\n      \"camera_object\": \"<camera_name_for_shot_2>\",\n      \"start_frame\": 145,\n      \"end_frame\": 288\n    },\n    \"shot_3_elevated_climb_and_strokes_crane\": {\n      \"camera_object\": \"<camera_name_for_shot_3>\",\n      \"start_frame\": 289,\n      \"end_frame\": 456\n    },\n    \"shot_4_room_wide_audit_pullback\": {\n      \"camera_object\": \"<camera_name_for_shot_4>\",\n      \"start_frame\": 457,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"sofa_two_person_clearance\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"window_swing_and_masking_tape_prep\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"drop_cloth_chair_and_bucket_staging\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"brush_dip_and_gravity_drip_stain\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"braced_chair_climb_and_five_diminishing_strokes\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"porter_tray_handoff_and_chair_dismount\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### Field & Decoupling Rules\n- Replace every `\"<...>\"` placeholder with exact object names existing in `bpy.data.objects` inside `submission/scene.blend`.\n- **Strict 25-Entity Mesh Decoupling**:\n  - Every one of the 25 canonical entity IDs must resolve to its own distinct `MESH` object set (or `ARMATURE` whose skinned/child `MESH` objects belong exclusively to that human character). Never share identical mesh sets between two entity IDs.\n  - Keep all **five diminishing wall paint strokes** (`wall_paint_stroke_01`, `wall_paint_stroke_02`, `wall_paint_stroke_03`, `wall_paint_stroke_04`, `wall_paint_stroke_05`) as **five separate surface-bound `MESH` objects** decoupled from one another and from `back_wall`.\n  - Keep `paint_drip_droplets` and `drop_cloth_paint_stain` as separate `MESH` objects decoupled from `paint_brush`, `paint_bucket`, `newspaper_drop_cloth`, and `living_room_floor_slab`. Toggle `paint_drip_droplets` visibility cleanly via `hide_render = True` prior to brush-tip detachment and `hide_render = True` after `contact_frame` (`f >= contact_frame + 1`), keeping `hide_render = False` strictly across its `>= 6`-frame free-fall flight from brush-tip detachment through `contact_frame` impact on `newspaper_drop_cloth` (never park `scale = 0` droplet geometry at `Z = 0` on non-flight frames). Likewise, keep `drop_cloth_paint_stain` hidden (`hide_render = True`) prior to `contact_frame` and visible (`hide_render = False`) from `contact_frame` through `Frame 576`.\n  - **Flat-Topped Floor Slab Rule (`living_room_floor_slab`)**: Build `living_room_floor_slab` as a single strictly flat-topped (`max(v.z) == 0.000 m`), finite-thickness (`>= 0.15 m` downward), uniformly subdivided (`>= 400` triangles) mesh covering the living room and flush hallway floor. **Never merge baseboards, thresholds, doorframes, walls, or `newspaper_drop_cloth` into `living_room_floor_slab`** (place fixed room walls, baseboards, the fixed outer `Room-West` window sill/frame, and the open `Room-East` hallway doorway jambs/corridor walls in `hallway_doorframe_and_walls`, and keep the `Room-North` renovation wall in `back_wall`).\n- Replace every `0` frame placeholder under `\"events\"` with actual 1-based integer frame indices (`1` to `576`) matching your animated timeline (`start_frame <= contact_frame <= end_frame`):\n  - `sofa_two_person_clearance`: `p01_lead_painter` and `p02_spotter_partner` establishing synchronized two-hand grips on opposite ends of `green_living_sofa` (`start_frame`), mid-carry forward translation away from `back_wall` (`contact_frame`), through setting `green_living_sofa` down stably `>= 1.30 m` south of `back_wall` before hand release around `Frames 116–126` (`end_frame`, within `Frames 1–130`).\n  - `window_swing_and_masking_tape_prep`: `p03_window_prep_worker` grasping `casement_window_leaf`'s latch handle to unlatch and swing it open `>= 40°` (`start_frame`), reaching full open ventilation angle and touching `masking_tape_strip` to the `Room-West` window sill/baseboard (`contact_frame`), through finishing the smooth press-down of `masking_tape_strip` (`end_frame`, within `Frames 1–144`).\n  - `drop_cloth_chair_and_bucket_staging`: `p02_spotter_partner` taking `newspaper_drop_cloth` off `supply_utility_cart` and kneeling at `back_wall` (`start_frame`), `newspaper_drop_cloth` unfolded flat atop `living_room_floor_slab` (`contact_frame`), through placing both `wooden_painting_chair` and `paint_bucket` squarely atop `newspaper_drop_cloth` (`end_frame`, within `Frames 145–230`).\n  - `brush_dip_and_gravity_drip_stain`: `p01_lead_painter` dipping `paint_brush` bristles into the liquid inside `paint_bucket` (`start_frame`), **exact impact frame** when gravity-falling `paint_drip_droplets` touch the upper surface of `newspaper_drop_cloth` and spawn `drop_cloth_paint_stain` (`contact_frame`, within `Frames 225–275`), through `drop_cloth_paint_stain` settling flat on `newspaper_drop_cloth` as `p01_lead_painter` approaches `wooden_painting_chair` (`end_frame`, within `Frames 145–288`).\n  - `braced_chair_climb_and_five_diminishing_strokes`: `p01_lead_painter` stepping onto the seat of `wooden_painting_chair` (`Z ≈ +0.44 m`) while `p02_spotter_partner` braces the chair frame with both hands (`start_frame`), active mid-sequence brush sweep of `wall_paint_stroke_03` while standing stably with both feet on `wooden_painting_chair` (`contact_frame`), through bristle lift-off completing the fifth depleted stroke `wall_paint_stroke_05` (`end_frame`, within `Frames 289–456`).\n  - `porter_tray_handoff_and_chair_dismount`: `p03_window_prep_worker` meeting `p04_hallway_supply_porter` beside `supply_utility_cart` to grasp `spare_roller_tray` (`start_frame`), `p01_lead_painter` stepping safely down from `wooden_painting_chair` (braced by `p02_spotter_partner`) onto `newspaper_drop_cloth` (`contact_frame`), through `p01_lead_painter` and `p02_spotter_partner` settling into their unobstructed wall-inspection stance (`end_frame`, within `Frames 420–520`).\n",
+  "manifest_md_zh": "# 场景清单规范（`submission/scene_manifest.json`）\n\n为支持自动化三维几何完整性、多参考图空间布局、铺报护地分层接触、重力漆滴撞击成渍、同伴双手扶椅登高支撑、单次蘸漆五道递减刷痕持久化、分级 BVH 零穿模、平顶地板抗滑步步态与四分镜相机评测，请按下方严格键名保存 `submission/scene_manifest.json`，并将所有占位符替换为 `submission/scene.blend` 中真实的 Blender 对象名称与 `1` 至 `576` 的 1 起始整数帧号：\n\n```json\n{\n  \"entities\": {\n    \"p01_lead_painter\": { \"object_names\": [\"<对应inputs_C1_png的主女刷漆工P01骨骼或网格对象名>\"] },\n    \"p02_spotter_partner\": { \"object_names\": [\"<协同抬沙发、铺报纸摆椅桶并双手扶椅保护的搭档工人P02骨骼或网格对象名>\"] },\n    \"p03_window_prep_worker\": { \"object_names\": [\"<负责西窗开窗通风、贴美纹纸胶带及跨屋交接托盘的工人P03骨骼或网格对象名>\"] },\n    \"p04_hallway_supply_porter\": { \"object_names\": [\"<由东侧走廊推入物料推车并递交备用滚筒托盘的搬运工P04骨骼或网格对象名>\"] },\n    \"green_living_sofa\": { \"object_names\": [\"<鼠尾草绿双人沙发框架、坐垫、靠垫、扶手与木脚网格对象名>\"] },\n    \"wooden_painting_chair\": { \"object_names\": [\"<对应inputs_P1_png的四腿双横档靠背实木椅网格对象名>\"] },\n    \"paint_bucket\": { \"object_names\": [\"<对应inputs_P1_png的薰衣草色环带敞口油漆桶、提梁与桶内漆液面网格对象名>\"] },\n    \"paint_brush\": { \"object_names\": [\"<对应inputs_P1_png的棕柄金属箍宽板油漆刷、刷毛块及蘸漆涂层网格对象名>\"] },\n    \"newspaper_drop_cloth\": { \"object_names\": [\"<对应inputs_P1_png的折叠至平铺报纸防滴垫网格对象名>\"] },\n    \"paint_drip_droplets\": { \"object_names\": [\"<自湿刷尖脱离并在重力作用下下落的3D漆滴网格对象名>\"] },\n    \"drop_cloth_paint_stain\": { \"object_names\": [\"<漆滴撞击newspaper_drop_cloth后形成的持久扁平漆渍网格对象名>\"] },\n    \"wall_paint_stroke_01\": { \"object_names\": [\"<第1道（最左侧/靠西）饱满厚重全长墙面刷痕网格对象名>\"] },\n    \"wall_paint_stroke_02\": { \"object_names\": [\"<第2道高载漆量饱满墙面刷痕网格对象名>\"] },\n    \"wall_paint_stroke_03\": { \"object_names\": [\"<第3道中等载漆量中长墙面刷痕网格对象名>\"] },\n    \"wall_paint_stroke_04\": { \"object_names\": [\"<第4道低载漆量明显变短变窄收尖墙面刷痕网格对象名>\"] },\n    \"wall_paint_stroke_05\": { \"object_names\": [\"<第5道（最右侧/靠东）漆量近枯最短最细干刷收尾刷痕网格对象名>\"] },\n    \"supply_utility_cart\": { \"object_names\": [\"<四脚轮多层装修物料手推车车架、层板与滚轮网格对象名>\"] },\n    \"spare_roller_tray\": { \"object_names\": [\"<手持备用滚筒与抹布物料托盘网格对象名>\"] },\n    \"casement_window_leaf\": { \"object_names\": [\"<西墙带执手铰链可开启平开窗扇与窗玻网格对象名>\"] },\n    \"window_curtains\": { \"object_names\": [\"<西窗左右两侧垂坠窗帘与束带网格对象名>\"] },\n    \"masking_tape_strip\": { \"object_names\": [\"<沿西窗台/左侧踢脚线粘贴的彩色美纹纸遮蔽胶带条网格对象名>\"] },\n    \"living_room_floor_slab\": { \"object_names\": [\"<顶面严格Z=0平齐、均匀细分且具向下厚度的客厅及走廊连续地板板体网格对象名>\"] },\n    \"back_wall\": { \"object_names\": [\"<客厅北侧刷漆目标背墙墙面网格对象名（不含刷痕与地板）>\"] },\n    \"hallway_doorframe_and_walls\": { \"object_names\": [\"<东侧敞开木门框、内凹L形走廊墙体、西窗固定外框窗台及客厅侧墙踢脚线网格对象名>\"] },\n    \"pendant_ceiling_lamp\": { \"object_names\": [\"<顶面悬吊分段圆顶吊灯灯罩与吊线网格对象名>\"] }\n  },\n  \"shots\": {\n    \"shot_1_wide_clearance_dolly\": {\n      \"camera_object\": \"<分镜1相机对象名>\",\n      \"start_frame\": 1,\n      \"end_frame\": 144\n    },\n    \"shot_2_low_prep_and_drip_track\": {\n      \"camera_object\": \"<分镜2相机对象名>\",\n      \"start_frame\": 145,\n      \"end_frame\": 288\n    },\n    \"shot_3_elevated_climb_and_strokes_crane\": {\n      \"camera_object\": \"<分镜3相机对象名>\",\n      \"start_frame\": 289,\n      \"end_frame\": 456\n    },\n    \"shot_4_room_wide_audit_pullback\": {\n      \"camera_object\": \"<分镜4相机对象名>\",\n      \"start_frame\": 457,\n      \"end_frame\": 576\n    }\n  },\n  \"events\": {\n    \"sofa_two_person_clearance\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"window_swing_and_masking_tape_prep\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"drop_cloth_chair_and_bucket_staging\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"brush_dip_and_gravity_drip_stain\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"braced_chair_climb_and_five_diminishing_strokes\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    },\n    \"porter_tray_handoff_and_chair_dismount\": {\n      \"start_frame\": 0,\n      \"contact_frame\": 0,\n      \"end_frame\": 0\n    }\n  }\n}\n```\n\n### 字段绑定与严格解耦规则\n- 将所有 `\"<...>\"` 占位符替换为 `submission/scene.blend` 的 `bpy.data.objects` 中真实存在的对象名称。\n- **25 项实体严格网格解耦**：\n  - 全部 25 个标准实体 ID 必须各自解析为独立的 `MESH` 网格集合（或绑定专属子网格的人形 `ARMATURE`），严禁两个实体 ID 指向完全相同的网格集合。\n  - **五道递减墙面刷痕**（`wall_paint_stroke_01`、`wall_paint_stroke_02`、`wall_paint_stroke_03`、`wall_paint_stroke_04`、`wall_paint_stroke_05`）必须建为**五个彼此独立、且与 `back_wall` 解耦的贴墙 `MESH` 对象**。\n  - 将 `paint_drip_droplets` 与 `drop_cloth_paint_stain` 建为独立的 `MESH` 对象，且与 `paint_brush`、`paint_bucket`、`newspaper_drop_cloth` 及 `living_room_floor_slab` 严格分离；请通过 `hide_render` 切换 `paint_drip_droplets` 的可见性——在脱离湿刷尖前设为 `hide_render = True`，在从湿刷尖脱离至 `contact_frame` 撞击 `newspaper_drop_cloth` 的 `>= 6` 帧自由落体期间保持 `hide_render = False`，并在撞击后（`f >= contact_frame + 1`）设为 `hide_render = True`（切勿在非飞行帧把 `scale = 0` 的漆滴网格停放在 `Z = 0` 处）；同理，`drop_cloth_paint_stain` 在 `contact_frame` 前保持 `hide_render = True`，自 `contact_frame` 起至第 `576` 帧保持 `hide_render = False`。\n  - **平顶细分地板硬约束（`living_room_floor_slab`）**：`living_room_floor_slab` 必须建为顶面严格水平齐平（`max(v.z) == 0.000 m`）、具向下有限厚度（`>= 0.15 m`）且均匀细分（`>= 400` 个三角面）的连续客厅与走廊地板网格。**严禁将踢脚线、门槛、门框、墙体或 `newspaper_drop_cloth` 合并入 `living_room_floor_slab`**（请将东侧敞开走廊木门框、走廊墙体、西窗固定外框窗台及客厅侧墙踢脚线归入 `hallway_doorframe_and_walls`，并将北侧刷漆背墙独立归入 `back_wall`）。\n- 将 `\"events\"` 下所有 `0` 占位符替换为与动画时间轴一致的 `1` 至 `576` 的 1 起始整数帧号（满足 `start_frame <= contact_frame <= end_frame`）：\n  - `sofa_two_person_clearance`：`p01_lead_painter` 与 `p02_spotter_partner` 双手分别抓握 `green_living_sofa` 两端扶手（`start_frame`），合力向南抬移远离 `back_wall` 的中点（`contact_frame`），至约 `Frames 116–126` 将 `green_living_sofa` 平稳落座于背墙以南 `>= 1.30 m` 处松手前（`end_frame`，位于 `Frames 1–130` 内）。\n  - `window_swing_and_masking_tape_prep`：`p03_window_prep_worker` 握住 `casement_window_leaf` 窗锁执手解锁并推开窗扇 `>= 40°`（`start_frame`），窗扇达最大通风开角且手指开始将 `masking_tape_strip` 贴上西窗台/踢脚线（`contact_frame`），至顺滑压实贴妥 `masking_tape_strip`（`end_frame`，位于 `Frames 1–144` 内）。\n  - `drop_cloth_chair_and_bucket_staging`：`p02_spotter_partner` 从 `supply_utility_cart` 取下折叠的 `newspaper_drop_cloth` 并在背墙前蹲下（`start_frame`），将 `newspaper_drop_cloth` 完全平铺于 `living_room_floor_slab` 之上（`contact_frame`），至将 `wooden_painting_chair` 与 `paint_bucket` 全部稳妥摆放在 `newspaper_drop_cloth` 顶面（`end_frame`，位于 `Frames 145–230` 内）。\n  - `brush_dip_and_gravity_drip_stain`：`p01_lead_painter` 将 `paint_brush` 刷毛浸入 `paint_bucket` 桶内漆液（`start_frame`），**自由落体的 `paint_drip_droplets` 接触撞击 `newspaper_drop_cloth` 上表面并生成 `drop_cloth_paint_stain` 的精确撞击帧**（`contact_frame`，位于 `Frames 225–275` 内），至 `drop_cloth_paint_stain` 平展定型且 `p01_lead_painter` 持湿刷走向木椅（`end_frame`，位于 `Frames 145–288` 内）。\n  - `braced_chair_climb_and_five_diminishing_strokes`：`p02_spotter_partner` 双手稳扶 `wooden_painting_chair` 靠背立柱、`p01_lead_painter` 抬脚踏上椅面（`Z ≈ +0.44 m`）（`start_frame`），双脚稳立椅面正在刷涂中段第 3 道刷痕 `wall_paint_stroke_03`（`contact_frame`），至刷完第 5 道近枯细短刷痕 `wall_paint_stroke_05` 后刷毛提离背墙（`end_frame`，位于 `Frames 289–456` 内）。\n  - `porter_tray_handoff_and_chair_dismount`：`p03_window_prep_worker` 走抵 `supply_utility_cart` 旁接握 `p04_hallway_supply_porter` 递出的 `spare_roller_tray`（`start_frame`），`p01_lead_painter` 在 `p02_spotter_partner` 持续扶椅保护下稳步退踏回到 `newspaper_drop_cloth` 地面（`contact_frame`），至 `p01_lead_painter` 与 `p02_spotter_partner` 退开让出无遮挡视线共同端详刷漆墙面（`end_frame`，位于 `Frames 420–520` 内）。\n",
+  "protocol_md_en": "# 4D Multi-Reference Generation & Previsualization Submission Protocol\n\nAll paths are relative to this task directory. Every authorized input file is listed with its exact byte count and SHA-256 checksum in [CASE.json](CASE.json). Keep all input files unchanged.\n\n## 1. Blender Version and Offline Reproducibility\n\nBuild, animate, and save scenes for **Blender 4.5 LTS**. Every `.blend` deliverable must open, evaluate its dependency graph across the full timeline (`Frames 1–576`), and render cleanly offline without missing external dependencies or network access.\n\n## 2. Standardized Deliverables\n\nWrite all deliverables strictly under `submission/` as specified in [CASE.json](CASE.json), [PROMPT.md](PROMPT.md), and [SCENE_MANIFEST.md](SCENE_MANIFEST.md):\n\n- `submission/scene.blend`: Editable animated Blender 4.5 LTS scene containing the complete 3D apartment living room and recessed hallway layout, all four fine-articulated humanoid workers, decoupled tools/furniture/cart/window mechanisms, persistent causal surface marks (masking tape, drop-cloth paint stain, and five diminishing wall paint strokes), four shot cameras bound to exact timeline cuts, and active frame range `1` to `576` at `24 fps`.\n- `submission/output.mp4`: Complete H.264 rendered video exported directly from `submission/scene.blend` at **`1280 × 720`**, **`24 fps`**, **`576 frames`**, and **`24.0 seconds`**.\n- `submission/scene_manifest.json`: Valid JSON manifest mapping every required canonical entity ID, shot ID, and causal event window to exact `bpy.data.objects` names and 1-based frame numbers (`1` to `576`) per [SCENE_MANIFEST.md](SCENE_MANIFEST.md).\n\n## 3. Target 4D White-Model Representation (`Fine Articulated Humanoid · Multi-Part Semantic Solid Color`)\n\nFollow [inputs/granularity_reference.png](inputs/granularity_reference.png) as the authoritative 4D white-model geometric and material ruler:\n\n- **Fine Articulated Humanoid Anatomy**: Construct all four renovation crew members with clean rounded humanoid heads, hair/bun or work-cap parts, simplified facial features, multi-part garment geometry (distinct shirt/vest, sleeves, trousers, and shoes), segmented shoulder-elbow-wrist and hip-knee-ankle joint chains, and **articulated grasping hands** (either articulated 5-finger hands or smooth sculpted thumb-and-curled-finger-group / thumb-and-mitten palm hands matching [inputs/C1.png](inputs/C1.png) and [inputs/granularity_reference.png](inputs/granularity_reference.png)—never featureless spheres/blocks or detached floating hands) capable of wrapping cleanly around sofa armrests, window latches, push-cart handles, paintbrush handles, chair backrests, and supply trays.\n- **Multi-Part Semantic Solid-Color Shading (Zero Bitmap Textures)**: Assign untextured, smooth, matte distinguishing solid colors to every semantic garment component, furniture cushion/frame, window mullion/curtain, tool part (brush handle, metal ferrule, bristle block, paint load), newsprint sheet/block, and persistent paint mark. **Do NOT apply photographic bitmap textures, wood-grain images, fabric normal maps, or UV-projected reference crops anywhere in the scene.** Clean EEVEE Next / EEVEE or studio lighting with soft directional sunlight through the Room-West window and legible contact shadows is ideal.\n- **Hierarchical Object Decoupling**: Keep every human actor, furniture piece, cart, hinged window leaf, curtain pair, prop, droplet, drop-cloth stain, masking tape strip, each of the five individual wall paint strokes, floor slab, and wall structure as separate, hierarchically editable objects in `bpy.data.objects`—never merge dynamic actors, props, or causal marks into static room geometry.\n\n## 4. Three-Tier Environment & Floor Slab Discipline\n\n1. **Core Interactive Actors, Furniture, Tools & Causal Surface Marks**: Model all four workers, the two-seat green sofa, wooden slatted chair, open lavender-banded paint bucket with interior liquid surface, flat paintbrush, folded/unfolded newspaper drop-cloth, falling paint droplets, drop-cloth stain, five diminishing wall strokes, wheeled utility cart, spare roller tray, hinged casement window leaf, masking tape strip, and floor/wall contact planes with exact metric alignment and zero floating or mesh interpenetration.\n2. **Enclosing Apartment Architecture & Exterior Context**: Reconstruct the living room enclosure, Room-North target back wall, Room-West double-pane casement window with draped curtains and simplified exterior trees/buildings, overhead dome pendant ceiling lamp, and Room-East open timber-framed doorway leading into the recessed L-corridor per [inputs/S1.png](inputs/S1.png) so all four camera shots exhibit rich 3D enclosure and parallax with zero background void.\n3. **Flat-Topped Subdivided Floor Slab Invariant**: Build `living_room_floor_slab` as a strictly flat-topped (`max(v.z) == 0.000 m`), finite-thickness (`>= 0.15 m` downward), uniformly subdivided (`>= 400` triangles) mesh spanning the living room and flush recessed hallway floor. Keep all baseboards, doorway jambs, walls, and `newspaper_drop_cloth` strictly separate from `living_room_floor_slab`.\n\n## 5. Physical Causality, Persistent World State & Multi-Camera Discipline\n\n- **Newtonian Contact & Material Causality**: Every sofa carry, window hinge swing, breeze curtain sway, cart push, brush dip, `g = 9.81 m/s²` gravity droplet fall, splat stain formation, spotter-braced chair climb (`ΔZ ≈ +0.44 m`), five-stroke diminishing paint transfer (without re-dipping), tray handoff, and chair dismount must follow coherent force-and-contact causality.\n- **100% Cross-Shot State Persistence**: Relocated furniture, opened window leaves, applied masking tape, unfolded drop-cloths, impact paint stains, and every painted wall stroke must persist permanently in world space across all subsequent frames and camera cuts through `Frame 576`.\n- **180-Degree Hemisphere & Safe Headroom Framing**: Keep all four shot cameras inside the Room-South 180-degree camera hemisphere (`Room-West` casement window on screen-left, `Room-East` open hallway doorway on screen-right) and maintain generous frustum headroom above elevated actors (especially `p01_lead_painter`'s top hair bun while standing atop `wooden_painting_chair`).\n",
+  "protocol_md_zh": "# 4D 多参考图物理因果生成与预演提交协议\n\n所有路径均相对于本任务目录。所有授权输入文件及其精确字节数与 SHA-256 校验和均列于 [CASE.json](CASE.json) 中，请保持所有输入文件原样不变。\n\n## 1. Blender 版本与离线可复现性\n\n请使用 **Blender 4.5 LTS** 构建、绑定动画并保存场景。提交的 `.blend` 文件必须在完全离线环境下正常打开、在完整时间轴（`Frames 1–576`）上正确求值依赖图并无报错渲染，不得依赖任何缺失的外部资产或网络访问。\n\n## 2. 标准化交付物\n\n所有交付物必须严格按照 [CASE.json](CASE.json)、[PROMPT.md](PROMPT.md)（中文版见 [PROMPT.zh.md](PROMPT.zh.md)）与 [SCENE_MANIFEST.md](SCENE_MANIFEST.md)（中文版见 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md)）保存在 `submission/` 目录下：\n\n- `submission/scene.blend`：可编辑的 Blender 4.5 LTS 动画场景，包含完整的三维公寓客厅与内凹 L 形走廊建筑围合、四名精细肢体关节人形装修工人、独立解耦的家具/推车/门窗铰链与刷漆工具、持久化物理因果痕迹（美纹纸胶带条、报纸防滴垫漆渍及五道单次蘸漆递减墙面刷痕）、绑定精确切镜边界的四台分镜相机，以及设为 `1` 至 `576` 帧（`24 fps`）的活动帧范围。\n- `submission/output.mp4`：直接由 `submission/scene.blend` 导出的完整 H.264 渲染视频，规格严格为 **`1280 × 720`**、**`24 fps`**、**`576 帧`**、时长 **`24.0 秒`**。\n- `submission/scene_manifest.json`：合法的 JSON 场景清单，按 [SCENE_MANIFEST.zh.md](SCENE_MANIFEST.zh.md) 将每个标准实体 ID、分镜 ID 与因果事件帧窗口精确映射至 `bpy.data.objects` 中的实际对象名及 `1` 至 `576` 的 1 起始整数帧号。\n\n## 3. 目标 4D 白模表征规范（`精细肢体 · 分件纯色`）\n\n请严格以 [inputs/granularity_reference.png](inputs/granularity_reference.png) 作为本任务的几何与材质白模粒度标尺：\n\n- **精细肢体关节人形解剖结构**：四名装修班组角色均须采用圆润清晰的人形头部、发髻/工作帽分件、简洁五官、分件式服装几何（独立上衣/马甲、衣袖、长裤/七分裤与鞋履）、肩—肘—腕与髋—膝—踝完整关节链，以及**精细可抓握手部**（既可采用五指分节手部，也可采用匹配 [inputs/C1.png](inputs/C1.png) 与 [inputs/granularity_reference.png](inputs/granularity_reference.png) 的拇指+并指弧形手掌抓握构型——严禁退化为无特征圆球/方块或脱离手腕的悬浮手块），能够真实闭合贴合沙发扶手、窗锁执手、工具推车扶手、油漆刷木柄、木椅靠背立柱与备用滚筒托盘。\n- **分件语义纯色着色（严禁位图贴图）**：为每一语义服饰部件、家具坐垫/框架、窗框/窗帘、工具分件（刷柄、金属箍、刷毛块、蘸漆涂层）、报纸版面色块及持久化漆痕赋予无贴图、平滑哑光的区分性纯色材质。**全场景严禁使用任何照片位图纹理、木纹贴图、布料法线贴图或从参考图裁切投影的 UV 贴图。** 使用干净的 EEVEE Next / EEVEE 配合左侧西窗射入的柔和方向性日光与清晰接触阴影即可。\n- **层级化独立对象解耦**：将每名角色、家具、推车、铰链窗扇、窗帘、工具道具、滴落漆滴、报纸漆渍、美纹纸胶带条、五道各自独立的墙面刷痕、地板板体及墙体结构在 `bpy.data.objects` 中保持为独立可编辑对象，严禁将动态角色、道具或因果痕迹合并入静态墙地网格。\n\n## 4. 环境建模与平顶细分地板硬约束\n\n1. **核心交互角色、家具、工具与因果表面痕迹**：精确建模四名工人、鼠尾草绿双人沙发、横档靠背木椅、带内部液面的薰衣草色环带敞口油漆桶、宽板油漆刷、折叠/展开状态报纸防滴垫、重力下落漆滴、防滴垫漆渍、五道递减墙面刷痕、四轮工具推车、备用滚筒抹布托盘、西墙铰链平开窗扇、美纹纸胶带条及支撑接触面，确保零悬空与零体积穿模。\n2. **公寓建筑围合与窗外环境**：依据 [inputs/S1.png](inputs/S1.png) 完整重建客厅围合墙体与天花板、北侧目标背墙、西侧双扇木框平开窗与垂坠窗帘及窗外简化绿树冠/浅灰楼体、顶面分段圆顶吊灯，以及东侧通往内凹 L 形走廊的敞开木门框与走廊墙体，确保四个机位均具备真实三维空间围合与运动视差，零背景虚空。\n3. **平顶细分地板硬性规范**：将 `living_room_floor_slab` 建为顶面严格水平齐平（`max(v.z) == 0.000 m`）、具备有限向下厚度（`>= 0.15 m`）且均匀细分（`>= 400` 个三角面）的连续地板板体（平齐贯通客厅与内凹走廊地面）。所有踢脚线、门框立柱、墙体及 `newspaper_drop_cloth` 均须与 `living_room_floor_slab` 严格解耦分离。\n\n## 5. 物理因果、世界状态持久化与多机位摄影纪律\n\n- **牛顿接触力学与材质损耗因果**：双人抬移沙发、铰链推开窗扇与微风吹拂窗帘、推行工具车、弯腰蘸漆、`g = 9.81 m/s²` 重力漆滴脱离下落、报纸接滴成渍（裸露地板零污染）、同伴双手扶椅保护登高（`ΔZ ≈ +0.44 m`）、不二次蘸漆连续刷出五道单调递减墙面刷痕、托盘交接与扶椅下地均须遵循严密物理因果。\n- **100% 跨分镜状态持久化**：前移后的绿沙发、敞开的平开窗扇、贴妥的美纹纸胶带条、铺开的报纸防滴垫与漆渍，以及背墙上全部五道递减刷痕在生成后必须锁定世界坐标持久保留至第 `576` 帧结束。\n- **180° 南侧相机半球与登高防切顶安全构图**：四台分镜相机须严格保持在客厅南侧 180° 半球内（西侧窗户始终在画面左方、东侧敞开走廊门洞始终在画面右方），并在角色踩椅登高期间为 `p01_lead_painter` 头顶发髻预留充足顶边安全余量。\n",
+  "case_json": "{\n  \"schema_version\": \"benchmark.4d.v1\",\n  \"task_id\": \"4d_137_gen_img\",\n  \"original_task_id\": \"4d_098_gen_img\",\n  \"track\": \"4D_Track\",\n  \"task_type\": \"text_image_to_video\",\n  \"subtype\": \"reference_images\",\n  \"modality\": \"text_and_images\",\n  \"title\": \"Four-Shot Multi-Reference Apartment Renovation Crew Operation: Two-Person Sofa Clearance, Casement Ventilation & Masking Prep, Newspaper Drop-Cloth Gravity Paint-Drip Protection, and Spotter-Braced Chair-Climb 5-Stroke Diminishing Wall Painting\",\n  \"status\": \"active\",\n  \"prompt\": \"PROMPT.md\",\n  \"protocol\": \"PROTOCOL.md\",\n  \"manifest_spec\": \"SCENE_MANIFEST.md\",\n  \"inputs\": [\n    {\n      \"path\": \"inputs/C1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 291368,\n      \"sha256\": \"7771d54b3620654ba0a38fef581805cce7a26de487c6a6c6d58f6bb2c10a961a\"\n    },\n    {\n      \"path\": \"inputs/P1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 347920,\n      \"sha256\": \"399ba71b6633dcf64b7fd2e4efb92ebf96dd48e7e1eeaf7de622e558e677c1a4\"\n    },\n    {\n      \"path\": \"inputs/S1.png\",\n      \"role\": \"reference_image\",\n      \"bytes\": 359609,\n      \"sha256\": \"6832cccc838a240008dba7bd924c3b1a34ee2034a2915b4321c176b81e3384d1\"\n    },\n    {\n      \"path\": \"inputs/granularity_reference.png\",\n      \"role\": \"granularity_reference\",\n      \"bytes\": 1033903,\n      \"sha256\": \"e3033e01ace41952d6ff80761e89630e326c77e1da378403969dc08801dbaf94\"\n    }\n  ],\n  \"output_specification\": {\n    \"resolution\": [\n      1280,\n      720\n    ],\n    \"fps\": 24,\n    \"frames\": 576,\n    \"duration_seconds\": 24.0,\n    \"video_codec\": \"H.264\",\n    \"audio\": false,\n    \"requirements\": \"PROMPT.md\"\n  },\n  \"deliverable\": {\n    \"blender_scene\": \"submission/scene.blend\",\n    \"video\": \"submission/output.mp4\",\n    \"scene_manifest\": \"submission/scene_manifest.json\"\n  },\n  \"blender_version\": \"Blender 4.5 LTS\",\n  \"time_limit_hours\": 4,\n  \"time_limit_seconds\": 14400,\n  \"early_completion_allowed\": true,\n  \"difficulty_score\": 9.3,\n  \"difficulty_tier\": \"extreme\",\n  \"tags\": {\n    \"environment\": \"indoor\",\n    \"scene_domain\": \"residential_apartment_renovation\",\n    \"spatial_complexity\": \"multi_zone_living_room_and_hallway\",\n    \"capabilities\": [\n      \"multi_reference_image_grounding\",\n      \"fine_articulated_humanoid_multipart_solid_color\",\n      \"four_worker_concurrent_renovation_coordination\",\n      \"gravity_paint_drip_drop_cloth_surface_causality\",\n      \"spotter_braced_chair_climb_five_stroke_paint_depletion\",\n      \"four_shot_apartment_cinematography_and_persistent_state\"\n    ],\n    \"quantitative_metrics\": {\n      \"input_files_count\": 4,\n      \"edit_or_interaction_count\": 9,\n      \"shot_count\": 4,\n      \"duration_seconds\": 24.0,\n      \"frames\": 576,\n      \"deliverable_count\": 3\n    }\n  },\n  \"plausibility_score\": 96\n}",
+  "eval_spec": {
+    "task_id": "4d_137_gen_img",
+    "track": "4D_Track",
+    "category": "generation",
+    "require_video": true,
+    "required_manifest_top_keys": [
+      "entities",
+      "shots",
+      "events"
+    ],
+    "dimension_weights": {
+      "D1": 14.0,
+      "D2": 14.0,
+      "D3": 24.0,
+      "D4": 24.0,
+      "D5": 12.0,
+      "D6": 12.0
+    },
+    "rubrics": [
+      {
+        "id": "R1_apartment_topology_decoupling_and_fine_humanoid_granularity",
+        "dimension": "D1",
+        "checkpoints": [
+          {
+            "id": "CP_D1_all_25_renovation_entities_decoupled",
+            "title": "All 25 required renovation entities (4 fine-articulated workers, green sofa, wooden chair, paint bucket, paint brush, newspaper drop-cloth, falling droplets, drop-cloth stain, 5 individual wall paint strokes, utility cart, spare roller tray, casement window leaf, curtains, masking tape, flat-top floor slab, back wall, hallway doorframe/walls, and pendant lamp) present and decoupled",
+            "source": "code_blender",
+            "probe_type": "entity_presence_and_bounds",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "p01_lead_painter",
+                "p02_spotter_partner",
+                "p03_window_prep_worker",
+                "p04_hallway_supply_porter",
+                "green_living_sofa",
+                "wooden_painting_chair",
+                "paint_bucket",
+                "paint_brush",
+                "newspaper_drop_cloth",
+                "paint_drip_droplets",
+                "drop_cloth_paint_stain",
+                "wall_paint_stroke_01",
+                "wall_paint_stroke_02",
+                "wall_paint_stroke_03",
+                "wall_paint_stroke_04",
+                "wall_paint_stroke_05",
+                "supply_utility_cart",
+                "spare_roller_tray",
+                "casement_window_leaf",
+                "window_curtains",
+                "masking_tape_strip",
+                "living_room_floor_slab",
+                "back_wall",
+                "hallway_doorframe_and_walls",
+                "pendant_ceiling_lamp"
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.75,
+              "tau_ceil": 1.0
+            }
+          },
+          {
+            "id": "CP_D1_static_apartment_architecture_world_lock",
+            "title": "Static 3D apartment landmarks (living_room_floor_slab, back_wall, hallway_doorframe_and_walls, pendant_ceiling_lamp) remain world-locked with <= 2mm drift across all 4 camera cuts",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "living_room_floor_slab",
+                "back_wall",
+                "hallway_doorframe_and_walls",
+                "pendant_ceiling_lamp"
+              ],
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 8
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.002,
+              "eps_max": 0.05
+            }
+          },
+          {
+            "id": "CP_D1_fine_articulated_humanoid_multipart_solid_granularity_vlm",
+            "title": "Four fine-articulated humanoid workers with sculpted grasping hands, multi-part semantic solid-color renovation props, and 3D enclosed living room + L-hallway architecture match inputs/C1.png and inputs/granularity_reference.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                1,
+                456
+              ],
+              "num_frames": 8,
+              "reference_images": [
+                "inputs/S1.png",
+                "inputs/C1.png",
+                "inputs/P1.png",
+                "inputs/granularity_reference.png"
+              ],
+              "question": "Evaluate on 0-4 how faithfully the 3D scene models all 4 renovation workers (p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, p04_hallway_supply_porter), all furniture and painting tools (green_living_sofa, slatted wooden_painting_chair, lavender-banded open paint_bucket with interior liquid surface, ferrule flat paint_brush, newspaper_drop_cloth, wheeled supply_utility_cart, spare_roller_tray, masking_tape_strip), and the 3D enclosed living room + recessed L-hallway + exterior window trees/buildings at the Fine Articulated Humanoid & Multi-Part Semantic Solid Color granularity of inputs/C1.png and inputs/granularity_reference.png (awarding full credit to either articulated 5-finger hands or smooth sculpted thumb-and-curled-finger-group / thumb-and-mitten palm hands matching inputs/C1.png and inputs/granularity_reference.png).",
+              "pass_criteria": "All 4 workers feature fine-articulated humanoid proportions, clean facial features, sculpted hair/bun or work caps, distinct multi-part garment components, and sculpted grasping hands (either articulated 5-finger hands or smooth thumb-and-curled-finger-group / thumb-and-mitten palm hands matching inputs/C1.png and inputs/granularity_reference.png); all furniture, window leaves/curtains, cart, and painting props feature clean multi-part untextured matte smooth solid colors without any photographic bitmap wood/fabric textures; and the sunlit living room, recessed L-corridor, dome pendant_ceiling_lamp, and exterior window trees/buildings form a complete 3D enclosure with zero void.",
+              "deduction_focus": "Deduct strictly from 4 ONLY if: hands degenerate into featureless spheres/blocks or detached floating hands (do NOT deduct for smooth sculpted thumb-and-mitten palm or thumb-and-curled-finger-group hands matching inputs/granularity_reference.png or inputs/C1.png), or workers use capsule/stickman bodies; photographic bitmap textures or UV-cropped reference images appear on floors, walls, clothes, or newspaper; props lack recognizable multi-part forms from inputs/P1.png; or the hallway/window exterior is an empty black/gray void."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R2_multi_reference_grounding_and_living_room_staging",
+        "dimension": "D2",
+        "checkpoints": [
+          {
+            "id": "CP_D2_frame1_room_sofa_window_doorway_reference_alignment_vlm",
+            "title": "Multi-reference architectural, character, and prop grounding across Shot 1 against inputs/S1.png, inputs/C1.png, and inputs/P1.png (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                1,
+                16,
+                48,
+                84,
+                116,
+                144
+              ],
+              "clip_pad_frames": 6,
+              "reference_images": [
+                "inputs/S1.png",
+                "inputs/C1.png",
+                "inputs/P1.png"
+              ],
+              "question": "Compare Shot 1 (Frames 1-144) against inputs/S1.png, inputs/C1.png, and inputs/P1.png on 0-4: (1) Does the room faithfully reproduce inputs/S1.png's spatial layout — Room-West double-pane casement window with left/right draped curtains and diagonal sunlight on screen-left, sage-green 2-seat green_living_sofa initially placed against the cream back_wall to the left of the open Room-East timber doorway leading into a recessed L-corridor, and overhead dome pendant_ceiling_lamp? (2) Does p01_lead_painter match inputs/C1.png's brown top-bun hair, mustard 3/4-sleeve top, slate-blue cropped trousers, and light shoes while p02, p03, and p04 wear distinct solid-color work outfits? (3) Do inputs/P1.png's slatted brown chair, lavender-banded paint bucket, brown-handled flat brush, and folded newspaper arrive coherently on supply_utility_cart through the right open hallway doorway?",
+              "pass_criteria": "Exact multi-reference grounding: inputs/S1.png architectural proportions, sunlight direction, and initial sofa-against-back-wall staging; inputs/C1.png garment palette and silhouette on p01_lead_painter plus 3 distinctly dressed crewmates; and inputs/P1.png's 4 recognizable props wheeled cleanly through the open Room-East doorway on supply_utility_cart.",
+              "deduction_focus": "Deduct if the window and hallway doorway swap left/right sides relative to inputs/S1.png; if green_living_sofa starts already out in the middle of the room at Frame 1 instead of against back_wall; if p01_lead_painter mismatches inputs/C1.png's top bun, mustard top, or blue cropped trousers; or if props teleport into the room instead of arriving on supply_utility_cart."
+            }
+          },
+          {
+            "id": "CP_D2_four_worker_compass_zones_and_persistent_finale_audit_vlm",
+            "title": "Four-way Room Compass adherence and complete Phase 4 persistent world-state audit across relocated sofa, open window + tape, stained drop-cloth, 5 wall strokes, and 4 workers (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "frames": [
+                160,
+                250,
+                370,
+                465,
+                525,
+                576
+              ],
+              "clip_pad_frames": 6,
+              "reference_images": [
+                "inputs/S1.png",
+                "inputs/P1.png"
+              ],
+              "question": "Audit on 0-4 whether all 4 workers, furniture, and persistent causal states obey the fixed Room Compass and remain simultaneously visible and intact in Phase 4 (Frames 457-576): (1) green_living_sofa remains relocated >= 1.3m southward in the foreground-center lounge freeing the Room-North back_wall corridor; (2) Room-West casement_window_leaf remains swung open >= 40 degrees with gently swaying window_curtains and applied masking_tape_strip along the sill/baseboard; (3) newspaper_drop_cloth lies flat along back_wall supporting wooden_painting_chair, paint_bucket, and drop_cloth_paint_stain; (4) all 5 monotonically diminishing wall_paint_stroke_01..05 remain permanently adhered left-to-right across upper back_wall; and (5) p01_lead_painter (holding paint_brush) and p02_spotter_partner inspect the wall while p03_window_prep_worker (holding spare_roller_tray) and p04_hallway_supply_porter stand beside the parked supply_utility_cart on Room-East.",
+              "pass_criteria": "100% spatial consistency and cross-cut world-state persistence through Frame 576 across all 6 renovated state elements (relocated sofa, open window + tape + swaying curtains, spread newspaper + drip stain, chair & bucket on newspaper, all 5 diminishing wall strokes, and all 4 crew workers with cart and tray).",
+              "deduction_focus": "Deduct if any earlier state resets or vanishes after a camera cut (e.g., sofa snapping back, window closing, masking tape missing, drop-cloth stain or any of the 5 wall strokes disappearing or shrinking in Shot 4), or if workers block the camera's closing inspection view of the 5 wall strokes and drop-cloth stain."
+            }
+          },
+          {
+            "id": "CP_D2_uncovered_hardwood_floor_cleanliness_binary_vlm",
+            "title": "Protective floor causality atomic check: paint drip stain lands strictly on newspaper_drop_cloth while 100% of uncovered living_room_floor_slab stays clean and unstained",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "binary",
+              "frames": [
+                225,
+                258,
+                288,
+                485,
+                540,
+                576
+              ],
+              "clip_pad_frames": 4,
+              "question": "Does the falling paint drip land exclusively onto newspaper_drop_cloth (leaving a visible drop_cloth_paint_stain on the paper) while 100% of the surrounding uncovered living_room_floor_slab remains completely clean and free of paint stains through Frame 576?",
+              "pass_criteria": "A clearly visible paint drip stain rests atop newspaper_drop_cloth after the brush-carry drip event, AND every uncovered portion of living_room_floor_slab outside newspaper_drop_cloth remains 100% clean and unstained through Frame 576.",
+              "fail_triggers": "No drip stain appears on newspaper_drop_cloth, or any paint drip/stain lands on or bleeds onto the uncovered bare living_room_floor_slab outside newspaper_drop_cloth."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R3_physical_contacts_chair_support_and_split_bvh",
+        "dimension": "D3",
+        "checkpoints": [
+          {
+            "id": "CP_D3_dual_worker_sofa_carry_grasp_contact",
+            "title": "Synchronized two-person furniture carry grip: both p01_lead_painter and p02_spotter_partner maintain <= 38mm hand contact with green_living_sofa for >= 48 frames during forward clearance",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p01_lead_painter",
+                "p02_spotter_partner"
+              ],
+              "entity_b": "green_living_sofa",
+              "event_id": "sofa_two_person_clearance",
+              "contact_thresh_m": 0.038,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 16.0,
+              "tau_ceil": 48.0
+            }
+          },
+          {
+            "id": "CP_D3_window_prep_and_curtain_wall_attachment",
+            "title": "Window prep hand contact (p03_window_prep_worker <-> casement_window_leaf <= 35mm) during unlatching and hinge swing",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "p03_window_prep_worker",
+              "entity_b": "casement_window_leaf",
+              "event_id": "window_swing_and_masking_tape_prep",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.035,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_masking_tape_and_curtains_mounted_on_west_wall",
+            "title": "Applied masking_tape_strip and draped window_curtains maintain flush mounting contact (p90 gap <= 25mm) against hallway_doorframe_and_walls (West window sill/wall assembly) over Frames 145-576",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "multi_entity_a": [
+                "masking_tape_strip",
+                "window_curtains"
+              ],
+              "entity_b": "hallway_doorframe_and_walls",
+              "frame_range": [
+                145,
+                576
+              ],
+              "stride": 6,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D3_porter_cart_push_and_floor_grounding",
+            "title": "Hallway supply porter p04_hallway_supply_porter maintains handle grip on supply_utility_cart while cart casters roll grounded on living_room_floor_slab (<= 35mm held >= 96 frames over Shot 1)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "p04_hallway_supply_porter",
+                "living_room_floor_slab"
+              ],
+              "entity_b": "supply_utility_cart",
+              "frame_range": [
+                1,
+                144
+              ],
+              "contact_thresh_m": 0.035,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 36.0,
+              "tau_ceil": 96.0
+            }
+          },
+          {
+            "id": "CP_D3_p02_drop_cloth_unfold_hand_contact",
+            "title": "Spotter partner p02_spotter_partner physically handles newspaper_drop_cloth (min gap <= 35mm) during floor unfolding and staging",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "p02_spotter_partner",
+              "entity_b": "newspaper_drop_cloth",
+              "event_id": "drop_cloth_chair_and_bucket_staging",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.035,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_drop_cloth_and_props_layered_grounding",
+            "title": "Layered floor-protection contact: newspaper_drop_cloth rests flush on living_room_floor_slab while wooden_painting_chair and paint_bucket sit squarely atop newspaper_drop_cloth (p90 gap <= 22mm over Frames 230-576)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "wooden_painting_chair",
+                "paint_bucket",
+                "living_room_floor_slab"
+              ],
+              "entity_b": "newspaper_drop_cloth",
+              "frame_range": [
+                230,
+                576
+              ],
+              "stride": 4,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.022,
+              "eps_max": 0.085
+            }
+          },
+          {
+            "id": "CP_D3_p01_continuous_paintbrush_hand_grip",
+            "title": "Closed right-hand brush grip: p01_lead_painter maintains <= 32mm grasp contact on paint_brush across dip, drip carry, chair climb, 5 wall strokes, and dismount (held >= 230 frames over Frames 220-500)",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_lead_painter",
+              "entity_b": "paint_brush",
+              "frame_range": [
+                220,
+                500
+              ],
+              "contact_thresh_m": 0.032,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 100.0,
+              "tau_ceil": 230.0
+            }
+          },
+          {
+            "id": "CP_D3_brush_immersion_in_paint_bucket",
+            "title": "Genuine bristle immersion: paint_brush dips into paint_bucket interior liquid surface (min gap <= 25mm during brush_dip_and_gravity_drip_stain)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "paint_brush",
+              "entity_b": "paint_bucket",
+              "event_id": "brush_dip_and_gravity_drip_stain",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.09
+            }
+          },
+          {
+            "id": "CP_D3_persistent_stain_flush_on_drop_cloth",
+            "title": "Persistent flat paint splat stain drop_cloth_paint_stain adheres flush atop newspaper_drop_cloth (p90 gap <= 18mm) throughout Frames 280-576",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "drop_cloth_paint_stain",
+              "entity_b": "newspaper_drop_cloth",
+              "frame_range": [
+                280,
+                576
+              ],
+              "stride": 4,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.018,
+              "eps_max": 0.065
+            }
+          },
+          {
+            "id": "CP_D3_droplet_impact_approach_on_drop_cloth",
+            "title": "Gravity-falling paint_drip_droplets reach newspaper_drop_cloth impact proximity (min gap <= 110mm at 24 fps free-fall step) around contact_frame of brush_dip_and_gravity_drip_stain",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "entity_a": "paint_drip_droplets",
+              "entity_b": "newspaper_drop_cloth",
+              "event_id": "brush_dip_and_gravity_drip_stain",
+              "use_contact_frame": true,
+              "contact_pad_frames": 5,
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.11,
+              "eps_max": 0.24
+            }
+          },
+          {
+            "id": "CP_D3_p02_continuous_two_hand_chair_safety_brace",
+            "title": "Spotter safety bracing: p02_spotter_partner maintains continuous hand-to-chair bracing contact (<= 35mm held >= 150 frames over Frames 295-480) throughout climb, 5 strokes, and dismount",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p02_spotter_partner",
+              "entity_b": "wooden_painting_chair",
+              "frame_range": [
+                295,
+                480
+              ],
+              "contact_thresh_m": 0.035,
+              "stride": 2
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 60.0,
+              "tau_ceil": 150.0
+            }
+          },
+          {
+            "id": "CP_D3_p01_elevated_chair_seat_stance_support",
+            "title": "Elevated chair-seat foot support: p01_lead_painter stands planted atop wooden_painting_chair (+0.44m seat, <= 30mm held >= 105 frames) throughout braced_chair_climb_and_five_diminishing_strokes",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "p01_lead_painter",
+              "entity_b": "wooden_painting_chair",
+              "event_id": "braced_chair_climb_and_five_diminishing_strokes",
+              "contact_thresh_m": 0.03,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 40.0,
+              "tau_ceil": 105.0
+            }
+          },
+          {
+            "id": "CP_D3_brush_to_back_wall_five_stroke_contact",
+            "title": "Physical bristle-to-wall contact: paint_brush sweeps directly against back_wall (<= 28mm held >= 48 cumulative frames) across the 5 strokes",
+            "source": "code_blender",
+            "probe_type": "sustained_contact_frames",
+            "critical": true,
+            "params": {
+              "entity_a": "paint_brush",
+              "entity_b": "back_wall",
+              "event_id": "braced_chair_climb_and_five_diminishing_strokes",
+              "contact_thresh_m": 0.028,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 18.0,
+              "tau_ceil": 48.0
+            }
+          },
+          {
+            "id": "CP_D3_five_strokes_flush_adhesion_on_back_wall",
+            "title": "All 5 decoupled wall_paint_stroke_01..05 adhere flush against back_wall (p90 gap <= 15mm, zero floating) throughout Phase 4 inspection (Frames 457-576)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "multi_entity_a": [
+                "wall_paint_stroke_01",
+                "wall_paint_stroke_02",
+                "wall_paint_stroke_03",
+                "wall_paint_stroke_04",
+                "wall_paint_stroke_05"
+              ],
+              "entity_b": "back_wall",
+              "frame_range": [
+                457,
+                576
+              ],
+              "stride": 4,
+              "agg": "p90"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.015,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_porter_to_window_worker_tray_handoff_contact",
+            "title": "Tray handoff closure: both p04_hallway_supply_porter and p03_window_prep_worker achieve <= 38mm hand contact on spare_roller_tray during porter_tray_handoff_and_chair_dismount",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": false,
+            "params": {
+              "multi_entity_a": [
+                "p03_window_prep_worker",
+                "p04_hallway_supply_porter"
+              ],
+              "entity_b": "spare_roller_tray",
+              "event_id": "porter_tray_handoff_and_chair_dismount",
+              "stride": 1,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.038,
+              "eps_max": 0.12
+            }
+          },
+          {
+            "id": "CP_D3_strict_non_contact_furniture_crew_doorway_bvh_critical",
+            "title": "Strict non-penetration across furniture, crew, and open hallway doorway ([green_living_sofa, wooden_painting_chair], [green_living_sofa, supply_utility_cart], [p03, green_living_sofa], [p04, green_living_sofa], [p01, p02], [supply_utility_cart, hallway_doorframe_and_walls]) over Frames 1-576 (2.5mm inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "green_living_sofa",
+                  "wooden_painting_chair"
+                ],
+                [
+                  "green_living_sofa",
+                  "supply_utility_cart"
+                ],
+                [
+                  "p03_window_prep_worker",
+                  "green_living_sofa"
+                ],
+                [
+                  "p04_hallway_supply_porter",
+                  "green_living_sofa"
+                ],
+                [
+                  "p01_lead_painter",
+                  "p02_spotter_partner"
+                ],
+                [
+                  "supply_utility_cart",
+                  "hallway_doorframe_and_walls"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_post_release_painters_sofa_bvh_critical",
+            "title": "Strict post-clearance non-penetration between painters (p01_lead_painter, p02_spotter_partner) and relocated green_living_sofa over Frames 160-576 after release (2.5mm inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": true,
+            "params": {
+              "pairs": [
+                [
+                  "p01_lead_painter",
+                  "green_living_sofa"
+                ],
+                [
+                  "p02_spotter_partner",
+                  "green_living_sofa"
+                ]
+              ],
+              "contact_skin_m": 0.0025,
+              "frame_range": [
+                160,
+                576
+              ],
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.005,
+              "eps_max": 0.06
+            }
+          },
+          {
+            "id": "CP_D3_load_bearing_chair_sofa_bucket_floor_bvh_soft",
+            "title": "Load-bearing seat and floor support non-sinking check ([p01_lead_painter, wooden_painting_chair], [wooden_painting_chair, living_room_floor_slab], [green_living_sofa, living_room_floor_slab], [paint_bucket, living_room_floor_slab]) over Frames 1-576 (8mm inset BVH)",
+            "source": "code_blender",
+            "probe_type": "bvh_interpenetration",
+            "critical": false,
+            "params": {
+              "pairs": [
+                [
+                  "p01_lead_painter",
+                  "wooden_painting_chair"
+                ],
+                [
+                  "wooden_painting_chair",
+                  "living_room_floor_slab"
+                ],
+                [
+                  "green_living_sofa",
+                  "living_room_floor_slab"
+                ],
+                [
+                  "paint_bucket",
+                  "living_room_floor_slab"
+                ]
+              ],
+              "contact_skin_m": 0.008,
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 2
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.025,
+              "eps_max": 0.25
+            }
+          },
+          {
+            "id": "CP_D3_finger_grasps_chair_stability_and_contact_closure_vlm",
+            "title": "Visual audit of closed hand grasps (5-finger or sculpted thumb-and-curled-finger-group), zero chair tipping/sinking under +0.44m elevated load, and flush floor/wall contact seating across all 4 workers and props (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                24,
+                510
+              ],
+              "num_frames": 10,
+              "reference_images": [
+                "inputs/C1.png",
+                "inputs/granularity_reference.png",
+                "inputs/P1.png"
+              ],
+              "question": "Audit physical contact closure and load equilibrium on 0-4 across Phases 1-4 (awarding full credit to either articulated 5-finger wraps or sculpted thumb-and-curled-finger-group / thumb-and-mitten palm grasps matching inputs/C1.png and inputs/granularity_reference.png): (1) Do workers' hands close cleanly around green_living_sofa's armrests, casement_window_leaf's latch, supply_utility_cart's push handle, paint_brush's brown handle, wooden_painting_chair's backrest uprights (two-hand brace by p02_spotter_partner), and spare_roller_tray without air gaps or handle-through-palm clipping? (2) While p01_lead_painter mounts, stands on (+0.44m), and dismounts wooden_painting_chair, do all 4 chair legs remain planted flat on newspaper_drop_cloth with zero tipping/sliding and zero shoe sinking into the wooden seat? (3) Do paint_brush's ferrule and p01's hand stay clear of back_wall while only the bristle block contacts the wall?",
+              "pass_criteria": "Clean closed hand grasps (either 5-finger wraps or sculpted thumb-and-curled-finger-group / thumb-and-mitten palm contact matching inputs/C1.png and inputs/granularity_reference.png) on every manipulated furniture piece, window latch, cart, brush, chair backrest, and tray; rock-solid four-legged chair stability and flush sole-on-seat contact at Z = +0.44m; and clean bristle-only wall contact without ferrule/hand wall penetration.",
+              "deduction_focus": "Deduct strictly from 4 for hovering/telekinetic hands, featureless sphere/block hands, brush handle or chair frame clipping through palms, p01's shoes sinking into wooden_painting_chair's seat or hovering above it, chair legs lifting/sliding unintentionally, or ferrule/knuckles clipping into back_wall. Never penalize sculpted thumb-and-mitten palm hands matching inputs/granularity_reference.png for lacking 5 separate fingers."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R4_sofa_clearance_gravity_drip_and_five_stroke_depletion_causality",
+        "dimension": "D4",
+        "checkpoints": [
+          {
+            "id": "CP_D4_sofa_clearance_and_window_swing_displacement_code",
+            "title": "Phase 1 room-prep displacement: green_living_sofa relocates >= 1.30m forward away from back_wall and casement_window_leaf swings open >= 40 deg (>= 0.15m leaf-centroid arc)",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                144
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "green_living_sofa",
+                  "min_travel_m": 1.3,
+                  "min_net_displacement_m": 1.3
+                },
+                {
+                  "entity_id": "casement_window_leaf",
+                  "min_travel_m": 0.16,
+                  "min_net_displacement_m": 0.15
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.98
+            }
+          },
+          {
+            "id": "CP_D4_relocated_sofa_and_persistent_marks_world_lock_code",
+            "title": "World-state persistence lock: relocated green_living_sofa, masking_tape_strip, drop_cloth_paint_stain, and all 5 wall_paint_stroke_01..05 remain locked in world space (<= 4mm drift) across Phase 4 (Frames 457-576)",
+            "source": "code_blender",
+            "probe_type": "static_landmark_world_lock",
+            "critical": true,
+            "params": {
+              "entity_ids": [
+                "green_living_sofa",
+                "masking_tape_strip",
+                "drop_cloth_paint_stain",
+                "wall_paint_stroke_01",
+                "wall_paint_stroke_02",
+                "wall_paint_stroke_03",
+                "wall_paint_stroke_04",
+                "wall_paint_stroke_05"
+              ],
+              "frame_range": [
+                457,
+                576
+              ],
+              "stride": 4
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.004,
+              "eps_max": 0.04
+            }
+          },
+          {
+            "id": "CP_D4_four_crew_cart_and_props_living_trajectories_code",
+            "title": "Full-timeline 3D trajectories across p01_lead_painter, p02_spotter_partner, p04_hallway_supply_porter, supply_utility_cart, wooden_painting_chair, paint_bucket, paint_brush, newspaper_drop_cloth, and spare_roller_tray",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                1,
+                576
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "p01_lead_painter",
+                  "min_travel_m": 3.4,
+                  "min_net_displacement_m": 0.25
+                },
+                {
+                  "entity_id": "p02_spotter_partner",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 0.25
+                },
+                {
+                  "entity_id": "p04_hallway_supply_porter",
+                  "min_travel_m": 2.4,
+                  "min_net_displacement_m": 1.25
+                },
+                {
+                  "entity_id": "supply_utility_cart",
+                  "min_travel_m": 2.4,
+                  "min_net_displacement_m": 1.25
+                },
+                {
+                  "entity_id": "wooden_painting_chair",
+                  "min_travel_m": 2.4,
+                  "min_net_displacement_m": 1.25
+                },
+                {
+                  "entity_id": "paint_bucket",
+                  "min_travel_m": 2.2,
+                  "min_net_displacement_m": 1.25
+                },
+                {
+                  "entity_id": "paint_brush",
+                  "min_travel_m": 4.0,
+                  "min_net_displacement_m": 1.25
+                },
+                {
+                  "entity_id": "newspaper_drop_cloth",
+                  "min_travel_m": 2.4,
+                  "min_net_displacement_m": 1.25
+                },
+                {
+                  "entity_id": "spare_roller_tray",
+                  "min_travel_m": 2.4,
+                  "min_net_displacement_m": 1.25
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.4,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_p03_shot3_cross_room_walk_displacement_code",
+            "title": "Active Shot 3 cross-room crew relay: p03_window_prep_worker walks >= 3.0m eastward across open living_room_floor_slab over Frames 310-440 to receive spare_roller_tray",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "frame_range": [
+                310,
+                440
+              ],
+              "stride": 4,
+              "targets": [
+                {
+                  "entity_id": "p03_window_prep_worker",
+                  "min_travel_m": 3.0,
+                  "min_net_displacement_m": 2.4
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.35,
+              "tau_ceil": 0.96
+            }
+          },
+          {
+            "id": "CP_D4_gravity_droplet_vertical_fall_displacement_code",
+            "title": "Detached 3D paint_drip_droplets execute >= 0.22m downward free-fall flight from wet brush tip onto newspaper_drop_cloth during brush_dip_and_gravity_drip_stain",
+            "source": "code_blender",
+            "probe_type": "entity_displacement_range",
+            "critical": true,
+            "params": {
+              "event_id": "brush_dip_and_gravity_drip_stain",
+              "stride": 1,
+              "targets": [
+                {
+                  "entity_id": "paint_drip_droplets",
+                  "min_travel_m": 0.22,
+                  "min_net_displacement_m": 0.2
+                }
+              ]
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.3,
+              "tau_ceil": 0.95
+            }
+          },
+          {
+            "id": "CP_D4_no_paintbrush_redip_during_five_strokes_code",
+            "title": "Single-dip depletion invariant: paint_brush stays >= 0.20m clear of paint_bucket across all of Phases 3 and 4 (Frames 289-576, strictly zero re-dipping)",
+            "source": "code_blender",
+            "probe_type": "surface_contact_distance",
+            "critical": true,
+            "params": {
+              "entity_a": "paint_brush",
+              "entity_b": "paint_bucket",
+              "frame_range": [
+                289,
+                576
+              ],
+              "stride": 2,
+              "agg": "min"
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.06,
+              "tau_ceil": 0.2
+            }
+          },
+          {
+            "id": "CP_D4_paint_dip_gravity_drip_and_drop_cloth_protection_causality_vlm",
+            "title": "Phase 2 protective floor staging & g = 9.81 m/s^2 gravity paint-drip causality: drop-cloth unfolded before chair/bucket placement, clean brush immersion, downward droplet acceleration, and impact-synced drop_cloth_paint_stain (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                145,
+                288
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 10,
+              "reference_images": [
+                "inputs/P1.png"
+              ],
+              "question": "Evaluate on 0-4 the physical cause-and-effect chain in Shot 2 (Frames 145-288): (1) Does p02_spotter_partner first unfold newspaper_drop_cloth flat against back_wall BEFORE wooden_painting_chair and paint_bucket are placed squarely atop it? (2) Does p01_lead_painter dip paint_brush bristles down through paint_bucket's open mouth into the colored paint liquid without rim/handle collision, visibly coating the bristle tip with matching solid-color paint? (3) As p01 lifts and carries the wet brush toward wooden_painting_chair (Frames 225-265), do 1-2 distinct paint_drip_droplets detach from the moving brush tip, accelerate downward under Earth gravity (g = 9.81 m/s^2) clearing the bucket rim, and splat onto newspaper_drop_cloth so drop_cloth_paint_stain appears strictly AT impact (zero pre-impact spot, zero bounce, and zero stain on bare floor)?",
+              "pass_criteria": "Strict causal sequence: unfold newspaper_drop_cloth -> place chair & bucket atop paper -> dip bristles into liquid -> visible wet paint load on brush tip -> 1-2 droplets detach and accelerate downward under gravity -> flat drop_cloth_paint_stain forms strictly at droplet impact on newspaper_drop_cloth while bare hardwood floor remains spotless.",
+              "deduction_focus": "Deduct strictly from 4 if: drop_cloth_paint_stain pops in before the falling droplet touches newspaper_drop_cloth; no visible 3D falling droplet connects the wet brush tip to the paper stain; the droplet falls linearly/slowly like a feather or bounces like a rigid ball; or chair/bucket are placed before newspaper_drop_cloth unfolds."
+            }
+          },
+          {
+            "id": "CP_D4_five_stroke_monotonic_paint_depletion_and_crew_prep_causality_vlm",
+            "title": "Phases 3-4 five-stroke monotonic paint-depletion causality (without re-dipping), spotter-braced chair ascent/descent, breeze curtain sway, and background crew roller-tray handoff (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                289,
+                576
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "reference_images": [
+                "inputs/S1.png",
+                "inputs/P1.png"
+              ],
+              "question": "Evaluate on 0-4 the multi-entity and material-depletion causality across Shots 3 and 4 (Frames 289-576): (1) While p02_spotter_partner braces wooden_painting_chair's backrest with both hands, does p01_lead_painter step up cleanly (+0.44m) and paint 5 sequential left-to-right downward/diagonal band strokes (wall_paint_stroke_01..05) across upper back_wall WITHOUT re-dipping into paint_bucket? (2) Does each stroke grow strictly top-to-bottom under active bristle contact (leaving zero connecting trace during airborne returns) AND exhibit clear monotonically diminishing paint load — Strokes 1 & 2 thick, full-length saturated bands -> Stroke 3 medium length/width -> Strokes 4 & 5 visibly shorter, narrower/thinner dry-brush tapers (< 40% area of Stroke 1 on Stroke 5) while visible paint on the bristle tip depletes? (3) Concurrently, do p04_hallway_supply_porter park supply_utility_cart by the East wall and hand spare_roller_tray to approaching p03_window_prep_worker while open casement_window_leaf induces subtle breeze sway on window_curtains, followed by p01's braced step-down onto newspaper_drop_cloth?",
+              "pass_criteria": "Unmistakable 5-stroke monotonic paint-load depletion from left to right (Strokes 1-2 full thick -> Stroke 3 medium -> Strokes 4-5 short thin dry-brush tapers) revealed strictly in bristle-contact sync with zero re-dip and visible bristle-tip paint depletion, paired with continuous spotter chair bracing, active East-side tray handoff, subtle curtain breeze sway, and clean supported dismount.",
+              "deduction_focus": "Deduct strictly from 4 if: all 5 wall strokes have identical uniform length/width (failing paint-depletion causality); any stroke pops in whole before or ahead of the moving brush tip; connecting marks appear during airborne brush returns; p02 fails to brace the chair; or p03/p04 freeze instead of executing the cross-room walk and tray handoff."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R5_four_shot_apartment_renovation_cinematography",
+        "dimension": "D5",
+        "checkpoints": [
+          {
+            "id": "CP_D5_shot1_wide_clearance_dolly_code",
+            "title": "Shot 1 (Frames 1-144) wide S1.png-axis establishing dolly executes >= 0.90m 3D camera travel while framing p01_lead_painter, p02_spotter_partner, p03_window_prep_worker, and green_living_sofa",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_1_wide_clearance_dolly",
+              "must_frame_entities": [
+                "p01_lead_painter",
+                "p02_spotter_partner",
+                "p03_window_prep_worker",
+                "green_living_sofa"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.9,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot2_low_prep_and_drip_track_code",
+            "title": "Shot 2 (Frames 145-288) medium low-angle prep & paint-drip close-tracking camera executes >= 0.85m 3D travel while keeping p01_lead_painter (full body + top bun), paint_bucket, paint_brush, and newspaper_drop_cloth framed",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_2_low_prep_and_drip_track",
+              "must_frame_entities": [
+                "p01_lead_painter",
+                "paint_bucket",
+                "paint_brush",
+                "newspaper_drop_cloth"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 0.85,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot3_elevated_climb_and_strokes_crane_code",
+            "title": "Shot 3 (Frames 289-456) diagonal elevated rising crane/arc executes >= 1.20m 3D travel while framing elevated p01_lead_painter (with hair-bun headroom), p02_spotter_partner, wooden_painting_chair, and paint_brush",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_3_elevated_climb_and_strokes_crane",
+              "must_frame_entities": [
+                "p01_lead_painter",
+                "p02_spotter_partner",
+                "wooden_painting_chair",
+                "paint_brush"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.2,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_shot4_room_wide_audit_pullback_code",
+            "title": "Shot 4 (Frames 457-576) room-wide pullback audit executes >= 1.25m 3D travel while simultaneously framing all 4 workers, relocated green_living_sofa, wooden_painting_chair, paint_bucket, and newspaper_drop_cloth",
+            "source": "code_blender",
+            "probe_type": "camera_shot_and_frustum",
+            "critical": true,
+            "params": {
+              "shot_id": "shot_4_room_wide_audit_pullback",
+              "must_frame_entities": [
+                "p01_lead_painter",
+                "p02_spotter_partner",
+                "p03_window_prep_worker",
+                "p04_hallway_supply_porter",
+                "green_living_sofa",
+                "wooden_painting_chair",
+                "paint_bucket",
+                "newspaper_drop_cloth"
+              ],
+              "ndc_margin": 0.02,
+              "min_camera_travel_m": 1.25,
+              "stride": 4
+            },
+            "norm": {
+              "kind": "higher_better",
+              "tau_floor": 0.45,
+              "tau_ceil": 0.94
+            }
+          },
+          {
+            "id": "CP_D5_four_shot_cuts_sightlines_and_180_hemisphere_vlm",
+            "title": "Four-shot apartment cinematography (wide S1 dolly @1-144 -> low drip close-track @145-288 -> rising crane/arc with hair-bun headroom @289-456 -> full-room audit pullback @457-576), unobstructed sightlines, and strict Room-South 180-deg hemisphere (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": false,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                115,
+                530
+              ],
+              "clip_pad_frames": 10,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the 4-shot multi-camera cinematography across exact cut boundaries (Frames 1-144, 145-288, 289-456, 457-576): (1) Distinct multi-scale camera grammar from Shot 1's wide living-room establishing dolly to Shot 2's medium low-angle floor-prep and falling-droplet close-track, up into Shot 3's rising diagonal crane/arc keeping p01_lead_painter's top hair bun safely inside the upper frame at +0.44m chair elevation while clearly framing all 5 upper-wall strokes and the right-side tray handoff, and out into Shot 4's full-room audit pullback; (2) Unobstructed sightlines — neither relocated green_living_sofa, pendant_ceiling_lamp, nor chair/body backs hide the brush dip, droplet flight/impact, chair step-up, or 5 diminishing wall strokes; (3) Strict Room-South 180-degree hemisphere preservation (West window always screen-left, East hallway doorway always screen-right).",
+              "pass_criteria": "Exact match-on-action cuts at Frames 145, 289, and 457, smooth damped 3D camera motion, crystal-clear unobstructed sightlines onto the falling paint drop and all 5 diminishing wall strokes, generous headroom above p01's elevated top bun in Shot 3, and unwavering screen-left (window) / screen-right (doorway) 180-degree spatial continuity.",
+              "deduction_focus": "Deduct if any cut crosses the 180-degree axis (flipping window to screen-right), if relocated green_living_sofa or pendant_ceiling_lamp blocks Shot 2's droplet impact or Shot 3's brush strokes, if p01's head/bun clips the top edge of the frame while standing on wooden_painting_chair, or if camera motion clips through walls/furniture."
+            }
+          }
+        ]
+      },
+      {
+        "id": "R6_chair_climb_weight_transfer_brushwork_and_floor_gait",
+        "dimension": "D6",
+        "checkpoints": [
+          {
+            "id": "CP_D6_p04_porter_cart_entry_floor_anti_skating_code",
+            "title": "Planted-foot anti-skating check on p04_hallway_supply_porter during horizontal floor cart-pushing walk over Frames 1-144 against flat-top living_room_floor_slab (p75 slip <= 0.075 m/s)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": false,
+            "params": {
+              "actor_ids": [
+                "p04_hallway_supply_porter"
+              ],
+              "floor_entity": "living_room_floor_slab",
+              "frame_range": [
+                1,
+                144
+              ],
+              "stance_margin_m": 0.038,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.075,
+              "eps_max": 0.35
+            }
+          },
+          {
+            "id": "CP_D6_p03_worker_cross_room_walk_anti_skating_code",
+            "title": "Planted-foot anti-skating check on p03_window_prep_worker during active >= 3.0m horizontal cross-room walk over Frames 310-440 against flat-top living_room_floor_slab (p75 slip <= 0.075 m/s)",
+            "source": "code_blender",
+            "probe_type": "foot_skating_speed",
+            "critical": false,
+            "params": {
+              "actor_ids": [
+                "p03_window_prep_worker"
+              ],
+              "floor_entity": "living_room_floor_slab",
+              "frame_range": [
+                310,
+                440
+              ],
+              "stance_margin_m": 0.038,
+              "stride": 1
+            },
+            "norm": {
+              "kind": "lower_better",
+              "eps_tol": 0.075,
+              "eps_max": 0.35
+            }
+          },
+          {
+            "id": "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm",
+            "title": "Full-body renovation biomechanics across all 4 workers: load-sharing sofa carry, hip/knee bend during brush dip, single-leg pelvis weight transfer onto/off +0.44m chair seat, articulated shoulder-elbow-wrist 5-stroke brushwork, and rolling cart gait (0-4 anchored)",
+            "source": "vlm_api",
+            "critical": true,
+            "params": {
+              "scoring_mode": "anchored_0_4",
+              "default_window": [
+                16,
+                520
+              ],
+              "clip_pad_frames": 8,
+              "num_frames": 12,
+              "question": "Evaluate on 0-4 the biomechanical motion naturalness across all 4 workers and wheeled cart: (1) Do p01_lead_painter and p02_spotter_partner flex knees/hips and share weight naturally while carrying/sliding green_living_sofa? (2) Does p01 bend naturally through hips and knees for the bucket dip, then climb onto and dismount wooden_painting_chair (+0.44m) via genuine single-leg foot placement, pelvis shift, and knee extension/flexion (zero rigid elevator-like vertical body translation or hopping)? (3) Across the 5 wall strokes, does p01 articulate shoulder, elbow, and wrist smoothly with subtle bristle flex on contact and clean airborne return arcs? (4) Do p03_window_prep_worker and p04_hallway_supply_porter walk with alternating planted footsteps while supply_utility_cart's 4 casters rotate smoothly with travel?",
+              "pass_criteria": "Convincing weight-bearing squat-and-carry mechanics on the sofa, natural hip-knee dip flexion, authentic single-leg pelvis-shift weight transfer during chair ascent and descent, fluid shoulder-elbow-wrist brushwork across all 5 strokes, grounded alternating footsteps on all 4 humans, and distance-matched caster rotation on supply_utility_cart.",
+              "deduction_focus": "Deduct strictly from 4 for rigid vertical 'elevator' translation onto or off wooden_painting_chair without leg/pelvis weight shift, stiff wristless robot-arm wall strokes, ice-skating footsteps during sofa carry or cross-room walking, frozen non-rotating cart wheels, or abrupt linear keyframe stops."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "eval_ui_zh": {
+    "CP_D1_all_25_renovation_entities_decoupled": {
+      "title": "全部 25 项公寓装修核心实体（4 名精细关节工人、绿沙发、实木椅、油漆桶、油漆刷、报纸防滴垫、下落漆滴、报纸漆渍、5 道独立墙面刷痕、四轮推车、备用托盘、平开窗扇、窗帘、美纹纸胶带、Z=0 平顶细分地板、背墙、走廊门框墙体与圆顶吊灯）齐全且独立解耦"
+    },
+    "CP_D1_static_apartment_architecture_world_lock": {
+      "title": "静态公寓建筑地标（living_room_floor_slab、back_wall、hallway_doorframe_and_walls、pendant_ceiling_lamp）跨四次切镜全片 576 帧世界坐标零漂移锁定（<=2mm）"
+    },
+    "CP_D1_fine_articulated_humanoid_multipart_solid_granularity_vlm": {
+      "title": "4 名带精细可抓握手部（五指或拇指+并指弧形手掌）的关节工人、分件纯色刷漆道具组及三维封闭采光客厅+内凹 L 形走廊+窗外绿树楼体严格匹配 inputs/C1.png 与 inputs/granularity_reference.png 粒度标尺（零位图贴图，0–4 锚定）"
+    },
+    "CP_D2_frame1_room_sofa_window_doorway_reference_alignment_vlm": {
+      "title": "分镜 1 多参考图空间锚定保真度：客厅门窗采光与绿沙发初始靠墙布局对齐 inputs/S1.png、主刷漆工服饰发髻对齐 inputs/C1.png、四件道具随推车自右侧门洞入场对齐 inputs/P1.png（0–4 锚定）"
+    },
+    "CP_D2_four_worker_compass_zones_and_persistent_finale_audit_vlm": {
+      "title": "固定四向客厅罗盘分区与阶段四全景六重持久化状态终审：前移绿沙发、>=40° 开启西窗+胶带+微风窗帘、报纸漆渍、椅桶落位、背墙五道递减刷痕及四名工人与推车托盘完整持久（0–4 锚定）"
+    },
+    "CP_D2_uncovered_hardwood_floor_cleanliness_binary_vlm": {
+      "title": "铺报护地表面因果原子核验：落漆精确溅落于 newspaper_drop_cloth 成渍，且周围 100% 未铺报裸露硬木地板全程保持洁净无污染（二值原子判定）"
+    },
+    "CP_D3_dual_worker_sofa_carry_grasp_contact": {
+      "title": "阶段一双人合力抬移沙发抓握接触：p01_lead_painter 与 p02_spotter_partner 同时与 green_living_sofa 保持 <=38mm 双端手部接触持续 >=48 帧"
+    },
+    "CP_D3_window_prep_and_curtain_wall_attachment": {
+      "title": "阶段一西窗解锁开窗手部接触：window_swing_and_masking_tape_prep 期间 p03_window_prep_worker 与 casement_window_leaf 真实贴合操作（最小间隙 <=35mm）"
+    },
+    "CP_D3_masking_tape_and_curtains_mounted_on_west_wall": {
+      "title": "美纹纸遮蔽胶带与西窗垂坠窗帘贴合附着探针：Frames 145–576 全程 masking_tape_strip 与 window_curtains 紧贴西窗台/墙体组件（p90 间隙 <=25mm）"
+    },
+    "CP_D3_porter_cart_push_and_floor_grounding": {
+      "title": "阶段一走廊物料推车握把推行与四轮贴地支撑：Frames 1–144 期间 p04_hallway_supply_porter 与 living_room_floor_slab 同时同 supply_utility_cart 保持 <=35mm 接触 >=96 帧"
+    },
+    "CP_D3_p02_drop_cloth_unfold_hand_contact": {
+      "title": "阶段二俯身铺展报纸手部接触：drop_cloth_chair_and_bucket_staging 期间 p02_spotter_partner 与 newspaper_drop_cloth 真实手部接触（最小间隙 <=35mm）"
+    },
+    "CP_D3_drop_cloth_and_props_layered_grounding": {
+      "title": "报纸—地板—木椅/漆桶三层叠置贴合支撑：Frames 230–576 全程 newspaper_drop_cloth 平贴地板且 wooden_painting_chair 与 paint_bucket 稳立于报纸顶面（p90 间隙 <=22mm）"
+    },
+    "CP_D3_p01_continuous_paintbrush_hand_grip": {
+      "title": "主刷漆工全程闭合握刷探针：Frames 220–500 蘸漆、滴漆、登椅、五道刷墙与下地期间 p01_lead_painter 与 paint_brush 持续保持 <=32mm 握持接触 >=230 帧"
+    },
+    "CP_D3_brush_immersion_in_paint_bucket": {
+      "title": "阶段二油漆刷真实浸入桶内液面接触：brush_dip_and_gravity_drip_stain 期间 paint_brush 深入 paint_bucket 内部漆液（最小间隙 <=25mm）"
+    },
+    "CP_D3_persistent_stain_flush_on_drop_cloth": {
+      "title": "持久化报纸漆渍贴合探针：Frames 280–576 全程 drop_cloth_paint_stain 严密平贴于 newspaper_drop_cloth 上表面（p90 间隙 <=18mm）"
+    },
+    "CP_D3_droplet_impact_approach_on_drop_cloth": {
+      "title": "重力下落漆滴撞击逼近探针：brush_dip_and_gravity_drip_stain 撞击帧窗口内 paint_drip_droplets 自由坠落逼近 newspaper_drop_cloth（24fps 离散帧最小间距 <=110mm）"
+    },
+    "CP_D3_p02_continuous_two_hand_chair_safety_brace": {
+      "title": "搭档全程双手扶椅安全保护探针：Frames 295–480 登高、五道刷墙与下椅全过程 p02_spotter_partner 与 wooden_painting_chair 持续保持 <=35mm 扶稳接触 >=150 帧"
+    },
+    "CP_D3_p01_elevated_chair_seat_stance_support": {
+      "title": "主刷漆工 +0.44m 椅面双足稳立承重探针：braced_chair_climb_and_five_diminishing_strokes 期间 p01_lead_painter 双鞋稳踏 wooden_painting_chair 座面（<=30mm 持续 >=105 帧）"
+    },
+    "CP_D3_brush_to_back_wall_five_stroke_contact": {
+      "title": "五道刷墙期间刷毛真实触墙扫掠探针：braced_chair_climb_and_five_diminishing_strokes 期间 paint_brush 与 back_wall 累计保持 <=28mm 刷涂接触 >=48 帧"
+    },
+    "CP_D3_five_strokes_flush_adhesion_on_back_wall": {
+      "title": "全部五道独立刷痕贴墙附着探针：Frames 457–576 收尾验收期 wall_paint_stroke_01..05 全部严密贴合于 back_wall 表面（p90 间隙 <=15mm，零悬空）"
+    },
+    "CP_D3_porter_to_window_worker_tray_handoff_contact": {
+      "title": "中后景备用滚筒托盘双手交接闭合探针：porter_tray_handoff_and_chair_dismount 期间 P03 与 P04 均与 spare_roller_tray 达成 <=38mm 真实手部交接接触"
+    },
+    "CP_D3_strict_non_contact_furniture_crew_doorway_bvh_critical": {
+      "title": "关键非接触对硬性零穿模检测（沙发—木椅/推车、P03/P04—沙发、P01—P02、推车—走廊门框墙体）全片 576 帧 2.5mm 法向内缩 BVH 核验（critical）"
+    },
+    "CP_D3_post_release_painters_sofa_bvh_critical": {
+      "title": "沙发落位松手后（Frames 160–576）P01、P02 与前移后 green_living_sofa 间硬性零体积穿模检测（2.5mm 法向内缩 BVH，critical）"
+    },
+    "CP_D3_load_bearing_chair_sofa_bucket_floor_bvh_soft": {
+      "title": "承重接触面防下陷柔性穿模检测（P01—实木椅面、实木椅/绿沙发/油漆桶—平顶地板）全片 576 帧 8.0mm 内缩 BVH 核验"
+    },
+    "CP_D3_finger_grasps_chair_stability_and_contact_closure_vlm": {
+      "title": "精细手部闭合抓握（五指或拇指+并指弧形手掌贴握扶手/窗锁/推车/刷柄/扶椅靠背/托盘）、+0.44m 踩椅零倾覆零椅面下陷及刷箍手背不穿墙视觉接触核验（0–4 锚定）"
+    },
+    "CP_D4_sofa_clearance_and_window_swing_displacement_code": {
+      "title": "阶段一清场与开窗三维位移探针：green_living_sofa 向南前移净位移 >=1.30m，且 casement_window_leaf 绕铰链开启 >=40°（窗扇质心弧弦位移 >=0.15m）"
+    },
+    "CP_D4_relocated_sofa_and_persistent_marks_world_lock_code": {
+      "title": "因果世界状态持久化锁定探针：阶段四（Frames 457–576）前移绿沙发、美纹纸胶带、报纸漆渍及全部五道刷痕 wall_paint_stroke_01..05 世界坐标零漂移（<=4mm）"
+    },
+    "CP_D4_four_crew_cart_and_props_living_trajectories_code": {
+      "title": "全片 576 帧多主体鲜活三维运动轨迹探针：P01/P02 往返作业（路程 >=3.4m/3.0m、净位移 >=0.25m）及 P04、四轮物料车、实木椅、油漆桶、油漆刷（>=4.0m）、报纸防滴垫与备用滚筒托盘（净位移 >=1.25m）真实位移核验"
+    },
+    "CP_D4_p03_shot3_cross_room_walk_displacement_code": {
+      "title": "分镜 3 中后景班组联动步行探针：p03_window_prep_worker 在 Frames 310–440 沿敞开地板向东连续步行 >=3.0m（净位移 >=2.4m）前往接取托盘"
+    },
+    "CP_D4_gravity_droplet_vertical_fall_displacement_code": {
+      "title": "三维重力漆滴真实下落轨迹探针：paint_drip_droplets 在 brush_dip_and_gravity_drip_stain 期间自湿刷尖向下自由坠落 >=0.22m 直达报纸防滴垫"
+    },
+    "CP_D4_no_paintbrush_redip_during_five_strokes_code": {
+      "title": "五道递减刷墙严禁二次蘸漆几何隔离探针：阶段三至阶段四全程（Frames 289–576）paint_brush 距 paint_bucket 始终保持 >=0.20m 净距"
+    },
+    "CP_D4_paint_dip_gravity_drip_and_drop_cloth_protection_causality_vlm": {
+      "title": "阶段二铺报护地与 g = 9.81 m/s² 重力滴漆物理因果：先铺报后摆椅桶、刷毛深蘸裹漆、横移途中漆滴重力加速坠落并严格于撞击帧在报纸上摊开成渍（0–4 锚定）"
+    },
+    "CP_D4_five_stroke_monotonic_paint_depletion_and_crew_prep_causality_vlm": {
+      "title": "阶段三至四核心材质损耗与多人协同因果：P02 双手扶椅 + P01 登高不二次蘸漆刷出五道自左向右单调递减刷痕（厚长饱满 -> 中长 -> 短细干刷收尾且刷尖载漆同步减少）+ 窗帘微风轻摆 + P04/P03 托盘交接与扶椅下地（0–4 锚定）"
+    },
+    "CP_D5_shot1_wide_clearance_dolly_code": {
+      "title": "分镜 1（Frames 1–144）对齐 S1.png 轴线全景建立滑轨相机真实移动 >=0.90m 且全程稳框 P01、P02、P03 与 green_living_sofa"
+    },
+    "CP_D5_shot2_low_prep_and_drip_track_code": {
+      "title": "分镜 2（Frames 145–288）低机位近景铺报与重力滴漆跟拍相机真实移动 >=0.85m 且全程安全框入 P01（含头顶发髻）、油漆桶、油漆刷与报纸防滴垫"
+    },
+    "CP_D5_shot3_elevated_climb_and_strokes_crane_code": {
+      "title": "分镜 3（Frames 289–456）斜向攀升弧线摇臂相机真实移动 >=1.20m 且在 +0.44m 登高全程稳框 P01（头顶发髻不切顶）、扶椅 P02、实木椅与油漆刷"
+    },
+    "CP_D5_shot4_room_wide_audit_pullback_code": {
+      "title": "分镜 4（Frames 457–576）全客厅状态终审后拉相机真实移动 >=1.25m 且同时框入全部四名工人、前移绿沙发、实木椅、油漆桶与报纸防滴垫"
+    },
+    "CP_D5_four_shot_cuts_sightlines_and_180_hemisphere_vlm": {
+      "title": "四分镜多尺度公寓装修运镜（@145/@289/@457 准时切镜、低机位滴漆特写、登高攀升防切顶摇臂、无沙发/吊灯遮挡视线）及严格南侧 180° 半球西左东右轴线一致性（0–4 锚定）"
+    },
+    "CP_D6_p04_porter_cart_entry_floor_anti_skating_code": {
+      "title": "严格限定于搬运工 p04_hallway_supply_porter 水平推车入场步行窗口（Frames 1–144）在 Z=0 平顶地板上的支撑脚抗滑步检测（p75 滑移 <=0.075 m/s）"
+    },
+    "CP_D6_p03_worker_cross_room_walk_anti_skating_code": {
+      "title": "严格限定于窗户工 p03_window_prep_worker 跨屋 >=3.0m 水平步行窗口（Frames 310–440）在 Z=0 平顶地板上的支撑脚抗滑步检测（p75 滑移 <=0.075 m/s）"
+    },
+    "CP_D6_chair_climb_weight_shift_brush_wrist_flex_and_crew_biomechanics_vlm": {
+      "title": "四人班组全身生物力学与机械运动自然度：屈膝合力抬沙发、俯身蘸漆、单腿承重骨盆转移上下 +0.44m 木椅（零僵直升降）、肩肘腕联动五道刷墙及交替迈步与推车滚轮自转（0–4 锚定）"
+    }
+  },
+  "generation_results": [],
+  "evaluation_results": []
+}
