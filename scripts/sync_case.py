@@ -27,7 +27,7 @@ MAJOR_TO_CAT = {
     "rec_vid": ("reconstruction", "重建", "Reconstruction"),
     "gen_txt": ("generation", "生成", "Generation"),
     "gen_img": ("generation", "生成", "Generation"),
-    "cont_vid": ("continuation", "视频续写", "Video continuation"),
+    "cont_vid": ("generation", "生成", "Generation"),
     "edit": ("editing", "场景编辑", "Scene editing"),
 }
 

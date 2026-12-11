@@ -556,7 +556,7 @@
     </div>
   </div>
 
-  <script src="data/cases_bundle.js?v=4bbf94c05745"></script>
+  <script src="data/cases_bundle.js?v=1767d5f6538f"></script>
   <script>
     (function () {
       let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
@@ -785,6 +785,8 @@
         btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
       });
 
+      const categoryOrder = ["reconstruction", "generation", "editing"];
+
       function renderStaticChrome() {
         const t = I18N[lang];
         const idx = bundle.index;
@@ -813,7 +815,7 @@
         document.getElementById("cat-filters").innerHTML = `
           <span class="filter-label">${t.catLabel}</span>
           <button class="pill-btn ${catFilter === "all" ? "active" : ""}" data-cat="all" type="button">${t.catAll}</button>
-          ${Array.from(new Map(bundle.index.cases.map(c => [c.category, c])).values()).map(c =>
+          ${categoryOrder.map(category => bundle.index.cases.find(c => c.category === category)).filter(Boolean).map(c =>
             `<button class="pill-btn ${catFilter === c.category ? "active" : ""}" data-cat="${c.category}" type="button">${escapeHtml(lang === "zh" ? c.category_zh : c.category_en)}</button>`
           ).join("") }
         `;
@@ -830,7 +832,10 @@
         const t = I18N[lang];
         const idx = bundle.index;
         const grid = document.getElementById("taxonomy-grid");
-        grid.innerHTML = Array.from(new Map(idx.cases.map(c => [c.track_short + c.category, c])).values()).map(c => {
+        const cells = ["3D", "4D"].flatMap(track => categoryOrder.map(category =>
+          idx.cases.find(c => c.track_short === track && c.category === category)
+        )).filter(Boolean);
+        grid.innerHTML = cells.map(c => {
           const tc = {track: c.track_short, cat: c.category};
           const allInCell = idx.cases.filter(c => c.track_short === tc.track && c.category === tc.cat);
           const pubInCell = allInCell.filter(c => c.status === "published");
