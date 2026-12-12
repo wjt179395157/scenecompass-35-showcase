@@ -1,0 +1,13 @@
+## Evaluation addendum
+
+The six-point D3 mesh checkpoint measures penetration depth in ten specified entity pairs in the parked Blender scene. Each pair earns a normalized score of 1 at depths up to 2.5 mm, decreasing linearly to 0 at 25 mm and above. Award four times the mean pair score plus twice the lowest pair score. Each pair missing required geometry contributes zero to the ten-pair mean and minimum. Other pairs retain their measured scores.
+
+Start from the photographed parked state. Score spatial geometry (D1, 20), reference alignment (D2, 18), physical contact and support (D3, 40), causal interaction (D4, 10), and calibrated framing (D5, 12). Each checkpoint earns its own points.
+
+**D2 · 18 points.** Edge-SSIM and LPIPS receive 6 points each. Compare the 13 corresponding color views, normalize each view, and average the views equally within each group. Weight north loading (04, 05) at 25%, east storage (02, 03) at 20%, west passage (08, 09, 13) at 20%, south timber (10, 12) at 15%, west vehicles and columns (06, 07) at 10%, and gray partition (01, 11) at 10%. Gemini receives 6 points for object identity, visible material appearance and indoor lighting across views 01, 03, 05, 06, 09 and 12.
+
+**D3 · 40 points.** Ground contact receives 8 points, ten-pair mesh penetration receives 6, and the Gemini observation of visible support receives 2. Stock-to-beam, crate-to-dock and timber-to-cart gaps each receive 2 points. Evaluate designated movable assemblies (3), additional wheel hinges and articulated joint count (1), actual load-bearing contacts (6), and initial penetration with maximum origin/corner drift throughout three seconds (5). Collision clearance inside skips, in open rack bays and under chassis receives 1 point each.
+
+**D4 · 10 points.** Independently drive each flatbed wheel, the cage gate and the compactor lid from the parked state, for 1.25 points each. Measure maximum excursion from the initial angle during the first 600 steps, checking the target joint, axis and collisions along the motion. The travel threshold is 0.35 rad for each wheel and 0.30 rad for the gate and lid. Score horizontal impulse and recovery for 2 points, and lift, release, gravity-driven recontact and settling on the original support chain for 3. Start each test with fresh simulation data and record the applied input, response, contacts and final state.
+
+**D5 · 12 points.** Entity visibility in the calibrated views receives 5 points. Bounding-box intersection over union (IoU) receives 7. Replay uses the private evaluation directory for camera targets and reference boxes. Public results give the mean visibility and IoU for each view.

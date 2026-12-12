@@ -11,9 +11,9 @@
   "dimension_weights": {
     "D1": 20.0,
     "D2": 18.0,
-    "D3": 42.0,
+    "D3": 40,
     "D4": 10.0,
-    "D5": 10.0,
+    "D5": 12,
     "D6": 0
   },
   "rubrics": [
@@ -314,7 +314,7 @@
             "include_quadrants": true,
             "calibrated_pairs": true
           },
-          "max_points": 4
+          "max_points": 2
         }
       ]
     },
@@ -394,245 +394,37 @@
       ]
     },
     {
-      "id": "R5_calibrated_camera_projection_and_occlusion",
+      "id": "R_D5_camera",
       "dimension": "D5",
       "checkpoints": [
         {
-          "id": "CP_D5_view03_storage_bay_frustum_registration_code",
-          "title": "Calibrated East Storage Bay camera 0003_view_03 projects blue_orange_pallet_rack, wrapped_pallet_stock, white_box_trailer, and low_flatbed_trailer within valid NDC frustum bounds",
+          "id": "CP_D5_camera_visibility",
+          "title": "Entity visibility in the calibrated reference views",
+          "title_zh": "标定参考视角中的实体可见性",
           "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
+          "probe_type": "bay_camera_visibility",
           "critical": false,
+          "max_points": 5,
+          "source_file": "camera/evaluate.py",
           "params": {
-            "shot_id": "view_03_storage_bay",
-            "must_frame_entities": [
-              "blue_orange_pallet_rack",
-              "wrapped_pallet_stock",
-              "white_box_trailer",
-              "low_flatbed_trailer"
-            ],
-            "ndc_margin": 0.02,
-            "min_camera_travel_m": 0.0,
-            "stride": 1,
-            "required_camera": "0003_view_03",
-            "required_frame": 1
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.5,
-            "tau_ceil": 1.0
-          },
-          "max_points": 1.75
-        },
-        {
-          "id": "CP_D5_view05_loading_zone_frustum_registration_code",
-          "title": "Calibrated North Loading Zone camera 0005_view_05 projects dark_hatchback_car, dock_wooden_crate, and green_trapezoid_skips within valid NDC frustum bounds",
-          "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
-          "critical": false,
-          "params": {
-            "shot_id": "view_05_loading_zone",
-            "must_frame_entities": [
-              "dark_hatchback_car",
-              "dock_wooden_crate",
-              "green_trapezoid_skips"
-            ],
-            "ndc_margin": 0.02,
-            "min_camera_travel_m": 0.0,
-            "stride": 1,
-            "required_camera": "0005_view_05",
-            "required_frame": 1
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.5,
-            "tau_ceil": 1.0
-          },
-          "max_points": 1.75
-        },
-        {
-          "id": "CP_D5_view09_west_passage_frustum_registration_code",
-          "title": "Calibrated West Truck Passage camera 0009_view_09 projects passage_waste_compactor cleanly within valid NDC frustum bounds",
-          "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
-          "critical": false,
-          "params": {
-            "shot_id": "view_09_west_passage",
-            "must_frame_entities": [
-              "passage_waste_compactor"
-            ],
-            "ndc_margin": 0.02,
-            "min_camera_travel_m": 0.0,
-            "stride": 1,
-            "required_camera": "0009_view_09",
-            "required_frame": 1
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.5,
-            "tau_ceil": 1.0
-          },
-          "max_points": 1.75
-        },
-        {
-          "id": "CP_D5_view12_south_timber_frustum_registration_code",
-          "title": "Calibrated South Timber & Cage camera 0012_view_12 projects blue_timber_cart and strapped_timber_bundle cleanly within valid NDC frustum bounds",
-          "source": "code_blender",
-          "probe_type": "camera_shot_and_frustum",
-          "critical": false,
-          "params": {
-            "shot_id": "view_12_south_timber_cages",
-            "must_frame_entities": [
-              "blue_timber_cart",
-              "strapped_timber_bundle"
-            ],
-            "ndc_margin": 0.02,
-            "min_camera_travel_m": 0.0,
-            "stride": 1,
-            "required_camera": "0012_view_12",
-            "required_frame": 1
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.5,
-            "tau_ceil": 1.0
-          },
-          "max_points": 1.75
-        },
-        {
-          "id": "CP_D5_calibrated_camera_inventory",
-          "source": "code_blender",
-          "probe_type": "named_camera_inventory",
-          "title": "13 calibrated cameras present and renderable",
-          "critical": false,
-          "params": {
-            "cameras": [
-              "0001_view_01",
-              "0002_view_02",
-              "0003_view_03",
-              "0004_view_04",
-              "0005_view_05",
-              "0006_view_06",
-              "0007_view_07",
-              "0008_view_08",
-              "0009_view_09",
-              "0010_view_10",
-              "0011_view_11",
-              "0012_view_12",
-              "0013_view_13"
-            ]
-          },
-          "norm": {
-            "kind": "identity"
-          },
-          "max_points": 1
-        },
-        {
-          "id": "CP_D5_view_view_03_storage_bay",
-          "title": "Camera composition for 0003_view_03",
-          "source": "vlm_api",
-          "critical": false,
-          "max_points": 0.5,
-          "params": {
-            "candidate_cameras": [
-              "0003_view_03"
-            ],
-            "reference_images": [
-              "images/0003_view_03.jpg"
-            ],
-            "question": "Compare the perspective and overlap of the chain barrier, flatbed, box trailer and loaded pallet rack. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-            "pass_criteria": "Compare the perspective and overlap of the chain barrier, flatbed, box trailer and loaded pallet rack. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-            "deduction_focus": "Grade only Camera composition for 0003_view_03. Cite the named view and the visible deviation.",
-            "scoring_mode": "anchored_0_4",
-            "anchors": {
-              "4": "Compare the perspective and overlap of the chain barrier, flatbed, box trailer and loaded pallet rack. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-              "3": "Framing and depth order hold with a small local margin or alignment error.",
-              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
-              "1": "Only an isolated landmark establishes the intended direction.",
-              "0": "Missing view or incompatible viewpoint."
-            },
-            "calibrated_pairs": true
+            "module": "camera",
+            "check": "visibility",
+            "evaluation_input": "camera_targets.json"
           }
         },
         {
-          "id": "CP_D5_view_view_05_loading_zone",
-          "title": "Camera composition for 0005_view_05",
-          "source": "vlm_api",
+          "id": "CP_D5_camera_iou",
+          "title": "Bounding-box intersection over union in the calibrated views",
+          "title_zh": "标定视角下实体边界框的交并比",
+          "source": "code_blender",
+          "probe_type": "bay_camera_iou",
           "critical": false,
-          "max_points": 0.5,
+          "max_points": 7,
+          "source_file": "camera/evaluate.py",
           "params": {
-            "candidate_cameras": [
-              "0005_view_05"
-            ],
-            "reference_images": [
-              "images/0005_view_05.jpg"
-            ],
-            "question": "Compare the striped foreground column overlapping the white van and the dock, hatchback and skips behind it. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-            "pass_criteria": "Compare the striped foreground column overlapping the white van and the dock, hatchback and skips behind it. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-            "deduction_focus": "Grade only Camera composition for 0005_view_05. Cite the named view and the visible deviation.",
-            "scoring_mode": "anchored_0_4",
-            "anchors": {
-              "4": "Compare the striped foreground column overlapping the white van and the dock, hatchback and skips behind it. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-              "3": "Framing and depth order hold with a small local margin or alignment error.",
-              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
-              "1": "Only an isolated landmark establishes the intended direction.",
-              "0": "Missing view or incompatible viewpoint."
-            },
-            "calibrated_pairs": true
-          }
-        },
-        {
-          "id": "CP_D5_view_view_09_west_passage",
-          "title": "Camera composition for 0009_view_09",
-          "source": "vlm_api",
-          "critical": false,
-          "max_points": 0.5,
-          "params": {
-            "candidate_cameras": [
-              "0009_view_09"
-            ],
-            "reference_images": [
-              "images/0009_view_09.jpg"
-            ],
-            "question": "Trace the west truck passage past the compactor to the far blue doors and compare the visible passage clearance. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-            "pass_criteria": "Trace the west truck passage past the compactor to the far blue doors and compare the visible passage clearance. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-            "deduction_focus": "Grade only Camera composition for 0009_view_09. Cite the named view and the visible deviation.",
-            "scoring_mode": "anchored_0_4",
-            "anchors": {
-              "4": "Trace the west truck passage past the compactor to the far blue doors and compare the visible passage clearance. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-              "3": "Framing and depth order hold with a small local margin or alignment error.",
-              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
-              "1": "Only an isolated landmark establishes the intended direction.",
-              "0": "Missing view or incompatible viewpoint."
-            },
-            "calibrated_pairs": true
-          }
-        },
-        {
-          "id": "CP_D5_view_view_12_south_timber_cages",
-          "title": "Camera composition for 0012_view_12",
-          "source": "vlm_api",
-          "critical": false,
-          "max_points": 0.5,
-          "params": {
-            "candidate_cameras": [
-              "0012_view_12"
-            ],
-            "reference_images": [
-              "images/0012_view_12.jpg"
-            ],
-            "question": "Compare the loaded blue timber cart, its overhanging bundle and the south cage boundaries against the corridor opening. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-            "pass_criteria": "Compare the loaded blue timber cart, its overhanging bundle and the south cage boundaries against the corridor opening. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-            "deduction_focus": "Grade only Camera composition for 0012_view_12. Cite the named view and the visible deviation.",
-            "scoring_mode": "anchored_0_4",
-            "anchors": {
-              "4": "Compare the loaded blue timber cart, its overhanging bundle and the south cage boundaries against the corridor opening. Grade only the camera composition, allowing the inspection crop. Use foreground overlap and the named landmarks where visible.",
-              "3": "Framing and depth order hold with a small local margin or alignment error.",
-              "2": "The view is recognizable but a principal subject is cropped or its sightline is obstructed.",
-              "1": "Only an isolated landmark establishes the intended direction.",
-              "0": "Missing view or incompatible viewpoint."
-            },
-            "calibrated_pairs": true
+            "module": "camera",
+            "check": "iou",
+            "evaluation_input": "camera_targets.json"
           }
         }
       ]
@@ -969,7 +761,7 @@
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-  "judge_revision": "bay-20261212-r3",
+  "judge_revision": "bay-20261212-r4",
   "aggregation_revision": "independent-v1",
   "inspection_frame": 1,
   "inspection_cameras": [

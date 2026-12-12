@@ -1,0 +1,22 @@
+{
+  "version": "bay-d2-1",
+  "width": 384,
+  "samples": 16,
+  "seed": 42,
+  "max_k_error_px": 0.5,
+  "max_center_error_m": 0.002,
+  "max_rotation_error_deg": 0.05,
+  "groups": {
+    "north_loading": [0.25, [4, 5]],
+    "east_storage": [0.20, [2, 3]],
+    "west_passage": [0.20, [8, 9, 13]],
+    "south_timber": [0.15, [10, 12]],
+    "west_vehicles_columns": [0.10, [6, 7]],
+    "gray_partition": [0.10, [1, 11]]
+  },
+  "normalization": "Per-view linear interpolation clipped to [0,1]. Full-credit endpoint is the photo re-encoded at JPEG quality 85. Zero-credit endpoint is the median distance or similarity to the twelve other calibrated photos. Identity and 5% horizontal translation are diagnostic controls. Each endpoint uses reference photos only.",
+  "jpeg_quality": 85,
+  "shift_fraction": 0.05,
+  "lpips_backbone": "squeeze",
+  "lpips_version": "0.1"
+}

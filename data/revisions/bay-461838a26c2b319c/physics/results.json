@@ -1,0 +1,1995 @@
+{
+  "checks": {
+    "mobility": {
+      "normalized": 1.0,
+      "units": {
+        "dark_hatchback_car": {
+          "required": 1,
+          "active": [
+            "dark_hatchback_car"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "white_commercial_van": {
+          "required": 1,
+          "active": [
+            "white_commercial_van"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "white_box_trailer": {
+          "required": 1,
+          "active": [
+            "white_box_trailer"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "low_flatbed_trailer": {
+          "required": 1,
+          "active": [
+            "low_flatbed_trailer"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "blue_timber_cart": {
+          "required": 1,
+          "active": [
+            "blue_timber_cart"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "green_trapezoid_skips": {
+          "required": 2,
+          "active": [
+            "green_skip_north",
+            "green_skip_south"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "wood_sided_crates": {
+          "required": 3,
+          "active": [
+            "sbb_pallet_crate_01",
+            "sbb_pallet_crate_02",
+            "sbb_pallet_crate_03"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "dock_wooden_crate": {
+          "required": 1,
+          "active": [
+            "dock_wooden_crate"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "wrapped_pallet_stock": {
+          "required": 3,
+          "active": [
+            "rack_stock_t0_p01",
+            "rack_stock_t0_p02",
+            "rack_stock_t0_p03",
+            "rack_stock_t0_p04",
+            "rack_stock_t0_p05",
+            "rack_stock_t0_p06",
+            "rack_stock_t0_p07",
+            "rack_stock_t1_p01",
+            "rack_stock_t1_p02",
+            "rack_stock_t1_p03",
+            "rack_stock_t1_p04",
+            "rack_stock_t1_p05",
+            "rack_stock_t1_p06",
+            "rack_stock_t1_p07",
+            "rack_stock_t2_p01",
+            "rack_stock_t2_p02",
+            "rack_stock_t2_p03",
+            "rack_stock_t2_p04",
+            "rack_stock_t2_p05",
+            "rack_stock_t2_p06",
+            "rack_stock_t2_p07",
+            "rack_stock_top_a",
+            "rack_stock_top_b"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        },
+        "strapped_timber_bundle": {
+          "required": 1,
+          "active": [
+            "strapped_timber_bundle",
+            "timber_top_board"
+          ],
+          "immobile": [],
+          "normalized": 1.0
+        }
+      },
+      "independent_count": 36,
+      "separate_load": true,
+      "unresolved_or_duplicate_bindings": [],
+      "evidence": "36 distinct movable assembly roots across 10 required entity groups; separable load: True.",
+      "weight": 3,
+      "points": 3.0
+    },
+    "wheel_hinges": {
+      "normalized": 1.0,
+      "valid": [
+        "hatch_wheel_l1_hinge",
+        "hatch_wheel_r1_hinge",
+        "hatch_wheel_l2_hinge",
+        "hatch_wheel_r2_hinge",
+        "van_wheel_l1_hinge",
+        "van_wheel_r1_hinge",
+        "van_wheel_l2_hinge",
+        "van_wheel_r2_hinge",
+        "box_trailer_wheel_r1_hinge",
+        "box_trailer_wheel_l1_hinge",
+        "box_trailer_wheel_r2_hinge",
+        "box_trailer_wheel_l2_hinge",
+        "box_trailer_jockey_wheel_hinge",
+        "flatbed_jockey_wheel_hinge",
+        "timber_cart_caster_rs_hinge",
+        "timber_cart_caster_rn_hinge",
+        "timber_cart_caster_ls_hinge",
+        "timber_cart_caster_ln_hinge"
+      ],
+      "rejected": [],
+      "evidence": "18 distinct noncanonical rolling hinges match bound wheel geometry; two required.",
+      "weight": 1,
+      "points": 1.0
+    },
+    "load_paths": {
+      "normalized": 1.0,
+      "groups": {
+        "dark_hatchback_car": 1.0,
+        "white_commercial_van": 1.0,
+        "white_box_trailer": 1.0,
+        "low_flatbed_trailer": 1.0,
+        "blue_timber_cart": 1.0,
+        "green_trapezoid_skips": 1.0,
+        "wood_sided_crates": 1.0,
+        "dock_wooden_crate": 1.0,
+        "wrapped_pallet_stock": 1.0,
+        "strapped_timber_bundle": 1.0
+      },
+      "bodies": {
+        "dark_hatchback_car": [
+          {
+            "body": "dark_hatchback_car",
+            "weight_N": 13949.820000000002,
+            "upward_N": 13949.82000000088,
+            "allowed_N": 13949.82000000088,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 4,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "hatch_wheel_l1_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 3213.0508031845866,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "hatch_wheel_r1_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 3216.1517616680558,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "hatch_wheel_l2_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 3758.6095956933113,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "hatch_wheel_r2_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 3762.0078394549278,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "white_commercial_van": [
+          {
+            "body": "white_commercial_van",
+            "weight_N": 25349.04,
+            "upward_N": 25349.04000001824,
+            "allowed_N": 25349.04000001824,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 4,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "van_wheel_l1_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 8305.203431914437,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "van_wheel_r1_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 8310.241149951402,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "van_wheel_l2_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 4365.064289273474,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "van_wheel_r2_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 4368.531128878929,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "white_box_trailer": [
+          {
+            "body": "white_box_trailer",
+            "weight_N": 7339.842000000001,
+            "upward_N": 7339.841999997236,
+            "allowed_N": 7339.841999997236,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 4,
+            "loaded_stands": 1,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "box_trailer_wheel_r1_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1183.3856098246056,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "box_trailer_wheel_l1_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1012.4690294233874,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "box_trailer_wheel_r2_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1907.3106651512662,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "box_trailer_wheel_l2_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1705.915567449175,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "box_trailer_jockey_wheel_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1530.7611281488016,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "low_flatbed_trailer": [
+          {
+            "body": "low_flatbed_trailer",
+            "weight_N": 2891.4975,
+            "upward_N": 2891.4974999919623,
+            "allowed_N": 2891.4974999919623,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 2,
+            "loaded_stands": 1,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "flatbed_wheel_r_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1246.2958729480388,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "flatbed_wheel_l_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1181.4118794365127,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "flatbed_jockey_wheel_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 463.78974760741073,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "blue_timber_cart": [
+          {
+            "body": "blue_timber_cart",
+            "weight_N": 878.9760000000002,
+            "upward_N": 3354.039000001604,
+            "allowed_N": 3354.039000001604,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 4,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "timber_cart_caster_rs_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 796.1733132514325,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "timber_cart_caster_rn_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 982.0917227724215,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "timber_cart_caster_ls_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 694.9319892647904,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "timber_cart_caster_ln_tire_contact_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 880.8419747129597,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "green_trapezoid_skips": [
+          {
+            "body": "green_skip_north",
+            "weight_N": 3796.4700000000003,
+            "upward_N": 3796.469999999069,
+            "allowed_N": 3796.469999999069,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "green_skip_north_continuous_skip_skid_10",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1898.2349999997352,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "green_skip_north_continuous_skip_skid_11",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1898.2349999993335,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "green_skip_south",
+            "weight_N": 6219.54,
+            "upward_N": 6219.540000001755,
+            "allowed_N": 6219.540000001755,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "green_skip_south_continuous_skip_skid_10",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 3109.770000002134,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "green_skip_south_continuous_skip_skid_11",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 3109.769999999621,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "wood_sided_crates": [
+          {
+            "body": "sbb_pallet_crate_01",
+            "weight_N": 892.71,
+            "upward_N": 892.7100000001157,
+            "allowed_N": 892.7100000001157,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "sbb_pallet_crate_01_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 297.57000000019343,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "sbb_pallet_crate_01_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 297.57000000002495,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "sbb_pallet_crate_01_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 297.5699999998973,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "sbb_pallet_crate_02",
+            "weight_N": 951.57,
+            "upward_N": 951.5700000018905,
+            "allowed_N": 951.5700000018905,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "sbb_pallet_crate_02_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 317.1899999975965,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "sbb_pallet_crate_02_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 317.1899999999139,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "sbb_pallet_crate_02_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 317.1900000043801,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "sbb_pallet_crate_03",
+            "weight_N": 1010.4300000000001,
+            "upward_N": 1010.4299999990619,
+            "allowed_N": 1010.4299999990619,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "sbb_pallet_crate_03_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 336.8100000006182,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "sbb_pallet_crate_03_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 336.80999999799604,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "sbb_pallet_crate_03_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_01",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 336.8100000004477,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "dock_wooden_crate": [
+          {
+            "body": "dock_wooden_crate",
+            "weight_N": 961.38,
+            "upward_N": 961.3799999973894,
+            "allowed_N": 961.3799999973894,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "dock_wooden_crate_wood_case_skid_01",
+                "support": "rear_loading_dock_dock_concrete_loadbearing_01",
+                "target": "rear_loading_dock",
+                "median_vertical_N": 240.34500000033805,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "dock_wooden_crate_wood_case_skid_02",
+                "support": "rear_loading_dock_dock_concrete_loadbearing_01",
+                "target": "rear_loading_dock",
+                "median_vertical_N": 240.34499999987818,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "dock_wooden_crate_wood_case_skid_03",
+                "support": "rear_loading_dock_dock_concrete_loadbearing_01",
+                "target": "rear_loading_dock",
+                "median_vertical_N": 240.3449999976113,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "dock_wooden_crate_wood_case_skid_04",
+                "support": "rear_loading_dock_dock_concrete_loadbearing_01",
+                "target": "rear_loading_dock",
+                "median_vertical_N": 240.34499999956194,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "wrapped_pallet_stock": [
+          {
+            "body": "rack_stock_t0_p01",
+            "weight_N": 2550.6,
+            "upward_N": 2550.600000000528,
+            "allowed_N": 2550.600000000528,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t0_p01_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 850.2000000007228,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p01_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 850.1999999997893,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p01_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 850.2000000000155,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t0_p02",
+            "weight_N": 2815.4700000000003,
+            "upward_N": 2815.469999999482,
+            "allowed_N": 2815.469999999482,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t0_p02_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 938.4900000001027,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p02_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 938.4900000036669,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p02_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 938.4899999957127,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t0_p03",
+            "weight_N": 3080.34,
+            "upward_N": 3080.3399999961657,
+            "allowed_N": 3080.3399999961657,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t0_p03_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1026.780000004526,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p03_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1026.7799999833985,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p03_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1026.7800000082411,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t0_p04",
+            "weight_N": 3345.21,
+            "upward_N": 3345.209999999328,
+            "allowed_N": 3345.209999999328,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t0_p04_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1115.0699999988838,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p04_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1115.070000000106,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p04_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1115.070000000338,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t0_p05",
+            "weight_N": 3610.0800000000004,
+            "upward_N": 3610.0800000031813,
+            "allowed_N": 3610.0800000031813,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t0_p05_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1203.3600000027623,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p05_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1203.3599999998942,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p05_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 1203.3600000005251,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t0_p06",
+            "weight_N": 2550.6,
+            "upward_N": 2550.599999999068,
+            "allowed_N": 2550.599999999068,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t0_p06_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 850.2000000002672,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p06_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 850.2000000001672,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p06_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 850.1999999986339,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t0_p07",
+            "weight_N": 2815.4700000000003,
+            "upward_N": 2815.470000006777,
+            "allowed_N": 2815.470000006777,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t0_p07_pallet_runner_01",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 938.4900000062041,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p07_pallet_runner_02",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 938.4899999989358,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t0_p07_pallet_runner_03",
+                "support": "bay_floor_slab_continuous_slab_02",
+                "target": "bay_floor_slab",
+                "median_vertical_N": 938.4900000016369,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t1_p01",
+            "weight_N": 2815.4700000000003,
+            "upward_N": 2815.469999998213,
+            "allowed_N": 2815.469999998213,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t1_p01_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_21",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1374.6153505802795,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t1_p01_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_22",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1440.8546494179334,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t1_p02",
+            "weight_N": 3080.34,
+            "upward_N": 3080.3400000004176,
+            "allowed_N": 3080.3400000004176,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t1_p02_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_21",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1569.0045464943453,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t1_p02_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_22",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1511.335453506072,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t1_p03",
+            "weight_N": 3345.21,
+            "upward_N": 3345.209999999074,
+            "allowed_N": 3345.209999999074,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t1_p03_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_23",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1633.253751266715,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t1_p03_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_24",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1711.956248732359,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t1_p04",
+            "weight_N": 3610.0800000000004,
+            "upward_N": 3610.079999999636,
+            "allowed_N": 3610.079999999636,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t1_p04_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_23",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1838.8325100711672,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t1_p04_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_24",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1771.2474899284687,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t1_p05",
+            "weight_N": 2550.6,
+            "upward_N": 2550.599999999618,
+            "allowed_N": 2550.599999999618,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t1_p05_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_25",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1245.2959836460072,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t1_p05_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_26",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1305.3040163536107,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t1_p06",
+            "weight_N": 2815.4700000000003,
+            "upward_N": 2815.469999999852,
+            "allowed_N": 2815.469999999852,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t1_p06_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_25",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1434.0884351179095,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t1_p06_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_26",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1381.3815648819427,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t1_p07",
+            "weight_N": 3080.34,
+            "upward_N": 3080.3399999999956,
+            "allowed_N": 3080.3399999999956,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t1_p07_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_27",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1503.9350155563302,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t1_p07_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_1_beam_28",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1576.4049844436652,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t2_p01",
+            "weight_N": 3080.34,
+            "upward_N": 3080.3400000009497,
+            "allowed_N": 3080.3400000009497,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t2_p01_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_29",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1569.0026631964604,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t2_p01_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_30",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1511.3373368044895,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t2_p02",
+            "weight_N": 3345.21,
+            "upward_N": 3345.210000000561,
+            "allowed_N": 3345.210000000561,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t2_p02_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_29",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1633.2558320936312,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t2_p02_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_30",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1711.9541679069298,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t2_p03",
+            "weight_N": 3610.0800000000004,
+            "upward_N": 3610.080000001105,
+            "allowed_N": 3610.080000001105,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t2_p03_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_31",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1838.8312005819464,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t2_p03_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_32",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1771.2487994191583,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t2_p04",
+            "weight_N": 2550.6,
+            "upward_N": 2550.599999999656,
+            "allowed_N": 2550.599999999656,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t2_p04_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_31",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1245.2970439872793,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t2_p04_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_32",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1305.3029560123769,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t2_p05",
+            "weight_N": 2815.4700000000003,
+            "upward_N": 2815.4699999994846,
+            "allowed_N": 2815.4699999994846,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t2_p05_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_33",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1434.0883418287162,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t2_p05_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_34",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1381.3816581707686,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t2_p06",
+            "weight_N": 3080.34,
+            "upward_N": 3080.3400000008396,
+            "allowed_N": 3080.3400000008396,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t2_p06_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_33",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1503.9344827089285,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t2_p06_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_34",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1576.405517291911,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_t2_p07",
+            "weight_N": 3345.21,
+            "upward_N": 3345.210000000442,
+            "allowed_N": 3345.210000000442,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_t2_p07_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_35",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1703.9174975946942,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_t2_p07_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_2_beam_36",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1641.292502405748,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_top_a",
+            "weight_N": 1883.52,
+            "upward_N": 1883.5200000002542,
+            "allowed_N": 1883.5200000002542,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_top_a_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_3_beam_37",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 951.7023679758365,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_top_a_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_3_beam_38",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 931.8176320244175,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "rack_stock_top_b",
+            "weight_N": 2756.61,
+            "upward_N": 2756.6100000006854,
+            "allowed_N": 2756.6100000006854,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "rack_stock_top_b_pallet_runner_01",
+                "support": "blue_orange_pallet_rack_load_level_3_beam_43",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1392.8568078587386,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "rack_stock_top_b_pallet_runner_03",
+                "support": "blue_orange_pallet_rack_load_level_3_beam_44",
+                "target": "blue_orange_pallet_rack",
+                "median_vertical_N": 1363.7531921419468,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ],
+        "strapped_timber_bundle": [
+          {
+            "body": "strapped_timber_bundle",
+            "weight_N": 2393.6400000000003,
+            "upward_N": 2475.062999981213,
+            "allowed_N": 2475.062999981213,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "strapped_timber_bundle_strapped_timber_main_load_01",
+                "support": "blue_timber_cart_cart_load_crossmember_03",
+                "target": "blue_timber_cart",
+                "median_vertical_N": 914.2917077447735,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "strapped_timber_bundle_strapped_timber_main_load_01",
+                "support": "blue_timber_cart_cart_load_crossmember_05",
+                "target": "blue_timber_cart",
+                "median_vertical_N": 825.6440341150287,
+                "allowed": true,
+                "observed_fraction": 1.0
+              },
+              {
+                "loaded": "strapped_timber_bundle_strapped_timber_main_load_01",
+                "support": "blue_timber_cart_cart_load_crossmember_07",
+                "target": "blue_timber_cart",
+                "median_vertical_N": 735.1272581214109,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          },
+          {
+            "body": "timber_top_board",
+            "weight_N": 81.42300000000002,
+            "upward_N": 81.42300000017197,
+            "allowed_N": 81.42300000017197,
+            "allowed_fraction": 1.0,
+            "loaded_wheels": 0,
+            "loaded_stands": 0,
+            "normalized": 1.0,
+            "contacts": [
+              {
+                "loaded": "timber_top_board_separable_top_timber_01",
+                "support": "strapped_timber_bundle_strapped_timber_main_load_01",
+                "target": "strapped_timber_bundle",
+                "median_vertical_N": 81.42300000017197,
+                "allowed": true,
+                "observed_fraction": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      "sample_count": 11,
+      "sample_window_s": [
+        2.5,
+        3.0
+      ],
+      "evidence": "10/10 entity groups fully supported. Median upward contact force over the final 0.5 s; require 85% of weight and 95% on allowed paths. Each required wheel or stand must carry at least 0.1% of assembly weight.",
+      "weight": 6,
+      "points": 6.0
+    },
+    "settling": {
+      "normalized": 1.0,
+      "steps": 2000,
+      "duration_s": 3.000000000000058,
+      "timestep_s": 0.0015,
+      "gravity": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "bodies": {
+        "dock_wooden_crate": {
+          "max_com_m": 0.00014956466383830858,
+          "max_corner_m": 0.00014956466383830858,
+          "max_origin_m": 0.00014956466383819755,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "green_skip_north": {
+          "max_com_m": 0.0001486489170939853,
+          "max_corner_m": 0.00014864891709399846,
+          "max_origin_m": 0.00014864891709399843,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "green_skip_south": {
+          "max_com_m": 0.0001486489170939853,
+          "max_corner_m": 0.0001486489170939943,
+          "max_origin_m": 0.00014864891709399426,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "sbb_pallet_crate_01": {
+          "max_com_m": 0.00014908267421404053,
+          "max_corner_m": 0.00014908267421409604,
+          "max_origin_m": 0.00014908267421404075,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "sbb_pallet_crate_02": {
+          "max_com_m": 0.00014908267421404053,
+          "max_corner_m": 0.00014908267421409604,
+          "max_origin_m": 0.00014908267421402823,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "sbb_pallet_crate_03": {
+          "max_com_m": 0.00014908267421404053,
+          "max_corner_m": 0.00014908267421402514,
+          "max_origin_m": 0.00014908267421402514,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "dark_hatchback_car": {
+          "max_com_m": 0.0001491920599817664,
+          "max_corner_m": 0.00014922120442844962,
+          "max_origin_m": 0.00014919040752913495,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "hatch_wheel_l1": {
+          "max_com_m": 0.000149170789980948,
+          "max_corner_m": 0.0001491728058497053,
+          "max_origin_m": 0.000149170789980948,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "hatch_wheel_r1": {
+          "max_com_m": 0.0001491709633832959,
+          "max_corner_m": 0.00014917297924478087,
+          "max_origin_m": 0.0001491709633832959,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "hatch_wheel_l2": {
+          "max_com_m": 0.0001492099265041333,
+          "max_corner_m": 0.00014921194280937588,
+          "max_origin_m": 0.0001492099265041333,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "hatch_wheel_r2": {
+          "max_com_m": 0.00014921009990648122,
+          "max_corner_m": 0.0001492121162044515,
+          "max_origin_m": 0.00014921009990648122,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "white_commercial_van": {
+          "max_com_m": 0.00014975626939548419,
+          "max_corner_m": 0.00014988831402069376,
+          "max_origin_m": 0.00014974669860010908,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "van_wheel_l1": {
+          "max_com_m": 0.00014981184728361132,
+          "max_corner_m": 0.00014983730932770125,
+          "max_origin_m": 0.00014981184728361132,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "van_wheel_r1": {
+          "max_com_m": 0.00014981197799404707,
+          "max_corner_m": 0.00014983744000925104,
+          "max_origin_m": 0.00014981197799404707,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "van_wheel_l2": {
+          "max_com_m": 0.00014964723533542155,
+          "max_corner_m": 0.0001496726934960441,
+          "max_origin_m": 0.00014964723533542155,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "van_wheel_r2": {
+          "max_com_m": 0.0001496473660458573,
+          "max_corner_m": 0.00014967282417759382,
+          "max_origin_m": 0.0001496473660458573,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t0_p01": {
+          "max_com_m": 0.00014855669263985627,
+          "max_corner_m": 0.00014855669263982935,
+          "max_origin_m": 0.00014855669263982933,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t0_p02": {
+          "max_com_m": 0.00014855669263985627,
+          "max_corner_m": 0.00014855669263982933,
+          "max_origin_m": 0.00014855669263982933,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t0_p03": {
+          "max_com_m": 0.00014855669263985627,
+          "max_corner_m": 0.00014855669263983556,
+          "max_origin_m": 0.00014855669263983553,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t0_p04": {
+          "max_com_m": 0.00014855669263985627,
+          "max_corner_m": 0.0001485566926398355,
+          "max_origin_m": 0.0001485566926398355,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t0_p05": {
+          "max_com_m": 0.00014855669263985627,
+          "max_corner_m": 0.0001485566926398356,
+          "max_origin_m": 0.00014855669263983556,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t0_p06": {
+          "max_com_m": 0.00014855669263985627,
+          "max_corner_m": 0.00014855669263983312,
+          "max_origin_m": 0.00014855669263982933,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t0_p07": {
+          "max_com_m": 0.00014855669263985627,
+          "max_corner_m": 0.00014855669263982933,
+          "max_origin_m": 0.00014855669263982933,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t1_p01": {
+          "max_com_m": 0.00014865707523458962,
+          "max_corner_m": 0.00014866451335790765,
+          "max_origin_m": 0.0001486570751265683,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t1_p02": {
+          "max_com_m": 0.00014865701863535743,
+          "max_corner_m": 0.0001486629293531056,
+          "max_origin_m": 0.00014865701856725546,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t1_p03": {
+          "max_com_m": 0.0001486570752946256,
+          "max_corner_m": 0.00014866451628183115,
+          "max_origin_m": 0.00014865707518663137,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t1_p04": {
+          "max_com_m": 0.00014865701866271017,
+          "max_corner_m": 0.00014866293114975778,
+          "max_origin_m": 0.00014865701859445593,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t1_p05": {
+          "max_com_m": 0.0001486570751967882,
+          "max_corner_m": 0.00014866451149560218,
+          "max_origin_m": 0.00014865707508882072,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t1_p06": {
+          "max_com_m": 0.00014865701860223521,
+          "max_corner_m": 0.000148662927657998,
+          "max_origin_m": 0.00014865701853405977,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t1_p07": {
+          "max_com_m": 0.00014865707526305407,
+          "max_corner_m": 0.00014866451486063786,
+          "max_origin_m": 0.00014865707515521206,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t2_p01": {
+          "max_com_m": 0.00014866919550172693,
+          "max_corner_m": 0.00014867510496260306,
+          "max_origin_m": 0.00014866919543377055,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t2_p02": {
+          "max_com_m": 0.00014866925214920918,
+          "max_corner_m": 0.00014867669164615106,
+          "max_origin_m": 0.00014866925204137812,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t2_p03": {
+          "max_com_m": 0.00014866919553419036,
+          "max_corner_m": 0.00014867510692181436,
+          "max_origin_m": 0.0001486691954661891,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t2_p04": {
+          "max_com_m": 0.00014866925205670475,
+          "max_corner_m": 0.00014867668699757703,
+          "max_origin_m": 0.0001486692519490076,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t2_p05": {
+          "max_com_m": 0.0001486691954808257,
+          "max_corner_m": 0.00014867510364635034,
+          "max_origin_m": 0.0001486691954126763,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t2_p06": {
+          "max_com_m": 0.00014866925213852464,
+          "max_corner_m": 0.0001486766907523534,
+          "max_origin_m": 0.00014866925203071998,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_t2_p07": {
+          "max_com_m": 0.00014866919552306994,
+          "max_corner_m": 0.00014867510614043124,
+          "max_origin_m": 0.00014866919545486479,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_top_a": {
+          "max_com_m": 0.00014865147011782422,
+          "max_corner_m": 0.00014865482215739532,
+          "max_origin_m": 0.0001486514701052322,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "rack_stock_top_b": {
+          "max_com_m": 0.0001486514701022603,
+          "max_corner_m": 0.00014865481867429615,
+          "max_origin_m": 0.00014865147007459006,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "white_box_trailer": {
+          "max_com_m": 0.00019247905467368394,
+          "max_corner_m": 0.00020476030026884195,
+          "max_origin_m": 0.00019216840464500264,
+          "peak_times_s": [
+            0.010499999999999999,
+            0.010499999999999999,
+            0.010499999999999999
+          ]
+        },
+        "box_trailer_wheel_r1": {
+          "max_com_m": 0.00018914435685588862,
+          "max_corner_m": 0.00019180691977331343,
+          "max_origin_m": 0.00018914435685588862,
+          "peak_times_s": [
+            0.009,
+            0.010499999999999999,
+            0.009
+          ]
+        },
+        "box_trailer_wheel_l1": {
+          "max_com_m": 0.0001879421467291154,
+          "max_corner_m": 0.00019038385060467456,
+          "max_origin_m": 0.0001879421467291154,
+          "peak_times_s": [
+            0.009,
+            0.009,
+            0.009
+          ]
+        },
+        "box_trailer_wheel_r2": {
+          "max_com_m": 0.0001919368127823218,
+          "max_corner_m": 0.0001952005017619246,
+          "max_origin_m": 0.0001919368127823218,
+          "peak_times_s": [
+            0.010499999999999999,
+            0.010499999999999999,
+            0.010499999999999999
+          ]
+        },
+        "box_trailer_wheel_l2": {
+          "max_com_m": 0.00019047956526286764,
+          "max_corner_m": 0.00019362157880692808,
+          "max_origin_m": 0.00019047956526286764,
+          "peak_times_s": [
+            0.009,
+            0.010499999999999999,
+            0.009
+          ]
+        },
+        "box_trailer_jockey_wheel": {
+          "max_com_m": 0.00020121103164727808,
+          "max_corner_m": 0.00020530889300155282,
+          "max_origin_m": 0.00020121103164727808,
+          "peak_times_s": [
+            0.010499999999999999,
+            0.010499999999999999,
+            0.010499999999999999
+          ]
+        },
+        "low_flatbed_trailer": {
+          "max_com_m": 0.00014968620656062587,
+          "max_corner_m": 0.00014993600527119912,
+          "max_origin_m": 0.0001496951692598298,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "flatbed_wheel_r": {
+          "max_com_m": 0.00014976085800154308,
+          "max_corner_m": 0.00014976696843230168,
+          "max_origin_m": 0.00014976085800154308,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "flatbed_wheel_l": {
+          "max_com_m": 0.0001497153775123222,
+          "max_corner_m": 0.00014972149885026994,
+          "max_origin_m": 0.0001497153775123222,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "flatbed_jockey_wheel": {
+          "max_com_m": 0.00014943261075574512,
+          "max_corner_m": 0.00014947822700632694,
+          "max_origin_m": 0.00014943261075574512,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "wire_cage_gate": {
+          "max_com_m": 0.0,
+          "max_corner_m": 0.0,
+          "max_origin_m": 0.0,
+          "peak_times_s": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "blue_timber_cart": {
+          "max_com_m": 0.00014901399361233662,
+          "max_corner_m": 0.00014901401739178614,
+          "max_origin_m": 0.00014901399361232117,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "timber_cart_caster_rs": {
+          "max_com_m": 0.00014901397476371775,
+          "max_corner_m": 0.00014901397658972977,
+          "max_origin_m": 0.00014901397476371775,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "timber_cart_caster_rn": {
+          "max_com_m": 0.0001490140124609242,
+          "max_corner_m": 0.00014901401428693624,
+          "max_origin_m": 0.0001490140124609242,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "timber_cart_caster_ls": {
+          "max_com_m": 0.00014901397476371775,
+          "max_corner_m": 0.00014901397658972977,
+          "max_origin_m": 0.00014901397476371775,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "timber_cart_caster_ln": {
+          "max_com_m": 0.0001490140124609242,
+          "max_corner_m": 0.00014901401428693624,
+          "max_origin_m": 0.0001490140124609242,
+          "peak_times_s": [
+            0.006,
+            0.006,
+            0.006
+          ]
+        },
+        "strapped_timber_bundle": {
+          "max_com_m": 0.0003526648938840416,
+          "max_corner_m": 0.00035400956591297096,
+          "max_origin_m": 0.000352678643124723,
+          "peak_times_s": [
+            0.009,
+            0.009,
+            0.009
+          ]
+        },
+        "timber_top_board": {
+          "max_com_m": 0.0004858158549984352,
+          "max_corner_m": 0.00048633306817469666,
+          "max_origin_m": 0.0004858158417758446,
+          "peak_times_s": [
+            0.010499999999999999,
+            0.010499999999999999,
+            0.010499999999999999
+          ]
+        },
+        "passage_waste_compactor": {
+          "max_com_m": 2.7052730667855085e-05,
+          "max_corner_m": 2.706745761425899e-05,
+          "max_origin_m": 2.7048992666485055e-05,
+          "peak_times_s": [
+            0.003,
+            0.003,
+            0.003
+          ]
+        },
+        "compactor_hopper_lid": {
+          "max_com_m": 2.703431027526168e-05,
+          "max_corner_m": 2.7035339648079662e-05,
+          "max_origin_m": 2.7034308162062283e-05,
+          "peak_times_s": [
+            0.003,
+            0.003,
+            0.003
+          ]
+        }
+      },
+      "missing_geometry": [],
+      "peak_m": 0.00048633306817469666,
+      "initial_max_penetration_m": 0.0,
+      "initial_penetrating_contacts": [],
+      "penetration_numeric_tolerance_m": 1e-08,
+      "evidence": "All 59 DOF bodies tracked every step over 3.000000 s. Peak COM/origin/corner drift 0.48633 mm; initial contact penetration 0.0000000 mm.",
+      "weight": 5,
+      "points": 5.0
+    }
+  },
+  "total_points": 15.0,
+  "max_points": 15,
+  "mujoco_version": "4.1.0",
+  "input_sha256": {
+    "scene_manifest.json": "725d498984677eb77d6f0367a97c7e15af32ce9f7812771ccbcbf423e4209a23",
+    "simulation/scene.xml": "a477b966ff5b8c7e6d020064d4f402c3f1812fd90ee757d541580c59aaed5918"
+  }
+}
