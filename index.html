@@ -500,6 +500,17 @@
     .lightbox-inner img { max-width: 100%; max-height: 85vh; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.45); }
     .lightbox-caption { color: #f3f2ee; margin-top: 12px; font-size: 14px; font-weight: 600; }
     .hidden { display: none !important; }
+    .bay-report { overflow-wrap: anywhere; line-height: 1.6; }
+    .bay-report .rubric-table td:last-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .bay-report .rubric-table p { margin: 5px 0; }
+    .bay-report h4 { margin: 24px 0 0; }
+    .bay-report summary { cursor: pointer; color: var(--muted); }
+    .header-stats { flex-wrap: wrap; }
+    @media (max-width: 600px) {
+      .bay-report .rubric-table :is(td,th) { padding: 8px 4px; }
+      .module-tabs { flex-wrap: wrap; }
+      .detail-top, .md-doc, .aux-doc { overflow-wrap: anywhere; min-width: 0; }
+    }
   </style>
 </head>
 <body>
@@ -555,9 +566,9 @@
     </div>
   </div>
 
-  <script id="verified-scores" type="application/json">{"3d_001_rec_img": 82.36, "3d_002_rec_img": 83.09, "3d_003_rec_img": 91.64, "3d_043_rec_vid": 90.25, "3d_044_rec_vid": 92.78, "4d_028_rec_vid": 69.68, "4d_033_rec_vid": 84.96, "4d_023_rec_vid": 84.78, "4d_045_cont_vid": 78.47, "4d_047_cont_vid": 86.08, "4d_051_cont_vid": 84.35, "3d_057_edit": 93.36, "3d_059_edit": 93.54, "4d_052_edit": 81.88, "4d_056_edit": 87.69, "4d_070_edit": 87.14, "4d_080_edit": 88.64, "4d_064_edit": 85.75, "4d_066_edit": 87.88, "4d_083_edit": 86.22, "4d_085_edit": 84.97, "4d_096_edit": 87.48, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 89.24, "4d_116_gen_txt": 89.5, "4d_122_gen_txt": 89.7, "4d_153_gen_img": 86.0, "4d_157_gen_img": 0.0, "4d_147_gen_img": 77.69, "4d_132_gen_img": 86.91, "4d_145_gen_img": 87.18, "4d_159_gen_img": 87.21, "4d_160_gen_img": 89.23, "4d_137_gen_img": 86.46}</script>
+  <script id="verified-scores" type="application/json">{"3d_001_rec_img": 73.4, "3d_002_rec_img": 83.09, "3d_003_rec_img": 91.64, "3d_043_rec_vid": 90.25, "3d_044_rec_vid": 92.78, "4d_028_rec_vid": 69.68, "4d_033_rec_vid": 84.96, "4d_023_rec_vid": 84.78, "4d_045_cont_vid": 78.47, "4d_047_cont_vid": 86.08, "4d_051_cont_vid": 84.35, "3d_057_edit": 93.36, "3d_059_edit": 93.54, "4d_052_edit": 81.88, "4d_056_edit": 87.69, "4d_070_edit": 87.14, "4d_080_edit": 88.64, "4d_064_edit": 85.75, "4d_066_edit": 87.88, "4d_083_edit": 86.22, "4d_085_edit": 84.97, "4d_096_edit": 87.48, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 89.24, "4d_116_gen_txt": 89.5, "4d_122_gen_txt": 89.7, "4d_153_gen_img": 86.0, "4d_157_gen_img": 0.0, "4d_147_gen_img": 77.69, "4d_132_gen_img": 86.91, "4d_145_gen_img": 87.18, "4d_159_gen_img": 87.21, "4d_160_gen_img": 89.23, "4d_137_gen_img": 86.46}</script>
   <script id="run-timings" type="application/json">{"3d_001_rec_img": [7068, 211], "3d_043_rec_vid": [2544, 671], "3d_044_rec_vid": [6984, 379], "4d_028_rec_vid": [14012, 206], "4d_033_rec_vid": [10479, 1129], "4d_047_cont_vid": [5496, 175], "4d_051_cont_vid": [3865, 2325], "3d_057_edit": [3970, 1557], "3d_059_edit": [2237, 1120], "4d_070_edit": [14401, 1491], "4d_064_edit": [6197, 143], "3d_097_gen_txt": [3574, 595], "4d_122_gen_txt": [13575, 1535], "4d_153_gen_img": [8361, 1295], "4d_147_gen_img": [5827, 908]}</script>
-  <script src="data/cases_bundle.js?v=3d5480da013cb458"></script>
+  <script src="data/cases_bundle.js?v=45636daed33c641a"></script>
   <script>
     (function () {
       let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
@@ -566,34 +577,37 @@
       const frozen = bundle.frozen_release;
       const releasePath = `data/releases/${encodeURIComponent(frozen.version)}`;
       function revisedEvaluation(cdata, revision, lang, escapeHtml, dimensionNames) {
-  const zh = lang === 'zh';
-  const report = cdata.evaluation_results[0];
-  const results = new Map(report.checkpoints.map(cp => [cp.id, cp]));
-  const groups = new Map((report.dimensions || []).map(d => [d.id, {dimension: d, rows: []}]));
-  const pre = value => `<pre class="code-block-dark">${escapeHtml(typeof value === 'string' ? value : JSON.stringify(value, null, 2))}</pre>`;
-  const link = path => `<a href="${revision.root}/${path.split('/').map(encodeURIComponent).join('/')}">${escapeHtml(path)}</a>`;
-  function renderRow(rule, cp) {
-    const title = zh ? cp.item_zh || rule.title_zh || cdata.eval_ui_zh?.[cp.id]?.title || cp.item : cp.item || rule.title;
-    const source = rule.source_file;
-    const details = cp.details_file;
-    const points = cp.max_points == null ? '' : ` (${cp.earned_points} / ${cp.max_points})`;
-    return `<tr><td><strong>${escapeHtml(title)}</strong><details class="probe-code"><summary>${zh ? '参数与证据' : 'Parameters and evidence'}</summary>${pre(rule.params || {})}<p>${escapeHtml(cp.evidence)}</p>${[source, details].filter(Boolean).map(link).join(' · ')}</details></td><td>${escapeHtml(String(cp.score))}${escapeHtml(points)}</td></tr>`;
-  }
-  for (const rubric of cdata.eval_spec.rubrics) {
-    for (const rule of rubric.checkpoints) {
-      const cp = results.get(rule.id);
-      const id = cp.dimension || rubric.dimension;
-      if (!groups.has(id)) groups.set(id, {rows: []});
-      groups.get(id).rows.push(renderRow(rule, cp));
-    }
-  }
-  const sections = Array.from(groups, ([id, {dimension, rows}]) => {
-    const label = dimensionNames[id]?.[lang] || dimension?.[`name_${lang}`] || dimension?.name || id;
-    const subtotal = dimension ? ` · ${dimension.score} / ${dimension.max_score}` : '';
-    return `<section><h4>${escapeHtml(label)}${escapeHtml(subtotal)}</h4><table class="rubric-table"><thead><tr><th>${zh ? '评分项' : 'Checkpoint'}</th><th>${zh ? '得分' : 'Score'}</th></tr></thead><tbody>${rows.join('')}</tbody></table></section>`;
-  }).join('');
-  return `<section class="result-card"><h3>${zh ? '修订评测' : 'Revised evaluation'}</h3><div class="score-big">${report.total_score} / 100</div><p>G0 ${report.g0_passed ? (zh ? '通过' : 'passed') : (zh ? '未通过' : 'failed')}</p>${sections}<details><summary>${zh ? '修订文件与重放入口' : 'Revision files and replay'}</summary>${revision.files.map(p => `<p>${link(p)}</p>`).join('')}</details></section>`;
-}
+        const zh = lang === 'zh';
+        const report = cdata.evaluation_results[0];
+        const results = new Map(report.checkpoints.map(cp => [cp.id, cp]));
+        const fmt = n => Number(n.toFixed(2)).toString();
+        const sections = cdata.eval_spec.rubrics.map(rubric => {
+          const dim = report.dimensions.find(d => d.id === rubric.dimension);
+          const rows = rubric.checkpoints.map(rule => {
+            const cp = results.get(rule.id);
+            const criterion = rule[`criterion_${lang}`];
+            return `<tr><td><strong>${escapeHtml(zh ? cp.name : cp.name_en)}</strong>
+              ${criterion ? `<p>${escapeHtml(criterion)}</p>` : ''}
+              <details><summary>${zh ? '评分依据' : 'Evidence'}</summary>
+                <p>${escapeHtml(zh ? cp.evidence_zh : cp.evidence)}</p>
+                <p>${zh ? '得分比例' : 'Fraction earned'} ${Number(cp.score.toFixed(6))}</p>
+              </details></td><td>${fmt(cp.points)} / ${fmt(cp.weight)}</td></tr>`;
+          }).join('');
+          return `<section><h4>${escapeHtml(dimensionNames[dim.id][lang])} · ${fmt(dim.score)} / ${dim.max_score}</h4>
+            <table class="rubric-table"><thead><tr><th scope="col">${zh ? '评分准则' : 'Scoring criteria'}</th>
+            <th scope="col">${zh ? '得分 / 满分' : 'Earned / Max'}</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+        }).join('');
+        return `<section class="result-card bay-report">
+          <h3>${zh ? '评测结果' : 'Evaluation results'} · r6</h3>
+          <div class="score-big">${report.total_score} / 100</div>
+          <p>${gateLabel(report.g0_passed)}</p>
+          <p>${zh ? '各项按 0 到 1 的得分比例乘以该项满分，汇总后四舍五入。' : 'Each checkpoint earns a fraction from 0 to 1 of its maximum points. Totals are rounded after aggregation.'}</p>
+          ${sections}
+          <p><a href="${revision.root}/report.json">${zh ? '逐项报告' : 'Checkpoint report'}</a> ·
+            <a href="${revision.root}/spec.json">${zh ? '评分准则' : 'Scoring criteria'}</a> ·
+            <a href="${revision.history}">${zh ? '历史报告 (r5)' : 'Previous report (r5)'}</a></p>
+        </section>`;
+      }
 
       function gateLabel(pass) {
         return lang === 'zh' ? (pass ? 'G0 通过' : 'G0 未通过') : (pass ? 'G0 passed' : 'G0 failed');
@@ -834,6 +848,9 @@
         document.getElementById("show-planned-label").textContent = t.showPlanned;
         document.getElementById("back-to-gallery").textContent = t.backBtn;
 
+        const nonzero = idx.cases.filter(c => c.status === "published")
+          .map(c => verifiedScores[c.task_id] ?? c.top_score).filter(n => Number.isFinite(n) && n > 0);
+        const mean = nonzero.length ? (nonzero.reduce((sum, n) => sum + n, 0) / nonzero.length).toFixed(2) : "—";
         const pub = idx.cases.filter(c => c.status === "published").length;
         const c3d = idx.cases.filter(c => c.track_short === "3D" && c.status === "published").length;
         const c4d = idx.cases.filter(c => c.track_short === "4D" && c.status === "published").length;
@@ -841,6 +858,7 @@
           <span class="stat-chip">${t.statPublished}: <b>${pub}</b></span>
           <span class="stat-chip">${t.stat3D}: <b>${c3d}</b></span>
           <span class="stat-chip">${t.stat4D}: <b>${c4d}</b></span>
+          <span class="stat-chip" id="nonzero-mean">${lang === 'zh' ? '非零均分' : 'Nonzero mean'} <b>${mean}</b> (${nonzero.length})</span>
         `;
 
         document.getElementById("track-filters").innerHTML = `
@@ -1226,7 +1244,9 @@
             });
           }
 
-          if (!evals.length && espec) {
+          if (revision?.public_r6) {
+            tabBody = revisedEvaluation(cdata, revision, lang, escapeHtml, DIM_NAMES);
+          } else if (!evals.length && espec) {
             const wMap = espec.dimension_weights || {};
             const dimRows = Object.keys(wMap).filter(k => wMap[k] > 0).map(k => {
               const nm = DIM_NAMES[k] ? DIM_NAMES[k][lang] : k;
@@ -1372,13 +1392,6 @@
               <span class="cat-badge" style="font-family:ui-monospace,monospace;">${escapeHtml(publicId(cdata.task_id))}</span>
             </div>
             <h1 class="detail-title">${escapeHtml(mainTitle)}</h1>
-            ${cdata.task_id === '3d_001_rec_img' ? `
-              <details style="margin:12px 0;line-height:1.65;overflow-wrap:anywhere">
-                <summary style="cursor:pointer">${lang === 'zh' ? 'D5 新规则覆盖 13 个视角、518 个框。当前成绩沿用旧版 9 框评测。' : 'D5 covers 518 boxes across 13 views. Current scores use the previous 9-box evaluation.'}</summary>
-                <p>${lang === 'zh' ? '根据原始物体描述在渲染图中独立定位。每个框的 IoU 在 0.50 及以下计零分，达到 0.90 计满分，中间线性换算。确认缺失的物体计零分，缺失的视角计零分。定位存疑时先复核再出分。' : 'Localize each target in the render using its original description. Credit rises linearly from zero at IoU 0.50 to full at 0.90, capped at both ends. Confirmed missing objects and missing views score zero. Uncertain detections require review.'}</p>
-                <p>${lang === 'zh' ? '每个视角有 4 至 85 个框。先在视角内平均各框得分，再将 13 个视角的得分等权平均，乘以 10。' : 'Each view contains 4 to 85 boxes. Average box scores within each view, then average the 13 views equally and multiply by 10.'}</p>
-                <a href="./evaluator/bay_iou.py" download>${lang === 'zh' ? '下载全量计分脚本' : 'Download scoring script'}</a>
-              </details>` : ''}
             ${subTitle && subTitle !== mainTitle ? `<p class="detail-subtitle">${escapeHtml(subTitle)}</p>` : ""}
 
             <div class="specs-bar">

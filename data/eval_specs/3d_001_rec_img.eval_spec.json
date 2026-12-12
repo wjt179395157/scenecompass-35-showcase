@@ -1,767 +1,701 @@
 {
   "task_id": "3d_001_rec_img",
-  "track": "3D_Track",
-  "category": "reconstruction",
-  "require_video": false,
-  "required_manifest_top_keys": [
-    "entities",
-    "shots",
-    "mujoco_assemblies"
-  ],
   "dimension_weights": {
-    "D1": 18,
+    "D1": 14,
     "D2": 22,
-    "D3": 40,
-    "D4": 10.0,
-    "D5": 10,
+    "D3": 34,
+    "D4": 16,
+    "D5": 14,
     "D6": 0
   },
   "rubrics": [
     {
-      "id": "R1_multizone_bay_topology_and_hollow_clearances",
       "dimension": "D1",
       "checkpoints": [
         {
-          "id": "CP_D1_all_19_multizone_bay_entities_present_and_decoupled",
-          "title": "All 19 multi-zone industrial bay entities (architecture, raised dock, 2 vehicles, 2 trailers, skips, crates, pallet rack & stock, chain barrier, gray closure, timber cart & bundle, wire cages, passage compactor) present as distinct non-merged meshes",
-          "source": "code_blender",
-          "probe_type": "entity_presence_and_bounds",
-          "critical": false,
-          "params": {
-            "entity_ids": [
-              "bay_floor_slab",
-              "bay_walls_and_ceiling",
-              "striped_columns",
-              "rear_loading_dock",
-              "dock_wooden_crate",
-              "dark_hatchback_car",
-              "white_commercial_van",
-              "green_trapezoid_skips",
-              "wood_sided_crates",
-              "blue_orange_pallet_rack",
-              "wrapped_pallet_stock",
-              "white_box_trailer",
-              "low_flatbed_trailer",
-              "red_white_chain_barrier",
-              "tall_gray_panel_closure",
-              "blue_timber_cart",
-              "strapped_timber_bundle",
-              "wire_mesh_cages",
-              "passage_waste_compactor"
-            ]
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.7,
-            "tau_ceil": 1.0
-          },
-          "max_points": 4.5
+          "id": "CP_D1_01",
+          "dimension": "D1",
+          "weight": 0.7,
+          "title": "North dock and car",
+          "title_zh": "北侧月台及轿车"
         },
         {
-          "id": "CP_D1_raised_dock_elevation_above_main_slab",
-          "title": "True raised loading-dock step geometry: dock_wooden_crate atop rear_loading_dock maintains >=0.55m vertical elevation gap above bay_floor_slab (zero flattened dock)",
-          "source": "code_blender",
-          "probe_type": "surface_contact_distance",
-          "critical": false,
-          "params": {
-            "entity_a": "dock_wooden_crate",
-            "entity_b": "bay_floor_slab",
-            "frame_range": [
-              1,
-              1
-            ],
-            "stride": 1,
-            "agg": "min"
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.25,
-            "tau_ceil": 0.55
-          },
-          "max_points": 4.5
+          "id": "CP_D1_02",
+          "dimension": "D1",
+          "weight": 0.7,
+          "title": "West van and passage",
+          "title_zh": "西侧货车与通道"
         },
         {
-          "id": "CP_D1_suspended_chain_open_under_span_clearance",
-          "title": "Open negative space beneath red_white_chain_barrier: suspended horizontal link-chain span maintains >=0.35m open floor clearance above bay_floor_slab (never a solid wall or curtain)",
-          "source": "code_blender",
-          "probe_type": "surface_contact_distance",
-          "critical": false,
-          "params": {
-            "entity_a": "red_white_chain_barrier",
-            "entity_b": "bay_floor_slab",
-            "frame_range": [
-              1,
-              1
-            ],
-            "stride": 1,
-            "agg": "min"
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.15,
-            "tau_ceil": 0.35
-          },
-          "max_points": 4.5
+          "id": "CP_D1_03",
+          "dimension": "D1",
+          "weight": 0.7,
+          "title": "Eastern skips and crates",
+          "title_zh": "东区料斗与围板箱"
         },
         {
-          "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm_part1",
-          "title": "connected bays, dock and vehicles",
-          "source": "vlm_api",
-          "critical": false,
-          "params": {
-            "scoring_mode": "anchored_0_4",
-            "reference_images": [
-              "images/0003_view_03.jpg",
-              "images/0004_view_04.jpg",
-              "images/0005_view_05.jpg",
-              "images/0009_view_09.jpg",
-              "images/0012_view_12.jpg"
-            ],
-            "question": "Using the supplied evidence, assess connected bays, dock and vehicles. Cite the relevant camera view or frame range.",
-            "pass_criteria": "Identify all four connected bays, raised north dock and visible under-chassis clearances.",
-            "deduction_focus": "Score only connected bays, dock and vehicles. Cite the observable deviation and frame or camera. Other components are scored independently.",
-            "anchors": {
-              "4": "Identify all four connected bays, raised north dock and visible under-chassis clearances.",
-              "3": "The required connected bays, dock and vehicles is clear with a minor localized deviation.",
-              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
-              "1": "Only isolated elements are recognizable; the main requirement fails.",
-              "0": "The required feature or action is absent or contradicted."
-            },
-            "candidate_cameras": [
-              "0003_view_03",
-              "0004_view_04",
-              "0005_view_05",
-              "0009_view_09",
-              "0012_view_12"
-            ],
-            "include_quadrants": true,
-            "calibrated_pairs": true
-          },
-          "max_points": 2.25
+          "id": "CP_D1_04",
+          "dimension": "D1",
+          "weight": 0.7,
+          "title": "Storage trailers",
+          "title_zh": "仓储湾挂车关系"
         },
         {
-          "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm_part2",
-          "title": "open containers, rack and cage topology",
-          "source": "vlm_api",
-          "critical": false,
-          "params": {
-            "scoring_mode": "anchored_0_4",
-            "reference_images": [
-              "images/0003_view_03.jpg",
-              "images/0004_view_04.jpg",
-              "images/0005_view_05.jpg",
-              "images/0009_view_09.jpg",
-              "images/0012_view_12.jpg"
-            ],
-            "question": "Using the supplied evidence, assess open containers, rack and cage topology. Cite the relevant camera view or frame range.",
-            "pass_criteria": "Identify hollow skip and crate interiors, open rack bays and see-through cage boundaries in the corresponding views.",
-            "deduction_focus": "Score only open containers, rack and cage topology. Cite the observable deviation and frame or camera. Other components are scored independently.",
-            "anchors": {
-              "4": "Identify hollow skip and crate interiors, open rack bays and see-through cage boundaries in the corresponding views.",
-              "3": "The required open containers, rack and cage topology is clear with a minor localized deviation.",
-              "2": "The main requirement is recognizable but a substantial required feature or transition is deficient.",
-              "1": "Only isolated elements are recognizable; the main requirement fails.",
-              "0": "The required feature or action is absent or contradicted."
-            },
-            "candidate_cameras": [
-              "0003_view_03",
-              "0004_view_04",
-              "0005_view_05",
-              "0009_view_09",
-              "0012_view_12"
-            ],
-            "include_quadrants": true,
-            "calibrated_pairs": true
-          },
-          "max_points": 2.25
+          "id": "CP_D1_05",
+          "dimension": "D1",
+          "weight": 0.7,
+          "title": "Southern cart and cages",
+          "title_zh": "南区木料车与围笼"
+        },
+        {
+          "id": "CP_D1_06",
+          "dimension": "D1",
+          "weight": 0.5,
+          "title": "Car proportions",
+          "title_zh": "轿车比例"
+        },
+        {
+          "id": "CP_D1_07",
+          "dimension": "D1",
+          "weight": 0.5,
+          "title": "Van proportions",
+          "title_zh": "厢式货车比例"
+        },
+        {
+          "id": "CP_D1_08",
+          "dimension": "D1",
+          "weight": 0.5,
+          "title": "Timber overhang",
+          "title_zh": "木料两端悬挑"
+        },
+        {
+          "id": "CP_D1_09",
+          "dimension": "D1",
+          "weight": 0.75,
+          "title": "Skip 1 cavity and walls",
+          "title_zh": "料斗 1 敞口与壁厚"
+        },
+        {
+          "id": "CP_D1_10",
+          "dimension": "D1",
+          "weight": 0.75,
+          "title": "Skip 2 cavity and walls",
+          "title_zh": "料斗 2 敞口与壁厚"
+        },
+        {
+          "id": "CP_D1_11",
+          "dimension": "D1",
+          "weight": 0.5,
+          "title": "Crate 1 cavity and walls",
+          "title_zh": "木围板箱 1 敞口与壁厚"
+        },
+        {
+          "id": "CP_D1_12",
+          "dimension": "D1",
+          "weight": 0.5,
+          "title": "Crate 2 cavity and walls",
+          "title_zh": "木围板箱 2 敞口与壁厚"
+        },
+        {
+          "id": "CP_D1_13",
+          "dimension": "D1",
+          "weight": 0.5,
+          "title": "Crate 3 cavity and walls",
+          "title_zh": "木围板箱 3 敞口与壁厚"
+        },
+        {
+          "id": "CP_D1_14",
+          "dimension": "D1",
+          "weight": 1,
+          "title": "Rack through openings",
+          "title_zh": "货架双向贯通"
+        },
+        {
+          "id": "CP_D1_15",
+          "dimension": "D1",
+          "weight": 0.5,
+          "title": "Cage visibility",
+          "title_zh": "围笼网格透空"
+        },
+        {
+          "id": "CP_D1_16",
+          "dimension": "D1",
+          "weight": 0.375,
+          "title": "Open underside · dark hatchback car",
+          "title_zh": "车底空间 · 黑色轿车"
+        },
+        {
+          "id": "CP_D1_17",
+          "dimension": "D1",
+          "weight": 0.375,
+          "title": "Open underside · white commercial van",
+          "title_zh": "车底空间 · 白色厢式货车"
+        },
+        {
+          "id": "CP_D1_18",
+          "dimension": "D1",
+          "weight": 0.375,
+          "title": "Open underside · white box trailer",
+          "title_zh": "车底空间 · 白色厢式挂车"
+        },
+        {
+          "id": "CP_D1_19",
+          "dimension": "D1",
+          "weight": 0.375,
+          "title": "Open underside · low flatbed trailer",
+          "title_zh": "车底空间 · 低平板挂车"
+        },
+        {
+          "id": "CP_D1_20",
+          "dimension": "D1",
+          "weight": 0.6,
+          "title": "Dock rise",
+          "title_zh": "月台高差"
+        },
+        {
+          "id": "CP_D1_21",
+          "dimension": "D1",
+          "weight": 0.6,
+          "title": "Timber elevation",
+          "title_zh": "木料离地"
+        },
+        {
+          "id": "CP_D1_22",
+          "dimension": "D1",
+          "weight": 0.6,
+          "title": "Chain sag and clearance",
+          "title_zh": "警示链悬垂与净高"
+        },
+        {
+          "id": "CP_D1_23",
+          "dimension": "D1",
+          "weight": 0.4,
+          "title": "Inter-camera sight lines · west",
+          "title_zh": "分区视线贯通 · 西区"
+        },
+        {
+          "id": "CP_D1_24",
+          "dimension": "D1",
+          "weight": 0.4,
+          "title": "Inter-camera sight lines · east",
+          "title_zh": "分区视线贯通 · 东区"
+        },
+        {
+          "id": "CP_D1_25",
+          "dimension": "D1",
+          "weight": 0.4,
+          "title": "Inter-camera sight lines · south",
+          "title_zh": "分区视线贯通 · 南区"
         }
       ]
     },
     {
-      "id": "R2_calibrated_reference_and_pbr_material_alignment",
       "dimension": "D2",
       "checkpoints": [
         {
-          "id": "CP_D2_multiview_spatial_and_pbr_fidelity_vlm",
-          "title": "Cross-view object identity, PBR material response, and interior luminaire lighting alignment against calibrated photographs Views 01, 03, 05, 06, 09, and 12 (0-4 anchored)",
-          "source": "vlm_api",
-          "critical": false,
-          "params": {
-            "scoring_mode": "anchored_0_4",
-            "reference_images": [
-              "images/0001_view_01.jpg",
-              "images/0003_view_03.jpg",
-              "images/0005_view_05.jpg",
-              "images/0006_view_06.jpg",
-              "images/0009_view_09.jpg",
-              "images/0012_view_12.jpg"
-            ],
-            "question": "Compare the candidate 3D renders against the 6 reference photographs (Views 01, 03, 05, 06, 09, 12) on 0-4 strictly for reference alignment, object identity fidelity, PBR materials, and interior lighting: do the reconstructed surfaces and props faithfully reproduce the poured concrete slab, yellow-and-black diagonal hazard stripes on columns, black glossy hatchback car, white SV Group commercial box van with roof refrigeration unit, lime-green trapezoidal skips, weathered timber SBB crates with red-orange corner brackets, blue-and-orange pallet rack with white wrapped bulk bags, 4-bay galvanized-tube gray panel closure, blue lumber cart with pale timber stack, wire-mesh cages, and yellow-gray passage compactor under realistic overhead ceiling strip lighting (with zero hallucinated objects or flat photo-projection cards)?",
-            "pass_criteria": "Faithful cross-view prop identities, accurate spatial placement across all zones, differentiated PBR materials (concrete, painted metal, hazard stripes, automotive paint/glass/rubber, timber, woven bulk bags, galvanized steel), and physically plausible interior ceiling strip illumination.",
-            "deduction_focus": "Audit ONLY alignment of object identities, relative placement, PBR material differentiation, and interior lighting against the reference photographs. Deduct for untextured monochrome clay appearance in textured renders, mismatched colors/markings, missing zone equipment, unlit emissive shading, projected 2D photo cards, or hallucinated props.",
-            "anchors": {
-              "4": "High-fidelity reference & PBR alignment (1.00): Every zone matches the photographed object identities, colors, hazard-stripe patterns, vehicle/trailer/container details, and realistic PBR material responses under interior overhead strip lighting with zero photo-card artifacts.",
-              "3": "Good reference & PBR alignment with minor texture simplifications (0.75): All key identities, color coding (yellow-black columns, green skips, wood crates, blue-orange rack, white wrapped bags, SV van, black car, gray panel closure, blue cart + pale timber), and interior lighting match well, with only minor decal or fine surface-grain simplification.",
-              "2": "Noticeably simplified flat shading or partial reference mismatches (0.50): Basic color blocks match most objects, but textures/PBR roughness lack realistic material separation, lighting is overly flat/ambient, or 1-2 secondary zone details diverge from the photographs.",
-              "1": "Major reference or material breakdown (0.25): Untextured clay/wireframe look, wrong asset types, severe baked projection smearing, or multiple contradicted zone layouts.",
-              "0": "Unaligned or broken (0.00): Does not visually correspond to the photographed industrial loading bay."
-            },
-            "candidate_cameras": [
-              "0001_view_01",
-              "0003_view_03",
-              "0005_view_05",
-              "0006_view_06",
-              "0009_view_09",
-              "0012_view_12"
-            ],
-            "include_quadrants": true,
-            "calibrated_pairs": true
-          },
-          "max_points": 7.34
+          "id": "CP_D2_01",
+          "dimension": "D2",
+          "weight": 6,
+          "title": "Edge-SSIM",
+          "title_zh": "Edge-SSIM",
+          "criterion_zh": "16 个隐藏视角分四区等权。以错配视角中位数和 JPEG 质量 85 对照为零分、满分锚点，逐图线性折算并截断。",
+          "criterion_en": "Four equally weighted zones across 16 held-out views. Each view is scaled and clipped between the mismatched median and a quality-85 JPEG control."
+        },
+        {
+          "id": "CP_D2_02",
+          "dimension": "D2",
+          "weight": 8,
+          "title": "LPIPS",
+          "title_zh": "LPIPS",
+          "criterion_zh": "16 个隐藏视角分四区等权。以错配视角中位数和 JPEG 质量 85 对照为零分、满分锚点，逐图线性折算并截断。",
+          "criterion_en": "Four equally weighted zones across 16 held-out views. Each view is scaled and clipped between the mismatched median and a quality-85 JPEG control."
+        },
+        {
+          "id": "CP_D2_03",
+          "dimension": "D2",
+          "weight": 2,
+          "title": "Gemini · Identity and appearance",
+          "title_zh": "Gemini · 身份与外观",
+          "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 3.000/4。",
+          "criterion_en": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 3.000/4."
+        },
+        {
+          "id": "CP_D2_04",
+          "dimension": "D2",
+          "weight": 3,
+          "title": "Gemini · Materials and reflections",
+          "title_zh": "Gemini · 材质与反射",
+          "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 2.875/4。",
+          "criterion_en": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 2.875/4."
+        },
+        {
+          "id": "CP_D2_05",
+          "dimension": "D2",
+          "weight": 3,
+          "title": "Gemini · Lighting and shadows",
+          "title_zh": "Gemini · 灯光与阴影",
+          "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 3.000/4。",
+          "criterion_en": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 3.000/4."
         }
       ]
     },
     {
-      "id": "R3_grounded_support_contacts_and_bvh_non_penetration",
       "dimension": "D3",
       "checkpoints": [
         {
-          "id": "CP_D3_vehicles_and_trailers_wheel_to_slab_contact",
-          "title": "Grounded tire contact closure: all 5 wheeled assemblies (dark_hatchback_car, white_commercial_van, white_box_trailer, low_flatbed_trailer, blue_timber_cart) contact bay_floor_slab within <=20mm",
-          "source": "code_blender",
-          "probe_type": "surface_contact_distance",
-          "critical": false,
-          "params": {
-            "multi_entity_a": [
-              "dark_hatchback_car",
-              "white_commercial_van",
-              "white_box_trailer",
-              "low_flatbed_trailer",
-              "blue_timber_cart"
-            ],
-            "entity_b": "bay_floor_slab",
-            "frame_range": [
-              1,
-              1
-            ],
-            "stride": 1,
-            "agg": "max"
-          },
-          "norm": {
-            "kind": "lower_better",
-            "eps_tol": 0.02,
-            "eps_max": 0.12
-          },
-          "max_points": 4
+          "id": "CP_D3_01",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · green trapezoid skips",
+          "title_zh": "外观与碰撞体 · 绿色梯形料斗"
         },
         {
-          "id": "CP_D3_skips_crates_and_rack_uprights_slab_contact",
-          "title": "Grounded container & rack base contact: green_trapezoid_skips, wood_sided_crates, blue_orange_pallet_rack, and passage_waste_compactor rest on bay_floor_slab within <=20mm",
-          "source": "code_blender",
-          "probe_type": "surface_contact_distance",
-          "critical": false,
-          "params": {
-            "multi_entity_a": [
-              "green_trapezoid_skips",
-              "wood_sided_crates",
-              "blue_orange_pallet_rack",
-              "passage_waste_compactor"
-            ],
-            "entity_b": "bay_floor_slab",
-            "frame_range": [
-              1,
-              1
-            ],
-            "stride": 1,
-            "agg": "max"
-          },
-          "norm": {
-            "kind": "lower_better",
-            "eps_tol": 0.02,
-            "eps_max": 0.12
-          },
-          "max_points": 4
+          "id": "CP_D3_02",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · wood sided crates",
+          "title_zh": "外观与碰撞体 · 木围板箱"
         },
         {
-          "id": "CP_D3_grounded_seating_and_support_closure_vlm",
-          "title": "Visual support equilibrium across bay zones: flush tire contact patches, trailer front jockey stands, pallet-on-beam seating, dock crate support, and timber-on-cart balance without floating or sinking (0-4 anchored)",
-          "source": "vlm_api",
-          "critical": false,
-          "params": {
-            "scoring_mode": "anchored_0_4",
-            "reference_images": [
-              "images/0003_view_03.jpg",
-              "images/0004_view_04.jpg",
-              "images/0005_view_05.jpg",
-              "images/0012_view_12.jpg"
-            ],
-            "question": "Audit the candidate 3D renders on 0-4 strictly for physical support closure and non-penetration: do all vehicle and trailer tires, trailer front jockey-wheel stands, green skips, SBB pallet crates, rack uprights, wrapped pallet bags on orange rack beams, the wooden crate on the raised rear loading dock, and the long timber bundle on the blue wheeled cart sit flush on their physical supporting surfaces with realistic contact shadows and zero mid-air hovering, tire sinking, or mesh clipping into columns/walls?",
-            "pass_criteria": "Every vehicle, trailer (including front drawbar stand), container, rack tier, dock crate, and cart-borne timber bundle rests flush on real physical supports with zero hovering, floor sinking, or wall/column interpenetration.",
-            "deduction_focus": "Audit ONLY physical contact seating, support equilibrium, and absence of floating or interpenetration. Deduct for hovering tires/containers, tires buried inside the concrete slab, unsupported mid-air trailer drawbars lacking front stand contact, floating rack bags, or props clipping into columns/racks.",
-            "anchors": {
-              "4": "Flawless grounded contact & support equilibrium (1.00): Every tire, trailer front stand, skip skid, Euro-pallet base, layered rack bag, raised-dock crate, and cart timber stack sits flush on its support with zero hovering and zero mesh clipping.",
-              "3": "Clean physical grounding with minor local contact imperfections (0.75): All major vehicles, trailers, skips, crates, and rack tiers sit stably on their supports, with at most 1-2 minor contact-gap or missing small jockey-foot details.",
-              "2": "Noticeable floating or clipping defects (0.50): Several props or trailer drawbars visibly hover above their supports, or tires/pallets noticeably sink into the slab or clip into rack beams.",
-              "1": "Severe physical grounding failure (0.25): Widespread floating objects, deep floor/wall interpenetration, or unsupported mid-air loads across multiple zones.",
-              "0": "Broken spatial grounding (0.00): Objects lack coherent floor or shelf support."
-            },
-            "candidate_cameras": [
-              "0003_view_03",
-              "0004_view_04",
-              "0005_view_05",
-              "0012_view_12"
-            ],
-            "include_quadrants": true,
-            "calibrated_pairs": true
-          },
-          "max_points": 2
+          "id": "CP_D3_03",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · blue orange pallet rack",
+          "title_zh": "外观与碰撞体 · 蓝橙货架"
+        },
+        {
+          "id": "CP_D3_04",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · dark hatchback car",
+          "title_zh": "外观与碰撞体 · 黑色轿车"
+        },
+        {
+          "id": "CP_D3_05",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · white commercial van",
+          "title_zh": "外观与碰撞体 · 白色厢式货车"
+        },
+        {
+          "id": "CP_D3_06",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · white box trailer",
+          "title_zh": "外观与碰撞体 · 白色厢式挂车"
+        },
+        {
+          "id": "CP_D3_07",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · low flatbed trailer",
+          "title_zh": "外观与碰撞体 · 低平板挂车"
+        },
+        {
+          "id": "CP_D3_08",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · blue timber cart",
+          "title_zh": "外观与碰撞体 · 蓝色木料车"
+        },
+        {
+          "id": "CP_D3_09",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · strapped timber bundle",
+          "title_zh": "外观与碰撞体 · 捆扎木料"
+        },
+        {
+          "id": "CP_D3_10",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · wrapped pallet stock",
+          "title_zh": "外观与碰撞体 · 托盘货物"
+        },
+        {
+          "id": "CP_D3_11",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · rear loading dock",
+          "title_zh": "外观与碰撞体 · 后装卸月台"
+        },
+        {
+          "id": "CP_D3_12",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · wire mesh cages",
+          "title_zh": "外观与碰撞体 · 铁丝网笼"
+        },
+        {
+          "id": "CP_D3_13",
+          "dimension": "D3",
+          "weight": 0.6153846153846154,
+          "title": "Visual and collider match · passage waste compactor",
+          "title_zh": "外观与碰撞体 · 通道压实机"
+        },
+        {
+          "id": "CP_D3_14",
+          "dimension": "D3",
+          "weight": 2,
+          "title": "Collision clearance · skips",
+          "title_zh": "料斗碰撞净空"
+        },
+        {
+          "id": "CP_D3_15",
+          "dimension": "D3",
+          "weight": 2,
+          "title": "Collision clearance · rack",
+          "title_zh": "货架碰撞净空"
+        },
+        {
+          "id": "CP_D3_16",
+          "dimension": "D3",
+          "weight": 2,
+          "title": "Collision clearance · undercarriage",
+          "title_zh": "挂车底部碰撞净空"
+        },
+        {
+          "id": "CP_D3_17",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · dark hatchback car / bay floor slab",
+          "title_zh": "穿模 · 黑色轿车 / 地坪"
+        },
+        {
+          "id": "CP_D3_18",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · white commercial van / bay floor slab",
+          "title_zh": "穿模 · 白色厢式货车 / 地坪"
+        },
+        {
+          "id": "CP_D3_19",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · white commercial van / striped columns",
+          "title_zh": "穿模 · 白色厢式货车 / 条纹立柱"
+        },
+        {
+          "id": "CP_D3_20",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · white box trailer / bay floor slab",
+          "title_zh": "穿模 · 白色厢式挂车 / 地坪"
+        },
+        {
+          "id": "CP_D3_21",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · white box trailer / blue orange pallet rack",
+          "title_zh": "穿模 · 白色厢式挂车 / 蓝橙货架"
+        },
+        {
+          "id": "CP_D3_22",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · low flatbed trailer / bay floor slab",
+          "title_zh": "穿模 · 低平板挂车 / 地坪"
+        },
+        {
+          "id": "CP_D3_23",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · wrapped pallet stock / blue orange pallet rack",
+          "title_zh": "穿模 · 托盘货物 / 蓝橙货架"
+        },
+        {
+          "id": "CP_D3_24",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · green trapezoid skips / wood sided crates",
+          "title_zh": "穿模 · 绿色梯形料斗 / 木围板箱"
+        },
+        {
+          "id": "CP_D3_25",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · dock wooden crate / rear loading dock",
+          "title_zh": "穿模 · 月台木箱 / 后装卸月台"
+        },
+        {
+          "id": "CP_D3_26",
+          "dimension": "D3",
+          "weight": 0.4,
+          "title": "Penetration · strapped timber bundle / blue timber cart",
+          "title_zh": "穿模 · 捆扎木料 / 蓝色木料车"
+        },
+        {
+          "id": "CP_D3_27",
+          "dimension": "D3",
+          "weight": 2,
+          "title": "Worst penetration",
+          "title_zh": "最严重穿模"
+        },
+        {
+          "id": "CP_D3_28",
+          "dimension": "D3",
+          "weight": 1.5,
+          "title": "Independent mobility",
+          "title_zh": "独立运动自由度"
+        },
+        {
+          "id": "CP_D3_29",
+          "dimension": "D3",
+          "weight": 0.5,
+          "title": "Additional wheel hinges",
+          "title_zh": "附加车轮关节"
+        },
+        {
+          "id": "CP_D3_30",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · dark hatchback car",
+          "title_zh": "实际承重 · 黑色轿车"
+        },
+        {
+          "id": "CP_D3_31",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · white commercial van",
+          "title_zh": "实际承重 · 白色厢式货车"
+        },
+        {
+          "id": "CP_D3_32",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · white box trailer",
+          "title_zh": "实际承重 · 白色厢式挂车"
+        },
+        {
+          "id": "CP_D3_33",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · low flatbed trailer",
+          "title_zh": "实际承重 · 低平板挂车"
+        },
+        {
+          "id": "CP_D3_34",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · blue timber cart",
+          "title_zh": "实际承重 · 蓝色木料车"
+        },
+        {
+          "id": "CP_D3_35",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · green trapezoid skips",
+          "title_zh": "实际承重 · 绿色梯形料斗"
+        },
+        {
+          "id": "CP_D3_36",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · wood sided crates",
+          "title_zh": "实际承重 · 木围板箱"
+        },
+        {
+          "id": "CP_D3_37",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · dock wooden crate",
+          "title_zh": "实际承重 · 月台木箱"
+        },
+        {
+          "id": "CP_D3_38",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · wrapped pallet stock",
+          "title_zh": "实际承重 · 托盘货物"
+        },
+        {
+          "id": "CP_D3_39",
+          "dimension": "D3",
+          "weight": 0.6,
+          "title": "Load path · strapped timber bundle",
+          "title_zh": "实际承重 · 捆扎木料"
+        },
+        {
+          "id": "CP_D3_40",
+          "dimension": "D3",
+          "weight": 2,
+          "title": "Initial contact penetration",
+          "title_zh": "初始碰撞穿透"
+        },
+        {
+          "id": "CP_D3_41",
+          "dimension": "D3",
+          "weight": 2,
+          "title": "COM peak drift over 3 seconds",
+          "title_zh": "质心三秒最大漂移"
+        },
+        {
+          "id": "CP_D3_42",
+          "dimension": "D3",
+          "weight": 2,
+          "title": "Corner peak drift over 3 seconds",
+          "title_zh": "极值角点三秒最大漂移"
         }
       ]
     },
     {
-      "id": "R4_multitier_load_chains_and_mujoco_equilibrium_to_D3",
-      "dimension": "D3",
-      "checkpoints": [
-        {
-          "id": "CP_D3_rack_pallet_stock_to_beam_load_contact",
-          "title": "Multi-tier storage load path closure: wrapped_pallet_stock maintains closed bearing contact (<=20mm) with blue_orange_pallet_rack beams",
-          "source": "code_blender",
-          "probe_type": "surface_contact_distance",
-          "critical": false,
-          "params": {
-            "entity_a": "wrapped_pallet_stock",
-            "entity_b": "blue_orange_pallet_rack",
-            "frame_range": [
-              1,
-              1
-            ],
-            "stride": 1,
-            "agg": "min"
-          },
-          "norm": {
-            "kind": "lower_better",
-            "eps_tol": 0.02,
-            "eps_max": 0.12
-          },
-          "max_points": 2
-        },
-        {
-          "id": "CP_D3_dock_wooden_crate_to_raised_dock_contact",
-          "title": "Raised loading-dock load path closure: dock_wooden_crate rests flush on rear_loading_dock within <=20mm",
-          "source": "code_blender",
-          "probe_type": "surface_contact_distance",
-          "critical": false,
-          "params": {
-            "entity_a": "dock_wooden_crate",
-            "entity_b": "rear_loading_dock",
-            "frame_range": [
-              1,
-              1
-            ],
-            "stride": 1,
-            "agg": "min"
-          },
-          "norm": {
-            "kind": "lower_better",
-            "eps_tol": 0.02,
-            "eps_max": 0.12
-          },
-          "max_points": 2
-        },
-        {
-          "id": "CP_D3_strapped_timber_bundle_to_cart_contact",
-          "title": "Wheeled cart load path closure: strapped_timber_bundle rests directly on blue_timber_cart within <=20mm",
-          "source": "code_blender",
-          "probe_type": "surface_contact_distance",
-          "critical": false,
-          "params": {
-            "entity_a": "strapped_timber_bundle",
-            "entity_b": "blue_timber_cart",
-            "frame_range": [
-              1,
-              1
-            ],
-            "stride": 1,
-            "agg": "min"
-          },
-          "norm": {
-            "kind": "lower_better",
-            "eps_tol": 0.02,
-            "eps_max": 0.12
-          },
-          "max_points": 2
-        }
-      ]
-    },
-    {
-      "id": "R_D5_camera",
-      "dimension": "D5",
-      "checkpoints": [
-        {
-          "id": "CP_D5_camera_iou",
-          "title": "Thresholded bounding-box IoU in the calibrated views",
-          "title_zh": "标定视角下按阈值计分的边界框交并比",
-          "source": "code_blender",
-          "probe_type": "bay_camera_iou",
-          "critical": false,
-          "max_points": 10,
-          "source_file": "camera/evaluate.py",
-          "params": {
-            "module": "camera",
-            "check": "iou",
-            "evaluation_input": "camera_targets.json",
-            "zero_credit_iou": 0.5,
-            "full_credit_iou": 0.9,
-            "aggregation": "linear per box, then equal means within views and across views"
-          }
-        }
-      ]
-    },
-    {
-      "id": "R_D3_mesh",
-      "dimension": "D3",
-      "checkpoints": [
-        {
-          "id": "CP_D3_mesh_penetration",
-          "title": "Mesh penetration depth across ten parked-scene pairs",
-          "title_zh": "停放场景十组网格的穿透深度",
-          "source": "code_blender",
-          "probe_type": "bay_mesh_penetration",
-          "critical": false,
-          "max_points": 6,
-          "source_file": "mesh/evaluate.py",
-          "params": {
-            "module": "mesh",
-            "check": "penetration",
-            "pairs": [
-              [
-                "dark_hatchback_car",
-                "bay_floor_slab"
-              ],
-              [
-                "white_commercial_van",
-                "bay_floor_slab"
-              ],
-              [
-                "white_commercial_van",
-                "striped_columns"
-              ],
-              [
-                "white_box_trailer",
-                "bay_floor_slab"
-              ],
-              [
-                "white_box_trailer",
-                "blue_orange_pallet_rack"
-              ],
-              [
-                "low_flatbed_trailer",
-                "bay_floor_slab"
-              ],
-              [
-                "wrapped_pallet_stock",
-                "blue_orange_pallet_rack"
-              ],
-              [
-                "green_trapezoid_skips",
-                "wood_sided_crates"
-              ],
-              [
-                "dock_wooden_crate",
-                "rear_loading_dock"
-              ],
-              [
-                "strapped_timber_bundle",
-                "blue_timber_cart"
-              ]
-            ],
-            "frame": 1,
-            "full_credit_mm": 2.5,
-            "zero_credit_mm": 25,
-            "interpolation": "linear per pair",
-            "mean_points": 4,
-            "worst_points": 2,
-            "missing_required_mesh": "score each affected pair zero and include it in both the ten-pair mean and minimum"
-          }
-        }
-      ]
-    },
-    {
-      "id": "R_D2_image",
-      "dimension": "D2",
-      "checkpoints": [
-        {
-          "id": "CP_D2_image_edge",
-          "title": "Structural edge alignment across 13 calibrated views",
-          "title_zh": "13 个标定视角的结构边缘对齐",
-          "source": "code_image",
-          "probe_type": "bay_image_edge",
-          "critical": false,
-          "max_points": 7.33,
-          "source_file": "image/evaluate.py",
-          "params": {
-            "module": "image",
-            "check": "edge",
-            "config_file": "image/config.json",
-            "calibrated_views": 13,
-            "aggregation": "equal views within each group, then a weighted sum over six groups"
-          }
-        },
-        {
-          "id": "CP_D2_image_lpips",
-          "title": "Perceptual appearance across 13 calibrated views (LPIPS)",
-          "title_zh": "13 个标定视角的彩色外观相似度（LPIPS）",
-          "source": "code_image",
-          "probe_type": "bay_image_lpips",
-          "critical": false,
-          "max_points": 7.33,
-          "source_file": "image/evaluate.py",
-          "params": {
-            "module": "image",
-            "check": "lpips",
-            "config_file": "image/config.json",
-            "calibrated_views": 13,
-            "aggregation": "equal views within each group, then a weighted sum over six groups"
-          }
-        }
-      ]
-    },
-    {
-      "id": "R_D3_physics",
-      "dimension": "D3",
-      "checkpoints": [
-        {
-          "id": "CP_D3_physics_mobility",
-          "title": "Independent degrees of freedom for the specified movable objects",
-          "title_zh": "指定可动物件的独立自由度",
-          "source": "code_mujoco",
-          "probe_type": "bay_physics_mobility",
-          "critical": false,
-          "max_points": 3,
-          "source_file": "physics/evaluate.py",
-          "params": {
-            "module": "physics",
-            "check": "mobility"
-          }
-        },
-        {
-          "id": "CP_D3_physics_wheel_hinges",
-          "title": "Additional wheel hinges and articulated joint inventory",
-          "title_zh": "额外车轮铰链与全场景关节数量",
-          "source": "code_mujoco",
-          "probe_type": "bay_physics_wheel_hinges",
-          "critical": false,
-          "max_points": 1,
-          "source_file": "physics/evaluate.py",
-          "params": {
-            "module": "physics",
-            "check": "wheel_hinges"
-          }
-        },
-        {
-          "id": "CP_D3_physics_load_paths",
-          "title": "Measured load-bearing contacts in the parked scene",
-          "title_zh": "停放状态下实际传递载荷的支撑接触",
-          "source": "code_mujoco",
-          "probe_type": "bay_physics_load_paths",
-          "critical": false,
-          "max_points": 6,
-          "source_file": "physics/evaluate.py",
-          "params": {
-            "module": "physics",
-            "check": "load_paths"
-          }
-        },
-        {
-          "id": "CP_D3_physics_settling",
-          "title": "Initial penetration and peak origin/corner drift through three seconds",
-          "title_zh": "初始穿透及三秒内刚体中心与角点的最大漂移",
-          "source": "code_mujoco",
-          "probe_type": "bay_physics_settling",
-          "critical": false,
-          "max_points": 5,
-          "source_file": "physics/evaluate.py",
-          "params": {
-            "module": "physics",
-            "check": "settling",
-            "duration_s": 3.0,
-            "max_drift_m": 0.005,
-            "observation": "peak throughout simulation"
-          }
-        }
-      ]
-    },
-    {
-      "id": "R_D3_clearance",
-      "dimension": "D3",
-      "checkpoints": [
-        {
-          "id": "CP_D3_clearance_skips",
-          "title": "Collision clearance inside the open skips",
-          "title_zh": "料斗开口与内腔的碰撞净空",
-          "source": "code_mujoco",
-          "probe_type": "bay_clearance_skips",
-          "critical": false,
-          "max_points": 1,
-          "source_file": "clearance/evaluate.py",
-          "params": {
-            "module": "clearance",
-            "check": "skips",
-            "geometry": "collision shapes in reset pose",
-            "samples": "relative to canonical entity visual bounds"
-          }
-        },
-        {
-          "id": "CP_D3_clearance_rack",
-          "title": "Collision clearance inside open rack bays",
-          "title_zh": "货架空档的碰撞净空",
-          "source": "code_mujoco",
-          "probe_type": "bay_clearance_rack",
-          "critical": false,
-          "max_points": 1,
-          "source_file": "clearance/evaluate.py",
-          "params": {
-            "module": "clearance",
-            "check": "rack",
-            "geometry": "collision shapes in reset pose",
-            "samples": "relative to canonical entity visual bounds"
-          }
-        },
-        {
-          "id": "CP_D3_clearance_undercarriage",
-          "title": "Collision clearance under vehicle chassis",
-          "title_zh": "车辆底盘下方的碰撞净空",
-          "source": "code_mujoco",
-          "probe_type": "bay_clearance_undercarriage",
-          "critical": false,
-          "max_points": 1,
-          "source_file": "clearance/evaluate.py",
-          "params": {
-            "module": "clearance",
-            "check": "undercarriage",
-            "geometry": "collision shapes in reset pose",
-            "samples": "relative to canonical entity visual bounds"
-          }
-        }
-      ]
-    },
-    {
-      "id": "R_D4_interaction",
       "dimension": "D4",
       "checkpoints": [
         {
-          "id": "CP_D4_interaction_wheel_l",
-          "title": "Left flatbed wheel sweep through 600 steps",
-          "title_zh": "平板拖车左轮前 600 步的行程与沿途碰撞",
-          "source": "code_mujoco",
-          "probe_type": "bay_interaction_wheel_l",
-          "critical": false,
-          "max_points": 1.25,
-          "source_file": "interaction/evaluate.py",
-          "params": {
-            "module": "interaction",
-            "check": "wheel_l",
-            "steps": 600,
-            "minimum_travel_rad": 0.35,
-            "observation": "peak displacement from parked angle and collision checks during the sweep"
-          }
+          "id": "CP_D4_01",
+          "dimension": "D4",
+          "weight": 1.5,
+          "title": "Left wheel isolated sweep",
+          "title_zh": "左轮独立驱动"
         },
         {
-          "id": "CP_D4_interaction_wheel_r",
-          "title": "Right flatbed wheel sweep through 600 steps",
-          "title_zh": "平板拖车右轮前 600 步的行程与沿途碰撞",
-          "source": "code_mujoco",
-          "probe_type": "bay_interaction_wheel_r",
-          "critical": false,
-          "max_points": 1.25,
-          "source_file": "interaction/evaluate.py",
-          "params": {
-            "module": "interaction",
-            "check": "wheel_r",
-            "steps": 600,
-            "minimum_travel_rad": 0.35,
-            "observation": "peak displacement from parked angle and collision checks during the sweep"
-          }
+          "id": "CP_D4_02",
+          "dimension": "D4",
+          "weight": 0.5,
+          "title": "Left wheel contact and chassis motion",
+          "title_zh": "左轮接地与车架位移"
         },
         {
-          "id": "CP_D4_interaction_gate",
-          "title": "Wire cage gate sweep through 600 steps",
-          "title_zh": "铁丝笼门前 600 步的行程与沿途碰撞",
-          "source": "code_mujoco",
-          "probe_type": "bay_interaction_gate",
-          "critical": false,
-          "max_points": 1.25,
-          "source_file": "interaction/evaluate.py",
-          "params": {
-            "module": "interaction",
-            "check": "gate",
-            "steps": 600,
-            "minimum_travel_rad": 0.3,
-            "observation": "peak displacement from parked angle and collision checks during the sweep"
-          }
+          "id": "CP_D4_03",
+          "dimension": "D4",
+          "weight": 1.5,
+          "title": "Right wheel isolated sweep",
+          "title_zh": "右轮独立驱动"
         },
         {
-          "id": "CP_D4_interaction_lid",
-          "title": "Compactor lid sweep through 600 steps",
-          "title_zh": "压实机盖前 600 步的行程与沿途碰撞",
-          "source": "code_mujoco",
-          "probe_type": "bay_interaction_lid",
-          "critical": false,
-          "max_points": 1.25,
-          "source_file": "interaction/evaluate.py",
-          "params": {
-            "module": "interaction",
-            "check": "lid",
-            "steps": 600,
-            "minimum_travel_rad": 0.3,
-            "observation": "peak displacement from parked angle and collision checks during the sweep"
-          }
+          "id": "CP_D4_04",
+          "dimension": "D4",
+          "weight": 0.5,
+          "title": "Right wheel contact and chassis motion",
+          "title_zh": "右轮接地与车架位移"
         },
         {
-          "id": "CP_D4_interaction_perturb",
-          "title": "Horizontal impulse and recovery on the original support",
-          "title_zh": "水平冲量作用后货物与支撑物的恢复",
-          "source": "code_mujoco",
-          "probe_type": "bay_interaction_perturb",
-          "critical": false,
-          "max_points": 2,
-          "source_file": "interaction/evaluate.py",
-          "params": {
-            "module": "interaction",
-            "check": "perturb"
-          }
+          "id": "CP_D4_05",
+          "dimension": "D4",
+          "weight": 1,
+          "title": "Cage gate isolated sweep",
+          "title_zh": "围笼门独立驱动"
         },
         {
-          "id": "CP_D4_interaction_drop",
-          "title": "Lift, release, gravity-driven recontact and final support",
-          "title_zh": "货物抬起、释放、重新接触与最终承重",
-          "source": "code_mujoco",
-          "probe_type": "bay_interaction_drop",
-          "critical": false,
-          "max_points": 3,
-          "source_file": "interaction/evaluate.py",
-          "params": {
-            "module": "interaction",
-            "check": "drop"
-          }
+          "id": "CP_D4_06",
+          "dimension": "D4",
+          "weight": 1,
+          "title": "Cage gate vacated space",
+          "title_zh": "围笼门让位净空"
+        },
+        {
+          "id": "CP_D4_07",
+          "dimension": "D4",
+          "weight": 1,
+          "title": "Compactor lid isolated sweep",
+          "title_zh": "压实机盖独立驱动"
+        },
+        {
+          "id": "CP_D4_08",
+          "dimension": "D4",
+          "weight": 1,
+          "title": "Compactor lid vacated space",
+          "title_zh": "压实机盖让位净空"
+        },
+        {
+          "id": "CP_D4_09",
+          "dimension": "D4",
+          "weight": 0.5,
+          "title": "Skip 1 payload entered",
+          "title_zh": "料斗 1 落载"
+        },
+        {
+          "id": "CP_D4_10",
+          "dimension": "D4",
+          "weight": 0.5,
+          "title": "Skip 1 payload retained",
+          "title_zh": "料斗 1 扰动后留置"
+        },
+        {
+          "id": "CP_D4_11",
+          "dimension": "D4",
+          "weight": 0.5,
+          "title": "Skip 2 payload entered",
+          "title_zh": "料斗 2 落载"
+        },
+        {
+          "id": "CP_D4_12",
+          "dimension": "D4",
+          "weight": 0.5,
+          "title": "Skip 2 payload retained",
+          "title_zh": "料斗 2 扰动后留置"
+        },
+        {
+          "id": "CP_D4_13",
+          "dimension": "D4",
+          "weight": 0.3333333333333333,
+          "title": "Crate 1 payload entered",
+          "title_zh": "围板箱 1 落载"
+        },
+        {
+          "id": "CP_D4_14",
+          "dimension": "D4",
+          "weight": 0.3333333333333333,
+          "title": "Crate 1 payload retained",
+          "title_zh": "围板箱 1 扰动后留置"
+        },
+        {
+          "id": "CP_D4_15",
+          "dimension": "D4",
+          "weight": 0.3333333333333333,
+          "title": "Crate 2 payload entered",
+          "title_zh": "围板箱 2 落载"
+        },
+        {
+          "id": "CP_D4_16",
+          "dimension": "D4",
+          "weight": 0.3333333333333333,
+          "title": "Crate 2 payload retained",
+          "title_zh": "围板箱 2 扰动后留置"
+        },
+        {
+          "id": "CP_D4_17",
+          "dimension": "D4",
+          "weight": 0.3333333333333333,
+          "title": "Crate 3 payload entered",
+          "title_zh": "围板箱 3 落载"
+        },
+        {
+          "id": "CP_D4_18",
+          "dimension": "D4",
+          "weight": 0.3333333333333333,
+          "title": "Crate 3 payload retained",
+          "title_zh": "围板箱 3 扰动后留置"
+        },
+        {
+          "id": "CP_D4_19",
+          "dimension": "D4",
+          "weight": 2,
+          "title": "Unloading and recontact",
+          "title_zh": "卸载抬升与再接触"
+        },
+        {
+          "id": "CP_D4_20",
+          "dimension": "D4",
+          "weight": 2,
+          "title": "Horizontal disturbance and recovery",
+          "title_zh": "水平扰动与恢复"
+        }
+      ]
+    },
+    {
+      "dimension": "D5",
+      "checkpoints": [
+        {
+          "id": "CP_D5_01",
+          "dimension": "D5",
+          "weight": 14,
+          "title": "Held-out object IoU",
+          "title_zh": "隐藏视角物体框 IoU",
+          "criterion_zh": "16 视角共 635 项，有效 543，缺失 84，不确定 4，重复 4，无效 0。有效框 IoU 从 0.50 到 0.90 线性折算到 0 至 1，其余计零。视角内按标注面积平方根加权，再按区内视角和四区等权。",
+          "criterion_en": "635 targets across 16 views. 543 valid, 84 absent, 4 uncertain, 4 duplicate, 0 invalid. Valid IoU scales linearly from 0.50 to 0.90 with clipping. Others earn zero. Square-root area weights within views, equal views per zone and equal zones."
         }
       ]
     }
-  ],
-  "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-  "judge_revision": "bay-20261212-r5",
-  "aggregation_revision": "independent-v1",
-  "inspection_frame": 1,
-  "inspection_cameras": [
-    "0003_view_03",
-    "0005_view_05",
-    "0009_view_09",
-    "0012_view_12",
-    "0004_view_04",
-    "0001_view_01",
-    "0006_view_06"
-  ],
-  "static_evidence_revision": "static-evidence-v3",
-  "parent_release": "final35-b62725c9bd53",
-  "revision_runner": "replay.py"
+  ]
 }
