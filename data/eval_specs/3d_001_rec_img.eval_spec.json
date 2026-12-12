@@ -283,69 +283,6 @@
           "max_points": 4
         },
         {
-          "id": "CP_D3_multizone_10pair_bvh_non_penetration",
-          "title": "Zero volumetric mesh interpenetration across 10 tight vehicle/slab, van/column, trailer/rack, pallet/beam, skip/crate, crate/dock, and timber/cart pairs (2.5mm normal-inset BVH)",
-          "source": "code_blender",
-          "probe_type": "bvh_interpenetration",
-          "critical": false,
-          "params": {
-            "pairs": [
-              [
-                "dark_hatchback_car",
-                "bay_floor_slab"
-              ],
-              [
-                "white_commercial_van",
-                "bay_floor_slab"
-              ],
-              [
-                "white_commercial_van",
-                "striped_columns"
-              ],
-              [
-                "white_box_trailer",
-                "bay_floor_slab"
-              ],
-              [
-                "white_box_trailer",
-                "blue_orange_pallet_rack"
-              ],
-              [
-                "low_flatbed_trailer",
-                "bay_floor_slab"
-              ],
-              [
-                "wrapped_pallet_stock",
-                "blue_orange_pallet_rack"
-              ],
-              [
-                "green_trapezoid_skips",
-                "wood_sided_crates"
-              ],
-              [
-                "dock_wooden_crate",
-                "rear_loading_dock"
-              ],
-              [
-                "strapped_timber_bundle",
-                "blue_timber_cart"
-              ]
-            ],
-            "contact_skin_m": 0.0025,
-            "frame_range": [
-              1,
-              1
-            ],
-            "stride": 1
-          },
-          "norm": {
-            "kind": "lower_better",
-            "eps_tol": 0.005,
-            "eps_max": 0.065
-          },
-          "max_points": 6
-        },
-        {
           "id": "CP_D3_grounded_seating_and_support_closure_vlm",
           "title": "Visual support equilibrium across bay zones: flush tire contact patches, trailer front jockey stands, pallet-on-beam seating, dock crate support, and timber-on-cart balance without floating or sinking (0-4 anchored)",
           "source": "vlm_api",
@@ -701,6 +638,75 @@
       ]
     },
     {
+      "id": "R_D3_mesh",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_mesh_penetration",
+          "title": "Mesh penetration depth across ten parked-scene pairs",
+          "title_zh": "停放场景十组网格的穿透深度",
+          "source": "code_blender",
+          "probe_type": "bay_mesh_penetration",
+          "critical": false,
+          "max_points": 6,
+          "source_file": "mesh/evaluate.py",
+          "params": {
+            "module": "mesh",
+            "check": "penetration",
+            "pairs": [
+              [
+                "dark_hatchback_car",
+                "bay_floor_slab"
+              ],
+              [
+                "white_commercial_van",
+                "bay_floor_slab"
+              ],
+              [
+                "white_commercial_van",
+                "striped_columns"
+              ],
+              [
+                "white_box_trailer",
+                "bay_floor_slab"
+              ],
+              [
+                "white_box_trailer",
+                "blue_orange_pallet_rack"
+              ],
+              [
+                "low_flatbed_trailer",
+                "bay_floor_slab"
+              ],
+              [
+                "wrapped_pallet_stock",
+                "blue_orange_pallet_rack"
+              ],
+              [
+                "green_trapezoid_skips",
+                "wood_sided_crates"
+              ],
+              [
+                "dock_wooden_crate",
+                "rear_loading_dock"
+              ],
+              [
+                "strapped_timber_bundle",
+                "blue_timber_cart"
+              ]
+            ],
+            "frame": 1,
+            "full_credit_mm": 2.5,
+            "zero_credit_mm": 25,
+            "interpolation": "linear per pair",
+            "mean_points": 4,
+            "worst_points": 2,
+            "missing_required_mesh": "zero entire checkpoint"
+          }
+        }
+      ]
+    },
+    {
       "id": "R_D2_image",
       "dimension": "D2",
       "checkpoints": [
@@ -963,7 +969,7 @@
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-  "judge_revision": "bay-20261212-r1",
+  "judge_revision": "bay-20261212-r2",
   "aggregation_revision": "independent-v1",
   "inspection_frame": 1,
   "inspection_cameras": [

@@ -24,6 +24,8 @@ python3 scripts/sync_case.py --rebuild-bundle
 
 ## 装卸湾修订评测
 
+十组网格穿透由 Blender 后台运行 `mesh/evaluate.py`，脚本从提交目录打开 `scene.blend` 并读取 manifest。重放命令支持 `--blender /path/to/blender`，默认使用 `PATH` 中的 `blender`。逐组结果保存在重放输出目录的 `mesh/results.json`。
+
 从站点根目录使用原有 CLI，传入本次任务和提交目录。
 
 ```sh
