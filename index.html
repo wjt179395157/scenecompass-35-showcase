@@ -1372,6 +1372,13 @@
               <span class="cat-badge" style="font-family:ui-monospace,monospace;">${escapeHtml(publicId(cdata.task_id))}</span>
             </div>
             <h1 class="detail-title">${escapeHtml(mainTitle)}</h1>
+            ${cdata.task_id === '3d_001_rec_img' ? `
+              <details style="margin:12px 0;line-height:1.65;overflow-wrap:anywhere">
+                <summary style="cursor:pointer">${lang === 'zh' ? 'D5 新规则覆盖 13 个视角、518 个框。当前成绩沿用旧版 9 框评测。' : 'D5 covers 518 boxes across 13 views. Current scores use the previous 9-box evaluation.'}</summary>
+                <p>${lang === 'zh' ? '根据原始物体描述在渲染图中独立定位。每个框的 IoU 在 0.50 及以下计零分，达到 0.90 计满分，中间线性换算。确认缺失的物体计零分，缺失的视角计零分。定位存疑时先复核再出分。' : 'Localize each target in the render using its original description. Credit rises linearly from zero at IoU 0.50 to full at 0.90, capped at both ends. Confirmed missing objects and missing views score zero. Uncertain detections require review.'}</p>
+                <p>${lang === 'zh' ? '每个视角有 4 至 85 个框。先在视角内平均各框得分，再将 13 个视角的得分等权平均，乘以 10。' : 'Each view contains 4 to 85 boxes. Average box scores within each view, then average the 13 views equally and multiply by 10.'}</p>
+                <a href="./evaluator/bay_iou.py" download>${lang === 'zh' ? '下载全量计分脚本' : 'Download scoring script'}</a>
+              </details>` : ''}
             ${subTitle && subTitle !== mainTitle ? `<p class="detail-subtitle">${escapeHtml(subTitle)}</p>` : ""}
 
             <div class="specs-bar">
