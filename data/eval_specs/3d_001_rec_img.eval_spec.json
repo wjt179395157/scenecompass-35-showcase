@@ -9,11 +9,11 @@
     "mujoco_assemblies"
   ],
   "dimension_weights": {
-    "D1": 20.0,
-    "D2": 18.0,
+    "D1": 18,
+    "D2": 22,
     "D3": 40,
     "D4": 10.0,
-    "D5": 12,
+    "D5": 10,
     "D6": 0
   },
   "rubrics": [
@@ -55,7 +55,7 @@
             "tau_floor": 0.7,
             "tau_ceil": 1.0
           },
-          "max_points": 5.0
+          "max_points": 4.5
         },
         {
           "id": "CP_D1_raised_dock_elevation_above_main_slab",
@@ -78,7 +78,7 @@
             "tau_floor": 0.25,
             "tau_ceil": 0.55
           },
-          "max_points": 5.0
+          "max_points": 4.5
         },
         {
           "id": "CP_D1_suspended_chain_open_under_span_clearance",
@@ -101,7 +101,7 @@
             "tau_floor": 0.15,
             "tau_ceil": 0.35
           },
-          "max_points": 5.0
+          "max_points": 4.5
         },
         {
           "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm_part1",
@@ -137,7 +137,7 @@
             "include_quadrants": true,
             "calibrated_pairs": true
           },
-          "max_points": 2.5
+          "max_points": 2.25
         },
         {
           "id": "CP_D1_hollow_cavities_and_multizone_geometry_vlm_part2",
@@ -173,7 +173,7 @@
             "include_quadrants": true,
             "calibrated_pairs": true
           },
-          "max_points": 2.5
+          "max_points": 2.25
         }
       ]
     },
@@ -217,7 +217,7 @@
             "include_quadrants": true,
             "calibrated_pairs": true
           },
-          "max_points": 6
+          "max_points": 7.34
         }
       ]
     },
@@ -398,33 +398,21 @@
       "dimension": "D5",
       "checkpoints": [
         {
-          "id": "CP_D5_camera_visibility",
-          "title": "Entity visibility in the calibrated reference views",
-          "title_zh": "标定参考视角中的实体可见性",
-          "source": "code_blender",
-          "probe_type": "bay_camera_visibility",
-          "critical": false,
-          "max_points": 5,
-          "source_file": "camera/evaluate.py",
-          "params": {
-            "module": "camera",
-            "check": "visibility",
-            "evaluation_input": "camera_targets.json"
-          }
-        },
-        {
           "id": "CP_D5_camera_iou",
-          "title": "Bounding-box intersection over union in the calibrated views",
-          "title_zh": "标定视角下实体边界框的交并比",
+          "title": "Thresholded bounding-box IoU in the calibrated views",
+          "title_zh": "标定视角下按阈值计分的边界框交并比",
           "source": "code_blender",
           "probe_type": "bay_camera_iou",
           "critical": false,
-          "max_points": 7,
+          "max_points": 10,
           "source_file": "camera/evaluate.py",
           "params": {
             "module": "camera",
             "check": "iou",
-            "evaluation_input": "camera_targets.json"
+            "evaluation_input": "camera_targets.json",
+            "zero_credit_iou": 0.5,
+            "full_credit_iou": 0.9,
+            "aggregation": "linear per box, then equal means within views and across views"
           }
         }
       ]
@@ -509,7 +497,7 @@
           "source": "code_image",
           "probe_type": "bay_image_edge",
           "critical": false,
-          "max_points": 6,
+          "max_points": 7.33,
           "source_file": "image/evaluate.py",
           "params": {
             "module": "image",
@@ -526,7 +514,7 @@
           "source": "code_image",
           "probe_type": "bay_image_lpips",
           "critical": false,
-          "max_points": 6,
+          "max_points": 7.33,
           "source_file": "image/evaluate.py",
           "params": {
             "module": "image",
@@ -761,7 +749,7 @@
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-  "judge_revision": "bay-20261212-r4",
+  "judge_revision": "bay-20261212-r5",
   "aggregation_revision": "independent-v1",
   "inspection_frame": 1,
   "inspection_cameras": [

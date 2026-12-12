@@ -34,4 +34,4 @@ python3 evaluator/eval_engine.py --task-dir "$TASK_DIR" --submission-dir "$SUBMI
 
 遇到 `revision_runner` 时，CLI 以非零状态退出并打印可直接执行的重放命令。运行该命令后，读取新目录 `report.json.replay/report.json`；同目录包含各模块结果。输出目录必须尚未存在。命令使用与修订包配对的冻结报告，重放脚本逐项校验提交哈希。可向重放命令追加 `--image-python` 和 `--physics-python` 指定各模块的解释器。
 
-r4 的 D5 由 Blender 测量可见性（5 分）和边界框 IoU（7 分）。默认查找任务目录内或旁边的 `evaluation/`，以及提交目录旁或其上一级的 `evaluation/`。其他布局可在重放命令末尾追加 `--evaluation "$PRIVATE_EVALUATION_DIR"`。该路径指向含 `annotations/` 和 `ground_truth` 数据的私有评测根目录。相机评测器从 `--evaluation` 指定目录下的 `camera_targets.json` 读取私有配置。公开的相机结果列出各视角的平均可见性和平均 IoU。报告中 D3 和 D5 的 `max_score` 分别为 40 和 12，归一化分数等于本维度实得分除以对应满分。
+r5 的 D5 按逐框 IoU 计 10 分：0.5 及以下得 0，0.9 及以上得 1，中间线性换算。先在视角内平均，再对视角等权平均。默认查找任务目录内或旁边的 `evaluation/`，以及提交目录旁或其上一级的 `evaluation/`。其他布局可在重放命令末尾追加 `--evaluation "$PRIVATE_EVALUATION_DIR"`。该路径指向含 `annotations/` 和 `ground_truth` 数据的私有评测根目录。相机评测器从 `--evaluation` 指定目录下的 `camera_targets.json` 读取私有配置。公开的相机结果列出各视角的平均可见性、原始平均 IoU 和归一化逐框得分均值。报告中 D3 和 D5 的 `max_score` 分别为 40 和 10，归一化分数等于本维度实得分除以对应满分。
