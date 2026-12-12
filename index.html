@@ -399,6 +399,24 @@
       display: block; cursor: zoom-in; background: #e5e3dc;
     }
     .media-label { padding: 8px 11px; font-size: 12px; font-weight: 600; }
+    .bay-generation video {
+      display: block; width: 100%; max-height: 65vh; background: #151515;
+      border-radius: 8px; margin-bottom: 24px;
+    }
+    .bay-pair {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px; margin-bottom: 20px;
+    }
+    .bay-pair button {
+      padding: 0; border: 1px solid var(--border); border-radius: 8px;
+      overflow: hidden; background: #faf9f6; cursor: zoom-in;
+      text-align: left; color: inherit; font: inherit;
+    }
+    .bay-pair img { display: block; width: 100%; height: auto; }
+    .bay-pair .media-label { display: block; }
+    .bay-original { overflow-wrap: anywhere; }
+    .bay-original .media-gallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+    .bay-original img { object-fit: contain; }
 
     .bilingual-split {
       display: grid;
@@ -491,13 +509,21 @@
 
     .lightbox {
       position: fixed; inset: 0;
+      width: 100%; height: 100%; max-width: none; max-height: none; border: none; margin: 0;
       background: rgba(12, 12, 10, 0.86);
       z-index: 100; display: none;
       align-items: center; justify-content: center; padding: 24px;
     }
-    .lightbox.open { display: flex; }
-    .lightbox-inner { max-width: 1240px; width: 100%; text-align: center; }
-    .lightbox-inner img { max-width: 100%; max-height: 85vh; border-radius: 10px; box-shadow: 0 12px 40px rgba(0,0,0,0.45); }
+    .lightbox[open] { display: flex; }
+    body:has(.lightbox[open]) { overflow: hidden; }
+    .lightbox-inner { max-width: 1240px; width: 100%; min-width: 0; text-align: center; }
+    .lightbox-viewport { overflow: auto; max-height: 78dvh; }
+    .lightbox-inner img { display: block; margin: auto; max-width: 100%; max-height: 78dvh; cursor: zoom-in; }
+    .lightbox-inner img.expanded { max-width: none; max-height: none; cursor: zoom-out; }
+    .lightbox-close {
+      position: absolute; right: 8px; top: 8px; width: 44px; height: 44px;
+      border: 0; border-radius: 50%; background: #191917; color: white; font-size: 26px; cursor: pointer;
+    }
     .lightbox-caption { color: #f3f2ee; margin-top: 12px; font-size: 14px; font-weight: 600; }
     .hidden { display: none !important; }
     .bay-report { overflow-wrap: anywhere; line-height: 1.6; }
@@ -507,6 +533,14 @@
     .bay-report summary { cursor: pointer; color: var(--muted); }
     .header-stats { flex-wrap: wrap; }
     @media (max-width: 600px) {
+      .masthead { position: static; }
+      .masthead-inner, .container { padding: 12px; }
+      .detail-shell, .result-card { padding: 14px 12px; }
+      .module-tabs { gap: 4px; }
+      .module-tab { padding: 8px 5px; font-size: 13px; }
+      .bay-pair { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .lightbox { padding: 8px; }
+      .lightbox-caption { overflow-wrap: anywhere; font-size: 12px; }
       .bay-report .rubric-table :is(td,th) { padding: 8px 4px; }
       .module-tabs { flex-wrap: wrap; }
       .detail-top, .md-doc, .aux-doc { overflow-wrap: anywhere; min-width: 0; }
@@ -559,16 +593,17 @@
     </div>
   </main>
 
-  <div class="lightbox" id="lightbox">
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-caption">
+    <button type="button" class="lightbox-close">×</button>
     <div class="lightbox-inner">
-      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-viewport"><img id="lightbox-img" alt="" /></div>
       <div class="lightbox-caption" id="lightbox-caption"></div>
     </div>
-  </div>
+  </dialog>
 
-  <script id="verified-scores" type="application/json">{"3d_001_rec_img": 73.4, "3d_002_rec_img": 83.09, "3d_003_rec_img": 91.64, "3d_043_rec_vid": 90.25, "3d_044_rec_vid": 92.78, "4d_028_rec_vid": 69.68, "4d_033_rec_vid": 84.96, "4d_023_rec_vid": 84.78, "4d_045_cont_vid": 78.47, "4d_047_cont_vid": 86.08, "4d_051_cont_vid": 84.35, "3d_057_edit": 93.36, "3d_059_edit": 93.54, "4d_052_edit": 81.88, "4d_056_edit": 87.69, "4d_070_edit": 87.14, "4d_080_edit": 88.64, "4d_064_edit": 85.75, "4d_066_edit": 87.88, "4d_083_edit": 86.22, "4d_085_edit": 84.97, "4d_096_edit": 87.48, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 89.24, "4d_116_gen_txt": 89.5, "4d_122_gen_txt": 89.7, "4d_153_gen_img": 86.0, "4d_157_gen_img": 0.0, "4d_147_gen_img": 77.69, "4d_132_gen_img": 86.91, "4d_145_gen_img": 87.18, "4d_159_gen_img": 87.21, "4d_160_gen_img": 89.23, "4d_137_gen_img": 86.46}</script>
+  <script id="verified-scores" type="application/json">{"3d_001_rec_img": 76.03, "3d_002_rec_img": 83.09, "3d_003_rec_img": 91.64, "3d_043_rec_vid": 90.25, "3d_044_rec_vid": 92.78, "4d_028_rec_vid": 69.68, "4d_033_rec_vid": 84.96, "4d_023_rec_vid": 84.78, "4d_045_cont_vid": 78.47, "4d_047_cont_vid": 86.08, "4d_051_cont_vid": 84.35, "3d_057_edit": 93.36, "3d_059_edit": 93.54, "4d_052_edit": 81.88, "4d_056_edit": 87.69, "4d_070_edit": 87.14, "4d_080_edit": 88.64, "4d_064_edit": 85.75, "4d_066_edit": 87.88, "4d_083_edit": 86.22, "4d_085_edit": 84.97, "4d_096_edit": 87.48, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 89.24, "4d_116_gen_txt": 89.5, "4d_122_gen_txt": 89.7, "4d_153_gen_img": 86.0, "4d_157_gen_img": 0.0, "4d_147_gen_img": 77.69, "4d_132_gen_img": 86.91, "4d_145_gen_img": 87.18, "4d_159_gen_img": 87.21, "4d_160_gen_img": 89.23, "4d_137_gen_img": 86.46}</script>
   <script id="run-timings" type="application/json">{"3d_001_rec_img": [7068, 211], "3d_043_rec_vid": [2544, 671], "3d_044_rec_vid": [6984, 379], "4d_028_rec_vid": [14012, 206], "4d_033_rec_vid": [10479, 1129], "4d_047_cont_vid": [5496, 175], "4d_051_cont_vid": [3865, 2325], "3d_057_edit": [3970, 1557], "3d_059_edit": [2237, 1120], "4d_070_edit": [14401, 1491], "4d_064_edit": [6197, 143], "3d_097_gen_txt": [3574, 595], "4d_122_gen_txt": [13575, 1535], "4d_153_gen_img": [8361, 1295], "4d_147_gen_img": [5827, 908]}</script>
-  <script src="data/cases_bundle.js?v=45636daed33c641a"></script>
+  <script src="data/cases_bundle.js?v=3ff368ff35f64b5a"></script>
   <script>
     (function () {
       let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
@@ -598,14 +633,14 @@
             <th scope="col">${zh ? '得分 / 满分' : 'Earned / Max'}</th></tr></thead><tbody>${rows}</tbody></table></section>`;
         }).join('');
         return `<section class="result-card bay-report">
-          <h3>${zh ? '评测结果' : 'Evaluation results'} · r6</h3>
+          <h3>${zh ? '评测结果' : 'Evaluation results'} · r7</h3>
           <div class="score-big">${report.total_score} / 100</div>
           <p>${gateLabel(report.g0_passed)}</p>
           <p>${zh ? '各项按 0 到 1 的得分比例乘以该项满分，汇总后四舍五入。' : 'Each checkpoint earns a fraction from 0 to 1 of its maximum points. Totals are rounded after aggregation.'}</p>
           ${sections}
           <p><a href="${revision.root}/report.json">${zh ? '逐项报告' : 'Checkpoint report'}</a> ·
             <a href="${revision.root}/spec.json">${zh ? '评分准则' : 'Scoring criteria'}</a> ·
-            <a href="${revision.history}">${zh ? '历史报告 (r5)' : 'Previous report (r5)'}</a></p>
+            <a href="${revision.history}">${zh ? '历史报告 (r6)' : 'Previous report (r6)'}</a></p>
         </section>`;
       }
 
@@ -818,18 +853,25 @@
       }
 
       const lb = document.getElementById("lightbox");
+      const lbImage = document.getElementById("lightbox-img");
+      const lbClose = lb.querySelector(".lightbox-close");
       window.openLightbox = function (src, cap) {
-        document.getElementById("lightbox-img").src = src;
+        lbImage.classList.remove("expanded");
+        lbImage.src = src;
+        lbImage.alt = cap || "";
+        lbClose.setAttribute("aria-label", lang === "zh" ? "关闭" : "Close");
         document.getElementById("lightbox-caption").textContent = cap || "";
-        lb.classList.add("open");
+        lb.showModal();
       };
-      lb.addEventListener("click", () => lb.classList.remove("open"));
+      lb.addEventListener("click", event => {
+        if (event.target === lbImage) lbImage.classList.toggle("expanded");
+        else lb.close();
+      });
 
       function setLanguage(newLang) {
         lang = newLang;
         localStorage.setItem("sc_lang", lang);
-        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-        document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+        syncDetailUrl();
         renderAll();
       }
 
@@ -997,7 +1039,20 @@
         });
       }
 
-      window.switchModuleTab = function (tab) { activeModuleTab = tab; renderCaseDetail(); };
+      function syncDetailUrl() {
+        const url = new URL(location.href);
+        url.searchParams.set("lang", lang);
+        if (activeCaseId && activeModuleTab !== "task") url.searchParams.set("tab", activeModuleTab);
+        else url.searchParams.delete("tab");
+        url.hash = activeCaseId ? `case=${publicId(activeCaseId)}` : "";
+        history.replaceState(null, "", url);
+      }
+
+      window.switchModuleTab = function (tab) {
+        activeModuleTab = tab;
+        syncDetailUrl();
+        renderCaseDetail();
+      };
       window.setPromptMode = function (mode) { promptDisplayMode = mode; renderCaseDetail(); };
 
       const referenceVideoIds = new Map([
@@ -1011,21 +1066,46 @@
         return referenceVideoIds.get(tid) || tid;
       }
 
-      function openCaseDetail(tid) {
+      function openCaseDetail(tid, tab = "task") {
         activeCaseId = tid;
-        activeModuleTab = "task";
+        activeModuleTab = ["generation", "evaluation"].includes(tab) ? tab : "task";
         document.getElementById("view-gallery").classList.add("hidden");
         document.getElementById("view-detail").classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
-        location.hash = `case=${publicId(tid)}`;
+        syncDetailUrl();
         renderCaseDetail();
       }
 
       function closeCaseDetail() {
         activeCaseId = null;
+        document.getElementById("detail-shell").replaceChildren();
         document.getElementById("view-detail").classList.add("hidden");
         document.getElementById("view-gallery").classList.remove("hidden");
-        history.replaceState(null, "", location.pathname + location.search);
+        syncDetailUrl();
+      }
+
+      function bayGeneration() {
+        const zh = lang === "zh";
+        const root = "media/bay-r7";
+        const pairs = Array.from({length: 16}, (_, index) => {
+          const number = String(index + 1).padStart(2, "0");
+          const view = zh ? `视角 ${number}` : `View ${number}`;
+          function image(kind, label) {
+            const caption = `${view} · ${label}`;
+            return `<button type="button" onclick="openLightbox(this.firstElementChild.src, this.firstElementChild.alt)">
+              <img src="${root}/${number}-${kind}.jpg" alt="${caption}" decoding="async" />
+              <span class="media-label" aria-hidden="true">${caption}</span></button>`;
+          }
+          return `<div class="bay-pair">${image("photo", zh ? "原图" : "Original photo")}
+            ${image("render", zh ? "渲染图" : "Render")}</div>`;
+        }).join("");
+        const replay = zh ? "交互视频 · 独立机构回放（样例）" : "Interaction video · Independent mechanism replays (sample)";
+        return `<section class="bay-generation">
+          <h3 class="section-h3">${replay}</h3>
+          <video src="${root}/interaction.mp4" controls playsinline preload="metadata" aria-label="${replay}"></video>
+          <h3 class="section-h3">${zh ? "16 组原图与渲染图对比" : "Original photos and renders from 16 views"}</h3>
+          ${pairs}
+        </section>`;
       }
 
       function renderCaseDetail() {
@@ -1160,6 +1240,11 @@
               </div>`;
             }).join("");
           }
+          if (activeCaseId === "3d_001_rec_img") {
+            tabBody = bayGeneration() + `<section class="bay-original">
+              <h3 class="section-h3">${lang === "zh" ? "原重建图" : "Original reconstruction images"}</h3>
+              ${tabBody}</section>`;
+          }
         } else {
           const revision = cdata.bay_revision;
           const evals = revision ? cdata.evaluation_results.slice(1) : cdata.evaluation_results || [];
@@ -1244,7 +1329,7 @@
             });
           }
 
-          if (revision?.public_r6) {
+          if (revision?.public_r7) {
             tabBody = revisedEvaluation(cdata, revision, lang, escapeHtml, DIM_NAMES);
           } else if (!evals.length && espec) {
             const wMap = espec.dimension_weights || {};
@@ -1414,6 +1499,7 @@
       }
 
       function renderAll() {
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
         document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
         renderStaticChrome();
         renderTaxonomyCards();
@@ -1430,11 +1516,14 @@
 
       renderAll();
 
-      const m = (location.hash || "").match(/case=([a-zA-Z0-9_]+)/);
-      if (m) {
-        const tid = Object.keys(bundle.cases).find(id => id === m[1] || publicId(id) === m[1]);
-        if (tid) openCaseDetail(tid);
+      function openLinkedCase() {
+        const linked = new URLSearchParams(location.hash.slice(1)).get("case");
+        const tid = Object.keys(bundle.cases).find(id => id === linked || publicId(id) === linked);
+        if (tid) openCaseDetail(tid, new URLSearchParams(location.search).get("tab"));
+        else if (activeCaseId) closeCaseDetail();
       }
+      window.addEventListener("hashchange", openLinkedCase);
+      openLinkedCase();
     })();
   </script>
 </body>

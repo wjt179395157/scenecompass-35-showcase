@@ -141,8 +141,8 @@
     "dimension_weights": {
       "D1": 14,
       "D2": 22,
-      "D3": 34,
-      "D4": 16,
+      "D3": 38,
+      "D4": 12,
       "D5": 14,
       "D6": 0
     },
@@ -336,8 +336,8 @@
             "weight": 6,
             "title": "Edge-SSIM",
             "title_zh": "Edge-SSIM",
-            "criterion_zh": "16 个隐藏视角分四区等权。以错配视角中位数和 JPEG 质量 85 对照为零分、满分锚点，逐图线性折算并截断。",
-            "criterion_en": "Four equally weighted zones across 16 held-out views. Each view is scaled and clipped between the mismatched median and a quality-85 JPEG control."
+            "criterion_zh": "16 个测评视角分四区等权。各图与其余 15 张原图错配的指标中位数为零分，Edge-SSIM ≥ 0.55 为满分。逐图线性折算，限制在 0 到 1。",
+            "criterion_en": "Four equal zones across 16 views. Zero at the median mismatch with the other 15 photos. Full credit for Edge-SSIM ≥ 0.55. Scale linearly per view and clip to 0–1."
           },
           {
             "id": "CP_D2_02",
@@ -345,8 +345,8 @@
             "weight": 8,
             "title": "LPIPS",
             "title_zh": "LPIPS",
-            "criterion_zh": "16 个隐藏视角分四区等权。以错配视角中位数和 JPEG 质量 85 对照为零分、满分锚点，逐图线性折算并截断。",
-            "criterion_en": "Four equally weighted zones across 16 held-out views. Each view is scaled and clipped between the mismatched median and a quality-85 JPEG control."
+            "criterion_zh": "16 个测评视角分四区等权。各图与其余 15 张原图错配的指标中位数为零分，LPIPS ≤ 0.10 为满分。逐图线性折算，限制在 0 到 1。",
+            "criterion_en": "Four equal zones across 16 views. Zero at the median mismatch with the other 15 photos. Full credit for LPIPS ≤ 0.10. Scale linearly per view and clip to 0–1."
           },
           {
             "id": "CP_D2_03",
@@ -354,8 +354,8 @@
             "weight": 2,
             "title": "Gemini · Identity and appearance",
             "title_zh": "Gemini · 身份与外观",
-            "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 3.000/4。",
-            "criterion_en": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 3.000/4."
+            "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。",
+            "criterion_en": "Two fixed pairs per zone, graded independently from 0 to 4 at the requested modeling detail."
           },
           {
             "id": "CP_D2_04",
@@ -363,8 +363,8 @@
             "weight": 3,
             "title": "Gemini · Materials and reflections",
             "title_zh": "Gemini · 材质与反射",
-            "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 2.875/4。",
-            "criterion_en": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 2.875/4."
+            "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。",
+            "criterion_en": "Two fixed pairs per zone, graded independently from 0 to 4 at the requested modeling detail."
           },
           {
             "id": "CP_D2_05",
@@ -372,8 +372,8 @@
             "weight": 3,
             "title": "Gemini · Lighting and shadows",
             "title_zh": "Gemini · 灯光与阴影",
-            "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 3.000/4。",
-            "criterion_en": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 3.000/4."
+            "criterion_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。",
+            "criterion_en": "Two fixed pairs per zone, graded independently from 0 to 4 at the requested modeling detail."
           }
         ]
       },
@@ -383,93 +383,119 @@
           {
             "id": "CP_D3_01",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · green trapezoid skips",
-            "title_zh": "外观与碰撞体 · 绿色梯形料斗"
+            "title_zh": "外观与碰撞体 · 绿色梯形料斗",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_02",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · wood sided crates",
-            "title_zh": "外观与碰撞体 · 木围板箱"
+            "title_zh": "外观与碰撞体 · 木围板箱",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_03",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · blue orange pallet rack",
-            "title_zh": "外观与碰撞体 · 蓝橙货架"
+            "title_zh": "外观与碰撞体 · 蓝橙货架",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_04",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · dark hatchback car",
-            "title_zh": "外观与碰撞体 · 黑色轿车"
+            "title_zh": "外观与碰撞体 · 黑色轿车",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_05",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · white commercial van",
-            "title_zh": "外观与碰撞体 · 白色厢式货车"
+            "title_zh": "外观与碰撞体 · 白色厢式货车",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_06",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · white box trailer",
-            "title_zh": "外观与碰撞体 · 白色厢式挂车"
+            "title_zh": "外观与碰撞体 · 白色厢式挂车",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_07",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · low flatbed trailer",
-            "title_zh": "外观与碰撞体 · 低平板挂车"
+            "title_zh": "外观与碰撞体 · 低平板挂车",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_08",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · blue timber cart",
-            "title_zh": "外观与碰撞体 · 蓝色木料车"
+            "title_zh": "外观与碰撞体 · 蓝色木料车",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_09",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · strapped timber bundle",
-            "title_zh": "外观与碰撞体 · 捆扎木料"
+            "title_zh": "外观与碰撞体 · 捆扎木料",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_10",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · wrapped pallet stock",
-            "title_zh": "外观与碰撞体 · 托盘货物"
+            "title_zh": "外观与碰撞体 · 托盘货物",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_11",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · rear loading dock",
-            "title_zh": "外观与碰撞体 · 后装卸月台"
+            "title_zh": "外观与碰撞体 · 后装卸月台",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_12",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · wire mesh cages",
-            "title_zh": "外观与碰撞体 · 铁丝网笼"
+            "title_zh": "外观与碰撞体 · 铁丝网笼",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_13",
             "dimension": "D3",
-            "weight": 0.6153846153846154,
+            "weight": 0.7692307692307693,
             "title": "Visual and collider match · passage waste compactor",
-            "title_zh": "外观与碰撞体 · 通道压实机"
+            "title_zh": "外观与碰撞体 · 通道压实机",
+            "criterion_zh": "三个正交方向等权。表面容差取该轴可视跨度的 2%，限制在 10 至 50 毫米。",
+            "criterion_en": "Equal weight across three orthogonal views. Surface tolerance is 2% of the visual span on each axis, bounded to 10–50 mm."
           },
           {
             "id": "CP_D3_14",
@@ -586,70 +612,70 @@
           {
             "id": "CP_D3_30",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · dark hatchback car",
             "title_zh": "实际承重 · 黑色轿车"
           },
           {
             "id": "CP_D3_31",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · white commercial van",
             "title_zh": "实际承重 · 白色厢式货车"
           },
           {
             "id": "CP_D3_32",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · white box trailer",
             "title_zh": "实际承重 · 白色厢式挂车"
           },
           {
             "id": "CP_D3_33",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · low flatbed trailer",
             "title_zh": "实际承重 · 低平板挂车"
           },
           {
             "id": "CP_D3_34",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · blue timber cart",
             "title_zh": "实际承重 · 蓝色木料车"
           },
           {
             "id": "CP_D3_35",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · green trapezoid skips",
             "title_zh": "实际承重 · 绿色梯形料斗"
           },
           {
             "id": "CP_D3_36",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · wood sided crates",
             "title_zh": "实际承重 · 木围板箱"
           },
           {
             "id": "CP_D3_37",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · dock wooden crate",
             "title_zh": "实际承重 · 月台木箱"
           },
           {
             "id": "CP_D3_38",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · wrapped pallet stock",
             "title_zh": "实际承重 · 托盘货物"
           },
           {
             "id": "CP_D3_39",
             "dimension": "D3",
-            "weight": 0.6,
+            "weight": 0.8,
             "title": "Load path · strapped timber bundle",
             "title_zh": "实际承重 · 捆扎木料"
           },
@@ -682,142 +708,146 @@
           {
             "id": "CP_D4_01",
             "dimension": "D4",
-            "weight": 1.5,
+            "weight": 0.75,
             "title": "Left wheel isolated sweep",
             "title_zh": "左轮独立驱动"
           },
           {
             "id": "CP_D4_02",
             "dimension": "D4",
-            "weight": 0.5,
+            "weight": 0.75,
             "title": "Left wheel contact and chassis motion",
             "title_zh": "左轮接地与车架位移"
           },
           {
             "id": "CP_D4_03",
             "dimension": "D4",
-            "weight": 1.5,
+            "weight": 0.75,
             "title": "Right wheel isolated sweep",
             "title_zh": "右轮独立驱动"
           },
           {
             "id": "CP_D4_04",
             "dimension": "D4",
-            "weight": 0.5,
+            "weight": 0.75,
             "title": "Right wheel contact and chassis motion",
             "title_zh": "右轮接地与车架位移"
           },
           {
             "id": "CP_D4_05",
             "dimension": "D4",
-            "weight": 1,
+            "weight": 0.75,
             "title": "Cage gate isolated sweep",
             "title_zh": "围笼门独立驱动"
           },
           {
             "id": "CP_D4_06",
             "dimension": "D4",
-            "weight": 1,
+            "weight": 0.75,
             "title": "Cage gate vacated space",
             "title_zh": "围笼门让位净空"
           },
           {
             "id": "CP_D4_07",
             "dimension": "D4",
-            "weight": 1,
+            "weight": 0.75,
             "title": "Compactor lid isolated sweep",
             "title_zh": "压实机盖独立驱动"
           },
           {
             "id": "CP_D4_08",
             "dimension": "D4",
-            "weight": 1,
+            "weight": 0.75,
             "title": "Compactor lid vacated space",
             "title_zh": "压实机盖让位净空"
           },
           {
             "id": "CP_D4_09",
             "dimension": "D4",
-            "weight": 0.5,
+            "weight": 0.375,
             "title": "Skip 1 payload entered",
             "title_zh": "料斗 1 落载"
           },
           {
             "id": "CP_D4_10",
             "dimension": "D4",
-            "weight": 0.5,
+            "weight": 0.375,
             "title": "Skip 1 payload retained",
             "title_zh": "料斗 1 扰动后留置"
           },
           {
             "id": "CP_D4_11",
             "dimension": "D4",
-            "weight": 0.5,
+            "weight": 0.375,
             "title": "Skip 2 payload entered",
             "title_zh": "料斗 2 落载"
           },
           {
             "id": "CP_D4_12",
             "dimension": "D4",
-            "weight": 0.5,
+            "weight": 0.375,
             "title": "Skip 2 payload retained",
             "title_zh": "料斗 2 扰动后留置"
           },
           {
             "id": "CP_D4_13",
             "dimension": "D4",
-            "weight": 0.3333333333333333,
+            "weight": 0.25,
             "title": "Crate 1 payload entered",
             "title_zh": "围板箱 1 落载"
           },
           {
             "id": "CP_D4_14",
             "dimension": "D4",
-            "weight": 0.3333333333333333,
+            "weight": 0.25,
             "title": "Crate 1 payload retained",
             "title_zh": "围板箱 1 扰动后留置"
           },
           {
             "id": "CP_D4_15",
             "dimension": "D4",
-            "weight": 0.3333333333333333,
+            "weight": 0.25,
             "title": "Crate 2 payload entered",
             "title_zh": "围板箱 2 落载"
           },
           {
             "id": "CP_D4_16",
             "dimension": "D4",
-            "weight": 0.3333333333333333,
+            "weight": 0.25,
             "title": "Crate 2 payload retained",
             "title_zh": "围板箱 2 扰动后留置"
           },
           {
             "id": "CP_D4_17",
             "dimension": "D4",
-            "weight": 0.3333333333333333,
+            "weight": 0.25,
             "title": "Crate 3 payload entered",
             "title_zh": "围板箱 3 落载"
           },
           {
             "id": "CP_D4_18",
             "dimension": "D4",
-            "weight": 0.3333333333333333,
+            "weight": 0.25,
             "title": "Crate 3 payload retained",
             "title_zh": "围板箱 3 扰动后留置"
           },
           {
             "id": "CP_D4_19",
             "dimension": "D4",
-            "weight": 2,
+            "weight": 1.5,
             "title": "Unloading and recontact",
-            "title_zh": "卸载抬升与再接触"
+            "title_zh": "卸载抬升与再接触",
+            "criterion_zh": "所有符合条件的承重对等权，按通过比例计分。无有效承重对计零。",
+            "criterion_en": "Fraction of eligible load and support pairs passing the test. No eligible pairs earn zero."
           },
           {
             "id": "CP_D4_20",
             "dimension": "D4",
-            "weight": 2,
+            "weight": 1.5,
             "title": "Horizontal disturbance and recovery",
-            "title_zh": "水平扰动与恢复"
+            "title_zh": "水平扰动与恢复",
+            "criterion_zh": "所有符合条件的承重对等权，按通过比例计分。无有效承重对计零。",
+            "criterion_en": "Fraction of eligible load and support pairs passing the test. No eligible pairs earn zero."
           }
         ]
       },
@@ -830,8 +860,8 @@
             "weight": 14,
             "title": "Held-out object IoU",
             "title_zh": "隐藏视角物体框 IoU",
-            "criterion_zh": "16 视角共 635 项，有效 543，缺失 84，不确定 4，重复 4，无效 0。有效框 IoU 从 0.50 到 0.90 线性折算到 0 至 1，其余计零。视角内按标注面积平方根加权，再按区内视角和四区等权。",
-            "criterion_en": "635 targets across 16 views. 543 valid, 84 absent, 4 uncertain, 4 duplicate, 0 invalid. Valid IoU scales linearly from 0.50 to 0.90 with clipping. Others earn zero. Square-root area weights within views, equal views per zone and equal zones."
+            "criterion_zh": "16 个视角共 635 项。有效框 IoU 从 0.30 到 0.85 线性折算到 0 至 1，两端截断。其余计零。视角内按标注面积平方根加权，再按区内视角和四区等权。",
+            "criterion_en": "635 targets across 16 views. Valid IoU scales linearly from 0.30 to 0.85 with clipping. Others earn zero. Square-root area weights within views, equal views per zone and equal zones."
           }
         ]
       }
@@ -923,7 +953,7 @@
     {
       "task_id": "3d_001_rec_img",
       "g0_passed": true,
-      "total_score": 73.4,
+      "total_score": 76.03,
       "dimensions": [
         {
           "id": "D1",
@@ -935,30 +965,30 @@
         {
           "id": "D2",
           "name": "D2 - Instruction & Reference Alignment",
-          "score": 10.63,
+          "score": 12.66,
           "max_score": 22,
-          "normalized": 0.483319
+          "normalized": 0.575641
         },
         {
           "id": "D3",
           "name": "D3 - Physical Plausibility & Contact",
-          "score": 28.87,
-          "max_score": 34,
-          "normalized": 0.849202
+          "score": 32.31,
+          "max_score": 38,
+          "normalized": 0.850188
         },
         {
           "id": "D4",
           "name": "D4 - Causal Interaction",
-          "score": 16.0,
-          "max_score": 16,
-          "normalized": 1.0
+          "score": 11.82,
+          "max_score": 12,
+          "normalized": 0.985294
         },
         {
           "id": "D5",
           "name": "D5 - Camera & Shot Framing",
-          "score": 4.59,
+          "score": 5.93,
           "max_score": 14,
-          "normalized": 0.327806
+          "normalized": 0.423327
         }
       ],
       "checkpoints": [
@@ -1241,23 +1271,23 @@
           "id": "CP_D2_01",
           "dimension": "D2",
           "weight": 6,
-          "score": 0.15150865730198648,
-          "points": 0.9090519438119189,
+          "score": 0.3744876012772577,
+          "points": 2.246925607663546,
           "name": "Edge-SSIM",
           "name_en": "Edge-SSIM",
-          "evidence": "Four equally weighted zones across 16 held-out views. Each view is scaled and clipped between the mismatched median and a quality-85 JPEG control.",
-          "evidence_zh": "16 个隐藏视角分四区等权。以错配视角中位数和 JPEG 质量 85 对照为零分、满分锚点，逐图线性折算并截断。"
+          "evidence": "Zone-weighted fraction earned 37.45%.",
+          "evidence_zh": "分区加权后的得分比例为 37.45%。"
         },
         {
           "id": "CP_D2_02",
           "dimension": "D2",
           "weight": 8,
-          "score": 0.4772137483405817,
-          "points": 3.817709986724654,
+          "score": 0.5638656645215262,
+          "points": 4.51092531617221,
           "name": "LPIPS",
           "name_en": "LPIPS",
-          "evidence": "Four equally weighted zones across 16 held-out views. Each view is scaled and clipped between the mismatched median and a quality-85 JPEG control.",
-          "evidence_zh": "16 个隐藏视角分四区等权。以错配视角中位数和 JPEG 质量 85 对照为零分、满分锚点，逐图线性折算并截断。"
+          "evidence": "Zone-weighted fraction earned 56.39%.",
+          "evidence_zh": "分区加权后的得分比例为 56.39%。"
         },
         {
           "id": "CP_D2_03",
@@ -1267,8 +1297,8 @@
           "points": 1.5,
           "name": "Gemini · 身份与外观",
           "name_en": "Gemini · Identity and appearance",
-          "evidence": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 3.000/4.",
-          "evidence_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 3.000/4。"
+          "evidence": "Mean across eight pairs 3.000/4.",
+          "evidence_zh": "八组均值 3.000/4。"
         },
         {
           "id": "CP_D2_04",
@@ -1278,8 +1308,8 @@
           "points": 2.15625,
           "name": "Gemini · 材质与反射",
           "name_en": "Gemini · Materials and reflections",
-          "evidence": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 2.875/4.",
-          "evidence_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 2.875/4。"
+          "evidence": "Mean across eight pairs 2.875/4.",
+          "evidence_zh": "八组均值 2.875/4。"
         },
         {
           "id": "CP_D2_05",
@@ -1289,15 +1319,15 @@
           "points": 2.25,
           "name": "Gemini · 灯光与阴影",
           "name_en": "Gemini · Lighting and shadows",
-          "evidence": "Two fixed pairs per zone, graded independently at the requested modeling detail. Mean 3.000/4.",
-          "evidence_zh": "每区固定两对图，按白模粒度独立评 0 至 4 分。八组均值 3.000/4。"
+          "evidence": "Mean across eight pairs 3.000/4.",
+          "evidence_zh": "八组均值 3.000/4。"
         },
         {
           "id": "CP_D3_01",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.8628892598854311,
-          "points": 0.5310087753141115,
+          "points": 0.6637609691426394,
           "name": "外观与碰撞体 · 绿色梯形料斗",
           "name_en": "Visual and collider match · green trapezoid skips",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.951 / 0.841 / 0.797",
@@ -1306,9 +1336,9 @@
         {
           "id": "CP_D3_02",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.7901294790214035,
-          "points": 0.48623352555163296,
+          "points": 0.6077919069395412,
           "name": "外观与碰撞体 · 木围板箱",
           "name_en": "Visual and collider match · wood sided crates",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.899 / 0.800 / 0.671",
@@ -1317,9 +1347,9 @@
         {
           "id": "CP_D3_03",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.8825725970982123,
-          "points": 0.5431215982142845,
+          "points": 0.6789019977678556,
           "name": "外观与碰撞体 · 蓝橙货架",
           "name_en": "Visual and collider match · blue orange pallet rack",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.912 / 0.884 / 0.852",
@@ -1328,9 +1358,9 @@
         {
           "id": "CP_D3_04",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.6242891164015637,
-          "points": 0.3841779177855777,
+          "points": 0.48022239723197213,
           "name": "外观与碰撞体 · 黑色轿车",
           "name_en": "Visual and collider match · dark hatchback car",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.835 / 0.406 / 0.631",
@@ -1339,9 +1369,9 @@
         {
           "id": "CP_D3_05",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.8326943644579403,
-          "points": 0.5124273012048863,
+          "points": 0.640534126506108,
           "name": "外观与碰撞体 · 白色厢式货车",
           "name_en": "Visual and collider match · white commercial van",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.926 / 0.675 / 0.898",
@@ -1350,9 +1380,9 @@
         {
           "id": "CP_D3_06",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.8623851862858253,
-          "points": 0.5306985761758926,
+          "points": 0.6633732202198657,
           "name": "外观与碰撞体 · 白色厢式挂车",
           "name_en": "Visual and collider match · white box trailer",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.961 / 0.671 / 0.955",
@@ -1361,9 +1391,9 @@
         {
           "id": "CP_D3_07",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.7639600431520667,
-          "points": 0.47012925732434874,
+          "points": 0.587661571655436,
           "name": "外观与碰撞体 · 低平板挂车",
           "name_en": "Visual and collider match · low flatbed trailer",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.799 / 0.687 / 0.806",
@@ -1372,9 +1402,9 @@
         {
           "id": "CP_D3_08",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.5722226608014405,
-          "points": 0.3521370220316557,
+          "points": 0.44017127753956964,
           "name": "外观与碰撞体 · 蓝色木料车",
           "name_en": "Visual and collider match · blue timber cart",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.623 / 0.551 / 0.543",
@@ -1383,9 +1413,9 @@
         {
           "id": "CP_D3_09",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.8004396625998726,
-          "points": 0.49257825390761395,
+          "points": 0.6157228173845175,
           "name": "外观与碰撞体 · 捆扎木料",
           "name_en": "Visual and collider match · strapped timber bundle",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.885 / 0.705 / 0.812",
@@ -1394,9 +1424,9 @@
         {
           "id": "CP_D3_10",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.70622286459208,
-          "points": 0.43459868590281847,
+          "points": 0.5432483573785231,
           "name": "外观与碰撞体 · 托盘货物",
           "name_en": "Visual and collider match · wrapped pallet stock",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.828 / 0.540 / 0.751",
@@ -1405,9 +1435,9 @@
         {
           "id": "CP_D3_11",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.7974272095833265,
-          "points": 0.4907244366666625,
+          "points": 0.6134055458333281,
           "name": "外观与碰撞体 · 后装卸月台",
           "name_en": "Visual and collider match · rear loading dock",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.947 / 0.765 / 0.680",
@@ -1416,9 +1446,9 @@
         {
           "id": "CP_D3_12",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.1430248592313822,
-          "points": 0.08801529798854289,
+          "points": 0.11001912248567862,
           "name": "外观与碰撞体 · 铁丝网笼",
           "name_en": "Visual and collider match · wire mesh cages",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.214 / 0.176 / 0.040",
@@ -1427,9 +1457,9 @@
         {
           "id": "CP_D3_13",
           "dimension": "D3",
-          "weight": 0.6153846153846154,
+          "weight": 0.7692307692307693,
           "score": 0.6844499582681856,
-          "points": 0.42119997431888345,
+          "points": 0.5264999678986043,
           "name": "外观与碰撞体 · 通道压实机",
           "name_en": "Visual and collider match · passage waste compactor",
           "evidence": "Equal mean of silhouette IoU, surface match and occupancy IoU 0.909 / 0.418 / 0.726",
@@ -1614,9 +1644,9 @@
         {
           "id": "CP_D3_30",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 黑色轿车",
           "name_en": "Load path · dark hatchback car",
           "evidence": "1 bodies with 13949.8 N upward support in total.",
@@ -1625,9 +1655,9 @@
         {
           "id": "CP_D3_31",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 白色厢式货车",
           "name_en": "Load path · white commercial van",
           "evidence": "1 bodies with 25349.0 N upward support in total.",
@@ -1636,9 +1666,9 @@
         {
           "id": "CP_D3_32",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 白色厢式挂车",
           "name_en": "Load path · white box trailer",
           "evidence": "1 bodies with 7339.8 N upward support in total.",
@@ -1647,9 +1677,9 @@
         {
           "id": "CP_D3_33",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 低平板挂车",
           "name_en": "Load path · low flatbed trailer",
           "evidence": "1 bodies with 2891.5 N upward support in total.",
@@ -1658,9 +1688,9 @@
         {
           "id": "CP_D3_34",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 蓝色木料车",
           "name_en": "Load path · blue timber cart",
           "evidence": "1 bodies with 3354.0 N upward support in total.",
@@ -1669,9 +1699,9 @@
         {
           "id": "CP_D3_35",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 绿色梯形料斗",
           "name_en": "Load path · green trapezoid skips",
           "evidence": "2 bodies with 10016.0 N upward support in total.",
@@ -1680,9 +1710,9 @@
         {
           "id": "CP_D3_36",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 木围板箱",
           "name_en": "Load path · wood sided crates",
           "evidence": "3 bodies with 2854.7 N upward support in total.",
@@ -1691,9 +1721,9 @@
         {
           "id": "CP_D3_37",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 月台木箱",
           "name_en": "Load path · dock wooden crate",
           "evidence": "1 bodies with 961.4 N upward support in total.",
@@ -1702,9 +1732,9 @@
         {
           "id": "CP_D3_38",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 托盘货物",
           "name_en": "Load path · wrapped pallet stock",
           "evidence": "23 bodies with 68532.7 N upward support in total.",
@@ -1713,9 +1743,9 @@
         {
           "id": "CP_D3_39",
           "dimension": "D3",
-          "weight": 0.6,
+          "weight": 0.8,
           "score": 1.0,
-          "points": 0.6,
+          "points": 0.8,
           "name": "实际承重 · 捆扎木料",
           "name_en": "Load path · strapped timber bundle",
           "evidence": "2 bodies with 2556.5 N upward support in total.",
@@ -1757,9 +1787,9 @@
         {
           "id": "CP_D4_01",
           "dimension": "D4",
-          "weight": 1.5,
+          "weight": 0.75,
           "score": 1.0,
-          "points": 1.5,
+          "points": 0.75,
           "name": "左轮独立驱动",
           "name_en": "Left wheel isolated sweep",
           "evidence": "flatbed_wheel_l_hinge swept 0.64014 rad in 600 steps (required 0.35). 0 disallowed initial contacts. 0 of 600 motion samples exceeded the tested collision limits. Axis and simulation checks: True and True.",
@@ -1768,9 +1798,9 @@
         {
           "id": "CP_D4_02",
           "dimension": "D4",
-          "weight": 0.5,
+          "weight": 0.75,
           "score": 1.0,
-          "points": 0.5,
+          "points": 0.75,
           "name": "左轮接地与车架位移",
           "name_en": "Left wheel contact and chassis motion",
           "evidence": "Chassis moved 0.193 m with 598 ground-contact steps.",
@@ -1779,9 +1809,9 @@
         {
           "id": "CP_D4_03",
           "dimension": "D4",
-          "weight": 1.5,
+          "weight": 0.75,
           "score": 1.0,
-          "points": 1.5,
+          "points": 0.75,
           "name": "右轮独立驱动",
           "name_en": "Right wheel isolated sweep",
           "evidence": "flatbed_wheel_r_hinge swept 0.64014 rad in 600 steps (required 0.35). 0 disallowed initial contacts. 0 of 600 motion samples exceeded the tested collision limits. Axis and simulation checks: True and True.",
@@ -1790,9 +1820,9 @@
         {
           "id": "CP_D4_04",
           "dimension": "D4",
-          "weight": 0.5,
+          "weight": 0.75,
           "score": 1.0,
-          "points": 0.5,
+          "points": 0.75,
           "name": "右轮接地与车架位移",
           "name_en": "Right wheel contact and chassis motion",
           "evidence": "Chassis moved 0.193 m with 598 ground-contact steps.",
@@ -1801,9 +1831,9 @@
         {
           "id": "CP_D4_05",
           "dimension": "D4",
-          "weight": 1,
+          "weight": 0.75,
           "score": 1.0,
-          "points": 1.0,
+          "points": 0.75,
           "name": "围笼门独立驱动",
           "name_en": "Cage gate isolated sweep",
           "evidence": "wire_cage_gate_hinge swept 0.71018 rad in 600 steps (required 0.30). 0 disallowed initial contacts. 0 of 600 motion samples exceeded the tested collision limits. Axis and simulation checks: True and True.",
@@ -1812,9 +1842,9 @@
         {
           "id": "CP_D4_06",
           "dimension": "D4",
-          "weight": 1,
+          "weight": 0.75,
           "score": 1.0,
-          "points": 1.0,
+          "points": 0.75,
           "name": "围笼门让位净空",
           "name_en": "Cage gate vacated space",
           "evidence": "Peak travel 0.710 rad, 100.00% clear across 108 samples.",
@@ -1823,9 +1853,9 @@
         {
           "id": "CP_D4_07",
           "dimension": "D4",
-          "weight": 1,
+          "weight": 0.75,
           "score": 1.0,
-          "points": 1.0,
+          "points": 0.75,
           "name": "压实机盖独立驱动",
           "name_en": "Compactor lid isolated sweep",
           "evidence": "compactor_lid_hinge swept 0.66145 rad in 600 steps (required 0.30). 0 disallowed initial contacts. 0 of 600 motion samples exceeded the tested collision limits. Axis and simulation checks: True and True.",
@@ -1834,9 +1864,9 @@
         {
           "id": "CP_D4_08",
           "dimension": "D4",
-          "weight": 1,
+          "weight": 0.75,
           "score": 1.0,
-          "points": 1.0,
+          "points": 0.75,
           "name": "压实机盖让位净空",
           "name_en": "Compactor lid vacated space",
           "evidence": "Peak travel 0.661 rad, 100.00% clear across 18 samples.",
@@ -1845,9 +1875,9 @@
         {
           "id": "CP_D4_09",
           "dimension": "D4",
-          "weight": 0.5,
+          "weight": 0.375,
           "score": 1.0,
-          "points": 0.5,
+          "points": 0.375,
           "name": "料斗 1 落载",
           "name_en": "Skip 1 payload entered",
           "evidence": "Height above floor 0.834 m.",
@@ -1856,9 +1886,9 @@
         {
           "id": "CP_D4_10",
           "dimension": "D4",
-          "weight": 0.5,
+          "weight": 0.375,
           "score": 1.0,
-          "points": 0.5,
+          "points": 0.375,
           "name": "料斗 1 扰动后留置",
           "name_en": "Skip 1 payload retained",
           "evidence": "Height above floor 0.834 m.",
@@ -1867,9 +1897,9 @@
         {
           "id": "CP_D4_11",
           "dimension": "D4",
-          "weight": 0.5,
+          "weight": 0.375,
           "score": 1.0,
-          "points": 0.5,
+          "points": 0.375,
           "name": "料斗 2 落载",
           "name_en": "Skip 2 payload entered",
           "evidence": "Height above floor 1.507 m.",
@@ -1878,9 +1908,9 @@
         {
           "id": "CP_D4_12",
           "dimension": "D4",
-          "weight": 0.5,
+          "weight": 0.375,
           "score": 1.0,
-          "points": 0.5,
+          "points": 0.375,
           "name": "料斗 2 扰动后留置",
           "name_en": "Skip 2 payload retained",
           "evidence": "Height above floor 1.507 m.",
@@ -1889,9 +1919,9 @@
         {
           "id": "CP_D4_13",
           "dimension": "D4",
-          "weight": 0.3333333333333333,
+          "weight": 0.25,
           "score": 1.0,
-          "points": 0.3333333333333333,
+          "points": 0.25,
           "name": "围板箱 1 落载",
           "name_en": "Crate 1 payload entered",
           "evidence": "Height above floor 1.285 m.",
@@ -1900,9 +1930,9 @@
         {
           "id": "CP_D4_14",
           "dimension": "D4",
-          "weight": 0.3333333333333333,
+          "weight": 0.25,
           "score": 1.0,
-          "points": 0.3333333333333333,
+          "points": 0.25,
           "name": "围板箱 1 扰动后留置",
           "name_en": "Crate 1 payload retained",
           "evidence": "Height above floor 1.285 m.",
@@ -1911,9 +1941,9 @@
         {
           "id": "CP_D4_15",
           "dimension": "D4",
-          "weight": 0.3333333333333333,
+          "weight": 0.25,
           "score": 1.0,
-          "points": 0.3333333333333333,
+          "points": 0.25,
           "name": "围板箱 2 落载",
           "name_en": "Crate 2 payload entered",
           "evidence": "Height above floor 1.285 m.",
@@ -1922,9 +1952,9 @@
         {
           "id": "CP_D4_16",
           "dimension": "D4",
-          "weight": 0.3333333333333333,
+          "weight": 0.25,
           "score": 1.0,
-          "points": 0.3333333333333333,
+          "points": 0.25,
           "name": "围板箱 2 扰动后留置",
           "name_en": "Crate 2 payload retained",
           "evidence": "Height above floor 1.285 m.",
@@ -1933,9 +1963,9 @@
         {
           "id": "CP_D4_17",
           "dimension": "D4",
-          "weight": 0.3333333333333333,
+          "weight": 0.25,
           "score": 1.0,
-          "points": 0.3333333333333333,
+          "points": 0.25,
           "name": "围板箱 3 落载",
           "name_en": "Crate 3 payload entered",
           "evidence": "Height above floor 1.285 m.",
@@ -1944,9 +1974,9 @@
         {
           "id": "CP_D4_18",
           "dimension": "D4",
-          "weight": 0.3333333333333333,
+          "weight": 0.25,
           "score": 1.0,
-          "points": 0.3333333333333333,
+          "points": 0.25,
           "name": "围板箱 3 扰动后留置",
           "name_en": "Crate 3 payload retained",
           "evidence": "Height above floor 1.285 m.",
@@ -1955,42 +1985,42 @@
         {
           "id": "CP_D4_19",
           "dimension": "D4",
-          "weight": 2,
-          "score": 1.0,
-          "points": 2.0,
+          "weight": 1.5,
+          "score": 0.8823529411764706,
+          "points": 1.3235294117647058,
           "name": "卸载抬升与再接触",
           "name_en": "Unloading and recontact",
-          "evidence": "timber_top_board on strapped_timber_bundle. Release clearance 0.03158 m. First recontact impulse 6.79760 N s. Final relative pose shift 0.000000 m. Motion criterion: True. Resting support: True. Settled: True. Clean motion: True.",
-          "evidence_zh": "卸载抬升与再接触实测得分比例 100.00%"
+          "evidence": "15/17 pairs passed. Failed loads: rack_stock_t1_p02, rack_stock_t1_p05",
+          "evidence_zh": "通过 15/17 组。未通过 rack_stock_t1_p02, rack_stock_t1_p05"
         },
         {
           "id": "CP_D4_20",
           "dimension": "D4",
-          "weight": 2,
+          "weight": 1.5,
           "score": 1.0,
-          "points": 2.0,
+          "points": 1.5,
           "name": "水平扰动与恢复",
           "name_en": "Horizontal disturbance and recovery",
-          "evidence": "timber_top_board on strapped_timber_bundle. Horizontal impulse 0.83000 N s produced 0.001075 m peak horizontal motion. Final relative pose shift 0.000304 m. Motion criterion: True. Resting support: True. Settled: True. Clean motion: True.",
-          "evidence_zh": "水平扰动与恢复实测得分比例 100.00%"
+          "evidence": "17/17 pairs passed.",
+          "evidence_zh": "通过 17/17 组。"
         },
         {
           "id": "CP_D5_01",
           "dimension": "D5",
           "weight": 14,
-          "score": 0.3278060388981549,
-          "points": 4.589284544574169,
+          "score": 0.4233270858506722,
+          "points": 5.92657920190941,
           "name": "隐藏视角物体框 IoU",
           "name_en": "Held-out object IoU",
-          "evidence": "635 targets across 16 views. 543 valid, 84 absent, 4 uncertain, 4 duplicate, 0 invalid. Valid IoU scales linearly from 0.50 to 0.90 with clipping. Others earn zero. Square-root area weights within views, equal views per zone and equal zones.",
-          "evidence_zh": "16 视角共 635 项，有效 543，缺失 84，不确定 4，重复 4，无效 0。有效框 IoU 从 0.50 到 0.90 线性折算到 0 至 1，其余计零。视角内按标注面积平方根加权，再按区内视角和四区等权。"
+          "evidence": "543 valid, 84 absent, 4 uncertain, 4 duplicate, 0 invalid.",
+          "evidence_zh": "有效 543，缺失 84，不确定 4，重复 4，无效 0。"
         }
       ]
     }
   ],
   "bay_revision": {
-    "root": "data/revisions/bay-r6-2b05e26ad8b4e5fb",
-    "public_r6": true,
-    "history": "data/revisions/bay-5c9db13a36b285b8/report.json"
+    "root": "data/revisions/bay-r7-e56be3831c4b9813",
+    "public_r7": true,
+    "history": "data/revisions/bay-r6-2b05e26ad8b4e5fb/report.json"
   }
 }
