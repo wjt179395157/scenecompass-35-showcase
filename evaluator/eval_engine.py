@@ -30,6 +30,11 @@ SceneCompass Canonical Parameterized Evaluation Engine (Unified 3D & 4D)
 """
 from __future__ import annotations
 
+from replay_guard import check_cli, revision_command
+
+if __name__ == "__main__":
+    check_cli()
+
 import inspect
 import engine_3d
 
@@ -1920,6 +1925,9 @@ def evaluate_submission(task_dir: Path, submission_dir: Path, eval_spec_path: Pa
 
 def _evaluate_submission(task_dir, submission_dir, eval_spec_path, model_label, render_dir):
     eval_spec = json.loads(eval_spec_path.read_text(encoding="utf-8"))
+    command = revision_command(eval_spec, task_dir, submission_dir, "replay-output")
+    if command:
+        raise ValueError("Revision requires replay. Run:\n" + command)
     manifest_path = submission_dir / "scene_manifest.json"
     blend_path = submission_dir / "scene.blend"
     video_path = submission_dir / "output.mp4"

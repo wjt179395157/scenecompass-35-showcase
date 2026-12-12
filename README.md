@@ -20,3 +20,14 @@ Or rebuild the static data bundle locally without pushing:
 ```bash
 python3 scripts/sync_case.py --rebuild-bundle
 ```
+
+
+## 装卸湾修订评测
+
+从站点根目录使用原有 CLI，传入本次任务和提交目录。
+
+```sh
+python3 evaluator/eval_engine.py --task-dir "$TASK_DIR" --submission-dir "$SUBMISSION_DIR" --eval-spec data/eval_specs/3d_001_rec_img.eval_spec.json --output-json report.json
+```
+
+遇到 `revision_runner` 时，CLI 以非零状态退出并打印可直接执行的重放命令。运行该命令后，读取新目录 `report.json.replay/report.json`；同目录包含各模块结果。输出目录必须尚未存在。命令使用与修订包配对的冻结报告，重放脚本逐项校验提交哈希。可向重放命令追加 `--image-python` 和 `--physics-python` 指定各模块的解释器。

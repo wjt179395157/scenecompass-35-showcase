@@ -555,9 +555,9 @@
     </div>
   </div>
 
-  <script id="verified-scores" type="application/json">{"3d_001_rec_img": 78.19, "3d_002_rec_img": 83.09, "3d_003_rec_img": 91.64, "3d_043_rec_vid": 90.25, "3d_044_rec_vid": 92.78, "4d_028_rec_vid": 69.68, "4d_033_rec_vid": 84.96, "4d_023_rec_vid": 84.78, "4d_045_cont_vid": 78.47, "4d_047_cont_vid": 86.08, "4d_051_cont_vid": 84.35, "3d_057_edit": 93.36, "3d_059_edit": 93.54, "4d_052_edit": 81.88, "4d_056_edit": 87.69, "4d_070_edit": 87.14, "4d_080_edit": 88.64, "4d_064_edit": 85.75, "4d_066_edit": 87.88, "4d_083_edit": 86.22, "4d_085_edit": 84.97, "4d_096_edit": 87.48, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 89.24, "4d_116_gen_txt": 89.5, "4d_122_gen_txt": 89.7, "4d_153_gen_img": 86.0, "4d_157_gen_img": 0.0, "4d_147_gen_img": 77.69, "4d_132_gen_img": 86.91, "4d_145_gen_img": 87.18, "4d_159_gen_img": 87.21, "4d_160_gen_img": 89.23, "4d_137_gen_img": 86.46}</script>
+  <script id="verified-scores" type="application/json">{"3d_001_rec_img": 83.16, "3d_002_rec_img": 83.09, "3d_003_rec_img": 91.64, "3d_043_rec_vid": 90.25, "3d_044_rec_vid": 92.78, "4d_028_rec_vid": 69.68, "4d_033_rec_vid": 84.96, "4d_023_rec_vid": 84.78, "4d_045_cont_vid": 78.47, "4d_047_cont_vid": 86.08, "4d_051_cont_vid": 84.35, "3d_057_edit": 93.36, "3d_059_edit": 93.54, "4d_052_edit": 81.88, "4d_056_edit": 87.69, "4d_070_edit": 87.14, "4d_080_edit": 88.64, "4d_064_edit": 85.75, "4d_066_edit": 87.88, "4d_083_edit": 86.22, "4d_085_edit": 84.97, "4d_096_edit": 87.48, "3d_097_gen_txt": 91.06, "3d_098_gen_txt": 91.12, "4d_112_gen_txt": 89.24, "4d_116_gen_txt": 89.5, "4d_122_gen_txt": 89.7, "4d_153_gen_img": 86.0, "4d_157_gen_img": 0.0, "4d_147_gen_img": 77.69, "4d_132_gen_img": 86.91, "4d_145_gen_img": 87.18, "4d_159_gen_img": 87.21, "4d_160_gen_img": 89.23, "4d_137_gen_img": 86.46}</script>
   <script id="run-timings" type="application/json">{"3d_001_rec_img": [7068, 211], "3d_043_rec_vid": [2544, 671], "3d_044_rec_vid": [6984, 379], "4d_028_rec_vid": [14012, 206], "4d_033_rec_vid": [10479, 1129], "4d_047_cont_vid": [5496, 175], "4d_051_cont_vid": [3865, 2325], "3d_057_edit": [3970, 1557], "3d_059_edit": [2237, 1120], "4d_070_edit": [14401, 1491], "4d_064_edit": [6197, 143], "3d_097_gen_txt": [3574, 595], "4d_122_gen_txt": [13575, 1535], "4d_153_gen_img": [8361, 1295], "4d_147_gen_img": [5827, 908]}</script>
-  <script src="data/cases_bundle.js?v=e7c490f0ae92"></script>
+  <script src="data/cases_bundle.js?v=f25f289a49de31c0"></script>
   <script>
     (function () {
       let bundle = window.SCENECOMPASS_BUNDLE || { index: { total_cases: 35, cases: [] }, cases: {} };
@@ -565,6 +565,36 @@
       // Frozen score provenance
       const frozen = bundle.frozen_release;
       const releasePath = `data/releases/${encodeURIComponent(frozen.version)}`;
+      function revisedEvaluation(cdata, revision, lang, escapeHtml, dimensionNames) {
+  const zh = lang === 'zh';
+  const report = cdata.evaluation_results[0];
+  const results = new Map(report.checkpoints.map(cp => [cp.id, cp]));
+  const groups = new Map((report.dimensions || []).map(d => [d.id, {dimension: d, rows: []}]));
+  const pre = value => `<pre class="code-block-dark">${escapeHtml(typeof value === 'string' ? value : JSON.stringify(value, null, 2))}</pre>`;
+  const link = path => `<a href="${revision.root}/${path.split('/').map(encodeURIComponent).join('/')}">${escapeHtml(path)}</a>`;
+  function renderRow(rule, cp) {
+    const title = zh ? cp.item_zh || rule.title_zh || cdata.eval_ui_zh?.[cp.id]?.title || cp.item : cp.item || rule.title;
+    const source = rule.source_file;
+    const details = cp.details_file;
+    const points = cp.max_points == null ? '' : ` (${cp.earned_points} / ${cp.max_points})`;
+    return `<tr><td><strong>${escapeHtml(title)}</strong><details class="probe-code"><summary>${zh ? '参数与证据' : 'Parameters and evidence'}</summary>${pre(rule.params || {})}<p>${escapeHtml(cp.evidence)}</p>${[source, details].filter(Boolean).map(link).join(' · ')}</details></td><td>${escapeHtml(String(cp.score))}${escapeHtml(points)}</td></tr>`;
+  }
+  for (const rubric of cdata.eval_spec.rubrics) {
+    for (const rule of rubric.checkpoints) {
+      const cp = results.get(rule.id);
+      const id = cp.dimension || rubric.dimension;
+      if (!groups.has(id)) groups.set(id, {rows: []});
+      groups.get(id).rows.push(renderRow(rule, cp));
+    }
+  }
+  const sections = Array.from(groups, ([id, {dimension, rows}]) => {
+    const label = dimensionNames[id]?.[lang] || dimension?.[`name_${lang}`] || dimension?.name || id;
+    const subtotal = dimension ? ` · ${dimension.score} / ${dimension.max_score}` : '';
+    return `<section><h4>${escapeHtml(label)}${escapeHtml(subtotal)}</h4><table class="rubric-table"><thead><tr><th>${zh ? '评分项' : 'Checkpoint'}</th><th>${zh ? '得分' : 'Score'}</th></tr></thead><tbody>${rows.join('')}</tbody></table></section>`;
+  }).join('');
+  return `<section class="result-card"><h3>${zh ? '修订评测' : 'Revised evaluation'}</h3><div class="score-big">${report.total_score} / 100</div><p>G0 ${report.g0_passed ? (zh ? '通过' : 'passed') : (zh ? '未通过' : 'failed')}</p>${sections}<details><summary>${zh ? '修订文件与重放入口' : 'Revision files and replay'}</summary>${revision.files.map(p => `<p>${link(p)}</p>`).join('')}</details></section>`;
+}
+
       function gateLabel(pass) {
         return lang === 'zh' ? (pass ? 'G0 通过' : 'G0 未通过') : (pass ? 'G0 passed' : 'G0 failed');
       }
@@ -1113,8 +1143,9 @@
             }).join("");
           }
         } else {
-          const evals = cdata.evaluation_results || [];
-          const espec = cdata.eval_spec || null;
+          const revision = cdata.bay_revision;
+          const evals = revision ? cdata.evaluation_results.slice(1) : cdata.evaluation_results || [];
+          const espec = revision?.frozen_spec || cdata.eval_spec || null;
           const evalSrc = bundle.evaluator_source || "";
           const DIM_NAMES = {
             D1: { zh: "D1 · 空间布局与几何建模", en: "D1 · Spatial Layout & Geometry" },
@@ -1174,6 +1205,7 @@
 
           const backendCodeDrawers = `
             <details class="aux-doc"><summary>${lang === 'zh' ? '下载冻结评测源码与配置' : 'Download frozen evaluator source and configuration'}</summary>
+              ${revision ? `<p>${lang === "zh" ? "公开冻结源码与实际执行版的差异仅涉及另一题 4d_028_rec_vid，装卸湾评分逻辑一致。" : "The public frozen source differs from the executed version only for 4d_028_rec_vid. Loading-bay scoring is identical."}</p>` : ""}
               ${frozen.sources.map(name => `<p><a href="${releasePath}/evaluator/${encodeURIComponent(name)}">${escapeHtml(name)}</a></p>`).join('')}
               <p><a href="${releasePath}/specs/${encodeURIComponent(cdata.task_id)}.eval_spec.json">${escapeHtml(cdata.task_id)}.eval_spec.json</a></p>
             </details>
@@ -1263,7 +1295,7 @@
             </div>`;
           } else {
             const uiZhMap = cdata.eval_ui_zh || {};
-            tabBody = evals.map(ev => {
+            tabBody = (revision ? revisedEvaluation(cdata, revision, lang, escapeHtml, DIM_NAMES) : "") + evals.map(ev => {
               const dims = (ev.dimensions || []).map(d => {
                 const dName = (d.id && DIM_NAMES[d.id]) ? DIM_NAMES[d.id][lang] : (lang === "zh" ? (d.name_zh || d.name) : (d.name_en || d.name));
                 const pct = Math.min(100, Math.round((d.score / (d.max_score || 100)) * 100));
@@ -1311,7 +1343,7 @@
               return `<div class="result-card">
                 <div class="score-banner">
                   <div>
-                    <div style="font-size:12px;font-weight:700;color:var(--green);">${lang === "zh" ? "冻结复评" : "Frozen re-evaluation"} · ${escapeHtml(provenance.release)} · ${escapeHtml(provenance.source_run)}${ev.model_name ? ` · ${escapeHtml(ev.model_name)}` : ""} · ${(ev.aggregation_revision ? (lang === "zh" ? "独立计分 · " : "Independent scoring · ") : "") + escapeHtml(ev.judge_revision || (lang === "zh" ? "原版评分准则" : "Original rubric"))}</div>
+                    <div style="font-size:12px;font-weight:700;color:var(--green);">${revision ? (lang === "zh" ? "历史冻结成绩" : "Historical frozen score") : (lang === "zh" ? "冻结复评" : "Frozen re-evaluation")} · ${escapeHtml(provenance.release)} · ${escapeHtml(provenance.source_run)}${ev.model_name ? ` · ${escapeHtml(ev.model_name)}` : ""} · ${(ev.aggregation_revision ? (lang === "zh" ? "独立计分 · " : "Independent scoring · ") : "") + escapeHtml(ev.judge_revision || (lang === "zh" ? "原版评分准则" : "Original rubric"))}</div>
                     <div class="score-big">${ev.total_score} <span style="font-size:16px;font-weight:600;">/ 100</span></div>
                   </div>
                   <div style="flex:1;min-width:240px;font-size:13.5px;color:var(--text);"><strong>${gateLabel(ev.g0_passed)}</strong> ${escapeHtml(takeaway)}

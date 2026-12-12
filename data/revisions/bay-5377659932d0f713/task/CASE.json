@@ -1,0 +1,56 @@
+{
+  "schema_version": "benchmark.3d.v1",
+  "task_id": "3d_001_rec_img",
+  "original_task_id": "3d_001_rec_img",
+  "track": "3D_Track",
+  "task_type": "reconstruction",
+  "subtype": "3d_multi_view_rec",
+  "modality": "multiview_image",
+  "title": "13-View Calibrated Multi-Zone Industrial Loading-Bay 3D Geometry, Hollow Negative-Space Topology & MuJoCo Physics Reconstruction",
+  "status": "active",
+  "num_input_views": 13,
+  "prompt": "PROMPT.md",
+  "protocol": "PROTOCOL.md",
+  "manifest_spec": "SCENE_MANIFEST.md",
+  "inputs": "inputs.json",
+  "camera_format": "CAMERA_FORMAT.md",
+  "deliverable": {
+    "blender_scene": "submission/scene.blend",
+    "mujoco_scene": "submission/simulation/scene.xml",
+    "coordinate_transform": "submission/coordinate_transform.json",
+    "scene_manifest": "submission/scene_manifest.json",
+    "render_script": "submission/render.py",
+    "report": "submission/REPORT.md"
+  },
+  "blender_version": "4.5 LTS",
+  "mujoco_version": "3.x / 4.x",
+  "time_limit_hours": 4,
+  "time_limit_seconds": 14400,
+  "early_completion_allowed": true,
+  "difficulty_score": 6.6,
+  "difficulty_tier": "hard",
+  "tags": {
+    "environment": "indoor",
+    "scene_domain": "industrial_workshop",
+    "spatial_complexity": "multi_zone",
+    "capabilities": [
+      "multiview_geometry_reconstruction",
+      "mesh_topology_repair",
+      "watertight_multibody_decoupling",
+      "hollow_negative_space_topology",
+      "pbr_material_relighting",
+      "mujoco_physics_export",
+      "articulated_mechanisms",
+      "multi_zone_architecture"
+    ],
+    "quantitative_metrics": {
+      "input_files_count": 29,
+      "edit_or_interaction_count": null,
+      "shot_count": 4,
+      "duration_seconds": null,
+      "frames": null,
+      "deliverable_count": 6
+    }
+  },
+  "plausibility_score": 89
+}

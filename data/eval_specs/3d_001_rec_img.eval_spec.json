@@ -182,30 +182,6 @@
       "dimension": "D2",
       "checkpoints": [
         {
-          "id": "CP_D2_view05_loading_zone_structural_edge_ssim",
-          "title": "Calibrated View 05 structural boundary alignment against images/0005_view_05.jpg (Edge-SSIM)",
-          "source": "code_image",
-          "critical": false,
-          "params": {
-            "metric": "edge_ssim",
-            "ref_image": "images/0005_view_05.jpg",
-            "cand_render_substr": "view_05",
-            "roi_xywh_norm": [
-              0.04,
-              0.18,
-              0.92,
-              0.64
-            ],
-            "candidate_camera": "0005_view_05",
-            "calibration_file": "cameras/0005_view_05.json"
-          },
-          "norm": {
-            "tau_floor": 0.2,
-            "tau_ceil": 0.48
-          },
-          "max_points": 9.0
-        },
-        {
           "id": "CP_D2_multiview_spatial_and_pbr_fidelity_vlm",
           "title": "Cross-view object identity, PBR material response, and interior luminaire lighting alignment against calibrated photographs Views 01, 03, 05, 06, 09, and 12 (0-4 anchored)",
           "source": "vlm_api",
@@ -241,7 +217,7 @@
             "include_quadrants": true,
             "calibrated_pairs": true
           },
-          "max_points": 9.0
+          "max_points": 6
         }
       ]
     },
@@ -276,7 +252,7 @@
             "eps_tol": 0.02,
             "eps_max": 0.12
           },
-          "max_points": 6.0
+          "max_points": 4
         },
         {
           "id": "CP_D3_skips_crates_and_rack_uprights_slab_contact",
@@ -304,7 +280,7 @@
             "eps_tol": 0.02,
             "eps_max": 0.12
           },
-          "max_points": 6.0
+          "max_points": 4
         },
         {
           "id": "CP_D3_multizone_10pair_bvh_non_penetration",
@@ -367,7 +343,7 @@
             "eps_tol": 0.005,
             "eps_max": 0.065
           },
-          "max_points": 6.0
+          "max_points": 6
         },
         {
           "id": "CP_D3_grounded_seating_and_support_closure_vlm",
@@ -401,7 +377,7 @@
             "include_quadrants": true,
             "calibrated_pairs": true
           },
-          "max_points": 6.0
+          "max_points": 4
         }
       ]
     },
@@ -430,7 +406,7 @@
             "eps_tol": 0.02,
             "eps_max": 0.12
           },
-          "max_points": 4.5
+          "max_points": 2
         },
         {
           "id": "CP_D3_dock_wooden_crate_to_raised_dock_contact",
@@ -453,7 +429,7 @@
             "eps_tol": 0.02,
             "eps_max": 0.12
           },
-          "max_points": 4.5
+          "max_points": 2
         },
         {
           "id": "CP_D3_strapped_timber_bundle_to_cart_contact",
@@ -476,24 +452,7 @@
             "eps_tol": 0.02,
             "eps_max": 0.12
           },
-          "max_points": 4.5
-        },
-        {
-          "id": "CP_D3_mujoco_10body_passive_gravity_settling",
-          "title": "MuJoCo passive gravity equilibrium: >=10 decoupled non-welded DOF bodies in submission/simulation/scene.xml settle over 3.0s with <5.0mm drift and 0.0mm initial penetration",
-          "source": "code_mujoco",
-          "probe_type": "mujoco_gravity_settling",
-          "critical": false,
-          "params": {
-            "min_movable_bodies": 10,
-            "settle_seconds": 3.0
-          },
-          "norm": {
-            "kind": "lower_better",
-            "eps_tol": 0.005,
-            "eps_max": 0.05
-          },
-          "max_points": 4.5
+          "max_points": 2
         }
       ]
     },
@@ -742,116 +701,269 @@
       ]
     },
     {
-      "id": "R6_mujoco_articulated_wheel_and_hinge_kinematics_to_D4",
+      "id": "R_D2_image",
+      "dimension": "D2",
+      "checkpoints": [
+        {
+          "id": "CP_D2_image_edge",
+          "title": "Structural edge alignment across 13 calibrated views",
+          "title_zh": "13 个标定视角的结构边缘对齐",
+          "source": "code_image",
+          "probe_type": "bay_image_edge",
+          "critical": false,
+          "max_points": 6,
+          "source_file": "image/evaluate.py",
+          "params": {
+            "module": "image",
+            "check": "edge",
+            "config_file": "image/config.json",
+            "calibrated_views": 13,
+            "aggregation": "equal views within each group, then a weighted sum over six groups"
+          }
+        },
+        {
+          "id": "CP_D2_image_lpips",
+          "title": "Perceptual appearance across 13 calibrated views (LPIPS)",
+          "title_zh": "13 个标定视角的彩色外观相似度（LPIPS）",
+          "source": "code_image",
+          "probe_type": "bay_image_lpips",
+          "critical": false,
+          "max_points": 6,
+          "source_file": "image/evaluate.py",
+          "params": {
+            "module": "image",
+            "check": "lpips",
+            "config_file": "image/config.json",
+            "calibrated_views": 13,
+            "aggregation": "equal views within each group, then a weighted sum over six groups"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R_D3_physics",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_physics_mobility",
+          "title": "Independent degrees of freedom for the specified movable objects",
+          "title_zh": "指定可动物件的独立自由度",
+          "source": "code_mujoco",
+          "probe_type": "bay_physics_mobility",
+          "critical": false,
+          "max_points": 3,
+          "source_file": "physics/evaluate.py",
+          "params": {
+            "module": "physics",
+            "check": "mobility"
+          }
+        },
+        {
+          "id": "CP_D3_physics_wheel_hinges",
+          "title": "Additional wheel hinges and articulated joint inventory",
+          "title_zh": "额外车轮铰链与全场景关节数量",
+          "source": "code_mujoco",
+          "probe_type": "bay_physics_wheel_hinges",
+          "critical": false,
+          "max_points": 1,
+          "source_file": "physics/evaluate.py",
+          "params": {
+            "module": "physics",
+            "check": "wheel_hinges"
+          }
+        },
+        {
+          "id": "CP_D3_physics_load_paths",
+          "title": "Measured load-bearing contacts in the parked scene",
+          "title_zh": "停放状态下实际传递载荷的支撑接触",
+          "source": "code_mujoco",
+          "probe_type": "bay_physics_load_paths",
+          "critical": false,
+          "max_points": 6,
+          "source_file": "physics/evaluate.py",
+          "params": {
+            "module": "physics",
+            "check": "load_paths"
+          }
+        },
+        {
+          "id": "CP_D3_physics_settling",
+          "title": "Initial penetration and peak origin/corner drift through three seconds",
+          "title_zh": "初始穿透及三秒内刚体中心与角点的最大漂移",
+          "source": "code_mujoco",
+          "probe_type": "bay_physics_settling",
+          "critical": false,
+          "max_points": 5,
+          "source_file": "physics/evaluate.py",
+          "params": {
+            "module": "physics",
+            "check": "settling",
+            "duration_s": 3.0,
+            "max_drift_m": 0.005,
+            "observation": "peak throughout simulation"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R_D3_clearance",
+      "dimension": "D3",
+      "checkpoints": [
+        {
+          "id": "CP_D3_clearance_skips",
+          "title": "Collision clearance inside the open skips",
+          "title_zh": "料斗开口与内腔的碰撞净空",
+          "source": "code_mujoco",
+          "probe_type": "bay_clearance_skips",
+          "critical": false,
+          "max_points": 1,
+          "source_file": "clearance/evaluate.py",
+          "params": {
+            "module": "clearance",
+            "check": "skips",
+            "geometry": "collision shapes in reset pose",
+            "samples": "relative to canonical entity visual bounds"
+          }
+        },
+        {
+          "id": "CP_D3_clearance_rack",
+          "title": "Collision clearance inside open rack bays",
+          "title_zh": "货架空档的碰撞净空",
+          "source": "code_mujoco",
+          "probe_type": "bay_clearance_rack",
+          "critical": false,
+          "max_points": 1,
+          "source_file": "clearance/evaluate.py",
+          "params": {
+            "module": "clearance",
+            "check": "rack",
+            "geometry": "collision shapes in reset pose",
+            "samples": "relative to canonical entity visual bounds"
+          }
+        },
+        {
+          "id": "CP_D3_clearance_undercarriage",
+          "title": "Collision clearance under vehicle chassis",
+          "title_zh": "车辆底盘下方的碰撞净空",
+          "source": "code_mujoco",
+          "probe_type": "bay_clearance_undercarriage",
+          "critical": false,
+          "max_points": 1,
+          "source_file": "clearance/evaluate.py",
+          "params": {
+            "module": "clearance",
+            "check": "undercarriage",
+            "geometry": "collision shapes in reset pose",
+            "samples": "relative to canonical entity visual bounds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R_D4_interaction",
       "dimension": "D4",
       "checkpoints": [
         {
-          "id": "CP_D4_sweep_flatbed_wheel_l_hinge_motor",
-          "title": "flatbed_wheel_l_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "id": "CP_D4_interaction_wheel_l",
+          "title": "Left flatbed wheel sweep through 600 steps",
+          "title_zh": "平板拖车左轮前 600 步的行程与沿途碰撞",
           "source": "code_mujoco",
-          "probe_type": "mujoco_actuator_sweep",
+          "probe_type": "bay_interaction_wheel_l",
           "critical": false,
+          "max_points": 1.25,
+          "source_file": "interaction/evaluate.py",
           "params": {
-            "min_articulated_joints": 1,
-            "actuator_names": [
-              "flatbed_wheel_l_hinge_motor"
-            ],
-            "min_travel_rad_or_m": 0.35,
-            "require_named_actuator": true,
-            "required_joint": "flatbed_wheel_l_hinge"
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.4,
-            "tau_ceil": 1.0
-          },
-          "max_points": 2.25
+            "module": "interaction",
+            "check": "wheel_l",
+            "steps": 600,
+            "minimum_travel_rad": 0.35,
+            "observation": "peak displacement from parked angle and collision checks during the sweep"
+          }
         },
         {
-          "id": "CP_D4_sweep_flatbed_wheel_r_hinge_motor",
-          "title": "flatbed_wheel_r_hinge_motor: reach required travel (0.35 rad for hinge, m for slide)",
+          "id": "CP_D4_interaction_wheel_r",
+          "title": "Right flatbed wheel sweep through 600 steps",
+          "title_zh": "平板拖车右轮前 600 步的行程与沿途碰撞",
           "source": "code_mujoco",
-          "probe_type": "mujoco_actuator_sweep",
+          "probe_type": "bay_interaction_wheel_r",
           "critical": false,
+          "max_points": 1.25,
+          "source_file": "interaction/evaluate.py",
           "params": {
-            "min_articulated_joints": 1,
-            "actuator_names": [
-              "flatbed_wheel_r_hinge_motor"
-            ],
-            "min_travel_rad_or_m": 0.35,
-            "require_named_actuator": true,
-            "required_joint": "flatbed_wheel_r_hinge"
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.4,
-            "tau_ceil": 1.0
-          },
-          "max_points": 2.25
+            "module": "interaction",
+            "check": "wheel_r",
+            "steps": 600,
+            "minimum_travel_rad": 0.35,
+            "observation": "peak displacement from parked angle and collision checks during the sweep"
+          }
         },
         {
-          "id": "CP_D4_sweep_wire_cage_gate_hinge_motor",
-          "title": "wire_cage_gate_hinge_motor: reach required travel (0.3 rad for hinge, m for slide)",
+          "id": "CP_D4_interaction_gate",
+          "title": "Wire cage gate sweep through 600 steps",
+          "title_zh": "铁丝笼门前 600 步的行程与沿途碰撞",
           "source": "code_mujoco",
-          "probe_type": "mujoco_actuator_sweep",
+          "probe_type": "bay_interaction_gate",
           "critical": false,
+          "max_points": 1.25,
+          "source_file": "interaction/evaluate.py",
           "params": {
-            "min_articulated_joints": 1,
-            "actuator_names": [
-              "wire_cage_gate_hinge_motor"
-            ],
-            "min_travel_rad_or_m": 0.3,
-            "require_named_actuator": true,
-            "required_joint": "wire_cage_gate_hinge"
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.4,
-            "tau_ceil": 1.0
-          },
-          "max_points": 2.25
+            "module": "interaction",
+            "check": "gate",
+            "steps": 600,
+            "minimum_travel_rad": 0.3,
+            "observation": "peak displacement from parked angle and collision checks during the sweep"
+          }
         },
         {
-          "id": "CP_D4_sweep_compactor_lid_hinge_motor",
-          "title": "compactor_lid_hinge_motor: reach required travel (0.3 rad for hinge, m for slide)",
+          "id": "CP_D4_interaction_lid",
+          "title": "Compactor lid sweep through 600 steps",
+          "title_zh": "压实机盖前 600 步的行程与沿途碰撞",
           "source": "code_mujoco",
-          "probe_type": "mujoco_actuator_sweep",
+          "probe_type": "bay_interaction_lid",
           "critical": false,
+          "max_points": 1.25,
+          "source_file": "interaction/evaluate.py",
           "params": {
-            "min_articulated_joints": 1,
-            "actuator_names": [
-              "compactor_lid_hinge_motor"
-            ],
-            "min_travel_rad_or_m": 0.3,
-            "require_named_actuator": true,
-            "required_joint": "compactor_lid_hinge"
-          },
-          "norm": {
-            "kind": "higher_better",
-            "tau_floor": 0.4,
-            "tau_ceil": 1.0
-          },
-          "max_points": 2.25
+            "module": "interaction",
+            "check": "lid",
+            "steps": 600,
+            "minimum_travel_rad": 0.3,
+            "observation": "peak displacement from parked angle and collision checks during the sweep"
+          }
         },
         {
-          "id": "CP_D4_articulated_joint_inventory",
-          "title": "At least 6 hinge or slide joints",
-          "critical": false,
+          "id": "CP_D4_interaction_perturb",
+          "title": "Horizontal impulse and recovery on the original support",
+          "title_zh": "水平冲量作用后货物与支撑物的恢复",
           "source": "code_mujoco",
-          "probe_type": "articulated_joint_inventory",
+          "probe_type": "bay_interaction_perturb",
+          "critical": false,
+          "max_points": 2,
+          "source_file": "interaction/evaluate.py",
           "params": {
-            "minimum": 6
-          },
-          "norm": {
-            "kind": "identity"
-          },
-          "max_points": 1.0
+            "module": "interaction",
+            "check": "perturb"
+          }
+        },
+        {
+          "id": "CP_D4_interaction_drop",
+          "title": "Lift, release, gravity-driven recontact and final support",
+          "title_zh": "货物抬起、释放、重新接触与最终承重",
+          "source": "code_mujoco",
+          "probe_type": "bay_interaction_drop",
+          "critical": false,
+          "max_points": 3,
+          "source_file": "interaction/evaluate.py",
+          "params": {
+            "module": "interaction",
+            "check": "drop"
+          }
         }
       ]
     }
   ],
   "visual_target": "Detailed 3D Geometry & PBR Materials · MuJoCo Physics. Inspect hollow skips, under-chassis clearance and the four connected loading zones.",
-  "judge_revision": "final35-20261212",
+  "judge_revision": "bay-20261212-r1",
   "aggregation_revision": "independent-v1",
   "inspection_frame": 1,
   "inspection_cameras": [
@@ -863,5 +975,7 @@
     "0001_view_01",
     "0006_view_06"
   ],
-  "static_evidence_revision": "static-evidence-v3"
+  "static_evidence_revision": "static-evidence-v3",
+  "parent_release": "final35-b62725c9bd53",
+  "revision_runner": "replay.py"
 }

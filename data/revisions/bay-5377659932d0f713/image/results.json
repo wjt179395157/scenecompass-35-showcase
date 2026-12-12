@@ -1,0 +1,1127 @@
+{
+  "task_id": "3d_001_rec_img",
+  "checks": {
+    "edge": {
+      "normalized": 0.18743061402210298,
+      "weighted_raw": 0.3169012531560479,
+      "evidence": "Across 13 independently rendered calibrated views, the six-region weighted mean edge was 0.316901. Per-view JPEG and wrong-camera reference anchors gave a weighted normalized score of 0.187431."
+    },
+    "lpips": {
+      "normalized": 0.5570372037896658,
+      "weighted_raw": 0.22855246886610986,
+      "evidence": "Across 13 independently rendered calibrated views, the six-region weighted mean lpips was 0.228552. Per-view JPEG and wrong-camera reference anchors gave a weighted normalized score of 0.557037."
+    }
+  },
+  "groups_normalized": {
+    "north_loading": {
+      "edge": 0.15132926798932805,
+      "lpips": 0.5643721135742936
+    },
+    "east_storage": {
+      "edge": 0.13971678318597347,
+      "lpips": 0.4846814366105402
+    },
+    "west_passage": {
+      "edge": 0.20022078617329453,
+      "lpips": 0.5580700507739682
+    },
+    "south_timber": {
+      "edge": 0.13165232239114938,
+      "lpips": 0.5292809562872935
+    },
+    "west_vehicles_columns": {
+      "edge": 0.2555396388890954,
+      "lpips": 0.6005189894258072
+    },
+    "gray_partition": {
+      "edge": 0.36308970905335425,
+      "lpips": 0.6794983553351602
+    }
+  },
+  "views": {
+    "0001_view_01": {
+      "camera_sha256": "a0d445a9caaca0aa825e0d354b429e062dd1d9713e5f17e49a04850ffcc91d15",
+      "ref_sha256": "593a3c7ae5de60cc3e76776744d0b169351f8ebe9494e21fb1ee287f4e23fb66",
+      "render_sha256": "900a0510cfecd06eded938013dd7cc25554134ee9faaf10635d91deaa69c1505",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 1.751838047834913e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.45165201423720425,
+        "lpips": 0.1469375491142273
+      },
+      "normalized": {
+        "edge": 0.3676336872897542,
+        "lpips": 0.7115277666617316
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9791767837025812,
+          "lpips": 0.01114286296069622
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.14496920676118885,
+          "lpips": 0.481880322098732
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.4701467659267743,
+          "lpips": 0.20724084973335266
+        }
+      },
+      "group": "gray_partition",
+      "weight": 0.05
+    },
+    "0002_view_02": {
+      "camera_sha256": "a6f5793a9c222ee6c3904c973de2ba36d22e1108751c92c8cdbc2b7e333df787",
+      "ref_sha256": "405057eb139756fceb724072527761e72781661f05f099a4290dc8ddd7f93572",
+      "render_sha256": "3b5a8a04887acffbc18c0aead4168a3442ff74cb6e010c2b5baeb646736a3350",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 6.268709769367592e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.33253645226686585,
+        "lpips": 0.2574668228626251
+      },
+      "normalized": {
+        "edge": 0.21199053554196115,
+        "lpips": 0.5121161346088938
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9802430920842998,
+          "lpips": 0.02830444648861885
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.1582902234561286,
+          "lpips": 0.4980112612247467
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.36998577132702565,
+          "lpips": 0.20670568943023682
+        }
+      },
+      "group": "east_storage",
+      "weight": 0.1
+    },
+    "0003_view_03": {
+      "camera_sha256": "c568f3012a93ea323c2988a6181df785a41c0f79ed7d380b160e665fdd29d2c1",
+      "ref_sha256": "8e74ed969c860eec5a5cedafae6b077809a1053982208e290ca9c0ffe1b0af5d",
+      "render_sha256": "6362543c3a934ae09c9b23169ed586e74d8016b84c945319290ebfdacf886fd7",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 7.355055735385515e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.2050417585440242,
+        "lpips": 0.2862153947353363
+      },
+      "normalized": {
+        "edge": 0.0674430308299858,
+        "lpips": 0.4572467386121865
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9829844485836242,
+          "lpips": 0.04067077487707138
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.14878051707263307,
+          "lpips": 0.4930763840675354
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.19238795128409802,
+          "lpips": 0.21143725514411926
+        }
+      },
+      "group": "east_storage",
+      "weight": 0.1
+    },
+    "0004_view_04": {
+      "camera_sha256": "73bd5ba07106cb7ebc8e783c2d02130daafcca8fb368c847fdc3a1e2e543b32c",
+      "ref_sha256": "8f67e30a3b39e174dbe42cae2e4ffa9f4cda01885fdb75b488a76d6178315eef",
+      "render_sha256": "82a6c7514fb385473e11f59696ff5a9cc35fcc58b7f55860f8dcc27940608831",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 8.792355338747725e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.24839575778046058,
+        "lpips": 0.2489350140094757
+      },
+      "normalized": {
+        "edge": 0.11783986971558832,
+        "lpips": 0.5266591600674726
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9842914561859427,
+          "lpips": 0.037546247243881226
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.15009404333276077,
+          "lpips": 0.48413515090942383
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.2127125822099708,
+          "lpips": 0.2380075305700302
+        }
+      },
+      "group": "north_loading",
+      "weight": 0.125
+    },
+    "0005_view_05": {
+      "camera_sha256": "9e3d3d089e33597fa9bf71dc298cfc85cfff957434072d249cfbeb9dfb1b9e50",
+      "ref_sha256": "87453c55a1209ff0ac1e7036953ad735ed24bbe10bc2ebeb04dd48769137cd1b",
+      "render_sha256": "2759ccccacf0e6056a86840af1ed377354347c899f29d62a29488f403efc4a97",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 7.165844130979756e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.312232246693352,
+        "lpips": 0.20684349536895752
+      },
+      "normalized": {
+        "edge": 0.1848186662630678,
+        "lpips": 0.6020850670811145
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9821776548482275,
+          "lpips": 0.0320982001721859
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.16034160386343627,
+          "lpips": 0.47125059366226196
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.24776876042546597,
+          "lpips": 0.21534878015518188
+        }
+      },
+      "group": "north_loading",
+      "weight": 0.125
+    },
+    "0006_view_06": {
+      "camera_sha256": "e94ed3f4121bd28004e0b19640f3a66e806e7ca0afbeb53c59ecb3b157e5b265",
+      "ref_sha256": "616f65faa7d98ae27480d8078eea31da25517472a045d1be78f08479e94008b0",
+      "render_sha256": "ebdf90f686904aa4e79e744fb878c1d39034bc793fb5ffaea1296c5cd6fc861e",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 5.922441372902905e-07,
+        "rotation_error_deg": 0.024405590590954682
+      },
+      "raw": {
+        "edge": 0.39637178356373093,
+        "lpips": 0.21868765354156494
+      },
+      "normalized": {
+        "edge": 0.24843893201724362,
+        "lpips": 0.549380939521869
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9738053987132373,
+          "lpips": 0.03490540385246277
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.20549309549697375,
+          "lpips": 0.44274933636188507
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.36921102267443145,
+          "lpips": 0.159697026014328
+        }
+      },
+      "group": "west_vehicles_columns",
+      "weight": 0.05
+    },
+    "0007_view_07": {
+      "camera_sha256": "f9b06fcd67c9a1d72336a43d5d052defa8c1b9b2fa0052197999ba41f80679e4",
+      "ref_sha256": "7537680fb427d441c8633c887ad2354320c2e9174950685814916f5ce49eece3",
+      "render_sha256": "8b211e29fc5ff7c9a3d987984c425436ac1b460cc7c20be8b8ddd75ea50d0d44",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 5.759565689559394e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.3799459468583372,
+        "lpips": 0.1892663687467575
+      },
+      "normalized": {
+        "edge": 0.2626403457609472,
+        "lpips": 0.6516570393297454
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9757983712052297,
+          "lpips": 0.03589394688606262
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.16770910171325332,
+          "lpips": 0.4761853814125061
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.3499207697086603,
+          "lpips": 0.2049764096736908
+        }
+      },
+      "group": "west_vehicles_columns",
+      "weight": 0.05
+    },
+    "0008_view_08": {
+      "camera_sha256": "7412950507d580634c0c8f79dc71e18dc901c43c8f7d98d0349709f96c44acd9",
+      "ref_sha256": "111badc1820ccbcbd6229d6e5cbc89e2e752e16f9d37fa92a4b2465fb749733a",
+      "render_sha256": "04c9515f0753359476409e8e36ba367e52835736831e73b7d5249b503f0e9f2b",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 4.162360235721417e-07,
+        "rotation_error_deg": 0.013289283937019983
+      },
+      "raw": {
+        "edge": 0.38204167278912465,
+        "lpips": 0.213613361120224
+      },
+      "normalized": {
+        "edge": 0.2642000403178663,
+        "lpips": 0.604440542007683
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9797386267808544,
+          "lpips": 0.03516969084739685
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.16742959342627872,
+          "lpips": 0.48628687858581543
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.29911048609749646,
+          "lpips": 0.19382339715957642
+        }
+      },
+      "group": "west_passage",
+      "weight": 0.06666666666666667
+    },
+    "0009_view_09": {
+      "camera_sha256": "c02330c1431c2e7e8d70b2184cfb4b9ba38830ee241974ac3195b28ff6d915d5",
+      "ref_sha256": "c9bf2e69264664b01270eeae47247822802af6b6d3d5eb3a19cf8eed86d9f11a",
+      "render_sha256": "30535046730e8f9489f281fd6f89b578167169c0b12a101b8ece94136abb9405",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 3.553632231966704e-07,
+        "rotation_error_deg": 0.009890403430958795
+      },
+      "raw": {
+        "edge": 0.35287123021096717,
+        "lpips": 0.2318035215139389
+      },
+      "normalized": {
+        "edge": 0.19594011637564046,
+        "lpips": 0.5377699917461344
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9775863833475321,
+          "lpips": 0.03276944160461426
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.2006353553710895,
+          "lpips": 0.46336476504802704
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.30687221913610957,
+          "lpips": 0.17760290205478668
+        }
+      },
+      "group": "west_passage",
+      "weight": 0.06666666666666667
+    },
+    "0010_view_10": {
+      "camera_sha256": "85544d649911ee76c9b3fed4c03add7173c83628ed14f30956afedf9ec686305",
+      "ref_sha256": "b75fcaf9b297963cf010aa6acb4977ddfa6b9b4bee130900529226b48a023f88",
+      "render_sha256": "63a38fdcdf2cac52a867368530839bf6161777a72c19ed08e215ea26e26ca2c1",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 3.726032544337494e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.31431493105890185,
+        "lpips": 0.23150776326656342
+      },
+      "normalized": {
+        "edge": 0.16574884870521236,
+        "lpips": 0.532782729002067
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9767629839422263,
+          "lpips": 0.030476443469524384
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.18269988692979622,
+          "lpips": 0.46075017750263214
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.40815666640018133,
+          "lpips": 0.16040542721748352
+        }
+      },
+      "group": "south_timber",
+      "weight": 0.075
+    },
+    "0011_view_11": {
+      "camera_sha256": "4bac12dd88cede29cceee95ff187edc84558903d00e442da644c79e451aa56fe",
+      "ref_sha256": "94d023fd0b52cf6e7d50a1ac0b78dd61fb6955903b33a67d78380a3f465bb0a4",
+      "render_sha256": "0a25295595961cd6973c35186c56cdcfbf1d0c66d9fac9282414c009684b3ed4",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 3.966282105310337e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.4764178995463671,
+        "lpips": 0.1820693463087082
+      },
+      "normalized": {
+        "edge": 0.35854573081695423,
+        "lpips": 0.6474689440085889
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.969882736616679,
+          "lpips": 0.021471429616212845
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.20059198468390715,
+          "lpips": 0.4770282208919525
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.3476878031096251,
+          "lpips": 0.1802467554807663
+        }
+      },
+      "group": "gray_partition",
+      "weight": 0.05
+    },
+    "0012_view_12": {
+      "camera_sha256": "7aca43f93e6dcc4bf7e5d2d401071358065fc59ad0663c86870da27ee8ce65d7",
+      "ref_sha256": "68c15942b5734108bfc0004b3fbe73ac28d3eb592a24f535bd057f462686b4c8",
+      "render_sha256": "7daf611fc677da5803941d276c7883d0a4cb10876be0c11994341c84ee40ab0a",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 2.955187643568065e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.22938639213132206,
+        "lpips": 0.23237766325473785
+      },
+      "normalized": {
+        "edge": 0.09755579607708638,
+        "lpips": 0.5257791835725201
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.9829964993185708,
+          "lpips": 0.025081610307097435
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.14791982209984075,
+          "lpips": 0.46221141517162323
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.39250381839999876,
+          "lpips": 0.16327136754989624
+        }
+      },
+      "group": "south_timber",
+      "weight": 0.075
+    },
+    "0013_view_13": {
+      "camera_sha256": "b6a1b75691241aec45f19c0b45a2d7253ba2a637b399f67abfe663acae73714f",
+      "ref_sha256": "2f785e19ede0a0d5b9405942aee12614f12f46287fbc1f9cf4d9aa78b0bcadcb",
+      "render_sha256": "299bcc9b6eed33a05316f875fecb9b34153b43a901ed969bce8fba074d7e2703",
+      "projection": {
+        "size": [
+          384,
+          256
+        ],
+        "actual_K": [
+          [
+            210.84061431884766,
+            0.0,
+            192.8189696073532
+          ],
+          [
+            0.0,
+            210.90892028808594,
+            127.78778325021267
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "expected_K": [
+          [
+            210.84061855670106,
+            0.0,
+            192.81896907216495
+          ],
+          [
+            0.0,
+            211.04491414752115,
+            127.78764691656592
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "max_K_error_px": 0.13599385943521725,
+        "center_error_m": 4.975537032624187e-07,
+        "rotation_error_deg": 0.0
+      },
+      "raw": {
+        "edge": 0.271106347992661,
+        "lpips": 0.238170325756073
+      },
+      "normalized": {
+        "edge": 0.14052220182637676,
+        "lpips": 0.5319996185680871
+      },
+      "controls": {
+        "full_jpeg": {
+          "edge": 0.982019696958405,
+          "lpips": 0.03070310689508915
+        },
+        "zero_wrong_view_median": {
+          "edge": 0.1548740156197786,
+          "lpips": 0.4740087687969208
+        },
+        "identity": {
+          "edge": 1.0,
+          "lpips": 0.0
+        },
+        "translated": {
+          "edge": 0.2679270624325793,
+          "lpips": 0.200544074177742
+        }
+      },
+      "group": "west_passage",
+      "weight": 0.06666666666666667
+    }
+  },
+  "config": {
+    "version": "bay-d2-1",
+    "width": 384,
+    "samples": 16,
+    "seed": 42,
+    "max_k_error_px": 0.5,
+    "max_center_error_m": 0.002,
+    "max_rotation_error_deg": 0.05,
+    "groups": {
+      "north_loading": [
+        0.25,
+        [
+          4,
+          5
+        ]
+      ],
+      "east_storage": [
+        0.2,
+        [
+          2,
+          3
+        ]
+      ],
+      "west_passage": [
+        0.2,
+        [
+          8,
+          9,
+          13
+        ]
+      ],
+      "south_timber": [
+        0.15,
+        [
+          10,
+          12
+        ]
+      ],
+      "west_vehicles_columns": [
+        0.1,
+        [
+          6,
+          7
+        ]
+      ],
+      "gray_partition": [
+        0.1,
+        [
+          1,
+          11
+        ]
+      ]
+    },
+    "normalization": "Per-view linear interpolation clipped to [0,1]. Full-credit endpoint is the photo re-encoded at JPEG quality 85. Zero-credit endpoint is the median distance or similarity to the twelve other calibrated photos. Identity and 5% horizontal translation are diagnostic controls. Each endpoint uses reference photos only.",
+    "jpeg_quality": 85,
+    "shift_fraction": 0.05,
+    "lpips_backbone": "squeeze",
+    "lpips_version": "0.1"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "architecture": "x86_64",
+    "cpu_limit": 1,
+    "torch_threads": 1,
+    "packages": {
+      "lpips": "0.1.4",
+      "torch": "2.5.1+cpu",
+      "torchvision": "0.20.1+cpu",
+      "scikit-image": "0.26.0",
+      "numpy": "2.5.5",
+      "opencv-python-headless": "5.1.0.95"
+    },
+    "render": {
+      "blender": "4.5.9 LTS",
+      "engine": "CYCLES",
+      "device": "CPU",
+      "samples": 16,
+      "seed": 42,
+      "view_transform": "AgX",
+      "exposure": -0.28999999165534973,
+      "look": "AgX - Medium High Contrast"
+    },
+    "backbone_sha256": "b8a52dc049b60e4b6ab68ad0df457362afab8b6304b2febdc1650a5dab4d7e7b",
+    "lpips_linear_sha256": "4a5350f23600cb79923ce65bb07cbf57dca461329894153e05a1346bd531cf76"
+  },
+  "provenance": {
+    "hashes": {
+      "scene.blend": "73ec6f5ef5e56b3487e0fcc14ded8acd4c083541e9ae60364405427266334255",
+      "coordinate_transform.json": "136f38071283ec0ad904dcda53d79f98c120535cdc68e5a0adb587acda48fe23",
+      "inputs.json": "980bf0adcdc12ead5c3a204428481e9cc73d8ea1dd772d3ffb7b3d2778ae5f73",
+      "config.json": "ff1fddfebe943dd734e1ed94eb4b9364fd81b746db39cf957367a548d199943d",
+      "render_views.py": "589ad2a8fdbf4e4b2d8f6d426c06723f4d80ce71bb0b644e4cd065ebe4eb15be",
+      "evaluate.py": "e9a22dfae8a0fc1175903efe2aadda67b26ea04edfac0e34df4ffaceaef97d08"
+    }
+  }
+}

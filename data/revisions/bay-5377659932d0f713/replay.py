@@ -1,0 +1,63 @@
+"""Re-score the loading bay using a baseline report for the identical submission."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+from assemble import MODULES, TASK, aggregate, read, write
+
+
+def check_submission(submission, baseline):
+    prov = baseline['provenance']
+    if prov['task_id'] != TASK or not baseline['g0_passed']:
+        raise ValueError('This revision requires a valid loading-bay baseline evaluation.')
+    for rel, expected in prov['submission_sha256'].items():
+        target = submission / rel
+        if not target.resolve().is_relative_to(submission.resolve()):
+            raise ValueError(f'Invalid baseline path: {rel}')
+        h = hashlib.sha256()
+        with target.open('rb') as f:
+            for data in iter(lambda: f.read(1<<20), b''):
+                h.update(data)
+        if h.hexdigest() != expected:
+            raise ValueError(f'Baseline evidence is for different content: {rel}')
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--submission',type=Path, required=True)
+    p.add_argument('--task',type=Path, required=True)
+    p.add_argument('--baseline-report',type=Path,required=True)
+    p.add_argument('--output',type=Path,required=True,help='New directory for the report and all module results')
+    p.add_argument('--image-python',default=sys.executable)
+    p.add_argument('--physics-python',default=sys.executable)
+    args=p.parse_args(); root=Path(__file__).resolve().parent
+    base=read(args.baseline_report);check_submission(args.submission,base)
+    if args.output.exists():
+        p.error('--output must name a new directory')
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    spec=read(root/'spec.json')
+    env=dict(os.environ,OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
+    with tempfile.TemporaryDirectory(dir=args.output.parent) as tempdir:
+        work=Path(tempdir)/'results';work.mkdir();shutil.copy2(root/'spec.json',work/'spec.json')
+        evidence={}
+        for module in MODULES:
+            dest=work/module;dest.mkdir()
+            runner=root/module/'evaluate.py';shutil.copy2(runner,dest/'evaluate.py')
+            cmd=[args.image_python if module=='image' else args.physics_python,str(runner),
+                 '--submission', str(args.submission.resolve()), '--output', str((dest/'results.json').resolve())]
+            if module=='image':
+                cmd+=['--task',str(args.task.resolve())]
+            subprocess.run(cmd, env=env,check=True)
+            evidence[module]=read(dest/'results.json')
+        write(work/'report.json',aggregate(spec,base,evidence,work))
+        work.rename(args.output)
+
+
+if __name__=='__main__':
+    main()
